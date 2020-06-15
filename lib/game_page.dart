@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutterhappydemo/model/provider/game_model.dart';
-import 'package:flutterhappydemo/model/provider/paint_board_model.dart';
 import 'package:flutterhappydemo/widgets/paint_board.dart';
 import 'package:provider/provider.dart';
+
+import 'model/provider/game_model.dart';
 
 class GamePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<GameModel>(context, listen: false)..setContext(context);
-
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -25,7 +23,7 @@ class GamePage extends StatelessWidget {
               ),
             ),
             RaisedButton(
-              onPressed: () => model.logic.onClear(),
+              onPressed: () => Provider.of<GameModel>(context,listen: false).onClear(),
               child: Text('clear'),
             ),
           ],

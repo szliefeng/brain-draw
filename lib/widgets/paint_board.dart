@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter/rendering.dart';
-import 'package:flutterhappydemo/model/logic/paint_board_logic.dart';
 import 'package:flutterhappydemo/model/provider/paint_board_model.dart';
 import 'package:provider/provider.dart';
 
 class PaintBoard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    Provider.of<PaintBoardModel>(context, listen: false).setContext(context);
-
     return Container(
       width: double.infinity,
       height: double.infinity,
@@ -17,13 +14,13 @@ class PaintBoard extends StatelessWidget {
         builder: (context, model, child) => IgnorePointer(
           ignoring: model.lock,
           child: Listener(
-            onPointerDown: model.logic.onPointerDown,
-            onPointerMove: model.logic.onPointerMove,
-            onPointerUp: model.logic.onPointerUp,
-            onPointerCancel: model.logic.onPointerCancel,
+            onPointerDown: model.onPointerDown,
+            onPointerMove: model.onPointerMove,
+            onPointerUp: model.onPointerUp,
+            onPointerCancel: model.onPointerCancel,
             child: RepaintBoundary(
               child: CustomPaint(
-                painter: _Painter(model.logic),
+                painter: _Painter(model),
               ),
             ),
           ),
@@ -34,13 +31,13 @@ class PaintBoard extends StatelessWidget {
 }
 
 class _Painter extends CustomPainter {
-  final PaintBoardLogic logic;
+  final PaintBoardModel model;
 
-  _Painter(this.logic);
+  _Painter(this.model);
 
   @override
   void paint(Canvas canvas, Size size) {
-    logic.onDraw(canvas, size);
+    model.onDraw(canvas, size);
   }
 
   @override

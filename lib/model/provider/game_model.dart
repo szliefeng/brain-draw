@@ -1,31 +1,60 @@
-import 'package:flutter/material.dart';
-import 'package:flutterhappydemo/model/logic/game_logic.dart';
-import 'package:flutterhappydemo/model/provider/paint_board_model.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutterhappydemo/model/utils/tflite_utils.dart';
 import 'package:provider/provider.dart';
+import 'dart:ui' as ui;
 
-class GameModel with ChangeNotifier {
-  BuildContext context;
+import 'paint_board_model.dart';
 
-  GameLogic logic;
+class GameModel with ChangeNotifier implements PaintBoardListener {
+  TfliteUtils _tfliteUtils;
 
   PaintBoardModel paintBoardModel;
 
   String text;
 
-  GameModel() {
-    logic = GameLogic(this);
+  GameModel(BuildContext context) {
+    this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
+    loadTflite();
   }
 
-  void setContext(BuildContext context) async {
-    if (this.context == null) {
-      this.context = context;
-
-      this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..logic.listener = logic;
-      logic.loadTflite();
-    }
+  void loadTflite() {
+    _tfliteUtils = TfliteUtils.instance;
   }
 
-  void refresh(){
+  @override
+  void onDetectImage(int paintIndex) async {
+    if (!(_tfliteUtils?.isDetectAvailable ?? false)) return;
+
+    ui.Image image = await paintBoardModel.getDetectImage();
+
+    _tfliteUtils?.detectImage(image, paintIndex, _checkResult);
+  }
+
+  void _checkResult(List recognitions) {
+    List list = recognitions.map((result) => result['label']).toList().cast();
+
+    text = list.toString();
+    notifyListeners();
+
+//    if (list.contains(_model.word.name)) {
+//      //猜对
+//      umengEvent(name: 'game_guess_success', label: '${_model.word.name}');
+//
+//      _model.textSwitchModel.logic.addSuccessLabel(_model.word.name);
+//    } else {
+//      //没有正确答案
+//      if (_isGuide) {
+//        _clear();
+//        _model.gameGuideModel.logic.tipTryAgain();
+//      } else {
+//        _model.textSwitchModel.logic.addErrorLabels(list);
+//      }
+//    }
+  }
+
+  void onClear() {
+    paintBoardModel.clear();
+    text = null;
     notifyListeners();
   }
 }

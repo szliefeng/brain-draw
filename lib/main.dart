@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutterhappydemo/game_page.dart';
-import 'package:flutterhappydemo/model/provider/game_model.dart';
-import 'package:flutterhappydemo/model/provider/paint_board_model.dart';
 import 'package:provider/provider.dart';
+
+import 'model/provider/game_model.dart';
+import 'model/provider/paint_board_model.dart';
 
 void main() => runApp(MyApp());
 
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
       home: MultiProvider(
         providers: [
           ChangeNotifierProvider(create: (_) => PaintBoardModel()),
-          ChangeNotifierProvider(create: (_) => GameModel()),
+          ChangeNotifierProvider(create: (context) => GameModel(context)),
         ],
         child: GamePage(),
       ),
