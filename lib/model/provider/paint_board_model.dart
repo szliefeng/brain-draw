@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
+import 'package:bestBrain/utils/game_helper.dart';
 import 'package:flutter/material.dart';
 
 import 'package:bestBrain/model/bean/game_profile.dart';
@@ -34,7 +35,8 @@ class PaintBoardModel with ChangeNotifier {
   Offset _lastOffset;
 
   ///表示当前画画的中心点
-  Offset get centerOffset => Offset((_maxX - _minX) / 2 + _minX, (_maxY - _minY) / 2 + _minY);
+  Offset get centerOffset =>
+      Offset((_maxX - _minX) / 2 + _minX, (_maxY - _minY) / 2 + _minY);
 
   List<PaintBoardData> _dataList = [];
   List<PointData> _pointList = [];
@@ -71,6 +73,7 @@ class PaintBoardModel with ChangeNotifier {
 
   set gameProfile(GameProfileBean bean) {
     this._gameProfile = bean;
+    notifyListeners();
   }
 
   PaintBoardModel() {
@@ -90,19 +93,19 @@ class PaintBoardModel with ChangeNotifier {
 
   void onDraw(Canvas canvas, Size size) {
     _size = size;
-
-    debugPrint("size --> $_size");
-
     if (_picture != null) canvas.drawPicture(_picture);
+    _paint.blendMode = BlendMode.srcATop;
     canvas.drawPath(_path, _paint);
+    //画出当前的画框出来
     if (_gameProfile != null) {
+      var scope = GameHelper.conversionRect(_gameProfile.rectScope, _size);
       canvas.drawRect(
-          Rect.fromLTWH(_gameProfile.rectScope.left, _gameProfile.rectScope.top,
-              _gameProfile.rectScope.width, _gameProfile.rectScope.height),
+          Rect.fromLTWH(scope.left, scope.top, scope.width, scope.height),
           Paint()
             ..color = Colors.blue
             ..style = PaintingStyle.stroke);
     }
+    //画出当前画的范围
     canvas.drawRect(
         Rect.fromLTRB(_minX, _minY, _maxX, _maxY),
         Paint()
@@ -145,12 +148,12 @@ class PaintBoardModel with ChangeNotifier {
     if (_lock) return;
 
     Offset offset = event.localPosition;
-    
+
     debugPrint("move offset --> $offset");
     _getValidRect(offset);
 
-    _path.quadraticBezierTo(_lastOffset.dx, _lastOffset.dy, (offset.dx + _lastOffset.dx) / 2,
-        (offset.dy + _lastOffset.dy) / 2);
+    _path.quadraticBezierTo(_lastOffset.dx, _lastOffset.dy,
+        (offset.dx + _lastOffset.dx) / 2, (offset.dy + _lastOffset.dy) / 2);
 
     _lastOffset = offset;
 
@@ -191,8 +194,8 @@ class PaintBoardModel with ChangeNotifier {
 
     _picture = recorder.endRecording();
 
-    _dataList
-        .add(PaintBoardData.draw(color: _color.value, width: _strokeWidth, pointList: _pointList));
+    _dataList.add(PaintBoardData.draw(
+        color: _color.value, width: _strokeWidth, pointList: _pointList));
 
     notifyListeners();
 
@@ -351,8 +354,8 @@ class PaintBoardModel with ChangeNotifier {
         data.pointList.forEach((PointData pointData) {
           Offset offset = convertOffset(pointData.offset);
 
-          path.quadraticBezierTo(lastOffset.dx, lastOffset.dy, (offset.dx + lastOffset.dx) / 2,
-              (offset.dy + lastOffset.dy) / 2);
+          path.quadraticBezierTo(lastOffset.dx, lastOffset.dy,
+              (offset.dx + lastOffset.dx) / 2, (offset.dy + lastOffset.dy) / 2);
           lastOffset = offset;
         });
       }
@@ -384,12 +387,16 @@ class PaintBoardModel with ChangeNotifier {
     List<PaintBoardData> resultList = tempList
         .map((data) {
           List<PointData> resultPointList = data.pointList
-              .map((pointData) => PointData(convertOffset(pointData.offset), pointData.time))
+              .map((pointData) =>
+                  PointData(convertOffset(pointData.offset), pointData.time))
               .toList()
               .cast();
 
           return PaintBoardData(
-              type: data.type, color: data.color, width: strokeWidth, pointList: resultPointList);
+              type: data.type,
+              color: data.color,
+              width: strokeWidth,
+              pointList: resultPointList);
         })
         .toList()
         .cast();

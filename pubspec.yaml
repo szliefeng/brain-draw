@@ -38,12 +38,9 @@ dependencies:
   firebase_storage: ^3.1.1
   in_app_purchase: ^0.3.1
   flutter_umplus:
-    git:
-      url: https://xsw1997@bitbucket.org/xsw1997/flutter_umeng_game.git
+    git: https://xsw1997@bitbucket.org/xsw1997/flutter_umeng_game.git
   flutter_qxplay_plugin:
-    git:
-      url: https://xsw1997@bitbucket.org/pengkr/flutter_qxplay_plugin.git
-      ref: 1.1.1
+    git: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
   flutter_ad_manager_plugin:
     git: https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git
   flutter_html: ^0.11.1
@@ -68,6 +65,13 @@ flutter:
   uses-material-design: true
 
   assets:
+    # assets-generator-begin
+    # assets/images/*
+    - assets/images/game_back.png
+    - assets/images/game_clear_button.png
+    - assets/images/game_hint_button.png
+    - assets/images/game_viewport_bg.png
+    # assets-generator-end
     - assets/happy.tflite
     - assets/labels.txt
 

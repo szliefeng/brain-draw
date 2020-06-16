@@ -11,7 +11,7 @@ initUmeng() {
     Platform.isIOS ? appid_ios : appid_android,
     channel: Platform.isIOS ? 'AppStore' : 'Google',
     reportCrash: true,
-    logEnable: true,
+    logEnable: false,
     encrypt: true,
   );
 }

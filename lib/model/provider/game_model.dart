@@ -1,4 +1,5 @@
 import 'dart:ui' as ui;
+import 'package:bestBrain/utils/game_helper.dart';
 import 'package:flutter/cupertino.dart';
 
 import 'package:oktoast/oktoast.dart';
@@ -14,15 +15,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   PaintBoardModel paintBoardModel;
 
   String text;
-
-  ///原素材的宽
-  double _materialWidth = 360;
-
-  ///原素材的高
-  double _materialHeight = 640;
-
-  ///表示当前游戏界面的key
-  final GlobalKey gameGlobalKey = GlobalKey();
 
   ///关卡
   int _customsPass = 0;
@@ -45,12 +37,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void _loadGameProfile() {
     _gameProfile = gameProfileList[_customsPass];
     paintBoardModel.gameProfile = _gameProfile;
-    notifyListeners();
   }
 
   ///校验范围，以用户画出的范围中心点和初始的范围区域进行判断，避免用户画到范围之外。
   bool _checkRange() {
-    var scope = _conversionRect(_gameProfile.rectScope);
+    var scope = GameHelper.conversionRect(_gameProfile.rectScope,paintBoardModel.size);
     debugPrint("scope --> ${scope.toString()}");
     if (paintBoardModel.centerOffset.dx < scope.left + scope.width &&
         paintBoardModel.centerOffset.dx > scope.left &&
@@ -59,14 +50,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       return true;
     }
     return false;
-  }
-
-  ///根据实际屏幕大小转换验证范围
-  RectScope _conversionRect(RectScope rectScope) {
-    double scaleX = paintBoardModel.size.width / _materialWidth;
-    double scaleY = paintBoardModel.size.height / _materialHeight;
-    return RectScope(rectScope.left * scaleX, rectScope.top * scaleY, rectScope.width * scaleX,
-        rectScope.height * scaleY);
   }
 
   ///显示识别后的结果
