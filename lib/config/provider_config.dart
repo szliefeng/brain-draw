@@ -1,0 +1,57 @@
+import 'package:bestBrain/model/provider/ad_model.dart';
+import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/model/provider/game_model.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/paint_board_model.dart';
+import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:route_observer_mixin/route_observer_mixin.dart';
+
+class ProviderConfig {
+  factory ProviderConfig() => _getInstance();
+
+  static ProviderConfig get instance => _getInstance();
+
+  static ProviderConfig _instance;
+
+  static ProviderConfig _getInstance() {
+    if (_instance == null) {
+      _instance = ProviderConfig._internal();
+    }
+    return _instance;
+  }
+
+  ProviderConfig._internal();
+
+  getGlobal({Widget child}) {
+    return MultiProvider(
+      providers: [
+        RouteObserverProvider(),
+        ChangeNotifierProvider(create: (_) => GlobalModel()),
+        ChangeNotifierProvider(create: (_) => AdMobModel()),
+        ChangeNotifierProvider(create: (_) => AdModel()),
+        ChangeNotifierProvider(create: (context) => PayModel()),
+      ],
+      child: child,
+    );
+  }
+
+  getHome({Widget child}) {
+    return ChangeNotifierProvider(
+      create: (_) => HomeModel(),
+      child: child,
+    );
+  }
+
+  getGame({Widget child}) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => PaintBoardModel()),
+        ChangeNotifierProvider(create: (context) => GameModel(context)),
+      ],
+      child: child,
+    );
+  }
+}

@@ -1,0 +1,82 @@
+import 'package:bestBrain/model/logic/pay_logic.dart';
+import 'package:bestBrain/model/provider/ad_model.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:provider/provider.dart';
+
+import 'admob_model.dart';
+
+class PayModel with ChangeNotifier {
+  BuildContext context;
+  PayLogic logic;
+
+  AdMobModel adMobModel;
+
+  AdModel adModel;
+
+  //已购买的商品
+  List<PurchaseDetails> purchasesList = [];
+
+  //待售的商品
+  List<ProductDetails> productList = [];
+
+  //是否是vip
+  bool isVip = false;
+
+  //是否购买了去广告
+  bool isPayRemoveAd = false;
+
+  String priceRemoveAd = '';
+  String priceVipMonth = '';
+  String priceVipYear = '';
+  String priceVipWeek = '';
+
+  PayModel() {
+    logic = PayLogic(this);
+  }
+
+  Future setContext(BuildContext context) async {
+    if (this.context == null) {
+      this.context = context;
+      this.adMobModel = Provider.of<AdMobModel>(context, listen: false);
+      this.adModel = Provider.of<AdModel>(context, listen: false);
+
+      await logic.init();
+    }
+  }
+
+  void updateVipState(bool state) {
+    isVip = state;
+
+    adMobModel.logic.updateVipRemoveAdState(state);
+
+    AdManager.instance.updateVipState(state);
+
+    adModel.logic.updateHomeAd();
+
+    refresh();
+  }
+
+  void updateRemoveAdState(bool state) {
+    isPayRemoveAd = state;
+
+    adMobModel.logic.updatePayRemoveAdState(state);
+
+    AdManager.instance.updateRemoveAdState(state);
+
+    adModel.logic.updateHomeAd();
+
+    refresh();
+  }
+
+  void refresh() {
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    logic?.dispose();
+    super.dispose();
+  }
+}

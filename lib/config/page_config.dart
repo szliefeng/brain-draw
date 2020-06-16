@@ -1,0 +1,40 @@
+import 'package:bestBrain/generated/i18n.dart';
+import 'package:flutter/cupertino.dart';
+
+import 'package:bestBrain/routers/application.dart';
+import 'package:bestBrain/routers/routers.dart';
+
+class PageConfig {
+  factory PageConfig() => _getInstance();
+
+  static PageConfig get instance => _getInstance();
+
+  static PageConfig _instance;
+
+  static PageConfig _getInstance() {
+    if (_instance == null) {
+      _instance = PageConfig._internal();
+    }
+    return _instance;
+  }
+
+  PageConfig._internal();
+
+  Future startHomePage(BuildContext context) {
+    return Application.router.navigateTo(context, '${Routes.home}');
+  }
+
+  Future startGamePage(BuildContext context) {
+    return Application.router.navigateTo(context, '${Routes.game}');
+  }
+
+  Future startPrivacyPage(BuildContext context) {
+    return Application.router.navigateTo(context,
+        '${Routes.html}?title=${Uri.encodeComponent(S.of(context).privacy)}&&path=${Uri.encodeComponent('assets/html/privacy.html')}');
+  }
+
+  Future startTermsPage(BuildContext context) {
+    return Application.router.navigateTo(context,
+        '${Routes.html}?title=${Uri.encodeComponent(S.of(context).terms)}&&path=${Uri.encodeComponent('assets/html/terms.html')}');
+  }
+}

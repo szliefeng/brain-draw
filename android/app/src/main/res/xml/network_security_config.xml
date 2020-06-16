@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">win2ht.me</domain>
+        <domain includeSubdomains="true">aos.win2ht.me</domain>
+        <domain includeSubdomains="true">img.win2ht.me</domain>
+        <domain includeSubdomains="true">iap.win2ht.me</domain>
+        <domain includeSubdomains="true">t.yifants.com</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">fineboost-loghub.ap-southeast-1.log.aliyuncs.com</domain>
+        <domain includeSubdomains="true">crosspromo.go2s.co</domain>
+        <domain includeSubdomains="true">www.ntsc.ac.cn</domain>
+        <domain includeSubdomains="true">go2s.co</domain>
+    </domain-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

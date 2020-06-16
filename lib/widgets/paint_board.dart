@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-
 import 'package:flutter/rendering.dart';
-import 'package:flutterhappydemo/model/provider/paint_board_model.dart';
+
 import 'package:provider/provider.dart';
+
+import 'package:bestBrain/model/provider/paint_board_model.dart';
 
 class PaintBoard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
+    return ClipRect(
       child: Consumer<PaintBoardModel>(
         builder: (context, model, child) => IgnorePointer(
           ignoring: model.lock,

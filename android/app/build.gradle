@@ -38,20 +38,48 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "com.pengkr.flutterhappydemo"
+        applicationId "com.game.brain.draw"
         minSdkVersion 19
         targetSdkVersion 28
-        versionCode flutterVersionCode.toInteger()
-        versionName flutterVersionName
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        versionCode 1
+        versionName '0.7.0'
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        multiDexEnabled true
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a"
+        }
+    }
+
+    signingConfigs {
+        release {
+            keyAlias 'hello'
+            keyPassword 'love123'
+            storeFile file('./release/ai2020.jks')
+            storePassword 'love123'
+        }
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
         }
+        debug {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+
+        }
+    }
+
+    applicationVariants.all {
+        variant ->
+            variant.outputs.all {
+                if (buildType.name == 'release') {
+                    outputFileName = "flutter_" + defaultConfig.applicationId + "_v" + defaultConfig.versionName + "_" + new Date().format("yyyy.MM.dd_HH.mm.ss") + "_" + buildType.name + ".apk"
+                }
+            }
     }
 
     aaptOptions {
@@ -67,6 +95,22 @@ flutter {
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     testImplementation 'junit:junit:4.12'
-    androidTestImplementation 'com.android.support.test:runner:1.0.2'
-    androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
+    androidTestImplementation 'androidx.test:runner:1.1.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'
+
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    api(name: 'SDK_qxplay_windhunter_5010', ext: 'aar')
+    api 'com.fineboost.sdk:core:1.0.1'
+    configurations.all {
+        resolutionStrategy {
+            force 'com.google.firebase:firebase-common:19.2.0'
+            force 'androidx.annotation:annotation:1.1.0'
+            force 'com.google.firebase:firebase-storage:19.1.0'
+            force 'com.google.firebase:firebase-core:17.2.1'
+            exclude group: 'com.umeng.umsdk', module: 'analytics'
+        }
+    }
 }
+
+apply plugin: 'com.google.gms.google-services'

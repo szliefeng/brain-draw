@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
-import 'package:flutterhappydemo/model/bean/paint_board_data.dart';
+
+import 'package:bestBrain/model/bean/game_profile.dart';
+import 'package:bestBrain/model/bean/paint_board_data.dart';
 
 abstract class PaintBoardListener {
   void onDetectImage(int paintIndex);
@@ -11,12 +12,29 @@ abstract class PaintBoardListener {
 
 class PaintBoardModel with ChangeNotifier {
   Paint _paint;
+
   double _strokeWidth = 3;
+
+  set strokeWidth(double t) {
+    _strokeWidth = t;
+    _paint..strokeWidth = _strokeWidth;
+    notifyListeners();
+  }
+
   Color _color = Colors.black;
+
+  set color(Color color) {
+    _color = color;
+    _paint..color = _color;
+    notifyListeners();
+  }
 
   ui.Picture _picture;
   Path _path;
   Offset _lastOffset;
+
+  ///表示当前画画的中心点
+  Offset get centerOffset => Offset((_maxX - _minX) / 2 + _minX, (_maxY - _minY) / 2 + _minY);
 
   List<PaintBoardData> _dataList = [];
   List<PointData> _pointList = [];
@@ -28,11 +46,14 @@ class PaintBoardModel with ChangeNotifier {
 
   Timer _timer;
 
+  ///画板的size
   Size _size;
+
+  Size get size => _size;
 
   PaintBoardListener listener;
 
-  int device;
+  int _device;
 
   bool _lock = false;
 
@@ -40,16 +61,22 @@ class PaintBoardModel with ChangeNotifier {
 
   set lock(bool b) {
     if (b) {
-      device = null;
+      _device = null;
     }
     _lock = b;
     notifyListeners();
   }
 
+  GameProfileBean _gameProfile;
+
+  set gameProfile(GameProfileBean bean) {
+    this._gameProfile = bean;
+  }
+
   PaintBoardModel() {
     _init();
   }
-  
+
   void _init() {
     _paint = Paint()
       ..isAntiAlias = true
@@ -63,20 +90,37 @@ class PaintBoardModel with ChangeNotifier {
 
   void onDraw(Canvas canvas, Size size) {
     _size = size;
+
+    debugPrint("size --> $_size");
+
     if (_picture != null) canvas.drawPicture(_picture);
     canvas.drawPath(_path, _paint);
+    if (_gameProfile != null) {
+      canvas.drawRect(
+          Rect.fromLTWH(_gameProfile.rectScope.left, _gameProfile.rectScope.top,
+              _gameProfile.rectScope.width, _gameProfile.rectScope.height),
+          Paint()
+            ..color = Colors.blue
+            ..style = PaintingStyle.stroke);
+    }
+    canvas.drawRect(
+        Rect.fromLTRB(_minX, _minY, _maxX, _maxY),
+        Paint()
+          ..color = Colors.red
+          ..style = PaintingStyle.stroke);
   }
 
   void onPointerDown(PointerDownEvent event) {
     //限制为只能第一个设备输入
-    if (this.device != null) return;
+    if (this._device != null) return;
 
     if (_lock) return;
 
-    this.device = event.device;
+    this._device = event.device;
 
     Offset offset = event.localPosition;
-    _getValidRect(offset);
+
+    debugPrint("down offset --> $offset");
 
     _timer?.cancel();
 
@@ -88,7 +132,6 @@ class PaintBoardModel with ChangeNotifier {
 
     _path.reset();
     _path.moveTo(offset.dx, offset.dy);
-    _path.lineTo(offset.dx, offset.dy);
 
     _pointList.add(PointData(offset, _getOffsetTime()));
 
@@ -97,11 +140,13 @@ class PaintBoardModel with ChangeNotifier {
 
   void onPointerMove(PointerMoveEvent event) {
     //限制为只能第一个设备输入
-    if (event.device != device) return;
+    if (event.device != _device) return;
 
     if (_lock) return;
 
     Offset offset = event.localPosition;
+    
+    debugPrint("move offset --> $offset");
     _getValidRect(offset);
 
     _path.quadraticBezierTo(_lastOffset.dx, _lastOffset.dy, (offset.dx + _lastOffset.dx) / 2,
@@ -116,7 +161,7 @@ class PaintBoardModel with ChangeNotifier {
 
   void onPointerUp(PointerUpEvent event) {
     //限制为只能第一个设备输入
-    if (event.device != device) return;
+    if (event.device != _device) return;
 
     if (_lock) return;
 
@@ -127,13 +172,13 @@ class PaintBoardModel with ChangeNotifier {
 
   void onPointerCancel(PointerCancelEvent event) {
     //限制为只能第一个设备输入
-    if (event.device != device) return;
+    if (event.device != _device) return;
 
     _cancel();
   }
 
   void _cancel() {
-    if (device == null) return;
+    if (_device == null) return;
 
     ui.PictureRecorder recorder = ui.PictureRecorder();
     Canvas canvas = Canvas(recorder);
@@ -151,7 +196,7 @@ class PaintBoardModel with ChangeNotifier {
 
     notifyListeners();
 
-    device = null;
+    _device = null;
 
     //没有移动不猜
     if (_pointList.length == 1) return;
