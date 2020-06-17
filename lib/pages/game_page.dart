@@ -19,8 +19,7 @@ class GamePage extends StatelessWidget {
             children: <Widget>[
               SizedBox(height: 29),
               TopBarWidget(),
-              SizedBox(height: 10),
-              GameAnswerWidget(),
+              SizedBox(height: 19),
               Expanded(
                 flex: 1,
                 child: Center(
@@ -53,15 +52,15 @@ class TopBarWidget extends StatelessWidget {
       height: 36,
       child: Stack(
         children: [
-//          Positioned(
-//            left: 16,
-//            child: GestureDetector(
-//              onTap: () {
-//                Navigator.of(context).pop();
-//              },
-//              child: Image.asset(R.assetsImagesGameBack, width: 36, height: 36),
-//            ),
-//          ),
+          Positioned(
+            left: 16,
+            child: GestureDetector(
+              onTap: () {
+                Navigator.of(context).pop();
+              },
+              child: Image.asset(R.assetsImagesGameBack, width: 36, height: 36),
+            ),
+          ),
           Align(
               alignment: Alignment.center,
               child: Selector<GameModel, int>(
@@ -72,19 +71,6 @@ class TopBarWidget extends StatelessWidget {
                 ),
               ))
         ],
-      ),
-    );
-  }
-}
-
-class GameAnswerWidget extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Selector<GameModel, String>(
-      selector: (context, model) => model.gameProfile?.answer,
-      builder: (context, answer, child) => Text(
-        answer ?? "",
-        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.deepPurple),
       ),
     );
   }
@@ -103,7 +89,7 @@ class BottomOperateWidget extends StatelessWidget {
                 Provider.of<GameModel>(context, listen: false).onClear();
               },
               child: Image.asset(R.assetsImagesGameClearButton, width: 54, height: 79)),
-//          Image.asset(R.assetsImagesGameHintButton, width: 54, height: 79),
+          Image.asset(R.assetsImagesGameHintButton, width: 54, height: 79),
         ],
       ),
     );
