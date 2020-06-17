@@ -1,3 +1,12 @@
+import 'package:flutter/material.dart';
+
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:oktoast/oktoast.dart';
+import 'package:provider/provider.dart';
+import 'package:fluro/fluro.dart';
+import 'package:route_observer_mixin/route_observer_mixin.dart';
+
 import 'package:bestBrain/config/provider_config.dart';
 import 'package:bestBrain/generated/i18n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -5,17 +14,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/routers/application.dart';
 import 'package:bestBrain/routers/routers.dart';
-import 'package:fluro/fluro.dart';
-import 'package:flutter/material.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-
-import 'package:oktoast/oktoast.dart';
-import 'package:provider/provider.dart';
-
-import 'package:route_observer_mixin/route_observer_mixin.dart';
-
-import 'config/build_config.dart';
+import 'package:bestBrain/config/build_config.dart';
 
 void main() async{
   if (inProduction) debugPrint = (String message, {int wrapWidth}) {};

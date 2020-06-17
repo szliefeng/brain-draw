@@ -1,13 +1,12 @@
 import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
-import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/game_helper.dart';
-import 'package:bestBrain/utils/image_util.dart';
+
 import 'package:flutter/material.dart';
 
-import 'package:bestBrain/model/bean/game_profile.dart';
 import 'package:bestBrain/model/bean/paint_board_data.dart';
+import 'package:bestBrain/model/provider/game_model.dart';
+import 'package:bestBrain/utils/game_helper.dart';
 
 abstract class PaintBoardListener {
   void onDetectImage(int paintIndex);
@@ -15,29 +14,12 @@ abstract class PaintBoardListener {
 
 class PaintBoardModel with ChangeNotifier {
   Paint _paint;
-
   double _strokeWidth = 3;
-
-  set strokeWidth(double t) {
-    _strokeWidth = t;
-    _paint..strokeWidth = _strokeWidth;
-    notifyListeners();
-  }
-
   Color _color = Colors.black;
-
-  set color(Color color) {
-    _color = color;
-    _paint..color = _color;
-    notifyListeners();
-  }
 
   ui.Picture _picture;
   Path _path;
   Offset _lastOffset;
-
-  ///表示当前画画的中心点
-  Offset get centerOffset => Offset((_maxX - _minX) / 2 + _minX, (_maxY - _minY) / 2 + _minY);
 
   List<PaintBoardData> _dataList = [];
   List<PointData> _pointList = [];
@@ -52,29 +34,13 @@ class PaintBoardModel with ChangeNotifier {
   ///画板的size
   Size _size;
 
-  Size get size => _size;
-
   PaintBoardListener listener;
 
   int _device;
 
   bool _lock = false;
 
-  bool get lock => _lock;
-
-  set lock(bool b) {
-    if (b) {
-      _device = null;
-    }
-    _lock = b;
-    notifyListeners();
-  }
-
-  GameProfileBean _gameProfile;
-
-  set gameProfile(GameProfileBean bean) {
-    this._gameProfile = bean;
-  }
+  GameModel _gameModel;
 
   PaintBoardModel() {
     _init();
@@ -100,20 +66,14 @@ class PaintBoardModel with ChangeNotifier {
     canvas.drawPath(_path, _paint);
 
     //画出当前的画框出来
-    if (_gameProfile != null) {
-      var scope = GameHelper.conversionRect(_gameProfile.rectScope, _size);
+    if (_gameModel?.gameProfile != null && _gameModel?.hintCount == 1) {
+      var scope = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, _size);
       canvas.drawRect(
           Rect.fromLTWH(scope.left, scope.top, scope.width, scope.height),
           Paint()
             ..color = Colors.blue
             ..style = PaintingStyle.stroke);
     }
-    //画出当前画的范围
-    canvas.drawRect(
-        Rect.fromLTRB(_minX, _minY, _maxX, _maxY),
-        Paint()
-          ..color = Colors.red
-          ..style = PaintingStyle.stroke);
   }
 
   void onPointerDown(PointerDownEvent event) {
@@ -152,8 +112,8 @@ class PaintBoardModel with ChangeNotifier {
 
     _getValidRect(offset);
 
-    _path.quadraticBezierTo(_lastOffset.dx, _lastOffset.dy, (offset.dx + _lastOffset.dx) / 2,
-        (offset.dy + _lastOffset.dy) / 2);
+    _path.quadraticBezierTo(
+        _lastOffset.dx, _lastOffset.dy, (offset.dx + _lastOffset.dx) / 2, (offset.dy + _lastOffset.dy) / 2);
 
     _lastOffset = offset;
 
@@ -194,8 +154,7 @@ class PaintBoardModel with ChangeNotifier {
 
     _picture = recorder.endRecording();
 
-    _dataList
-        .add(PaintBoardData.draw(color: _color.value, width: _strokeWidth, pointList: _pointList));
+    _dataList.add(PaintBoardData.draw(color: _color.value, width: _strokeWidth, pointList: _pointList));
 
     notifyListeners();
 
@@ -352,8 +311,8 @@ class PaintBoardModel with ChangeNotifier {
         data.pointList.forEach((PointData pointData) {
           Offset offset = convertOffset(pointData.offset);
 
-          path.quadraticBezierTo(lastOffset.dx, lastOffset.dy, (offset.dx + lastOffset.dx) / 2,
-              (offset.dy + lastOffset.dy) / 2);
+          path.quadraticBezierTo(
+              lastOffset.dx, lastOffset.dy, (offset.dx + lastOffset.dx) / 2, (offset.dy + lastOffset.dy) / 2);
           lastOffset = offset;
         });
       }
@@ -389,19 +348,14 @@ class PaintBoardModel with ChangeNotifier {
               .toList()
               .cast();
 
-          return PaintBoardData(
-              type: data.type, color: data.color, width: strokeWidth, pointList: resultPointList);
+          return PaintBoardData(type: data.type, color: data.color, width: strokeWidth, pointList: resultPointList);
         })
         .toList()
         .cast();
 
     Locale locale = Localizations.localeOf(context);
     return Data(
-        target: name,
-        count: _dataList.length,
-        createTime: createTime,
-        locale: locale.toString(),
-        dataList: resultList);
+        target: name, count: _dataList.length, createTime: createTime, locale: locale.toString(), dataList: resultList);
   }
 
   @override
@@ -411,5 +365,40 @@ class PaintBoardModel with ChangeNotifier {
 
     _timer?.cancel();
     super.dispose();
+  }
+
+  set strokeWidth(double t) {
+    _strokeWidth = t;
+    _paint..strokeWidth = _strokeWidth;
+    notifyListeners();
+  }
+
+  set color(Color color) {
+    _color = color;
+    _paint..color = _color;
+    notifyListeners();
+  }
+
+  Offset get lastOffset => _lastOffset;
+
+  ///表示当前画画的中心点
+  Offset get centerOffset => Offset((_maxX - _minX) / 2 + _minX, (_maxY - _minY) / 2 + _minY);
+
+  Size get size => _size;
+
+  bool get lock => _lock;
+
+  int get device => _device;
+
+  set lock(bool b) {
+    if (b) {
+      _device = null;
+    }
+    _lock = b;
+    notifyListeners();
+  }
+
+  set gameModel(GameModel model) {
+    this._gameModel = model;
   }
 }

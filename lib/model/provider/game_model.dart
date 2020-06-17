@@ -1,8 +1,5 @@
 import 'dart:ui' as ui;
-import 'package:bestBrain/model/sp/shared_preferences.dart';
-import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
-import 'package:bestBrain/utils/game_helper.dart';
-import 'package:bestBrain/utils/tflite_utils.dart';
+
 import 'package:flutter/cupertino.dart';
 
 import 'package:oktoast/oktoast.dart';
@@ -10,6 +7,12 @@ import 'package:provider/provider.dart';
 
 import 'package:bestBrain/model/bean/game_profile.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/utils/tflite_utils.dart';
+
+enum GameStatus { normal, error, correct }
 
 class GameModel with ChangeNotifier implements PaintBoardListener {
   TfliteUtils _tfliteUtils;
@@ -19,11 +22,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///关卡
   int _customsPass = 0;
 
-  int get customsPass => _customsPass;
+  ///提示次数,下一关时自动设置两次，次数用完就不能继续提示。
+  int _hintCount = 2;
 
   GameProfileBean _gameProfile;
 
-  GameProfileBean get gameProfile => _gameProfile;
+  GameStatus _gameStatus = GameStatus.normal;
 
   GameModel(BuildContext context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
@@ -41,26 +45,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     debugPrint("_customsPass --> $_customsPass");
     _gameProfile = gameProfileList[_customsPass];
-    paintBoardModel.gameProfile = _gameProfile;
+    paintBoardModel.gameModel = this;
     notifyListeners();
-  }
-
-  ///校验范围，以用户画出的范围中心点和初始的范围区域进行判断，避免用户画到范围之外。
-  bool _checkRange() {
-    var scope = GameHelper.conversionRect(_gameProfile.rectScope, paintBoardModel.size);
-    debugPrint("scope --> ${scope.toString()}");
-    if (paintBoardModel.centerOffset.dx < scope.left + scope.width &&
-        paintBoardModel.centerOffset.dx > scope.left &&
-        paintBoardModel.centerOffset.dy < scope.top + scope.height &&
-        paintBoardModel.centerOffset.dy > scope.top) {
-      return true;
-    }
-    return false;
   }
 
   ///显示识别后的结果
   void _showResult(List result) {
-    var checkRange = _checkRange();
+    var scope = GameHelper.conversionRect(_gameProfile.rectScope, paintBoardModel.size);
+    var checkRange = GameHelper.checkRange(scope, paintBoardModel.centerOffset);
     debugPrint("check --> $checkRange");
 
     if (result.contains(_gameProfile.answer)) {
@@ -68,19 +60,25 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       if (checkRange) {
         ///表示位置也正确
         showToast("答案正确，位置正确");
+        _gameStatus = GameStatus.correct;
         _nextLevel();
       } else {
         ///表示位置错误
         showToast("答案正确，位置错误");
+        _gameStatus = GameStatus.error;
+        notifyListeners();
       }
     } else {
       ///表示答案错误
       showToast("答案错误");
+      _gameStatus = GameStatus.error;
+      notifyListeners();
     }
   }
 
   void _nextLevel() async {
     onClear();
+    _hintCount = 2;
     _customsPass++;
     var sp = await SpUtil.getInstance();
     sp.putInt(SharedPreferencesKeys.customsPass, _customsPass);
@@ -105,7 +103,28 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   void onClear() {
+    _gameStatus = GameStatus.normal;
     paintBoardModel.clear();
     notifyListeners();
   }
+
+  void usingTips() {
+    if (_hintCount == 0) {
+      debugPrint("没有更多的提示了");
+      return;
+    }
+    _hintCount--;
+    //第二次提示答案后正确答案已经出来了，此时清除用户画板显示正确答案。
+    if (_hintCount == 0) {
+      onClear();
+    }
+  }
+
+  int get customsPass => _customsPass;
+
+  GameProfileBean get gameProfile => _gameProfile;
+
+  GameStatus get gameStatus => _gameStatus;
+
+  int get hintCount => _hintCount;
 }
