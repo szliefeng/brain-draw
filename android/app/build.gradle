@@ -52,10 +52,10 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'hello'
-            keyPassword 'love123'
-            storeFile file('./release/ai2020.jks')
-            storePassword 'love123'
+            keyAlias 'happy'
+            keyPassword 'lovewindhunter'
+            storeFile file('./release/happy_draw.jks')
+            storePassword 'lovewindhunter'
         }
     }
 

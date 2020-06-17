@@ -14,7 +14,7 @@ class Routes {
       debugPrint("ROUTE WAS NOT FOUND !!!");
       return;
     });
-    router.define(root, handler: homeHandler);
+    router.define(root, handler: gameHandler);
     router.define(home, handler: homeHandler, transitionType: TransitionType.native);
     router.define(game, handler: gameHandler, transitionType: TransitionType.native);
     router.define(html, handler: htmlHandler, transitionType: TransitionType.native);

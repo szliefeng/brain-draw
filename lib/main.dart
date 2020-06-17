@@ -1,6 +1,7 @@
 import 'package:bestBrain/config/provider_config.dart';
 import 'package:bestBrain/generated/i18n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/routers/application.dart';
 import 'package:bestBrain/routers/routers.dart';
@@ -16,11 +17,12 @@ import 'package:route_observer_mixin/route_observer_mixin.dart';
 
 import 'config/build_config.dart';
 
-void main() {
+void main() async{
   if (inProduction) debugPrint = (String message, {int wrapWidth}) {};
   InAppPurchaseConnection.enablePendingPurchases();
   WidgetsFlutterBinding.ensureInitialized();
   initUmeng();
+  await SpUtil.getInstance();
   runApp(ProviderConfig.instance.getGlobal(
     child: MyApp(),
   ));

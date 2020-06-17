@@ -29,7 +29,7 @@ class GamePage extends StatelessWidget {
                   child: AspectRatio(
                       aspectRatio: 334 / 411,
                       child: Stack(fit: StackFit.expand, children: [
-//                            Image.asset(R.assetsImagesGameViewportBg),
+                        Image.asset(R.assetsImagesGameViewportBg),
                         PaintBoard()
                       ])),
                 )),
@@ -53,15 +53,15 @@ class TopBarWidget extends StatelessWidget {
       height: 36,
       child: Stack(
         children: [
-          Positioned(
-            left: 16,
-            child: GestureDetector(
-              onTap: () {
-                Navigator.of(context).pop();
-              },
-              child: Image.asset(R.assetsImagesGameBack, width: 36, height: 36),
-            ),
-          ),
+//          Positioned(
+//            left: 16,
+//            child: GestureDetector(
+//              onTap: () {
+//                Navigator.of(context).pop();
+//              },
+//              child: Image.asset(R.assetsImagesGameBack, width: 36, height: 36),
+//            ),
+//          ),
           Align(
               alignment: Alignment.center,
               child: Selector<GameModel, int>(
@@ -103,7 +103,7 @@ class BottomOperateWidget extends StatelessWidget {
                 Provider.of<GameModel>(context, listen: false).onClear();
               },
               child: Image.asset(R.assetsImagesGameClearButton, width: 54, height: 79)),
-          Image.asset(R.assetsImagesGameHintButton, width: 54, height: 79),
+//          Image.asset(R.assetsImagesGameHintButton, width: 54, height: 79),
         ],
       ),
     );

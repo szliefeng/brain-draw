@@ -1,9 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
-import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/game_helper.dart';
-import 'package:bestBrain/utils/image_util.dart';
 import 'package:flutter/material.dart';
 
 import 'package:bestBrain/model/bean/game_profile.dart';
@@ -70,12 +67,6 @@ class PaintBoardModel with ChangeNotifier {
     notifyListeners();
   }
 
-  GameProfileBean _gameProfile;
-
-  set gameProfile(GameProfileBean bean) {
-    this._gameProfile = bean;
-  }
-
   PaintBoardModel() {
     _init();
   }
@@ -89,43 +80,15 @@ class PaintBoardModel with ChangeNotifier {
       ..strokeCap = StrokeCap.round;
 
     _path = Path();
-    var portImage = await ImageUtils.getImageAsset(R.assetsImagesGameViewportBg);
-
-    _bgImage = await ImageUtils.imageResize(portImage, _size.width.toInt());
-    notifyListeners();
   }
 
-  ui.Image _bgImage;
 
   void onDraw(Canvas canvas, Size size) {
     _size = size;
-
-    if (_bgImage != null) {
-      canvas.drawImage(_bgImage, Offset.zero, _paint);
-    }
-
-    _paint.blendMode = BlendMode.srcATop;
-
     if (_picture != null) {
       canvas.drawPicture(_picture);
     }
     canvas.drawPath(_path, _paint);
-
-    //画出当前的画框出来
-    if (_gameProfile != null) {
-      var scope = GameHelper.conversionRect(_gameProfile.rectScope, _size);
-      canvas.drawRect(
-          Rect.fromLTWH(scope.left, scope.top, scope.width, scope.height),
-          Paint()
-            ..color = Colors.blue
-            ..style = PaintingStyle.stroke);
-    }
-    //画出当前画的范围
-    canvas.drawRect(
-        Rect.fromLTRB(_minX, _minY, _maxX, _maxY),
-        Paint()
-          ..color = Colors.red
-          ..style = PaintingStyle.stroke);
   }
 
   void onPointerDown(PointerDownEvent event) {

@@ -8,7 +8,7 @@ import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 
 import 'package:bestBrain/model/bean/game_profile.dart';
-import 'package:bestBrain/model/utils/tflite_utils.dart';
+import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 
 class GameModel with ChangeNotifier implements PaintBoardListener {
@@ -37,42 +37,18 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///加载当前关卡配置文件
   void _loadGameProfile() async {
-    var sp = await SpUtil.getInstance();
+    var sp = await SpUtil.instance;
     _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     debugPrint("_customsPass --> $_customsPass");
     _gameProfile = gameProfileList[_customsPass];
-    paintBoardModel.gameProfile = _gameProfile;
     notifyListeners();
-  }
-
-  ///校验范围，以用户画出的范围中心点和初始的范围区域进行判断，避免用户画到范围之外。
-  bool _checkRange() {
-    var scope = GameHelper.conversionRect(_gameProfile.rectScope, paintBoardModel.size);
-    debugPrint("scope --> ${scope.toString()}");
-    if (paintBoardModel.centerOffset.dx < scope.left + scope.width &&
-        paintBoardModel.centerOffset.dx > scope.left &&
-        paintBoardModel.centerOffset.dy < scope.top + scope.height &&
-        paintBoardModel.centerOffset.dy > scope.top) {
-      return true;
-    }
-    return false;
   }
 
   ///显示识别后的结果
   void _showResult(List result) {
-    var checkRange = _checkRange();
-    debugPrint("check --> $checkRange");
-
     if (result.contains(_gameProfile.answer)) {
-      ///表示答案正确
-      if (checkRange) {
-        ///表示位置也正确
-        showToast("答案正确，位置正确");
-        _nextLevel();
-      } else {
-        ///表示位置错误
-        showToast("答案正确，位置错误");
-      }
+      showToast("答案正确");
+      _nextLevel();
     } else {
       ///表示答案错误
       showToast("答案错误");
@@ -82,7 +58,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void _nextLevel() async {
     onClear();
     _customsPass++;
-    var sp = await SpUtil.getInstance();
+    var sp = await SpUtil.instance;
     sp.putInt(SharedPreferencesKeys.customsPass, _customsPass);
     _loadGameProfile();
   }
