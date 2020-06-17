@@ -16,7 +16,9 @@ class _TestFlrPageState extends State<TestFlrPage> {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        body: Center(child: FlareView("assets/animations/apple.flr", "Hit")),
+        body: Center(child:
+        FlareView("assets/animations/apple.flr", "Hit"),
+        )
       ),
     );
   }

@@ -37,7 +37,6 @@ class _FlareViewState extends State<FlareView> {
         widget.assetName,
         alignment: Alignment.center,
         fit: BoxFit.contain,
-        animation: widget.animationName,
         controller: _controls,
       ),
     );

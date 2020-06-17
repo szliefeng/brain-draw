@@ -73,6 +73,7 @@ flutter:
     - assets/images/game_back.png
     - assets/images/game_clear_button.png
     - assets/images/game_hint_button.png
+    - assets/images/game_pencil.png
     - assets/images/game_viewport_bg.png
     # assets-generator-end
     - assets/happy.tflite

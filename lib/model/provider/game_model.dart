@@ -61,7 +61,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         ///表示位置也正确
         showToast("答案正确，位置正确");
         _gameStatus = GameStatus.correct;
-        _nextLevel();
+        onClear();
+        notifyListeners();
+//        _nextLevel();
       } else {
         ///表示位置错误
         showToast("答案正确，位置错误");
@@ -78,6 +80,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   void _nextLevel() async {
     onClear();
+    _gameStatus = GameStatus.normal;
     _hintCount = 2;
     _customsPass++;
     var sp = await SpUtil.getInstance();
@@ -103,21 +106,25 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   void onClear() {
-    _gameStatus = GameStatus.normal;
     paintBoardModel.clear();
-    notifyListeners();
   }
 
   void usingTips() {
+    if (gameStatus == GameStatus.correct) {
+      return;
+    }
     if (_hintCount == 0) {
       debugPrint("没有更多的提示了");
       return;
     }
     _hintCount--;
+    paintBoardModel.notifyListeners();
     //第二次提示答案后正确答案已经出来了，此时清除用户画板显示正确答案。
     if (_hintCount == 0) {
+      _gameStatus = GameStatus.correct;
       onClear();
     }
+    notifyListeners();
   }
 
   int get customsPass => _customsPass;
@@ -125,6 +132,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   GameProfileBean get gameProfile => _gameProfile;
 
   GameStatus get gameStatus => _gameStatus;
+
+  set gameStatus(GameStatus status) {
+    this._gameStatus = status;
+    notifyListeners();
+  }
 
   int get hintCount => _hintCount;
 }

@@ -1,4 +1,7 @@
 import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/widgets/flare_view.dart';
+import 'package:flare_flutter/flare_actor.dart';
+import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_device_type/flutter_device_type.dart';
@@ -33,7 +36,9 @@ class GamePage extends StatelessWidget {
                       child: AspectRatio(
                           aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
                           child: Stack(fit: StackFit.expand, children: [
-                            Image.asset(R.assetsImagesGameViewportBg),
+                            Selector<GameModel, GameStatus>(
+                                selector: (context, model) => model.gameStatus,
+                                builder: (context, status, child) => FlareGameView()),
                             PaintBoard(),
                           ])),
                     )),
@@ -88,15 +93,33 @@ class BottomOperateWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 79,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          GestureDetector(
-              onTap: () {
-                Provider.of<GameModel>(context, listen: false).onClear();
-              },
-              child: Image.asset(R.assetsImagesGameClearButton, width: 54, height: 79)),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                height: 79,
+                width: 79,
+                child: FlareView(
+                  "assets/animations/xiangpica.flr",
+                  "xiangpica",
+                  onclick: () {
+                    if (Provider.of<GameModel>(context, listen: false).gameStatus == GameStatus.correct) {
+                      return;
+                    }
+                    Provider.of<GameModel>(context, listen: false).gameStatus = GameStatus.normal;
+                    Provider.of<GameModel>(context, listen: false).onClear();
+                  },
+                ),
+              ),
+              Text(
+                "CLEAR",
+                style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+              )
+            ],
+          ),
           Selector<GameModel, GameStatus>(
               selector: (context, model) => model.gameStatus,
               builder: (context, gameStatus, child) => HintAnimationWidget()),
@@ -141,11 +164,26 @@ class _HintAnimationWidgetState extends State<HintAnimationWidget> with SingleTi
       animation: _animation,
       builder: (context, child) => Transform.translate(
         offset: Offset(_animation.value, 0),
-        child: GestureDetector(
-            onTap: () {
-              model.usingTips();
-            },
-            child: Image.asset(R.assetsImagesGameHintButton, width: 54, height: 79)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              height: 79,
+              width: 79,
+              child: FlareView(
+                "assets/animations/light_bulb.flr",
+                "light bulb",
+                onclick: () {
+                  model.usingTips();
+                },
+              ),
+            ),
+            Text(
+              "HINT",
+              style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+            )
+          ],
+        ),
       ),
     );
   }
@@ -164,8 +202,8 @@ class _PenAnimationWidgetState extends State<PenAnimationWidget> with SingleTick
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 1000));
-    _animation = Tween(begin: 1 / 12, end: 1 / 6).animate(_controller);
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 600));
+    _animation = Tween(begin: 0.0, end: 1 / 8).animate(_controller);
     _controller.repeat(reverse: true);
   }
 
@@ -180,19 +218,37 @@ class _PenAnimationWidgetState extends State<PenAnimationWidget> with SingleTick
     return Consumer<PaintBoardModel>(
         builder: (context, model, child) => Positioned(
               left: model.lastOffset?.dx,
-              top: model.lastOffset?.dy ?? 0 - 120.0,
+              top: model.lastOffset?.dy ?? 0 - 140.0,
               child: Offstage(
                 offstage: model.device == null ? true : false,
                 child: RotationTransition(
-                  alignment: Alignment.bottomLeft,
-                  turns: _animation,
-                  child: Container(
-                    width: 50,
-                    height: 120,
-                    color: Colors.red,
-                  ),
-                ),
+                    alignment: Alignment.bottomLeft,
+                    turns: _animation,
+                    child: Image.asset(R.assetsImagesGamePencil, width: 29, height: 140)),
               ),
             ));
+  }
+}
+
+class FlareGameView extends StatefulWidget {
+  @override
+  _FlareGameViewState createState() => _FlareGameViewState();
+}
+
+class _FlareGameViewState extends State<FlareGameView> {
+  @override
+  Widget build(BuildContext context) {
+    var model = Provider.of<GameModel>(context, listen: false);
+    return Selector<GameModel, String>(
+      selector: (context, model) => model.gameProfile?.animationEffect,
+      builder: (context, effect, child) => effect == null
+          ? Container()
+          : FlareActor(
+              effect,
+              alignment: Alignment.center,
+              fit: BoxFit.contain,
+              animation: model.gameStatus == GameStatus.correct ? "Hit" : "Default Duplicate",
+            ),
+    );
   }
 }

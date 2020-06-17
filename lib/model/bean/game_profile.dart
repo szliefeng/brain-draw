@@ -9,10 +9,7 @@ class GameProfileBean {
   final String answer;
 
   ///正常情况下的动效文件
-  final String normalEffect;
-
-  ///过关后的动效文件
-  final String successEffect;
+  final String animationEffect;
 
   ///当前关卡的画笔颜色
   final Color drawColor;
@@ -20,12 +17,11 @@ class GameProfileBean {
   ///当前画画的范围。
   final RectScope rectScope;
 
-  GameProfileBean(
-      this.answer, this.normalEffect, this.successEffect, this.rectScope, this.drawColor);
+  GameProfileBean(this.answer, this.animationEffect, this.rectScope, this.drawColor);
 
   @override
   String toString() {
-    return 'GameProfileBean{answer: $answer, normalEffect: $normalEffect, successEffect: $successEffect, drawColor: $drawColor, rectScope: $rectScope}';
+    return 'GameProfileBean{answer: $answer, animationEffect: $animationEffect, drawColor: $drawColor, rectScope: $rectScope}';
   }
 }
 
@@ -44,12 +40,12 @@ class RectScope {
 }
 
 final UnmodifiableListView gameProfileList = UnmodifiableListView<GameProfileBean>([
-  GameProfileBean("apple", "", "", RectScope(100, 100, 200, 200), Colors.blue),
-  GameProfileBean("baseball", "", "", RectScope(100, 100, 200, 200), Colors.blue),
-  GameProfileBean("bear", "", "", RectScope(100, 100, 200, 200), Colors.blue),
-  GameProfileBean("bench", "", "", RectScope(100, 100, 200, 200), Colors.blue),
-  GameProfileBean("binoculars", "", "", RectScope(100, 100, 200, 200), Colors.blue),
-  GameProfileBean("book", "", "", RectScope(100, 100, 200, 200), Colors.blue),
-  GameProfileBean("chair", "", "", RectScope(100, 100, 200, 200), Colors.blue),
-  GameProfileBean("cooler", "", "", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(100, 100, 200, 200), Colors.blue),
 ]);
