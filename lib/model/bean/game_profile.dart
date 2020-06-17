@@ -43,5 +43,13 @@ class RectScope {
   }
 }
 
-final UnmodifiableListView gameProfileList = UnmodifiableListView<GameProfileBean>(
-    [GameProfileBean("apple", "", "", RectScope(100, 100, 200, 200), Colors.blue)]);
+final UnmodifiableListView gameProfileList = UnmodifiableListView<GameProfileBean>([
+  GameProfileBean("apple", "", "", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("baseball", "", "", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("bear", "", "", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("bench", "", "", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("binoculars", "", "", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("book", "", "", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("chair", "", "", RectScope(100, 100, 200, 200), Colors.blue),
+  GameProfileBean("cooler", "", "", RectScope(100, 100, 200, 200), Colors.blue),
+]);

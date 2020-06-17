@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
 
     return OKToast(
         textStyle: TextStyle(fontSize: 19.0, color: Colors.white),
-        backgroundColor: Colors.yellow,
+        backgroundColor: Colors.grey,
         radius: 10.0,
         textPadding: EdgeInsets.all(10),
         position: ToastPosition.bottom,

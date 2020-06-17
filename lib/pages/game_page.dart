@@ -19,7 +19,8 @@ class GamePage extends StatelessWidget {
             children: <Widget>[
               SizedBox(height: 29),
               TopBarWidget(),
-              SizedBox(height: 19),
+              SizedBox(height: 10),
+              GameAnswerWidget(),
               Expanded(
                 flex: 1,
                 child: Center(
@@ -27,9 +28,9 @@ class GamePage extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 12),
                   child: AspectRatio(
                       aspectRatio: 334 / 411,
-                      child: Stack(children: [
-                        PaintBoard(),
-                        Image.asset(R.assetsImagesGameViewportBg),
+                      child: Stack(fit: StackFit.expand, children: [
+//                            Image.asset(R.assetsImagesGameViewportBg),
+                        PaintBoard()
                       ])),
                 )),
               ),
@@ -63,14 +64,27 @@ class TopBarWidget extends StatelessWidget {
           ),
           Align(
               alignment: Alignment.center,
-              child: Text(
-                "LEVEL 9",
-                style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold),
+              child: Selector<GameModel, int>(
+                selector: (context, model) => model.customsPass,
+                builder: (context, pass, child) => Text(
+                  "LEVEL ${pass + 1}",
+                  style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold),
+                ),
               ))
         ],
+      ),
+    );
+  }
+}
+
+class GameAnswerWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameModel, String>(
+      selector: (context, model) => model.gameProfile?.answer,
+      builder: (context, answer, child) => Text(
+        answer ?? "",
+        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.deepPurple),
       ),
     );
   }
@@ -88,8 +102,7 @@ class BottomOperateWidget extends StatelessWidget {
               onTap: () {
                 Provider.of<GameModel>(context, listen: false).onClear();
               },
-              child: Image.asset(R.assetsImagesGameClearButton,
-                  width: 54, height: 79)),
+              child: Image.asset(R.assetsImagesGameClearButton, width: 54, height: 79)),
           Image.asset(R.assetsImagesGameHintButton, width: 54, height: 79),
         ],
       ),

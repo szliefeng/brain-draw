@@ -1,4 +1,6 @@
 import 'dart:ui' as ui;
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -14,10 +16,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   PaintBoardModel paintBoardModel;
 
-  String text;
-
   ///关卡
   int _customsPass = 0;
+
+  int get customsPass => _customsPass;
 
   GameProfileBean _gameProfile;
 
@@ -34,14 +36,18 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///加载当前关卡配置文件
-  void _loadGameProfile() {
+  void _loadGameProfile() async {
+    var sp = await SpUtil.getInstance();
+    _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+    debugPrint("_customsPass --> $_customsPass");
     _gameProfile = gameProfileList[_customsPass];
     paintBoardModel.gameProfile = _gameProfile;
+    notifyListeners();
   }
 
   ///校验范围，以用户画出的范围中心点和初始的范围区域进行判断，避免用户画到范围之外。
   bool _checkRange() {
-    var scope = GameHelper.conversionRect(_gameProfile.rectScope,paintBoardModel.size);
+    var scope = GameHelper.conversionRect(_gameProfile.rectScope, paintBoardModel.size);
     debugPrint("scope --> ${scope.toString()}");
     if (paintBoardModel.centerOffset.dx < scope.left + scope.width &&
         paintBoardModel.centerOffset.dx > scope.left &&
@@ -62,6 +68,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       if (checkRange) {
         ///表示位置也正确
         showToast("答案正确，位置正确");
+        _nextLevel();
       } else {
         ///表示位置错误
         showToast("答案正确，位置错误");
@@ -70,6 +77,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       ///表示答案错误
       showToast("答案错误");
     }
+  }
+
+  void _nextLevel() async {
+    onClear();
+    _customsPass++;
+    var sp = await SpUtil.getInstance();
+    sp.putInt(SharedPreferencesKeys.customsPass, _customsPass);
+    _loadGameProfile();
   }
 
   @override
@@ -84,31 +99,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void _checkResult(List recognitions) {
     List list = recognitions.map((result) => result['label']).toList().cast();
 
-    text = list.toString();
-
     _showResult(list);
 
     notifyListeners();
-
-//    if (list.contains(_model.word.name)) {
-//      //猜对
-//      umengEvent(name: 'game_guess_success', label: '${_model.word.name}');
-//
-//      _model.textSwitchModel.logic.addSuccessLabel(_model.word.name);
-//    } else {
-//      //没有正确答案
-//      if (_isGuide) {
-//        _clear();
-//        _model.gameGuideModel.logic.tipTryAgain();
-//      } else {
-//        _model.textSwitchModel.logic.addErrorLabels(list);
-//      }
-//    }
   }
 
   void onClear() {
     paintBoardModel.clear();
-    text = null;
     notifyListeners();
   }
 }
