@@ -16,10 +16,12 @@ class _TestFlrPageState extends State<TestFlrPage> {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        body: Center(child:
-        FlareView("assets/animations/apple.flr", "Hit"),
-        )
-      ),
+          body: Column(children: [
+//        Expanded(flex: 1, child: FlareView("assets/animations/sun.flr", "")),
+//        Expanded(flex: 1, child: FlareView("assets/animations/apple.flr", "")),
+        Expanded(flex: 1, child: FlareView("assets/animations/light_bulb.flr", "")),
+        Expanded(flex: 1, child: FlareView("assets/animations/xiangpica.flr", "")),
+      ])),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
@@ -150,9 +151,12 @@ class ClearWidget extends StatelessWidget {
             },
           ),
         ),
-        Text(
-          "CLEAR",
-          style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+        DelayShowBox(
+          child: Text(
+            "CLEAR",
+            style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+          ),
+          delay: Duration(milliseconds: 500),
         )
       ],
     );
@@ -208,9 +212,12 @@ class _HintAnimationWidgetState extends State<HintAnimationWidget> with SingleTi
                 },
               ),
             ),
-            Text(
-              "HINT",
-              style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+            DelayShowBox(
+              child: Text(
+                "HINT",
+                style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+              ),
+              delay: Duration(milliseconds: 500),
             )
           ],
         ),

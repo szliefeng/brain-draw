@@ -15,7 +15,7 @@ class AdMobLogic {
   /// ---------------------------------------------------------------------
 
   //qxplay  sdk  app_key
-  static const _iosAppKey = '0kzltq3xzb9mc7fdxacgwfgu';
+  static const _iosAppKey = '0kzltq3xv2zuthn0vqpxf37z';
 
   final bool _isRemoveRewarded = false; //购买了去广告或vip用户是否移除激励广告
 

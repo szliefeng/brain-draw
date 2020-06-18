@@ -1,34 +1,34 @@
 {
   "project_info": {
-    "project_number": "426868613562",
-    "firebase_url": "https://doodle-line-bf54b.firebaseio.com",
-    "project_id": "doodle-line-bf54b",
-    "storage_bucket": "doodle-line-bf54b.appspot.com"
+    "project_number": "825842788714",
+    "firebase_url": "https://brain-draw.firebaseio.com",
+    "project_id": "brain-draw",
+    "storage_bucket": "brain-draw.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:426868613562:android:46f0352ae663f5d3fd3d83",
+        "mobilesdk_app_id": "1:825842788714:android:e9053059778a5fc2c81d13",
         "android_client_info": {
           "package_name": "com.game.brain.draw"
         }
       },
       "oauth_client": [
         {
-          "client_id": "426868613562-03dgvovkbfttvt0m9sq8vrj9v61r7c39.apps.googleusercontent.com",
+          "client_id": "825842788714-snof0n57ojmca8uk7u45c26up5qe6sa8.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBSvVJwkcK93HGHEmNGwMoZ46HhNtC7LsQ"
+          "current_key": "AIzaSyBWZ6zEBNCCKUV580eS7KpRI8sF8YIsPQ8"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "426868613562-03dgvovkbfttvt0m9sq8vrj9v61r7c39.apps.googleusercontent.com",
+              "client_id": "825842788714-snof0n57ojmca8uk7u45c26up5qe6sa8.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

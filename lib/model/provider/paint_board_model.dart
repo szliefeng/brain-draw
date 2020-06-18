@@ -46,6 +46,8 @@ class PaintBoardModel with ChangeNotifier {
     _init();
   }
 
+  bool isDebug = true;
+
   void _init() async {
     _paint = Paint()
       ..isAntiAlias = true
@@ -55,7 +57,11 @@ class PaintBoardModel with ChangeNotifier {
       ..strokeCap = StrokeCap.round;
 
     _path = Path();
+
+//    brushImage = await ImageUtils.getImageAsset(R.assetsImagesGameBrush);
   }
+
+//  ui.Image brushImage;
 
   void onDraw(Canvas canvas, Size size) {
     _size = size;
@@ -64,6 +70,10 @@ class PaintBoardModel with ChangeNotifier {
       canvas.drawPicture(_picture);
     }
     canvas.drawPath(_path, _paint);
+
+//    if (brushImage != null) {
+//      ImageBrush.draw(canvas, BrushHelper.conversionPointData(_pointList), brushImage);
+//    }
 
     //画出当前的画框出来
     if (_gameModel?.gameProfile != null && _gameModel?.hintCount == 1) {
@@ -78,13 +88,15 @@ class PaintBoardModel with ChangeNotifier {
             ..strokeWidth = 3
             ..style = PaintingStyle.stroke);
     }
-    //画出当前画的范围
-    canvas.drawRect(
-        Rect.fromLTRB(_minX, _minY, _maxX, _maxY),
-        Paint()
-          ..color = Colors.red
-          ..strokeWidth = 3
-          ..style = PaintingStyle.stroke);
+    if(isDebug){
+      //画出当前画的范围
+      canvas.drawRect(
+          Rect.fromLTRB(_minX, _minY, _maxX, _maxY),
+          Paint()
+            ..color = Colors.indigo
+            ..strokeWidth = 3
+            ..style = PaintingStyle.stroke);
+    }
   }
 
   void onPointerDown(PointerDownEvent event) {
@@ -123,6 +135,7 @@ class PaintBoardModel with ChangeNotifier {
 
     _getValidRect(offset);
 
+    //贝塞尔曲线使得更平滑
     _path.quadraticBezierTo(
         _lastOffset.dx, _lastOffset.dy, (offset.dx + _lastOffset.dx) / 2, (offset.dy + _lastOffset.dy) / 2);
 
@@ -158,7 +171,12 @@ class PaintBoardModel with ChangeNotifier {
     Canvas canvas = Canvas(recorder);
 
     if (_picture != null) canvas.drawPicture(_picture);
+
     canvas.drawPath(_path, _paint);
+
+//    if (brushImage != null) {
+//      ImageBrush.draw(canvas, BrushHelper.conversionPointData(_pointList), brushImage);
+//    }
 
     _picture?.dispose();
     _picture = null;
@@ -185,6 +203,8 @@ class PaintBoardModel with ChangeNotifier {
 
   void clear() {
     _resetValidRect();
+
+    _pointList.clear();
 
     _dataList.clear();
     _dataList = [];
@@ -264,36 +284,6 @@ class PaintBoardModel with ChangeNotifier {
     return image;
   }
 
-  //保存的图 500x500
-  Future<ui.Image> getSaveImage() async {
-    //把点的数据缩放到500x500，然后缩放画布，输出500x500的image
-    int outputImageSize = 500;
-    int imageSize = 500;
-    double strokeWidth = 10;
-
-    Path path = _getPath(imageSize, strokeWidth);
-
-    Paint paint = Paint()
-      ..color = Colors.black
-      ..isAntiAlias = true
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke;
-
-    ui.PictureRecorder recorder = ui.PictureRecorder();
-    Canvas canvas = Canvas(recorder);
-    canvas.scale(outputImageSize / imageSize);
-    canvas.drawColor(Colors.white, BlendMode.color);
-    canvas.drawPath(path, paint);
-    var picture = recorder.endRecording();
-    ui.Image image = await picture.toImage(outputImageSize, outputImageSize);
-
-    picture?.dispose();
-    picture = null;
-
-    return image;
-  }
-
   //把点的数据缩放到指定大小， 返回path，周围留空 线的宽度
   Path _getPath(int imageSize, double strokeWidth) {
     double width = _maxX - _minX;
@@ -330,43 +320,6 @@ class PaintBoardModel with ChangeNotifier {
     });
 
     return path;
-  }
-
-  Data getData(BuildContext context, {String name, int createTime}) {
-    //缩放到1000x1000上的点
-    int imageSize = 1000;
-    double strokeWidth = 10;
-
-    double width = _maxX - _minX;
-    double height = _maxY - _minY;
-    double maxSize = max(width, height);
-    double offsetX = (maxSize - width) / 2;
-    double offsetY = (maxSize - height) / 2;
-    double scale = (imageSize - 2 * strokeWidth) / maxSize;
-
-    Function convertOffset = (Offset offset) => offset
-        .translate(-_minX, -_minY)
-        .translate(offsetX, offsetY)
-        .scale(scale, scale)
-        .translate(strokeWidth, strokeWidth);
-
-    final List<PaintBoardData> tempList = List.from(_dataList);
-
-    List<PaintBoardData> resultList = tempList
-        .map((data) {
-          List<PointData> resultPointList = data.pointList
-              .map((pointData) => PointData(convertOffset(pointData.offset), pointData.time))
-              .toList()
-              .cast();
-
-          return PaintBoardData(type: data.type, color: data.color, width: strokeWidth, pointList: resultPointList);
-        })
-        .toList()
-        .cast();
-
-    Locale locale = Localizations.localeOf(context);
-    return Data(
-        target: name, count: _dataList.length, createTime: createTime, locale: locale.toString(), dataList: resultList);
   }
 
   @override

@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 
 class GameHelper {
   ///原素材的宽
-  static final double materialWidth = 334;
+  static final double materialWidth = 360;
 
   ///原素材的高
-  static final double materialHeight = 411;
+  static final double materialHeight = 430;
 
   ///根据实际屏幕大小转换验证范围
   static RectScope conversionRect(RectScope rectScope, Size size) {

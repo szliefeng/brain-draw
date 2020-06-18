@@ -48,6 +48,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     debugPrint("_customsPass --> $_customsPass");
     _gameProfile = gameProfileList[_customsPass];
     paintBoardModel.gameModel = this;
+    paintBoardModel.color = _gameProfile.drawColor;
     notifyListeners();
   }
 
@@ -86,12 +87,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   void nextLevel() async {
-    paintBoardModel.lock = false;
     _gameStatus = GameStatus.normal;
     _customsPass++;
     var sp = await SpUtil.getInstance();
     sp.putInt(SharedPreferencesKeys.customsPass, _customsPass);
     _loadGameProfile();
+    paintBoardModel.lock = false;
   }
 
   @override
