@@ -67,13 +67,24 @@ class PaintBoardModel with ChangeNotifier {
 
     //画出当前的画框出来
     if (_gameModel?.gameProfile != null && _gameModel?.hintCount == 1) {
-      var scope = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, _size);
+      var gameSize = _gameModel.gameEffectKey.currentContext.size;
+      var conversionRect = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, gameSize);
+      var offsetRect = GameHelper.offsetRect(_size, gameSize, conversionRect);
+
       canvas.drawRect(
-          Rect.fromLTWH(scope.left, scope.top, scope.width, scope.height),
+          Rect.fromLTWH(offsetRect.left, offsetRect.top, offsetRect.width, offsetRect.height),
           Paint()
             ..color = Colors.blue
+            ..strokeWidth = 3
             ..style = PaintingStyle.stroke);
     }
+    //画出当前画的范围
+    canvas.drawRect(
+        Rect.fromLTRB(_minX, _minY, _maxX, _maxY),
+        Paint()
+          ..color = Colors.red
+          ..strokeWidth = 3
+          ..style = PaintingStyle.stroke);
   }
 
   void onPointerDown(PointerDownEvent event) {

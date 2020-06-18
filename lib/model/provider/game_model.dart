@@ -29,6 +29,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   GameStatus _gameStatus = GameStatus.normal;
 
+  final GlobalKey gameEffectKey = GlobalKey();
+
   GameModel(BuildContext context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     loadTflite();
@@ -51,9 +53,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///显示识别后的结果
   void _showResult(List result) {
-    var scope = GameHelper.conversionRect(_gameProfile.rectScope, paintBoardModel.size);
-    var checkRange = GameHelper.checkRange(scope, paintBoardModel.centerOffset);
-    debugPrint("check --> $checkRange");
+    var gameSize = gameEffectKey.currentContext.size;
+    var conversionRect = GameHelper.conversionRect(_gameProfile.rectScope, gameSize);
+    var offsetRect = GameHelper.offsetRect(paintBoardModel.size, gameSize, conversionRect);
+
+    var checkRange = GameHelper.checkRange(offsetRect, paintBoardModel.centerOffset);
+
+    debugPrint("list --> $result");
 
     if (result.contains(_gameProfile.answer)) {
       ///表示答案正确
@@ -61,9 +67,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         ///表示位置也正确
         showToast("答案正确，位置正确");
         _gameStatus = GameStatus.correct;
+        paintBoardModel.lock = true;
+        _hintCount = 2;
         onClear();
         notifyListeners();
-//        _nextLevel();
       } else {
         ///表示位置错误
         showToast("答案正确，位置错误");
@@ -78,10 +85,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
   }
 
-  void _nextLevel() async {
-    onClear();
+  void nextLevel() async {
+    paintBoardModel.lock = false;
     _gameStatus = GameStatus.normal;
-    _hintCount = 2;
     _customsPass++;
     var sp = await SpUtil.getInstance();
     sp.putInt(SharedPreferencesKeys.customsPass, _customsPass);
@@ -109,22 +115,27 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     paintBoardModel.clear();
   }
 
-  void usingTips() {
-    if (gameStatus == GameStatus.correct) {
-      return;
-    }
+  bool usingTips() {
     if (_hintCount == 0) {
-      debugPrint("没有更多的提示了");
-      return;
+      showToast("没有更多提示了");
+      return false;
     }
     _hintCount--;
     paintBoardModel.notifyListeners();
     //第二次提示答案后正确答案已经出来了，此时清除用户画板显示正确答案。
     if (_hintCount == 0) {
-      _gameStatus = GameStatus.correct;
       onClear();
+      notifyListeners();
     }
-    notifyListeners();
+    return true;
+  }
+
+  ///是否显示Hit的动画状态
+  bool isShowHitAnimation() {
+    if (_gameStatus == GameStatus.correct || _hintCount == 0) {
+      return true;
+    }
+    return false;
   }
 
   int get customsPass => _customsPass;

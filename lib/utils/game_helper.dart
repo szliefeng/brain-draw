@@ -14,8 +14,14 @@ class GameHelper {
   static RectScope conversionRect(RectScope rectScope, Size size) {
     double scaleX = size.width / materialWidth;
     double scaleY = size.height / materialHeight;
-    return RectScope(rectScope.left * scaleX, rectScope.top * scaleY, rectScope.width * scaleX,
-        rectScope.height * scaleY);
+    return RectScope(
+        rectScope.left * scaleX, rectScope.top * scaleY, rectScope.width * scaleX, rectScope.height * scaleY);
+  }
+
+  ///求出偏移量后的有效区域
+  static RectScope offsetRect(Size size, Size offsetSize, RectScope rectScope) {
+    var offsetXY = Offset((size.width - offsetSize.width) / 2, (size.height - offsetSize.height) / 2);
+    return RectScope(rectScope.left + offsetXY.dx, rectScope.top + offsetXY.dy, rectScope.width, rectScope.height);
   }
 
   ///校验范围，以用户画出的范围中心点和初始的范围区域进行判断，避免用户画到范围之外。

@@ -27,23 +27,25 @@ class GamePage extends StatelessWidget {
                 children: <Widget>[
                   SizedBox(height: 29),
                   TopBarWidget(),
-                  SizedBox(height: 19),
+                  SizedBox(height: 5),
                   Expanded(
                     flex: 1,
-                    child: Center(
-                        child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12),
-                      child: AspectRatio(
-                          aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
-                          child: Stack(fit: StackFit.expand, children: [
-                            Selector<GameModel, GameStatus>(
-                                selector: (context, model) => model.gameStatus,
-                                builder: (context, status, child) => FlareGameView()),
-                            PaintBoard(),
-                          ])),
-                    )),
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Align(
+                          alignment: Alignment.center,
+                          child: AspectRatio(
+                              aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
+                              child: Selector<GameModel, bool>(
+                                  selector: (context, model) => model.isShowHitAnimation(),
+                                  builder: (context, status, child) => FlareGameView(
+                                      key: Provider.of<GameModel>(context, listen: false).gameEffectKey))),
+                        ),
+                        PaintBoard()
+                      ],
+                    ),
                   ),
-                  SizedBox(height: 31),
                   BottomOperateWidget(),
                   SizedBox(height: 10),
                   SizedBox(height: Device.get().isTablet ? 100 : 50)
@@ -93,38 +95,66 @@ class BottomOperateWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                height: 79,
-                width: 79,
-                child: FlareView(
-                  "assets/animations/xiangpica.flr",
-                  "xiangpica",
-                  onclick: () {
-                    if (Provider.of<GameModel>(context, listen: false).gameStatus == GameStatus.correct) {
-                      return;
-                    }
-                    Provider.of<GameModel>(context, listen: false).gameStatus = GameStatus.normal;
-                    Provider.of<GameModel>(context, listen: false).onClear();
-                  },
-                ),
+      child: Selector<GameModel, GameStatus>(
+        selector: (context, model) => model.gameStatus,
+        builder: (context, status, child) => status == GameStatus.correct
+            ? NextLevelWidget()
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  ClearWidget(),
+                  Selector<GameModel, GameStatus>(
+                      selector: (context, model) => model.gameStatus,
+                      builder: (context, gameStatus, child) => HintAnimationWidget()),
+                ],
               ),
-              Text(
-                "CLEAR",
-                style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
-              )
-            ],
-          ),
-          Selector<GameModel, GameStatus>(
-              selector: (context, model) => model.gameStatus,
-              builder: (context, gameStatus, child) => HintAnimationWidget()),
-        ],
       ),
+    );
+  }
+}
+
+class NextLevelWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Provider.of<GameModel>(context, listen: false).nextLevel();
+      },
+      child: Container(
+        height: 79,
+        child: Text(
+          "Next",
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.black),
+        ),
+      ),
+    );
+  }
+}
+
+class ClearWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          height: 79,
+          width: 79,
+          child: FlareView(
+            "assets/animations/xiangpica.flr",
+            "xiangpica",
+            onclick: () {
+              Provider.of<GameModel>(context, listen: false).gameStatus = GameStatus.normal;
+              Provider.of<GameModel>(context, listen: false).onClear();
+              return true;
+            },
+          ),
+        ),
+        Text(
+          "CLEAR",
+          style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+        )
+      ],
     );
   }
 }
@@ -174,7 +204,7 @@ class _HintAnimationWidgetState extends State<HintAnimationWidget> with SingleTi
                 "assets/animations/light_bulb.flr",
                 "light bulb",
                 onclick: () {
-                  model.usingTips();
+                  return model.usingTips();
                 },
               ),
             ),
@@ -231,6 +261,8 @@ class _PenAnimationWidgetState extends State<PenAnimationWidget> with SingleTick
 }
 
 class FlareGameView extends StatefulWidget {
+  FlareGameView({Key key}) : super(key: key);
+
   @override
   _FlareGameViewState createState() => _FlareGameViewState();
 }
@@ -247,7 +279,7 @@ class _FlareGameViewState extends State<FlareGameView> {
               effect,
               alignment: Alignment.center,
               fit: BoxFit.contain,
-              animation: model.gameStatus == GameStatus.correct ? "Hit" : "Default Duplicate",
+              animation: model.isShowHitAnimation() ? "2" : "1",
             ),
     );
   }

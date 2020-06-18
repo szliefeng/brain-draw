@@ -1,13 +1,17 @@
+import 'dart:typed_data';
+
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
+
+typedef FlareOnClick = bool Function();
 
 class FlareView extends StatefulWidget {
   final String assetName;
 
   final String animationName;
 
-  final VoidCallback onclick;
+  final FlareOnClick onclick;
 
   FlareView(this.assetName, this.animationName, {this.onclick});
 
@@ -29,7 +33,10 @@ class _FlareViewState extends State<FlareView> {
     return GestureDetector(
       onTap: () {
         if (widget.onclick != null) {
-          widget.onclick();
+          var bool = widget.onclick();
+          if (!bool) {
+            return;
+          }
         }
         _controls.play(widget.animationName, mixSeconds: 0);
       },
