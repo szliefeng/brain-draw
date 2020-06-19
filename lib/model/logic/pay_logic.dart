@@ -368,9 +368,8 @@ class PayLogic {
 
     if (!state) {
       //查询失败，没有登录
-      showToast(Platform.isIOS
-          ? S.of(_model.context).query_store_error_ios
-          : S.of(_model.context).query_store_error_android);
+      showToast(
+          Platform.isIOS ? S.of(_model.context).query_store_error_ios : S.of(_model.context).query_store_error_android);
 
       debugPrint('查询失败，没有登录');
 
@@ -397,8 +396,7 @@ class PayLogic {
     //判断这个商品是否是需要消费的商品
     if (_isConsumable(productDetails.id)) {
       await InAppPurchaseConnection.instance.buyConsumable(
-          purchaseParam: PurchaseParam(productDetails: productDetails),
-          autoConsume: kAutoConsume || Platform.isIOS);
+          purchaseParam: PurchaseParam(productDetails: productDetails), autoConsume: kAutoConsume || Platform.isIOS);
     } else {
       await InAppPurchaseConnection.instance
           .buyNonConsumable(purchaseParam: PurchaseParam(productDetails: productDetails));
@@ -435,9 +433,8 @@ class PayLogic {
 
     if (!state) {
       //查询失败，没有登录
-      showToast(Platform.isIOS
-          ? S.of(_model.context).query_store_error_ios
-          : S.of(_model.context).query_store_error_android);
+      showToast(
+          Platform.isIOS ? S.of(_model.context).query_store_error_ios : S.of(_model.context).query_store_error_android);
 
       debugPrint('查询失败，没有登录');
 

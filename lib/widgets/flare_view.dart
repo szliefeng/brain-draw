@@ -31,8 +31,6 @@ class _FlareViewState extends State<FlareView> {
 
   @override
   Widget build(BuildContext context) {
-    debugPrint("assetName --> ${widget.nextPlayAnimationName}");
-
     return GestureDetector(
       onTap: () {
         if (widget.onclick != null) {

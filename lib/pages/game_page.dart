@@ -275,7 +275,7 @@ class _PenAnimationWidgetState extends State<PenAnimationWidget> with SingleTick
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 300));
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 500));
     _animation = Tween(begin: -1 / 12, end: 1 / 12).animate(_controller);
     _controller.repeat(reverse: true);
   }
@@ -291,13 +291,13 @@ class _PenAnimationWidgetState extends State<PenAnimationWidget> with SingleTick
     return Consumer<PaintBoardModel>(
         builder: (context, model, child) => Positioned(
               left: model.lastOffset.dx - 0,
-              top: model.lastOffset.dy + 29 + 36 + 5 - 280,
+              top: model.lastOffset.dy + 29 + 36 + 5 - 224,
               child: Offstage(
                 offstage: model.device == null ? true : false,
                 child: RotationTransition(
                     alignment: Alignment.bottomLeft,
                     turns: _animation,
-                    child: Image.asset(R.assetsImagesGamePencil, width: 58, height: 280)),
+                    child: Image.asset(R.assetsImagesGamePencil, width: 46.4, height: 224)),
               ),
             ));
   }
