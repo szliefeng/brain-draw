@@ -16,8 +16,9 @@ class AdLogic {
         updateHomeAd();
       },
     );
+
     ///创建内推表
-//    AdManager.instance.createAppConfig(appName: "Doodle Line");
+//    AdManager.instance.createAppConfig(appName: "Brain draw");
   }
 
   Future updateHomeAd() async {
@@ -26,10 +27,9 @@ class AdLogic {
     _model.refresh();
   }
 
-  void onHomeClickAd(AdDetailLocal ad){
+  void onHomeClickAd(AdDetailLocal ad) {
     umengEvent(name: 'home_ad', label: ad.packageName);
 
     AdManager.instance.clickAd(ad: ad);
   }
 }
-

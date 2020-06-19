@@ -108,7 +108,7 @@ dependencies {
             force 'androidx.annotation:annotation:1.1.0'
             force 'com.google.firebase:firebase-storage:19.1.0'
             force 'com.google.firebase:firebase-core:17.2.1'
-            exclude group: 'com.umeng.umsdk', module: 'analytics'
+            exclude group: 'com.umeng.umsdk', module: 'game'
         }
     }
 }

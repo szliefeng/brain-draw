@@ -8,15 +8,6 @@ class GlobalModel with ChangeNotifier {
 
   Locale currentLocale;
 
-  bool _isGaussianBlur = false;
-
-  bool get isGaussianBlur => _isGaussianBlur;
-
-  set isGaussianBlur(bool t) {
-    this._isGaussianBlur = t;
-    notifyListeners();
-  }
-
   bool _isPlayMusic = true;
 
   bool get isPlayMusic => _isPlayMusic;

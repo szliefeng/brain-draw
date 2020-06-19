@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>825842788714-ufbtouglfo8arqembf3ke8aio9jceof4.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.825842788714-ufbtouglfo8arqembf3ke8aio9jceof4</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDfguu5qIKqzXfZon_VLpLy7eeHDo10N2w</string>
+	<key>GCM_SENDER_ID</key>
+	<string>825842788714</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.game.brain.draw</string>
+	<key>PROJECT_ID</key>
+	<string>brain-draw</string>
+	<key>STORAGE_BUCKET</key>
+	<string>brain-draw.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:825842788714:ios:8952b6db13c517c9c81d13</string>
+	<key>DATABASE_URL</key>
+	<string>https://brain-draw.firebaseio.com</string>
+</dict>
+</plist>

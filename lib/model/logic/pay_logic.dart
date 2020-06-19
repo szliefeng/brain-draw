@@ -38,26 +38,26 @@ class PayLogic {
   PayLogic(this._model);
 
   Future init() async {
-    await _getVipCache();
-    await _getRemoveAdCache();
-    //无法连接到商店
-    if (await _connect() == false) {
-      debugPrint('无法连接到商店');
-      _timer?.cancel();
-      _timer = Timer(Duration(seconds: 10), () => init());
-      return;
-    }
-
-    if (await _getProductList() == false) {
-      debugPrint('网络不可用 无法获取待售商品');
-      _timer?.cancel();
-      _timer = Timer(Duration(seconds: 10), () => init());
-      return;
-    }
-
-    await _getPurchasesList();
-    await _checkVipState();
-    await _checkRemoveAdState();
+//    await _getVipCache();
+//    await _getRemoveAdCache();
+//    //无法连接到商店
+//    if (await _connect() == false) {
+//      debugPrint('无法连接到商店');
+//      _timer?.cancel();
+//      _timer = Timer(Duration(seconds: 10), () => init());
+//      return;
+//    }
+//
+//    if (await _getProductList() == false) {
+//      debugPrint('网络不可用 无法获取待售商品');
+//      _timer?.cancel();
+//      _timer = Timer(Duration(seconds: 10), () => init());
+//      return;
+//    }
+//
+//    await _getPurchasesList();
+//    await _checkVipState();
+//    await _checkRemoveAdState();
 
     _initAd();
   }

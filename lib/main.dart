@@ -16,6 +16,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/routers/application.dart';
 import 'package:bestBrain/routers/routers.dart';
 import 'package:bestBrain/config/build_config.dart';
+import 'package:bestBrain/model/provider/pay_model.dart';
 
 void main() async {
   if (inProduction) debugPrint = (String message, {int wrapWidth}) {};
@@ -29,11 +30,39 @@ void main() async {
   ));
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   MyApp() {
     final router = Router();
     Routes.configureRoutes(router);
     Application.router = router;
+  }
+
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    if (state == AppLifecycleState.resumed) {
+      //从后台切到前台
+      try {
+        Provider.of<PayModel>(context, listen: false).logic.updateState();
+      } catch (e) {}
+    }
   }
 
   @override

@@ -37,8 +37,7 @@ dependencies:
   cloud_firestore: ^0.13.2+1
   firebase_storage: ^3.1.1
   in_app_purchase: ^0.3.1
-  flutter_umplus:
-    git: https://xsw1997@bitbucket.org/xsw1997/flutter_umeng_game.git
+  flutter_umplus: ^0.0.1
   flutter_qxplay_plugin:
     git: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
   flutter_ad_manager_plugin:
@@ -48,6 +47,7 @@ dependencies:
   device_info: ^0.4.2+4
   flutter_device_type: ^0.2.0
   flare_flutter: ^2.0.3
+  audioplayers: ^0.15.1
 
 
 dev_dependencies:
@@ -79,6 +79,7 @@ flutter:
     - assets/happy.tflite
     - assets/labels.txt
     - assets/animations/
+    - assets/music/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

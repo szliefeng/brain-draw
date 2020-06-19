@@ -7,10 +7,10 @@ class Routes {
   static String home = 'home';
   static String game = 'game';
   static String html = '/html';
+  static String test = '/test';
 
   static void configureRoutes(Router router) {
-    router.notFoundHandler =
-        Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
+    router.notFoundHandler = Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
       debugPrint("ROUTE WAS NOT FOUND !!!");
       return;
     });
@@ -18,5 +18,6 @@ class Routes {
     router.define(home, handler: homeHandler, transitionType: TransitionType.native);
     router.define(game, handler: gameHandler, transitionType: TransitionType.native);
     router.define(html, handler: htmlHandler, transitionType: TransitionType.native);
+    router.define(test, handler: testHandle, transitionType: TransitionType.native);
   }
 }

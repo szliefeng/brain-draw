@@ -37,4 +37,8 @@ class PageConfig {
     return Application.router.navigateTo(context,
         '${Routes.html}?title=${Uri.encodeComponent(S.of(context).terms)}&&path=${Uri.encodeComponent('assets/html/terms.html')}');
   }
+
+  Future startTestPage(BuildContext context) {
+    return Application.router.navigateTo(context, '${Routes.test}');
+  }
 }

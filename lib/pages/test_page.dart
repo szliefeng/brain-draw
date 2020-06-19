@@ -1,27 +1,34 @@
-import 'package:bestBrain/widgets/flare_view.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/press_animation_image.dart';
 import 'package:flutter/material.dart';
 
-void main() {
-  WidgetsFlutterBinding.ensureInitialized();
-  runApp(TestFlrPage());
-}
-
-class TestFlrPage extends StatefulWidget {
+class TestPage extends StatefulWidget {
   @override
-  _TestFlrPageState createState() => _TestFlrPageState();
+  _TestPageState createState() => _TestPageState();
 }
 
-class _TestFlrPageState extends State<TestFlrPage> {
+class _TestPageState extends State<TestPage> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-          body: Column(children: [
-//        Expanded(flex: 1, child: FlareView("assets/animations/sun.flr", "")),
-//        Expanded(flex: 1, child: FlareView("assets/animations/apple.flr", "")),
-        Expanded(flex: 1, child: FlareView("assets/animations/light_bulb.flr", "")),
-        Expanded(flex: 1, child: FlareView("assets/animations/xiangpica.flr", "")),
-      ])),
+          body: Container(
+        alignment: Alignment.center,
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
+          Expanded(
+            flex: 1,
+            child: PressAnimationImage(
+              firstImage: R.assetsImagesGameClearButton,
+              secondImage: R.assetsImagesGameHintButton,
+              width: 79,
+              height: 79,
+              onClick: () {
+                debugPrint("点击");
+              },
+            ),
+          )
+        ]),
+      )),
     );
   }
 }

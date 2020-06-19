@@ -25,21 +25,3 @@ umengEvent({@required String name, String label, VoidCallback onNext}) {
 
   if (onNext != null) onNext();
 }
-
-startLevel(String level) {
-  assert(level != null);
-
-  FlutterUmplus.startLevel(level);
-}
-
-finishLevel(String level) {
-  assert(level != null);
-
-  FlutterUmplus.finishLevel(level);
-}
-
-failLevel(String level) {
-  assert(level != null);
-
-  FlutterUmplus.failLevel(level);
-}

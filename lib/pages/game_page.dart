@@ -1,4 +1,6 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
 import 'package:flare_flutter/flare_actor.dart';
@@ -13,7 +15,41 @@ import 'package:bestBrain/model/provider/game_model.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/r.dart';
 
-class GamePage extends StatelessWidget {
+class GamePage extends StatefulWidget {
+  @override
+  _GamePageState createState() => _GamePageState();
+}
+
+class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
+  AudioPlayer _player;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    MusicPlayUtil.playBackgroundMusic(context).then((player) {
+      _player = player;
+    });
+  }
+
+  @override
+  void dispose() {
+    _player?.release();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    debugPrint("state --> $state");
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
+      _player?.pause();
+    } else if (state == AppLifecycleState.resumed) {
+      _player?.resume();
+    }
+    super.didChangeAppLifecycleState(state);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -239,8 +275,8 @@ class _PenAnimationWidgetState extends State<PenAnimationWidget> with SingleTick
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 600));
-    _animation = Tween(begin: 0.0, end: 1 / 8).animate(_controller);
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 300));
+    _animation = Tween(begin: -1 / 12, end: 1 / 12).animate(_controller);
     _controller.repeat(reverse: true);
   }
 
@@ -254,14 +290,14 @@ class _PenAnimationWidgetState extends State<PenAnimationWidget> with SingleTick
   Widget build(BuildContext context) {
     return Consumer<PaintBoardModel>(
         builder: (context, model, child) => Positioned(
-              left: model.lastOffset?.dx,
-              top: model.lastOffset?.dy ?? 0 - 140.0,
+              left: model.lastOffset.dx - 0,
+              top: model.lastOffset.dy + 29 + 36 + 5 - 280,
               child: Offstage(
                 offstage: model.device == null ? true : false,
                 child: RotationTransition(
                     alignment: Alignment.bottomLeft,
                     turns: _animation,
-                    child: Image.asset(R.assetsImagesGamePencil, width: 29, height: 140)),
+                    child: Image.asset(R.assetsImagesGamePencil, width: 58, height: 280)),
               ),
             ));
   }

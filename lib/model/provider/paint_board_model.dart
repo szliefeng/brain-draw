@@ -19,7 +19,7 @@ class PaintBoardModel with ChangeNotifier {
 
   ui.Picture _picture;
   Path _path;
-  Offset _lastOffset;
+  Offset _lastOffset = Offset.zero;
 
   List<PaintBoardData> _dataList = [];
   List<PointData> _pointList = [];
