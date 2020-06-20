@@ -1,0 +1,53 @@
+import 'dart:async';
+
+import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/r.dart';
+import 'package:flutter/material.dart';
+
+class SplashPage extends StatefulWidget {
+  @override
+  _SplashPageState createState() => _SplashPageState();
+}
+
+class _SplashPageState extends State<SplashPage> {
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(Duration(milliseconds: 2000), () {
+      PageConfig.instance.startHomePage(context);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Color(0xfff1f1f1),
+      body: Stack(
+        children: [
+          Align(
+            alignment: Alignment(0.0, -0.4),
+            child: Image.asset(R.assetsImagesHomeBrainDraw, width: 300, height: 190),
+          ),
+          Align(
+            alignment: Alignment(0.0, 0.8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Brain Draw",
+                  style: TextStyle(fontSize: 20, color: Colors.black, fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 5),
+                Text(
+                  "You open world with brain-hole",
+                  style: TextStyle(fontSize: 14, color: Colors.grey),
+                )
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}

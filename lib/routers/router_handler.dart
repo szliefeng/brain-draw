@@ -2,8 +2,13 @@ import 'package:bestBrain/config/provider_config.dart';
 import 'package:bestBrain/pages/game_page.dart';
 import 'package:bestBrain/pages/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';
+import 'package:bestBrain/pages/splash_page.dart';
 import 'package:bestBrain/pages/test_page.dart';
 import 'package:fluro/fluro.dart';
+
+var splashHandle = Handler(
+    handlerFunc: (context,params) => SplashPage()
+);
 
 var homeHandler =
     Handler(handlerFunc: (context, params) => ProviderConfig.instance.getHome(child: HomePage()));

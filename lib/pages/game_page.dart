@@ -62,7 +62,6 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
             children: [
               Column(
                 children: <Widget>[
-                  SizedBox(height: 29),
                   TopBarWidget(),
                   SizedBox(height: 5),
                   Expanded(
@@ -101,27 +100,33 @@ class TopBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 36,
+      height: 64,
       child: Stack(
         children: [
           Positioned(
             left: 16,
+            top: 16,
             child: GestureDetector(
               onTap: () {
                 Navigator.of(context).pop();
               },
-              child: Image.asset(R.assetsImagesGameBack, width: 36, height: 36),
+              child: Image.asset(R.assetsImagesGameBack, width: 44, height: 44),
             ),
           ),
           Align(
-              alignment: Alignment.center,
+              alignment: Alignment.bottomCenter,
               child: Selector<GameModel, int>(
                 selector: (context, model) => model.customsPass,
                 builder: (context, pass, child) => Text(
                   "LEVEL ${pass + 1}",
                   style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold),
                 ),
-              ))
+              )),
+          Positioned(
+            right: 16,
+            top: 16,
+            child: Image.asset(R.assetsImagesHomeRemoveAd, width: 44, height: 44),
+          )
         ],
       ),
     );

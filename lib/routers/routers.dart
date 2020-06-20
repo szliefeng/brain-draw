@@ -4,17 +4,19 @@ import 'package:flutter/material.dart';
 
 class Routes {
   static String root = "/";
+  static String splash = "splash";
   static String home = 'home';
   static String game = 'game';
-  static String html = '/html';
-  static String test = '/test';
+  static String html = 'html';
+  static String test = 'test';
 
   static void configureRoutes(Router router) {
     router.notFoundHandler = Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
       debugPrint("ROUTE WAS NOT FOUND !!!");
       return;
     });
-    router.define(root, handler: homeHandler);
+    router.define(root, handler: splashHandle);
+    router.define(splash, handler: splashHandle, transitionType: TransitionType.fadeIn);
     router.define(home, handler: homeHandler, transitionType: TransitionType.native);
     router.define(game, handler: gameHandler, transitionType: TransitionType.native);
     router.define(html, handler: htmlHandler, transitionType: TransitionType.native);
