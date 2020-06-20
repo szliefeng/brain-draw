@@ -133,7 +133,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///是否显示Hit的动画状态
   bool isShowHitAnimation() {
-    if (_gameStatus == GameStatus.correct || _hintCount == 0) {
+    if (_gameStatus == GameStatus.correct) {
       return true;
     }
     return false;

@@ -36,7 +36,7 @@ dependencies:
   firebase_core: ^0.4.3+3
   cloud_firestore: ^0.13.2+1
   firebase_storage: ^3.1.1
-  in_app_purchase: ^0.3.1
+  in_app_purchase: ^0.3.4
   flutter_umplus: ^0.0.1
   flutter_qxplay_plugin:
     git: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
@@ -69,12 +69,25 @@ flutter:
   assets:
     # assets-generator-begin
     # assets/images/*
-    - assets/images/game_pencil.png
     - assets/images/game_back.png
+    - assets/images/game_brush.png
     - assets/images/game_clear_button.png
     - assets/images/game_hint_button.png
-    - assets/images/game_brush.png
+    - assets/images/game_pencil.png
     - assets/images/game_viewport_bg.png
+    - assets/images/home_brain_draw.png
+    - assets/images/home_circle_bg.png
+    - assets/images/home_play.png
+    - assets/images/home_remove_ad.png
+    - assets/images/home_setting.png
+    - assets/images/setting_bg.png
+    - assets/images/setting_close.png
+    - assets/images/setting_feedback.png
+    - assets/images/setting_music.png
+    - assets/images/setting_musice_on.png
+    - assets/images/setting_music_off.png
+    - assets/images/setting_rating.png
+    - assets/images/setting_right_arrow.png
     # assets-generator-end
     - assets/happy.tflite
     - assets/labels.txt

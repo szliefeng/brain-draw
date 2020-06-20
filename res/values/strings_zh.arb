@@ -40,5 +40,6 @@
   "share": "分享",
   "ad_not_ready": "广告还没准备好",
   "no_lock_eligible": "您当前还没有达到解锁的条件",
-  "Remove_Ads_Discount": "去除广告"
+  "Remove_Ads_Discount": "去除广告",
+  "setting_set_up": "设置"
 }

@@ -48,7 +48,9 @@ class _ClickScaleWidgetState extends State<ClickScaleWidget> with SingleTickerPr
 
   _onPointerUp(PointerUpEvent details) {
     _controller.reverse();
-    widget.onTap();
+    if (widget.onTap != null) {
+      widget.onTap();
+    }
   }
 
   @override

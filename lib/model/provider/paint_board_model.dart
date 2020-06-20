@@ -57,11 +57,7 @@ class PaintBoardModel with ChangeNotifier {
       ..strokeCap = StrokeCap.round;
 
     _path = Path();
-
-//    brushImage = await ImageUtils.getImageAsset(R.assetsImagesGameBrush);
   }
-
-//  ui.Image brushImage;
 
   void onDraw(Canvas canvas, Size size) {
     _size = size;
@@ -70,10 +66,6 @@ class PaintBoardModel with ChangeNotifier {
       canvas.drawPicture(_picture);
     }
     canvas.drawPath(_path, _paint);
-
-//    if (brushImage != null) {
-//      ImageBrush.draw(canvas, BrushHelper.conversionPointData(_pointList), brushImage);
-//    }
 
     //画出当前的画框出来
     if (_gameModel?.gameProfile != null && _gameModel?.hintCount == 1) {
@@ -88,7 +80,11 @@ class PaintBoardModel with ChangeNotifier {
             ..strokeWidth = 3
             ..style = PaintingStyle.stroke);
     }
-    if(isDebug){
+    //显示第二次提示的画的结果
+    if (_gameModel?.gameProfile != null && _gameModel?.hintCount == 0) {
+      debugPrint("第二次画的");
+    }
+    if (isDebug) {
       //画出当前画的范围
       canvas.drawRect(
           Rect.fromLTRB(_minX, _minY, _maxX, _maxY),
@@ -173,10 +169,6 @@ class PaintBoardModel with ChangeNotifier {
     if (_picture != null) canvas.drawPicture(_picture);
 
     canvas.drawPath(_path, _paint);
-
-//    if (brushImage != null) {
-//      ImageBrush.draw(canvas, BrushHelper.conversionPointData(_pointList), brushImage);
-//    }
 
     _picture?.dispose();
     _picture = null;
