@@ -75,11 +75,15 @@ flutter:
     - assets/images/game_hint_button.png
     - assets/images/game_pencil.png
     - assets/images/game_viewport_bg.png
+    - assets/images/home_bg.png
     - assets/images/home_brain_draw.png
-    - assets/images/home_circle_bg.png
     - assets/images/home_play.png
     - assets/images/home_remove_ad.png
     - assets/images/home_setting.png
+    - assets/images/remove_ad_bg.png
+    - assets/images/remove_ad_close.png
+    - assets/images/remove_ad_price_bg.png
+    - assets/images/remove_ad_trash.png
     - assets/images/setting_bg.png
     - assets/images/setting_close.png
     - assets/images/setting_feedback.png

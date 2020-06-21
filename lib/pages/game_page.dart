@@ -1,4 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
+import 'package:bestBrain/dialog/remove_ad_dialog.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
@@ -125,7 +126,11 @@ class TopBarWidget extends StatelessWidget {
           Positioned(
             right: 16,
             top: 16,
-            child: Image.asset(R.assetsImagesHomeRemoveAd, width: 44, height: 44),
+            child: GestureDetector(
+                onTap: () {
+                  showRemoveAdDialog(context);
+                },
+                child: Image.asset(R.assetsImagesHomeRemoveAd, width: 44, height: 44)),
           )
         ],
       ),

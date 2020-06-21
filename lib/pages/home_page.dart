@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/remove_ad_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/r.dart';
@@ -19,6 +20,7 @@ class _HomePageState extends State<HomePage> {
       backgroundColor: Color(0xfff1f1f1),
       body: Stack(
         children: [
+          Positioned.fill(child: Image.asset(R.assetsImagesHomeBg)),
           Positioned(
             left: 16,
             top: 16,
@@ -31,11 +33,11 @@ class _HomePageState extends State<HomePage> {
           Positioned(
             right: 16,
             top: 16,
-            child: Image.asset(R.assetsImagesHomeRemoveAd, width: 44, height: 44),
-          ),
-          Align(
-            alignment: Alignment(0.0, -0.6),
-            child: Image.asset(R.assetsImagesHomeBrainDraw, width: 300, height: 190),
+            child: GestureDetector(
+                onTap: (){
+                  showRemoveAdDialog(context);
+                },
+                child: Image.asset(R.assetsImagesHomeRemoveAd, width: 44, height: 44)),
           ),
           Align(
             alignment: Alignment(0.0, 0.8),
