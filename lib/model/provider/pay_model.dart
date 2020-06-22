@@ -1,7 +1,7 @@
 import 'package:bestBrain/model/logic/pay_logic.dart';
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
+import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:provider/provider.dart';
 
@@ -16,7 +16,7 @@ class PayModel with ChangeNotifier {
   AdModel adModel;
 
   //已购买的商品
-  List<PurchaseDetails> purchasesList = [];
+  List<PurchaseDetails> verifyList = [];
 
   //待售的商品
   List<ProductDetails> productList = [];
@@ -28,8 +28,8 @@ class PayModel with ChangeNotifier {
   bool isPayRemoveAd = false;
 
   String priceRemoveAd = '';
-  String priceVipMonth = '';
   String priceVipYear = '';
+  String priceVipMonth = '';
   String priceVipWeek = '';
 
   PayModel() {
@@ -42,6 +42,7 @@ class PayModel with ChangeNotifier {
       this.adMobModel = Provider.of<AdMobModel>(context, listen: false);
       this.adModel = Provider.of<AdModel>(context, listen: false);
 
+      logic.initListener();
       await logic.init();
     }
   }

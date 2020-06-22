@@ -1,5 +1,8 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:bestBrain/dialog/tutorial_dialog.dart';
+import 'package:bestBrain/utils/image_util.dart';
 import 'package:flutter/cupertino.dart';
 
 import 'package:oktoast/oktoast.dart';
@@ -31,25 +34,45 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   final GlobalKey gameEffectKey = GlobalKey();
 
+  Timer _timer;
+
+  ui.Image tipAnswerImage;
+
   GameModel(BuildContext context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     loadTflite();
-    _loadGameProfile();
+    _loadGameProfile().then((value) => {_showTutorialDialog(context)});
   }
 
   void loadTflite() {
     _tfliteUtils = TfliteUtils.instance;
   }
 
+  Future _loadTipAnswer() async {
+    tipAnswerImage?.dispose();
+    tipAnswerImage = null;
+    tipAnswerImage = await ImageUtils.getImageAsset(_gameProfile.tipAnswer);
+  }
+
   ///加载当前关卡配置文件
-  void _loadGameProfile() async {
+  Future _loadGameProfile() async {
     var sp = await SpUtil.getInstance();
     _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     debugPrint("_customsPass --> $_customsPass");
     _gameProfile = gameProfileList[_customsPass];
+    await _loadTipAnswer();
     paintBoardModel.gameModel = this;
     paintBoardModel.color = _gameProfile.drawColor;
     notifyListeners();
+  }
+
+  ///在第一关的时候去显示引导弹窗
+  void _showTutorialDialog(BuildContext context) {
+    if (_customsPass == 0) {
+      _timer = Timer(Duration(milliseconds: 2000), () {
+        showTutorialDialog(context);
+      });
+    }
   }
 
   ///显示识别后的结果
@@ -86,7 +109,23 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
   }
 
+  ///是否通过所有关卡
+  bool _isAllPassCustoms() {
+    if (_customsPass == gameProfileList.length - 1) {
+      ///表示已通关。
+      return true;
+    }
+    return false;
+  }
+
+  ///下一个关卡
   void nextLevel() async {
+    if (_isAllPassCustoms()) {
+      ///表示已通关。
+      showToast("您已通关");
+      return;
+    }
+
     _gameStatus = GameStatus.normal;
     _customsPass++;
     var sp = await SpUtil.getInstance();
@@ -95,6 +134,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     paintBoardModel.lock = false;
   }
 
+  ///检测图片
   @override
   void onDetectImage(int paintIndex) async {
     if (!(_tfliteUtils?.isDetectAvailable ?? false)) return;
@@ -104,6 +144,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _tfliteUtils?.detectImage(image, paintIndex, _checkResult);
   }
 
+  ///显示结果
   void _checkResult(List recognitions) {
     List list = recognitions.map((result) => result['label']).toList().cast();
 
@@ -112,11 +153,17 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     notifyListeners();
   }
 
+  ///清除画板
   void onClear() {
     paintBoardModel.clear();
   }
 
+  ///使用提示
   bool usingTips() {
+    if (_customsPass == 0) {
+      showToast("当前是示例关卡，已给出所有的提示");
+      return false;
+    }
     if (_hintCount == 0) {
       showToast("没有更多提示了");
       return false;
@@ -137,6 +184,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       return true;
     }
     return false;
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   int get customsPass => _customsPass;

@@ -16,7 +16,7 @@ class Routes {
       return;
     });
     router.define(root, handler: splashHandle);
-    router.define(splash, handler: splashHandle, transitionType: TransitionType.fadeIn);
+    router.define(splash, handler: splashHandle, transitionType: TransitionType.native);
     router.define(home, handler: homeHandler, transitionType: TransitionType.native);
     router.define(game, handler: gameHandler, transitionType: TransitionType.native);
     router.define(html, handler: htmlHandler, transitionType: TransitionType.native);

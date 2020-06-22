@@ -1,48 +1,58 @@
 class R {
-  /// ![](http://127.0.0.1:1060/assets/images/game_back.png)
-  static final String assetsImagesGameBack = 'assets/images/game_back.png';
-  /// ![](http://127.0.0.1:1060/assets/images/game_brush.png)
-  static final String assetsImagesGameBrush = 'assets/images/game_brush.png';
-  /// ![](http://127.0.0.1:1060/assets/images/game_clear_button.png)
-  static final String assetsImagesGameClearButton = 'assets/images/game_clear_button.png';
-  /// ![](http://127.0.0.1:1060/assets/images/game_hint_button.png)
-  static final String assetsImagesGameHintButton = 'assets/images/game_hint_button.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_pencil.png)
   static final String assetsImagesGamePencil = 'assets/images/game_pencil.png';
-  /// ![](http://127.0.0.1:1060/assets/images/game_viewport_bg.png)
-  static final String assetsImagesGameViewportBg = 'assets/images/game_viewport_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_bg.png)
-  static final String assetsImagesHomeBg = 'assets/images/home_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_brain_draw.png)
-  static final String assetsImagesHomeBrainDraw = 'assets/images/home_brain_draw.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_play.png)
-  static final String assetsImagesHomePlay = 'assets/images/home_play.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_remove_ad.png)
-  static final String assetsImagesHomeRemoveAd = 'assets/images/home_remove_ad.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_setting.png)
-  static final String assetsImagesHomeSetting = 'assets/images/home_setting.png';
-  /// ![](http://127.0.0.1:1060/assets/images/remove_ad_bg.png)
-  static final String assetsImagesRemoveAdBg = 'assets/images/remove_ad_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/remove_ad_close.png)
-  static final String assetsImagesRemoveAdClose = 'assets/images/remove_ad_close.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_price_bg.png)
   static final String assetsImagesRemoveAdPriceBg = 'assets/images/remove_ad_price_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_back.png)
+  static final String assetsImagesGameBack = 'assets/images/game_back.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_hand.png)
+  static final String assetsImagesHomeHand = 'assets/images/home_hand.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_clear_button.png)
+  static final String assetsImagesGameClearButton = 'assets/images/game_clear_button.png';
+  /// ![](http://127.0.0.1:1060/assets/images/next_level.png)
+  static final String assetsImagesNextLevel = 'assets/images/next_level.png';
+  /// ![](http://127.0.0.1:1060/assets/images/tutorial_ican.png)
+  static final String assetsImagesTutorialIcan = 'assets/images/tutorial_ican.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_brain_draw.png)
+  static final String assetsImagesHomeBrainDraw = 'assets/images/home_brain_draw.png';
+  /// ![](http://127.0.0.1:1060/assets/images/setting_musice_on.png)
+  static final String assetsImagesSettingMusiceOn = 'assets/images/setting_musice_on.png';
+  /// ![](http://127.0.0.1:1060/assets/images/remove_ad_bg.png)
+  static final String assetsImagesRemoveAdBg = 'assets/images/remove_ad_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/setting_music.png)
+  static final String assetsImagesSettingMusic = 'assets/images/setting_music.png';
+  /// ![](http://127.0.0.1:1060/assets/images/setting_right_arrow.png)
+  static final String assetsImagesSettingRightArrow = 'assets/images/setting_right_arrow.png';
+  /// ![](http://127.0.0.1:1060/assets/images/setting_rating.png)
+  static final String assetsImagesSettingRating = 'assets/images/setting_rating.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_ad_bg.png)
+  static final String assetsImagesHomeAdBg = 'assets/images/home_ad_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/setting_music_off.png)
+  static final String assetsImagesSettingMusicOff = 'assets/images/setting_music_off.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_bg.png)
+  static final String assetsImagesHomeBg = 'assets/images/home_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_hint_button.png)
+  static final String assetsImagesGameHintButton = 'assets/images/game_hint_button.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_play.png)
+  static final String assetsImagesHomePlay = 'assets/images/home_play.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_ad_tag.png)
+  static final String assetsImagesHomeAdTag = 'assets/images/home_ad_tag.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_trash.png)
   static final String assetsImagesRemoveAdTrash = 'assets/images/remove_ad_trash.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_bg.png)
   static final String assetsImagesSettingBg = 'assets/images/setting_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/setting_close.png)
-  static final String assetsImagesSettingClose = 'assets/images/setting_close.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_brush.png)
+  static final String assetsImagesGameBrush = 'assets/images/game_brush.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_remove_ad.png)
+  static final String assetsImagesHomeRemoveAd = 'assets/images/home_remove_ad.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_feedback.png)
   static final String assetsImagesSettingFeedback = 'assets/images/setting_feedback.png';
-  /// ![](http://127.0.0.1:1060/assets/images/setting_music.png)
-  static final String assetsImagesSettingMusic = 'assets/images/setting_music.png';
-  /// ![](http://127.0.0.1:1060/assets/images/setting_musice_on.png)
-  static final String assetsImagesSettingMusiceOn = 'assets/images/setting_musice_on.png';
-  /// ![](http://127.0.0.1:1060/assets/images/setting_music_off.png)
-  static final String assetsImagesSettingMusicOff = 'assets/images/setting_music_off.png';
-  /// ![](http://127.0.0.1:1060/assets/images/setting_rating.png)
-  static final String assetsImagesSettingRating = 'assets/images/setting_rating.png';
-  /// ![](http://127.0.0.1:1060/assets/images/setting_right_arrow.png)
-  static final String assetsImagesSettingRightArrow = 'assets/images/setting_right_arrow.png';
+  /// ![](http://127.0.0.1:1060/assets/images/setting_close.png)
+  static final String assetsImagesSettingClose = 'assets/images/setting_close.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_setting.png)
+  static final String assetsImagesHomeSetting = 'assets/images/home_setting.png';
+  /// ![](http://127.0.0.1:1060/assets/images/remove_ad_close.png)
+  static final String assetsImagesRemoveAdClose = 'assets/images/remove_ad_close.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_viewport_bg.png)
+  static final String assetsImagesGameViewportBg = 'assets/images/game_viewport_bg.png';
 }

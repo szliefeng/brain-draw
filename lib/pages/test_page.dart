@@ -1,6 +1,12 @@
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/flare_view.dart';
 import 'package:bestBrain/widgets/press_animation_image.dart';
 import 'package:flutter/material.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(TestPage());
+}
 
 class TestPage extends StatefulWidget {
   @override
@@ -13,22 +19,15 @@ class _TestPageState extends State<TestPage> {
     return MaterialApp(
       home: Scaffold(
           body: Container(
-        alignment: Alignment.center,
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
-          Expanded(
-            flex: 1,
-            child: PressAnimationImage(
-              firstImage: R.assetsImagesGameClearButton,
-              secondImage: R.assetsImagesGameHintButton,
-              width: 79,
-              height: 79,
-              onClick: () {
-                debugPrint("点击");
-              },
-            ),
-          )
-        ]),
-      )),
+              alignment: Alignment.center,
+              child: Stack(
+                children: <Widget>[
+                  FlareView(
+                    "assets/animations/congratulate.flr",
+                    nextPlayAnimationName: "congratulate",
+                  )
+                ],
+              ))),
     );
   }
 }

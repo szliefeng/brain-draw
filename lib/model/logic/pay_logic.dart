@@ -6,6 +6,7 @@ import 'package:bestBrain/generated/i18n.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -14,14 +15,14 @@ import 'package:oktoast/oktoast.dart';
 class PayLogic {
   final PayModel _model;
 
-  static final String SKU_MONTH = Platform.isAndroid ? 'vip_month' : 'img_text_vip_month';
-  static final String SKU_WEEK = Platform.isAndroid ? 'vip_week' : 'vip_week';
-  static final String SKU_YEAR = Platform.isAndroid ? 'vip_year_valid' : 'img_text_vip_year';
-  static final String SKU_REMOVE_AD = Platform.isAndroid ? 'remove_ad' : 'remove_ad';
+  static final String SKU_YEAR = Platform.isIOS ? 'vip_year_happy_math' : 'vip_year';
+  static final String SKU_MONTH = Platform.isIOS ? 'vip_month_happy_math' : 'vip_month';
+  static final String SKU_WEEK = Platform.isIOS ? 'vip_week_happy_math' : 'vip_week';
+  static final String SKU_REMOVE_AD = Platform.isIOS ? 'remove_ad_happy_math' : 'remove_ad';
 
   final List<String> _productIds = <String>[
-    SKU_MONTH,
     SKU_YEAR,
+    SKU_MONTH,
     SKU_WEEK,
     SKU_REMOVE_AD,
   ]; //所有的商品id
@@ -36,6 +37,15 @@ class PayLogic {
   Timer _timer;
 
   PayLogic(this._model);
+
+  void initListener() {
+    _subscription = InAppPurchaseConnection.instance.purchaseUpdatedStream.listen((purchaseDetailsList) {
+      _listenToPurchaseUpdated(purchaseDetailsList);
+    }, onDone: () {
+      _subscription?.cancel();
+      _subscription = null;
+    });
+  }
 
   Future init() async {
 //    await _getVipCache();
@@ -94,17 +104,9 @@ class PayLogic {
 
     isAvailable = await InAppPurchaseConnection.instance
         .isAvailable()
-        .catchError((e) => debugPrint('pruchase isAvailable error: $e'));
+        .catchError((e) => debugPrint('purchase isAvailable error: $e'));
 
-    if (isAvailable == null) isAvailable = false;
-
-    if (!isAvailable) return isAvailable;
-
-    var purchaseUpdates = InAppPurchaseConnection.instance.purchaseUpdatedStream;
-
-    _subscription = purchaseUpdates.listen((purchaseDetailsList) {
-      _listenToPurchaseUpdated(purchaseDetailsList);
-    }, onError: (e) => debugPrint('purchase error: $e'));
+    isAvailable ??= false;
 
     return isAvailable;
   }
@@ -115,10 +117,6 @@ class PayLogic {
       if (purchaseDetails.status == PurchaseStatus.pending) {
         debugPrint('-----> pending');
       } else {
-        //关闭loading弹框
-        debugPrint('关闭loading弹框');
-        Navigator.pop(_model.context);
-
         if (purchaseDetails.status == PurchaseStatus.error) {
           debugPrint('----> error');
           debugPrint('购买失败 error: ${purchaseDetails.error.code}');
@@ -126,26 +124,78 @@ class PayLogic {
           debugPrint('-----> purchased');
           debugPrint('购买成功 ${purchaseDetails.productID}');
 
+          if (Platform.isIOS) {
+            if (await _verifyPurchaseIOS(purchaseDetails) != true) {
+              //关闭loading弹框
+              debugPrint('关闭loading弹框');
+              _safePop();
+              return;
+            }
+          }
+
           if (!_isConsumable(purchaseDetails.productID)) {
             //不需要消耗的商品，添加到已购买列表
-            _model.purchasesList.add(purchaseDetails);
+            _model.verifyList.add(purchaseDetails);
             _checkVipState();
             _checkRemoveAdState();
           } else {
             //需要消耗的商品
           }
-        }
-        if (Platform.isIOS) {
-          debugPrint('----> completePurchase');
-          InAppPurchaseConnection.instance.completePurchase(purchaseDetails);
-        } else if (Platform.isAndroid) {
-          if (!kAutoConsume && _isConsumable(purchaseDetails.productID)) {
-            InAppPurchaseConnection.instance.consumePurchase(purchaseDetails);
+//打点
+//          _successEvent(purchaseDetails);
+
+          //购买vip成功 关闭vip弹框
+          if (purchaseDetails.productID == SKU_MONTH ||
+              purchaseDetails.productID == SKU_WEEK ||
+              purchaseDetails.productID == SKU_YEAR) {
+            _safePop(true);
+          }
+
+          if (Platform.isAndroid) {
+            if (!kAutoConsume && _isConsumable(purchaseDetails.productID)) {
+              InAppPurchaseConnection.instance.consumePurchase(purchaseDetails);
+            }
+          }
+
+          if (Platform.isIOS) {
+            await InAppPurchaseConnection.instance.completePurchase(purchaseDetails);
           }
         }
+
+        //关闭loading弹框
+        debugPrint('关闭loading弹框');
+        _safePop();
       }
     });
   }
+
+//  void _successEvent(PurchaseDetails purchaseDetails) {
+//    ProductDetails productDetails = _model.productList.where((details) => details.id == purchaseDetails.productID)?.first;
+//
+//    var priceStr = productDetails.price;
+//    var priceStrList = priceStr.split('').toList();
+//    while(int.tryParse(priceStrList.first) == null){
+//      priceStrList.removeAt(0);
+//    }
+//    var price = double.tryParse(priceStrList.join(''));
+//
+//    var currency = Platform.isAndroid ? productDetails.skuDetail.priceCurrencyCode : productDetails.skProduct.priceLocale.currencyCode;
+//    String productID = purchaseDetails.productID;
+//
+//    if (productID == SKU_WEEK) {
+//      adjustEvent(adjustEventToken_Week);
+//      FacebookConfig.instance.logWeek();
+//      FacebookConfig.instance.logPurchase(price, currency, 'week');
+//    } else if (productID == SKU_MONTH) {
+//      adjustEvent(adjustEventToken_Month);
+//      FacebookConfig.instance.logMonth();
+//      FacebookConfig.instance.logPurchase(price, currency, 'month');
+//    } else if (productID == SKU_YEAR) {
+//      adjustEvent(adjustEventToken_Year);
+//      FacebookConfig.instance.logYear();
+//      FacebookConfig.instance.logPurchase(price, currency, 'year');
+//    }
+//  }
 
   //获取已购买的非消耗商品
   Future<bool> _getPurchasesList() async {
@@ -160,29 +210,105 @@ class PayLogic {
       return false;
     }
 
+    _model.verifyList = [];
     if (response.pastPurchases.isEmpty) {
       debugPrint('pastPurchases.isEmpty  return');
       return true;
     }
 
-    response.pastPurchases.forEach((PurchaseDetails purchaseDetails) {
-      debugPrint('已购买  ${purchaseDetails.productID},  ${purchaseDetails.status},');
+    debugPrint('开始验证');
 
+    for (PurchaseDetails purchaseDetails in response.pastPurchases) {
       if (Platform.isIOS) {
-        debugPrint('----> completePurchase');
-        InAppPurchaseConnection.instance.completePurchase(purchaseDetails);
+        await InAppPurchaseConnection.instance.completePurchase(purchaseDetails);
       }
-    });
 
-    _model.purchasesList = response.pastPurchases;
+      //验证
+      if (await _verifyPurchase(purchaseDetails) == true) {
+        _model.verifyList.add(purchaseDetails);
+      }
+    }
+
+    debugPrint('验证完成');
 
     return true;
+  }
+
+  Future<bool> _verifyPurchase(PurchaseDetails purchaseDetails) async {
+//    debugPrint('验证 local    ${purchaseDetails.verificationData.localVerificationData}');
+//    debugPrint('验证 server    ${purchaseDetails.verificationData.serverVerificationData}');
+
+    if (Platform.isIOS) {
+      var status = await _verifyPurchaseIOS(purchaseDetails);
+      debugPrint('验证 id: ${purchaseDetails.productID}  status: $status');
+      return status;
+    }
+
+    debugPrint('${purchaseDetails.productID}');
+
+    return true;
+  }
+
+  Future<bool> _verifyPurchaseIOS(PurchaseDetails purchaseDetails, {bool isSandbox = false}) async {
+    debugPrint('dio  _verifyPurchaseIOS');
+
+    //先用正式网址验证 如果返回21007 再用沙盒网址验证
+    var url =
+        isSandbox ? 'https://sandbox.itunes.apple.com/verifyReceipt' : 'https://buy.itunes.apple.com/verifyReceipt';
+
+    var completer = Completer<bool>();
+
+    Dio().post(
+      url,
+      data: {
+        'receipt-data': purchaseDetails.verificationData.localVerificationData,
+        'password': '6d7d81b4c7d9484b88906fb9ad4e1159'
+      },
+    ).then((result) {
+//      debugPrint('productID:${purchaseDetails.productID}  result: $result}');
+      if (result == null) {
+        return completer.complete(false);
+      } else {
+        Map map = result.data;
+        debugPrint('status  ${map['status']}');
+
+        if (map['status'] == 21007) {
+          return completer.complete(_verifyPurchaseIOS(purchaseDetails, isSandbox: true));
+        } else if (map['status'] == 0) {
+          //成功
+          if (purchaseDetails.productID == SKU_MONTH ||
+              purchaseDetails.productID == SKU_WEEK ||
+              purchaseDetails.productID == SKU_YEAR) {
+            //如果是订阅 判断时间是否满足
+            List inAppList = map['receipt']['in_app'];
+            inAppList = inAppList?.map((json) => int.tryParse(json['expires_date_ms']))?.toList();
+            inAppList?.sort((a, b) => b.compareTo(a));
+
+            int expiresDate = inAppList?.first ?? 0;
+
+            debugPrint(
+                '${purchaseDetails.productID}   currentTime: ${DateTime.now().millisecondsSinceEpoch}   expiresDate: $expiresDate');
+
+            return completer.complete(DateTime.now().millisecondsSinceEpoch < expiresDate);
+          } else {
+            return completer.complete(true);
+          }
+        } else {
+          return completer.complete(false);
+        }
+      }
+    }).catchError((error) {
+      debugPrint('error: $error');
+      completer.complete(false);
+    });
+
+    return completer.future;
   }
 
   //判断已购买的商品中是否有这个
   bool _checkPurchases(String id) {
     bool state = false;
-    _model.purchasesList?.forEach((purchaseDetails) {
+    _model.verifyList?.forEach((purchaseDetails) {
       if (purchaseDetails.productID == id) {
         state = true;
         return;
@@ -216,15 +342,14 @@ class PayLogic {
     _model.productList = response.productDetails;
 
     response.productDetails.forEach((details) {
-      debugPrint('--> ${details.price}, ${details.id}');
       if (details.id == SKU_REMOVE_AD) {
         _model.priceRemoveAd = details.price;
-      } else if (details.id == SKU_YEAR) {
-        _model.priceVipYear = details.price;
-      } else if (details.id == SKU_MONTH) {
-        _model.priceVipMonth = details.price;
       } else if (details.id == SKU_WEEK) {
         _model.priceVipWeek = details.price;
+      } else if (details.id == SKU_MONTH) {
+        _model.priceVipMonth = details.price;
+      } else if (details.id == SKU_YEAR) {
+        _model.priceVipYear = details.price;
       }
     });
 
@@ -243,10 +368,10 @@ class PayLogic {
 
     bool state = false;
 
-    _model.purchasesList?.forEach((purchaseDetails) {
+    _model.verifyList?.forEach((purchaseDetails) {
       if (purchaseDetails.productID == SKU_MONTH ||
-          purchaseDetails.productID == SKU_YEAR ||
-          purchaseDetails.productID == SKU_WEEK) {
+          purchaseDetails.productID == SKU_WEEK ||
+          purchaseDetails.productID == SKU_YEAR) {
         state = true;
       }
     });
@@ -283,7 +408,7 @@ class PayLogic {
 
     bool state = false;
 
-    _model.purchasesList?.forEach((purchaseDetails) {
+    _model.verifyList?.forEach((purchaseDetails) {
       if (purchaseDetails.productID == SKU_REMOVE_AD) {
         state = true;
       }
@@ -329,7 +454,7 @@ class PayLogic {
           : S.of(_model.context).connect_store_error_android);
 
       debugPrint('关闭loading弹框');
-      Navigator.pop(_model.context);
+      _safePop();
       return;
     }
 
@@ -340,7 +465,7 @@ class PayLogic {
       showToast(S.of(_model.context).network_error);
 
       debugPrint('关闭loading弹框');
-      Navigator.pop(_model.context);
+      _safePop();
       return;
     }
 
@@ -359,7 +484,7 @@ class PayLogic {
       debugPrint('网络不可用');
 
       debugPrint('关闭loading弹框');
-      Navigator.pop(_model.context);
+      _safePop();
       return;
     }
 
@@ -374,7 +499,7 @@ class PayLogic {
       debugPrint('查询失败，没有登录');
 
       debugPrint('关闭loading弹框');
-      Navigator.pop(_model.context);
+      _safePop();
       return;
     }
 
@@ -389,7 +514,7 @@ class PayLogic {
       await _checkRemoveAdState();
 
       debugPrint('关闭loading弹框');
-      Navigator.pop(_model.context);
+      _safePop();
       return;
     }
 
@@ -414,7 +539,7 @@ class PayLogic {
           : S.of(_model.context).connect_store_error_android);
 
       debugPrint('关闭loading弹框');
-      Navigator.pop(_model.context);
+      _safePop();
       return;
     }
 
@@ -425,7 +550,7 @@ class PayLogic {
       showToast(S.of(_model.context).network_error);
 
       debugPrint('关闭loading弹框');
-      Navigator.pop(_model.context);
+      _safePop();
       return;
     }
 
@@ -439,7 +564,7 @@ class PayLogic {
       debugPrint('查询失败，没有登录');
 
       debugPrint('关闭loading弹框');
-      Navigator.pop(_model.context);
+      _safePop();
       return;
     }
 
@@ -453,19 +578,24 @@ class PayLogic {
     }
 
     debugPrint('关闭loading弹框');
-    Navigator.pop(_model.context);
+    _safePop();
   }
 
   //从后台切到前台时，刷新状态
   Future updateState() async {
-    debugPrint('更新商店状态');
+//    debugPrint('更新商店状态');
+//
+//    _timer?.cancel();
+//    _timer = Timer(Duration(seconds: 2), () => init());
+  }
 
-    _timer?.cancel();
-    _timer = Timer(Duration(seconds: 2), () => init());
+  void _safePop<T extends Object>([T result]) {
+    if (Navigator.canPop(_model.context)) Navigator.pop(_model.context, result);
   }
 
   void dispose() {
     _timer?.cancel();
     _subscription?.cancel();
+    _subscription = null;
   }
 }

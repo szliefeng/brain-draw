@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/logic/global_logic.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:flutter/material.dart';
 
 class GlobalModel with ChangeNotifier {
@@ -25,6 +26,7 @@ class GlobalModel with ChangeNotifier {
   void setContext(BuildContext context) async {
     if (this.context == null) {
       this.context = context;
+      await SpUtil.getInstance();
       await logic.getLanguage();
       await logic.getIsPlayMusic();
       refresh();

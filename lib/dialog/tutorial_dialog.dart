@@ -1,0 +1,56 @@
+import 'package:bestBrain/dialog/show_anim_dialog.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/click_scale_widget.dart';
+import 'package:flare_flutter/flare_actor.dart';
+import 'package:flutter/material.dart';
+
+Future showTutorialDialog(BuildContext context) async {
+  // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
+  return showAnimDialog(
+    animType: DialogAnimType.inFromBottom,
+    context: context,
+    barrierColor: Color(0xe6ffffff),
+    builder: (context) => WillPopScope(
+      child: _TutorialDialog(),
+      onWillPop: () async => false,
+    ),
+  );
+}
+
+class _TutorialDialog extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      resizeToAvoidBottomPadding: false,
+      backgroundColor: Colors.transparent,
+      body: Column(
+        children: <Widget>[
+          Expanded(
+              flex: 1,
+              child: FlareActor(
+                "assets/animations/Painting_path.flr",
+                fit: BoxFit.contain,
+                alignment: Alignment.center,
+                animation: "Painting path",
+              )),
+          SizedBox(height: 30),
+          Text(
+            "Just draw what's \nmissing",
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.black, fontSize: 27),
+          ),
+          SizedBox(height: 18),
+          ClickScaleWidget(
+              onTap: () {
+                Navigator.of(context).pop();
+              },
+              scale: 0.9,
+              width: 220,
+              height: 85,
+              child: Image.asset(R.assetsImagesTutorialIcan)),
+          SizedBox(height: 94),
+        ],
+      ),
+    );
+  }
+}

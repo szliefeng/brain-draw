@@ -1,3 +1,5 @@
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -11,20 +13,17 @@ import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:bestBrain/config/provider_config.dart';
 import 'package:bestBrain/generated/i18n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
-import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/routers/application.dart';
 import 'package:bestBrain/routers/routers.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 
-void main() async {
+void main() {
   if (inProduction) debugPrint = (String message, {int wrapWidth}) {};
-  InAppPurchaseConnection.enablePendingPurchases();
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIOverlays([]);
+  InAppPurchaseConnection.enablePendingPurchases();
   initUmeng();
-  await SpUtil.getInstance();
   runApp(ProviderConfig.instance.getGlobal(
     child: MyApp(),
   ));
@@ -78,7 +77,6 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
         child: Consumer<GlobalModel>(
           builder: (context, model, child) => MaterialApp(
             debugShowCheckedModeBanner: false,
-            title: 'Flutter Demo',
             localizationsDelegates: const [
               S.delegate,
               GlobalMaterialLocalizations.delegate,

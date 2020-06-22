@@ -14,7 +14,7 @@ abstract class PaintBoardListener {
 
 class PaintBoardModel with ChangeNotifier {
   Paint _paint;
-  double _strokeWidth = 3;
+  double _strokeWidth = 6;
   Color _color = Colors.black;
 
   ui.Picture _picture;
@@ -80,19 +80,30 @@ class PaintBoardModel with ChangeNotifier {
             ..strokeWidth = 3
             ..style = PaintingStyle.stroke);
     }
-    //显示第二次提示的画的结果
-    if (_gameModel?.gameProfile != null && _gameModel?.hintCount == 0) {
-      debugPrint("第二次画的");
+
+    debugPrint("-------> ${_gameModel?.gameStatus != GameStatus.correct}");
+
+    //显示第二次提示的画的结果,当在第一关的时候直接显示。
+    if (_gameModel?.tipAnswerImage != null && _gameModel?.gameStatus != GameStatus.correct
+        && ((_gameModel?.hintCount == 0) || _gameModel?.customsPass == 0)) {
+      var gameSize = _gameModel.gameEffectKey.currentContext.size;
+      var conversionRect = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, gameSize);
+      var offsetRect = GameHelper.offsetRect(_size, gameSize, conversionRect);
+      canvas.drawImageRect(
+          _gameModel.tipAnswerImage,
+          Rect.fromLTWH(0, 0, _gameModel.tipAnswerImage.width.toDouble(), _gameModel.tipAnswerImage.height.toDouble()),
+          Rect.fromLTWH(offsetRect.left, offsetRect.top, offsetRect.width, offsetRect.height),
+          _paint);
     }
-    if (isDebug) {
-      //画出当前画的范围
-      canvas.drawRect(
-          Rect.fromLTRB(_minX, _minY, _maxX, _maxY),
-          Paint()
-            ..color = Colors.indigo
-            ..strokeWidth = 3
-            ..style = PaintingStyle.stroke);
-    }
+//    if (isDebug) {
+//      //画出当前画的范围
+//      canvas.drawRect(
+//          Rect.fromLTRB(_minX, _minY, _maxX, _maxY),
+//          Paint()
+//            ..color = Colors.indigo
+//            ..strokeWidth = 3
+//            ..style = PaintingStyle.stroke);
+//    }
   }
 
   void onPointerDown(PointerDownEvent event) {

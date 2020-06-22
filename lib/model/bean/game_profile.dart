@@ -17,11 +17,14 @@ class GameProfileBean {
   ///当前画画的范围。
   final RectScope rectScope;
 
-  GameProfileBean(this.answer, this.animationEffect, this.rectScope, this.drawColor);
+  ///这一关的提示图片
+  final String tipAnswer;
+
+  GameProfileBean(this.answer, this.animationEffect, this.rectScope, this.tipAnswer, this.drawColor);
 
   @override
   String toString() {
-    return 'GameProfileBean{answer: $answer, animationEffect: $animationEffect, drawColor: $drawColor, rectScope: $rectScope}';
+    return 'GameProfileBean{answer: $answer, animationEffect: $animationEffect, drawColor: $drawColor, tipAnswer: $tipAnswer rectScope: $rectScope}';
   }
 }
 
@@ -40,14 +43,12 @@ class RectScope {
 }
 
 final UnmodifiableListView gameProfileList = UnmodifiableListView<GameProfileBean>([
-  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(153, 33, 150, 150), Colors.red),
-  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(192, 13, 150, 150), Colors.yellow),
-  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(153, 33, 150, 150), Colors.red),
-  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(192, 13, 150, 150), Colors.yellow),
-  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(153, 33, 150, 150), Colors.red),
-  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(192, 13, 150, 150), Colors.yellow),
-  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(153, 33, 150, 150), Colors.red),
-  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(192, 13, 150, 150), Colors.yellow),
-  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(153, 33, 150, 150), Colors.red),
-  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(192, 13, 150, 150), Colors.yellow),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(133, 24, 200, 200),"assets/answers/apple_answer.png", Colors.red),
+  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(160, 0, 200, 200),"assets/answers/sun_answer.png", Colors.yellow),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(133, 24, 200, 200),"assets/answers/apple_answer.png", Colors.red),
+  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(160, 0, 200, 200),"assets/answers/sun_answer.png", Colors.yellow),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(133, 24, 200, 200),"assets/answers/apple_answer.png", Colors.red),
+  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(160, 0, 200, 200),"assets/answers/sun_answer.png", Colors.yellow),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(133, 24, 200, 200),"assets/answers/apple_answer.png", Colors.red),
+  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(160, 0, 200, 200),"assets/answers/sun_answer.png", Colors.yellow),
 ]);

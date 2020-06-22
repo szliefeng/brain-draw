@@ -13,7 +13,7 @@ class FlareView extends StatefulWidget {
 
   final String nextPlayAnimationName;
 
-  FlareView(this.assetName, this.onClickAnimationName, {this.onclick, this.nextPlayAnimationName})
+  FlareView(this.assetName,{this.onClickAnimationName,this.onclick, this.nextPlayAnimationName})
       : assert(assetName != null);
 
   @override
@@ -31,6 +31,7 @@ class _FlareViewState extends State<FlareView> {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint("AnimationName --> ${widget.nextPlayAnimationName}");
     return GestureDetector(
       onTap: () {
         if (widget.onclick != null) {
