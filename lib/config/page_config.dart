@@ -1,4 +1,4 @@
-import 'package:bestBrain/generated/i18n.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:flutter/cupertino.dart';
 
 import 'package:bestBrain/routers/application.dart';

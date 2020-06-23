@@ -81,7 +81,9 @@ flutter:
     - assets/images/home_brain_draw.png
     - assets/images/setting_musice_on.png
     - assets/images/remove_ad_bg.png
+    - assets/images/draw_error_tips.png
     - assets/images/setting_music.png
+    - assets/images/game_bingo.png
     - assets/images/setting_right_arrow.png
     - assets/images/setting_rating.png
     - assets/images/home_ad_bg.png
@@ -89,10 +91,12 @@ flutter:
     - assets/images/home_bg.png
     - assets/images/game_hint_button.png
     - assets/images/home_play.png
+    - assets/images/no_more_tips.png
     - assets/images/home_ad_tag.png
     - assets/images/remove_ad_trash.png
     - assets/images/setting_bg.png
     - assets/images/game_brush.png
+    - assets/images/correct_wrong_location.png
     - assets/images/home_remove_ad.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
@@ -122,12 +126,10 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
+  fonts:
+    - family: baloob
+      fonts:
+        - asset: assets/fonts/baloob_regular.TTF
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf
@@ -136,4 +138,5 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
-
+flutter_intl:
+  enabled: true

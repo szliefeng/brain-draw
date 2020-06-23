@@ -1,4 +1,5 @@
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flare_flutter/flare_actor.dart';
@@ -35,9 +36,9 @@ class _TutorialDialog extends StatelessWidget {
               )),
           SizedBox(height: 30),
           Text(
-            "Just draw what's \nmissing",
+            S.of(context).justDrawMissing,
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.black, fontSize: 27),
+            style: TextStyle(color: Colors.black, fontSize: 27, fontFamily: "baloob"),
           ),
           SizedBox(height: 18),
           ClickScaleWidget(

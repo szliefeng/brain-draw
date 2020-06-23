@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:bestBrain/dialog/loading_dialog.dart';
-import 'package:bestBrain/generated/i18n.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -15,10 +15,10 @@ import 'package:oktoast/oktoast.dart';
 class PayLogic {
   final PayModel _model;
 
-  static final String SKU_YEAR = Platform.isIOS ? 'vip_year_happy_math' : 'vip_year';
-  static final String SKU_MONTH = Platform.isIOS ? 'vip_month_happy_math' : 'vip_month';
-  static final String SKU_WEEK = Platform.isIOS ? 'vip_week_happy_math' : 'vip_week';
-  static final String SKU_REMOVE_AD = Platform.isIOS ? 'remove_ad_happy_math' : 'remove_ad';
+  static final String SKU_YEAR = Platform.isIOS ? 'vip_year' : 'vip_year';
+  static final String SKU_MONTH = Platform.isIOS ? 'vip_month' : 'vip_month';
+  static final String SKU_WEEK = Platform.isIOS ? 'vip_week' : 'vip_week';
+  static final String SKU_REMOVE_AD = Platform.isIOS ? 'remove_ad' : 'remove_ad';
 
   final List<String> _productIds = <String>[
     SKU_YEAR,
@@ -48,26 +48,26 @@ class PayLogic {
   }
 
   Future init() async {
-//    await _getVipCache();
-//    await _getRemoveAdCache();
-//    //无法连接到商店
-//    if (await _connect() == false) {
-//      debugPrint('无法连接到商店');
-//      _timer?.cancel();
-//      _timer = Timer(Duration(seconds: 10), () => init());
-//      return;
-//    }
-//
-//    if (await _getProductList() == false) {
-//      debugPrint('网络不可用 无法获取待售商品');
-//      _timer?.cancel();
-//      _timer = Timer(Duration(seconds: 10), () => init());
-//      return;
-//    }
-//
-//    await _getPurchasesList();
-//    await _checkVipState();
-//    await _checkRemoveAdState();
+    await _getVipCache();
+    await _getRemoveAdCache();
+    //无法连接到商店
+    if (await _connect() == false) {
+      debugPrint('无法连接到商店');
+      _timer?.cancel();
+      _timer = Timer(Duration(seconds: 10), () => init());
+      return;
+    }
+
+    if (await _getProductList() == false) {
+      debugPrint('网络不可用 无法获取待售商品');
+      _timer?.cancel();
+      _timer = Timer(Duration(seconds: 10), () => init());
+      return;
+    }
+
+    await _getPurchasesList();
+    await _checkVipState();
+    await _checkRemoveAdState();
 
     _initAd();
   }
@@ -235,9 +235,6 @@ class PayLogic {
   }
 
   Future<bool> _verifyPurchase(PurchaseDetails purchaseDetails) async {
-//    debugPrint('验证 local    ${purchaseDetails.verificationData.localVerificationData}');
-//    debugPrint('验证 server    ${purchaseDetails.verificationData.serverVerificationData}');
-
     if (Platform.isIOS) {
       var status = await _verifyPurchaseIOS(purchaseDetails);
       debugPrint('验证 id: ${purchaseDetails.productID}  status: $status');
@@ -444,7 +441,7 @@ class PayLogic {
 
   // -------------------------------------------------
 
-  void paySku(String sku) async {
+  Future paySku(String sku) async {
     showLoadingDialog(_model.context, bg: true);
 
     if (await _connect() == false) {

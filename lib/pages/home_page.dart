@@ -1,7 +1,9 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/remove_ad_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/hand_tip_widget.dart';
@@ -15,6 +17,12 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  @override
+  void initState() {
+    super.initState();
+    umengEvent(name: "enter_home_page");
+  }
+
   @override
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).setContext(context);
@@ -31,7 +39,9 @@ class _HomePageState extends State<HomePage> {
               left: 16,
               top: 16,
               child: ClickScaleWidget(
-                  onTap: () {
+                  onTap: () async {
+                    umengEvent(name: "click_setting");
+                    await showInterstitialFuture(context);
                     showSettingDialog(context);
                   },
                   scale: 0.9,
@@ -42,19 +52,27 @@ class _HomePageState extends State<HomePage> {
             Positioned(
               right: 16,
               top: 16,
-              child: ClickScaleWidget(
-                  onTap: () {
-                    showRemoveAdDialog(context);
-                  },
-                  width: 44,
-                  height: 44,
-                  scale: 0.9,
-                  child: Image.asset(R.assetsImagesHomeRemoveAd)),
+              child: Selector<PayModel,bool>(
+                selector: (context,model) => model.isPayRemoveAd,
+                builder: (context,isPayRemoveAd,child) => Offstage(
+                  offstage: isPayRemoveAd,
+                  child: ClickScaleWidget(
+                      onTap: () {
+                        umengEvent(name: "click_remove_ad_home");
+                        showRemoveAdDialog(context);
+                      },
+                      width: 44,
+                      height: 44,
+                      scale: 0.9,
+                      child: Image.asset(R.assetsImagesHomeRemoveAd)),
+                ),
+              ),
             ),
             Align(
               alignment: Alignment(0.0, 0.70),
               child: ClickScaleWidget(
                   onTap: () {
+                    umengEvent(name: "click_play");
                     PageConfig.instance.startGamePage(context);
                   },
                   width: 220,
@@ -64,7 +82,13 @@ class _HomePageState extends State<HomePage> {
             ),
             Align(
               alignment: Alignment(0.55, 0.77),
-              child: HandTipWidget(),
+              child: GestureDetector(
+                  onTap: () async {
+                    umengEvent(name: "click_play");
+                    await showInterstitialFuture(context);
+                    PageConfig.instance.startGamePage(context);
+                  },
+                  child: HandTipWidget()),
             ),
             Align(
               alignment: Alignment(0.9, 0.1),

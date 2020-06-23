@@ -1,5 +1,9 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/dialog/remove_ad_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
@@ -7,6 +11,7 @@ import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
 import 'package:bestBrain/widgets/hand_tip_widget.dart';
 import 'package:flare_flutter/flare_actor.dart';
+import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_device_type/flutter_device_type.dart';
@@ -28,8 +33,10 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    umengEvent(name: "enter_game_page");
     WidgetsBinding.instance.addObserver(this);
     MusicPlayUtil.playBackgroundMusic(context).then((player) {
+      umengEvent(name: "play_game_music");
       _player = player;
     });
   }
@@ -85,7 +92,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                                           key: Provider.of<GameModel>(context, listen: false).gameEffectKey)),
                                 ),
                                 Align(
-                                  alignment: Alignment(0.8,0.0),
+                                  alignment: Alignment(0.8, 0.0),
                                   child: Selector<GameModel, bool>(
                                       selector: (context, model) =>
                                           model.customsPass == 0 && model.gameStatus != GameStatus.correct,
@@ -101,8 +108,8 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                         builder: (context, status, child) => Offstage(
                           offstage: status == GameStatus.correct ? false : true,
                           child: FlareView(
-                            "assets/animations/congratulate.flr",
-                            nextPlayAnimationName: "congratulate",
+                            "assets/animations/Customs clearance.flr",
+                            nextPlayAnimationName: "Customs clearance",
                           ),
                         ),
                       ),
@@ -113,6 +120,16 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                 SizedBox(height: 10),
                 SizedBox(height: Device.get().isTablet ? 100 : 50)
               ],
+            ),
+            Positioned(
+              bottom: 10 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
+              right: (MediaQuery.of(context).size.width - 53 * 2) / 4,
+              child: HintTipWidget(),
+            ),
+            Positioned(
+              bottom: 10 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
+              left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
+              child: DrawTipWidget(),
             ),
             PenAnimationWidget(),
           ],
@@ -133,7 +150,9 @@ class TopBarWidget extends StatelessWidget {
             left: 16,
             top: 16,
             child: ClickScaleWidget(
-                onTap: () {
+                onTap: () async {
+                  umengEvent(name: "game_back");
+                  await showInterstitialFuture(context);
                   Navigator.of(context).pop();
                 },
                 scale: 0.9,
@@ -145,23 +164,49 @@ class TopBarWidget extends StatelessWidget {
               alignment: Alignment.bottomCenter,
               child: Selector<GameModel, int>(
                 selector: (context, model) => model.customsPass,
-                builder: (context, pass, child) => Text(
-                  "LEVEL ${pass + 1}",
-                  style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold),
+                builder: (context, pass, child) => Stack(
+                  children: <Widget>[
+                    // Stroked text as border.
+                    Text(
+                      S.of(context).game_level(pass + 1),
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontFamily: "baloob",
+                        foreground: Paint()
+                          ..style = PaintingStyle.stroke
+                          ..strokeWidth = 2
+                          ..color = Color(0xff000000),
+                      ),
+                    ),
+                    // Solid text as fill.
+                    Text(
+                      S.of(context).game_level(pass + 1),
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontFamily: "baloob",
+                        color: Color(0xffffffff),
+                      ),
+                    ),
+                  ],
                 ),
               )),
           Positioned(
-            right: 16,
-            top: 16,
-            child: ClickScaleWidget(
-                onTap: () {
-                  showRemoveAdDialog(context);
-                },
-                scale: 0.9,
-                width: 44,
-                height: 44,
-                child: Image.asset(R.assetsImagesHomeRemoveAd, width: 44, height: 44)),
-          )
+              right: 16,
+              top: 16,
+              child: Selector<PayModel, bool>(
+                  selector: (context, model) => model.isPayRemoveAd,
+                  builder: (context, isPayRemoveAd, child) => Offstage(
+                        offstage: isPayRemoveAd,
+                        child: ClickScaleWidget(
+                            onTap: () {
+                              umengEvent(name: "click_remove_ad_game");
+                              showRemoveAdDialog(context);
+                            },
+                            scale: 0.9,
+                            width: 44,
+                            height: 44,
+                            child: Image.asset(R.assetsImagesHomeRemoveAd, width: 44, height: 44)),
+                      )))
         ],
       ),
     );
@@ -194,47 +239,68 @@ class NextLevelWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 79,
       alignment: Alignment.center,
-      child: ClickScaleWidget(
-          onTap: () {
-            Provider.of<GameModel>(context, listen: false).nextLevel();
-          },
-          scale: 0.9,
-          width: 145,
-          height: 74,
-          child: Image.asset(R.assetsImagesNextLevel)),
+      child: Column(
+        children: [
+          Image.asset(R.assetsImagesGameBingo, width: 145, height: 31),
+          SizedBox(height: 20),
+          ClickScaleWidget(
+              onTap: () async {
+                await showInterstitialFuture(context);
+                Provider.of<GameModel>(context, listen: false).nextLevel();
+              },
+              scale: 0.9,
+              width: 145,
+              height: 74,
+              child: Image.asset(R.assetsImagesNextLevel)),
+        ],
+      ),
     );
   }
 }
 
-class ClearWidget extends StatelessWidget {
+class ClearWidget extends StatefulWidget {
+  @override
+  _ClearWidgetState createState() => _ClearWidgetState();
+}
+
+class _ClearWidgetState extends State<ClearWidget> {
+  FlareControls _controls;
+
+  @override
+  void initState() {
+    super.initState();
+    _controls = FlareControls();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          height: 79,
-          width: 79,
-          child: FlareView(
-            "assets/animations/xiangpica.flr",
-            onClickAnimationName: "xiangpica",
-            onclick: () {
-              Provider.of<GameModel>(context, listen: false).gameStatus = GameStatus.normal;
-              Provider.of<GameModel>(context, listen: false).onClear();
-              return true;
-            },
+    return GestureDetector(
+      onTap: () {
+        Provider.of<GameModel>(context, listen: false).gameStatus = GameStatus.normal;
+        Provider.of<GameModel>(context, listen: false).onClear();
+        _controls.play("xiangpica", mixSeconds: 0.0);
+      },
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            height: 79,
+            width: 79,
+            child: FlareView(
+              "assets/animations/xiangpica.flr",
+              controls: _controls,
+            ),
           ),
-        ),
-        DelayShowBox(
-          child: Text(
-            "CLEAR",
-            style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
-          ),
-          delay: Duration(milliseconds: 500),
-        )
-      ],
+          DelayShowBox(
+            child: Text(
+              S.of(context).game_clear,
+              style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: "baloob"),
+            ),
+            delay: Duration(milliseconds: 500),
+          )
+        ],
+      ),
     );
   }
 }
@@ -245,32 +311,46 @@ class HintWidget extends StatefulWidget {
 }
 
 class _HintWidgetState extends State<HintWidget> with SingleTickerProviderStateMixin {
+  FlareControls _controls;
+
+  @override
+  void initState() {
+    super.initState();
+    _controls = FlareControls();
+  }
+
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          height: 79,
-          width: 79,
-          child: FlareView(
-            "assets/animations/light_bulb.flr",
-            onClickAnimationName: "light bulb",
-            nextPlayAnimationName: model.gameStatus == GameStatus.error ? "shake" : "static",
-            onclick: () {
-              return model.usingTips();
-            },
+    return GestureDetector(
+      onTap: () async {
+        var bool = await model.usingTips(context);
+        if (!bool) {
+          return;
+        }
+        _controls.play("light bulb", mixSeconds: 0.0);
+      },
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            height: 79,
+            width: 79,
+            child: FlareView(
+              "assets/animations/light_bulb.flr",
+              controls: _controls,
+              nextPlayAnimationName: model.gameStatus == GameStatus.error ? "shake" : "static",
+            ),
           ),
-        ),
-        DelayShowBox(
-          child: Text(
-            "HINT",
-            style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
-          ),
-          delay: Duration(milliseconds: 500),
-        )
-      ],
+          DelayShowBox(
+            child: Text(
+              S.of(context).game_hint,
+              style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: "baloob"),
+            ),
+            delay: Duration(milliseconds: 500),
+          )
+        ],
+      ),
     );
   }
 }
@@ -324,6 +404,18 @@ class FlareGameView extends StatefulWidget {
 }
 
 class _FlareGameViewState extends State<FlareGameView> {
+  bool _isFlrAnimation(String name) {
+    var last = name.split(".").last;
+    if (last == "flr") {
+      return true;
+    }
+    return false;
+  }
+
+  String replaceEffect(String effect) {
+    return effect.replaceAll("normal", "correct");
+  }
+
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
@@ -331,12 +423,78 @@ class _FlareGameViewState extends State<FlareGameView> {
       selector: (context, model) => model.gameProfile?.animationEffect,
       builder: (context, effect, child) => effect == null
           ? Container()
-          : FlareActor(
-              effect,
-              alignment: Alignment.center,
-              fit: BoxFit.contain,
-              animation: model.isShowHitAnimation() ? "2" : "1",
-            ),
+          : _isFlrAnimation(effect)
+              ? FlareActor(
+                  effect,
+                  alignment: Alignment.center,
+                  fit: BoxFit.contain,
+                  animation: model.isShowHitAnimation() ? "2" : "1",
+                )
+              : Image.asset(model.isShowHitAnimation() ? replaceEffect(effect) : effect,
+                  fit: BoxFit.contain, alignment: Alignment.center),
+    );
+  }
+}
+
+class HintTipWidget extends StatefulWidget {
+  @override
+  _HintTipWidgetState createState() => _HintTipWidgetState();
+}
+
+class _HintTipWidgetState extends State<HintTipWidget> {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameModel, bool>(
+      selector: (context, model) => model.isNoMoreTip,
+      builder: (context, isNoTip, child) => Offstage(
+        offstage: !isNoTip,
+        child: Container(
+          width: 141,
+          height: 60,
+          alignment: Alignment(0, -0.2),
+          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesNoMoreTips))),
+          child: Text(
+            "no more tips!",
+            style: TextStyle(fontFamily: "baloob", fontSize: 16, color: Colors.black),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class DrawTipWidget extends StatefulWidget {
+  @override
+  _DrawTipWidgetState createState() => _DrawTipWidgetState();
+}
+
+class _DrawTipWidgetState extends State<DrawTipWidget> {
+  String _getTip(DrawTipStatus status) {
+    if (status == DrawTipStatus.wrong) {
+      return "Wrong answer!";
+    } else if (status == DrawTipStatus.correctButLocationWrong) {
+      return "Correct, but wrong location!";
+    }
+    return "";
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameModel, DrawTipStatus>(
+      selector: (context, model) => model.drawTipStatus,
+      builder: (context, drawTipStatus, child) => Offstage(
+        offstage: drawTipStatus == DrawTipStatus.noTip,
+        child: Container(
+          width: 215,
+          height: 60,
+          alignment: Alignment(0, -0.2),
+          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesCorrectWrongLocation))),
+          child: Text(
+            _getTip(drawTipStatus),
+            style: TextStyle(fontFamily: "baloob", fontSize: 15, color: Colors.black),
+          ),
+        ),
+      ),
     );
   }
 }

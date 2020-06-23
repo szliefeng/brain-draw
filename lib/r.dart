@@ -19,8 +19,12 @@ class R {
   static final String assetsImagesSettingMusiceOn = 'assets/images/setting_musice_on.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_bg.png)
   static final String assetsImagesRemoveAdBg = 'assets/images/remove_ad_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/draw_error_tips.png)
+  static final String assetsImagesDrawErrorTips = 'assets/images/draw_error_tips.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_music.png)
   static final String assetsImagesSettingMusic = 'assets/images/setting_music.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_bingo.png)
+  static final String assetsImagesGameBingo = 'assets/images/game_bingo.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_right_arrow.png)
   static final String assetsImagesSettingRightArrow = 'assets/images/setting_right_arrow.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_rating.png)
@@ -35,6 +39,8 @@ class R {
   static final String assetsImagesGameHintButton = 'assets/images/game_hint_button.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_play.png)
   static final String assetsImagesHomePlay = 'assets/images/home_play.png';
+  /// ![](http://127.0.0.1:1060/assets/images/no_more_tips.png)
+  static final String assetsImagesNoMoreTips = 'assets/images/no_more_tips.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_ad_tag.png)
   static final String assetsImagesHomeAdTag = 'assets/images/home_ad_tag.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_trash.png)
@@ -43,6 +49,8 @@ class R {
   static final String assetsImagesSettingBg = 'assets/images/setting_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_brush.png)
   static final String assetsImagesGameBrush = 'assets/images/game_brush.png';
+  /// ![](http://127.0.0.1:1060/assets/images/correct_wrong_location.png)
+  static final String assetsImagesCorrectWrongLocation = 'assets/images/correct_wrong_location.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_remove_ad.png)
   static final String assetsImagesHomeRemoveAd = 'assets/images/home_remove_ad.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_feedback.png)

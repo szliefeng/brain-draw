@@ -7,13 +7,11 @@ typedef FlareOnClick = bool Function();
 class FlareView extends StatefulWidget {
   final String assetName;
 
-  final String onClickAnimationName;
-
-  final FlareOnClick onclick;
-
   final String nextPlayAnimationName;
 
-  FlareView(this.assetName,{this.onClickAnimationName,this.onclick, this.nextPlayAnimationName})
+  final FlareControls controls;
+
+  FlareView(this.assetName, {this.nextPlayAnimationName,this.controls})
       : assert(assetName != null);
 
   @override
@@ -21,34 +19,16 @@ class FlareView extends StatefulWidget {
 }
 
 class _FlareViewState extends State<FlareView> {
-  FlareControls _controls;
-
-  @override
-  void initState() {
-    super.initState();
-    _controls = FlareControls();
-  }
 
   @override
   Widget build(BuildContext context) {
     debugPrint("AnimationName --> ${widget.nextPlayAnimationName}");
-    return GestureDetector(
-      onTap: () {
-        if (widget.onclick != null) {
-          var bool = widget.onclick();
-          if (!bool) {
-            return;
-          }
-        }
-        _controls.play(widget.onClickAnimationName, mixSeconds: 0);
-      },
-      child: FlareActor(
-        widget.assetName,
-        alignment: Alignment.center,
-        fit: BoxFit.contain,
-        controller: _controls,
-        animation: widget.nextPlayAnimationName,
-      ),
+    return FlareActor(
+      widget.assetName,
+      alignment: Alignment.center,
+      fit: BoxFit.contain,
+      controller: widget.controls,
+      animation: widget.nextPlayAnimationName,
     );
   }
 }

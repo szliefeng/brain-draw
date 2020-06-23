@@ -1,0 +1,644 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'intl/messages_all.dart';
+
+// **************************************************************************
+// Generator: Flutter Intl IDE plugin
+// Made by Localizely
+// **************************************************************************
+
+// ignore_for_file: non_constant_identifier_names, lines_longer_than_80_chars
+
+class S {
+  S();
+  
+  static S current;
+  
+  static const AppLocalizationDelegate delegate =
+    AppLocalizationDelegate();
+
+  static Future<S> load(Locale locale) {
+    final name = (locale.countryCode?.isEmpty ?? false) ? locale.languageCode : locale.toString();
+    final localeName = Intl.canonicalizedLocale(name); 
+    return initializeMessages(localeName).then((_) {
+      Intl.defaultLocale = localeName;
+      S.current = S();
+      
+      return S.current;
+    });
+  } 
+
+  static S of(BuildContext context) {
+    return Localizations.of<S>(context, S);
+  }
+
+  /// `Best Brain`
+  String get app_name {
+    return Intl.message(
+      'Best Brain',
+      name: 'app_name',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not Now`
+  String get dialog_permission_not_now {
+    return Intl.message(
+      'Not Now',
+      name: 'dialog_permission_not_now',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open Settings`
+  String get dialog_permission_open_settings {
+    return Intl.message(
+      'Open Settings',
+      name: 'dialog_permission_open_settings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This feature requires {permission_name} access`
+  String dialog_permission_title(Object permission_name) {
+    return Intl.message(
+      'This feature requires $permission_name access',
+      name: 'dialog_permission_title',
+      desc: '',
+      args: [permission_name],
+    );
+  }
+
+  /// `in phone settings,tap "{app_name}" and turn on {permission_name}`
+  String dialog_permission_content(Object app_name, Object permission_name) {
+    return Intl.message(
+      'in phone settings,tap "$app_name" and turn on $permission_name',
+      name: 'dialog_permission_content',
+      desc: '',
+      args: [app_name, permission_name],
+    );
+  }
+
+  /// `photos`
+  String get permission_photos {
+    return Intl.message(
+      'photos',
+      name: 'permission_photos',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `storage`
+  String get permission_storage {
+    return Intl.message(
+      'storage',
+      name: 'permission_storage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `camera`
+  String get permission_camera {
+    return Intl.message(
+      'camera',
+      name: 'permission_camera',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `loading...`
+  String get loading {
+    return Intl.message(
+      'loading...',
+      name: 'loading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Successfully saved!`
+  String get successfully {
+    return Intl.message(
+      'Successfully saved!',
+      name: 'successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Instagram`
+  String get instagram {
+    return Intl.message(
+      'Instagram',
+      name: 'instagram',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Facebook`
+  String get facebook {
+    return Intl.message(
+      'Facebook',
+      name: 'facebook',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Twitter`
+  String get twitter {
+    return Intl.message(
+      'Twitter',
+      name: 'twitter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Others`
+  String get others {
+    return Intl.message(
+      'Others',
+      name: 'others',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please again to exit the applicaion`
+  String get double_pop_tip {
+    return Intl.message(
+      'Please again to exit the applicaion',
+      name: 'double_pop_tip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore purchase success`
+  String get restore_success {
+    return Intl.message(
+      'Restore purchase success',
+      name: 'restore_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No new purchase is found`
+  String get restore_error {
+    return Intl.message(
+      'No new purchase is found',
+      name: 'restore_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Can't connect to iTunes Store`
+  String get connect_store_error_ios {
+    return Intl.message(
+      'Can\'t connect to iTunes Store',
+      name: 'connect_store_error_ios',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Can't connect to Google Play Store`
+  String get connect_store_error_android {
+    return Intl.message(
+      'Can\'t connect to Google Play Store',
+      name: 'connect_store_error_android',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The query failed, please log in to the iTunes Store first.`
+  String get query_store_error_ios {
+    return Intl.message(
+      'The query failed, please log in to the iTunes Store first.',
+      name: 'query_store_error_ios',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The query failed, please log in to the Google Play Store first.`
+  String get query_store_error_android {
+    return Intl.message(
+      'The query failed, please log in to the Google Play Store first.',
+      name: 'query_store_error_android',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Already owned`
+  String get already_owned {
+    return Intl.message(
+      'Already owned',
+      name: 'already_owned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Network Unavailable`
+  String get network_error {
+    return Intl.message(
+      'Network Unavailable',
+      name: 'network_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Access all features\nRemove all ads`
+  String get vip_features {
+    return Intl.message(
+      'Access all features\nRemove all ads',
+      name: 'vip_features',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1 YEARS {price}`
+  String vip_year(Object price) {
+    return Intl.message(
+      '1 YEARS $price',
+      name: 'vip_year',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `3 days free, then 1 years {price}`
+  String vip_year_desc(Object price) {
+    return Intl.message(
+      '3 days free, then 1 years $price',
+      name: 'vip_year_desc',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `1 MONTH {price}`
+  String vip_month(Object price) {
+    return Intl.message(
+      '1 MONTH $price',
+      name: 'vip_month',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `3 days free, then 1 month {price}`
+  String vip_month_desc(Object price) {
+    return Intl.message(
+      '3 days free, then 1 month $price',
+      name: 'vip_month_desc',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `1 WEEK {price}`
+  String vip_week(Object price) {
+    return Intl.message(
+      '1 WEEK $price',
+      name: 'vip_week',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `3 days free, then {price} per week`
+  String vip_week_desc(Object price) {
+    return Intl.message(
+      '3 days free, then $price per week',
+      name: 'vip_week_desc',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{price}`
+  String vip_remove_ad(Object price) {
+    return Intl.message(
+      '$price',
+      name: 'vip_remove_ad',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `You have become a VIP user.`
+  String get vip_user_tip {
+    return Intl.message(
+      'You have become a VIP user.',
+      name: 'vip_user_tip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore purchase`
+  String get restore_purchase {
+    return Intl.message(
+      'Restore purchase',
+      name: 'restore_purchase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `* Subscribed user has unlimited access to the services. \n* Payment will be charged to iTunes Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the app store account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User's Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable.`
+  String get shop_tip_ios {
+    return Intl.message(
+      '* Subscribed user has unlimited access to the services. \n* Payment will be charged to iTunes Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the app store account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable.',
+      name: 'shop_tip_ios',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `* Subscribed user has unlimited access to the services. \n* Payment will be charged to Google Play Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the Google Play account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User's Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable.`
+  String get shop_tip_android {
+    return Intl.message(
+      '* Subscribed user has unlimited access to the services. \n* Payment will be charged to Google Play Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the Google Play account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable.',
+      name: 'shop_tip_android',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Terms of Service`
+  String get terms {
+    return Intl.message(
+      'Terms of Service',
+      name: 'terms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Privacy Policy`
+  String get privacy {
+    return Intl.message(
+      'Privacy Policy',
+      name: 'privacy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `3 days free, then {price}/year,you may\nunsubscribe at anytime.`
+  String lock_tip(Object price) {
+    return Intl.message(
+      '3 days free, then $price/year,you may\nunsubscribe at anytime.',
+      name: 'lock_tip',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `Ad is not available, please try again after checking the network`
+  String get no_ad_tip {
+    return Intl.message(
+      'Ad is not available, please try again after checking the network',
+      name: 'no_ad_tip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share`
+  String get share {
+    return Intl.message(
+      'Share',
+      name: 'share',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ad not ready`
+  String get ad_not_ready {
+    return Intl.message(
+      'ad not ready',
+      name: 'ad_not_ready',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You are not currently eligible to unlock`
+  String get no_lock_eligible {
+    return Intl.message(
+      'You are not currently eligible to unlock',
+      name: 'no_lock_eligible',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove Ads Discount`
+  String get Remove_Ads_Discount {
+    return Intl.message(
+      'Remove Ads Discount',
+      name: 'Remove_Ads_Discount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `NEXT`
+  String get next {
+    return Intl.message(
+      'NEXT',
+      name: 'next',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Success`
+  String get Success {
+    return Intl.message(
+      'Success',
+      name: 'Success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OK`
+  String get OK {
+    return Intl.message(
+      'OK',
+      name: 'OK',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `UPGRADE`
+  String get upgrade {
+    return Intl.message(
+      'UPGRADE',
+      name: 'upgrade',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `VIP`
+  String get vip {
+    return Intl.message(
+      'VIP',
+      name: 'vip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `REMOVE ADS`
+  String get remove_ads {
+    return Intl.message(
+      'REMOVE ADS',
+      name: 'remove_ads',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `SET UP`
+  String get setting_set_up {
+    return Intl.message(
+      'SET UP',
+      name: 'setting_set_up',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `LEVEL {level}`
+  String game_level(Object level) {
+    return Intl.message(
+      'LEVEL $level',
+      name: 'game_level',
+      desc: '',
+      args: [level],
+    );
+  }
+
+  /// `CLEAR`
+  String get game_clear {
+    return Intl.message(
+      'CLEAR',
+      name: 'game_clear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `HINT`
+  String get game_hint {
+    return Intl.message(
+      'HINT',
+      name: 'game_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You open world with brain-hole`
+  String get splash_bottom_text {
+    return Intl.message(
+      'You open world with brain-hole',
+      name: 'splash_bottom_text',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Music`
+  String get setting_music {
+    return Intl.message(
+      'Music',
+      name: 'setting_music',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rating`
+  String get setting_rating {
+    return Intl.message(
+      'Rating',
+      name: 'setting_rating',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Feedback`
+  String get setting_feedback {
+    return Intl.message(
+      'Feedback',
+      name: 'setting_feedback',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Just draw what's \nmissing`
+  String get justDrawMissing {
+    return Intl.message(
+      'Just draw what\'s \nmissing',
+      name: 'justDrawMissing',
+      desc: '',
+      args: [],
+    );
+  }
+}
+
+class AppLocalizationDelegate extends LocalizationsDelegate<S> {
+  const AppLocalizationDelegate();
+
+  List<Locale> get supportedLocales {
+    return const <Locale>[
+      Locale.fromSubtags(languageCode: 'en'),
+      Locale.fromSubtags(languageCode: 'zh'),
+    ];
+  }
+
+  @override
+  bool isSupported(Locale locale) => _isSupported(locale);
+  @override
+  Future<S> load(Locale locale) => S.load(locale);
+  @override
+  bool shouldReload(AppLocalizationDelegate old) => false;
+
+  bool _isSupported(Locale locale) {
+    if (locale != null) {
+      for (var supportedLocale in supportedLocales) {
+        if (supportedLocale.languageCode == locale.languageCode) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+}

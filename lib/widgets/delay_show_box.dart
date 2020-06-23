@@ -30,7 +30,7 @@ class _DelayShowWidgetState extends State<DelayShowBox> {
   Widget build(BuildContext context) {
     return AnimatedOpacity(
       opacity: _opacity,
-      duration: Duration(milliseconds: 500),
+      duration: Duration(milliseconds: 300),
       child: widget.child,
     );
   }

@@ -1,0 +1,105 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a en locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'en';
+
+  static m0(app_name, permission_name) => "in phone settings,tap \"${app_name}\" and turn on ${permission_name}";
+
+  static m1(permission_name) => "This feature requires ${permission_name} access";
+
+  static m2(level) => "LEVEL ${level}";
+
+  static m3(price) => "3 days free, then ${price}/year,you may\nunsubscribe at anytime.";
+
+  static m4(price) => "1 MONTH ${price}";
+
+  static m5(price) => "3 days free, then 1 month ${price}";
+
+  static m6(price) => "${price}";
+
+  static m7(price) => "1 WEEK ${price}";
+
+  static m8(price) => "3 days free, then ${price} per week";
+
+  static m9(price) => "1 YEARS ${price}";
+
+  static m10(price) => "3 days free, then 1 years ${price}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static _notInlinedMessages(_) => <String, Function> {
+    "OK" : MessageLookupByLibrary.simpleMessage("OK"),
+    "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Remove Ads Discount"),
+    "Success" : MessageLookupByLibrary.simpleMessage("Success"),
+    "ad_not_ready" : MessageLookupByLibrary.simpleMessage("ad not ready"),
+    "already_owned" : MessageLookupByLibrary.simpleMessage("Already owned"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("Best Brain"),
+    "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("Can\'t connect to Google Play Store"),
+    "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("Can\'t connect to iTunes Store"),
+    "dialog_permission_content" : m0,
+    "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("Not Now"),
+    "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("Open Settings"),
+    "dialog_permission_title" : m1,
+    "double_pop_tip" : MessageLookupByLibrary.simpleMessage("Please again to exit the applicaion"),
+    "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "game_clear" : MessageLookupByLibrary.simpleMessage("CLEAR"),
+    "game_hint" : MessageLookupByLibrary.simpleMessage("HINT"),
+    "game_level" : m2,
+    "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
+    "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Just draw what\'s \nmissing"),
+    "loading" : MessageLookupByLibrary.simpleMessage("loading..."),
+    "lock_tip" : m3,
+    "network_error" : MessageLookupByLibrary.simpleMessage("Network Unavailable"),
+    "next" : MessageLookupByLibrary.simpleMessage("NEXT"),
+    "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Ad is not available, please try again after checking the network"),
+    "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("You are not currently eligible to unlock"),
+    "others" : MessageLookupByLibrary.simpleMessage("Others"),
+    "permission_camera" : MessageLookupByLibrary.simpleMessage("camera"),
+    "permission_photos" : MessageLookupByLibrary.simpleMessage("photos"),
+    "permission_storage" : MessageLookupByLibrary.simpleMessage("storage"),
+    "privacy" : MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+    "query_store_error_android" : MessageLookupByLibrary.simpleMessage("The query failed, please log in to the Google Play Store first."),
+    "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("The query failed, please log in to the iTunes Store first."),
+    "remove_ads" : MessageLookupByLibrary.simpleMessage("REMOVE ADS"),
+    "restore_error" : MessageLookupByLibrary.simpleMessage("No new purchase is found"),
+    "restore_purchase" : MessageLookupByLibrary.simpleMessage("Restore purchase"),
+    "restore_success" : MessageLookupByLibrary.simpleMessage("Restore purchase success"),
+    "setting_feedback" : MessageLookupByLibrary.simpleMessage("Feedback"),
+    "setting_music" : MessageLookupByLibrary.simpleMessage("Music"),
+    "setting_rating" : MessageLookupByLibrary.simpleMessage("Rating"),
+    "setting_set_up" : MessageLookupByLibrary.simpleMessage("SET UP"),
+    "share" : MessageLookupByLibrary.simpleMessage("Share"),
+    "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Subscribed user has unlimited access to the services. \n* Payment will be charged to Google Play Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the Google Play account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable."),
+    "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Subscribed user has unlimited access to the services. \n* Payment will be charged to iTunes Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the app store account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable."),
+    "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("You open world with brain-hole"),
+    "successfully" : MessageLookupByLibrary.simpleMessage("Successfully saved!"),
+    "terms" : MessageLookupByLibrary.simpleMessage("Terms of Service"),
+    "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
+    "upgrade" : MessageLookupByLibrary.simpleMessage("UPGRADE"),
+    "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
+    "vip_features" : MessageLookupByLibrary.simpleMessage("Access all features\nRemove all ads"),
+    "vip_month" : m4,
+    "vip_month_desc" : m5,
+    "vip_remove_ad" : m6,
+    "vip_user_tip" : MessageLookupByLibrary.simpleMessage("You have become a VIP user."),
+    "vip_week" : m7,
+    "vip_week_desc" : m8,
+    "vip_year" : m9,
+    "vip_year_desc" : m10
+  };
+}

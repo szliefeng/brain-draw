@@ -1,0 +1,97 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a zh locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'zh';
+
+  static m0(app_name, permission_name) => "在手机设置里找到 \"${app_name}\" 并且打开 ${permission_name}";
+
+  static m1(permission_name) => "该功能需要使用 ${permission_name}";
+
+  static m2(level) => "关卡 ${level}";
+
+  static m3(price) => "3天免费, 然后${price}/1年,你可以\n任何时间取消订阅.";
+
+  static m4(price) => "1个月 ${price}";
+
+  static m5(price) => "3天免费, 之后1月 ${price}";
+
+  static m7(price) => "1周 ${price}";
+
+  static m8(price) => "3天免费, 然后每周 ${price}";
+
+  static m9(price) => "1年 ${price}";
+
+  static m10(price) => "3天免费, 之后1年 ${price}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static _notInlinedMessages(_) => <String, Function> {
+    "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("去除广告"),
+    "ad_not_ready" : MessageLookupByLibrary.simpleMessage("广告还没准备好"),
+    "already_owned" : MessageLookupByLibrary.simpleMessage("已经拥有"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("Best Brain"),
+    "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("无法连接到Google Play商店"),
+    "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("无法连接iTunes商店"),
+    "dialog_permission_content" : m0,
+    "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("不是现在"),
+    "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("打开设置"),
+    "dialog_permission_title" : m1,
+    "double_pop_tip" : MessageLookupByLibrary.simpleMessage("请再一次退出应用"),
+    "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "game_clear" : MessageLookupByLibrary.simpleMessage("清除"),
+    "game_hint" : MessageLookupByLibrary.simpleMessage("提示"),
+    "game_level" : m2,
+    "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
+    "justDrawMissing" : MessageLookupByLibrary.simpleMessage("仅仅只需要画出\n被隐藏的部分."),
+    "loading" : MessageLookupByLibrary.simpleMessage("加载中..."),
+    "lock_tip" : m3,
+    "network_error" : MessageLookupByLibrary.simpleMessage("网络不可用"),
+    "no_ad_tip" : MessageLookupByLibrary.simpleMessage("广告不可用，请检查网络后再试一次"),
+    "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("您当前还没有达到解锁的条件"),
+    "others" : MessageLookupByLibrary.simpleMessage("其他"),
+    "permission_camera" : MessageLookupByLibrary.simpleMessage("相机"),
+    "permission_photos" : MessageLookupByLibrary.simpleMessage("相册"),
+    "permission_storage" : MessageLookupByLibrary.simpleMessage("存储"),
+    "privacy" : MessageLookupByLibrary.simpleMessage("隐私政策"),
+    "query_store_error_android" : MessageLookupByLibrary.simpleMessage("查询失败, 请先登录Google Play商店."),
+    "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("查询失败，请先登录iTunes商店。"),
+    "remove_ads" : MessageLookupByLibrary.simpleMessage("去除广告"),
+    "restore_error" : MessageLookupByLibrary.simpleMessage("没有发现新的购买"),
+    "restore_purchase" : MessageLookupByLibrary.simpleMessage("恢复购买"),
+    "restore_success" : MessageLookupByLibrary.simpleMessage("恢复购买成功"),
+    "setting_feedback" : MessageLookupByLibrary.simpleMessage("反馈"),
+    "setting_music" : MessageLookupByLibrary.simpleMessage("音乐"),
+    "setting_rating" : MessageLookupByLibrary.simpleMessage("评分"),
+    "setting_set_up" : MessageLookupByLibrary.simpleMessage("设置"),
+    "share" : MessageLookupByLibrary.simpleMessage("分享"),
+    "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* 订阅用户可以无限制地访问服务. \n* 付款将在购买确认后记入Google Play账户. \n* 订阅将在当前订阅期结束前24小时内自动更新. \n* 你可以在Google Play账户设置中管理和取消订阅 \n* 订阅可以管理和自动更新可以关闭通过进入用户的帐户设置后购买. \n* 免费试用期内任何未使用的部分，如果提供，将在用户购买该出版物的订阅时被没收."),
+    "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* 订阅用户可以无限制地访问服务. \n* 购买确认后，付款将被记入iTunes账户. \n* 订阅将在当前订阅期结束前24小时内自动更新. \n* 你可以在App Store账户设置中管理和取消订阅 \n* 订阅可以管理和自动更新可以关闭通过进入用户的帐户设置后购买. \n* 免费试用期内任何未使用的部分，如果提供，将在用户购买该出版物的订阅时被没收."),
+    "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("你将用脑洞打开世界."),
+    "successfully" : MessageLookupByLibrary.simpleMessage("保存成功"),
+    "terms" : MessageLookupByLibrary.simpleMessage("服务条件"),
+    "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
+    "vip_features" : MessageLookupByLibrary.simpleMessage("访问所有功能\n移除所有广告"),
+    "vip_month" : m4,
+    "vip_month_desc" : m5,
+    "vip_user_tip" : MessageLookupByLibrary.simpleMessage("您已成为VIP用户."),
+    "vip_week" : m7,
+    "vip_week_desc" : m8,
+    "vip_year" : m9,
+    "vip_year_desc" : m10
+  };
+}

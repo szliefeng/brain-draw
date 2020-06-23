@@ -1,6 +1,6 @@
 import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
-import 'package:bestBrain/generated/i18n.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 Future showLoadingDialog(BuildContext context, {bool bg = false}) async {
@@ -55,7 +55,7 @@ class _LoadingDialog extends StatelessWidget {
         SizedBox(height: 10),
         Text(
          S.of(context).loading,
-          style: TextStyle(fontSize: 12, color: Colors.white),
+          style: TextStyle(fontSize: 12, color: Colors.white,fontWeight: FontWeight.bold),
         )
       ],
     );

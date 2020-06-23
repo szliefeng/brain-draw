@@ -1,5 +1,4 @@
-import 'package:bestBrain/model/sp/shared_preferences.dart';
-import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/config/theme_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -11,17 +10,18 @@ import 'package:fluro/fluro.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 
 import 'package:bestBrain/config/provider_config.dart';
-import 'package:bestBrain/generated/i18n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/routers/application.dart';
 import 'package:bestBrain/routers/routers.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+
+import 'generated/l10n.dart';
 
 void main() {
   if (inProduction) debugPrint = (String message, {int wrapWidth}) {};
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setEnabledSystemUIOverlays([]);
   InAppPurchaseConnection.enablePendingPurchases();
   initUmeng();
   runApp(ProviderConfig.instance.getGlobal(
@@ -80,12 +80,10 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
             localizationsDelegates: const [
               S.delegate,
               GlobalMaterialLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
             ],
-            supportedLocales: const <Locale>[
-              Locale("en", ""),
-              Locale("zh", ""),
-            ],
+            supportedLocales: [const Locale("en", "")],
             locale: model.currentLocale,
             onGenerateRoute: Application.router.generator,
             navigatorObservers: [RouteObserverProvider.of(context)],

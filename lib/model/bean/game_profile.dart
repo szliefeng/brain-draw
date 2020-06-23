@@ -43,12 +43,10 @@ class RectScope {
 }
 
 final UnmodifiableListView gameProfileList = UnmodifiableListView<GameProfileBean>([
-  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(133, 24, 200, 200),"assets/answers/apple_answer.png", Colors.red),
-  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(160, 0, 200, 200),"assets/answers/sun_answer.png", Colors.yellow),
-  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(133, 24, 200, 200),"assets/answers/apple_answer.png", Colors.red),
-  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(160, 0, 200, 200),"assets/answers/sun_answer.png", Colors.yellow),
-  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(133, 24, 200, 200),"assets/answers/apple_answer.png", Colors.red),
-  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(160, 0, 200, 200),"assets/answers/sun_answer.png", Colors.yellow),
-  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(133, 24, 200, 200),"assets/answers/apple_answer.png", Colors.red),
-  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(160, 0, 200, 200),"assets/answers/sun_answer.png", Colors.yellow),
+  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(133, 24, 200, 200),"assets/answers/apple.png", Colors.red),
+  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(160, 0, 200, 200),"assets/answers/sun.png", Colors.yellow),
+  GameProfileBean("lightning","assets/animations/lightning_normal.png",RectScope(77, 56, 200, 200),"assets/answers/lightning.png",Colors.yellow),
+  GameProfileBean("birthday cake","assets/animations/cake_normal.png",RectScope(72, 154, 200, 200),"assets/answers/cake.png",Colors.brown),
+  GameProfileBean("tooth","assets/animations/tooth_normal.png",RectScope(68, 133, 200, 200),"assets/answers/tooth.png",Colors.yellow),
+  GameProfileBean("pillow","assets/animations/pillow_normal.png",RectScope(160, 153, 200, 200),"assets/answers/pillow.png",Colors.yellow),
 ]);

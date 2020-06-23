@@ -114,6 +114,7 @@ class _HomeAdState extends State<HomeAd> with WidgetsBindingObserver, RouteAware
                         style: TextStyle(
                           fontSize: 14,
                           color: Color(0xff23272D),
+                          fontFamily: "baloob"
                         ),
                       ),
                     )

@@ -1,4 +1,5 @@
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/email_util.dart';
@@ -41,8 +42,8 @@ class _SettingDialog extends StatelessWidget {
                     Align(
                       alignment: Alignment(0.0, -0.85),
                       child: Text(
-                        "SET UP",
-                        style: TextStyle(fontSize: 24, color: Colors.black, fontWeight: FontWeight.bold),
+                        S.of(context).setting_set_up,
+                        style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: "baloob"),
                       ),
                     ),
                     Align(
@@ -58,11 +59,11 @@ class _SettingDialog extends StatelessWidget {
                                 Image.asset(R.assetsImagesSettingMusic, width: 44, height: 44),
                                 SizedBox(width: 7),
                                 Text(
-                                  "Music",
+                                  S.of(context).setting_music,
                                   style: TextStyle(
                                       fontSize: 19.5,
                                       color: Colors.black,
-                                      fontWeight: FontWeight.w400,
+                                      fontFamily: "baloob",
                                       decoration: null),
                                 ),
                                 Spacer(),
@@ -90,8 +91,8 @@ class _SettingDialog extends StatelessWidget {
                                   Image.asset(R.assetsImagesSettingRating, width: 44, height: 44),
                                   SizedBox(width: 7),
                                   Text(
-                                    "Rating",
-                                    style: TextStyle(fontSize: 19.5, color: Colors.black, fontWeight: FontWeight.w400),
+                                    S.of(context).setting_rating,
+                                    style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: "baloob"),
                                   ),
                                   Spacer(),
                                   Image.asset(
@@ -112,8 +113,8 @@ class _SettingDialog extends StatelessWidget {
                                   Image.asset(R.assetsImagesSettingFeedback, width: 44, height: 44),
                                   SizedBox(width: 7),
                                   Text(
-                                    "Feedback",
-                                    style: TextStyle(fontSize: 19.5, color: Colors.black, fontWeight: FontWeight.w400),
+                                    S.of(context).setting_feedback,
+                                    style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: "baloob"),
                                   ),
                                   Spacer(),
                                   Image.asset(

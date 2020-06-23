@@ -42,11 +42,11 @@ class PaintBoardModel with ChangeNotifier {
 
   GameModel _gameModel;
 
+  ui.Paragraph _paragraph;
+
   PaintBoardModel() {
     _init();
   }
-
-  bool isDebug = true;
 
   void _init() async {
     _paint = Paint()
@@ -57,6 +57,20 @@ class PaintBoardModel with ChangeNotifier {
       ..strokeCap = StrokeCap.round;
 
     _path = Path();
+
+    initParagraph();
+  }
+
+  void initParagraph() {
+    ui.ParagraphBuilder pb = ui.ParagraphBuilder(ui.ParagraphStyle(
+      textAlign: TextAlign.center,
+      fontFamily: "baloob",
+      fontSize: 18,
+    ))
+      ..pushStyle(ui.TextStyle(color: Colors.white))
+      ..addText("RANGE");
+    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: 60);
+    _paragraph = pb.build()..layout(pc);
   }
 
   void onDraw(Canvas canvas, Size size) {
@@ -68,42 +82,54 @@ class PaintBoardModel with ChangeNotifier {
     canvas.drawPath(_path, _paint);
 
     //画出当前的画框出来
+    _drawRange(canvas);
+
+    //显示第二次提示的画的结果,当在第一关的时候直接显示。
+    _drawAnswer(canvas);
+  }
+
+  void _drawRange(ui.Canvas canvas) {
     if (_gameModel?.gameProfile != null && _gameModel?.hintCount == 1) {
       var gameSize = _gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.offsetRect(_size, gameSize, conversionRect);
-
+      canvas.drawRect(
+          Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 30, 60, 30),
+          Paint()
+            ..style = PaintingStyle.fill
+            ..color = Colors.red);
+      canvas.drawParagraph(_paragraph, Offset(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 30));
       canvas.drawRect(
           Rect.fromLTWH(offsetRect.left, offsetRect.top, offsetRect.width, offsetRect.height),
           Paint()
-            ..color = Colors.blue
-            ..strokeWidth = 3
+            ..color = Colors.red
+            ..strokeWidth = 4
             ..style = PaintingStyle.stroke);
     }
+  }
 
-    debugPrint("-------> ${_gameModel?.gameStatus != GameStatus.correct}");
-
-    //显示第二次提示的画的结果,当在第一关的时候直接显示。
-    if (_gameModel?.tipAnswerImage != null && _gameModel?.gameStatus != GameStatus.correct
-        && ((_gameModel?.hintCount == 0) || _gameModel?.customsPass == 0)) {
+  void _drawAnswer(ui.Canvas canvas) {
+    if (_gameModel?.tipAnswerImage != null &&
+        _gameModel?.gameStatus != GameStatus.correct &&
+        ((_gameModel?.hintCount == 0) || _gameModel?.customsPass == 0)) {
       var gameSize = _gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.offsetRect(_size, gameSize, conversionRect);
+      Rect dstRect;
+      if (offsetRect.width > offsetRect.height) {
+        dstRect = Rect.fromLTWH(offsetRect.left + (offsetRect.width - offsetRect.height) / 2, offsetRect.top,
+            offsetRect.height, offsetRect.height);
+      } else {
+        dstRect = Rect.fromLTWH(offsetRect.left, offsetRect.top + (offsetRect.height - offsetRect.width) / 2,
+            offsetRect.width, offsetRect.width);
+      }
       canvas.drawImageRect(
           _gameModel.tipAnswerImage,
           Rect.fromLTWH(0, 0, _gameModel.tipAnswerImage.width.toDouble(), _gameModel.tipAnswerImage.height.toDouble()),
-          Rect.fromLTWH(offsetRect.left, offsetRect.top, offsetRect.width, offsetRect.height),
+          Rect.fromLTWH(dstRect.left + dstRect.width * 0.15, dstRect.top + dstRect.height * 0.15, dstRect.width * 0.7,
+              dstRect.height * 0.7),
           _paint);
     }
-//    if (isDebug) {
-//      //画出当前画的范围
-//      canvas.drawRect(
-//          Rect.fromLTRB(_minX, _minY, _maxX, _maxY),
-//          Paint()
-//            ..color = Colors.indigo
-//            ..strokeWidth = 3
-//            ..style = PaintingStyle.stroke);
-//    }
   }
 
   void onPointerDown(PointerDownEvent event) {

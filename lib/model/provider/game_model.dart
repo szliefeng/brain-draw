@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -16,6 +17,8 @@ import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 
 enum GameStatus { normal, error, correct }
+
+enum DrawTipStatus { noTip, wrong, correctButLocationWrong }
 
 class GameModel with ChangeNotifier implements PaintBoardListener {
   TfliteUtils _tfliteUtils;
@@ -75,6 +78,22 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
   }
 
+  DrawTipStatus drawTipStatus = DrawTipStatus.noTip;
+
+  Timer _drawTipTimer;
+
+  void _showDrawTip(DrawTipStatus tipStatus) {
+    _drawTipTimer?.cancel();
+    drawTipStatus = tipStatus;
+    notifyListeners();
+
+    ///2秒过后自动隐藏
+    _drawTipTimer = Timer(Duration(milliseconds: 2000), () {
+      drawTipStatus = DrawTipStatus.noTip;
+      notifyListeners();
+    });
+  }
+
   ///显示识别后的结果
   void _showResult(List result) {
     var gameSize = gameEffectKey.currentContext.size;
@@ -89,21 +108,19 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       ///表示答案正确
       if (checkRange) {
         ///表示位置也正确
-        showToast("答案正确，位置正确");
         _gameStatus = GameStatus.correct;
         paintBoardModel.lock = true;
         _hintCount = 2;
         onClear();
-        notifyListeners();
       } else {
         ///表示位置错误
-        showToast("答案正确，位置错误");
+        _showDrawTip(DrawTipStatus.correctButLocationWrong);
         _gameStatus = GameStatus.error;
         notifyListeners();
       }
     } else {
       ///表示答案错误
-      showToast("答案错误");
+      _showDrawTip(DrawTipStatus.wrong);
       _gameStatus = GameStatus.error;
       notifyListeners();
     }
@@ -128,8 +145,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     _gameStatus = GameStatus.normal;
     _customsPass++;
-    var sp = await SpUtil.getInstance();
-    sp.putInt(SharedPreferencesKeys.customsPass, _customsPass);
+    _saveCustomsPass();
     _loadGameProfile();
     paintBoardModel.lock = false;
   }
@@ -156,16 +172,27 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///清除画板
   void onClear() {
     paintBoardModel.clear();
+    drawTipStatus = DrawTipStatus.noTip;
+    notifyListeners();
   }
 
+  ///表示没有更多的提示
+  bool isNoMoreTip = false;
+
+  Timer _hintTipTimer;
+
   ///使用提示
-  bool usingTips() {
+  Future<bool> usingTips(BuildContext context) async {
     if (_customsPass == 0) {
-      showToast("当前是示例关卡，已给出所有的提示");
+      _showNoMoreTip();
       return false;
     }
     if (_hintCount == 0) {
-      showToast("没有更多提示了");
+      _showNoMoreTip();
+      return false;
+    }
+    var isShow = await showRewarded(context);
+    if (!isShow) {
       return false;
     }
     _hintCount--;
@@ -173,9 +200,21 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     //第二次提示答案后正确答案已经出来了，此时清除用户画板显示正确答案。
     if (_hintCount == 0) {
       onClear();
-      notifyListeners();
     }
+
     return true;
+  }
+
+  void _showNoMoreTip() {
+    _hintTipTimer?.cancel();
+    isNoMoreTip = true;
+    notifyListeners();
+
+    ///2秒过后自动隐藏
+    _hintTipTimer = Timer(Duration(milliseconds: 2000), () {
+      isNoMoreTip = false;
+      notifyListeners();
+    });
   }
 
   ///是否显示Hit的动画状态
@@ -186,8 +225,20 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     return false;
   }
 
+  ///保存当前关卡数据
+  void _saveCustomsPass() async {
+    var sp = await SpUtil.getInstance();
+    sp.putInt(SharedPreferencesKeys.customsPass, _customsPass);
+  }
+
   @override
   void dispose() {
+    if (_gameStatus == GameStatus.correct) {
+      _customsPass++;
+      _saveCustomsPass();
+    }
+    _drawTipTimer?.cancel();
+    _hintTipTimer?.cancel();
     _timer?.cancel();
     super.dispose();
   }

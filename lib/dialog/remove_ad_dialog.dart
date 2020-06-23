@@ -1,6 +1,10 @@
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/logic/pay_logic.dart';
+import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 Future showRemoveAdDialog(BuildContext context) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
@@ -49,8 +53,8 @@ class _RemoveAdDialog extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            "REMOVE ADS",
-                            style: TextStyle(fontSize: 24, color: Colors.black, fontWeight: FontWeight.bold),
+                            S.of(context).remove_ads,
+                            style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: "baloob"),
                           ),
                           SizedBox(height: 12),
                           Expanded(
@@ -60,17 +64,46 @@ class _RemoveAdDialog extends StatelessWidget {
                           SizedBox(
                             height: 23,
                           ),
-                          Container(
-                            width: 200,
-                            height: 77,
-                            alignment: Alignment.center,
-                            decoration:
-                                BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesRemoveAdPriceBg))),
-                            child: Text(
-                              "9.99",
-                              style: TextStyle(fontSize: 20, color: Colors.white),
+                          GestureDetector(
+                            onTap: () async {
+                              await Provider.of<PayModel>(context, listen: false).logic.paySku(PayLogic.SKU_REMOVE_AD);
+                              Navigator.of(context).pop();
+                            },
+                            child: Container(
+                              width: 200,
+                              height: 77,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                  image: DecorationImage(image: AssetImage(R.assetsImagesRemoveAdPriceBg))),
+                              child: Selector<PayModel, String>(
+                                selector: (context, model) => model.priceRemoveAd,
+                                builder: (context, priceAd, child) => Stack(
+                                  children: <Widget>[
+                                    // Stroked text as border.
+                                    Text(
+                                      S.of(context).vip_remove_ad(priceAd),
+                                      style: TextStyle(
+                                        fontSize: 24,
+                                        fontFamily: "baloob",
+                                        foreground: Paint()
+                                          ..style = PaintingStyle.stroke
+                                          ..strokeWidth = 2
+                                          ..color = Color(0xff000000),
+                                      ),
+                                    ),
+                                    Text(
+                                      S.of(context).vip_remove_ad(priceAd),
+                                      style: TextStyle(
+                                        fontSize: 24,
+                                        fontFamily: "baloob",
+                                        color: Color(0xffffffff),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
-                          )
+                          ),
                         ],
                       ),
                     )

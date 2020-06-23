@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 
@@ -13,6 +15,7 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
+    umengEvent(name: "splash_init");
     Future.delayed(Duration(milliseconds: 2000), () {
       PageConfig.instance.startHomePage(context);
     });
@@ -36,12 +39,12 @@ class _SplashPageState extends State<SplashPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  "Brain Draw",
-                  style: TextStyle(fontSize: 20, color: Colors.black, fontWeight: FontWeight.bold),
+                  S.of(context).app_name,
+                  style: TextStyle(fontSize: 20, color: Colors.black, fontFamily: "baloob"),
                 ),
                 SizedBox(height: 5),
                 Text(
-                  "You open world with brain-hole",
+                  S.of(context).splash_bottom_text,
                   style: TextStyle(fontSize: 14, color: Colors.grey),
                 )
               ],
