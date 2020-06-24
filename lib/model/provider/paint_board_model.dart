@@ -17,6 +17,8 @@ class PaintBoardModel with ChangeNotifier {
   double _strokeWidth = 6;
   Color _color = Colors.black;
 
+  Paint _answerPaint;
+
   ui.Picture _picture;
   Path _path;
   Offset _lastOffset = Offset.zero;
@@ -58,6 +60,8 @@ class PaintBoardModel with ChangeNotifier {
 
     _path = Path();
 
+    _answerPaint = Paint();
+
     initParagraph();
   }
 
@@ -76,16 +80,16 @@ class PaintBoardModel with ChangeNotifier {
   void onDraw(Canvas canvas, Size size) {
     _size = size;
 
-    if (_picture != null) {
-      canvas.drawPicture(_picture);
-    }
-    canvas.drawPath(_path, _paint);
-
     //画出当前的画框出来
     _drawRange(canvas);
 
     //显示第二次提示的画的结果,当在第一关的时候直接显示。
     _drawAnswer(canvas);
+
+    if (_picture != null) {
+      canvas.drawPicture(_picture);
+    }
+    canvas.drawPath(_path, _paint);
   }
 
   void _drawRange(ui.Canvas canvas) {
@@ -94,17 +98,16 @@ class PaintBoardModel with ChangeNotifier {
       var conversionRect = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.offsetRect(_size, gameSize, conversionRect);
       canvas.drawRect(
-          Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 30, 60, 30),
+          Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 28, 60, 30),
           Paint()
             ..style = PaintingStyle.fill
-            ..color = Colors.red);
-      canvas.drawParagraph(_paragraph, Offset(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 30));
-      canvas.drawRect(
+            ..color = _gameModel.gameProfile.drawColor);
+      canvas.drawParagraph(_paragraph, Offset(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 28));
+      canvas.drawImageRect(
+          _gameModel.rangeBoxImage,
+          Rect.fromLTWH(0, 0, _gameModel.rangeBoxImage.width.toDouble(), _gameModel.rangeBoxImage.height.toDouble()),
           Rect.fromLTWH(offsetRect.left, offsetRect.top, offsetRect.width, offsetRect.height),
-          Paint()
-            ..color = Colors.red
-            ..strokeWidth = 4
-            ..style = PaintingStyle.stroke);
+          _answerPaint..colorFilter = ColorFilter.mode(_gameModel.gameProfile.drawColor, BlendMode.srcATop));
     }
   }
 
@@ -128,7 +131,7 @@ class PaintBoardModel with ChangeNotifier {
           Rect.fromLTWH(0, 0, _gameModel.tipAnswerImage.width.toDouble(), _gameModel.tipAnswerImage.height.toDouble()),
           Rect.fromLTWH(dstRect.left + dstRect.width * 0.15, dstRect.top + dstRect.height * 0.15, dstRect.width * 0.7,
               dstRect.height * 0.7),
-          _paint);
+          _answerPaint..colorFilter = ColorFilter.mode(_gameModel.gameProfile.answerColor, BlendMode.srcATop));
     }
   }
 
@@ -221,13 +224,9 @@ class PaintBoardModel with ChangeNotifier {
     //没有移动不猜
     if (_pointList.length == 1) return;
 
-    //第一笔立即猜，之后的延时400，400内再次开始画，则取消上一次延时
-    if (_dataList.length == 1) {
-      _detectImage();
-    } else {
-      _timer?.cancel();
-      _timer = Timer(Duration(milliseconds: 400), () => _detectImage());
-    }
+    //延时400，400内再次开始画，则取消上一次延时
+    _timer?.cancel();
+    _timer = Timer(Duration(milliseconds: 400), () => _detectImage());
   }
 
   void clear() {

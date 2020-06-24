@@ -1,5 +1,6 @@
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flare_flutter/flare_actor.dart';
@@ -43,6 +44,7 @@ class _TutorialDialog extends StatelessWidget {
           SizedBox(height: 18),
           ClickScaleWidget(
               onTap: () {
+                umengEvent(name: "click_tutorial_close");
                 Navigator.of(context).pop();
               },
               scale: 0.9,

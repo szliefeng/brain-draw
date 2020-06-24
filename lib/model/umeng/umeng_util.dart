@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 
-const appid_android = '5ea27cdc895cca4d4c000038';
-const appid_ios = '5e2010f27d0a8201aad40ee3';
+const appid_android = '5ef2f6c8895cca02380001b2';
+const appid_ios = '5ef2f6e00cafb233420000d8';
 
 initUmeng() {
   FlutterUmplus.init(

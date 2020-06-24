@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>ACCOUNT_TOKEN</key>
+	<string>happy.ai.app@outlook.com</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleExecutable</key>
@@ -15,95 +17,90 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>$(FLUTTER_BUILD_NAME)</string>
+	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb220411256011233</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>FacebookAppID</key>
+	<string>220411256011233</string>
+	<key>FacebookDisplayName</key>
+	<string>Brain draw</string>
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-6002734629252184~8646155597</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>fb</string>
+		<string>twitter</string>
+		<string>vk</string>
+		<string>youtube</string>
+		<string>instagram</string>
+		<string>tumblr</string>
+		<string>fbapi</string>
+		<string>fb-messenger-api</string>
+		<string>fbauth2</string>
+		<string>fbshareextension</string>
+		<string>itmsapps</string>
+		<string>itmss</string>
+		<string>itms</string>
+		<string>fbapi</string>
+		<string>fb-messenger-share-api</string>
+		<string>fbauth2</string>
+		<string>fbshareextension</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Advertisement would like to use bluetooth.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Advertisement would like to create a calendar event.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Some ad content may access camera to take picture.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Advertisement would like to use location info.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Advertisement would like to use location info.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Advertisement would like to use location info.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Advertisement would like to use location info.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Some ad content may require access to accelerometer for interactive ad experience.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Advertisement would like to store a photo.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+	<key>UIRequiresFullScreen</key>
+	<true/>
+	<key>UIStatusBarHidden</key>
+	<false/>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-
-	<!-- 广告 -->
-	<key>NSAppTransportSecurity</key>
-    <dict>
-        <key>NSAllowsArbitraryLoads</key>
-        <true/>
-    </dict>
-    <key>LSApplicationQueriesSchemes</key>
-    <array>
-        <string>fb</string>
-        <string>twitter</string>
-        <string>vk</string>
-        <string>youtube</string>
-        <string>instagram</string>
-        <string>tumblr</string>
-        <string>fbapi</string>
-        <string>fb-messenger-api</string>
-        <string>fbauth2</string>
-        <string>fbshareextension</string>
-        <string>itmsapps</string>
-        <string>itmss</string>
-        <string>itms</string>
-        <string>fbapi</string>
-        <string>fb-messenger-share-api</string>
-        <string>fbauth2</string>
-        <string>fbshareextension</string>
-    </array>
-    <key>NSBluetoothPeripheralUsageDescription</key>
-    <string>Advertisement would like to use bluetooth.</string>
-    <key>NSCalendarsUsageDescription</key>
-    <string>Advertisement would like to create a calendar event.</string>
-    <key>NSPhotoLibraryUsageDescription</key>
-    <string>Advertisement would like to store a photo.</string>
-    <key>NSCameraUsageDescription</key>
-    <string>Some ad content may access camera to take picture.</string>
-    <key>NSMotionUsageDescription</key>
-    <string>Some ad content may require access to accelerometer for interactive ad experience.</string>
-    <key>NSLocationUsageDescription</key>
-    <string>Advertisement would like to use location info.</string>
-    <key>NSLocationAlwaysUsageDescription</key>
-    <string>Advertisement would like to use location info.</string>
-    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>Advertisement would like to use location info.</string>
-    <key>NSLocationWhenInUseUsageDescription</key>
-    <string>Advertisement would like to use location info.</string>
-    <key>ACCOUNT_TOKEN</key>
-    <string>happy.ai.app@outlook.com</string>
-    <key>GADApplicationIdentifier</key>
-    <string>ca-app-pub-6002734629252184~8646155597</string>
-
-    <!-- facebook -->
-    <key>CFBundleURLTypes</key>
-    <array>
-      <dict>
-        <key>CFBundleURLSchemes</key>
-        <array>
-          <string>fb220411256011233</string>
-        </array>
-      </dict>
-    </array>
-    <key>FacebookAppID</key>
-    <string>220411256011233</string>
-    <key>FacebookDisplayName</key>
-    <string>Brain draw</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
 </dict>
 </plist>

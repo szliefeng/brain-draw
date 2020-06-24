@@ -24,8 +24,12 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.home}', replace: true);
   }
 
-  Future startGamePage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.game}');
+  Future startGamePage(BuildContext context, {bool replace = false}) {
+    return Application.router.navigateTo(context, '${Routes.game}', replace: replace);
+  }
+
+  Future startGameCompletePage(BuildContext context, {bool replace = false}) {
+    return Application.router.navigateTo(context, '${Routes.gameComplete}', replace: replace);
   }
 
   Future startPrivacyPage(BuildContext context) {

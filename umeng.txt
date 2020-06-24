@@ -22,4 +22,21 @@ enter_game_page,进入游戏页,0
 play_game_music,播放游戏背景音乐,0
 game_back,游戏界面返回键,0
 click_remove_ad_game,游戏界面的点击去广告按钮,0
+next_level,下一关卡,0
+have_customs_clearance,已通关,0
+game_Clear,清除画板,0
+start_level,开始某一关卡,0
+show_tutorial_dialog,显示第一关的教程,0
+game_correct,表示某一关卡答案正确,0
+game_correct_but_location_wrong,表示某一关卡答案正确但位置不对,0
+game_wrong,表示某一关卡答案错误,0
+game_using_tips,代表当前关卡还剩几次提示,0
+no_more_tips,表示没有多余的次数,0
+click_remove_ad,点击去广告,0
+close_remove_ad,关闭去广告,0
+setting_play_music,设置播放音乐,0
+setting_rating,点击去评分按钮,0
+setting_feedback,点击去反馈按钮,0
+setting_close,点击关闭按钮,0
+click_tutorial_close,关闭教程,0
 

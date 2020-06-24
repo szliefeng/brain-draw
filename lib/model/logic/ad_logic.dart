@@ -11,7 +11,7 @@ class AdLogic {
   void init() async {
     await AdManager.instance.init(
       androidGoogleAppId: '1:114734547638:android:fad68edcd6fc47fd491c17',
-      iOSGoogleAppId: '1:114734547638:ios:dd772a126e16b1e8491c17',
+      iOSGoogleAppId: '1:114734547638:ios:a3f33452e6a4c38d491c17',
       callback: () {
         updateHomeAd();
       },

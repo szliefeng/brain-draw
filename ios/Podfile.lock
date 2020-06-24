@@ -363,6 +363,8 @@ PODS:
   - in_app_purchase (0.0.1):
     - Flutter
   - IronSourceSDK (6.16.0.0)
+  - launch_review (0.0.1):
+    - Flutter
   - leveldb-library (1.22)
   - nanopb (1.30905.0):
     - nanopb/decode (= 1.30905.0)
@@ -458,6 +460,7 @@ DEPENDENCIES:
   - flutter_qxplay_plugin (from `.symlinks/plugins/flutter_qxplay_plugin/ios`)
   - flutter_umplus (from `.symlinks/plugins/flutter_umplus/ios`)
   - in_app_purchase (from `.symlinks/plugins/in_app_purchase/ios`)
+  - launch_review (from `.symlinks/plugins/launch_review/ios`)
   - package_info (from `.symlinks/plugins/package_info/ios`)
   - path_provider (from `.symlinks/plugins/path_provider/ios`)
   - path_provider_linux (from `.symlinks/plugins/path_provider_linux/ios`)
@@ -533,6 +536,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/flutter_umplus/ios"
   in_app_purchase:
     :path: ".symlinks/plugins/in_app_purchase/ios"
+  launch_review:
+    :path: ".symlinks/plugins/launch_review/ios"
   package_info:
     :path: ".symlinks/plugins/package_info/ios"
   path_provider:
@@ -588,6 +593,7 @@ SPEC CHECKSUMS:
   GTMSessionFetcher: 6f5c8abbab8a9bce4bb3f057e317728ec6182b10
   in_app_purchase: 3e2155afa9d03d4fa32d9e62d567885080ce97d6
   IronSourceSDK: 60f16cbdc91777e554f110a4d556c6aec2347609
+  launch_review: 75d5a956ba8eaa493e9c9d4bf4c05e505e8d5ed0
   leveldb-library: 55d93ee664b4007aac644a782d11da33fba316f7
   nanopb: c43f40fadfe79e8b8db116583945847910cbabc9
   package_info: 873975fc26034f0b863a300ad47e7f1ac6c7ec62

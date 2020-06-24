@@ -1,6 +1,7 @@
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/email_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
@@ -32,110 +33,111 @@ class _SettingDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
+              constraints: BoxConstraints(
+                maxHeight: 420
+              ),
               margin: EdgeInsets.symmetric(horizontal: 14),
-              child: AspectRatio(
-                aspectRatio: 332 / 386,
-                child: Stack(
-                  fit: StackFit.loose,
-                  children: [
-                    Align(alignment: Alignment.center, child: Image.asset(R.assetsImagesSettingBg)),
-                    Align(
-                      alignment: Alignment(0.0, -0.85),
-                      child: Text(
-                        S.of(context).setting_set_up,
-                        style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: "baloob"),
-                      ),
+              child: Stack(
+                fit: StackFit.loose,
+                children: [
+                  Align(alignment: Alignment.center, child: Image.asset(R.assetsImagesSettingBg)),
+                  Align(
+                    alignment: Alignment(0.0, -0.85),
+                    child: Text(
+                      S.of(context).setting_set_up,
+                      style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: "baloob"),
                     ),
-                    Align(
-                      alignment: Alignment(0.0, 0.25),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 47),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Row(
+                  ),
+                  Align(
+                    alignment: Alignment(0.0, 0.25),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 47),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Row(
+                            children: [
+                              Image.asset(R.assetsImagesSettingMusic, width: 44, height: 44),
+                              SizedBox(width: 7),
+                              Text(
+                                S.of(context).setting_music,
+                                style: TextStyle(
+                                    fontSize: 19.5, color: Colors.black, fontFamily: "baloob", decoration: null),
+                              ),
+                              Spacer(),
+                              Selector<GlobalModel, bool>(
+                                  selector: (context, model) => model.isPlayMusic,
+                                  builder: (context, isPlay, child) => GestureDetector(
+                                        onTap: () {
+                                          umengEvent(name: "setting_play_music", label: "${!isPlay}");
+                                          Provider.of<GlobalModel>(context, listen: false).isPlayMusic = !isPlay;
+                                        },
+                                        child: Image.asset(
+                                          isPlay ? R.assetsImagesSettingMusiceOn : R.assetsImagesSettingMusicOff,
+                                          width: 66,
+                                          height: 34,
+                                        ),
+                                      ))
+                            ],
+                          ),
+                          SizedBox(height: 27),
+                          InkWell(
+                            onTap: () {
+                              umengEvent(name: "setting_rating");
+                              LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1504644368");
+                            },
+                            child: Row(
                               children: [
-                                Image.asset(R.assetsImagesSettingMusic, width: 44, height: 44),
+                                Image.asset(R.assetsImagesSettingRating, width: 44, height: 44),
                                 SizedBox(width: 7),
                                 Text(
-                                  S.of(context).setting_music,
-                                  style: TextStyle(
-                                      fontSize: 19.5,
-                                      color: Colors.black,
-                                      fontFamily: "baloob",
-                                      decoration: null),
+                                  S.of(context).setting_rating,
+                                  style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: "baloob"),
                                 ),
                                 Spacer(),
-                                Selector<GlobalModel, bool>(
-                                    selector: (context, model) => model.isPlayMusic,
-                                    builder: (context, isPlay, child) => GestureDetector(
-                                          onTap: () {
-                                            Provider.of<GlobalModel>(context, listen: false).isPlayMusic = !isPlay;
-                                          },
-                                          child: Image.asset(
-                                            isPlay ? R.assetsImagesSettingMusiceOn : R.assetsImagesSettingMusicOff,
-                                            width: 66,
-                                            height: 34,
-                                          ),
-                                        ))
+                                Image.asset(
+                                  R.assetsImagesSettingRightArrow,
+                                  width: 30,
+                                  height: 30,
+                                )
                               ],
                             ),
-                            SizedBox(height: 27),
-                            GestureDetector(
-                              onTap: () {
-                                LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1504644368");
-                              },
-                              child: Row(
-                                children: [
-                                  Image.asset(R.assetsImagesSettingRating, width: 44, height: 44),
-                                  SizedBox(width: 7),
-                                  Text(
-                                    S.of(context).setting_rating,
-                                    style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: "baloob"),
-                                  ),
-                                  Spacer(),
-                                  Image.asset(
-                                    R.assetsImagesSettingRightArrow,
-                                    width: 30,
-                                    height: 30,
-                                  )
-                                ],
-                              ),
+                          ),
+                          SizedBox(height: 27),
+                          InkWell(
+                            onTap: () {
+                              umengEvent(name: "setting_feedback");
+                              sendEmail(context);
+                            },
+                            child: Row(
+                              children: [
+                                Image.asset(R.assetsImagesSettingFeedback, width: 44, height: 44),
+                                SizedBox(width: 7),
+                                Text(
+                                  S.of(context).setting_feedback,
+                                  style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: "baloob"),
+                                ),
+                                Spacer(),
+                                Image.asset(
+                                  R.assetsImagesSettingRightArrow,
+                                  width: 30,
+                                  height: 30,
+                                )
+                              ],
                             ),
-                            SizedBox(height: 27),
-                            GestureDetector(
-                              onTap: () {
-                                sendEmail(context);
-                              },
-                              child: Row(
-                                children: [
-                                  Image.asset(R.assetsImagesSettingFeedback, width: 44, height: 44),
-                                  SizedBox(width: 7),
-                                  Text(
-                                    S.of(context).setting_feedback,
-                                    style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: "baloob"),
-                                  ),
-                                  Spacer(),
-                                  Image.asset(
-                                    R.assetsImagesSettingRightArrow,
-                                    width: 30,
-                                    height: 30,
-                                  )
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    )
-                  ],
-                ),
+                    ),
+                  )
+                ],
               ),
             ),
             SizedBox(height: 18),
             ClickScaleWidget(
                 onTap: () {
+                  umengEvent(name: "setting_close");
                   Navigator.of(context).pop();
                 },
                 width: 44,

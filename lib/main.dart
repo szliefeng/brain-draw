@@ -1,4 +1,5 @@
-import 'package:bestBrain/config/theme_config.dart';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -23,6 +24,9 @@ void main() {
   if (inProduction) debugPrint = (String message, {int wrapWidth}) {};
   WidgetsFlutterBinding.ensureInitialized();
   InAppPurchaseConnection.enablePendingPurchases();
+  if (Platform.isIOS) {
+    SystemChrome.setEnabledSystemUIOverlays([]);
+  }
   initUmeng();
   runApp(ProviderConfig.instance.getGlobal(
     child: MyApp(),
@@ -87,9 +91,6 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
             locale: model.currentLocale,
             onGenerateRoute: Application.router.generator,
             navigatorObservers: [RouteObserverProvider.of(context)],
-            theme: ThemeData(
-              primarySwatch: Colors.blue,
-            ),
           ),
         ));
   }

@@ -2,12 +2,16 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/remove_ad_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/bean/game_profile.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/hand_tip_widget.dart';
 import 'package:bestBrain/widgets/home_ad.dart';
+import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -30,14 +34,19 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       resizeToAvoidBottomPadding: false,
       backgroundColor: Color(0xfff1f1f1),
-      body: SafeArea(
-        top: false,
-        child: Stack(
-          children: [
-            Positioned.fill(child: Image.asset(R.assetsImagesHomeBg)),
-            Positioned(
-              left: 16,
-              top: 16,
+      body: Stack(
+        children: [
+          Positioned.fill(
+              child: FlareActor(
+            "assets/animations/Spin.flr",
+            fit: BoxFit.cover,
+            alignment: Alignment.center,
+            animation: "Spin",
+          )),
+          Positioned(
+            left: 16,
+            top: 16,
+            child: SafeArea(
               child: ClickScaleWidget(
                   onTap: () async {
                     umengEvent(name: "click_setting");
@@ -49,12 +58,14 @@ class _HomePageState extends State<HomePage> {
                   height: 44,
                   child: Image.asset(R.assetsImagesHomeSetting)),
             ),
-            Positioned(
-              right: 16,
-              top: 16,
-              child: Selector<PayModel,bool>(
-                selector: (context,model) => model.isPayRemoveAd,
-                builder: (context,isPayRemoveAd,child) => Offstage(
+          ),
+          Positioned(
+            right: 16,
+            top: 16,
+            child: SafeArea(
+              child: Selector<PayModel, bool>(
+                selector: (context, model) => model.isPayRemoveAd,
+                builder: (context, isPayRemoveAd, child) => Offstage(
                   offstage: isPayRemoveAd,
                   child: ClickScaleWidget(
                       onTap: () {
@@ -68,35 +79,50 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             ),
-            Align(
-              alignment: Alignment(0.0, 0.70),
-              child: ClickScaleWidget(
-                  onTap: () {
-                    umengEvent(name: "click_play");
-                    PageConfig.instance.startGamePage(context);
-                  },
-                  width: 220,
-                  height: 85,
-                  scale: 0.9,
-                  child: Image.asset(R.assetsImagesHomePlay)),
-            ),
-            Align(
-              alignment: Alignment(0.55, 0.77),
-              child: GestureDetector(
-                  onTap: () async {
-                    umengEvent(name: "click_play");
-                    await showInterstitialFuture(context);
-                    PageConfig.instance.startGamePage(context);
-                  },
-                  child: HandTipWidget()),
-            ),
-            Align(
-              alignment: Alignment(0.9, 0.1),
-              child: HomeAd(),
-            )
-          ],
-        ),
+          ),
+          Align(
+            alignment: Alignment(0.0, 0.70),
+            child: ClickScaleWidget(
+                onTap: () async {
+                  await _startPlay(context);
+                },
+                width: 220,
+                height: 85,
+                scale: 0.9,
+                child: Image.asset(R.assetsImagesHomePlay)),
+          ),
+          Align(
+            alignment: Alignment(0.55, 0.77),
+            child: GestureDetector(
+                onTap: () async {
+                  await _startPlay(context);
+                },
+                child: HandTipWidget()),
+          ),
+          Align(
+            alignment: Alignment(0.9, 0.1),
+            child: HomeAd(),
+          )
+        ],
       ),
+//      floatingActionButton: RaisedButton(
+//        onPressed: (){
+//          PageConfig.instance.startTestPage(context);
+//        },
+//        child: Text("Test"),
+//      ),
     );
+  }
+
+  Future _startPlay(BuildContext context) async {
+    umengEvent(name: "click_play");
+    var sp = await SpUtil.getInstance();
+    int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+    if (customsPass == gameProfileList.length) {
+      ///表示已通关
+      PageConfig.instance.startGameCompletePage(context);
+    } else {
+      PageConfig.instance.startGamePage(context);
+    }
   }
 }

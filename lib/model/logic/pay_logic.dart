@@ -18,7 +18,7 @@ class PayLogic {
   static final String SKU_YEAR = Platform.isIOS ? 'vip_year' : 'vip_year';
   static final String SKU_MONTH = Platform.isIOS ? 'vip_month' : 'vip_month';
   static final String SKU_WEEK = Platform.isIOS ? 'vip_week' : 'vip_week';
-  static final String SKU_REMOVE_AD = Platform.isIOS ? 'remove_ad' : 'remove_ad';
+  static final String SKU_REMOVE_AD = Platform.isIOS ? 'remove_ad_brain_draw' : 'remove_ad';
 
   final List<String> _productIds = <String>[
     SKU_YEAR,

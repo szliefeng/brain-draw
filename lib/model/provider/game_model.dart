@@ -1,12 +1,15 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
-import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 
 import 'package:bestBrain/model/bean/game_profile.dart';
@@ -41,14 +44,21 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ui.Image tipAnswerImage;
 
+  ui.Image rangeBoxImage;
+
   GameModel(BuildContext context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     loadTflite();
+    loadRangeBoxImage();
     _loadGameProfile().then((value) => {_showTutorialDialog(context)});
   }
 
   void loadTflite() {
     _tfliteUtils = TfliteUtils.instance;
+  }
+
+  Future loadRangeBoxImage() async {
+    rangeBoxImage = await ImageUtils.getImageAsset(R.assetsImagesRangeBox);
   }
 
   Future _loadTipAnswer() async {
@@ -61,7 +71,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   Future _loadGameProfile() async {
     var sp = await SpUtil.getInstance();
     _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-    debugPrint("_customsPass --> $_customsPass");
+    umengEvent(name: "start_level", label: "$_customsPass");
     _gameProfile = gameProfileList[_customsPass];
     await _loadTipAnswer();
     paintBoardModel.gameModel = this;
@@ -70,11 +80,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///在第一关的时候去显示引导弹窗
-  void _showTutorialDialog(BuildContext context) {
-    if (_customsPass == 0) {
-      _timer = Timer(Duration(milliseconds: 2000), () {
-        showTutorialDialog(context);
-      });
+  void _showTutorialDialog(BuildContext context) async {
+    var spUtil = await SpUtil.instance;
+    if (!(spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false)) {
+      if (_customsPass == 0) {
+        _timer = Timer(Duration(milliseconds: 1500), () {
+          spUtil.putBool(SharedPreferencesKeys.isFirstApp, true);
+          umengEvent(name: "show_tutorial_dialog");
+          showTutorialDialog(context);
+        });
+      }
     }
   }
 
@@ -108,18 +123,21 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       ///表示答案正确
       if (checkRange) {
         ///表示位置也正确
+        umengEvent(name: "game_correct", label: "$_customsPass");
         _gameStatus = GameStatus.correct;
         paintBoardModel.lock = true;
         _hintCount = 2;
         onClear();
       } else {
         ///表示位置错误
+        umengEvent(name: "game_correct_but_location_wrong", label: "$_customsPass");
         _showDrawTip(DrawTipStatus.correctButLocationWrong);
         _gameStatus = GameStatus.error;
         notifyListeners();
       }
     } else {
       ///表示答案错误
+      umengEvent(name: "game_wrong", label: "$_customsPass");
       _showDrawTip(DrawTipStatus.wrong);
       _gameStatus = GameStatus.error;
       notifyListeners();
@@ -136,12 +154,15 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///下一个关卡
-  void nextLevel() async {
+  void nextLevel(BuildContext context) async {
     if (_isAllPassCustoms()) {
       ///表示已通关。
-      showToast("您已通关");
+      umengEvent(name: "have_customs_clearance");
+      PageConfig.instance.startGameCompletePage(context, replace: true);
       return;
     }
+
+    umengEvent(name: "next_level", label: "curLevel $_customsPass");
 
     _gameStatus = GameStatus.normal;
     _customsPass++;
@@ -171,6 +192,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///清除画板
   void onClear() {
+    umengEvent(name: "game_Clear");
     paintBoardModel.clear();
     drawTipStatus = DrawTipStatus.noTip;
     notifyListeners();
@@ -188,6 +210,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       return false;
     }
     if (_hintCount == 0) {
+      umengEvent(name: "no_more_tips");
       _showNoMoreTip();
       return false;
     }
@@ -196,6 +219,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       return false;
     }
     _hintCount--;
+    umengEvent(name: "game_using_tips", label: "$_customsPass remaining $_hintCount");
     paintBoardModel.notifyListeners();
     //第二次提示答案后正确答案已经出来了，此时清除用户画板显示正确答案。
     if (_hintCount == 0) {

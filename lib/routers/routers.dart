@@ -7,6 +7,7 @@ class Routes {
   static String splash = "splash";
   static String home = 'home';
   static String game = 'game';
+  static String gameComplete = "game_complete";
   static String html = 'html';
   static String test = 'test';
 
@@ -19,6 +20,7 @@ class Routes {
     router.define(splash, handler: splashHandle, transitionType: TransitionType.native);
     router.define(home, handler: homeHandler, transitionType: TransitionType.native);
     router.define(game, handler: gameHandler, transitionType: TransitionType.native);
+    router.define(gameComplete, handler: gameCompleteHandler, transitionType: TransitionType.native);
     router.define(html, handler: htmlHandler, transitionType: TransitionType.native);
     router.define(test, handler: testHandle, transitionType: TransitionType.native);
   }

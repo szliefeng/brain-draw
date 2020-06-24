@@ -10,6 +10,8 @@ import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
 import 'package:bestBrain/widgets/hand_tip_widget.dart';
+import 'package:bestBrain/widgets/my_slide_transition.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
@@ -66,7 +68,6 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
       resizeToAvoidBottomPadding: false,
       backgroundColor: Color(0xffF1F1F1),
       body: SafeArea(
-        top: false,
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -86,10 +87,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                             child: Stack(
                               children: [
                                 Positioned.fill(
-                                  child: Selector<GameModel, bool>(
-                                      selector: (context, model) => model.isShowHitAnimation(),
-                                      builder: (context, status, child) => FlareGameView(
-                                          key: Provider.of<GameModel>(context, listen: false).gameEffectKey)),
+                                  child: FlareGameView(),
                                 ),
                                 Align(
                                   alignment: Alignment(0.8, 0.0),
@@ -163,33 +161,11 @@ class TopBarWidget extends StatelessWidget {
           Align(
               alignment: Alignment.bottomCenter,
               child: Selector<GameModel, int>(
-                selector: (context, model) => model.customsPass,
-                builder: (context, pass, child) => Stack(
-                  children: <Widget>[
-                    // Stroked text as border.
-                    Text(
-                      S.of(context).game_level(pass + 1),
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontFamily: "baloob",
-                        foreground: Paint()
-                          ..style = PaintingStyle.stroke
-                          ..strokeWidth = 2
-                          ..color = Color(0xff000000),
-                      ),
-                    ),
-                    // Solid text as fill.
-                    Text(
-                      S.of(context).game_level(pass + 1),
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontFamily: "baloob",
-                        color: Color(0xffffffff),
-                      ),
-                    ),
-                  ],
-                ),
-              )),
+                  selector: (context, model) => model.customsPass,
+                  builder: (context, pass, child) => StrokeTextWidget(
+                        text: S.of(context).game_level(pass + 1),
+                        fontSize: 30,
+                      ))),
           Positioned(
               right: 16,
               top: 16,
@@ -247,7 +223,7 @@ class NextLevelWidget extends StatelessWidget {
           ClickScaleWidget(
               onTap: () async {
                 await showInterstitialFuture(context);
-                Provider.of<GameModel>(context, listen: false).nextLevel();
+                Provider.of<GameModel>(context, listen: false).nextLevel(context);
               },
               scale: 0.9,
               width: 145,
@@ -418,21 +394,37 @@ class _FlareGameViewState extends State<FlareGameView> {
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<GameModel>(context, listen: false);
-    return Selector<GameModel, String>(
-      selector: (context, model) => model.gameProfile?.animationEffect,
-      builder: (context, effect, child) => effect == null
-          ? Container()
-          : _isFlrAnimation(effect)
-              ? FlareActor(
-                  effect,
-                  alignment: Alignment.center,
-                  fit: BoxFit.contain,
-                  animation: model.isShowHitAnimation() ? "2" : "1",
-                )
-              : Image.asset(model.isShowHitAnimation() ? replaceEffect(effect) : effect,
-                  fit: BoxFit.contain, alignment: Alignment.center),
-    );
+    return Consumer<GameModel>(
+        builder: (context, model, child) => AnimatedSwitcher(
+              key: model.gameEffectKey,
+              transitionBuilder: (child, transitions) {
+                return MySlideTransition(
+                  child: child,
+                  direction: AxisDirection.left,
+                  position: transitions,
+                );
+              },
+              duration: Duration(milliseconds: 250),
+              child: model.gameProfile?.animationEffect == null
+                  ? Container()
+                  : Container(
+                      alignment: Alignment.center,
+                      key: ValueKey("level ${model.customsPass}"),
+                      child: _isFlrAnimation(model.gameProfile?.animationEffect)
+                          ? FlareActor(
+                              model.gameProfile?.animationEffect,
+                              alignment: Alignment.center,
+                              fit: BoxFit.contain,
+                              animation: model.isShowHitAnimation() ? "2" : "1",
+                            )
+                          : Image.asset(
+                              model.isShowHitAnimation()
+                                  ? replaceEffect(model.gameProfile?.animationEffect)
+                                  : model.gameProfile?.animationEffect,
+                              fit: BoxFit.contain,
+                              alignment: Alignment.center),
+                    ),
+            ));
   }
 }
 

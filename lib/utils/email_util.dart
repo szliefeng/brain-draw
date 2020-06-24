@@ -24,10 +24,11 @@ void sendEmail(BuildContext context, {address = 'mailto:happy.ai.app@outlook.com
     address = address.replaceFirst('mailto:', '');
   }
 
-  String subject = 'Feedback from ${packageInfo.appName}';
-  String body = '\n\n\n\n\n-------------------------------------\n${packageInfo.version}(${packageInfo.buildNumber})\n$deviceInfo';
+  String subject = 'Feedback from ${packageInfo.appName}\n${packageInfo.version}(${packageInfo.buildNumber})\n$deviceInfo';
+//  String body = '\n\n\n\n\n-------------------------------------\n${packageInfo.version}(${packageInfo.buildNumber})\n$deviceInfo';
 
-  var url = 'mailto:$address?subject=${Uri.encodeComponent(subject)}&body=${Uri.encodeComponent(body)}';
+//  var url = 'mailto:$address?subject=${Uri.encodeComponent(subject)}&body=${Uri.encodeComponent(body)}';
+  var url = 'mailto:$address?subject=${Uri.encodeComponent(subject)}';
   debugPrint('url: $url');
   if (await canLaunch(url)) {
     launch(url).catchError((error) => debugPrint('launch error: $error'));
