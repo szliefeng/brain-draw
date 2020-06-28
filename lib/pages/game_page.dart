@@ -417,12 +417,27 @@ class _FlareGameViewState extends State<FlareGameView> {
                               fit: BoxFit.contain,
                               animation: model.isShowHitAnimation() ? "2" : "1",
                             )
-                          : Image.asset(
-                              model.isShowHitAnimation()
-                                  ? replaceEffect(model.gameProfile?.animationEffect)
-                                  : model.gameProfile?.animationEffect,
-                              fit: BoxFit.contain,
-                              alignment: Alignment.center),
+                          : AnimatedSwitcher(
+                              duration: Duration(milliseconds: 250),
+                              transitionBuilder: (child, transitions) {
+                                return FadeTransition(
+                                  opacity: transitions,
+                                  child: child,
+                                );
+                              },
+                              child: Container(
+                                key: ValueKey(model.isShowHitAnimation()
+                                    ? replaceEffect(model.gameProfile?.animationEffect)
+                                    : model.gameProfile?.animationEffect),
+                                child: Image.asset(
+                                    model.isShowHitAnimation()
+                                        ? replaceEffect(model.gameProfile?.animationEffect)
+                                        : model.gameProfile?.animationEffect,
+                                    fit: BoxFit.contain,
+                                    gaplessPlayback: true,
+                                    alignment: Alignment.center),
+                              ),
+                            ),
                     ),
             ));
   }

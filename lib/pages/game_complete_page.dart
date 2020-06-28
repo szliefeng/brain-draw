@@ -13,70 +13,73 @@ class GameCompletePage extends StatelessWidget {
         resizeToAvoidBottomPadding: false,
         backgroundColor: Color(0xfff1f1f1),
         body: SafeArea(
-          child: Column(
-            children: <Widget>[
-              SizedBox(height: 70),
-              Expanded(
-                flex: 1,
-                child: Container(
-                  margin: EdgeInsets.symmetric(horizontal: 15),
-                  child: AspectRatio(
-                    aspectRatio: 330 / 240,
-                    child: Image.asset(R.assetsImagesGameCompleteUnderDevelopment),
+          child: Container(
+            alignment: Alignment.center,
+            child: Column(
+              children: <Widget>[
+                SizedBox(height: 70),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    margin: EdgeInsets.symmetric(horizontal: 15),
+                    child: AspectRatio(
+                      aspectRatio: 330 / 240,
+                      child: Image.asset(R.assetsImagesGameCompleteUnderDevelopment),
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(height: 10),
-              StrokeTextWidget(
-                text: "Pass All",
-                fontSize: 28,
-                strokeWidth: 1,
-                secondColor: Colors.black,
-              ),
-              Text(
-                "“More exciting is being\n developed, so stay tuned”",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: "baloob", fontSize: 19, color: Colors.black),
-              ),
-              SizedBox(height: 50),
-              GestureDetector(
-                onTap: () async {
-                  Navigator.of(context).pop();
-                },
-                child: Container(
-                  width: 259,
-                  height: 64,
-                  decoration:
-                      BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameCompleteBackHome))),
-                  alignment: Alignment.center,
-                  child: StrokeTextWidget(
-                    text: "BACK HOME",
-                    fontSize: 28,
+                SizedBox(height: 10),
+                StrokeTextWidget(
+                  text: "Pass All",
+                  fontSize: 28,
+                  strokeWidth: 1,
+                  secondColor: Colors.black,
+                ),
+                Text(
+                  "“More exciting is being\n developed, so stay tuned”",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontFamily: "baloob", fontSize: 19, color: Colors.black),
+                ),
+                SizedBox(height: 50),
+                GestureDetector(
+                  onTap: () async {
+                    Navigator.of(context).pop();
+                  },
+                  child: Container(
+                    width: 259,
+                    height: 64,
+                    decoration:
+                        BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameCompleteBackHome))),
+                    alignment: Alignment.center,
+                    child: StrokeTextWidget(
+                      text: "BACK HOME",
+                      fontSize: 28,
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(height: 14),
-              GestureDetector(
-                onTap: () async {
-                  var sp = await SpUtil.getInstance();
-                  sp.putInt(SharedPreferencesKeys.customsPass, 0);
-                  PageConfig.instance.startGamePage(context, replace: true);
-                },
-                child: Container(
-                  width: 259,
-                  height: 64,
-                  decoration:
-                      BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameCompleteStartAgain))),
-                  alignment: Alignment.center,
-                  child: StrokeTextWidget(
-                    text: "START AGAIN",
-                    fontSize: 28,
+                SizedBox(height: 14),
+                GestureDetector(
+                  onTap: () async {
+                    var sp = await SpUtil.getInstance();
+                    sp.putInt(SharedPreferencesKeys.customsPass, 0);
+                    PageConfig.instance.startGamePage(context, replace: true);
+                  },
+                  child: Container(
+                    width: 259,
+                    height: 64,
+                    decoration:
+                        BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameCompleteStartAgain))),
+                    alignment: Alignment.center,
+                    child: StrokeTextWidget(
+                      text: "START AGAIN",
+                      fontSize: 28,
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(height: 20),
-              SizedBox(height: Device.get().isTablet ? 100 : 50)
-            ],
+                SizedBox(height: 20),
+                SizedBox(height: Device.get().isTablet ? 100 : 50)
+              ],
+            ),
           ),
         ));
   }

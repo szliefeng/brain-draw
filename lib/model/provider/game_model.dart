@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
@@ -42,8 +43,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   Timer _timer;
 
+  ///提示答案的image
   ui.Image tipAnswerImage;
 
+  ///提示范围框的image
   ui.Image rangeBoxImage;
 
   GameModel(BuildContext context) {
@@ -119,7 +122,18 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     debugPrint("list --> $result");
 
-    if (result.contains(_gameProfile.answer)) {
+    bool isContains;
+
+    for (String answer in _gameProfile.answer) {
+      if (result.contains(answer)) {
+        isContains = true;
+        break;
+      } else {
+        isContains = false;
+      }
+    }
+
+    if (isContains) {
       ///表示答案正确
       if (checkRange) {
         ///表示位置也正确
@@ -214,10 +228,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       _showNoMoreTip();
       return false;
     }
-    var isShow = await showRewarded(context);
-    if (!isShow) {
-      return false;
+    
+    if(isRelease){
+      var isShow = await showRewarded(context);
+      if (!isShow) {
+        return false;
+      }
     }
+    
     _hintCount--;
     umengEvent(name: "game_using_tips", label: "$_customsPass remaining $_hintCount");
     paintBoardModel.notifyListeners();

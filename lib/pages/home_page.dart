@@ -1,3 +1,4 @@
+import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/remove_ad_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
@@ -92,12 +93,12 @@ class _HomePageState extends State<HomePage> {
                 child: Image.asset(R.assetsImagesHomePlay)),
           ),
           Align(
-            alignment: Alignment(0.55, 0.77),
+            alignment: Alignment(0.0, 0.77),
             child: GestureDetector(
                 onTap: () async {
                   await _startPlay(context);
                 },
-                child: HandTipWidget()),
+                child: Padding(padding: EdgeInsets.only(left: 205), child: HandTipWidget())),
           ),
           Align(
             alignment: Alignment(0.9, 0.1),
@@ -105,12 +106,14 @@ class _HomePageState extends State<HomePage> {
           )
         ],
       ),
-//      floatingActionButton: RaisedButton(
-//        onPressed: (){
-//          PageConfig.instance.startTestPage(context);
-//        },
-//        child: Text("Test"),
-//      ),
+      floatingActionButton: isRelease
+          ? null
+          : RaisedButton(
+              onPressed: () {
+                PageConfig.instance.startTestPage(context);
+              },
+              child: Text("Test"),
+            ),
     );
   }
 

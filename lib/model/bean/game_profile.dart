@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 ///游戏配置文件
 class GameProfileBean {
   ///该题的答案
-  final String answer;
+  final List<String> answer;
 
   ///正常情况下的动效文件
   final String animationEffect;
@@ -45,39 +45,39 @@ class RectScope {
   }
 }
 
-final UnmodifiableListView gameProfileList = UnmodifiableListView<GameProfileBean>([
-  GameProfileBean("apple", "assets/animations/apple.flr", RectScope(133, 24, 200, 200), "assets/answers/apple.png",
+final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListView<GameProfileBean>([
+  GameProfileBean(["apple"], "assets/animations/apple.flr", RectScope(133, 24, 200, 200), "assets/answers/apple.png",
       Color(0xffFF0000), Colors.black),
-  GameProfileBean("sun", "assets/animations/sun.flr", RectScope(152, 19, 205, 205), "assets/answers/sun.png",
+  GameProfileBean(["sun"], "assets/animations/sun.flr", RectScope(152, 19, 205, 205), "assets/answers/sun.png",
       Color(0xffFF7F00), Color(0xffD9D9D9)),
-  GameProfileBean("lightning", "assets/animations/lightning_normal.png", RectScope(53, 14, 255, 255),
+  GameProfileBean(["lightning"], "assets/animations/lightning_normal.png", RectScope(53, 14, 255, 255),
       "assets/answers/lightning.png", Color(0xffFFB100), Color(0xffD9D9D9)),
-  GameProfileBean("birthday cake", "assets/animations/cake_normal.png", RectScope(53, 127, 255, 255),
+  GameProfileBean(["birthday cake"], "assets/animations/cake_normal.png", RectScope(53, 127, 255, 255),
       "assets/answers/cake.png", Color(0xff925717), Color(0xff00FF45)),
-  GameProfileBean("tooth", "assets/animations/tooth_normal.png", RectScope(27, 97, 255, 255),
+  GameProfileBean(["tooth,square"], "assets/animations/tooth_normal.png", RectScope(27, 97, 255, 255),
       "assets/answers/tooth.png", Color(0xffFFB100), Color(0xffD9D9D9)),
-  GameProfileBean("pillow", "assets/animations/pillow_normal.png", RectScope(108, 130, 255, 255),
+  GameProfileBean(["pillow"], "assets/animations/pillow_normal.png", RectScope(108, 130, 255, 255),
       "assets/answers/pillow.png", Color(0xffFFB208), Color(0xffB9B9B9)),
-  GameProfileBean("banana", "assets/animations/banana_normal.png", RectScope(96, 137, 255, 255),
+  GameProfileBean(["banana"], "assets/animations/banana_normal.png", RectScope(96, 137, 255, 255),
       "assets/answers/banana.png", Color(0xffFFB208), Color(0xff727272)),
-  GameProfileBean("rain", "assets/animations/rain_normal.png", RectScope(53, 14, 255, 255), "assets/answers/rain.png",
+  GameProfileBean(["rain"], "assets/animations/rain_normal.png", RectScope(53, 14, 255, 255), "assets/answers/rain.png",
       Color(0xff0089FF), Color(0xffD9D9D9)),
-  GameProfileBean("cup", "assets/animations/cup_normal.png", RectScope(53, 71, 255, 255), "assets/answers/cup.png",
+  GameProfileBean(["cup"], "assets/animations/cup_normal.png", RectScope(53, 71, 255, 255), "assets/answers/cup.png",
       Color(0xffFFB616), Color(0xff727272)),
-  GameProfileBean("wine glass", "assets/animations/wine_glass_normal.png", RectScope(86, 165, 255, 255),
+  GameProfileBean(["wine glass"], "assets/animations/wine_glass_normal.png", RectScope(86, 165, 255, 255),
       "assets/answers/wine_glass.png", Color(0xffFF2B73), Color(0xff727272)),
-  GameProfileBean("basketball", "assets/animations/basketball_normal.png", RectScope(53, 71, 255, 255),
+  GameProfileBean(["basketball"], "assets/animations/basketball_normal.png", RectScope(53, 71, 255, 255),
       "assets/answers/basketball.png", Color(0xffD90000), Color(0xffD9D9D9)),
-  GameProfileBean("moon", "assets/animations/moon_normal.png", RectScope(22, 44, 255, 255), "assets/answers/moon.png",
+  GameProfileBean(["moon"], "assets/animations/moon_normal.png", RectScope(22, 44, 255, 255), "assets/answers/moon.png",
       Color(0xffFFD800), Color(0xff727272)),
-  GameProfileBean("television", "assets/animations/television_normal.png", RectScope(20, 106, 255, 255),
+  GameProfileBean(["television,square"], "assets/animations/television_normal.png", RectScope(20, 106, 255, 255),
       "assets/answers/television.png", Color(0xff000000), Color(0xff727272)),
-  GameProfileBean("wristwatch", "assets/animations/wristwatch_normal.png", RectScope(104, 0, 255, 255),
+  GameProfileBean(["wristwatch"], "assets/animations/wristwatch_normal.png", RectScope(104, 0, 255, 255),
       "assets/answers/wristwatch.png", Color(0xffFFD800), Color(0xffFF0000)),
-  GameProfileBean("scissors", "assets/animations/scissors_normal.png", RectScope(0, 0, 255, 255),
+  GameProfileBean(["scissors"], "assets/animations/scissors_normal.png", RectScope(0, 0, 255, 255),
       "assets/answers/scissors.png", Color(0xffFF0000), Color(0xff000000)),
-  GameProfileBean("jail", "assets/animations/jail_normal.png", RectScope(82, 49, 255, 255),
-      "assets/answers/jail.png", Color(0xff000000), Color(0xffFF0000)),
-  GameProfileBean("alarm clock", "assets/animations/alarm_clock_normal.png", RectScope(108, 88, 255, 255),
+  GameProfileBean(["jail"], "assets/animations/jail_normal.png", RectScope(82, 49, 255, 255), "assets/answers/jail.png",
+      Color(0xff000000), Color(0xffFF0000)),
+  GameProfileBean(["alarm clock"], "assets/animations/alarm_clock_normal.png", RectScope(108, 88, 255, 255),
       "assets/answers/alarm_clock.png", Color(0xffFF0000), Color(0xffd9d9d9)),
 ]);

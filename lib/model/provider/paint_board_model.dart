@@ -17,7 +17,11 @@ class PaintBoardModel with ChangeNotifier {
   double _strokeWidth = 6;
   Color _color = Colors.black;
 
+  ///答案提示的画笔
   Paint _answerPaint;
+
+  ///测试用画笔
+  Paint _strokePaint;
 
   ui.Picture _picture;
   Path _path;
@@ -60,6 +64,13 @@ class PaintBoardModel with ChangeNotifier {
 
     _path = Path();
 
+    _strokePaint = Paint()
+      ..isAntiAlias = true
+      ..color = Colors.black
+      ..strokeWidth = _strokeWidth + 6
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+
     _answerPaint = Paint();
 
     initParagraph();
@@ -89,6 +100,11 @@ class PaintBoardModel with ChangeNotifier {
     if (_picture != null) {
       canvas.drawPicture(_picture);
     }
+    _drawPath(canvas);
+  }
+
+  void _drawPath(ui.Canvas canvas) {
+    canvas.drawPath(_path, _strokePaint);
     canvas.drawPath(_path, _paint);
   }
 
@@ -208,7 +224,7 @@ class PaintBoardModel with ChangeNotifier {
 
     if (_picture != null) canvas.drawPicture(_picture);
 
-    canvas.drawPath(_path, _paint);
+    _drawPath(canvas);
 
     _picture?.dispose();
     _picture = null;
@@ -226,7 +242,7 @@ class PaintBoardModel with ChangeNotifier {
 
     //延时400，400内再次开始画，则取消上一次延时
     _timer?.cancel();
-    _timer = Timer(Duration(milliseconds: 400), () => _detectImage());
+    _timer = Timer(Duration(milliseconds: 800), () => _detectImage());
   }
 
   void clear() {
