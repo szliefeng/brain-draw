@@ -1,5 +1,4 @@
 class SharedPreferencesKeys {
-  //
   static String dbDataVerCode = 'db_data_ver_code';
 
   //当前语言
@@ -7,6 +6,7 @@ class SharedPreferencesKeys {
 
   //非消耗品的缓存
   static String vip = 'vip';
+
   static String removeAd = 'remove_ad';
 
   static String isFirstApp = "isFirstApp";
@@ -16,4 +16,6 @@ class SharedPreferencesKeys {
   static String isRate = "isRate";
 
   static String customsPass = "customsPass";
+
+  static String tipCount = "tipCount";
 }
