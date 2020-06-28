@@ -193,10 +193,11 @@ class BottomOperateWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: 120,
       child: Selector<GameModel, GameStatus>(
         selector: (context, model) => model.gameStatus,
         builder: (context, status, child) => status == GameStatus.correct
-            ? NextLevelWidget()
+            ? DelayShowBox(child: NextLevelWidget(), time: Duration(milliseconds: 800))
             : Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
@@ -219,7 +220,7 @@ class NextLevelWidget extends StatelessWidget {
       child: Column(
         children: [
           Image.asset(R.assetsImagesGameBingo, width: 145, height: 31),
-          SizedBox(height: 20),
+          SizedBox(height: 10),
           ClickScaleWidget(
               onTap: () async {
                 await showInterstitialFuture(context);
@@ -273,7 +274,8 @@ class _ClearWidgetState extends State<ClearWidget> {
               S.of(context).game_clear,
               style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: "baloob"),
             ),
-            delay: Duration(milliseconds: 500),
+            time: Duration(milliseconds: 100),
+            delay: Duration(milliseconds: 50),
           )
         ],
       ),
@@ -323,7 +325,8 @@ class _HintWidgetState extends State<HintWidget> with SingleTickerProviderStateM
               S.of(context).game_hint,
               style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: "baloob"),
             ),
-            delay: Duration(milliseconds: 500),
+            time: Duration(milliseconds: 100),
+            delay: Duration(milliseconds: 50),
           )
         ],
       ),
@@ -478,7 +481,7 @@ class DrawTipWidget extends StatefulWidget {
 class _DrawTipWidgetState extends State<DrawTipWidget> {
   String _getTip(DrawTipStatus status) {
     if (status == DrawTipStatus.wrong) {
-      return "Wrong answer!";
+      return "Wrong answer.txt!";
     } else if (status == DrawTipStatus.correctButLocationWrong) {
       return "Correct, but wrong location!";
     }

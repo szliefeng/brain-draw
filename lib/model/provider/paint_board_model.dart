@@ -242,7 +242,7 @@ class PaintBoardModel with ChangeNotifier {
 
     //延时400，400内再次开始画，则取消上一次延时
     _timer?.cancel();
-    _timer = Timer(Duration(milliseconds: 800), () => _detectImage());
+    _timer = Timer(Duration(milliseconds: 600), () => _detectImage());
   }
 
   void clear() {

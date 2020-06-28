@@ -5,7 +5,10 @@ class DelayShowBox extends StatefulWidget {
 
   final Duration delay;
 
-  DelayShowBox({this.child, this.delay})
+  final Duration time;
+
+  DelayShowBox(
+      {this.child, this.delay = const Duration(milliseconds: 200), this.time = const Duration(milliseconds: 300)})
       : assert(delay != null),
         assert(child != null);
 
@@ -30,7 +33,7 @@ class _DelayShowWidgetState extends State<DelayShowBox> {
   Widget build(BuildContext context) {
     return AnimatedOpacity(
       opacity: _opacity,
-      duration: Duration(milliseconds: 300),
+      duration: widget.time,
       child: widget.child,
     );
   }

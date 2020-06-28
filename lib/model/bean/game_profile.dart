@@ -27,7 +27,7 @@ class GameProfileBean {
 
   @override
   String toString() {
-    return 'GameProfileBean{answer: $answer, animationEffect: $animationEffect, drawColor: $drawColor, tipAnswer: $tipAnswer rectScope: $rectScope}';
+    return 'GameProfileBean{answer.txt: $answer, animationEffect: $animationEffect, drawColor: $drawColor, tipAnswer: $tipAnswer rectScope: $rectScope}';
   }
 }
 
@@ -54,9 +54,9 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
       "assets/answers/lightning.png", Color(0xffFFB100), Color(0xffD9D9D9)),
   GameProfileBean(["birthday cake"], "assets/animations/cake_normal.png", RectScope(53, 127, 255, 255),
       "assets/answers/cake.png", Color(0xff925717), Color(0xff00FF45)),
-  GameProfileBean(["tooth,square"], "assets/animations/tooth_normal.png", RectScope(27, 97, 255, 255),
+  GameProfileBean(["tooth", "square"], "assets/animations/tooth_normal.png", RectScope(27, 97, 255, 255),
       "assets/answers/tooth.png", Color(0xffFFB100), Color(0xffD9D9D9)),
-  GameProfileBean(["pillow"], "assets/animations/pillow_normal.png", RectScope(108, 130, 255, 255),
+  GameProfileBean(["pillow", "square"], "assets/animations/pillow_normal.png", RectScope(108, 130, 255, 255),
       "assets/answers/pillow.png", Color(0xffFFB208), Color(0xffB9B9B9)),
   GameProfileBean(["banana"], "assets/animations/banana_normal.png", RectScope(96, 137, 255, 255),
       "assets/answers/banana.png", Color(0xffFFB208), Color(0xff727272)),
@@ -68,9 +68,9 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
       "assets/answers/wine_glass.png", Color(0xffFF2B73), Color(0xff727272)),
   GameProfileBean(["basketball"], "assets/animations/basketball_normal.png", RectScope(53, 71, 255, 255),
       "assets/answers/basketball.png", Color(0xffD90000), Color(0xffD9D9D9)),
-  GameProfileBean(["moon"], "assets/animations/moon_normal.png", RectScope(22, 44, 255, 255), "assets/answers/moon.png",
+  GameProfileBean(["moon","circle"], "assets/animations/moon_normal.png", RectScope(22, 44, 255, 255), "assets/answers/moon.png",
       Color(0xffFFD800), Color(0xff727272)),
-  GameProfileBean(["television,square"], "assets/animations/television_normal.png", RectScope(20, 106, 255, 255),
+  GameProfileBean(["television", "square"], "assets/animations/television_normal.png", RectScope(20, 106, 255, 255),
       "assets/answers/television.png", Color(0xff000000), Color(0xff727272)),
   GameProfileBean(["wristwatch"], "assets/animations/wristwatch_normal.png", RectScope(104, 0, 255, 255),
       "assets/answers/wristwatch.png", Color(0xffFFD800), Color(0xffFF0000)),
