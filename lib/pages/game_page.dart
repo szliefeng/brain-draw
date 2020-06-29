@@ -481,7 +481,7 @@ class DrawTipWidget extends StatefulWidget {
 class _DrawTipWidgetState extends State<DrawTipWidget> {
   String _getTip(DrawTipStatus status) {
     if (status == DrawTipStatus.wrong) {
-      return "Wrong answer.txt!";
+      return "Wrong answer!";
     } else if (status == DrawTipStatus.correctButLocationWrong) {
       return "Correct, but wrong location!";
     }

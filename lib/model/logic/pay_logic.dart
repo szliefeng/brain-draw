@@ -141,8 +141,6 @@ class PayLogic {
           } else {
             //需要消耗的商品
           }
-//打点
-//          _successEvent(purchaseDetails);
 
           //购买vip成功 关闭vip弹框
           if (purchaseDetails.productID == SKU_MONTH ||
@@ -168,34 +166,6 @@ class PayLogic {
       }
     });
   }
-
-//  void _successEvent(PurchaseDetails purchaseDetails) {
-//    ProductDetails productDetails = _model.productList.where((details) => details.id == purchaseDetails.productID)?.first;
-//
-//    var priceStr = productDetails.price;
-//    var priceStrList = priceStr.split('').toList();
-//    while(int.tryParse(priceStrList.first) == null){
-//      priceStrList.removeAt(0);
-//    }
-//    var price = double.tryParse(priceStrList.join(''));
-//
-//    var currency = Platform.isAndroid ? productDetails.skuDetail.priceCurrencyCode : productDetails.skProduct.priceLocale.currencyCode;
-//    String productID = purchaseDetails.productID;
-//
-//    if (productID == SKU_WEEK) {
-//      adjustEvent(adjustEventToken_Week);
-//      FacebookConfig.instance.logWeek();
-//      FacebookConfig.instance.logPurchase(price, currency, 'week');
-//    } else if (productID == SKU_MONTH) {
-//      adjustEvent(adjustEventToken_Month);
-//      FacebookConfig.instance.logMonth();
-//      FacebookConfig.instance.logPurchase(price, currency, 'month');
-//    } else if (productID == SKU_YEAR) {
-//      adjustEvent(adjustEventToken_Year);
-//      FacebookConfig.instance.logYear();
-//      FacebookConfig.instance.logPurchase(price, currency, 'year');
-//    }
-//  }
 
   //获取已购买的非消耗商品
   Future<bool> _getPurchasesList() async {
@@ -393,8 +363,6 @@ class PayLogic {
 
     sp.putBool(SharedPreferencesKeys.vip, _model.isVip);
   }
-
-  /// ---------
 
   /// --------- 判断非消耗品的状态  removeAd -----
   Future<bool> _checkRemoveAdState() async {

@@ -216,15 +216,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  flutter_qxplay_plugin:
-    dependency: "direct main"
-    description:
-      path: "."
-      ref: HEAD
-      resolved-ref: "0007df589da32b29422405eb81f26e99e5a402fd"
-      url: "https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git"
-    source: git
-    version: "1.0.0"
   flutter_test:
     dependency: "direct dev"
     description: flutter

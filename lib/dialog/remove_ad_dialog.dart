@@ -28,7 +28,7 @@ class _RemoveAdDialog extends StatelessWidget {
         body: Container(
             alignment: Alignment(0.0, -0.1),
             child: Container(
-              constraints: BoxConstraints(maxHeight: 420),
+              constraints: BoxConstraints(maxHeight: 420, maxWidth: 332),
               margin: EdgeInsets.symmetric(horizontal: 14),
               child: Stack(
                 children: [

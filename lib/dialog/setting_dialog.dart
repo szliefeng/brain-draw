@@ -34,7 +34,8 @@ class _SettingDialog extends StatelessWidget {
           children: [
             Container(
               constraints: BoxConstraints(
-                maxHeight: 420
+                maxHeight: 420,
+                maxWidth: 332
               ),
               margin: EdgeInsets.symmetric(horizontal: 14),
               child: Stack(
