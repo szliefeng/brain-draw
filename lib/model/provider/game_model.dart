@@ -20,6 +20,8 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 
+import 'package:flutter_umplus/flutter_umplus.dart';
+
 enum GameStatus { normal, error, correct }
 
 enum DrawTipStatus { noTip, wrong, correctButLocationWrong }
@@ -75,6 +77,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     var sp = await SpUtil.getInstance();
     _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     umengEvent(name: "start_level", label: "$_customsPass");
+    FlutterUmplus.startLevel("$_customsPass");
     _gameProfile = gameProfileList[_customsPass];
     await _loadTipAnswer();
     paintBoardModel.gameModel = this;
@@ -177,6 +180,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
 
     umengEvent(name: "next_level", label: "curLevel $_customsPass");
+    FlutterUmplus.finishLevel("$_customsPass");
 
     _gameStatus = GameStatus.normal;
     _customsPass++;
@@ -228,14 +232,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       _showNoMoreTip();
       return false;
     }
-    
-    if(isRelease){
+
+    if (isRelease) {
       var isShow = await showRewarded(context);
       if (!isShow) {
         return false;
       }
     }
-    
+
     _hintCount--;
     umengEvent(name: "game_using_tips", label: "$_customsPass remaining $_hintCount");
     paintBoardModel.notifyListeners();

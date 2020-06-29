@@ -7,7 +7,7 @@ import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/material.dart';
 
-//import 'package:flutter_qxplay_plugin/flutter_qxplay_plugin.dart';
+import 'package:flutter_qxplay_plugin/flutter_qxplay_plugin.dart';
 import 'package:package_info/package_info.dart';
 
 class AdMobLogic {
@@ -127,60 +127,60 @@ class AdMobLogic {
 
   void _init() {
     debugPrint("init");
-//    if (!inProduction) {
-//      FlutterQxplayPlugin.setDebug(false);
-//      FlutterQxplayPlugin.setAdmobTestId('7B0D69D51A51966C077A6E6BD4A97C2B'); //mi 9
-////      FlutterQxplayPlugin.setAdmobTestId('502a8841af553bbe3e93e63dceb7d164'); //iphone 5,2
-//      FlutterQxplayPlugin.setFacebookTestId('2fa5e907-6c79-452b-a6c9-e4222f3f568b'); //mi 9
-//    }
+    if (!inProduction) {
+      FlutterQxplayPlugin.setDebug(false);
+      FlutterQxplayPlugin.setAdmobTestId('7B0D69D51A51966C077A6E6BD4A97C2B'); //mi 9
+//      FlutterQxplayPlugin.setAdmobTestId('502a8841af553bbe3e93e63dceb7d164'); //iphone 5,2
+      FlutterQxplayPlugin.setFacebookTestId('2fa5e907-6c79-452b-a6c9-e4222f3f568b'); //mi 9
+    }
 
-//    FlutterQxplayPlugin.init(iosAppKey: _iosAppKey);
+    FlutterQxplayPlugin.init(iosAppKey: _iosAppKey);
 
-//    FlutterQxplayPlugin.adListener(
-//      log: !inProduction,
-//      onLoadSucceeded: (type, name) {
-//        if (type == FlutterQxplayPlugin.TYPE_BANNER && !_isShowBanner) {
-//          _showBanner();
-//        }
-//        _updateState();
-//      },
-//      onShow: (type, name) {
-//        if (type == FlutterQxplayPlugin.TYPE_BANNER) {
-//          _isShowBanner = true;
-//        } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
-//          _isRewardedState = false;
-//        }
-//
-//        _updateState();
-//      },
-//      onClosed: (type, name) {
-//        if (type == FlutterQxplayPlugin.TYPE_BANNER) {
-//          _isShowBanner = false;
-//        } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
-//          if (_interstitialCallback?.onNext != null) _interstitialCallback.onNext();
-//          _interstitialCallback = null;
-//        } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
-//          if (_isRewardedState) {
-//            if (_rewardedCallback?.onNext != null) _rewardedCallback.onNext();
-//            _rewardedCallback = null;
-//          }
-//
-//          _isRewardedState = false;
-//
-//          if (_rewardedCallback?.onCancel != null) _rewardedCallback.onCancel();
-//          _rewardedCallback = null;
-//        }
-//
-//        _updateState();
-//      },
-//      onRewarded: (type, name) {
-//        if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
-//          _isRewardedState = true;
-//        }
-//
-//        _updateState();
-//      },
-//    );
+    FlutterQxplayPlugin.adListener(
+      log: !inProduction,
+      onLoadSucceeded: (type, name) {
+        if (type == FlutterQxplayPlugin.TYPE_BANNER && !_isShowBanner) {
+          _showBanner();
+        }
+        _updateState();
+      },
+      onShow: (type, name) {
+        if (type == FlutterQxplayPlugin.TYPE_BANNER) {
+          _isShowBanner = true;
+        } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
+          _isRewardedState = false;
+        }
+
+        _updateState();
+      },
+      onClosed: (type, name) {
+        if (type == FlutterQxplayPlugin.TYPE_BANNER) {
+          _isShowBanner = false;
+        } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
+          if (_interstitialCallback?.onNext != null) _interstitialCallback.onNext();
+          _interstitialCallback = null;
+        } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
+          if (_isRewardedState) {
+            if (_rewardedCallback?.onNext != null) _rewardedCallback.onNext();
+            _rewardedCallback = null;
+          }
+
+          _isRewardedState = false;
+
+          if (_rewardedCallback?.onCancel != null) _rewardedCallback.onCancel();
+          _rewardedCallback = null;
+        }
+
+        _updateState();
+      },
+      onRewarded: (type, name) {
+        if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
+          _isRewardedState = true;
+        }
+
+        _updateState();
+      },
+    );
 
     if (!_isRemoveAd && _adMob.show_insert_ad) {
       _delayChangeShowInterstitial();
@@ -223,7 +223,7 @@ class AdMobLogic {
     if (await _interstitialReady()) {
       umengEvent(name: "showInterstitial_success");
       _interstitialCallback = callback;
-//      FlutterQxplayPlugin.showInterstitial();
+      FlutterQxplayPlugin.showInterstitial();
       _delayChangeShowInterstitial();
     } else {
       if (callback?.onNoAd != null) {
@@ -237,7 +237,7 @@ class AdMobLogic {
     if (await _rewardedReady()) {
       umengEvent(name: "showRewarded_success");
       _rewardedCallback = callback;
-//      FlutterQxplayPlugin.showVideo();
+      FlutterQxplayPlugin.showVideo();
 
       _delayChangeShowRewarded();
     } else {
@@ -252,7 +252,7 @@ class AdMobLogic {
     if (await _bannerReady()) {
       debugPrint("show banner");
       umengEvent(name: "showBanner_success");
-//      FlutterQxplayPlugin.showBanner();
+      FlutterQxplayPlugin.showBanner();
     } else {
       umengEvent(name: "showBanner_fail");
     }
@@ -281,7 +281,7 @@ class AdMobLogic {
     await _updateRemoveAdState();
 
     if (_isRemoveAd) {
-//      FlutterQxplayPlugin.hideBanner();
+      FlutterQxplayPlugin.hideBanner();
     } else {
       //vip到期
       init();
@@ -339,9 +339,12 @@ class AdMobLogic {
   }
 
   Future<bool> _bannerReady() async =>
-      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_banner && !_isRemoveAd && _isShowAd;
-
-//          && await FlutterQxplayPlugin.hasBanner();
+      _adMob != null &&
+      !_model.isVersionNameBlockAd &&
+      _adMob.show_banner &&
+      !_isRemoveAd &&
+      _isShowAd &&
+      await FlutterQxplayPlugin.hasBanner();
 
   Future<bool> _bannerIsShow() async =>
       _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_banner && !_isRemoveAd && _isShowAd;
@@ -352,9 +355,8 @@ class AdMobLogic {
       _adMob.show_insert_ad &&
       _isShowInterstitialAd &&
       !_isRemoveAd &&
-      _isShowAd;
-
-//  && await FlutterQxplayPlugin.hasInterstitial();
+      _isShowAd &&
+      await FlutterQxplayPlugin.hasInterstitial();
 
   Future<bool> _rewardedReady() async =>
       _adMob != null &&
@@ -362,8 +364,8 @@ class AdMobLogic {
       _adMob.show_rewarded_ad &&
       _isShowRewardedAd &&
       !(_isRemoveAd && _isRemoveRewarded) &&
-      _isShowAd;
-//          && await FlutterQxplayPlugin.hasVideo();
+      _isShowAd &&
+      await FlutterQxplayPlugin.hasVideo();
 }
 
 class RewardedCallback {

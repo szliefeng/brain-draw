@@ -397,52 +397,57 @@ class _FlareGameViewState extends State<FlareGameView> {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<GameModel>(
-        builder: (context, model, child) => AnimatedSwitcher(
-              key: model.gameEffectKey,
-              transitionBuilder: (child, transitions) {
-                return MySlideTransition(
-                  child: child,
-                  direction: AxisDirection.left,
-                  position: transitions,
-                );
-              },
-              duration: Duration(milliseconds: 250),
-              child: model.gameProfile?.animationEffect == null
-                  ? Container()
-                  : Container(
-                      alignment: Alignment.center,
-                      key: ValueKey("level ${model.customsPass}"),
-                      child: _isFlrAnimation(model.gameProfile?.animationEffect)
-                          ? FlareActor(
-                              model.gameProfile?.animationEffect,
-                              alignment: Alignment.center,
+    return Consumer<GameModel>(builder: (context, model, child) {
+      if (model.isShowHitAnimation()) {
+        MusicPlayUtil.onceVibration(context);
+      }
+
+      return AnimatedSwitcher(
+        key: model.gameEffectKey,
+        transitionBuilder: (child, transitions) {
+          return MySlideTransition(
+            child: child,
+            direction: AxisDirection.left,
+            position: transitions,
+          );
+        },
+        duration: Duration(milliseconds: 250),
+        child: model.gameProfile?.animationEffect == null
+            ? Container()
+            : Container(
+                alignment: Alignment.center,
+                key: ValueKey("level ${model.customsPass}"),
+                child: _isFlrAnimation(model.gameProfile?.animationEffect)
+                    ? FlareActor(
+                        model.gameProfile?.animationEffect,
+                        alignment: Alignment.center,
+                        fit: BoxFit.contain,
+                        animation: model.isShowHitAnimation() ? "2" : "1",
+                      )
+                    : AnimatedSwitcher(
+                        duration: Duration(milliseconds: 250),
+                        transitionBuilder: (child, transitions) {
+                          return FadeTransition(
+                            opacity: transitions,
+                            child: child,
+                          );
+                        },
+                        child: Container(
+                          key: ValueKey(model.isShowHitAnimation()
+                              ? replaceEffect(model.gameProfile?.animationEffect)
+                              : model.gameProfile?.animationEffect),
+                          child: Image.asset(
+                              model.isShowHitAnimation()
+                                  ? replaceEffect(model.gameProfile?.animationEffect)
+                                  : model.gameProfile?.animationEffect,
                               fit: BoxFit.contain,
-                              animation: model.isShowHitAnimation() ? "2" : "1",
-                            )
-                          : AnimatedSwitcher(
-                              duration: Duration(milliseconds: 250),
-                              transitionBuilder: (child, transitions) {
-                                return FadeTransition(
-                                  opacity: transitions,
-                                  child: child,
-                                );
-                              },
-                              child: Container(
-                                key: ValueKey(model.isShowHitAnimation()
-                                    ? replaceEffect(model.gameProfile?.animationEffect)
-                                    : model.gameProfile?.animationEffect),
-                                child: Image.asset(
-                                    model.isShowHitAnimation()
-                                        ? replaceEffect(model.gameProfile?.animationEffect)
-                                        : model.gameProfile?.animationEffect,
-                                    fit: BoxFit.contain,
-                                    gaplessPlayback: true,
-                                    alignment: Alignment.center),
-                              ),
-                            ),
-                    ),
-            ));
+                              gaplessPlayback: true,
+                              alignment: Alignment.center),
+                        ),
+                      ),
+              ),
+      );
+    });
   }
 }
 

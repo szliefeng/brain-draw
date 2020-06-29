@@ -9,6 +9,16 @@ class GlobalModel with ChangeNotifier {
 
   Locale currentLocale;
 
+  bool _isVibration = true;
+
+  bool get isVibration => _isVibration;
+
+  set isVibration(bool b) {
+    this._isVibration = b;
+    logic.changePlayMusic(b);
+    notifyListeners();
+  }
+
   bool _isPlayMusic = true;
 
   bool get isPlayMusic => _isPlayMusic;
@@ -29,6 +39,7 @@ class GlobalModel with ChangeNotifier {
       await SpUtil.getInstance();
       await logic.getLanguage();
       await logic.getIsPlayMusic();
+      await logic.getIsVibration();
       refresh();
     }
   }

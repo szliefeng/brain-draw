@@ -3,6 +3,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
+import 'package:vibration/vibration.dart';
 
 class MusicPlayUtil {
   static final AudioCache _assetsAudioPlayer1 = AudioCache();
@@ -24,5 +25,11 @@ class MusicPlayUtil {
       return await _assetsAudioPlayer2.loop("music/background.mp3", mode: PlayerMode.LOW_LATENCY);
     }
     return null;
+  }
+
+  static Future onceVibration(BuildContext context, {int time = 500}) async {
+    if (await Vibration.hasVibrator() && Provider.of<GlobalModel>(context, listen: false).isVibration) {
+      Vibration.vibrate(duration: time);
+    }
   }
 }

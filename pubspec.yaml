@@ -37,9 +37,8 @@ dependencies:
   cloud_firestore: ^0.13.2+1
   firebase_storage: ^3.1.1
   in_app_purchase: ^0.3.4+1
-  flutter_umplus: ^0.0.1
-#  flutter_qxplay_plugin:
-#    git: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
+  flutter_qxplay_plugin:
+    git: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
   flutter_ad_manager_plugin:
     git: https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git
   flutter_html: ^0.11.1
@@ -50,6 +49,10 @@ dependencies:
   audioplayers: ^0.15.1
   launch_review: ^2.0.0
   dio: ^3.0.9
+  flutter_umplus:
+    path: plugins/flutter_umplus
+  ##震动
+  vibration: ^1.4.0
 
 
 dev_dependencies:

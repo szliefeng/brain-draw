@@ -48,4 +48,14 @@ class GlobalLogic {
     var sp = await SpUtil.instance;
     sp.putBool(SharedPreferencesKeys.isPlayMusic, b);
   }
+
+  Future getIsVibration() async {
+    var sp = await SpUtil.instance;
+    _model.isVibration = sp.getBool(SharedPreferencesKeys.isVibration) ?? true;
+  }
+
+  Future changeVibration(bool b) async {
+    var sp = await SpUtil.instance;
+    sp.putBool(SharedPreferencesKeys.isVibration, b);
+  }
 }

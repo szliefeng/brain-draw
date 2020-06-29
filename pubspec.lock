@@ -216,6 +216,15 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_qxplay_plugin:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: HEAD
+      resolved-ref: b36a15cec292e960512702cd6e66aca698048143
+      url: "https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git"
+    source: git
+    version: "1.1.2"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -224,9 +233,9 @@ packages:
   flutter_umplus:
     dependency: "direct main"
     description:
-      name: flutter_umplus
-      url: "https://pub.flutter-io.cn"
-    source: hosted
+      path: "plugins/flutter_umplus"
+      relative: true
+    source: path
     version: "0.0.1"
   flutter_web_plugins:
     dependency: transitive
@@ -567,6 +576,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.0.8"
+  vibration:
+    dependency: "direct main"
+    description:
+      name: vibration
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.4.0"
   xdg_directories:
     dependency: transitive
     description:

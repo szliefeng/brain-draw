@@ -18,5 +18,4 @@ class TipCountHelper {
     return false;
   }
 
-
 }

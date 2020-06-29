@@ -45,7 +45,7 @@ class RectScope {
   }
 }
 
-final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListView<GameProfileBean>([
+ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListView<GameProfileBean>([
   GameProfileBean(["apple"], "assets/animations/apple.flr", RectScope(133, 24, 200, 200), "assets/answers/apple.png",
       Color(0xffFF0000), Colors.black),
   GameProfileBean(["sun"], "assets/animations/sun.flr", RectScope(152, 19, 205, 205), "assets/answers/sun.png",

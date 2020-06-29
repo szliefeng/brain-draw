@@ -8,6 +8,7 @@ import com.windhunter.sdk.SDKAgent
 
 
 import androidx.annotation.NonNull;
+import com.umeng.analytics.game.UMGameAgent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugins.GeneratedPluginRegistrant
@@ -41,6 +42,7 @@ class MainActivity : FlutterActivity() {
     override fun onResume() {
         super.onResume()
         SDKAgent.onResume(this)
+        UMGameAgent.onResume(this)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -61,6 +63,7 @@ class MainActivity : FlutterActivity() {
     override fun onPause() {
         super.onPause()
         SDKAgent.onPause(this)
+        UMGameAgent.onPause(this)
     }
 
     override fun onDestroy() {
