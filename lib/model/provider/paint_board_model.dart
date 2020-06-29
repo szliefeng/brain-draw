@@ -17,8 +17,8 @@ class PaintBoardModel with ChangeNotifier {
   double _strokeWidth = 6;
   Color _color = Colors.black;
 
-  ///答案提示的画笔
-  Paint _answerPaint;
+  ///答案提示框的画笔
+  Paint _rangeBoxPaint;
 
   ///测试用画笔
   Paint _strokePaint;
@@ -71,7 +71,7 @@ class PaintBoardModel with ChangeNotifier {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
-    _answerPaint = Paint();
+    _rangeBoxPaint = Paint();
 
     initParagraph();
   }
@@ -123,7 +123,12 @@ class PaintBoardModel with ChangeNotifier {
           _gameModel.rangeBoxImage,
           Rect.fromLTWH(0, 0, _gameModel.rangeBoxImage.width.toDouble(), _gameModel.rangeBoxImage.height.toDouble()),
           Rect.fromLTWH(offsetRect.left, offsetRect.top, offsetRect.width, offsetRect.height),
-          _answerPaint..colorFilter = ColorFilter.mode(_gameModel.gameProfile.drawColor, BlendMode.srcATop));
+          Paint());
+      canvas.drawImageRect(
+          _gameModel.rangeBoxImage2,
+          Rect.fromLTWH(0, 0, _gameModel.rangeBoxImage.width.toDouble(), _gameModel.rangeBoxImage.height.toDouble()),
+          Rect.fromLTWH(offsetRect.left, offsetRect.top, offsetRect.width, offsetRect.height),
+          _rangeBoxPaint..colorFilter = ColorFilter.mode(_gameModel.gameProfile.drawColor, BlendMode.srcATop));
     }
   }
 
@@ -147,7 +152,7 @@ class PaintBoardModel with ChangeNotifier {
           Rect.fromLTWH(0, 0, _gameModel.tipAnswerImage.width.toDouble(), _gameModel.tipAnswerImage.height.toDouble()),
           Rect.fromLTWH(dstRect.left + dstRect.width * 0.15, dstRect.top + dstRect.height * 0.15, dstRect.width * 0.7,
               dstRect.height * 0.7),
-          _answerPaint..colorFilter = ColorFilter.mode(_gameModel.gameProfile.answerColor, BlendMode.srcATop));
+          Paint()..color = Color(0xccffffff));
     }
   }
 

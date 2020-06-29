@@ -50,6 +50,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///提示范围框的image
   ui.Image rangeBoxImage;
+  ui.Image rangeBoxImage2;
 
   GameModel(BuildContext context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
@@ -63,7 +64,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   Future loadRangeBoxImage() async {
-    rangeBoxImage = await ImageUtils.getImageAsset(R.assetsImagesRangeBox);
+    rangeBoxImage = await ImageUtils.getImageAsset(R.assetsImagesRangeBoxOne);
+    rangeBoxImage2 = await ImageUtils.getImageAsset(R.assetsImagesRangeBoxTwo);
   }
 
   Future _loadTipAnswer() async {

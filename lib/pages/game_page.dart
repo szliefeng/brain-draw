@@ -1,4 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
+import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/dialog/remove_ad_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
@@ -398,7 +399,7 @@ class _FlareGameViewState extends State<FlareGameView> {
   @override
   Widget build(BuildContext context) {
     return Consumer<GameModel>(builder: (context, model, child) {
-      if (model.isShowHitAnimation()) {
+      if (model.isShowHitAnimation() && isRelease) {
         MusicPlayUtil.onceVibration(context);
       }
 
