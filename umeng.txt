@@ -40,3 +40,9 @@ setting_feedback,点击去反馈按钮,0
 setting_close,点击关闭按钮,0
 click_tutorial_close,关闭教程,0
 
+
+///素材大小宽高比是360 ：430。底部透明，素材可以直接上传到TB，命名示例 1。月亮 答案是moon  状态前 moon_normal  状态后 moon_correct
+///命名示例 2。红酒杯 答案是 wine glass  状态前 wine_glass_normal  状态后 wine_glass_correct
+///每一关的素材都需要上传一张到蓝湖，标注有效范围以及当前关卡画笔颜色。
+///部分关卡需要重新手绘答案，手绘答案按照实体部分去画。大小为 500 * 500 ，底部透明，画笔最大宽度为30。目前是描边的画法。
+

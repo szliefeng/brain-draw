@@ -228,6 +228,7 @@ PODS:
     - Flutter
   - device_info (0.0.1):
     - Flutter
+  - FBSDKCoreKit/Basics (7.0.1)
   - Firebase/Core (6.27.0):
     - Firebase/CoreOnly
     - FirebaseAnalytics (= 6.6.1)
@@ -288,12 +289,22 @@ PODS:
   - Flutter (1.0.0)
   - flutter_ad_manager_plugin (0.0.1):
     - Flutter
+  - flutter_qxplay_plugin (1.1.2):
+    - Flutter
+    - YF_FineAdSDK/AdMob (= 5006)
+    - YF_FineAdSDK/Facebook (= 5006)
+    - YF_FineAdSDK/FBBidding (= 5006)
+    - YF_FineAdSDK/IronSource (= 5006)
+    - YF_FineAdSDK/UnityAds (= 5006)
+    - YF_FineAdSDK/Vungle (= 5006)
+    - YF_FineAdSDK/windhunter (= 5006)
   - flutter_umplus (0.0.1):
     - Flutter
-    - UMCAnalytics
     - UMCCommon
     - UMCCommonLog
     - UMCErrorCatch
+  - Google-Mobile-Ads-SDK (7.57.0):
+    - GoogleAppMeasurement (~> 6.0)
   - GoogleAppMeasurement (6.6.1):
     - GoogleUtilities/AppDelegateSwizzler (~> 6.0)
     - GoogleUtilities/MethodSwizzler (~> 6.0)
@@ -350,6 +361,7 @@ PODS:
   - GTMSessionFetcher/Core (1.4.0)
   - in_app_purchase (0.0.1):
     - Flutter
+  - IronSourceSDK (6.16.0.0)
   - launch_review (0.0.1):
     - Flutter
   - leveldb-library (1.22)
@@ -377,8 +389,6 @@ PODS:
   - tflite (1.0.6):
     - Flutter
     - TensorFlowLite
-  - UMCAnalytics (6.1.0):
-    - UMCCommon
   - UMCCommon (2.1.4)
   - UMCCommonLog (1.0.0)
   - UMCErrorCatch (1.0.0):
@@ -389,6 +399,52 @@ PODS:
     - Flutter
   - url_launcher_web (0.0.1):
     - Flutter
+  - vibration (1.4.0):
+    - Flutter
+  - VungleSDK-iOS (6.5.3)
+  - YF_Core (1.0.7):
+    - YF_Utils (~> 1.0.5)
+  - YF_Data (1.1.1):
+    - YF_Core
+  - YF_Facebook (5.8.0):
+    - FBSDKCoreKit/Basics
+  - YF_FBBiddingKit (2.0.0)
+  - YF_FineAdSDK/AdMob (5006):
+    - Google-Mobile-Ads-SDK (= 7.57.0)
+    - YF_Core
+    - YF_Data
+    - YF_Utils
+  - YF_FineAdSDK/Facebook (5006):
+    - YF_Core
+    - YF_Data
+    - YF_Facebook (= 5.8.0)
+    - YF_Utils
+  - YF_FineAdSDK/FBBidding (5006):
+    - YF_Core
+    - YF_Data
+    - YF_FBBiddingKit (= 2.0.0)
+    - YF_Utils
+  - YF_FineAdSDK/IronSource (5006):
+    - IronSourceSDK (= 6.16.0.0)
+    - YF_Core
+    - YF_Data
+    - YF_Utils
+  - YF_FineAdSDK/UnityAds (5006):
+    - YF_Core
+    - YF_Data
+    - YF_Unity (= 3.4.2)
+    - YF_Utils
+  - YF_FineAdSDK/Vungle (5006):
+    - VungleSDK-iOS (= 6.5.3)
+    - YF_Core
+    - YF_Data
+    - YF_Utils
+  - YF_FineAdSDK/windhunter (5006):
+    - YF_Core
+    - YF_Data
+    - YF_Utils
+  - YF_Unity (3.4.2)
+  - YF_Utils (1.0.5)
 
 DEPENDENCIES:
   - audioplayers (from `.symlinks/plugins/audioplayers/ios`)
@@ -400,6 +456,7 @@ DEPENDENCIES:
   - firebase_storage (from `.symlinks/plugins/firebase_storage/ios`)
   - Flutter (from `Flutter`)
   - flutter_ad_manager_plugin (from `.symlinks/plugins/flutter_ad_manager_plugin/ios`)
+  - flutter_qxplay_plugin (from `.symlinks/plugins/flutter_qxplay_plugin/ios`)
   - flutter_umplus (from `.symlinks/plugins/flutter_umplus/ios`)
   - in_app_purchase (from `.symlinks/plugins/in_app_purchase/ios`)
   - launch_review (from `.symlinks/plugins/launch_review/ios`)
@@ -414,11 +471,13 @@ DEPENDENCIES:
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
   - url_launcher_macos (from `.symlinks/plugins/url_launcher_macos/ios`)
   - url_launcher_web (from `.symlinks/plugins/url_launcher_web/ios`)
+  - vibration (from `.symlinks/plugins/vibration/ios`)
 
 SPEC REPOS:
   trunk:
     - abseil
     - BoringSSL-GRPC
+    - FBSDKCoreKit
     - Firebase
     - FirebaseAnalytics
     - FirebaseCore
@@ -426,6 +485,7 @@ SPEC REPOS:
     - FirebaseFirestore
     - FirebaseInstallations
     - FirebaseStorage
+    - Google-Mobile-Ads-SDK
     - GoogleAppMeasurement
     - GoogleDataTransport
     - GoogleDataTransportCCTSupport
@@ -433,14 +493,22 @@ SPEC REPOS:
     - "gRPC-C++"
     - gRPC-Core
     - GTMSessionFetcher
+    - IronSourceSDK
     - leveldb-library
     - nanopb
     - PromisesObjC
     - TensorFlowLite
-    - UMCAnalytics
     - UMCCommon
     - UMCCommonLog
     - UMCErrorCatch
+    - VungleSDK-iOS
+    - YF_Core
+    - YF_Data
+    - YF_Facebook
+    - YF_FBBiddingKit
+    - YF_FineAdSDK
+    - YF_Unity
+    - YF_Utils
 
 EXTERNAL SOURCES:
   audioplayers:
@@ -461,6 +529,8 @@ EXTERNAL SOURCES:
     :path: Flutter
   flutter_ad_manager_plugin:
     :path: ".symlinks/plugins/flutter_ad_manager_plugin/ios"
+  flutter_qxplay_plugin:
+    :path: ".symlinks/plugins/flutter_qxplay_plugin/ios"
   flutter_umplus:
     :path: ".symlinks/plugins/flutter_umplus/ios"
   in_app_purchase:
@@ -489,6 +559,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/url_launcher_macos/ios"
   url_launcher_web:
     :path: ".symlinks/plugins/url_launcher_web/ios"
+  vibration:
+    :path: ".symlinks/plugins/vibration/ios"
 
 SPEC CHECKSUMS:
   abseil: 6c8eb7892aefa08d929b39f9bb108e5367e3228f
@@ -497,6 +569,7 @@ SPEC CHECKSUMS:
   cloud_firestore: 4cc700e236ebfe2d5d980e49cb066d202cfee0e9
   cloud_firestore_web: 9ec3dc7f5f98de5129339802d491c1204462bfec
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
+  FBSDKCoreKit: 9cc05bec0568a5955c82eb59ae95da0fe125b88d
   Firebase: fc4cbf6f1592636431821ef9a3c557e4dfd9f268
   firebase_core: 335c02abd48672b7c83c683df833d0488a72e73e
   firebase_core_web: d501d8b946b60c8af265428ce483b0fff5ad52d1
@@ -509,7 +582,9 @@ SPEC CHECKSUMS:
   FirebaseStorage: af7bdbd12177cf567df00904e3e3a93704f25b15
   Flutter: 0e3d915762c693b495b44d77113d4970485de6ec
   flutter_ad_manager_plugin: d4c5b9fa4541444b8b5f2ab9c84ec90419705ce9
-  flutter_umplus: be1f2b751dd6110757509fa57c1ffb12edb1c2b2
+  flutter_qxplay_plugin: 612c3da1ec95e523d2c9b257905174fba3fdbac7
+  flutter_umplus: 220a58686c6deaf10edc4bdf4285622f33d5a276
+  Google-Mobile-Ads-SDK: ec897018b9ab9b447e7aa4876e7f75aba13ba2de
   GoogleAppMeasurement: 2fd5c5a56c069db635c8e7b92d4809a9591d0a69
   GoogleDataTransport: 9a8a16f79feffc7f42096743de2a7c4815e84020
   GoogleDataTransportCCTSupport: 489c1265d2c85b68187a83a911913d190012158d
@@ -518,6 +593,7 @@ SPEC CHECKSUMS:
   gRPC-Core: 4afa11bfbedf7cdecd04de535a9e046893404ed5
   GTMSessionFetcher: 6f5c8abbab8a9bce4bb3f057e317728ec6182b10
   in_app_purchase: 3e2155afa9d03d4fa32d9e62d567885080ce97d6
+  IronSourceSDK: 60f16cbdc91777e554f110a4d556c6aec2347609
   launch_review: 75d5a956ba8eaa493e9c9d4bf4c05e505e8d5ed0
   leveldb-library: 55d93ee664b4007aac644a782d11da33fba316f7
   nanopb: c43f40fadfe79e8b8db116583945847910cbabc9
@@ -531,13 +607,21 @@ SPEC CHECKSUMS:
   shared_preferences_web: 141cce0c3ed1a1c5bf2a0e44f52d31eeb66e5ea9
   TensorFlowLite: 8b9dc4eb32eac0f8cb660c66bca7604da56dcc5a
   tflite: 487522100c94a00c227074f4f1cd5372c75ba961
-  UMCAnalytics: 3503f179f7af932b30af9ac161ac11fb48fa72b6
   UMCCommon: b0703b0053323f598e01670ea702b8eb1e66e611
   UMCCommonLog: 05a2d5de21858e3d870551562cff405c1366d244
   UMCErrorCatch: 51f1b68f920233e90a3fa6d51f0456174507ec78
   url_launcher: 6fef411d543ceb26efce54b05a0a40bfd74cbbef
   url_launcher_macos: fd7894421cd39320dce5f292fc99ea9270b2a313
   url_launcher_web: e5527357f037c87560776e36436bf2b0288b965c
+  vibration: 2275f5e3ab5da73de1d948dc96c026799e08ff6d
+  VungleSDK-iOS: f54778abc3ebe6542e1000e5a83e5e35716e0d09
+  YF_Core: a6f76957919e940faa0645602f5ee4fab8d7f6e1
+  YF_Data: 77b2b051f1ecd6e6757ef47ad3e12584a087e0b8
+  YF_Facebook: ff411f818e9cf0a790ac9912727224d357e18966
+  YF_FBBiddingKit: cdb2130013fd20329fbb5f6c27399cc3d0c8648b
+  YF_FineAdSDK: 3177476d448f33dc5b3dc05bbdb6c93ef5772663
+  YF_Unity: bd7d32872458abca6544ed0e1171cbcd71d0e995
+  YF_Utils: 04ff6a3af731606c161745051fdd70ec2e1d586d
 
 PODFILE CHECKSUM: c1b34269bf95e90b6647bf1a6afe1ab381fe5ad6
 

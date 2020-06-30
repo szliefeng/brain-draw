@@ -15,7 +15,7 @@ class GlobalModel with ChangeNotifier {
 
   set isVibration(bool b) {
     this._isVibration = b;
-    logic.changePlayMusic(b);
+    logic.changeVibration(b);
     notifyListeners();
   }
 

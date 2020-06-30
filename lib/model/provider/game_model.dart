@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -49,7 +50,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ui.Image tipAnswerImage;
 
   ///提示范围框的image
-  ui.Image rangeBoxImage;
+  ui.Image rangeBoxImage1;
   ui.Image rangeBoxImage2;
 
   GameModel(BuildContext context) {
@@ -64,7 +65,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   Future loadRangeBoxImage() async {
-    rangeBoxImage = await ImageUtils.getImageAsset(R.assetsImagesRangeBoxOne);
+    rangeBoxImage1 = await ImageUtils.getImageAsset(R.assetsImagesRangeBoxOne);
     rangeBoxImage2 = await ImageUtils.getImageAsset(R.assetsImagesRangeBoxTwo);
   }
 
@@ -183,6 +184,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     umengEvent(name: "next_level", label: "curLevel $_customsPass");
     FlutterUmplus.finishLevel("$_customsPass");
+
+    //TODO 当在第三关的时候要弹出一个去评价的弹窗。
+//    if(_customsPass == 2){
+//      await showRatingDialog(context);
+//    }
 
     _gameStatus = GameStatus.normal;
     _customsPass++;

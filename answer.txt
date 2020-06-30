@@ -1,26 +1,26 @@
 aircraft carrier	航空母舰    海面上方有战斗机，战斗机可以给个着急的表情，让用户想象没油，下面是大海，要求画航空母舰或者大船类的。
 airplane 	飞机     刻画一个小屁孩在天上要掉下来的画面，这个时候需要画一个小飞机去接住他
-alarm clock 	闹钟
+alarm clock 	闹钟      已解决
 ambulance	救护车   刻画一个躺在担架上的卡通形象，此时需要画救护车。
 angel	天使        右边画一个恶魔，俗称左边天使右边恶魔。
 animal migration	动物迁徙
 ant	蚂蚁             画一群蚂蚁在运东西，此时中间有一个木棍类型的东西，前面有一只蚂蚁很费力的去拉它，表情主要给到前面的蚂蚁。
 anvil	铁砧
-apple	苹果
+apple	苹果         已解决
 arm	手臂             刻画一个残疾人就可以了。主要是加表情。
 asparagus	芦笋
 axe	斧               以lol 狂战士为原型，给出一个斧头，但不要太明显让用户知道他是有两个斧头的。
 backpack	背包      刻画一个小学生去上学，然后突然很急的样子。原来是背包忘记拿了。
-banana	香蕉
+banana	香蕉          已解决
 bandage	绷带          就一个小孩子手出血了在哭。
 barn	谷仓          刻画一堆粮食和一个农民，农民表现出很难受的表情，原来是粮食没地方放。
 baseball bat	棒球棒   刻画对面一个人掷球，然后还有一个人正对着表现很紧张的样子。
 baseball	棒球      刻画一个人拿着棒球棒，很失落的张开手对着另一个同伴，主要表现带了棒球棒但没有棒球的感觉。
-basket	篮子
-basketball	篮球
-bat	蝙蝠
-bathtub	浴缸
-beach	海滩
+basket	篮子        刻画地上散落一堆水果，一个人表情很沮丧的样子。
+basketball	篮球      已解决
+bat	蝙蝠            以蝙蝠侠为创意创作，有一个batman的字样，然后可以有问号的标记，来表现出蝙蝠侠不见了的感觉。
+bathtub	浴缸        刻画一个人在浴室里，可以加入花洒。这个人有点不开心，身上有一点泡沫，此时需要给他一个浴缸让他开心。
+beach	海滩        刻画一个椰子树，然后两个人跑过来旅游的感觉，此时表情很惊讶和沮丧，表示沙滩都不见了。土地可以画出明显不是沙滩的土地。
 bear	熊
 beard	胡子
 bed	床上
@@ -35,7 +35,7 @@ blackberry	黑莓
 blueberry	蓝莓
 book	书
 boomerang	回飞棒
-bottlecap	bottlecap
+bottlecap	瓶盖
 bowtie	领结
 bracelet	手镯
 brain	大脑

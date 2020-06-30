@@ -27,7 +27,7 @@ class GameProfileBean {
 
   @override
   String toString() {
-    return 'GameProfileBean{answer.txt: $answer, animationEffect: $animationEffect, drawColor: $drawColor, tipAnswer: $tipAnswer rectScope: $rectScope}';
+    return 'GameProfileBean{answer.txt: $answer, animationEffect: $animationEffect, drawColor: $drawColor, answerColor: $answerColor tipAnswer: $tipAnswer rectScope: $rectScope}';
   }
 }
 
@@ -45,7 +45,7 @@ class RectScope {
   }
 }
 
- final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListView<GameProfileBean>([
+final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListView<GameProfileBean>([
   GameProfileBean(["apple"], "assets/animations/apple.flr", RectScope(133, 24, 200, 200), "assets/answers/apple.png",
       Color(0xffFF0000), Colors.black),
   GameProfileBean(["sun"], "assets/animations/sun.flr", RectScope(152, 19, 205, 205), "assets/answers/sun.png",
@@ -68,8 +68,8 @@ class RectScope {
       "assets/answers/wine_glass.png", Color(0xffFF2B73), Color(0xff727272)),
   GameProfileBean(["basketball"], "assets/animations/basketball_normal.png", RectScope(53, 71, 255, 255),
       "assets/answers/basketball.png", Color(0xffD90000), Color(0xffD9D9D9)),
-  GameProfileBean(["moon","circle"], "assets/animations/moon_normal.png", RectScope(22, 44, 255, 255), "assets/answers/moon.png",
-      Color(0xffFFD800), Color(0xff727272)),
+  GameProfileBean(["moon", "circle"], "assets/animations/moon_normal.png", RectScope(22, 44, 255, 255),
+      "assets/answers/moon.png", Color(0xffFFD800), Color(0xff727272)),
   GameProfileBean(["television", "square"], "assets/animations/television_normal.png", RectScope(20, 106, 255, 255),
       "assets/answers/television.png", Color(0xff000000), Color(0xff727272)),
   GameProfileBean(["wristwatch"], "assets/animations/wristwatch_normal.png", RectScope(104, 0, 255, 255),
@@ -80,16 +80,16 @@ class RectScope {
       Color(0xff000000), Color(0xffFF0000)),
   GameProfileBean(["alarm clock"], "assets/animations/alarm_clock_normal.png", RectScope(108, 88, 255, 255),
       "assets/answers/alarm_clock.png", Color(0xffFF0000), Color(0xffd9d9d9)),
-   GameProfileBean(["nose"], "assets/animations/nose_normal.png", RectScope(92, 127, 176, 176),
-       "assets/answers/nose.png", Color(0xffFFB616), Color(0xffd6d6d6)),
-   GameProfileBean(["tennis racquet"], "assets/animations/tennis_racquet_normal.png", RectScope(102, 20, 255, 255),
-       "assets/answers/tennis_racquet.png", Color(0xff3F8DD6), Color(0xffd6d6d6)),
-   GameProfileBean(["mouth"], "assets/animations/mouth_normal.png", RectScope(92, 127, 176, 176),
-       "assets/answers/mouth.png", Color(0xffF2413E), Color(0xffd6d6d6)),
-   GameProfileBean(["toothpaste"], "assets/animations/toothpaste_normal.png", RectScope(105, 56, 255, 255),
-       "assets/answers/toothpaste.png", Color(0xffF2413E), Color(0xffd6d6d6)),
-   GameProfileBean(["sock"], "assets/animations/sock_normal.png", RectScope(41, 88, 255, 255),
-       "assets/answers/sock.png", Color(0xffF2413E), Color(0xffd6d6d6)),
-   GameProfileBean(["traffic light","circle"], "assets/animations/traffic_light_normal.png", RectScope(47, 5, 255, 255),
-       "assets/answers/traffic_light.png", Color(0xffFBD42F), Color(0xffd6d6d6)),
+  GameProfileBean(["nose"], "assets/animations/nose_normal.png", RectScope(92, 127, 176, 176),
+      "assets/answers/nose.png", Color(0xffFFB616), Color(0xffd6d6d6)),
+  GameProfileBean(["tennis racquet"], "assets/animations/tennis_racquet_normal.png", RectScope(102, 20, 255, 255),
+      "assets/answers/tennis_racquet.png", Color(0xff3F8DD6), Color(0xffd6d6d6)),
+  GameProfileBean(["mouth", "banana", "boomerang", "canoe"], "assets/animations/mouth_normal.png",
+      RectScope(92, 127, 176, 176), "assets/answers/mouth.png", Color(0xffF2413E), Color(0xffd6d6d6)),
+  GameProfileBean(["toothpaste"], "assets/animations/toothpaste_normal.png", RectScope(105, 56, 255, 255),
+      "assets/answers/toothpaste.png", Color(0xffF2413E), Color(0xffd6d6d6)),
+  GameProfileBean(["sock"], "assets/animations/sock_normal.png", RectScope(41, 88, 255, 255), "assets/answers/sock.png",
+      Color(0xffF2413E), Color(0xffd6d6d6)),
+  GameProfileBean(["traffic light", "circle"], "assets/animations/traffic_light_normal.png", RectScope(47, 5, 255, 255),
+      "assets/answers/traffic_light.png", Color(0xffFBD42F), Color(0xffd6d6d6)),
 ]);

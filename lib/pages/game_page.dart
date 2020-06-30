@@ -348,8 +348,8 @@ class _PenAnimationWidgetState extends State<PenAnimationWidget> with SingleTick
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 500));
-    _animation = Tween(begin: -1 / 12, end: 1 / 12).animate(_controller);
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 300));
+    _animation = Tween(begin: 0.03, end: 1 / 12).animate(_controller);
     _controller.repeat(reverse: true);
   }
 
@@ -399,9 +399,10 @@ class _FlareGameViewState extends State<FlareGameView> {
   @override
   Widget build(BuildContext context) {
     return Consumer<GameModel>(builder: (context, model, child) {
-      if (model.isShowHitAnimation() && isRelease) {
-        MusicPlayUtil.onceVibration(context);
-      }
+      //TODO 有些关卡要播放一次震动
+//      if (model.isShowHitAnimation() && isRelease) {
+//        MusicPlayUtil.onceVibration(context);
+//      }
 
       return AnimatedSwitcher(
         key: model.gameEffectKey,

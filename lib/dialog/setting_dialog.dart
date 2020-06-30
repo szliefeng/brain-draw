@@ -33,10 +33,7 @@ class _SettingDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              constraints: BoxConstraints(
-                maxHeight: 420,
-                maxWidth: 332
-              ),
+              constraints: BoxConstraints(maxHeight: 420, maxWidth: 332),
               margin: EdgeInsets.symmetric(horizontal: 14),
               child: Stack(
                 fit: StackFit.loose,
@@ -72,6 +69,7 @@ class _SettingDialog extends StatelessWidget {
                                   builder: (context, isPlay, child) => GestureDetector(
                                         onTap: () {
                                           umengEvent(name: "setting_play_music", label: "${!isPlay}");
+                                          debugPrint("isPlay --> ${isPlay}");
                                           Provider.of<GlobalModel>(context, listen: false).isPlayMusic = !isPlay;
                                         },
                                         child: Image.asset(
@@ -86,7 +84,7 @@ class _SettingDialog extends StatelessWidget {
                           InkWell(
                             onTap: () {
                               umengEvent(name: "setting_rating");
-                              LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1504644368");
+                              LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1519040487");
                             },
                             child: Row(
                               children: [
