@@ -186,9 +186,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     FlutterUmplus.finishLevel("$_customsPass");
 
     //TODO 当在第三关的时候要弹出一个去评价的弹窗。
-//    if(_customsPass == 2){
-//      await showRatingDialog(context);
-//    }
+    if (_customsPass == 2) {
+      await showRatingDialog(context);
+    }
 
     _gameStatus = GameStatus.normal;
     _customsPass++;

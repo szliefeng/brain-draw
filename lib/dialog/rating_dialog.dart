@@ -1,4 +1,7 @@
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:launch_review/launch_review.dart';
 
@@ -7,7 +10,6 @@ Future showRatingDialog(BuildContext context) async {
   return await showAnimDialog(
     animType: DialogAnimType.scale,
     context: context,
-    barrierColor: Color(0xe6ffffff),
     builder: (context) => WillPopScope(
       child: _RatingDialog(),
       onWillPop: () async => false,
@@ -19,21 +21,68 @@ class _RatingDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomPadding: false,
-      backgroundColor: Colors.transparent,
-      body: Container(
-        alignment: Alignment.center,
-        child: GestureDetector(
-          onTap: (){
-            LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1519040487");
-          },
-          child: Container(
-            width: 300,
-            height: 300,
-            color: Colors.blue,
-          ),
-        ),
-      ),
-    );
+        backgroundColor: Colors.transparent,
+        body: Container(
+            alignment: Alignment(0.0, 0.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                    constraints: BoxConstraints(maxHeight: 460, maxWidth: 332),
+                    margin: EdgeInsets.symmetric(horizontal: 14),
+                    child: Stack(
+                      fit: StackFit.loose,
+                      children: [
+                        Align(alignment: Alignment.center, child: Image.asset(R.assetsImagesRatingDialogBg)),
+                        Align(
+                          alignment: Alignment(0.0, 0.7),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text("INVITATION LETTER",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(fontSize: 23, color: Colors.black, fontFamily: "baloob")),
+                              SizedBox(height: 9),
+                              Text(
+                                "if you like our app,please take a \nmoment to rate it.",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: 14, color: Colors.black, fontWeight: FontWeight.w400),
+                              ),
+                              SizedBox(height: 34),
+                              ClickScaleWidget(
+                                onTap: () {
+                                  LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1519040487");
+                                },
+                                width: 200,
+                                height: 77,
+                                scale: 0.9,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                      image: DecorationImage(image: AssetImage(R.assetsImagesRatingDialogGoNow))),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    "GO NOW",
+                                    style: TextStyle(fontSize: 20, color: Colors.white, fontFamily: "baloob"),
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    )),
+                SizedBox(height: 18),
+                ClickScaleWidget(
+                    onTap: () {
+                      umengEvent(name: "rating_close");
+                      Navigator.of(context).pop();
+                    },
+                    width: 44,
+                    height: 44,
+                    scale: 0.9,
+                    child: Image.asset(R.assetsImagesSettingClose, width: 44, height: 44))
+              ],
+            )));
   }
 }
