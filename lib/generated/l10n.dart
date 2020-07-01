@@ -612,6 +612,36 @@ class S {
       args: [],
     );
   }
+
+  /// `INVITATION LETTER`
+  String get invitationLetter {
+    return Intl.message(
+      'INVITATION LETTER',
+      name: 'invitationLetter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `if you like our app,please take a \nmoment to rate it.`
+  String get rating_dialog_text {
+    return Intl.message(
+      'if you like our app,please take a \nmoment to rate it.',
+      name: 'rating_dialog_text',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `GO NOW`
+  String get ratingGoNow {
+    return Intl.message(
+      'GO NOW',
+      name: 'ratingGoNow',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

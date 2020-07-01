@@ -79,9 +79,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   Future _loadGameProfile() async {
     var sp = await SpUtil.getInstance();
     _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-    umengEvent(name: "start_level", label: "$_customsPass");
     FlutterUmplus.startLevel("$_customsPass");
     _gameProfile = gameProfileList[_customsPass];
+    umengEvent(name: "start_level_v2", label: "${_gameProfile.umentTag}");
     await _loadTipAnswer();
     paintBoardModel.gameModel = this;
     paintBoardModel.color = _gameProfile.drawColor;
@@ -143,21 +143,21 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       ///表示答案正确
       if (checkRange) {
         ///表示位置也正确
-        umengEvent(name: "game_correct", label: "$_customsPass");
+        umengEvent(name: "game_correct_v2", label: "${_gameProfile.umentTag}");
         _gameStatus = GameStatus.correct;
         paintBoardModel.lock = true;
         _hintCount = 2;
         onClear();
       } else {
         ///表示位置错误
-        umengEvent(name: "game_correct_but_location_wrong", label: "$_customsPass");
+        umengEvent(name: "game_correct_but_location_wrong_v2", label: "${_gameProfile.umentTag}");
         _showDrawTip(DrawTipStatus.correctButLocationWrong);
         _gameStatus = GameStatus.error;
         notifyListeners();
       }
     } else {
       ///表示答案错误
-      umengEvent(name: "game_wrong", label: "$_customsPass");
+      umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
       _showDrawTip(DrawTipStatus.wrong);
       _gameStatus = GameStatus.error;
       notifyListeners();
@@ -175,6 +175,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///下一个关卡
   void nextLevel(BuildContext context) async {
+    FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
+
     if (_isAllPassCustoms()) {
       ///表示已通关。
       umengEvent(name: "have_customs_clearance");
@@ -182,8 +184,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       return;
     }
 
-    umengEvent(name: "next_level", label: "curLevel $_customsPass");
-    FlutterUmplus.finishLevel("$_customsPass");
+    umengEvent(name: "next_level_v2", label: "curLevel ${_gameProfile.umentTag}");
 
     //TODO 当在第三关的时候要弹出一个去评价的弹窗。
     if (_customsPass == 2) {
@@ -249,7 +250,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
 
     _hintCount--;
-    umengEvent(name: "game_using_tips", label: "$_customsPass remaining $_hintCount");
+    umengEvent(name: "game_using_tips_v2", label: "${_gameProfile.umentTag} remaining $_hintCount");
+
     paintBoardModel.notifyListeners();
     //第二次提示答案后正确答案已经出来了，此时清除用户画板显示正确答案。
     if (_hintCount == 0) {

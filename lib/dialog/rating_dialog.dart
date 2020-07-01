@@ -1,4 +1,5 @@
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
@@ -40,18 +41,19 @@ class _RatingDialog extends StatelessWidget {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text("INVITATION LETTER",
+                              Text(S.of(context).invitationLetter,
                                   textAlign: TextAlign.center,
                                   style: TextStyle(fontSize: 23, color: Colors.black, fontFamily: "baloob")),
                               SizedBox(height: 9),
                               Text(
-                                "if you like our app,please take a \nmoment to rate it.",
+                                S.of(context).rating_dialog_text,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(fontSize: 14, color: Colors.black, fontWeight: FontWeight.w400),
                               ),
                               SizedBox(height: 34),
                               ClickScaleWidget(
                                 onTap: () {
+                                  umengEvent(name: "rating_go_now");
                                   LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1519040487");
                                 },
                                 width: 200,
@@ -62,7 +64,7 @@ class _RatingDialog extends StatelessWidget {
                                       image: DecorationImage(image: AssetImage(R.assetsImagesRatingDialogGoNow))),
                                   alignment: Alignment.center,
                                   child: Text(
-                                    "GO NOW",
+                                    S.of(context).ratingGoNow,
                                     style: TextStyle(fontSize: 20, color: Colors.white, fontFamily: "baloob"),
                                   ),
                                 ),

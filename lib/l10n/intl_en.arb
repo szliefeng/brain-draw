@@ -56,5 +56,8 @@
   "setting_music": "Music",
   "setting_rating": "Rating",
   "setting_feedback": "Feedback",
-  "justDrawMissing": "Just draw what's \nmissing"
+  "justDrawMissing": "Just draw what's \nmissing",
+  "invitationLetter": "INVITATION LETTER",
+  "rating_dialog_text": "if you like our app,please take a \nmoment to rate it.",
+  "ratingGoNow": "GO NOW"
 }
