@@ -179,7 +179,7 @@ lollipop	棒棒糖
 mailbox	邮箱
 map	地图
 marker	标记
-matches	匹配
+matches	火柴
 megaphone	扩音器
 mermaid	美人鱼
 microphone	麦克风

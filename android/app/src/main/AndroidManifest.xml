@@ -63,6 +63,15 @@
             android:name="SHOW_AGE_POLICY"
             android:value="no" />
 
+        <receiver
+            android:name="com.adjust.sdk.AdjustReferrerReceiver"
+            android:permission="android.permission.INSTALL_PACKAGES"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="com.android.vending.INSTALL_REFERRER" />
+            </intent-filter>
+        </receiver>
+
 
         <activity
             android:name="com.game.brain.draw.MainActivity"

@@ -11,15 +11,13 @@ class FlareView extends StatefulWidget {
 
   final FlareControls controls;
 
-  FlareView(this.assetName, {this.nextPlayAnimationName,this.controls})
-      : assert(assetName != null);
+  FlareView(this.assetName, {this.nextPlayAnimationName, this.controls}) : assert(assetName != null);
 
   @override
   _FlareViewState createState() => _FlareViewState();
 }
 
 class _FlareViewState extends State<FlareView> {
-
   @override
   Widget build(BuildContext context) {
     debugPrint("AnimationName --> ${widget.nextPlayAnimationName}");

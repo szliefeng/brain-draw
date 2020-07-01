@@ -7,10 +7,10 @@ import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:path_drawing/path_drawing.dart';
 
 import 'package:provider/provider.dart';
 
@@ -26,6 +26,9 @@ import 'package:flutter_umplus/flutter_umplus.dart';
 enum GameStatus { normal, error, correct }
 
 enum DrawTipStatus { noTip, wrong, correctButLocationWrong }
+
+const String pathRangeBoxOne = "M242.43,556.4c104.84-5.78,209.92-5.78,314.76,0c5.96,0.33,11.02,4.53,11.29,9.36c5.95,106.21,5.95,212.66,0,318.87c-0.27,4.83-5.34,9.03-11.29,9.36c-104.84,5.78-209.92,5.78-314.76,0c-5.96-0.33-11.02-4.53-11.29-9.36c-5.95-106.21-5.95-212.66,0-318.87C231.41,560.93,236.47,556.73,242.43,556.4z";
+const String pathRangeBoxTwo = "M242.43,136.4c104.84-5.78,209.92-5.78,314.76,0c5.96,0.33,11.02,4.53,11.29,9.36c5.95,106.21,5.95,212.66,0,318.87c-0.27,4.83-5.34,9.03-11.29,9.36c-104.84,5.78-209.92,5.78-314.76,0c-5.96-0.33-11.02-4.53-11.29-9.36c-5.95-106.21-5.95-212.66,0-318.87C231.41,140.93,236.47,136.73,242.43,136.4z";
 
 class GameModel with ChangeNotifier implements PaintBoardListener {
   TfliteUtils _tfliteUtils;
@@ -49,9 +52,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///提示答案的image
   ui.Image tipAnswerImage;
 
-  ///提示范围框的image
-  ui.Image rangeBoxImage1;
-  ui.Image rangeBoxImage2;
+  Path rangeBoxOnePath;
+
+  Path rangeBoxTwoPath;
 
   GameModel(BuildContext context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
@@ -65,8 +68,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   Future loadRangeBoxImage() async {
-    rangeBoxImage1 = await ImageUtils.getImageAsset(R.assetsImagesRangeBoxOne);
-    rangeBoxImage2 = await ImageUtils.getImageAsset(R.assetsImagesRangeBoxTwo);
+    rangeBoxOnePath = parseSvgPathData(pathRangeBoxOne);
+    rangeBoxTwoPath = parseSvgPathData(pathRangeBoxTwo);
   }
 
   Future _loadTipAnswer() async {

@@ -53,6 +53,8 @@ dependencies:
     path: plugins/flutter_umplus
   ##震动
   vibration: ^1.4.0
+  path_drawing: ^0.4.1
+  adjust_sdk: ^4.22.0
 
 
 dev_dependencies:

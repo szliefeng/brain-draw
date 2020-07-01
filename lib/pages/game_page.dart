@@ -74,8 +74,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
           children: [
             Column(
               children: <Widget>[
-                TopBarWidget(),
-                SizedBox(height: 5),
+                SizedBox(height: 69),
                 Expanded(
                   flex: 1,
                   child: Stack(
@@ -102,23 +101,23 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                             )),
                       ),
                       PaintBoard(),
-                      Selector<GameModel, GameStatus>(
-                        selector: (context, model) => model.gameStatus,
-                        builder: (context, status, child) => Offstage(
-                          offstage: status == GameStatus.correct ? false : true,
-                          child: FlareView(
-                            "assets/animations/Customs clearance.flr",
-                            nextPlayAnimationName: "Customs clearance",
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                 ),
-                BottomOperateWidget(),
-                SizedBox(height: 10),
+                SizedBox(height: 130),
                 SizedBox(height: Device.get().isTablet ? 100 : 50)
               ],
+            ),
+            CongratulationsWidget(),
+            Align(
+              alignment: Alignment.topCenter,
+              child: TopBarWidget(),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
+              child: BottomOperateWidget(),
             ),
             Positioned(
               bottom: 10 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
@@ -209,6 +208,39 @@ class BottomOperateWidget extends StatelessWidget {
                 ],
               ),
       ),
+    );
+  }
+}
+
+class CongratulationsWidget extends StatefulWidget {
+  @override
+  _CongratulationsWidgetState createState() => _CongratulationsWidgetState();
+}
+
+class _CongratulationsWidgetState extends State<CongratulationsWidget> {
+  FlareControls _controls;
+
+  @override
+  void initState() {
+    super.initState();
+    _controls = FlareControls();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    var flareView = FlareView(
+      "assets/animations/congratulations.flr",
+      controls: _controls,
+    );
+    return Selector<GameModel, GameStatus>(
+      selector: (context, model) => model.gameStatus,
+      builder: (context, status, child) {
+        var offstage = status == GameStatus.correct ? false : true;
+        if (!offstage) {
+          _controls.play("congratulations", mixSeconds: 0.0);
+        }
+        return Offstage(offstage: offstage, child: flareView);
+      },
     );
   }
 }

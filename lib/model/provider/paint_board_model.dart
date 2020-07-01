@@ -76,9 +76,17 @@ class PaintBoardModel with ChangeNotifier {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
-    _rangeBoxPaint = Paint();
+    _rangeBoxPaint = Paint()
+      ..isAntiAlias = true
+      ..strokeWidth = 6
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
 
-    _rangeBoxStrokePaint = Paint();
+    _rangeBoxStrokePaint = Paint()
+      ..isAntiAlias = true
+      ..color = Colors.black
+      ..style = PaintingStyle.fill
+      ..strokeCap = StrokeCap.round;
 
     _answerPaint = Paint()..color = Color(0xccffffff);
 
@@ -130,16 +138,15 @@ class PaintBoardModel with ChangeNotifier {
             ..style = PaintingStyle.fill
             ..color = _gameModel.gameProfile.drawColor);
       canvas.drawParagraph(_paragraph, Offset(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 28));
-      canvas.drawImageRect(
-          _gameModel.rangeBoxImage1,
-          Rect.fromLTWH(0, 0, _gameModel.rangeBoxImage1.width.toDouble(), _gameModel.rangeBoxImage1.height.toDouble()),
-          Rect.fromLTWH(offsetRect.left, offsetRect.top, offsetRect.width, offsetRect.height),
-          _rangeBoxStrokePaint);
-      canvas.drawImageRect(
-          _gameModel.rangeBoxImage2,
-          Rect.fromLTWH(0, 0, _gameModel.rangeBoxImage1.width.toDouble(), _gameModel.rangeBoxImage1.height.toDouble()),
-          Rect.fromLTWH(offsetRect.left, offsetRect.top, offsetRect.width, offsetRect.height),
-          _rangeBoxPaint..colorFilter = ColorFilter.mode(_gameModel.gameProfile.drawColor, BlendMode.srcATop));
+
+      var matrix4 = Matrix4.identity();
+      matrix4.translate(offsetRect.left, offsetRect.top);
+      matrix4.scale(offsetRect.width / 360, offsetRect.height / 360);
+//      var transform = _gameModel.rangeBoxOnePath.transform(matrix4.storage);
+//      canvas.drawPath(transform, _rangeBoxStrokePaint);
+
+      var transform2 = _gameModel.rangeBoxTwoPath.transform(matrix4.storage);
+      canvas.drawPath(transform2, _rangeBoxPaint..color = _gameModel.gameProfile.drawColor);
     }
   }
 
