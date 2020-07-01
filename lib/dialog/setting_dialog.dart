@@ -40,7 +40,7 @@ class _SettingDialog extends StatelessWidget {
                 children: [
                   Align(alignment: Alignment.center, child: Image.asset(R.assetsImagesSettingBg)),
                   Align(
-                    alignment: Alignment(0.0, -0.85),
+                    alignment: Alignment(0.0, -0.82),
                     child: Text(
                       S.of(context).setting_set_up,
                       style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: "baloob"),

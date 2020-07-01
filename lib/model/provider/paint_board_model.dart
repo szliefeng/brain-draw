@@ -53,8 +53,6 @@ class PaintBoardModel with ChangeNotifier {
 
   GameModel _gameModel;
 
-  ui.Paragraph _paragraph;
-
   PaintBoardModel() {
     _init();
   }
@@ -78,31 +76,18 @@ class PaintBoardModel with ChangeNotifier {
 
     _rangeBoxPaint = Paint()
       ..isAntiAlias = true
-      ..strokeWidth = 6
+      ..strokeWidth = 8
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
     _rangeBoxStrokePaint = Paint()
       ..isAntiAlias = true
       ..color = Colors.black
-      ..style = PaintingStyle.fill
+      ..strokeWidth = 12
+      ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
     _answerPaint = Paint()..color = Color(0xccffffff);
-
-    initParagraph();
-  }
-
-  void initParagraph() {
-    ui.ParagraphBuilder pb = ui.ParagraphBuilder(ui.ParagraphStyle(
-      textAlign: TextAlign.center,
-      fontFamily: "baloob",
-      fontSize: 18,
-    ))
-      ..pushStyle(ui.TextStyle(color: Colors.white))
-      ..addText("RANGE");
-    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: 70);
-    _paragraph = pb.build()..layout(pc);
   }
 
   void onDraw(Canvas canvas, Size size) {
@@ -130,23 +115,26 @@ class PaintBoardModel with ChangeNotifier {
       var gameSize = _gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.offsetRect(_size, gameSize, conversionRect);
-      canvas.drawRRect(
-          RRect.fromRectAndRadius(
-              Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 28, 70, 30),
-              Radius.circular(5)),
-          Paint()
-            ..style = PaintingStyle.fill
-            ..color = _gameModel.gameProfile.drawColor);
-      canvas.drawParagraph(_paragraph, Offset(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 28));
+      //只显示一次
+      if (_gameModel.paragraph != null && _gameModel.isShowRangeBoxText) {
+        debugPrint("draw text");
+        canvas.drawRRect(
+            RRect.fromRectAndRadius(
+                Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 28, 70, 30),
+                Radius.circular(5)),
+            Paint()
+              ..style = PaintingStyle.fill
+              ..color = _gameModel.gameProfile.drawColor);
+        canvas.drawParagraph(
+            _gameModel.paragraph, Offset(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 28));
+      }
 
       var matrix4 = Matrix4.identity();
       matrix4.translate(offsetRect.left, offsetRect.top);
-      matrix4.scale(offsetRect.width / 360, offsetRect.height / 360);
-//      var transform = _gameModel.rangeBoxOnePath.transform(matrix4.storage);
-//      canvas.drawPath(transform, _rangeBoxStrokePaint);
-
-      var transform2 = _gameModel.rangeBoxTwoPath.transform(matrix4.storage);
-      canvas.drawPath(transform2, _rangeBoxPaint..color = _gameModel.gameProfile.drawColor);
+      matrix4.scale(offsetRect.width / 520, offsetRect.height / 520);
+      var transform = _gameModel.rangeBoxPath.transform(matrix4.storage);
+      canvas.drawPath(transform, _rangeBoxStrokePaint);
+      canvas.drawPath(transform, _rangeBoxPaint..color = _gameModel.gameProfile.drawColor);
     }
   }
 
@@ -168,8 +156,9 @@ class PaintBoardModel with ChangeNotifier {
       canvas.drawImageRect(
           _gameModel.tipAnswerImage,
           Rect.fromLTWH(0, 0, _gameModel.tipAnswerImage.width.toDouble(), _gameModel.tipAnswerImage.height.toDouble()),
-          Rect.fromLTWH(dstRect.left + dstRect.width * 0.15, dstRect.top + dstRect.height * 0.15, dstRect.width * 0.7,
-              dstRect.height * 0.7),
+//          Rect.fromLTWH(dstRect.left + dstRect.width * 0.15, dstRect.top + dstRect.height * 0.15, dstRect.width * 0.7,
+//              dstRect.height * 0.7),
+          Rect.fromLTWH(dstRect.left, dstRect.top, dstRect.width, dstRect.height),
           _answerPaint);
     }
   }

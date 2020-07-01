@@ -642,6 +642,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Pass All`
+  String get passAll {
+    return Intl.message(
+      'Pass All',
+      name: 'passAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `“More exciting is being\n developed, so stay tuned”`
+  String get game_complete_stay_tuned {
+    return Intl.message(
+      '“More exciting is being\n developed, so stay tuned”',
+      name: 'game_complete_stay_tuned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `BACK HOME`
+  String get backHome {
+    return Intl.message(
+      'BACK HOME',
+      name: 'backHome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `START AGAIN`
+  String get startAgain {
+    return Intl.message(
+      'START AGAIN',
+      name: 'startAgain',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

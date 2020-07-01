@@ -27,8 +27,8 @@ enum GameStatus { normal, error, correct }
 
 enum DrawTipStatus { noTip, wrong, correctButLocationWrong }
 
-const String pathRangeBoxOne = "M242.43,556.4c104.84-5.78,209.92-5.78,314.76,0c5.96,0.33,11.02,4.53,11.29,9.36c5.95,106.21,5.95,212.66,0,318.87c-0.27,4.83-5.34,9.03-11.29,9.36c-104.84,5.78-209.92,5.78-314.76,0c-5.96-0.33-11.02-4.53-11.29-9.36c-5.95-106.21-5.95-212.66,0-318.87C231.41,560.93,236.47,556.73,242.43,556.4z";
-const String pathRangeBoxTwo = "M242.43,136.4c104.84-5.78,209.92-5.78,314.76,0c5.96,0.33,11.02,4.53,11.29,9.36c5.95,106.21,5.95,212.66,0,318.87c-0.27,4.83-5.34,9.03-11.29,9.36c-104.84,5.78-209.92,5.78-314.76,0c-5.96-0.33-11.02-4.53-11.29-9.36c-5.95-106.21-5.95-212.66,0-318.87C231.41,140.93,236.47,136.73,242.43,136.4z";
+const String pathRangeBox =
+    "M32.75,16.25a4136.18,4136.18,0,0,1,454.5,0c8.6.5,15.9,6.55,16.3,13.53a4111.85,4111.85,0,0,1,0,460.44c-.4,7-7.72,13-16.3,13.53a4136.18,4136.18,0,0,1-454.5,0c-8.6-.5-15.9-6.56-16.3-13.53a4111.85,4111.85,0,0,1,0-460.44C16.84,22.8,24.15,16.75,32.75,16.25Z";
 
 class GameModel with ChangeNotifier implements PaintBoardListener {
   TfliteUtils _tfliteUtils;
@@ -52,9 +52,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///提示答案的image
   ui.Image tipAnswerImage;
 
-  Path rangeBoxOnePath;
+  Path rangeBoxPath;
 
-  Path rangeBoxTwoPath;
+  ///是否显示RangeBox上方的文字
+  bool isShowRangeBoxText;
+
+  ui.Paragraph paragraph;
 
   GameModel(BuildContext context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
@@ -68,8 +71,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   Future loadRangeBoxImage() async {
-    rangeBoxOnePath = parseSvgPathData(pathRangeBoxOne);
-    rangeBoxTwoPath = parseSvgPathData(pathRangeBoxTwo);
+    rangeBoxPath = parseSvgPathData(pathRangeBox);
+    var spUtil = await SpUtil.instance;
+    isShowRangeBoxText = spUtil.getBool(SharedPreferencesKeys.isShowRangeBoxText) ?? true;
+    debugPrint("isShowRangeBoxText --> $isShowRangeBoxText");
+    if (isShowRangeBoxText) {
+      _initParagraph();
+    }
   }
 
   Future _loadTipAnswer() async {
@@ -89,6 +97,19 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     paintBoardModel.gameModel = this;
     paintBoardModel.color = _gameProfile.drawColor;
     notifyListeners();
+  }
+
+  void _initParagraph() {
+    debugPrint("_initParagraph");
+    ui.ParagraphBuilder pb = ui.ParagraphBuilder(ui.ParagraphStyle(
+      textAlign: TextAlign.center,
+      fontFamily: "baloob",
+      fontSize: 18,
+    ))
+      ..pushStyle(ui.TextStyle(color: Colors.white))
+      ..addText("RANGE");
+    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: 70);
+    paragraph = pb.build()..layout(pc);
   }
 
   ///在第一关的时候去显示引导弹窗
@@ -179,6 +200,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///下一个关卡
   void nextLevel(BuildContext context) async {
     FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
+    //在这里关闭范围框的文字
+    disableRangeText();
 
     if (_isAllPassCustoms()) {
       ///表示已通关。
@@ -260,8 +283,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if (_hintCount == 0) {
       onClear();
     }
-
     return true;
+  }
+
+  ///关闭提示框上方文字
+  void disableRangeText() async {
+    if (isShowRangeBoxText) {
+      var spUtil = await SpUtil.instance;
+      spUtil.putBool(SharedPreferencesKeys.isShowRangeBoxText, false);
+      isShowRangeBoxText = false;
+    }
   }
 
   void _showNoMoreTip() {

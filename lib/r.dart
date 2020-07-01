@@ -41,10 +41,6 @@ class R {
   static final String assetsImagesNextLevel = 'assets/images/next_level.png';
   /// ![](http://127.0.0.1:1060/assets/images/no_more_tips.png)
   static final String assetsImagesNoMoreTips = 'assets/images/no_more_tips.png';
-  /// ![](http://127.0.0.1:1060/assets/images/range_box_one.png)
-  static final String assetsImagesRangeBoxOne = 'assets/images/range_box_one.png';
-  /// ![](http://127.0.0.1:1060/assets/images/range_box_two.png)
-  static final String assetsImagesRangeBoxTwo = 'assets/images/range_box_two.png';
   /// ![](http://127.0.0.1:1060/assets/images/rating_dialog_bg.png)
   static final String assetsImagesRatingDialogBg = 'assets/images/rating_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/rating_dialog_go_now.png)
@@ -53,8 +49,6 @@ class R {
   static final String assetsImagesRemoveAdBg = 'assets/images/remove_ad_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_close.png)
   static final String assetsImagesRemoveAdClose = 'assets/images/remove_ad_close.png';
-  /// ![](http://127.0.0.1:1060/assets/images/remove_ad_price_bg.png)
-  static final String assetsImagesRemoveAdPriceBg = 'assets/images/remove_ad_price_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_trash.png)
   static final String assetsImagesRemoveAdTrash = 'assets/images/remove_ad_trash.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_bg.png)

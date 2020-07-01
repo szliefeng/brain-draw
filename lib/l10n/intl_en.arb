@@ -59,5 +59,9 @@
   "justDrawMissing": "Just draw what's \nmissing",
   "invitationLetter": "INVITATION LETTER",
   "rating_dialog_text": "if you like our app,please take a \nmoment to rate it.",
-  "ratingGoNow": "GO NOW"
+  "ratingGoNow": "GO NOW",
+  "passAll": "Pass All",
+  "game_complete_stay_tuned": "“More exciting is being\n developed, so stay tuned”",
+  "backHome": "BACK HOME",
+  "startAgain": "START AGAIN"
 }

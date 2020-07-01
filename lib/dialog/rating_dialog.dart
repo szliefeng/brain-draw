@@ -3,6 +3,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:launch_review/launch_review.dart';
 
@@ -63,9 +64,9 @@ class _RatingDialog extends StatelessWidget {
                                   decoration: BoxDecoration(
                                       image: DecorationImage(image: AssetImage(R.assetsImagesRatingDialogGoNow))),
                                   alignment: Alignment.center,
-                                  child: Text(
-                                    S.of(context).ratingGoNow,
-                                    style: TextStyle(fontSize: 20, color: Colors.white, fontFamily: "baloob"),
+                                  child: StrokeTextWidget(
+                                    text: S.of(context).ratingGoNow,
+                                    fontSize: 24,
                                   ),
                                 ),
                               )

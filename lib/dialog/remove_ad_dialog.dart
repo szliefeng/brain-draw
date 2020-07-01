@@ -79,7 +79,7 @@ class _RemoveAdDialog extends StatelessWidget {
                             height: 77,
                             alignment: Alignment.center,
                             decoration:
-                                BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesRemoveAdPriceBg))),
+                                BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesRatingDialogGoNow))),
                             child: Selector<PayModel, String>(
                               selector: (context, model) => model.priceRemoveAd,
                               builder: (context, priceAd, child) => StrokeTextWidget(

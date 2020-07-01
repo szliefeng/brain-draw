@@ -20,4 +20,6 @@ class SharedPreferencesKeys {
   static String customsPass = "customsPass";
 
   static String tipCount = "tipCount";
+
+  static String isShowRangeBoxText = "isShowRangeBoxText";
 }

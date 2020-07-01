@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
@@ -30,13 +31,13 @@ class GameCompletePage extends StatelessWidget {
                 ),
                 SizedBox(height: 10),
                 StrokeTextWidget(
-                  text: "Pass All",
+                  text: S.of(context).passAll,
                   fontSize: 28,
                   strokeWidth: 1,
                   secondColor: Colors.black,
                 ),
                 Text(
-                  "“More exciting is being\n developed, so stay tuned”",
+                  S.of(context).game_complete_stay_tuned,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontFamily: "baloob", fontSize: 19, color: Colors.black),
                 ),
@@ -52,7 +53,7 @@ class GameCompletePage extends StatelessWidget {
                         BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameCompleteBackHome))),
                     alignment: Alignment.center,
                     child: StrokeTextWidget(
-                      text: "BACK HOME",
+                      text: S.of(context).backHome,
                       fontSize: 28,
                     ),
                   ),
@@ -71,7 +72,7 @@ class GameCompletePage extends StatelessWidget {
                         BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameCompleteStartAgain))),
                     alignment: Alignment.center,
                     child: StrokeTextWidget(
-                      text: "START AGAIN",
+                      text: S.of(context).startAgain,
                       fontSize: 28,
                     ),
                   ),

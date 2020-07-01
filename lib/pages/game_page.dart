@@ -154,17 +154,21 @@ class TopBarWidget extends StatelessWidget {
                   Navigator.of(context).pop();
                 },
                 scale: 0.9,
-                width: 44,
-                height: 44,
+                width: 32,
+                height: 32,
                 child: Image.asset(R.assetsImagesGameBack)),
           ),
           Align(
               alignment: Alignment.bottomCenter,
               child: Selector<GameModel, int>(
                   selector: (context, model) => model.customsPass,
-                  builder: (context, pass, child) => StrokeTextWidget(
-                        text: S.of(context).game_level(pass + 1),
-                        fontSize: 30,
+                  builder: (context, pass, child) => Text(
+                        S.of(context).game_level(pass + 1),
+                        style: TextStyle(
+                          fontSize: 30,
+                          color: Color(0xff2b2b2b),
+                          fontFamily: "baloob"
+                        ),
                       ))),
           Positioned(
               right: 16,
