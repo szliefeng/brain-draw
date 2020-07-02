@@ -397,7 +397,6 @@ class PaintBoardModel with ChangeNotifier {
   set color(Color color) {
     _color = color;
     _paint..color = _color;
-    notifyListeners();
   }
 
   Offset get lastOffset => _lastOffset;

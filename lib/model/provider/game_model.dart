@@ -86,15 +86,18 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     tipAnswerImage?.dispose();
     tipAnswerImage = null;
     tipAnswerImage = await ImageUtils.getImageAsset(_gameProfile.tipAnswer);
+    if(_customsPass == 0){
+      paintBoardModel.notifyListeners();
+    }
   }
 
   ///加载当前关卡配置文件
   Future _loadGameProfile() async {
     var sp = await SpUtil.getInstance();
     _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-    FlutterUmplus.startLevel("$_customsPass");
     _gameProfile = gameProfileList[_customsPass];
 
+    FlutterUmplus.startLevel("$_customsPass");
     umengEvent(name: "start_level_v2", label: "${_gameProfile.umentTag}");
 
     ///打点开启第一关
@@ -102,10 +105,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       AdjustHelper.adjustTrackEvent(AdjustHelper.open_level_1);
     }
 
-    await _loadTipAnswer();
     paintBoardModel.gameModel = this;
     paintBoardModel.color = _gameProfile.drawColor;
     notifyListeners();
+
+    Future.delayed(Duration(milliseconds: 1000),(){
+      _loadTipAnswer();
+    });
   }
 
   void _initParagraph() {
@@ -126,7 +132,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     var spUtil = await SpUtil.instance;
     if (!(spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false)) {
       if (_customsPass == 0) {
-        _timer = Timer(Duration(milliseconds: 1500), () {
+        _timer = Timer(Duration(milliseconds: 1000), () {
           spUtil.putBool(SharedPreferencesKeys.isFirstApp, true);
           umengEvent(name: "show_tutorial_dialog");
           showTutorialDialog(context);

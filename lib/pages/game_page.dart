@@ -90,12 +90,16 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                                   child: FlareGameView(),
                                 ),
                                 Align(
-                                  alignment: Alignment(0.8, 0.0),
+                                  alignment: Alignment(0.8, 0.1),
                                   child: Selector<GameModel, bool>(
                                       selector: (context, model) =>
                                           model.customsPass == 0 && model.gameStatus != GameStatus.correct,
-                                      builder: (context, isShow, child) =>
-                                          Offstage(offstage: !isShow, child: HandTipWidget())),
+                                      builder: (context, isShow, child) => Visibility(
+                                          visible: isShow,
+                                          child: DelayShowBox(
+                                            child: HandTipWidget(),
+                                            delay: Duration(milliseconds: 1000),
+                                          ))),
                                 ),
                               ],
                             )),
@@ -407,8 +411,8 @@ class _PenAnimationWidgetState extends State<PenAnimationWidget> with SingleTick
         builder: (context, model, child) => Positioned(
               left: model.lastOffset.dx - 23,
               top: model.lastOffset.dy + 29 + 36 + 5 - 224,
-              child: Offstage(
-                offstage: model.device == null ? true : false,
+              child: Visibility(
+                visible: model.device == null ? false : true,
                 child: RotationTransition(
                     alignment: Alignment.bottomCenter,
                     turns: _animation,
@@ -445,7 +449,6 @@ class _FlareGameViewState extends State<FlareGameView> {
 //      if (model.isShowHitAnimation() && isRelease) {
 //        MusicPlayUtil.onceVibration(context);
 //      }
-
       return AnimatedSwitcher(
         key: model.gameEffectKey,
         transitionBuilder: (child, transitions) {

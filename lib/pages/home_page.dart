@@ -32,7 +32,6 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).setContext(context);
-
     return Scaffold(
       resizeToAvoidBottomPadding: false,
       backgroundColor: Color(0xfff1f1f1),
