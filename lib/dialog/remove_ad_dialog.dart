@@ -4,6 +4,7 @@ import 'package:bestBrain/model/logic/pay_logic.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -42,6 +43,7 @@ class _RemoveAdDialog extends StatelessWidget {
                     child: GestureDetector(
                         onTap: () {
                           umengEvent(name: "close_remove_ad");
+                          MusicPlayUtil.playButtonMusic(context);
                           Navigator.of(context).pop();
                         },
                         child: Padding(
@@ -71,6 +73,7 @@ class _RemoveAdDialog extends StatelessWidget {
                         GestureDetector(
                           onTap: () async {
                             umengEvent(name: "click_remove_ad");
+                            MusicPlayUtil.playButtonMusic(context);
                             await Provider.of<PayModel>(context, listen: false).logic.paySku(PayLogic.SKU_REMOVE_AD);
                             Navigator.of(context).pop();
                           },

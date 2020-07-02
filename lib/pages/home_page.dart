@@ -1,6 +1,5 @@
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/remove_ad_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
@@ -10,6 +9,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/hand_tip_widget.dart';
 import 'package:bestBrain/widgets/home_ad.dart';
@@ -52,6 +52,7 @@ class _HomePageState extends State<HomePage> {
               child: ClickScaleWidget(
                   onTap: () async {
                     umengEvent(name: "click_setting");
+                    MusicPlayUtil.playButtonMusic(context);
                     await showInterstitialFuture(context);
                     showSettingDialog(context);
                   },
@@ -72,6 +73,7 @@ class _HomePageState extends State<HomePage> {
                   child: ClickScaleWidget(
                       onTap: () {
                         umengEvent(name: "click_remove_ad_home");
+                        MusicPlayUtil.playButtonMusic(context);
                         showRemoveAdDialog(context);
                       },
                       width: 44,
@@ -120,6 +122,7 @@ class _HomePageState extends State<HomePage> {
 
   Future _startPlay(BuildContext context) async {
     umengEvent(name: "click_play");
+    MusicPlayUtil.playButtonMusic(context);
     var sp = await SpUtil.getInstance();
     int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     if (customsPass == gameProfileList.length) {

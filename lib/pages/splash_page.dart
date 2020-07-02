@@ -4,6 +4,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:flutter/material.dart';
 
 class SplashPage extends StatefulWidget {
@@ -16,6 +17,7 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     super.initState();
     umengEvent(name: "splash_init");
+    AdjustHelper.initAdJust();
     Future.delayed(Duration(milliseconds: 2000), () {
       PageConfig.instance.startHomePage(context);
     });

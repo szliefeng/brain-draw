@@ -194,7 +194,7 @@ moustache	胡子
 mouth	口
 mug	杯子
 mushroom	蘑菇
-nail	指甲
+nail	钉子
 necklace	项链
 nose	鼻子
 ocean	海洋

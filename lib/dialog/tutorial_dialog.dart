@@ -2,6 +2,7 @@ import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
@@ -45,6 +46,7 @@ class _TutorialDialog extends StatelessWidget {
           ClickScaleWidget(
               onTap: () {
                 umengEvent(name: "click_tutorial_close");
+                MusicPlayUtil.playButtonMusic(context);
                 Navigator.of(context).pop();
               },
               scale: 0.9,

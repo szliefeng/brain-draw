@@ -4,6 +4,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/email_util.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:launch_review/launch_review.dart';
@@ -69,7 +70,9 @@ class _SettingDialog extends StatelessWidget {
                                   builder: (context, isPlay, child) => GestureDetector(
                                         onTap: () {
                                           umengEvent(name: "setting_play_music", label: "${!isPlay}");
-                                          debugPrint("isPlay --> ${isPlay}");
+                                          if (!isPlay) {
+                                            MusicPlayUtil.playButtonMusic2(context);
+                                          }
                                           Provider.of<GlobalModel>(context, listen: false).isPlayMusic = !isPlay;
                                         },
                                         child: Image.asset(
@@ -84,6 +87,7 @@ class _SettingDialog extends StatelessWidget {
                           InkWell(
                             onTap: () {
                               umengEvent(name: "setting_rating");
+                              MusicPlayUtil.playButtonMusic(context);
                               LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1519040487");
                             },
                             child: Row(
@@ -107,6 +111,7 @@ class _SettingDialog extends StatelessWidget {
                           InkWell(
                             onTap: () {
                               umengEvent(name: "setting_feedback");
+                              MusicPlayUtil.playButtonMusic(context);
                               sendEmail(context);
                             },
                             child: Row(
@@ -137,6 +142,7 @@ class _SettingDialog extends StatelessWidget {
             ClickScaleWidget(
                 onTap: () {
                   umengEvent(name: "setting_close");
+                  MusicPlayUtil.playButtonMusic(context);
                   Navigator.of(context).pop();
                 },
                 width: 44,

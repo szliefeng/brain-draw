@@ -138,6 +138,7 @@ class PaintBoardModel with ChangeNotifier {
     }
   }
 
+  ///TODO
   void _drawAnswer(ui.Canvas canvas) {
     if (_gameModel?.tipAnswerImage != null &&
         _gameModel?.gameStatus != GameStatus.correct &&

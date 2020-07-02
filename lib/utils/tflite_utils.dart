@@ -41,7 +41,7 @@ class TfliteUtils {
     if (result != null) _isLoad = true;
   }
 
-  void detectImage(ui.Image image, int paintIndex, DetectCallback callback) async {
+  Future detectImage(ui.Image image, int paintIndex, DetectCallback callback) async {
     if (!_isLoad) return;
 
     if (_isDetecting) return;

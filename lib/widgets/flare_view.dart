@@ -11,7 +11,9 @@ class FlareView extends StatefulWidget {
 
   final FlareControls controls;
 
-  FlareView(this.assetName, {this.nextPlayAnimationName, this.controls}) : assert(assetName != null);
+  final BoxFit fit;
+
+  FlareView(this.assetName, {this.nextPlayAnimationName, this.controls,this.fit = BoxFit.contain}) : assert(assetName != null);
 
   @override
   _FlareViewState createState() => _FlareViewState();
@@ -24,7 +26,7 @@ class _FlareViewState extends State<FlareView> {
     return FlareActor(
       widget.assetName,
       alignment: Alignment.center,
-      fit: BoxFit.contain,
+      fit: widget.fit,
       controller: widget.controls,
       animation: widget.nextPlayAnimationName,
     );

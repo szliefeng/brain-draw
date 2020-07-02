@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:adjust_sdk/adjust.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -60,11 +61,21 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
-    if (state == AppLifecycleState.resumed) {
-      //从后台切到前台
-      try {
-        Provider.of<PayModel>(context, listen: false).logic.updateState();
-      } catch (e) {}
+    switch (state) {
+      case AppLifecycleState.inactive:
+        break;
+      case AppLifecycleState.resumed:
+        Adjust.onResume();
+        //从后台切到前台
+        try {
+          Provider.of<PayModel>(context, listen: false).logic.updateState();
+        } catch (e) {}
+        break;
+      case AppLifecycleState.paused:
+        Adjust.onPause();
+        break;
+      case AppLifecycleState.detached:
+        break;
     }
   }
 
@@ -81,6 +92,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
         child: Consumer<GlobalModel>(
           builder: (context, model, child) => MaterialApp(
             debugShowCheckedModeBanner: false,
+            title: "Brain draw",
             localizationsDelegates: const [
               S.delegate,
               GlobalMaterialLocalizations.delegate,

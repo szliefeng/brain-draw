@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/bean/admob.dart';
@@ -147,8 +148,12 @@ class AdMobLogic {
       onShow: (type, name) {
         if (type == FlutterQxplayPlugin.TYPE_BANNER) {
           _isShowBanner = true;
+          AdjustHelper.adjustTrackEvent(AdjustHelper.show_banner_id);
         } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
           _isRewardedState = false;
+          AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_id);
+        } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
+          AdjustHelper.adjustTrackEvent(AdjustHelper.show_interstitial_id);
         }
 
         _updateState();
@@ -176,6 +181,7 @@ class AdMobLogic {
       onRewarded: (type, name) {
         if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
           _isRewardedState = true;
+          AdjustHelper.adjustTrackEvent(AdjustHelper.get_reward_id);
         }
 
         _updateState();

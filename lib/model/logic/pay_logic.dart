@@ -6,6 +6,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
@@ -147,6 +148,11 @@ class PayLogic {
               purchaseDetails.productID == SKU_WEEK ||
               purchaseDetails.productID == SKU_YEAR) {
             _safePop(true);
+          }
+
+          if (purchaseDetails.productID == SKU_REMOVE_AD) {
+            ///购买去广告成功
+            AdjustHelper.adjustTrackEvent(AdjustHelper.remove_ad_id);
           }
 
           if (Platform.isAndroid) {

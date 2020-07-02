@@ -2,6 +2,7 @@ import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -55,6 +56,7 @@ class _RatingDialog extends StatelessWidget {
                               ClickScaleWidget(
                                 onTap: () {
                                   umengEvent(name: "rating_go_now");
+                                  MusicPlayUtil.playButtonMusic(context);
                                   LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1519040487");
                                 },
                                 width: 200,
@@ -79,6 +81,7 @@ class _RatingDialog extends StatelessWidget {
                 ClickScaleWidget(
                     onTap: () {
                       umengEvent(name: "rating_close");
+                      MusicPlayUtil.playButtonMusic(context);
                       Navigator.of(context).pop();
                     },
                     width: 44,

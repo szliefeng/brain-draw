@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:bestBrain/config/build_config.dart';
@@ -7,6 +8,7 @@ import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -92,7 +94,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     FlutterUmplus.startLevel("$_customsPass");
     _gameProfile = gameProfileList[_customsPass];
+
     umengEvent(name: "start_level_v2", label: "${_gameProfile.umentTag}");
+
+    ///打点开启第一关
+    if (_customsPass == 0) {
+      AdjustHelper.adjustTrackEvent(AdjustHelper.open_level_1);
+    }
+
     await _loadTipAnswer();
     paintBoardModel.gameModel = this;
     paintBoardModel.color = _gameProfile.drawColor;
@@ -172,6 +181,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         paintBoardModel.lock = true;
         _hintCount = 2;
         onClear();
+
+        //在这里关闭范围框的文字
+        disableRangeText();
       } else {
         ///表示位置错误
         umengEvent(name: "game_correct_but_location_wrong_v2", label: "${_gameProfile.umentTag}");
@@ -200,8 +212,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///下一个关卡
   void nextLevel(BuildContext context) async {
     FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
-    //在这里关闭范围框的文字
-    disableRangeText();
 
     if (_isAllPassCustoms()) {
       ///表示已通关。
@@ -236,6 +246,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///显示结果
   void _checkResult(List recognitions) {
+    debugPrint("_checkResult");
+
     List list = recognitions.map((result) => result['label']).toList().cast();
 
     _showResult(list);
@@ -319,6 +331,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void _saveCustomsPass() async {
     var sp = await SpUtil.getInstance();
     sp.putInt(SharedPreferencesKeys.customsPass, _customsPass);
+    //关卡打点
+    AdjustHelper.levelTrackEvent(_customsPass);
+    if (_customsPass == gameProfileList.length) {
+      ///完成整个关卡
+      AdjustHelper.adjustTrackEvent(AdjustHelper.pass_level_last);
+    }
   }
 
   @override

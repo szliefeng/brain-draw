@@ -132,6 +132,36 @@ class ImageUtils {
     return await recorder.endRecording().toImage(dstWidth.toInt(), dstHeight.toInt());
   }
 
+//  static Future<ui.Image> rotateImage(ui.Image image, double angle) async {
+//    ui.PictureRecorder recorder = ui.PictureRecorder();
+//    Canvas canvas = Canvas(recorder);
+//    canvas.save();
+//    canvas.translate(image.width / 2, image.height / 2);
+//    canvas.rotate(angle);
+//    canvas.drawImage(image, Offset.zero, Paint());
+//    canvas.translate(-image.width / 2, -image.height / 2);
+//    canvas.restore();
+//    return await recorder.endRecording().toImage(image.width, image.height);
+//  }
+
+  static Future<ui.Image> rotatedImage({ui.Image image, double angle})async {
+    var pictureRecorder = ui.PictureRecorder();
+    Canvas canvas = Canvas(pictureRecorder);
+
+    final double r = sqrt(image.width * image.width + image.height * image.height) / 2;
+    final alpha = atan(image.height / image.width);
+    final beta = alpha + angle;
+    final shiftY = r * sin(beta);
+    final shiftX = r * cos(beta);
+    final translateX = image.width / 2 - shiftX;
+    final translateY = image.height / 2 - shiftY;
+    canvas.translate(translateX, translateY);
+    canvas.rotate(angle);
+    canvas.drawImage(image, Offset.zero, Paint());
+
+    return await pictureRecorder.endRecording().toImage(image.width, image.height);
+  }
+
   ///给图片加水印
   static Future<ui.Image> addWatermark(
       BuildContext context, ui.Image image, ui.Image watermarkImage, Offset rbOffset) async {

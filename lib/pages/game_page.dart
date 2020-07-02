@@ -100,7 +100,6 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                               ],
                             )),
                       ),
-                      PaintBoard(),
                     ],
                   ),
                 ),
@@ -108,7 +107,16 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                 SizedBox(height: Device.get().isTablet ? 100 : 50)
               ],
             ),
-            CongratulationsWidget(),
+            Selector<GameModel, bool>(
+                selector: (context, model) => model.isShowHitAnimation(),
+                builder: (context, isShow, child) => CongratulationsWidget()),
+            Positioned(
+              top: 69,
+              bottom: 130.0 + (Device.get().isTablet ? 100 : 50),
+              left: 0,
+              right: 0,
+              child: PaintBoard(),
+            ),
             Align(
               alignment: Alignment.topCenter,
               child: TopBarWidget(),
@@ -120,12 +128,12 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
               child: BottomOperateWidget(),
             ),
             Positioned(
-              bottom: 10 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
+              bottom: 18 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
               right: (MediaQuery.of(context).size.width - 53 * 2) / 4,
               child: HintTipWidget(),
             ),
             Positioned(
-              bottom: 10 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
+              bottom: 18 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
               left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
               child: DrawTipWidget(),
             ),
@@ -146,10 +154,11 @@ class TopBarWidget extends StatelessWidget {
         children: [
           Positioned(
             left: 16,
-            top: 16,
+            top: 22,
             child: ClickScaleWidget(
                 onTap: () async {
                   umengEvent(name: "game_back");
+                  MusicPlayUtil.playButtonMusic(context);
                   await showInterstitialFuture(context);
                   Navigator.of(context).pop();
                 },
@@ -164,11 +173,7 @@ class TopBarWidget extends StatelessWidget {
                   selector: (context, model) => model.customsPass,
                   builder: (context, pass, child) => Text(
                         S.of(context).game_level(pass + 1),
-                        style: TextStyle(
-                          fontSize: 30,
-                          color: Color(0xff2b2b2b),
-                          fontFamily: "baloob"
-                        ),
+                        style: TextStyle(fontSize: 30, color: Color(0xff2b2b2b), fontFamily: "baloob"),
                       ))),
           Positioned(
               right: 16,
@@ -180,6 +185,7 @@ class TopBarWidget extends StatelessWidget {
                         child: ClickScaleWidget(
                             onTap: () {
                               umengEvent(name: "click_remove_ad_game");
+                              MusicPlayUtil.playButtonMusic(context);
                               showRemoveAdDialog(context);
                             },
                             scale: 0.9,
@@ -201,7 +207,7 @@ class BottomOperateWidget extends StatelessWidget {
       child: Selector<GameModel, GameStatus>(
         selector: (context, model) => model.gameStatus,
         builder: (context, status, child) => status == GameStatus.correct
-            ? DelayShowBox(child: NextLevelWidget(), time: Duration(milliseconds: 800))
+            ? DelayShowBox(child: NextLevelWidget(), time: Duration(milliseconds: 650))
             : Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
@@ -232,19 +238,16 @@ class _CongratulationsWidgetState extends State<CongratulationsWidget> {
 
   @override
   Widget build(BuildContext context) {
-    var flareView = FlareView(
+    var model = Provider.of<GameModel>(context, listen: false);
+    if (model.isShowHitAnimation()) {
+      _controls.play("congratulations");
+    }
+    return FlareActor(
       "assets/animations/congratulations.flr",
-      controls: _controls,
-    );
-    return Selector<GameModel, GameStatus>(
-      selector: (context, model) => model.gameStatus,
-      builder: (context, status, child) {
-        var offstage = status == GameStatus.correct ? false : true;
-        if (!offstage) {
-          _controls.play("congratulations", mixSeconds: 0.0);
-        }
-        return Offstage(offstage: offstage, child: flareView);
-      },
+      alignment: Alignment.center,
+      fit: BoxFit.cover,
+      controller: _controls,
+      animation: "1",
     );
   }
 }
@@ -260,6 +263,7 @@ class NextLevelWidget extends StatelessWidget {
           SizedBox(height: 10),
           ClickScaleWidget(
               onTap: () async {
+                MusicPlayUtil.playButtonMusic(context);
                 await showInterstitialFuture(context);
                 Provider.of<GameModel>(context, listen: false).nextLevel(context);
               },
@@ -291,6 +295,7 @@ class _ClearWidgetState extends State<ClearWidget> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
+        MusicPlayUtil.playButtonMusic(context);
         Provider.of<GameModel>(context, listen: false).gameStatus = GameStatus.normal;
         Provider.of<GameModel>(context, listen: false).onClear();
         _controls.play("xiangpica", mixSeconds: 0.0);
@@ -339,6 +344,7 @@ class _HintWidgetState extends State<HintWidget> with SingleTickerProviderStateM
     var model = Provider.of<GameModel>(context, listen: false);
     return GestureDetector(
       onTap: () async {
+        MusicPlayUtil.playButtonMusic(context);
         var bool = await model.usingTips(context);
         if (!bool) {
           return;
@@ -384,7 +390,7 @@ class _PenAnimationWidgetState extends State<PenAnimationWidget> with SingleTick
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 300));
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 550));
     _animation = Tween(begin: 0.03, end: 1 / 12).animate(_controller);
     _controller.repeat(reverse: true);
   }
@@ -399,14 +405,14 @@ class _PenAnimationWidgetState extends State<PenAnimationWidget> with SingleTick
   Widget build(BuildContext context) {
     return Consumer<PaintBoardModel>(
         builder: (context, model, child) => Positioned(
-              left: model.lastOffset.dx - 0,
+              left: model.lastOffset.dx - 23,
               top: model.lastOffset.dy + 29 + 36 + 5 - 224,
               child: Offstage(
                 offstage: model.device == null ? true : false,
                 child: RotationTransition(
-                    alignment: Alignment.bottomLeft,
+                    alignment: Alignment.bottomCenter,
                     turns: _animation,
-                    child: Image.asset(R.assetsImagesGamePencil, width: 46.4, height: 224)),
+                    child: Image.asset(R.assetsImagesGamePencil, width: 46, height: 224)),
               ),
             ));
   }
