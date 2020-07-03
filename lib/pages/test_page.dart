@@ -2,12 +2,54 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:flare_flutter/flare_actor.dart';
+import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(TestPage());
+  runApp(TestFlareActor());
 }
+
+
+class TestFlareActor extends StatefulWidget {
+  @override
+  _TestFlareActorState createState() => _TestFlareActorState();
+}
+
+class _TestFlareActorState extends State<TestFlareActor> {
+
+  FlareControls _controls;
+
+  @override
+  void initState() {
+    super.initState();
+    _controls = FlareControls();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return  Container(
+        alignment: Alignment.center,
+        child: Container(
+          height: 600,
+          child: GestureDetector(
+            onTap: (){
+              _controls.play("2");
+            },
+            child: FlareActor(
+              "assets/animations/sun.flr",
+              alignment: Alignment.center,
+              controller: _controls,
+              fit: BoxFit.cover,
+              animation: "1",
+            ),
+          ),
+        ),
+    );
+  }
+}
+
 
 class TestPage extends StatefulWidget {
   @override

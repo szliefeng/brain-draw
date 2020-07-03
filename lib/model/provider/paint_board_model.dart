@@ -87,7 +87,9 @@ class PaintBoardModel with ChangeNotifier {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
-    _answerPaint = Paint()..color = Color(0xccffffff);
+    _answerPaint = Paint()
+      ..isAntiAlias = true
+      ..color = Color(0xccffffff);
   }
 
   void onDraw(Canvas canvas, Size size) {

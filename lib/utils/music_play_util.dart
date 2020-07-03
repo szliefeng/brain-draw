@@ -26,7 +26,7 @@ class MusicPlayUtil {
 
   static Future<AudioPlayer> playBackgroundMusic(BuildContext context) async {
     if (Provider.of<GlobalModel>(context, listen: false).isPlayMusic) {
-      return await _assetsAudioPlayer2.loop("music/background.mp3", mode: PlayerMode.LOW_LATENCY);
+      return await _assetsAudioPlayer2.loop("music/background.mp3", mode: PlayerMode.MEDIA_PLAYER);
     }
     return null;
   }

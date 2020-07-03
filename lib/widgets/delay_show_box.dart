@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 class DelayShowBox extends StatefulWidget {
@@ -19,14 +21,22 @@ class DelayShowBox extends StatefulWidget {
 class _DelayShowWidgetState extends State<DelayShowBox> {
   double _opacity = 0.0;
 
+  Timer _timer;
+
   @override
   void initState() {
     super.initState();
-    Future.delayed(widget.delay, () {
+    _timer = Timer(widget.delay, () {
       setState(() {
         _opacity = 1.0;
       });
     });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override

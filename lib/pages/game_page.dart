@@ -457,7 +457,7 @@ class _FlareGameViewState extends State<FlareGameView> {
                         animation: model.isShowHitAnimation() ? "2" : "1",
                       )
                     : AnimatedSwitcher(
-                        duration: Duration(milliseconds: 250),
+                        duration: Duration(milliseconds: 150),
                         transitionBuilder: (child, transitions) {
                           return FadeTransition(
                             opacity: transitions,
