@@ -94,12 +94,12 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                                   child: Selector<GameModel, bool>(
                                       selector: (context, model) =>
                                           model.customsPass == 0 && model.gameStatus != GameStatus.correct,
-                                      builder: (context, isShow, child) => Visibility(
-                                          visible: isShow,
-                                          child: DelayShowBox(
-                                            child: HandTipWidget(),
-                                            delay: Duration(milliseconds: 1000),
-                                          ))),
+                                      builder: (context, isShow, child) => isShow
+                                          ? DelayShowBox(
+                                              child: HandTipWidget(),
+                                              delay: Duration(milliseconds: 1000),
+                                            )
+                                          : Container()),
                                 ),
                               ],
                             )),
@@ -226,33 +226,18 @@ class BottomOperateWidget extends StatelessWidget {
   }
 }
 
-class CongratulationsWidget extends StatefulWidget {
-  @override
-  _CongratulationsWidgetState createState() => _CongratulationsWidgetState();
-}
-
-class _CongratulationsWidgetState extends State<CongratulationsWidget> {
-  FlareControls _controls;
-
-  @override
-  void initState() {
-    super.initState();
-    _controls = FlareControls();
-  }
-
+class CongratulationsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
-    if (model.isShowHitAnimation()) {
-      _controls.play("congratulations");
-    }
-    return FlareActor(
-      "assets/animations/congratulations.flr",
-      alignment: Alignment.center,
-      fit: BoxFit.cover,
-      controller: _controls,
-      animation: "1",
-    );
+    return model.isShowHitAnimation()
+        ? FlareActor(
+            "assets/animations/congratulations.flr",
+            alignment: Alignment.center,
+            fit: BoxFit.cover,
+            animation: "congratulations",
+          )
+        : Container();
   }
 }
 
@@ -508,15 +493,15 @@ class _HintTipWidgetState extends State<HintTipWidget> {
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(
       selector: (context, model) => model.isNoMoreTip,
-      builder: (context, isNoTip, child) => Offstage(
-        offstage: !isNoTip,
+      builder: (context, isNoTip, child) => Visibility(
+        visible: isNoTip,
         child: Container(
           width: 141,
           height: 60,
           alignment: Alignment(0, -0.2),
           decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesNoMoreTips))),
           child: Text(
-            "no more tips!",
+            S.of(context).noMoreTips,
             style: TextStyle(fontFamily: "baloob", fontSize: 16, color: Colors.black),
           ),
         ),
@@ -544,8 +529,8 @@ class _DrawTipWidgetState extends State<DrawTipWidget> {
   Widget build(BuildContext context) {
     return Selector<GameModel, DrawTipStatus>(
       selector: (context, model) => model.drawTipStatus,
-      builder: (context, drawTipStatus, child) => Offstage(
-        offstage: drawTipStatus == DrawTipStatus.noTip,
+      builder: (context, drawTipStatus, child) => Visibility(
+        visible: drawTipStatus != DrawTipStatus.noTip,
         child: Container(
           width: 215,
           height: 60,

@@ -682,6 +682,16 @@ class S {
       args: [],
     );
   }
+
+  /// `no more tips!`
+  String get noMoreTips {
+    return Intl.message(
+      'no more tips!',
+      name: 'noMoreTips',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

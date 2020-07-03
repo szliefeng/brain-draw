@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m3,
     "network_error" : MessageLookupByLibrary.simpleMessage("Network Unavailable"),
     "next" : MessageLookupByLibrary.simpleMessage("NEXT"),
+    "noMoreTips" : MessageLookupByLibrary.simpleMessage("no more tips!"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Ad is not available, please try again after checking the network"),
     "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("You are not currently eligible to unlock"),
     "others" : MessageLookupByLibrary.simpleMessage("Others"),

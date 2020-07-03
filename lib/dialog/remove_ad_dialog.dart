@@ -29,15 +29,15 @@ class _RemoveAdDialog extends StatelessWidget {
         body: Container(
             alignment: Alignment(0.0, -0.1),
             child: Container(
-              constraints: BoxConstraints(maxHeight: 420, maxWidth: 332),
-              margin: EdgeInsets.symmetric(horizontal: 14),
+              constraints: BoxConstraints(maxHeight: 403, maxWidth: 332),
               child: Stack(
                 children: [
                   Positioned.fill(
-                      child: Image.asset(
-                    R.assetsImagesRemoveAdBg,
-                    fit: BoxFit.contain,
-                  )),
+                    child: Image.asset(
+                      R.assetsImagesRemoveAdBg,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                   Align(
                     alignment: Alignment(0.85, -0.92),
                     child: GestureDetector(
