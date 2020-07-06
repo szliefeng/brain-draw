@@ -1,14 +1,14 @@
 package com.game.brain.draw
 
+
+import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
-import com.windhunter.sdk.SDKAgent
-
-
-import androidx.annotation.NonNull;
+import androidx.annotation.NonNull
 import com.umeng.analytics.game.UMGameAgent
+import com.windhunter.sdk.SDKAgent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugins.GeneratedPluginRegistrant
@@ -70,4 +70,5 @@ class MainActivity : FlutterActivity() {
         SDKAgent.onDestroy(this)
         super.onDestroy()
     }
+
 }

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:bestBrain/config/build_config.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 
@@ -11,7 +12,7 @@ initUmeng() {
     Platform.isIOS ? appid_ios : appid_android,
     channel: Platform.isIOS ? 'AppStore' : 'Google',
     reportCrash: true,
-    logEnable: false,
+    logEnable: inProduction ? false : true,
     encrypt: true,
   );
 }

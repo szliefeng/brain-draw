@@ -63,16 +63,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   GameModel(BuildContext context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
-    loadTflite();
-    loadRangeBoxImage();
+    _loadTflite();
+    _loadRangeBoxImage();
     _loadGameProfile().then((value) => {_showTutorialDialog(context)});
   }
 
-  void loadTflite() {
+  void _loadTflite() {
     _tfliteUtils = TfliteUtils.instance;
   }
 
-  Future loadRangeBoxImage() async {
+  Future _loadRangeBoxImage() async {
     rangeBoxPath = parseSvgPathData(pathRangeBox);
     var spUtil = await SpUtil.instance;
     isShowRangeBoxText = spUtil.getBool(SharedPreferencesKeys.isShowRangeBoxText) ?? true;
@@ -86,7 +86,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     tipAnswerImage?.dispose();
     tipAnswerImage = null;
     tipAnswerImage = await ImageUtils.getImageAsset(_gameProfile.tipAnswer);
-    if(_customsPass == 0){
+    if (_customsPass == 0) {
       paintBoardModel.notifyListeners();
     }
   }
@@ -97,7 +97,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     _gameProfile = gameProfileList[_customsPass];
 
-    FlutterUmplus.startLevel("$_customsPass");
+    debugPrint("startLevel label --> ${_gameProfile.umentTag}");
+    FlutterUmplus.startLevel("${_gameProfile.umentTag}");
     umengEvent(name: "start_level_v2", label: "${_gameProfile.umentTag}");
 
     ///打点开启第一关
@@ -109,7 +110,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     paintBoardModel.color = _gameProfile.drawColor;
     notifyListeners();
 
-    Future.delayed(Duration(milliseconds: 1000),(){
+    Future.delayed(Duration(milliseconds: 1000), () {
       _loadTipAnswer();
     });
   }
@@ -165,8 +166,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     var checkRange = GameHelper.checkRange(offsetRect, paintBoardModel.centerOffset);
 
-    debugPrint("list --> $result");
-
     bool isContains;
 
     for (String answer in _gameProfile.answer) {
@@ -183,6 +182,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       if (checkRange) {
         ///表示位置也正确
         umengEvent(name: "game_correct_v2", label: "${_gameProfile.umentTag}");
+        debugPrint("finishLevel label --> ${_gameProfile.umentTag}");
+        FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
+
         _gameStatus = GameStatus.correct;
         paintBoardModel.lock = true;
         _hintCount = 2;
@@ -217,8 +219,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///下一个关卡
   void nextLevel(BuildContext context) async {
-    FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
-
     if (_isAllPassCustoms()) {
       ///表示已通关。
       umengEvent(name: "have_customs_clearance");
@@ -255,6 +255,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     debugPrint("_checkResult");
 
     List list = recognitions.map((result) => result['label']).toList().cast();
+    debugPrint("list --> $list");
 
     _showResult(list);
 
