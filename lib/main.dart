@@ -84,7 +84,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
     Provider.of<GlobalModel>(context, listen: false)..setContext(context);
 
     return OKToast(
-        textStyle: TextStyle(fontSize: 19.0, color: Colors.white),
+        textStyle: TextStyle(fontSize: 19.0, fontFamily: "baloob", color: Colors.black),
         backgroundColor: Colors.grey,
         radius: 10.0,
         textPadding: EdgeInsets.all(10),

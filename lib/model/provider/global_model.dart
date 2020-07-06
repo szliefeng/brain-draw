@@ -13,6 +13,8 @@ class GlobalModel with ChangeNotifier {
 
   bool get isVibration => _isVibration;
 
+  int tipCount;
+
   set isVibration(bool b) {
     this._isVibration = b;
     logic.changeVibration(b);
@@ -40,6 +42,7 @@ class GlobalModel with ChangeNotifier {
       await logic.getLanguage();
       await logic.getIsPlayMusic();
       await logic.getIsVibration();
+      await logic.initTipCount();
       refresh();
     }
   }

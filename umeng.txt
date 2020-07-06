@@ -41,4 +41,14 @@ setting_close,点击设置的关闭按钮,0
 click_tutorial_close,关闭教程,0
 rating_close,关闭评分弹窗,0
 rating_go_now,去评价的点击次数,0
+game_click_store,游戏界面点击商店,0
+store_dialog_close,商店弹窗关闭,0
+home_click_store_page,首页点击商店,0
+store_page_close,商店页面关闭,0
+click_store_tip_1,点击获取1个提示,0
+click_store_tip_10,点击获取10个提示,0
+click_store_tip_20,点击获取20个提示,0
+click_store_tip_40,点击获取40个提示,0
+click_store_remove_ad,点击商店的去除广告,0
+
 

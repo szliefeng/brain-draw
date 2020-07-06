@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/tip_count_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -57,5 +58,24 @@ class GlobalLogic {
   Future changeVibration(bool b) async {
     var sp = await SpUtil.instance;
     sp.putBool(SharedPreferencesKeys.isVibration, b);
+  }
+
+  initTipCount() async {
+    _model.tipCount = await TipCountHelper.getTipCount();
+  }
+
+  reduceTipCount() async {
+    if (_model.tipCount == 0) {
+      return;
+    }
+    _model.tipCount--;
+    TipCountHelper.reduceTipCount();
+    _model.refresh();
+  }
+
+  increaseTipCount(int count) async {
+    _model.tipCount += count;
+    TipCountHelper.addTipCount(count);
+    _model.refresh();
   }
 }

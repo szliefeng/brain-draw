@@ -1,6 +1,7 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/dialog/remove_ad_dialog.dart';
+import 'package:bestBrain/dialog/store_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
@@ -122,6 +123,11 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
               child: TopBarWidget(),
             ),
             Positioned(
+              right: 16,
+              top: 16,
+              child: _StoreWidget(),
+            ),
+            Positioned(
               left: 0,
               right: 0,
               bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
@@ -142,6 +148,27 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
         ),
       ),
     );
+  }
+}
+
+class _StoreWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<PayModel, bool>(
+        selector: (context, model) => model.isPayRemoveAd,
+        builder: (context, isPayRemoveAd, child) => Padding(
+              padding: EdgeInsets.only(top: isPayRemoveAd ? 0 : 54),
+              child: ClickScaleWidget(
+                  onTap: () {
+                    umengEvent(name: "game_click_store");
+                    MusicPlayUtil.playButtonMusic(context);
+                    showStoreDialog(context);
+                  },
+                  scale: 0.9,
+                  width: 44,
+                  height: 44,
+                  child: Image.asset(R.assetsImagesHomeStore, width: 44, height: 44)),
+            ));
   }
 }
 

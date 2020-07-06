@@ -65,21 +65,40 @@ class _HomePageState extends State<HomePage> {
             right: 16,
             top: 16,
             child: SafeArea(
-              child: Selector<PayModel, bool>(
-                selector: (context, model) => model.isPayRemoveAd,
-                builder: (context, isPayRemoveAd, child) => Offstage(
-                  offstage: isPayRemoveAd,
-                  child: ClickScaleWidget(
-                      onTap: () {
-                        umengEvent(name: "click_remove_ad_home");
-                        MusicPlayUtil.playButtonMusic(context);
-                        showRemoveAdDialog(context);
-                      },
-                      width: 44,
-                      height: 44,
-                      scale: 0.9,
-                      child: Image.asset(R.assetsImagesHomeRemoveAd)),
-                ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Selector<PayModel, bool>(
+                    selector: (context, model) => model.isPayRemoveAd,
+                    builder: (context, isPayRemoveAd, child) => Offstage(
+                      offstage: isPayRemoveAd,
+                      child: Padding(
+                        padding: EdgeInsets.only(bottom: 10),
+                        child: ClickScaleWidget(
+                            onTap: () {
+                              umengEvent(name: "click_remove_ad_home");
+                              MusicPlayUtil.playButtonMusic(context);
+                              showRemoveAdDialog(context);
+                            },
+                            width: 44,
+                            height: 44,
+                            scale: 0.9,
+                            child: Image.asset(R.assetsImagesHomeRemoveAd)),
+                      ),
+                    ),
+                  ),
+                  ClickScaleWidget(
+                    onTap: () {
+                      umengEvent(name: "home_click_store_page");
+                      MusicPlayUtil.playButtonMusic(context);
+                      PageConfig.instance.startStorePage(context);
+                    },
+                    width: 44,
+                    height: 44,
+                    scale: 0.9,
+                    child: Image.asset(R.assetsImagesHomeStore),
+                  )
+                ],
               ),
             ),
           ),

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:bestBrain/dialog/loading_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -12,6 +13,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:oktoast/oktoast.dart';
+import 'package:provider/provider.dart';
 
 class PayLogic {
   final PayModel _model;
@@ -21,13 +23,20 @@ class PayLogic {
   static final String SKU_WEEK = Platform.isIOS ? 'vip_week' : 'vip_week';
   static final String SKU_REMOVE_AD = Platform.isIOS ? 'remove_ad_brain_draw' : 'remove_ad';
 
+  static final String TIP_10 = Platform.isIOS ? 'tip_10' : 'tip_10';
+  static final String TIP_20 = Platform.isIOS ? 'tip_20' : 'tip_20';
+  static final String TIP_40 = Platform.isIOS ? 'tip_40' : 'tip_40';
+
   final List<String> _productIds = <String>[
     SKU_YEAR,
     SKU_MONTH,
     SKU_WEEK,
     SKU_REMOVE_AD,
+    TIP_10,
+    TIP_20,
+    TIP_40
   ]; //所有的商品id
-  final List<String> _consumableIds = <String>[]; //需要消费的商品id
+  final List<String> _consumableIds = <String>[TIP_10, TIP_20, TIP_40]; //需要消费的商品id
 
   StreamSubscription<List<PurchaseDetails>> _subscription;
   final bool kAutoConsume = true;
@@ -141,6 +150,7 @@ class PayLogic {
             _checkRemoveAdState();
           } else {
             //需要消耗的商品
+            _checkConsumableState(purchaseDetails);
           }
 
           //购买vip成功 关闭vip弹框
@@ -171,6 +181,17 @@ class PayLogic {
         _safePop();
       }
     });
+  }
+
+  _checkConsumableState(PurchaseDetails details) {
+    if (details.productID == TIP_10) {
+      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(10);
+    } else if (details.productID == TIP_20) {
+      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(20);
+    } else if (details.productID == TIP_40) {
+      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(40);
+    }
+    _model.refresh();
   }
 
   //获取已购买的非消耗商品
@@ -323,6 +344,12 @@ class PayLogic {
         _model.priceVipMonth = details.price;
       } else if (details.id == SKU_YEAR) {
         _model.priceVipYear = details.price;
+      } else if (details.id == TIP_10) {
+        _model.priceTip10 = details.price;
+      } else if (details.id == TIP_20) {
+        _model.priceTip20 = details.price;
+      } else if (details.id == TIP_40) {
+        _model.priceTip40 = details.price;
       }
     });
 

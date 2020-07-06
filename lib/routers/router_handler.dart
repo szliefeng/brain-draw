@@ -4,6 +4,7 @@ import 'package:bestBrain/pages/game_page.dart';
 import 'package:bestBrain/pages/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';
 import 'package:bestBrain/pages/splash_page.dart';
+import 'package:bestBrain/pages/store_page.dart';
 import 'package:bestBrain/pages/test_page.dart';
 import 'package:fluro/fluro.dart';
 
@@ -14,6 +15,8 @@ var homeHandler = Handler(handlerFunc: (context, params) => ProviderConfig.insta
 var gameHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getGame(child: GamePage()));
 
 var gameCompleteHandler = Handler(handlerFunc: (context, params) => GameCompletePage());
+
+var storeHandler = Handler(handlerFunc: (context, params) => StorePage());
 
 var htmlHandler = Handler(
   handlerFunc: (context, params) => HtmlPage(title: params['title']?.first, path: params['path']?.first),

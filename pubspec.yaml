@@ -76,41 +76,51 @@ flutter:
   assets:
     # assets-generator-begin
     # assets/images/*
-    - assets/images/correct_wrong_location.png
-    - assets/images/draw_error_tips.png
-    - assets/images/game_back.png
-    - assets/images/game_bingo.png
-    - assets/images/game_brush.png
-    - assets/images/game_clear_button.png
-    - assets/images/game_complete_back_home.png
-    - assets/images/game_complete_start_again.png
-    - assets/images/game_complete_under_development.png
-    - assets/images/game_hint_button.png
     - assets/images/game_pencil.png
-    - assets/images/game_viewport_bg.png
-    - assets/images/home_ad_bg.png
-    - assets/images/home_ad_tag.png
-    - assets/images/home_brain_draw.png
+    - assets/images/game_complete_start_again.png
+    - assets/images/game_back.png
+    - assets/images/store_back.png
     - assets/images/home_hand.png
-    - assets/images/home_play.png
-    - assets/images/home_remove_ad.png
-    - assets/images/home_setting.png
+    - assets/images/game_clear_button.png
     - assets/images/next_level.png
-    - assets/images/no_more_tips.png
-    - assets/images/rating_dialog_bg.png
-    - assets/images/rating_dialog_go_now.png
+    - assets/images/tutorial_ican.png
+    - assets/images/home_brain_draw.png
+    - assets/images/setting_musice_on.png
     - assets/images/remove_ad_bg.png
-    - assets/images/remove_ad_close.png
+    - assets/images/draw_error_tips.png
+    - assets/images/setting_music.png
+    - assets/images/store_buy.png
+    - assets/images/game_bingo.png
+    - assets/images/setting_right_arrow.png
+    - assets/images/game_complete_under_development.png
+    - assets/images/setting_rating.png
+    - assets/images/home_ad_bg.png
+    - assets/images/store_title.png
+    - assets/images/setting_music_off.png
+    - assets/images/rating_dialog_go_now.png
+    - assets/images/store_remove_ad.png
+    - assets/images/game_hint_button.png
+    - assets/images/home_store.png
+    - assets/images/home_play.png
+    - assets/images/store_bg.png
+    - assets/images/rating_dialog_bg.png
+    - assets/images/no_more_tips.png
+    - assets/images/store_top_bg.png
+    - assets/images/game_complete_back_home.png
+    - assets/images/home_ad_tag.png
     - assets/images/remove_ad_trash.png
     - assets/images/setting_bg.png
-    - assets/images/setting_close.png
+    - assets/images/game_brush.png
+    - assets/images/correct_wrong_location.png
+    - assets/images/store_dialog_bg.png
+    - assets/images/home_remove_ad.png
     - assets/images/setting_feedback.png
-    - assets/images/setting_music.png
-    - assets/images/setting_musice_on.png
-    - assets/images/setting_music_off.png
-    - assets/images/setting_rating.png
-    - assets/images/setting_right_arrow.png
-    - assets/images/tutorial_ican.png
+    - assets/images/setting_close.png
+    - assets/images/store_light_bulb.png
+    - assets/images/home_setting.png
+    - assets/images/store_ad_free.png
+    - assets/images/remove_ad_close.png
+    - assets/images/game_viewport_bg.png
     # assets-generator-end
     - assets/happy.tflite
     - assets/labels.txt

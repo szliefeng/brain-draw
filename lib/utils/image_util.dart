@@ -132,18 +132,6 @@ class ImageUtils {
     return await recorder.endRecording().toImage(dstWidth.toInt(), dstHeight.toInt());
   }
 
-//  static Future<ui.Image> rotateImage(ui.Image image, double angle) async {
-//    ui.PictureRecorder recorder = ui.PictureRecorder();
-//    Canvas canvas = Canvas(recorder);
-//    canvas.save();
-//    canvas.translate(image.width / 2, image.height / 2);
-//    canvas.rotate(angle);
-//    canvas.drawImage(image, Offset.zero, Paint());
-//    canvas.translate(-image.width / 2, -image.height / 2);
-//    canvas.restore();
-//    return await recorder.endRecording().toImage(image.width, image.height);
-//  }
-
   static Future<ui.Image> rotatedImage({ui.Image image, double angle})async {
     var pictureRecorder = ui.PictureRecorder();
     Canvas canvas = Canvas(pictureRecorder);

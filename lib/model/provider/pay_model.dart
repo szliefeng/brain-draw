@@ -31,6 +31,9 @@ class PayModel with ChangeNotifier {
   String priceVipYear = '';
   String priceVipMonth = '';
   String priceVipWeek = '';
+  String priceTip10 = '';
+  String priceTip20 = '';
+  String priceTip40 = '';
 
   PayModel() {
     logic = PayLogic(this);
