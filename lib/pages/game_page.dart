@@ -114,12 +114,8 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
             Selector<GameModel, bool>(
                 selector: (context, model) => model.isShowHitAnimation(),
                 builder: (context, isShow, child) => CongratulationsWidget()),
-            Positioned(
-              top: 69,
-              bottom: 130.0 + (Device.get().isTablet ? 100 : 50),
-              left: 0,
-              right: 0,
-              child: PaintBoard(),
+            Positioned.fill(
+              child: SafeArea(top: false, child: PaintBoard()),
             ),
             Align(
               alignment: Alignment.topCenter,
