@@ -19,6 +19,7 @@ class PaintBoard extends StatelessWidget {
             onPointerCancel: model.onPointerCancel,
             child: RepaintBoundary(
               child: CustomPaint(
+                key: model.paintKey,
                 painter: _Painter(model),
               ),
             ),

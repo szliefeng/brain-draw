@@ -97,7 +97,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                                       builder: (context, isShow, child) => isShow
                                           ? DelayShowBox(
                                               child: HandTipWidget(),
-                                              delay: Duration(milliseconds: 1000),
+                                              delay: Duration(milliseconds: 500),
                                             )
                                           : Container()),
                                 ),
@@ -115,7 +115,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                 selector: (context, model) => model.isShowHitAnimation(),
                 builder: (context, isShow, child) => CongratulationsWidget()),
             Positioned.fill(
-              child: SafeArea(top: false, child: PaintBoard()),
+              child: PaintBoard(),
             ),
             Align(
               alignment: Alignment.topCenter,

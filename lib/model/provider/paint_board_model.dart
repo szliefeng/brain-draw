@@ -51,6 +51,8 @@ class PaintBoardModel with ChangeNotifier {
 
   bool _lock = false;
 
+  final GlobalKey paintKey = GlobalKey();
+
   GameModel _gameModel;
 
   PaintBoardModel() {
@@ -95,7 +97,7 @@ class PaintBoardModel with ChangeNotifier {
   void onDraw(Canvas canvas, Size size) {
     _size = size;
 
-    //画出当前的画框出来
+    //第一次提示时画出当前的画框出来
     _drawRange(canvas);
 
     //显示第二次提示的画的结果,当在第一关的时候直接显示。
@@ -113,23 +115,22 @@ class PaintBoardModel with ChangeNotifier {
   }
 
   void _drawRange(ui.Canvas canvas) {
-    if (_gameModel?.gameProfile != null && _gameModel?.hintCount == 1) {
+    if (_gameModel?.gameProfile != null && _gameModel?.hintCount == 0) {
       var gameSize = _gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, gameSize);
-      var offsetRect = GameHelper.offsetRect(_size, gameSize, conversionRect);
-      //只显示一次
-      if (_gameModel.paragraph != null && _gameModel.isShowRangeBoxText) {
-        debugPrint("draw text");
-        canvas.drawRRect(
-            RRect.fromRectAndRadius(
-                Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 28, 70, 30),
-                Radius.circular(5)),
-            Paint()
-              ..style = PaintingStyle.fill
-              ..color = _gameModel.gameProfile.drawColor);
-        canvas.drawParagraph(
-            _gameModel.paragraph, Offset(offsetRect.left + offsetRect.width / 2 - 30, offsetRect.top - 28));
-      }
+      var offsetRect = GameHelper.globalKeyOffsetRect(_gameModel.gameEffectKey, paintKey, conversionRect);
+
+      var textWidth = _gameModel.gameProfile.answer[0].length * 12.0;
+
+      canvas.drawRRect(
+          RRect.fromRectAndRadius(
+              Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28, textWidth, 30),
+              Radius.circular(5)),
+          Paint()
+            ..style = PaintingStyle.fill
+            ..color = _gameModel.gameProfile.drawColor);
+      canvas.drawParagraph(
+          _gameModel.paragraph, Offset(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28));
 
       var matrix4 = Matrix4.identity();
       matrix4.translate(offsetRect.left, offsetRect.top);
@@ -140,14 +141,14 @@ class PaintBoardModel with ChangeNotifier {
     }
   }
 
-  ///TODO
+  ///TODO 当前版本去除这个提示,只在第一关的时候显示
   void _drawAnswer(ui.Canvas canvas) {
     if (_gameModel?.tipAnswerImage != null &&
         _gameModel?.gameStatus != GameStatus.correct &&
-        ((_gameModel?.hintCount == 0) || _gameModel?.customsPass == 0)) {
+        _gameModel?.customsPass == 0) {
       var gameSize = _gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, gameSize);
-      var offsetRect = GameHelper.offsetRect(_size, gameSize, conversionRect);
+      var offsetRect = GameHelper.globalKeyOffsetRect(_gameModel.gameEffectKey, paintKey, conversionRect);
       Rect dstRect;
       if (offsetRect.width > offsetRect.height) {
         dstRect = Rect.fromLTWH(offsetRect.left + (offsetRect.width - offsetRect.height) / 2, offsetRect.top,
@@ -159,8 +160,6 @@ class PaintBoardModel with ChangeNotifier {
       canvas.drawImageRect(
           _gameModel.tipAnswerImage,
           Rect.fromLTWH(0, 0, _gameModel.tipAnswerImage.width.toDouble(), _gameModel.tipAnswerImage.height.toDouble()),
-//          Rect.fromLTWH(dstRect.left + dstRect.width * 0.15, dstRect.top + dstRect.height * 0.15, dstRect.width * 0.7,
-//              dstRect.height * 0.7),
           Rect.fromLTWH(dstRect.left, dstRect.top, dstRect.width, dstRect.height),
           _answerPaint);
     }

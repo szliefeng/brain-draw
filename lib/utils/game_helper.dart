@@ -24,6 +24,16 @@ class GameHelper {
     return RectScope(rectScope.left + offsetXY.dx, rectScope.top + offsetXY.dy, rectScope.width, rectScope.height);
   }
 
+  static RectScope globalKeyOffsetRect(GlobalKey gameEffectKey, GlobalKey paintKey, RectScope rectScope) {
+    RenderBox gameRender = gameEffectKey.currentContext.findRenderObject();
+    var gameOffset = gameRender.localToGlobal(Offset.zero);
+    RenderBox paintRender = paintKey.currentContext.findRenderObject();
+    var paintOffset = paintRender.localToGlobal(Offset.zero);
+    var offsetXY = gameOffset - paintOffset;
+    debugPrint("offsetXy --> ${offsetXY}");
+    return RectScope(rectScope.left + offsetXY.dx, rectScope.top + offsetXY.dy, rectScope.width, rectScope.height);
+  }
+
   ///校验范围，以用户画出的范围中心点和初始的范围区域进行判断，避免用户画到范围之外。
   static bool checkRange(RectScope scope, Offset offset) {
     debugPrint("check Range scope --> ${scope.toString()}");

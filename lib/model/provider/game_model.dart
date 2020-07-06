@@ -32,6 +32,8 @@ enum DrawTipStatus { noTip, wrong, correctButLocationWrong }
 const String pathRangeBox =
     "M32.75,16.25a4136.18,4136.18,0,0,1,454.5,0c8.6.5,15.9,6.55,16.3,13.53a4111.85,4111.85,0,0,1,0,460.44c-.4,7-7.72,13-16.3,13.53a4136.18,4136.18,0,0,1-454.5,0c-8.6-.5-15.9-6.56-16.3-13.53a4111.85,4111.85,0,0,1,0-460.44C16.84,22.8,24.15,16.75,32.75,16.25Z";
 
+const int hintCountConfig = 1;
+
 class GameModel with ChangeNotifier implements PaintBoardListener {
   TfliteUtils _tfliteUtils;
 
@@ -41,7 +43,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   int _customsPass = 0;
 
   ///提示次数,下一关时自动设置两次，次数用完就不能继续提示。
-  int _hintCount = 2;
+  int _hintCount = hintCountConfig;
 
   GameProfileBean _gameProfile;
 
@@ -56,30 +58,24 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   Path rangeBoxPath;
 
-  ///是否显示RangeBox上方的文字
-  bool isShowRangeBoxText;
-
   ui.Paragraph paragraph;
 
   GameModel(BuildContext context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     _loadTflite();
-    _loadRangeBoxImage();
-    _loadGameProfile().then((value) => {_showTutorialDialog(context)});
+    _loadGameProfile().then((value) {
+      _loadRangeBoxImage();
+      _showTutorialDialog(context);
+    });
   }
 
   void _loadTflite() {
     _tfliteUtils = TfliteUtils.instance;
   }
 
-  Future _loadRangeBoxImage() async {
+  void _loadRangeBoxImage() {
     rangeBoxPath = parseSvgPathData(pathRangeBox);
-    var spUtil = await SpUtil.instance;
-    isShowRangeBoxText = spUtil.getBool(SharedPreferencesKeys.isShowRangeBoxText) ?? true;
-    debugPrint("isShowRangeBoxText --> $isShowRangeBoxText");
-    if (isShowRangeBoxText) {
-      _initParagraph();
-    }
+    _initParagraph();
   }
 
   Future _loadTipAnswer() async {
@@ -110,8 +106,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     paintBoardModel.color = _gameProfile.drawColor;
     notifyListeners();
 
-    Future.delayed(Duration(milliseconds: 1000), () {
-      _loadTipAnswer();
+    Future.delayed(Duration(milliseconds: 500), () {
+      if (_customsPass == 0) {
+        _loadTipAnswer();
+      }
     });
   }
 
@@ -123,8 +121,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       fontSize: 18,
     ))
       ..pushStyle(ui.TextStyle(color: Colors.white))
-      ..addText("RANGE");
-    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: 70);
+      ..addText(_gameProfile.answer[0]);
+    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: _gameProfile.answer[0].length * 12.0);
     paragraph = pb.build()..layout(pc);
   }
 
@@ -162,7 +160,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void _showResult(List result) {
     var gameSize = gameEffectKey.currentContext.size;
     var conversionRect = GameHelper.conversionRect(_gameProfile.rectScope, gameSize);
-    var offsetRect = GameHelper.offsetRect(paintBoardModel.size, gameSize, conversionRect);
+    var offsetRect = GameHelper.globalKeyOffsetRect(gameEffectKey, paintBoardModel.paintKey, conversionRect);
 
     var checkRange = GameHelper.checkRange(offsetRect, paintBoardModel.centerOffset);
 
@@ -187,11 +185,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
         _gameStatus = GameStatus.correct;
         paintBoardModel.lock = true;
-        _hintCount = 2;
+        _hintCount = hintCountConfig;
         onClear();
-
-        //在这里关闭范围框的文字
-        disableRangeText();
       } else {
         ///表示位置错误
         umengEvent(name: "game_correct_but_location_wrong_v2", label: "${_gameProfile.umentTag}");
@@ -236,7 +231,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _gameStatus = GameStatus.normal;
     _customsPass++;
     _saveCustomsPass();
-    _loadGameProfile();
+    _loadGameProfile().then((value) => {_loadRangeBoxImage()});
     paintBoardModel.lock = false;
   }
 
@@ -303,15 +298,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       onClear();
     }
     return true;
-  }
-
-  ///关闭提示框上方文字
-  void disableRangeText() async {
-    if (isShowRangeBoxText) {
-      var spUtil = await SpUtil.instance;
-      spUtil.putBool(SharedPreferencesKeys.isShowRangeBoxText, false);
-      isShowRangeBoxText = false;
-    }
   }
 
   void _showNoMoreTip() {
