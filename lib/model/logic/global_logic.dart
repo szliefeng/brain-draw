@@ -64,18 +64,22 @@ class GlobalLogic {
     _model.tipCount = await TipCountHelper.getTipCount();
   }
 
-  reduceTipCount() async {
-    if (_model.tipCount == 0) {
-      return;
+  Future<bool> reduceTipCount(int count) async {
+    if (_model.tipCount - count < 0) {
+      return false;
     }
-    _model.tipCount--;
-    TipCountHelper.reduceTipCount();
+    var bool = await TipCountHelper.reduceTipCount(count);
+    if (bool) {
+      _model.tipCount -= count;
+    }
     _model.refresh();
+
+    return bool;
   }
 
   increaseTipCount(int count) async {
-    _model.tipCount += count;
     TipCountHelper.addTipCount(count);
+    _model.tipCount += count;
     _model.refresh();
   }
 }

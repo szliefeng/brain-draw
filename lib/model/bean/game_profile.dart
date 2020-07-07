@@ -23,11 +23,13 @@ class GameProfileBean {
   ///这一关的提示图片
   final String tipAnswer;
 
+  final Color rangeTextColor;
+
   ///这一关的友盟标识
   final String umentTag;
 
   GameProfileBean(this.answer, this.umentTag, this.animationEffect, this.rectScope, this.tipAnswer, this.drawColor,
-      this.answerColor);
+      this.answerColor,{this.rangeTextColor = Colors.white});
 
   @override
   String toString() {
@@ -107,7 +109,7 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["skull"], "skull", "assets/animations/skull_normal.png", RectScope(184, 27, 176, 176),
       "assets/answers/skull.png", Color(0xffFFB208), Color(0xffd6d6d6)),
   GameProfileBean(["snowman"], "snowman", "assets/animations/snowman_normal.png", RectScope(11, 75, 255, 255),
-      "assets/answers/snowman.png", Color(0xffd6f1ff), Color(0xffd6d6d6)),
+      "assets/answers/snowman.png", Color(0xffd6f1ff), Color(0xffd6d6d6),rangeTextColor: Colors.black),
   GameProfileBean(["spoon", "peanut"], "spoon", "assets/animations/spoon_normal.png", RectScope(59, 143, 176, 176),
       "assets/answers/spoon.png", Color(0xffffb208), Color(0xffd6d6d6)),
   GameProfileBean(["ladder"], "ladder", "assets/animations/ladder_normal.png", RectScope(105, 126, 255, 255),
@@ -119,18 +121,18 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["tornado"], "tornado", "assets/animations/tornado_normal.png", RectScope(105, 37, 255, 255),
       "assets/answers/tornado.png", Color(0xffffb208), Color(0xffd6d6d6)),
   GameProfileBean(["vase"], "vase", "assets/animations/vase_normal.png", RectScope(53, 37, 255, 255),
-      "assets/answers/vase.png", Color(0xfff8ff99), Color(0xffd6d6d6)),
+      "assets/answers/vase.png", Color(0xfff8ff99), Color(0xffd6d6d6),rangeTextColor: Colors.black),
   GameProfileBean(["washing machine"], "washing_machine", "assets/animations/washing_machine_normal.png",
-      RectScope(18, 76, 255, 255), "assets/answers/washing_machine.png", Color(0xffeaf2e3), Color(0xffd6d6d6)),
+      RectScope(18, 76, 255, 255), "assets/answers/washing_machine.png", Color(0xffeaf2e3), Color(0xffd6d6d6),rangeTextColor: Colors.black),
   GameProfileBean(["sword"], "sword", "assets/animations/sword_normal.png", RectScope(137, 60, 176, 176),
-      "assets/answers/sword.png", Color(0xffd8f3f3), Color(0xffd6d6d6)),
+      "assets/answers/sword.png", Color(0xffd8f3f3), Color(0xffd6d6d6),rangeTextColor: Colors.black),
   GameProfileBean(["wheel", "soccer ball"], "wheel", "assets/animations/wheel_normal.png", RectScope(22, 215, 176, 176),
       "assets/answers/wheel.png", Color(0xff908485), Color(0xffd6d6d6)),
   //7月2号添加
 //  GameProfileBean(["carrot"], "carrot", "assets/animations/carrot_normal.png", RectScope(11, 174, 176, 176),
 //      "assets/answers/carrot.png", Color(0xfff88359), Color(0xffd6d6d6)),
   GameProfileBean(["coffee cup", "cup"], "coffee_cup", "assets/animations/coffee_cup_normal.png", RectScope(114, 92, 176, 176),
-      "assets/answers/coffee_cup.png", Color(0xffdbe6e5), Color(0xffd6d6d6)),
+      "assets/answers/coffee_cup.png", Color(0xffdbe6e5), Color(0xffd6d6d6),rangeTextColor: Colors.black),
   GameProfileBean(["nail", "matches"], "nail", "assets/animations/nail_normal.png", RectScope(121, 110, 176, 176),
       "assets/answers/nail.png", Color(0xff87a09e), Color(0xffd6d6d6)),
 //  GameProfileBean(["shoe","flip flops"], "shoe", "assets/animations/shoe_normal.png", RectScope(129, 250, 176, 176),

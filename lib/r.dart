@@ -29,6 +29,8 @@ class R {
   static final String assetsImagesStoreBuy = 'assets/images/store_buy.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_bingo.png)
   static final String assetsImagesGameBingo = 'assets/images/game_bingo.png';
+  /// ![](http://127.0.0.1:1060/assets/images/skip_dialog_bg.png)
+  static final String assetsImagesSkipDialogBg = 'assets/images/skip_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_right_arrow.png)
   static final String assetsImagesSettingRightArrow = 'assets/images/setting_right_arrow.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_complete_under_development.png)
@@ -43,6 +45,8 @@ class R {
   static final String assetsImagesSettingMusicOff = 'assets/images/setting_music_off.png';
   /// ![](http://127.0.0.1:1060/assets/images/rating_dialog_go_now.png)
   static final String assetsImagesRatingDialogGoNow = 'assets/images/rating_dialog_go_now.png';
+  /// ![](http://127.0.0.1:1060/assets/images/skip_dialog_close.png)
+  static final String assetsImagesSkipDialogClose = 'assets/images/skip_dialog_close.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_remove_ad.png)
   static final String assetsImagesStoreRemoveAd = 'assets/images/store_remove_ad.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_hint_button.png)
@@ -69,6 +73,8 @@ class R {
   static final String assetsImagesSettingBg = 'assets/images/setting_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_brush.png)
   static final String assetsImagesGameBrush = 'assets/images/game_brush.png';
+  /// ![](http://127.0.0.1:1060/assets/images/skip_dialog_skip_bg.png)
+  static final String assetsImagesSkipDialogSkipBg = 'assets/images/skip_dialog_skip_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/correct_wrong_location.png)
   static final String assetsImagesCorrectWrongLocation = 'assets/images/correct_wrong_location.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_dialog_bg.png)
@@ -87,6 +93,8 @@ class R {
   static final String assetsImagesStoreAdFree = 'assets/images/store_ad_free.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_close.png)
   static final String assetsImagesRemoveAdClose = 'assets/images/remove_ad_close.png';
+  /// ![](http://127.0.0.1:1060/assets/images/skip_button.png)
+  static final String assetsImagesSkipButton = 'assets/images/skip_button.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_viewport_bg.png)
   static final String assetsImagesGameViewportBg = 'assets/images/game_viewport_bg.png';
 }

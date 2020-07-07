@@ -13,11 +13,11 @@ class TipCountHelper {
     spUtil.putInt(SharedPreferencesKeys.tipCount, tipCount + count);
   }
 
-  static Future<bool> reduceTipCount() async {
+  static Future<bool> reduceTipCount(int reduce) async {
     var spUtil = await SpUtil.instance;
     var count = spUtil.getInt(SharedPreferencesKeys.tipCount) ?? 0;
-    if (count > 0) {
-      spUtil.putInt(SharedPreferencesKeys.tipCount, --count);
+    if (count - reduce >= 0) {
+      spUtil.putInt(SharedPreferencesKeys.tipCount, count - reduce);
       return true;
     }
     return false;

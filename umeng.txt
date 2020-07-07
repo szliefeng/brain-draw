@@ -50,5 +50,8 @@ click_store_tip_10,点击获取10个提示,0
 click_store_tip_20,点击获取20个提示,0
 click_store_tip_40,点击获取40个提示,0
 click_store_remove_ad,点击商店的去除广告,0
+click_game_skip,点击游戏界面的跳过,0
+click_skip_dialog_close,点击跳过弹窗的关闭按钮,0
+click_skip_dialog_skip,点击跳过弹窗的跳过按钮,0
 
 

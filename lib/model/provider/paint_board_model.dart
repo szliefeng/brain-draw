@@ -124,6 +124,14 @@ class PaintBoardModel with ChangeNotifier {
 
       canvas.drawRRect(
           RRect.fromRectAndRadius(
+              Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - textWidth / 2 - 2, offsetRect.top - 28 - 2, textWidth + 4, 30 + 4.0),
+              Radius.circular(5)),
+          Paint()
+            ..style = PaintingStyle.fill
+            ..color = Colors.black);
+
+      canvas.drawRRect(
+          RRect.fromRectAndRadius(
               Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28, textWidth, 30),
               Radius.circular(5)),
           Paint()

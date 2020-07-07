@@ -93,7 +93,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
           builder: (context, model, child) => MaterialApp(
             debugShowCheckedModeBanner: false,
 //            showPerformanceOverlay: inProduction ? false : true,
-            title: "Brain draw",
+            title: "Brain Draw",
             localizationsDelegates: const [
               S.delegate,
               GlobalMaterialLocalizations.delegate,

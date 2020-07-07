@@ -100,6 +100,7 @@ class StoreWidget extends StatelessWidget {
                     var bool = await showRewarded(context);
                     if (bool) {
                       Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1);
+                      Navigator.of(context).pop();
                     }
                   },
                 ),

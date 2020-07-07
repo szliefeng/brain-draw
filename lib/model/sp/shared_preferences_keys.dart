@@ -22,4 +22,6 @@ class SharedPreferencesKeys {
   static String tipCount = "tipCount";
 
   static String isShowRangeBoxText = "isShowRangeBoxText";
+
+  static String isShowSkipDialog = "isShowSkipDialog";
 }

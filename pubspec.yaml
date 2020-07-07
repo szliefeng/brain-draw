@@ -91,6 +91,7 @@ flutter:
     - assets/images/setting_music.png
     - assets/images/store_buy.png
     - assets/images/game_bingo.png
+    - assets/images/skip_dialog_bg.png
     - assets/images/setting_right_arrow.png
     - assets/images/game_complete_under_development.png
     - assets/images/setting_rating.png
@@ -98,6 +99,7 @@ flutter:
     - assets/images/store_title.png
     - assets/images/setting_music_off.png
     - assets/images/rating_dialog_go_now.png
+    - assets/images/skip_dialog_close.png
     - assets/images/store_remove_ad.png
     - assets/images/game_hint_button.png
     - assets/images/home_store.png
@@ -111,6 +113,7 @@ flutter:
     - assets/images/remove_ad_trash.png
     - assets/images/setting_bg.png
     - assets/images/game_brush.png
+    - assets/images/skip_dialog_skip_bg.png
     - assets/images/correct_wrong_location.png
     - assets/images/store_dialog_bg.png
     - assets/images/home_remove_ad.png
@@ -120,6 +123,7 @@ flutter:
     - assets/images/home_setting.png
     - assets/images/store_ad_free.png
     - assets/images/remove_ad_close.png
+    - assets/images/skip_button.png
     - assets/images/game_viewport_bg.png
     # assets-generator-end
     - assets/happy.tflite

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 class FlutterUmplus {
@@ -65,16 +66,19 @@ class FlutterUmplus {
   /// 关卡统计
   /// [level]  关卡ID
   static Future<Null> startLevel(String level) async {
+    debugPrint("startLevel --> $level");
     _channel.invokeMethod("startLevel", {"level": level});
   }
   /// 关卡统计
   /// [level]  关卡ID
   static Future<Null> finishLevel(String level) async {
+    debugPrint("finishLevel --> $level");
     _channel.invokeMethod("finishLevel", {"level": level});
   }
   /// 关卡统计
   /// [level]  关卡ID
   static Future<Null> failLevel(String level) async {
+    debugPrint("failLevel --> $level");
     _channel.invokeMethod("failLevel", {"level": level});
   }
   /// 等级统计

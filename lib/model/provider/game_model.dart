@@ -1,12 +1,9 @@
 import 'dart:async';
-import 'dart:math';
 import 'dart:ui' as ui;
 
-import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
-import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
@@ -24,6 +21,8 @@ import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 
 import 'package:flutter_umplus/flutter_umplus.dart';
+
+import 'global_model.dart';
 
 enum GameStatus { normal, error, correct }
 
@@ -120,7 +119,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       fontFamily: "baloob",
       fontSize: 18,
     ))
-      ..pushStyle(ui.TextStyle(color: Colors.white))
+      ..pushStyle(ui.TextStyle(color: _gameProfile.rangeTextColor))
       ..addText(_gameProfile.answer[0]);
     ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: _gameProfile.answer[0].length * 12.0);
     paragraph = pb.build()..layout(pc);
@@ -177,23 +176,22 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     if (isContains) {
       ///表示答案正确
-      if (checkRange) {
-        ///表示位置也正确
-        umengEvent(name: "game_correct_v2", label: "${_gameProfile.umentTag}");
-        debugPrint("finishLevel label --> ${_gameProfile.umentTag}");
-        FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
+//      if (checkRange) {
+      ///表示位置也正确
+      umengEvent(name: "game_correct_v2", label: "${_gameProfile.umentTag}");
+      FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
 
-        _gameStatus = GameStatus.correct;
-        paintBoardModel.lock = true;
-        _hintCount = hintCountConfig;
-        onClear();
-      } else {
-        ///表示位置错误
-        umengEvent(name: "game_correct_but_location_wrong_v2", label: "${_gameProfile.umentTag}");
-        _showDrawTip(DrawTipStatus.correctButLocationWrong);
-        _gameStatus = GameStatus.error;
-        notifyListeners();
-      }
+      _gameStatus = GameStatus.correct;
+      paintBoardModel.lock = true;
+      _hintCount = hintCountConfig;
+      onClear();
+//      } else {
+//        ///表示位置错误
+//        umengEvent(name: "game_correct_but_location_wrong_v2", label: "${_gameProfile.umentTag}");
+//        _showDrawTip(DrawTipStatus.correctButLocationWrong);
+//        _gameStatus = GameStatus.error;
+//        notifyListeners();
+//      }
     } else {
       ///表示答案错误
       umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
@@ -232,6 +230,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _customsPass++;
     _saveCustomsPass();
     _loadGameProfile().then((value) => {_loadRangeBoxImage()});
+
+    _hintCount = hintCountConfig;
+    onClear();
     paintBoardModel.lock = false;
   }
 
@@ -282,13 +283,18 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       return false;
     }
 
-    if (isRelease) {
-      var isShow = await showRewarded(context);
-      if (!isShow) {
-        return false;
-      }
+    var bool = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(1);
+    if (bool) {
+      ///表示可以使用tip提示
+      return _hintSuccess();
+    } else {
+      PageConfig.instance.startStorePage(context);
     }
 
+    return false;
+  }
+
+  bool _hintSuccess() {
     _hintCount--;
     umengEvent(name: "game_using_tips_v2", label: "${_gameProfile.umentTag} remaining $_hintCount");
 

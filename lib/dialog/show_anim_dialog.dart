@@ -9,18 +9,18 @@ enum DialogAnimType {
   scale,
 }
 
-Future<T> showAnimDialog<T>({
-  @required
-      BuildContext context,
-  bool barrierDismissible = false,
-  Color barrierColor = Colors.black54,
-  @Deprecated('Instead of using the "child" argument, return the child from a closure '
-      'provided to the "builder" argument. This will ensure that the BuildContext '
-      'is appropriate for widgets built in the dialog.')
-      Widget child,
-  WidgetBuilder builder,
-  DialogAnimType animType = DialogAnimType.fadeIn,
-}) {
+Future<T> showAnimDialog<T>(
+    {@required
+        BuildContext context,
+    bool barrierDismissible = false,
+    Color barrierColor = Colors.black54,
+    @Deprecated('Instead of using the "child" argument, return the child from a closure '
+        'provided to the "builder" argument. This will ensure that the BuildContext '
+        'is appropriate for widgets built in the dialog.')
+        Widget child,
+    WidgetBuilder builder,
+    DialogAnimType animType = DialogAnimType.fadeIn,
+    Alignment alignment = Alignment.center}) {
   assert(child == null || builder == null);
   assert(debugCheckHasMaterialLocalizations(context));
 
@@ -39,11 +39,13 @@ Future<T> showAnimDialog<T>({
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: barrierColor,
     transitionDuration: const Duration(milliseconds: 250),
-    transitionBuilder: (context, animation, secondaryAnimation, child) => _getAnim(context, animation, secondaryAnimation, child, animType),
+    transitionBuilder: (context, animation, secondaryAnimation, child) =>
+        _getAnim(context, animation, secondaryAnimation, child, animType, alignment),
   );
 }
 
-Widget _getAnim(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child, DialogAnimType animType) {
+Widget _getAnim(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child,
+    DialogAnimType animType, Alignment alignment) {
   Widget _widget;
 
   switch (animType) {
@@ -86,6 +88,7 @@ Widget _getAnim(BuildContext context, Animation<double> animation, Animation<dou
       break;
     case DialogAnimType.scale:
       _widget = ScaleTransition(
+        alignment: alignment,
         scale: CurvedAnimation(
           parent: animation,
           curve: Curves.ease,
