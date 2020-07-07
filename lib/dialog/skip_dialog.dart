@@ -1,8 +1,6 @@
-import 'package:bestBrain/config/page_config.dart';
+import 'dart:ui';
+
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
-import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -10,7 +8,6 @@ import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
-import 'package:provider/provider.dart';
 
 Future showSkipDialog(BuildContext context, {VoidCallback skipClick}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog

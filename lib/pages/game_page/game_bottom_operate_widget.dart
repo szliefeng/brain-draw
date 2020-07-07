@@ -91,7 +91,7 @@ class _SkipWidget extends StatelessWidget {
 
         //只显示一次跳过弹窗
         var spUtil = await SpUtil.instance;
-        if (!(spUtil.getBool(SharedPreferencesKeys.isShowSkipDialog) ?? false)) {
+        if ((spUtil.getBool(SharedPreferencesKeys.isShowSkipDialog) ?? false)) {
           showSkipDialog(context, skipClick: () {
             _skipClick();
           });

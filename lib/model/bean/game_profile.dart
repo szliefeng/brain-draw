@@ -90,7 +90,7 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   //6月30号添加
   GameProfileBean(["tennis racquet"], "tennis_racquet", "assets/animations/tennis_racquet_normal.png",
       RectScope(102, 20, 255, 255), "assets/answers/tennis_racquet.png", Color(0xff3F8DD6)),
-  GameProfileBean(["toothpaste"], "toothpaste", "assets/animations/toothpaste_normal.png", RectScope(107, 46, 255, 255),
+  GameProfileBean(["toothpaste","marker","pencil"], "toothpaste", "assets/animations/toothpaste_normal.png", RectScope(107, 46, 255, 255),
       "assets/answers/toothpaste.png", Color(0xffF2413E)),
   GameProfileBean(["sock", "shoe", "steak"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255),
       "assets/answers/sock.png", Color(0xffF2413E)),

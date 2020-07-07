@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/store_page.dart';
@@ -23,36 +25,39 @@ class _StoreDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: Colors.transparent,
-        body: Container(
-          alignment: Alignment(0.0, 0.1),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Container(
-                  constraints: BoxConstraints(
-                    maxWidth: 337,
-                    maxHeight: 438,
-                  ),
-                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoreDialogBg))),
-                  child: AspectRatio(
-                      aspectRatio: 337 / 438,
-                      child: Padding(
-                          padding: EdgeInsets.only(top: 50),
-                          child: StoreWidget(
-                            padding: EdgeInsets.only(left: 36, right: 36),
-                          )))),
-              SizedBox(height: 18),
-              ClickScaleWidget(
-                  onTap: () {
-                    umengEvent(name: "store_dialog_close");
-                    MusicPlayUtil.playButtonMusic(context);
-                    Navigator.of(context).pop();
-                  },
-                  width: 44,
-                  height: 44,
-                  scale: 0.9,
-                  child: Image.asset(R.assetsImagesSettingClose, width: 44, height: 44))
-            ],
+        body: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+          child: Container(
+            alignment: Alignment(0.0, 0.1),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Container(
+                    constraints: BoxConstraints(
+                      maxWidth: 337,
+                      maxHeight: 438,
+                    ),
+                    decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoreDialogBg))),
+                    child: AspectRatio(
+                        aspectRatio: 337 / 438,
+                        child: Padding(
+                            padding: EdgeInsets.only(top: 50),
+                            child: StoreWidget(
+                              padding: EdgeInsets.only(left: 36, right: 36),
+                            )))),
+                SizedBox(height: 18),
+                ClickScaleWidget(
+                    onTap: () {
+                      umengEvent(name: "store_dialog_close");
+                      MusicPlayUtil.playButtonMusic(context);
+                      Navigator.of(context).pop();
+                    },
+                    width: 44,
+                    height: 44,
+                    scale: 0.9,
+                    child: Image.asset(R.assetsImagesSettingClose, width: 44, height: 44))
+              ],
+            ),
           ),
         ));
   }
