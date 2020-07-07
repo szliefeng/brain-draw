@@ -10,7 +10,6 @@ import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
-import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 
 Future showSkipDialog(BuildContext context, {VoidCallback skipClick}) async {
@@ -95,17 +94,8 @@ class _SkipDialog extends StatelessWidget {
                               onTap: () async {
                                 umengEvent(name: "click_skip_dialog_skip");
                                 MusicPlayUtil.playButtonMusic(context);
-                                var bool = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(2);
-                                if (bool) {
-                                  debugPrint("跳过成功");
-                                  skipClick();
-                                  var spUtil = await SpUtil.instance;
-                                  spUtil.putBool(SharedPreferencesKeys.isShowSkipDialog, true);
-                                  Navigator.of(context).pop();
-                                } else {
-                                  Navigator.of(context).pop();
-                                  PageConfig.instance.startStorePage(context);
-                                }
+                                skipClick();
+                                Navigator.of(context).pop();
                               },
                               width: 163,
                               height: 53,

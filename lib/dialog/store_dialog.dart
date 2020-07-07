@@ -39,7 +39,7 @@ class _StoreDialog extends StatelessWidget {
                       child: Padding(
                           padding: EdgeInsets.only(top: 50),
                           child: StoreWidget(
-                            padding: EdgeInsets.only(left: 44, right: 44),
+                            padding: EdgeInsets.only(left: 36, right: 36),
                           )))),
               SizedBox(height: 18),
               ClickScaleWidget(

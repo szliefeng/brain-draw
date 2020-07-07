@@ -1,6 +1,8 @@
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
-import 'package:bestBrain/model/provider/game_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
@@ -48,6 +50,8 @@ class ProviderConfig {
   getGame({Widget child}) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => GameDrawTipModel()),
+        ChangeNotifierProvider(create: (_) => GameDrawAnswerModel()),
         ChangeNotifierProvider(create: (_) => PaintBoardModel()),
         ChangeNotifierProvider(create: (context) => GameModel(context)),
       ],

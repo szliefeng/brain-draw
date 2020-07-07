@@ -5,8 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import 'package:bestBrain/model/bean/paint_board_data.dart';
-import 'package:bestBrain/model/provider/game_model.dart';
-import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 
 abstract class PaintBoardListener {
   void onDetectImage(int paintIndex);
@@ -17,16 +16,8 @@ class PaintBoardModel with ChangeNotifier {
   double _strokeWidth = 6;
   Color _color = Colors.black;
 
-  ///答案提示框的画笔
-  Paint _rangeBoxPaint;
-
-  ///范围框描边的画笔
-  Paint _rangeBoxStrokePaint;
-
   ///画线画笔
   Paint _strokePaint;
-
-  Paint _answerPaint;
 
   ui.Picture _picture;
   Path _path;
@@ -51,10 +42,6 @@ class PaintBoardModel with ChangeNotifier {
 
   bool _lock = false;
 
-  final GlobalKey paintKey = GlobalKey();
-
-  GameModel _gameModel;
-
   PaintBoardModel() {
     _init();
   }
@@ -75,33 +62,10 @@ class PaintBoardModel with ChangeNotifier {
       ..strokeWidth = _strokeWidth + 4
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
-
-    _rangeBoxPaint = Paint()
-      ..isAntiAlias = true
-      ..strokeWidth = 8
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    _rangeBoxStrokePaint = Paint()
-      ..isAntiAlias = true
-      ..color = Colors.black
-      ..strokeWidth = 12
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    _answerPaint = Paint()
-      ..isAntiAlias = true
-      ..color = Color(0xccffffff);
   }
 
   void onDraw(Canvas canvas, Size size) {
     _size = size;
-
-    //第一次提示时画出当前的画框出来
-    _drawRange(canvas);
-
-    //显示第二次提示的画的结果,当在第一关的时候直接显示。
-    _drawAnswer(canvas);
 
     if (_picture != null) {
       canvas.drawPicture(_picture);
@@ -112,65 +76,6 @@ class PaintBoardModel with ChangeNotifier {
   void _drawPath(ui.Canvas canvas) {
     canvas.drawPath(_path, _strokePaint);
     canvas.drawPath(_path, _paint);
-  }
-
-  void _drawRange(ui.Canvas canvas) {
-    if (_gameModel?.gameProfile != null && _gameModel?.hintCount == 0) {
-      var gameSize = _gameModel.gameEffectKey.currentContext.size;
-      var conversionRect = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, gameSize);
-      var offsetRect = GameHelper.globalKeyOffsetRect(_gameModel.gameEffectKey, paintKey, conversionRect);
-
-      var textWidth = _gameModel.gameProfile.answer[0].length * 12.0;
-
-      canvas.drawRRect(
-          RRect.fromRectAndRadius(
-              Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - textWidth / 2 - 2, offsetRect.top - 28 - 2, textWidth + 4, 30 + 4.0),
-              Radius.circular(5)),
-          Paint()
-            ..style = PaintingStyle.fill
-            ..color = Colors.black);
-
-      canvas.drawRRect(
-          RRect.fromRectAndRadius(
-              Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28, textWidth, 30),
-              Radius.circular(5)),
-          Paint()
-            ..style = PaintingStyle.fill
-            ..color = _gameModel.gameProfile.drawColor);
-      canvas.drawParagraph(
-          _gameModel.paragraph, Offset(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28));
-
-      var matrix4 = Matrix4.identity();
-      matrix4.translate(offsetRect.left, offsetRect.top);
-      matrix4.scale(offsetRect.width / 520, offsetRect.height / 520);
-      var transform = _gameModel.rangeBoxPath.transform(matrix4.storage);
-      canvas.drawPath(transform, _rangeBoxStrokePaint);
-      canvas.drawPath(transform, _rangeBoxPaint..color = _gameModel.gameProfile.drawColor);
-    }
-  }
-
-  ///TODO 当前版本去除这个提示,只在第一关的时候显示
-  void _drawAnswer(ui.Canvas canvas) {
-    if (_gameModel?.tipAnswerImage != null &&
-        _gameModel?.gameStatus != GameStatus.correct &&
-        _gameModel?.customsPass == 0) {
-      var gameSize = _gameModel.gameEffectKey.currentContext.size;
-      var conversionRect = GameHelper.conversionRect(_gameModel.gameProfile.rectScope, gameSize);
-      var offsetRect = GameHelper.globalKeyOffsetRect(_gameModel.gameEffectKey, paintKey, conversionRect);
-      Rect dstRect;
-      if (offsetRect.width > offsetRect.height) {
-        dstRect = Rect.fromLTWH(offsetRect.left + (offsetRect.width - offsetRect.height) / 2, offsetRect.top,
-            offsetRect.height, offsetRect.height);
-      } else {
-        dstRect = Rect.fromLTWH(offsetRect.left, offsetRect.top + (offsetRect.height - offsetRect.width) / 2,
-            offsetRect.width, offsetRect.width);
-      }
-      canvas.drawImageRect(
-          _gameModel.tipAnswerImage,
-          Rect.fromLTWH(0, 0, _gameModel.tipAnswerImage.width.toDouble(), _gameModel.tipAnswerImage.height.toDouble()),
-          Rect.fromLTWH(dstRect.left, dstRect.top, dstRect.width, dstRect.height),
-          _answerPaint);
-    }
   }
 
   void onPointerDown(PointerDownEvent event) {
@@ -427,7 +332,4 @@ class PaintBoardModel with ChangeNotifier {
     notifyListeners();
   }
 
-  set gameModel(GameModel model) {
-    this._gameModel = model;
-  }
 }

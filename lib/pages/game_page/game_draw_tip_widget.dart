@@ -1,0 +1,87 @@
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/r.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class GameHintTipWidget extends StatefulWidget {
+  @override
+  _GameHintTipWidgetState createState() => _GameHintTipWidgetState();
+}
+
+class _GameHintTipWidgetState extends State<GameHintTipWidget> {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameDrawTipModel, bool>(
+      selector: (context, model) => model.isNoMoreTip,
+      builder: (context, isNoTip, child) => Visibility(
+        visible: isNoTip,
+        child: Container(
+          width: 141,
+          height: 60,
+          alignment: Alignment(0, -0.2),
+          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesNoMoreTips))),
+          child: Text(
+            S.of(context).noMoreTips,
+            style: TextStyle(fontFamily: "baloob", fontSize: 16, color: Colors.black),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class GameDrawTipWidget extends StatefulWidget {
+  @override
+  _GameDrawTipWidgetState createState() => _GameDrawTipWidgetState();
+}
+
+class _GameDrawTipWidgetState extends State<GameDrawTipWidget> {
+  String _getTip(DrawTipStatus status) {
+    if (status == DrawTipStatus.wrong) {
+      return "Wrong answer!";
+    } else if (status == DrawTipStatus.correctButLocationWrong) {
+      return "Correct, but wrong location!";
+    }
+    return "";
+  }
+
+  String _getTipImage(DrawTipStatus status) {
+    if (status == DrawTipStatus.wrong) {
+      return R.assetsImagesDrawErrorTips;
+    } else if (status == DrawTipStatus.correctButLocationWrong) {
+      return R.assetsImagesCorrectWrongLocation;
+    }
+    return "";
+  }
+
+  double _getTipWidth(DrawTipStatus status) {
+    if (status == DrawTipStatus.wrong) {
+      return 163;
+    } else if (status == DrawTipStatus.correctButLocationWrong) {
+      return 215;
+    }
+    return 0;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameDrawTipModel, DrawTipStatus>(
+      selector: (context, model) => model.drawTipStatus,
+      builder: (context, drawTipStatus, child) => Visibility(
+        visible: drawTipStatus != DrawTipStatus.noTip,
+        child: Container(
+          width: _getTipWidth(drawTipStatus),
+          height: 60,
+          alignment: Alignment(0, -0.2),
+          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(_getTipImage(drawTipStatus)))),
+          child: Text(
+            _getTip(drawTipStatus),
+            style: TextStyle(fontFamily: "baloob", fontSize: 15, color: Colors.black),
+          ),
+        ),
+      ),
+    );
+  }
+}

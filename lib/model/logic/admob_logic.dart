@@ -39,7 +39,7 @@ class AdMobLogic {
   bool _isRemoveAd = false; //购买去广告 或 vip去广告
 
   //用于测试时，打开关闭广告；
-  bool _isShowAd = true;
+  bool _isShowAd = isRelease ? true : false;
 
   //vip去广告
   bool isVipRemoveAd = false;

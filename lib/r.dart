@@ -37,10 +37,10 @@ class R {
   static final String assetsImagesGameCompleteUnderDevelopment = 'assets/images/game_complete_under_development.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_rating.png)
   static final String assetsImagesSettingRating = 'assets/images/setting_rating.png';
+  /// ![](http://127.0.0.1:1060/assets/images/store_bottom_bg.png)
+  static final String assetsImagesStoreBottomBg = 'assets/images/store_bottom_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_ad_bg.png)
   static final String assetsImagesHomeAdBg = 'assets/images/home_ad_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/store_title.png)
-  static final String assetsImagesStoreTitle = 'assets/images/store_title.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_music_off.png)
   static final String assetsImagesSettingMusicOff = 'assets/images/setting_music_off.png';
   /// ![](http://127.0.0.1:1060/assets/images/rating_dialog_go_now.png)
@@ -61,8 +61,6 @@ class R {
   static final String assetsImagesRatingDialogBg = 'assets/images/rating_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/no_more_tips.png)
   static final String assetsImagesNoMoreTips = 'assets/images/no_more_tips.png';
-  /// ![](http://127.0.0.1:1060/assets/images/store_top_bg.png)
-  static final String assetsImagesStoreTopBg = 'assets/images/store_top_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_complete_back_home.png)
   static final String assetsImagesGameCompleteBackHome = 'assets/images/game_complete_back_home.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_ad_tag.png)

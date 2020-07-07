@@ -1,6 +1,12 @@
+import 'dart:async';
 import 'dart:ui';
 
+import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:flutter/material.dart';
 
 class GameHelper {
@@ -16,12 +22,6 @@ class GameHelper {
     double scaleY = size.height / materialHeight;
     return RectScope(
         rectScope.left * scaleX, rectScope.top * scaleY, rectScope.width * scaleX, rectScope.height * scaleY);
-  }
-
-  ///求出偏移量后的有效区域
-  static RectScope offsetRect(Size size, Size offsetSize, RectScope rectScope) {
-    var offsetXY = Offset((size.width - offsetSize.width) / 2, (size.height - offsetSize.height) / 2);
-    return RectScope(rectScope.left + offsetXY.dx, rectScope.top + offsetXY.dy, rectScope.width, rectScope.height);
   }
 
   static RectScope globalKeyOffsetRect(GlobalKey gameEffectKey, GlobalKey paintKey, RectScope rectScope) {
@@ -49,5 +49,31 @@ class GameHelper {
       return true;
     }
     return false;
+  }
+
+  ///保存当前关卡数据
+  static void saveCustomsPass(int customsPass) async {
+    var sp = await SpUtil.getInstance();
+    sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
+    //关卡打点
+    AdjustHelper.levelTrackEvent(customsPass);
+    if (customsPass == gameProfileList.length) {
+      ///完成整个关卡
+      AdjustHelper.adjustTrackEvent(AdjustHelper.pass_level_last);
+    }
+  }
+
+  ///在第一关的时候去显示引导弹窗
+  static void firstShowTutorialDialog(BuildContext context, int customsPass, Timer timer) async {
+    var spUtil = await SpUtil.instance;
+    if (!(spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false)) {
+      if (customsPass == 0) {
+        timer = Timer(Duration(milliseconds: 1000), () {
+          spUtil.putBool(SharedPreferencesKeys.isFirstApp, true);
+          umengEvent(name: "show_tutorial_dialog");
+          showTutorialDialog(context);
+        });
+      }
+    }
   }
 }

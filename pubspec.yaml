@@ -95,8 +95,8 @@ flutter:
     - assets/images/setting_right_arrow.png
     - assets/images/game_complete_under_development.png
     - assets/images/setting_rating.png
+    - assets/images/store_bottom_bg.png
     - assets/images/home_ad_bg.png
-    - assets/images/store_title.png
     - assets/images/setting_music_off.png
     - assets/images/rating_dialog_go_now.png
     - assets/images/skip_dialog_close.png
@@ -107,7 +107,6 @@ flutter:
     - assets/images/store_bg.png
     - assets/images/rating_dialog_bg.png
     - assets/images/no_more_tips.png
-    - assets/images/store_top_bg.png
     - assets/images/game_complete_back_home.png
     - assets/images/home_ad_tag.png
     - assets/images/remove_ad_trash.png

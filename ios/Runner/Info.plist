@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Brain draw</string>
+	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -36,7 +36,7 @@
 	<key>FacebookAppID</key>
 	<string>220411256011233</string>
 	<key>FacebookDisplayName</key>
-	<string>Brain draw</string>
+	<string>Brain Draw</string>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-6002734629252184~8646155597</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

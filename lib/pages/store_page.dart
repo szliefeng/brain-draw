@@ -3,6 +3,7 @@ import 'package:bestBrain/model/logic/pay_logic.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
@@ -24,14 +25,8 @@ class _StorePageState extends State<StorePage> {
           child: Stack(
             children: <Widget>[
               Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: Image.asset(R.assetsImagesStoreTopBg, height: 60, fit: BoxFit.cover),
-              ),
-              Positioned(
-                top: 10,
-                left: 2,
+                top: 12,
+                left: 16,
                 child: ClickScaleWidget(
                     onTap: () {
                       umengEvent(name: "store_page_close");
@@ -43,26 +38,45 @@ class _StorePageState extends State<StorePage> {
                     scale: 0.9,
                     child: Image.asset(R.assetsImagesStoreBack, fit: BoxFit.contain)),
               ),
+              Positioned(right: 16, top: 16, child: StoreNumWidget()),
               Align(
-                alignment: Alignment.topCenter,
-                child: Padding(
-                  padding: EdgeInsets.only(top: 14),
-                  child: Image.asset(R.assetsImagesStoreTitle, width: 132, height: 52, fit: BoxFit.contain),
+                alignment: Alignment(0.0, 1.5),
+                child: Image.asset(
+                  R.assetsImagesStoreBottomBg,
+                  height: MediaQuery.of(context).size.height * 0.4,
+                  fit: BoxFit.cover,
                 ),
               ),
               Align(
                 alignment: Alignment.center,
                 child: Container(
                     constraints: BoxConstraints(
-                      maxWidth: 337,
-                      maxHeight: 414,
+                      maxWidth: 360,
+                      maxHeight: 552,
                     ),
-                    decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoreBg))),
                     child: AspectRatio(
-                        aspectRatio: 337 / 414,
-                        child: StoreWidget(
-                          padding: EdgeInsets.only(left: 24, right: 18),
-                        ))),
+                      aspectRatio: 360 / 552,
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                            child: Container(
+                              decoration:
+                                  BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoreBg))),
+                              child: StoreWidget(
+                                padding: EdgeInsets.only(left: 32, right: 26, top: 65, bottom: 70),
+                              ),
+                            ),
+                          ),
+                          Align(
+                            alignment: Alignment.topCenter,
+                            child: Text(
+                              "STORE",
+                              style: TextStyle(fontFamily: "baloob", fontSize: 29, color: Colors.black),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )),
               )
             ],
           ),
