@@ -170,12 +170,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///使用提示
   Future<bool> usingTips(BuildContext context) async {
     if (_customsPass == 0) {
-      gameDrawTipModel.showNoMoreTip();
       return false;
     }
     if (_hintCount == 0) {
+      if (gameDrawAnswerModel.afterErrorCount == 0 && !gameDrawAnswerModel.showAnswer) {
+        gameDrawAnswerModel.showAnswer = true;
+        gameDrawAnswerModel.notifyListeners();
+        notifyListeners();
+        return true;
+      }
       umengEvent(name: "no_more_tips");
-      gameDrawTipModel.showNoMoreTip();
       return false;
     }
 
@@ -193,7 +197,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   /// 提示答案
   bool _hintSuccess() {
     _hintCount--;
-    umengEvent(name: "game_using_tips_v2", label: "${_gameProfile.umentTag} remaining $_hintCount");
     gameDrawAnswerModel.notifyListeners();
 
     //提示机会已经用完，此时清除用户画板。
@@ -212,6 +215,26 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   void successLevelDotEvent() {
     FlutterUmplus.finishLevel(_gameProfile.umentTag);
+  }
+
+  String lightAnimationName() {
+    if ((_gameStatus == GameStatus.error && _hintCount != 0) ||
+        (_gameStatus == GameStatus.error &&
+            _hintCount == 0 &&
+            gameDrawAnswerModel.afterErrorCount == 0 &&
+            !gameDrawAnswerModel.showAnswer)) {
+      //表示错误状态，但还未使用第一次提示,或者错误状态下已经使用第一次提示了，且第二次提示已经亮起。
+      debugPrint("lightAnimationName --> shake");
+      return "shake";
+    } else if ((_hintCount == 0 && gameDrawAnswerModel.afterErrorCount != 0) ||
+        (_hintCount == 0 && gameDrawAnswerModel.showAnswer)) {
+      //表示第一次提示已经使用，且还未到第二次提示使用时机,或者第一次提示和第二次提示已经都使用
+      debugPrint("ightAnimationName --> null");
+      return "light bulb";
+    } else {
+      debugPrint("ightAnimationName --> static");
+      return "static";
+    }
   }
 
   @override

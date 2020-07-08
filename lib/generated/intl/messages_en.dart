@@ -19,34 +19,36 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static m0(app_name, permission_name) => "in phone settings,tap \"${app_name}\" and turn on ${permission_name}";
+  static m0(count) => "It takes ${count} props to skip\nthe level";
 
-  static m1(permission_name) => "This feature requires ${permission_name} access";
+  static m1(app_name, permission_name) => "in phone settings,tap \"${app_name}\" and turn on ${permission_name}";
 
-  static m2(level) => "LEVEL ${level}";
+  static m2(permission_name) => "This feature requires ${permission_name} access";
 
-  static m3(price) => "3 days free, then ${price}/year,you may\nunsubscribe at anytime.";
+  static m3(level) => "LEVEL ${level}";
 
-  static m4(price) => "1 MONTH ${price}";
+  static m4(price) => "3 days free, then ${price}/year,you may\nunsubscribe at anytime.";
 
-  static m5(price) => "3 days free, then 1 month ${price}";
+  static m5(price) => "1 MONTH ${price}";
 
-  static m6(price) => "${price}";
+  static m6(price) => "3 days free, then 1 month ${price}";
 
-  static m7(price) => "1 WEEK ${price}";
+  static m7(price) => "${price}";
 
-  static m8(price) => "3 days free, then ${price} per week";
+  static m8(price) => "1 WEEK ${price}";
 
-  static m9(price) => "1 YEARS ${price}";
+  static m9(price) => "3 days free, then ${price} per week";
 
-  static m10(price) => "3 days free, then 1 years ${price}";
+  static m10(price) => "1 YEARS ${price}";
+
+  static m11(price) => "3 days free, then 1 years ${price}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
     "OK" : MessageLookupByLibrary.simpleMessage("OK"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Remove Ads Discount"),
     "Success" : MessageLookupByLibrary.simpleMessage("Success"),
-    "Takes1PropsToSkipLevel" : MessageLookupByLibrary.simpleMessage("It takes 1 props to skip\nthe level"),
+    "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("ad not ready"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("Already owned"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Best Brain"),
@@ -55,21 +57,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("Can\'t connect to Google Play Store"),
     "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("Can\'t connect to iTunes Store"),
     "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("Correct, but wrong location!"),
-    "dialog_permission_content" : m0,
+    "dialog_permission_content" : m1,
     "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("Not Now"),
     "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("Open Settings"),
-    "dialog_permission_title" : m1,
+    "dialog_permission_title" : m2,
     "double_pop_tip" : MessageLookupByLibrary.simpleMessage("Please again to exit the applicaion"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("CLEAR"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“More exciting is being\n developed, so stay tuned”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("HINT"),
-    "game_level" : m2,
+    "game_level" : m3,
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("INVITATION LETTER"),
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Just draw what\'s \nmissing"),
     "loading" : MessageLookupByLibrary.simpleMessage("loading..."),
-    "lock_tip" : m3,
+    "lock_tip" : m4,
     "network_error" : MessageLookupByLibrary.simpleMessage("Network Unavailable"),
     "next" : MessageLookupByLibrary.simpleMessage("NEXT"),
     "noAds" : MessageLookupByLibrary.simpleMessage("No ads"),
@@ -107,14 +109,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "upgrade" : MessageLookupByLibrary.simpleMessage("UPGRADE"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Access all features\nRemove all ads"),
-    "vip_month" : m4,
-    "vip_month_desc" : m5,
-    "vip_remove_ad" : m6,
+    "vip_month" : m5,
+    "vip_month_desc" : m6,
+    "vip_remove_ad" : m7,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("You have become a VIP user."),
-    "vip_week" : m7,
-    "vip_week_desc" : m8,
-    "vip_year" : m9,
-    "vip_year_desc" : m10,
+    "vip_week" : m8,
+    "vip_week_desc" : m9,
+    "vip_year" : m10,
+    "vip_year_desc" : m11,
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Wrong answer!")
   };
 }

@@ -19,34 +19,36 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'zh';
 
-  static m0(app_name, permission_name) => "在手机设置里找到 \"${app_name}\" 并且打开 ${permission_name}";
+  static m0(count) => "跳过这个关卡需要${count}个道具";
 
-  static m1(permission_name) => "该功能需要使用 ${permission_name}";
+  static m1(app_name, permission_name) => "在手机设置里找到 \"${app_name}\" 并且打开 ${permission_name}";
 
-  static m2(level) => "关卡 ${level}";
+  static m2(permission_name) => "该功能需要使用 ${permission_name}";
 
-  static m3(price) => "3天免费, 然后${price}/1年,你可以\n任何时间取消订阅.";
+  static m3(level) => "关卡 ${level}";
 
-  static m4(price) => "1个月 ${price}";
+  static m4(price) => "3天免费, 然后${price}/1年,你可以\n任何时间取消订阅.";
 
-  static m5(price) => "3天免费, 之后1月 ${price}";
+  static m5(price) => "1个月 ${price}";
 
-  static m6(price) => "${price}";
+  static m6(price) => "3天免费, 之后1月 ${price}";
 
-  static m7(price) => "1周 ${price}";
+  static m7(price) => "${price}";
 
-  static m8(price) => "3天免费, 然后每周 ${price}";
+  static m8(price) => "1周 ${price}";
 
-  static m9(price) => "1年 ${price}";
+  static m9(price) => "3天免费, 然后每周 ${price}";
 
-  static m10(price) => "3天免费, 之后1年 ${price}";
+  static m10(price) => "1年 ${price}";
+
+  static m11(price) => "3天免费, 之后1年 ${price}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
     "OK" : MessageLookupByLibrary.simpleMessage("好"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("去除广告"),
     "Success" : MessageLookupByLibrary.simpleMessage("成功"),
-    "Takes1PropsToSkipLevel" : MessageLookupByLibrary.simpleMessage("跳过这个关卡需要1个道具"),
+    "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("广告还没准备好"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("已经拥有"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Best Brain"),
@@ -55,21 +57,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("无法连接到Google Play商店"),
     "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("无法连接iTunes商店"),
     "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("正确，但是位置错误!"),
-    "dialog_permission_content" : m0,
+    "dialog_permission_content" : m1,
     "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("不是现在"),
     "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("打开设置"),
-    "dialog_permission_title" : m1,
+    "dialog_permission_title" : m2,
     "double_pop_tip" : MessageLookupByLibrary.simpleMessage("请再一次退出应用"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("清除"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“正在开发更多令人兴奋的内容，\n敬请期待”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("提示"),
-    "game_level" : m2,
+    "game_level" : m3,
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("邀请函"),
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("仅仅只需要画出\n被隐藏的部分."),
     "loading" : MessageLookupByLibrary.simpleMessage("加载中..."),
-    "lock_tip" : m3,
+    "lock_tip" : m4,
     "network_error" : MessageLookupByLibrary.simpleMessage("网络不可用"),
     "next" : MessageLookupByLibrary.simpleMessage("下一关"),
     "noAds" : MessageLookupByLibrary.simpleMessage("去除广告"),
@@ -107,14 +109,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "upgrade" : MessageLookupByLibrary.simpleMessage("升级"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("访问所有功能\n移除所有广告"),
-    "vip_month" : m4,
-    "vip_month_desc" : m5,
-    "vip_remove_ad" : m6,
+    "vip_month" : m5,
+    "vip_month_desc" : m6,
+    "vip_remove_ad" : m7,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("您已成为VIP用户."),
-    "vip_week" : m7,
-    "vip_week_desc" : m8,
-    "vip_year" : m9,
-    "vip_year_desc" : m10,
+    "vip_week" : m8,
+    "vip_week_desc" : m9,
+    "vip_year" : m10,
+    "vip_year_desc" : m11,
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("错误的答案!")
   };
 }

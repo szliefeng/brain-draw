@@ -39,7 +39,7 @@ class AdMobLogic {
   bool _isRemoveAd = false; //购买去广告 或 vip去广告
 
   //用于测试时，打开关闭广告；
-  bool _isShowAd = isRelease ? true : false;
+  bool _isShowAd = true;
 
   //vip去广告
   bool isVipRemoveAd = false;
@@ -139,7 +139,7 @@ class AdMobLogic {
 
     FlutterQxplayPlugin.adListener(
       log: !inProduction,
-      onLoadSucceeded: (type, name) {
+      onLoadSucceeded: (type, name, id) {
         if (type == FlutterQxplayPlugin.TYPE_BANNER && !_isShowBanner) {
           _showBanner();
         }
@@ -148,7 +148,7 @@ class AdMobLogic {
         }
         _updateState();
       },
-      onShow: (type, name) {
+      onShow: (type, name, id) {
         if (type == FlutterQxplayPlugin.TYPE_BANNER) {
           _isShowBanner = true;
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_banner_id);
@@ -158,10 +158,10 @@ class AdMobLogic {
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_interstitial_id);
         }
-
+        AdjustHelper.adShowTrackEvent(type, name, id);
         _updateState();
       },
-      onClosed: (type, name) {
+      onClosed: (type, name, id) {
         if (type == FlutterQxplayPlugin.TYPE_BANNER) {
           _isShowBanner = false;
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
@@ -181,7 +181,7 @@ class AdMobLogic {
 
         _updateState();
       },
-      onRewarded: (type, name) {
+      onRewarded: (type, name, id) {
         if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
           _isRewardedState = true;
           AdjustHelper.adjustTrackEvent(AdjustHelper.get_reward_id);

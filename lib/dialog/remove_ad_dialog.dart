@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
+import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/logic/pay_logic.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
@@ -13,8 +14,8 @@ import 'package:provider/provider.dart';
 
 Future showRemoveAdDialog(BuildContext context) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
-  return showAnimDialog(
-    animType: DialogAnimType.scale,
+  return showScaleReboundDialog(
+    routeName: "dialog_remove_ad",
     context: context,
     builder: (context) => WillPopScope(
       child: _RemoveAdDialog(),

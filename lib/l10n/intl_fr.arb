@@ -71,5 +71,5 @@
   "skip": "sauter",
   "falseAnswer": "Mauvaise réponse!",
   "correctButWrongLocation": "Emplacement correct mais incorrect!",
-  "Takes1PropsToSkipLevel": "Il faut 1 accessoire pour sauter\nle niveau"
+  "Takes1PropsToSkipLevel": "Il faut {count} accessoire pour sauter\nle niveau"
 }

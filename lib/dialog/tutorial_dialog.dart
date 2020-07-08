@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 Future showTutorialDialog(BuildContext context) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showAnimDialog(
+    routeName: "dialog_tutorial",
     animType: DialogAnimType.inFromBottom,
     context: context,
     barrierColor: Color(0xe6ffffff),

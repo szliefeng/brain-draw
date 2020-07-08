@@ -1,0 +1,69 @@
+import 'package:bestBrain/dialog/setting_dialog/setting_feedback_widget.dart';
+import 'package:bestBrain/dialog/setting_dialog/setting_language_widget.dart';
+import 'package:bestBrain/dialog/setting_dialog/setting_muisc_widget.dart';
+import 'package:bestBrain/dialog/setting_dialog/setting_rating_widget.dart';
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/widgets/click_scale_widget.dart';
+import 'package:flutter/material.dart';
+
+class SettingMainWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      alignment: Alignment(0.0, -0.1),
+      padding: EdgeInsets.symmetric(horizontal: 14),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            constraints: BoxConstraints(maxWidth: 346, maxHeight: 386),
+            child: AspectRatio(
+              aspectRatio: 346 / 386,
+              child: Stack(
+                children: [
+                  Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
+                  Align(
+                    alignment: Alignment(0, -0.88),
+                    child: Text(
+                      S.of(context).setting_set_up,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: "baloob"),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(left: 43, right: 43, top: 80, bottom: 40),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Expanded(flex: 1, child: SettingMusicWidget()),
+                        Expanded(flex: 1, child: SettingRatingWidget()),
+                        Expanded(flex: 1, child: SettingFeedBackWidget()),
+//                        Expanded(flex: 1, child: SettingLanguageWidget())
+                      ],
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ),
+          SizedBox(height: 18),
+          ClickScaleWidget(
+              onTap: () {
+                umengEvent(name: "setting_close");
+                MusicPlayUtil.playButtonMusic(context);
+                Navigator.of(context).pop();
+              },
+              width: 44,
+              height: 44,
+              scale: 0.9,
+              child: Image.asset(R.assetsImagesSettingClose, width: 44, height: 44))
+        ],
+      ),
+    );
+  }
+}

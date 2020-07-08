@@ -11,6 +11,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
+import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:bestBrain/widgets/hand_tip_widget.dart';
 import 'package:bestBrain/widgets/home_ad.dart';
 import 'package:flare_flutter/flare_actor.dart';
@@ -32,109 +33,111 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).setContext(context);
-    return Scaffold(
-      resizeToAvoidBottomPadding: false,
-      backgroundColor: Color(0xfff1f1f1),
-      body: Stack(
-        children: [
-          Positioned.fill(
-              child: FlareActor(
-            "assets/animations/Spin.flr",
-            fit: BoxFit.cover,
-            alignment: Alignment.center,
-            animation: "Spin",
-          )),
-          Positioned(
-            left: 16,
-            top: 16,
-            child: SafeArea(
-              child: ClickScaleWidget(
-                  onTap: () async {
-                    umengEvent(name: "click_setting");
-                    MusicPlayUtil.playButtonMusic(context);
-                    await showInterstitialFuture(context);
-                    showSettingDialog(context);
-                  },
-                  scale: 0.9,
-                  width: 44,
-                  height: 44,
-                  child: Image.asset(R.assetsImagesHomeSetting)),
-            ),
-          ),
-          Positioned(
-            right: 16,
-            top: 16,
-            child: SafeArea(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Selector<PayModel, bool>(
-                    selector: (context, model) => model.isPayRemoveAd,
-                    builder: (context, isPayRemoveAd, child) => Offstage(
-                      offstage: isPayRemoveAd,
-                      child: Padding(
-                        padding: EdgeInsets.only(bottom: 10),
-                        child: ClickScaleWidget(
-                            onTap: () {
-                              umengEvent(name: "click_remove_ad_home");
-                              MusicPlayUtil.playButtonMusic(context);
-                              showRemoveAdDialog(context);
-                            },
-                            width: 44,
-                            height: 44,
-                            scale: 0.9,
-                            child: Image.asset(R.assetsImagesHomeRemoveAd)),
-                      ),
-                    ),
-                  ),
-                  ClickScaleWidget(
-                    onTap: () {
-                      umengEvent(name: "home_click_store_page");
+    return DoubleBackToCloseApp(
+      child: Scaffold(
+        resizeToAvoidBottomPadding: false,
+        backgroundColor: Color(0xfff1f1f1),
+        body: Stack(
+          children: [
+            Positioned.fill(
+                child: FlareActor(
+              "assets/animations/Spin.flr",
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+              animation: "Spin",
+            )),
+            Positioned(
+              left: 16,
+              top: 16,
+              child: SafeArea(
+                child: ClickScaleWidget(
+                    onTap: () async {
+                      umengEvent(name: "click_setting");
                       MusicPlayUtil.playButtonMusic(context);
-                      PageConfig.instance.startStorePage(context);
+                      await showInterstitialFuture(context);
+                      showSettingDialog(context);
                     },
+                    scale: 0.9,
                     width: 44,
                     height: 44,
-                    scale: 0.9,
-                    child: Image.asset(R.assetsImagesHomeStore),
-                  )
-                ],
+                    child: Image.asset(R.assetsImagesHomeSetting)),
               ),
             ),
-          ),
-          Align(
-            alignment: Alignment(0.0, 0.70),
-            child: ClickScaleWidget(
-                onTap: () async {
-                  await _startPlay(context);
-                },
-                width: 220,
-                height: 85,
-                scale: 0.9,
-                child: Image.asset(R.assetsImagesHomePlay)),
-          ),
-          Align(
-            alignment: Alignment(0.0, 0.77),
-            child: GestureDetector(
-                onTap: () async {
-                  await _startPlay(context);
-                },
-                child: Padding(padding: EdgeInsets.only(left: 205), child: HandTipWidget())),
-          ),
-          Align(
-            alignment: Alignment(0.9, 0.1),
-            child: HomeAd(),
-          )
-        ],
-      ),
-      floatingActionButton: isRelease
-          ? null
-          : RaisedButton(
-              onPressed: () {
-                PageConfig.instance.startTestPage(context);
-              },
-              child: Text("Test"),
+            Positioned(
+              right: 16,
+              top: 16,
+              child: SafeArea(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Selector<PayModel, bool>(
+                      selector: (context, model) => model.isPayRemoveAd,
+                      builder: (context, isPayRemoveAd, child) => Offstage(
+                        offstage: isPayRemoveAd,
+                        child: Padding(
+                          padding: EdgeInsets.only(bottom: 10),
+                          child: ClickScaleWidget(
+                              onTap: () {
+                                umengEvent(name: "click_remove_ad_home");
+                                MusicPlayUtil.playButtonMusic(context);
+                                showRemoveAdDialog(context);
+                              },
+                              width: 44,
+                              height: 44,
+                              scale: 0.9,
+                              child: Image.asset(R.assetsImagesHomeRemoveAd)),
+                        ),
+                      ),
+                    ),
+                    ClickScaleWidget(
+                      onTap: () {
+                        umengEvent(name: "home_click_store_page");
+                        MusicPlayUtil.playButtonMusic(context);
+                        PageConfig.instance.startStorePage(context);
+                      },
+                      width: 44,
+                      height: 44,
+                      scale: 0.9,
+                      child: Image.asset(R.assetsImagesHomeStore),
+                    )
+                  ],
+                ),
+              ),
             ),
+            Align(
+              alignment: Alignment(0.0, 0.70),
+              child: ClickScaleWidget(
+                  onTap: () async {
+                    await _startPlay(context);
+                  },
+                  width: 220,
+                  height: 85,
+                  scale: 0.9,
+                  child: Image.asset(R.assetsImagesHomePlay)),
+            ),
+            Align(
+              alignment: Alignment(0.0, 0.77),
+              child: GestureDetector(
+                  onTap: () async {
+                    await _startPlay(context);
+                  },
+                  child: Padding(padding: EdgeInsets.only(left: 205), child: HandTipWidget())),
+            ),
+            Align(
+              alignment: Alignment(0.9, 0.1),
+              child: HomeAd(),
+            )
+          ],
+        ),
+        floatingActionButton: isRelease
+            ? null
+            : RaisedButton(
+                onPressed: () {
+                  PageConfig.instance.startTestPage(context);
+                },
+                child: Text("Test"),
+              ),
+      ),
     );
   }
 

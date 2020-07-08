@@ -13,6 +13,7 @@ import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
+import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -31,8 +32,8 @@ class GameBottomOperateWidget extends StatelessWidget {
                 children: [
                   _ClearWidget(),
                   _SkipWidget(),
-                  Selector<GameModel, GameStatus>(
-                      selector: (context, model) => model.gameStatus,
+                  Selector<GameModel, String>(
+                      selector: (context, model) => model.lightAnimationName(),
                       builder: (context, gameStatus, child) => _HintWidget()),
                 ],
               ),
@@ -71,7 +72,7 @@ class _SkipWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     void _skipClick() async {
       //跳过消耗一个道具
-      var bool = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(1);
+      var bool = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(2);
       if (bool) {
         umengEvent(name: "click_game_skip");
         debugPrint("跳过成功");
@@ -177,16 +178,10 @@ class _HintWidget extends StatefulWidget {
 }
 
 class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderStateMixin {
-  FlareControls _controls;
-
-  @override
-  void initState() {
-    super.initState();
-    _controls = FlareControls();
-  }
-
   @override
   Widget build(BuildContext context) {
+    debugPrint("_HintWidget");
+
     var model = Provider.of<GameModel>(context, listen: false);
     return GestureDetector(
       onTap: () async {
@@ -195,7 +190,6 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
         if (!bool) {
           return;
         }
-        _controls.play("light bulb", mixSeconds: 0.0);
       },
       child: Stack(
         children: [
@@ -207,14 +201,17 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
                 width: 79,
                 child: FlareView(
                   "assets/animations/light_bulb.flr",
-                  controls: _controls,
-                  nextPlayAnimationName: model.gameStatus == GameStatus.error ? "shake" : "static",
+                  fit: BoxFit.contain,
+                  nextPlayAnimationName: model.lightAnimationName(),
                 ),
               ),
               DelayShowBox(
                 child: Text(
                   S.of(context).game_hint,
-                  style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: "baloob"),
+                  style: TextStyle(
+                      fontSize: 16,
+                      color: model.lightAnimationName() == "light bulb" ? Colors.grey : Colors.black,
+                      fontFamily: "baloob"),
                 ),
                 time: Duration(milliseconds: 100),
                 delay: Duration(milliseconds: 50),

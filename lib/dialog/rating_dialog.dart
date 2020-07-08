@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:bestBrain/dialog/show_anim_dialog.dart';
+import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
@@ -13,8 +13,8 @@ import 'package:launch_review/launch_review.dart';
 
 Future showRatingDialog(BuildContext context) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
-  return await showAnimDialog(
-    animType: DialogAnimType.scale,
+  return await showScaleReboundDialog(
+    routeName: "dialog_scale",
     context: context,
     builder: (context) => WillPopScope(
       child: _RatingDialog(),

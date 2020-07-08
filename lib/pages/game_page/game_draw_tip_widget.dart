@@ -69,18 +69,28 @@ class _GameDrawTipWidgetState extends State<GameDrawTipWidget> {
   Widget build(BuildContext context) {
     return Selector<GameDrawTipModel, DrawTipStatus>(
       selector: (context, model) => model.drawTipStatus,
-      builder: (context, drawTipStatus, child) => Visibility(
-        visible: drawTipStatus != DrawTipStatus.noTip,
-        child: Container(
-          width: _getTipWidth(drawTipStatus),
-          height: 60,
-          alignment: Alignment(0, -0.2),
-          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(_getTipImage(drawTipStatus)))),
-          child: Text(
-            _getTip(drawTipStatus),
-            style: TextStyle(fontFamily: "baloob", fontSize: 15, color: Colors.black),
-          ),
+      builder: (context, drawTipStatus, child) => AnimatedSwitcher(
+        duration: const Duration(milliseconds: 800),
+        reverseDuration: const Duration(milliseconds: 200),
+        switchInCurve: const ElasticOutCurve(0.6),
+        switchOutCurve: Curves.ease,
+        transitionBuilder: (child, anim) => ScaleTransition(
+          scale: anim,
+          child: child,
+          alignment: Alignment(-0.7, 1.0),
         ),
+        child: drawTipStatus != DrawTipStatus.noTip
+            ? Container(
+                width: _getTipWidth(drawTipStatus),
+                height: 60,
+                alignment: Alignment(0, -0.2),
+                decoration: BoxDecoration(image: DecorationImage(image: AssetImage(_getTipImage(drawTipStatus)))),
+                child: Text(
+                  _getTip(drawTipStatus),
+                  style: TextStyle(fontFamily: "baloob", fontSize: 15, color: Colors.black),
+                ),
+              )
+            : SizedBox.shrink(),
       ),
     );
   }

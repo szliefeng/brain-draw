@@ -66,16 +66,17 @@ class AdjustHelper {
     }
   }
 
-//  static void adShowTrackEvent(String type, String name) {
-//    var adType = type;
-//    var adName = name;
-//    if (adType == null) {
-//      adType = "";
-//    }
-//    if (adName == null) {
-//      adName = "";
-//    }
-//    AdjustEvent adjustEvent = AdjustEvent(adltv);
-//    adjustEvent.addCallbackParameter("ad_pid", )
-//  }
+  static void adShowTrackEvent(String type, String name, String id) {
+    try {
+      AdjustEvent adjustEvent = AdjustEvent(adltv);
+      adjustEvent.addCallbackParameter("ad_pid", id ?? "");
+      adjustEvent.addCallbackParameter("ad_adtype", type ?? "");
+      adjustEvent.addCallbackParameter("ad_adnet", name ?? "");
+      adjustEvent.addCallbackParameter("ad_page", "default");
+      adjustEvent.addCallbackParameter("ad_event", "1");
+      Adjust.trackEvent(adjustEvent);
+    } catch (e) {
+      print(e);
+    }
+  }
 }

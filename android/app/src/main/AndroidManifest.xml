@@ -20,7 +20,7 @@
     <application
         android:name="com.game.brain.draw.Myapp"
         android:icon="@mipmap/ic_launcher"
-        android:label="Brain draw"
+        android:label="Brain Draw"
         android:networkSecurityConfig="@xml/network_security_config">
 
         <!--sdk config-->

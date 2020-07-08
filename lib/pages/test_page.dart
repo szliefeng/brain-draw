@@ -81,6 +81,8 @@ class _TestPageState extends State<TestPage> {
               onPressed: () async {
                 var parse = int.parse(_controller.text);
                 Provider.of<GlobalModel>(context, listen: false).tipCount = parse;
+                var spUtil = await SpUtil.instance;
+                spUtil.putInt(SharedPreferencesKeys.tipCount, parse);
               },
               child: Text("确定"),
             ),
@@ -98,7 +100,7 @@ class _TestPageState extends State<TestPage> {
                 style: TextStyle(fontFamily: "baloob", color: Colors.red, fontSize: 20),
               ),
             ),
-            Container(alignment: Alignment.center, height: 50, child: LanguageList()),
+//            Container(alignment: Alignment.center, height: 50, child: LanguageList()),
             Expanded(flex: 1, child: LevelList())
           ],
         )),
@@ -107,31 +109,31 @@ class _TestPageState extends State<TestPage> {
   }
 }
 
-class LanguageList extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: languageList.length,
-        itemBuilder: (context, index) => InkWell(
-              onTap: () {
-                Provider.of<GlobalModel>(context, listen: false).logic.changeLanguage(languageList[index].locale);
-              },
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  languageList[index].languageName,
-                  style: TextStyle(
-                      fontSize: 20,
-                      fontFamily: Provider.of<GlobalModel>(context, listen: false).currentLocale.languageCode == "en"
-                          ? "baloob"
-                          : "",
-                      color: Colors.red),
-                ),
-              ),
-            ));
-  }
-}
+//class LanguageList extends StatelessWidget {
+//  @override
+//  Widget build(BuildContext context) {
+//    return ListView.builder(
+//        scrollDirection: Axis.horizontal,
+//        itemCount: languageList.length,
+//        itemBuilder: (context, index) => InkWell(
+//              onTap: () {
+//                Provider.of<GlobalModel>(context, listen: false).logic.changeLanguage(languageList[index].locale);
+//              },
+//              child: Padding(
+//                padding: EdgeInsets.symmetric(horizontal: 20),
+//                child: Text(
+//                  languageList[index].languageName,
+//                  style: TextStyle(
+//                      fontSize: 20,
+//                      fontFamily: Provider.of<GlobalModel>(context, listen: false).currentLocale.languageCode == "en"
+//                          ? "baloob"
+//                          : "",
+//                      color: Colors.red),
+//                ),
+//              ),
+//            ));
+//  }
+//}
 
 class LevelList extends StatefulWidget {
   @override

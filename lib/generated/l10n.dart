@@ -753,13 +753,13 @@ class S {
     );
   }
 
-  /// `It takes 1 props to skip\nthe level`
-  String get Takes1PropsToSkipLevel {
+  /// `It takes {count} props to skip\nthe level`
+  String Takes1PropsToSkipLevel(Object count) {
     return Intl.message(
-      'It takes 1 props to skip\nthe level',
+      'It takes $count props to skip\nthe level',
       name: 'Takes1PropsToSkipLevel',
       desc: '',
-      args: [],
+      args: [count],
     );
   }
 }
@@ -771,10 +771,15 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
     return const <Locale>[
       Locale.fromSubtags(languageCode: 'en'),
       Locale.fromSubtags(languageCode: 'de'),
+      Locale.fromSubtags(languageCode: 'es'),
       Locale.fromSubtags(languageCode: 'fr'),
       Locale.fromSubtags(languageCode: 'ja'),
+      Locale.fromSubtags(languageCode: 'ko'),
       Locale.fromSubtags(languageCode: 'pt'),
+      Locale.fromSubtags(languageCode: 'ru'),
+      Locale.fromSubtags(languageCode: 'vi'),
       Locale.fromSubtags(languageCode: 'zh'),
+      Locale.fromSubtags(languageCode: 'zh', countryCode: 'TW'),
     ];
   }
 

@@ -29,6 +29,9 @@ class GameDrawAnswerModel extends ChangeNotifier {
   ///在显示答案提示后，用户再画错该次数则直接显示答案。
   int afterErrorCount = afterAnswerErrorCount;
 
+  ///表示是否显示该题答案
+  bool showAnswer = false;
+
   GameDrawAnswerModel() {
     _rangeBoxPaint = Paint()
       ..isAntiAlias = true
@@ -58,9 +61,11 @@ class GameDrawAnswerModel extends ChangeNotifier {
       tipAnswerImage?.dispose();
       tipAnswerImage = null;
       tipAnswerImage = await ImageUtils.getImageAsset(gameProfileBean.tipAnswer);
+      notifyListeners();
     });
     //加载下一关时重置该次数
     afterErrorCount = afterAnswerErrorCount;
+    showAnswer = false;
     notifyListeners();
   }
 
@@ -78,7 +83,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   }
 
   void drawRange(ui.Canvas canvas, GameModel gameModel) {
-    if (gameModel?.gameProfile != null && gameModel?.hintCount == 0) {
+    if (gameModel?.gameProfile != null && gameModel?.hintCount == 0 && !showAnswer) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
@@ -117,7 +122,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   void drawAnswer(ui.Canvas canvas, GameModel gameModel) {
     if (tipAnswerImage != null &&
         gameModel?.gameStatus != GameStatus.correct &&
-        (gameModel?.customsPass == 0 || afterErrorCount == 0)) {
+        (gameModel?.customsPass == 0 || (afterErrorCount == 0 && showAnswer))) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);

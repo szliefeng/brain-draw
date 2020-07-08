@@ -43,7 +43,7 @@ class _GameMaterialViewWidgetState extends State<GameMaterialViewWidget> {
         },
         duration: Duration(milliseconds: 250),
         child: model.gameProfile?.animationEffect == null
-            ? Container()
+            ? SizedBox.shrink()
             : Container(
           alignment: Alignment.center,
           key: ValueKey("level ${model.customsPass}"),

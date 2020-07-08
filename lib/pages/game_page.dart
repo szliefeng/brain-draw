@@ -141,13 +141,6 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                 child: GameTopBarWidget(),
               ),
               Positioned(
-                right: 16,
-                top: 16,
-                child: Selector<GlobalModel, int>(
-                    selector: (context, model) => model.tipCount,
-                    builder: (context, count, child) => Visibility(visible: count == 0, child: GameStoreWidget())),
-              ),
-              Positioned(
                 left: 0,
                 right: 0,
                 bottom: 10.0 + (Device.get().isTablet ? 100 : 50),

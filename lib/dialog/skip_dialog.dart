@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:bestBrain/dialog/show_anim_dialog.dart';
+import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
@@ -12,8 +12,8 @@ import 'package:flutter_device_type/flutter_device_type.dart';
 
 Future showSkipDialog(BuildContext context, {VoidCallback skipClick}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
-  return await showAnimDialog(
-    animType: DialogAnimType.scale,
+  return await showScaleReboundDialog(
+    routeName: "dialog_skip",
     alignment: Alignment(0.0, 0.7),
     context: context,
     builder: (context) => WillPopScope(
@@ -72,14 +72,14 @@ class _SkipDialog extends StatelessWidget {
                               children: <Widget>[
                                 Image.asset(R.assetsImagesStoreLightBulb, width: 71, height: 71),
                                 Text(
-                                  "X1",
+                                  "X2",
                                   style: TextStyle(fontSize: 56, fontFamily: "baloob", color: Colors.black),
                                 )
                               ],
                             ),
                             SizedBox(height: 5),
                             Text(
-                              S.of(context).Takes1PropsToSkipLevel,
+                              S.of(context).Takes1PropsToSkipLevel(2),
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 18,

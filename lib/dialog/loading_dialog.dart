@@ -6,7 +6,8 @@ import 'package:flutter/material.dart';
 Future showLoadingDialog(BuildContext context, {bool bg = false}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showAnimDialog(
-    animType: DialogAnimType.fadeIn,
+    routeName: "dialog_loading",
+    animType: DialogAnimType.scale,
     context: context,
     builder: (context) => WillPopScope(
       child: _LoadingDialog(bg),
@@ -54,8 +55,8 @@ class _LoadingDialog extends StatelessWidget {
         ),
         SizedBox(height: 10),
         Text(
-         S.of(context).loading,
-          style: TextStyle(fontSize: 12, color: Colors.white,fontWeight: FontWeight.bold),
+          S.of(context).loading,
+          style: TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold),
         )
       ],
     );

@@ -38,7 +38,9 @@ dependencies:
   firebase_storage: ^3.1.1
   in_app_purchase: ^0.3.4+1
   flutter_qxplay_plugin:
-    git: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
+    git:
+      url: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
+      ref: 1.2.0
   flutter_ad_manager_plugin:
     git: https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git
   flutter_html: ^0.11.1
@@ -91,7 +93,9 @@ flutter:
     - assets/images/remove_ad_bg.png
     - assets/images/draw_error_tips.png
     - assets/images/setting_music.png
+    - assets/images/setting_language_bg_pic.png
     - assets/images/store_buy.png
+    - assets/images/setting_language_close.png
     - assets/images/game_bingo.png
     - assets/images/skip_dialog_bg.png
     - assets/images/setting_right_arrow.png
@@ -103,12 +107,17 @@ flutter:
     - assets/images/rating_dialog_go_now.png
     - assets/images/skip_dialog_close.png
     - assets/images/store_remove_ad.png
+    - assets/images/setting_language_select_bg.png
     - assets/images/game_hint_button.png
     - assets/images/home_store.png
+    - assets/images/setting_language_unselect_bg.png
+    - assets/images/setting_language_pic.png
+    - assets/images/setting_language_bg.png
     - assets/images/home_play.png
     - assets/images/store_bg.png
     - assets/images/rating_dialog_bg.png
     - assets/images/no_more_tips.png
+    - assets/images/setting_language_back.png
     - assets/images/game_complete_back_home.png
     - assets/images/home_ad_tag.png
     - assets/images/remove_ad_trash.png
