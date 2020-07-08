@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-import 'package:bestBrain/model/bean/paint_board_data.dart';
+import 'package:bestBrain/model/bean/paint_board_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 
 abstract class PaintBoardListener {

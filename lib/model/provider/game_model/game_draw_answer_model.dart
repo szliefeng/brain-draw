@@ -1,4 +1,4 @@
-import 'package:bestBrain/model/bean/game_profile.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/utils/game_helper.dart';
@@ -26,6 +26,9 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   ui.Paragraph paragraph;
 
+  ///在显示答案提示后，用户再画错该次数则直接显示答案。
+  int afterErrorCount = afterAnswerErrorCount;
+
   GameDrawAnswerModel() {
     _rangeBoxPaint = Paint()
       ..isAntiAlias = true
@@ -51,9 +54,13 @@ class GameDrawAnswerModel extends ChangeNotifier {
   }
 
   Future loadTipAnswer(GameProfileBean gameProfileBean) async {
-    tipAnswerImage?.dispose();
-    tipAnswerImage = null;
-    tipAnswerImage = await ImageUtils.getImageAsset(gameProfileBean.tipAnswer);
+    Future.delayed(Duration(milliseconds: 500), () async {
+      tipAnswerImage?.dispose();
+      tipAnswerImage = null;
+      tipAnswerImage = await ImageUtils.getImageAsset(gameProfileBean.tipAnswer);
+    });
+    //加载下一关时重置该次数
+    afterErrorCount = afterAnswerErrorCount;
     notifyListeners();
   }
 
@@ -94,8 +101,8 @@ class GameDrawAnswerModel extends ChangeNotifier {
           Paint()
             ..style = PaintingStyle.fill
             ..color = gameModel.gameProfile.drawColor);
-      canvas.drawParagraph(paragraph,
-          Offset(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28));
+      canvas.drawParagraph(
+          paragraph, Offset(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28));
 
       var matrix4 = Matrix4.identity();
       matrix4.translate(offsetRect.left, offsetRect.top);
@@ -106,11 +113,11 @@ class GameDrawAnswerModel extends ChangeNotifier {
     }
   }
 
-  ///TODO 当前版本去除这个提示,只在第一关的时候显示
-  void drawAnswer(ui.Canvas canvas,GameModel gameModel) {
+  ///TODO 当前版本在第一个提示之后如果画错3次则直接显示
+  void drawAnswer(ui.Canvas canvas, GameModel gameModel) {
     if (tipAnswerImage != null &&
         gameModel?.gameStatus != GameStatus.correct &&
-        gameModel?.customsPass == 0) {
+        (gameModel?.customsPass == 0 || afterErrorCount == 0)) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
@@ -124,10 +131,19 @@ class GameDrawAnswerModel extends ChangeNotifier {
       }
       canvas.drawImageRect(
           tipAnswerImage,
-          Rect.fromLTWH(0, 0, tipAnswerImage.width.toDouble(),
-              tipAnswerImage.height.toDouble()),
+          Rect.fromLTWH(0, 0, tipAnswerImage.width.toDouble(), tipAnswerImage.height.toDouble()),
           Rect.fromLTWH(dstRect.left, dstRect.top, dstRect.width, dstRect.height),
           _answerPaint);
+    }
+  }
+
+  ///减少次数
+  void reduceAfterErrorCount() {
+    if (afterErrorCount > 0) {
+      afterErrorCount--;
+      debugPrint("afterErrorCount --> $afterErrorCount");
+      //每次减少后都要刷新一次，以使得在次数为0时正好显示
+      notifyListeners();
     }
   }
 }

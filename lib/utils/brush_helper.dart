@@ -1,4 +1,4 @@
-import 'package:bestBrain/model/bean/paint_board_data.dart';
+import 'package:bestBrain/model/bean/paint_board_bean.dart';
 import 'package:flutter/cupertino.dart';
 import 'dart:math';
 import 'dart:ui' as ui;

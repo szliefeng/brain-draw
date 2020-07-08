@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:bestBrain/config/build_config.dart';
-import 'package:bestBrain/model/bean/admob.dart';
+import 'package:bestBrain/model/bean/admob_bean.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/material.dart';
@@ -143,6 +143,9 @@ class AdMobLogic {
         if (type == FlutterQxplayPlugin.TYPE_BANNER && !_isShowBanner) {
           _showBanner();
         }
+        if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
+          AdjustHelper.adjustTrackEvent(AdjustHelper.reawrd_num);
+        }
         _updateState();
       },
       onShow: (type, name) {
@@ -249,6 +252,7 @@ class AdMobLogic {
     } else {
       if (callback?.onNoAd != null) {
         umengEvent(name: "showRewarded_fail");
+        AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_fail);
         callback.onNoAd();
       }
     }

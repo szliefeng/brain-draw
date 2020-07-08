@@ -40,9 +40,9 @@ class GameDrawTipWidget extends StatefulWidget {
 class _GameDrawTipWidgetState extends State<GameDrawTipWidget> {
   String _getTip(DrawTipStatus status) {
     if (status == DrawTipStatus.wrong) {
-      return "Wrong answer!";
+      return S.of(context).wrongAnswer;
     } else if (status == DrawTipStatus.correctButLocationWrong) {
-      return "Correct, but wrong location!";
+      return S.of(context).correctButWrongLocation;
     }
     return "";
   }

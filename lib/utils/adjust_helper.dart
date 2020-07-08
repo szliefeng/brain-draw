@@ -18,6 +18,17 @@ class AdjustHelper {
   static final String pass_level_30 = "3boep3";
   static final String pass_level_last = "awc5h5";
 
+  static final String buy_tip_10 = "hlfhco";
+  static final String buy_tip_20 = "gjtppu";
+  static final String buy_tip_40 = "lgrcqo";
+
+  static final String show_reward_fail = "1mdjq3";
+  static final String reawrd_num = "aohzlb";
+  static final String close_music = "6u35zb";
+  static final String click_native_ad = "lcdxrk";
+  static final String rating_statistical = "ncvead";
+  static final String adltv = "yx69k9";
+
   static void initAdJust() {
     AdjustConfig config =
         new AdjustConfig('aax5762rjdhc', inProduction ? AdjustEnvironment.production : AdjustEnvironment.sandbox);
@@ -54,4 +65,17 @@ class AdjustHelper {
         break;
     }
   }
+
+//  static void adShowTrackEvent(String type, String name) {
+//    var adType = type;
+//    var adName = name;
+//    if (adType == null) {
+//      adType = "";
+//    }
+//    if (adName == null) {
+//      adName = "";
+//    }
+//    AdjustEvent adjustEvent = AdjustEvent(adltv);
+//    adjustEvent.addCallbackParameter("ad_pid", )
+//  }
 }

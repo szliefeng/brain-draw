@@ -1,3 +1,4 @@
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/logic/pay_logic.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -70,7 +71,7 @@ class _StorePageState extends State<StorePage> {
                           Align(
                             alignment: Alignment.topCenter,
                             child: Text(
-                              "STORE",
+                              S.of(context).store,
                               style: TextStyle(fontFamily: "baloob", fontSize: 29, color: Colors.black),
                             ),
                           ),
@@ -127,10 +128,9 @@ class StoreWidget extends StatelessWidget {
                 child: StoreItem(
                   leftImage: R.assetsImagesStoreLightBulb,
                   text: "x10",
-                  buyText: model.priceTip10.isEmpty ? "BUY" : model.priceTip10,
+                  buyText: model.priceTip10.isEmpty ? S.of(context).buy : model.priceTip10,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
-                    umengEvent(name: "click_store_tip_10");
                     MusicPlayUtil.playButtonMusic(context);
                     model.logic.paySku(PayLogic.TIP_10);
                   },
@@ -144,10 +144,9 @@ class StoreWidget extends StatelessWidget {
                 child: StoreItem(
                   leftImage: R.assetsImagesStoreLightBulb,
                   text: "x20",
-                  buyText: model.priceTip20.isEmpty ? "BUY" : model.priceTip20,
+                  buyText: model.priceTip20.isEmpty ? S.of(context).buy : model.priceTip20,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
-                    umengEvent(name: "click_store_tip_20");
                     MusicPlayUtil.playButtonMusic(context);
                     model.logic.paySku(PayLogic.TIP_20);
                   },
@@ -161,30 +160,35 @@ class StoreWidget extends StatelessWidget {
                 child: StoreItem(
                   leftImage: R.assetsImagesStoreLightBulb,
                   text: "x40",
-                  buyText: model.priceTip40.isEmpty ? "BUY" : model.priceTip40,
+                  buyText: model.priceTip40.isEmpty ? S.of(context).buy : model.priceTip40,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
-                    umengEvent(name: "click_store_tip_40");
                     MusicPlayUtil.playButtonMusic(context);
                     model.logic.paySku(PayLogic.TIP_40);
                   },
                 ),
               ),
             ),
-            Expanded(
-              flex: 1,
-              child: Container(
-                alignment: Alignment.center,
-                child: StoreItem(
-                  leftImage: R.assetsImagesStoreRemoveAd,
-                  text: "No ads",
-                  buyText: model.priceRemoveAd.isEmpty ? "BUY" : model.priceRemoveAd,
-                  buyImage: R.assetsImagesStoreBuy,
-                  click: () {
-                    umengEvent(name: "click_store_remove_ad");
-                    MusicPlayUtil.playButtonMusic(context);
-                    model.logic.paySku(PayLogic.SKU_REMOVE_AD);
-                  },
+            Selector<PayModel, bool>(
+              selector: (context, model) => model.isPayRemoveAd,
+              builder: (context, isPayRemoveAd, child) => Visibility(
+                visible: !isPayRemoveAd,
+                child: Expanded(
+                  flex: 1,
+                  child: Container(
+                    alignment: Alignment.center,
+                    child: StoreItem(
+                      leftImage: R.assetsImagesStoreRemoveAd,
+                      text: S.of(context).noAds,
+                      buyText: model.priceRemoveAd.isEmpty ? "BUY" : model.priceRemoveAd,
+                      buyImage: R.assetsImagesStoreBuy,
+                      click: () {
+                        umengEvent(name: "click_store_remove_ad");
+                        MusicPlayUtil.playButtonMusic(context);
+                        model.logic.paySku(PayLogic.SKU_REMOVE_AD);
+                      },
+                    ),
+                  ),
                 ),
               ),
             ),

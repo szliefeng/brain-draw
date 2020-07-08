@@ -64,5 +64,12 @@
   "game_complete_stay_tuned": "“More exciting is being\n developed, so stay tuned”",
   "backHome": "BACK HOME",
   "startAgain": "START AGAIN",
-  "noMoreTips": "no more tips!"
+  "noMoreTips": "no more tips!",
+  "store": "STORE",
+  "buy": "BUY",
+  "noAds": "No ads",
+  "skip": "SKIP",
+  "wrongAnswer": "Wrong answer!",
+  "correctButWrongLocation": "Correct, but wrong location!",
+  "Takes1PropsToSkipLevel": "It takes 1 props to skip\nthe level"
 }

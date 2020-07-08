@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
-import 'package:bestBrain/model/bean/game_profile.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';

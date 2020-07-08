@@ -31,6 +31,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m5(price) => "3天免费, 之后1月 ${price}";
 
+  static m6(price) => "${price}";
+
   static m7(price) => "1周 ${price}";
 
   static m8(price) => "3天免费, 然后每周 ${price}";
@@ -41,12 +43,18 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
+    "OK" : MessageLookupByLibrary.simpleMessage("好"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("去除广告"),
+    "Success" : MessageLookupByLibrary.simpleMessage("成功"),
+    "Takes1PropsToSkipLevel" : MessageLookupByLibrary.simpleMessage("跳过这个关卡需要1个道具"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("广告还没准备好"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("已经拥有"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Best Brain"),
+    "backHome" : MessageLookupByLibrary.simpleMessage("回到主页"),
+    "buy" : MessageLookupByLibrary.simpleMessage("买"),
     "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("无法连接到Google Play商店"),
     "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("无法连接iTunes商店"),
+    "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("正确，但是位置错误!"),
     "dialog_permission_content" : m0,
     "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("不是现在"),
     "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("打开设置"),
@@ -54,22 +62,30 @@ class MessageLookup extends MessageLookupByLibrary {
     "double_pop_tip" : MessageLookupByLibrary.simpleMessage("请再一次退出应用"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("清除"),
+    "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“正在开发更多令人兴奋的内容，\n敬请期待”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("提示"),
     "game_level" : m2,
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
+    "invitationLetter" : MessageLookupByLibrary.simpleMessage("邀请函"),
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("仅仅只需要画出\n被隐藏的部分."),
     "loading" : MessageLookupByLibrary.simpleMessage("加载中..."),
     "lock_tip" : m3,
     "network_error" : MessageLookupByLibrary.simpleMessage("网络不可用"),
+    "next" : MessageLookupByLibrary.simpleMessage("下一关"),
+    "noAds" : MessageLookupByLibrary.simpleMessage("去除广告"),
+    "noMoreTips" : MessageLookupByLibrary.simpleMessage("没有更多的提示！"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("广告不可用，请检查网络后再试一次"),
     "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("您当前还没有达到解锁的条件"),
     "others" : MessageLookupByLibrary.simpleMessage("其他"),
+    "passAll" : MessageLookupByLibrary.simpleMessage("全部通过"),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("相机"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("相册"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("存储"),
     "privacy" : MessageLookupByLibrary.simpleMessage("隐私政策"),
     "query_store_error_android" : MessageLookupByLibrary.simpleMessage("查询失败, 请先登录Google Play商店."),
     "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("查询失败，请先登录iTunes商店。"),
+    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("现在就去"),
+    "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("如果您喜欢我们的应用程序，\n请花点时间对其进行评分。"),
     "remove_ads" : MessageLookupByLibrary.simpleMessage("去除广告"),
     "restore_error" : MessageLookupByLibrary.simpleMessage("没有发现新的购买"),
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("恢复购买"),
@@ -81,17 +97,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "share" : MessageLookupByLibrary.simpleMessage("分享"),
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* 订阅用户可以无限制地访问服务. \n* 付款将在购买确认后记入Google Play账户. \n* 订阅将在当前订阅期结束前24小时内自动更新. \n* 你可以在Google Play账户设置中管理和取消订阅 \n* 订阅可以管理和自动更新可以关闭通过进入用户的帐户设置后购买. \n* 免费试用期内任何未使用的部分，如果提供，将在用户购买该出版物的订阅时被没收."),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* 订阅用户可以无限制地访问服务. \n* 购买确认后，付款将被记入iTunes账户. \n* 订阅将在当前订阅期结束前24小时内自动更新. \n* 你可以在App Store账户设置中管理和取消订阅 \n* 订阅可以管理和自动更新可以关闭通过进入用户的帐户设置后购买. \n* 免费试用期内任何未使用的部分，如果提供，将在用户购买该出版物的订阅时被没收."),
+    "skip" : MessageLookupByLibrary.simpleMessage("跳过"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("你将用脑洞打开世界."),
+    "startAgain" : MessageLookupByLibrary.simpleMessage("重新开始"),
+    "store" : MessageLookupByLibrary.simpleMessage("商店"),
     "successfully" : MessageLookupByLibrary.simpleMessage("保存成功"),
     "terms" : MessageLookupByLibrary.simpleMessage("服务条件"),
     "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
+    "upgrade" : MessageLookupByLibrary.simpleMessage("升级"),
+    "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("访问所有功能\n移除所有广告"),
     "vip_month" : m4,
     "vip_month_desc" : m5,
+    "vip_remove_ad" : m6,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("您已成为VIP用户."),
     "vip_week" : m7,
     "vip_week_desc" : m8,
     "vip_year" : m9,
-    "vip_year_desc" : m10
+    "vip_year_desc" : m10,
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("错误的答案!")
   };
 }

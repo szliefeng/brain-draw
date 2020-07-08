@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/db/data_db_manager.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
@@ -20,6 +21,7 @@ class _SplashPageState extends State<SplashPage> {
     umengEvent(name: "splash_init");
     AdjustHelper.initAdJust();
     TfliteUtils.instance;
+    DataDbManager().init();
     Future.delayed(Duration(milliseconds: 2000), () {
       PageConfig.instance.startHomePage(context);
     });

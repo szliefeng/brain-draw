@@ -692,6 +692,76 @@ class S {
       args: [],
     );
   }
+
+  /// `STORE`
+  String get store {
+    return Intl.message(
+      'STORE',
+      name: 'store',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `BUY`
+  String get buy {
+    return Intl.message(
+      'BUY',
+      name: 'buy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No ads`
+  String get noAds {
+    return Intl.message(
+      'No ads',
+      name: 'noAds',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `SKIP`
+  String get skip {
+    return Intl.message(
+      'SKIP',
+      name: 'skip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wrong answer!`
+  String get wrongAnswer {
+    return Intl.message(
+      'Wrong answer!',
+      name: 'wrongAnswer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Correct, but wrong location!`
+  String get correctButWrongLocation {
+    return Intl.message(
+      'Correct, but wrong location!',
+      name: 'correctButWrongLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It takes 1 props to skip\nthe level`
+  String get Takes1PropsToSkipLevel {
+    return Intl.message(
+      'It takes 1 props to skip\nthe level',
+      name: 'Takes1PropsToSkipLevel',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
@@ -700,6 +770,10 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
   List<Locale> get supportedLocales {
     return const <Locale>[
       Locale.fromSubtags(languageCode: 'en'),
+      Locale.fromSubtags(languageCode: 'de'),
+      Locale.fromSubtags(languageCode: 'fr'),
+      Locale.fromSubtags(languageCode: 'ja'),
+      Locale.fromSubtags(languageCode: 'pt'),
       Locale.fromSubtags(languageCode: 'zh'),
     ];
   }

@@ -46,12 +46,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "OK" : MessageLookupByLibrary.simpleMessage("OK"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Remove Ads Discount"),
     "Success" : MessageLookupByLibrary.simpleMessage("Success"),
+    "Takes1PropsToSkipLevel" : MessageLookupByLibrary.simpleMessage("It takes 1 props to skip\nthe level"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("ad not ready"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("Already owned"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Best Brain"),
     "backHome" : MessageLookupByLibrary.simpleMessage("BACK HOME"),
+    "buy" : MessageLookupByLibrary.simpleMessage("BUY"),
     "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("Can\'t connect to Google Play Store"),
     "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("Can\'t connect to iTunes Store"),
+    "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("Correct, but wrong location!"),
     "dialog_permission_content" : m0,
     "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("Not Now"),
     "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("Open Settings"),
@@ -69,6 +72,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m3,
     "network_error" : MessageLookupByLibrary.simpleMessage("Network Unavailable"),
     "next" : MessageLookupByLibrary.simpleMessage("NEXT"),
+    "noAds" : MessageLookupByLibrary.simpleMessage("No ads"),
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("no more tips!"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Ad is not available, please try again after checking the network"),
     "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("You are not currently eligible to unlock"),
@@ -93,8 +97,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "share" : MessageLookupByLibrary.simpleMessage("Share"),
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Subscribed user has unlimited access to the services. \n* Payment will be charged to Google Play Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the Google Play account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable."),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Subscribed user has unlimited access to the services. \n* Payment will be charged to iTunes Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the app store account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable."),
+    "skip" : MessageLookupByLibrary.simpleMessage("SKIP"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("You open world with brain-hole"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("START AGAIN"),
+    "store" : MessageLookupByLibrary.simpleMessage("STORE"),
     "successfully" : MessageLookupByLibrary.simpleMessage("Successfully saved!"),
     "terms" : MessageLookupByLibrary.simpleMessage("Terms of Service"),
     "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
@@ -108,6 +114,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week" : m7,
     "vip_week_desc" : m8,
     "vip_year" : m9,
-    "vip_year_desc" : m10
+    "vip_year_desc" : m10,
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Wrong answer!")
   };
 }

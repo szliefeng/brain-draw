@@ -26,9 +26,9 @@ class DataDbManager extends BaseDbManager {
     return targetList;
   }
 
-  // 检查数据库中, 表是否完整, 在部份android中, 会出现表丢失的情况
+  // 检查数据库中, 表是否完整, 在部分android中, 会出现表丢失的情况
   Future checkTableIsRight() async {
-    List<String> expectTables = ['Practice'];
+    List<String> expectTables = ['TRANSLATION'];
 
     List<String> tables = await getTables();
 
@@ -45,7 +45,7 @@ class DataDbManager extends BaseDbManager {
   Future init() async {
     //Get a location using getDatabasesPath
     String databasesPath = await getDatabasesPath();
-    String path = join(databasesPath, 'puzzle_data.db');
+    String path = join(databasesPath, 'translation.db');
     debugPrint(path);
     try {
       _database = await openDatabase(path);
@@ -66,7 +66,7 @@ class DataDbManager extends BaseDbManager {
       // Delete the database
       await deleteDatabase(path);
 
-      ByteData data = await rootBundle.load(join("assets", 'db', "puzzle_data.db"));
+      ByteData data = await rootBundle.load(join("assets", "translation.db"));
       List<int> bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
       await File(path).writeAsBytes(bytes);
 

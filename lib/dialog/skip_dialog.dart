@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -71,14 +72,14 @@ class _SkipDialog extends StatelessWidget {
                               children: <Widget>[
                                 Image.asset(R.assetsImagesStoreLightBulb, width: 71, height: 71),
                                 Text(
-                                  "X2",
+                                  "X1",
                                   style: TextStyle(fontSize: 56, fontFamily: "baloob", color: Colors.black),
                                 )
                               ],
                             ),
                             SizedBox(height: 5),
                             Text(
-                              "It takes 2 props to skip\nthe level",
+                              S.of(context).Takes1PropsToSkipLevel,
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 18,
@@ -102,7 +103,7 @@ class _SkipDialog extends StatelessWidget {
                                     image: DecorationImage(image: AssetImage(R.assetsImagesSkipDialogSkipBg))),
                                 alignment: Alignment.center,
                                 child: StrokeTextWidget(
-                                  text: "SKIP",
+                                  text: S.of(context).skip,
                                   fontSize: 22,
                                   strokeWidth: 2,
                                 ),

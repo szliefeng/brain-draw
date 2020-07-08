@@ -21,7 +21,7 @@ class AdMobModel with ChangeNotifier {
   }
 
   Future init(bool isVip, bool isPayRemoveAd) async {
-    if(_isInit) return;
+    if (_isInit) return;
     _isInit = true;
 
     logic

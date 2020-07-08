@@ -7,6 +7,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
@@ -185,10 +186,16 @@ class PayLogic {
 
   _checkConsumableState(PurchaseDetails details) {
     if (details.productID == TIP_10) {
+      umengEvent(name: "click_store_tip_10");
+      AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_10);
       Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(10);
     } else if (details.productID == TIP_20) {
+      umengEvent(name: "click_store_tip_20");
+      AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_20);
       Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(20);
     } else if (details.productID == TIP_40) {
+      umengEvent(name: "click_store_tip_40");
+      AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_40);
       Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(40);
     }
     _model.refresh();

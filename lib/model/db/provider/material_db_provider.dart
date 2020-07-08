@@ -1,31 +1,43 @@
 import 'package:bestBrain/model/db/base_db_manager.dart';
 import 'package:bestBrain/model/db/base_db_provider.dart';
-import 'package:bestBrain/model/db/user_db_manager.dart';
+import 'package:bestBrain/model/db/data_db_manager.dart';
 
 class MaterialDbProvider extends BaseDbProvider {
-  final String myTableName = "material_table";
+  final String myTableName = "TRANSLATION";
 
-  final String columnId = "id";
-  final String columnMaterialId = "materialId";
-  final String columnIsLock = "isLock";
-  final String columnDrawDataPath = "drawDataPath";
-  final String columnStarNum = "starNum";
+  final String columnId = "_id";
+  final String columnDE = "DE";
+  final String columnEN = "EN";
+  final String columnES = "ES";
+  final String columnFR = "FR";
+  final String columnIT = "IT";
+  final String columnJA = "JA";
+  final String columnKO = "KO";
+  final String columnPT = "PT";
+  final String columnRU = "RU";
+  final String columnTR = "TR";
+  final String columnZH = "ZH";
+  final String columnZHCN = "ZH_CN";
 
   int id;
-
-  String materialId;
-
-  String isLock;
-
-  String drawDataPath;
-
-  int starNum;
+  String de;
+  String en;
+  String es;
+  String fr;
+  String it;
+  String ja;
+  String ko;
+  String pt;
+  String ru;
+  String tr;
+  String zh;
+  String zhcn;
 
   MaterialDbProvider();
 
   @override
   BaseDbManager getDbManager() {
-    return UserDbManager();
+    return DataDbManager();
   }
 
   @override
@@ -37,72 +49,49 @@ class MaterialDbProvider extends BaseDbProvider {
   tableSqlString() {
     return tableBaseString(myTableName, columnId) +
         '''
-    $columnMaterialId TEXT not null,
-    $columnStarNum INTEGER not null,
-    $columnIsLock TEXT not null,
-    $columnDrawDataPath TEXT not null)
+    $columnDE TEXT not null,
+    $columnEN TEXT not null,
+    $columnES TEXT not null,
+    $columnFR TEXT not null,
+    $columnIT TEXT not null,
+    $columnJA TEXT not null,
+    $columnKO TEXT not null,
+    $columnPT TEXT not null,
+    $columnRU TEXT not null,
+    $columnTR TEXT not null,
+    $columnZH TEXT not null,
+    $columnZHCN TEXT not null)
     ''';
   }
 
   @override
   String toString() {
-    return 'MaterialDbProvider{id: $id, materialId: $materialId, isLock: $isLock, drawDataPath: $drawDataPath, starNum: $starNum}';
-  }
-
-  Map<String, dynamic> toMap(String materialId, String isLock, String drawDataPath, int starNum) {
-    Map<String, dynamic> map = {
-      columnMaterialId: materialId,
-      columnIsLock: isLock,
-      columnStarNum: starNum,
-      columnDrawDataPath: drawDataPath
-    };
-    if (id != null) {
-      map[columnId] = id;
-    }
-    return map;
+    return 'MaterialDbProvider{id: $id, de: $de, en: $en, es: $es, fr: $fr, it: $it, ja: $ja, ko: $ko, pt: $pt, ru: $ru, tr: $tr, zh: $zh, zhcn: $zhcn}';
   }
 
   MaterialDbProvider.fromMap(Map map) {
     id = map[columnId];
-    materialId = map[columnMaterialId];
-    isLock = map[columnIsLock];
-    starNum = map[columnStarNum];
-    drawDataPath = map[columnDrawDataPath];
+    de = map[columnDE];
+    en = map[columnEN];
+    es = map[columnES];
+    fr = map[columnFR];
+    it = map[columnIT];
+    ja = map[columnJA];
+    ko = map[columnKO];
+    pt = map[columnPT];
+    ru = map[columnRU];
+    tr = map[columnTR];
+    zh = map[columnZH];
+    zhcn = map[columnZHCN];
   }
 
-  ///查询历史记录
-  Future<List<MaterialDbProvider>> queryMaterialList() async {
+  Future<MaterialDbProvider> queryMaterial(String en) async {
     var db = await getDataBase();
-    var map = await db.query(myTableName);
-
-    if (map.isNotEmpty) {
-      return map.map((e) {
-        return MaterialDbProvider.fromMap(e);
-      }).toList();
-    }
-    return null;
-  }
-
-  Future<MaterialDbProvider> queryMaterial(String materialId) async {
-    var db = await getDataBase();
-    var map = await db.query(myTableName, where: "$columnMaterialId=?", whereArgs: [materialId]);
+    var map = await db.query(myTableName, where: "$columnEN=?", whereArgs: [en]);
 
     if (map.isNotEmpty) {
       return MaterialDbProvider.fromMap(map.first);
     }
     return null;
-  }
-
-  ///添加记录,当该条记录已经有的时候变为更新。
-  Future<int> addMaterial(
-      String materialId, String isLock, String drawDataPath, int starNum) async {
-    var db = await getDataBase();
-    var provider = await queryMaterial(materialId);
-    if (provider != null) {
-      return await db.update(myTableName, provider.toMap(materialId, isLock, drawDataPath, starNum),
-          where: "$columnMaterialId = ?", whereArgs: [materialId]);
-    } else {
-      return await db.insert(myTableName, toMap(materialId, isLock, drawDataPath, starNum));
-    }
   }
 }

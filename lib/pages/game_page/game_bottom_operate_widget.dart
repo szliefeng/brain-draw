@@ -70,8 +70,10 @@ class _SkipWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     void _skipClick() async {
-      var bool = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(2);
+      //跳过消耗一个道具
+      var bool = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(1);
       if (bool) {
+        umengEvent(name: "click_game_skip");
         debugPrint("跳过成功");
         Provider.of<GameModel>(context, listen: false)
           ..successLevelDotEvent()
@@ -86,12 +88,11 @@ class _SkipWidget extends StatelessWidget {
 
     return GestureDetector(
       onTap: () async {
-        umengEvent(name: "click_game_skip");
         MusicPlayUtil.playButtonMusic(context);
 
         //只显示一次跳过弹窗
         var spUtil = await SpUtil.instance;
-        if ((spUtil.getBool(SharedPreferencesKeys.isShowSkipDialog) ?? false)) {
+        if (!(spUtil.getBool(SharedPreferencesKeys.isShowSkipDialog) ?? false)) {
           showSkipDialog(context, skipClick: () {
             _skipClick();
           });
@@ -109,7 +110,7 @@ class _SkipWidget extends StatelessWidget {
               child: Image.asset(R.assetsImagesSkipButton, width: 52, height: 52, fit: BoxFit.contain)),
           DelayShowBox(
             child: Text(
-              "SKIP",
+              S.of(context).skip,
               style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: "baloob"),
             ),
             time: Duration(milliseconds: 100),

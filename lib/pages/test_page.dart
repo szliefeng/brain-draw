@@ -1,16 +1,18 @@
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/model/bean/game_profile.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/bean/language_bean.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(TestFlareActor());
 }
-
 
 class TestFlareActor extends StatefulWidget {
   @override
@@ -18,7 +20,6 @@ class TestFlareActor extends StatefulWidget {
 }
 
 class _TestFlareActorState extends State<TestFlareActor> {
-
   FlareControls _controls;
 
   @override
@@ -29,27 +30,26 @@ class _TestFlareActorState extends State<TestFlareActor> {
 
   @override
   Widget build(BuildContext context) {
-    return  Container(
-        alignment: Alignment.center,
-        child: Container(
-          height: 600,
-          child: GestureDetector(
-            onTap: (){
-              _controls.play("2");
-            },
-            child: FlareActor(
-              "assets/animations/sun.flr",
-              alignment: Alignment.center,
-              controller: _controls,
-              fit: BoxFit.cover,
-              animation: "1",
-            ),
+    return Container(
+      alignment: Alignment.center,
+      child: Container(
+        height: 600,
+        child: GestureDetector(
+          onTap: () {
+            _controls.play("2");
+          },
+          child: FlareActor(
+            "assets/animations/sun.flr",
+            alignment: Alignment.center,
+            controller: _controls,
+            fit: BoxFit.cover,
+            animation: "1",
           ),
         ),
+      ),
     );
   }
 }
-
 
 class TestPage extends StatefulWidget {
   @override
@@ -57,6 +57,14 @@ class TestPage extends StatefulWidget {
 }
 
 class _TestPageState extends State<TestPage> {
+  TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -65,6 +73,17 @@ class _TestPageState extends State<TestPage> {
             child: Column(
           mainAxisSize: MainAxisSize.max,
           children: <Widget>[
+            TextField(
+              controller: _controller,
+              keyboardType: TextInputType.number,
+            ),
+            RaisedButton(
+              onPressed: () async {
+                var parse = int.parse(_controller.text);
+                Provider.of<GlobalModel>(context, listen: false).tipCount = parse;
+              },
+              child: Text("确定"),
+            ),
             Text("当前最大关卡为 ${gameProfileList.length}"),
             RaisedButton(
               onPressed: () async {
@@ -72,12 +91,45 @@ class _TestPageState extends State<TestPage> {
               },
               child: Text("退出当前页面"),
             ),
-            SizedBox(height: 20),
+            Selector<GlobalModel, Locale>(
+              selector: (context, model) => model.currentLocale,
+              builder: (context, locale, child) => Text(
+                "current locale --> ${locale.toString()}",
+                style: TextStyle(fontFamily: "baloob", color: Colors.red, fontSize: 20),
+              ),
+            ),
+            Container(alignment: Alignment.center, height: 50, child: LanguageList()),
             Expanded(flex: 1, child: LevelList())
           ],
         )),
       ),
     );
+  }
+}
+
+class LanguageList extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: languageList.length,
+        itemBuilder: (context, index) => InkWell(
+              onTap: () {
+                Provider.of<GlobalModel>(context, listen: false).logic.changeLanguage(languageList[index].locale);
+              },
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Text(
+                  languageList[index].languageName,
+                  style: TextStyle(
+                      fontSize: 20,
+                      fontFamily: Provider.of<GlobalModel>(context, listen: false).currentLocale.languageCode == "en"
+                          ? "baloob"
+                          : "",
+                      color: Colors.red),
+                ),
+              ),
+            ));
   }
 }
 

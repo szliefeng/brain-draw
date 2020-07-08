@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
-import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
@@ -14,7 +13,7 @@ import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
 
-import 'package:bestBrain/model/bean/game_profile.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -81,12 +80,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     //设置画笔颜色
     paintBoardModel.color = _gameProfile.drawColor;
     notifyListeners();
-    //延时加载第一关的答案
-    Future.delayed(Duration(milliseconds: 500), () async {
-      if (_customsPass == 0) {
-        await gameDrawAnswerModel.loadTipAnswer(_gameProfile);
-      }
-    });
+    //加载答案
+    await gameDrawAnswerModel.loadTipAnswer(_gameProfile);
   }
 
   ///下一个关卡
@@ -134,12 +129,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///显示识别后的结果
   void _showResult(List result) {
-    var gameSize = gameEffectKey.currentContext.size;
-    var conversionRect = GameHelper.conversionRect(_gameProfile.rectScope, gameSize);
-    var offsetRect = GameHelper.globalKeyOffsetRect(gameEffectKey, gameDrawAnswerModel.paintKey, conversionRect);
-    //是否在范围里
-    var checkRange = GameHelper.checkRange(offsetRect, paintBoardModel.centerOffset);
-
     bool isContains;
 
     for (String answer in _gameProfile.answer) {
@@ -153,28 +142,21 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     if (isContains) {
       ///表示答案正确
-//      if (checkRange) {
-      ///表示位置也正确
       FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
-
       _gameStatus = GameStatus.correct;
       paintBoardModel.lock = true;
       _hintCount = hintCountConfig;
       onClear();
       gameDrawAnswerModel.notifyListeners();
-//      } else {
-//        ///表示位置错误
-//        umengEvent(name: "game_correct_but_location_wrong_v2", label: "${_gameProfile.umentTag}");
-//        _showDrawTip(DrawTipStatus.correctButLocationWrong);
-//        _gameStatus = GameStatus.error;
-//        notifyListeners();
-//      }
     } else {
       ///表示答案错误
       umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
       gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
       _gameStatus = GameStatus.error;
       notifyListeners();
+      if (_hintCount == 0) {
+        gameDrawAnswerModel.reduceAfterErrorCount();
+      }
     }
   }
 
@@ -228,7 +210,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
   }
 
-  void successLevelDotEvent(){
+  void successLevelDotEvent() {
     FlutterUmplus.finishLevel(_gameProfile.umentTag);
   }
 
@@ -243,7 +225,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///是否通过所有关卡
-  bool get _isAllPassCustoms =>_customsPass == gameProfileList.length - 1;
+  bool get _isAllPassCustoms => _customsPass == gameProfileList.length - 1;
 
   ///游戏状态是否成功
   bool get isGameStatusCorrect => _gameStatus == GameStatus.correct;
