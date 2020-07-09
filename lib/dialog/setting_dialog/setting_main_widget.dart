@@ -20,7 +20,7 @@ class SettingMainWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 410 * 1.1),
+            constraints: BoxConstraints(maxWidth: 346 * 1.1,maxHeight: 410 * 1.1),
             child: AspectRatio(
               aspectRatio: 346 / 410,
               child: Stack(

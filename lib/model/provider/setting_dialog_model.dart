@@ -26,10 +26,10 @@ class SettingDialogModel extends ChangeNotifier {
 //    LanguageBean(languageName: "it", locale: Locale("it")),
     LanguageBean(languageName: "日本語", locale: Locale("ja")),
     LanguageBean(languageName: "대한민국", locale: Locale("ko")),
-    LanguageBean(languageName: "pt", locale: Locale("pt")),
-    LanguageBean(languageName: "ru", locale: Locale("ru")),
+    LanguageBean(languageName: "Português", locale: Locale("pt")),
+    LanguageBean(languageName: "Pусский", locale: Locale("ru")),
     LanguageBean(languageName: "中文简体", locale: Locale("zh")),
-    LanguageBean(languageName: "中文繁體", locale: Locale("zh","TW")),
+    LanguageBean(languageName: "中文繁體", locale: Locale("zh", "TW")),
   ];
 
   void initLocale(BuildContext context) {

@@ -15,7 +15,7 @@ Future showScaleReboundDialog({
     animType: DialogAnimType.scale,
     curve: rebound,
     alignment: alignment,
-    transitionDuration: const Duration(milliseconds: 400),
+    transitionDuration: const Duration(milliseconds: 350),
     builder: builder,
   );
 }
