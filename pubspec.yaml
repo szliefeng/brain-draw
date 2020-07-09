@@ -161,6 +161,9 @@ flutter:
     - family: baloob
       fonts:
         - asset: assets/fonts/baloob_regular.TTF
+    - family: yuan
+      fonts:
+        - asset: assets/fonts/yuan_bold.ttf
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf

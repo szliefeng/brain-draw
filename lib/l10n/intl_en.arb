@@ -71,5 +71,6 @@
   "skip": "SKIP",
   "wrongAnswer": "Wrong answer!",
   "correctButWrongLocation": "Correct, but wrong location!",
-  "Takes1PropsToSkipLevel": "It takes {count} props to skip\nthe level"
+  "Takes1PropsToSkipLevel": "It takes {count} props to skip\nthe level",
+  "setting_language": "Language"
 }

@@ -10,6 +10,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
@@ -112,7 +113,7 @@ class _SkipWidget extends StatelessWidget {
           DelayShowBox(
             child: Text(
               S.of(context).skip,
-              style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: "baloob"),
+              style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: getFamilyName(context)),
             ),
             time: Duration(milliseconds: 100),
             delay: Duration(milliseconds: 50),
@@ -161,7 +162,7 @@ class _ClearWidgetState extends State<_ClearWidget> {
           DelayShowBox(
             child: Text(
               S.of(context).game_clear,
-              style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: "baloob"),
+              style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: getFamilyName(context)),
             ),
             time: Duration(milliseconds: 100),
             delay: Duration(milliseconds: 50),
@@ -211,7 +212,7 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
                   style: TextStyle(
                       fontSize: 16,
                       color: model.lightAnimationName() == "light bulb" ? Colors.grey : Colors.black,
-                      fontFamily: "baloob"),
+                      fontFamily: getFamilyName(context)),
                 ),
                 time: Duration(milliseconds: 100),
                 delay: Duration(milliseconds: 50),

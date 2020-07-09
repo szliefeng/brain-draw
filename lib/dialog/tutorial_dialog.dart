@@ -5,6 +5,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +44,7 @@ class _TutorialDialog extends StatelessWidget {
           Text(
             S.of(context).justDrawMissing,
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.black, fontSize: 27, fontFamily: "baloob"),
+            style: TextStyle(color: Colors.black, fontSize: 27, fontFamily: getFamilyName(context)),
           ),
           SizedBox(height: 18),
           ClickScaleWidget(

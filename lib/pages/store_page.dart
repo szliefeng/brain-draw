@@ -7,6 +7,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -72,7 +73,7 @@ class _StorePageState extends State<StorePage> {
                             alignment: Alignment.topCenter,
                             child: Text(
                               S.of(context).store,
-                              style: TextStyle(fontFamily: "baloob", fontSize: 29, color: Colors.black),
+                              style: TextStyle(fontFamily: getFamilyName(context), fontSize: 29, color: Colors.black),
                             ),
                           ),
                         ],
@@ -228,7 +229,7 @@ class _StoreItemState extends State<StoreItem> {
         SizedBox(width: 4),
         Text(
           widget.text,
-          style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: "baloob"),
+          style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
         ),
         Spacer(),
         GestureDetector(
@@ -241,7 +242,7 @@ class _StoreItemState extends State<StoreItem> {
             child: StrokeTextWidget(
               text: widget.buyText,
               fontSize: 20,
-              fontFamily: "baloob",
+              fontFamily: getFamilyName(context),
               strokeWidth: 4,
             ),
           ),

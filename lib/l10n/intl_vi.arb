@@ -71,5 +71,6 @@
   "skip": "NHẢY",
   "wrongAnswer": "Trả lời sai!",
   "correctButWrongLocation": "Đúng, nhưng sai vị trí!",
-  "Takes1PropsToSkipLevel": "Phải mất {count} đạo cụ để bỏ\nqua cấp độ"
+  "Takes1PropsToSkipLevel": "Phải mất 1 đạo cụ để bỏ\nqua cấp độ",
+  "setting_language": "Ngôn ngữ"
 }

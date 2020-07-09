@@ -3,6 +3,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui' as ui;
 
@@ -32,6 +33,8 @@ class GameDrawAnswerModel extends ChangeNotifier {
   ///表示是否显示该题答案
   bool showAnswer = false;
 
+  String translateAnswer;
+
   GameDrawAnswerModel() {
     _rangeBoxPaint = Paint()
       ..isAntiAlias = true
@@ -51,9 +54,9 @@ class GameDrawAnswerModel extends ChangeNotifier {
       ..color = Color(0xccffffff);
   }
 
-  void loadRangeBoxImage(GameProfileBean gameProfileBean) {
+  void loadRangeBoxImage(GameProfileBean gameProfileBean, BuildContext context) {
     rangeBoxPath = parseSvgPathData(pathRangeBox);
-    _initParagraph(gameProfileBean);
+    _initParagraph(gameProfileBean, context);
   }
 
   Future loadTipAnswer(GameProfileBean gameProfileBean) async {
@@ -69,16 +72,16 @@ class GameDrawAnswerModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void _initParagraph(GameProfileBean gameProfileBean) {
-    debugPrint("_initParagraph");
+  void _initParagraph(GameProfileBean gameProfileBean, BuildContext context) async {
+    translateAnswer = await TranslationHelper.translation(context, gameProfileBean.answer[0]);
     ui.ParagraphBuilder pb = ui.ParagraphBuilder(ui.ParagraphStyle(
       textAlign: TextAlign.center,
-      fontFamily: "baloob",
+      fontFamily: getFamilyName(context),
       fontSize: 18,
     ))
       ..pushStyle(ui.TextStyle(color: gameProfileBean.rangeTextColor))
-      ..addText(gameProfileBean.answer[0]);
-    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: gameProfileBean.answer[0].length * 12.0);
+      ..addText(translateAnswer);
+    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: translateAnswer.length * 12.0);
     paragraph = pb.build()..layout(pc);
   }
 
@@ -88,7 +91,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
 
-      var textWidth = gameModel.gameProfile.answer[0].length * 12.0;
+      var textWidth = translateAnswer.length * 12.0;
 
       canvas.drawRRect(
           RRect.fromRectAndRadius(

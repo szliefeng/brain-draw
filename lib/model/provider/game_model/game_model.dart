@@ -54,7 +54,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     _loadTflite();
     _loadGameProfile().then((value) {
-      gameDrawAnswerModel.loadRangeBoxImage(_gameProfile);
+      gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context);
       GameHelper.firstShowTutorialDialog(context, _customsPass, _timer);
     });
   }
@@ -100,7 +100,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _gameStatus = GameStatus.normal;
     _customsPass++;
     GameHelper.saveCustomsPass(_customsPass);
-    _loadGameProfile().then((value) => {gameDrawAnswerModel.loadRangeBoxImage(_gameProfile)});
+    _loadGameProfile().then((value) => {gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context)});
 
     _hintCount = hintCountConfig;
     onClear();

@@ -24,9 +24,9 @@ class PayLogic {
   static final String SKU_WEEK = Platform.isIOS ? 'vip_week' : 'vip_week';
   static final String SKU_REMOVE_AD = Platform.isIOS ? 'remove_ad_brain_draw' : 'remove_ad';
 
-  static final String TIP_10 = Platform.isIOS ? 'tip_10' : 'tip_10';
-  static final String TIP_20 = Platform.isIOS ? 'tip_20' : 'tip_20';
-  static final String TIP_40 = Platform.isIOS ? 'tip_40' : 'tip_40';
+  static final String TIP_10 = Platform.isIOS ? 'tip_10_brain_draw' : 'tip_10';
+  static final String TIP_20 = Platform.isIOS ? 'tip_20_brain_draw' : 'tip_20';
+  static final String TIP_40 = Platform.isIOS ? 'tip_40_brain_draw' : 'tip_40';
 
   final List<String> _productIds = <String>[
     SKU_YEAR,

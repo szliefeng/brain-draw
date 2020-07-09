@@ -93,6 +93,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("Restore purchase"),
     "restore_success" : MessageLookupByLibrary.simpleMessage("Restore purchase success"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Feedback"),
+    "setting_language" : MessageLookupByLibrary.simpleMessage("Language"),
     "setting_music" : MessageLookupByLibrary.simpleMessage("Music"),
     "setting_rating" : MessageLookupByLibrary.simpleMessage("Rating"),
     "setting_set_up" : MessageLookupByLibrary.simpleMessage("SET UP"),

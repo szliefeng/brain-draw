@@ -3,6 +3,7 @@ import 'package:bestBrain/model/provider/setting_dialog_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -13,12 +14,8 @@ class SettingLanguageListWidget extends StatefulWidget {
 }
 
 class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
-
   @override
   void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      Provider.of<SettingDialogModel>(context,listen: false).initLocale(context);
-    });
     super.initState();
   }
 
@@ -44,7 +41,7 @@ class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
                       child: Text(
                         S.of(context).setting_set_up,
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: "baloob"),
+                        style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
                       ),
                     ),
                     Align(
@@ -79,7 +76,7 @@ class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
                               alignment: Alignment.center,
                               child: Text(
                                 model.languageList[index].languageName,
-                                style: TextStyle(fontFamily: "baloob", fontSize: 16, color: Colors.black),
+                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.black),
                               ),
                             ),
                           ),

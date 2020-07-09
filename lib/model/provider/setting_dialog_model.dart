@@ -20,21 +20,31 @@ class SettingDialogModel extends ChangeNotifier {
 
   final List<LanguageBean> languageList = [
     LanguageBean(languageName: "English", locale: Locale("en")),
+    //德语
     LanguageBean(languageName: "Deutsch", locale: Locale("de")),
+    //西班牙语
     LanguageBean(languageName: "Español", locale: Locale("es")),
+    //法语
     LanguageBean(languageName: "Français", locale: Locale("fr")),
 //    LanguageBean(languageName: "it", locale: Locale("it")),
+    //日语
     LanguageBean(languageName: "日本語", locale: Locale("ja")),
+    //韩语
     LanguageBean(languageName: "대한민국", locale: Locale("ko")),
+    //葡萄牙语
     LanguageBean(languageName: "Português", locale: Locale("pt")),
+    //俄语
     LanguageBean(languageName: "Pусский", locale: Locale("ru")),
     LanguageBean(languageName: "中文简体", locale: Locale("zh")),
     LanguageBean(languageName: "中文繁體", locale: Locale("zh", "TW")),
+    //越南语
+    LanguageBean(languageName: "Tiếng Việt", locale: Locale("vi"))
   ];
+
+  String get currentLanguageName => languageList[_currentIndex].languageName;
 
   void initLocale(BuildContext context) {
     Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
-    debugPrint("current locale --> $locale");
     if (locale == null) {
       locale = TranslationHelper.getLocalLanguage(context);
     }

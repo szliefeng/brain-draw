@@ -2,6 +2,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -24,7 +25,7 @@ class _GameHintTipWidgetState extends State<GameHintTipWidget> {
           decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesNoMoreTips))),
           child: Text(
             S.of(context).noMoreTips,
-            style: TextStyle(fontFamily: "baloob", fontSize: 16, color: Colors.black),
+            style: TextStyle(fontFamily: getFamilyName(context), fontSize: 16, color: Colors.black),
           ),
         ),
       ),
@@ -87,7 +88,7 @@ class _GameDrawTipWidgetState extends State<GameDrawTipWidget> {
                 decoration: BoxDecoration(image: DecorationImage(image: AssetImage(_getTipImage(drawTipStatus)))),
                 child: Text(
                   _getTip(drawTipStatus),
-                  style: TextStyle(fontFamily: "baloob", fontSize: 15, color: Colors.black),
+                  style: TextStyle(fontFamily: getFamilyName(context), fontSize: 15, color: Colors.black),
                 ),
               )
             : SizedBox.shrink(),

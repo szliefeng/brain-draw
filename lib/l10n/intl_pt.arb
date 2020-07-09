@@ -71,5 +71,6 @@
   "skip": "pular",
   "wrongAnswer": "Resposta errada!",
   "correctButWrongLocation": "Local correto, mas errado!",
-  "Takes1PropsToSkipLevel": "São necessários {count} adereços para pular \no nível"
+  "Takes1PropsToSkipLevel": "São necessários {count} adereços para pular \no nível",
+  "setting_language": "Língua"
 }

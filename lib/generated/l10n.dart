@@ -762,6 +762,16 @@ class S {
       args: [count],
     );
   }
+
+  /// `Language`
+  String get setting_language {
+    return Intl.message(
+      'Language',
+      name: 'setting_language',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

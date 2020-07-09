@@ -2,7 +2,7 @@ import 'package:bestBrain/model/db/base_db_manager.dart';
 import 'package:bestBrain/model/db/base_db_provider.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
 
-class MaterialDbProvider extends BaseDbProvider {
+class TranslateDbProvider extends BaseDbProvider {
   final String myTableName = "TRANSLATION";
 
   final String columnId = "_id";
@@ -17,7 +17,8 @@ class MaterialDbProvider extends BaseDbProvider {
   final String columnRU = "RU";
   final String columnTR = "TR";
   final String columnZH = "ZH";
-  final String columnZHCN = "ZH_CN";
+  final String columnZHCN = "ZH__CN";
+  final String columnVI = "VI";
 
   int id;
   String de;
@@ -32,8 +33,9 @@ class MaterialDbProvider extends BaseDbProvider {
   String tr;
   String zh;
   String zhcn;
+  String vi;
 
-  MaterialDbProvider();
+  TranslateDbProvider();
 
   @override
   BaseDbManager getDbManager() {
@@ -60,16 +62,17 @@ class MaterialDbProvider extends BaseDbProvider {
     $columnRU TEXT not null,
     $columnTR TEXT not null,
     $columnZH TEXT not null,
-    $columnZHCN TEXT not null)
+    $columnZHCN TEXT not null,
+    $columnVI TEXT not null)
     ''';
   }
 
   @override
   String toString() {
-    return 'MaterialDbProvider{id: $id, de: $de, en: $en, es: $es, fr: $fr, it: $it, ja: $ja, ko: $ko, pt: $pt, ru: $ru, tr: $tr, zh: $zh, zhcn: $zhcn}';
+    return 'MaterialDbProvider{id: $id, de: $de, en: $en, es: $es, fr: $fr, it: $it, ja: $ja, ko: $ko, pt: $pt, ru: $ru, tr: $tr, zh: $zh, zhcn: $zhcn vi: $vi}';
   }
 
-  MaterialDbProvider.fromMap(Map map) {
+  TranslateDbProvider.fromMap(Map map) {
     id = map[columnId];
     de = map[columnDE];
     en = map[columnEN];
@@ -83,14 +86,15 @@ class MaterialDbProvider extends BaseDbProvider {
     tr = map[columnTR];
     zh = map[columnZH];
     zhcn = map[columnZHCN];
+    vi = map[vi];
   }
 
-  Future<MaterialDbProvider> queryMaterial(String en) async {
+  Future<TranslateDbProvider> queryTranslate(String en) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnEN=?", whereArgs: [en]);
 
     if (map.isNotEmpty) {
-      return MaterialDbProvider.fromMap(map.first);
+      return TranslateDbProvider.fromMap(map.first);
     }
     return null;
   }

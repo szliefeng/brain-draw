@@ -1,16 +1,14 @@
-
 import 'dart:async';
 
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:flutter/material.dart';
 
-class GameDrawTipModel extends ChangeNotifier{
-
+class GameDrawTipModel extends ChangeNotifier {
   DrawTipStatus _drawTipStatus = DrawTipStatus.noTip;
 
   DrawTipStatus get drawTipStatus => _drawTipStatus;
 
-  set drawTipStatus(DrawTipStatus status){
+  set drawTipStatus(DrawTipStatus status) {
     _drawTipStatus = status;
     notifyListeners();
   }
@@ -48,13 +46,10 @@ class GameDrawTipModel extends ChangeNotifier{
     });
   }
 
-
   @override
   void dispose() {
     _drawTipTimer?.cancel();
     _hintTipTimer?.cancel();
     super.dispose();
   }
-
-
 }

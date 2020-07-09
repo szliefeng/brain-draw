@@ -7,6 +7,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 
 class SplashPage extends StatefulWidget {
@@ -46,7 +47,7 @@ class _SplashPageState extends State<SplashPage> {
               children: [
                 Text(
                   S.of(context).app_name,
-                  style: TextStyle(fontSize: 20, color: Colors.black, fontFamily: "baloob"),
+                  style: TextStyle(fontSize: 20, color: Colors.black, fontFamily: getFamilyName(context)),
                 ),
                 SizedBox(height: 5),
                 Text(

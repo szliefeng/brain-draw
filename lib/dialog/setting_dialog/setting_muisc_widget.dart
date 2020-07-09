@@ -4,6 +4,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,7 +17,7 @@ class SettingMusicWidget extends StatelessWidget {
         SizedBox(width: 7),
         Text(
           S.of(context).setting_music,
-          style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: "baloob", decoration: null),
+          style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: getFamilyName(context), decoration: null),
         ),
         Spacer(),
         Selector<GlobalModel, bool>(

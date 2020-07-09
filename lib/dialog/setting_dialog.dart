@@ -36,7 +36,7 @@ class _SettingDialog extends StatelessWidget {
                 transitionBuilder: (child, transitions) {
                   return MySlideTransition(
                     child: child,
-                    direction: AxisDirection.left,
+                    direction: model.isShowLanguage? AxisDirection.left :AxisDirection.right,
                     position: transitions,
                   );
                 },

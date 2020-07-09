@@ -4,6 +4,7 @@ import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ad_manager_plugin/model/bean/ad_detail_local.dart';
 import 'package:provider/provider.dart';
@@ -114,7 +115,7 @@ class _HomeAdState extends State<HomeAd> with WidgetsBindingObserver, RouteAware
                         style: TextStyle(
                           fontSize: 14,
                           color: Color(0xff23272D),
-                          fontFamily: "baloob"
+                          fontFamily: getFamilyName(context)
                         ),
                       ),
                     )

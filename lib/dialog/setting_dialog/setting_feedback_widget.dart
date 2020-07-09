@@ -3,6 +3,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/email_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 
 class SettingFeedBackWidget extends StatelessWidget {
@@ -20,7 +21,7 @@ class SettingFeedBackWidget extends StatelessWidget {
           SizedBox(width: 7),
           Text(
             S.of(context).setting_feedback,
-            style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: "baloob"),
+            style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: getFamilyName(context)),
           ),
           Spacer(),
           Image.asset(

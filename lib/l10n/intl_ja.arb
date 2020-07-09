@@ -71,5 +71,6 @@
   "skip": "スキップ",
   "wrongAnswer": "間違った答えです！",
   "correctButWrongLocation": "正しいが,場所が間違っている！",
-  "Takes1PropsToSkipLevel": "レベルをスキップするには\n{count}小道具が必要です"
+  "Takes1PropsToSkipLevel": "レベルをスキップするには\n{count}小道具が必要です",
+  "setting_language": "言語"
 }

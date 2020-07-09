@@ -8,6 +8,7 @@ import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -68,7 +69,7 @@ class _RemoveAdDialog extends StatelessWidget {
                           children: [
                             Text(
                               S.of(context).remove_ads,
-                              style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: "baloob"),
+                              style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
                             ),
                             SizedBox(height: 12),
                             Expanded(
@@ -98,6 +99,7 @@ class _RemoveAdDialog extends StatelessWidget {
                                   builder: (context, priceAd, child) => StrokeTextWidget(
                                     text: S.of(context).vip_remove_ad(priceAd),
                                     fontSize: 24,
+                                    fontFamily: getFamilyName(context),
                                   ),
                                 ),
                               ),

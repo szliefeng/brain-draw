@@ -5,6 +5,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -73,7 +74,7 @@ class _SkipDialog extends StatelessWidget {
                                 Image.asset(R.assetsImagesStoreLightBulb, width: 71, height: 71),
                                 Text(
                                   "X2",
-                                  style: TextStyle(fontSize: 56, fontFamily: "baloob", color: Colors.black),
+                                  style: TextStyle(fontSize: 56, fontFamily: getFamilyName(context), color: Colors.black),
                                 )
                               ],
                             ),
@@ -84,7 +85,7 @@ class _SkipDialog extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 18,
                                 color: Colors.black,
-                                fontFamily: "baloob",
+                                fontFamily: getFamilyName(context),
                               ),
                             ),
                             SizedBox(height: 10),
@@ -106,6 +107,7 @@ class _SkipDialog extends StatelessWidget {
                                   text: S.of(context).skip,
                                   fontSize: 22,
                                   strokeWidth: 2,
+                                  fontFamily: getFamilyName(context),
                                 ),
                               ),
                             )

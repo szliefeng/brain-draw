@@ -71,5 +71,6 @@
   "skip": "跳过",
   "wrongAnswer": "错误的答案!",
   "correctButWrongLocation": "正确，但是位置错误!",
-  "Takes1PropsToSkipLevel": "跳过这个关卡需要{count}个道具"
+  "Takes1PropsToSkipLevel": "跳过这个关卡需要{count}个道具",
+  "setting_language": "語言"
 }

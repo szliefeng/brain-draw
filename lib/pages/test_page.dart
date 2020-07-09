@@ -4,6 +4,7 @@ import 'package:bestBrain/model/bean/language_bean.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
@@ -93,14 +94,6 @@ class _TestPageState extends State<TestPage> {
               },
               child: Text("退出当前页面"),
             ),
-            Selector<GlobalModel, Locale>(
-              selector: (context, model) => model.currentLocale,
-              builder: (context, locale, child) => Text(
-                "current locale --> ${locale.toString()}",
-                style: TextStyle(fontFamily: "baloob", color: Colors.red, fontSize: 20),
-              ),
-            ),
-//            Container(alignment: Alignment.center, height: 50, child: LanguageList()),
             Expanded(flex: 1, child: LevelList())
           ],
         )),
@@ -108,32 +101,6 @@ class _TestPageState extends State<TestPage> {
     );
   }
 }
-
-//class LanguageList extends StatelessWidget {
-//  @override
-//  Widget build(BuildContext context) {
-//    return ListView.builder(
-//        scrollDirection: Axis.horizontal,
-//        itemCount: languageList.length,
-//        itemBuilder: (context, index) => InkWell(
-//              onTap: () {
-//                Provider.of<GlobalModel>(context, listen: false).logic.changeLanguage(languageList[index].locale);
-//              },
-//              child: Padding(
-//                padding: EdgeInsets.symmetric(horizontal: 20),
-//                child: Text(
-//                  languageList[index].languageName,
-//                  style: TextStyle(
-//                      fontSize: 20,
-//                      fontFamily: Provider.of<GlobalModel>(context, listen: false).currentLocale.languageCode == "en"
-//                          ? "baloob"
-//                          : "",
-//                      color: Colors.red),
-//                ),
-//              ),
-//            ));
-//  }
-//}
 
 class LevelList extends StatefulWidget {
   @override
@@ -158,7 +125,7 @@ class _LevelListState extends State<LevelList> {
                 alignment: Alignment.center,
                 child: Text(
                   "level ${index + 1}   ${gameProfileList[index].answer.toString()}",
-                  style: TextStyle(fontSize: 20, color: Colors.black, fontFamily: "baloob"),
+                  style: TextStyle(fontSize: 20, color: Colors.black, fontFamily: getFamilyName(context)),
                 ),
               ),
             ));

@@ -71,5 +71,6 @@
   "wrongAnswer": "ÜBERSPRINGEN",
   "falseAnswer": "Falsche Antwort!",
   "correctButWrongLocation": "Richtige, aber falsche Position!",
-  "Takes1PropsToSkipLevel": "Es dauert {count} Requisiten, um das Level zu überspringen."
+  "Takes1PropsToSkipLevel": "Es dauert {count} Requisiten, um das Level zu überspringen.",
+  "setting_language": "Sprache"
 }

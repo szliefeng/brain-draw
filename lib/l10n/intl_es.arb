@@ -71,5 +71,6 @@
   "skip": "SKIP",
   "wrongAnswer": "¡Respuesta incorrecta!",
   "correctButWrongLocation": "¡Ubicación correcta pero incorrecta!",
-  "Takes1PropsToSkipLevel": "Se necesitan {count} accesorios para saltar \nel nivel"
+  "Takes1PropsToSkipLevel": "Se necesitan {count} accesorios para saltar \nel nivel",
+  "setting_language": "Idioma"
 }

@@ -6,6 +6,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -39,7 +40,7 @@ class GameTopBarWidget extends StatelessWidget {
                   selector: (context, model) => model.customsPass,
                   builder: (context, pass, child) => Text(
                         S.of(context).game_level(pass + 1),
-                        style: TextStyle(fontSize: 30, color: Color(0xff2b2b2b), fontFamily: "baloob"),
+                        style: TextStyle(fontSize: 30, color: Color(0xff2b2b2b), fontFamily: getFamilyName(context)),
                       ))),
           Positioned(right: 16, top: 20, child: StoreNumWidget(isClick: true))
         ],
@@ -84,7 +85,7 @@ class StoreNumWidget extends StatelessWidget {
                                 BorderRadius.only(topRight: Radius.circular(24), bottomRight: Radius.circular(24))),
                         child: Text(
                           "$count",
-                          style: TextStyle(fontSize: 18, fontFamily: "baloob"),
+                          style: TextStyle(fontSize: 18, fontFamily: getFamilyName(context)),
                         ),
                       ),
                     ),

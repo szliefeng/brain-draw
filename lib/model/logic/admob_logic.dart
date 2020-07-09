@@ -143,9 +143,6 @@ class AdMobLogic {
         if (type == FlutterQxplayPlugin.TYPE_BANNER && !_isShowBanner) {
           _showBanner();
         }
-        if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
-          AdjustHelper.adjustTrackEvent(AdjustHelper.reawrd_num);
-        }
         _updateState();
       },
       onShow: (type, name, id) {
@@ -158,7 +155,7 @@ class AdMobLogic {
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_interstitial_id);
         }
-//        AdjustHelper.adShowTrackEvent(type, name, id);
+        AdjustHelper.adShowTrackEvent(type, name, id);
         _updateState();
       },
       onClosed: (type, name, id) {

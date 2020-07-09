@@ -84,7 +84,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
     Provider.of<GlobalModel>(context, listen: false)..setContext(context);
 
     return OKToast(
-        textStyle: TextStyle(fontSize: 16.0, fontFamily: "baloob", color: Colors.white),
+        textStyle: TextStyle(fontSize: 16.0, color: Colors.white),
         textPadding: EdgeInsets.all(10),
         position: ToastPosition.bottom,
         child: Consumer<GlobalModel>(
@@ -110,6 +110,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
               const Locale("ru"),
               const Locale("zh"),
               const Locale("zh_TW"),
+              const Locale("vi"),
             ],
             locale: model.currentLocale,
             onGenerateRoute: Application.router.generator,

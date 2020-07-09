@@ -71,5 +71,6 @@
   "skip": "건너 뛰기",
   "wrongAnswer": "답이 잘못되었습니다!",
   "correctButWrongLocation": "정확하지만 잘못된 위치!",
-  "Takes1PropsToSkipLevel": "레벨을 건너 뛰려면 {count} 소품이 필요합니다"
+  "Takes1PropsToSkipLevel": "레벨을 건너 뛰려면 {count} 소품이 필요합니다",
+  "setting_language": "언어"
 }

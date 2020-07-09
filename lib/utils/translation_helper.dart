@@ -1,49 +1,61 @@
+import 'package:bestBrain/model/db/provider/translate_db_provider.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
 
 class TranslationHelper {
-//  Future<String> translation(BuildContext context, String text) async {
-//    if (text == null || text.isEmpty) return text;
-//
-//    String value = text.replaceAll(' ', '_').replaceAll('-', '_').toLowerCase();
-//    var result = await sql.query(conditions: {'EN': value});
-//
-//    if (result == null || result.length == 0) return text;
-//
-////    Translation translation = Translation.fromJson(result[0]);
-//
-//    String localLanguage = getLocalLanguage(context);
-//    return result[0][localLanguage].toString().replaceAll('_', ' ') ?? text;
-//  }
+  static Future<String> translation(BuildContext context, String text) async {
+    if (text == null || text.isEmpty) return text;
 
-  static String getLocalLanguageName(BuildContext context) {
-    Locale locale = Localizations.localeOf(context);
+    String value = text.replaceAll(' ', '_').replaceAll('-', '_').toLowerCase();
+
+    var provider = TranslateDbProvider();
+
+    var result = await provider.queryTranslate(value);
+
+    if (result == null) return text;
+
+    Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+
+    String translateText = getTranslateText(context, locale, result);
+    debugPrint("translateText --> $translateText");
+
+    return translateText.toString().replaceAll('_', ' ') ?? text;
+  }
+
+  static String getTranslateText(BuildContext context, Locale locale, TranslateDbProvider provider) {
+    if (locale == null) {
+      locale = Localizations.localeOf(context);
+    }
 
     if (locale.toString().contains('en')) {
-      return 'EN';
+      return provider.en;
     } else if (locale.toString().contains('ja')) {
-      return 'JA';
+      return provider.ja;
     } else if (locale.toString().contains('ru')) {
-      return 'RU';
+      return provider.ru;
     } else if (locale.toString().contains('ko')) {
-      return 'KO';
+      return provider.ko;
     } else if (locale.toString().contains('pt')) {
-      return 'PT';
+      return provider.pt;
     } else if (locale.toString().contains('fr')) {
-      return 'FR';
+      return provider.fr;
     } else if (locale.toString().contains('de')) {
-      return 'DE';
+      return provider.de;
     } else if (locale.toString().contains('es')) {
-      return 'ES';
+      return provider.es;
     } else if (locale.toString().contains('zh_CN')) {
-      return 'ZH__CN';
+      return provider.zhcn;
     } else if (locale.toString().contains('zh')) {
-      return 'ZH';
+      return provider.zh;
     } else if (locale.toString().contains('it')) {
-      return 'IT';
+      return provider.it;
     } else if (locale.toString().contains('tr')) {
-      return 'TR';
+      return provider.tr;
+    } else if (locale.toString().contains("vi")) {
+      return provider.vi;
     } else {
-      return 'EN';
+      return provider.en;
     }
   }
 
@@ -74,8 +86,25 @@ class TranslationHelper {
       return Locale("it");
     } else if (locale.toString().contains('tr')) {
       return Locale("tr");
+    } else if (locale.toString().contains("vi")) {
+      return Locale("vi");
     } else {
       return Locale("en");
     }
+  }
+}
+
+String getFamilyName(BuildContext context) {
+  Locale locale = Localizations.localeOf(context);
+  var language = locale.toString();
+
+  if (language.contains("ja") ||
+      language.contains("ru") ||
+      language.contains("ko") ||
+      language.contains("zh") ||
+      language.contains("zh_CN")) {
+    return "yuan";
+  } else {
+    return "baloob";
   }
 }

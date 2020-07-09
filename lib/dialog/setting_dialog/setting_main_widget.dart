@@ -3,13 +3,29 @@ import 'package:bestBrain/dialog/setting_dialog/setting_language_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_muisc_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_rating_widget.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/setting_dialog_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-class SettingMainWidget extends StatelessWidget {
+class SettingMainWidget extends StatefulWidget {
+  @override
+  _SettingMainWidgetState createState() => _SettingMainWidgetState();
+}
+
+class _SettingMainWidgetState extends State<SettingMainWidget> {
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      Provider.of<SettingDialogModel>(context, listen: false).initLocale(context);
+    });
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -20,7 +36,7 @@ class SettingMainWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            constraints: BoxConstraints(maxWidth: 346 * 1.1,maxHeight: 410 * 1.1),
+            constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 410 * 1.1),
             child: AspectRatio(
               aspectRatio: 346 / 410,
               child: Stack(
@@ -31,7 +47,7 @@ class SettingMainWidget extends StatelessWidget {
                     child: Text(
                       S.of(context).setting_set_up,
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: "baloob"),
+                      style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
                     ),
                   ),
                   Padding(

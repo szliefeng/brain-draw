@@ -3,6 +3,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
@@ -35,11 +36,12 @@ class GameCompletePage extends StatelessWidget {
                   fontSize: 28,
                   strokeWidth: 1,
                   secondColor: Colors.black,
+                  fontFamily: getFamilyName(context),
                 ),
                 Text(
                   S.of(context).game_complete_stay_tuned,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontFamily: "baloob", fontSize: 19, color: Colors.black),
+                  style: TextStyle(fontFamily: getFamilyName(context), fontSize: 19, color: Colors.black),
                 ),
                 SizedBox(height: 50),
                 GestureDetector(
@@ -55,6 +57,7 @@ class GameCompletePage extends StatelessWidget {
                     child: StrokeTextWidget(
                       text: S.of(context).backHome,
                       fontSize: 28,
+                      fontFamily: getFamilyName(context),
                     ),
                   ),
                 ),
