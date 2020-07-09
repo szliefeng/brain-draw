@@ -109,7 +109,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
               const Locale("pt"),
               const Locale("ru"),
               const Locale("zh"),
-              const Locale("zh_TW"),
+              const Locale("zh","TW"),
               const Locale("vi"),
             ],
             locale: model.currentLocale,

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
@@ -8,6 +9,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/utils/umeng_level_helper.dart';
 import 'package:flutter/material.dart';
 
 class SplashPage extends StatefulWidget {
@@ -23,6 +25,9 @@ class _SplashPageState extends State<SplashPage> {
     AdjustHelper.initAdJust();
     TfliteUtils.instance;
     DataDbManager().init();
+    if(!isRelease){
+      UmengLevelHelper.generateLevel(context);
+    }
     Future.delayed(Duration(milliseconds: 2000), () {
       PageConfig.instance.startHomePage(context);
     });
