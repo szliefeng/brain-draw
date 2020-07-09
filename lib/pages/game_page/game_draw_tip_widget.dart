@@ -70,7 +70,7 @@ class _GameDrawTipWidgetState extends State<GameDrawTipWidget> {
     return Selector<GameDrawTipModel, DrawTipStatus>(
       selector: (context, model) => model.drawTipStatus,
       builder: (context, drawTipStatus, child) => AnimatedSwitcher(
-        duration: const Duration(milliseconds: 800),
+        duration: const Duration(milliseconds: 400),
         reverseDuration: const Duration(milliseconds: 200),
         switchInCurve: const ElasticOutCurve(0.6),
         switchOutCurve: Curves.ease,

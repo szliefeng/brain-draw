@@ -1,4 +1,3 @@
-import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -16,7 +15,6 @@ class GlobalLogic {
     List list = sp.getStringList(SharedPreferencesKeys.currentLanguageCode);
 
     if (list == null || list.length == 0) {
-      //跟随系统
       _model.currentLocale = null;
     } else {
       _model.currentLocale = Locale(list[0], list[1]);
@@ -26,17 +24,13 @@ class GlobalLogic {
   Future changeLanguage(Locale local) async {
     if (_model.currentLocale == local) return;
 
+    if (local == null) return;
+
     SpUtil sp = await SpUtil.instance;
 
-    if (local == null) {
-      //跟随系统
-      _model.currentLocale = null;
-      sp.putStringList(SharedPreferencesKeys.currentLanguageCode, null);
-    } else {
-      _model.currentLocale = local;
+    _model.currentLocale = local;
 
-      sp.putStringList(SharedPreferencesKeys.currentLanguageCode, [local.languageCode, local.countryCode]);
-    }
+    sp.putStringList(SharedPreferencesKeys.currentLanguageCode, [local.languageCode, local.countryCode]);
 
     _model.refresh();
   }

@@ -20,7 +20,6 @@ class _SplashPageState extends State<SplashPage> {
     super.initState();
     umengEvent(name: "splash_init");
     AdjustHelper.initAdJust();
-    TfliteUtils.instance;
     DataDbManager().init();
     Future.delayed(Duration(milliseconds: 2000), () {
       PageConfig.instance.startHomePage(context);

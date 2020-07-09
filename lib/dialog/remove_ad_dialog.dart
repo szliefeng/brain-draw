@@ -35,7 +35,7 @@ class _RemoveAdDialog extends StatelessWidget {
               alignment: Alignment(0.0, -0.1),
               padding: EdgeInsets.symmetric(horizontal: 14),
               child: Container(
-                constraints: BoxConstraints(maxWidth: 326, maxHeight: 396),
+                constraints: BoxConstraints(maxWidth: 326 * 1.1, maxHeight: 396 * 1.1),
                 child: AspectRatio(
                   aspectRatio: 326 / 396,
                   child: Stack(
@@ -82,7 +82,9 @@ class _RemoveAdDialog extends StatelessWidget {
                               onTap: () async {
                                 umengEvent(name: "click_remove_ad");
                                 MusicPlayUtil.playButtonMusic(context);
-                                await Provider.of<PayModel>(context, listen: false).logic.paySku(PayLogic.SKU_REMOVE_AD);
+                                await Provider.of<PayModel>(context, listen: false)
+                                    .logic
+                                    .paySku(PayLogic.SKU_REMOVE_AD);
                                 Navigator.of(context).pop();
                               },
                               child: Container(

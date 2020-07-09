@@ -1,7 +1,5 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
-import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/file_util.dart';
 import 'package:flutter/material.dart';
 
 import 'package:tflite/tflite.dart';
@@ -39,8 +37,6 @@ class TfliteUtils {
       labels: 'assets/labels.txt',
     );
     debugPrint('loadModel: $result');
-    umengEvent(name: "load_tflite_result", label: result);
-    FileUtil.writeStringToFile("tflite.txt", "'loadModel: $result'");
 
     if (result != null) _isLoad = true;
   }
@@ -76,8 +72,6 @@ class TfliteUtils {
       threshold: 0.01, //阈值， 大于这个值才会返回
     ).catchError((msg) {
       debugPrint('tflite检测出错：$msg');
-      umengEvent(name: "tflite_detect_error", label: msg);
-      FileUtil.writeStringToFile("tflite.txt", "'loadModel: $msg'");
     });
 
     return recognitions;

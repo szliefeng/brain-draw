@@ -20,9 +20,9 @@ class SettingMainWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            constraints: BoxConstraints(maxWidth: 346, maxHeight: 386),
+            constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 410 * 1.1),
             child: AspectRatio(
-              aspectRatio: 346 / 386,
+              aspectRatio: 346 / 410,
               child: Stack(
                 children: [
                   Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
@@ -43,7 +43,7 @@ class SettingMainWidget extends StatelessWidget {
                         Expanded(flex: 1, child: SettingMusicWidget()),
                         Expanded(flex: 1, child: SettingRatingWidget()),
                         Expanded(flex: 1, child: SettingFeedBackWidget()),
-//                        Expanded(flex: 1, child: SettingLanguageWidget())
+                        Expanded(flex: 1, child: SettingLanguageWidget())
                       ],
                     ),
                   )

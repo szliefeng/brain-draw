@@ -33,10 +33,7 @@ class _StoreDialog extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Container(
-                    constraints: BoxConstraints(
-                      maxWidth: 337,
-                      maxHeight: 438,
-                    ),
+                    constraints: BoxConstraints(maxWidth: 337 * 1.1, maxHeight: 438 * 1.1),
                     decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoreDialogBg))),
                     child: AspectRatio(
                         aspectRatio: 337 / 438,

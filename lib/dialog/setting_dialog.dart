@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:bestBrain/dialog/setting_dialog/setting_language_list_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_main_widget.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
-import 'package:bestBrain/model/bean/language_bean.dart';
+import 'package:bestBrain/model/provider/setting_dialog_model.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -32,7 +32,7 @@ class _SettingDialog extends StatelessWidget {
             child: Consumer<SettingDialogModel>(
               builder: (context, model, child) => AnimatedSwitcher(
                 duration: Duration(milliseconds: 250),
-                child: model._isShowLanguage ? SettingLanguageListWidget() : SettingMainWidget(),
+                child: model.isShowLanguage ? SettingLanguageListWidget() : SettingMainWidget(),
                 transitionBuilder: (child, transitions) {
                   return MySlideTransition(
                     child: child,
@@ -44,14 +44,5 @@ class _SettingDialog extends StatelessWidget {
             )),
       ),
     );
-  }
-}
-
-class SettingDialogModel extends ChangeNotifier {
-  bool _isShowLanguage = false;
-
-  void changeShowStatus() {
-    _isShowLanguage = !_isShowLanguage;
-    notifyListeners();
   }
 }
