@@ -96,31 +96,16 @@ class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
               ),
             ),
             SizedBox(height: 18),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: <Widget>[
-                ClickScaleWidget(
-                    onTap: () {
-                      umengEvent(name: "setting_language_back");
-                      MusicPlayUtil.playButtonMusic(context);
-                      model.changeShowStatus();
-                    },
-                    width: 44,
-                    height: 44,
-                    scale: 0.9,
-                    child: Image.asset(R.assetsImagesSettingLanguageBack, width: 44, height: 44)),
-                ClickScaleWidget(
-                    onTap: () {
-                      umengEvent(name: "setting_language_close");
-                      MusicPlayUtil.playButtonMusic(context);
-                      Navigator.of(context).pop();
-                    },
-                    width: 44,
-                    height: 44,
-                    scale: 0.9,
-                    child: Image.asset(R.assetsImagesSettingLanguageClose, width: 44, height: 44))
-              ],
-            ),
+            ClickScaleWidget(
+                onTap: () {
+                  umengEvent(name: "setting_language_back");
+                  MusicPlayUtil.playButtonMusic(context);
+                  model.changeShowStatus();
+                },
+                width: 44,
+                height: 44,
+                scale: 0.9,
+                child: Image.asset(R.assetsImagesSettingLanguageBack, width: 44, height: 44)),
           ],
         ),
       ),

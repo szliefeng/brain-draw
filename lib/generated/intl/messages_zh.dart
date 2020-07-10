@@ -51,7 +51,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("广告还没准备好"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("已经拥有"),
-    "app_name" : MessageLookupByLibrary.simpleMessage("Best Brain"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "backHome" : MessageLookupByLibrary.simpleMessage("回到主页"),
     "buy" : MessageLookupByLibrary.simpleMessage("买"),
     "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("无法连接到Google Play商店"),

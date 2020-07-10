@@ -98,7 +98,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                                   width: 221,
                                   height: 73,
                                   padding: EdgeInsets.all(5),
-                                  alignment: Alignment.center,
+                                  alignment: Alignment(0.0,0.4),
                                   decoration: BoxDecoration(
                                       image: DecorationImage(
                                           image: AssetImage(isRewarded
@@ -112,9 +112,8 @@ class __PromptDialogState extends State<_PromptDialog> {
                                             SizedBox(width: 10),
                                             StrokeTextWidget(
                                               text: "+1",
-                                              fontSize: 20,
-                                              fontFamily: getFamilyName(context),
-                                              fontWeight: getFontWeight(context),
+                                              fontSize: 26,
+                                              fontFamily: "baloob",
                                             ),
                                           ],
                                         )

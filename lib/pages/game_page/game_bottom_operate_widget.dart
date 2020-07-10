@@ -14,8 +14,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
-import 'package:bestBrain/widgets/rebound_scale_anim.dart';
-import 'package:bestBrain/widgets/rebound_translate_anim.dart';
+import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -79,62 +78,6 @@ class _NextLevelWidget extends StatelessWidget {
   }
 }
 
-class _SkipWidget extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    void _skipClick() async {
-      //跳过消耗一个道具
-      var bool = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(2);
-      if (bool) {
-        umengEvent(name: "click_game_skip");
-        debugPrint("跳过成功");
-        Provider.of<GameModel>(context, listen: false)
-          ..successLevelDotEvent()
-          ..nextLevel(context);
-
-        var spUtil = await SpUtil.instance;
-        spUtil.putBool(SharedPreferencesKeys.isShowSkipDialog, true);
-      } else {
-        PageConfig.instance.startStorePage(context);
-      }
-    }
-
-    return GestureDetector(
-      onTap: () async {
-        MusicPlayUtil.playButtonMusic(context);
-
-        //只显示一次跳过弹窗
-        var spUtil = await SpUtil.instance;
-        if (!(spUtil.getBool(SharedPreferencesKeys.isShowSkipDialog) ?? false)) {
-          showSkipDialog(context, skipClick: () {
-            _skipClick();
-          });
-        } else {
-          _skipClick();
-        }
-      },
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-              height: 79,
-              width: 79,
-              alignment: Alignment.center,
-              child: Image.asset(R.assetsImagesSkipButton, width: 52, height: 52, fit: BoxFit.contain)),
-          DelayShowBox(
-            child: Text(
-              S.of(context).skip,
-              style: TextStyle(fontSize: 16, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
-            ),
-            time: Duration(milliseconds: 100),
-            delay: Duration(milliseconds: 50),
-          )
-        ],
-      ),
-    );
-  }
-}
-
 class _ClearWidget extends StatefulWidget {
   @override
   _ClearWidgetState createState() => _ClearWidgetState();
@@ -173,7 +116,11 @@ class _ClearWidgetState extends State<_ClearWidget> {
           DelayShowBox(
             child: Text(
               S.of(context).game_clear,
-              style: TextStyle(fontSize: 16, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+              style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.black,
+                  fontWeight: getFontWeight(context),
+                  fontFamily: getFamilyName(context)),
             ),
             time: Duration(milliseconds: 100),
             delay: Duration(milliseconds: 50),
@@ -230,6 +177,17 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
                 delay: Duration(milliseconds: 50),
               )
             ],
+          ),
+          Positioned(
+            top: 40,
+            right: 16,
+            child: Selector<GlobalModel, int>(
+              selector: (context, model) => model.tipCount,
+              builder: (context, tipCount, child) => AnimatedOpacity(
+                  opacity: tipCount == 0 ? 1.0 : 0.0,
+                  duration: Duration(milliseconds: 300),
+                  child: Image.asset(R.assetsImagesGameAddHint, width: 26, height: 26)),
+            ),
           ),
         ],
       ),

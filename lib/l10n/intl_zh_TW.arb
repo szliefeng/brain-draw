@@ -1,5 +1,5 @@
 {
-  "app_name": "Best Brain",
+  "app_name": "Brain Draw",
   "dialog_permission_not_now": "不是現在",
   "dialog_permission_open_settings": "打開設置",
   "dialog_permission_title": "該功能需要使用 {permission_name}",

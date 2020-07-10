@@ -24,6 +24,7 @@ class GameTopBarWidget extends StatelessWidget {
               onTap: () async {
                 umengEvent(name: "game_back");
                 MusicPlayUtil.playButtonMusic(context);
+                Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
                 await showInterstitialFuture(context);
                 Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
                 Navigator.of(context).pop();

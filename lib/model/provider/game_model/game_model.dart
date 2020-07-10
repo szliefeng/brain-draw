@@ -180,7 +180,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       this.isContains = isContains;
       showToast('$isContains');
       notifyListeners();
-    }else {
+    } else {
       if (isContains) {
         ///表示答案正确
         FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
