@@ -34,17 +34,15 @@ dependencies:
   route_observer_mixin: ^1.2.0
   shared_preferences: ^0.5.7+3
   firebase_core: ^0.4.3+3
-  cloud_firestore: ^0.12.9+4
+  cloud_firestore: ^0.13.6
   firebase_storage: ^3.1.1
   in_app_purchase: ^0.3.4+1
   flutter_qxplay_plugin:
     git:
-#      url: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
-      url: https://pengkr@bitbucket.org/liefeng/flutter_qxplay_plugin.git
+      url: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
       ref: 1.2.0
   flutter_ad_manager_plugin:
-#    git: https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git
-    git: https://pengkr@bitbucket.org/pengkr/flutter_ad_manager_plugin.git
+    git: https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git
   flutter_html: ^0.11.1
   url_launcher: ^5.4.10
   device_info: ^0.4.2+4
@@ -89,6 +87,7 @@ flutter:
     - assets/images/next_level.png
     - assets/images/home_brain_draw.png
     - assets/images/setting_musice_on.png
+    - assets/images/game_add_hint.png
     - assets/images/remove_ad_bg.png
     - assets/images/draw_error_tips.png
     - assets/images/setting_music.png

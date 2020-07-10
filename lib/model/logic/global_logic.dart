@@ -60,6 +60,8 @@ class GlobalLogic {
   }
 
   Future<bool> reduceTipCount(int count) async {
+    _model.tipChangeStr = "-$count";
+
     if (_model.tipCount - count < 0) {
       return false;
     }
@@ -73,6 +75,8 @@ class GlobalLogic {
   }
 
   increaseTipCount(int count) async {
+    _model.tipChangeStr = "+$count";
+
     TipCountHelper.addTipCount(count);
     _model.tipCount += count;
     _model.refresh();

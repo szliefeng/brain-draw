@@ -15,6 +15,8 @@ class R {
   static final String assetsImagesHomeBrainDraw = 'assets/images/home_brain_draw.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_musice_on.png)
   static final String assetsImagesSettingMusiceOn = 'assets/images/setting_musice_on.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_add_hint.png)
+  static final String assetsImagesGameAddHint = 'assets/images/game_add_hint.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_bg.png)
   static final String assetsImagesRemoveAdBg = 'assets/images/remove_ad_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/draw_error_tips.png)

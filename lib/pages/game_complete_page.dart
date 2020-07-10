@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
@@ -7,6 +8,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:provider/provider.dart';
 
 class GameCompletePage extends StatelessWidget {
   @override
@@ -46,6 +48,7 @@ class GameCompletePage extends StatelessWidget {
                 SizedBox(height: 50),
                 GestureDetector(
                   onTap: () async {
+                    Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
                     Navigator.of(context).pop();
                   },
                   child: Container(
@@ -64,6 +67,7 @@ class GameCompletePage extends StatelessWidget {
                 SizedBox(height: 14),
                 GestureDetector(
                   onTap: () async {
+                    Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
                     var sp = await SpUtil.getInstance();
                     sp.putInt(SharedPreferencesKeys.customsPass, 0);
                     PageConfig.instance.startGamePage(context, replace: true);

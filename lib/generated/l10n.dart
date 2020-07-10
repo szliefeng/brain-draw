@@ -33,10 +33,10 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Best Brain`
+  /// `Brain Draw`
   String get app_name {
     return Intl.message(
-      'Best Brain',
+      'Brain Draw',
       name: 'app_name',
       desc: '',
       args: [],

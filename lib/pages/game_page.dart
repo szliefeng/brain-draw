@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
@@ -22,6 +23,7 @@ import 'package:bestBrain/pages/game_page/game_paint_board.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 
 import '../model/provider/game_model/game_model.dart';
+import 'game_page/game_hint_change_widget.dart';
 
 class GamePage extends StatefulWidget {
   @override
@@ -64,6 +66,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
+        Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
         Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
         return true;
       },
@@ -134,6 +137,13 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                 left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
                 child: GameDrawTipWidget(),
               ),
+              Positioned(
+                bottom: 50 + (Device.get().isTablet ? 100 : 50).toDouble(),
+                right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
+                child: Selector<GlobalModel, int>(
+                    selector: (context, model) => model.tipCount,
+                    builder: (context, tipCount, child) => GameHintSlideWidget()),
+              ),
               GamePenAnimationWidget(),
               if (TEST_DETECT)
                 Align(
@@ -184,10 +194,12 @@ class _Test extends StatelessWidget {
                     selector: (_, model) => model.resultList,
                   ),
                   Selector<GameModel, bool>(
-                    builder: (_, isContains, child) => isContains != null ? Text(
-                      'isContains: $isContains',
-                      style: TextStyle(color: isContains ? Colors.green : Colors.red),
-                    ): Container(),
+                    builder: (_, isContains, child) => isContains != null
+                        ? Text(
+                            'isContains: $isContains',
+                            style: TextStyle(color: isContains ? Colors.green : Colors.red),
+                          )
+                        : Container(),
                     selector: (_, model) => model.isContains,
                   ),
                 ],
