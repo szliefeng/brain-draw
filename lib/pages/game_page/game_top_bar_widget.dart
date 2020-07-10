@@ -15,44 +15,38 @@ class GameTopBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 66,
+      height: 64,
       child: Stack(
-        alignment: Alignment.center,
         children: [
           Align(
             alignment: Alignment.centerLeft,
-            child: ClickScaleWidget(
-              onTap: () async {
-                umengEvent(name: "game_back");
-                MusicPlayUtil.playButtonMusic(context);
-                await showInterstitialFuture(context);
-                Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
-                Navigator.of(context).pop();
-              },
-              scale: 0.9,
-              width: 52,
-              height: 52,
-              child: Padding(
-                padding: EdgeInsets.all(10),
-                child: Image.asset(R.assetsImagesGameBack),
-              ),
+            child: Padding(
+              padding: EdgeInsets.only(left: 16),
+              child: ClickScaleWidget(
+                  onTap: () async {
+                    umengEvent(name: "game_back");
+                    MusicPlayUtil.playButtonMusic(context);
+                    await showInterstitialFuture(context);
+                    Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
+                    Navigator.of(context).pop();
+                  },
+                  scale: 0.9,
+                  width: 32,
+                  height: 32,
+                  child: Image.asset(R.assetsImagesGameBack)),
             ),
           ),
           Align(
-            alignment: Alignment.center,
-            child: Selector<GameModel, int>(
-              selector: (context, model) => model.customsPass,
-              builder: (context, pass, child) => Text(
-                S.of(context).game_level(pass + 1),
-                textAlign: TextAlign.end,
-                style: TextStyle(fontSize: 30, color: Color(0xff2b2b2b), fontFamily: getFamilyName(context)),
-              ),
-            ),
-          ),
+              alignment: Alignment.center,
+              child: Selector<GameModel, int>(
+                  selector: (context, model) => model.customsPass,
+                  builder: (context, pass, child) => Text(
+                        S.of(context).game_level(pass + 1),
+                        style: TextStyle(fontSize: 30, color: Color(0xff2b2b2b),fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+                      ))),
           Align(
-            alignment: Alignment.centerRight,
-            child: StoreNumWidget(isClick: true),
-          ),
+              alignment: Alignment.centerRight,
+              child: Padding(padding: EdgeInsets.only(right: 16), child: StoreNumWidget(isClick: true)))
         ],
       ),
     );
@@ -68,9 +62,7 @@ class StoreNumWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector<GlobalModel, int>(
         selector: (context, model) => model.tipCount,
-        builder: (context, count, child) => InkWell(
-              splashColor: Colors.transparent,
-              highlightColor: Colors.transparent,
+        builder: (context, count, child) => GestureDetector(
               onTap: () {
                 if (isClick) {
                   umengEvent(name: "game_click_store");
@@ -78,30 +70,32 @@ class StoreNumWidget extends StatelessWidget {
                   showStoreDialog(context);
                 }
               },
-              child: Padding(
-                padding: EdgeInsets.all(15),
-                child: Container(
-                  width: 72,
-                  height: 36,
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        right: 0,
-                        top: 5,
-                        child: Container(
-                          width: 56,
-                          height: 26,
-                          alignment: Alignment(0.2, 0.0),
-                          decoration: BoxDecoration(color: Colors.white, border: Border.all(color: Colors.black, width: 1), borderRadius: BorderRadius.only(topRight: Radius.circular(24), bottomRight: Radius.circular(24))),
-                          child: Text(
-                            "$count",
-                            style: TextStyle(fontSize: 18, fontFamily: getFamilyName(context)),
-                          ),
+              child: Container(
+                width: 72,
+                height: 36,
+                child: Stack(
+                  children: [
+                    Positioned(
+                      right: 0,
+                      top: 5,
+                      child: Container(
+                        width: 56,
+                        height: 26,
+                        alignment: Alignment(0.2, 0.0),
+                        decoration: BoxDecoration(
+                            color: Colors.white,
+                            border: Border.all(color: Colors.black, width: 1),
+                            borderRadius:
+                                BorderRadius.only(topRight: Radius.circular(24), bottomRight: Radius.circular(24))),
+                        child: Text(
+                          "$count",
+                          softWrap: true,
+                          style: TextStyle(fontSize: 18,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                         ),
                       ),
-                      Image.asset(R.assetsImagesStoreLightBulb, width: 36, height: 36),
-                    ],
-                  ),
+                    ),
+                    Image.asset(R.assetsImagesStoreLightBulb, width: 36, height: 36),
+                  ],
                 ),
               ),
             ));

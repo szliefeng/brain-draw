@@ -19,7 +19,11 @@ class _SettingLanguageWidgetState extends State<SettingLanguageWidget> {
         SizedBox(width: 7),
         Text(
           S.of(context).setting_language,
-          style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: getFamilyName(context)),
+          style: TextStyle(
+              fontSize: 19.5,
+              color: Colors.black,
+              fontWeight: getFontWeight(context),
+              fontFamily: getFamilyName(context)),
         ),
         Spacer(),
         GestureDetector(
@@ -27,13 +31,18 @@ class _SettingLanguageWidgetState extends State<SettingLanguageWidget> {
             Provider.of<SettingDialogModel>(context, listen: false).changeShowStatus();
           },
           child: Container(
-            padding: EdgeInsets.only(left: 15, right: 25, top: 5, bottom: 5),
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesSettingLanguageBgPic))),
+            height: 34,
+            padding: EdgeInsets.symmetric(horizontal: 10),
+            alignment: Alignment(-0.8, 0.0),
+            decoration: BoxDecoration(
+                color: Color(0xff95CE5A),
+                borderRadius: BorderRadius.all(Radius.circular(16)),
+                border: Border.all(color: Colors.black, width: 2.0)),
             child: Selector<SettingDialogModel, String>(
               selector: (context, model) => model.currentLanguageName,
               builder: (context, languageName, child) => Text(
                 languageName,
-                style: TextStyle(fontSize: 14, fontFamily: getFamilyName(context), color: Colors.black),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.black),
               ),
             ),
           ),

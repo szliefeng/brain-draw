@@ -36,12 +36,12 @@ class GameCompletePage extends StatelessWidget {
                   fontSize: 28,
                   strokeWidth: 1,
                   secondColor: Colors.black,
-                  fontFamily: getFamilyName(context),
+                  fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
                 ),
                 Text(
                   S.of(context).game_complete_stay_tuned,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontFamily: getFamilyName(context), fontSize: 19, color: Colors.black),
+                  style: TextStyle(fontWeight: getFontWeight(context), fontFamily: getFamilyName(context), fontSize: 19, color: Colors.black),
                 ),
                 SizedBox(height: 50),
                 GestureDetector(
@@ -57,7 +57,7 @@ class GameCompletePage extends StatelessWidget {
                     child: StrokeTextWidget(
                       text: S.of(context).backHome,
                       fontSize: 28,
-                      fontFamily: getFamilyName(context),
+                      fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
                     ),
                   ),
                 ),

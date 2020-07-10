@@ -56,7 +56,7 @@
   "setting_music": "Musique",
   "setting_rating": "évaluation",
   "setting_feedback": "Commentaires",
-  "justDrawMissing": "Dessinez simplement ce qui est \n manquant",
+  "justDrawMissing": "Dessinez simplement ce \nqui est manquant",
   "invitationLetter": "LETTRE D'INVITATION",
   "rating_dialog_text": "si vous aimez notre application, veuillez prendre un \nmoment pour la noter.",
   "ratingGoNow": "ALLEZ MAINTENANT",
@@ -72,5 +72,7 @@
   "falseAnswer": "Mauvaise réponse!",
   "correctButWrongLocation": "Emplacement correct mais incorrect!",
   "Takes1PropsToSkipLevel": "Il faut {count} accessoire pour sauter\nle niveau",
-  "setting_language": "Langue"
+  "setting_language": "Langue",
+  "iCan": "JE PEUX!",
+  "go": "GO"
 }

@@ -27,13 +27,9 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   ui.Paragraph paragraph;
 
-  ///在显示答案提示后，用户再画错该次数则直接显示答案。
-  int afterErrorCount = afterAnswerErrorCount;
-
-  ///表示是否显示该题答案
-  bool showAnswer = false;
-
   String translateAnswer;
+
+  double textLength;
 
   GameDrawAnswerModel() {
     _rangeBoxPaint = Paint()
@@ -66,32 +62,33 @@ class GameDrawAnswerModel extends ChangeNotifier {
       tipAnswerImage = await ImageUtils.getImageAsset(gameProfileBean.tipAnswer);
       notifyListeners();
     });
-    //加载下一关时重置该次数
-    afterErrorCount = afterAnswerErrorCount;
-    showAnswer = false;
-    notifyListeners();
   }
 
   void _initParagraph(GameProfileBean gameProfileBean, BuildContext context) async {
     translateAnswer = await TranslationHelper.translation(context, gameProfileBean.answer[0]);
+    textLength = getTextLength(context);
     ui.ParagraphBuilder pb = ui.ParagraphBuilder(ui.ParagraphStyle(
       textAlign: TextAlign.center,
+      fontWeight: getFontWeight(context),
       fontFamily: getFamilyName(context),
+      maxLines: 1,
       fontSize: 18,
     ))
       ..pushStyle(ui.TextStyle(color: gameProfileBean.rangeTextColor))
       ..addText(translateAnswer);
-    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: translateAnswer.length * 12.0);
+    debugPrint("translateAnswer --> translateAnswer");
+
+    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: translateAnswer.length * textLength);
     paragraph = pb.build()..layout(pc);
   }
 
   void drawRange(ui.Canvas canvas, GameModel gameModel) {
-    if (gameModel?.gameProfile != null && gameModel?.hintCount == 0 && !showAnswer) {
+    if (gameModel?.gameProfile != null && (gameModel?.hintCount == 2 || gameModel?.hintCount == 1)) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
 
-      var textWidth = translateAnswer.length * 12.0;
+      var textWidth = translateAnswer.length * textLength;
 
       canvas.drawRRect(
           RRect.fromRectAndRadius(
@@ -125,7 +122,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   void drawAnswer(ui.Canvas canvas, GameModel gameModel) {
     if (tipAnswerImage != null &&
         gameModel?.gameStatus != GameStatus.correct &&
-        (gameModel?.customsPass == 0 || (afterErrorCount == 0 && showAnswer))) {
+        (gameModel?.customsPass == 0 || (gameModel?.hintCount == 1))) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
@@ -144,14 +141,6 @@ class GameDrawAnswerModel extends ChangeNotifier {
           _answerPaint);
     }
   }
-
-  ///减少次数
-  void reduceAfterErrorCount() {
-    if (afterErrorCount > 0) {
-      afterErrorCount--;
-      debugPrint("afterErrorCount --> $afterErrorCount");
-      //每次减少后都要刷新一次，以使得在次数为0时正好显示
-      notifyListeners();
-    }
-  }
 }
+
+

@@ -52,7 +52,7 @@ class _SplashPageState extends State<SplashPage> {
               children: [
                 Text(
                   S.of(context).app_name,
-                  style: TextStyle(fontSize: 20, color: Colors.black, fontFamily: getFamilyName(context)),
+                  style: TextStyle(fontSize: 20, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                 ),
                 SizedBox(height: 5),
                 Text(

@@ -1,4 +1,8 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/rating_dialog.dart';
+import 'package:bestBrain/dialog/remove_ad_dialog.dart';
+import 'package:bestBrain/dialog/store_dialog.dart';
+import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/bean/language_bean.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -94,6 +98,24 @@ class _TestPageState extends State<TestPage> {
               },
               child: Text("退出当前页面"),
             ),
+            RaisedButton(
+              onPressed: () async {
+                showRatingDialog(context);
+              },
+              child: Text("rating dialog"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                showTutorialDialog(context);
+              },
+              child: Text("tutorial dialog"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                showStoreDialog(context);
+              },
+              child: Text("store dialog"),
+            ),
             Expanded(flex: 1, child: LevelList())
           ],
         )),
@@ -125,7 +147,7 @@ class _LevelListState extends State<LevelList> {
                 alignment: Alignment.center,
                 child: Text(
                   "level ${index + 1}   ${gameProfileList[index].answer.toString()}",
-                  style: TextStyle(fontSize: 20, color: Colors.black, fontFamily: getFamilyName(context)),
+                  style: TextStyle(fontSize: 20, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                 ),
               ),
             ));
