@@ -86,7 +86,7 @@ class TranslateDbProvider extends BaseDbProvider {
     tr = map[columnTR];
     zh = map[columnZH];
     zhcn = map[columnZHCN];
-    vi = map[vi];
+    vi = map[columnVI];
   }
 
   Future<TranslateDbProvider> queryTranslate(String en) async {
