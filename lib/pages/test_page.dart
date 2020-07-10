@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/remove_ad_dialog.dart';
 import 'package:bestBrain/dialog/store_dialog.dart';
@@ -109,6 +110,12 @@ class _TestPageState extends State<TestPage> {
                 showTutorialDialog(context);
               },
               child: Text("tutorial dialog"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                showPromptDialog(context);
+              },
+              child: Text("prompt dialog"),
             ),
             RaisedButton(
               onPressed: () async {

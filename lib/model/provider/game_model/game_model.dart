@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
@@ -175,7 +176,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       ///表示可以使用tip提示
       return _hintSuccess(context);
     } else {
-      PageConfig.instance.startStorePage(context);
+      showPromptDialog(context);
     }
 
     return false;
