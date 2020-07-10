@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:bestBrain/config/page_config.dart';
@@ -11,6 +12,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:oktoast/oktoast.dart';
 
 import 'package:provider/provider.dart';
 
@@ -23,6 +25,7 @@ import 'package:bestBrain/utils/tflite_utils.dart';
 
 import 'package:flutter_umplus/flutter_umplus.dart';
 
+import '../../../utils/translation_helper.dart';
 import '../global_model.dart';
 
 class GameModel with ChangeNotifier implements PaintBoardListener {
@@ -48,7 +51,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   Timer _timer;
 
-  GameModel(BuildContext context) {
+  List resultList;
+  List answer;
+  Uint8List detectImage;
+  bool isContains;
+
+  BuildContext context;
+
+  GameModel(this.context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     this.gameDrawAnswerModel = Provider.of<GameDrawAnswerModel>(context, listen: false);
@@ -115,11 +125,36 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     ui.Image image = await paintBoardModel.getDetectImage();
 
+    if (TEST_DETECT) {
+      var bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      detectImage = bytes.buffer.asUint8List();
+      notifyListeners();
+    }
+
     _tfliteUtils?.detectImage(image, paintIndex, _checkResult);
   }
 
   ///检查结果
-  void _checkResult(List recognitions) {
+  void _checkResult(List recognitions) async {
+    if (TEST_DETECT) {
+      answer = List.from(_gameProfile.answer);
+
+      resultList = [];
+      for (var json in recognitions) {
+        var text = await TranslationHelper.translation(context, json['label']);
+        var map = Map.from(json);
+        map['label'] += ' -> $text';
+        resultList.add(map);
+      }
+
+      for (int i = 0; i < answer.length; i++) {
+        var text = await TranslationHelper.translation(context, answer[i]);
+        answer[i] += ' -> $text';
+      }
+
+      notifyListeners();
+    }
+
     List list = recognitions.map((result) => result['label']).toList().cast();
     debugPrint("list --> $list");
 
@@ -141,20 +176,26 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       }
     }
 
-    if (isContains) {
-      ///表示答案正确
-      FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
-      _gameStatus = GameStatus.correct;
-      paintBoardModel.lock = true;
-      _hintCount = hintCountConfig;
-      onClear();
-      gameDrawAnswerModel.notifyListeners();
-    } else {
-      ///表示答案错误
-      umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
-      gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
-      _gameStatus = GameStatus.error;
+    if (TEST_DETECT) {
+      this.isContains = isContains;
+      showToast('$isContains');
       notifyListeners();
+    }else {
+      if (isContains) {
+        ///表示答案正确
+        FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
+        _gameStatus = GameStatus.correct;
+        paintBoardModel.lock = true;
+        _hintCount = hintCountConfig;
+        onClear();
+        gameDrawAnswerModel.notifyListeners();
+      } else {
+        ///表示答案错误
+        umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
+        gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
+        _gameStatus = GameStatus.error;
+        notifyListeners();
+      }
     }
   }
 

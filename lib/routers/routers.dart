@@ -20,10 +20,10 @@ class Routes {
     router.define(root, handler: splashHandle);
     router.define(splash, handler: splashHandle, transitionType: TransitionType.native);
     router.define(home, handler: homeHandler, transitionType: TransitionType.native);
-    router.define(game, handler: gameHandler, transitionType: TransitionType.native);
-    router.define(store, handler: storeHandler, transitionType: TransitionType.native);
-    router.define(gameComplete, handler: gameCompleteHandler, transitionType: TransitionType.native);
-    router.define(html, handler: htmlHandler, transitionType: TransitionType.native);
-    router.define(test, handler: testHandle, transitionType: TransitionType.native);
+    router.define(game, handler: gameHandler, transitionType: TransitionType.cupertino);
+    router.define(store, handler: storeHandler, transitionType: TransitionType.cupertino);
+    router.define(gameComplete, handler: gameCompleteHandler, transitionType: TransitionType.cupertino);
+    router.define(html, handler: htmlHandler, transitionType: TransitionType.cupertino);
+    router.define(test, handler: testHandle, transitionType: TransitionType.cupertino);
   }
 }

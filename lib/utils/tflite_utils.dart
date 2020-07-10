@@ -68,7 +68,7 @@ class TfliteUtils {
 
     var recognitions = await Tflite.runModelOnBinary(
       binary: bytes,
-      numResults: 3, //第一次取一个，第二次取两个，之后取三个
+      numResults: 5, //第一次取一个，第二次取两个，之后取三个
       threshold: 0.01, //阈值， 大于这个值才会返回
     ).catchError((msg) {
       debugPrint('tflite检测出错：$msg');

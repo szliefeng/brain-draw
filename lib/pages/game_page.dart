@@ -1,4 +1,7 @@
+import 'dart:typed_data';
+
 import 'package:audioplayers/audioplayers.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
@@ -17,6 +20,8 @@ import 'package:provider/provider.dart';
 
 import 'package:bestBrain/pages/game_page/game_paint_board.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+
+import '../model/provider/game_model/game_model.dart';
 
 class GamePage extends StatefulWidget {
   @override
@@ -130,9 +135,73 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                 child: GameDrawTipWidget(),
               ),
               GamePenAnimationWidget(),
+              if (TEST_DETECT)
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: _Test(),
+                ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _Test extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      child: Stack(
+        children: <Widget>[
+          IgnorePointer(
+            child: Container(
+              color: Colors.white.withOpacity(0.8),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Selector<GameModel, Uint8List>(
+                    builder: (_, bytes, child) => bytes != null ? Image.memory(bytes) : Container(),
+                    selector: (_, model) => model.detectImage,
+                  ),
+                  SizedBox(height: 10),
+                  Selector<GameModel, List>(
+                    builder: (_, answer, child) => Text('answer: $answer'),
+                    selector: (_, model) => model.answer,
+                  ),
+                  Selector<GameModel, List>(
+                    builder: (_, result, child) => ListView.separated(
+                      itemBuilder: (_, index) => Row(
+                        children: <Widget>[
+                          Expanded(child: Text('${result[index]['label']}')),
+                          Expanded(child: Text('${result[index]['confidence']}')),
+                        ],
+                      ),
+                      separatorBuilder: (_, index) => Divider(),
+                      itemCount: result?.length ?? 0,
+                      shrinkWrap: true,
+                    ),
+                    selector: (_, model) => model.resultList,
+                  ),
+                  Selector<GameModel, bool>(
+                    builder: (_, isContains, child) => isContains != null ? Text(
+                      'isContains: $isContains',
+                      style: TextStyle(color: isContains ? Colors.green : Colors.red),
+                    ): Container(),
+                    selector: (_, model) => model.isContains,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.topRight,
+            child: RaisedButton(
+              onPressed: () => Provider.of<GameModel>(context, listen: false).onDetectImage(3),
+              child: Text('onDetect'),
+            ),
+          ),
+        ],
       ),
     );
   }
