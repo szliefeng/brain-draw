@@ -14,7 +14,8 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
-import 'package:flare_flutter/flare_actor.dart';
+import 'package:bestBrain/widgets/rebound_scale_anim.dart';
+import 'package:bestBrain/widgets/rebound_translate_anim.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -27,7 +28,7 @@ class GameBottomOperateWidget extends StatelessWidget {
       child: Selector<GameModel, bool>(
         selector: (context, model) => model.isGameStatusCorrect,
         builder: (context, isCorrect, child) => isCorrect
-            ? DelayShowBox(child: _NextLevelWidget(), time: Duration(milliseconds: 650))
+            ? _NextLevelWidget()
             : Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
@@ -49,18 +50,29 @@ class _NextLevelWidget extends StatelessWidget {
       alignment: Alignment.center,
       child: Column(
         children: [
-          Image.asset(R.assetsImagesGameBingo, width: 145, height: 31),
+          ReboundScaleAnim(
+            beginDuration: const Duration(milliseconds: 1000),
+            scaleDuration: const Duration(milliseconds: 800),
+            child: Image.asset(R.assetsImagesGameBingo, width: 145, height: 31),
+          ),
           SizedBox(height: 10),
-          ClickScaleWidget(
-              onTap: () async {
-                MusicPlayUtil.playButtonMusic(context);
-                await showInterstitialFuture(context);
-                Provider.of<GameModel>(context, listen: false).nextLevel(context);
-              },
-              scale: 0.9,
-              width: 145,
-              height: 74,
-              child: Image.asset(R.assetsImagesNextLevel)),
+          ReboundTranslationAnim(
+            beginDuration: const Duration(milliseconds: 1000),
+            beginOffset: const Offset(0, 50),
+            offsetDuration: const Duration(milliseconds: 800),
+            opacityDuration: const Duration(milliseconds: 600),
+            period: 1.2,
+            child: ClickScaleWidget(
+                onTap: () async {
+                  MusicPlayUtil.playButtonMusic(context);
+                  await showInterstitialFuture(context);
+                  Provider.of<GameModel>(context, listen: false).nextLevel(context);
+                },
+                scale: 0.9,
+                width: 145,
+                height: 74,
+                child: Image.asset(R.assetsImagesNextLevel)),
+          ),
         ],
       ),
     );
