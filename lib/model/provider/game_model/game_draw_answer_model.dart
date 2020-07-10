@@ -29,6 +29,8 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   String translateAnswer;
 
+  double textLength;
+
   GameDrawAnswerModel() {
     _rangeBoxPaint = Paint()
       ..isAntiAlias = true
@@ -64,6 +66,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   void _initParagraph(GameProfileBean gameProfileBean, BuildContext context) async {
     translateAnswer = await TranslationHelper.translation(context, gameProfileBean.answer[0]);
+    textLength = getTextLength(context);
     ui.ParagraphBuilder pb = ui.ParagraphBuilder(ui.ParagraphStyle(
       textAlign: TextAlign.center,
       fontWeight: getFontWeight(context),
@@ -74,7 +77,8 @@ class GameDrawAnswerModel extends ChangeNotifier {
       ..pushStyle(ui.TextStyle(color: gameProfileBean.rangeTextColor))
       ..addText(translateAnswer);
     debugPrint("translateAnswer --> translateAnswer");
-    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: translateAnswer.length * 12.0);
+
+    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: translateAnswer.length * textLength);
     paragraph = pb.build()..layout(pc);
   }
 
@@ -84,7 +88,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
 
-      var textWidth = translateAnswer.length * 12.0;
+      var textWidth = translateAnswer.length * textLength;
 
       canvas.drawRRect(
           RRect.fromRectAndRadius(
@@ -138,3 +142,5 @@ class GameDrawAnswerModel extends ChangeNotifier {
     }
   }
 }
+
+

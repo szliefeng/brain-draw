@@ -19,6 +19,7 @@ class SettingDialogModel extends ChangeNotifier {
   int get currentIndex => _currentIndex;
 
   final List<LanguageBean> languageList = [
+    //英语
     LanguageBean(languageName: "English", locale: Locale("en")),
     //德语
     LanguageBean(languageName: "Deutsch", locale: Locale("de")),

@@ -124,3 +124,16 @@ FontWeight getFontWeight(BuildContext context) {
   }
   return null;
 }
+
+double getTextLength(BuildContext context) {
+  Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+  if (locale == null) {
+    locale = Localizations.localeOf(context);
+  }
+  var language = locale.toString();
+  if (language.contains("zh") || language.contains("TW") || language.contains("ko") || language.contains("ja")) {
+    return 22.0;
+  } else {
+    return 13.0;
+  }
+}

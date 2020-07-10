@@ -82,5 +82,3 @@ class _AnswerPaint extends CustomPainter {
     return true;
   }
 }
-
-
