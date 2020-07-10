@@ -25,7 +25,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m2(permission_name) => "この機能には${permission_name}アクセスが必要です";
 
-  static m3(level) => "レベル{レベル}";
+  static m3(level) => "レベル ${level}";
 
   static m4(price) => "3日間無料,その後${price}/年,いつでも退会できます。";
 

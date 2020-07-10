@@ -49,7 +49,7 @@
   "vip": "VIP",
   "remove_ads": "広告を削除",
   "setting_set_up": "設定",
-  "game_level": "レベル{レベル}",
+  "game_level": "レベル {level}",
   "game_clear": "クリア",
   "game_hint": "ヒント",
   "splash_bottom_text": "あなたは脳の穴で世界を開きます",
