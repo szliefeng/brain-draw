@@ -79,7 +79,7 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["toothpaste", "marker", "pencil"], "toothpaste", "assets/animations/toothpaste_normal.png", RectScope(107, 46, 255, 255), "assets/answers/toothpaste.png", Color(0xffF2413E)),
   GameProfileBean(["tennis racquet"], "tennis_racquet", "assets/animations/tennis_racquet_normal.png", RectScope(102, 20, 255, 255), "assets/answers/tennis_racquet.png", Color(0xff3F8DD6)),
   GameProfileBean(["wheel", "soccer ball", 'donut'], "wheel", "assets/animations/wheel_normal.png", RectScope(22, 215, 176, 176), "assets/answers/wheel.png", Color(0xff908485)),
-  GameProfileBean(["vase", 'cup'], "vase", "assets/animations/vase_normal.png", RectScope(53, 37, 255, 255), "assets/answers/vase.png", Color(0xfff8ff99), rangeTextColor: Colors.black),
+  GameProfileBean(["vase"], "vase", "assets/animations/vase_normal.png", RectScope(53, 37, 255, 255), "assets/answers/vase.png", Color(0xfff8ff99), rangeTextColor: Colors.black),
   GameProfileBean(["sun", 'lion'], "sun", "assets/animations/sun.flr", RectScope(105, 0, 255, 255), "assets/answers/sun.png", Color(0xffFF7F00)),
   GameProfileBean(["scissors"], "scissors", "assets/animations/scissors_normal.png", RectScope(27, 36, 176, 176), "assets/answers/scissors.png", Color(0xffFF0000)),
   GameProfileBean(["suitcase"], "suitcase", "assets/animations/suitcase_normal.png", RectScope(53, 175, 255, 255), "assets/answers/suitcase.png", Color(0xffff0000)),
