@@ -21,12 +21,18 @@ class R {
   static final String assetsImagesDrawErrorTips = 'assets/images/draw_error_tips.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_music.png)
   static final String assetsImagesSettingMusic = 'assets/images/setting_music.png';
+  /// ![](http://127.0.0.1:1060/assets/images/prompt_dialog_have_ad_bg.png)
+  static final String assetsImagesPromptDialogHaveAdBg = 'assets/images/prompt_dialog_have_ad_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/prompt_dialog_bg.png)
+  static final String assetsImagesPromptDialogBg = 'assets/images/prompt_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_bg_pic.png)
   static final String assetsImagesSettingLanguageBgPic = 'assets/images/setting_language_bg_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_buy.png)
   static final String assetsImagesStoreBuy = 'assets/images/store_buy.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_close.png)
   static final String assetsImagesSettingLanguageClose = 'assets/images/setting_language_close.png';
+  /// ![](http://127.0.0.1:1060/assets/images/prompt_store_bg.png)
+  static final String assetsImagesPromptStoreBg = 'assets/images/prompt_store_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_bingo.png)
   static final String assetsImagesGameBingo = 'assets/images/game_bingo.png';
   /// ![](http://127.0.0.1:1060/assets/images/skip_dialog_bg.png)
@@ -53,6 +59,8 @@ class R {
   static final String assetsImagesSettingLanguageSelectBg = 'assets/images/setting_language_select_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_store.png)
   static final String assetsImagesHomeStore = 'assets/images/home_store.png';
+  /// ![](http://127.0.0.1:1060/assets/images/prompt_dialog_no_ad_bg.png)
+  static final String assetsImagesPromptDialogNoAdBg = 'assets/images/prompt_dialog_no_ad_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_unselect_bg.png)
   static final String assetsImagesSettingLanguageUnselectBg = 'assets/images/setting_language_unselect_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_pic.png)

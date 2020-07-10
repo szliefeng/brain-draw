@@ -93,9 +93,12 @@ flutter:
     - assets/images/remove_ad_bg.png
     - assets/images/draw_error_tips.png
     - assets/images/setting_music.png
+    - assets/images/prompt_dialog_have_ad_bg.png
+    - assets/images/prompt_dialog_bg.png
     - assets/images/setting_language_bg_pic.png
     - assets/images/store_buy.png
     - assets/images/setting_language_close.png
+    - assets/images/prompt_store_bg.png
     - assets/images/game_bingo.png
     - assets/images/skip_dialog_bg.png
     - assets/images/setting_right_arrow.png
@@ -109,6 +112,7 @@ flutter:
     - assets/images/store_remove_ad.png
     - assets/images/setting_language_select_bg.png
     - assets/images/home_store.png
+    - assets/images/prompt_dialog_no_ad_bg.png
     - assets/images/setting_language_unselect_bg.png
     - assets/images/setting_language_pic.png
     - assets/images/setting_language_bg.png
