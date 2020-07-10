@@ -139,7 +139,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                 child: GameDrawTipWidget(),
               ),
               Positioned(
-                bottom: 50 + (Device.get().isTablet ? 100 : 50).toDouble(),
+                bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
                 right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
                 child: Selector<GlobalModel, int>(
                     selector: (context, model) => model.tipCount,

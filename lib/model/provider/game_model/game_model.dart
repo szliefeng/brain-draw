@@ -96,7 +96,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///下一个关卡
-  void nextLevel(BuildContext context) async {
+  void nextLevel() async {
     if (_isAllPassCustoms) {
       ///表示已通关。
       umengEvent(name: "have_customs_clearance");
@@ -206,14 +206,29 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     gameDrawTipModel.drawTipStatus = DrawTipStatus.noTip;
   }
 
+  DateTime _lassPressedAt;
+
   ///使用提示
   Future<bool> usingTips(BuildContext context) async {
+    ///关卡等于0
     if (_customsPass == 0) {
       return false;
     }
 
-    var bool = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(1);
-    if (bool) {
+    ///防抖功能，防止用户快速点击
+    if (_lassPressedAt != null && DateTime.now().difference(_lassPressedAt) < Duration(milliseconds: 500)) {
+      return false;
+    }
+    _lassPressedAt = DateTime.now();
+
+    var isSkip;
+    if (_hintCount == 1) {
+      isSkip = true;
+    } else {
+      isSkip = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(1);
+    }
+
+    if (isSkip) {
       ///表示可以使用tip提示
       return _hintSuccess(context);
     } else {
@@ -228,6 +243,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _hintCount--;
     gameDrawAnswerModel.notifyListeners();
 
+    _gameStatus = GameStatus.normal;
+    notifyListeners();
+
     //打点
     umengEvent(name: "game_using_tips_v3", label: "${_gameProfile.umentTag} using hint ${3 - _hintCount}");
 
@@ -238,7 +256,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       ///跳过下一关
       debugPrint("跳过下一关");
       successLevelDotEvent();
-      nextLevel(context);
+      nextLevel();
     }
     return true;
   }

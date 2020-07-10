@@ -1,5 +1,4 @@
 import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -17,8 +16,8 @@ class _GameHintSlideWidgetState extends State<GameHintSlideWidget> with SingleTi
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 720));
-    _slideAnimation = Tween<Offset>(begin: Offset.zero, end: Offset(0.0, -2.0)).animate(_controller);
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 920));
+    _slideAnimation = Tween<Offset>(begin: Offset.zero, end: Offset(0.0, -1.3)).animate(_controller);
   }
 
   @override
@@ -29,7 +28,6 @@ class _GameHintSlideWidgetState extends State<GameHintSlideWidget> with SingleTi
 
   @override
   Widget build(BuildContext context) {
-    debugPrint("ssss");
     _controller.forward(from: 0.0);
 
     return SlideTransition(
@@ -52,12 +50,13 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> with Single
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 2400));
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 2000));
 
     final sequenceItems = <TweenSequenceItem<double>>[];
-    sequenceItems.add(TweenSequenceItem(tween: Tween<double>(begin: 0.0, end: 1.0), weight: 0.3));
-    sequenceItems.add(TweenSequenceItem(tween: Tween<double>(begin: 1.0, end: 1.0), weight: 0.4));
-    sequenceItems.add(TweenSequenceItem(tween: Tween<double>(begin: 1.0, end: 0.0), weight: 0.2));
+    sequenceItems.add(TweenSequenceItem(tween: Tween<double>(begin: 0.0, end: 0.0), weight: 0.25));
+    sequenceItems.add(TweenSequenceItem(tween: Tween<double>(begin: 0.0, end: 1.0), weight: 0.4));
+    sequenceItems.add(TweenSequenceItem(tween: Tween<double>(begin: 1.0, end: 1.0), weight: 0.1));
+    sequenceItems.add(TweenSequenceItem(tween: Tween<double>(begin: 1.0, end: 0.0), weight: 0.25));
 
     _fadeAnimation = TweenSequence<double>(sequenceItems).animate(_controller);
   }
@@ -79,7 +78,7 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> with Single
         alignment: Alignment.center,
         child: StrokeTextWidget(
           text: Provider.of<GlobalModel>(context, listen: false).tipChangeStr,
-          fontSize: 20,
+          fontSize: 22,
           fontFamily: "baloob",
           firstColor: Colors.black,
           secondColor: Colors.amberAccent,

@@ -37,17 +37,16 @@ class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
                   children: [
                     Positioned.fill(child: Image.asset(R.assetsImagesSettingLanguageBg, fit: BoxFit.contain)),
                     Align(
-                      alignment: Alignment(0, -0.88),
+                      alignment: Alignment(0, -0.90),
                       child: Container(
                         height: 45,
                         alignment: Alignment.center,
                         child: Text(
-                          S.of(context).setting_set_up,
+                          S.of(context).setting_language,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontSize: 24,
                               color: Colors.black,
-                              fontFamily: getFamilyName(context),
                               fontWeight: FontWeight.bold),
                         ),
                       ),

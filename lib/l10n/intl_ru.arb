@@ -74,5 +74,7 @@
   "Takes1PropsToSkipLevel": "Чтобы пропустить \nthe уровень, требуется {count} реквизит",
   "setting_language": "язык",
   "iCan": "Я МОГУ!",
-  "go": "GO"
+  "go": "GO",
+  "prompt": "ПОДСКАЗКА",
+  "pleaseWait": "загрузка..."
 }

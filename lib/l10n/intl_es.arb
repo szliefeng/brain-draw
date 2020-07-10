@@ -74,5 +74,7 @@
   "Takes1PropsToSkipLevel": "Se necesitan {count} accesorios para saltar \nel nivel",
   "setting_language": "Idioma",
   "iCan": "¡PUEDO!",
-  "go": "GO"
+  "go": "GO",
+  "prompt": "RÁPIDA",
+  "pleaseWait": "Por favor espera..."
 }

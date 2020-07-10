@@ -11,6 +11,10 @@
         <domain includeSubdomains="true">crosspromo.go2s.co</domain>
         <domain includeSubdomains="true">www.ntsc.ac.cn</domain>
         <domain includeSubdomains="true">go2s.co</domain>
+        <domain includeSubdomains="true">gop1.co</domain>
+        <domain includeSubdomains="true">aos.gop1.co</domain>
+        <domain includeSubdomains="true">img.gop1.co</domain>
+        <domain includeSubdomains="true">iap.gop1.co</domain>
     </domain-config>
     <base-config cleartextTrafficPermitted="false" />
 </network-security-config>

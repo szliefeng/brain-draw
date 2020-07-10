@@ -129,7 +129,7 @@ class _HomePageState extends State<HomePage> {
                   )),
             ),
             Align(
-              alignment: Alignment(0.0, 0.77),
+              alignment: Alignment(0.0, 0.80),
               child: GestureDetector(
                   onTap: () async {
                     await _startPlay(context);

@@ -792,6 +792,26 @@ class S {
       args: [],
     );
   }
+
+  /// `PROMPT`
+  String get prompt {
+    return Intl.message(
+      'PROMPT',
+      name: 'prompt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please wait...`
+  String get pleaseWait {
+    return Intl.message(
+      'Please wait...',
+      name: 'pleaseWait',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

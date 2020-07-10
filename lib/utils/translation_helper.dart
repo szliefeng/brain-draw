@@ -131,8 +131,14 @@ double getTextLength(BuildContext context) {
     locale = Localizations.localeOf(context);
   }
   var language = locale.toString();
-  if (language.contains("zh") || language.contains("TW") || language.contains("ko") || language.contains("ja")) {
+  if (language.contains("zh") || language.contains("TW") || language.contains("ko")) {
     return 22.0;
+  } else if (language.contains("ja")) {
+    return 20.0;
+  } else if (language.contains("vi") || language.contains("pt")) {
+    return 12.0;
+  } else if (language.contains("fr")) {
+    return 10.0;
   } else {
     return 13.0;
   }

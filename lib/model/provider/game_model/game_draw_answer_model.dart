@@ -79,17 +79,18 @@ class GameDrawAnswerModel extends ChangeNotifier {
       ..addText(translateAnswer);
     debugPrint("translateAnswer --> translateAnswer");
 
-    ui.ParagraphConstraints pc = ui.ParagraphConstraints(width: translateAnswer.length * textLength);
+    ui.ParagraphConstraints pc =
+        ui.ParagraphConstraints(width: translateAnswer.replaceAll(" ", "").length * textLength);
     paragraph = pb.build()..layout(pc);
   }
 
   void drawRange(ui.Canvas canvas, GameModel gameModel) {
-    if (gameModel?.gameProfile != null && (gameModel?.hintCount == 2 || gameModel?.hintCount == 1)) {
+    if (gameModel?.gameProfile != null && (gameModel?.hintCount == 2)) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
 
-      var textWidth = translateAnswer.length * textLength;
+      var textWidth = translateAnswer.replaceAll(" ", "").length * textLength;
 
       canvas.drawRRect(
           RRect.fromRectAndRadius(
@@ -143,5 +144,3 @@ class GameDrawAnswerModel extends ChangeNotifier {
     }
   }
 }
-
-

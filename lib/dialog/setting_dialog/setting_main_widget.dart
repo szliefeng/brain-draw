@@ -43,7 +43,7 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
                 children: [
                   Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
                   Align(
-                    alignment: Alignment(0, -0.88),
+                    alignment: Alignment(0, -0.90),
                     child: Container(
                       height: 45,
                       alignment: Alignment.center,

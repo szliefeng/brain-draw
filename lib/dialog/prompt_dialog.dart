@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -64,7 +65,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                           width: 100,
                           alignment: Alignment.center,
                           child: Text(
-                            "PROMPT",
+                            S.of(context).prompt,
                             maxLines: 1,
                             textAlign: TextAlign.center,
                             overflow: TextOverflow.visible,
@@ -98,7 +99,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                                   width: 221,
                                   height: 73,
                                   padding: EdgeInsets.all(5),
-                                  alignment: Alignment(0.0,0.4),
+                                  alignment: Alignment(0.0, 0.3),
                                   decoration: BoxDecoration(
                                       image: DecorationImage(
                                           image: AssetImage(isRewarded
@@ -118,7 +119,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                                           ],
                                         )
                                       : Text(
-                                          "Please wait",
+                                          S.of(context).pleaseWait,
                                           maxLines: 1,
                                           overflow: TextOverflow.visible,
                                           style: TextStyle(
@@ -137,6 +138,8 @@ class __PromptDialogState extends State<_PromptDialog> {
                             InkWell(
                               onTap: () {
                                 umengEvent(name: "prompt_start_store");
+                                MusicPlayUtil.playButtonMusic(context);
+                                Navigator.of(context).pop();
                                 PageConfig.instance.startStorePage(context);
                               },
                               child: Container(
@@ -152,7 +155,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                                     Image.asset(R.assetsImagesHomeStore, width: 42, height: 42),
                                     SizedBox(width: 10),
                                     StrokeTextWidget(
-                                      text: "Store",
+                                      text: S.of(context).store,
                                       fontSize: 20,
                                       fontFamily: getFamilyName(context),
                                       fontWeight: getFontWeight(context),

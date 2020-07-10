@@ -74,5 +74,7 @@
   "Takes1PropsToSkipLevel": "It takes {count} props to skip\nthe level",
   "setting_language": "Language",
   "iCan": "I CAN!",
-  "go": "GO"
+  "go": "GO",
+  "prompt": "PROMPT",
+  "pleaseWait": "Please wait..."
 }

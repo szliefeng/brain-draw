@@ -73,6 +73,8 @@
   "correctButWrongLocation": "正確，但是位置錯誤!",
   "Takes1PropsToSkipLevel": "跳過這個關卡需要{count}個道具",
   "setting_language": "語言",
-  "iCan": "我可以！",
-  "go": "GO"
+  "iCan": "我可以!",
+  "go": "GO",
+  "prompt": "提示",
+  "pleaseWait": "請等待..."
 }

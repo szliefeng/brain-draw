@@ -25,9 +25,9 @@ class _SplashPageState extends State<SplashPage> {
     AdjustHelper.initAdJust();
     TfliteUtils.instance;
     DataDbManager().init();
-    if(!isRelease){
-      UmengLevelHelper.generateLevel(context);
-    }
+//    if(!isRelease){
+//      UmengLevelHelper.generateLevel(context);
+//    }
     Future.delayed(Duration(milliseconds: 2000), () {
       PageConfig.instance.startHomePage(context);
     });
