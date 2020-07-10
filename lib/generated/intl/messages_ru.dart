@@ -84,7 +84,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "query_store_error_android" : MessageLookupByLibrary.simpleMessage("Запрос не выполнен, сначала войдите в Google Play Store."),
     "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("Запрос не выполнен, сначала войдите в iTunes Store."),
     "ratingGoNow" : MessageLookupByLibrary.simpleMessage("Идти сейчас"),
-    "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("если вам нравится наше приложение, пожалуйста, уделите ему некоторое время."),
+    "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("если вам нравится наше приложение,\nпожалуйста, уделите ему некоторое время."),
     "remove_ads" : MessageLookupByLibrary.simpleMessage("УБРАТЬ РЕКЛАМУ"),
     "restore_error" : MessageLookupByLibrary.simpleMessage("Новая покупка не найдена"),
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("Восстановить покупку"),

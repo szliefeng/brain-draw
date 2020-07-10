@@ -94,7 +94,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
           RRect.fromRectAndRadius(
               Rect.fromLTWH(offsetRect.left + offsetRect.width / 2 - textWidth / 2 - 2, offsetRect.top - 28 - 2,
                   textWidth + 4, 30 + 4.0),
-              Radius.circular(5)),
+              Radius.circular(7)),
           Paint()
             ..style = PaintingStyle.fill
             ..color = Colors.black);
