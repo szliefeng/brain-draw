@@ -67,6 +67,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("Nhiều điều thú vị hơn đang được phát triển, vì vậy hãy tiếp tục theo dõi"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("GỢI Ý"),
     "game_level" : m3,
+    "go" : MessageLookupByLibrary.simpleMessage("GO"),
+    "iCan" : MessageLookupByLibrary.simpleMessage("TÔI CÓ THỂ!"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("THƯ VIỆN ĐẦU TƯ"),
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Chỉ cần vẽ những gì\ncòn thiếu"),
