@@ -255,7 +255,17 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   String lightAnimationName() {
-    return "static";
+    if (_hintCount == 3) {
+      debugPrint("animat static");
+      return "static";
+    } else if (_hintCount == 2) {
+      debugPrint("animat light bulb");
+      return "light bulb";
+    } else if (_hintCount == 1) {
+      debugPrint("animat Switch");
+      return "Switch";
+    }
+    return "";
   }
 
   @override

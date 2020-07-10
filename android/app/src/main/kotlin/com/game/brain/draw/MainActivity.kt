@@ -7,8 +7,8 @@ import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
 import androidx.annotation.NonNull
+import com.ew.sdk.SDKAgent
 import com.umeng.analytics.game.UMGameAgent
-import com.windhunter.sdk.SDKAgent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugins.GeneratedPluginRegistrant

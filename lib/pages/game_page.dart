@@ -38,6 +38,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     super.initState();
     umengEvent(name: "enter_game_page");
     WidgetsBinding.instance.addObserver(this);
+    Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
     MusicPlayUtil.playBackgroundMusic(context).then((player) {
       umengEvent(name: "play_game_music");
       _player = player;

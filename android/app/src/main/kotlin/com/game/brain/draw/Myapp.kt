@@ -3,7 +3,7 @@ package com.game.brain.draw
 import android.app.Activity
 import android.content.Context
 import androidx.multidex.MultiDex
-import com.windhunter.sdk.BaseApplication
+import com.ew.sdk.BaseApplication
 import io.flutter.view.FlutterMain
 
 class Myapp : BaseApplication() {

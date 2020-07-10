@@ -14,6 +14,8 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
+import 'package:bestBrain/widgets/rebound_scale_anim.dart';
+import 'package:bestBrain/widgets/rebound_translate_anim.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
@@ -24,9 +26,9 @@ class GameBottomOperateWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 120,
-      child: Selector<GameModel, bool>(
-        selector: (context, model) => model.isGameStatusCorrect,
-        builder: (context, isCorrect, child) => isCorrect
+      child: Selector<GameModel, GameStatus>(
+        selector: (context, model) => model.gameStatus,
+        builder: (context, gameStatus, child) => gameStatus == GameStatus.correct
             ? _NextLevelWidget()
             : Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -137,11 +139,32 @@ class _HintWidget extends StatefulWidget {
 }
 
 class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderStateMixin {
+  AnimationController _controller;
+
+  Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 400));
+    _animation = Tween(begin: -8.0, end: 8.0).animate(_controller);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     debugPrint("_HintWidget");
-
     var model = Provider.of<GameModel>(context, listen: false);
+    if (model.gameStatus == GameStatus.error) {
+      _controller.repeat(reverse: true);
+    } else {
+      _controller.reset();
+    }
     return GestureDetector(
       onTap: () async {
         MusicPlayUtil.playButtonMusic(context);
@@ -150,7 +173,12 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
           return;
         }
       },
-      child: Stack(
+      child: AnimatedBuilder(
+          animation: _animation,
+          builder: (context, child) => Transform.translate(
+                offset: Offset(_animation.value, 0),
+                child: child,
+              ),child: Stack(
         children: [
           Column(
             mainAxisSize: MainAxisSize.min,
@@ -166,10 +194,10 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
               ),
               DelayShowBox(
                 child: Text(
-                  S.of(context).game_hint,
+                  model.lightAnimationName() == "Switch" ? S.of(context).skip : S.of(context).game_hint,
                   style: TextStyle(
                       fontSize: 16,
-                      color: model.lightAnimationName() == "light bulb" ? Colors.grey : Colors.black,
+                      color: Colors.black,
                       fontWeight: getFontWeight(context),
                       fontFamily: getFamilyName(context)),
                 ),
@@ -190,7 +218,7 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
             ),
           ),
         ],
-      ),
+      ),),
     );
   }
 }
