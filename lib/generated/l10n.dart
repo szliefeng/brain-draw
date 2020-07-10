@@ -772,6 +772,26 @@ class S {
       args: [],
     );
   }
+
+  /// `I CAN!`
+  String get iCan {
+    return Intl.message(
+      'I CAN!',
+      name: 'iCan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `GO`
+  String get go {
+    return Intl.message(
+      'GO',
+      name: 'go',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

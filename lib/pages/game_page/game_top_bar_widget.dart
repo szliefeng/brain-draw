@@ -18,31 +18,35 @@ class GameTopBarWidget extends StatelessWidget {
       height: 64,
       child: Stack(
         children: [
-          Positioned(
-            left: 16,
-            top: 22,
-            child: ClickScaleWidget(
-                onTap: () async {
-                  umengEvent(name: "game_back");
-                  MusicPlayUtil.playButtonMusic(context);
-                  await showInterstitialFuture(context);
-                  Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
-                  Navigator.of(context).pop();
-                },
-                scale: 0.9,
-                width: 32,
-                height: 32,
-                child: Image.asset(R.assetsImagesGameBack)),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: EdgeInsets.only(left: 16),
+              child: ClickScaleWidget(
+                  onTap: () async {
+                    umengEvent(name: "game_back");
+                    MusicPlayUtil.playButtonMusic(context);
+                    await showInterstitialFuture(context);
+                    Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
+                    Navigator.of(context).pop();
+                  },
+                  scale: 0.9,
+                  width: 32,
+                  height: 32,
+                  child: Image.asset(R.assetsImagesGameBack)),
+            ),
           ),
           Align(
-              alignment: Alignment.bottomCenter,
+              alignment: Alignment.center,
               child: Selector<GameModel, int>(
                   selector: (context, model) => model.customsPass,
                   builder: (context, pass, child) => Text(
                         S.of(context).game_level(pass + 1),
-                        style: TextStyle(fontSize: 30, color: Color(0xff2b2b2b), fontFamily: getFamilyName(context)),
+                        style: TextStyle(fontSize: 30, color: Color(0xff2b2b2b),fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                       ))),
-          Positioned(right: 16, top: 20, child: StoreNumWidget(isClick: true))
+          Align(
+              alignment: Alignment.centerRight,
+              child: Padding(padding: EdgeInsets.only(right: 16), child: StoreNumWidget(isClick: true)))
         ],
       ),
     );
@@ -85,7 +89,8 @@ class StoreNumWidget extends StatelessWidget {
                                 BorderRadius.only(topRight: Radius.circular(24), bottomRight: Radius.circular(24))),
                         child: Text(
                           "$count",
-                          style: TextStyle(fontSize: 18, fontFamily: getFamilyName(context)),
+                          softWrap: true,
+                          style: TextStyle(fontSize: 18,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                         ),
                       ),
                     ),

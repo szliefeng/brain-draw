@@ -44,10 +44,18 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
                   Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
                   Align(
                     alignment: Alignment(0, -0.88),
-                    child: Text(
-                      S.of(context).setting_set_up,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
+                    child: Container(
+                      height: 45,
+                      alignment: Alignment.center,
+                      child: Text(
+                        S.of(context).setting_set_up,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            fontSize: 24,
+                            color: Colors.black,
+                            fontWeight: getFontWeight(context),
+                            fontFamily: getFamilyName(context)),
+                      ),
                     ),
                   ),
                   Padding(

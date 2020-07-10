@@ -32,7 +32,6 @@ class GameBottomOperateWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   _ClearWidget(),
-                  _SkipWidget(),
                   Selector<GameModel, String>(
                       selector: (context, model) => model.lightAnimationName(),
                       builder: (context, gameStatus, child) => _HintWidget()),
@@ -113,7 +112,7 @@ class _SkipWidget extends StatelessWidget {
           DelayShowBox(
             child: Text(
               S.of(context).skip,
-              style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: getFamilyName(context)),
+              style: TextStyle(fontSize: 16, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
             ),
             time: Duration(milliseconds: 100),
             delay: Duration(milliseconds: 50),
@@ -162,7 +161,7 @@ class _ClearWidgetState extends State<_ClearWidget> {
           DelayShowBox(
             child: Text(
               S.of(context).game_clear,
-              style: TextStyle(fontSize: 16, color: Colors.black, fontFamily: getFamilyName(context)),
+              style: TextStyle(fontSize: 16, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
             ),
             time: Duration(milliseconds: 100),
             delay: Duration(milliseconds: 50),
@@ -212,6 +211,7 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
                   style: TextStyle(
                       fontSize: 16,
                       color: model.lightAnimationName() == "light bulb" ? Colors.grey : Colors.black,
+                      fontWeight: getFontWeight(context),
                       fontFamily: getFamilyName(context)),
                 ),
                 time: Duration(milliseconds: 100),

@@ -7,6 +7,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
 
@@ -41,10 +42,13 @@ class _TutorialDialog extends StatelessWidget {
                 animation: "Painting path",
               )),
           SizedBox(height: 30),
-          Text(
-            S.of(context).justDrawMissing,
-            textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.black, fontSize: 27, fontFamily: getFamilyName(context)),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              S.of(context).justDrawMissing,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.black, fontSize: 27,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+            ),
           ),
           SizedBox(height: 18),
           ClickScaleWidget(
@@ -56,7 +60,15 @@ class _TutorialDialog extends StatelessWidget {
               scale: 0.9,
               width: 220,
               height: 85,
-              child: Image.asset(R.assetsImagesTutorialIcan)),
+              child: Container(
+                decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesRatingDialogGoNow))),
+                alignment: Alignment.center,
+                child: StrokeTextWidget(
+                  text: S.of(context).iCan,
+                  fontSize: 24,
+                  fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
+                ),
+              )),
           SizedBox(height: 94),
         ],
       ),

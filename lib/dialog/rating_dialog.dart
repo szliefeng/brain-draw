@@ -53,7 +53,7 @@ class _RatingDialog extends StatelessWidget {
                                 children: [
                                   Text(S.of(context).invitationLetter,
                                       textAlign: TextAlign.center,
-                                      style: TextStyle(fontSize: 23, color: Colors.black, fontFamily: getFamilyName(context))),
+                                      style: TextStyle(fontSize: 23, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context))),
                                   SizedBox(height: 9),
                                   Text(
                                     S.of(context).rating_dialog_text,
@@ -78,7 +78,7 @@ class _RatingDialog extends StatelessWidget {
                                       child: StrokeTextWidget(
                                         text: S.of(context).ratingGoNow,
                                         fontSize: 24,
-                                        fontFamily: getFamilyName(context),
+                                        fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
                                       ),
                                     ),
                                   )

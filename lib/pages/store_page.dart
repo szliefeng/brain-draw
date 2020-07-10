@@ -71,9 +71,15 @@ class _StorePageState extends State<StorePage> {
                           ),
                           Align(
                             alignment: Alignment.topCenter,
-                            child: Text(
-                              S.of(context).store,
-                              style: TextStyle(fontFamily: getFamilyName(context), fontSize: 29, color: Colors.black),
+                            child: SizedBox(
+                              width: 100,
+                              child: Text(
+                                S.of(context).store,
+                                maxLines: 1,
+                                textAlign: TextAlign.center,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontWeight: getFontWeight(context), fontFamily: getFamilyName(context), fontSize: 29, color: Colors.black),
+                              ),
                             ),
                           ),
                         ],
@@ -181,7 +187,7 @@ class StoreWidget extends StatelessWidget {
                     child: StoreItem(
                       leftImage: R.assetsImagesStoreRemoveAd,
                       text: S.of(context).noAds,
-                      buyText: model.priceRemoveAd.isEmpty ? "BUY" : model.priceRemoveAd,
+                      buyText: model.priceRemoveAd.isEmpty ? S.of(context).buy : model.priceRemoveAd,
                       buyImage: R.assetsImagesStoreBuy,
                       click: () {
                         umengEvent(name: "click_store_remove_ad");
@@ -227,9 +233,14 @@ class _StoreItemState extends State<StoreItem> {
       children: <Widget>[
         Image.asset(widget.leftImage, width: 45, height: 45, fit: BoxFit.contain),
         SizedBox(width: 4),
-        Text(
-          widget.text,
-          style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
+        SizedBox(
+          width: 100,
+          child: Text(
+            widget.text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
+          ),
         ),
         Spacer(),
         GestureDetector(
@@ -242,7 +253,7 @@ class _StoreItemState extends State<StoreItem> {
             child: StrokeTextWidget(
               text: widget.buyText,
               fontSize: 20,
-              fontFamily: getFamilyName(context),
+              fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
               strokeWidth: 4,
             ),
           ),

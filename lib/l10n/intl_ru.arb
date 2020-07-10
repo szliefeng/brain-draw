@@ -72,5 +72,7 @@
   "wrongAnswer": "Неправильный ответ!",
   "correctButWrongLocation": "Правильное, но неправильное местоположение!",
   "Takes1PropsToSkipLevel": "Чтобы пропустить \nthe уровень, требуется {count} реквизит",
-  "setting_language": "язык"
+  "setting_language": "язык",
+  "iCan": "Я МОГУ!",
+  "go": "GO"
 }

@@ -58,6 +58,8 @@ class SettingDialogModel extends ChangeNotifier {
   }
 
   void changeLanguage(BuildContext context, int index) {
+    debugPrint("current index --> $_currentIndex");
+
     if (_currentIndex == index) {
       return;
     } else {

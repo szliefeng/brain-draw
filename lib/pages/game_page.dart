@@ -1,44 +1,22 @@
 import 'package:audioplayers/audioplayers.dart';
-import 'package:bestBrain/config/build_config.dart';
-import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/dialog/remove_ad_dialog.dart';
-import 'package:bestBrain/dialog/skip_dialog.dart';
-import 'package:bestBrain/dialog/store_dialog.dart';
-import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/ad/ad_proxy.dart';
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/provider/pay_model.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
-import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
 import 'package:bestBrain/pages/game_page/game_draw_tip_widget.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/pages/game_page/game_pen_animation_widget.dart';
-import 'package:bestBrain/pages/game_page/game_store_widget.dart';
 import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
-import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
-import 'package:bestBrain/widgets/flare_view.dart';
 import 'package:bestBrain/widgets/hand_tip_widget.dart';
-import 'package:bestBrain/widgets/my_slide_transition.dart';
-import 'package:bestBrain/widgets/stroke_text_widget.dart';
-import 'package:flare_flutter/flare_actor.dart';
-import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_device_type/flutter_device_type.dart';
-import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
 
-import 'package:bestBrain/widgets/paint_board.dart';
+import 'package:bestBrain/pages/game_page/game_paint_board.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/provider/paint_board_model.dart';
-import 'package:bestBrain/r.dart';
 
 class GamePage extends StatefulWidget {
   @override
@@ -146,11 +124,6 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                 bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
                 child: GameBottomOperateWidget(),
               ),
-//              Positioned(
-//                bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
-//                right: (MediaQuery.of(context).size.width - 53 * 2) / 4,
-//                child: GameHintTipWidget(),
-//              ),
               Positioned(
                 bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
                 left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,

@@ -17,7 +17,12 @@ class SettingMusicWidget extends StatelessWidget {
         SizedBox(width: 7),
         Text(
           S.of(context).setting_music,
-          style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: getFamilyName(context), decoration: null),
+          style: TextStyle(
+              fontSize: 19.5,
+              color: Colors.black,
+              fontWeight: getFontWeight(context),
+              fontFamily: getFamilyName(context),
+              decoration: null),
         ),
         Spacer(),
         Selector<GlobalModel, bool>(

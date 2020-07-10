@@ -47,18 +47,6 @@ class _RemoveAdDialog extends StatelessWidget {
                           fit: BoxFit.contain,
                         ),
                       ),
-                      Align(
-                        alignment: Alignment(0.85, -0.92),
-                        child: GestureDetector(
-                            onTap: () {
-                              umengEvent(name: "close_remove_ad");
-                              MusicPlayUtil.playButtonMusic(context);
-                              Navigator.of(context).pop();
-                            },
-                            child: Padding(
-                                padding: EdgeInsets.all(5),
-                                child: Image.asset(R.assetsImagesRemoveAdClose, width: 27, height: 27))),
-                      ),
                       Positioned(
                         left: 0,
                         right: 0,
@@ -67,9 +55,20 @@ class _RemoveAdDialog extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(
-                              S.of(context).remove_ads,
-                              style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
+                            Container(
+                              width: 260,
+                              alignment: Alignment.center,
+                              child: Text(
+                                S.of(context).remove_ads,
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                                overflow: TextOverflow.visible,
+                                style: TextStyle(
+                                    fontSize: 24,
+                                    color: Colors.black,
+                                    fontWeight: getFontWeight(context),
+                                    fontFamily: getFamilyName(context)),
+                              ),
                             ),
                             SizedBox(height: 12),
                             Expanded(
@@ -99,6 +98,7 @@ class _RemoveAdDialog extends StatelessWidget {
                                   builder: (context, priceAd, child) => StrokeTextWidget(
                                     text: S.of(context).vip_remove_ad(priceAd),
                                     fontSize: 24,
+                                    fontWeight: getFontWeight(context),
                                     fontFamily: getFamilyName(context),
                                   ),
                                 ),
@@ -106,7 +106,19 @@ class _RemoveAdDialog extends StatelessWidget {
                             ),
                           ],
                         ),
-                      )
+                      ),
+                      Align(
+                        alignment: Alignment(0.85, -0.92),
+                        child: GestureDetector(
+                            onTap: () {
+                              umengEvent(name: "close_remove_ad");
+                              MusicPlayUtil.playButtonMusic(context);
+                              Navigator.of(context).pop();
+                            },
+                            child: Padding(
+                                padding: EdgeInsets.all(5),
+                                child: Image.asset(R.assetsImagesRemoveAdClose, width: 27, height: 27))),
+                      ),
                     ],
                   ),
                 ),

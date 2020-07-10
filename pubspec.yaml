@@ -84,9 +84,7 @@ flutter:
     - assets/images/game_back.png
     - assets/images/store_back.png
     - assets/images/home_hand.png
-    - assets/images/game_clear_button.png
     - assets/images/next_level.png
-    - assets/images/tutorial_ican.png
     - assets/images/home_brain_draw.png
     - assets/images/setting_musice_on.png
     - assets/images/remove_ad_bg.png
@@ -107,7 +105,6 @@ flutter:
     - assets/images/skip_dialog_close.png
     - assets/images/store_remove_ad.png
     - assets/images/setting_language_select_bg.png
-    - assets/images/game_hint_button.png
     - assets/images/home_store.png
     - assets/images/setting_language_unselect_bg.png
     - assets/images/setting_language_pic.png
@@ -165,6 +162,9 @@ flutter:
     - family: yuan
       fonts:
         - asset: assets/fonts/yuan_bold.ttf
+    - family: yuanTW
+      fonts:
+        - asset: assets/fonts/yuan_tw_bold.ttf
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf

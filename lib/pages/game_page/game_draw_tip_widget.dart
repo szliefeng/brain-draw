@@ -25,7 +25,7 @@ class _GameHintTipWidgetState extends State<GameHintTipWidget> {
           decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesNoMoreTips))),
           child: Text(
             S.of(context).noMoreTips,
-            style: TextStyle(fontFamily: getFamilyName(context), fontSize: 16, color: Colors.black),
+            style: TextStyle(fontWeight: getFontWeight(context), fontFamily: getFamilyName(context), fontSize: 16, color: Colors.black),
           ),
         ),
       ),
@@ -88,7 +88,7 @@ class _GameDrawTipWidgetState extends State<GameDrawTipWidget> {
                 decoration: BoxDecoration(image: DecorationImage(image: AssetImage(_getTipImage(drawTipStatus)))),
                 child: Text(
                   _getTip(drawTipStatus),
-                  style: TextStyle(fontFamily: getFamilyName(context), fontSize: 15, color: Colors.black),
+                  style: TextStyle(fontWeight: getFontWeight(context), fontFamily: getFamilyName(context), fontSize: 15, color: Colors.black),
                 ),
               )
             : SizedBox.shrink(),
