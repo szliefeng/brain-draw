@@ -1,0 +1,125 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a es locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'es';
+
+  static m0(count) => "Se necesitan ${count} accesorios para saltar \nel nivel";
+
+  static m1(app_name, permission_name) => "en la configuración del teléfono, toque \"${app_name}\"y active ${permission_name}";
+
+  static m2(permission_name) => "Esta función requiere acceso a ${permission_name}";
+
+  static m3(level) => "NIVEL ${level}";
+
+  static m4(price) => "3 días gratis, luego ${price}/año, puede \ninscribirse en cualquier momento";
+
+  static m5(price) => "1 MES ${price}";
+
+  static m6(price) => "3 días gratis, luego 1 mes ${price}";
+
+  static m7(price) => "${price}";
+
+  static m8(price) => "1 SEMANA ${price}";
+
+  static m9(price) => "3 días gratis, luego ${price} por semana";
+
+  static m10(price) => "1 AÑOS ${price}";
+
+  static m11(price) => "3 días gratis, luego 1 año ${price}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static _notInlinedMessages(_) => <String, Function> {
+    "OK" : MessageLookupByLibrary.simpleMessage("OK"),
+    "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Eliminar descuento de anuncios"),
+    "Success" : MessageLookupByLibrary.simpleMessage("Éxito"),
+    "Takes1PropsToSkipLevel" : m0,
+    "ad_not_ready" : MessageLookupByLibrary.simpleMessage("anuncio no listo"),
+    "already_owned" : MessageLookupByLibrary.simpleMessage("Ya propiedad"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
+    "backHome" : MessageLookupByLibrary.simpleMessage("VOLVER A CASA"),
+    "buy" : MessageLookupByLibrary.simpleMessage("compra"),
+    "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("No se puede conectar a Google Play Store"),
+    "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("No se puede conectar a iTunes Store"),
+    "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("¡Ubicación correcta pero incorrecta!"),
+    "dialog_permission_content" : m1,
+    "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("Ahora no"),
+    "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("Abrir configuración"),
+    "dialog_permission_title" : m2,
+    "double_pop_tip" : MessageLookupByLibrary.simpleMessage("Vuelve a salir de la aplicación"),
+    "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "game_clear" : MessageLookupByLibrary.simpleMessage("CLARO"),
+    "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Se está desarrollando más emocionante,\nasí que estad atentos”"),
+    "game_hint" : MessageLookupByLibrary.simpleMessage("SUGERENCIA"),
+    "game_level" : m3,
+    "go" : MessageLookupByLibrary.simpleMessage("GO"),
+    "iCan" : MessageLookupByLibrary.simpleMessage("¡PUEDO!"),
+    "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
+    "invitationLetter" : MessageLookupByLibrary.simpleMessage("CARTA DE INVITACIÓN"),
+    "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Simplemente dibuja lo que \ndesaparecido"),
+    "loading" : MessageLookupByLibrary.simpleMessage("cargando ..."),
+    "lock_tip" : m4,
+    "network_error" : MessageLookupByLibrary.simpleMessage("Red no disponible"),
+    "next" : MessageLookupByLibrary.simpleMessage("siguiente"),
+    "noAds" : MessageLookupByLibrary.simpleMessage("Sin anuncios"),
+    "noMoreTips" : MessageLookupByLibrary.simpleMessage("no más consejos!"),
+    "no_ad_tip" : MessageLookupByLibrary.simpleMessage("El anuncio no está disponible, intente nuevamente después de verificar la red"),
+    "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("Actualmente no eres elegible para desbloquear"),
+    "others" : MessageLookupByLibrary.simpleMessage("Otros"),
+    "passAll" : MessageLookupByLibrary.simpleMessage("Pase todo"),
+    "permission_camera" : MessageLookupByLibrary.simpleMessage("cámara"),
+    "permission_photos" : MessageLookupByLibrary.simpleMessage("fotos"),
+    "permission_storage" : MessageLookupByLibrary.simpleMessage("almacenamiento"),
+    "privacy" : MessageLookupByLibrary.simpleMessage("Política de privacidad"),
+    "query_store_error_android" : MessageLookupByLibrary.simpleMessage("La consulta falló, primero inicie sesión en Google Play Store"),
+    "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("La consulta falló, primero inicie sesión en iTunes Store"),
+    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("IR AHORA"),
+    "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("si le gusta nuestra aplicación, tome \nmoment para calificarla"),
+    "remove_ads" : MessageLookupByLibrary.simpleMessage("ELIMINAR ANUNCIOS"),
+    "restore_error" : MessageLookupByLibrary.simpleMessage("No se encontró una nueva compra"),
+    "restore_purchase" : MessageLookupByLibrary.simpleMessage("Restaurar compra"),
+    "restore_success" : MessageLookupByLibrary.simpleMessage("Restaurar éxito de compra"),
+    "setting_feedback" : MessageLookupByLibrary.simpleMessage("Comentarios"),
+    "setting_language" : MessageLookupByLibrary.simpleMessage("Idioma"),
+    "setting_music" : MessageLookupByLibrary.simpleMessage("Música"),
+    "setting_rating" : MessageLookupByLibrary.simpleMessage("Calificación"),
+    "setting_set_up" : MessageLookupByLibrary.simpleMessage("CONFIGURAR"),
+    "share" : MessageLookupByLibrary.simpleMessage("Comparte"),
+    "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* El usuario suscrito tiene acceso ilimitado a los servicios. \n* El pago se cargará a la cuenta de Google Play en la confirmación de la compra. \n* La suscripción se renueva automáticamente dentro de las 24 horas anteriores al final del período de suscripción actual. \n* puede administrar y cancelar suscripciones en la configuración de la cuenta de Google Play \n* La suscripción se puede administrar y la renovación automática se puede desactivar yendo a la Configuración de la cuenta del usuario después de la compra. \n* Cualquier parte no utilizada de un período de prueba gratuito, si ofrecido, se perderá cuando el usuario compre una suscripción a esa publicación, cuando corresponda "),
+    "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* El usuario suscrito tiene acceso ilimitado a los servicios. \n* El pago se cargará a la cuenta de iTunes en la confirmación de la compra. \n* La suscripción se renueva automáticamente dentro de las 24 horas anteriores al final del período de suscripción actual. \n* puede administrar y cancelar suscripciones en la configuración de la cuenta de la tienda de aplicaciones \n* La suscripción se puede administrar y la renovación automática se puede desactivar yendo a la Configuración de la cuenta del usuario después de la compra. \n* Cualquier parte no utilizada de un período de prueba gratuito, si se ofrece , se perderá cuando el usuario compre una suscripción a esa publicación, cuando corresponda "),
+    "skip" : MessageLookupByLibrary.simpleMessage("SKIP"),
+    "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Abres el mundo con un agujero cerebral"),
+    "startAgain" : MessageLookupByLibrary.simpleMessage("COMIENCE DE NUEVO"),
+    "store" : MessageLookupByLibrary.simpleMessage("TIENDA"),
+    "successfully" : MessageLookupByLibrary.simpleMessage("¡Guardado exitosamente!"),
+    "terms" : MessageLookupByLibrary.simpleMessage("Términos de servicio"),
+    "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
+    "upgrade" : MessageLookupByLibrary.simpleMessage("ACTUALIZAR"),
+    "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
+    "vip_features" : MessageLookupByLibrary.simpleMessage("Acceda a todas las funciones\nEliminar todos los anuncios"),
+    "vip_month" : m5,
+    "vip_month_desc" : m6,
+    "vip_remove_ad" : m7,
+    "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Te has convertido en un usuario VIP"),
+    "vip_week" : m8,
+    "vip_week_desc" : m9,
+    "vip_year" : m10,
+    "vip_year_desc" : m11,
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("¡Respuesta incorrecta!")
+  };
+}

@@ -1,0 +1,125 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a ja locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'ja';
+
+  static m0(count) => "レベルをスキップするには\n${count}小道具が必要です";
+
+  static m1(app_name, permission_name) => "電話設定で,\"${app_name}\"をタップして${permission_name}をオンにします";
+
+  static m2(permission_name) => "この機能には${permission_name}アクセスが必要です";
+
+  static m3(level) => "レベル{レベル}";
+
+  static m4(price) => "3日間無料,その後${price}/年,いつでも退会できます。";
+
+  static m5(price) => "1か月${price}";
+
+  static m6(price) => "3日間無料,その後1か月${price}";
+
+  static m7(price) => "${price}";
+
+  static m8(price) => "1週間${price}";
+
+  static m9(price) => "3日間無料,その後は週あたり${price}";
+
+  static m10(price) => "1年${price}";
+
+  static m11(price) => "3日間無料,その後1年間${price}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static _notInlinedMessages(_) => <String, Function> {
+    "OK" : MessageLookupByLibrary.simpleMessage("OK"),
+    "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("広告割引の削除"),
+    "Success" : MessageLookupByLibrary.simpleMessage("成功"),
+    "Takes1PropsToSkipLevel" : m0,
+    "ad_not_ready" : MessageLookupByLibrary.simpleMessage("広告の準備ができていません"),
+    "already_owned" : MessageLookupByLibrary.simpleMessage("すでに所有されています"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
+    "backHome" : MessageLookupByLibrary.simpleMessage("戻るホーム"),
+    "buy" : MessageLookupByLibrary.simpleMessage("購入"),
+    "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("Google Playストアに接続できません"),
+    "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("iTunes Storeに接続できません"),
+    "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("正しいが,場所が間違っている！"),
+    "dialog_permission_content" : m1,
+    "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("今ではない"),
+    "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("設定を開く"),
+    "dialog_permission_title" : m2,
+    "double_pop_tip" : MessageLookupByLibrary.simpleMessage("もう一度アプリケーションを終了してください"),
+    "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "game_clear" : MessageLookupByLibrary.simpleMessage("クリア"),
+    "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“さらにエキサイティングなものが開発されてい\nるので, しばらくお待ちください”"),
+    "game_hint" : MessageLookupByLibrary.simpleMessage("ヒント"),
+    "game_level" : m3,
+    "go" : MessageLookupByLibrary.simpleMessage("GO"),
+    "iCan" : MessageLookupByLibrary.simpleMessage("できます！"),
+    "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
+    "invitationLetter" : MessageLookupByLibrary.simpleMessage("招待状"),
+    "justDrawMissing" : MessageLookupByLibrary.simpleMessage("欠けているものを\n描くだけ"),
+    "loading" : MessageLookupByLibrary.simpleMessage("読み込み中..."),
+    "lock_tip" : m4,
+    "network_error" : MessageLookupByLibrary.simpleMessage("ネットワーク利用不可"),
+    "next" : MessageLookupByLibrary.simpleMessage("次へ"),
+    "noAds" : MessageLookupByLibrary.simpleMessage("広告なし"),
+    "noMoreTips" : MessageLookupByLibrary.simpleMessage("これ以上のヒントはありません！"),
+    "no_ad_tip" : MessageLookupByLibrary.simpleMessage("広告は利用できません。ネットワークを確認してから,もう一度お試しください"),
+    "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("現在ロックを解除する資格がありません"),
+    "others" : MessageLookupByLibrary.simpleMessage("その他"),
+    "passAll" : MessageLookupByLibrary.simpleMessage("すべて渡す"),
+    "permission_camera" : MessageLookupByLibrary.simpleMessage("カメラ"),
+    "permission_photos" : MessageLookupByLibrary.simpleMessage("写真"),
+    "permission_storage" : MessageLookupByLibrary.simpleMessage("ストレージ"),
+    "privacy" : MessageLookupByLibrary.simpleMessage("プライバシーポリシー"),
+    "query_store_error_android" : MessageLookupByLibrary.simpleMessage("クエリが失敗しました。最初にGoogle Playストアにログインしてください。"),
+    "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("クエリが失敗しました。まずiTunes Storeにログインしてください。"),
+    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("今すぐ行く"),
+    "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("このアプリが気に入った場合は,\n評価してください。"),
+    "remove_ads" : MessageLookupByLibrary.simpleMessage("広告を削除"),
+    "restore_error" : MessageLookupByLibrary.simpleMessage("新しい購入は見つかりませんでした"),
+    "restore_purchase" : MessageLookupByLibrary.simpleMessage("購入を復元"),
+    "restore_success" : MessageLookupByLibrary.simpleMessage("購入を復元しました"),
+    "setting_feedback" : MessageLookupByLibrary.simpleMessage("フィードバック"),
+    "setting_language" : MessageLookupByLibrary.simpleMessage("言語"),
+    "setting_music" : MessageLookupByLibrary.simpleMessage("音楽"),
+    "setting_rating" : MessageLookupByLibrary.simpleMessage("評価"),
+    "setting_set_up" : MessageLookupByLibrary.simpleMessage("設定"),
+    "share" : MessageLookupByLibrary.simpleMessage("共有"),
+    "shop_tip_android" : MessageLookupByLibrary.simpleMessage("*サブスクライブしたユーザーはサービスに無制限にアクセスできます。\n*支払いは購入確認時にGoogle Playアカウントに請求されます。\n*サブスクリプションは現在のサブスクリプション期間が終了する24時間以内に自動的に更新されます。\n* Google Playアカウント設定でサブスクリプションを管理およびキャンセルできます\n*購入後にユーザーのアカウント設定に移動すると,サブスクリプションが管理され,自動更新がオフになる場合があります。\n*無料試用期間の未使用部分は,提供され,ユーザーが該当する場合,そのパブリケーションへのサブスクリプションを購入すると没収されます。 "),
+    "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("*サブスクライブしたユーザーはサービスに無制限にアクセスできます。\n*支払いは購入確認時にiTunesアカウントに請求されます。\n*サブスクリプションは現在のサブスクリプション期間が終了する24時間以内に自動的に更新されます。\n*アプリストアのアカウント設定でサブスクリプションを管理およびキャンセルできます\n*購入後にユーザーのアカウント設定に移動することで,サブスクリプションを管理し,自動更新をオフにすることができます。\n*無料試用期間の未使用部分（提供されている場合） ,該当する場合,ユーザーがそのパブリケーションへのサブスクリプションを購入すると没収されます。 "),
+    "skip" : MessageLookupByLibrary.simpleMessage("スキップ"),
+    "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("あなたは脳の穴で世界を開きます"),
+    "startAgain" : MessageLookupByLibrary.simpleMessage("スタートスタート"),
+    "store" : MessageLookupByLibrary.simpleMessage("ストア"),
+    "successfully" : MessageLookupByLibrary.simpleMessage("成功しました！"),
+    "terms" : MessageLookupByLibrary.simpleMessage("利用規約"),
+    "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
+    "upgrade" : MessageLookupByLibrary.simpleMessage("アップグレード"),
+    "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
+    "vip_features" : MessageLookupByLibrary.simpleMessage("すべての機能にアクセス\nすべての広告を削除"),
+    "vip_month" : m5,
+    "vip_month_desc" : m6,
+    "vip_remove_ad" : m7,
+    "vip_user_tip" : MessageLookupByLibrary.simpleMessage("あなたはVIPユーザーになりました。"),
+    "vip_week" : m8,
+    "vip_week_desc" : m9,
+    "vip_year" : m10,
+    "vip_year_desc" : m11,
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("間違った答えです！")
+  };
+}
