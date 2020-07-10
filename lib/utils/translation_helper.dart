@@ -44,9 +44,9 @@ class TranslationHelper {
       return provider.de;
     } else if (locale.toString().contains('es')) {
       return provider.es;
-    } else if (locale.toString().contains('zh_CN')) {
-      return provider.zhcn;
     } else if (locale.toString().contains('zh')) {
+      return provider.zhcn;
+    } else if (locale.toString().contains('TW')) {
       return provider.zh;
     } else if (locale.toString().contains('it')) {
       return provider.it;
@@ -78,10 +78,10 @@ class TranslationHelper {
       return Locale("de");
     } else if (locale.toString().contains('es')) {
       return Locale("es");
-    } else if (locale.toString().contains('zh_CN')) {
-      return Locale("zh_TW");
     } else if (locale.toString().contains('zh')) {
       return Locale("zh");
+    } else if (locale.toString().contains('TW')) {
+      return Locale("zh","TW");
     } else if (locale.toString().contains('it')) {
       return Locale("it");
     } else if (locale.toString().contains('tr')) {

@@ -93,7 +93,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("恢复购买"),
     "restore_success" : MessageLookupByLibrary.simpleMessage("恢复购买成功"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("反馈"),
-    "setting_language" : MessageLookupByLibrary.simpleMessage("語言"),
+    "setting_language" : MessageLookupByLibrary.simpleMessage("语言"),
     "setting_music" : MessageLookupByLibrary.simpleMessage("音乐"),
     "setting_rating" : MessageLookupByLibrary.simpleMessage("评分"),
     "setting_set_up" : MessageLookupByLibrary.simpleMessage("设置"),
