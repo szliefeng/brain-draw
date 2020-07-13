@@ -1,3 +1,4 @@
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/store_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
@@ -44,7 +45,11 @@ class GameTopBarWidget extends StatelessWidget {
               selector: (context, model) => model.customsPass,
               builder: (context, pass, child) => Text(
                 S.of(context).game_level(pass + 1),
-                style: TextStyle(fontSize: 30, color: Color(0xff2b2b2b), fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+                style: TextStyle(
+                    fontSize: 30,
+                    color: Color(0xff2b2b2b),
+                    fontWeight: getFontWeight(context),
+                    fontFamily: getFamilyName(context)),
               ),
             ),
           ),
@@ -73,7 +78,7 @@ class StoreNumWidget extends StatelessWidget {
                 if (isClick) {
                   umengEvent(name: "game_click_store");
                   MusicPlayUtil.playButtonMusic(context);
-                  showStoreDialog(context);
+                  PageConfig.instance.startStorePage(context);
                 }
               },
               child: Padding(
@@ -90,11 +95,16 @@ class StoreNumWidget extends StatelessWidget {
                           width: 56,
                           height: 26,
                           alignment: Alignment(0.2, 0.0),
-                          decoration: BoxDecoration(color: Colors.white, border: Border.all(color: Colors.black, width: 1), borderRadius: BorderRadius.only(topRight: Radius.circular(24), bottomRight: Radius.circular(24))),
+                          decoration: BoxDecoration(
+                              color: Colors.white,
+                              border: Border.all(color: Colors.black, width: 1),
+                              borderRadius:
+                                  BorderRadius.only(topRight: Radius.circular(24), bottomRight: Radius.circular(24))),
                           child: Text(
                             "$count",
                             softWrap: true,
-                            style: TextStyle(fontSize: 18, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+                            style: TextStyle(
+                                fontSize: 18, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                           ),
                         ),
                       ),
