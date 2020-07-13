@@ -8,4 +8,4 @@ const String pathRangeBox =
 const int hintCountConfig = 3;
 
 //测试识别
-const bool TEST_DETECT = true;
+const bool TEST_DETECT = false;
