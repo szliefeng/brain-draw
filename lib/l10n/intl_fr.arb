@@ -69,7 +69,7 @@
   "buy": "acheter",
   "noAds": "Aucune annonce",
   "skip": "sauter",
-  "falseAnswer": "Mauvaise réponse!",
+  "wrongAnswer": "Mauvaise réponse!",
   "correctButWrongLocation": "Emplacement correct mais incorrect!",
   "Takes1PropsToSkipLevel": "Il faut {count} accessoire pour sauter\nle niveau",
   "setting_language": "Langue",

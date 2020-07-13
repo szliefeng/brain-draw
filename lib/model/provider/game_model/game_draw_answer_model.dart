@@ -120,7 +120,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
     }
   }
 
-  ///TODO 当前版本在第一个提示之后如果画错3次则直接显示
+  ///TODO 当前版本第二次提示时显示
   void drawAnswer(ui.Canvas canvas, GameModel gameModel) {
     if (tipAnswerImage != null &&
         gameModel?.gameStatus != GameStatus.correct &&

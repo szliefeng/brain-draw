@@ -123,7 +123,7 @@ class _HomePageState extends State<HomePage> {
                     child: StrokeTextWidget(
                       text: S.of(context).go,
                       fontSize: 36,
-                      fontWeight: getFontWeight(context),
+                      fontWeight: FontWeight.w900,
                       fontFamily: getFamilyName(context),
                     ),
                   )),

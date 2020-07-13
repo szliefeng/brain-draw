@@ -35,7 +35,7 @@ class GameBottomOperateWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   _ClearWidget(),
-                  Selector<GameModel, String>(
+                     Selector<GameModel, String>(
                       selector: (context, model) => model.lightAnimationName(),
                       builder: (context, gameStatus, child) => _HintWidget()),
                 ],
@@ -205,6 +205,7 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
   Widget build(BuildContext context) {
     debugPrint("_HintWidget");
     var model = Provider.of<GameModel>(context, listen: false);
+    //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，此时可以摇动提示用户错误。
     if (model.gameStatus == GameStatus.error && model.customsPass != 0 && model.hintCount != 1) {
       _controller.repeat();
     } else {
@@ -213,10 +214,7 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
     return GestureDetector(
       onTap: () async {
         MusicPlayUtil.playButtonMusic(context);
-        var bool = await model.usingTips(context);
-        if (!bool) {
-          return;
-        }
+        await model.usingTips(context);
       },
       child: Selector<GameModel, int>(
         selector: (context, model) => model.customsPass,
@@ -245,8 +243,8 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
                               animation: model.lightAnimationName(),
                             ),
                             Positioned(
-                              top: 43,
-                              right: 16,
+                              top: 15,
+                              right: 11.5,
                               child: Selector2<GlobalModel, GameModel, bool>(
                                 selector: (context, model1, model2) =>
                                     model1.tipCount == 0 && model2.customsPass != 0 && model2.hintCount != 1,

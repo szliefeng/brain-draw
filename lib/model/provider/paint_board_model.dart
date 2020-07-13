@@ -168,7 +168,7 @@ class PaintBoardModel with ChangeNotifier {
 
     //延时400，400内再次开始画，则取消上一次延时
     _timer?.cancel();
-    _timer = Timer(Duration(milliseconds: 600), () => _detectImage());
+    _timer = Timer(Duration(milliseconds: 400), () => _detectImage());
   }
 
   void clear() {
@@ -187,6 +187,10 @@ class PaintBoardModel with ChangeNotifier {
     _timer?.cancel();
 
     notifyListeners();
+  }
+
+  void cancelDetectImage(){
+    _timer?.cancel();
   }
 
   //与这一笔第一个点的时间间隔

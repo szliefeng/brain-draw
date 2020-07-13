@@ -69,7 +69,6 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> with Single
 
   @override
   Widget build(BuildContext context) {
-    debugPrint("dddd ${Provider.of<GlobalModel>(context, listen: false).tipChangeStr}");
     _controller.forward(from: 0.0);
     return FadeTransition(
       opacity: _fadeAnimation,

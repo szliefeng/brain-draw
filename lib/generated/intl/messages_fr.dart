@@ -121,6 +121,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week" : m8,
     "vip_week_desc" : m9,
     "vip_year" : m10,
-    "vip_year_desc" : m11
+    "vip_year_desc" : m11,
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Mauvaise réponse!")
   };
 }

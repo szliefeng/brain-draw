@@ -54,7 +54,6 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    debugPrint("state --> $state");
     if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
       _player?.pause();
     } else if (state == AppLifecycleState.resumed) {

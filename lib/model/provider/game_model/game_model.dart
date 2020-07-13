@@ -40,7 +40,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///关卡
   int _customsPass = 0;
 
-  ///提示次数,下一关时自动设置两次，次数用完就不能继续提示。
+  ///提示次数,下一关时自动重新设置，次数用完就不能继续提示。
   int _hintCount = hintCountConfig;
 
   GameProfileBean _gameProfile;
@@ -108,6 +108,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       await showRatingDialog(context);
     }
 
+    //恢复默认配置，并且加载下一关的数据
     _gameStatus = GameStatus.normal;
     _customsPass++;
     GameHelper.saveCustomsPass(_customsPass);
@@ -210,17 +211,18 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///使用提示
   Future<bool> usingTips(BuildContext context) async {
-    ///关卡等于0
+    //关卡等于0，此时不需要提示
     if (_customsPass == 0) {
       return false;
     }
 
-    ///防抖功能，防止用户快速点击
+    //防抖功能，防止用户快速点击
     if (_lassPressedAt != null && DateTime.now().difference(_lassPressedAt) < Duration(milliseconds: 500)) {
       return false;
     }
     _lassPressedAt = DateTime.now();
 
+    //能否使用提示，当提示还剩一次时显示跳过。跳过不需要扣除道具。
     var isSkip;
     if (_hintCount == 1) {
       isSkip = true;
@@ -229,7 +231,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
 
     if (isSkip) {
-      ///表示可以使用tip提示
+      //表示可以使用tip提示
       return _hintSuccess(context);
     } else {
       showPromptDialog(context);
@@ -243,7 +245,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _hintCount--;
     gameDrawAnswerModel.notifyListeners();
 
+    //提示成功后，状态不应该标注为错误，并且应该取消当前这次识别
     _gameStatus = GameStatus.normal;
+    paintBoardModel.cancelDetectImage();
     notifyListeners();
 
     //打点
@@ -253,7 +257,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if (_hintCount == 0) {
       onClear();
 
-      ///跳过下一关
+      //跳过下一关
       debugPrint("跳过下一关");
       successLevelDotEvent();
       nextLevel();
@@ -314,4 +318,5 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   int get hintCount => _hintCount;
+
 }
