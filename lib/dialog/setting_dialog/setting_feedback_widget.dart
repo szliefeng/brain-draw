@@ -21,7 +21,11 @@ class SettingFeedBackWidget extends StatelessWidget {
           SizedBox(width: 7),
           Text(
             S.of(context).setting_feedback,
-            style: TextStyle(fontSize: 19.5, color: Colors.black, fontFamily: getFamilyName(context)),
+            style: TextStyle(
+                fontSize: 19.5,
+                color: Colors.black,
+                fontWeight: getFontWeight(context),
+                fontFamily: getFamilyName(context)),
           ),
           Spacer(),
           Image.asset(

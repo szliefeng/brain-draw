@@ -19,6 +19,7 @@ class SettingDialogModel extends ChangeNotifier {
   int get currentIndex => _currentIndex;
 
   final List<LanguageBean> languageList = [
+    //英语
     LanguageBean(languageName: "English", locale: Locale("en")),
     //德语
     LanguageBean(languageName: "Deutsch", locale: Locale("de")),
@@ -58,6 +59,8 @@ class SettingDialogModel extends ChangeNotifier {
   }
 
   void changeLanguage(BuildContext context, int index) {
+    debugPrint("current index --> $_currentIndex");
+
     if (_currentIndex == index) {
       return;
     } else {

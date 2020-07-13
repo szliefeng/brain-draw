@@ -41,7 +41,7 @@ class TfliteUtils {
     if (result != null) _isLoad = true;
   }
 
-  Future detectImage(ui.Image image, int paintIndex, DetectCallback callback) async {
+  Future detectImage(ui.Image image, int paintIndex, int numResults, double threshold, DetectCallback callback) async {
     if (!_isLoad) return;
 
     if (_isDetecting) return;
@@ -53,14 +53,14 @@ class TfliteUtils {
 
     Uint8List bytes = byteData.buffer.asUint8List();
 
-    List recognitions = await _detect(bytes, paintIndex);
+    List recognitions = await _detect(bytes, paintIndex, numResults, threshold);
 
     if (recognitions != null) callback(recognitions);
 
     _isDetecting = false;
   }
 
-  Future<List> _detect(Uint8List uint8list, int paintIndex) async {
+  Future<List> _detect(Uint8List uint8list, int paintIndex, int numResults, double threshold) async {
     img.Image oriImage = img.decodeImage(uint8list);
     img.Image resizeImage = img.copyResize(oriImage, width: 28, height: 28);
 
@@ -68,8 +68,8 @@ class TfliteUtils {
 
     var recognitions = await Tflite.runModelOnBinary(
       binary: bytes,
-      numResults: 3, //第一次取一个，第二次取两个，之后取三个
-      threshold: 0.01, //阈值， 大于这个值才会返回
+      numResults: numResults, //第一次取一个，第二次取两个，之后取三个
+      threshold: threshold, //阈值， 大于这个值才会返回
     ).catchError((msg) {
       debugPrint('tflite检测出错：$msg');
     });

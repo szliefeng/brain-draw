@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
@@ -7,6 +8,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:provider/provider.dart';
 
 class GameCompletePage extends StatelessWidget {
   @override
@@ -36,17 +38,23 @@ class GameCompletePage extends StatelessWidget {
                   fontSize: 28,
                   strokeWidth: 1,
                   secondColor: Colors.black,
+                  fontWeight: getFontWeight(context),
                   fontFamily: getFamilyName(context),
                 ),
                 Text(
                   S.of(context).game_complete_stay_tuned,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontFamily: getFamilyName(context), fontSize: 19, color: Colors.black),
+                  style: TextStyle(
+                      fontWeight: getFontWeight(context),
+                      fontFamily: getFamilyName(context),
+                      fontSize: 19,
+                      color: Colors.black),
                 ),
                 SizedBox(height: 50),
                 GestureDetector(
                   onTap: () async {
-                    Navigator.of(context).pop();
+                    Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
+                    PageConfig.instance.startHomePage(context);
                   },
                   child: Container(
                     width: 259,
@@ -57,6 +65,7 @@ class GameCompletePage extends StatelessWidget {
                     child: StrokeTextWidget(
                       text: S.of(context).backHome,
                       fontSize: 28,
+                      fontWeight: getFontWeight(context),
                       fontFamily: getFamilyName(context),
                     ),
                   ),
@@ -64,6 +73,7 @@ class GameCompletePage extends StatelessWidget {
                 SizedBox(height: 14),
                 GestureDetector(
                   onTap: () async {
+                    Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
                     var sp = await SpUtil.getInstance();
                     sp.putInt(SharedPreferencesKeys.customsPass, 0);
                     PageConfig.instance.startGamePage(context, replace: true);

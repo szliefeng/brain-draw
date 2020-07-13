@@ -1,5 +1,5 @@
 {
-  "app_name": "Best Brain",
+  "app_name": "Brain Draw",
   "dialog_permission_not_now": "Not Now",
   "dialog_permission_open_settings": "Open Settings",
   "dialog_permission_title": "This feature requires {permission_name} access",
@@ -72,5 +72,9 @@
   "wrongAnswer": "Wrong answer!",
   "correctButWrongLocation": "Correct, but wrong location!",
   "Takes1PropsToSkipLevel": "It takes {count} props to skip\nthe level",
-  "setting_language": "Language"
+  "setting_language": "Language",
+  "iCan": "I CAN!",
+  "go": "GO",
+  "prompt": "PROMPT",
+  "pleaseWait": "Please wait..."
 }

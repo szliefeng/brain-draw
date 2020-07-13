@@ -13,12 +13,15 @@ class StrokeTextWidget extends StatelessWidget {
 
   final double strokeWidth;
 
+  final FontWeight fontWeight;
+
   StrokeTextWidget(
       {this.text,
       this.fontSize,
       this.fontFamily = "baloob",
       this.strokeWidth = 2,
       this.firstColor = Colors.black,
+      this.fontWeight,
       this.secondColor = Colors.white});
 
   @override
@@ -31,6 +34,7 @@ class StrokeTextWidget extends StatelessWidget {
           style: TextStyle(
             fontSize: fontSize,
             fontFamily: fontFamily,
+            fontWeight: fontWeight,
             foreground: Paint()
               ..style = PaintingStyle.stroke
               ..strokeWidth = strokeWidth
@@ -43,6 +47,7 @@ class StrokeTextWidget extends StatelessWidget {
           style: TextStyle(
             fontSize: fontSize,
             fontFamily: fontFamily,
+            fontWeight: fontWeight,
             color: secondColor,
           ),
         ),

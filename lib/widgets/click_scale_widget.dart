@@ -61,6 +61,7 @@ class _ClickScaleWidgetState extends State<ClickScaleWidget> with SingleTickerPr
       child: Listener(
         onPointerDown: _onPointerDown,
         onPointerUp: _onPointerUp,
+        behavior: HitTestBehavior.opaque,
         child: Container(
           width: max(widget.width, _controller.value * widget.width),
           height: max(widget.height, _controller.value * widget.height),

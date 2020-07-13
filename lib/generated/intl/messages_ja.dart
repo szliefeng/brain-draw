@@ -25,7 +25,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m2(permission_name) => "この機能には${permission_name}アクセスが必要です";
 
-  static m3(level) => "レベル{レベル}";
+  static m3(level) => "レベル ${level}";
 
   static m4(price) => "3日間無料,その後${price}/年,いつでも退会できます。";
 
@@ -67,6 +67,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“さらにエキサイティングなものが開発されてい\nるので, しばらくお待ちください”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("ヒント"),
     "game_level" : m3,
+    "go" : MessageLookupByLibrary.simpleMessage("GO"),
+    "iCan" : MessageLookupByLibrary.simpleMessage("できます！"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("招待状"),
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("欠けているものを\n描くだけ"),
@@ -83,7 +85,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "permission_camera" : MessageLookupByLibrary.simpleMessage("カメラ"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("写真"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("ストレージ"),
+    "pleaseWait" : MessageLookupByLibrary.simpleMessage("読み込み中..."),
     "privacy" : MessageLookupByLibrary.simpleMessage("プライバシーポリシー"),
+    "prompt" : MessageLookupByLibrary.simpleMessage("促す"),
     "query_store_error_android" : MessageLookupByLibrary.simpleMessage("クエリが失敗しました。最初にGoogle Playストアにログインしてください。"),
     "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("クエリが失敗しました。まずiTunes Storeにログインしてください。"),
     "ratingGoNow" : MessageLookupByLibrary.simpleMessage("今すぐ行く"),

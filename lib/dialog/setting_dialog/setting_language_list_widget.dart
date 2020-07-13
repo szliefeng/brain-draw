@@ -37,11 +37,18 @@ class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
                   children: [
                     Positioned.fill(child: Image.asset(R.assetsImagesSettingLanguageBg, fit: BoxFit.contain)),
                     Align(
-                      alignment: Alignment(0, -0.88),
-                      child: Text(
-                        S.of(context).setting_set_up,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
+                      alignment: Alignment(0, -0.90),
+                      child: Container(
+                        height: 45,
+                        alignment: Alignment.center,
+                        child: Text(
+                          S.of(context).setting_language,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 24,
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ),
                     Align(
@@ -88,31 +95,16 @@ class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
               ),
             ),
             SizedBox(height: 18),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: <Widget>[
-                ClickScaleWidget(
-                    onTap: () {
-                      umengEvent(name: "setting_language_back");
-                      MusicPlayUtil.playButtonMusic(context);
-                      model.changeShowStatus();
-                    },
-                    width: 44,
-                    height: 44,
-                    scale: 0.9,
-                    child: Image.asset(R.assetsImagesSettingLanguageBack, width: 44, height: 44)),
-                ClickScaleWidget(
-                    onTap: () {
-                      umengEvent(name: "setting_language_close");
-                      MusicPlayUtil.playButtonMusic(context);
-                      Navigator.of(context).pop();
-                    },
-                    width: 44,
-                    height: 44,
-                    scale: 0.9,
-                    child: Image.asset(R.assetsImagesSettingLanguageClose, width: 44, height: 44))
-              ],
-            ),
+            ClickScaleWidget(
+                onTap: () {
+                  umengEvent(name: "setting_language_back");
+                  MusicPlayUtil.playButtonMusic(context);
+                  model.changeShowStatus();
+                },
+                width: 44,
+                height: 44,
+                scale: 0.9,
+                child: Image.asset(R.assetsImagesSettingLanguageBack, width: 44, height: 44)),
           ],
         ),
       ),

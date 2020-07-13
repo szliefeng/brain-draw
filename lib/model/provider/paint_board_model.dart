@@ -5,7 +5,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import 'package:bestBrain/model/bean/paint_board_bean.dart';
-import 'package:bestBrain/model/provider/game_model/game_model.dart';
 
 abstract class PaintBoardListener {
   void onDetectImage(int paintIndex);
@@ -169,7 +168,7 @@ class PaintBoardModel with ChangeNotifier {
 
     //延时400，400内再次开始画，则取消上一次延时
     _timer?.cancel();
-    _timer = Timer(Duration(milliseconds: 600), () => _detectImage());
+    _timer = Timer(Duration(milliseconds: 400), () => _detectImage());
   }
 
   void clear() {
@@ -188,6 +187,10 @@ class PaintBoardModel with ChangeNotifier {
     _timer?.cancel();
 
     notifyListeners();
+  }
+
+  void cancelDetectImage(){
+    _timer?.cancel();
   }
 
   //与这一笔第一个点的时间间隔

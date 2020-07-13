@@ -67,9 +67,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("Plus excitant est en cours de développement,\nalors restez à l\'écoute "),
     "game_hint" : MessageLookupByLibrary.simpleMessage("allusion"),
     "game_level" : m3,
+    "go" : MessageLookupByLibrary.simpleMessage("GO"),
+    "iCan" : MessageLookupByLibrary.simpleMessage("JE PEUX!"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("LETTRE D\'INVITATION"),
-    "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Dessinez simplement ce qui est \n manquant"),
+    "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Dessinez simplement ce \nqui est manquant"),
     "loading" : MessageLookupByLibrary.simpleMessage("chargement..."),
     "lock_tip" : m4,
     "network_error" : MessageLookupByLibrary.simpleMessage("Réseau non disponible"),
@@ -83,7 +85,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "permission_camera" : MessageLookupByLibrary.simpleMessage("camera"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("photos"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("stockage"),
+    "pleaseWait" : MessageLookupByLibrary.simpleMessage("Chargement..."),
     "privacy" : MessageLookupByLibrary.simpleMessage("Politique de confidentialité"),
+    "prompt" : MessageLookupByLibrary.simpleMessage("RAPIDE"),
     "query_store_error_android" : MessageLookupByLibrary.simpleMessage("La requête a échoué, veuillez d\'abord vous connecter au Google Play Store."),
     "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("La requête a échoué, veuillez d\'abord vous connecter à l\'iTunes Store."),
     "ratingGoNow" : MessageLookupByLibrary.simpleMessage("ALLEZ MAINTENANT"),
@@ -117,6 +121,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week" : m8,
     "vip_week_desc" : m9,
     "vip_year" : m10,
-    "vip_year_desc" : m11
+    "vip_year_desc" : m11,
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Mauvaise réponse!")
   };
 }

@@ -44,10 +44,10 @@ class TranslationHelper {
       return provider.de;
     } else if (locale.toString().contains('es')) {
       return provider.es;
-    } else if (locale.toString().contains('zh_CN')) {
-      return provider.zhcn;
-    } else if (locale.toString().contains('zh')) {
+    } else if (locale.toString().contains('TW')) {
       return provider.zh;
+    } else if (locale.toString().contains('zh')) {
+      return provider.zhcn;
     } else if (locale.toString().contains('it')) {
       return provider.it;
     } else if (locale.toString().contains('tr')) {
@@ -78,8 +78,8 @@ class TranslationHelper {
       return Locale("de");
     } else if (locale.toString().contains('es')) {
       return Locale("es");
-    } else if (locale.toString().contains('zh_CN')) {
-      return Locale("zh_TW");
+    } else if (locale.toString().contains('TW')) {
+      return Locale("zh", "TW");
     } else if (locale.toString().contains('zh')) {
       return Locale("zh");
     } else if (locale.toString().contains('it')) {
@@ -95,16 +95,51 @@ class TranslationHelper {
 }
 
 String getFamilyName(BuildContext context) {
-  Locale locale = Localizations.localeOf(context);
+  Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+  if (locale == null) {
+    locale = Localizations.localeOf(context);
+  }
   var language = locale.toString();
+  debugPrint("language --> ${language}");
 
-  if (language.contains("ja") ||
-      language.contains("ru") ||
-      language.contains("ko") ||
-      language.contains("zh") ||
-      language.contains("zh_CN")) {
+  if (language.contains("ja") || language.contains("TW")) {
+    return "yuanTW";
+  } else if (language.contains("zh")) {
     return "yuan";
+  } else if (language.contains("ru") || language.contains("ko")) {
+    return "";
   } else {
     return "baloob";
+  }
+}
+
+FontWeight getFontWeight(BuildContext context) {
+  Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+  if (locale == null) {
+    locale = Localizations.localeOf(context);
+  }
+  var language = locale.toString();
+  if (language.contains("ru") || language.contains("ko")) {
+    return FontWeight.bold;
+  }
+  return null;
+}
+
+double getTextLength(BuildContext context) {
+  Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+  if (locale == null) {
+    locale = Localizations.localeOf(context);
+  }
+  var language = locale.toString();
+  if (language.contains("zh") || language.contains("TW") || language.contains("ko")) {
+    return 22.0;
+  } else if (language.contains("ja")) {
+    return 20.0;
+  } else if (language.contains("vi") || language.contains("pt")) {
+    return 12.0;
+  } else if (language.contains("fr")) {
+    return 10.0;
+  } else {
+    return 13.0;
   }
 }

@@ -53,6 +53,8 @@ class GameHelper {
 
   ///保存当前关卡数据
   static void saveCustomsPass(int customsPass) async {
+    debugPrint("saveCustomsPass --> $customsPass");
+
     var sp = await SpUtil.getInstance();
     sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
     //关卡打点

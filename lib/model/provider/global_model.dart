@@ -15,6 +15,8 @@ class GlobalModel with ChangeNotifier {
 
   int tipCount;
 
+  String tipChangeStr = "";
+
   set isVibration(bool b) {
     this._isVibration = b;
     logic.changeVibration(b);

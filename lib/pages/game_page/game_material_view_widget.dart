@@ -32,7 +32,7 @@ class _GameMaterialViewWidgetState extends State<GameMaterialViewWidget> {
 //      if (model.isShowHitAnimation() && isRelease) {
 //        MusicPlayUtil.onceVibration(context);
 //      }
-      return AnimatedSwitcher(
+      return model.gameProfile?.animationEffect == null ? Container() : AnimatedSwitcher(
         key: model.gameEffectKey,
         transitionBuilder: (child, transitions) {
           return MySlideTransition(
@@ -42,9 +42,7 @@ class _GameMaterialViewWidgetState extends State<GameMaterialViewWidget> {
           );
         },
         duration: Duration(milliseconds: 250),
-        child: model.gameProfile?.animationEffect == null
-            ? SizedBox.shrink()
-            : Container(
+        child: Container(
           alignment: Alignment.center,
           key: ValueKey("level ${model.customsPass}"),
           child: _isFlrAnimation(model.gameProfile?.animationEffect)

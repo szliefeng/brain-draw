@@ -72,5 +72,9 @@
   "wrongAnswer": "Trả lời sai!",
   "correctButWrongLocation": "Đúng, nhưng sai vị trí!",
   "Takes1PropsToSkipLevel": "Phải mất 1 đạo cụ để bỏ\nqua cấp độ",
-  "setting_language": "Ngôn ngữ"
+  "setting_language": "Ngôn ngữ",
+  "iCan": "TÔI CÓ THỂ!",
+  "go": "GO",
+  "prompt": "LỜI NHẮC",
+  "pleaseWait": "Đang tải..."
 }

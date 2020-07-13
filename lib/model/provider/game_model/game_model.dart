@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
@@ -10,6 +12,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:oktoast/oktoast.dart';
 
 import 'package:provider/provider.dart';
 
@@ -22,6 +25,7 @@ import 'package:bestBrain/utils/tflite_utils.dart';
 
 import 'package:flutter_umplus/flutter_umplus.dart';
 
+import '../../../utils/translation_helper.dart';
 import '../global_model.dart';
 
 class GameModel with ChangeNotifier implements PaintBoardListener {
@@ -36,7 +40,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///关卡
   int _customsPass = 0;
 
-  ///提示次数,下一关时自动设置两次，次数用完就不能继续提示。
+  ///提示次数,下一关时自动重新设置，次数用完就不能继续提示。
   int _hintCount = hintCountConfig;
 
   GameProfileBean _gameProfile;
@@ -47,7 +51,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   Timer _timer;
 
-  GameModel(BuildContext context) {
+  List resultList;
+  List answer;
+  Uint8List detectImage;
+  bool isContains;
+
+  BuildContext context;
+
+  GameModel(this.context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     this.gameDrawAnswerModel = Provider.of<GameDrawAnswerModel>(context, listen: false);
@@ -85,10 +96,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///下一个关卡
-  void nextLevel(BuildContext context) async {
+  void nextLevel() async {
     if (_isAllPassCustoms) {
       ///表示已通关。
       umengEvent(name: "have_customs_clearance");
+      GameHelper.saveCustomsPass(gameProfileList.length);
       PageConfig.instance.startGameCompletePage(context, replace: true);
       return;
     }
@@ -97,6 +109,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       await showRatingDialog(context);
     }
 
+    //恢复默认配置，并且加载下一关的数据
     _gameStatus = GameStatus.normal;
     _customsPass++;
     GameHelper.saveCustomsPass(_customsPass);
@@ -114,11 +127,36 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     ui.Image image = await paintBoardModel.getDetectImage();
 
-    _tfliteUtils?.detectImage(image, paintIndex, _checkResult);
+    if (TEST_DETECT) {
+      var bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      detectImage = bytes.buffer.asUint8List();
+      notifyListeners();
+    }
+
+    _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold, _checkResult);
   }
 
   ///检查结果
-  void _checkResult(List recognitions) {
+  void _checkResult(List recognitions) async {
+    if (TEST_DETECT) {
+      answer = List.from(_gameProfile.answer);
+
+      resultList = [];
+      for (var json in recognitions) {
+        var text = await TranslationHelper.translation(context, json['label']);
+        var map = Map.from(json);
+        map['label'] += ' -> $text';
+        resultList.add(map);
+      }
+
+      for (int i = 0; i < answer.length; i++) {
+        var text = await TranslationHelper.translation(context, answer[i]);
+        answer[i] += ' -> $text';
+      }
+
+      notifyListeners();
+    }
+
     List list = recognitions.map((result) => result['label']).toList().cast();
     debugPrint("list --> $list");
 
@@ -140,22 +178,25 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       }
     }
 
-    if (isContains) {
-      ///表示答案正确
-      FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
-      _gameStatus = GameStatus.correct;
-      paintBoardModel.lock = true;
-      _hintCount = hintCountConfig;
-      onClear();
-      gameDrawAnswerModel.notifyListeners();
-    } else {
-      ///表示答案错误
-      umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
-      gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
-      _gameStatus = GameStatus.error;
+    if (TEST_DETECT) {
+      this.isContains = isContains;
+      showToast('$isContains');
       notifyListeners();
-      if (_hintCount == 0) {
-        gameDrawAnswerModel.reduceAfterErrorCount();
+    } else {
+      if (isContains) {
+        ///表示答案正确
+        FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
+        _gameStatus = GameStatus.correct;
+        paintBoardModel.lock = true;
+        _hintCount = hintCountConfig;
+        onClear();
+        gameDrawAnswerModel.notifyListeners();
+      } else {
+        ///表示答案错误
+        umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
+        gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
+        _gameStatus = GameStatus.error;
+        notifyListeners();
       }
     }
   }
@@ -167,41 +208,64 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     gameDrawTipModel.drawTipStatus = DrawTipStatus.noTip;
   }
 
+  DateTime _lassPressedAt;
+
   ///使用提示
   Future<bool> usingTips(BuildContext context) async {
+    //关卡等于0，此时不需要提示
     if (_customsPass == 0) {
       return false;
     }
-    if (_hintCount == 0) {
-      if (gameDrawAnswerModel.afterErrorCount == 0 && !gameDrawAnswerModel.showAnswer) {
-        gameDrawAnswerModel.showAnswer = true;
-        gameDrawAnswerModel.notifyListeners();
-        notifyListeners();
-        return true;
-      }
-      umengEvent(name: "no_more_tips");
+
+    //防抖功能，防止用户快速点击
+    if (_lassPressedAt != null && DateTime.now().difference(_lassPressedAt) < Duration(milliseconds: 500)) {
       return false;
     }
+    _lassPressedAt = DateTime.now();
 
-    var bool = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(1);
-    if (bool) {
-      ///表示可以使用tip提示
-      return _hintSuccess();
+    //能否使用提示，当提示还剩一次时显示跳过。跳过不需要扣除道具。
+    var isSkip;
+    if (_hintCount == 1) {
+      isSkip = true;
     } else {
-      PageConfig.instance.startStorePage(context);
+      isSkip = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(1);
+    }
+
+    if (isSkip) {
+      //表示可以使用tip提示
+      return _hintSuccess(context);
+    } else {
+      //是否成功看完激励广告。
+      var isReward = await showPromptDialog(context);
+      if (isReward) {
+        return _hintSuccess(context);
+      }
     }
 
     return false;
   }
 
   /// 提示答案
-  bool _hintSuccess() {
+  bool _hintSuccess(BuildContext context) {
     _hintCount--;
     gameDrawAnswerModel.notifyListeners();
+
+    //提示成功后，状态不应该标注为错误，并且应该取消当前这次识别
+    _gameStatus = GameStatus.normal;
+    paintBoardModel.cancelDetectImage();
+    notifyListeners();
+
+    //打点
+    umengEvent(name: "game_using_tips_v3", label: "${_gameProfile.umentTag} using hint ${3 - _hintCount}");
 
     //提示机会已经用完，此时清除用户画板。
     if (_hintCount == 0) {
       onClear();
+
+      //跳过下一关
+      debugPrint("跳过下一关");
+      successLevelDotEvent();
+      nextLevel();
     }
     return true;
   }
@@ -218,23 +282,17 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   String lightAnimationName() {
-    if ((_gameStatus == GameStatus.error && _hintCount != 0) ||
-        (_gameStatus == GameStatus.error &&
-            _hintCount == 0 &&
-            gameDrawAnswerModel.afterErrorCount == 0 &&
-            !gameDrawAnswerModel.showAnswer)) {
-      //表示错误状态，但还未使用第一次提示,或者错误状态下已经使用第一次提示了，且第二次提示已经亮起。
-      debugPrint("lightAnimationName --> shake");
-      return "shake";
-    } else if ((_hintCount == 0 && gameDrawAnswerModel.afterErrorCount != 0) ||
-        (_hintCount == 0 && gameDrawAnswerModel.showAnswer)) {
-      //表示第一次提示已经使用，且还未到第二次提示使用时机,或者第一次提示和第二次提示已经都使用
-      debugPrint("ightAnimationName --> null");
-      return "light bulb";
-    } else {
-      debugPrint("ightAnimationName --> static");
+    if (_hintCount == 3) {
+      debugPrint("animat static");
       return "static";
+    } else if (_hintCount == 2) {
+      debugPrint("animat light bulb");
+      return "light bulb";
+    } else if (_hintCount == 1) {
+      debugPrint("animat Switch");
+      return "Switch";
     }
+    return "";
   }
 
   @override

@@ -33,10 +33,10 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Best Brain`
+  /// `Brain Draw`
   String get app_name {
     return Intl.message(
-      'Best Brain',
+      'Brain Draw',
       name: 'app_name',
       desc: '',
       args: [],
@@ -768,6 +768,46 @@ class S {
     return Intl.message(
       'Language',
       name: 'setting_language',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I CAN!`
+  String get iCan {
+    return Intl.message(
+      'I CAN!',
+      name: 'iCan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `GO`
+  String get go {
+    return Intl.message(
+      'GO',
+      name: 'go',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `PROMPT`
+  String get prompt {
+    return Intl.message(
+      'PROMPT',
+      name: 'prompt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please wait...`
+  String get pleaseWait {
+    return Intl.message(
+      'Please wait...',
+      name: 'pleaseWait',
       desc: '',
       args: [],
     );

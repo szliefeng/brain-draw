@@ -74,7 +74,7 @@ class _SkipDialog extends StatelessWidget {
                                 Image.asset(R.assetsImagesStoreLightBulb, width: 71, height: 71),
                                 Text(
                                   "X2",
-                                  style: TextStyle(fontSize: 56, fontFamily: getFamilyName(context), color: Colors.black),
+                                  style: TextStyle(fontSize: 56, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context), color: Colors.black),
                                 )
                               ],
                             ),
@@ -85,7 +85,7 @@ class _SkipDialog extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 18,
                                 color: Colors.black,
-                                fontFamily: getFamilyName(context),
+                                fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
                               ),
                             ),
                             SizedBox(height: 10),
@@ -107,7 +107,7 @@ class _SkipDialog extends StatelessWidget {
                                   text: S.of(context).skip,
                                   fontSize: 22,
                                   strokeWidth: 2,
-                                  fontFamily: getFamilyName(context),
+                                  fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
                                 ),
                               ),
                             )

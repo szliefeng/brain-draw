@@ -41,8 +41,8 @@ android {
         applicationId "com.game.brain.draw"
         minSdkVersion 19
         targetSdkVersion 28
-        versionCode 6
-        versionName '0.8.3'
+        versionCode 7
+        versionName '0.8.4.test'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         ndk {
@@ -100,7 +100,7 @@ dependencies {
 
     implementation 'androidx.multidex:multidex:2.0.1'
 
-    api(name: 'SDK_qxplay_windhunter_5017', ext: 'aar')
+    api(name: 'SDK_eyewind_ew_5017', ext: 'aar')
     api 'com.fineboost.sdk:core:1.0.1'
     api 'com.google.android.gms:play-services-analytics:17.0.0'
     implementation 'com.android.installreferrer:installreferrer:1.1.2'

@@ -1,5 +1,5 @@
 {
-  "app_name": "Best Brain",
+  "app_name": "Brain Draw",
   "dialog_permission_not_now": "不是现在",
   "dialog_permission_open_settings": "打开设置",
   "dialog_permission_title": "该功能需要使用 {permission_name}",
@@ -72,5 +72,9 @@
   "wrongAnswer": "错误的答案!",
   "correctButWrongLocation": "正确，但是位置错误!",
   "Takes1PropsToSkipLevel": "跳过这个关卡需要{count}个道具",
-  "setting_language": "語言"
+  "setting_language": "语言",
+  "iCan": "我可以!",
+  "go": "GO",
+  "prompt": "提示",
+  "pleaseWait": "加载中..."
 }
