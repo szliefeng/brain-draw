@@ -100,6 +100,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if (_isAllPassCustoms) {
       ///表示已通关。
       umengEvent(name: "have_customs_clearance");
+      GameHelper.saveCustomsPass(gameProfileList.length);
       PageConfig.instance.startGameCompletePage(context, replace: true);
       return;
     }
@@ -234,7 +235,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //表示可以使用tip提示
       return _hintSuccess(context);
     } else {
-      showPromptDialog(context);
+      //是否成功看完激励广告。
+      var isReward = await showPromptDialog(context);
+      if (isReward) {
+        return _hintSuccess(context);
+      }
     }
 
     return false;
@@ -318,5 +323,4 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   int get hintCount => _hintCount;
-
 }
