@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -68,7 +69,8 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
       onWillPop: () async {
         Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
         Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
-        return true;
+        PageConfig.instance.startHomePage(context);
+        return false;
       },
       child: Scaffold(
         resizeToAvoidBottomPadding: false,

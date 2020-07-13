@@ -38,18 +38,23 @@ class GameCompletePage extends StatelessWidget {
                   fontSize: 28,
                   strokeWidth: 1,
                   secondColor: Colors.black,
-                  fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
+                  fontWeight: getFontWeight(context),
+                  fontFamily: getFamilyName(context),
                 ),
                 Text(
                   S.of(context).game_complete_stay_tuned,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontWeight: getFontWeight(context), fontFamily: getFamilyName(context), fontSize: 19, color: Colors.black),
+                  style: TextStyle(
+                      fontWeight: getFontWeight(context),
+                      fontFamily: getFamilyName(context),
+                      fontSize: 19,
+                      color: Colors.black),
                 ),
                 SizedBox(height: 50),
                 GestureDetector(
                   onTap: () async {
                     Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
-                    Navigator.of(context).pop();
+                    PageConfig.instance.startHomePage(context);
                   },
                   child: Container(
                     width: 259,
@@ -60,7 +65,8 @@ class GameCompletePage extends StatelessWidget {
                     child: StrokeTextWidget(
                       text: S.of(context).backHome,
                       fontSize: 28,
-                      fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
+                      fontWeight: getFontWeight(context),
+                      fontFamily: getFamilyName(context),
                     ),
                   ),
                 ),

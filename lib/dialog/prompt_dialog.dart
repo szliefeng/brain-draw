@@ -89,8 +89,8 @@ class __PromptDialogState extends State<_PromptDialog> {
                                 MusicPlayUtil.playButtonMusic(context);
                                 var bool = await showRewarded(context);
                                 if (bool) {
-                                  Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1);
-                                  Navigator.of(context).pop();
+//                                  Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1);
+                                  Navigator.of(context).pop(bool);
                                 }
                               },
                               child: Selector<AdMobModel, bool>(
@@ -139,7 +139,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                               onTap: () {
                                 umengEvent(name: "prompt_start_store");
                                 MusicPlayUtil.playButtonMusic(context);
-                                Navigator.of(context).pop();
+                                Navigator.of(context).pop(false);
                                 PageConfig.instance.startStorePage(context);
                               },
                               child: Container(
@@ -176,7 +176,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                   onTap: () {
                     umengEvent(name: "prompt_close");
                     MusicPlayUtil.playButtonMusic(context);
-                    Navigator.of(context).pop();
+                    Navigator.of(context).pop(false);
                   },
                   width: 44,
                   height: 44,

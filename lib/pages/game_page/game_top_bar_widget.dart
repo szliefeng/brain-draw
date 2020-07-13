@@ -1,5 +1,4 @@
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/dialog/store_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
@@ -28,7 +27,7 @@ class GameTopBarWidget extends StatelessWidget {
                 Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
                 await showInterstitialFuture(context);
                 Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
-                Navigator.of(context).pop();
+                PageConfig.instance.startHomePage(context);
               },
               scale: 0.9,
               width: 56,

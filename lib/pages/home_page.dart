@@ -159,6 +159,7 @@ class _HomePageState extends State<HomePage> {
     MusicPlayUtil.playButtonMusic(context);
     var sp = await SpUtil.getInstance();
     int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+    debugPrint("customsPass --> $customsPass");
     if (customsPass == gameProfileList.length) {
       ///表示已通关
       PageConfig.instance.startGameCompletePage(context);

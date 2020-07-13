@@ -3,7 +3,10 @@ import 'dart:async';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
@@ -28,8 +31,16 @@ class _SplashPageState extends State<SplashPage> {
 //    if(!isRelease){
 //      UmengLevelHelper.generateLevel(context);
 //    }
-    Future.delayed(Duration(milliseconds: 2000), () {
-      PageConfig.instance.startHomePage(context);
+    Future.delayed(Duration(milliseconds: 2000), () async {
+//      PageConfig.instance.startHomePage(context);
+      var sp = await SpUtil.getInstance();
+      int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+      if (customsPass == gameProfileList.length) {
+        ///表示已通关
+        PageConfig.instance.startGameCompletePage(context);
+      } else {
+        PageConfig.instance.startGamePage(context);
+      }
     });
   }
 
@@ -52,7 +63,11 @@ class _SplashPageState extends State<SplashPage> {
               children: [
                 Text(
                   S.of(context).app_name,
-                  style: TextStyle(fontSize: 20, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+                  style: TextStyle(
+                      fontSize: 20,
+                      color: Colors.black,
+                      fontWeight: getFontWeight(context),
+                      fontFamily: getFamilyName(context)),
                 ),
                 SizedBox(height: 5),
                 Text(
