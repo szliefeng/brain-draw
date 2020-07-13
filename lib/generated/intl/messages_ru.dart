@@ -1,0 +1,117 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a ru locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'ru';
+
+  static m0(count) => "Чтобы пропустить \nthe уровень, требуется ${count} реквизит";
+
+  static m1(app_name, permission_name) => "в настройках телефона нажмите \"${app_name}\"и включите ${permission_name}";
+
+  static m2(permission_name) => "Эта функция требует доступа ${permission_name}";
+
+  static m3(level) => "УРОВЕНЬ ${level}";
+
+  static m4(price) => "3 дня бесплатно, затем ${price}/год, вы можете \nunsubscribe в любое время.";
+
+  static m5(price) => "1 МЕСЯЦ ${price}";
+
+  static m6(price) => "3 дня бесплатно, затем 1 месяц ${price}";
+
+  static m7(price) => "${price}";
+
+  static m8(price) => "1 НЕДЕЛЯ ${price}";
+
+  static m9(price) => "3 дня бесплатно, затем ${price} в неделю";
+
+  static m10(price) => "1 ГОДА ${price}";
+
+  static m11(price) => "3 дня бесплатно, затем 1 год ${price}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static _notInlinedMessages(_) => <String, Function> {
+    "OK" : MessageLookupByLibrary.simpleMessage("ЛАДНО"),
+    "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Удалить скидку с рекламы"),
+    "Success" : MessageLookupByLibrary.simpleMessage("Успех"),
+    "Takes1PropsToSkipLevel" : m0,
+    "ad_not_ready" : MessageLookupByLibrary.simpleMessage("объявление не готово"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
+    "backHome" : MessageLookupByLibrary.simpleMessage("ДОМОЙ"),
+    "buy" : MessageLookupByLibrary.simpleMessage("пока"),
+    "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("Не удается подключиться к Google Play Store"),
+    "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("Не удается подключиться к iTunes Store"),
+    "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("Правильное, но неправильное местоположение!"),
+    "dialog_permission_content" : m1,
+    "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("Не сейчас"),
+    "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("Открыть настройки"),
+    "dialog_permission_title" : m2,
+    "double_pop_tip" : MessageLookupByLibrary.simpleMessage("Пожалуйста, еще раз, чтобы выйти из приложения"),
+    "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "game_clear" : MessageLookupByLibrary.simpleMessage("ЧИСТО"),
+    "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Более захватывающе разрабатывается,\nтак что следите за обновлениями”"),
+    "game_hint" : MessageLookupByLibrary.simpleMessage("ПОДСКАЗКА"),
+    "game_level" : m3,
+    "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
+    "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Просто нарисуйте, что \nотсутствует"),
+    "loading" : MessageLookupByLibrary.simpleMessage("загрузка ..."),
+    "lock_tip" : m4,
+    "network_error" : MessageLookupByLibrary.simpleMessage("Сеть недоступна"),
+    "next" : MessageLookupByLibrary.simpleMessage("СЛЕДУЮЩИЙ"),
+    "noAds" : MessageLookupByLibrary.simpleMessage("Нет рекламы"),
+    "noMoreTips" : MessageLookupByLibrary.simpleMessage("больше никаких советов!"),
+    "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Объявление недоступно, повторите попытку после проверки сети"),
+    "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("Вы в настоящее время не имеете права разблокировать"),
+    "others" : MessageLookupByLibrary.simpleMessage("другие"),
+    "passAll" : MessageLookupByLibrary.simpleMessage("Пройти все"),
+    "privacy" : MessageLookupByLibrary.simpleMessage("Политика конфиденциальности"),
+    "query_store_error_android" : MessageLookupByLibrary.simpleMessage("Запрос не выполнен, сначала войдите в Google Play Store."),
+    "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("Запрос не выполнен, сначала войдите в iTunes Store."),
+    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("Идти сейчас"),
+    "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("если вам нравится наше приложение, пожалуйста, уделите ему некоторое время."),
+    "remove_ads" : MessageLookupByLibrary.simpleMessage("УБРАТЬ РЕКЛАМУ"),
+    "restore_error" : MessageLookupByLibrary.simpleMessage("Новая покупка не найдена"),
+    "restore_purchase" : MessageLookupByLibrary.simpleMessage("Восстановить покупку"),
+    "restore_success" : MessageLookupByLibrary.simpleMessage("Восстановление покупки успешно"),
+    "setting_feedback" : MessageLookupByLibrary.simpleMessage("Обратная связь"),
+    "setting_language" : MessageLookupByLibrary.simpleMessage("язык"),
+    "setting_music" : MessageLookupByLibrary.simpleMessage("Музыка"),
+    "setting_rating" : MessageLookupByLibrary.simpleMessage("Рейтинг"),
+    "setting_set_up" : MessageLookupByLibrary.simpleMessage("НАСТРОИТЬ"),
+    "share" : MessageLookupByLibrary.simpleMessage("поделиться"),
+    "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Подписанный пользователь имеет неограниченный доступ к сервисам. \n* Оплата будет списана с аккаунта Google Play при подтверждении покупки. \n* Подписка автоматически продлевается в течение 24 часов до окончания текущего периода подписки. \n* вы можете управлять подписками и отменять их в настройках учетной записи Google Play \n* Подпиской можно управлять, а автоматическое продление можно отключить, перейдя в настройки учетной записи пользователя после покупки. \n* Любая неиспользованная часть бесплатного пробного периода, если предлагается, будет аннулирован, когда пользователь приобретает подписку на эту публикацию, где это применимо. "),
+    "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Подписанный пользователь имеет неограниченный доступ к услугам. \n* Оплата будет списана с учетной записи iTunes при подтверждении покупки. \n* Подписка автоматически продлевается в течение 24 часов до окончания текущего периода подписки. \n* вы можете управлять подписками и отменять их в настройках учетной записи магазина приложений \n* Подпиской можно управлять, а автоматическое продление можно отключить, перейдя в настройки учетной записи пользователя после покупки. \n* Любая неиспользованная часть бесплатного пробного периода, если предлагается , будет аннулирован, когда пользователь приобретает подписку на эту публикацию, где это применимо. "),
+    "skip" : MessageLookupByLibrary.simpleMessage("Пропустить"),
+    "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Вы открываете мир с дырой в мозгу"),
+    "startAgain" : MessageLookupByLibrary.simpleMessage("НАЧАТЬ СНОВА"),
+    "store" : MessageLookupByLibrary.simpleMessage("МАГАЗИН"),
+    "successfully" : MessageLookupByLibrary.simpleMessage("Успешно сохранено!"),
+    "terms" : MessageLookupByLibrary.simpleMessage("Условия предоставления услуг"),
+    "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
+    "upgrade" : MessageLookupByLibrary.simpleMessage("ОБНОВИТЬ"),
+    "vip_features" : MessageLookupByLibrary.simpleMessage("Доступ ко всем функциям\nУдалить все объявления"),
+    "vip_month" : m5,
+    "vip_month_desc" : m6,
+    "vip_remove_ad" : m7,
+    "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Вы стали VIP-пользователем."),
+    "vip_week" : m8,
+    "vip_week_desc" : m9,
+    "vip_year" : m10,
+    "vip_year_desc" : m11,
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Неправильный ответ!")
+  };
+}

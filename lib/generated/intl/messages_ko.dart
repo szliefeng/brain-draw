@@ -1,0 +1,123 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a ko locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'ko';
+
+  static m0(count) => "레벨을 건너 뛰려면 ${count} 소품이 필요합니다";
+
+  static m1(app_name, permission_name) => "전화 설정에서 \"${app_name}\"을 탭하고 ${permission_name}을 켭니다.";
+
+  static m2(permission_name) => "이 기능은 ${permission_name} 액세스 권한이 필요합니다";
+
+  static m3(level) => "수평 ${level}";
+
+  static m4(price) => "3 일 무료, 그 다음에 ${price} / 년, 언제든지 구독 취소 할 수 있습니다.";
+
+  static m5(price) => "1 개월 ${price}";
+
+  static m6(price) => "3 일 무료, 1 개월 ${price}";
+
+  static m7(price) => "${price}";
+
+  static m8(price) => "1 WEEK ${price}";
+
+  static m9(price) => "3 일 무료, 주당 ${price}";
+
+  static m10(price) => "1 년 ${price}";
+
+  static m11(price) => "3 일 무료, 1 년 ${price}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static _notInlinedMessages(_) => <String, Function> {
+    "OK" : MessageLookupByLibrary.simpleMessage("그래"),
+    "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("광고 할인 제거"),
+    "Success" : MessageLookupByLibrary.simpleMessage("성공"),
+    "Takes1PropsToSkipLevel" : m0,
+    "ad_not_ready" : MessageLookupByLibrary.simpleMessage("광고가 준비되지 않았습니다"),
+    "already_owned" : MessageLookupByLibrary.simpleMessage("이미 소유"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
+    "backHome" : MessageLookupByLibrary.simpleMessage("집으로 돌아가"),
+    "buy" : MessageLookupByLibrary.simpleMessage("구매"),
+    "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("Google Play 스토어에 연결할 수 없습니다"),
+    "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("iTunes Store에 연결할 수 없습니다"),
+    "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("정확하지만 잘못된 위치!"),
+    "dialog_permission_content" : m1,
+    "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("지금은 아님"),
+    "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("열기 설정"),
+    "dialog_permission_title" : m2,
+    "double_pop_tip" : MessageLookupByLibrary.simpleMessage("응용 프로그램을 종료하려면 다시 한 번"),
+    "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "game_clear" : MessageLookupByLibrary.simpleMessage("명확한"),
+    "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“더 흥미 진진한 개발이 진행중입니다."),
+    "game_hint" : MessageLookupByLibrary.simpleMessage("힌트"),
+    "game_level" : m3,
+    "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
+    "invitationLetter" : MessageLookupByLibrary.simpleMessage("초대 편지"),
+    "justDrawMissing" : MessageLookupByLibrary.simpleMessage("빠진 것을 그립니다"),
+    "loading" : MessageLookupByLibrary.simpleMessage("로드 중 ..."),
+    "lock_tip" : m4,
+    "network_error" : MessageLookupByLibrary.simpleMessage("네트워크를 사용할 수 없음"),
+    "next" : MessageLookupByLibrary.simpleMessage("다음"),
+    "noAds" : MessageLookupByLibrary.simpleMessage("광고 없음"),
+    "noMoreTips" : MessageLookupByLibrary.simpleMessage("더 이상 팁이 없습니다!"),
+    "no_ad_tip" : MessageLookupByLibrary.simpleMessage("광고를 사용할 수 없습니다. 네트워크를 확인한 후 다시 시도하십시오"),
+    "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("현재 잠금을 해제 할 수 없습니다"),
+    "others" : MessageLookupByLibrary.simpleMessage("기타"),
+    "passAll" : MessageLookupByLibrary.simpleMessage("모두 전달"),
+    "permission_camera" : MessageLookupByLibrary.simpleMessage("카메라"),
+    "permission_photos" : MessageLookupByLibrary.simpleMessage("사진"),
+    "permission_storage" : MessageLookupByLibrary.simpleMessage("저장"),
+    "privacy" : MessageLookupByLibrary.simpleMessage("개인 정보 보호 정책"),
+    "query_store_error_android" : MessageLookupByLibrary.simpleMessage("조회에 실패했습니다. 먼저 Google Play 스토어에 로그인하십시오."),
+    "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("조회에 실패했습니다. 먼저 iTunes Store에 로그인하십시오."),
+    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("지금 이동"),
+    "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("당신이 우리의 응용 프로그램을 좋아한다면,\n그것을 평가하기 위해 잠시 시간을 내십시오."),
+    "remove_ads" : MessageLookupByLibrary.simpleMessage("ADM 제거"),
+    "restore_error" : MessageLookupByLibrary.simpleMessage("새 구매를 찾을 수 없습니다"),
+    "restore_purchase" : MessageLookupByLibrary.simpleMessage("구매 복구"),
+    "restore_success" : MessageLookupByLibrary.simpleMessage("구매 성공 복원"),
+    "setting_feedback" : MessageLookupByLibrary.simpleMessage("피드백"),
+    "setting_language" : MessageLookupByLibrary.simpleMessage("언어"),
+    "setting_music" : MessageLookupByLibrary.simpleMessage("음악"),
+    "setting_rating" : MessageLookupByLibrary.simpleMessage("등급"),
+    "setting_set_up" : MessageLookupByLibrary.simpleMessage("설정"),
+    "share" : MessageLookupByLibrary.simpleMessage("공유"),
+    "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* 가입 한 사용자는 서비스에 무제한으로 액세스 할 수 있습니다. \n* 구매 확인시 Google Play 계정으로 요금이 청구됩니다. \n* 현재 가입 기간이 끝나기 24 시간 이내에 가입이 자동 갱신됩니다. \n* Google Play 계정 설정에서 구독을 관리하고 취소 할 수 있습니다. \n* 구입 후 사용자의 계정 설정으로 이동하여 구독을 관리하고 자동 갱신을 해제 할 수 있습니다. \n* 무료 평가판 기간 중 사용하지 않은 부분은 제공되는 경우 사용자가 해당 게시에 대한 구독을 구매할 경우 효력을 상실합니다. "),
+    "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* 가입 한 사용자는 서비스에 무제한 액세스 할 수 있습니다. \n* 구매 확인시 iTunes 계정으로 요금이 청구됩니다. \n* 현재 가입 기간이 끝나기 24 시간 이내에 가입이 자동 갱신됩니다. \n* 앱 스토어 계정 설정에서 구독을 관리하고 취소 할 수 있습니다. \n* 구입 후 사용자의 계정 설정으로 이동하여 구독을 관리하고 자동 갱신을 해제 할 수 있습니다. \n* 무료 평가판 기간 중 사용하지 않은 부분은 제공되는 경우 , 사용자가 해당 출판물에 대한 구독을 구매하면 효력을 상실합니다. "),
+    "skip" : MessageLookupByLibrary.simpleMessage("건너 뛰기"),
+    "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("당신은 두뇌 구멍으로 세상을 엽니 다"),
+    "startAgain" : MessageLookupByLibrary.simpleMessage("다시 시작"),
+    "store" : MessageLookupByLibrary.simpleMessage("저장"),
+    "successfully" : MessageLookupByLibrary.simpleMessage("성공적으로 저장되었습니다!"),
+    "terms" : MessageLookupByLibrary.simpleMessage("서비스 약관"),
+    "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
+    "upgrade" : MessageLookupByLibrary.simpleMessage("업그레이드"),
+    "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
+    "vip_features" : MessageLookupByLibrary.simpleMessage("모든 기능에 액세스 \n 모든 광고 제거"),
+    "vip_month" : m5,
+    "vip_month_desc" : m6,
+    "vip_remove_ad" : m7,
+    "vip_user_tip" : MessageLookupByLibrary.simpleMessage("VIP 사용자가되었습니다."),
+    "vip_week" : m8,
+    "vip_week_desc" : m9,
+    "vip_year" : m10,
+    "vip_year_desc" : m11,
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("답이 잘못되었습니다!")
+  };
+}

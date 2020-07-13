@@ -1,0 +1,119 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a vi locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'vi';
+
+  static m0(count) => "Phải mất 1 đạo cụ để bỏ\nqua cấp độ";
+
+  static m1(app_name, permission_name) => "trong cài đặt điện thoại, nhấn \"${app_name}\"và bật ${permission_name}";
+
+  static m2(permission_name) => "Tính năng này yêu cầu quyền truy cập ${permission_name}";
+
+  static m3(level) => "LEVEL ${level}";
+
+  static m4(price) => "3 ngày miễn phí, sau đó ${price} / năm, bạn có thể đăng ký bất cứ lúc nào.";
+
+  static m5(price) => "1 THÁNG ${price}";
+
+  static m6(price) => "3 ngày miễn phí, sau đó 1 tháng ${price}";
+
+  static m7(price) => "${price}";
+
+  static m8(price) => "1 TUẦN ${price}";
+
+  static m9(price) => "3 ngày miễn phí, sau đó ${price} mỗi tuần";
+
+  static m10(price) => "1 NĂM ${price}";
+
+  static m11(price) => "3 ngày miễn phí, sau đó 1 năm ${price}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static _notInlinedMessages(_) => <String, Function> {
+    "OK" : MessageLookupByLibrary.simpleMessage("Ừ"),
+    "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Xóa quảng cáo giảm giá"),
+    "Success" : MessageLookupByLibrary.simpleMessage("Thành công"),
+    "Takes1PropsToSkipLevel" : m0,
+    "ad_not_ready" : MessageLookupByLibrary.simpleMessage("quảng cáo chưa sẵn sàng"),
+    "already_owned" : MessageLookupByLibrary.simpleMessage("Đã sở hữu"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
+    "backHome" : MessageLookupByLibrary.simpleMessage("TRỞ LẠI TRANG CHỦ"),
+    "buy" : MessageLookupByLibrary.simpleMessage("MUA"),
+    "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("Không thể kết nối với Cửa hàng Google Play"),
+    "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("Không thể kết nối với iTunes Store"),
+    "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("Đúng, nhưng sai vị trí!"),
+    "dialog_permission_content" : m1,
+    "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("Không phải bây giờ"),
+    "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("Mở cài đặt"),
+    "dialog_permission_title" : m2,
+    "double_pop_tip" : MessageLookupByLibrary.simpleMessage("Xin vui lòng một lần nữa để thoát khỏi applicaion"),
+    "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "game_clear" : MessageLookupByLibrary.simpleMessage("RAR RÀNG"),
+    "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("Nhiều điều thú vị hơn đang được phát triển, vì vậy hãy tiếp tục theo dõi"),
+    "game_hint" : MessageLookupByLibrary.simpleMessage("GỢI Ý"),
+    "game_level" : m3,
+    "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
+    "invitationLetter" : MessageLookupByLibrary.simpleMessage("THƯ VIỆN ĐẦU TƯ"),
+    "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Chỉ cần vẽ những gì\ncòn thiếu"),
+    "loading" : MessageLookupByLibrary.simpleMessage("đang tải ..."),
+    "lock_tip" : m4,
+    "network_error" : MessageLookupByLibrary.simpleMessage("Mạng không khả dụng"),
+    "next" : MessageLookupByLibrary.simpleMessage("TIẾP THEO"),
+    "noAds" : MessageLookupByLibrary.simpleMessage("Không có quảng cáo"),
+    "noMoreTips" : MessageLookupByLibrary.simpleMessage("không còn lời khuyên nào nữa!"),
+    "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Quảng cáo không khả dụng, vui lòng thử lại sau khi kiểm tra mạng"),
+    "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("Bạn hiện không đủ điều kiện để mở khóa"),
+    "others" : MessageLookupByLibrary.simpleMessage("Những người khác"),
+    "passAll" : MessageLookupByLibrary.simpleMessage("Vượt qua tất cả"),
+    "permission_camera" : MessageLookupByLibrary.simpleMessage("máy ảnh"),
+    "permission_photos" : MessageLookupByLibrary.simpleMessage("ảnh"),
+    "permission_storage" : MessageLookupByLibrary.simpleMessage("lưu trữ"),
+    "privacy" : MessageLookupByLibrary.simpleMessage("Chính sách bảo mật"),
+    "query_store_error_android" : MessageLookupByLibrary.simpleMessage("Truy vấn không thành công, trước tiên hãy đăng nhập vào Cửa hàng Google Play."),
+    "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("Truy vấn thất bại, trước tiên hãy đăng nhập vào iTunes Store."),
+    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("ĐI NGAY"),
+    "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("nếu bạn thích ứng dụng của chúng tôi, xin vui\nlòng dành chút thời gian để đánh giá nó."),
+    "remove_ads" : MessageLookupByLibrary.simpleMessage("XÓA QUẢNG CÁO"),
+    "restore_error" : MessageLookupByLibrary.simpleMessage("Không tìm thấy giao dịch mua mới"),
+    "restore_purchase" : MessageLookupByLibrary.simpleMessage("Khôi phục mua hàng"),
+    "restore_success" : MessageLookupByLibrary.simpleMessage("Khôi phục thành công mua hàng"),
+    "setting_language" : MessageLookupByLibrary.simpleMessage("Ngôn ngữ"),
+    "share" : MessageLookupByLibrary.simpleMessage("Chia sẻ"),
+    "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Người dùng đã đăng ký có quyền truy cập không giới hạn vào các dịch vụ. \n* Thanh toán sẽ được tính vào Tài khoản Google Play khi mua hàng xác nhận. \n* Đăng ký tự động gia hạn trong vòng 24 giờ trước thời hạn đăng ký hiện tại. \n* bạn có thể quản lý và hủy đăng ký tại cài đặt tài khoản Google Play \n* Đăng ký có thể được quản lý và tự động gia hạn có thể được tắt bằng cách truy cập Cài đặt tài khoản của người dùng sau khi mua. \n* Bất kỳ phần nào không được sử dụng trong thời gian dùng thử miễn phí, nếu được cung cấp, sẽ bị mất khi người dùng mua đăng ký cho ấn phẩm đó, nếu có. "),
+    "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Người dùng đã đăng ký có quyền truy cập không giới hạn vào các dịch vụ. \n* Thanh toán sẽ được tính vào Tài khoản iTunes khi mua hàng xác nhận. \n* Đăng ký tự động gia hạn trong vòng 24 giờ trước thời hạn đăng ký hiện tại. \n* bạn có thể quản lý và hủy đăng ký tại cài đặt tài khoản của cửa hàng ứng dụng \n* Đăng ký có thể được quản lý và tự động gia hạn có thể được tắt bằng cách truy cập Cài đặt tài khoản của người dùng sau khi mua. \n* Bất kỳ phần nào chưa sử dụng trong thời gian dùng thử miễn phí, nếu được cung cấp , sẽ bị mất khi người dùng mua đăng ký cho ấn phẩm đó, nếu có. "),
+    "skip" : MessageLookupByLibrary.simpleMessage("NHẢY"),
+    "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Bạn mở thế giới với lỗ não"),
+    "startAgain" : MessageLookupByLibrary.simpleMessage("BẮT ĐẦU LẠI"),
+    "store" : MessageLookupByLibrary.simpleMessage("CỬA HÀNG"),
+    "successfully" : MessageLookupByLibrary.simpleMessage("Đã lưu thành công!"),
+    "terms" : MessageLookupByLibrary.simpleMessage("Điều khoản dịch vụ"),
+    "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
+    "upgrade" : MessageLookupByLibrary.simpleMessage("NÂNG CẤP"),
+    "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
+    "vip_features" : MessageLookupByLibrary.simpleMessage("Truy cập tất cả các tính năng \nXóa tất cả quảng cáo"),
+    "vip_month" : m5,
+    "vip_month_desc" : m6,
+    "vip_remove_ad" : m7,
+    "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Bạn đã trở thành người dùng VIP."),
+    "vip_week" : m8,
+    "vip_week_desc" : m9,
+    "vip_year" : m10,
+    "vip_year_desc" : m11,
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Trả lời sai!")
+  };
+}

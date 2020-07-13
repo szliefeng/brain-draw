@@ -1,0 +1,123 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a zh_TW locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'zh_TW';
+
+  static m0(count) => "跳過這個關卡需要${count}個道具";
+
+  static m1(app_name, permission_name) => "在手機設置裡找到 \"${app_name}\" 並且打開 ${permission_name}";
+
+  static m2(permission_name) => "該功能需要使用 ${permission_name}";
+
+  static m3(level) => "關卡 ${level}";
+
+  static m4(price) => "3天免費, 然後${price}/1年,你可以\n任何時間取消訂閱.";
+
+  static m5(price) => "1個月 ${price}";
+
+  static m6(price) => "3天免費, 之後1月 ${price}";
+
+  static m7(price) => "${price}";
+
+  static m8(price) => "1週 ${price}";
+
+  static m9(price) => "3天免費, 然後每週 ${price}";
+
+  static m10(price) => "1年 ${price}";
+
+  static m11(price) => "3天免費, 之後1年 ${price}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static _notInlinedMessages(_) => <String, Function> {
+    "OK" : MessageLookupByLibrary.simpleMessage("好"),
+    "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("去除廣告"),
+    "Success" : MessageLookupByLibrary.simpleMessage("成功"),
+    "Takes1PropsToSkipLevel" : m0,
+    "ad_not_ready" : MessageLookupByLibrary.simpleMessage("廣告還沒準備好"),
+    "already_owned" : MessageLookupByLibrary.simpleMessage("已經擁有"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("Best Brain"),
+    "backHome" : MessageLookupByLibrary.simpleMessage("回到主頁"),
+    "buy" : MessageLookupByLibrary.simpleMessage("買"),
+    "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("無法連接到Google Play商店"),
+    "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("無法連接iTunes商店"),
+    "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("正確，但是位置錯誤!"),
+    "dialog_permission_content" : m1,
+    "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("不是現在"),
+    "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("打開設置"),
+    "dialog_permission_title" : m2,
+    "double_pop_tip" : MessageLookupByLibrary.simpleMessage("請再一次退出應用"),
+    "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "game_clear" : MessageLookupByLibrary.simpleMessage("清除"),
+    "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“正在開發更多令人興奮的內容，\n敬請期待”"),
+    "game_hint" : MessageLookupByLibrary.simpleMessage("提示"),
+    "game_level" : m3,
+    "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
+    "invitationLetter" : MessageLookupByLibrary.simpleMessage("邀請函"),
+    "justDrawMissing" : MessageLookupByLibrary.simpleMessage("僅僅只需要畫出\n被隱藏的部分."),
+    "loading" : MessageLookupByLibrary.simpleMessage("加載中..."),
+    "lock_tip" : m4,
+    "network_error" : MessageLookupByLibrary.simpleMessage("網絡不可用"),
+    "next" : MessageLookupByLibrary.simpleMessage("下一關"),
+    "noAds" : MessageLookupByLibrary.simpleMessage("去除廣告"),
+    "noMoreTips" : MessageLookupByLibrary.simpleMessage("沒有更多的提示！"),
+    "no_ad_tip" : MessageLookupByLibrary.simpleMessage("廣告不可用，請檢查網絡後再試一次"),
+    "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("您當前還沒有達到解鎖的條件"),
+    "others" : MessageLookupByLibrary.simpleMessage("其他"),
+    "passAll" : MessageLookupByLibrary.simpleMessage("全部通過"),
+    "permission_camera" : MessageLookupByLibrary.simpleMessage("相機"),
+    "permission_photos" : MessageLookupByLibrary.simpleMessage("相冊"),
+    "permission_storage" : MessageLookupByLibrary.simpleMessage("存儲"),
+    "privacy" : MessageLookupByLibrary.simpleMessage("隱私政策"),
+    "query_store_error_android" : MessageLookupByLibrary.simpleMessage("查詢失敗, 請先登錄Google Play商店."),
+    "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("查詢失敗，請先登錄iTunes商店。"),
+    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("現在就去"),
+    "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("如果您喜歡我們的應用程序，\n請花點時間對其進行評分。"),
+    "remove_ads" : MessageLookupByLibrary.simpleMessage("去除廣告"),
+    "restore_error" : MessageLookupByLibrary.simpleMessage("沒有發現新的購買"),
+    "restore_purchase" : MessageLookupByLibrary.simpleMessage("恢復購買"),
+    "restore_success" : MessageLookupByLibrary.simpleMessage("恢復購買成功"),
+    "setting_feedback" : MessageLookupByLibrary.simpleMessage("反饋"),
+    "setting_language" : MessageLookupByLibrary.simpleMessage("Language"),
+    "setting_music" : MessageLookupByLibrary.simpleMessage("音樂"),
+    "setting_rating" : MessageLookupByLibrary.simpleMessage("評分"),
+    "setting_set_up" : MessageLookupByLibrary.simpleMessage("設置"),
+    "share" : MessageLookupByLibrary.simpleMessage("分享"),
+    "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* 訂閱用戶可以無限制地訪問服務. \n* 付款將在購買確認後記入Google Play賬戶. \n* 訂閱將在當前訂閱期結束前24小時內自動更新. \n* 你可以在Google Play賬戶設置中管理和取消訂閱\n* 訂閱可以管理和自動更新可以關閉通過進入用戶的帳戶設置後購買. \n* 免費試用期內任何未使用的部分，如果提供，將在用戶購買該出版物的訂閱時被沒收."),
+    "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* 訂閱用戶可以無限制地訪問服務. \n* 購買確認後，付款將被記入iTunes賬戶. \n* 訂閱將在當前訂閱期結束前24小時內自動更新. \n*你可以在App Store賬戶設置中管理和取消訂閱\n* 訂閱可以管理和自動更新可以關閉通過進入用戶的帳戶設置後購買. \n* 免費試用期內任何未使用的部分，如果提供，將在用戶購買該出版物的訂閱時被沒收."),
+    "skip" : MessageLookupByLibrary.simpleMessage("跳過"),
+    "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("你將用腦洞打開世界."),
+    "startAgain" : MessageLookupByLibrary.simpleMessage("重新開始"),
+    "store" : MessageLookupByLibrary.simpleMessage("商店"),
+    "successfully" : MessageLookupByLibrary.simpleMessage("保存成功"),
+    "terms" : MessageLookupByLibrary.simpleMessage("服務條件"),
+    "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
+    "upgrade" : MessageLookupByLibrary.simpleMessage("升級"),
+    "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
+    "vip_features" : MessageLookupByLibrary.simpleMessage("訪問所有功能\n移除所有廣告"),
+    "vip_month" : m5,
+    "vip_month_desc" : m6,
+    "vip_remove_ad" : m7,
+    "vip_user_tip" : MessageLookupByLibrary.simpleMessage("您已成為VIP用戶."),
+    "vip_week" : m8,
+    "vip_week_desc" : m9,
+    "vip_year" : m10,
+    "vip_year_desc" : m11,
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("錯誤的答案!")
+  };
+}
