@@ -26,35 +26,33 @@ class _StorePageState extends State<StorePage> {
         body: SafeArea(
           child: Stack(
             children: <Widget>[
-            Container(
-            height: 64,
-            child: Stack(
-              children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 12),
-                    child: ClickScaleWidget(
-                        onTap: () {
-                          umengEvent(name: "store_page_close");
-                          MusicPlayUtil.playButtonMusic(context);
-                          Navigator.of(context).pop();
-                        },
-                        width: 44,
-                        height: 44,
-                        scale: 0.9,
-                        child: Image.asset(R.assetsImagesStoreBack, fit: BoxFit.contain)),
-                  ),
+              Container(
+                height: 64,
+                child: Stack(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Padding(
+                        padding: EdgeInsets.only(left: 12),
+                        child: ClickScaleWidget(
+                            onTap: () {
+                              umengEvent(name: "store_page_close");
+                              MusicPlayUtil.playButtonMusic(context);
+                              Navigator.of(context).pop();
+                            },
+                            width: 44,
+                            height: 44,
+                            scale: 0.9,
+                            child: Image.asset(R.assetsImagesStoreBack, fit: BoxFit.contain)),
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Padding(padding: EdgeInsets.only(right: 12), child: StoreNumWidget()),
+                    ),
+                  ],
                 ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Padding(
-                      padding: EdgeInsets.only(right: 12),
-                      child: StoreNumWidget()),
-                ),
-              ],
-            ),
-          ),
+              ),
               Align(
                 alignment: Alignment(0.0, 1.5),
                 child: Image.asset(
@@ -92,7 +90,11 @@ class _StorePageState extends State<StorePage> {
                                 maxLines: 1,
                                 textAlign: TextAlign.center,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontWeight: getFontWeight(context), fontFamily: getFamilyName(context), fontSize: 29, color: Colors.black),
+                                style: TextStyle(
+                                    fontWeight: getFontWeight(context),
+                                    fontFamily: getFamilyName(context),
+                                    fontSize: 29,
+                                    color: Colors.black),
                               ),
                             ),
                           ),
@@ -247,16 +249,17 @@ class _StoreItemState extends State<StoreItem> {
       children: <Widget>[
         Image.asset(widget.leftImage, width: 45, height: 45, fit: BoxFit.contain),
         SizedBox(width: 4),
-        SizedBox(
-          width: 100,
+        Expanded(
+          flex: 1,
           child: Text(
             widget.text,
             maxLines: 1,
+            textAlign: TextAlign.left,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
           ),
         ),
-        Spacer(),
+        SizedBox(width: 4),
         GestureDetector(
           onTap: widget.click,
           child: Container(
@@ -267,7 +270,8 @@ class _StoreItemState extends State<StoreItem> {
             child: StrokeTextWidget(
               text: widget.buyText,
               fontSize: 20,
-              fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
+              fontWeight: getFontWeight(context),
+              fontFamily: getFamilyName(context),
               strokeWidth: 4,
             ),
           ),
