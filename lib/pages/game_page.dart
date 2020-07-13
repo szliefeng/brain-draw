@@ -21,6 +21,7 @@ import 'package:provider/provider.dart';
 
 import 'package:bestBrain/pages/game_page/game_paint_board.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:tuple/tuple.dart';
 
 import '../model/provider/game_model/game_model.dart';
 import 'game_page/game_hint_change_widget.dart';
@@ -166,7 +167,7 @@ class _Test extends StatelessWidget {
         children: <Widget>[
           IgnorePointer(
             child: Container(
-              color: Colors.white.withOpacity(0.8),
+              color: Colors.white.withOpacity(0.6),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
@@ -175,23 +176,24 @@ class _Test extends StatelessWidget {
                     selector: (_, model) => model.detectImage,
                   ),
                   SizedBox(height: 10),
-                  Selector<GameModel, List>(
-                    builder: (_, answer, child) => Text('answer: $answer'),
-                    selector: (_, model) => model.answer,
+                  Selector<GameModel, Tuple2>(
+                    builder: (_, tuple, child) => Text('answer: ${tuple.item1}'),
+                    selector: (_, model) => Tuple2(model.answer, model.answer?.length),
                   ),
-                  Selector<GameModel, List>(
-                    builder: (_, result, child) => ListView.separated(
+                  Selector<GameModel, Tuple2>(
+                    builder: (_, tuple2, child) => ListView.separated(
                       itemBuilder: (_, index) => Row(
                         children: <Widget>[
-                          Expanded(child: Text('${result[index]['label']}')),
-                          Expanded(child: Text('${result[index]['confidence']}')),
+                          Text(' ${index + 1} - '),
+                          Expanded(child: Text('${tuple2.item1[index]['label']}')),
+                          Expanded(child: Text('${tuple2.item1[index]['confidence']}')),
                         ],
                       ),
                       separatorBuilder: (_, index) => Divider(),
-                      itemCount: result?.length ?? 0,
+                      itemCount: tuple2.item1?.length ?? 0,
                       shrinkWrap: true,
                     ),
-                    selector: (_, model) => model.resultList,
+                    selector: (_, model) => Tuple2(model.resultList, model.resultList?.length),
                   ),
                   Selector<GameModel, bool>(
                     builder: (_, isContains, child) => isContains != null
