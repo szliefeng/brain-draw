@@ -230,11 +230,9 @@ PODS:
     - Firebase/Core
     - Firebase/Firestore (~> 6.0)
     - Flutter
-  - cloud_firestore_web (0.1.0):
-    - Flutter
   - device_info (0.0.1):
     - Flutter
-  - FBSDKCoreKit/Basics (7.0.1)
+  - FBSDKCoreKit/Basics (7.1.1)
   - Firebase/Core (6.27.0):
     - Firebase/CoreOnly
     - FirebaseAnalytics (= 6.6.1)
@@ -295,15 +293,14 @@ PODS:
   - Flutter (1.0.0)
   - flutter_ad_manager_plugin (0.0.1):
     - Flutter
-  - flutter_qxplay_plugin (1.1.2):
+  - flutter_qxplay_plugin (1.2.0):
     - Flutter
-    - YF_FineAdSDK/AdMob (= 5006)
-    - YF_FineAdSDK/Facebook (= 5006)
-    - YF_FineAdSDK/FBBidding (= 5006)
-    - YF_FineAdSDK/IronSource (= 5006)
-    - YF_FineAdSDK/UnityAds (= 5006)
-    - YF_FineAdSDK/Vungle (= 5006)
-    - YF_FineAdSDK/windhunter (= 5006)
+    - YF_FineAdSDK/AdMob (= 5007)
+    - YF_FineAdSDK/Facebook (= 5007)
+    - YF_FineAdSDK/FBBidding (= 5007)
+    - YF_FineAdSDK/IronSource (= 5007)
+    - YF_FineAdSDK/UnityAds (= 5007)
+    - YF_FineAdSDK/Vungle (= 5007)
   - flutter_umplus (0.0.1):
     - Flutter
     - UMCCommon
@@ -416,53 +413,58 @@ PODS:
   - VungleSDK-iOS (6.5.3)
   - YF_Core (1.0.7):
     - YF_Utils (~> 1.0.5)
-  - YF_Data (1.1.1):
+  - YF_Data (1.1.2):
     - YF_Core
-  - YF_Facebook (5.8.0):
+  - YF_Facebook (5.9.0):
     - FBSDKCoreKit/Basics
   - YF_FBBiddingKit (2.0.0)
-  - YF_FineAdSDK/AdMob (5006):
+  - YF_FineAdSDK/AdMob (5007):
     - Google-Mobile-Ads-SDK (= 7.57.0)
     - YF_Core
     - YF_Data
+    - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/Facebook (5006):
+  - YF_FineAdSDK/Facebook (5007):
     - YF_Core
     - YF_Data
-    - YF_Facebook (= 5.8.0)
+    - YF_Facebook (= 5.9.0)
+    - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/FBBidding (5006):
+  - YF_FineAdSDK/FBBidding (5007):
     - YF_Core
     - YF_Data
     - YF_FBBiddingKit (= 2.0.0)
+    - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/IronSource (5006):
+  - YF_FineAdSDK/FineSDK (5007):
+    - YF_Core
+    - YF_Data
+    - YF_Utils
+  - YF_FineAdSDK/IronSource (5007):
     - IronSourceSDK (= 6.16.0.0)
     - YF_Core
     - YF_Data
+    - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/UnityAds (5006):
+  - YF_FineAdSDK/UnityAds (5007):
     - YF_Core
     - YF_Data
+    - YF_FineAdSDK/FineSDK
     - YF_Unity (= 3.4.2)
     - YF_Utils
-  - YF_FineAdSDK/Vungle (5006):
+  - YF_FineAdSDK/Vungle (5007):
     - VungleSDK-iOS (= 6.5.3)
     - YF_Core
     - YF_Data
-    - YF_Utils
-  - YF_FineAdSDK/windhunter (5006):
-    - YF_Core
-    - YF_Data
+    - YF_FineAdSDK/FineSDK
     - YF_Utils
   - YF_Unity (3.4.2)
-  - YF_Utils (1.0.5)
+  - YF_Utils (1.0.6)
 
 DEPENDENCIES:
   - adjust_sdk (from `.symlinks/plugins/adjust_sdk/ios`)
   - audioplayers (from `.symlinks/plugins/audioplayers/ios`)
   - cloud_firestore (from `.symlinks/plugins/cloud_firestore/ios`)
-  - cloud_firestore_web (from `.symlinks/plugins/cloud_firestore_web/ios`)
   - device_info (from `.symlinks/plugins/device_info/ios`)
   - firebase_core (from `.symlinks/plugins/firebase_core/ios`)
   - firebase_core_web (from `.symlinks/plugins/firebase_core_web/ios`)
@@ -533,8 +535,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/audioplayers/ios"
   cloud_firestore:
     :path: ".symlinks/plugins/cloud_firestore/ios"
-  cloud_firestore_web:
-    :path: ".symlinks/plugins/cloud_firestore_web/ios"
   device_info:
     :path: ".symlinks/plugins/device_info/ios"
   firebase_core:
@@ -588,10 +588,9 @@ SPEC CHECKSUMS:
   adjust_sdk: dc957745075bddd3f999693c7400e2d7e7803192
   audioplayers: 84f968cea3f2deab00ec4f8ff53358b3c0b3992c
   BoringSSL-GRPC: 8edf627ee524575e2f8d19d56f068b448eea3879
-  cloud_firestore: 4cc700e236ebfe2d5d980e49cb066d202cfee0e9
-  cloud_firestore_web: 9ec3dc7f5f98de5129339802d491c1204462bfec
+  cloud_firestore: 10fd4a09ebffc33efd64708106e2e7de701fe9ae
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
-  FBSDKCoreKit: 9cc05bec0568a5955c82eb59ae95da0fe125b88d
+  FBSDKCoreKit: b46507dc8b8cefed31d644e74d7cc30e2a715ef8
   Firebase: fc4cbf6f1592636431821ef9a3c557e4dfd9f268
   firebase_core: 335c02abd48672b7c83c683df833d0488a72e73e
   firebase_core_web: d501d8b946b60c8af265428ce483b0fff5ad52d1
@@ -604,7 +603,7 @@ SPEC CHECKSUMS:
   FirebaseStorage: af7bdbd12177cf567df00904e3e3a93704f25b15
   Flutter: 0e3d915762c693b495b44d77113d4970485de6ec
   flutter_ad_manager_plugin: d4c5b9fa4541444b8b5f2ab9c84ec90419705ce9
-  flutter_qxplay_plugin: 612c3da1ec95e523d2c9b257905174fba3fdbac7
+  flutter_qxplay_plugin: 99ed79d4f1fd60a84a7da14fa54a76d9590625e6
   flutter_umplus: 220a58686c6deaf10edc4bdf4285622f33d5a276
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   Google-Mobile-Ads-SDK: ec897018b9ab9b447e7aa4876e7f75aba13ba2de
@@ -640,13 +639,13 @@ SPEC CHECKSUMS:
   vibration: 2275f5e3ab5da73de1d948dc96c026799e08ff6d
   VungleSDK-iOS: f54778abc3ebe6542e1000e5a83e5e35716e0d09
   YF_Core: a6f76957919e940faa0645602f5ee4fab8d7f6e1
-  YF_Data: 77b2b051f1ecd6e6757ef47ad3e12584a087e0b8
-  YF_Facebook: ff411f818e9cf0a790ac9912727224d357e18966
+  YF_Data: 75363427c41080f2c4940b0b290a39a0e7bb75cf
+  YF_Facebook: 593bd785d1571f9cc319b21b8e9ba841e32d73e6
   YF_FBBiddingKit: cdb2130013fd20329fbb5f6c27399cc3d0c8648b
-  YF_FineAdSDK: 3177476d448f33dc5b3dc05bbdb6c93ef5772663
+  YF_FineAdSDK: cc6f05036704dc7ecbfd004c4476ba58b4e09c1e
   YF_Unity: bd7d32872458abca6544ed0e1171cbcd71d0e995
-  YF_Utils: 04ff6a3af731606c161745051fdd70ec2e1d586d
+  YF_Utils: 65d1ce2290f178a7034e9cdece5d16f6fb3b7410
 
 PODFILE CHECKSUM: c1b34269bf95e90b6647bf1a6afe1ab381fe5ad6
 
-COCOAPODS: 1.9.2
+COCOAPODS: 1.9.3
