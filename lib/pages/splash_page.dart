@@ -5,6 +5,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
+import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -14,6 +15,7 @@ import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/utils/umeng_level_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SplashPage extends StatefulWidget {
   @override
@@ -45,6 +47,8 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
+    Provider.of<PayModel>(context, listen: false).setContext(context);
+
     return Scaffold(
       resizeToAvoidBottomPadding: false,
       backgroundColor: Color(0xfff1f1f1),

@@ -133,7 +133,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       notifyListeners();
     }
 
-    _tfliteUtils?.detectImage(image, paintIndex, _checkResult);
+    _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold, _checkResult);
   }
 
   ///检查结果
