@@ -35,6 +35,8 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    Provider.of<PayModel>(context, listen: false).bindContext(context);
+
     return DoubleBackToCloseApp(
       child: Scaffold(
         resizeToAvoidBottomPadding: false,
