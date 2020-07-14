@@ -78,7 +78,6 @@ class PaintBoardModel with ChangeNotifier {
   }
 
   void onPointerDown(PointerDownEvent event) {
-    debugPrint('down');
     //限制为只能第一个设备输入
     if (this._device != null) return;
 
