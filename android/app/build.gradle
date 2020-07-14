@@ -73,14 +73,14 @@ android {
         }
     }
 
-    applicationVariants.all {
-        variant ->
-            variant.outputs.all {
-                if (buildType.name == 'release') {
-                    outputFileName = "flutter_" + defaultConfig.applicationId + "_v" + defaultConfig.versionName + "_" + new Date().format("yyyy.MM.dd_HH.mm.ss") + "_" + buildType.name + ".apk"
-                }
-            }
-    }
+//    applicationVariants.all {
+//        variant ->
+//            variant.outputs.all {
+//                if (buildType.name == 'release') {
+//                    outputFileName = "flutter_" + defaultConfig.applicationId + "_v" + defaultConfig.versionName + "_" + new Date().format("yyyy.MM.dd_HH.mm.ss") + "_" + buildType.name + ".apk"
+//                }
+//            }
+//    }
 
     aaptOptions {
         noCompress 'tflite'

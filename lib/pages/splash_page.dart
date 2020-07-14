@@ -32,7 +32,6 @@ class _SplashPageState extends State<SplashPage> {
 //      UmengLevelHelper.generateLevel(context);
 //    }
     Future.delayed(Duration(milliseconds: 2000), () async {
-//      PageConfig.instance.startHomePage(context);
       var sp = await SpUtil.getInstance();
       int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
       if (customsPass == gameProfileList.length) {
