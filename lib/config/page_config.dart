@@ -21,7 +21,7 @@ class PageConfig {
   PageConfig._internal();
 
   Future startHomePage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.home}', clearStack: true);
+    return Application.router.navigateTo(context, '${Routes.home}', replace: true);
   }
 
   Future startGamePage(BuildContext context, {bool replace = false}) {

@@ -161,9 +161,9 @@ class _HomePageState extends State<HomePage> {
     debugPrint("customsPass --> $customsPass");
     if (customsPass == gameProfileList.length) {
       ///表示已通关
-      PageConfig.instance.startGameCompletePage(context);
+      PageConfig.instance.startGameCompletePage(context, replace: true);
     } else {
-      PageConfig.instance.startGamePage(context);
+      PageConfig.instance.startGamePage(context, replace: true);
     }
   }
 }
