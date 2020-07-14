@@ -14,49 +14,51 @@ import 'package:provider/provider.dart';
 class GameTopBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 64,
-      child: Stack(
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: ClickScaleWidget(
-              onTap: () async {
-                umengEvent(name: "game_back");
-                MusicPlayUtil.playButtonMusic(context);
-                Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
-                await showInterstitialFuture(context);
-                Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
-                PageConfig.instance.startHomePage(context);
-              },
-              scale: 0.9,
-              width: 56,
-              height: 56,
-              child: Padding(
-                padding: EdgeInsets.all(14),
-                child: Image.asset(R.assetsImagesGameBack),
+    return SafeArea(
+      child: Container(
+        height: 64,
+        child: Stack(
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ClickScaleWidget(
+                onTap: () async {
+                  umengEvent(name: "game_back");
+                  MusicPlayUtil.playButtonMusic(context);
+                  Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
+                  await showInterstitialFuture(context);
+                  Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
+                  PageConfig.instance.startHomePage(context);
+                },
+                scale: 0.9,
+                width: 56,
+                height: 56,
+                child: Padding(
+                  padding: EdgeInsets.all(14),
+                  child: Image.asset(R.assetsImagesGameBack),
+                ),
               ),
             ),
-          ),
-          Align(
-            alignment: Alignment.center,
-            child: Selector<GameModel, int>(
-              selector: (context, model) => model.customsPass,
-              builder: (context, pass, child) => Text(
-                S.of(context).game_level(pass + 1),
-                style: TextStyle(
-                    fontSize: 30,
-                    color: Color(0xff2b2b2b),
-                    fontWeight: getFontWeight(context),
-                    fontFamily: getFamilyName(context)),
+            Align(
+              alignment: Alignment.center,
+              child: Selector<GameModel, int>(
+                selector: (context, model) => model.customsPass,
+                builder: (context, pass, child) => Text(
+                  S.of(context).game_level(pass + 1),
+                  style: TextStyle(
+                      fontSize: 30,
+                      color: Color(0xff2b2b2b),
+                      fontWeight: getFontWeight(context),
+                      fontFamily: getFamilyName(context)),
+                ),
               ),
             ),
-          ),
-          Align(
-            alignment: Alignment.centerRight,
-            child: StoreNumWidget(isClick: true),
-          ),
-        ],
+            Align(
+              alignment: Alignment.centerRight,
+              child: StoreNumWidget(isClick: true),
+            ),
+          ],
+        ),
       ),
     );
   }

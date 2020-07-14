@@ -9,6 +9,9 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/game_page/game_tutorial_step1.dart';
+import 'package:bestBrain/pages/game_page/game_tutorial_step2.dart';
+import 'package:bestBrain/pages/game_page/game_tutorial_step2_light.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +28,8 @@ import 'package:bestBrain/utils/tflite_utils.dart';
 
 import 'package:flutter_umplus/flutter_umplus.dart';
 
+import 'package:tutorial_coach_mark/content_target.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 import '../../../utils/translation_helper.dart';
 import '../global_model.dart';
 
@@ -55,6 +60,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   List answer;
   Uint8List detectImage;
   bool isContains;
+
+  GlobalKey overlayKey = GlobalKey();
+  GlobalKey hintKey = GlobalKey();
 
   BuildContext context;
 
@@ -300,6 +308,44 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       return "Switch";
     }
     return "";
+  }
+
+  void showTutorial(){
+    paintBoardModel.lock = true;
+
+    TutorialCoachMark(
+      context,
+      opacityShadow: 0.76,
+      paddingFocus: 20,
+      targets: [
+        TargetFocus(
+          keyTarget: hintKey,
+          contents: [
+            ContentTarget(child: GameTutorialStep1()),
+          ],
+        ),
+        TargetFocus(
+          keyTarget: hintKey,
+          contents: [
+            ContentTarget(child: GameTutorialStep2()),
+            ContentTarget(child: GameTutorialStep2Light()),
+          ],
+        ),
+        TargetFocus(
+          keyTarget: hintKey,
+          identify: -1,
+          contents: [
+            ContentTarget(child: GameTutorialStep2Light()),
+          ],
+        ),
+      ],
+      clickTarget: (target) {
+        _hintSuccess(context);
+      },
+      finish: (){
+        paintBoardModel.lock = false;
+      }
+    )..show(overlayState: overlayKey.currentState);
   }
 
   @override
