@@ -56,7 +56,21 @@ packages:
       name: cloud_firestore
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.12.11"
+    version: "0.13.7"
+  cloud_firestore_platform_interface:
+    dependency: transitive
+    description:
+      name: cloud_firestore_platform_interface
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.1.2"
+  cloud_firestore_web:
+    dependency: transitive
+    description:
+      name: cloud_firestore_web
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.1.1+2"
   collection:
     dependency: transitive
     description:
@@ -186,8 +200,8 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: dbdecc6e7ff68d12dec18900cc6c2081c8d2a5f6
-      url: "https://pengkr@bitbucket.org/pengkr/flutter_ad_manager_plugin.git"
+      resolved-ref: bfab7f41d53bf4959e6eb3a97802e1138375febd
+      url: "https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git"
     source: git
     version: "1.0.0"
   flutter_device_type:
@@ -215,7 +229,7 @@ packages:
       path: "."
       ref: eyewind_android_5017_ios_5007
       resolved-ref: "6c59f47d011b02cd2dd8aa35205875158500d921"
-      url: "https://pengkr@bitbucket.org/liefeng/flutter_qxplay_plugin.git"
+      url: "https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git"
     source: git
     version: "1.1.2"
   flutter_sequence_animation:
@@ -240,9 +254,11 @@ packages:
   flutter_umplus:
     dependency: "direct main"
     description:
-      path: "plugins/flutter_umplus"
-      relative: true
-    source: path
+      path: "."
+      ref: "1.0.0"
+      resolved-ref: "5afd2c403ecdd9d071ec3f2a29f8a786e2b72b66"
+      url: "https://xsw1997@bitbucket.org/pengkr/flutter_umplus.git"
+    source: git
     version: "0.0.1"
   flutter_web_plugins:
     dependency: transitive
@@ -466,6 +482,34 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.2.0"
+  sa_anicoto:
+    dependency: transitive
+    description:
+      name: sa_anicoto
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.0.2"
+  sa_multi_tween:
+    dependency: transitive
+    description:
+      name: sa_multi_tween
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.1.1"
+  sa_stateless_animation:
+    dependency: transitive
+    description:
+      name: sa_stateless_animation
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.0.1"
+  sa_v1_migration:
+    dependency: transitive
+    description:
+      name: sa_v1_migration
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.1.2"
   shared_preferences:
     dependency: "direct main"
     description:
@@ -494,6 +538,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "0.1.2+7"
+  simple_animations:
+    dependency: "direct main"
+    description:
+      name: simple_animations
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.2.1"
   sky_engine:
     dependency: transitive
     description: flutter
@@ -541,6 +592,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.5"
+  supercharged:
+    dependency: transitive
+    description:
+      name: supercharged
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.6.0"
   synchronized:
     dependency: transitive
     description:

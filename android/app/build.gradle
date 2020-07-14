@@ -41,7 +41,7 @@ android {
         applicationId "com.game.brain.draw"
         minSdkVersion 19
         targetSdkVersion 28
-        versionCode 8
+        versionCode 9
         versionName '0.8.5'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
@@ -73,14 +73,14 @@ android {
         }
     }
 
-//    applicationVariants.all {
-//        variant ->
-//            variant.outputs.all {
-//                if (buildType.name == 'release') {
-//                    outputFileName = "flutter_" + defaultConfig.applicationId + "_v" + defaultConfig.versionName + "_" + new Date().format("yyyy.MM.dd_HH.mm.ss") + "_" + buildType.name + ".apk"
-//                }
-//            }
-//    }
+    applicationVariants.all {
+        variant ->
+            variant.outputs.all {
+                if (buildType.name == 'release') {
+                    outputFileName = "flutter_" + defaultConfig.applicationId + "_v" + defaultConfig.versionName + "_" + new Date().format("yyyy.MM.dd_HH.mm.ss") + "_" + buildType.name + ".apk"
+                }
+            }
+    }
 
     aaptOptions {
         noCompress 'tflite'

@@ -21,8 +21,7 @@ class DoubleBackToCloseApp extends StatelessWidget {
           showToast(S.of(context).double_pop_tip);
           return false;
         }
-        await SystemChannels.platform.invokeMethod('SystemNavigator.pop');
-        return false;
+        return true;
       },
     );
   }

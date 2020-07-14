@@ -11,6 +11,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/utils/umeng_level_helper.dart';
@@ -30,17 +31,15 @@ class _SplashPageState extends State<SplashPage> {
     AdjustHelper.initAdJust();
     TfliteUtils.instance;
     DataDbManager().init();
-//    if(!isRelease){
-//      UmengLevelHelper.generateLevel(context);
-//    }
+    MusicPlayUtil.init();
     Future.delayed(Duration(milliseconds: 2000), () async {
       var sp = await SpUtil.getInstance();
       int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
       if (customsPass == gameProfileList.length) {
         ///表示已通关
-        PageConfig.instance.startGameCompletePage(context, replace: true);
+        PageConfig.instance.startGameCompletePage(context);
       } else {
-        PageConfig.instance.startGamePage(context, replace: true);
+        PageConfig.instance.startGamePage(context);
       }
     });
   }

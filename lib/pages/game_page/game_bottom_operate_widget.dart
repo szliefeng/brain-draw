@@ -20,7 +20,9 @@ import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
+import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
+import 'package:simple_animations/simple_animations.dart';
 
 class GameBottomOperateWidget extends StatelessWidget {
   @override
@@ -35,7 +37,7 @@ class GameBottomOperateWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   _ClearWidget(),
-                     Selector<GameModel, String>(
+                  Selector<GameModel, String>(
                       selector: (context, model) => model.lightAnimationName(),
                       builder: (context, gameStatus, child) => _HintWidget()),
                 ],
@@ -134,71 +136,37 @@ class _ClearWidgetState extends State<_ClearWidget> {
   }
 }
 
+enum HintTween { offset }
+
 class _HintWidget extends StatefulWidget {
   @override
   _HintWidgetState createState() => _HintWidgetState();
 }
 
-class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-
-  Animation _animation;
-
+class _HintWidgetState extends State<_HintWidget> {
   FlareControls _controls;
+
+  final _tween = MultiTween<HintTween>();
+
+  CustomAnimationControl control = CustomAnimationControl.STOP;
 
   @override
   void initState() {
     super.initState();
     _controls = FlareControls();
 
-    _controller = AnimationController(vsync: this);
-
-    SequenceAnimationBuilder sequenceAnimationBuilder = SequenceAnimationBuilder();
     var left = Offset(-5, 0);
     var right = Offset(5, 0);
-    var duration = Duration.zero;
     var offsetDuration = const Duration(milliseconds: 20);
-    sequenceAnimationBuilder.addAnimatable(
-        animatable: Tween<Offset>(begin: Offset.zero, end: left),
-        from: Duration.zero,
-        to: duration += offsetDuration,
-        tag: 'offset');
+
+    _tween.add(HintTween.offset, Tween(begin: Offset.zero, end: left), offsetDuration);
     for (int i = 0; i < 6; i++) {
-      sequenceAnimationBuilder.addAnimatable(
-          animatable: Tween<Offset>(begin: left, end: right),
-          from: duration,
-          to: duration += offsetDuration,
-          tag: 'offset');
-      sequenceAnimationBuilder.addAnimatable(
-          animatable: Tween<Offset>(begin: right, end: left),
-          from: duration,
-          to: duration += offsetDuration,
-          tag: 'offset');
+      _tween.add(HintTween.offset, Tween(begin: left, end: right), offsetDuration);
+      _tween.add(HintTween.offset, Tween(begin: right, end: left), offsetDuration);
     }
-    sequenceAnimationBuilder.addAnimatable(
-        animatable: Tween<Offset>(begin: left, end: right),
-        from: duration,
-        to: duration += offsetDuration,
-        tag: 'offset');
-    sequenceAnimationBuilder.addAnimatable(
-        animatable: Tween<Offset>(begin: right, end: Offset.zero),
-        from: duration,
-        to: duration += offsetDuration,
-        tag: 'offset');
-
-    sequenceAnimationBuilder.addAnimatable(
-        animatable: Tween<Offset>(begin: Offset.zero, end: Offset.zero),
-        from: duration,
-        to: duration + Duration(milliseconds: 1000),
-        tag: 'offset');
-
-    _animation = sequenceAnimationBuilder.animate(_controller)['offset'];
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
+    _tween.add(HintTween.offset, Tween(begin: left, end: right), offsetDuration);
+    _tween.add(HintTween.offset, Tween(begin: right, end: Offset.zero), offsetDuration);
+    _tween.add(HintTween.offset, Tween(begin: Offset.zero, end: Offset.zero), Duration(milliseconds: 1000));
   }
 
   @override
@@ -207,9 +175,9 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
     var model = Provider.of<GameModel>(context, listen: false);
     //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，此时可以摇动提示用户错误。
     if (model.gameStatus == GameStatus.error && model.customsPass != 0 && model.hintCount != 1) {
-      _controller.repeat();
+      control = CustomAnimationControl.LOOP;
     } else {
-      _controller.reset();
+      control = CustomAnimationControl.STOP;
     }
     return GestureDetector(
       onTap: () async {
@@ -225,37 +193,40 @@ class _HintWidgetState extends State<_HintWidget> with SingleTickerProviderState
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  AnimatedBuilder(
-                    animation: _animation,
-                    builder: (context, child) => Transform.translate(
-                      offset: _animation.value,
-                      child: child,
-                    ),
-                    child: Container(
-                        height: 79,
+                  CustomAnimation<MultiTweenValues<HintTween>>(
+                    control: control,
+                    duration: _tween.duration,
+                    tween: _tween,
+                    builder: (context, child, value) => Transform.translate(
+                      offset: value.get(HintTween.offset),
+                      child: Container(
                         width: 79,
-                        child: Stack(
-                          children: [
-                            FlareActor(
-                              "assets/animations/light_bulb.flr",
-                              fit: BoxFit.contain,
-                              controller: _controls,
-                              animation: model.lightAnimationName(),
-                            ),
-                            Positioned(
-                              top: 15,
-                              right: 11.5,
-                              child: Selector2<GlobalModel, GameModel, bool>(
-                                selector: (context, model1, model2) =>
-                                    model1.tipCount == 0 && model2.customsPass != 0 && model2.hintCount != 1,
-                                builder: (context, isShow, child) => AnimatedOpacity(
-                                    opacity: isShow ? 1.0 : 0.0,
-                                    duration: Duration(milliseconds: 300),
-                                    child: Image.asset(R.assetsImagesGameAddHint, width: 24, height: 24)),
-                              ),
-                            ),
-                          ],
-                        )),
+                        height: 79,
+                        child: child,
+                      ),
+                    ),
+                    child: Stack(
+                      children: [
+                        FlareActor(
+                          "assets/animations/light_bulb.flr",
+                          fit: BoxFit.contain,
+                          controller: _controls,
+                          animation: model.lightAnimationName(),
+                        ),
+                        Positioned(
+                          top: 15,
+                          right: 11.5,
+                          child: Selector2<GlobalModel, GameModel, bool>(
+                            selector: (context, model1, model2) =>
+                                model1.tipCount == 0 && model2.customsPass != 0 && model2.hintCount != 1,
+                            builder: (context, isShow, child) => AnimatedOpacity(
+                                opacity: isShow ? 1.0 : 0.0,
+                                duration: Duration(milliseconds: 300),
+                                child: Image.asset(R.assetsImagesGameAddHint, width: 24, height: 24)),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   DelayShowBox(
                     child: Text(

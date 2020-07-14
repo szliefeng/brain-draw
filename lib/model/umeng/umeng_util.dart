@@ -26,3 +26,4 @@ umengEvent({@required String name, String label, VoidCallback onNext}) {
 
   if (onNext != null) onNext();
 }
+

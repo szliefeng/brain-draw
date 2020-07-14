@@ -6,8 +6,8 @@ import 'package:provider/provider.dart';
 import 'package:vibration/vibration.dart';
 
 class MusicPlayUtil {
-  static final AudioCache _assetsAudioPlayer1 = AudioCache();
-  static final AudioCache _assetsAudioPlayer2 = AudioCache();
+  static AudioCache _assetsAudioPlayer1 = AudioCache();
+  static AudioCache _assetsAudioPlayer2 = AudioCache();
 
   static init() {
     _assetsAudioPlayer1.load("music/button.mp3");
@@ -16,17 +16,17 @@ class MusicPlayUtil {
 
   static void playButtonMusic(BuildContext context) {
     if (Provider.of<GlobalModel>(context, listen: false).isPlayMusic) {
-      _assetsAudioPlayer1.play("music/button.mp3", mode: PlayerMode.LOW_LATENCY);
+      _assetsAudioPlayer1.play("music/button.mp3");
     }
   }
 
   static void playButtonMusic2(BuildContext context) {
-      _assetsAudioPlayer1.play("music/button.mp3", mode: PlayerMode.LOW_LATENCY);
+    _assetsAudioPlayer1.play("music/button.mp3");
   }
 
   static Future<AudioPlayer> playBackgroundMusic(BuildContext context) async {
     if (Provider.of<GlobalModel>(context, listen: false).isPlayMusic) {
-      return await _assetsAudioPlayer2.loop("music/background.mp3", mode: PlayerMode.MEDIA_PLAYER);
+      return await _assetsAudioPlayer2.loop("music/background.mp3");
     }
     return null;
   }
