@@ -27,21 +27,23 @@ import 'package:simple_animations/simple_animations.dart';
 class GameBottomOperateWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 120,
-      child: Selector<GameModel, GameStatus>(
-        selector: (context, model) => model.gameStatus,
-        builder: (context, gameStatus, child) => gameStatus == GameStatus.correct
-            ? _NextLevelWidget()
-            : Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _ClearWidget(),
-                  Selector<GameModel, String>(
-                      selector: (context, model) => model.lightAnimationName(),
-                      builder: (context, gameStatus, child) => _HintWidget()),
-                ],
-              ),
+    return SafeArea(child:
+      Container(
+        height: 120,
+        child: Selector<GameModel, GameStatus>(
+          selector: (context, model) => model.gameStatus,
+          builder: (context, gameStatus, child) => gameStatus == GameStatus.correct
+              ? _NextLevelWidget()
+              : Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              _ClearWidget(),
+              Selector<GameModel, String>(
+                  selector: (context, model) => model.lightAnimationName(),
+                  builder: (context, gameStatus, child) => _HintWidget()),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -207,6 +209,15 @@ class _HintWidgetState extends State<_HintWidget> {
                     ),
                     child: Stack(
                       children: [
+                        //控制提示框的范围
+                        Positioned(
+                          key: model.hintKey,
+                          top: 30,
+                          bottom: 0,
+                          left: 10,
+                          right: 10,
+                          child: Container(),
+                        ),
                         FlareActor(
                           "assets/animations/light_bulb.flr",
                           fit: BoxFit.contain,

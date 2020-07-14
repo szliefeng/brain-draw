@@ -11,36 +11,42 @@ class PaintBoard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var gameModel = Provider.of<GameModel>(context, listen: false);
-    return ClipRect(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Consumer<GameDrawAnswerModel>(
-            builder: (context, model, child) => RepaintBoundary(
-              child: CustomPaint(
-                key: model.paintKey,
-                painter: _AnswerPaint(model, gameModel),
-              ),
-            ),
-          ),
-          Consumer<PaintBoardModel>(
-            builder: (context, model, child) => IgnorePointer(
-              ignoring: model.lock,
-              child: Listener(
-                onPointerDown: model.onPointerDown,
-                onPointerMove: model.onPointerMove,
-                onPointerUp: model.onPointerUp,
-                onPointerCancel: model.onPointerCancel,
-                child: RepaintBoundary(
+    return Selector<PaintBoardModel, bool>(
+      builder: (_, lock, child) => IgnorePointer(
+        ignoring: lock,
+        child: ClipRect(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Consumer<GameDrawAnswerModel>(
+                builder: (context, model, child) => RepaintBoundary(
                   child: CustomPaint(
-                    painter: _Painter(model),
+                    key: model.paintKey,
+                    painter: _AnswerPaint(model, gameModel),
                   ),
                 ),
               ),
-            ),
+              Consumer<PaintBoardModel>(
+                builder: (context, model, child) => IgnorePointer(
+                  ignoring: model.lock,
+                  child: Listener(
+                    onPointerDown: model.onPointerDown,
+                    onPointerMove: model.onPointerMove,
+                    onPointerUp: model.onPointerUp,
+                    onPointerCancel: model.onPointerCancel,
+                    child: RepaintBoundary(
+                      child: CustomPaint(
+                        painter: _Painter(model),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
+      selector: (_, model) => model.lock,
     );
   }
 }
