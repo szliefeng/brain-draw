@@ -2,12 +2,13 @@ import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 Future showLoadingDialog(BuildContext context, {bool bg = false}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showAnimDialog(
     routeName: "dialog_loading",
-    animType: DialogAnimType.scale,
+    animType: DialogAnimType.fadeIn,
     context: context,
     builder: (context) => WillPopScope(
       child: _LoadingDialog(bg),
@@ -49,9 +50,9 @@ class _LoadingDialog extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        CircularProgressIndicator(
-          backgroundColor: Colors.red,
-          strokeWidth: 3,
+        SpinKitFadingCircle(
+          color: const Color(0xFFFF82AD),
+          size: 30,
         ),
         SizedBox(height: 10),
         Text(
