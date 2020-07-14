@@ -60,6 +60,7 @@ click_prompt_reward,点击提示弹窗的激励广告,0
 prompt_start_store,点击提示弹窗的去商店按钮,0
 prompt_close,点击提示弹窗的关闭按钮,0
 pass_level,通过第几关_只会统计一次,0
+show_tip_tutorial,显示第二关的引导,0
 
 
 

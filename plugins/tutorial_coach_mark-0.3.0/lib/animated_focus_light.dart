@@ -164,6 +164,9 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
         initReverse = true;
         _controllerPulse.reverse(from: _controllerPulse.value);
       });
+
+      _timer = Timer(Duration(milliseconds: 1250), (){
+      });
     }else{
       widget?.removeFocus();
       _nextFocus();
@@ -173,7 +176,13 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
 
         _timer = Timer(Duration(milliseconds: 250), (){
           //最后一个不显示 自动点击
-          if(widget.targets[currentFocus].identify == -1) _tapHandler(auto: true);
+          if(widget.targets[currentFocus].identify == -1){
+            _tapHandler(auto: true);
+          }else{
+
+            _timer = Timer(Duration(milliseconds: 500), (){
+            });
+          }
         });
       });
 

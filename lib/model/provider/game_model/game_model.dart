@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
@@ -13,6 +14,8 @@ import 'package:bestBrain/pages/game_page/game_tutorial_step1.dart';
 import 'package:bestBrain/pages/game_page/game_tutorial_step2.dart';
 import 'package:bestBrain/pages/game_page/game_tutorial_step2_light.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
@@ -66,6 +69,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   BuildContext context;
 
+  bool _isShowTutorial = true;
+
   GameModel(this.context) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
@@ -75,6 +80,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _loadGameProfile().then((value) {
       gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context);
       GameHelper.firstShowTutorialDialog(context, _customsPass, _timer);
+      _showTipTutorial();
     });
   }
 
@@ -119,7 +125,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     //恢复默认配置，并且加载下一关的数据
     _gameStatus = GameStatus.normal;
     _customsPass++;
-    _loadGameProfile().then((value) => {gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context)});
+    _loadGameProfile().then((value) {
+      gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context);
+      _showTipTutorial();
+    });
 
     _hintCount = hintCountConfig;
     onClear();
@@ -215,12 +224,35 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     gameDrawTipModel.drawTipStatus = DrawTipStatus.noTip;
   }
 
+  void onBottomClear(BuildContext context, FlareControls controls) {
+    MusicPlayUtil.playButtonMusic(context);
+    if (isShowTutorial) {
+      return;
+    }
+    _gameStatus = GameStatus.normal;
+    onClear();
+    notifyListeners();
+    controls.play("xiangpica", mixSeconds: 0.0);
+  }
+
+  void onTopBack(BuildContext context) async {
+    umengEvent(name: "game_back");
+    MusicPlayUtil.playButtonMusic(context);
+    if (isShowTutorial) {
+      return;
+    }
+    Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
+    await showInterstitialFuture(context);
+    failLevelDotEvent();
+    PageConfig.instance.startHomePage(context);
+  }
+
   DateTime _lassPressedAt;
 
   ///使用提示
   Future<bool> usingTips(BuildContext context) async {
     //关卡等于0，此时不需要提示
-    if (_customsPass == 0) {
+    if (_customsPass == 0 || _isShowTutorial) {
       return false;
     }
 
@@ -251,6 +283,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //是否成功看完激励广告。
       var isReward = await showPromptDialog(context);
       if (isReward) {
+        if (_hintCount == 3) {
+          FlutterUmplus.use(UmengFlag.rewardRangeItem, 1, 0);
+        } else if (_hintCount == 2) {
+          FlutterUmplus.use(UmengFlag.rewardAnswerItem, 1, 0);
+        }
         return _hintSuccess(context);
       }
     }
@@ -298,54 +335,65 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   String lightAnimationName() {
     if (_hintCount == 3) {
-      debugPrint("animat static");
       return "static";
     } else if (_hintCount == 2) {
-      debugPrint("animat light bulb");
       return "light bulb";
     } else if (_hintCount == 1) {
-      debugPrint("animat Switch");
       return "Switch";
     }
     return "";
   }
 
-  void showTutorial(){
+  _showTipTutorial() async {
     paintBoardModel.lock = true;
+    _isShowTutorial = true;
+    notifyListeners();
+    var spUtil = await SpUtil.instance;
+    debugPrint("showTutorial");
+    if (_customsPass == 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
+      _timer = Timer(Duration(milliseconds: 1000), () {
+        umengEvent(name: "show_tip_tutorial");
+        showTutorial();
+      });
+    } else {
+      paintBoardModel.lock = false;
+      _isShowTutorial = false;
+      notifyListeners();
+    }
+  }
 
-    TutorialCoachMark(
-      context,
-      opacityShadow: 0.76,
-      paddingFocus: 20,
-      targets: [
-        TargetFocus(
-          keyTarget: hintKey,
-          contents: [
-            ContentTarget(child: GameTutorialStep1()),
-          ],
-        ),
-        TargetFocus(
-          keyTarget: hintKey,
-          contents: [
-            ContentTarget(child: GameTutorialStep2()),
-            ContentTarget(child: GameTutorialStep2Light()),
-          ],
-        ),
-        TargetFocus(
-          keyTarget: hintKey,
-          identify: -1,
-          contents: [
-            ContentTarget(child: GameTutorialStep2Light()),
-          ],
-        ),
-      ],
-      clickTarget: (target) {
-        _hintSuccess(context);
-      },
-      finish: (){
-        paintBoardModel.lock = false;
-      }
-    )..show(overlayState: overlayKey.currentState);
+  void showTutorial() {
+    TutorialCoachMark(context, opacityShadow: 0.76, paddingFocus: 20, targets: [
+      TargetFocus(
+        keyTarget: hintKey,
+        contents: [
+          ContentTarget(child: GameTutorialStep1()),
+        ],
+      ),
+      TargetFocus(
+        keyTarget: hintKey,
+        contents: [
+          ContentTarget(child: GameTutorialStep2()),
+          ContentTarget(child: GameTutorialStep2Light()),
+        ],
+      ),
+      TargetFocus(
+        keyTarget: hintKey,
+        identify: -1,
+        contents: [
+          ContentTarget(child: GameTutorialStep2Light()),
+        ],
+      ),
+    ], clickTarget: (target) {
+      _hintSuccess(context);
+    }, finish: () async {
+      var spUtil = await SpUtil.instance;
+      spUtil.putBool(SharedPreferencesKeys.isShowTipTutorial, true);
+      paintBoardModel.lock = false;
+      _isShowTutorial = false;
+      notifyListeners();
+    })
+      ..show(overlayState: overlayKey.currentState);
   }
 
   @override
@@ -355,7 +403,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///是否通过所有关卡
-  bool get _isAllPassCustoms => _customsPass == gameProfileList.length;
+  bool get _isAllPassCustoms => _customsPass == gameProfileList.length - 1;
 
   ///游戏状态是否成功
   bool get isGameStatusCorrect => _gameStatus == GameStatus.correct;
@@ -372,4 +420,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   int get hintCount => _hintCount;
+
+  bool get isShowTutorial => _isShowTutorial;
 }

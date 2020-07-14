@@ -23,12 +23,7 @@ class GameTopBarWidget extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: ClickScaleWidget(
                 onTap: () async {
-                  umengEvent(name: "game_back");
-                  MusicPlayUtil.playButtonMusic(context);
-                  Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
-                  await showInterstitialFuture(context);
-                  Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
-                  PageConfig.instance.startHomePage(context);
+                  Provider.of<GameModel>(context, listen: false).onTopBack(context);
                 },
                 scale: 0.9,
                 width: 56,
@@ -79,6 +74,9 @@ class StoreNumWidget extends StatelessWidget {
                 if (isClick) {
                   umengEvent(name: "game_click_store");
                   MusicPlayUtil.playButtonMusic(context);
+                  if(Provider.of<GameModel>(context,listen: false).isShowTutorial){
+                    return;
+                  }
                   PageConfig.instance.startStorePage(context);
                 }
               },

@@ -28,8 +28,14 @@ umengEvent({@required String name, String label, VoidCallback onNext}) {
 }
 
 class UmengFlag {
-  ///表示当前用户拥有的金币数量
-  static final String coinItem = "coinItem";
+  ///游戏里第一次激励广告
+  static final String rewardRangeItem = "rewardRangeItem";
+
+  ///游戏里第二次激励广告
+  static final String rewardAnswerItem = "rewardAnswerItem";
+
+  ///单纯看激励广告
+  static final int rewardItem = 2;
 
   ///第一次显示道具
   static final String showRangeItem = "showRangeItem";

@@ -12,6 +12,7 @@ import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
+import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
@@ -187,14 +188,17 @@ class PayLogic {
   _checkConsumableState(PurchaseDetails details) {
     if (details.productID == TIP_10) {
       umengEvent(name: "click_store_tip_10");
+      FlutterUmplus.pay(1.99, 10, Platform.isIOS ? 9 : 1);
       AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_10);
       Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(10);
     } else if (details.productID == TIP_20) {
       umengEvent(name: "click_store_tip_20");
+      FlutterUmplus.pay(2.99, 20, Platform.isIOS ? 9 : 1);
       AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_20);
       Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(20);
     } else if (details.productID == TIP_40) {
       umengEvent(name: "click_store_tip_40");
+      FlutterUmplus.pay(4.99, 40, Platform.isIOS ? 9 : 1);
       AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_40);
       Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(40);
     }

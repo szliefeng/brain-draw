@@ -39,7 +39,7 @@ class PaintBoardModel with ChangeNotifier {
 
   int _device;
 
-  bool _lock = false;
+  bool _lock = true;
 
   PaintBoardModel() {
     _init();

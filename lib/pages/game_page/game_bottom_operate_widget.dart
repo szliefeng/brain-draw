@@ -27,22 +27,22 @@ import 'package:simple_animations/simple_animations.dart';
 class GameBottomOperateWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(child:
-      Container(
+    return SafeArea(
+      child: Container(
         height: 120,
         child: Selector<GameModel, GameStatus>(
           selector: (context, model) => model.gameStatus,
           builder: (context, gameStatus, child) => gameStatus == GameStatus.correct
               ? _NextLevelWidget()
               : Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _ClearWidget(),
-              Selector<GameModel, String>(
-                  selector: (context, model) => model.lightAnimationName(),
-                  builder: (context, gameStatus, child) => _HintWidget()),
-            ],
-          ),
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _ClearWidget(),
+                    Selector<GameModel, String>(
+                        selector: (context, model) => model.lightAnimationName(),
+                        builder: (context, gameStatus, child) => _HintWidget()),
+                  ],
+                ),
         ),
       ),
     );
@@ -103,11 +103,7 @@ class _ClearWidgetState extends State<_ClearWidget> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        MusicPlayUtil.playButtonMusic(context);
-        Provider.of<GameModel>(context, listen: false)
-          ..gameStatus = GameStatus.normal
-          ..onClear();
-        _controls.play("xiangpica", mixSeconds: 0.0);
+        Provider.of<GameModel>(context, listen: false).onBottomClear(context,_controls);
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -229,7 +225,7 @@ class _HintWidgetState extends State<_HintWidget> {
                           right: 11.5,
                           child: Selector2<GlobalModel, GameModel, bool>(
                             selector: (context, model1, model2) =>
-                                model1.tipCount == 0 && model2.customsPass != 0 && model2.hintCount != 1,
+                                model1.tipCount == 0 && model2.customsPass != 0 && model2.hintCount != 1 && !model2.isShowTutorial,
                             builder: (context, isShow, child) => AnimatedOpacity(
                                 opacity: isShow ? 1.0 : 0.0,
                                 duration: Duration(milliseconds: 300),

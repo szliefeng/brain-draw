@@ -100,7 +100,6 @@ String getFamilyName(BuildContext context) {
     locale = Localizations.localeOf(context);
   }
   var language = locale.toString();
-  debugPrint("language --> ${language}");
 
   if (language.contains("ja") || language.contains("TW")) {
     return "yuanTW";

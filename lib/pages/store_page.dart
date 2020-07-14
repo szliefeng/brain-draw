@@ -11,6 +11,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
 
 class StorePage extends StatefulWidget {
@@ -137,6 +138,7 @@ class StoreWidget extends StatelessWidget {
                     MusicPlayUtil.playButtonMusic(context);
                     var bool = await showRewarded(context);
                     if (bool) {
+                      FlutterUmplus.bonus(1, UmengFlag.rewardItem);
                       Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1);
                       Navigator.of(context).pop();
                     }
