@@ -67,6 +67,8 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    Provider.of<PayModel>(context, listen: false).bindContext(context);
+
     return WillPopScope(
       onWillPop: () async {
         Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";

@@ -50,6 +50,10 @@ class PayModel with ChangeNotifier {
     }
   }
 
+  void bindContext(BuildContext context){
+    this.context = context;
+  }
+
   void updateVipState(bool state) {
     isVip = state;
 
