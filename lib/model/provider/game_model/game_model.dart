@@ -84,8 +84,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     FlutterUmplus.startLevel("${_gameProfile.umentTag}");
 
     ///打点开启第一关
-    if (_customsPass == 0) {
+    if (_customsPass == 0 && !await AdjustHelper.onlyOnceSp(AdjustHelper.open_level_1)) {
       AdjustHelper.adjustTrackEvent(AdjustHelper.open_level_1);
+      AdjustHelper.setOnlyOnceSp(AdjustHelper.open_level_1);
     }
 
     //设置画笔颜色
@@ -97,10 +98,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///下一个关卡
   void nextLevel() async {
+    debugPrint("nextLevel --> $_customsPass");
     if (_isAllPassCustoms) {
-      ///表示已通关。
-      umengEvent(name: "have_customs_clearance");
-      GameHelper.saveCustomsPass(gameProfileList.length);
       PageConfig.instance.startGameCompletePage(context, replace: true);
       return;
     }
@@ -111,8 +110,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     //恢复默认配置，并且加载下一关的数据
     _gameStatus = GameStatus.normal;
-    _customsPass++;
-    GameHelper.saveCustomsPass(_customsPass);
     _loadGameProfile().then((value) => {gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context)});
 
     _hintCount = hintCountConfig;
@@ -191,6 +188,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         _hintCount = hintCountConfig;
         onClear();
         gameDrawAnswerModel.notifyListeners();
+        _customsPass++;
+        GameHelper.saveCustomsPass(_customsPass);
       } else {
         ///表示答案错误
         umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
@@ -227,8 +226,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     var isSkip;
     if (_hintCount == 1) {
       isSkip = true;
+      FlutterUmplus.use(UmengFlag.skipItem, 1, 0);
     } else {
       isSkip = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(1);
+      if (isSkip && _hintCount == 3) {
+        FlutterUmplus.use(UmengFlag.showRangeItem, 1, 1);
+      } else if (isSkip && _hintCount == 2) {
+        FlutterUmplus.use(UmengFlag.showAnswerItem, 1, 1);
+      }
     }
 
     if (isSkip) {
@@ -265,6 +270,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //跳过下一关
       debugPrint("跳过下一关");
       successLevelDotEvent();
+      _customsPass++;
+      GameHelper.saveCustomsPass(_customsPass);
       nextLevel();
     }
     return true;
@@ -297,16 +304,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   @override
   void dispose() {
-    if (_gameStatus == GameStatus.correct) {
-      _customsPass++;
-      GameHelper.saveCustomsPass(_customsPass);
-    }
     _timer?.cancel();
     super.dispose();
   }
 
   ///是否通过所有关卡
-  bool get _isAllPassCustoms => _customsPass == gameProfileList.length - 1;
+  bool get _isAllPassCustoms => _customsPass == gameProfileList.length;
 
   ///游戏状态是否成功
   bool get isGameStatusCorrect => _gameStatus == GameStatus.correct;

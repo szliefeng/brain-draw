@@ -53,15 +53,18 @@ class GameHelper {
 
   ///保存当前关卡数据
   static void saveCustomsPass(int customsPass) async {
-    debugPrint("saveCustomsPass --> $customsPass");
-
     var sp = await SpUtil.getInstance();
     sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
     //关卡打点
     AdjustHelper.levelTrackEvent(customsPass);
-    if (customsPass == gameProfileList.length) {
+    if (customsPass == gameProfileList.length && !await AdjustHelper.onlyOnceSp(AdjustHelper.pass_level_last)) {
       ///完成整个关卡
+      debugPrint("打点完成整个关卡");
+
+      ///表示已通关。
+      umengEvent(name: "have_customs_clearance");
       AdjustHelper.adjustTrackEvent(AdjustHelper.pass_level_last);
+      AdjustHelper.setOnlyOnceSp(AdjustHelper.pass_level_last);
     }
   }
 

@@ -53,7 +53,11 @@ class _RatingDialog extends StatelessWidget {
                                 children: [
                                   Text(S.of(context).invitationLetter,
                                       textAlign: TextAlign.center,
-                                      style: TextStyle(fontSize: 23, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context))),
+                                      style: TextStyle(
+                                          fontSize: 23,
+                                          color: Colors.black,
+                                          fontWeight: getFontWeight(context),
+                                          fontFamily: getFamilyName(context))),
                                   SizedBox(height: 9),
                                   Text(
                                     S.of(context).rating_dialog_text,
@@ -62,10 +66,13 @@ class _RatingDialog extends StatelessWidget {
                                   ),
                                   SizedBox(height: 34),
                                   ClickScaleWidget(
-                                    onTap: () {
+                                    onTap: () async {
                                       umengEvent(name: "rating_go_now");
                                       MusicPlayUtil.playButtonMusic(context);
-                                      AdjustHelper.adjustTrackEvent(AdjustHelper.rating_statistical);
+                                      if (!await AdjustHelper.onlyOnceSp(AdjustHelper.rating_statistical)) {
+                                        AdjustHelper.adjustTrackEvent(AdjustHelper.rating_statistical);
+                                        AdjustHelper.setOnlyOnceSp(AdjustHelper.rating_statistical);
+                                      }
                                       LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1519040487");
                                     },
                                     width: 200,
@@ -78,7 +85,8 @@ class _RatingDialog extends StatelessWidget {
                                       child: StrokeTextWidget(
                                         text: S.of(context).ratingGoNow,
                                         fontSize: 24,
-                                        fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
+                                        fontWeight: getFontWeight(context),
+                                        fontFamily: getFamilyName(context),
                                       ),
                                     ),
                                   )

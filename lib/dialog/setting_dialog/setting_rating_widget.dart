@@ -11,11 +11,14 @@ class SettingRatingWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
+      onTap: () async {
         umengEvent(name: "setting_rating");
         MusicPlayUtil.playButtonMusic(context);
         LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1519040487");
-        AdjustHelper.adjustTrackEvent(AdjustHelper.rating_statistical);
+        if (!await AdjustHelper.onlyOnceSp(AdjustHelper.rating_statistical)) {
+          AdjustHelper.adjustTrackEvent(AdjustHelper.rating_statistical);
+          AdjustHelper.setOnlyOnceSp(AdjustHelper.rating_statistical);
+        }
       },
       child: Row(
         children: [
@@ -23,7 +26,11 @@ class SettingRatingWidget extends StatelessWidget {
           SizedBox(width: 7),
           Text(
             S.of(context).setting_rating,
-            style: TextStyle(fontSize: 19.5, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+            style: TextStyle(
+                fontSize: 19.5,
+                color: Colors.black,
+                fontWeight: getFontWeight(context),
+                fontFamily: getFamilyName(context)),
           ),
           Spacer(),
           Image.asset(

@@ -27,3 +27,16 @@ umengEvent({@required String name, String label, VoidCallback onNext}) {
   if (onNext != null) onNext();
 }
 
+class UmengFlag {
+  ///表示当前用户拥有的金币数量
+  static final String coinItem = "coinItem";
+
+  ///第一次显示道具
+  static final String showRangeItem = "showRangeItem";
+
+  ///第二次显示道具
+  static final String showAnswerItem = "showAnswerItem";
+
+  ///第三次跳过道具
+  static final String skipItem = "skipItem";
+}
