@@ -103,7 +103,7 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["stethoscope"], "stethoscope", "assets/animations/stethoscope_normal.png", RectScope(105, 22, 255, 255), "assets/answers/stethoscope.png", Color(0xff9b9b9b)),
   /// 40
   GameProfileBean(["washing machine", 'paint can', 'barn', 'passport'], "washing_machine", "assets/animations/washing_machine_normal.png", RectScope(18, 76, 255, 255), "assets/answers/washing_machine.png", Color(0xffeaf2e3), rangeTextColor: Colors.black),
-  GameProfileBean(["belt"], "belt", "assets/animations/belt_normal.png", RectScope(104, 163, 176, 176), "assets/answers/belt.png", Color(0xffA55600)),
+  GameProfileBean(["belt", 'bandage'], "belt", "assets/animations/belt_normal.png", RectScope(104, 163, 176, 176), "assets/answers/belt.png", Color(0xffA55600)),
 
 //  GameProfileBean(["toe"], "toe", "assets/animations/toe_normal.png", RectScope(47, 238, 176, 176), "assets/answers/toe.png", Color(0xffffe2c0)),
 //  GameProfileBean(["carrot"], "carrot", "assets/animations/carrot_normal.png", RectScope(11, 174, 176, 176), "assets/answers/carrot.png", Color(0xfff88359)),
