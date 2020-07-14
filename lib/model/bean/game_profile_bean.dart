@@ -85,7 +85,7 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["shovel"], "shovel", "assets/animations/shovel_normal.png", RectScope(82, 88, 255, 255), "assets/answers/shovel.png", Color(0xffffb208)),
   /// 25
   GameProfileBean(["spoon", "peanut"], "spoon", "assets/animations/spoon_normal.png", RectScope(59, 143, 176, 176), "assets/answers/spoon.png", Color(0xffffb208)),
-  GameProfileBean(["soccer ball"], "soccer_ball", "assets/animations/soccer_ball_normal.png", RectScope(126, 246, 176, 176), "assets/answers/soccer_ball.png", Color(0xff7B8890)),
+  GameProfileBean(["soccer ball", 'wheel'], "soccer_ball", "assets/animations/soccer_ball_normal.png", RectScope(126, 246, 176, 176), "assets/answers/soccer_ball.png", Color(0xff7B8890)),
   GameProfileBean(["toothpaste", "marker", "pencil"], "toothpaste", "assets/animations/toothpaste_normal.png", RectScope(107, 46, 255, 255), "assets/answers/toothpaste.png", Color(0xffF2413E)),
   GameProfileBean(["tennis racquet"], "tennis_racquet", "assets/animations/tennis_racquet_normal.png", RectScope(102, 20, 255, 255), "assets/answers/tennis_racquet.png", Color(0xff3F8DD6)),
   GameProfileBean(["wheel", "soccer ball", 'donut'], "wheel", "assets/animations/wheel_normal.png", RectScope(22, 215, 176, 176), "assets/answers/wheel.png", Color(0xff908485)),
