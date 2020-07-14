@@ -59,14 +59,7 @@ game_using_tips_v3,表示当前关卡所用到的提示_1表示第一次_2表示
 click_prompt_reward,点击提示弹窗的激励广告,0
 prompt_start_store,点击提示弹窗的去商店按钮,0
 prompt_close,点击提示弹窗的关闭按钮,0
-pass_level_1,完成第1关,0
-pass_level_3,完成第3关,0
-pass_level_5,完成第5关,0
-pass_level_10,完成第10关,0
-pass_level_15,完成第15关,0
-pass_level_20,完成第20关,0
-pass_level_25,完成第25关,0
-pass_level_30,完成第30关,0
+pass_level,通过第几关_只会统计一次,0
 
 
 

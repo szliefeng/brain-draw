@@ -118,6 +118,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     //恢复默认配置，并且加载下一关的数据
     _gameStatus = GameStatus.normal;
+    _customsPass++;
     _loadGameProfile().then((value) => {gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context)});
 
     _hintCount = hintCountConfig;
@@ -196,8 +197,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         _hintCount = hintCountConfig;
         onClear();
         gameDrawAnswerModel.notifyListeners();
-        _customsPass++;
-        GameHelper.saveCustomsPass(_customsPass);
+        GameHelper.saveCustomsPass(_customsPass + 1);
       } else {
         ///表示答案错误
         umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");

@@ -32,7 +32,7 @@ class _GameMaterialViewWidgetState extends State<GameMaterialViewWidget> {
 //      if (model.isShowHitAnimation() && isRelease) {
 //        MusicPlayUtil.onceVibration(context);
 //      }
-      return model.gameProfile?.animationEffect == null ? Container() : AnimatedSwitcher(
+      return model.gameProfile?.animationEffect == null ? SizedBox.shrink() : AnimatedSwitcher(
         key: model.gameEffectKey,
         transitionBuilder: (child, transitions) {
           return MySlideTransition(

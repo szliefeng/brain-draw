@@ -55,12 +55,15 @@ class AdjustHelper {
 
   ///关卡打点
   static void levelTrackEvent(int level) async {
+    if (!await onlyOnceSp("level:$level")) {
+      umengEvent(name: "pass_level", label: "level");
+      setOnlyOnceSp("level:$level");
+    }
     switch (level) {
       case 1:
         if (!await onlyOnceSp(pass_level_1)) {
           adjustTrackEvent(pass_level_1);
           setOnlyOnceSp(pass_level_1);
-          umengEvent(name: "pass_level_1");
         }
         break;
       case 2:
@@ -73,7 +76,6 @@ class AdjustHelper {
         if (!await onlyOnceSp(pass_level_3)) {
           adjustTrackEvent(pass_level_3);
           setOnlyOnceSp(pass_level_3);
-          umengEvent(name: "pass_level_3");
         }
         break;
       case 4:
@@ -86,7 +88,6 @@ class AdjustHelper {
         if (!await onlyOnceSp(pass_level_5)) {
           adjustTrackEvent(pass_level_5);
           setOnlyOnceSp(pass_level_5);
-          umengEvent(name: "pass_level_5");
         }
         break;
       case 6:
@@ -117,35 +118,30 @@ class AdjustHelper {
         if (!await onlyOnceSp(pass_level_10)) {
           adjustTrackEvent(pass_level_10);
           setOnlyOnceSp(pass_level_10);
-          umengEvent(name: "pass_level_10");
         }
         break;
       case 15:
         if (!await onlyOnceSp(pass_level_15)) {
           adjustTrackEvent(pass_level_15);
           setOnlyOnceSp(pass_level_15);
-          umengEvent(name: "pass_level_15");
         }
         break;
       case 20:
         if (!await onlyOnceSp(pass_level_20)) {
           adjustTrackEvent(pass_level_20);
           setOnlyOnceSp(pass_level_20);
-          umengEvent(name: "pass_level_20");
         }
         break;
       case 25:
         if (!await onlyOnceSp(pass_level_25)) {
           adjustTrackEvent(pass_level_25);
           setOnlyOnceSp(pass_level_25);
-          umengEvent(name: "pass_level_25");
         }
         break;
       case 30:
         if (!await onlyOnceSp(pass_level_30)) {
           adjustTrackEvent(pass_level_30);
           setOnlyOnceSp(pass_level_30);
-          umengEvent(name: "pass_level_30");
         }
         break;
       default:

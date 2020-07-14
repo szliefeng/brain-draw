@@ -103,12 +103,12 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                                   alignment: Alignment(0.8, 0.1),
                                   child: Selector<GameModel, bool>(
                                       selector: (context, model) =>
-                                      model.customsPass == 0 && !model.isGameStatusCorrect,
+                                          model.customsPass == 0 && !model.isGameStatusCorrect,
                                       builder: (context, isShow, child) => isShow
                                           ? DelayShowBox(
-                                        child: HandTipWidget(),
-                                        delay: Duration(milliseconds: 500),
-                                      )
+                                              child: HandTipWidget(),
+                                              delay: Duration(milliseconds: 500),
+                                            )
                                           : Container()),
                                 ),
                               ],
@@ -124,11 +124,16 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
             Selector<GameModel, bool>(
                 selector: (context, model) => model.isGameStatusCorrect,
                 builder: (context, isShow, child) => GameCongratulationsWidget()),
+
             Positioned(
               left: 0,
               right: 0,
               bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
               child: GameBottomOperateWidget(),
+            ),
+            Align(
+              alignment: Alignment.topCenter,
+              child: GameTopBarWidget(),
             ),
             Overlay(key: Provider.of<GameModel>(context, listen: false).overlayKey),
             PaintBoard(),
@@ -136,12 +141,12 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
               alignment: Alignment.topCenter,
               child: GameTopBarWidget(),
             ),
-//              Positioned(
-//                left: 0,
-//                right: 0,
-//                bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
-//                child: GameBottomOperateWidget(),
-//              ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
+              child: GameBottomOperateWidget(),
+            ),
             Positioned(
               bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
               left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
