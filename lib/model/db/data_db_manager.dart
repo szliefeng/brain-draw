@@ -63,6 +63,7 @@ class DataDbManager extends BaseDbManager {
     if (!tableIsRight || isUpgrade) {
       // 关闭上面打开的db，否则无法执行open
       _database.close();
+      debugPrint("重新加载");
       // Delete the database
       await deleteDatabase(path);
 

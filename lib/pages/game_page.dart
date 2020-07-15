@@ -158,7 +158,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                 right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
                 child: Selector<GlobalModel, int>(
                     selector: (context, model) => model.tipCount,
-                    builder: (context, tipCount, child) => GameHintSlideWidget()),
+                    builder: (context, tipCount, child) => GameHintChangeWidget()),
               ),
               GamePenAnimationWidget(),
               if (TEST_DETECT)

@@ -74,7 +74,6 @@ class GameHelper {
     if (!(spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false)) {
       if (customsPass == 0) {
         timer = Timer(Duration(milliseconds: 1000), () {
-          spUtil.putBool(SharedPreferencesKeys.isFirstApp, true);
           umengEvent(name: "show_tutorial_dialog");
           showTutorialDialog(context);
         });

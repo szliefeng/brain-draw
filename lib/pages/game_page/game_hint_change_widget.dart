@@ -2,76 +2,43 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:simple_animations/simple_animations.dart';
 
-class GameHintSlideWidget extends StatefulWidget {
-  @override
-  _GameHintSlideWidgetState createState() => _GameHintSlideWidgetState();
-}
-
-class _GameHintSlideWidgetState extends State<GameHintSlideWidget> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-
-  Animation _slideAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 920));
-    _slideAnimation = Tween<Offset>(begin: Offset.zero, end: Offset(0.0, -1.3)).animate(_controller);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _controller.forward(from: 0.0);
-
-    return SlideTransition(
-      position: _slideAnimation,
-      child: GameHintChangeWidget(),
-    );
-  }
-}
+enum GameHintChangeTween { offset, opacity }
 
 class GameHintChangeWidget extends StatefulWidget {
   @override
   _GameHintChangeWidgetState createState() => _GameHintChangeWidgetState();
 }
 
-class _GameHintChangeWidgetState extends State<GameHintChangeWidget> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-
-  Animation _fadeAnimation;
+class _GameHintChangeWidgetState extends State<GameHintChangeWidget> {
+  final _tween = MultiTween<GameHintChangeTween>();
+  CustomAnimationControl _control = CustomAnimationControl.STOP;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 2000));
-
-    final sequenceItems = <TweenSequenceItem<double>>[];
-    sequenceItems.add(TweenSequenceItem(tween: Tween<double>(begin: 0.0, end: 0.0), weight: 0.25));
-    sequenceItems.add(TweenSequenceItem(tween: Tween<double>(begin: 0.0, end: 1.0), weight: 0.4));
-    sequenceItems.add(TweenSequenceItem(tween: Tween<double>(begin: 1.0, end: 1.0), weight: 0.1));
-    sequenceItems.add(TweenSequenceItem(tween: Tween<double>(begin: 1.0, end: 0.0), weight: 0.25));
-
-    _fadeAnimation = TweenSequence<double>(sequenceItems).animate(_controller);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
+    _tween.add(GameHintChangeTween.opacity, Tween(begin: 0.0, end: 0.0), Duration(milliseconds: 600));
+    _tween.add(GameHintChangeTween.opacity, Tween(begin: 0.0, end: 1.0), Duration(milliseconds: 700));
+    _tween.add(GameHintChangeTween.opacity, Tween(begin: 1.0, end: 1.0), Duration(milliseconds: 800));
+    _tween.add(GameHintChangeTween.opacity, Tween(begin: 1.0, end: 0.0), Duration(milliseconds: 400));
+    _tween.add(GameHintChangeTween.offset, Tween(begin: Offset.zero, end: Offset(0, -10)), Duration(milliseconds: 600));
+    _tween.add(
+        GameHintChangeTween.offset, Tween(begin: Offset(0, -10), end: Offset(0, -35)), Duration(milliseconds: 1000));
   }
 
   @override
   Widget build(BuildContext context) {
-    _controller.forward(from: 0.0);
-    return FadeTransition(
-      opacity: _fadeAnimation,
+    _control = CustomAnimationControl.PLAY_FROM_START;
+
+    return CustomAnimation<MultiTweenValues<GameHintChangeTween>>(
+      tween: _tween,
+      control: _control,
+      duration: _tween.duration,
+      builder: (context, child, value) => Opacity(
+        opacity: value.get(GameHintChangeTween.opacity),
+        child: Transform.translate(offset: value.get(GameHintChangeTween.offset), child: child),
+      ),
       child: Container(
         width: 79,
         alignment: Alignment.center,

@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -47,14 +49,20 @@ class _TutorialDialog extends StatelessWidget {
             child: Text(
               S.of(context).justDrawMissing,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.black, fontSize: 27,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+              style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 27,
+                  fontWeight: getFontWeight(context),
+                  fontFamily: getFamilyName(context)),
             ),
           ),
           SizedBox(height: 18),
           ClickScaleWidget(
-              onTap: () {
+              onTap: () async {
                 umengEvent(name: "click_tutorial_close");
                 MusicPlayUtil.playButtonMusic(context);
+                var spUtil = await SpUtil.instance;
+                spUtil.putBool(SharedPreferencesKeys.isFirstApp, true);
                 Navigator.of(context).pop();
               },
               scale: 0.9,
@@ -66,7 +74,8 @@ class _TutorialDialog extends StatelessWidget {
                 child: StrokeTextWidget(
                   text: S.of(context).iCan,
                   fontSize: 24,
-                  fontWeight: getFontWeight(context), fontFamily: getFamilyName(context),
+                  fontWeight: getFontWeight(context),
+                  fontFamily: getFamilyName(context),
                 ),
               )),
           SizedBox(height: 94),
