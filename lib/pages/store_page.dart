@@ -36,10 +36,12 @@ class _StorePageState extends State<StorePage> {
                       child: Padding(
                         padding: EdgeInsets.only(left: 12),
                         child: ClickScaleWidget(
-                            onTap: () {
+                            onTap: (){
                               umengEvent(name: "store_page_close");
                               MusicPlayUtil.playButtonMusic(context);
-                              Navigator.of(context).pop();
+                              Future.delayed(Duration.zero, () {
+                                Navigator.of(context).pop();
+                              });
                             },
                             width: 44,
                             height: 44,
