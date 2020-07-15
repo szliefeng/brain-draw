@@ -92,6 +92,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   Future _loadGameProfile() async {
     var sp = await SpUtil.getInstance();
     _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+    debugPrint("_loadGameProfile customsPass --> $_customsPass");
     _gameProfile = gameProfileList[_customsPass];
 
     //事件
@@ -112,7 +113,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///下一个关卡
   void nextLevel() async {
-    debugPrint("nextLevel --> $_customsPass");
     if (_isAllPassCustoms) {
       PageConfig.instance.startGameCompletePage(context, replace: true);
       return;
@@ -125,6 +125,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     //恢复默认配置，并且加载下一关的数据
     _gameStatus = GameStatus.normal;
     _customsPass++;
+    debugPrint("nextLevel --> $_customsPass");
     _loadGameProfile().then((value) {
       gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context);
       _showTipTutorial();
@@ -315,8 +316,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //跳过下一关
       debugPrint("跳过下一关");
       successLevelDotEvent();
-      _customsPass++;
-      GameHelper.saveCustomsPass(_customsPass);
+      GameHelper.saveCustomsPass(_customsPass + 1);
       nextLevel();
     }
     return true;

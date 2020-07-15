@@ -56,7 +56,7 @@ class AdjustHelper {
   ///关卡打点
   static void levelTrackEvent(int level) async {
     if (!await onlyOnceSp("level:$level")) {
-      umengEvent(name: "pass_level", label: "level");
+      umengEvent(name: "pass_level", label: "$level");
       setOnlyOnceSp("level:$level");
     }
     switch (level) {
