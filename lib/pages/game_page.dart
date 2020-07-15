@@ -177,60 +177,62 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
 class _Test extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Stack(
-        children: <Widget>[
-          IgnorePointer(
-            child: Container(
-              color: Colors.white.withOpacity(0.6),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Selector<GameModel, Uint8List>(
-                    builder: (_, bytes, child) => bytes != null ? Image.memory(bytes) : Container(),
-                    selector: (_, model) => model.detectImage,
-                  ),
-                  SizedBox(height: 10),
-                  Selector<GameModel, Tuple2>(
-                    builder: (_, tuple, child) => Text('answer: ${tuple.item1}'),
-                    selector: (_, model) => Tuple2(model.answer, model.answer?.length),
-                  ),
-                  Selector<GameModel, Tuple2>(
-                    builder: (_, tuple2, child) => ListView.separated(
-                      itemBuilder: (_, index) => Row(
-                        children: <Widget>[
-                          Text(' ${index + 1} - '),
-                          Expanded(child: Text('${tuple2.item1[index]['label']}')),
-                          Expanded(child: Text('${tuple2.item1[index]['confidence']}')),
-                        ],
-                      ),
-                      separatorBuilder: (_, index) => Divider(),
-                      itemCount: tuple2.item1?.length ?? 0,
-                      shrinkWrap: true,
+    return SafeArea(child:
+      Container(
+        child: Stack(
+          children: <Widget>[
+            IgnorePointer(
+              child: Container(
+                color: Colors.white.withOpacity(0.6),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Selector<GameModel, Uint8List>(
+                      builder: (_, bytes, child) => bytes != null ? Image.memory(bytes) : Container(),
+                      selector: (_, model) => model.detectImage,
                     ),
-                    selector: (_, model) => Tuple2(model.resultList, model.resultList?.length),
-                  ),
-                  Selector<GameModel, bool>(
-                    builder: (_, isContains, child) => isContains != null
-                        ? Text(
-                            'isContains: $isContains',
-                            style: TextStyle(color: isContains ? Colors.green : Colors.red),
-                          )
-                        : Container(),
-                    selector: (_, model) => model.isContains,
-                  ),
-                ],
+                    SizedBox(height: 10),
+                    Selector<GameModel, Tuple2>(
+                      builder: (_, tuple, child) => Text('answer: ${tuple.item1}'),
+                      selector: (_, model) => Tuple2(model.answer, model.answer?.length),
+                    ),
+                    Selector<GameModel, Tuple2>(
+                      builder: (_, tuple2, child) => ListView.separated(
+                        itemBuilder: (_, index) => Row(
+                          children: <Widget>[
+                            Text(' ${index + 1} - '),
+                            Expanded(child: Text('${tuple2.item1[index]['label']}')),
+                            Expanded(child: Text('${tuple2.item1[index]['confidence']}')),
+                          ],
+                        ),
+                        separatorBuilder: (_, index) => Divider(),
+                        itemCount: tuple2.item1?.length ?? 0,
+                        shrinkWrap: true,
+                      ),
+                      selector: (_, model) => Tuple2(model.resultList, model.resultList?.length),
+                    ),
+                    Selector<GameModel, bool>(
+                      builder: (_, isContains, child) => isContains != null
+                          ? Text(
+                        'isContains: $isContains',
+                        style: TextStyle(color: isContains ? Colors.green : Colors.red),
+                      )
+                          : Container(),
+                      selector: (_, model) => model.isContains,
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          Align(
-            alignment: Alignment.topRight,
-            child: RaisedButton(
-              onPressed: () => Provider.of<GameModel>(context, listen: false).onDetectImage(3),
-              child: Text('onDetect'),
-            ),
-          ),
-        ],
+  //          Align(
+  //            alignment: Alignment.topRight,
+  //            child: RaisedButton(
+  //              onPressed: () => Provider.of<GameModel>(context, listen: false).onDetectImage(3),
+  //              child: Text('onDetect'),
+  //            ),
+  //          ),
+          ],
+        ),
       ),
     );
   }
