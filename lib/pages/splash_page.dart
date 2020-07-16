@@ -32,6 +32,7 @@ class _SplashPageState extends State<SplashPage> {
     TfliteUtils.instance;
     DataDbManager().init();
     MusicPlayUtil.init();
+//    UmengLevelHelper.generateLevel(context);
     Future.delayed(Duration(milliseconds: 2000), () async {
       var sp = await SpUtil.getInstance();
       int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;

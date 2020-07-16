@@ -7,6 +7,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/provider/sign_in_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
@@ -58,4 +59,13 @@ class ProviderConfig {
       child: child,
     );
   }
+
+  getSignIn({Widget child}) {
+    return ChangeNotifierProvider(
+      create: (_) => SignInModel(),
+      child: child,
+    );
+  }
 }
+
+

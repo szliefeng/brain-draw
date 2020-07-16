@@ -1,11 +1,9 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
-import 'package:bestBrain/dialog/remove_ad_dialog.dart';
 import 'package:bestBrain/dialog/store_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/bean/language_bean.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -122,6 +120,12 @@ class _TestPageState extends State<TestPage> {
                 showStoreDialog(context);
               },
               child: Text("store dialog"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                PageConfig.instance.startSignInPage(context);
+              },
+              child: Text("Sign in"),
             ),
             Expanded(flex: 1, child: LevelList())
           ],

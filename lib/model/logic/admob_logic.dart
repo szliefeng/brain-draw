@@ -181,6 +181,7 @@ class AdMobLogic {
       onRewarded: (type, name, id) {
         if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
           _isRewardedState = true;
+          umengEvent(name: "game_onRewarded");
           AdjustHelper.adjustTrackEvent(AdjustHelper.get_reward_id);
         }
 

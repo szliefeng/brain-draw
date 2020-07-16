@@ -5,12 +5,13 @@ import 'package:flutter/material.dart';
 class Routes {
   static String root = "/";
   static String splash = "splash";
-  static String home = 'home';
-  static String game = 'game';
+  static String home = "home";
+  static String game = "game";
   static String gameComplete = "game_complete";
-  static String store = 'store';
-  static String html = 'html';
-  static String test = 'test';
+  static String store = "store";
+  static String signIn = "signIn";
+  static String html = "html";
+  static String test = "test";
 
   static void configureRoutes(Router router) {
     router.notFoundHandler = Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
@@ -22,6 +23,7 @@ class Routes {
     router.define(home, handler: homeHandler, transitionType: TransitionType.native);
     router.define(game, handler: gameHandler, transitionType: TransitionType.cupertino);
     router.define(store, handler: storeHandler, transitionType: TransitionType.cupertino);
+    router.define(signIn, handler: signInHandler, transitionType: TransitionType.cupertino);
     router.define(gameComplete, handler: gameCompleteHandler, transitionType: TransitionType.cupertino);
     router.define(html, handler: htmlHandler, transitionType: TransitionType.cupertino);
     router.define(test, handler: testHandle, transitionType: TransitionType.cupertino);

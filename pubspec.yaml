@@ -93,17 +93,24 @@ flutter:
     - assets/images/game_pencil.png
     - assets/images/game_complete_start_again.png
     - assets/images/game_back.png
+    - assets/images/sign_in_obtain_tick.png
     - assets/images/store_back.png
     - assets/images/home_hand.png
+    - assets/images/sign_in_white_light.png
+    - assets/images/sign_in_obtain_bg.png
     - assets/images/next_level.png
     - assets/images/home_brain_draw.png
+    - assets/images/sign_in_stay_bg.png
     - assets/images/setting_musice_on.png
+    - assets/images/sign_in_seven_gift.png
     - assets/images/game_add_hint.png
     - assets/images/remove_ad_bg.png
     - assets/images/draw_error_tips.png
     - assets/images/setting_music.png
     - assets/images/prompt_dialog_have_ad_bg.png
+    - assets/images/sign_in_success_go_play.png
     - assets/images/prompt_dialog_bg.png
+    - assets/images/sign_in_7_day_bg.png
     - assets/images/setting_language_bg_pic.png
     - assets/images/store_buy.png
     - assets/images/setting_language_close.png
@@ -118,25 +125,30 @@ flutter:
     - assets/images/tutorial_light.png
     - assets/images/setting_music_off.png
     - assets/images/tutorial_hand.png
+    - assets/images/sign_in_success_bg.png
     - assets/images/rating_dialog_go_now.png
     - assets/images/skip_dialog_close.png
     - assets/images/store_remove_ad.png
+    - assets/images/sign_in_lock.png
     - assets/images/setting_language_select_bg.png
     - assets/images/home_store.png
     - assets/images/prompt_dialog_no_ad_bg.png
     - assets/images/setting_language_unselect_bg.png
+    - assets/images/sign_in_ban_bg.png
     - assets/images/setting_language_pic.png
     - assets/images/setting_language_bg.png
     - assets/images/home_play.png
     - assets/images/store_bg.png
     - assets/images/rating_dialog_bg.png
     - assets/images/no_more_tips.png
+    - assets/images/sign_in_bg.png
     - assets/images/setting_language_back.png
     - assets/images/game_complete_back_home.png
     - assets/images/home_ad_tag.png
     - assets/images/remove_ad_trash.png
     - assets/images/setting_bg.png
     - assets/images/game_brush.png
+    - assets/images/sign_in_success_return.png
     - assets/images/skip_dialog_skip_bg.png
     - assets/images/correct_wrong_location.png
     - assets/images/store_dialog_bg.png

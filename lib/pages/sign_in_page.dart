@@ -1,0 +1,251 @@
+import 'package:bestBrain/model/bean/sign_in_bean.dart';
+import 'package:bestBrain/model/provider/sign_in_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/widgets/click_scale_widget.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class SignInPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        body: SafeArea(
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          Image.asset(R.assetsImagesSignInBg, fit: BoxFit.cover),
+          Align(
+            alignment: Alignment.topCenter,
+            child: Container(
+              height: 64,
+              child: Stack(
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: EdgeInsets.only(left: 12),
+                      child: ClickScaleWidget(
+                          onTap: () {
+                            umengEvent(name: "store_page_close");
+                            MusicPlayUtil.playButtonMusic(context);
+                            Future.delayed(Duration.zero, () {
+                              Navigator.of(context).pop();
+                            });
+                          },
+                          width: 44,
+                          height: 44,
+                          scale: 0.9,
+                          child: Image.asset(R.assetsImagesStoreBack, fit: BoxFit.contain)),
+                    ),
+                  ),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Padding(padding: EdgeInsets.only(right: 12), child: StoreNumWidget()),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Align(alignment: Alignment.center, child: SignInWidget()),
+        ],
+      ),
+    ));
+  }
+}
+
+class SignInWidget extends StatefulWidget {
+  @override
+  _SignInWidgetState createState() => _SignInWidgetState();
+}
+
+class _SignInWidgetState extends State<SignInWidget> {
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      Provider.of<SignInModel>(context, listen: false).initSignInList();
+    });
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<SignInModel>(
+      builder: (context, model, child) => Container(
+        padding: EdgeInsets.symmetric(horizontal: 14),
+        constraints: BoxConstraints(maxWidth: 332 * 1.1, maxHeight: 432 * 1.1),
+        child: AspectRatio(
+          aspectRatio: 332 / 432,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              SignInGridWidget(),
+              SizedBox(
+                height: 14,
+              ),
+              SignInSevenDayWidget()
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class SignInGridWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 8),
+      child: GridView.builder(
+          shrinkWrap: true,
+          itemCount: 6,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3, crossAxisSpacing: 8, mainAxisSpacing: 14, childAspectRatio: 100 / 126),
+          itemBuilder: (context, index) => InkWell(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              onTap: () {
+                Provider.of<SignInModel>(context, listen: false).signIn(index, context);
+              },
+              child: SignInGridItemWidget(index))),
+    );
+  }
+}
+
+class SignInGridItemWidget extends StatefulWidget {
+  final int index;
+
+  SignInGridItemWidget(this.index);
+
+  @override
+  _SignInGridItemWidgetState createState() => _SignInGridItemWidgetState();
+}
+
+class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
+  String _signInItemBg(SignInState state) {
+    if (state == SignInState.signIn) {
+      ///已获得
+      return R.assetsImagesSignInObtainBg;
+    } else if (state == SignInState.stay) {
+      ///待签到
+      return R.assetsImagesSignInStayBg;
+    } else {
+      ///未解锁
+      return R.assetsImagesSignInBanBg;
+    }
+  }
+
+  Widget _signInBottomWidget(SignInState state) {
+    if (state == SignInState.signIn) {
+      ///已获得
+      return Image.asset(
+        R.assetsImagesSignInObtainTick,
+        width: 52,
+        height: 40,
+        fit: BoxFit.contain,
+      );
+    } else if (state == SignInState.stay) {
+      ///待签到
+      return StrokeTextWidget(
+        text: "obtain",
+        fontSize: 14,
+        fontWeight: FontWeight.w800,
+      );
+    } else {
+      ///未解锁
+      return Image.asset(
+        R.assetsImagesSignInLock,
+        width: 17,
+        height: 20,
+        fit: BoxFit.contain,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    var model = Provider.of<SignInModel>(context, listen: false);
+    var signBean = model.signList[widget.index];
+    return Stack(
+      children: <Widget>[
+        Positioned.fill(
+            child: Image.asset(
+          _signInItemBg(signBean.state),
+          fit: BoxFit.contain,
+        )),
+        Align(
+          alignment: Alignment.topCenter,
+          child: Container(
+            height: 28,
+            alignment: Alignment.center,
+            child: Text(
+              "${widget.index + 1} DAY",
+              style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
+            ),
+          ),
+        ),
+        Align(
+          alignment: Alignment(0.0, -0.1),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Image.asset(
+                signBean.state == SignInState.ban ? R.assetsImagesSignInWhiteLight : R.assetsImagesStoreLightBulb,
+                width: 36,
+                height: 36,
+                fit: BoxFit.contain,
+              ),
+              StrokeTextWidget(
+                text: "+${signBean.awardNum}",
+                fontWeight: FontWeight.w500,
+                fontSize: 26,
+                strokeWidth: signBean.state == SignInState.ban ? 0 : 4,
+                secondColor: signBean.state == SignInState.ban ? Colors.black : Color(0xffFFE200),
+              )
+            ],
+          ),
+        ),
+        Align(
+          alignment: Alignment(0.0, 0.92),
+          child: Container(
+              height: signBean.state == SignInState.signIn ? 50 : 40,
+              alignment: Alignment.center,
+              child: _signInBottomWidget(signBean.state)),
+        )
+      ],
+    );
+  }
+}
+
+class SignInSevenDayWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return AspectRatio(
+      aspectRatio: 332 / 126,
+      child: Stack(
+        children: <Widget>[
+          Positioned.fill(child: Image.asset(R.assetsImagesSignIn7DayBg, fit: BoxFit.contain)),
+          Align(
+            alignment: Alignment.topCenter,
+            child: Container(
+              height: 28,
+              alignment: Alignment.center,
+              child: Text(
+                "7 DAY",
+                style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
+              ),
+            ),
+          ),
+          Align(
+            alignment: Alignment(0.0, 0.4),
+            child: Image.asset(R.assetsImagesSignInSevenGift, width: 59, height: 71, fit: BoxFit.contain),
+          )
+        ],
+      ),
+    );
+  }
+}

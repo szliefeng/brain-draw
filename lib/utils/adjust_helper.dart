@@ -157,6 +157,7 @@ class AdjustHelper {
       adjustEvent.addCallbackParameter("ad_adnet", name ?? "");
       adjustEvent.addCallbackParameter("ad_page", "default");
       adjustEvent.addCallbackParameter("ad_event", "1");
+      adjustEvent.addCallbackParameter("ad_date", "${(DateTime.now().millisecondsSinceEpoch / 1000).floor()}");
       Adjust.trackEvent(adjustEvent);
     } catch (e) {
       print(e);

@@ -26,4 +26,8 @@ class SharedPreferencesKeys {
   static String isShowSkipDialog = "isShowSkipDialog";
 
   static String isShowTipTutorial = "isShowTipTutorial";
+
+  static String signInDay = "signInDay";
+
+  static String signInTime = "signInTime";
 }

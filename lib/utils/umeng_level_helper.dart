@@ -12,7 +12,8 @@ class UmengLevelHelper {
     StringBuffer sb = StringBuffer();
     for (int i = 0; i < gameProfileList.length; i++) {
       var gameBean = gameProfileList[i];
-      sb.write("${gameBean.umentTag},${await TranslationHelper.translation(context, gameBean.answer[0])}_${i + 1}\n");
+      sb.write("${i + 1},${gameBean.answer[0]},${await TranslationHelper.translation(context, gameBean.answer[0])}\n");
+//      sb.write("${gameBean.umentTag},${await TranslationHelper.translation(context, gameBean.answer[0])}_${i + 1}\n");
     }
     saveFile.writeAsStringSync(sb.toString());
   }

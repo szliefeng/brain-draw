@@ -3,6 +3,7 @@ import 'package:bestBrain/pages/game_complete_page.dart';
 import 'package:bestBrain/pages/game_page.dart';
 import 'package:bestBrain/pages/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';
+import 'package:bestBrain/pages/sign_in_page.dart';
 import 'package:bestBrain/pages/splash_page.dart';
 import 'package:bestBrain/pages/store_page.dart';
 import 'package:bestBrain/pages/test_page.dart';
@@ -17,6 +18,8 @@ var gameHandler = Handler(handlerFunc: (context, params) => ProviderConfig.insta
 var gameCompleteHandler = Handler(handlerFunc: (context, params) => GameCompletePage());
 
 var storeHandler = Handler(handlerFunc: (context, params) => StorePage());
+
+var signInHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getSignIn(child: SignInPage()));
 
 var htmlHandler = Handler(
   handlerFunc: (context, params) => HtmlPage(title: params['title']?.first, path: params['path']?.first),

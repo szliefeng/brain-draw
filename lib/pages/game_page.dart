@@ -105,7 +105,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
               SafeArea(
                 child: Container(
                   alignment: Alignment.center,
-                  margin: EdgeInsets.only(top: 69,bottom: 130.0 + (Device.get().isTablet ? 100 : 50)),
+                  margin: EdgeInsets.only(top: 69, bottom: 130.0 + (Device.get().isTablet ? 100 : 50)),
                   child: AspectRatio(
                       aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
                       child: Stack(
@@ -116,8 +116,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                           Align(
                             alignment: Alignment(0.8, 0.1),
                             child: Selector<GameModel, bool>(
-                                selector: (context, model) =>
-                                    model.customsPass == 0 && !model.isGameStatusCorrect,
+                                selector: (context, model) => model.customsPass == 0 && !model.isGameStatusCorrect,
                                 builder: (context, isShow, child) => isShow
                                     ? DelayShowBox(
                                         child: HandTipWidget(),
@@ -165,8 +164,8 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
 class _Test extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(child:
-      Container(
+    return SafeArea(
+      child: Container(
         child: Stack(
           children: <Widget>[
             IgnorePointer(
@@ -202,9 +201,9 @@ class _Test extends StatelessWidget {
                     Selector<GameModel, bool>(
                       builder: (_, isContains, child) => isContains != null
                           ? Text(
-                        'isContains: $isContains',
-                        style: TextStyle(color: isContains ? Colors.green : Colors.red),
-                      )
+                              'isContains: $isContains',
+                              style: TextStyle(color: isContains ? Colors.green : Colors.red),
+                            )
                           : Container(),
                       selector: (_, model) => model.isContains,
                     ),
@@ -212,13 +211,13 @@ class _Test extends StatelessWidget {
                 ),
               ),
             ),
-  //          Align(
-  //            alignment: Alignment.topRight,
-  //            child: RaisedButton(
-  //              onPressed: () => Provider.of<GameModel>(context, listen: false).onDetectImage(3),
-  //              child: Text('onDetect'),
-  //            ),
-  //          ),
+            //          Align(
+            //            alignment: Alignment.topRight,
+            //            child: RaisedButton(
+            //              onPressed: () => Provider.of<GameModel>(context, listen: false).onDetectImage(3),
+            //              child: Text('onDetect'),
+            //            ),
+            //          ),
           ],
         ),
       ),
