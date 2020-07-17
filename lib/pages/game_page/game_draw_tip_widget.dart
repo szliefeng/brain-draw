@@ -25,7 +25,11 @@ class _GameHintTipWidgetState extends State<GameHintTipWidget> {
           decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesNoMoreTips))),
           child: Text(
             S.of(context).noMoreTips,
-            style: TextStyle(fontWeight: getFontWeight(context), fontFamily: getFamilyName(context), fontSize: 16, color: Colors.black),
+            style: TextStyle(
+                fontWeight: getFontWeight(context),
+                fontFamily: getFamilyName(context),
+                fontSize: 16,
+                color: Colors.black),
           ),
         ),
       ),
@@ -81,14 +85,20 @@ class _GameDrawTipWidgetState extends State<GameDrawTipWidget> {
           alignment: Alignment(-0.7, 1.0),
         ),
         child: drawTipStatus != DrawTipStatus.noTip
-            ? Container(
-                width: _getTipWidth(drawTipStatus),
-                height: 60,
-                alignment: Alignment(0, -0.2),
-                decoration: BoxDecoration(image: DecorationImage(image: AssetImage(_getTipImage(drawTipStatus)))),
-                child: Text(
-                  _getTip(drawTipStatus),
-                  style: TextStyle(fontWeight: getFontWeight(context), fontFamily: getFamilyName(context), fontSize: 15, color: Colors.black),
+            ? SafeArea(
+                child: Container(
+                  width: _getTipWidth(drawTipStatus),
+                  height: 60,
+                  alignment: Alignment(0, -0.2),
+                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(_getTipImage(drawTipStatus)))),
+                  child: Text(
+                    _getTip(drawTipStatus),
+                    style: TextStyle(
+                        fontWeight: getFontWeight(context),
+                        fontFamily: getFamilyName(context),
+                        fontSize: 15,
+                        color: Colors.black),
+                  ),
                 ),
               )
             : SizedBox.shrink(),

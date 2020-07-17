@@ -140,6 +140,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                               onTap: () {
                                 umengEvent(name: "prompt_start_store");
                                 MusicPlayUtil.playButtonMusic(context);
+                                Provider.of<GlobalModel>(context,listen: false).isGameToStore = true;
                                 Navigator.of(context).pop(false);
                                 PageConfig.instance.startStorePage(context);
                               },

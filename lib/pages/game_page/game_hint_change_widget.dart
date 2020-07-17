@@ -39,15 +39,17 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> {
         opacity: value.get(GameHintChangeTween.opacity),
         child: Transform.translate(offset: value.get(GameHintChangeTween.offset), child: child),
       ),
-      child: Container(
-        width: 79,
-        alignment: Alignment.center,
-        child: StrokeTextWidget(
-          text: Provider.of<GlobalModel>(context, listen: false).tipChangeStr,
-          fontSize: 22,
-          fontFamily: "baloob",
-          firstColor: Colors.black,
-          secondColor: Colors.amberAccent,
+      child: SafeArea(
+        child: Container(
+          width: 79,
+          alignment: Alignment.center,
+          child: StrokeTextWidget(
+            text: Provider.of<GlobalModel>(context, listen: false).tipChangeStr,
+            fontSize: 22,
+            fontFamily: "baloob",
+            firstColor: Colors.black,
+            secondColor: Colors.amberAccent,
+          ),
         ),
       ),
     );

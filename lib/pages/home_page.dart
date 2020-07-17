@@ -5,6 +5,7 @@ import 'package:bestBrain/dialog/setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -97,6 +98,7 @@ class _HomePageState extends State<HomePage> {
                       onTap: () {
                         umengEvent(name: "home_click_store_page");
                         MusicPlayUtil.playButtonMusic(context);
+                        Provider.of<GlobalModel>(context, listen: false).isGameToStore = false;
                         PageConfig.instance.startStorePage(context);
                       },
                       width: 44,

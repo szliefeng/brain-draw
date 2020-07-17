@@ -33,6 +33,9 @@ class GlobalModel with ChangeNotifier {
     notifyListeners();
   }
 
+  ///是否从游戏界面到商店界面
+  bool isGameToStore = false;
+
   GlobalModel() {
     logic = GlobalLogic(this);
   }

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
@@ -14,7 +13,6 @@ import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
-import 'package:bestBrain/utils/umeng_level_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -32,7 +30,6 @@ class _SplashPageState extends State<SplashPage> {
     TfliteUtils.instance;
     DataDbManager().init();
     MusicPlayUtil.init();
-//    UmengLevelHelper.generateLevel(context);
     Future.delayed(Duration(milliseconds: 2000), () async {
       var sp = await SpUtil.getInstance();
       int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;

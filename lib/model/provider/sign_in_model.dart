@@ -1,4 +1,4 @@
-import 'package:bestBrain/dialog/sign_in_success_dialog.dart';
+import 'package:bestBrain/dialog/reward_success_dialog.dart';
 import 'package:bestBrain/model/bean/sign_in_bean.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -70,7 +70,7 @@ class SignInModel extends ChangeNotifier {
       spUtil.putString(SharedPreferencesKeys.signInTime, nowTime);
       notifyListeners();
 
-      showSignInSuccessDialog(context, award: signList[index].awardNum);
+      showRewardSuccessDialog(context, award: signList[index].awardNum);
     }
   }
 }

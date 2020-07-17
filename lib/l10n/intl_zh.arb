@@ -76,5 +76,7 @@
   "iCan": "我可以!",
   "go": "GO",
   "prompt": "提示",
-  "pleaseWait": "加载中..."
+  "pleaseWait": "加载中...",
+  "goPlay": "去玩",
+  "reward_dialog_return": "返回"
 }

@@ -9,6 +9,7 @@ import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_tutorial_step1.dart';
 import 'package:bestBrain/pages/game_page/game_tutorial_step2.dart';
@@ -45,6 +46,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   GameDrawAnswerModel gameDrawAnswerModel;
 
+  RemoteConfigModel remoteConfigModel;
+
   ///关卡
   int _customsPass = 0;
 
@@ -75,6 +78,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     this.gameDrawAnswerModel = Provider.of<GameDrawAnswerModel>(context, listen: false);
+    this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
 
     _loadTflite();
     _loadGameProfile().then((value) {
@@ -109,6 +113,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     notifyListeners();
     //加载答案
     await gameDrawAnswerModel.loadTipAnswer(_gameProfile);
+
+    //配置特定关卡弹出的奖励label
+    remoteConfigModel.setupRemoteConfig().then((value) {
+      if (_hintCount == hintCountConfig) {
+        remoteConfigModel.configLevel(context, _customsPass + 1);
+      }
+    });
   }
 
   ///下一个关卡
@@ -298,6 +309,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   /// 提示答案
   bool _hintSuccess(BuildContext context) {
+    ///去掉奖励label的显示
+    remoteConfigModel.cancel();
+
     _hintCount--;
     gameDrawAnswerModel.notifyListeners();
 
@@ -307,7 +321,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     notifyListeners();
 
     //打点
-    umengEvent(name: "game_using_tips_v3", label: "${_gameProfile.umentTag} using hint ${3 - _hintCount}");
+    umengEvent(name: "game_using_tips_v4", label: "${_customsPass + 1}_${_gameProfile.umentTag}_${3 - _hintCount}");
 
     //提示机会已经用完，此时清除用户画板。
     if (_hintCount == 0) {
@@ -327,6 +341,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if (!isGameStatusCorrect) {
       FlutterUmplus.failLevel(_gameProfile.umentTag);
     }
+    remoteConfigModel.cancel();
   }
 
   void successLevelDotEvent() {

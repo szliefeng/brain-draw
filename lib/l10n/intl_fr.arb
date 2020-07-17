@@ -76,5 +76,7 @@
   "iCan": "JE PEUX!",
   "go": "GO",
   "prompt": "RAPIDE",
-  "pleaseWait": "Chargement..."
+  "pleaseWait": "Chargement...",
+  "goPlay": "Va jouer",
+  "reward_dialog_return": "Revenir"
 }

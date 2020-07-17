@@ -76,5 +76,7 @@
   "iCan": "TÔI CÓ THỂ!",
   "go": "GO",
   "prompt": "LỜI NHẮC",
-  "pleaseWait": "Đang tải..."
+  "pleaseWait": "Đang tải...",
+  "goPlay": "Đi chơi",
+  "reward_dialog_return": "Trở về"
 }

@@ -5,12 +5,14 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
 import 'package:bestBrain/pages/game_page/game_draw_tip_widget.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/pages/game_page/game_pen_animation_widget.dart';
+import 'package:bestBrain/pages/game_page/game_reward_label_widget.dart';
 import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -148,6 +150,13 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                     builder: (context, tipCount, child) => GameHintChangeWidget()),
               ),
               GamePenAnimationWidget(),
+              Positioned(
+                right: 0,
+                top: 64.0 + 35,
+                child: Selector<RemoteConfigModel, bool>(
+                    selector: (context, model) => model.isShowLabel,
+                    builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
+              ),
               if (TEST_DETECT)
                 Align(
                   alignment: Alignment.topCenter,

@@ -62,6 +62,8 @@ prompt_close,点击提示弹窗的关闭按钮,0
 pass_level,通过第几关_只会统计一次,0
 show_tip_tutorial,显示第二关的引导,0
 game_onRewarded,统计激励广告获得奖励次数,0
+game_using_tips_v4,当前关卡所用到的提示_1表示第一次_2表示第2次_3表示跳过,0
+get_reward_label,点击reward_label获得奖励,0
 
 
 

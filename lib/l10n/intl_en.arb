@@ -76,5 +76,7 @@
   "iCan": "I CAN!",
   "go": "GO",
   "prompt": "PROMPT",
-  "pleaseWait": "Please wait..."
+  "pleaseWait": "Please wait...",
+  "goPlay": "Go Play",
+  "reward_dialog_return": "Return"
 }

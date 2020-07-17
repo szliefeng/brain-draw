@@ -1,0 +1,121 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:bestBrain/config/build_config.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:firebase_remote_config/firebase_remote_config.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'admob_model.dart';
+
+class RemoteConfigModel extends ChangeNotifier {
+  RemoteConfig _remoteConfig;
+
+  RemoteConfig get remoteConfig => _remoteConfig;
+
+  ///表示是否显示该广告标签
+  bool isShowLabel = false;
+
+  int _rewardCount;
+
+  int get rewardCount => _rewardCount;
+
+  List<String> get configLevels => _remoteConfig.getString("specified_level").split(",");
+
+  int get noTipTime => _remoteConfig.getInt("no_tip_time");
+
+  int get countdownTime => _remoteConfig.getInt("countdown_time");
+
+  Timer _timer;
+
+  Random _random;
+
+  Future setupRemoteConfig() async {
+    if (_remoteConfig != null) {
+      return;
+    }
+
+    _remoteConfig = await RemoteConfig.instance;
+
+    _remoteConfig.setConfigSettings(RemoteConfigSettings(debugMode: inProduction ? false : true));
+    _remoteConfig.setDefaults(<String, dynamic>{
+      //指定关卡
+      "specified_level": "2,4,6,8,10,12,16,20,24",
+      //未用提示前多少时间显示这个奖励label
+      "no_tip_time": 4,
+      //多少时间后关闭这个奖励label
+      "countdown_time": 4,
+    });
+    try {
+      await _remoteConfig.fetch();
+      await _remoteConfig.activateFetched();
+    } on FetchThrottledException catch (exception) {
+      debugPrint(exception.toString());
+    } catch (e) {
+      debugPrint('Unable to fetch remote config. Cached or default values will be used');
+    }
+
+    _random = Random();
+  }
+
+  ///是否是在配置的关卡中
+  void configLevel(BuildContext context, int level) {
+    debugPrint("configLevels --> ${configLevels.toString()} noTipTime--> $noTipTime countdownTime --> $countdownTime");
+
+    if (_remoteConfig == null) {
+      debugPrint("remoteConfig is null");
+      return;
+    }
+
+    _timer?.cancel();
+    if (configLevels.contains("$level")) {
+      //当前是已经配置的关卡，此时开启20秒的倒计时,倒计时结束后显示该标签
+      _timer = Timer(Duration(seconds: noTipTime), () async {
+        ///只有在有激励广告的时候才可以显示
+        if (Provider.of<AdMobModel>(context, listen: false).isRewarded) {
+          //记录一下当前显示的次数，第一次显示一个，第二次显示2个，此后随机显示
+          var spUtil = await SpUtil.instance;
+          var count = spUtil.getInt(SharedPreferencesKeys.noTipLabelCount) ?? 0;
+          spUtil.putInt(SharedPreferencesKeys.noTipLabelCount, count + 1);
+
+          isShowLabel = true;
+          _rewardCount = _getRewardCount(count);
+          debugPrint("show label --> ${_rewardCount}");
+          notifyListeners();
+
+          //10秒后消失
+          _timer = Timer(Duration(seconds: countdownTime), () {
+            isShowLabel = false;
+            debugPrint("not show label");
+            notifyListeners();
+          });
+        }
+      });
+    }
+  }
+
+  int _getRewardCount(int count) {
+    if (count == 0) {
+      return 1;
+    } else if (count == 1) {
+      return 2;
+    } else {
+      return _random.nextInt(2) + 1;
+    }
+  }
+
+  void cancel() {
+    debugPrint("label --> cancel");
+    _timer?.cancel();
+    isShowLabel = false;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+}

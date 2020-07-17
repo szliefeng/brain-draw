@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:bestBrain/dialog/loading_dialog.dart';
+import 'package:bestBrain/dialog/reward_success_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
@@ -126,6 +127,8 @@ class PayLogic {
   //购买的监听
   void _listenToPurchaseUpdated(List<PurchaseDetails> purchaseDetailsList) {
     purchaseDetailsList.forEach((PurchaseDetails purchaseDetails) async {
+      bool isConsumable = false;
+
       if (purchaseDetails.status == PurchaseStatus.pending) {
         debugPrint('-----> pending');
       } else {
@@ -152,7 +155,7 @@ class PayLogic {
             _checkRemoveAdState();
           } else {
             //需要消耗的商品
-            _checkConsumableState(purchaseDetails);
+            isConsumable = _checkConsumableState(purchaseDetails);
           }
 
           //购买vip成功 关闭vip弹框
@@ -181,28 +184,43 @@ class PayLogic {
         //关闭loading弹框
         debugPrint('关闭loading弹框');
         _safePop();
+
+        if (isConsumable) {
+          _rewardConsumableState(purchaseDetails);
+        }
       }
     });
   }
 
-  _checkConsumableState(PurchaseDetails details) {
+  bool _checkConsumableState(PurchaseDetails details) {
     if (details.productID == TIP_10) {
       umengEvent(name: "click_store_tip_10");
       FlutterUmplus.pay(1.99, 10, Platform.isIOS ? 9 : 1);
       AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_10);
-      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(10);
     } else if (details.productID == TIP_20) {
       umengEvent(name: "click_store_tip_20");
       FlutterUmplus.pay(2.99, 20, Platform.isIOS ? 9 : 1);
       AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_20);
-      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(20);
     } else if (details.productID == TIP_40) {
       umengEvent(name: "click_store_tip_40");
       FlutterUmplus.pay(4.99, 40, Platform.isIOS ? 9 : 1);
       AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_40);
-      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(40);
     }
     _model.refresh();
+    return true;
+  }
+
+  void _rewardConsumableState(PurchaseDetails details) {
+    if (details.productID == TIP_10) {
+      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(10);
+      showRewardSuccessDialog(_model.context, award: 10);
+    } else if (details.productID == TIP_20) {
+      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(20);
+      showRewardSuccessDialog(_model.context, award: 20);
+    } else if (details.productID == TIP_40) {
+      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(40);
+      showRewardSuccessDialog(_model.context, award: 40);
+    }
   }
 
   //获取已购买的非消耗商品

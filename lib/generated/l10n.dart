@@ -812,6 +812,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Go Play`
+  String get goPlay {
+    return Intl.message(
+      'Go Play',
+      name: 'goPlay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Return`
+  String get reward_dialog_return {
+    return Intl.message(
+      'Return',
+      name: 'reward_dialog_return',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

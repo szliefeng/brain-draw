@@ -76,5 +76,7 @@
   "iCan": "저 할 수 있어요!",
   "go": "GO",
   "prompt": "신속한",
-  "pleaseWait": "기다려주세요..."
+  "pleaseWait": "기다려주세요...",
+  "goPlay": "가자",
+  "reward_dialog_return": "반환"
 }

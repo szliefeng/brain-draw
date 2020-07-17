@@ -7,6 +7,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -36,6 +37,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => AdMobModel()),
         ChangeNotifierProvider(create: (_) => AdModel()),
         ChangeNotifierProvider(create: (context) => PayModel()),
+        ChangeNotifierProvider(create: (_) => RemoteConfigModel()),
       ],
       child: child,
     );
@@ -67,5 +69,3 @@ class ProviderConfig {
     );
   }
 }
-
-

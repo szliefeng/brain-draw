@@ -76,5 +76,7 @@
   "iCan": "Я МОГУ!",
   "go": "GO",
   "prompt": "ПОДСКАЗКА",
-  "pleaseWait": "загрузка..."
+  "pleaseWait": "загрузка...",
+  "goPlay": "Иди играть",
+  "reward_dialog_return": "близко"
 }

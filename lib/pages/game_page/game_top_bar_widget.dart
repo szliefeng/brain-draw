@@ -76,6 +76,7 @@ class StoreNumWidget extends StatelessWidget {
                   if(Provider.of<GameModel>(context,listen: false).isShowTutorial){
                     return;
                   }
+                  Provider.of<GlobalModel>(context,listen: false).isGameToStore = true;
                   PageConfig.instance.startStorePage(context);
                 }
               },

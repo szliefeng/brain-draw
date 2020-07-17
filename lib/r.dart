@@ -55,6 +55,8 @@ class R {
   static final String assetsImagesSkipDialogBg = 'assets/images/skip_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_right_arrow.png)
   static final String assetsImagesSettingRightArrow = 'assets/images/setting_right_arrow.png';
+  /// ![](http://127.0.0.1:1060/assets/images/reward_label_bg.png)
+  static final String assetsImagesRewardLabelBg = 'assets/images/reward_label_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_complete_under_development.png)
   static final String assetsImagesGameCompleteUnderDevelopment = 'assets/images/game_complete_under_development.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_rating.png)
@@ -63,6 +65,10 @@ class R {
   static final String assetsImagesStoreBottomBg = 'assets/images/store_bottom_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_ad_bg.png)
   static final String assetsImagesHomeAdBg = 'assets/images/home_ad_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/reward_label_light.png)
+  static final String assetsImagesRewardLabelLight = 'assets/images/reward_label_light.png';
+  /// ![](http://127.0.0.1:1060/assets/images/reawrd_label_tv.png)
+  static final String assetsImagesReawrdLabelTv = 'assets/images/reawrd_label_tv.png';
   /// ![](http://127.0.0.1:1060/assets/images/tutorial_light.png)
   static final String assetsImagesTutorialLight = 'assets/images/tutorial_light.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_music_off.png)
@@ -137,6 +143,8 @@ class R {
   static final String assetsImagesStoreAdFree = 'assets/images/store_ad_free.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_close.png)
   static final String assetsImagesRemoveAdClose = 'assets/images/remove_ad_close.png';
+  /// ![](http://127.0.0.1:1060/assets/images/store_ad_not_loading_bg.png)
+  static final String assetsImagesStoreAdNotLoadingBg = 'assets/images/store_ad_not_loading_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/skip_button.png)
   static final String assetsImagesSkipButton = 'assets/images/skip_button.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_viewport_bg.png)
