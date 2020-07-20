@@ -18,6 +18,7 @@ import 'package:bestBrain/routers/routers.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/analytics.dart' as Analytics;
 
 import 'generated/l10n.dart';
 
@@ -114,7 +115,10 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
             ],
             locale: model.currentLocale,
             onGenerateRoute: Application.router.generator,
-            navigatorObservers: [RouteObserverProvider.of(context)],
+            navigatorObservers: [
+              RouteObserverProvider.of(context),
+              Analytics.observer,
+            ],
           ),
         ));
   }
