@@ -27,29 +27,28 @@ dependencies:
   cupertino_icons: ^0.1.2
 
   provider: ^4.1.3
-  fluro: ^1.6.3
   image: ^2.1.12
   oktoast: ^2.3.2
   tflite: ^1.0.6
   route_observer_mixin: ^1.2.0
   shared_preferences: ^0.5.7+3
   firebase_core: ^0.4.3+3
-  cloud_firestore: ^0.13.6
+  cloud_firestore: ^0.12.9+4
   firebase_storage: ^3.1.1
   firebase_remote_config: ^0.3.1
   in_app_purchase: ^0.3.4+1
   flutter_qxplay_plugin:
     git:
-      url: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
-#      url: https://pengkr@bitbucket.org/liefeng/flutter_qxplay_plugin.git
+#      url: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
+      url: https://pengkr@bitbucket.org/liefeng/flutter_qxplay_plugin.git
       ref: eyewind_android_5017_ios_5007
   flutter_ad_manager_plugin:
-    git: https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git
-#      git: https://pengkr@bitbucket.org/pengkr/flutter_ad_manager_plugin.git
+#    git: https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git
+      git: https://pengkr@bitbucket.org/pengkr/flutter_ad_manager_plugin.git
   flutter_umplus:
     git:
-      url: https://xsw1997@bitbucket.org/pengkr/flutter_umplus.git
-#      url: https://pengkr@bitbucket.org/pengkr/flutter_umplus.git
+#      url: https://xsw1997@bitbucket.org/pengkr/flutter_umplus.git
+      url: https://pengkr@bitbucket.org/pengkr/flutter_umplus.git
       ref: 1.0.0
   flutter_html: ^0.11.1
   url_launcher: ^5.4.10
@@ -71,6 +70,10 @@ dependencies:
   simple_animations: ^2.2.1
   tutorial_coach_mark: #^0.3.0
     path: plugins/tutorial_coach_mark-0.3.0
+  firebase_analytics: # ^5.0.6  去掉pageRoute限制，把dialog也统计
+    path: plugins/firebase_analytics-5.0.6
+  fluro:  # ^1.5.1 增加透明路由   修改获取的路由名称，截取?之前的
+    path: plugins/fluro
 
 dev_dependencies:
   flutter_test:
