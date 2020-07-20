@@ -18,37 +18,26 @@ initUmeng() {
   );
 }
 
-umengEvent({@required String name, String label, VoidCallback onNext}) {
+umengEvent({@required String name, String label, Map<String, String> map, VoidCallback onNext}) {
   assert(name != null);
 
   debugPrint('---->   um event name:$name label:$label');
 
-  FlutterUmplus.event(name, label: label);
-  Analytics.analytics.logEvent(name: 'custom_$name', parameters: {'label': label});
+  var parameters;
+
+  if (map != null) {
+    parameters = map;
+  } else if (label != null) {
+    parameters = {'lable': label};
+  }
+
+  Analytics.analytics.logEvent(name: 'custom_$name', parameters: parameters);
+//  FacebookConfig.instance.logEvent('custom_$name', parameters: parameters);
+
+  FlutterUmplus.event(name, label: label, map: map);
 
   if (onNext != null) onNext();
 }
-
-//umengEvent({@required String name, String label, Map<String, String> map, VoidCallback onNext}) {
-//  assert(name != null);
-//
-//  debugPrint('---->   um event name:$name label:$label');
-//
-//  var parameters;
-//
-//  if (map != null) {
-//    parameters = map;
-//  } else if (label != null) {
-//    parameters = {'lable': label};
-//  }
-//
-//  Analytics.analytics.logEvent(name: 'custom_$name', parameters: parameters);
-////  FacebookConfig.instance.logEvent('custom_$name', parameters: parameters);
-//
-//  FlutterUmplus.event(name, label: label, map: map);
-//
-//  if (onNext != null) onNext();
-//}
 
 class UmengFlag {
   ///游戏里第一次激励广告

@@ -28,10 +28,7 @@ class _ClickScaleWidgetState extends State<ClickScaleWidget> with SingleTickerPr
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 30))
-      ..addListener(() {
-        setState(() {});
-      });
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 30));
     _curved = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
     _animation = Tween(begin: 1.0, end: widget.scale).animate(_curved);
   }

@@ -94,7 +94,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///加载当前关卡配置文件
   Future _loadGameProfile() async {
-    var sp = await SpUtil.getInstance();
+    var sp = await SpUtil.instance;
     _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     debugPrint("_loadGameProfile customsPass --> $_customsPass");
     _gameProfile = gameProfileList[_customsPass];
@@ -364,10 +364,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _isShowTutorial = true;
     notifyListeners();
     var spUtil = await SpUtil.instance;
-    debugPrint("showTutorial");
     if (_customsPass == 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
       _timer = Timer(Duration(milliseconds: 1000), () {
-        umengEvent(name: "show_tip_tutorial");
         showTutorial();
       });
     } else {
@@ -402,6 +400,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     ], clickTarget: (target) {
       _hintSuccess(context);
     }, finish: () async {
+      umengEvent(name: "show_tip_tutorial");
       var spUtil = await SpUtil.instance;
       spUtil.putBool(SharedPreferencesKeys.isShowTipTutorial, true);
       paintBoardModel.lock = false;

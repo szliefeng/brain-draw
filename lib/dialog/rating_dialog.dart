@@ -15,7 +15,7 @@ import 'package:launch_review/launch_review.dart';
 Future showRatingDialog(BuildContext context) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return await showScaleReboundDialog(
-    routeName: "dialog_scale",
+    routeName: "dialog_rating",
     context: context,
     builder: (context) => WillPopScope(
       child: _RatingDialog(),

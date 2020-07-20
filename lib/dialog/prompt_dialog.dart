@@ -86,11 +86,10 @@ class __PromptDialogState extends State<_PromptDialog> {
                           children: <Widget>[
                             InkWell(
                               onTap: () async {
-                                umengEvent(name: "click_prompt_reward");
                                 MusicPlayUtil.playButtonMusic(context);
                                 var bool = await showRewarded(context);
                                 if (bool) {
-//                                  Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1);
+                                  umengEvent(name: "click_prompt_reward");
                                   Navigator.of(context).pop(bool);
                                 }
                               },

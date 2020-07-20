@@ -23,7 +23,7 @@ import 'package:provider/provider.dart';
 Future showRewardSuccessDialog(BuildContext context, {int award = 2}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
-    routeName: "dialog_sign_in_success",
+    routeName: "dialog_reward_success",
     context: context,
     builder: (context) => WillPopScope(
       child: _RewardSuccessDialog(award),
@@ -139,7 +139,7 @@ class _RewardSuccessDialogState extends State<_RewardSuccessDialog> {
                           GestureDetector(
                             onTap: () async {
                               MusicPlayUtil.playButtonMusic(context);
-                              var sp = await SpUtil.getInstance();
+                              var sp = await SpUtil.instance;
                               int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
                               Navigator.of(context).pop();
                               if (customsPass == gameProfileList.length) {

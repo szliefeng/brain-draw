@@ -22,6 +22,13 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
+  Future _recordUserSplash() async {
+    if (!await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.userSplash)) {
+      umengEvent(name: "user_splash");
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.userSplash);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -31,7 +38,8 @@ class _SplashPageState extends State<SplashPage> {
     DataDbManager().init();
     MusicPlayUtil.init();
     Future.delayed(Duration(milliseconds: 2000), () async {
-      var sp = await SpUtil.getInstance();
+      await _recordUserSplash();
+      var sp = await SpUtil.instance;
       int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
       if (customsPass == gameProfileList.length) {
         ///表示已通关

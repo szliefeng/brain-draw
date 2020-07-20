@@ -32,4 +32,6 @@ class SharedPreferencesKeys {
   static String signInTime = "signInTime";
 
   static String noTipLabelCount  = "noTipLabelCount";
+
+  static String userSplash = "userSplash";
 }

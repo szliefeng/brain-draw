@@ -74,7 +74,7 @@ class GameCompletePage extends StatelessWidget {
                 GestureDetector(
                   onTap: () async {
                     Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
-                    var sp = await SpUtil.getInstance();
+                    var sp = await SpUtil.instance;
                     sp.putInt(SharedPreferencesKeys.customsPass, 0);
                     PageConfig.instance.startGamePage(context, replace: true);
                   },

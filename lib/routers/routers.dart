@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 
 class Routes {
   static String root = "/";
-  static String splash = "splash";
-  static String home = "home";
-  static String game = "game";
-  static String gameComplete = "game_complete";
-  static String store = "store";
-  static String signIn = "signIn";
-  static String html = "html";
-  static String test = "test";
+  static String splash = "page_splash";
+  static String home = "page_home";
+  static String game = "page_game";
+  static String gameComplete = "page_game_complete";
+  static String store = "page_store";
+  static String signIn = "page_signIn";
+  static String html = "page_html";
+  static String test = "page_test";
 
   static void configureRoutes(Router router) {
     router.notFoundHandler = Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
@@ -19,8 +19,8 @@ class Routes {
       return;
     });
     router.define(root, handler: splashHandle);
-    router.define(splash, handler: splashHandle, transitionType: TransitionType.native);
-    router.define(home, handler: homeHandler, transitionType: TransitionType.native);
+    router.define(splash, handler: splashHandle, transitionType: TransitionType.material);
+    router.define(home, handler: homeHandler, transitionType: TransitionType.material);
     router.define(game, handler: gameHandler, transitionType: TransitionType.cupertino);
     router.define(store, handler: storeHandler, transitionType: TransitionType.cupertino);
     router.define(signIn, handler: signInHandler, transitionType: TransitionType.cupertino);

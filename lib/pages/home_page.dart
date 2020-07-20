@@ -160,7 +160,7 @@ class _HomePageState extends State<HomePage> {
   Future _startPlay(BuildContext context) async {
     umengEvent(name: "click_play");
     MusicPlayUtil.playButtonMusic(context);
-    var sp = await SpUtil.getInstance();
+    var sp = await SpUtil.instance;
     int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     debugPrint("customsPass --> $customsPass");
     if (customsPass == gameProfileList.length) {

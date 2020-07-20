@@ -53,7 +53,7 @@ class GameHelper {
 
   ///保存当前关卡数据
   static void saveCustomsPass(int customsPass) async {
-    var sp = await SpUtil.getInstance();
+    var sp = await SpUtil.instance;
     sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
     //关卡打点
     AdjustHelper.levelTrackEvent(customsPass);

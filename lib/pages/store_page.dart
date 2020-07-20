@@ -140,10 +140,10 @@ class StoreWidget extends StatelessWidget {
                     buyImage: isReward ? R.assetsImagesStoreAdFree : R.assetsImagesStoreAdNotLoadingBg,
                     isReward: isReward,
                     click: () async {
-                      umengEvent(name: "click_store_tip_1");
                       MusicPlayUtil.playButtonMusic(context);
                       var bool = await showRewarded(context);
                       if (bool) {
+                        umengEvent(name: "click_store_tip_1");
                         FlutterUmplus.bonus(1, UmengFlag.rewardItem);
                         Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1);
                         Navigator.of(context).pop();
