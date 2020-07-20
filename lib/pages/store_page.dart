@@ -28,35 +28,6 @@ class _StorePageState extends State<StorePage> {
         body: SafeArea(
           child: Stack(
             children: <Widget>[
-              Container(
-                height: 64,
-                child: Stack(
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: 12),
-                        child: ClickScaleWidget(
-                            onTap: () {
-                              umengEvent(name: "store_page_close");
-                              MusicPlayUtil.playButtonMusic(context);
-                              Future.delayed(Duration.zero, () {
-                                Navigator.of(context).pop();
-                              });
-                            },
-                            width: 44,
-                            height: 44,
-                            scale: 0.9,
-                            child: Image.asset(R.assetsImagesStoreBack, fit: BoxFit.contain)),
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: Padding(padding: EdgeInsets.only(right: 12), child: StoreNumWidget()),
-                    ),
-                  ],
-                ),
-              ),
               Align(
                 alignment: Alignment(0.0, 1.5),
                 child: Image.asset(
@@ -105,7 +76,36 @@ class _StorePageState extends State<StorePage> {
                         ],
                       ),
                     )),
-              )
+              ),
+              Container(
+                height: 64,
+                child: Stack(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Padding(
+                        padding: EdgeInsets.only(left: 12),
+                        child: ClickScaleWidget(
+                            onTap: () {
+                              umengEvent(name: "store_page_close");
+                              MusicPlayUtil.playButtonMusic(context);
+                              Future.delayed(Duration.zero, () {
+                                Navigator.of(context).pop();
+                              });
+                            },
+                            width: 44,
+                            height: 44,
+                            scale: 0.9,
+                            child: Image.asset(R.assetsImagesStoreBack, fit: BoxFit.contain)),
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Padding(padding: EdgeInsets.only(right: 12), child: StoreNumWidget()),
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ));
