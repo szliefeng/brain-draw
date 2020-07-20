@@ -41,8 +41,8 @@ android {
         applicationId "com.game.brain.draw"
         minSdkVersion 19
         targetSdkVersion 28
-        versionCode 11
-        versionName '0.8.6.1'
+        versionCode 12
+        versionName '0.8.7'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         ndk {
@@ -106,6 +106,7 @@ dependencies {
     implementation 'com.android.installreferrer:installreferrer:1.1.2'
     api 'com.adjust.sdk:adjust-android:4.22.0'
     api 'com.google.firebase:firebase-analytics:17.2.1'
+    api 'com.google.firebase:firebase-messaging:20.0.1'
     configurations.all {
         resolutionStrategy {
             force 'com.google.firebase:firebase-common:19.2.0'

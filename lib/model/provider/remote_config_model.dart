@@ -42,11 +42,11 @@ class RemoteConfigModel extends ChangeNotifier {
     _remoteConfig.setConfigSettings(RemoteConfigSettings(debugMode: inProduction ? false : true));
     _remoteConfig.setDefaults(<String, dynamic>{
       //指定关卡
-      "specified_level": "2,4,6,8,10,12,16,20,24",
+      "specified_level": "5,10,15,20,25,30,35,40",
       //未用提示前多少时间显示这个奖励label
-      "no_tip_time": 4,
+      "no_tip_time": 20,
       //多少时间后关闭这个奖励label
-      "countdown_time": 4,
+      "countdown_time": 10,
     });
     try {
       await _remoteConfig.fetch();
@@ -107,7 +107,6 @@ class RemoteConfigModel extends ChangeNotifier {
   }
 
   void cancel() {
-    debugPrint("label --> cancel");
     _timer?.cancel();
     isShowLabel = false;
     notifyListeners();
