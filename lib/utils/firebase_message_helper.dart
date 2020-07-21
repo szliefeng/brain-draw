@@ -41,5 +41,6 @@ class FirebaseMessageHelper{
         .listen((IosNotificationSettings settings) {
       debugPrint("Settings registered: $settings");
     });
+    _firebaseMessaging.getToken().then((value) => debugPrint("token --> $value"));
   }
 }
