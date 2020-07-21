@@ -75,7 +75,6 @@ dependencies:
   simple_animations: ^2.2.1
   tutorial_coach_mark: #^0.3.0
     path: plugins/tutorial_coach_mark-0.3.0
-  http: ^0.12.2
 
 dev_dependencies:
   flutter_test:

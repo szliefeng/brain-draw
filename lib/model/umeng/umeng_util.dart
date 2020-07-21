@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
-import 'package:bestBrain/utils/analytics.dart' as Analytics;
+import 'package:bestBrain/utils/analytics_helper.dart' as Analytics;
 
 const appid_android = '5ef2f6c8895cca02380001b2';
 const appid_ios = '5ef2f6e00cafb233420000d8';
