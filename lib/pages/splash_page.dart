@@ -10,6 +10,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
+import 'package:bestBrain/utils/firebase_message_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -37,6 +38,8 @@ class _SplashPageState extends State<SplashPage> {
     TfliteUtils.instance;
     DataDbManager().init();
     MusicPlayUtil.init();
+    ///初始化firebase通知
+    FirebaseMessageHelper.instance;
     Future.delayed(Duration(milliseconds: 2000), () async {
       await _recordUserSplash();
       var sp = await SpUtil.instance;

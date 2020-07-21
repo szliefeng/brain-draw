@@ -32,10 +32,15 @@ dependencies:
   tflite: ^1.0.6
   route_observer_mixin: ^1.2.0
   shared_preferences: ^0.5.7+3
+  fluro:  # ^1.5.1 增加透明路由   修改获取的路由名称，截取?之前的
+    path: plugins/fluro
+  firebase_analytics: # ^5.0.6  去掉pageRoute限制，把dialog也统计
+    path: plugins/firebase_analytics-5.0.6
   firebase_core: ^0.4.3+3
   cloud_firestore: ^0.13.6
   firebase_storage: ^3.1.1
   firebase_remote_config: ^0.3.1
+  firebase_messaging: ^6.0.16
   in_app_purchase: ^0.3.4+1
   flutter_qxplay_plugin:
     git:
@@ -70,10 +75,6 @@ dependencies:
   simple_animations: ^2.2.1
   tutorial_coach_mark: #^0.3.0
     path: plugins/tutorial_coach_mark-0.3.0
-  firebase_analytics: # ^5.0.6  去掉pageRoute限制，把dialog也统计
-    path: plugins/firebase_analytics-5.0.6
-  fluro:  # ^1.5.1 增加透明路由   修改获取的路由名称，截取?之前的
-    path: plugins/fluro
 
 dev_dependencies:
   flutter_test:

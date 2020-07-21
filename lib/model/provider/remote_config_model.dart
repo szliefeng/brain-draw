@@ -107,7 +107,6 @@ class RemoteConfigModel extends ChangeNotifier {
   }
 
   void cancel() {
-    debugPrint("label --> cancel");
     _timer?.cancel();
     isShowLabel = false;
     notifyListeners();
