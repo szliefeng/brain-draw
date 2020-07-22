@@ -33,6 +33,5 @@ class Myapp : BaseApplication(), PluginRegistrantCallback {
     }
 
     override fun registerWith(registry: PluginRegistry?) {
-        FirebaseCloudMessagingPluginRegistrant.registerWith(registry!!)
     }
 }

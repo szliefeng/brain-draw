@@ -36,7 +36,7 @@ class FirebaseMessageHelper{
     );
     _firebaseMessaging.requestNotificationPermissions(
         const IosNotificationSettings(
-            sound: true, badge: true, alert: true, provisional: true));
+            sound: true, badge: true, alert: true));
     _firebaseMessaging.onIosSettingsRegistered
         .listen((IosNotificationSettings settings) {
       debugPrint("Settings registered: $settings");
