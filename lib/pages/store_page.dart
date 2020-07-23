@@ -85,18 +85,13 @@ class _StorePageState extends State<StorePage> {
                       alignment: Alignment.centerLeft,
                       child: Padding(
                         padding: EdgeInsets.only(left: 12),
-                        child: ClickScaleWidget(
+                        child: GestureDetector(
                             onTap: () {
                               umengEvent(name: "store_page_close");
                               MusicPlayUtil.playButtonMusic(context);
-                              Future.delayed(Duration.zero, () {
-                                Navigator.of(context).pop();
-                              });
+                              Navigator.of(context).pop();
                             },
-                            width: 44,
-                            height: 44,
-                            scale: 0.9,
-                            child: Image.asset(R.assetsImagesStoreBack, fit: BoxFit.contain)),
+                            child: Image.asset(R.assetsImagesStoreBack, width: 44, height: 44, fit: BoxFit.contain)),
                       ),
                     ),
                     Align(

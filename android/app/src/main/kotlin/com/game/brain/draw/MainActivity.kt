@@ -8,9 +8,7 @@ import android.view.View
 import android.view.WindowManager
 import androidx.annotation.NonNull
 import com.ew.sdk.SDKAgent
-import com.google.firebase.iid.FirebaseInstanceId
 import com.umeng.analytics.game.UMGameAgent
-import io.flutter.Log
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugins.GeneratedPluginRegistrant
@@ -24,13 +22,6 @@ class MainActivity : FlutterActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setFullScreen()
         super.onCreate(savedInstanceState)
-        FirebaseInstanceId.getInstance().instanceId.addOnCompleteListener {
-            if(!it.isSuccessful){
-                Log.d("xushiwei","${it.exception}")
-                return@addOnCompleteListener
-            }
-            Log.d("xushiwei", "token --> ${it.result?.token}")
-        }
     }
 
     private fun setFullScreen() {
