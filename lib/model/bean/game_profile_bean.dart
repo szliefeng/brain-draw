@@ -110,7 +110,11 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   ///45
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(47, 5, 255, 255), "assets/answers/traffic_light.png", Color(0xffFBD42F)),
   GameProfileBean(["toilet plug","shovel","broom"],"toilet_plug","assets/animations/toilet_plug_normal.png",RectScope(10, 5, 255, 255),"assets/answers/toilet_plug.png",Color(0xffDB4730)),
-
+  GameProfileBean(["bone","dumbbell"],"bone","assets/animations/bone_normal.png",RectScope(75, 178, 176, 176),"assets/answers/bone.png",Color(0xffFFF395),rangeTextColor: Colors.black),
+  GameProfileBean(["razor","mailbox"],"razor","assets/animations/razor_normal.png",RectScope(22, 121, 176, 176),"assets/answers/razor.png",Color(0xffBCD0CE),rangeTextColor: Colors.black),
+  GameProfileBean(["lid","flying saucer"],"lid","assets/animations/lid_normal.png",RectScope(99, 85, 176, 176),"assets/answers/lid.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
+  ///50
+  GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon_normal.png",RectScope(6, 0, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E)),
 //  GameProfileBean(["toe"], "toe", "assets/animations/toe_normal.png", RectScope(47, 238, 176, 176), "assets/answers/toe.png", Color(0xffffe2c0)),
 //  GameProfileBean(["carrot"], "carrot", "assets/animations/carrot_normal.png", RectScope(11, 174, 176, 176), "assets/answers/carrot.png", Color(0xfff88359)),
 //  GameProfileBean(["shoe","flip flops"], "shoe", "assets/animations/shoe_normal.png", RectScope(129, 250, 176, 176), "assets/answers/shoe.png", Color(0xffbf8858)),
