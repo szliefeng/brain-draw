@@ -31,14 +31,14 @@
 			</array>
 		</dict>
 	</array>
-	<key>FirebaseAppDelegateProxyEnabled</key>
-    <false/>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAppID</key>
 	<string>220411256011233</string>
 	<key>FacebookDisplayName</key>
 	<string>Brain Draw</string>
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<false/>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-9461408056219091~3146334755</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

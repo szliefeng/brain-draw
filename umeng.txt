@@ -48,6 +48,9 @@ game_onRewarded,统计激励广告获得奖励次数,0
 game_using_tips_v4,当前关卡所用到的提示_1表示第一次_2表示第2次_3表示跳过,0
 get_reward_label,点击reward_label获得奖励,0
 user_splash,统计用户启动应用的人数,0
+message_onMessage,firebase消息统计onMessage,0
+message_onLaunch,firebase消息统计onLaunch,0
+message_onResume,firebase消息统计onResume,0
 
 
 
