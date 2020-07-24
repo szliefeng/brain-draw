@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:bestBrain/config/build_config.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_device_locale/flutter_device_locale.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:bestBrain/utils/analytics_helper.dart' as Analytics;
 
@@ -16,6 +17,15 @@ initUmeng() {
     logEnable: inProduction ? false : true,
     encrypt: true,
   );
+}
+
+umengEventLocale({@required String name, Map<String ,String> map})async{
+  var locale = await DeviceLocale.getCurrentLocale();
+  var localeString = locale?.toString() ?? 'unknown';
+  var newMap = map ?? {};
+  newMap.putIfAbsent('locale', () => localeString);
+
+  umengEvent(name: name, map: newMap);
 }
 
 umengEvent({@required String name, String label, Map<String, String> map, VoidCallback onNext}) {
@@ -34,7 +44,7 @@ umengEvent({@required String name, String label, Map<String, String> map, VoidCa
   Analytics.analytics.logEvent(name: 'custom_$name', parameters: parameters);
 //  FacebookConfig.instance.logEvent('custom_$name', parameters: parameters);
 
-  FlutterUmplus.event(name, label: label, map: map);
+  FlutterUmplus.event(name, label: label, map: parameters);
 
   if (onNext != null) onNext();
 }

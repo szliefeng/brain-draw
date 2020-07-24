@@ -181,7 +181,7 @@ class AdMobLogic {
       onRewarded: (type, name, id) {
         if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
           _isRewardedState = true;
-          umengEvent(name: "game_onRewarded");
+          umengEventLocale(name: "game_onRewarded");
           AdjustHelper.adjustTrackEvent(AdjustHelper.get_reward_id);
         }
 
@@ -228,13 +228,13 @@ class AdMobLogic {
 
   void showInterstitialAd({InterstitialCallback callback}) async {
     if (await _interstitialReady()) {
-      umengEvent(name: "showInterstitial_success");
+      umengEventLocale(name: "showInterstitial_success");
       _interstitialCallback = callback;
       FlutterQxplayPlugin.showInterstitial();
       _delayChangeShowInterstitial();
     } else {
       if (callback?.onNoAd != null) {
-        umengEvent(name: "showInterstitial_fail");
+        umengEventLocale(name: "showInterstitial_fail");
         callback.onNoAd();
       }
     }
@@ -242,14 +242,14 @@ class AdMobLogic {
 
   void showRewardedAd({RewardedCallback callback}) async {
     if (await _rewardedReady()) {
-      umengEvent(name: "showRewarded_success");
+      umengEventLocale(name: "showRewarded_success");
       _rewardedCallback = callback;
       FlutterQxplayPlugin.showVideo();
 
       _delayChangeShowRewarded();
     } else {
       if (callback?.onNoAd != null) {
-        umengEvent(name: "showRewarded_fail");
+        umengEventLocale(name: "showRewarded_fail");
         AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_fail);
         callback.onNoAd();
       }
@@ -259,10 +259,10 @@ class AdMobLogic {
   void _showBanner() async {
     if (await _bannerReady()) {
       debugPrint("show banner");
-      umengEvent(name: "showBanner_success");
+      umengEventLocale(name: "showBanner_success");
       FlutterQxplayPlugin.showBanner();
     } else {
-      umengEvent(name: "showBanner_fail");
+      umengEventLocale(name: "showBanner_fail");
     }
   }
 

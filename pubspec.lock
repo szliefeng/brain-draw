@@ -225,6 +225,13 @@ packages:
       url: "https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git"
     source: git
     version: "1.0.0"
+  flutter_device_locale:
+    dependency: "direct main"
+    description:
+      name: flutter_device_locale
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.4.0"
   flutter_device_type:
     dependency: "direct main"
     description:
