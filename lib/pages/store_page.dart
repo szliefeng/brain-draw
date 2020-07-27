@@ -9,7 +9,6 @@ import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
-import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';

@@ -16,7 +16,7 @@ class MusicPlayUtil {
 
   static void playButtonMusic(BuildContext context) {
     if (Provider.of<GlobalModel>(context, listen: false).isPlayMusic) {
-      _assetsAudioPlayer1.play("music/button.mp3");
+      _assetsAudioPlayer1.play("music/button.mp3",mode: PlayerMode.LOW_LATENCY);
     }
   }
 

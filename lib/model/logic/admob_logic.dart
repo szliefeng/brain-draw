@@ -127,7 +127,6 @@ class AdMobLogic {
   }
 
   void _init() {
-    debugPrint("init");
     if (!inProduction) {
       FlutterQxplayPlugin.setDebug(false);
       FlutterQxplayPlugin.setAdmobTestId('7B0D69D51A51966C077A6E6BD4A97C2B'); //mi 9
