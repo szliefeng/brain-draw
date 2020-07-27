@@ -78,5 +78,7 @@
   "prompt": "ПОДСКАЗКА",
   "pleaseWait": "загрузка...",
   "goPlay": "Иди играть",
-  "reward_dialog_return": "близко"
+  "reward_dialog_return": "близко",
+  "bingo": "BINGO!",
+  "underDevelopment": "В разработке…"
 }

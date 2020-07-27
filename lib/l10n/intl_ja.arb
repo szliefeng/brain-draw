@@ -78,5 +78,7 @@
   "prompt": "促す",
   "pleaseWait": "読み込み中...",
   "goPlay": "演奏する",
-  "reward_dialog_return": "戻る"
+  "reward_dialog_return": "戻る",
+  "bingo": "ビンゴ!",
+  "underDevelopment": "開発中で…"
 }

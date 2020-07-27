@@ -134,6 +134,7 @@ flutter:
     - assets/images/tutorial_light.png
     - assets/images/setting_music_off.png
     - assets/images/tutorial_hand.png
+    - assets/images/game_complete_under_development_bg.png
     - assets/images/sign_in_success_bg.png
     - assets/images/rating_dialog_go_now.png
     - assets/images/skip_dialog_close.png

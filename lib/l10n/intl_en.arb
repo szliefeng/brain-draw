@@ -78,5 +78,7 @@
   "prompt": "PROMPT",
   "pleaseWait": "Please wait...",
   "goPlay": "Go Play",
-  "reward_dialog_return": "Return"
+  "reward_dialog_return": "Return",
+  "bingo": "BINGO!",
+  "underDevelopment": "Under development…"
 }

@@ -832,6 +832,26 @@ class S {
       args: [],
     );
   }
+
+  /// `BINGO!`
+  String get bingo {
+    return Intl.message(
+      'BINGO!',
+      name: 'bingo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Under development…`
+  String get underDevelopment {
+    return Intl.message(
+      'Under development…',
+      name: 'underDevelopment',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

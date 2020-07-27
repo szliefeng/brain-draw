@@ -78,5 +78,7 @@
   "prompt": "RAPIDE",
   "pleaseWait": "Chargement...",
   "goPlay": "Va jouer",
-  "reward_dialog_return": "Revenir"
+  "reward_dialog_return": "Revenir",
+  "bingo": "BINGO!",
+  "underDevelopment": "En cours de développement…"
 }
