@@ -60,7 +60,7 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["shower curtain","square","jail"],"shower_curtain","assets/animations/shower_curtain_normal.png",RectScope(53, 63, 255, 255),"assets/answers/shower_curtain.png",Color(0xffD98755)),
   GameProfileBean(["nose"], "nose", "assets/animations/nose_normal.png", RectScope(92, 127, 176, 176), "assets/answers/nose.png", Color(0xffFFB616)),
   /// 5
-  GameProfileBean(["mouth", "banana", "boomerang", "canoe", "circle", 'watermelon'], "mouth", "assets/animations/mouth_normal.png", RectScope(92, 127, 176, 176), "assets/answers/mouth.png", Color(0xffF2413E)),
+  GameProfileBean(["lightning"], "lightning", "assets/animations/lightning.flr", RectScope(53, 18, 255, 255), "assets/answers/lightning.png", Color(0xffFFB100)),
   GameProfileBean(["rain"], "rain", "assets/animations/rain.flr", RectScope(53, 11, 255, 255), "assets/answers/rain.png", Color(0xff0089FF)),
   GameProfileBean(["sock", "shoe"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255), "assets/answers/sock.png", Color(0xffF2413E), tfResultCount: 20, tfThreshold: 0.001),
   GameProfileBean(["tooth", "square"], "tooth", "assets/animations/tooth.flr", RectScope(75, 137, 176, 176), "assets/answers/tooth.png", Color(0xffFFB100), tfResultCount: 10),
@@ -96,7 +96,7 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["suitcase"], "suitcase", "assets/animations/suitcase_normal.png", RectScope(53, 175, 255, 255), "assets/answers/suitcase.png", Color(0xffff0000)),
   GameProfileBean(["coffee cup", "cup"], "coffee_cup", "assets/animations/coffee_cup_normal.png", RectScope(114, 92, 176, 176), "assets/answers/coffee_cup.png", Color(0xffdbe6e5), rangeTextColor: Colors.black),
   /// 35
-  GameProfileBean(["lightning"], "lightning", "assets/animations/lightning.flr", RectScope(53, 18, 255, 255), "assets/answers/lightning.png", Color(0xffFFB100)),
+  GameProfileBean(["mouth", "banana", "boomerang", "canoe", "circle", 'watermelon'], "mouth", "assets/animations/mouth_normal.png", RectScope(92, 127, 176, 176), "assets/answers/mouth.png", Color(0xffF2413E)),
   GameProfileBean(["television", "square"], "television", "assets/animations/television_normal.png", RectScope(0, 125, 255, 255), "assets/answers/television.png", Color(0xff000000)),
   GameProfileBean(["megaphone"], "megaphone", "assets/animations/megaphone_normal.png", RectScope(52, 53, 176, 176), "assets/answers/megaphone.png", Color(0xffff0000)),
   GameProfileBean(["tornado"], "tornado", "assets/animations/tornado_normal.png", RectScope(105, 37, 255, 255), "assets/answers/tornado.png", Color(0xffffb208)),
@@ -112,7 +112,7 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["toilet plug","shovel","broom"],"toilet_plug","assets/animations/toilet_plug_normal.png",RectScope(10, 5, 255, 255),"assets/answers/toilet_plug.png",Color(0xffDB4730)),
   GameProfileBean(["bone","dumbbell"],"bone","assets/animations/bone_normal.png",RectScope(75, 178, 176, 176),"assets/answers/bone.png",Color(0xffFFF395),rangeTextColor: Colors.black),
   GameProfileBean(["razor","mailbox"],"razor","assets/animations/razor_normal.png",RectScope(22, 121, 176, 176),"assets/answers/razor.png",Color(0xffBCD0CE),rangeTextColor: Colors.black),
-  GameProfileBean(["lid","flying saucer"],"lid","assets/animations/lid_normal.png",RectScope(99, 85, 176, 176),"assets/answers/lid.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
+  GameProfileBean(["lid","flying saucer","purse","circle"],"lid","assets/animations/lid_normal.png",RectScope(99, 85, 176, 176),"assets/answers/lid.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
   ///50
   GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon_normal.png",RectScope(6, 0, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E)),
 //  GameProfileBean(["toe"], "toe", "assets/animations/toe_normal.png", RectScope(47, 238, 176, 176), "assets/answers/toe.png", Color(0xffffe2c0)),

@@ -31,7 +31,6 @@ umengEventLocale({@required String name, Map<String ,String> map})async{
 umengEvent({@required String name, String label, Map<String, String> map, VoidCallback onNext}) {
   assert(name != null);
 
-  debugPrint('---->   um event name:$name label:$label');
 
   var parameters;
 
@@ -40,6 +39,8 @@ umengEvent({@required String name, String label, Map<String, String> map, VoidCa
   } else if (label != null) {
     parameters = {'lable': label};
   }
+
+  debugPrint('---->   um event name:$name map: $parameters');
 
   Analytics.analytics.logEvent(name: 'custom_$name', parameters: parameters);
 //  FacebookConfig.instance.logEvent('custom_$name', parameters: parameters);
