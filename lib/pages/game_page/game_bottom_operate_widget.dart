@@ -52,9 +52,20 @@ class _NextLevelWidget extends StatelessWidget {
           ReboundScaleAnim(
             beginDuration: const Duration(milliseconds: 1000),
             scaleDuration: const Duration(milliseconds: 800),
-            child: Image.asset(R.assetsImagesGameBingo, width: 145, height: 31),
+            child: Container(
+              height: 46,
+              width: 200,
+              alignment: Alignment.center,
+              child: Text(
+                S.of(context).bingo,
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.black,
+                ),
+              ),
+            ),
           ),
-          SizedBox(height: 10),
           ReboundTranslationAnim(
             beginDuration: const Duration(milliseconds: 1000),
             beginOffset: const Offset(0, 50),
@@ -68,8 +79,8 @@ class _NextLevelWidget extends StatelessWidget {
                   Provider.of<GameModel>(context, listen: false).nextLevel();
                 },
                 scale: 0.9,
-                width: 145,
                 height: 74,
+                width: 200,
                 child: Image.asset(R.assetsImagesNextLevel)),
           ),
         ],
@@ -96,7 +107,7 @@ class _ClearWidgetState extends State<_ClearWidget> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Provider.of<GameModel>(context, listen: false).onBottomClear(context,_controls);
+        Provider.of<GameModel>(context, listen: false).onBottomClear(context, _controls);
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -218,7 +229,10 @@ class _HintWidgetState extends State<_HintWidget> {
                           right: 11.5,
                           child: Selector2<GlobalModel, GameModel, bool>(
                             selector: (context, model1, model2) =>
-                                model1.tipCount == 0 && model2.customsPass != 0 && model2.hintCount != 1 && !model2.isShowTutorial,
+                                model1.tipCount == 0 &&
+                                model2.customsPass != 0 &&
+                                model2.hintCount != 1 &&
+                                !model2.isShowTutorial,
                             builder: (context, isShow, child) => AnimatedOpacity(
                                 opacity: isShow ? 1.0 : 0.0,
                                 duration: Duration(milliseconds: 300),

@@ -78,5 +78,7 @@
   "prompt": "신속한",
   "pleaseWait": "기다려주세요...",
   "goPlay": "가자",
-  "reward_dialog_return": "반환"
+  "reward_dialog_return": "반환",
+  "bingo": "빙고!",
+  "underDevelopment": "개발중인…"
 }

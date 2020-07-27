@@ -75,6 +75,8 @@ class R {
   static final String assetsImagesSettingMusicOff = 'assets/images/setting_music_off.png';
   /// ![](http://127.0.0.1:1060/assets/images/tutorial_hand.png)
   static final String assetsImagesTutorialHand = 'assets/images/tutorial_hand.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_complete_under_development_bg.png)
+  static final String assetsImagesGameCompleteUnderDevelopmentBg = 'assets/images/game_complete_under_development_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_success_bg.png)
   static final String assetsImagesSignInSuccessBg = 'assets/images/sign_in_success_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/rating_dialog_go_now.png)

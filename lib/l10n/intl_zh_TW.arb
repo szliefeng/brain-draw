@@ -78,5 +78,7 @@
   "prompt": "提示",
   "pleaseWait": "請等待...",
   "goPlay": "去玩",
-  "reward_dialog_return": "返回"
+  "reward_dialog_return": "返回",
+  "bingo": "答對了!",
+  "underDevelopment": "正在開發中…"
 }
