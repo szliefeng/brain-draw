@@ -89,7 +89,7 @@ class GameCompletePage extends StatelessWidget {
                       height: 64,
                       decoration:
                           BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameCompleteBackHome))),
-                      alignment: Alignment.center,
+                      alignment: Alignment(0.0,-0.2),
                       child: StrokeTextWidget(
                         text: S.of(context).backHome,
                         fontSize: 28,
@@ -111,10 +111,12 @@ class GameCompletePage extends StatelessWidget {
                       height: 64,
                       decoration: BoxDecoration(
                           image: DecorationImage(image: AssetImage(R.assetsImagesGameCompleteStartAgain))),
-                      alignment: Alignment.center,
+                      alignment: Alignment(0.0,-0.2),
                       child: StrokeTextWidget(
                         text: S.of(context).startAgain,
                         fontSize: 28,
+                        fontWeight: getFontWeight(context),
+                        fontFamily: getFamilyName(context),
                       ),
                     ),
                   ),

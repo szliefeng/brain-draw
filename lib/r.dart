@@ -49,8 +49,6 @@ class R {
   static final String assetsImagesSettingLanguageClose = 'assets/images/setting_language_close.png';
   /// ![](http://127.0.0.1:1060/assets/images/prompt_store_bg.png)
   static final String assetsImagesPromptStoreBg = 'assets/images/prompt_store_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/game_bingo.png)
-  static final String assetsImagesGameBingo = 'assets/images/game_bingo.png';
   /// ![](http://127.0.0.1:1060/assets/images/skip_dialog_bg.png)
   static final String assetsImagesSkipDialogBg = 'assets/images/skip_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_right_arrow.png)

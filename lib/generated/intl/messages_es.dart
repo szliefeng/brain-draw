@@ -68,7 +68,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Se está desarrollando más emocionante,\nasí que estad atentos”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("SUGERENCIA"),
     "game_level" : m3,
-    "go" : MessageLookupByLibrary.simpleMessage("GO"),
+    "go" : MessageLookupByLibrary.simpleMessage("Vamos"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("Ir a jugar"),
     "iCan" : MessageLookupByLibrary.simpleMessage("¡PUEDO!"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),

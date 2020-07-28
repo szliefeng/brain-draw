@@ -122,7 +122,7 @@ class _HomePageState extends State<HomePage> {
                   child: Container(
                     decoration:
                         BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesRatingDialogGoNow))),
-                    alignment: Alignment.center,
+                    alignment: Alignment(0.0,-0.2),
                     child: StrokeTextWidget(
                       text: S.of(context).go,
                       fontSize: 36,
