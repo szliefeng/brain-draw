@@ -55,7 +55,7 @@ class RectScope {
 
 final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListView<GameProfileBean>([
   GameProfileBean(["apple"], "apple", "assets/animations/apple.flr", RectScope(105, 0, 255, 255), "assets/answers/apple.png", Color(0xffFF0000)),
-  GameProfileBean(["jail"], "jail", "assets/animations/jail_normal.png", RectScope(86, 47, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black),
+  GameProfileBean(["jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black),
   GameProfileBean(["moon", "circle"], "moon", "assets/animations/moon.flr", RectScope(19, 47, 255, 255), "assets/answers/moon.png", Color(0xffFFD800)),
   GameProfileBean(["shower curtain","square","jail"],"shower_curtain","assets/animations/shower_curtain_normal.png",RectScope(53, 63, 255, 255),"assets/answers/shower_curtain.png",Color(0xffD98755)),
   GameProfileBean(["rain"], "rain", "assets/animations/rain.flr", RectScope(53, 11, 255, 255), "assets/answers/rain.png", Color(0xff0089FF)),
