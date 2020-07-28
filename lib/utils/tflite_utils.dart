@@ -41,10 +41,10 @@ class TfliteUtils {
     if (result != null) _isLoad = true;
   }
 
-  Future detectImage(ui.Image image, int paintIndex, int numResults, double threshold, DetectCallback callback) async {
-    if (!_isLoad) return;
+  Future<List> detectImage(ui.Image image, int paintIndex, int numResults, double threshold) async {
+    if (!_isLoad) return null;
 
-    if (_isDetecting) return;
+    if (_isDetecting) return null;
     _isDetecting = true;
 
     ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
@@ -55,9 +55,9 @@ class TfliteUtils {
 
     List recognitions = await _detect(bytes, paintIndex, numResults, threshold);
 
-    if (recognitions != null) callback(recognitions);
-
     _isDetecting = false;
+
+    return recognitions;
   }
 
   Future<List> _detect(Uint8List uint8list, int paintIndex, int numResults, double threshold) async {

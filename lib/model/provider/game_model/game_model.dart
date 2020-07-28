@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -15,6 +16,7 @@ import 'package:bestBrain/pages/game_page/game_tutorial_step1.dart';
 import 'package:bestBrain/pages/game_page/game_tutorial_step2.dart';
 import 'package:bestBrain/pages/game_page/game_tutorial_step2_light.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
+import 'package:bestBrain/utils/image_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
@@ -160,7 +162,24 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       notifyListeners();
     }
 
-    _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold, _checkResult);
+    //针对胡萝卜关卡做180度旋转处理。
+    var rotatedImage;
+    if (_gameProfile.answer[0] == "carrot") {
+      rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
+    }
+
+    var recognitions =
+        await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+
+    //针对胡萝卜做特殊处理。第一次识别不到情况下进行180度旋转后第二次识别。
+    if (_gameProfile.answer[0] == "carrot" && recognitions != null && !recognitions.toString().contains("carrot")) {
+      recognitions = await _tfliteUtils?.detectImage(
+          rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+    }
+
+    if (recognitions != null) {
+      _checkResult(recognitions);
+    }
   }
 
   ///检查结果
