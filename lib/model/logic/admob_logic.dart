@@ -171,7 +171,10 @@ class AdMobLogic {
 
           _isRewardedState = false;
 
-          if (_rewardedCallback?.onCancel != null) _rewardedCallback.onCancel();
+          if (_rewardedCallback?.onCancel != null) {
+            umengEventLocale(name: "showRewarded_fail", map: {"fail_status": "close"});
+            _rewardedCallback.onCancel();
+          }
           _rewardedCallback = null;
         }
 
@@ -180,7 +183,7 @@ class AdMobLogic {
       onRewarded: (type, name, id) {
         if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
           _isRewardedState = true;
-          umengEventLocale(name: "game_onRewarded");
+          umengEventLocale(name: "showRewarded_complete");
           AdjustHelper.adjustTrackEvent(AdjustHelper.get_reward_id);
         }
 
@@ -248,7 +251,7 @@ class AdMobLogic {
       _delayChangeShowRewarded();
     } else {
       if (callback?.onNoAd != null) {
-        umengEventLocale(name: "showRewarded_fail");
+        umengEventLocale(name: "showRewarded_fail", map: {"fail_status": "noAd"});
         AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_fail);
         callback.onNoAd();
       }

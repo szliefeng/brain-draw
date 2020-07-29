@@ -31,7 +31,6 @@ umengEventLocale({@required String name, Map<String ,String> map})async{
 umengEvent({@required String name, String label, Map<String, String> map, VoidCallback onNext}) {
   assert(name != null);
 
-
   var parameters;
 
   if (map != null) {

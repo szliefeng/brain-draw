@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/logic/admob_logic.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
@@ -24,6 +25,7 @@ Future<bool> showInterstitialFuture(BuildContext context) async {
 //显示激励广告
 Future<bool> showRewarded(BuildContext context) {
   AdjustHelper.adjustTrackEvent(AdjustHelper.reawrd_num);
+  umengEvent(name: "showRewarded_all");
 
   Completer<bool> completer = Completer();
 
