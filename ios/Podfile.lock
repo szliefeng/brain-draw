@@ -336,6 +336,8 @@ PODS:
   - Flutter (1.0.0)
   - flutter_ad_manager_plugin (0.0.1):
     - Flutter
+  - flutter_device_locale (0.0.1):
+    - Flutter
   - flutter_qxplay_plugin (1.2.1):
     - Flutter
     - YF_FineAdSDK/AdMob (= 5007)
@@ -519,6 +521,7 @@ DEPENDENCIES:
   - firebase_storage (from `.symlinks/plugins/firebase_storage/ios`)
   - Flutter (from `Flutter`)
   - flutter_ad_manager_plugin (from `.symlinks/plugins/flutter_ad_manager_plugin/ios`)
+  - flutter_device_locale (from `.symlinks/plugins/flutter_device_locale/ios`)
   - flutter_qxplay_plugin (from `.symlinks/plugins/flutter_qxplay_plugin/ios`)
   - flutter_umplus (from `.symlinks/plugins/flutter_umplus/ios`)
   - in_app_purchase (from `.symlinks/plugins/in_app_purchase/ios`)
@@ -608,6 +611,8 @@ EXTERNAL SOURCES:
     :path: Flutter
   flutter_ad_manager_plugin:
     :path: ".symlinks/plugins/flutter_ad_manager_plugin/ios"
+  flutter_device_locale:
+    :path: ".symlinks/plugins/flutter_device_locale/ios"
   flutter_qxplay_plugin:
     :path: ".symlinks/plugins/flutter_qxplay_plugin/ios"
   flutter_umplus:
@@ -672,6 +677,7 @@ SPEC CHECKSUMS:
   FirebaseStorage: af7bdbd12177cf567df00904e3e3a93704f25b15
   Flutter: 0e3d915762c693b495b44d77113d4970485de6ec
   flutter_ad_manager_plugin: d4c5b9fa4541444b8b5f2ab9c84ec90419705ce9
+  flutter_device_locale: 94fbcacb38980dc1a9e31eb4ee8ae6d1c3a73042
   flutter_qxplay_plugin: f689c5f2421b148e56013bd37b21f8106235d258
   flutter_umplus: 220a58686c6deaf10edc4bdf4285622f33d5a276
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
