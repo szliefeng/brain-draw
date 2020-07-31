@@ -15,8 +15,9 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
       child: Selector<GameDrawAnswerModel, String>(
         selector: (context, model) => model.titleExplain,
         builder: (context, title, child) => title.isEmpty
-            ? SizedBox.shrink()
+            ? SizedBox(height: 30)
             : Container(
+                height: 30,
                 alignment: Alignment.center,
                 child: Text(
                   title,
