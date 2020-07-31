@@ -57,7 +57,7 @@ class GameHelper {
     sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
     //关卡打点
     AdjustHelper.levelTrackEvent(customsPass);
-    if (customsPass == gameProfileList.length && !await AdjustHelper.onlyOnceSp(AdjustHelper.pass_level_last)) {
+    if (customsPass >= gameProfileList.length && !await AdjustHelper.onlyOnceSp(AdjustHelper.pass_level_last)) {
       ///完成整个关卡
       debugPrint("打点完成整个关卡");
 

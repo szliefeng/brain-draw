@@ -44,7 +44,7 @@ class _SplashPageState extends State<SplashPage> {
       await _recordUserSplash();
       var sp = await SpUtil.instance;
       int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-      if (customsPass == gameProfileList.length) {
+      if (customsPass >= gameProfileList.length) {
         ///表示已通关
         PageConfig.instance.startGameCompletePage(context);
       } else {

@@ -117,7 +117,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     notifyListeners();
 
     //加载标题
-    gameDrawAnswerModel.loadTitleExplain(_gameProfile, context);
+//    gameDrawAnswerModel.loadTitleExplain(_gameProfile, context);
     //加载答案
     await gameDrawAnswerModel.loadTipAnswer(_gameProfile);
 
@@ -441,7 +441,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///是否通过所有关卡
-  bool get _isAllPassCustoms => _customsPass == gameProfileList.length - 1;
+  bool get _isAllPassCustoms => _customsPass >= gameProfileList.length - 1;
 
   ///游戏状态是否成功
   bool get isGameStatusCorrect => _gameStatus == GameStatus.correct;

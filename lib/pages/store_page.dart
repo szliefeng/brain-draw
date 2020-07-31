@@ -138,7 +138,7 @@ class StoreWidget extends StatelessWidget {
                       var bool = await showRewarded(context);
                       if (bool) {
                         umengEvent(name: "click_store_tip_1");
-                        FlutterUmplus.bonus(1, UmengFlag.rewardItem);
+                        FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
                         Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1);
                         Navigator.of(context).pop();
                       }

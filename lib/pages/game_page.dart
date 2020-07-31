@@ -87,12 +87,12 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
           alignment: Alignment.topCenter,
           child: GameTopBarWidget(),
         ),
-        Positioned(
-          top: 55,
-          left: 0,
-          right: 0,
-          child: GameLevelTitleWidget(),
-        )
+//        Positioned(
+//          top: 55,
+//          left: 0,
+//          right: 0,
+//          child: GameLevelTitleWidget(),
+//        )
       ],
     );
 
@@ -114,7 +114,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
               SafeArea(
                 child: Container(
                   alignment: Alignment.center,
-                  margin: EdgeInsets.only(top: 90, bottom: 130.0 + (Device.get().isTablet ? 100 : 50)),
+                  margin: EdgeInsets.only(top: 69, bottom: 130.0 + (Device.get().isTablet ? 100 : 50)),
                   child: AspectRatio(
                       aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
                       child: Stack(

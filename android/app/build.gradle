@@ -41,8 +41,8 @@ android {
         applicationId "com.game.brain.draw"
         minSdkVersion 19
         targetSdkVersion 29
-        versionCode 15
-        versionName '0.8.8'
+        versionCode 16
+        versionName '0.8.8.1'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         ndk {
@@ -114,6 +114,7 @@ dependencies {
             force 'com.google.firebase:firebase-storage:19.1.0'
             force 'com.google.firebase:firebase-core:17.2.1'
             exclude group: 'com.umeng.umsdk', module: 'analytics'
+            exclude group:'com.fineboost.ads', module:'sdk'
         }
     }
 }
