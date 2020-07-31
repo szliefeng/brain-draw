@@ -101,6 +101,7 @@ class StoreNumWidget extends StatelessWidget {
                                   BorderRadius.only(topRight: Radius.circular(24), bottomRight: Radius.circular(24))),
                           child: Text(
                             "$count",
+                            textAlign: TextAlign.center,
                             softWrap: true,
                             style: TextStyle(
                                 fontSize: 18, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
