@@ -25,6 +25,8 @@ class R {
   static final String assetsImagesSettingMusiceOn = 'assets/images/setting_musice_on.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_seven_gift.png)
   static final String assetsImagesSignInSevenGift = 'assets/images/sign_in_seven_gift.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_title_bg.png)
+  static final String assetsImagesGameTitleBg = 'assets/images/game_title_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_add_hint.png)
   static final String assetsImagesGameAddHint = 'assets/images/game_add_hint.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_bg.png)

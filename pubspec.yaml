@@ -109,6 +109,7 @@ flutter:
     - assets/images/sign_in_stay_bg.png
     - assets/images/setting_musice_on.png
     - assets/images/sign_in_seven_gift.png
+    - assets/images/game_title_bg.png
     - assets/images/game_add_hint.png
     - assets/images/remove_ad_bg.png
     - assets/images/draw_error_tips.png

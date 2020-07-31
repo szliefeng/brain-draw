@@ -31,6 +31,8 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   double textLength;
 
+  String titleExplain = "";
+
   GameDrawAnswerModel() {
     _rangeBoxPaint = Paint()
       ..isAntiAlias = true
@@ -65,6 +67,17 @@ class GameDrawAnswerModel extends ChangeNotifier {
     });
   }
 
+  Future loadTitleExplain(GameProfileBean gameProfileBean, BuildContext context) async {
+    titleExplain = await TranslationHelper.translationTitle(context, gameProfileBean.umentTag);
+    debugPrint("titleExplain --> $titleExplain");
+    notifyListeners();
+  }
+
+  void passLevel() {
+    titleExplain = "";
+    notifyListeners();
+  }
+
   void _initParagraph(GameProfileBean gameProfileBean, BuildContext context) async {
     translateAnswer = await TranslationHelper.translation(context, gameProfileBean.answer[0]);
     textLength = getTextLength(context);
@@ -77,7 +90,6 @@ class GameDrawAnswerModel extends ChangeNotifier {
     ))
       ..pushStyle(ui.TextStyle(color: gameProfileBean.rangeTextColor))
       ..addText(translateAnswer);
-    debugPrint("translateAnswer --> translateAnswer");
 
     ui.ParagraphConstraints pc =
         ui.ParagraphConstraints(width: translateAnswer.replaceAll(" ", "").length * textLength);

@@ -69,7 +69,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   Uint8List detectImage;
   bool isContains;
 
+  ///教程遮罩层Key
   GlobalKey overlayKey = GlobalKey();
+  //教程步骤Key
   GlobalKey hintKey = GlobalKey();
 
   BuildContext context;
@@ -113,6 +115,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     //设置画笔颜色
     paintBoardModel.color = _gameProfile.drawColor;
     notifyListeners();
+
+    //加载标题
+    gameDrawAnswerModel.loadTitleExplain(_gameProfile, context);
     //加载答案
     await gameDrawAnswerModel.loadTipAnswer(_gameProfile);
 
@@ -236,7 +241,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         paintBoardModel.lock = true;
         _hintCount = hintCountConfig;
         onClear();
-        gameDrawAnswerModel.notifyListeners();
+        gameDrawAnswerModel.passLevel();
         GameHelper.saveCustomsPass(_customsPass + 1);
       } else {
         ///表示答案错误

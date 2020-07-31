@@ -11,7 +11,8 @@ import 'package:sqflite/sqflite.dart';
 class DataDbManager extends BaseDbManager {
   static Database _database;
 
-  static const DATA_DB_VER_CODE = 3;
+  ///4
+  static const DATA_DB_VER_CODE = 4;
 
   // 获取数据库中所有的表
   Future<List> getTables() async {
@@ -28,7 +29,7 @@ class DataDbManager extends BaseDbManager {
 
   // 检查数据库中, 表是否完整, 在部分android中, 会出现表丢失的情况
   Future checkTableIsRight() async {
-    List<String> expectTables = ['TRANSLATION'];
+    List<String> expectTables = ['TRANSLATION','level_title'];
 
     List<String> tables = await getTables();
 

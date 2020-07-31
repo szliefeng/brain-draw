@@ -1,29 +1,76 @@
+import 'package:bestBrain/model/db/provider/title_db_provider.dart';
 import 'package:bestBrain/model/db/provider/translate_db_provider.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 
 class TranslationHelper {
-  static Future<String> translation(BuildContext context, String text) async {
-    if (text == null || text.isEmpty) return text;
+  static Future<String> translation(BuildContext context, String answer) async {
+    if (answer == null || answer.isEmpty) return answer;
 
-    String value = text.replaceAll(' ', '_').replaceAll('-', '_').toLowerCase();
+    String value = answer.replaceAll(' ', '_').replaceAll('-', '_').toLowerCase();
 
     var provider = TranslateDbProvider();
-
     var result = await provider.queryTranslate(value);
-
-    if (result == null) return text;
+    if (result == null) return answer;
 
     Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
-
     String translateText = getTranslateText(context, locale, result);
     debugPrint("translateText --> $translateText");
 
-    return translateText.toString().replaceAll('_', ' ') ?? text;
+    return translateText.toString().replaceAll('_', ' ') ?? answer;
+  }
+
+  static Future<String> translationTitle(BuildContext context, String answer) async {
+    if (answer == null || answer.isEmpty) return answer;
+
+    var provider = TitleDbProvider();
+    var result = await provider.queryTranslate(answer);
+    if (result == null) return answer;
+
+    Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+    String translateText = getTranslateTitle(context, locale, result);
+
+    return translateText.toString() ?? answer;
   }
 
   static String getTranslateText(BuildContext context, Locale locale, TranslateDbProvider provider) {
+    if (locale == null) {
+      locale = Localizations.localeOf(context);
+    }
+
+    if (locale.toString().contains('en')) {
+      return provider.en;
+    } else if (locale.toString().contains('ja')) {
+      return provider.ja;
+    } else if (locale.toString().contains('ru')) {
+      return provider.ru;
+    } else if (locale.toString().contains('ko')) {
+      return provider.ko;
+    } else if (locale.toString().contains('pt')) {
+      return provider.pt;
+    } else if (locale.toString().contains('fr')) {
+      return provider.fr;
+    } else if (locale.toString().contains('de')) {
+      return provider.de;
+    } else if (locale.toString().contains('es')) {
+      return provider.es;
+    } else if (locale.toString().contains('TW')) {
+      return provider.zh;
+    } else if (locale.toString().contains('zh')) {
+      return provider.zhcn;
+    } else if (locale.toString().contains('it')) {
+      return provider.it;
+    } else if (locale.toString().contains('tr')) {
+      return provider.tr;
+    } else if (locale.toString().contains("vi")) {
+      return provider.vi;
+    } else {
+      return provider.en;
+    }
+  }
+
+  static String getTranslateTitle(BuildContext context, Locale locale, TitleDbProvider provider) {
     if (locale == null) {
       locale = Localizations.localeOf(context);
     }

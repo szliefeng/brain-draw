@@ -29,6 +29,7 @@ import 'package:tuple/tuple.dart';
 
 import '../model/provider/game_model/game_model.dart';
 import 'game_page/game_hint_change_widget.dart';
+import 'game_page/game_level_title_widget.dart';
 
 class GamePage extends StatefulWidget {
   @override
@@ -86,6 +87,12 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
           alignment: Alignment.topCenter,
           child: GameTopBarWidget(),
         ),
+        Positioned(
+          top: 64.0 + 5,
+          left: 0,
+          right: 0,
+          child: GameLevelTitleWidget(),
+        )
       ],
     );
 
