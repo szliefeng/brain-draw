@@ -171,6 +171,34 @@ FontWeight getFontWeight(BuildContext context) {
   return null;
 }
 
+String getTitleFamilyName(BuildContext context) {
+  Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+  if (locale == null) {
+    locale = Localizations.localeOf(context);
+  }
+  var language = locale.toString();
+
+  if (language.contains("ja") || language.contains("TW")) {
+    return "yuanTW";
+  } else if (language.contains("ru") || language.contains("ko") || language.contains("vi")) {
+    return "";
+  } else {
+    return "yuan";
+  }
+}
+
+FontWeight getTitleFontWeight(BuildContext context) {
+  Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+  if (locale == null) {
+    locale = Localizations.localeOf(context);
+  }
+  var language = locale.toString();
+  if (language.contains("ru") || language.contains("ko")||language.contains("vi")) {
+    return FontWeight.bold;
+  }
+  return null;
+}
+
 double getTextLength(BuildContext context) {
   Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
   if (locale == null) {

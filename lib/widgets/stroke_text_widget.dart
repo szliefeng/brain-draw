@@ -31,6 +31,7 @@ class StrokeTextWidget extends StatelessWidget {
         // Stroked text as border.
         Text(
           text,
+          textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: fontSize,
             fontFamily: fontFamily,
@@ -44,6 +45,7 @@ class StrokeTextWidget extends StatelessWidget {
         // Solid text as fill.
         Text(
           text,
+          textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: fontSize,
             fontFamily: fontFamily,

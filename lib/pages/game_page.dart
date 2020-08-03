@@ -87,12 +87,13 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
           alignment: Alignment.topCenter,
           child: GameTopBarWidget(),
         ),
-//        Positioned(
-//          top: 55,
-//          left: 0,
-//          right: 0,
-//          child: GameLevelTitleWidget(),
-//        )
+        Align(
+          alignment: Alignment.topCenter,
+          child: Padding(
+            padding: EdgeInsets.only(top: 60, left: 40, right: 40),
+            child: GameLevelTitleWidget(),
+          ),
+        )
       ],
     );
 

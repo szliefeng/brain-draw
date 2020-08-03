@@ -18,15 +18,18 @@ class _SettingLanguageWidgetState extends State<SettingLanguageWidget> {
       children: <Widget>[
         Image.asset(R.assetsImagesSettingLanguagePic, width: 44, height: 44),
         SizedBox(width: 7),
-        Text(
-          S.of(context).setting_language,
-          style: TextStyle(
-              fontSize: 19.5,
-              color: Colors.black,
-              fontWeight: getFontWeight(context),
-              fontFamily: getFamilyName(context)),
+        Expanded(
+          flex: 1,
+          child: Text(
+            S.of(context).setting_language,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+                fontSize: 19.5,
+                color: Colors.black,
+                fontWeight: getFontWeight(context),
+                fontFamily: getFamilyName(context)),
+          ),
         ),
-        Spacer(),
         GestureDetector(
           onTap: () {
             MusicPlayUtil.playButtonMusic(context);

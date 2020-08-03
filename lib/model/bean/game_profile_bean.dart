@@ -70,9 +70,9 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["sock", "shoe"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255), "assets/answers/sock.png", Color(0xffF2413E), tfResultCount: 20, tfThreshold: 0.001),
   GameProfileBean(["tooth", "square"], "tooth", "assets/animations/tooth.flr", RectScope(75, 137, 176, 176), "assets/answers/tooth.png", Color(0xffFFB100), tfResultCount: 10),
   GameProfileBean(["ladder"], "ladder", "assets/animations/ladder_normal.png", RectScope(105, 126, 255, 255), "assets/answers/ladder.png", Color(0xffcc9c62)),
-  GameProfileBean(["snowman"], "snowman", "assets/animations/snowman_normal.png", RectScope(11, 75, 255, 255), "assets/answers/snowman.png", Color(0xffd6f1ff),rangeTextColor: Colors.black),
+  GameProfileBean(["snowman"], "snowman", "assets/animations/snowman_normal.png", RectScope(11, 88, 255, 255), "assets/answers/snowman.png", Color(0xffd6f1ff),rangeTextColor: Colors.black),
   /// 15
-  GameProfileBean(["skull"], "skull", "assets/animations/skull_normal.png", RectScope(184, 27, 176, 176), "assets/answers/skull.png", Color(0xffFFB208)),
+  GameProfileBean(["skull"], "skull", "assets/animations/skull_normal.png", RectScope(185, 27, 176, 176), "assets/answers/skull.png", Color(0xffFFB208)),
 //  GameProfileBean(["cup", "mug"], "cup", "assets/animations/cup.flr", RectScope(167, 119, 176, 176), "assets/answers/cup.png", Color(0xffFFB616)),
   GameProfileBean(["wristwatch"], "wristwatch", "assets/animations/wristwatch.flr", RectScope(105, 41, 255, 255), "assets/answers/wristwatch.png", Color(0xffFFD800)),
   GameProfileBean(["nail", "matches"], "nail", "assets/animations/nail_normal.png", RectScope(121, 110, 176, 176), "assets/answers/nail.png", Color(0xff87a09e)),
@@ -91,13 +91,13 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["toothpaste", "marker", "pencil"], "toothpaste", "assets/animations/toothpaste_normal.png", RectScope(107, 46, 255, 255), "assets/answers/toothpaste.png", Color(0xffF2413E)),
   /// 30
   GameProfileBean(["wheel", "soccer ball", 'donut'], "wheel", "assets/animations/wheel.flr", RectScope(22, 215, 176, 176), "assets/answers/wheel.png", Color(0xff908485)),
-  GameProfileBean(["vase"], "vase", "assets/animations/vase_normal.png", RectScope(53, 37, 255, 255), "assets/answers/vase.png", Color(0xfff8ff99), rangeTextColor: Colors.black),
+  GameProfileBean(["vase"], "vase", "assets/animations/vase_normal.png", RectScope(53, 79, 255, 255), "assets/answers/vase.png", Color(0xfff8ff99), rangeTextColor: Colors.black),
   GameProfileBean(["sun", 'lion'], "sun", "assets/animations/sun.flr", RectScope(105, 0, 255, 255), "assets/answers/sun.png", Color(0xffFF7F00)),
   GameProfileBean(["scissors"], "scissors", "assets/animations/scissors_normal.png", RectScope(27, 36, 176, 176), "assets/answers/scissors.png", Color(0xffFF0000)),
   GameProfileBean(["suitcase"], "suitcase", "assets/animations/suitcase_normal.png", RectScope(53, 175, 255, 255), "assets/answers/suitcase.png", Color(0xffff0000)),
   /// 35
   GameProfileBean(["mouth", "banana", "boomerang", "canoe", "circle", 'watermelon'], "mouth", "assets/animations/mouth_normal.png", RectScope(92, 127, 176, 176), "assets/answers/mouth.png", Color(0xffF2413E)),
-  GameProfileBean(["television", "square"], "television", "assets/animations/television_normal.png", RectScope(0, 125, 255, 255), "assets/answers/television.png", Color(0xff000000)),
+  GameProfileBean(["television", "square"], "television", "assets/animations/television_normal.png", RectScope(53, 0, 255, 255), "assets/answers/television.png", Color(0xff5373AD)),
   GameProfileBean(["megaphone"], "megaphone", "assets/animations/megaphone_normal.png", RectScope(52, 53, 176, 176), "assets/answers/megaphone.png", Color(0xffff0000)),
   GameProfileBean(["tornado"], "tornado", "assets/animations/tornado_normal.png", RectScope(105, 37, 255, 255), "assets/answers/tornado.png", Color(0xffffb208)),
   GameProfileBean(["stethoscope"], "stethoscope", "assets/animations/stethoscope_normal.png", RectScope(105, 22, 255, 255), "assets/answers/stethoscope.png", Color(0xff9b9b9b)),

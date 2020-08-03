@@ -25,7 +25,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m2(permission_name) => "Tính năng này yêu cầu quyền truy cập ${permission_name}";
 
-  static m3(level) => "LEVEL ${level}";
+  static m3(level) => "tắt ${level}";
 
   static m4(price) => "3 ngày miễn phí, sau đó ${price} / năm, bạn có thể đăng ký bất cứ lúc nào.";
 

@@ -49,8 +49,6 @@ class TfliteUtils {
 
     ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
 
-    image.dispose();
-
     Uint8List bytes = byteData.buffer.asUint8List();
 
     List recognitions = await _detect(bytes, paintIndex, numResults, threshold);

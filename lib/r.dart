@@ -65,6 +65,8 @@ class R {
   static final String assetsImagesStoreBottomBg = 'assets/images/store_bottom_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_ad_bg.png)
   static final String assetsImagesHomeAdBg = 'assets/images/home_ad_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_level_title_bg.png)
+  static final String assetsImagesGameLevelTitleBg = 'assets/images/game_level_title_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/reward_label_light.png)
   static final String assetsImagesRewardLabelLight = 'assets/images/reward_label_light.png';
   /// ![](http://127.0.0.1:1060/assets/images/reawrd_label_tv.png)

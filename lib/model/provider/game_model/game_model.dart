@@ -71,6 +71,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///教程遮罩层Key
   GlobalKey overlayKey = GlobalKey();
+
   //教程步骤Key
   GlobalKey hintKey = GlobalKey();
 
@@ -117,7 +118,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     notifyListeners();
 
     //加载标题
-//    gameDrawAnswerModel.loadTitleExplain(_gameProfile, context);
+    gameDrawAnswerModel.loadTitleExplain(_gameProfile, context);
     //加载答案
     await gameDrawAnswerModel.loadTipAnswer(_gameProfile);
 
@@ -167,19 +168,26 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       notifyListeners();
     }
 
-    //针对胡萝卜关卡做180度旋转处理。
-    var rotatedImage;
+    ui.Image rotatedImage;
     if (_gameProfile.answer[0] == "carrot") {
+      //针对胡萝卜关卡做180度旋转处理。
       rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
+    } else if (_gameProfile.answer[0] == "bone" || _gameProfile.answer[0] == "razor") {
+      //针对狗骨头和剃毛刀作90度旋转处理
+      rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi / 2);
     }
 
     var recognitions =
         await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+    image.dispose();
 
-    //针对胡萝卜做特殊处理。第一次识别不到情况下进行180度旋转后第二次识别。
-    if (_gameProfile.answer[0] == "carrot" && recognitions != null && !recognitions.toString().contains("carrot")) {
+    //针对胡萝卜,狗骨头，剃毛刀做特殊处理。第一次识别不到情况下进行180度旋转后第二次识别。
+    if (recognitions != null && (_gameProfile.answer[0] == "carrot" && !recognitions.toString().contains("carrot")) ||
+        (_gameProfile.answer[0] == "bone" && !recognitions.toString().contains("bone")) ||
+        (_gameProfile.answer[0] == "razor" && !recognitions.toString().contains("razor"))) {
       recognitions = await _tfliteUtils?.detectImage(
           rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+      rotatedImage.dispose();
     }
 
     if (recognitions != null) {

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -22,7 +24,10 @@ class GameBottomOperateWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Container(
-        height: 120,
+        constraints: BoxConstraints(
+          minHeight: min(120, (MediaQuery.of(context).size.height / 640.0) * 120),
+          maxHeight: max(120, (MediaQuery.of(context).size.height / 640.0) * 120)
+        ),
         child: Selector<GameModel, GameStatus>(
           selector: (context, model) => model.gameStatus,
           builder: (context, gameStatus, child) => gameStatus == GameStatus.correct
