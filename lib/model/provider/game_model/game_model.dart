@@ -168,27 +168,38 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       notifyListeners();
     }
 
-    ui.Image rotatedImage;
-    if (_gameProfile.answer[0] == "carrot") {
-      //针对胡萝卜关卡做180度旋转处理。
-      rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
-    } else if (_gameProfile.answer[0] == "bone" || _gameProfile.answer[0] == "razor") {
-      //针对狗骨头和剃毛刀作90度旋转处理
-      rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi / 2);
-    }
-
     var recognitions =
         await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
-    image.dispose();
+
+    ui.Image rotatedImage;
 
     //针对胡萝卜,狗骨头，剃毛刀做特殊处理。第一次识别不到情况下进行180度旋转后第二次识别。
-    if (recognitions != null && (_gameProfile.answer[0] == "carrot" && !recognitions.toString().contains("carrot")) ||
-        (_gameProfile.answer[0] == "bone" && !recognitions.toString().contains("bone")) ||
-        (_gameProfile.answer[0] == "razor" && !recognitions.toString().contains("razor"))) {
-      recognitions = await _tfliteUtils?.detectImage(
-          rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
-      rotatedImage.dispose();
+    if (recognitions != null) {
+      List result = recognitions.map((result) => result['label']).toList().cast();
+
+      if (_gameProfile.answer[0] == "carrot" && !_isContainsAnswer(result)) {
+        //针对胡萝卜关卡做180度旋转处理。
+        rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
+        recognitions = await _tfliteUtils?.detectImage(
+            rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+        rotatedImage.dispose();
+      } else if ((_gameProfile.answer[0] == "bone" || _gameProfile.answer[0] == "razor") && !_isContainsAnswer(result)) {
+        //针对狗骨头和剃毛刀作45度旋转处理
+        for (var i = 1; i < 5; i++) {
+          rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 4);
+          recognitions = await _tfliteUtils?.detectImage(
+              rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+          result = recognitions.map((result) => result['label']).toList().cast();
+          if(_isContainsAnswer(result)){
+            break;
+          }
+        }
+        rotatedImage.dispose();
+      }
+
     }
+
+    image.dispose();
 
     if (recognitions != null) {
       _checkResult(recognitions);
@@ -224,8 +235,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     notifyListeners();
   }
 
-  ///显示识别后的结果
-  void _showResult(List result) {
+  bool _isContainsAnswer(List result) {
     bool isContains;
 
     for (String answer in _gameProfile.answer) {
@@ -236,6 +246,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         isContains = false;
       }
     }
+
+    return isContains;
+  }
+
+  ///显示识别后的结果
+  void _showResult(List result) {
+    bool isContains = _isContainsAnswer(result);
 
     if (TEST_DETECT) {
       this.isContains = isContains;
