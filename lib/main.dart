@@ -84,42 +84,45 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
   Widget build(BuildContext context) {
     Provider.of<GlobalModel>(context, listen: false)..setContext(context);
 
-    return OKToast(
-        textStyle: TextStyle(fontSize: 16.0, color: Colors.white),
-        textPadding: EdgeInsets.all(10),
-        position: ToastPosition.bottom,
-        child: Consumer<GlobalModel>(
-          builder: (context, model, child) => MaterialApp(
-            debugShowCheckedModeBanner: false,
+    return MediaQuery(
+      data: MediaQueryData.fromWindow(WidgetsBinding.instance.window).copyWith(textScaleFactor: 1),
+      child: OKToast(
+          textStyle: TextStyle(fontSize: 16.0, color: Colors.white),
+          textPadding: EdgeInsets.all(10),
+          position: ToastPosition.bottom,
+          child: Consumer<GlobalModel>(
+            builder: (context, model, child) => MaterialApp(
+              debugShowCheckedModeBanner: false,
 //            showPerformanceOverlay: inProduction ? false : true,
-            title: "Brain Draw",
-            localizationsDelegates: const [
-              S.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-            ],
-            supportedLocales: [
-              const Locale("en"),
-              const Locale("de"),
-              const Locale("es"),
-              const Locale("fr"),
+              title: "Brain Draw",
+              localizationsDelegates: const [
+                S.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+              ],
+              supportedLocales: [
+                const Locale("en"),
+                const Locale("de"),
+                const Locale("es"),
+                const Locale("fr"),
 //              const Locale("it"),
-              const Locale("ja"),
-              const Locale("ko"),
-              const Locale("pt"),
-              const Locale("ru"),
-              const Locale("zh"),
-              const Locale("zh", "TW"),
-              const Locale("vi"),
-            ],
-            locale: model.currentLocale,
-            onGenerateRoute: Application.router.generator,
-            navigatorObservers: [
-              RouteObserverProvider.of(context),
-              Analytics.observer,
-            ],
-          ),
-        ));
+                const Locale("ja"),
+                const Locale("ko"),
+                const Locale("pt"),
+                const Locale("ru"),
+                const Locale("zh"),
+                const Locale("zh", "TW"),
+                const Locale("vi"),
+              ],
+              locale: model.currentLocale,
+              onGenerateRoute: Application.router.generator,
+              navigatorObservers: [
+                RouteObserverProvider.of(context),
+                Analytics.observer,
+              ],
+            ),
+          )),
+    );
   }
 }

@@ -40,7 +40,7 @@ class GameTopBarWidget extends StatelessWidget {
                 builder: (context, pass, child) => Text(
                   S.of(context).game_level(pass + 1),
                   style: TextStyle(
-                      fontSize: 30,
+                      fontSize: 28,
                       color: Color(0xff2b2b2b),
                       fontWeight: getFontWeight(context),
                       fontFamily: getFamilyName(context)),
@@ -104,7 +104,7 @@ class StoreNumWidget extends StatelessWidget {
                             textAlign: TextAlign.center,
                             softWrap: true,
                             style: TextStyle(
-                                fontSize: 18, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+                                fontSize: 18,color: Colors.black, fontWeight: FontWeight.bold),
                           ),
                         ),
                       ),

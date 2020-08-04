@@ -228,7 +228,7 @@ class SignInSevenDayWidget extends StatelessWidget {
       aspectRatio: 332 / 126,
       child: Stack(
         children: <Widget>[
-          Positioned.fill(child: Image.asset(R.assetsImagesSignIn7DayBg, fit: BoxFit.contain)),
+          Positioned.fill(child: Image.asset(R.assetsImagesSignIn7DayBanBg, fit: BoxFit.contain)),
           Align(
             alignment: Alignment.topCenter,
             child: Container(
@@ -242,7 +242,7 @@ class SignInSevenDayWidget extends StatelessWidget {
           ),
           Align(
             alignment: Alignment(0.0, 0.4),
-            child: Image.asset(R.assetsImagesSignInSevenGift, width: 59, height: 71, fit: BoxFit.contain),
+            child: Image.asset(R.assetsImagesSignIn7BanGift, width: 59, height: 71, fit: BoxFit.contain),
           )
         ],
       ),

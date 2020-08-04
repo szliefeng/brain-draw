@@ -1,8 +1,10 @@
 import 'package:bestBrain/dialog/reward_success_dialog.dart';
 import 'package:bestBrain/model/bean/sign_in_bean.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 const int oneDay = 24 * 60 * 60;
 
@@ -67,9 +69,10 @@ class SignInModel extends ChangeNotifier {
       ///此时可以点击
       signList[index].state = SignInState.signIn;
       spUtil.putInt(SharedPreferencesKeys.signInDay, index + 1);
-      spUtil.putString(SharedPreferencesKeys.signInTime, nowTime);
+      spUtil.putString(SharedPreferencesKeys.signInTime, (int.parse(nowTime) - oneDay).toString());
       notifyListeners();
 
+      Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(signList[index].awardNum);
       showRewardSuccessDialog(context, award: signList[index].awardNum);
     }
   }

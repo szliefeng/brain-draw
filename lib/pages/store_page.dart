@@ -67,7 +67,7 @@ class _StorePageState extends State<StorePage> {
                                 style: TextStyle(
                                     fontWeight: getFontWeight(context),
                                     fontFamily: getFamilyName(context),
-                                    fontSize: 29,
+                                    fontSize: 26,
                                     color: Colors.black),
                               ),
                             ),

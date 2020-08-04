@@ -53,6 +53,7 @@ class _NextLevelWidget extends StatelessWidget {
     return Container(
       alignment: Alignment.center,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           ReboundScaleAnim(
             beginDuration: const Duration(milliseconds: 1000),

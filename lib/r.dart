@@ -3,8 +3,12 @@ class R {
   static final String assetsImagesGamePencil = 'assets/images/game_pencil.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_complete_start_again.png)
   static final String assetsImagesGameCompleteStartAgain = 'assets/images/game_complete_start_again.png';
+  /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_day_ban_bg.png)
+  static final String assetsImagesSignIn7DayBanBg = 'assets/images/sign_in_7_day_ban_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_back.png)
   static final String assetsImagesGameBack = 'assets/images/game_back.png';
+  /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_day_signin_bg.png)
+  static final String assetsImagesSignIn7DaySigninBg = 'assets/images/sign_in_7_day_signin_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_obtain_tick.png)
   static final String assetsImagesSignInObtainTick = 'assets/images/sign_in_obtain_tick.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_back.png)
@@ -23,8 +27,6 @@ class R {
   static final String assetsImagesSignInStayBg = 'assets/images/sign_in_stay_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_musice_on.png)
   static final String assetsImagesSettingMusiceOn = 'assets/images/setting_musice_on.png';
-  /// ![](http://127.0.0.1:1060/assets/images/sign_in_seven_gift.png)
-  static final String assetsImagesSignInSevenGift = 'assets/images/sign_in_seven_gift.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_title_bg.png)
   static final String assetsImagesGameTitleBg = 'assets/images/game_title_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_add_hint.png)
@@ -41,12 +43,12 @@ class R {
   static final String assetsImagesSignInSuccessGoPlay = 'assets/images/sign_in_success_go_play.png';
   /// ![](http://127.0.0.1:1060/assets/images/prompt_dialog_bg.png)
   static final String assetsImagesPromptDialogBg = 'assets/images/prompt_dialog_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_day_bg.png)
-  static final String assetsImagesSignIn7DayBg = 'assets/images/sign_in_7_day_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_bg_pic.png)
   static final String assetsImagesSettingLanguageBgPic = 'assets/images/setting_language_bg_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_buy.png)
   static final String assetsImagesStoreBuy = 'assets/images/store_buy.png';
+  /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_ban_gift.png)
+  static final String assetsImagesSignIn7BanGift = 'assets/images/sign_in_7_ban_gift.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_close.png)
   static final String assetsImagesSettingLanguageClose = 'assets/images/setting_language_close.png';
   /// ![](http://127.0.0.1:1060/assets/images/prompt_store_bg.png)
@@ -91,6 +93,8 @@ class R {
   static final String assetsImagesSignInLock = 'assets/images/sign_in_lock.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_select_bg.png)
   static final String assetsImagesSettingLanguageSelectBg = 'assets/images/setting_language_select_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_day_stay_bg.png)
+  static final String assetsImagesSignIn7DayStayBg = 'assets/images/sign_in_7_day_stay_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_store.png)
   static final String assetsImagesHomeStore = 'assets/images/home_store.png';
   /// ![](http://127.0.0.1:1060/assets/images/prompt_dialog_no_ad_bg.png)
@@ -117,6 +121,8 @@ class R {
   static final String assetsImagesSettingLanguageBack = 'assets/images/setting_language_back.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_complete_back_home.png)
   static final String assetsImagesGameCompleteBackHome = 'assets/images/game_complete_back_home.png';
+  /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_signin_gift.png)
+  static final String assetsImagesSignIn7SigninGift = 'assets/images/sign_in_7_signin_gift.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_ad_tag.png)
   static final String assetsImagesHomeAdTag = 'assets/images/home_ad_tag.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_trash.png)
