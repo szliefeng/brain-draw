@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/sign_in_bean.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -155,7 +156,7 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
     } else if (state == SignInState.stay) {
       ///待签到
       return StrokeTextWidget(
-        text: "obtain",
+        text: S.of(context).signIn,
         fontSize: 14,
         fontWeight: FontWeight.w800,
       );
@@ -187,7 +188,7 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
             height: 28,
             alignment: Alignment.center,
             child: Text(
-              "${widget.index + 1} DAY",
+              S.of(context).signInIndexDay(widget.index + 1),
               style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
             ),
           ),

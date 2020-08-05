@@ -29,19 +29,21 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m4(price) => "3 ngày miễn phí, sau đó ${price} / năm, bạn có thể đăng ký bất cứ lúc nào.";
 
-  static m5(price) => "1 THÁNG ${price}";
+  static m5(index) => "${index} ngày";
 
-  static m6(price) => "3 ngày miễn phí, sau đó 1 tháng ${price}";
+  static m6(price) => "1 THÁNG ${price}";
 
-  static m7(price) => "${price}";
+  static m7(price) => "3 ngày miễn phí, sau đó 1 tháng ${price}";
 
-  static m8(price) => "1 TUẦN ${price}";
+  static m8(price) => "${price}";
 
-  static m9(price) => "3 ngày miễn phí, sau đó ${price} mỗi tuần";
+  static m9(price) => "1 TUẦN ${price}";
 
-  static m10(price) => "1 NĂM ${price}";
+  static m10(price) => "3 ngày miễn phí, sau đó ${price} mỗi tuần";
 
-  static m11(price) => "3 ngày miễn phí, sau đó 1 năm ${price}";
+  static m11(price) => "1 NĂM ${price}";
+
+  static m12(price) => "3 ngày miễn phí, sau đó 1 năm ${price}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -107,6 +109,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "share" : MessageLookupByLibrary.simpleMessage("Chia sẻ"),
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Người dùng đã đăng ký có quyền truy cập không giới hạn vào các dịch vụ. \n* Thanh toán sẽ được tính vào Tài khoản Google Play khi mua hàng xác nhận. \n* Đăng ký tự động gia hạn trong vòng 24 giờ trước thời hạn đăng ký hiện tại. \n* bạn có thể quản lý và hủy đăng ký tại cài đặt tài khoản Google Play \n* Đăng ký có thể được quản lý và tự động gia hạn có thể được tắt bằng cách truy cập Cài đặt tài khoản của người dùng sau khi mua. \n* Bất kỳ phần nào không được sử dụng trong thời gian dùng thử miễn phí, nếu được cung cấp, sẽ bị mất khi người dùng mua đăng ký cho ấn phẩm đó, nếu có. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Người dùng đã đăng ký có quyền truy cập không giới hạn vào các dịch vụ. \n* Thanh toán sẽ được tính vào Tài khoản iTunes khi mua hàng xác nhận. \n* Đăng ký tự động gia hạn trong vòng 24 giờ trước thời hạn đăng ký hiện tại. \n* bạn có thể quản lý và hủy đăng ký tại cài đặt tài khoản của cửa hàng ứng dụng \n* Đăng ký có thể được quản lý và tự động gia hạn có thể được tắt bằng cách truy cập Cài đặt tài khoản của người dùng sau khi mua. \n* Bất kỳ phần nào chưa sử dụng trong thời gian dùng thử miễn phí, nếu được cung cấp , sẽ bị mất khi người dùng mua đăng ký cho ấn phẩm đó, nếu có. "),
+    "signIn" : MessageLookupByLibrary.simpleMessage("ký tên"),
+    "signInIndexDay" : m5,
     "skip" : MessageLookupByLibrary.simpleMessage("NHẢY"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Bạn mở thế giới với lỗ não"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("BẮT ĐẦU LẠI"),
@@ -118,14 +122,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "upgrade" : MessageLookupByLibrary.simpleMessage("NÂNG CẤP"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Truy cập tất cả các tính năng \nXóa tất cả quảng cáo"),
-    "vip_month" : m5,
-    "vip_month_desc" : m6,
-    "vip_remove_ad" : m7,
+    "vip_month" : m6,
+    "vip_month_desc" : m7,
+    "vip_remove_ad" : m8,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Bạn đã trở thành người dùng VIP."),
-    "vip_week" : m8,
-    "vip_week_desc" : m9,
-    "vip_year" : m10,
-    "vip_year_desc" : m11,
+    "vip_week" : m9,
+    "vip_week_desc" : m10,
+    "vip_year" : m11,
+    "vip_year_desc" : m12,
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Trả lời sai!")
   };
 }

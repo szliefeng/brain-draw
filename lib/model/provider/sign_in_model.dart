@@ -35,7 +35,7 @@ class SignInModel extends ChangeNotifier {
       } else if (i > _curSignInIndex) {
         signList[i].state = SignInState.ban;
       } else {
-        var bool = await validTimeInterval();
+        var bool = await checkToday();
         debugPrint("bool --> ${bool}");
         if (bool) {
           signList[i].state = SignInState.stay;
@@ -59,7 +59,7 @@ class SignInModel extends ChangeNotifier {
       ///此时可以点击
       signList[index].state = SignInState.signIn;
       spUtil.putInt(SharedPreferencesKeys.signInDay, index + 1);
-      spUtil.putString(SharedPreferencesKeys.signInTime, nowTime);
+      spUtil.putInt(SharedPreferencesKeys.signInTime, nowTime);
       notifyListeners();
 
       Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(signList[index].awardNum);

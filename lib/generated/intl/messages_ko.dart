@@ -29,19 +29,21 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m4(price) => "3 일 무료, 그 다음에 ${price} / 년, 언제든지 구독 취소 할 수 있습니다.";
 
-  static m5(price) => "1 개월 ${price}";
+  static m5(index) => "${index} 일";
 
-  static m6(price) => "3 일 무료, 1 개월 ${price}";
+  static m6(price) => "1 개월 ${price}";
 
-  static m7(price) => "${price}";
+  static m7(price) => "3 일 무료, 1 개월 ${price}";
 
-  static m8(price) => "1 WEEK ${price}";
+  static m8(price) => "${price}";
 
-  static m9(price) => "3 일 무료, 주당 ${price}";
+  static m9(price) => "1 WEEK ${price}";
 
-  static m10(price) => "1 년 ${price}";
+  static m10(price) => "3 일 무료, 주당 ${price}";
 
-  static m11(price) => "3 일 무료, 1 년 ${price}";
+  static m11(price) => "1 년 ${price}";
+
+  static m12(price) => "3 일 무료, 1 년 ${price}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -107,6 +109,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "share" : MessageLookupByLibrary.simpleMessage("공유"),
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* 가입 한 사용자는 서비스에 무제한으로 액세스 할 수 있습니다. \n* 구매 확인시 Google Play 계정으로 요금이 청구됩니다. \n* 현재 가입 기간이 끝나기 24 시간 이내에 가입이 자동 갱신됩니다. \n* Google Play 계정 설정에서 구독을 관리하고 취소 할 수 있습니다. \n* 구입 후 사용자의 계정 설정으로 이동하여 구독을 관리하고 자동 갱신을 해제 할 수 있습니다. \n* 무료 평가판 기간 중 사용하지 않은 부분은 제공되는 경우 사용자가 해당 게시에 대한 구독을 구매할 경우 효력을 상실합니다. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* 가입 한 사용자는 서비스에 무제한 액세스 할 수 있습니다. \n* 구매 확인시 iTunes 계정으로 요금이 청구됩니다. \n* 현재 가입 기간이 끝나기 24 시간 이내에 가입이 자동 갱신됩니다. \n* 앱 스토어 계정 설정에서 구독을 관리하고 취소 할 수 있습니다. \n* 구입 후 사용자의 계정 설정으로 이동하여 구독을 관리하고 자동 갱신을 해제 할 수 있습니다. \n* 무료 평가판 기간 중 사용하지 않은 부분은 제공되는 경우 , 사용자가 해당 출판물에 대한 구독을 구매하면 효력을 상실합니다. "),
+    "signIn" : MessageLookupByLibrary.simpleMessage("로그인"),
+    "signInIndexDay" : m5,
     "skip" : MessageLookupByLibrary.simpleMessage("건너 뛰기"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("당신은 두뇌 구멍으로 세상을 엽니 다"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("다시 시작"),
@@ -118,14 +122,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "upgrade" : MessageLookupByLibrary.simpleMessage("업그레이드"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("모든 기능에 액세스 \n 모든 광고 제거"),
-    "vip_month" : m5,
-    "vip_month_desc" : m6,
-    "vip_remove_ad" : m7,
+    "vip_month" : m6,
+    "vip_month_desc" : m7,
+    "vip_remove_ad" : m8,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("VIP 사용자가되었습니다."),
-    "vip_week" : m8,
-    "vip_week_desc" : m9,
-    "vip_year" : m10,
-    "vip_year_desc" : m11,
+    "vip_week" : m9,
+    "vip_week_desc" : m10,
+    "vip_year" : m11,
+    "vip_year_desc" : m12,
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("답이 잘못되었습니다!")
   };
 }

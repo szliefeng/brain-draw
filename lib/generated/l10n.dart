@@ -852,6 +852,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Sign in`
+  String get signIn {
+    return Intl.message(
+      'Sign in',
+      name: 'signIn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{index} DAY`
+  String signInIndexDay(Object index) {
+    return Intl.message(
+      '$index DAY',
+      name: 'signInIndexDay',
+      desc: '',
+      args: [index],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -80,5 +80,7 @@
   "goPlay": "演奏する",
   "reward_dialog_return": "戻る",
   "bingo": "ビンゴ!",
-  "underDevelopment": "開発中で…"
+  "underDevelopment": "開発中で…",
+  "signIn": "サインイン",
+  "signInIndexDay": "{index} 日"
 }

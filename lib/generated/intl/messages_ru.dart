@@ -29,19 +29,21 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m4(price) => "3 дня бесплатно, затем ${price}/год, вы можете \nunsubscribe в любое время.";
 
-  static m5(price) => "1 МЕСЯЦ ${price}";
+  static m5(index) => "${index} день";
 
-  static m6(price) => "3 дня бесплатно, затем 1 месяц ${price}";
+  static m6(price) => "1 МЕСЯЦ ${price}";
 
-  static m7(price) => "${price}";
+  static m7(price) => "3 дня бесплатно, затем 1 месяц ${price}";
 
-  static m8(price) => "1 НЕДЕЛЯ ${price}";
+  static m8(price) => "${price}";
 
-  static m9(price) => "3 дня бесплатно, затем ${price} в неделю";
+  static m9(price) => "1 НЕДЕЛЯ ${price}";
 
-  static m10(price) => "1 ГОДА ${price}";
+  static m10(price) => "3 дня бесплатно, затем ${price} в неделю";
 
-  static m11(price) => "3 дня бесплатно, затем 1 год ${price}";
+  static m11(price) => "1 ГОДА ${price}";
+
+  static m12(price) => "3 дня бесплатно, затем 1 год ${price}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -102,6 +104,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "share" : MessageLookupByLibrary.simpleMessage("поделиться"),
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Подписанный пользователь имеет неограниченный доступ к сервисам. \n* Оплата будет списана с аккаунта Google Play при подтверждении покупки. \n* Подписка автоматически продлевается в течение 24 часов до окончания текущего периода подписки. \n* вы можете управлять подписками и отменять их в настройках учетной записи Google Play \n* Подпиской можно управлять, а автоматическое продление можно отключить, перейдя в настройки учетной записи пользователя после покупки. \n* Любая неиспользованная часть бесплатного пробного периода, если предлагается, будет аннулирован, когда пользователь приобретает подписку на эту публикацию, где это применимо. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Подписанный пользователь имеет неограниченный доступ к услугам. \n* Оплата будет списана с учетной записи iTunes при подтверждении покупки. \n* Подписка автоматически продлевается в течение 24 часов до окончания текущего периода подписки. \n* вы можете управлять подписками и отменять их в настройках учетной записи магазина приложений \n* Подпиской можно управлять, а автоматическое продление можно отключить, перейдя в настройки учетной записи пользователя после покупки. \n* Любая неиспользованная часть бесплатного пробного периода, если предлагается , будет аннулирован, когда пользователь приобретает подписку на эту публикацию, где это применимо. "),
+    "signIn" : MessageLookupByLibrary.simpleMessage("подписать"),
+    "signInIndexDay" : m5,
     "skip" : MessageLookupByLibrary.simpleMessage("Пропустить"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Вы открываете мир с дырой в мозгу"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("НАЧАТЬ СНОВА"),
@@ -112,14 +116,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "underDevelopment" : MessageLookupByLibrary.simpleMessage("В разработке…"),
     "upgrade" : MessageLookupByLibrary.simpleMessage("ОБНОВИТЬ"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Доступ ко всем функциям\nУдалить все объявления"),
-    "vip_month" : m5,
-    "vip_month_desc" : m6,
-    "vip_remove_ad" : m7,
+    "vip_month" : m6,
+    "vip_month_desc" : m7,
+    "vip_remove_ad" : m8,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Вы стали VIP-пользователем."),
-    "vip_week" : m8,
-    "vip_week_desc" : m9,
-    "vip_year" : m10,
-    "vip_year_desc" : m11,
+    "vip_week" : m9,
+    "vip_week_desc" : m10,
+    "vip_year" : m11,
+    "vip_year_desc" : m12,
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Неправильный ответ!")
   };
 }

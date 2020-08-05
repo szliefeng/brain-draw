@@ -3,8 +3,9 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 
 const int oneDay = 24 * 60 * 60;
 
-String get nowTime => "${(DateTime.now().millisecondsSinceEpoch / 1000).floor()}";
+int get nowTime => DateTime.now().millisecondsSinceEpoch;
 
+///24小时
 Future<bool> validTimeInterval() async {
   var spUtil = await SpUtil.instance;
 
@@ -14,11 +15,41 @@ Future<bool> validTimeInterval() async {
     return false;
   }
 
-  var signTime = spUtil.getString(SharedPreferencesKeys.signInTime) ?? "${int.parse(nowTime) - oneDay}";
-  var difference = int.parse(nowTime) - int.parse(signTime);
+  var signTime = spUtil.getInt(SharedPreferencesKeys.signInTime) ?? nowTime - oneDay;
+  var difference = nowTime - signTime;
   if (difference >= oneDay) {
     return true;
   } else {
+    return false;
+  }
+}
+
+///0点一过
+Future checkToday() async {
+  SpUtil sp = await SpUtil.instance;
+
+  var curIndex = sp.getInt(SharedPreferencesKeys.signInDay) ?? 0;
+  //第7天已签到则直接返回false
+  if (curIndex == 7) {
+    return false;
+  }
+
+  int lastDayDate = sp.getInt(SharedPreferencesKeys.signInTime) ?? 0;
+  int currentTime = DateTime.now().millisecondsSinceEpoch;
+
+  //当地时区offset
+  int timeZoneOffsetMilliseconds = DateTime.now().timeZoneOffset.inMilliseconds;
+
+  //转成day
+  int lastDay = (lastDayDate + timeZoneOffsetMilliseconds) ~/ (1000 * 60 * 60 * 24);
+  int currentDay = (currentTime + timeZoneOffsetMilliseconds) ~/ (1000 * 60 * 60 * 24);
+
+  int differenceDays = currentDay - lastDay;
+
+  if (differenceDays > 0) {
+    ///已过0点
+    return true;
+  }else{
     return false;
   }
 }

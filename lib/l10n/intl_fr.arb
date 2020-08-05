@@ -80,5 +80,7 @@
   "goPlay": "Va jouer",
   "reward_dialog_return": "Revenir",
   "bingo": "BINGO!",
-  "underDevelopment": "En cours de développement…"
+  "underDevelopment": "En cours de développement…",
+  "signIn": "se connecter",
+  "signInIndexDay": "{index} jour"
 }
