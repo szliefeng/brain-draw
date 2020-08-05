@@ -3,6 +3,7 @@ import 'package:bestBrain/model/bean/sign_in_bean.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -23,7 +24,7 @@ class SignInModel extends ChangeNotifier {
     SignInBean(),
     SignInBean(),
     SignInBean(),
-    SignInBean(),
+    SignInBean(awardNum: 3),
   ];
 
   void initSignInList() async {
@@ -66,10 +67,12 @@ class SignInModel extends ChangeNotifier {
   void signIn(int index, BuildContext context) async {
     var spUtil = await SpUtil.instance;
     if (signList[index].state == SignInState.stay) {
+      MusicPlayUtil.playButtonMusic(context);
+
       ///此时可以点击
       signList[index].state = SignInState.signIn;
       spUtil.putInt(SharedPreferencesKeys.signInDay, index + 1);
-      spUtil.putString(SharedPreferencesKeys.signInTime, (int.parse(nowTime) - oneDay).toString());
+      spUtil.putString(SharedPreferencesKeys.signInTime, nowTime);
       notifyListeners();
 
       Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(signList[index].awardNum);

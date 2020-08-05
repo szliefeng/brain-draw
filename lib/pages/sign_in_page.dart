@@ -109,6 +109,7 @@ class SignInGridWidget extends StatelessWidget {
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
               onTap: () {
+
                 Provider.of<SignInModel>(context, listen: false).signIn(index, context);
               },
               child: SignInGridItemWidget(index))),
@@ -222,29 +223,75 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
 }
 
 class SignInSevenDayWidget extends StatelessWidget {
+  String _signInBg(SignInState state) {
+    if (state == SignInState.signIn) {
+      ///已获得
+      return R.assetsImagesSignIn7DaySigninBg;
+    } else if (state == SignInState.stay) {
+      ///待签到
+      return R.assetsImagesSignIn7DayStayBg;
+    } else {
+      ///未解锁
+      return R.assetsImagesSignIn7DayBanBg;
+    }
+  }
+
+  String _signInGift(SignInState state) {
+    if (state == SignInState.signIn) {
+      ///已获得
+      return R.assetsImagesSignIn7SigninGift;
+    } else {
+      return R.assetsImagesSignIn7BanGift;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: 332 / 126,
-      child: Stack(
-        children: <Widget>[
-          Positioned.fill(child: Image.asset(R.assetsImagesSignIn7DayBanBg, fit: BoxFit.contain)),
-          Align(
-            alignment: Alignment.topCenter,
-            child: Container(
-              height: 28,
-              alignment: Alignment.center,
-              child: Text(
-                "7 DAY",
-                style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
+    var model = Provider.of<SignInModel>(context, listen: false);
+    var signInBean = model.signList.last;
+
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () {
+        Provider.of<SignInModel>(context, listen: false).signIn(6, context);
+      },
+      child: AspectRatio(
+        aspectRatio: 332 / 136,
+        child: Stack(
+          children: <Widget>[
+            Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 10,
+                child: Image.asset(_signInBg(signInBean.state), fit: BoxFit.contain)),
+            Align(
+              alignment: Alignment.topCenter,
+              child: Container(
+                height: 28,
+                alignment: Alignment.center,
+                child: Text(
+                  "7 DAY",
+                  style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
+                ),
               ),
             ),
-          ),
-          Align(
-            alignment: Alignment(0.0, 0.4),
-            child: Image.asset(R.assetsImagesSignIn7BanGift, width: 59, height: 71, fit: BoxFit.contain),
-          )
-        ],
+            Align(
+              alignment: Alignment(signInBean.state == SignInState.signIn ? 0.06 : 0.0, 0.3),
+              child: Image.asset(_signInGift(signInBean.state),
+                  width: signInBean.state == SignInState.signIn ? 78 : 59,
+                  height: signInBean.state == SignInState.signIn ? 73 : 71,
+                  fit: BoxFit.contain),
+            ),
+            Align(
+              alignment: Alignment(0.55, 1.0),
+              child: Visibility(
+                  visible: signInBean.state == SignInState.signIn ? true : false,
+                  child: Image.asset(R.assetsImagesSignInObtainTick, width: 60, height: 46, fit: BoxFit.contain)),
+            )
+          ],
+        ),
       ),
     );
   }
