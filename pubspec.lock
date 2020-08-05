@@ -56,7 +56,21 @@ packages:
       name: cloud_firestore
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.12.11"
+    version: "0.13.7"
+  cloud_firestore_platform_interface:
+    dependency: transitive
+    description:
+      name: cloud_firestore_platform_interface
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.1.2"
+  cloud_firestore_web:
+    dependency: transitive
+    description:
+      name: cloud_firestore_web
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.1.1+2"
   collection:
     dependency: transitive
     description:
@@ -207,8 +221,8 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: dbdecc6e7ff68d12dec18900cc6c2081c8d2a5f6
-      url: "https://pengkr@bitbucket.org/pengkr/flutter_ad_manager_plugin.git"
+      resolved-ref: bfab7f41d53bf4959e6eb3a97802e1138375febd
+      url: "https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git"
     source: git
     version: "1.0.0"
   flutter_device_locale:
@@ -243,7 +257,7 @@ packages:
       path: "."
       ref: eyewind_android_5017_ios_5007
       resolved-ref: "6c59f47d011b02cd2dd8aa35205875158500d921"
-      url: "https://pengkr@bitbucket.org/liefeng/flutter_qxplay_plugin.git"
+      url: "https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git"
     source: git
     version: "1.1.2"
   flutter_sequence_animation:
@@ -271,7 +285,7 @@ packages:
       path: "."
       ref: "1.1.1"
       resolved-ref: "47b11e10af9bc72f01e3f80d3501927c2fca51b4"
-      url: "https://pengkr@bitbucket.org/pengkr/flutter_umplus.git"
+      url: "https://xsw1997@bitbucket.org/pengkr/flutter_umplus.git"
     source: git
     version: "0.0.1"
   flutter_web_plugins:

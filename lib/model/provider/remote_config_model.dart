@@ -28,6 +28,8 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int get countdownTime => _remoteConfig.getInt("countdown_time");
 
+  int get defaultsRewardedNum => _remoteConfig.getInt("default_rewarded_num");
+
   Timer _timer;
 
   Random _random;
@@ -47,6 +49,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "no_tip_time": 20,
       //多少时间后关闭这个奖励label
       "countdown_time": 10,
+      "default_rewarded_num" : 2
     });
     try {
       await _remoteConfig.fetch();

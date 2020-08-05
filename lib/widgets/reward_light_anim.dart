@@ -25,7 +25,7 @@ class RewardLightAnimGroup extends StatelessWidget {
           delayDuration: duration * index,
           onComplete: () {
             if (onUpdate != null) onUpdate();
-            if (index == count && onComplete != null) onComplete();
+            if (index == count - 1 && onComplete != null) onComplete();
           },
         ),
       ),

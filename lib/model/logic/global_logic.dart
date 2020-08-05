@@ -74,8 +74,10 @@ class GlobalLogic {
     return bool;
   }
 
-  increaseTipCount(int count) async {
-    _model.tipChangeStr = "+$count";
+  increaseTipCount(int count, {bool isUpdate = true}) async {
+    if(isUpdate){
+      _model.tipChangeStr = "+$count";
+    }
 
     TipCountHelper.addTipCount(count);
     _model.tipCount += count;

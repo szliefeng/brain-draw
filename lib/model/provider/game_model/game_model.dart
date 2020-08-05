@@ -449,9 +449,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       umengEvent(name: "show_tip_tutorial");
       var spUtil = await SpUtil.instance;
       spUtil.putBool(SharedPreferencesKeys.isShowTipTutorial, true);
-      paintBoardModel.lock = false;
-      _isShowTutorial = false;
-      notifyListeners();
+      showAddLight();
     })
       ..show(overlayState: overlayKey.currentState);
   }
@@ -462,10 +460,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     addLightOverlayEntry = OverlayEntry(
       builder: (_) => RewardLightAnimGroup(
         onUpdate: () {
-//          FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
-          Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1);
+          Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false);
         },
-        onComplete: () => addLightOverlayEntry?.remove(),
+        onComplete: () {
+          debugPrint("onComplete");
+          addLightOverlayEntry?.remove();
+
+          paintBoardModel.lock = false;
+          _isShowTutorial = false;
+          notifyListeners();
+        },
       ),
     );
 
