@@ -170,6 +170,13 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                   alignment: Alignment.topCenter,
                   child: _Test(),
                 ),
+              Positioned(
+                left: 10,
+                top: 100,
+                child: RaisedButton(
+                  onPressed: () => Provider.of<GameModel>(context, listen: false).showAddLight(),
+                ),
+              ),
             ],
           ),
         ),

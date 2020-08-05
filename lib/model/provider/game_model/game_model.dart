@@ -18,6 +18,7 @@ import 'package:bestBrain/pages/game_page/game_tutorial_step2_light.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -168,8 +169,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       notifyListeners();
     }
 
-    var recognitions =
-        await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+    var recognitions = await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
 
     ui.Image rotatedImage;
 
@@ -180,23 +180,20 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       if (_gameProfile.answer[0] == "carrot" && !_isContainsAnswer(result)) {
         //针对胡萝卜关卡做180度旋转处理。
         rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
-        recognitions = await _tfliteUtils?.detectImage(
-            rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+        recognitions = await _tfliteUtils?.detectImage(rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
         rotatedImage.dispose();
       } else if ((_gameProfile.answer[0] == "bone" || _gameProfile.answer[0] == "razor") && !_isContainsAnswer(result)) {
         //针对狗骨头和剃毛刀作45度旋转处理
         for (var i = 1; i < 5; i++) {
           rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 4);
-          recognitions = await _tfliteUtils?.detectImage(
-              rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+          recognitions = await _tfliteUtils?.detectImage(rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
           result = recognitions.map((result) => result['label']).toList().cast();
-          if(_isContainsAnswer(result)){
+          if (_isContainsAnswer(result)) {
             break;
           }
         }
         rotatedImage.dispose();
       }
-
     }
 
     image.dispose();
@@ -457,6 +454,22 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       notifyListeners();
     })
       ..show(overlayState: overlayKey.currentState);
+  }
+
+  void showAddLight() {
+    OverlayEntry addLightOverlayEntry;
+
+    addLightOverlayEntry = OverlayEntry(
+      builder: (_) => RewardLightAnimGroup(
+        onUpdate: () {
+//          FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
+          Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1);
+        },
+        onComplete: () => addLightOverlayEntry?.remove(),
+      ),
+    );
+
+    Overlay.of(context).insert(addLightOverlayEntry);
   }
 
   @override
