@@ -1,3 +1,4 @@
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/sign_in_bean.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -12,48 +13,51 @@ import 'package:provider/provider.dart';
 class SignInPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        body: SafeArea(
-      child: Stack(
-        fit: StackFit.expand,
-        children: <Widget>[
-          Image.asset(R.assetsImagesSignInBg, fit: BoxFit.cover),
-          Align(
-            alignment: Alignment.topCenter,
-            child: Container(
-              height: 64,
-              child: Stack(
-                children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Padding(
-                      padding: EdgeInsets.only(left: 12),
-                      child: ClickScaleWidget(
-                          onTap: () {
-                            umengEvent(name: "store_page_close");
-                            MusicPlayUtil.playButtonMusic(context);
-                            Future.delayed(Duration.zero, () {
-                              Navigator.of(context).pop();
-                            });
-                          },
-                          width: 44,
-                          height: 44,
-                          scale: 0.9,
-                          child: Image.asset(R.assetsImagesStoreBack, fit: BoxFit.contain)),
+    return WillPopScope(
+      onWillPop: () async {
+        return false;
+      },
+      child: Scaffold(
+          body: SafeArea(
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            Image.asset(R.assetsImagesSignInBg, fit: BoxFit.cover),
+            Align(
+              alignment: Alignment.topCenter,
+              child: Container(
+                height: 64,
+                child: Stack(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Padding(
+                        padding: EdgeInsets.only(left: 12),
+                        child: ClickScaleWidget(
+                            onTap: () {
+                              umengEvent(name: "store_page_close");
+                              MusicPlayUtil.playButtonMusic(context);
+                              PageConfig.instance.startHomePage(context);
+                            },
+                            width: 44,
+                            height: 44,
+                            scale: 0.9,
+                            child: Image.asset(R.assetsImagesStoreBack, fit: BoxFit.contain)),
+                      ),
                     ),
-                  ),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Padding(padding: EdgeInsets.only(right: 12), child: StoreNumWidget()),
-                  ),
-                ],
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Padding(padding: EdgeInsets.only(right: 12), child: StoreNumWidget()),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          Align(alignment: Alignment.center, child: SignInWidget()),
-        ],
-      ),
-    ));
+            Align(alignment: Alignment.center, child: SignInWidget()),
+          ],
+        ),
+      )),
+    );
   }
 }
 
@@ -109,7 +113,6 @@ class SignInGridWidget extends StatelessWidget {
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
               onTap: () {
-
                 Provider.of<SignInModel>(context, listen: false).signIn(index, context);
               },
               child: SignInGridItemWidget(index))),

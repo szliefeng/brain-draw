@@ -3,12 +3,16 @@ class R {
   static final String assetsImagesGamePencil = 'assets/images/game_pencil.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_complete_start_again.png)
   static final String assetsImagesGameCompleteStartAgain = 'assets/images/game_complete_start_again.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_store_key.png)
+  static final String assetsImagesHomeStoreKey = 'assets/images/home_store_key.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_day_ban_bg.png)
   static final String assetsImagesSignIn7DayBanBg = 'assets/images/sign_in_7_day_ban_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_back.png)
   static final String assetsImagesGameBack = 'assets/images/game_back.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_day_signin_bg.png)
   static final String assetsImagesSignIn7DaySigninBg = 'assets/images/sign_in_7_day_signin_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_play_key.png)
+  static final String assetsImagesHomePlayKey = 'assets/images/home_play_key.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_obtain_tick.png)
   static final String assetsImagesSignInObtainTick = 'assets/images/sign_in_obtain_tick.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_back.png)
@@ -35,6 +39,8 @@ class R {
   static final String assetsImagesRemoveAdBg = 'assets/images/remove_ad_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/draw_error_tips.png)
   static final String assetsImagesDrawErrorTips = 'assets/images/draw_error_tips.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_signin_key.png)
+  static final String assetsImagesHomeSigninKey = 'assets/images/home_signin_key.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_music.png)
   static final String assetsImagesSettingMusic = 'assets/images/setting_music.png';
   /// ![](http://127.0.0.1:1060/assets/images/prompt_dialog_have_ad_bg.png)
@@ -107,8 +113,6 @@ class R {
   static final String assetsImagesSettingLanguagePic = 'assets/images/setting_language_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_bg.png)
   static final String assetsImagesSettingLanguageBg = 'assets/images/setting_language_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_play.png)
-  static final String assetsImagesHomePlay = 'assets/images/home_play.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_bg.png)
   static final String assetsImagesStoreBg = 'assets/images/store_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/rating_dialog_bg.png)

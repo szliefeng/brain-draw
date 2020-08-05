@@ -2,10 +2,8 @@ import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
@@ -13,6 +11,7 @@ import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/firebase_message_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
+import 'package:bestBrain/utils/time_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -42,13 +41,11 @@ class _SplashPageState extends State<SplashPage> {
     FirebaseMessageHelper.instance;
     Future.delayed(Duration(milliseconds: 2000), () async {
       await _recordUserSplash();
-      var sp = await SpUtil.instance;
-      int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-      if (customsPass >= gameProfileList.length) {
-        ///表示已通关
-        PageConfig.instance.startGameCompletePage(context);
-      } else {
-        PageConfig.instance.startGamePage(context);
+      var bool = await validTimeInterval();
+      if(bool){
+        PageConfig.instance.startSignInPage(context);
+      }else{
+        PageConfig.instance.startHomePage(context);
       }
     });
   }

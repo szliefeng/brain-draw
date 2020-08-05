@@ -23,7 +23,7 @@ class Routes {
     router.define(home, handler: homeHandler, transitionType: TransitionType.material);
     router.define(game, handler: gameHandler, transitionType: TransitionType.cupertino);
     router.define(store, handler: storeHandler, transitionType: TransitionType.cupertino);
-    router.define(signIn, handler: signInHandler, transitionType: TransitionType.cupertino);
+    router.define(signIn, handler: signInHandler, transitionType: TransitionType.material);
     router.define(gameComplete, handler: gameCompleteHandler, transitionType: TransitionType.cupertino);
     router.define(html, handler: htmlHandler, transitionType: TransitionType.cupertino);
     router.define(test, handler: testHandle, transitionType: TransitionType.cupertino);

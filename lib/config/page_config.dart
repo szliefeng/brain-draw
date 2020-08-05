@@ -37,7 +37,7 @@ class PageConfig {
   }
 
   Future startSignInPage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.signIn}');
+    return Application.router.navigateTo(context, '${Routes.signIn}',replace: true);
   }
 
   Future startPrivacyPage(BuildContext context) {

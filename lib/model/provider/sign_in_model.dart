@@ -4,10 +4,9 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/time_util.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-const int oneDay = 24 * 60 * 60;
 
 class SignInModel extends ChangeNotifier {
   ///当前签到在哪一天,默认第一天可以签到
@@ -15,7 +14,6 @@ class SignInModel extends ChangeNotifier {
 
   int get curSignInIndex => _curSignInIndex;
 
-  String get nowTime => "${(DateTime.now().millisecondsSinceEpoch / 1000).floor()}";
 
   final List<SignInBean> signList = [
     SignInBean(awardNum: 1),
@@ -37,7 +35,7 @@ class SignInModel extends ChangeNotifier {
       } else if (i > _curSignInIndex) {
         signList[i].state = SignInState.ban;
       } else {
-        var bool = await _validTimeInterval();
+        var bool = await validTimeInterval();
         debugPrint("bool --> ${bool}");
         if (bool) {
           signList[i].state = SignInState.stay;
@@ -50,17 +48,6 @@ class SignInModel extends ChangeNotifier {
       signList[0].state = SignInState.stay;
     }
     notifyListeners();
-  }
-
-  Future<bool> _validTimeInterval() async {
-    var spUtil = await SpUtil.instance;
-    var signTime = spUtil.getString(SharedPreferencesKeys.signInTime) ?? nowTime;
-    var difference = int.parse(nowTime) - int.parse(signTime);
-    if (difference >= oneDay) {
-      return true;
-    } else {
-      return false;
-    }
   }
 
   ///签到
