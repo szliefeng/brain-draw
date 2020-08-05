@@ -141,7 +141,9 @@ class R {
   static final String assetsImagesSkipDialogSkipBg = 'assets/images/skip_dialog_skip_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/correct_wrong_location.png)
   static final String assetsImagesCorrectWrongLocation = 'assets/images/correct_wrong_location.png';
-  /// ![](http://127.0.0.1:1060/assets/images/store_dialog_bg.png)
+  /// ![](http://127.0.0.1:1080/assets/images/reward_light.png)
+  static final String assetsImagesRewardLight = 'assets/images/reward_light.png';
+  /// ![](http://127.0.0.1:1080/assets/images/store_dialog_bg.png)
   static final String assetsImagesStoreDialogBg = 'assets/images/store_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_remove_ad.png)
   static final String assetsImagesHomeRemoveAd = 'assets/images/home_remove_ad.png';
