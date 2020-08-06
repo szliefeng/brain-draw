@@ -29,19 +29,21 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m4(price) => "3天免费, 然后${price}/1年,你可以\n任何时间取消订阅.";
 
-  static m5(price) => "1个月 ${price}";
+  static m5(index) => "${index} 天";
 
-  static m6(price) => "3天免费, 之后1月 ${price}";
+  static m6(price) => "1个月 ${price}";
 
-  static m7(price) => "${price}";
+  static m7(price) => "3天免费, 之后1月 ${price}";
 
-  static m8(price) => "1周 ${price}";
+  static m8(price) => "${price}";
 
-  static m9(price) => "3天免费, 然后每周 ${price}";
+  static m9(price) => "1周 ${price}";
 
-  static m10(price) => "1年 ${price}";
+  static m10(price) => "3天免费, 然后每周 ${price}";
 
-  static m11(price) => "3天免费, 之后1年 ${price}";
+  static m11(price) => "1年 ${price}";
+
+  static m12(price) => "3天免费, 之后1年 ${price}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -107,6 +109,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "share" : MessageLookupByLibrary.simpleMessage("分享"),
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* 订阅用户可以无限制地访问服务. \n* 付款将在购买确认后记入Google Play账户. \n* 订阅将在当前订阅期结束前24小时内自动更新. \n* 你可以在Google Play账户设置中管理和取消订阅 \n* 订阅可以管理和自动更新可以关闭通过进入用户的帐户设置后购买. \n* 免费试用期内任何未使用的部分，如果提供，将在用户购买该出版物的订阅时被没收."),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* 订阅用户可以无限制地访问服务. \n* 购买确认后，付款将被记入iTunes账户. \n* 订阅将在当前订阅期结束前24小时内自动更新. \n* 你可以在App Store账户设置中管理和取消订阅 \n* 订阅可以管理和自动更新可以关闭通过进入用户的帐户设置后购买. \n* 免费试用期内任何未使用的部分，如果提供，将在用户购买该出版物的订阅时被没收."),
+    "signIn" : MessageLookupByLibrary.simpleMessage("签到"),
+    "signInIndexDay" : m5,
     "skip" : MessageLookupByLibrary.simpleMessage("跳过"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("你将用脑洞打开世界."),
     "startAgain" : MessageLookupByLibrary.simpleMessage("重新开始"),
@@ -118,14 +122,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "upgrade" : MessageLookupByLibrary.simpleMessage("升级"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("访问所有功能\n移除所有广告"),
-    "vip_month" : m5,
-    "vip_month_desc" : m6,
-    "vip_remove_ad" : m7,
+    "vip_month" : m6,
+    "vip_month_desc" : m7,
+    "vip_remove_ad" : m8,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("您已成为VIP用户."),
-    "vip_week" : m8,
-    "vip_week_desc" : m9,
-    "vip_year" : m10,
-    "vip_year_desc" : m11,
+    "vip_week" : m9,
+    "vip_week_desc" : m10,
+    "vip_year" : m11,
+    "vip_year_desc" : m12,
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("错误的答案!")
   };
 }

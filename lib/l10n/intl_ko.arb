@@ -80,5 +80,7 @@
   "goPlay": "가자",
   "reward_dialog_return": "반환",
   "bingo": "빙고!",
-  "underDevelopment": "개발중인…"
+  "underDevelopment": "개발중인…",
+  "signIn": "로그인",
+  "signInIndexDay": "{index} 일"
 }

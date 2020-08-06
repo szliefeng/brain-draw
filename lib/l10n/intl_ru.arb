@@ -80,5 +80,7 @@
   "goPlay": "Иди играть",
   "reward_dialog_return": "близко",
   "bingo": "BINGO!",
-  "underDevelopment": "В разработке…"
+  "underDevelopment": "В разработке…",
+  "signIn": "подписать",
+  "signInIndexDay": "{index} день"
 }

@@ -41,7 +41,7 @@ class _SplashPageState extends State<SplashPage> {
     FirebaseMessageHelper.instance;
     Future.delayed(Duration(milliseconds: 2000), () async {
       await _recordUserSplash();
-      var bool = await validTimeInterval();
+      var bool = await checkToday();
       if(bool){
         PageConfig.instance.startSignInPage(context);
       }else{

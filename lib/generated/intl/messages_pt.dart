@@ -29,19 +29,21 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m4(price) => "3 dias gratuitos e ${price} / ano, você pode \nunscrever a qualquer momento.";
 
-  static m5(price) => "1 MÊS ${price}";
+  static m5(index) => "${index} dia";
 
-  static m6(price) => "3 dias grátis e 1 mês ${price}";
+  static m6(price) => "1 MÊS ${price}";
 
-  static m7(price) => "${price}";
+  static m7(price) => "3 dias grátis e 1 mês ${price}";
 
-  static m8(price) => "1 SEMANA ${price}";
+  static m8(price) => "${price}";
 
-  static m9(price) => "3 dias grátis e, em seguida, ${price} por semana";
+  static m9(price) => "1 SEMANA ${price}";
 
-  static m10(price) => "1 ANO ${price}";
+  static m10(price) => "3 dias grátis e, em seguida, ${price} por semana";
 
-  static m11(price) => "3 dias grátis e 1 ano ${price}";
+  static m11(price) => "1 ANO ${price}";
+
+  static m12(price) => "3 dias grátis e 1 ano ${price}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -107,6 +109,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "share" : MessageLookupByLibrary.simpleMessage("Compartilhar"),
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* O usuário inscrito tem acesso ilimitado aos serviços. \n* O pagamento será cobrado na Conta do Google Play na confirmação da compra. \n* A assinatura é renovada automaticamente dentro de 24 horas antes do final do período de assinatura atual. \n* você pode gerenciar e cancelar assinaturas nas configurações da conta do Google Play \n* A assinatura pode ser gerenciada e a renovação automática pode ser desativada acessando as Configurações da conta do usuário após a compra. \n* Qualquer parte não utilizada de um período de avaliação gratuita, se oferecido, será executada quando o usuário comprar uma assinatura dessa publicação, quando aplicável. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* O usuário inscrito tem acesso ilimitado aos serviços. \n* O pagamento será cobrado na conta do iTunes na confirmação da compra. \n* A assinatura é renovada automaticamente dentro de 24 horas antes do final do período de assinatura atual. \n* você pode gerenciar e cancelar assinaturas nas configurações da conta da loja de aplicativos \n* A assinatura pode ser gerenciada e a renovação automática pode ser desativada acessando as Configurações da conta do usuário após a compra. \n* Qualquer parte não utilizada de um período de teste gratuito, se oferecido , serão perdidos quando o usuário comprar uma assinatura dessa publicação, quando aplicável. "),
+    "signIn" : MessageLookupByLibrary.simpleMessage("assinar em"),
+    "signInIndexDay" : m5,
     "skip" : MessageLookupByLibrary.simpleMessage("pular"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Você abre o mundo com um buraco no cérebro"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("INICIAR NOVAMENTE"),
@@ -117,14 +121,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "upgrade" : MessageLookupByLibrary.simpleMessage("MELHORIA"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Acesse todos os recursos \nRemova todos os anúncios"),
-    "vip_month" : m5,
-    "vip_month_desc" : m6,
-    "vip_remove_ad" : m7,
+    "vip_month" : m6,
+    "vip_month_desc" : m7,
+    "vip_remove_ad" : m8,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Você se tornou um usuário VIP."),
-    "vip_week" : m8,
-    "vip_week_desc" : m9,
-    "vip_year" : m10,
-    "vip_year_desc" : m11,
+    "vip_week" : m9,
+    "vip_week_desc" : m10,
+    "vip_year" : m11,
+    "vip_year_desc" : m12,
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Resposta errada!")
   };
 }

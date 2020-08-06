@@ -80,5 +80,7 @@
   "goPlay": "Đi chơi",
   "reward_dialog_return": "Trở về",
   "bingo": "CHƠI LÔ TÔ!",
-  "underDevelopment": "Giữ nguyên…"
+  "underDevelopment": "Giữ nguyên…",
+  "signIn": "ký tên",
+  "signInIndexDay": "{index} ngày"
 }

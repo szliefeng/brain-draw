@@ -80,5 +80,7 @@
   "goPlay": "去玩",
   "reward_dialog_return": "返回",
   "bingo": "答对了!",
-  "underDevelopment": "正在开发中…"
+  "underDevelopment": "正在开发中…",
+  "signIn": "签到",
+  "signInIndexDay": "{index} 天"
 }
