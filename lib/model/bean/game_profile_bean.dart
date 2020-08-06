@@ -116,8 +116,8 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   ///50
   GameProfileBean(["campfire"],"campfire","assets/animations/campfire_normal.png",RectScope(117, 121, 176, 176),"assets/answers/campfire.png",Color(0xffFF963B)),
   GameProfileBean(["eyeglasses",],"eyeglasses","assets/animations/eyeglasses_normal.png",RectScope(185, 0, 176, 176),"assets/answers/eyeglasses.png",Color(0xffFFEB00)),
-  GameProfileBean(["play key","megaphone","harp","triangle"],"play_key","assets/animations/play_key_normal.png",RectScope(82, 82, 176, 176),"assets/answers/play_key.png",Color(0xffFFAC63)),
-  GameProfileBean(["skirt","tent","pillow","square"],"skirt","assets/animations/skirt_normal.png",RectScope(0, 23, 176, 176),"assets/answers/skirt.png",Color(0xffE2F6FF),rangeTextColor: Colors.black),
+  GameProfileBean(["play key","harp","triangle"],"play_key","assets/animations/play_key_normal.png",RectScope(82, 82, 176, 176),"assets/answers/play_key.png",Color(0xffFFAC63)),
+  GameProfileBean(["skirt","tent","triangle"],"skirt","assets/animations/skirt_normal.png",RectScope(0, 23, 176, 176),"assets/answers/skirt.png",Color(0xffE2F6FF),rangeTextColor: Colors.black),
   GameProfileBean(["flashlight",],"flashlight","assets/animations/flashlight_normal.png",RectScope(39, 203, 176, 176),"assets/answers/flashlight.png",Color(0xffFF4D4A)),
   ///55
   GameProfileBean(["light bulb",],"light_bulb","assets/animations/light_bulb_normal.png",RectScope(53, 0, 255, 255),"assets/answers/light_bulb.png",Color(0xffFFEB00)),
