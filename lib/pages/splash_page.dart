@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
@@ -37,16 +39,32 @@ class _SplashPageState extends State<SplashPage> {
     TfliteUtils.instance;
     DataDbManager().init();
     MusicPlayUtil.init();
+
     ///初始化firebase通知
     FirebaseMessageHelper.instance;
     Future.delayed(Duration(milliseconds: 2000), () async {
       await _recordUserSplash();
-      var bool = await checkToday();
-      if(bool){
-        PageConfig.instance.startSignInPage(context);
-      }else{
-        PageConfig.instance.startHomePage(context);
+
+      var spUtil = await SpUtil.instance;
+      var isFirstApp = spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false;
+
+      if (isFirstApp) {
+        var bool = await checkToday();
+        if (bool) {
+          PageConfig.instance.startSignInPage(context);
+        } else {
+          PageConfig.instance.startHomePage(context);
+        }
+      } else {
+        int customsPass = spUtil.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+        if (customsPass >= gameProfileList.length) {
+          ///表示已通关
+          PageConfig.instance.startGameCompletePage(context);
+        } else {
+          PageConfig.instance.startGamePage(context);
+        }
       }
+
     });
   }
 

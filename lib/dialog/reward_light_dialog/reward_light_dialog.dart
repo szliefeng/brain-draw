@@ -39,12 +39,13 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
     return BaseDialog(
       child: Stack(
         alignment: Alignment.center,
+        fit: StackFit.expand,
         children: <Widget>[
           Align(
             alignment: Alignment.topRight,
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 1100),
-              child: _status ? StoreNumWidget(isClick: true) : Container(),
+              child: _status ? StoreNumWidget() : Container(),
             ),
           ),
           Align(
@@ -60,13 +61,6 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
               child: _status ? _light() : _bag(),
             ),
           ),
-          Align(
-            alignment: Alignment(0,0.6),
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 150),
-              child: _status ? Container() : _obtain(),
-            ),
-          ),
         ],
       ),
     );
@@ -78,6 +72,11 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
         R.assetsImagesRewardBag,
         width: 235,
       ),
+      callback: (){
+        setState(() {
+          _status = !_status;
+        });
+      },
     );
   }
 
@@ -93,33 +92,4 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
     );
   }
 
-  Widget _obtain() {
-    return ReboundTranslationAnim(
-      beginOffset: Offset(0, 20),
-      opacityDuration: const Duration(milliseconds: 200),
-      child: InkWell(
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        onTap: () {
-          setState(() {
-            _status = !_status;
-          });
-        },
-        child: Container(
-          width: 220,
-          height: 85,
-          alignment: Alignment(0.0,-0.1),
-          decoration: BoxDecoration(
-            image: DecorationImage(image: AssetImage(R.assetsImagesRatingDialogGoNow)),
-          ),
-          child: StrokeTextWidget(
-            text: S.of(context).open,
-            fontWeight: FontWeight.w900,
-            fontFamily: getFamilyName(context),
-            fontSize: 24,
-          ),
-        ),
-      ),
-    );
-  }
 }

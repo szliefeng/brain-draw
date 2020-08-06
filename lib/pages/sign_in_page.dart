@@ -48,7 +48,7 @@ class SignInPage extends StatelessWidget {
                     ),
                     Align(
                       alignment: Alignment.centerRight,
-                      child: Padding(padding: EdgeInsets.only(right: 12), child: StoreNumWidget()),
+                      child: StoreNumWidget(),
                     ),
                   ],
                 ),

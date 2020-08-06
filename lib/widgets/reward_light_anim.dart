@@ -29,7 +29,7 @@ class RewardLightAnimGroup extends StatelessWidget {
             if (index == count - 1 && onComplete != null) onComplete();
           },
         ),
-      ),
+      ).reversed.toList(),
     );
   }
 }

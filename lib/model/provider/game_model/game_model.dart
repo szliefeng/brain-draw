@@ -144,8 +144,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       PageConfig.instance.startGameCompletePage(context, replace: true);
       return;
     }
-    //当在第三关的时候要弹出一个去评价的弹窗。
-    if (_customsPass == 2) {
+    //当在第四关的时候要弹出一个去评价的弹窗。
+    if (_customsPass == 3) {
       await showRatingDialog(context);
     }
 
