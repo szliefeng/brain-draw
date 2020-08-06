@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
@@ -138,9 +139,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                       )),
                 ),
               ),
-              Selector<GameModel, bool>(
-                  selector: (context, model) => model.isGameStatusCorrect,
-                  builder: (context, isShow, child) => GameCongratulationsWidget()),
+              Selector<GameModel, bool>(selector: (context, model) => model.isGameStatusCorrect, builder: (context, isShow, child) => GameCongratulationsWidget()),
               if (isShow) operateWidget,
               Overlay(key: Provider.of<GameModel>(context, listen: false).overlayKey),
               PaintBoard(),
@@ -153,23 +152,33 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
               Positioned(
                 bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
                 right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
-                child: Selector<GlobalModel, int>(
-                    selector: (context, model) => model.tipCount,
-                    builder: (context, tipCount, child) => GameHintChangeWidget()),
+                child: Selector<GlobalModel, int>(selector: (context, model) => model.tipCount, builder: (context, tipCount, child) => GameHintChangeWidget()),
               ),
               GamePenAnimationWidget(),
               Positioned(
                 right: 0,
                 top: 64.0 + 35,
-                child: Selector<RemoteConfigModel, bool>(
-                    selector: (context, model) => model.isShowLabel,
-                    builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
+                child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel, builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
               ),
               if (TEST_DETECT)
                 Align(
                   alignment: Alignment.topCenter,
                   child: _Test(),
                 ),
+              Positioned(
+                top: 100,
+                left: 10,
+                child: RaisedButton(
+                  onPressed: () => showRewardLightDialog(context),
+                ),
+              ),
+              Positioned(
+                top: 150,
+                left: 10,
+                child: RaisedButton(
+                  onPressed: () => Provider.of<GameModel>(context, listen: false).showAddLight(),
+                ),
+              ),
             ],
           ),
         ),

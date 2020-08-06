@@ -1,6 +1,7 @@
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
+import 'dart:ui';
 
 class RewardLightAnimGroup extends StatelessWidget {
   final int count;
@@ -34,22 +35,18 @@ class RewardLightAnimGroup extends StatelessWidget {
 }
 
 class _RewardLightAnim extends StatefulWidget {
-  final double imageWidth;
-  final double imageHeight;
   final Duration scaleDuration;
   final Duration translateDuration;
   final VoidCallback onComplete;
   final Duration delayDuration;
 
   _RewardLightAnim({
-    this.imageWidth = 235,
-    this.imageHeight = 235,
     this.scaleDuration = const Duration(milliseconds: 1000),
     this.delayDuration = Duration.zero,
     this.translateDuration = const Duration(milliseconds: 400),
     this.onComplete,
     Key key,
-  }): super(key: key);
+  }) : super(key: key);
 
   @override
   __RewardLightAnimState createState() => __RewardLightAnimState();
@@ -70,9 +67,13 @@ class __RewardLightAnimState extends State<_RewardLightAnim> with SingleTickerPr
     });
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      var screenSize = MediaQuery.of(context).size;
-      var beginCenter = Offset(screenSize.width / 2, screenSize.height / 2);
-      var targetCenter = Offset(screenSize.width - 85 + 37.5 / 2, MediaQuery.of(context).padding.top + 12 + 37.5 / 2);
+      RenderBox renderBox = context.findRenderObject();
+      var point = renderBox.localToGlobal(Offset.zero);
+      var beginCenter = Offset(point.dx + context.size.width / 2, point.dy + context.size.height / 2);
+      var targetCenter = Offset(MediaQuery.of(context).size.width - 48 - 37.5 / 2, MediaQueryData.fromWindow(window).padding.top + 12 + 37.5 / 2);
+
+      debugPrint('target: $targetCenter');
+
       var offset = targetCenter - beginCenter;
 
       _sequenceAnimation = SequenceAnimationBuilder()
@@ -132,30 +133,24 @@ class __RewardLightAnimState extends State<_RewardLightAnim> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: <Widget>[
-        Center(
-          child: AnimatedBuilder(
-            animation: _controller,
-            builder: (_, child) {
-              if (_sequenceAnimation == null) return SizedBox.shrink();
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (_, child) {
+        if (_sequenceAnimation == null) return SizedBox.shrink();
 
-              return Transform.translate(
-                offset: _sequenceAnimation['offset'].value,
-                child: Transform.scale(
-                  scale: _sequenceAnimation['scale'].value,
-                  child: child,
-                ),
-              );
-            },
-            child: Image.asset(
-              R.assetsImagesRewardLight,
-              width: widget.imageWidth,
-              height: widget.imageHeight,
-            ),
+        return Transform.translate(
+          offset: _sequenceAnimation['offset'].value,
+          child: Transform.scale(
+            scale: _sequenceAnimation['scale'].value,
+            child: child,
           ),
-        )
-      ],
+        );
+      },
+      child: Image.asset(
+        R.assetsImagesRewardLight,
+        width: 235,
+        height: 235,
+      ),
     );
   }
 }

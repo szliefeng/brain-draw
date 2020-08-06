@@ -458,18 +458,20 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     OverlayEntry addLightOverlayEntry;
 
     addLightOverlayEntry = OverlayEntry(
-      builder: (_) => RewardLightAnimGroup(
-        onUpdate: () {
-          Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false);
-        },
-        onComplete: () {
-          debugPrint("onComplete");
-          addLightOverlayEntry?.remove();
+      builder: (_) => Center(
+        child: RewardLightAnimGroup(
+          onUpdate: () {
+            Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false);
+          },
+          onComplete: () {
+            debugPrint("onComplete");
+            addLightOverlayEntry?.remove();
 
-          paintBoardModel.lock = false;
-          _isShowTutorial = false;
-          notifyListeners();
-        },
+            paintBoardModel.lock = false;
+            _isShowTutorial = false;
+            notifyListeners();
+          },
+        ),
       ),
     );
 
