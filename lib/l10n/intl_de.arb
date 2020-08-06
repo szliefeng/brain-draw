@@ -82,5 +82,6 @@
   "bingo": "BINGO!",
   "underDevelopment": "In Entwicklung…",
   "signIn": "Einloggen",
-  "signInIndexDay": "{index} Tag"
+  "signInIndexDay": "{index} Tag",
+  "open": "anschalten"
 }

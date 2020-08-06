@@ -82,5 +82,6 @@
   "bingo": "CHƠI LÔ TÔ!",
   "underDevelopment": "Giữ nguyên…",
   "signIn": "ký tên",
-  "signInIndexDay": "{index} ngày"
+  "signInIndexDay": "{index} ngày",
+  "open": "mở"
 }

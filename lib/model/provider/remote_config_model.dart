@@ -36,7 +36,8 @@ class RemoteConfigModel extends ChangeNotifier {
 
   Future setupRemoteConfig() async {
     if (_remoteConfig != null) {
-      return;
+      debugPrint("setupRemoteConfig");
+      return null;
     }
 
     _remoteConfig = await RemoteConfig.instance;

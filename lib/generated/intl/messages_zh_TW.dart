@@ -84,6 +84,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("沒有更多的提示！"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("廣告不可用，請檢查網絡後再試一次"),
     "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("您當前還沒有達到解鎖的條件"),
+    "open" : MessageLookupByLibrary.simpleMessage("打開"),
     "others" : MessageLookupByLibrary.simpleMessage("其他"),
     "passAll" : MessageLookupByLibrary.simpleMessage("全部通過"),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("相機"),

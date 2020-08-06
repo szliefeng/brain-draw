@@ -82,5 +82,6 @@
   "bingo": "BINGO!",
   "underDevelopment": "Under development…",
   "signIn": "Sign in",
-  "signInIndexDay": "{index} DAY"
+  "signInIndexDay": "{index} DAY",
+  "open": "open"
 }

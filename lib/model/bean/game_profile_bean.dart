@@ -120,7 +120,7 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["skirt","tent","triangle"],"skirt","assets/animations/skirt_normal.png",RectScope(0, 23, 176, 176),"assets/answers/skirt.png",Color(0xffE2F6FF),rangeTextColor: Colors.black),
   GameProfileBean(["flashlight",],"flashlight","assets/animations/flashlight_normal.png",RectScope(39, 203, 176, 176),"assets/answers/flashlight.png",Color(0xffFF4D4A)),
   ///55
-  GameProfileBean(["light bulb",],"light_bulb","assets/animations/light_bulb_normal.png",RectScope(53, 0, 255, 255),"assets/answers/light_bulb.png",Color(0xffFFEB00)),
+  GameProfileBean(["light bulb",],"light_bulb","assets/animations/light_bulb_normal.png",RectScope(53, 0, 255, 255),"assets/answers/light_bulb.png",Color(0xffFFEB00),tfResultCount: 10),
   GameProfileBean(["mountain",],"mountain","assets/animations/mountain_normal.png",RectScope(53, 70, 255, 255),"assets/answers/mountain.png",Color(0xffA7D6AA)),
   GameProfileBean(["traffic light",],"traffic_light_old_lady","assets/animations/traffic_light_old_lady_normal.png",RectScope(105, 19, 255, 255),"assets/answers/traffic_light_old_lady.png",Color(0xffFF0000)),
 //  GameProfileBean(["toe"], "toe", "assets/animations/toe_normal.png", RectScope(47, 238, 176, 176), "assets/answers/toe.png", Color(0xffffe2c0)),

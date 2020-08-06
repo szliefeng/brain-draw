@@ -1,13 +1,18 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
+import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class GameHelper {
   ///原素材的宽
@@ -79,5 +84,34 @@ class GameHelper {
         });
       }
     }
+  }
+
+  static void showDefaultRewardDialog(BuildContext context, int customsPass) async {
+    if (customsPass == 2 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
+      showRewardLightDialog(context, count: Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum);
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
+    }
+  }
+
+  static void showAddLight(BuildContext context, VoidCallback onNext, {int count = 2}) {
+    OverlayEntry addLightOverlayEntry;
+
+    addLightOverlayEntry = OverlayEntry(
+      builder: (_) => Center(
+        child: RewardLightAnimGroup(
+          count: count,
+          onUpdate: () {
+            Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false);
+          },
+          onComplete: () {
+            debugPrint("onComplete");
+            addLightOverlayEntry?.remove();
+            onNext();
+          },
+        ),
+      ),
+    );
+
+    Overlay.of(context).insert(addLightOverlayEntry);
   }
 }

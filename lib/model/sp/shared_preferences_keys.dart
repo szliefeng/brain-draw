@@ -34,4 +34,6 @@ class SharedPreferencesKeys {
   static String noTipLabelCount  = "noTipLabelCount";
 
   static String userSplash = "userSplash";
+
+  static String showDefaultReward = "showDefaultReward";
 }

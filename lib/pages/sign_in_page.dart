@@ -276,7 +276,7 @@ class SignInSevenDayWidget extends StatelessWidget {
                 height: 28,
                 alignment: Alignment.center,
                 child: Text(
-                  "7 DAY",
+                  S.of(context).signInIndexDay(7),
                   style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
                 ),
               ),

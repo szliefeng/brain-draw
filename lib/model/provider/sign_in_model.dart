@@ -1,8 +1,11 @@
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/reward_success_dialog.dart';
 import 'package:bestBrain/model/bean/sign_in_bean.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +16,6 @@ class SignInModel extends ChangeNotifier {
   int _curSignInIndex = 0;
 
   int get curSignInIndex => _curSignInIndex;
-
 
   final List<SignInBean> signList = [
     SignInBean(awardNum: 1),
@@ -55,6 +57,7 @@ class SignInModel extends ChangeNotifier {
     var spUtil = await SpUtil.instance;
     if (signList[index].state == SignInState.stay) {
       MusicPlayUtil.playButtonMusic(context);
+      umengEvent(name: "sign_in_day",label: "${index + 1}");
 
       ///此时可以点击
       signList[index].state = SignInState.signIn;
@@ -62,8 +65,9 @@ class SignInModel extends ChangeNotifier {
       spUtil.putInt(SharedPreferencesKeys.signInTime, nowTime);
       notifyListeners();
 
-      Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(signList[index].awardNum);
-      showRewardSuccessDialog(context, award: signList[index].awardNum);
+      GameHelper.showAddLight(context, () {
+        PageConfig.instance.startHomePage(context);
+      }, count: signList[index].awardNum);
     }
   }
 }

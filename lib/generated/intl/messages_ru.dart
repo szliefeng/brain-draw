@@ -82,6 +82,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("больше никаких советов!"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Объявление недоступно, повторите попытку после проверки сети"),
     "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("Вы в настоящее время не имеете права разблокировать"),
+    "open" : MessageLookupByLibrary.simpleMessage("открыто"),
     "others" : MessageLookupByLibrary.simpleMessage("другие"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Пройти все"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("загрузка..."),

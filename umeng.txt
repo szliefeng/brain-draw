@@ -53,5 +53,6 @@ message_onLaunch,firebase消息统计onLaunch,0
 message_onResume,firebase消息统计onResume,0
 showRewarded_complete,观看激励广告完成之后获得奖励,0
 click_rewardedAd_event,点击获取激励广告次数事件,0
+sign_in_day,签到事件,0
 
 

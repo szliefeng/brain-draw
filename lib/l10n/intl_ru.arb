@@ -82,5 +82,6 @@
   "bingo": "BINGO!",
   "underDevelopment": "В разработке…",
   "signIn": "подписать",
-  "signInIndexDay": "{index} день"
+  "signInIndexDay": "{index} день",
+  "open": "открыто"
 }

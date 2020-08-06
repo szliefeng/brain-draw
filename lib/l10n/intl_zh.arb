@@ -82,5 +82,6 @@
   "bingo": "答对了!",
   "underDevelopment": "正在开发中…",
   "signIn": "签到",
-  "signInIndexDay": "{index} 天"
+  "signInIndexDay": "{index} 天",
+  "open": "打开"
 }

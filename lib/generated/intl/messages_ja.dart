@@ -84,6 +84,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("これ以上のヒントはありません！"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("広告は利用できません。ネットワークを確認してから,もう一度お試しください"),
     "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("現在ロックを解除する資格がありません"),
+    "open" : MessageLookupByLibrary.simpleMessage("開いた"),
     "others" : MessageLookupByLibrary.simpleMessage("その他"),
     "passAll" : MessageLookupByLibrary.simpleMessage("すべて渡す"),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("カメラ"),

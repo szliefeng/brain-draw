@@ -84,6 +84,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("không còn lời khuyên nào nữa!"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Quảng cáo không khả dụng, vui lòng thử lại sau khi kiểm tra mạng"),
     "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("Bạn hiện không đủ điều kiện để mở khóa"),
+    "open" : MessageLookupByLibrary.simpleMessage("mở"),
     "others" : MessageLookupByLibrary.simpleMessage("Những người khác"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Vượt qua tất cả"),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("máy ảnh"),

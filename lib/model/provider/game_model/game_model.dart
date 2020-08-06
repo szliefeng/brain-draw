@@ -89,7 +89,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _loadTflite();
     _loadGameProfile().then((value) {
       gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context);
+      //第一关
       GameHelper.firstShowTutorialDialog(context, _customsPass, _timer);
+      //第二关
       _showTipTutorial();
     });
   }
@@ -125,6 +127,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     //配置特定关卡弹出的奖励label
     remoteConfigModel.setupRemoteConfig().then((value) {
+      //第三关
+      _timer = Timer(Duration(milliseconds: 1000), (){
+        GameHelper.showDefaultRewardDialog(context, _customsPass);
+      });
+
       if (_hintCount == hintCountConfig) {
         remoteConfigModel.configLevel(context, _customsPass + 1);
       }
@@ -449,33 +456,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       umengEvent(name: "show_tip_tutorial");
       var spUtil = await SpUtil.instance;
       spUtil.putBool(SharedPreferencesKeys.isShowTipTutorial, true);
-      showAddLight();
+
+      paintBoardModel.lock = false;
+      _isShowTutorial = false;
+      notifyListeners();
     })
       ..show(overlayState: overlayKey.currentState);
-  }
-
-  void showAddLight() {
-    OverlayEntry addLightOverlayEntry;
-
-    addLightOverlayEntry = OverlayEntry(
-      builder: (_) => Center(
-        child: RewardLightAnimGroup(
-          onUpdate: () {
-            Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false);
-          },
-          onComplete: () {
-            debugPrint("onComplete");
-            addLightOverlayEntry?.remove();
-
-            paintBoardModel.lock = false;
-            _isShowTutorial = false;
-            notifyListeners();
-          },
-        ),
-      ),
-    );
-
-    Overlay.of(context).insert(addLightOverlayEntry);
   }
 
   @override

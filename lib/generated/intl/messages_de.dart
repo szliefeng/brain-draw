@@ -84,6 +84,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("keine Tipps mehr!"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Anzeige ist nicht verfügbar, versuchen Sie es erneut, nachdem Sie das Netzwerk überprüft haben"),
     "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("Sie sind derzeit nicht zum Entsperren berechtigt"),
+    "open" : MessageLookupByLibrary.simpleMessage("anschalten"),
     "others" : MessageLookupByLibrary.simpleMessage("andere"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Alle übergeben"),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("Kamera"),

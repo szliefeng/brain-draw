@@ -84,6 +84,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("더 이상 팁이 없습니다!"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("광고를 사용할 수 없습니다. 네트워크를 확인한 후 다시 시도하십시오"),
     "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("현재 잠금을 해제 할 수 없습니다"),
+    "open" : MessageLookupByLibrary.simpleMessage("열다"),
     "others" : MessageLookupByLibrary.simpleMessage("기타"),
     "passAll" : MessageLookupByLibrary.simpleMessage("모두 전달"),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("카메라"),

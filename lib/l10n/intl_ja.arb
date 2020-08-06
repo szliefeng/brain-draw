@@ -82,5 +82,6 @@
   "bingo": "ビンゴ!",
   "underDevelopment": "開発中で…",
   "signIn": "サインイン",
-  "signInIndexDay": "{index} 日"
+  "signInIndexDay": "{index} 日",
+  "open": "開いた"
 }
