@@ -244,8 +244,10 @@ class SignInSevenDayWidget extends StatelessWidget {
     if (state == SignInState.signIn) {
       ///已获得
       return R.assetsImagesSignIn7SigninGift;
-    } else {
+    } else if (state == SignInState.ban) {
       return R.assetsImagesSignIn7BanGift;
+    } else {
+      return R.assetsImagesSignIn7StayGift;
     }
   }
 
