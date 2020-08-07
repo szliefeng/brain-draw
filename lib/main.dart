@@ -4,7 +4,6 @@ import 'package:adjust_sdk/adjust.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
@@ -25,7 +24,6 @@ import 'generated/l10n.dart';
 void main() {
   if (inProduction) debugPrint = (String message, {int wrapWidth}) {};
   WidgetsFlutterBinding.ensureInitialized();
-  InAppPurchaseConnection.enablePendingPurchases();
   if (Platform.isIOS) {
     SystemChrome.setEnabledSystemUIOverlays([]);
   }
