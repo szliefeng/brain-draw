@@ -397,6 +397,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       debugPrint("跳过下一关");
       successLevelDotEvent();
       GameHelper.saveCustomsPass(pass: selectLevel);
+      selectLevel = null;
+
       nextLevel();
     }
     return true;

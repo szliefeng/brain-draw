@@ -9,6 +9,7 @@ import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/common_top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 class LevelListPage extends StatelessWidget {
@@ -49,7 +50,13 @@ class _LevelListWidget extends StatefulWidget {
   __LevelListWidgetState createState() => __LevelListWidgetState();
 }
 
-class __LevelListWidgetState extends State<_LevelListWidget> {
+class __LevelListWidgetState extends State<_LevelListWidget> with  RouteAware, RouteObserverMixin {
+
+  @override
+  void didPopNext() {
+      Provider.of<LevelListModel>(context,listen: false).initData();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<LevelListModel>(
@@ -68,7 +75,7 @@ class __LevelListWidgetState extends State<_LevelListWidget> {
               onTap: () {
                 if (index <= model.customPass) {
                   MusicPlayUtil.playButtonMusic(context);
-                  PageConfig.instance.startGamePage(context, level: index);
+                  PageConfig.instance.startGamePage(context, selectLevel: index);
                 }
               },
               child: LevelItem(index)),

@@ -60,13 +60,15 @@ class GameHelper {
   static void saveCustomsPass({int pass}) async {
     var sp = await SpUtil.instance;
     var customsPass;
+    var defaultPasss = sp.get(SharedPreferencesKeys.customsPass) ?? 0;
 
     if (pass != null) {
       customsPass = pass + 1;
+      if(pass == defaultPasss){
+        sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
+      }
     } else {
-      customsPass = sp.get(SharedPreferencesKeys.customsPass) ?? 0;
-      customsPass += 1;
-
+      customsPass = defaultPasss + 1;
       sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
     }
 
