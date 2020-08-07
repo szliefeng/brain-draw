@@ -48,6 +48,8 @@ class AdMobLogic {
   bool isPayRemoveAd = false;
 
   Timer _timer;
+  Timer _interstitialTimer;
+  Timer _rewardedTimer;
 
   //是否已经初始化
   bool _isInit = false;
@@ -163,6 +165,8 @@ class AdMobLogic {
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           if (_interstitialCallback?.onNext != null) _interstitialCallback.onNext();
           _interstitialCallback = null;
+
+          _delayChangeShowInterstitial();
         } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
           if (_isRewardedState) {
             if (_rewardedCallback?.onNext != null) _rewardedCallback.onNext();
@@ -176,6 +180,8 @@ class AdMobLogic {
             _rewardedCallback.onCancel();
           }
           _rewardedCallback = null;
+
+          _delayChangeShowRewarded();
         }
 
         _updateState();
@@ -210,7 +216,8 @@ class AdMobLogic {
   _delayChangeShowInterstitial() {
     _isShowInterstitialAd = false;
 
-    Future.delayed(Duration(seconds: _adMob.insert_ad_offset_time)).then((_) {
+    _interstitialTimer?.cancel();
+    _interstitialTimer = Timer(Duration(seconds: _adMob.insert_ad_offset_time), (){
       _isShowInterstitialAd = true;
 
       _updateInterstitialState();
@@ -221,7 +228,8 @@ class AdMobLogic {
   _delayChangeShowRewarded() {
     _isShowRewardedAd = false;
 
-    Future.delayed(Duration(seconds: _adMob.rewarded_ad_offset_time)).then((_) {
+    _rewardedTimer?.cancel();
+    _rewardedTimer = Timer(Duration(seconds: _adMob.rewarded_ad_offset_time), (){
       _isShowRewardedAd = true;
 
       _updateRewardedState();
@@ -233,7 +241,6 @@ class AdMobLogic {
       umengEventLocale(name: "showInterstitial_success");
       _interstitialCallback = callback;
       FlutterQxplayPlugin.showInterstitial();
-      _delayChangeShowInterstitial();
     } else {
       if (callback?.onNoAd != null) {
         umengEventLocale(name: "showInterstitial_fail");
@@ -247,8 +254,6 @@ class AdMobLogic {
       umengEventLocale(name: "showRewarded_success");
       _rewardedCallback = callback;
       FlutterQxplayPlugin.showVideo();
-
-      _delayChangeShowRewarded();
     } else {
       if (callback?.onNoAd != null) {
         umengEventLocale(name: "showRewarded_fail", map: {"fail_status": "noAd"});
@@ -310,6 +315,8 @@ class AdMobLogic {
 
   void dispose() {
     _timer?.cancel();
+    _interstitialTimer?.cancel();
+    _rewardedTimer?.cancel();
   }
 
   _updateBannerState() async {
