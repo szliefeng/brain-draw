@@ -125,9 +125,9 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                PageConfig.instance.startSignInPage(context);
+                PageConfig.instance.startLevelListPage(context);
               },
-              child: Text("Sign in"),
+              child: Text("level List"),
             ),
             Expanded(flex: 1, child: LevelList())
           ],

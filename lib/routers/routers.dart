@@ -11,6 +11,7 @@ class Routes {
   static String store = "page_store";
   static String signIn = "page_signIn";
   static String html = "page_html";
+  static String levelList = "page_level_list";
   static String test = "page_test";
 
   static void configureRoutes(Router router) {
@@ -26,6 +27,7 @@ class Routes {
     router.define(signIn, handler: signInHandler, transitionType: TransitionType.material);
     router.define(gameComplete, handler: gameCompleteHandler, transitionType: TransitionType.cupertino);
     router.define(html, handler: htmlHandler, transitionType: TransitionType.cupertino);
+    router.define(levelList, handler: levelListHandler, transitionType: TransitionType.material);
     router.define(test, handler: testHandle, transitionType: TransitionType.cupertino);
   }
 }

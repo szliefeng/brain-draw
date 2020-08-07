@@ -3,6 +3,7 @@ import 'package:bestBrain/pages/game_complete_page.dart';
 import 'package:bestBrain/pages/game_page.dart';
 import 'package:bestBrain/pages/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';
+import 'package:bestBrain/pages/level_list_page.dart';
 import 'package:bestBrain/pages/sign_in_page.dart';
 import 'package:bestBrain/pages/splash_page.dart';
 import 'package:bestBrain/pages/store_page.dart';
@@ -13,7 +14,7 @@ var splashHandle = Handler(handlerFunc: (context, params) => SplashPage());
 
 var homeHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getHome(child: HomePage()));
 
-var gameHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getGame(child: GamePage()));
+var gameHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getGame(child: GamePage(isBackHome: params['isBackHome']?.first),level: int.parse(params['level']?.first)));
 
 var gameCompleteHandler = Handler(handlerFunc: (context, params) => GameCompletePage());
 
@@ -23,6 +24,10 @@ var signInHandler = Handler(handlerFunc: (context, params) => ProviderConfig.ins
 
 var htmlHandler = Handler(
   handlerFunc: (context, params) => HtmlPage(title: params['title']?.first, path: params['path']?.first),
+);
+
+var levelListHandler = Handler(
+  handlerFunc: (context,params) => ProviderConfig.instance.getLevelListModel(child: LevelListPage())
 );
 
 var testHandle = Handler(handlerFunc: (context, params) => TestPage());

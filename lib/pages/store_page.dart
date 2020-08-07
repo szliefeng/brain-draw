@@ -9,6 +9,7 @@ import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/widgets/common_top_bar.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
@@ -76,30 +77,11 @@ class _StorePageState extends State<StorePage> {
                       ),
                     )),
               ),
-              Container(
-                height: 64,
-                child: Stack(
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: 12),
-                        child: GestureDetector(
-                            onTap: () {
-                              umengEvent(name: "store_page_close");
-                              MusicPlayUtil.playButtonMusic(context);
-                              Navigator.of(context).pop();
-                            },
-                            child: Image.asset(R.assetsImagesStoreBack, width: 44, height: 44, fit: BoxFit.contain)),
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: Padding(padding: EdgeInsets.only(right: 12), child: StoreNumWidget()),
-                    ),
-                  ],
-                ),
-              ),
+              CommonTopBar(onBack: (){
+                umengEvent(name: "store_page_close");
+                MusicPlayUtil.playButtonMusic(context);
+                Navigator.of(context).pop();
+              }),
             ],
           ),
         ));

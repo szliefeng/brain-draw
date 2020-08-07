@@ -57,9 +57,19 @@ class GameHelper {
   }
 
   ///保存当前关卡数据
-  static void saveCustomsPass(int customsPass) async {
+  static void saveCustomsPass({int pass}) async {
     var sp = await SpUtil.instance;
-    sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
+    var customsPass;
+
+    if (pass != null) {
+      customsPass = pass + 1;
+    } else {
+      customsPass = sp.get(SharedPreferencesKeys.customsPass) ?? 0;
+      customsPass += 1;
+
+      sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
+    }
+
     //关卡打点
     AdjustHelper.levelTrackEvent(customsPass);
     if (customsPass >= gameProfileList.length && !await AdjustHelper.onlyOnceSp(AdjustHelper.pass_level_last)) {

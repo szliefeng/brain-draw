@@ -11,6 +11,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class GameTopBarWidget extends StatelessWidget {
+  final String isBackHome;
+
+  GameTopBarWidget(this.isBackHome);
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -22,7 +26,7 @@ class GameTopBarWidget extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: ClickScaleWidget(
                 onTap: () async {
-                  Provider.of<GameModel>(context, listen: false).onTopBack(context);
+                  Provider.of<GameModel>(context, listen: false).onTopBack(context, isBackHome);
                 },
                 scale: 0.9,
                 width: 56,
@@ -73,10 +77,10 @@ class StoreNumWidget extends StatelessWidget {
                 if (isClick) {
                   umengEvent(name: "game_click_store");
                   MusicPlayUtil.playButtonMusic(context);
-                  if(Provider.of<GameModel>(context,listen: false).isShowTutorial){
+                  if (Provider.of<GameModel>(context, listen: false).isShowTutorial) {
                     return;
                   }
-                  Provider.of<GlobalModel>(context,listen: false).isGameToStore = true;
+                  Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
                   PageConfig.instance.startStorePage(context);
                 }
               },
@@ -103,8 +107,7 @@ class StoreNumWidget extends StatelessWidget {
                             "$count",
                             textAlign: TextAlign.center,
                             softWrap: true,
-                            style: TextStyle(
-                                fontSize: 18,color: Colors.black, fontWeight: FontWeight.bold),
+                            style: TextStyle(fontSize: 18, color: Colors.black, fontWeight: FontWeight.bold),
                           ),
                         ),
                       ),

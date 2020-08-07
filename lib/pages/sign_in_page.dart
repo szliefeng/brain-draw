@@ -2,11 +2,9 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/sign_in_bean.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';
-import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
-import 'package:bestBrain/widgets/click_scale_widget.dart';
+import 'package:bestBrain/widgets/common_top_bar.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -25,35 +23,13 @@ class SignInPage extends StatelessWidget {
           children: <Widget>[
             Image.asset(R.assetsImagesSignInBg, fit: BoxFit.cover),
             Align(
-              alignment: Alignment.topCenter,
-              child: Container(
-                height: 64,
-                child: Stack(
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: 12),
-                        child: ClickScaleWidget(
-                            onTap: () {
-                              umengEvent(name: "store_page_close");
-                              MusicPlayUtil.playButtonMusic(context);
-                              PageConfig.instance.startHomePage(context);
-                            },
-                            width: 44,
-                            height: 44,
-                            scale: 0.9,
-                            child: Image.asset(R.assetsImagesStoreBack, fit: BoxFit.contain)),
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: StoreNumWidget(),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+                alignment: Alignment.topCenter,
+                child: CommonTopBar(
+                  onBack: () {
+                    MusicPlayUtil.playButtonMusic(context);
+                    PageConfig.instance.startHomePage(context);
+                  },
+                )),
             Align(alignment: Alignment.center, child: SignInWidget()),
           ],
         ),
