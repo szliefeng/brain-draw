@@ -117,25 +117,25 @@ class _LevelItemState extends State<LevelItem> {
           ),
         if (widget.index <= model.customPass)
           Positioned(
+            left: 0,
+            top: 0,
+            bottom: 0,
+            right: 6,
+            child: Image.asset(
+                widget.index == model.customPass ? R.assetsImagesLevelListStayTopBg : R.assetsImagesLevelListLockTopBg,
+                width: 145, height: 148
+            ),
+          ),
+        if (widget.index <= model.customPass)
+          Positioned(
             right: 0,
             bottom: 2,
             child: widget.index == model.customPass
                 ? _LevelItemMark()
                 : Image.asset(
-                    R.assetsImagesLevelListTick,
-                    width: 64,
-                    height: 64,
-                  ),
-          ),
-        if (widget.index <= model.customPass)
-          Positioned(
-            left: 36,
-            right: 40,
-            top: 0,
-            child: Image.asset(
-              widget.index == model.customPass ? R.assetsImagesLevelListStayTopBg : R.assetsImagesLevelListLockTopBg,
-              width: 76,
-              height: 32,
+              R.assetsImagesLevelListTick,
+              width: 64,
+              height: 64,
             ),
           ),
         Align(
