@@ -2,7 +2,6 @@ import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
@@ -33,6 +32,11 @@ import 'game_page/game_hint_change_widget.dart';
 import 'game_page/game_level_title_widget.dart';
 
 class GamePage extends StatefulWidget {
+
+  final String isBackHome;
+
+  GamePage({this.isBackHome});
+
   @override
   _GamePageState createState() => _GamePageState();
 }
@@ -86,7 +90,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
         ),
         Align(
           alignment: Alignment.topCenter,
-          child: GameTopBarWidget(),
+          child: GameTopBarWidget(widget.isBackHome),
         ),
         Align(
           alignment: Alignment.topCenter,
@@ -100,9 +104,6 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
 
     return WillPopScope(
       onWillPop: () async {
-        Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
-        Provider.of<GameModel>(context, listen: false).failLevelDotEvent();
-        PageConfig.instance.startHomePage(context);
         return false;
       },
       child: Scaffold(

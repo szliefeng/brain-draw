@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:adjust_sdk/adjust.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -81,6 +82,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
   @override
   Widget build(BuildContext context) {
     Provider.of<GlobalModel>(context, listen: false)..setContext(context);
+    Provider.of<RemoteConfigModel>(context,listen: false)..setupRemoteConfig();
 
     return MediaQuery(
       data: MediaQueryData.fromWindow(WidgetsBinding.instance.window).copyWith(textScaleFactor: 1),

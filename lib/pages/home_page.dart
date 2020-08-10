@@ -102,39 +102,41 @@ class _HomePageState extends State<HomePage> {
               left: 0,
               right: 0,
               bottom: Device.get().isTablet ? 100.0 + 10 : 50.0 + 10,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: <Widget>[
-                  ClickScaleWidget(
-                    width: 59,
-                    height: 59,
-                    onTap: () {
-                      MusicPlayUtil.playButtonMusic(context);
-                      PageConfig.instance.startSignInPage(context);
-                    },
-                    child: Image.asset(R.assetsImagesHomeSigninKey),
-                  ),
-                  ClickScaleWidget(
-                    width: 133,
-                    height: 133,
-                    onTap: () async {
-                      await _startPlay(context);
-                    },
-                    child: Image.asset(R.assetsImagesHomePlayKey),
-                  ),
-                  ClickScaleWidget(
-                    width: 59,
-                    height: 59,
-                    onTap: () {
-                      umengEvent(name: "home_click_store_page");
-                      MusicPlayUtil.playButtonMusic(context);
-                      Provider.of<GlobalModel>(context, listen: false).isGameToStore = false;
-                      PageConfig.instance.startStorePage(context);
-                    },
-                    child: Image.asset(R.assetsImagesHomeStoreKey),
-                  ),
-                ],
+              child: SafeArea(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: <Widget>[
+                    ClickScaleWidget(
+                      width: 59,
+                      height: 59,
+                      onTap: () {
+                        MusicPlayUtil.playButtonMusic(context);
+                        PageConfig.instance.startSignInPage(context);
+                      },
+                      child: Image.asset(R.assetsImagesHomeSigninKey),
+                    ),
+                    ClickScaleWidget(
+                      width: 133,
+                      height: 133,
+                      onTap: () async {
+                        await _startPlay(context);
+                      },
+                      child: Image.asset(R.assetsImagesHomePlayKey),
+                    ),
+                    ClickScaleWidget(
+                      width: 59,
+                      height: 59,
+                      onTap: () {
+                        umengEvent(name: "home_click_store_page");
+                        MusicPlayUtil.playButtonMusic(context);
+                        Provider.of<GlobalModel>(context, listen: false).isGameToStore = false;
+                        PageConfig.instance.startStorePage(context);
+                      },
+                      child: Image.asset(R.assetsImagesHomeStoreKey),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

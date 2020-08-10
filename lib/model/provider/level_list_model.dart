@@ -1,0 +1,51 @@
+import 'package:bestBrain/model/provider/remote_config_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/r.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class LevelListModel extends ChangeNotifier {
+  int _customPass = 0;
+
+  int get customPass => _customPass;
+
+  List<String> _specialLevels;
+
+  BuildContext _context;
+
+  LevelListModel(this._context) {
+    initData();
+  }
+
+  void initData() async {
+    var sp = await SpUtil.instance;
+    _customPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+
+    var remoteConfigModel = Provider.of<RemoteConfigModel>(_context, listen: false);
+    _specialLevels = remoteConfigModel.configLevels;
+
+    notifyListeners();
+  }
+
+  ///根据当前关卡位置等获取不同的item背景
+  String getLevelItemBg(int index) {
+    if (index < _customPass) {
+      //表示已解锁
+      return R.assetsImagesLevelListLock;
+    } else if (index == _customPass) {
+      //待开启的关卡
+      return R.assetsImagesLevelListStay;
+    } else {
+      if (_specialLevels !=null && _specialLevels.contains("${index + 1}")) {
+        //该关卡是一个特殊关卡
+        return R.assetsImagesLevelListReward;
+      } else {
+        //未解锁
+        return R.assetsImagesLevelListBanBg;
+      }
+    }
+  }
+
+
+}

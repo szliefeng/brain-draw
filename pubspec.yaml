@@ -99,13 +99,16 @@ flutter:
     # assets/images/*
     - assets/images/game_pencil.png
     - assets/images/game_complete_start_again.png
+    - assets/images/level_list_ban_bg.png
     - assets/images/reward_bag.png
     - assets/images/home_store_key.png
     - assets/images/sign_in_7_day_ban_bg.png
     - assets/images/game_back.png
     - assets/images/sign_in_7_day_signin_bg.png
+    - assets/images/level_list_mark.png
     - assets/images/home_play_key.png
     - assets/images/sign_in_obtain_tick.png
+    - assets/images/level_list_lock_top_bg.png
     - assets/images/store_back.png
     - assets/images/home_hand.png
     - assets/images/sign_in_white_light.png
@@ -128,6 +131,7 @@ flutter:
     - assets/images/sign_in_7_ban_gift.png
     - assets/images/setting_language_close.png
     - assets/images/prompt_store_bg.png
+    - assets/images/level_list_reward.png
     - assets/images/skip_dialog_bg.png
     - assets/images/setting_right_arrow.png
     - assets/images/reward_label_bg.png
@@ -160,15 +164,18 @@ flutter:
     - assets/images/rating_dialog_bg.png
     - assets/images/no_more_tips.png
     - assets/images/sign_in_bg.png
+    - assets/images/level_list_stay.png
     - assets/images/setting_language_back.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
     - assets/images/home_ad_tag.png
     - assets/images/remove_ad_trash.png
     - assets/images/setting_bg.png
+    - assets/images/level_list_tick.png
     - assets/images/game_brush.png
     - assets/images/sign_in_success_return.png
     - assets/images/skip_dialog_skip_bg.png
+    - assets/images/level_list_stay_top_bg.png
     - assets/images/correct_wrong_location.png
     - assets/images/reward_light.png
     - assets/images/store_dialog_bg.png
@@ -177,6 +184,7 @@ flutter:
     - assets/images/setting_close.png
     - assets/images/store_light_bulb.png
     - assets/images/home_setting.png
+    - assets/images/level_list_lock.png
     - assets/images/store_ad_free.png
     - assets/images/remove_ad_close.png
     - assets/images/store_ad_not_loading_bg.png

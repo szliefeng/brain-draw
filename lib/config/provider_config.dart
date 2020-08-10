@@ -5,6 +5,7 @@ import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
@@ -50,13 +51,13 @@ class ProviderConfig {
     );
   }
 
-  getGame({Widget child}) {
+  getGame({Widget child,int level}) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => GameDrawTipModel()),
         ChangeNotifierProvider(create: (_) => GameDrawAnswerModel()),
         ChangeNotifierProvider(create: (_) => PaintBoardModel()),
-        ChangeNotifierProvider(create: (context) => GameModel(context)),
+        ChangeNotifierProvider(create: (context) => GameModel(context,selectLevel: level)),
       ],
       child: child,
     );
@@ -65,6 +66,13 @@ class ProviderConfig {
   getSignIn({Widget child}) {
     return ChangeNotifierProvider(
       create: (_) => SignInModel(),
+      child: child,
+    );
+  }
+
+  getLevelListModel({Widget child}){
+    return ChangeNotifierProvider(
+      create: (context) => LevelListModel(context),
       child: child,
     );
   }

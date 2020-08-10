@@ -80,14 +80,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   bool _isShowTutorial = true;
 
-  GameModel(this.context) {
+  int selectLevel;
+
+  GameModel(this.context, {this.selectLevel}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     this.gameDrawAnswerModel = Provider.of<GameDrawAnswerModel>(context, listen: false);
     this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
 
     _loadTflite();
-    _loadGameProfile().then((value) {
+    _loadGameProfile(level: selectLevel).then((value) {
       gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context);
       //第一关
       GameHelper.firstShowTutorialDialog(context, _customsPass, _timer);
@@ -101,10 +103,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///加载当前关卡配置文件
-  Future _loadGameProfile() async {
-    var sp = await SpUtil.instance;
-    _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-    debugPrint("_loadGameProfile customsPass --> $_customsPass");
+  Future _loadGameProfile({int level}) async {
+    if (level != null) {
+      _customsPass = level;
+    } else {
+      var sp = await SpUtil.instance;
+      _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+    }
+
     _gameProfile = gameProfileList[_customsPass];
 
     //事件
@@ -125,17 +131,15 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     //加载答案
     await gameDrawAnswerModel.loadTipAnswer(_gameProfile);
 
-    //配置特定关卡弹出的奖励label
-    remoteConfigModel.setupRemoteConfig().then((value) {
-      //第三关
-      _timer = Timer(Duration(milliseconds: 1000), (){
-        GameHelper.showDefaultRewardDialog(context, _customsPass);
-      });
-
-      if (_hintCount == hintCountConfig) {
-        remoteConfigModel.configLevel(context, _customsPass + 1);
-      }
+    //第三关
+    _timer = Timer(Duration(milliseconds: 1000), () {
+      GameHelper.showDefaultRewardDialog(context, _customsPass);
     });
+
+    //配置特定关卡弹出的奖励label
+    if (_hintCount == hintCountConfig) {
+      remoteConfigModel.configLevel(context, _customsPass + 1);
+    }
   }
 
   ///下一个关卡
@@ -151,8 +155,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     //恢复默认配置，并且加载下一关的数据
     _gameStatus = GameStatus.normal;
-    _customsPass++;
-    debugPrint("nextLevel --> $_customsPass");
     _loadGameProfile().then((value) {
       gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context);
       _showTipTutorial();
@@ -176,7 +178,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       notifyListeners();
     }
 
-    var recognitions = await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+    var recognitions =
+        await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
 
     ui.Image rotatedImage;
 
@@ -187,13 +190,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       if (_gameProfile.answer[0] == "carrot" && !_isContainsAnswer(result)) {
         //针对胡萝卜关卡做180度旋转处理。
         rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
-        recognitions = await _tfliteUtils?.detectImage(rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+        recognitions = await _tfliteUtils?.detectImage(
+            rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
         rotatedImage.dispose();
-      } else if ((_gameProfile.answer[0] == "bone" || _gameProfile.answer[0] == "razor") && !_isContainsAnswer(result)) {
+      } else if ((_gameProfile.answer[0] == "bone" || _gameProfile.answer[0] == "razor") &&
+          !_isContainsAnswer(result)) {
         //针对狗骨头和剃毛刀作45度旋转处理
         for (var i = 1; i < 5; i++) {
           rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 4);
-          recognitions = await _tfliteUtils?.detectImage(rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+          recognitions = await _tfliteUtils?.detectImage(
+              rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
           result = recognitions.map((result) => result['label']).toList().cast();
           if (_isContainsAnswer(result)) {
             break;
@@ -271,7 +277,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         _hintCount = hintCountConfig;
         onClear();
         gameDrawAnswerModel.passLevel();
-        GameHelper.saveCustomsPass(_customsPass + 1);
+
+        GameHelper.saveCustomsPass(pass: selectLevel);
+        selectLevel = null;
       } else {
         ///表示答案错误
         umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
@@ -300,7 +308,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     controls.play("xiangpica", mixSeconds: 0.0);
   }
 
-  void onTopBack(BuildContext context) async {
+  void onTopBack(BuildContext context, String isBackHome) async {
     umengEvent(name: "game_back");
     MusicPlayUtil.playButtonMusic(context);
     if (isShowTutorial) {
@@ -309,7 +317,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
     await showInterstitialFuture(context);
     failLevelDotEvent();
-    PageConfig.instance.startHomePage(context);
+
+    if (isBackHome == "true") {
+      PageConfig.instance.startHomePage(context);
+    } else {
+      Navigator.of(context).pop();
+    }
   }
 
   DateTime _lassPressedAt;
@@ -383,7 +396,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //跳过下一关
       debugPrint("跳过下一关");
       successLevelDotEvent();
-      GameHelper.saveCustomsPass(_customsPass + 1);
+      GameHelper.saveCustomsPass(pass: selectLevel);
+      selectLevel = null;
+
       nextLevel();
     }
     return true;
