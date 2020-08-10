@@ -110,6 +110,7 @@ flutter:
     - assets/images/mode_select_dialog_bg.png
     - assets/images/sign_in_obtain_tick.png
     - assets/images/level_list_lock_top_bg.png
+    - assets/images/share_share_bg.png
     - assets/images/store_back.png
     - assets/images/home_hand.png
     - assets/images/sign_in_white_light.png
@@ -130,6 +131,7 @@ flutter:
     - assets/images/setting_language_bg_pic.png
     - assets/images/store_buy.png
     - assets/images/sign_in_7_ban_gift.png
+    - assets/images/share_image_bg.png
     - assets/images/setting_language_close.png
     - assets/images/prompt_store_bg.png
     - assets/images/level_list_reward.png
@@ -176,6 +178,7 @@ flutter:
     - assets/images/setting_bg.png
     - assets/images/level_list_tick.png
     - assets/images/game_brush.png
+    - assets/images/share_app_icon.png
     - assets/images/sign_in_success_return.png
     - assets/images/skip_dialog_skip_bg.png
     - assets/images/level_list_stay_top_bg.png

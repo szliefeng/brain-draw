@@ -25,6 +25,8 @@ class R {
   static final String assetsImagesSignInObtainTick = 'assets/images/sign_in_obtain_tick.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_lock_top_bg.png)
   static final String assetsImagesLevelListLockTopBg = 'assets/images/level_list_lock_top_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/share_share_bg.png)
+  static final String assetsImagesShareShareBg = 'assets/images/share_share_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_back.png)
   static final String assetsImagesStoreBack = 'assets/images/store_back.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_hand.png)
@@ -65,6 +67,8 @@ class R {
   static final String assetsImagesStoreBuy = 'assets/images/store_buy.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_ban_gift.png)
   static final String assetsImagesSignIn7BanGift = 'assets/images/sign_in_7_ban_gift.png';
+  /// ![](http://127.0.0.1:1060/assets/images/share_image_bg.png)
+  static final String assetsImagesShareImageBg = 'assets/images/share_image_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_close.png)
   static final String assetsImagesSettingLanguageClose = 'assets/images/setting_language_close.png';
   /// ![](http://127.0.0.1:1060/assets/images/prompt_store_bg.png)
@@ -157,6 +161,8 @@ class R {
   static final String assetsImagesLevelListTick = 'assets/images/level_list_tick.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_brush.png)
   static final String assetsImagesGameBrush = 'assets/images/game_brush.png';
+  /// ![](http://127.0.0.1:1060/assets/images/share_app_icon.png)
+  static final String assetsImagesShareAppIcon = 'assets/images/share_app_icon.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_success_return.png)
   static final String assetsImagesSignInSuccessReturn = 'assets/images/sign_in_success_return.png';
   /// ![](http://127.0.0.1:1060/assets/images/skip_dialog_skip_bg.png)

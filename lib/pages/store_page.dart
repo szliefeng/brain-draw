@@ -5,7 +5,6 @@ import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -21,8 +20,11 @@ class StorePage extends StatefulWidget {
 }
 
 class _StorePageState extends State<StorePage> {
+
   @override
   Widget build(BuildContext context) {
+    Provider.of<PayModel>(context, listen: false).bindContext(context);
+
     return Scaffold(
         backgroundColor: Color(0xfff1f1f1),
         body: SafeArea(

@@ -1,8 +1,7 @@
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/dialog/prompt_dialog.dart';
-import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
+import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -100,9 +99,9 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                showRatingDialog(context);
+                showShareDialog(context,gameProfileList[0]);
               },
-              child: Text("rating dialog"),
+              child: Text("share dialog"),
             ),
             RaisedButton(
               onPressed: () async {
