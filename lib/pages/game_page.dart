@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
@@ -136,7 +137,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
               ),
               Selector<GameModel, bool>(selector: (context, model) => model.isGameStatusCorrect, builder: (context, isShow, child) => GameCongratulationsWidget()),
               if (isShow) operateWidget,
-              Overlay(key: Provider.of<GameModel>(context, listen: false).overlayKey),
+              Overlay(key: GameHelper.overlayKey),
               PaintBoard(),
               if (!isShow) operateWidget,
               Positioned(
@@ -181,16 +182,16 @@ class _Test extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    Selector<GameModel, Uint8List>(
+                    Selector<GameTestModeModel, Uint8List>(
                       builder: (_, bytes, child) => bytes != null ? Image.memory(bytes) : Container(),
                       selector: (_, model) => model.detectImage,
                     ),
                     SizedBox(height: 10),
-                    Selector<GameModel, Tuple2>(
+                    Selector<GameTestModeModel, Tuple2>(
                       builder: (_, tuple, child) => Text('answer: ${tuple.item1}'),
                       selector: (_, model) => Tuple2(model.answer, model.answer?.length),
                     ),
-                    Selector<GameModel, Tuple2>(
+                    Selector<GameTestModeModel, Tuple2>(
                       builder: (_, tuple2, child) => ListView.separated(
                         itemBuilder: (_, index) => Row(
                           children: <Widget>[
@@ -205,7 +206,7 @@ class _Test extends StatelessWidget {
                       ),
                       selector: (_, model) => Tuple2(model.resultList, model.resultList?.length),
                     ),
-                    Selector<GameModel, bool>(
+                    Selector<GameTestModeModel, bool>(
                       builder: (_, isContains, child) => isContains != null
                           ? Text(
                               'isContains: $isContains',

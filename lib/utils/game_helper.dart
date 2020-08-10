@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'dart:ui';
+import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
@@ -9,10 +10,16 @@ import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/game_page/game_tutorial_step1.dart';
+import 'package:bestBrain/pages/game_page/game_tutorial_step2.dart';
+import 'package:bestBrain/pages/game_page/game_tutorial_step2_light.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
+import 'package:bestBrain/utils/image_util.dart';
+import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
 class GameHelper {
   ///原素材的宽
@@ -20,6 +27,12 @@ class GameHelper {
 
   ///原素材的高
   static final double materialHeight = 430;
+
+  ///教程遮罩层Key
+  static GlobalKey overlayKey = GlobalKey();
+
+  //教程步骤Key
+  static GlobalKey hintKey = GlobalKey();
 
   ///根据实际屏幕大小转换验证范围
   static RectScope conversionRect(RectScope rectScope, Size size) {
@@ -64,7 +77,7 @@ class GameHelper {
 
     if (pass != null) {
       customsPass = pass + 1;
-      if(pass == defaultPasss){
+      if (pass == defaultPasss) {
         sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
       }
     } else {
@@ -98,6 +111,41 @@ class GameHelper {
     }
   }
 
+  ///在第二关时显示教程弹窗
+  static void showTutorial(BuildContext context, VoidCallback clickTargetCall, VoidCallback finishCall) {
+    TutorialCoachMark(context, opacityShadow: 0.76, paddingFocus: 20, targets: [
+      TargetFocus(
+        keyTarget: hintKey,
+        contents: [
+          ContentTarget(child: GameTutorialStep1()),
+        ],
+      ),
+      TargetFocus(
+        keyTarget: hintKey,
+        contents: [
+          ContentTarget(child: GameTutorialStep2()),
+          ContentTarget(child: GameTutorialStep2Light()),
+        ],
+      ),
+      TargetFocus(
+        keyTarget: hintKey,
+        identify: -1,
+        contents: [
+          ContentTarget(child: GameTutorialStep2Light()),
+        ],
+      ),
+    ], clickTarget: (target) {
+      clickTargetCall();
+    }, finish: () async {
+      umengEvent(name: "show_tip_tutorial");
+      var spUtil = await SpUtil.instance;
+      spUtil.putBool(SharedPreferencesKeys.isShowTipTutorial, true);
+
+      finishCall();
+    })
+      ..show(overlayState: overlayKey.currentState);
+  }
+
   static void showDefaultRewardDialog(BuildContext context, int customsPass) async {
     if (customsPass == 2 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
       showRewardLightDialog(context, count: Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum);
@@ -125,5 +173,67 @@ class GameHelper {
     );
 
     Overlay.of(context).insert(addLightOverlayEntry);
+  }
+
+  static String lightAnimationName(int hintCount) {
+    if (hintCount == 3) {
+      return "static";
+    } else if (hintCount == 2) {
+      return "light bulb";
+    } else if (hintCount == 1) {
+      return "Switch";
+    }
+    return "";
+  }
+
+  static Future<List> specialLevel(List recognitions, GameProfileBean gameProfileBean, int paintIndex, ui.Image image,
+      TfliteUtils tfliteUtils) async {
+    ui.Image rotatedImage;
+    List recognitionList;
+
+    //针对胡萝卜,狗骨头，剃毛刀做特殊处理。第一次识别不到情况下进行180度旋转后第二次识别。
+    if (recognitions != null) {
+      List result = recognitions.map((result) => result['label']).toList().cast();
+
+      if (gameProfileBean.answer[0] == "carrot" && !isContainsAnswer(result, gameProfileBean)) {
+        //针对胡萝卜关卡做180度旋转处理。
+        rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
+        recognitionList = await tfliteUtils?.detectImage(
+            rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
+        rotatedImage.dispose();
+      } else if ((gameProfileBean.answer[0] == "bone" || gameProfileBean.answer[0] == "razor") &&
+          !isContainsAnswer(result, gameProfileBean)) {
+        //针对狗骨头和剃毛刀作45度旋转处理
+        for (var i = 1; i < 5; i++) {
+          rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 4);
+          recognitionList = await tfliteUtils?.detectImage(
+              rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
+          result = recognitionList.map((result) => result['label']).toList().cast();
+          if (isContainsAnswer(result, gameProfileBean)) {
+            break;
+          }
+        }
+        rotatedImage.dispose();
+      }else{
+        recognitionList = recognitions;
+      }
+    }
+
+    return recognitionList;
+  }
+
+  static bool isContainsAnswer(List result, GameProfileBean gameProfileBean) {
+    bool isContains;
+
+    for (String answer in gameProfileBean.answer) {
+      if (result.contains(answer)) {
+        isContains = true;
+        break;
+      } else {
+        isContains = false;
+      }
+    }
+
+    return isContains;
   }
 }

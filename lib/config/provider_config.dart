@@ -3,6 +3,7 @@ import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
@@ -56,6 +57,7 @@ class ProviderConfig {
       providers: [
         ChangeNotifierProvider(create: (_) => GameDrawTipModel()),
         ChangeNotifierProvider(create: (_) => GameDrawAnswerModel()),
+        ChangeNotifierProvider(create: (_) => GameTestModeModel()),
         ChangeNotifierProvider(create: (_) => PaintBoardModel()),
         ChangeNotifierProvider(create: (context) => GameModel(context,selectLevel: level)),
       ],

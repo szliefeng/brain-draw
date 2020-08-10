@@ -6,6 +6,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
@@ -37,7 +38,7 @@ class GameBottomOperateWidget extends StatelessWidget {
                   children: [
                     _ClearWidget(),
                     Selector<GameModel, String>(
-                        selector: (context, model) => model.lightAnimationName(),
+                        selector: (context, model) => model.lightAnimationName,
                         builder: (context, gameStatus, child) => _HintWidget()),
                   ],
                 ),
@@ -217,7 +218,7 @@ class _HintWidgetState extends State<_HintWidget> {
                       children: [
                         //控制提示框的范围
                         Positioned(
-                          key: model.hintKey,
+                          key: GameHelper.hintKey,
                           top: 30,
                           bottom: 0,
                           left: 10,
@@ -228,7 +229,7 @@ class _HintWidgetState extends State<_HintWidget> {
                           "assets/animations/light_bulb.flr",
                           fit: BoxFit.contain,
                           controller: _controls,
-                          animation: model.lightAnimationName(),
+                          animation: model.lightAnimationName,
                         ),
                         Positioned(
                           top: 15,
@@ -250,7 +251,7 @@ class _HintWidgetState extends State<_HintWidget> {
                   ),
                   DelayShowBox(
                     child: Text(
-                      model.lightAnimationName() == "Switch" ? S.of(context).skip : S.of(context).game_hint,
+                      model.lightAnimationName == "Switch" ? S.of(context).skip : S.of(context).game_hint,
                       style: TextStyle(
                           fontSize: 16,
                           color: Colors.black,

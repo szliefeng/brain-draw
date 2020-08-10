@@ -10,6 +10,7 @@ import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_tutorial_step1.dart';
@@ -50,6 +51,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   GameDrawAnswerModel gameDrawAnswerModel;
 
   RemoteConfigModel remoteConfigModel;
+  
+  GameTestModeModel gameTestModeModel;
 
   ///关卡
   int _customsPass = 0;
@@ -65,17 +68,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   Timer _timer;
 
-  List resultList;
-  List answer;
-  Uint8List detectImage;
-  bool isContains;
-
-  ///教程遮罩层Key
-  GlobalKey overlayKey = GlobalKey();
-
-  //教程步骤Key
-  GlobalKey hintKey = GlobalKey();
-
   BuildContext context;
 
   bool _isShowTutorial = true;
@@ -87,6 +79,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     this.gameDrawAnswerModel = Provider.of<GameDrawAnswerModel>(context, listen: false);
     this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
+    this.gameTestModeModel = Provider.of<GameTestModeModel>(context,listen: false);
 
     _loadTflite();
     _loadGameProfile(level: selectLevel).then((value) {
@@ -172,42 +165,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     ui.Image image = await paintBoardModel.getDetectImage();
 
-    if (TEST_DETECT) {
-      var bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-      detectImage = bytes.buffer.asUint8List();
-      notifyListeners();
-    }
+    gameTestModeModel.testDetectImage(image);
 
     var recognitions =
         await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
 
-    ui.Image rotatedImage;
-
-    //针对胡萝卜,狗骨头，剃毛刀做特殊处理。第一次识别不到情况下进行180度旋转后第二次识别。
-    if (recognitions != null) {
-      List result = recognitions.map((result) => result['label']).toList().cast();
-
-      if (_gameProfile.answer[0] == "carrot" && !_isContainsAnswer(result)) {
-        //针对胡萝卜关卡做180度旋转处理。
-        rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
-        recognitions = await _tfliteUtils?.detectImage(
-            rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
-        rotatedImage.dispose();
-      } else if ((_gameProfile.answer[0] == "bone" || _gameProfile.answer[0] == "razor") &&
-          !_isContainsAnswer(result)) {
-        //针对狗骨头和剃毛刀作45度旋转处理
-        for (var i = 1; i < 5; i++) {
-          rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 4);
-          recognitions = await _tfliteUtils?.detectImage(
-              rotatedImage, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
-          result = recognitions.map((result) => result['label']).toList().cast();
-          if (_isContainsAnswer(result)) {
-            break;
-          }
-        }
-        rotatedImage.dispose();
-      }
-    }
+    recognitions = await GameHelper.specialLevel(recognitions, _gameProfile, paintIndex, image, _tfliteUtils);
 
     image.dispose();
 
@@ -218,25 +181,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///检查结果
   void _checkResult(List recognitions) async {
-    if (TEST_DETECT) {
-      answer = List.from(_gameProfile.answer);
-
-      resultList = [];
-      for (var json in recognitions) {
-        var text = await TranslationHelper.translation(context, json['label']);
-        var map = Map.from(json);
-        map['label'] += ' -> $text';
-        resultList.add(map);
-      }
-
-      for (int i = 0; i < answer.length; i++) {
-        var text = await TranslationHelper.translation(context, answer[i]);
-        answer[i] += ' -> $text';
-      }
-
-      notifyListeners();
-    }
-
+    gameTestModeModel.testCheckResult(context, _gameProfile, recognitions);
+    
     List list = recognitions.map((result) => result['label']).toList().cast();
     debugPrint("list --> $list");
 
@@ -245,29 +191,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     notifyListeners();
   }
 
-  bool _isContainsAnswer(List result) {
-    bool isContains;
-
-    for (String answer in _gameProfile.answer) {
-      if (result.contains(answer)) {
-        isContains = true;
-        break;
-      } else {
-        isContains = false;
-      }
-    }
-
-    return isContains;
-  }
-
   ///显示识别后的结果
   void _showResult(List result) {
-    bool isContains = _isContainsAnswer(result);
+    bool isContains = GameHelper.isContainsAnswer(result,_gameProfile);
 
     if (TEST_DETECT) {
-      this.isContains = isContains;
-      showToast('$isContains');
-      notifyListeners();
+      gameTestModeModel.testShowResult(isContains);
     } else {
       if (isContains) {
         ///表示答案正确
@@ -297,6 +226,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     gameDrawTipModel.drawTipStatus = DrawTipStatus.noTip;
   }
 
+  ///底部清除按钮
   void onBottomClear(BuildContext context, FlareControls controls) {
     MusicPlayUtil.playButtonMusic(context);
     if (isShowTutorial) {
@@ -308,6 +238,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     controls.play("xiangpica", mixSeconds: 0.0);
   }
 
+  ///返回按钮
   void onTopBack(BuildContext context, String isBackHome) async {
     umengEvent(name: "game_back");
     MusicPlayUtil.playButtonMusic(context);
@@ -412,19 +343,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     remoteConfigModel.cancel();
   }
 
+  ///关卡成功时进行关卡统计
   void successLevelDotEvent() {
     FlutterUmplus.finishLevel(_gameProfile.umentTag);
-  }
-
-  String lightAnimationName() {
-    if (_hintCount == 3) {
-      return "static";
-    } else if (_hintCount == 2) {
-      return "light bulb";
-    } else if (_hintCount == 1) {
-      return "Switch";
-    }
-    return "";
   }
 
   _showTipTutorial() async {
@@ -434,49 +355,19 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     var spUtil = await SpUtil.instance;
     if (_customsPass == 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
       _timer = Timer(Duration(milliseconds: 1000), () {
-        showTutorial();
+        GameHelper.showTutorial(context, () {
+          _hintSuccess(context);
+        }, () {
+          paintBoardModel.lock = false;
+          _isShowTutorial = false;
+          notifyListeners();
+        });
       });
     } else {
       paintBoardModel.lock = false;
       _isShowTutorial = false;
       notifyListeners();
     }
-  }
-
-  void showTutorial() {
-    TutorialCoachMark(context, opacityShadow: 0.76, paddingFocus: 20, targets: [
-      TargetFocus(
-        keyTarget: hintKey,
-        contents: [
-          ContentTarget(child: GameTutorialStep1()),
-        ],
-      ),
-      TargetFocus(
-        keyTarget: hintKey,
-        contents: [
-          ContentTarget(child: GameTutorialStep2()),
-          ContentTarget(child: GameTutorialStep2Light()),
-        ],
-      ),
-      TargetFocus(
-        keyTarget: hintKey,
-        identify: -1,
-        contents: [
-          ContentTarget(child: GameTutorialStep2Light()),
-        ],
-      ),
-    ], clickTarget: (target) {
-      _hintSuccess(context);
-    }, finish: () async {
-      umengEvent(name: "show_tip_tutorial");
-      var spUtil = await SpUtil.instance;
-      spUtil.putBool(SharedPreferencesKeys.isShowTipTutorial, true);
-
-      paintBoardModel.lock = false;
-      _isShowTutorial = false;
-      notifyListeners();
-    })
-      ..show(overlayState: overlayKey.currentState);
   }
 
   @override
@@ -505,4 +396,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   int get hintCount => _hintCount;
 
   bool get isShowTutorial => _isShowTutorial;
+
+  String get lightAnimationName => GameHelper.lightAnimationName(_hintCount);
 }
