@@ -38,7 +38,6 @@ class _SplashPageState extends State<SplashPage> {
     AdjustHelper.initAdJust();
     TfliteUtils.instance;
     DataDbManager().init();
-    MusicPlayUtil.init();
 
     ///初始化firebase通知
     FirebaseMessageHelper.instance;

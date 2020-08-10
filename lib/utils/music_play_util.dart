@@ -1,34 +1,30 @@
-import 'package:audioplayers/audio_cache.dart';
-import 'package:audioplayers/audioplayers.dart';
+import 'package:assets_audio_player/assets_audio_player.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:vibration/vibration.dart';
 
 class MusicPlayUtil {
-  static AudioCache _assetsAudioPlayer1 = AudioCache();
-  static AudioCache _assetsAudioPlayer2 = AudioCache();
+  static final AssetsAudioPlayer _play1 = AssetsAudioPlayer();
 
-  static init() {
-    _assetsAudioPlayer1.load("music/button.mp3");
-    _assetsAudioPlayer2.load("music/background.mp3");
-  }
+  static final AssetsAudioPlayer play2 = AssetsAudioPlayer();
 
   static void playButtonMusic(BuildContext context) {
     if (Provider.of<GlobalModel>(context, listen: false).isPlayMusic) {
-      _assetsAudioPlayer1.play("music/button.mp3",mode: PlayerMode.LOW_LATENCY);
+      _play1.open(Audio("assets/music/button.mp3"));
     }
   }
 
   static void playButtonMusic2(BuildContext context) {
-    _assetsAudioPlayer1.play("music/button.mp3");
+    _play1.open(Audio("assets/music/button.mp3"));
   }
 
-  static Future<AudioPlayer> playBackgroundMusic(BuildContext context) async {
+  static void playBackgroundMusic(BuildContext context) async {
     if (Provider.of<GlobalModel>(context, listen: false).isPlayMusic) {
-      return await _assetsAudioPlayer2.loop("music/background.mp3");
+      umengEvent(name: "play_game_music");
+      play2.open(Audio("assets/music/background.mp3"),loopMode: LoopMode.single);
     }
-    return null;
   }
 
   static Future onceVibration(BuildContext context, {int time = 500}) async {

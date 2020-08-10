@@ -136,7 +136,6 @@ class _LevelItemState extends State<LevelItem> {
               widget.index == model.customPass ? R.assetsImagesLevelListStayTopBg : R.assetsImagesLevelListLockTopBg,
               width: 76,
               height: 32,
-              fit: BoxFit.cover,
             ),
           ),
         Align(

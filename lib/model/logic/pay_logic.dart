@@ -305,10 +305,17 @@ class PayLogic {
   Future<bool> _getProductList() async {
     if (_model.productList.isNotEmpty) return true;
 
-    debugPrint('查询订阅列表');
-    var subscriptionList = await FlutterInappPurchase.instance.getSubscriptions(_subscriptionIds);
-    debugPrint('查询商品列表');
-    var productList = await FlutterInappPurchase.instance.getProducts(_productIds);
+    var subscriptionList;
+    var productList;
+    try {
+      debugPrint('查询订阅列表');
+      subscriptionList = await FlutterInappPurchase.instance.getSubscriptions(_subscriptionIds);
+      debugPrint('查询商品列表');
+      productList = await FlutterInappPurchase.instance.getProducts(_productIds);
+    } catch (e) {
+      print(e);
+      return false;
+    }
 
     if (Platform.isAndroid) _model.productList.addAll(subscriptionList);
     _model.productList.addAll(productList);
