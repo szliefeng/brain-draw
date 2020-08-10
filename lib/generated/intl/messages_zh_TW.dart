@@ -78,6 +78,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("僅僅只需要畫出\n被隱藏的部分."),
     "loading" : MessageLookupByLibrary.simpleMessage("加載中..."),
     "lock_tip" : m4,
+    "multiplayerMode" : MessageLookupByLibrary.simpleMessage("多人遊戲模式"),
+    "needBoth" : MessageLookupByLibrary.simpleMessage("同時需要"),
     "network_error" : MessageLookupByLibrary.simpleMessage("網絡不可用"),
     "next" : MessageLookupByLibrary.simpleMessage("下一關"),
     "noAds" : MessageLookupByLibrary.simpleMessage("去除廣告"),
@@ -116,6 +118,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("你將用腦洞打開世界."),
     "startAgain" : MessageLookupByLibrary.simpleMessage("重新開始"),
     "store" : MessageLookupByLibrary.simpleMessage("商店"),
+    "storyMode" : MessageLookupByLibrary.simpleMessage("故事模式"),
     "successfully" : MessageLookupByLibrary.simpleMessage("保存成功"),
     "terms" : MessageLookupByLibrary.simpleMessage("服務條件"),
     "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
@@ -131,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("您需要以下哪些功能？"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("錯誤的答案!")
   };
 }

@@ -78,6 +78,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Chỉ cần vẽ những gì\ncòn thiếu"),
     "loading" : MessageLookupByLibrary.simpleMessage("đang tải ..."),
     "lock_tip" : m4,
+    "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Chế độ nhiều người chơi"),
+    "needBoth" : MessageLookupByLibrary.simpleMessage("Cần cả hai"),
     "network_error" : MessageLookupByLibrary.simpleMessage("Mạng không khả dụng"),
     "next" : MessageLookupByLibrary.simpleMessage("TIẾP THEO"),
     "noAds" : MessageLookupByLibrary.simpleMessage("Không có quảng cáo"),
@@ -116,6 +118,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Bạn mở thế giới với lỗ não"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("BẮT ĐẦU LẠI"),
     "store" : MessageLookupByLibrary.simpleMessage("CỬA HÀNG"),
+    "storyMode" : MessageLookupByLibrary.simpleMessage("Chế độ câu chuyện"),
     "successfully" : MessageLookupByLibrary.simpleMessage("Đã lưu thành công!"),
     "terms" : MessageLookupByLibrary.simpleMessage("Điều khoản dịch vụ"),
     "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
@@ -131,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Bạn muốn chức năng nào sau đây?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Trả lời sai!")
   };
 }

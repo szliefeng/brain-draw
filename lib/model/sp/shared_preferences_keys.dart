@@ -36,4 +36,8 @@ class SharedPreferencesKeys {
   static String userSplash = "userSplash";
 
   static String showDefaultReward = "showDefaultReward";
+
+  static String showRatingDialog = "showRatingDialog";
+
+  static String showSelectModeDialog = "showSelectModeDialog";
 }

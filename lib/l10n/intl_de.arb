@@ -83,5 +83,9 @@
   "underDevelopment": "In Entwicklung…",
   "signIn": "Einloggen",
   "signInIndexDay": "{index} Tag",
-  "open": "anschalten"
+  "open": "anschalten",
+  "whichOfTheFollowingFunctionsDoYouWant": "Welche der folgenden Funktionen möchten Sie?",
+  "multiplayerMode": "Mehrspielermodus",
+  "storyMode": "Geschichtsmodus",
+  "needBoth": "Brauche beides"
 }

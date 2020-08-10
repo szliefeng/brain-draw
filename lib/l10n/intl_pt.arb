@@ -83,5 +83,9 @@
   "underDevelopment": "Em desenvolvimento…",
   "signIn": "assinar em",
   "signInIndexDay": "{index} dia",
-  "open": "abrir"
+  "open": "abrir",
+  "whichOfTheFollowingFunctionsDoYouWant": "Qual das seguintes funções você deseja?",
+  "multiplayerMode": "Modo multijogador",
+  "storyMode": "Modo história",
+  "needBoth": "Precisa de ambos"
 }

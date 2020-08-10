@@ -83,5 +83,9 @@
   "underDevelopment": "En cours de développement…",
   "signIn": "se connecter",
   "signInIndexDay": "{index} jour",
-  "open": "allumer"
+  "open": "allumer",
+  "whichOfTheFollowingFunctionsDoYouWant": "Laquelle des fonctions suivantes souhaitez-vous?",
+  "multiplayerMode": "Mode multijoueur",
+  "storyMode": "Mode histoire",
+  "needBoth": "Besoin des deux"
 }

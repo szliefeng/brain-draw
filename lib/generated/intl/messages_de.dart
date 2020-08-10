@@ -78,6 +78,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Zeichne einfach, was fehlt"),
     "loading" : MessageLookupByLibrary.simpleMessage("Laden ..."),
     "lock_tip" : m4,
+    "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Mehrspielermodus"),
+    "needBoth" : MessageLookupByLibrary.simpleMessage("Brauche beides"),
     "network_error" : MessageLookupByLibrary.simpleMessage("Netzwerk nicht verfügbar"),
     "next" : MessageLookupByLibrary.simpleMessage("NÄCHSTER"),
     "noAds" : MessageLookupByLibrary.simpleMessage("Keine Werbung"),
@@ -115,6 +117,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Du öffnest die Welt mit dem Hirnloch"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("WIEDER STARTEN"),
     "store" : MessageLookupByLibrary.simpleMessage("Geschäft"),
+    "storyMode" : MessageLookupByLibrary.simpleMessage("Geschichtsmodus"),
     "successfully" : MessageLookupByLibrary.simpleMessage("Erfolgreich gespeichert!"),
     "terms" : MessageLookupByLibrary.simpleMessage("Nutzungsbedingungen"),
     "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
@@ -130,6 +133,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Welche der folgenden Funktionen möchten Sie?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("ÜBERSPRINGEN")
   };
 }

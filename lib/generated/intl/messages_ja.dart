@@ -78,6 +78,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("欠けているものを\n描くだけ"),
     "loading" : MessageLookupByLibrary.simpleMessage("読み込み中..."),
     "lock_tip" : m4,
+    "multiplayerMode" : MessageLookupByLibrary.simpleMessage("マルチプレイヤーモード"),
+    "needBoth" : MessageLookupByLibrary.simpleMessage("両方が必要"),
     "network_error" : MessageLookupByLibrary.simpleMessage("ネットワーク利用不可"),
     "next" : MessageLookupByLibrary.simpleMessage("次へ"),
     "noAds" : MessageLookupByLibrary.simpleMessage("広告なし"),
@@ -116,6 +118,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("あなたは脳の穴で世界を開きます"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("スタートスタート"),
     "store" : MessageLookupByLibrary.simpleMessage("ストア"),
+    "storyMode" : MessageLookupByLibrary.simpleMessage("ストーリーモード"),
     "successfully" : MessageLookupByLibrary.simpleMessage("成功しました！"),
     "terms" : MessageLookupByLibrary.simpleMessage("利用規約"),
     "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
@@ -131,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("次の機能のうちどれが必要ですか？"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("間違った答えです！")
   };
 }

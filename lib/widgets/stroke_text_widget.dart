@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class StrokeTextWidget extends StatelessWidget {
@@ -32,6 +33,7 @@ class StrokeTextWidget extends StatelessWidget {
         Text(
           text,
           textAlign: TextAlign.center,
+          overflow: TextOverflow.visible,
           style: TextStyle(
             fontSize: fontSize,
             fontFamily: fontFamily,
@@ -46,6 +48,7 @@ class StrokeTextWidget extends StatelessWidget {
         Text(
           text,
           textAlign: TextAlign.center,
+          overflow: TextOverflow.visible,
           style: TextStyle(
             fontSize: fontSize,
             fontFamily: fontFamily,

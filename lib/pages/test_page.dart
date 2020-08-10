@@ -2,11 +2,10 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
-import 'package:bestBrain/dialog/store_dialog.dart';
+import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -113,9 +112,9 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                showPromptDialog(context);
+                showSelectModeStatisticalDialog(context);
               },
-              child: Text("prompt dialog"),
+              child: Text("select mode dialog"),
             ),
             RaisedButton(
               onPressed: () async {

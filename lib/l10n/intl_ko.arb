@@ -83,5 +83,9 @@
   "underDevelopment": "개발중인…",
   "signIn": "로그인",
   "signInIndexDay": "{index} 일",
-  "open": "열다"
+  "open": "열다",
+  "whichOfTheFollowingFunctionsDoYouWant": "다음 중 원하는 기능은 무엇입니까?",
+  "multiplayerMode": "멀티 플레이어 모드",
+  "storyMode": "스토리 모드",
+  "needBoth": "둘 다 필요"
 }

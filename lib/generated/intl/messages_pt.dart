@@ -78,6 +78,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Apenas desenhe o que está faltando"),
     "loading" : MessageLookupByLibrary.simpleMessage("loading ..."),
     "lock_tip" : m4,
+    "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Modo multijogador"),
+    "needBoth" : MessageLookupByLibrary.simpleMessage("Precisa de ambos"),
     "network_error" : MessageLookupByLibrary.simpleMessage("Rede indisponível"),
     "next" : MessageLookupByLibrary.simpleMessage("PRÓXIMO"),
     "noAds" : MessageLookupByLibrary.simpleMessage("Sem anúncios"),
@@ -116,6 +118,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Você abre o mundo com um buraco no cérebro"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("INICIAR NOVAMENTE"),
     "store" : MessageLookupByLibrary.simpleMessage("LOJA"),
+    "storyMode" : MessageLookupByLibrary.simpleMessage("Modo história"),
     "terms" : MessageLookupByLibrary.simpleMessage("Termos de Serviço"),
     "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
     "underDevelopment" : MessageLookupByLibrary.simpleMessage("Em desenvolvimento…"),
@@ -130,6 +133,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Qual das seguintes funções você deseja?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Resposta errada!")
   };
 }

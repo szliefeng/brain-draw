@@ -882,6 +882,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Which of the following functions do you want?`
+  String get whichOfTheFollowingFunctionsDoYouWant {
+    return Intl.message(
+      'Which of the following functions do you want?',
+      name: 'whichOfTheFollowingFunctionsDoYouWant',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Multiplayer mode`
+  String get multiplayerMode {
+    return Intl.message(
+      'Multiplayer mode',
+      name: 'multiplayerMode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Story mode`
+  String get storyMode {
+    return Intl.message(
+      'Story mode',
+      name: 'storyMode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Need both`
+  String get needBoth {
+    return Intl.message(
+      'Need both',
+      name: 'needBoth',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

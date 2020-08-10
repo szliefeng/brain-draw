@@ -76,6 +76,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Просто нарисуйте, что \nотсутствует"),
     "loading" : MessageLookupByLibrary.simpleMessage("загрузка ..."),
     "lock_tip" : m4,
+    "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Многопользовательский режим"),
+    "needBoth" : MessageLookupByLibrary.simpleMessage("Нужны оба"),
     "network_error" : MessageLookupByLibrary.simpleMessage("Сеть недоступна"),
     "next" : MessageLookupByLibrary.simpleMessage("СЛЕДУЮЩИЙ"),
     "noAds" : MessageLookupByLibrary.simpleMessage("Нет рекламы"),
@@ -111,6 +113,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Вы открываете мир с дырой в мозгу"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("НАЧАТЬ СНОВА"),
     "store" : MessageLookupByLibrary.simpleMessage("МАГАЗИН"),
+    "storyMode" : MessageLookupByLibrary.simpleMessage("Режим истории"),
     "successfully" : MessageLookupByLibrary.simpleMessage("Успешно сохранено!"),
     "terms" : MessageLookupByLibrary.simpleMessage("Условия предоставления услуг"),
     "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
@@ -125,6 +128,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Какие из следующих функций вам нужны?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Неправильный ответ!")
   };
 }

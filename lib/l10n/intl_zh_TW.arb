@@ -83,5 +83,9 @@
   "underDevelopment": "正在開發中…",
   "signIn": "签到",
   "signInIndexDay": "{index} 天",
-  "open": "打開"
+  "open": "打開",
+  "whichOfTheFollowingFunctionsDoYouWant": "您需要以下哪些功能？",
+  "multiplayerMode": "多人遊戲模式",
+  "storyMode": "故事模式",
+  "needBoth": "同時需要"
 }

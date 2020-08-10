@@ -78,6 +78,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Simplemente dibuja lo que \ndesaparecido"),
     "loading" : MessageLookupByLibrary.simpleMessage("cargando ..."),
     "lock_tip" : m4,
+    "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Modo multijugador"),
+    "needBoth" : MessageLookupByLibrary.simpleMessage("Necesito ambos"),
     "network_error" : MessageLookupByLibrary.simpleMessage("Red no disponible"),
     "next" : MessageLookupByLibrary.simpleMessage("siguiente"),
     "noAds" : MessageLookupByLibrary.simpleMessage("Sin anuncios"),
@@ -116,6 +118,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Abres el mundo con un agujero cerebral"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("COMIENCE DE NUEVO"),
     "store" : MessageLookupByLibrary.simpleMessage("TIENDA"),
+    "storyMode" : MessageLookupByLibrary.simpleMessage("Modo historia"),
     "successfully" : MessageLookupByLibrary.simpleMessage("¡Guardado exitosamente!"),
     "terms" : MessageLookupByLibrary.simpleMessage("Términos de servicio"),
     "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
@@ -131,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("¿Cuál de las siguientes funciones desea?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("¡Respuesta incorrecta!")
   };
 }

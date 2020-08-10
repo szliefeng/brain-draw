@@ -83,5 +83,9 @@
   "underDevelopment": "Giữ nguyên…",
   "signIn": "ký tên",
   "signInIndexDay": "{index} ngày",
-  "open": "mở"
+  "open": "mở",
+  "whichOfTheFollowingFunctionsDoYouWant": "Bạn muốn chức năng nào sau đây?",
+  "multiplayerMode": "Chế độ nhiều người chơi",
+  "storyMode": "Chế độ câu chuyện",
+  "needBoth": "Cần cả hai"
 }

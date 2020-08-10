@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
+import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
@@ -51,7 +52,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   GameDrawAnswerModel gameDrawAnswerModel;
 
   RemoteConfigModel remoteConfigModel;
-  
+
   GameTestModeModel gameTestModeModel;
 
   ///关卡
@@ -142,8 +143,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       return;
     }
     //当在第四关的时候要弹出一个去评价的弹窗。
-    if (_customsPass == 3) {
+    if (_customsPass == 3 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showRatingDialog)) {
       await showRatingDialog(context);
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showRatingDialog);
+    }
+    //当在第6关的时候弹出一个统计用户选择模式的弹窗。
+    if (_customsPass == 5 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showSelectModeDialog) && remoteConfigModel.openModeStatistics) {
+      await showSelectModeStatisticalDialog(context);
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showSelectModeDialog);
     }
 
     //恢复默认配置，并且加载下一关的数据
@@ -182,7 +189,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///检查结果
   void _checkResult(List recognitions) async {
     gameTestModeModel.testCheckResult(context, _gameProfile, recognitions);
-    
+
     List list = recognitions.map((result) => result['label']).toList().cast();
     debugPrint("list --> $list");
 

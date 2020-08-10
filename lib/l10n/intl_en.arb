@@ -83,5 +83,9 @@
   "underDevelopment": "Under development…",
   "signIn": "Sign in",
   "signInIndexDay": "{index} DAY",
-  "open": "open"
+  "open": "open",
+  "whichOfTheFollowingFunctionsDoYouWant": "Which of the following functions do you want?",
+  "multiplayerMode": "Multiplayer mode",
+  "storyMode": "Story mode",
+  "needBoth": "Need both"
 }

@@ -83,5 +83,9 @@
   "underDevelopment": "В разработке…",
   "signIn": "подписать",
   "signInIndexDay": "{index} день",
-  "open": "открыто"
+  "open": "открыто",
+  "whichOfTheFollowingFunctionsDoYouWant": "Какие из следующих функций вам нужны?",
+  "multiplayerMode": "Многопользовательский режим",
+  "storyMode": "Режим истории",
+  "needBoth": "Нужны оба"
 }

@@ -30,6 +30,8 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int get defaultsRewardedNum => _remoteConfig.getInt("default_rewarded_num");
 
+  bool get openModeStatistics => _remoteConfig.getBool("open_mode_statistics");
+
   Timer _timer;
 
   Random _random;
@@ -50,7 +52,8 @@ class RemoteConfigModel extends ChangeNotifier {
       "no_tip_time": 20,
       //多少时间后关闭这个奖励label
       "countdown_time": 10,
-      "default_rewarded_num" : 2
+      "default_rewarded_num" : 2,
+      "open_mode_statistics" : true
     });
     try {
       await _remoteConfig.fetch();
@@ -66,7 +69,7 @@ class RemoteConfigModel extends ChangeNotifier {
 
   ///是否是在配置的关卡中
   void configLevel(BuildContext context, int level) {
-    debugPrint("configLevels --> ${configLevels.toString()} noTipTime--> $noTipTime countdownTime --> $countdownTime");
+    debugPrint("configLevels --> ${configLevels.toString()} noTipTime--> $noTipTime countdownTime --> $countdownTime default_rewarded_num --> $defaultsRewardedNum open_mode_statistics--> $openModeStatistics");
 
     if (_remoteConfig == null) {
       debugPrint("remoteConfig is null");

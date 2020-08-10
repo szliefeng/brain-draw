@@ -83,5 +83,9 @@
   "underDevelopment": "開発中で…",
   "signIn": "サインイン",
   "signInIndexDay": "{index} 日",
-  "open": "開いた"
+  "open": "開いた",
+  "whichOfTheFollowingFunctionsDoYouWant": "次の機能のうちどれが必要ですか？",
+  "multiplayerMode": "マルチプレイヤーモード",
+  "storyMode": "ストーリーモード",
+  "needBoth": "両方が必要"
 }

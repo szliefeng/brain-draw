@@ -107,6 +107,7 @@ flutter:
     - assets/images/sign_in_7_day_signin_bg.png
     - assets/images/level_list_mark.png
     - assets/images/home_play_key.png
+    - assets/images/mode_select_dialog_bg.png
     - assets/images/sign_in_obtain_tick.png
     - assets/images/level_list_lock_top_bg.png
     - assets/images/store_back.png
@@ -140,6 +141,7 @@ flutter:
     - assets/images/store_bottom_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/game_level_title_bg.png
+    - assets/images/mode_select_pic.png
     - assets/images/reward_label_light.png
     - assets/images/reawrd_label_tv.png
     - assets/images/tutorial_light.png
@@ -161,6 +163,7 @@ flutter:
     - assets/images/setting_language_pic.png
     - assets/images/setting_language_bg.png
     - assets/images/store_bg.png
+    - assets/images/mode_select_button_bg.png
     - assets/images/rating_dialog_bg.png
     - assets/images/no_more_tips.png
     - assets/images/sign_in_bg.png

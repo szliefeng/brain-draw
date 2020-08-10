@@ -78,6 +78,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Just draw what\'s \nmissing"),
     "loading" : MessageLookupByLibrary.simpleMessage("loading..."),
     "lock_tip" : m4,
+    "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Multiplayer mode"),
+    "needBoth" : MessageLookupByLibrary.simpleMessage("Need both"),
     "network_error" : MessageLookupByLibrary.simpleMessage("Network Unavailable"),
     "next" : MessageLookupByLibrary.simpleMessage("NEXT"),
     "noAds" : MessageLookupByLibrary.simpleMessage("No ads"),
@@ -116,6 +118,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("You open world with brain-hole"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("START AGAIN"),
     "store" : MessageLookupByLibrary.simpleMessage("STORE"),
+    "storyMode" : MessageLookupByLibrary.simpleMessage("Story mode"),
     "successfully" : MessageLookupByLibrary.simpleMessage("Successfully saved!"),
     "terms" : MessageLookupByLibrary.simpleMessage("Terms of Service"),
     "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
@@ -131,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Which of the following functions do you want?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Wrong answer!")
   };
 }

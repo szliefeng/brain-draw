@@ -78,6 +78,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("빠진 것을 그립니다"),
     "loading" : MessageLookupByLibrary.simpleMessage("로드 중 ..."),
     "lock_tip" : m4,
+    "multiplayerMode" : MessageLookupByLibrary.simpleMessage("멀티 플레이어 모드"),
+    "needBoth" : MessageLookupByLibrary.simpleMessage("둘 다 필요"),
     "network_error" : MessageLookupByLibrary.simpleMessage("네트워크를 사용할 수 없음"),
     "next" : MessageLookupByLibrary.simpleMessage("다음"),
     "noAds" : MessageLookupByLibrary.simpleMessage("광고 없음"),
@@ -116,6 +118,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("당신은 두뇌 구멍으로 세상을 엽니 다"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("다시 시작"),
     "store" : MessageLookupByLibrary.simpleMessage("저장"),
+    "storyMode" : MessageLookupByLibrary.simpleMessage("스토리 모드"),
     "successfully" : MessageLookupByLibrary.simpleMessage("성공적으로 저장되었습니다!"),
     "terms" : MessageLookupByLibrary.simpleMessage("서비스 약관"),
     "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
@@ -131,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("다음 중 원하는 기능은 무엇입니까?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("답이 잘못되었습니다!")
   };
 }
