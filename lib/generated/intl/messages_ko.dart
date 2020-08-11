@@ -73,6 +73,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "go" : MessageLookupByLibrary.simpleMessage("스타트"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("가자"),
     "iCan" : MessageLookupByLibrary.simpleMessage("저 할 수 있어요!"),
+    "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("나는 레벨을 통과했습니다. 누가 더 똑똑한 지보세요!"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("초대 편지"),
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("빠진 것을 그립니다"),

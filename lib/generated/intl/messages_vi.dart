@@ -73,6 +73,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "go" : MessageLookupByLibrary.simpleMessage("đi"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("Đi chơi"),
     "iCan" : MessageLookupByLibrary.simpleMessage("TÔI CÓ THỂ!"),
+    "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("Tôi đã vượt qua màn chơi, xem ai thông minh hơn!"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("THƯ VIỆN ĐẦU TƯ"),
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Chỉ cần vẽ những gì\ncòn thiếu"),

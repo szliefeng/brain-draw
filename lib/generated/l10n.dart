@@ -922,6 +922,16 @@ class S {
       args: [],
     );
   }
+
+  /// `I have passed the level, see who is smarter!`
+  String get iHavePassedTheLevelSeeWhoIsSmarter {
+    return Intl.message(
+      'I have passed the level, see who is smarter!',
+      name: 'iHavePassedTheLevelSeeWhoIsSmarter',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

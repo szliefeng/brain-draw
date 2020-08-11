@@ -73,6 +73,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "go" : MessageLookupByLibrary.simpleMessage("Aller"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("Va jouer"),
     "iCan" : MessageLookupByLibrary.simpleMessage("JE PEUX!"),
+    "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("J\'ai passé le niveau, voyez qui est le plus intelligent!"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("LETTRE D\'INVITATION"),
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Dessinez simplement ce \nqui est manquant"),

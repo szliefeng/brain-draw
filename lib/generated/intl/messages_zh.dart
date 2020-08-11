@@ -73,6 +73,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "go" : MessageLookupByLibrary.simpleMessage("开始"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("去玩"),
     "iCan" : MessageLookupByLibrary.simpleMessage("我可以!"),
+    "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("我已经通过了关卡，看谁更聪明！"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("邀请函"),
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("仅仅只需要画出\n被隐藏的部分."),

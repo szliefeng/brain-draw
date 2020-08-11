@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:bestBrain/dialog/loading_dialog.dart';
+import 'package:esys_flutter_share/esys_flutter_share.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'dart:ui' as ui;
 import 'package:path_provider/path_provider.dart';
@@ -150,46 +153,15 @@ class ImageUtils {
     return await pictureRecorder.endRecording().toImage(image.width, image.height);
   }
 
-  ///给图片加水印
-  static Future<ui.Image> addWatermark(
-      BuildContext context, ui.Image image, ui.Image watermarkImage, Offset rbOffset) async {
-    int imageWidth = image.width;
-    int imageHeight = image.height;
+  static Future shareImage(BuildContext context,GlobalKey repaintKey) async {
+    showLoadingDialog(context);
+    RenderRepaintBoundary boundary = repaintKey.currentContext.findRenderObject();
+    var image = await boundary.toImage(pixelRatio: ui.window.devicePixelRatio);
 
-    double scale = imageWidth / 1080;
-
-    double targetWidth = watermarkImage.width * scale;
-    double targetHeight = watermarkImage.height * scale;
-
-    ui.PictureRecorder recorder = ui.PictureRecorder();
-    Canvas canvas = Canvas(recorder);
-    Paint paint = Paint()..isAntiAlias = true;
-    canvas.drawImage(image, Offset.zero, paint);
-    canvas.drawImageRect(
-        watermarkImage,
-        Rect.fromLTWH(
-          0,
-          0,
-          watermarkImage.width.toDouble(),
-          watermarkImage.height.toDouble(),
-        ),
-        Rect.fromLTWH(
-          imageWidth - targetWidth - rbOffset.dx,
-          imageHeight - targetHeight - rbOffset.dy,
-          targetWidth.toDouble(),
-          targetHeight.toDouble(),
-        ),
-        paint);
-
-    image.dispose();
-    watermarkImage.dispose();
-
-    var picture = recorder.endRecording();
-
-    ui.Image resultImage = await picture.toImage(imageWidth, imageHeight);
-
-    picture.dispose();
-
-    return resultImage;
+    var byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    await Share.file('ImgText File', "brain_draw_level.png", byteData.buffer.asUint8List(), 'image/png',
+        text: 'share file.');
+    Navigator.of(context).pop();
   }
+
 }

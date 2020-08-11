@@ -46,7 +46,9 @@ class MaterialView extends StatefulWidget {
 
   final bool isGameCorrect;
 
-  MaterialView(this._gameProfileBean, this.isGameCorrect);
+  final bool isPause;
+
+  MaterialView(this._gameProfileBean, this.isGameCorrect,{this.isPause = false});
 
   @override
   _MaterialViewState createState() => _MaterialViewState();
@@ -72,6 +74,7 @@ class _MaterialViewState extends State<MaterialView> {
             widget._gameProfileBean?.animationEffect,
             alignment: Alignment.center,
             fit: BoxFit.contain,
+            isPaused: widget.isPause,
             animation: widget.isGameCorrect ? "2" : "1",
           )
         : AnimatedSwitcher(
