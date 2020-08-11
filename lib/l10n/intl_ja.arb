@@ -88,5 +88,6 @@
   "multiplayerMode": "マルチプレイヤーモード",
   "storyMode": "ストーリーモード",
   "needBoth": "両方が必要",
-  "iHavePassedTheLevelSeeWhoIsSmarter": "私はレベルを通過しました、誰がより賢いか見てください！"
+  "iHavePassedTheLevelSeeWhoIsSmarter": "合格しました、合格できますか？",
+  "draw": "ドロー"
 }

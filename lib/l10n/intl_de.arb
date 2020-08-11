@@ -88,5 +88,6 @@
   "multiplayerMode": "Mehrspielermodus",
   "storyMode": "Geschichtsmodus",
   "needBoth": "Brauche beides",
-  "iHavePassedTheLevelSeeWhoIsSmarter": "Ich habe das Level bestanden, wer ist schlauer!"
+  "iHavePassedTheLevelSeeWhoIsSmarter": "Ich habe bestanden, kannst du bestehen?",
+  "draw": "Malerei"
 }

@@ -88,5 +88,6 @@
   "multiplayerMode": "多人遊戲模式",
   "storyMode": "故事模式",
   "needBoth": "同時需要",
-  "iHavePassedTheLevelSeeWhoIsSmarter": "我已經通過了關卡，看誰更聰明！"
+  "iHavePassedTheLevelSeeWhoIsSmarter": "我已經通過了,你能通過嗎?",
+  "draw": "畫"
 }

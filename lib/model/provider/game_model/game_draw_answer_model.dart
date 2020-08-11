@@ -1,3 +1,4 @@
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
@@ -56,6 +57,8 @@ class GameDrawAnswerModel extends ChangeNotifier {
     debugPrint("gameProfile --> ${gameProfileBean.umentTag}");
     rangeBoxPath = parseSvgPathData(pathRangeBox);
     _initParagraph(gameProfileBean, context);
+    //加载答案
+    loadTipAnswer(gameProfileBean);
   }
 
   Future loadTipAnswer(GameProfileBean gameProfileBean) async {
@@ -67,9 +70,12 @@ class GameDrawAnswerModel extends ChangeNotifier {
     });
   }
 
-  Future loadTitleExplain(GameProfileBean gameProfileBean, BuildContext context) async {
-    titleExplain = await TranslationHelper.translationTitle(context, gameProfileBean.umentTag);
-    debugPrint("titleExplain --> $titleExplain");
+  Future _loadTitleExplain(GameProfileBean gameProfileBean, BuildContext context) async {
+    if(gameProfileBean.animationEffect == null){
+      titleExplain = "${S.of(context).draw} $translateAnswer";
+    }else{
+      titleExplain = await TranslationHelper.translationTitle(context, gameProfileBean.umentTag);
+    }
     notifyListeners();
   }
 
@@ -80,6 +86,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   void _initParagraph(GameProfileBean gameProfileBean, BuildContext context) async {
     translateAnswer = await TranslationHelper.translation(context, gameProfileBean.answer[0]);
+    await _loadTitleExplain(gameProfileBean, context);
     textLength = getTextLength(context);
     ui.ParagraphBuilder pb = ui.ParagraphBuilder(ui.ParagraphStyle(
       textAlign: TextAlign.center,
@@ -97,7 +104,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   }
 
   void drawRange(ui.Canvas canvas, GameModel gameModel) {
-    if (gameModel?.gameProfile != null && (gameModel?.hintCount == 2)) {
+    if (gameModel?.gameProfile != null && (gameModel?.hintCount == 2) && gameModel.gameProfile.animationEffect != null) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
@@ -132,7 +139,6 @@ class GameDrawAnswerModel extends ChangeNotifier {
     }
   }
 
-  ///TODO 当前版本第二次提示时显示
   void drawAnswer(ui.Canvas canvas, GameModel gameModel) {
     if (tipAnswerImage != null &&
         gameModel?.gameStatus != GameStatus.correct &&

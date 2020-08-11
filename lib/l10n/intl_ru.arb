@@ -88,5 +88,6 @@
   "multiplayerMode": "Многопользовательский режим",
   "storyMode": "Режим истории",
   "needBoth": "Нужны оба",
-  "iHavePassedTheLevelSeeWhoIsSmarter": "Я прошел уровень, посмотрите кто умнее!"
+  "iHavePassedTheLevelSeeWhoIsSmarter": "Я прошел, ты можешь пройти?",
+  "draw": "привлечь"
 }

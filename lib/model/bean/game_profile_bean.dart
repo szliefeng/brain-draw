@@ -58,6 +58,8 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black),
   GameProfileBean(["line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A)),
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595)),
+  GameProfileBean(["umbrella"], "umbrella", null, RectScope(52, 87, 255, 255), "assets/answers/umbrella.png", Color(0xffFFD800)),
+
   GameProfileBean(["moon", "circle"], "moon", "assets/animations/moon.flr", RectScope(19, 47, 255, 255), "assets/answers/moon.png", Color(0xffFFD800)),
   /// 5
   GameProfileBean(["shower curtain","square","jail"],"shower_curtain","assets/animations/shower_curtain_normal.png",RectScope(53, 63, 255, 255),"assets/answers/shower_curtain.png",Color(0xffD98755)),

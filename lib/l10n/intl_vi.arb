@@ -88,5 +88,6 @@
   "multiplayerMode": "Chế độ nhiều người chơi",
   "storyMode": "Chế độ câu chuyện",
   "needBoth": "Cần cả hai",
-  "iHavePassedTheLevelSeeWhoIsSmarter": "Tôi đã vượt qua màn chơi, xem ai thông minh hơn!"
+  "iHavePassedTheLevelSeeWhoIsSmarter": "Tôi đã vượt qua, bạn có thể vượt qua?",
+  "draw": "vẽ tranh"
 }

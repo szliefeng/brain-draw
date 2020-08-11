@@ -88,5 +88,6 @@
   "multiplayerMode": "Modo multijogador",
   "storyMode": "Modo história",
   "needBoth": "Precisa de ambos",
-  "iHavePassedTheLevelSeeWhoIsSmarter": "Passei de nível, veja quem é mais inteligente!"
+  "iHavePassedTheLevelSeeWhoIsSmarter": "Eu passei, você pode passar?",
+  "draw": "desenhar"
 }

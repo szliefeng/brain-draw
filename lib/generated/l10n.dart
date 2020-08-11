@@ -923,11 +923,21 @@ class S {
     );
   }
 
-  /// `I have passed the level, see who is smarter!`
+  /// `I have passed, can you pass?`
   String get iHavePassedTheLevelSeeWhoIsSmarter {
     return Intl.message(
-      'I have passed the level, see who is smarter!',
+      'I have passed, can you pass?',
       name: 'iHavePassedTheLevelSeeWhoIsSmarter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `draw`
+  String get draw {
+    return Intl.message(
+      'draw',
+      name: 'draw',
       desc: '',
       args: [],
     );

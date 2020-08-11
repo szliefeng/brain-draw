@@ -88,5 +88,6 @@
   "multiplayerMode": "Multiplayer mode",
   "storyMode": "Story mode",
   "needBoth": "Need both",
-  "iHavePassedTheLevelSeeWhoIsSmarter": "I have passed the level, see who is smarter!"
+  "iHavePassedTheLevelSeeWhoIsSmarter": "I have passed, can you pass?",
+  "draw": "draw"
 }

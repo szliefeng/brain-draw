@@ -258,6 +258,26 @@ class PaintBoardModel with ChangeNotifier {
     return image;
   }
 
+  Future<ui.Image> getDrawImage(GlobalKey paintKey) async {
+    //把点的数据缩放到200x200，然后缩放画布，输出28x28的image
+    var size = paintKey.currentContext.size;
+    var imageSize = max(size.width,size.height);
+
+    Path path = _getPath(imageSize.toInt(), _strokeWidth);
+
+    ui.PictureRecorder recorder = ui.PictureRecorder();
+    Canvas canvas = Canvas(recorder);
+    canvas.drawPath(path, _strokePaint);
+    canvas.drawPath(path, _paint);
+    var picture = recorder.endRecording();
+    ui.Image image = await picture.toImage(imageSize.toInt(), imageSize.toInt());
+
+    picture?.dispose();
+    picture = null;
+
+    return image;
+  }
+
   //把点的数据缩放到指定大小， 返回path，周围留空 线的宽度
   Path _getPath(int imageSize, double strokeWidth) {
     double width = _maxX - _minX;

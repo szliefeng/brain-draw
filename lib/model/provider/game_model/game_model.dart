@@ -25,6 +25,7 @@ import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:oktoast/oktoast.dart';
 
 import 'package:provider/provider.dart';
@@ -68,6 +69,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   final GlobalKey gameEffectKey = GlobalKey();
 
+  Uint8List userDrawImage;
+
   Timer _timer;
 
   BuildContext context;
@@ -106,6 +109,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     }
 
+    userDrawImage = null;
+
     _gameProfile = gameProfileList[_customsPass];
 
     //事件
@@ -121,11 +126,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     paintBoardModel.color = _gameProfile.drawColor;
     notifyListeners();
 
-    //加载标题
-    gameDrawAnswerModel.loadTitleExplain(_gameProfile, context);
-    //加载答案
-    await gameDrawAnswerModel.loadTipAnswer(_gameProfile);
-
     //第三关
     _timer = Timer(Duration(milliseconds: 1000), () {
       GameHelper.showDefaultRewardDialog(context, _customsPass);
@@ -135,6 +135,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if (_hintCount == hintCountConfig) {
       remoteConfigModel.configLevel(context, _customsPass + 1);
     }
+
+    if(_gameProfile.animationEffect != null){
+      _hintCount = hintCountConfig;
+    }else{
+      _hintCount = hintCountConfig - 1;
+    }
+
   }
 
   ///下一个关卡
@@ -161,7 +168,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       _showTipTutorial();
     });
 
-    _hintCount = hintCountConfig;
     onClear();
     paintBoardModel.lock = false;
   }
@@ -200,7 +206,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///显示识别后的结果
-  void _showResult(List result) {
+  void _showResult(List result) async {
     bool isContains = GameHelper.isContainsAnswer(result,_gameProfile);
 
     if (TEST_DETECT) {
@@ -208,12 +214,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     } else {
       if (isContains) {
         ///表示答案正确
-        FlutterUmplus.finishLevel("${_gameProfile.umentTag}");
+        successLevelDotEvent();
+        await _getEmptyLevelUserDrawImage();
         _gameStatus = GameStatus.correct;
         paintBoardModel.lock = true;
-        _hintCount = hintCountConfig;
         onClear();
         gameDrawAnswerModel.passLevel();
+        notifyListeners();
 
         GameHelper.saveCustomsPass(pass: selectLevel);
         selectLevel = null;
@@ -234,6 +241,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     gameDrawTipModel.drawTipStatus = DrawTipStatus.noTip;
   }
 
+  Future _getEmptyLevelUserDrawImage() async {
+    if (_gameProfile.animationEffect == null) {
+      var image = await paintBoardModel.getDrawImage(gameEffectKey);
+      var byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+      userDrawImage = byteData.buffer.asUint8List();
+    }
+  }
+
   ///底部清除按钮
   void onBottomClear(BuildContext context, FlareControls controls) {
     MusicPlayUtil.playButtonMusic(context);
@@ -246,9 +261,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     controls.play("xiangpica", mixSeconds: 0.0);
   }
 
-  void onShare(BuildContext context){
+  void onShare(BuildContext context) {
     MusicPlayUtil.playButtonMusic(context);
-    showShareDialog(context,_gameProfile);
+    if (_gameProfile.animationEffect == null) {
+      showShareDialog(context, image: userDrawImage);
+    }else{
+      showShareDialog(context, gameProfileBean: _gameProfile);
+    }
   }
 
   ///返回按钮

@@ -99,7 +99,7 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                showShareDialog(context,gameProfileList[0]);
+                showShareDialog(context,gameProfileBean:gameProfileList[0]);
               },
               child: Text("share dialog"),
             ),

@@ -21,7 +21,12 @@ class _GameMaterialViewWidgetState extends State<GameMaterialViewWidget> {
 //        MusicPlayUtil.onceVibration(context);
 //      }
       return model.gameProfile?.animationEffect == null
-          ? SizedBox.shrink()
+          ? Container(
+              key: model.gameEffectKey,
+              alignment: Alignment.center,
+              padding: EdgeInsets.all(30),
+              child: model.userDrawImage == null ? null :Image.memory(model.userDrawImage),
+            )
           : AnimatedSwitcher(
               key: model.gameEffectKey,
               transitionBuilder: (child, transitions) {
@@ -48,7 +53,7 @@ class MaterialView extends StatefulWidget {
 
   final bool isPause;
 
-  MaterialView(this._gameProfileBean, this.isGameCorrect,{this.isPause = false});
+  MaterialView(this._gameProfileBean, this.isGameCorrect, {this.isPause = false});
 
   @override
   _MaterialViewState createState() => _MaterialViewState();
@@ -70,33 +75,33 @@ class _MaterialViewState extends State<MaterialView> {
   @override
   Widget build(BuildContext context) {
     return _isFlrAnimation(widget._gameProfileBean?.animationEffect)
-        ? FlareActor(
-            widget._gameProfileBean?.animationEffect,
-            alignment: Alignment.center,
-            fit: BoxFit.contain,
-            isPaused: widget.isPause,
-            animation: widget.isGameCorrect ? "2" : "1",
-          )
-        : AnimatedSwitcher(
-            duration: Duration(milliseconds: 150),
-            transitionBuilder: (child, transitions) {
-              return FadeTransition(
-                opacity: transitions,
-                child: child,
-              );
-            },
-            child: Container(
-              key: ValueKey(widget.isGameCorrect
-                  ? _replaceEffect(widget._gameProfileBean?.animationEffect)
-                  : widget._gameProfileBean?.animationEffect),
-              child: Image.asset(
-                  widget.isGameCorrect
+            ? FlareActor(
+                widget._gameProfileBean?.animationEffect,
+                alignment: Alignment.center,
+                fit: BoxFit.contain,
+                isPaused: widget.isPause,
+                animation: widget.isGameCorrect ? "2" : "1",
+              )
+            : AnimatedSwitcher(
+                duration: Duration(milliseconds: 150),
+                transitionBuilder: (child, transitions) {
+                  return FadeTransition(
+                    opacity: transitions,
+                    child: child,
+                  );
+                },
+                child: Container(
+                  key: ValueKey(widget.isGameCorrect
                       ? _replaceEffect(widget._gameProfileBean?.animationEffect)
-                      : widget._gameProfileBean?.animationEffect,
-                  fit: BoxFit.contain,
-                  gaplessPlayback: true,
-                  alignment: Alignment.center),
-            ),
-          );
+                      : widget._gameProfileBean?.animationEffect),
+                  child: Image.asset(
+                      widget.isGameCorrect
+                          ? _replaceEffect(widget._gameProfileBean?.animationEffect)
+                          : widget._gameProfileBean?.animationEffect,
+                      fit: BoxFit.contain,
+                      gaplessPlayback: true,
+                      alignment: Alignment.center),
+                ),
+              );
   }
 }
