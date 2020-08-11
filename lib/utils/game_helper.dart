@@ -214,7 +214,7 @@ class GameHelper {
           }
         }
         rotatedImage.dispose();
-      }else{
+      } else {
         recognitionList = recognitions;
       }
     }
@@ -236,4 +236,30 @@ class GameHelper {
 
     return isContains;
   }
+
+  ///是否是故事关卡
+  static GameStoryBean isStoryLevel(dynamic bean) {
+    if(bean is GameStoryBean){
+      return bean;
+    }else{
+      return null;
+    }
+  }
+
+  static GameProfileBean getGameProfileBean(dynamic bean) {
+    if (bean is GameProfileBean) {
+      return bean;
+    } else if (bean is GameStoryBean) {
+      return bean.profileList[0];
+    }
+  }
+
+  static String getGameProfileTitle(dynamic bean){
+    if(bean is GameStoryBean){
+      return "故事模式";
+    }else if(bean is GameProfileBean){
+      return bean.answer.toString();
+    }
+  }
+
 }

@@ -7,6 +7,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
@@ -141,6 +142,9 @@ class LevelList extends StatefulWidget {
 }
 
 class _LevelListState extends State<LevelList> {
+
+
+
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
@@ -157,7 +161,7 @@ class _LevelListState extends State<LevelList> {
                 height: 50,
                 alignment: Alignment.center,
                 child: Text(
-                  "level ${index + 1}   ${gameProfileList[index].answer.toString()}",
+                  "level ${index + 1}   ${GameHelper.getGameProfileTitle(gameProfileList[index])}",
                   style: TextStyle(fontSize: 20, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                 ),
               ),
