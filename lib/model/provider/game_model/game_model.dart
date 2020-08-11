@@ -7,6 +7,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
+import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
@@ -243,6 +244,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     onClear();
     notifyListeners();
     controls.play("xiangpica", mixSeconds: 0.0);
+  }
+
+  void onShare(BuildContext context){
+    MusicPlayUtil.playButtonMusic(context);
+    showShareDialog(context,_gameProfile);
   }
 
   ///返回按钮

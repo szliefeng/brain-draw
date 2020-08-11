@@ -135,6 +135,13 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["tooth",],"tooth_people","assets/animations/tooth_people_normal.png",RectScope(79, 84, 176, 176),"assets/answers/tooth_people.png",Color(0xffFFFCC0),rangeTextColor: Colors.black),
   GameProfileBean(["pliers",],"pliers","assets/animations/pliers_normal.png",RectScope(32, 71, 255, 255),"assets/answers/pliers.png",Color(0xffBCD0CE),rangeTextColor: Colors.black),
   GameProfileBean(["cloud",], "cloud", "assets/animations/cloud_normal.png", RectScope(105, 0, 255, 255), "assets/answers/cloud.png", Color(0xffEAEAEA),rangeTextColor: Colors.black),
+
+  GameProfileBean(["dishwasher",],"dishwasher","assets/animations/dishwasher_normal.png",RectScope(22, 150, 255, 255),"assets/answers/dishwasher.png",Color(0xffD0E9F5),rangeTextColor: Colors.black),
+  GameProfileBean(["eraser",],"eraser","assets/animations/eraser_normal.png",RectScope(48, 16, 176, 176),"assets/answers/eraser.png",Color(0xffF0D6B1),rangeTextColor: Colors.black),
+  GameProfileBean(["lightning",],"lightning_rob","assets/animations/lightning_rob_normal.png",RectScope(103, 75, 176, 176),"assets/answers/lightning_rob.png",Color(0xffFFE200),rangeTextColor: Colors.black),
+  GameProfileBean(["computer mouse","mouse"],"mouse_computer","assets/animations/mouse_computer_normal.png",RectScope(172, 247, 176, 176),"assets/answers/mouse_computer.png",Color(0xffABBEDB),rangeTextColor: Colors.black),
+  GameProfileBean(["rain",],"rain_ball","assets/animations/rain_ball_normal.png",RectScope(84, 4, 255, 255),"assets/answers/rain_ball.png",Color(0xff8FDAFF)),
+  GameProfileBean(["sun",],"sun_vampire","assets/animations/sun_vampire_normal.png",RectScope(109, 5, 176, 176),"assets/answers/sun_vampire.png",Color(0xffFFA742)),
 //  GameProfileBean(["toe"], "toe", "assets/animations/toe_normal.png", RectScope(47, 238, 176, 176), "assets/answers/toe.png", Color(0xffffe2c0)),
 //  GameProfileBean(["shoe","flip flops"], "shoe", "assets/animations/shoe_normal.png", RectScope(129, 250, 176, 176), "assets/answers/shoe.png", Color(0xffbf8858)),
 //  GameProfileBean(["cup", "mug"], "cup", "assets/animations/cup.flr", RectScope(167, 119, 176, 176), "assets/answers/cup.png", Color(0xffFFB616)),

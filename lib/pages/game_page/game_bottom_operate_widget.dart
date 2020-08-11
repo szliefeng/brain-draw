@@ -1,7 +1,9 @@
 import 'dart:math';
 
+import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -79,16 +81,30 @@ class _NextLevelWidget extends StatelessWidget {
             offsetDuration: const Duration(milliseconds: 800),
             opacityDuration: const Duration(milliseconds: 600),
             period: 1.2,
-            child: ClickScaleWidget(
-                onTap: () async {
-                  MusicPlayUtil.playButtonMusic(context);
-                  await showInterstitialFuture(context);
-                  Provider.of<GameModel>(context, listen: false).nextLevel();
-                },
-                scale: 0.9,
-                height: 74,
-                width: 200,
-                child: Image.asset(R.assetsImagesNextLevel)),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                    ClickScaleWidget(
+                      width: 62,
+                      height: 62,
+                      onTap: (){
+                        Provider.of<GameModel>(context,listen: false).onShare(context);
+                      },
+                      child: Image.asset(R.assetsImagesGameShare),
+                    ),
+                    SizedBox(width: 11),
+                    ClickScaleWidget(
+                    onTap: () async {
+                      MusicPlayUtil.playButtonMusic(context);
+                      await showInterstitialFuture(context);
+                      Provider.of<GameModel>(context, listen: false).nextLevel();
+                    },
+                    scale: 0.9,
+                    height: 74,
+                    width: 158,
+                    child: Image.asset(R.assetsImagesNextLevel)),
+                  ],
+            ),
           ),
         ],
       ),

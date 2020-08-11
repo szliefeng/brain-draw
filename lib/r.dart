@@ -63,6 +63,8 @@ class R {
   static final String assetsImagesPromptDialogBg = 'assets/images/prompt_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_bg_pic.png)
   static final String assetsImagesSettingLanguageBgPic = 'assets/images/setting_language_bg_pic.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_share.png)
+  static final String assetsImagesGameShare = 'assets/images/game_share.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_buy.png)
   static final String assetsImagesStoreBuy = 'assets/images/store_buy.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_ban_gift.png)
