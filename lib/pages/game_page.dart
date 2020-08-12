@@ -121,7 +121,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                             child: GameMaterialViewWidget(),
                           ),
                           Align(
-                            alignment: Alignment(0.8, 0.1),
+                            alignment: Alignment(0.8, 0.0),
                             child: Selector<GameModel, bool>(
                                 selector: (context, model) => model.customsPass == 0 && !model.isGameStatusCorrect,
                                 builder: (context, isShow, child) => isShow
@@ -129,7 +129,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                                         child: HandTipWidget(),
                                         delay: Duration(milliseconds: 500),
                                       )
-                                    : Container()),
+                                    : SizedBox.shrink()),
                           ),
                         ],
                       )),
@@ -137,7 +137,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
               ),
               Selector<GameModel, bool>(selector: (context, model) => model.isGameStatusCorrect, builder: (context, isShow, child) => GameCongratulationsWidget()),
               if (isShow) operateWidget,
-              Overlay(key: GameHelper.overlayKey),
+              if (isShow) Overlay(key: GameHelper.overlayKey),
               PaintBoard(),
               if (!isShow) operateWidget,
               Positioned(
