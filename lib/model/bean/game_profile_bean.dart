@@ -144,18 +144,18 @@ final UnmodifiableListView<dynamic> gameProfileList = UnmodifiableListView<dynam
   GameProfileBean(["rain",],"rain_ball","assets/animations/rain_ball_normal.png",RectScope(101, 30, 220, 220),"assets/answers/rain_ball.png",Color(0xff8FDAFF)),
   GameProfileBean(["sun",],"sun_vampire","assets/animations/sun_vampire_normal.png",RectScope(109, 30, 176, 176),"assets/answers/sun_vampire.png",Color(0xffFFA742)),
 
-  GameProfileBean(["picture frame",],"picture_frame","assets/animations/picture_frame_normal.png",RectScope(59, 105, 255, 255),"assets/answers/picture_frame.png",Color(0xffF2D694),rangeTextColor: Colors.black),
-  GameProfileBean(["key",],"key","assets/animations/key_normal.png",RectScope(49, 106, 246, 246),"assets/answers/key.png",Color(0xffACC9F2)),
-  GameProfileBean(["cat",],"cat","assets/animations/cat_normal.png",RectScope(71, 175, 255, 255),"assets/answers/cat.png",Color(0xffFFAF69)),
-  GameProfileBean(["power outlet",],"power_outlet","assets/animations/power_outlet_normal.png",RectScope(152, 33, 176, 176),"assets/answers/power_outlet.png",Color(0xffC2DDED)),
-  GameProfileBean(["fire hydrant",],"fire_hydrant","assets/animations/fire_hydrant_normal.png",RectScope(101, 250, 176, 176),"assets/answers/fire_hydrant.png",Color(0xffDE5B47)),
-  GameProfileBean(["leaf",],"leaf","assets/animations/leaf_normal.png",RectScope(92, 236, 176, 176),"assets/answers/leaf.png",Color(0xff72BF71)),
-
-  GameStoryBean(profileList: [
-    GameProfileBean(["power outlet",],"power_outlet","assets/animations/power_outlet_normal.png",RectScope(152, 33, 176, 176),"assets/answers/power_outlet.png",Color(0xffC2DDED)),
-    GameProfileBean(["fire hydrant",],"fire_hydrant","assets/animations/fire_hydrant_normal.png",RectScope(101, 250, 176, 176),"assets/answers/fire_hydrant.png",Color(0xffDE5B47)),
-    GameProfileBean(["leaf",],"leaf","assets/animations/leaf_normal.png",RectScope(92, 236, 176, 176),"assets/answers/leaf.png",Color(0xff72BF71)),
-  ]),
+//  GameProfileBean(["picture frame",],"picture_frame","assets/animations/picture_frame_normal.png",RectScope(59, 105, 255, 255),"assets/answers/picture_frame.png",Color(0xffF2D694),rangeTextColor: Colors.black),
+//  GameProfileBean(["key",],"key","assets/animations/key_normal.png",RectScope(49, 106, 246, 246),"assets/answers/key.png",Color(0xffACC9F2)),
+//  GameProfileBean(["cat",],"cat","assets/animations/cat_normal.png",RectScope(71, 175, 255, 255),"assets/answers/cat.png",Color(0xffFFAF69)),
+//  GameProfileBean(["power outlet",],"power_outlet","assets/animations/power_outlet_normal.png",RectScope(152, 33, 176, 176),"assets/answers/power_outlet.png",Color(0xffC2DDED)),
+//  GameProfileBean(["fire hydrant",],"fire_hydrant","assets/animations/fire_hydrant_normal.png",RectScope(101, 250, 176, 176),"assets/answers/fire_hydrant.png",Color(0xffDE5B47)),
+//  GameProfileBean(["leaf",],"leaf","assets/animations/leaf_normal.png",RectScope(92, 236, 176, 176),"assets/answers/leaf.png",Color(0xff72BF71)),
+//
+//  GameStoryBean(profileList: [
+//    GameProfileBean(["power outlet",],"power_outlet","assets/animations/power_outlet_normal.png",RectScope(152, 33, 176, 176),"assets/answers/power_outlet.png",Color(0xffC2DDED)),
+//    GameProfileBean(["fire hydrant",],"fire_hydrant","assets/animations/fire_hydrant_normal.png",RectScope(101, 250, 176, 176),"assets/answers/fire_hydrant.png",Color(0xffDE5B47)),
+//    GameProfileBean(["leaf",],"leaf","assets/animations/leaf_normal.png",RectScope(92, 236, 176, 176),"assets/answers/leaf.png",Color(0xff72BF71)),
+//  ]),
 //  GameProfileBean(["toe"], "toe", "assets/animations/toe_normal.png", RectScope(47, 238, 176, 176), "assets/answers/toe.png", Color(0xffffe2c0)),
 //  GameProfileBean(["shoe","flip flops"], "shoe", "assets/animations/shoe_normal.png", RectScope(129, 250, 176, 176), "assets/answers/shoe.png", Color(0xffbf8858)),
 //  GameProfileBean(["cup", "mug"], "cup", "assets/animations/cup.flr", RectScope(167, 119, 176, 176), "assets/answers/cup.png", Color(0xffFFB616)),
