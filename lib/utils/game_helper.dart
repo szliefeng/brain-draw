@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
+import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -262,4 +264,24 @@ class GameHelper {
     }
   }
 
+  static Future level4showRatingDialog(int customPass,BuildContext context) async{
+    if (customPass == 3 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showRatingDialog)) {
+    await showRatingDialog(context);
+    AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showRatingDialog);
+    }
+  }
+
+  static Future level6showRatingDialog(int customPass,BuildContext context,bool openModeStatistics) async{
+    if (customPass == 5 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showSelectModeDialog) && openModeStatistics) {
+      await showSelectModeStatisticalDialog(context);
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showSelectModeDialog);
+    }
+  }
+
+  static Future level1TrackEvent(int customPass) async{
+    if (customPass == 0 && !await AdjustHelper.onlyOnceSp(AdjustHelper.open_level_1)) {
+    AdjustHelper.adjustTrackEvent(AdjustHelper.open_level_1);
+    AdjustHelper.setOnlyOnceSp(AdjustHelper.open_level_1);
+    }
+  }
 }

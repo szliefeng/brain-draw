@@ -4,8 +4,6 @@ import 'dart:ui' as ui;
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
-import 'package:bestBrain/dialog/rating_dialog.dart';
-import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -14,7 +12,6 @@ import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
@@ -51,7 +48,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   int _customsPass = 0;
 
   ///提示次数,下一关时自动重新设置，次数用完就不能继续提示。
-  int _hintCount = hintCountConfig;
+  int _hintCount;
 
   GameProfileBean _gameProfile;
 
@@ -121,15 +118,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     //事件
     FlutterUmplus.startLevel("${_gameProfile.umentTag}");
 
+    _hintCount = hintCountConfig;
+
     //设置画笔颜色
     paintBoardModel.color = _gameProfile.drawColor;
     notifyListeners();
 
     ///打点开启第一关
-    if (_customsPass == 0 && !await AdjustHelper.onlyOnceSp(AdjustHelper.open_level_1)) {
-      AdjustHelper.adjustTrackEvent(AdjustHelper.open_level_1);
-      AdjustHelper.setOnlyOnceSp(AdjustHelper.open_level_1);
-    }
+    GameHelper.level1TrackEvent(_customsPass);
 
     //第三关
     _timer = Timer(Duration(milliseconds: 1000), () {
@@ -139,12 +135,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     //配置特定关卡弹出的奖励label
     if (_hintCount == hintCountConfig) {
       remoteConfigModel.configLevel(context, _customsPass + 1);
-    }
-
-    if(_gameProfile.animationEffect != null){
-      _hintCount = hintCountConfig;
-    }else{
-      _hintCount = hintCountConfig - 1;
     }
 
     //加载范围框
@@ -161,21 +151,15 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       return;
     }
     //当在第四关的时候要弹出一个去评价的弹窗。
-    if (_customsPass == 3 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showRatingDialog)) {
-      await showRatingDialog(context);
-      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showRatingDialog);
-    }
+    GameHelper.level4showRatingDialog(_customsPass, context);
     //当在第6关的时候弹出一个统计用户选择模式的弹窗。
-    if (_customsPass == 5 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showSelectModeDialog) && remoteConfigModel.openModeStatistics) {
-      await showSelectModeStatisticalDialog(context);
-      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showSelectModeDialog);
-    }
+    GameHelper.level6showRatingDialog(_customsPass, context, remoteConfigModel.openModeStatistics);
 
     //恢复默认配置，并且加载下一关的数据
+    _hintCount = hintCountConfig;
     _gameStatus = GameStatus.normal;
     _loadGameProfile();
 
-    _hintCount = hintCountConfig;
     onClear();
     paintBoardModel.lock = false;
   }
@@ -229,11 +213,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         } else {
           _storySchedule = 0;
           await _getEmptyLevelUserDrawImage();
-          _gameStatus = GameStatus.correct;
           paintBoardModel.lock = true;
           _hintCount = hintCountConfig;
+          _gameStatus = GameStatus.correct;
+
           onClear();
           gameDrawAnswerModel.passLevel();
+          notifyListeners();
 
           GameHelper.saveCustomsPass(pass: selectLevel);
           selectLevel = null;
@@ -355,7 +341,15 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     ///去掉奖励label的显示
     remoteConfigModel.cancel();
 
-    _hintCount--;
+    if(_gameProfile.animationEffect == null){
+      if(_hintCount == hintCountConfig){
+        _hintCount = 1;
+      }else{
+        _hintCount = 0;
+      }
+    }else{
+      _hintCount--;
+    }
     gameDrawAnswerModel.notifyListeners();
 
     //提示成功后，状态不应该标注为错误，并且应该取消当前这次识别
@@ -392,9 +386,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _hintCount = hintCountConfig;
     onClear();
     gameDrawAnswerModel.passLevel();
-    _loadGameProfile();
     paintBoardModel.lock = false;
     _gameStatus = GameStatus.normal;
+    _loadGameProfile();
   }
 
   ///关卡失败时进行关卡统计
@@ -411,11 +405,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   _showTipTutorial() async {
-    paintBoardModel.lock = true;
-    _isShowTutorial = true;
-    notifyListeners();
     var spUtil = await SpUtil.instance;
     if (_customsPass == 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
+      paintBoardModel.lock = true;
+      _isShowTutorial = true;
+      notifyListeners();
+
       _timer = Timer(Duration(milliseconds: 1000), () {
         GameHelper.showTutorial(context, () {
           _hintSuccess(context);
@@ -460,4 +455,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   bool get isShowTutorial => _isShowTutorial;
 
   String get lightAnimationName => GameHelper.lightAnimationName(_hintCount);
+
+  GameMode get gameMode => _gameMode;
 }
