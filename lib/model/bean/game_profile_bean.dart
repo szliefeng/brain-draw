@@ -53,7 +53,18 @@ class RectScope {
   }
 }
 
-final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListView<GameProfileBean>([
+///故事模式
+class GameStoryBean{
+  //故事模式下的关卡集合
+  final List<GameProfileBean> profileList;
+
+  //所在关卡位置
+  final int index;
+
+  GameStoryBean({this.profileList,this.index});
+}
+
+final UnmodifiableListView<dynamic> gameProfileList = UnmodifiableListView<dynamic>([
   GameProfileBean(["apple"], "apple", "assets/animations/apple.flr", RectScope(105, 0, 255, 255), "assets/answers/apple.png", Color(0xffFF0000)),
   GameProfileBean(["jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black),
   GameProfileBean(["line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A)),
@@ -62,6 +73,11 @@ final UnmodifiableListView<GameProfileBean> gameProfileList = UnmodifiableListVi
   GameProfileBean(["wheel", "soccer ball", 'donut'], "wheel", "assets/animations/wheel.flr", RectScope(22, 215, 176, 176), "assets/answers/wheel.png", Color(0xff908485)),
   GameProfileBean(["television", "square"], "television", "assets/animations/television_normal.png", RectScope(53, 0, 255, 255), "assets/answers/television.png", Color(0xff5373AD)),
   GameProfileBean(["moon", "circle"], "moon", "assets/animations/moon.flr", RectScope(19, 47, 255, 255), "assets/answers/moon.png", Color(0xffFFD800)),
+  GameStoryBean(profileList:[
+    GameProfileBean(["ice cream",],"ice_cream","assets/animations/ice_cream_normal.png",RectScope(137, 107, 176, 176),"assets/answers/ice_cream.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
+    GameProfileBean(["microphone",],"microphone","assets/animations/microphone_normal.png",RectScope(30, 95, 176, 176),"assets/answers/microphone.png",Color(0xff6991EA)),
+    GameProfileBean(["mosquito",],"mosquito","assets/animations/mosquito_normal.png",RectScope(105, 65, 255, 255),"assets/answers/mosquito.png",Color(0xffB4B4B4)),
+  ],index:5),
   GameProfileBean(["shower curtain","square","jail"],"shower_curtain","assets/animations/shower_curtain_normal.png",RectScope(53, 63, 255, 255),"assets/answers/shower_curtain.png",Color(0xffD98755)),
   GameProfileBean(["rain"], "rain", "assets/animations/rain.flr", RectScope(53, 11, 255, 255), "assets/answers/rain.png", Color(0xff0089FF)),
   /// 10

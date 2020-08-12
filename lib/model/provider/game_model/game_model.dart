@@ -67,22 +67,27 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   bool _isShowTutorial = true;
 
+  ///当前是否是选择的关卡
   int selectLevel;
+
+  ///当前游戏模式
+  GameMode _gameMode = GameMode.normal;
+
+  ///故事进度
+  int _storySchedule = 0;
+  GameStoryBean _gameStory;
 
   GameModel(this.context, {this.selectLevel}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     this.gameDrawAnswerModel = Provider.of<GameDrawAnswerModel>(context, listen: false);
     this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
-    this.gameTestModeModel = Provider.of<GameTestModeModel>(context,listen: false);
+    this.gameTestModeModel = Provider.of<GameTestModeModel>(context, listen: false);
 
     _loadTflite();
     _loadGameProfile(level: selectLevel).then((value) {
-      gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context);
       //第一关
       GameHelper.firstShowTutorialDialog(context, _customsPass, _timer);
-      //第二关
-      _showTipTutorial();
     });
   }
 
@@ -101,20 +106,30 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     userDrawImage = null;
 
-    _gameProfile = gameProfileList[_customsPass];
+    //判断是否是故事关卡
+    _gameStory = GameHelper.isStoryLevel(gameProfileList[customsPass]);
+    if (_gameStory != null) {
+      //故事模式
+      _gameMode = GameMode.story;
+      _gameProfile = _gameStory.profileList[_storySchedule];
+    } else {
+      //普通模式
+      _gameMode = GameMode.normal;
+      _gameProfile = gameProfileList[_customsPass];
+    }
 
     //事件
     FlutterUmplus.startLevel("${_gameProfile.umentTag}");
+
+    //设置画笔颜色
+    paintBoardModel.color = _gameProfile.drawColor;
+    notifyListeners();
 
     ///打点开启第一关
     if (_customsPass == 0 && !await AdjustHelper.onlyOnceSp(AdjustHelper.open_level_1)) {
       AdjustHelper.adjustTrackEvent(AdjustHelper.open_level_1);
       AdjustHelper.setOnlyOnceSp(AdjustHelper.open_level_1);
     }
-
-    //设置画笔颜色
-    paintBoardModel.color = _gameProfile.drawColor;
-    notifyListeners();
 
     //第三关
     _timer = Timer(Duration(milliseconds: 1000), () {
@@ -132,6 +147,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       _hintCount = hintCountConfig - 1;
     }
 
+    //加载范围框
+    gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context);
+
+    //显示提示引导教程，第二关
+    _showTipTutorial();
   }
 
   ///下一个关卡
@@ -153,11 +173,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     //恢复默认配置，并且加载下一关的数据
     _gameStatus = GameStatus.normal;
-    _loadGameProfile().then((value) {
-      gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context);
-      _showTipTutorial();
-    });
+    _loadGameProfile();
 
+    _hintCount = hintCountConfig;
     onClear();
     paintBoardModel.lock = false;
   }
@@ -205,17 +223,23 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       if (isContains) {
         ///表示答案正确
         successLevelDotEvent();
-        await _getEmptyLevelUserDrawImage();
-        _gameStatus = GameStatus.correct;
-        paintBoardModel.lock = true;
-        onClear();
-        gameDrawAnswerModel.passLevel();
-        notifyListeners();
+        if (_gameMode == GameMode.story && _storySchedule != _gameStory.profileList.length - 1) {
+          //故事模式并且进度没有满
+          _nextStorySchedule();
+        } else {
+          _storySchedule = 0;
+          await _getEmptyLevelUserDrawImage();
+          _gameStatus = GameStatus.correct;
+          paintBoardModel.lock = true;
+          _hintCount = hintCountConfig;
+          onClear();
+          gameDrawAnswerModel.passLevel();
 
-        GameHelper.saveCustomsPass(pass: selectLevel);
-        selectLevel = null;
+          GameHelper.saveCustomsPass(pass: selectLevel);
+          selectLevel = null;
+        }
       } else {
-        ///表示答案错误
+        //表示答案错误
         umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
         gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
         _gameStatus = GameStatus.error;
@@ -349,12 +373,28 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //跳过下一关
       debugPrint("跳过下一关");
       successLevelDotEvent();
-      GameHelper.saveCustomsPass(pass: selectLevel);
-      selectLevel = null;
 
-      nextLevel();
+      if (_gameMode == GameMode.story && _storySchedule != _gameStory.profileList.length - 1) {
+        //故事模式并且进度没有满
+        _nextStorySchedule();
+      } else {
+        _storySchedule = 0;
+        GameHelper.saveCustomsPass(pass: selectLevel);
+        selectLevel = null;
+        nextLevel();
+      }
     }
     return true;
+  }
+
+  void _nextStorySchedule() {
+    _storySchedule++;
+    _hintCount = hintCountConfig;
+    onClear();
+    gameDrawAnswerModel.passLevel();
+    _loadGameProfile();
+    paintBoardModel.lock = false;
+    _gameStatus = GameStatus.normal;
   }
 
   ///关卡失败时进行关卡统计

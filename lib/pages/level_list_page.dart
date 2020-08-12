@@ -5,6 +5,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/common_top_bar.dart';
 import 'package:flutter/material.dart';
@@ -95,6 +96,7 @@ class LevelItem extends StatefulWidget {
 }
 
 class _LevelItemState extends State<LevelItem> {
+
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<LevelListModel>(context, listen: false);
@@ -113,7 +115,7 @@ class _LevelItemState extends State<LevelItem> {
             top: 21,
             right: 25,
             bottom: 6,
-            child: MaterialView(gameProfileList[widget.index], widget.index < model.customPass ? true : false),
+            child: MaterialView(GameHelper.getGameProfileBean(gameProfileList[widget.index]), widget.index < model.customPass ? true : false),
           ),
         if (widget.index <= model.customPass)
           Positioned(

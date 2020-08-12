@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -9,6 +10,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
 
 class GameTopBarWidget extends StatelessWidget {
   final String isBackHome;
@@ -39,10 +41,10 @@ class GameTopBarWidget extends StatelessWidget {
             ),
             Align(
               alignment: Alignment.center,
-              child: Selector<GameModel, int>(
-                selector: (context, model) => model.customsPass,
-                builder: (context, pass, child) => Text(
-                  S.of(context).game_level(pass + 1),
+              child: Selector<GameModel, Tuple2<int,GameMode>>(
+                selector: (context, model) => Tuple2(model.customsPass,model.gameMode),
+                builder: (context, tuple2, child) => Text(
+                  tuple2.item2 == GameMode.normal ? S.of(context).game_level(tuple2.item1 + 1) : "故事模式",
                   style: TextStyle(
                       fontSize: 28,
                       color: Color(0xff2b2b2b),
