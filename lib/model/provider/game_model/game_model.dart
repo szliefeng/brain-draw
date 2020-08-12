@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -15,18 +14,12 @@ import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/game_page/game_tutorial_step1.dart';
-import 'package:bestBrain/pages/game_page/game_tutorial_step2.dart';
-import 'package:bestBrain/pages/game_page/game_tutorial_step2_light.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
-import 'package:bestBrain/utils/image_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
-import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:oktoast/oktoast.dart';
 
 import 'package:provider/provider.dart';
 
@@ -39,9 +32,6 @@ import 'package:bestBrain/utils/tflite_utils.dart';
 
 import 'package:flutter_umplus/flutter_umplus.dart';
 
-import 'package:tutorial_coach_mark/content_target.dart';
-import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
-import '../../../utils/translation_helper.dart';
 import '../global_model.dart';
 
 class GameModel with ChangeNotifier implements PaintBoardListener {
@@ -264,9 +254,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void onShare(BuildContext context) {
     MusicPlayUtil.playButtonMusic(context);
     if (_gameProfile.animationEffect == null) {
-      showShareDialog(context, image: userDrawImage);
+      showShareDialog(context, image: userDrawImage,umentTag: _gameProfile.umentTag);
     }else{
-      showShareDialog(context, gameProfileBean: _gameProfile);
+      showShareDialog(context, gameProfileBean: _gameProfile,umentTag: _gameProfile.umentTag);
     }
   }
 

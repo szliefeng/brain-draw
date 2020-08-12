@@ -56,5 +56,5 @@ click_rewardedAd_event,点击获取激励广告次数事件,0
 sign_in_day,签到事件,0
 mode_select_statistical,统计选择模式的数据,0
 mode_select_statistical_close,关闭选择模式的弹窗,0
-
+share_image,分享图片,0
 

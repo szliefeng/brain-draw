@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/image_util.dart';
@@ -13,13 +14,13 @@ import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 
-Future showShareDialog(BuildContext context,{GameProfileBean gameProfileBean,Uint8List image}) async {
+Future showShareDialog(BuildContext context,{GameProfileBean gameProfileBean,Uint8List image,String umentTag}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return await showScaleReboundDialog(
     routeName: "dialog_share",
     context: context,
     builder: (context) => WillPopScope(
-      child: _ShareDialog(gameProfileBean,image),
+      child: _ShareDialog(gameProfileBean,image,umentTag: umentTag,),
       onWillPop: () async => false,
     ),
   );
@@ -30,7 +31,9 @@ class _ShareDialog extends StatelessWidget {
 
   final Uint8List image;
 
-  _ShareDialog(this.gameProfileBean,this.image);
+  final String umentTag;
+
+  _ShareDialog(this.gameProfileBean,this.image,{this.umentTag});
 
   final GlobalKey _paintKey = GlobalKey();
 
@@ -129,6 +132,7 @@ class _ShareDialog extends StatelessWidget {
                 height: 77,
                 onTap: () async {
                   MusicPlayUtil.playButtonMusic(context);
+                  umengEvent(name: "share_image",label: umentTag);
                   await ImageUtils.shareImage(context, _paintKey);
                   Navigator.of(context).pop();
                 },
