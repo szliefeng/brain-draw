@@ -56,7 +56,7 @@
   "setting_music": "Âm nhạc",
   "setting_rating": "Xếp hạng",
   "setting_feedback": "Phản hồi",
-  "justDrawMissing": "Chỉ cần vẽ những gì\ncòn thiếu",
+  "justDrawMissing": "Vẽ phần bị thiếu (đánh dấu đỏ) để vượt qua!",
   "invitationLetter": "THƯ VIỆN ĐẦU TƯ",
   "rating_dialog_text": "nếu bạn thích ứng dụng của chúng tôi, xin vui\nlòng dành chút thời gian để đánh giá nó.",
   "ratingGoNow": "ĐI NGAY",
@@ -89,5 +89,7 @@
   "storyMode": "Chế độ câu chuyện",
   "needBoth": "Cần cả hai",
   "iHavePassedTheLevelSeeWhoIsSmarter": "Tôi đã vượt qua, bạn có thể vượt qua?",
-  "draw": "vẽ tranh"
+  "draw": "vẽ tranh",
+  "receive": "nhận được",
+  "titleGuessIs": "Tôi đoán đây là"
 }

@@ -10,8 +10,16 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class SignInPage extends StatelessWidget {
+
+  final String isBackHome;
+
+  SignInPage({this.isBackHome});
+
   @override
   Widget build(BuildContext context) {
+    var model = Provider.of<SignInModel>(context,listen: false);
+    model.isBackHome = isBackHome;
+
     return WillPopScope(
       onWillPop: () async {
         return false;
@@ -27,7 +35,11 @@ class SignInPage extends StatelessWidget {
                 child: CommonTopBar(
                   onBack: () {
                     MusicPlayUtil.playButtonMusic(context);
-                    PageConfig.instance.startHomePage(context);
+                    if(model.isBackHome == "true"){
+                      PageConfig.instance.startHomePage(context);
+                    }else{
+                      Navigator.of(context).pop();
+                    }
                   },
                 )),
             Align(alignment: Alignment.center, child: SignInWidget()),
@@ -132,7 +144,7 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
     } else if (state == SignInState.stay) {
       ///待签到
       return StrokeTextWidget(
-        text: S.of(context).signIn,
+        text: S.of(context).receive,
         fontSize: 14,
         fontWeight: FontWeight.w800,
       );

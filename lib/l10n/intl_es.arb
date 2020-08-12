@@ -56,7 +56,7 @@
   "setting_music": "Música",
   "setting_rating": "Calificación",
   "setting_feedback": "Comentarios",
-  "justDrawMissing": "Simplemente dibuja lo que \ndesaparecido",
+  "justDrawMissing": "Dibuja la parte que falta (marcada en rojo) para pasar.",
   "invitationLetter": "CARTA DE INVITACIÓN",
   "rating_dialog_text": "si le gusta nuestra aplicación, tome \nmoment para calificarla",
   "ratingGoNow": "IR AHORA",
@@ -89,5 +89,7 @@
   "storyMode": "Modo historia",
   "needBoth": "Necesito ambos",
   "iHavePassedTheLevelSeeWhoIsSmarter": "He pasado, ¿puedes pasar?",
-  "draw": "pintura"
+  "draw": "pintura",
+  "receive": "recibir",
+  "titleGuessIs": "Supongo que esto es"
 }

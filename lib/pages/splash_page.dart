@@ -50,7 +50,7 @@ class _SplashPageState extends State<SplashPage> {
       if (isFirstApp) {
         var bool = await checkToday();
         if (bool) {
-          PageConfig.instance.startSignInPage(context);
+          PageConfig.instance.startSignInPage(context,isBackHome: "true");
         } else {
           PageConfig.instance.startHomePage(context);
         }

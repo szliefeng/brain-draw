@@ -56,7 +56,7 @@
   "setting_music": "음악",
   "setting_rating": "등급",
   "setting_feedback": "피드백",
-  "justDrawMissing": "빠진 것을 그립니다",
+  "justDrawMissing": "빠진 부분 (빨간색으로 표시)을 그려 통과하세요!",
   "invitationLetter": "초대 편지",
   "rating_dialog_text": "당신이 우리의 응용 프로그램을 좋아한다면,\n그것을 평가하기 위해 잠시 시간을 내십시오.",
   "ratingGoNow": "지금 이동",
@@ -89,5 +89,7 @@
   "storyMode": "스토리 모드",
   "needBoth": "둘 다 필요",
   "iHavePassedTheLevelSeeWhoIsSmarter": "나는 통과했습니다. 통과 할 수 있습니까?",
-  "draw": "무승부"
+  "draw": "무승부",
+  "receive": "받다",
+  "titleGuessIs": "나는 이것이"
 }

@@ -21,6 +21,7 @@ import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
+import 'package:tuple/tuple.dart';
 
 class GameBottomOperateWidget extends StatelessWidget {
   @override
@@ -31,9 +32,9 @@ class GameBottomOperateWidget extends StatelessWidget {
           minHeight: min(120, (MediaQuery.of(context).size.height / 640.0) * 120),
           maxHeight: max(120, (MediaQuery.of(context).size.height / 640.0) * 120)
         ),
-        child: Selector<GameModel, GameStatus>(
-          selector: (context, model) => model.gameStatus,
-          builder: (context, gameStatus, child) => gameStatus == GameStatus.correct
+        child: Selector<GameModel, Tuple2<GameStatus,int>>(
+          selector: (context, model) => Tuple2(model.gameStatus,model.drawStrokeNum),
+          builder: (context, tuple, child) => tuple.item1 == GameStatus.correct
               ? _NextLevelWidget()
               : Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -198,8 +199,8 @@ class _HintWidgetState extends State<_HintWidget> {
   Widget build(BuildContext context) {
     debugPrint("_HintWidget");
     var model = Provider.of<GameModel>(context, listen: false);
-    //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，此时可以摇动提示用户错误。
-    if (model.gameStatus == GameStatus.error && model.customsPass != 0 && model.hintCount != 1) {
+    //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，且当前画笔次数大于规定的画笔次数，此时可以摇动提示用户错误。
+    if (model.gameStatus == GameStatus.error && model.customsPass != 0 && model.hintCount != 1 && (model.drawStrokeNum >= fewStrokesBeganToWobble || model.isNoOperation)) {
       control = CustomAnimationControl.LOOP;
     } else {
       control = CustomAnimationControl.STOP;

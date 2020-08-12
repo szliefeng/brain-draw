@@ -603,10 +603,10 @@ class S {
     );
   }
 
-  /// `Just draw what's \nmissing`
+  /// `Draw the missing (marked red) part to pass!`
   String get justDrawMissing {
     return Intl.message(
-      'Just draw what\'s \nmissing',
+      'Draw the missing (marked red) part to pass!',
       name: 'justDrawMissing',
       desc: '',
       args: [],
@@ -938,6 +938,26 @@ class S {
     return Intl.message(
       'draw',
       name: 'draw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `receive`
+  String get receive {
+    return Intl.message(
+      'receive',
+      name: 'receive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I guess this is`
+  String get titleGuessIs {
+    return Intl.message(
+      'I guess this is',
+      name: 'titleGuessIs',
       desc: '',
       args: [],
     );

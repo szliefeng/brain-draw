@@ -56,7 +56,7 @@
   "setting_music": "Musik",
   "setting_rating": "Bewertung",
   "setting_feedback": "Feedback",
-  "justDrawMissing": "Zeichne einfach, was fehlt",
+  "justDrawMissing": "Zeichne den fehlenden (rot markierten) Teil zum Bestehen!",
   "invitationLetter": "EINLADUNGSBUCHSTABE",
   "rating_dialog_text": "Wenn dir unsere App gefällt, nimm bitte einen \nmoment, um sie zu bewerten.",
   "ratingGoNow": "geh jetzt",
@@ -89,5 +89,7 @@
   "storyMode": "Geschichtsmodus",
   "needBoth": "Brauche beides",
   "iHavePassedTheLevelSeeWhoIsSmarter": "Ich habe bestanden, kannst du bestehen?",
-  "draw": "Malerei"
+  "draw": "Malerei",
+  "receive": "erhalten",
+  "titleGuessIs": "Ich denke das ist"
 }

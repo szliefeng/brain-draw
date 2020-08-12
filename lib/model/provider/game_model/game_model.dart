@@ -13,6 +13,8 @@ import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/time_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -60,6 +62,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   Timer _timer;
 
+  Timer _noOperationTimer;
+
+  Timer _changeErrorAnswerTimer;
+
+  bool isNoOperation = false;
+
   BuildContext context;
 
   bool _isShowTutorial = true;
@@ -73,6 +81,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///故事进度
   int _storySchedule = 0;
   GameStoryBean _gameStory;
+
+  ///画笔的次数
+  int drawStrokeNum = 0;
+
+  String currentDetectAnswer = "";
 
   GameModel(this.context, {this.selectLevel}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
@@ -102,6 +115,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
 
     userDrawImage = null;
+    drawStrokeNum = 0;
 
     //判断是否是故事关卡
     _gameStory = GameHelper.isStoryLevel(gameProfileList[customsPass]);
@@ -142,6 +156,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     //显示提示引导教程，第二关
     _showTipTutorial();
+
+    ///5秒无操作
+    _noOperationTimer = Timer(Duration(seconds: noOperationTime), () {
+      _gameStatus = GameStatus.error;
+      isNoOperation = true;
+      notifyListeners();
+    });
   }
 
   ///下一个关卡
@@ -169,13 +190,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void onDetectImage(int paintIndex) async {
     if (!(_tfliteUtils?.isDetectAvailable ?? false)) return;
 
+    _cancelNoOperationTimer();
+    _cancelErrorAnswerTimer();
+    drawStrokeNum ++;
+
     ui.Image image = await paintBoardModel.getDetectImage();
 
     gameTestModeModel.testDetectImage(image);
 
     var recognitions =
         await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
-
     recognitions = await GameHelper.specialLevel(recognitions, _gameProfile, paintIndex, image, _tfliteUtils);
 
     image.dispose();
@@ -193,8 +217,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     debugPrint("list --> $list");
 
     _showResult(list);
-
-    notifyListeners();
   }
 
   ///显示识别后的结果
@@ -227,6 +249,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       } else {
         //表示答案错误
         umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
+        currentDetectAnswer = await TranslationHelper.translation(context, result[0]);
+        _changeErrorAnswerTimer = Timer(Duration(seconds: 3),(){
+          currentDetectAnswer = "";
+          notifyListeners();
+        });
+
         gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
         _gameStatus = GameStatus.error;
         notifyListeners();
@@ -252,6 +280,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///底部清除按钮
   void onBottomClear(BuildContext context, FlareControls controls) {
     MusicPlayUtil.playButtonMusic(context);
+    _cancelNoOperationTimer();
+    currentDetectAnswer = "";
     if (isShowTutorial) {
       return;
     }
@@ -263,6 +293,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   void onShare(BuildContext context) {
     MusicPlayUtil.playButtonMusic(context);
+    _cancelNoOperationTimer();
     if (_gameProfile.animationEffect == null) {
       showShareDialog(context, image: userDrawImage,umentTag: _gameProfile.umentTag);
     }else{
@@ -292,6 +323,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///使用提示
   Future<bool> usingTips(BuildContext context) async {
+    _cancelNoOperationTimer();
+
     //关卡等于0，此时不需要提示
     if (_customsPass == 0 || _isShowTutorial) {
       return false;
@@ -321,15 +354,20 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //表示可以使用tip提示
       return _hintSuccess(context);
     } else {
-      //是否成功看完激励广告。
-      var isReward = await showPromptDialog(context);
-      if (isReward) {
-        if (_hintCount == 3) {
-          FlutterUmplus.use(UmengFlag.rewardRangeItem, 1, 0);
-        } else if (_hintCount == 2) {
-          FlutterUmplus.use(UmengFlag.rewardAnswerItem, 1, 0);
+      var bool = await checkToday();
+      if(bool){
+        PageConfig.instance.startSignInPage(context);
+      }else{
+        //是否成功看完激励广告。
+        var isReward = await showPromptDialog(context);
+        if (isReward) {
+          if (_hintCount == 3) {
+            FlutterUmplus.use(UmengFlag.rewardRangeItem, 1, 0);
+          } else if (_hintCount == 2) {
+            FlutterUmplus.use(UmengFlag.rewardAnswerItem, 1, 0);
+          }
+          return _hintSuccess(context);
         }
-        return _hintSuccess(context);
       }
     }
 
@@ -427,9 +465,20 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
   }
 
+  _cancelNoOperationTimer(){
+    isNoOperation = false;
+    _noOperationTimer?.cancel();
+  }
+
+  _cancelErrorAnswerTimer(){
+    _changeErrorAnswerTimer?.cancel();
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
+    _noOperationTimer?.cancel();
+    _changeErrorAnswerTimer?.cancel();
     super.dispose();
   }
 

@@ -45,7 +45,7 @@ class _TutorialDialog extends StatelessWidget {
               )),
           SizedBox(height: 30),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: 32),
             child: Text(
               S.of(context).justDrawMissing,
               textAlign: TextAlign.center,

@@ -56,7 +56,7 @@
   "setting_music": "音楽",
   "setting_rating": "評価",
   "setting_feedback": "フィードバック",
-  "justDrawMissing": "欠けているものを\n描くだけ",
+  "justDrawMissing": "不足している（赤でマークされた）部分を描画してパスします！",
   "invitationLetter": "招待状",
   "rating_dialog_text": "このアプリが気に入った場合は,\n評価してください。",
   "ratingGoNow": "今すぐ行く",
@@ -89,5 +89,7 @@
   "storyMode": "ストーリーモード",
   "needBoth": "両方が必要",
   "iHavePassedTheLevelSeeWhoIsSmarter": "合格しました、合格できますか？",
-  "draw": "ドロー"
+  "draw": "ドロー",
+  "receive": "受け取る",
+  "titleGuessIs": "これは"
 }

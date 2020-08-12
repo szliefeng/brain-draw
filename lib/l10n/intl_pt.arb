@@ -56,7 +56,7 @@
   "setting_music": "Música",
   "setting_rating": "Classificação",
   "setting_feedback": "Comentários",
-  "justDrawMissing": "Apenas desenhe o que está faltando",
+  "justDrawMissing": "Desenhe a parte que falta (marcada em vermelho) para passar!",
   "invitationLetter": "LETRA DE CONVITE",
   "rating_dialog_text": "se você gosta do nosso aplicativo, tome um \nmoment para classificá-lo.",
   "ratingGoNow": "IR AGORA",
@@ -89,5 +89,7 @@
   "storyMode": "Modo história",
   "needBoth": "Precisa de ambos",
   "iHavePassedTheLevelSeeWhoIsSmarter": "Eu passei, você pode passar?",
-  "draw": "desenhar"
+  "draw": "desenhar",
+  "receive": "receber",
+  "titleGuessIs": "Eu acho que isso é"
 }

@@ -1,8 +1,11 @@
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_path.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
 
 class GameLevelTitleWidget extends StatefulWidget {
   @override
@@ -16,9 +19,9 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector<GameDrawAnswerModel, String>(
-        selector: (context, model) => model.titleExplain,
-        builder: (context, title, child) => title.isEmpty
+      child: Selector2<GameDrawAnswerModel,GameModel, Tuple2<String,String>>(
+        selector: (context, answerModel,gameModel) => Tuple2(answerModel.titleExplain,gameModel.currentDetectAnswer),
+        builder: (context, tuple2, child) => tuple2.item1.isEmpty
             ? SizedBox.shrink()
             : ClipPath(
                 clipper: ClipperPath(clipperPath, Size(464, 80)),
@@ -27,16 +30,29 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
                   decoration: BoxDecoration(
                     color: Color(0x99e8e8e8)
                   ),
-                  child: Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        color: Color(0xff2B2B2B),
-                        fontSize: 14,
-                        height: 0.9,
-                        fontWeight: getTitleFontWeight(context),
-                        fontFamily: getTitleFamilyName(context)),
-                  ),
+                  child: RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(children: <TextSpan>[
+                        TextSpan(
+                          text: tuple2.item2.isEmpty ? tuple2.item1 : S.of(context).titleGuessIs,
+                          style: TextStyle(
+                              color: Color(0xff2B2B2B),
+                              fontSize: 14,
+                              height: 0.9,
+                              fontWeight: getTitleFontWeight(context),
+                              fontFamily: getTitleFamilyName(context)),
+                        ),
+                        TextSpan(
+                          text: tuple2.item2,
+                          style: TextStyle(
+                              color: Colors.red,
+                              fontSize: 14,
+                              height: 0.9,
+                              fontWeight: getTitleFontWeight(context),
+                              fontFamily: getTitleFamilyName(context)),
+                        ),
+                      ]),
+                    )
                 ),
               ),
       ),

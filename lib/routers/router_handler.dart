@@ -20,7 +20,7 @@ var gameCompleteHandler = Handler(handlerFunc: (context, params) => GameComplete
 
 var storeHandler = Handler(handlerFunc: (context, params) => StorePage());
 
-var signInHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getSignIn(child: SignInPage()));
+var signInHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getSignIn(child: SignInPage(isBackHome: params['isBackHome']?.first)));
 
 var htmlHandler = Handler(
   handlerFunc: (context, params) => HtmlPage(title: params['title']?.first, path: params['path']?.first),

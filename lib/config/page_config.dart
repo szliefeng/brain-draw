@@ -37,8 +37,8 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.store}');
   }
 
-  Future startSignInPage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.signIn}',replace: true);
+  Future startSignInPage(BuildContext context,{String isBackHome = "false"}) {
+    return Application.router.navigateTo(context, '${Routes.signIn}?isBackHome=${Uri.encodeComponent(isBackHome)}');
   }
 
   Future startLevelListPage(BuildContext context){

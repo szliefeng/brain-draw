@@ -17,6 +17,8 @@ class SignInModel extends ChangeNotifier {
 
   int get curSignInIndex => _curSignInIndex;
 
+  String isBackHome;
+
   final List<SignInBean> signList = [
     SignInBean(awardNum: 1),
     SignInBean(),
@@ -66,7 +68,11 @@ class SignInModel extends ChangeNotifier {
       notifyListeners();
 
       GameHelper.showAddLight(context, () {
-        PageConfig.instance.startHomePage(context);
+        if(isBackHome == "true"){
+          PageConfig.instance.startHomePage(context);
+        }else{
+          Navigator.of(context).pop();
+        }
       }, count: signList[index].awardNum);
     }
   }

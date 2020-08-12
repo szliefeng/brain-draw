@@ -56,7 +56,7 @@
   "setting_music": "Music",
   "setting_rating": "Rating",
   "setting_feedback": "Feedback",
-  "justDrawMissing": "Just draw what's \nmissing",
+  "justDrawMissing": "Draw the missing (marked red) part to pass!",
   "invitationLetter": "INVITATION LETTER",
   "rating_dialog_text": "if you like our app,please take a \nmoment to rate it.",
   "ratingGoNow": "GO NOW",
@@ -89,5 +89,7 @@
   "storyMode": "Story mode",
   "needBoth": "Need both",
   "iHavePassedTheLevelSeeWhoIsSmarter": "I have passed, can you pass?",
-  "draw": "draw"
+  "draw": "draw",
+  "receive": "receive",
+  "titleGuessIs": "I guess this is"
 }
