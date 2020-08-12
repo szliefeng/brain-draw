@@ -86,6 +86,22 @@ android {
         noCompress 'tflite'
         noCompress 'lite'
     }
+
+    tasks.whenTaskAdded { task ->
+        if (task.name == "bundleRelease") {
+            def renameTaskName = "rename${task.name.capitalize()}Aab"
+            def flavor = task.name.substring("bundle".length()).uncapitalize()
+            tasks.create(renameTaskName, Copy) {
+                def path = "${buildDir}/outputs/bundle/${flavor}/"
+                from(path)
+                include "app-${flavor}.aab"
+                destinationDir file("${buildDir}/outputs/bundle/${flavor}")
+                rename "app-${flavor}.aab", "flutter_" + defaultConfig.applicationId + "_v" + defaultConfig.versionName + "_" + defaultConfig.versionCode + "_" + new Date().format("yyyy.MM.dd_HH.mm.ss") + "_" + flavor + ".aab"
+            }
+
+            task.finalizedBy(renameTaskName)
+        }
+    }
 }
 
 flutter {
