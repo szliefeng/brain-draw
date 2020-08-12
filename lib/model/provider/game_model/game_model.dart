@@ -116,6 +116,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     userDrawImage = null;
     drawStrokeNum = 0;
+    currentDetectAnswer = "";
 
     //判断是否是故事关卡
     _gameStory = GameHelper.isStoryLevel(gameProfileList[customsPass]);

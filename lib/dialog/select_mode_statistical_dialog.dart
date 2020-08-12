@@ -69,7 +69,7 @@ class _SelectModeDialog extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: 15),
+                SizedBox(height: 55),
                 Expanded(
                   flex: 1,
                   child:_ModeItem(S.of(context).multiplayerMode,"multiplayer"),
@@ -77,10 +77,6 @@ class _SelectModeDialog extends StatelessWidget {
                 Expanded(
                   flex: 1,
                   child: _ModeItem(S.of(context).storyMode,"story"),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: _ModeItem(S.of(context).needBoth,"both"),
                 ),
                 SizedBox(
                   height: 38,
