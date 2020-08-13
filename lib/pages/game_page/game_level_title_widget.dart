@@ -3,7 +3,7 @@ import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart'
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_path.dart';
-import 'package:bestBrain/widgets/slide_transition_x.dart';
+import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
@@ -33,11 +33,10 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
 //              child: child,
 //            ),
             duration: const Duration(milliseconds: 250),
-            transitionBuilder: (child, animation) => SlideTransitionX(
+            transitionBuilder: (child, animation) => MySlideTransition(
               child: child,
               position: animation,
               direction: AxisDirection.up,
-              oldMove: true,
             ),
             child: tuple2.item1.isEmpty
                 ? SizedBox.shrink()

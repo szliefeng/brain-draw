@@ -25,6 +25,7 @@ class SignInPage extends StatelessWidget {
         return false;
       },
       child: Scaffold(
+        backgroundColor: Colors.white,
           body: SafeArea(
         child: Stack(
           fit: StackFit.expand,

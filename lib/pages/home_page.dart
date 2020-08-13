@@ -42,7 +42,7 @@ class _HomePageState extends State<HomePage> {
     return DoubleBackToCloseApp(
       child: Scaffold(
         resizeToAvoidBottomPadding: false,
-        backgroundColor: Color(0xfff1f1f1),
+        backgroundColor: Color(0xffffffff),
         body: Stack(
           children: [
             Positioned.fill(

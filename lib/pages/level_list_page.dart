@@ -8,6 +8,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/common_top_bar.dart';
+import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
@@ -21,6 +22,7 @@ class LevelListPage extends StatelessWidget {
         return false;
       },
       child: Scaffold(
+        backgroundColor: Color(0xffffffff),
         body: SafeArea(
           child: Stack(
             fit: StackFit.expand,
@@ -53,6 +55,8 @@ class _LevelListWidget extends StatefulWidget {
 
 class __LevelListWidgetState extends State<_LevelListWidget> with  RouteAware, RouteObserverMixin {
 
+  bool _isShowTopMask = false;
+
   @override
   void didPopNext() {
       Provider.of<LevelListModel>(context,listen: false).initData();
@@ -62,26 +66,94 @@ class __LevelListWidgetState extends State<_LevelListWidget> with  RouteAware, R
   Widget build(BuildContext context) {
     return Consumer<LevelListModel>(
       builder: (context, model, child) => Container(
-        padding: EdgeInsets.only(left: 29, right: 23, top: 64.0 + 24),
-        constraints: BoxConstraints(maxWidth: 308 * 1.2),
-        child: GridView.builder(
-          shrinkWrap: true,
-          itemCount: gameProfileList.length,
-          physics: BouncingScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
-          itemBuilder: (context, index) => InkWell(
-              splashColor: Colors.transparent,
-              highlightColor: Colors.transparent,
-              onTap: () {
-                if (index <= model.customPass) {
-                  MusicPlayUtil.playButtonMusic(context);
-                  PageConfig.instance.startGamePage(context, selectLevel: index);
-                }
-              },
-              child: LevelItem(index)),
+        margin: EdgeInsets.only( top: 64.0 + 24),
+        child: Column(
+          children: [
+            Expanded(
+              flex: 1,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Container(
+                    padding: EdgeInsets.only(left: 29,right: 23),
+                    constraints: BoxConstraints(maxWidth: 308 * 1.2),
+                    child: NotificationListener<ScrollNotification>(
+                      onNotification: (scrollNotification){
+                        var pixels = scrollNotification.metrics.pixels;
+                        if(pixels > 0){
+                          setState(() {
+                            _isShowTopMask = true;
+                          });
+                        }else{
+                          setState(() {
+                            _isShowTopMask = false;
+                          });
+                        }
+                        return true;
+                      },
+                      child: GridView.builder(
+                        shrinkWrap: true,
+                        itemCount: gameProfileList.length,
+                        physics: BouncingScrollPhysics(),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
+                        itemBuilder: (context, index) => InkWell(
+                            splashColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () {
+                              if (index <= model.customPass) {
+                                MusicPlayUtil.playButtonMusic(context);
+                                PageConfig.instance.startGamePage(context, selectLevel: index);
+                              }
+                            },
+                            child: LevelItem(index)),
+                      ),
+                    ),
+                  ),
+                  if(_isShowTopMask)
+                    Align(
+                      alignment: Alignment.topCenter,
+                      child: _TopWhiteMask(),
+                    ),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: _BottomWhiteMask(),
+                  )
+                ],
+              ),
+            ),
+            TmpAdMobBanner(),
+          ],
         ),
       ),
+    );
+  }
+}
+
+class _TopWhiteMask extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 46,
+      decoration: BoxDecoration(
+          gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xffffffff), Color(0xB3ffffff),Color(0x00ffffff)])),
+    );
+  }
+}
+
+class _BottomWhiteMask extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 46,
+      decoration: BoxDecoration(
+          gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0x00ffffff),Color(0xB3ffffff), Color(0xffffffff)])),
     );
   }
 }

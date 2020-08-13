@@ -37,23 +37,23 @@ dependencies:
   firebase_analytics: # ^5.0.6  去掉pageRoute限制，把dialog也统计
     path: plugins/firebase_analytics-5.0.6
   firebase_core: ^0.4.3+3
-  cloud_firestore: ^0.12.9+4
+  cloud_firestore: ^0.13.6
   firebase_storage: ^3.1.1
   firebase_remote_config: ^0.3.1
   firebase_messaging: ^6.0.16
 #  in_app_purchase: ^0.3.4+1
   flutter_qxplay_plugin:
     git:
-#      url: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
-      url: https://pengkr@bitbucket.org/liefeng/flutter_qxplay_plugin.git
+      url: https://xsw1997@bitbucket.org/liefeng/flutter_qxplay_plugin.git
+#      url: https://pengkr@bitbucket.org/liefeng/flutter_qxplay_plugin.git
       ref: eyewind_android_5017_ios_5007
   flutter_ad_manager_plugin:
-#    git: https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git
-      git: https://pengkr@bitbucket.org/pengkr/flutter_ad_manager_plugin.git
+    git: https://xsw1997@bitbucket.org/xsw1997/flutter_ad_manager_plugin.git
+#      git: https://pengkr@bitbucket.org/pengkr/flutter_ad_manager_plugin.git
   flutter_umplus:
     git:
-#      url: https://xsw1997@bitbucket.org/pengkr/flutter_umplus.git
-      url: https://pengkr@bitbucket.org/pengkr/flutter_umplus.git
+      url: https://xsw1997@bitbucket.org/pengkr/flutter_umplus.git
+#      url: https://pengkr@bitbucket.org/pengkr/flutter_umplus.git
       ref: 1.1.1
   flutter_html: ^0.11.1
   url_launcher: ^5.4.10
