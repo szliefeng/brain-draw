@@ -31,57 +31,55 @@ class _SelectModeDialog extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
         child: Center(
           child: Container(
+            margin: EdgeInsets.symmetric(horizontal: 28),
             constraints: BoxConstraints(maxWidth: 309 * 1.1,maxHeight: 534 * 1.1),
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(R.assetsImagesModeSelectDialogBg)
-              )
-            ),
-            child: Column(
-              children: <Widget>[
-                Container(
-                  height: 42,
-                  alignment: Alignment.centerRight,
-                  child: InkWell(
-                    splashColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    onTap: () {
-                      MusicPlayUtil.playButtonMusic(context);
-                      umengEvent(name: "mode_select_statistical_close");
-                      Navigator.of(context).pop();
-                    },
-                    child: Padding(
-                        padding: EdgeInsets.only(right: 15,top: 15),
-                        child: Image.asset(R.assetsImagesGameBack, width: 27, height: 27)),
+            child: AspectRatio(
+              aspectRatio: 309 / 534,
+              child: Stack(
+                children: [
+                  Positioned.fill(child: Image.asset(R.assetsImagesModeSelectDialogBg)),
+                  Column(
+                    children: <Widget>[
+                      SizedBox(height: 42),
+                      Image.asset(R.assetsImagesModeSelectPic, width: 240, height: 194),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 42, vertical: 5),
+                        child: Text(
+                          S.of(context).whichOfTheFollowingFunctionsDoYouWant,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 18,
+                            fontFamily: getFamilyName(context),
+                            fontWeight: getFontWeight(context),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child:_ModeItem(S.of(context).multiplayerMode,"multiplayer"),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: _ModeItem(S.of(context).storyMode,"story"),
+                      ),
+                    ],
                   ),
-                ),
-                Image.asset(R.assetsImagesModeSelectPic,width: 240,height: 194),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 42,vertical: 5),
-                  child: Text(
-                    S.of(context).whichOfTheFollowingFunctionsDoYouWant,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 18,
-                      fontFamily: getFamilyName(context),
-                      fontWeight: getFontWeight(context),
+                  Align(
+                    alignment: Alignment(0.85,-0.9),
+                    child: InkWell(
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () {
+                        MusicPlayUtil.playButtonMusic(context);
+                        umengEvent(name: "mode_select_statistical_close");
+                        Navigator.of(context).pop();
+                      },
+                      child: Image.asset(R.assetsImagesGameBack, width: 27, height: 27),
                     ),
-                  ),
-                ),
-                SizedBox(height: 55),
-                Expanded(
-                  flex: 1,
-                  child:_ModeItem(S.of(context).multiplayerMode,"multiplayer"),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: _ModeItem(S.of(context).storyMode,"story"),
-                ),
-                SizedBox(
-                  height: 38,
-                )
-              ],
+                  )
+                ],
+              ),
             ),
           ),
         ),
