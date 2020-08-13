@@ -45,6 +45,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m12(price) => "3 days free, then 1 years ${price}";
 
+  static m13(label) => "You beat ${label} of users!";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
     "OK" : MessageLookupByLibrary.simpleMessage("OK"),
@@ -139,6 +141,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_year" : m11,
     "vip_year_desc" : m12,
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Which of the following functions do you want?"),
-    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Wrong answer!")
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Wrong answer!"),
+    "youBeatLabelOfPeople" : m13
   };
 }

@@ -91,5 +91,6 @@
   "iHavePassedTheLevelSeeWhoIsSmarter": "Eu passei, você pode passar?",
   "draw": "desenhar",
   "receive": "receber",
-  "titleGuessIs": "Eu acho que isso é"
+  "titleGuessIs": "Eu acho que isso é",
+  "youBeatLabelOfPeople": "Você venceu {label} dos usuários!"
 }

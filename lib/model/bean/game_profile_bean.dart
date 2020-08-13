@@ -151,6 +151,12 @@ final UnmodifiableListView<dynamic> gameProfileList = UnmodifiableListView<dynam
   GameProfileBean(["fire hydrant",],"fire_hydrant","assets/animations/fire_hydrant_normal.png",RectScope(101, 250, 176, 176),"assets/answers/fire_hydrant.png",Color(0xffDE5B47)),
   GameProfileBean(["leaf",],"leaf","assets/animations/leaf_normal.png",RectScope(92, 236, 176, 176),"assets/answers/leaf.png",Color(0xff72BF71)),
 
+  GameProfileBean(["eye",],"eye","assets/animations/eye_normal.png",RectScope(100, 56, 176, 176),"assets/answers/eye.png",Color(0xff5F5F5F),tfResultCount: 3),
+  GameProfileBean(["saxophone",],"saxophone","assets/animations/saxophone_normal.png",RectScope(86, 120, 245, 245),"assets/answers/saxophone.png",Color(0xffDBA65C)),
+  GameProfileBean(["umbrella",],"umbrella","assets/animations/umbrella_normal.png",RectScope(52, 62, 254, 254),"assets/answers/umbrella.png",Color(0xffFFEF78)),
+  GameProfileBean(["penguin",],"penguin","assets/animations/penguin_normal.png",RectScope(99, 93, 254, 254),"assets/answers/penguin.png",Color(0xff313131)),
+  GameProfileBean(["hammer",],"hammer","assets/animations/hammer_normal.png",RectScope(21, 87, 254, 254),"assets/answers/hammer.png",Color(0xff9FC3E3),rangeTextColor: Colors.black),
+  GameProfileBean(["water","river","ocean"],"water","assets/animations/water_normal.png",RectScope(73, 177, 254, 254),"assets/answers/water.png",Color(0xffD4F6FF),tfResultCount: 2,rangeTextColor: Colors.black),
 
 //  GameStoryBean(profileList: [
 //    GameProfileBean(["power outlet",],"power_outlet","assets/animations/power_outlet_normal.png",RectScope(152, 33, 176, 176),"assets/answers/power_outlet.png",Color(0xffC2DDED)),

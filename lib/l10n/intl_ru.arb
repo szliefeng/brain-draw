@@ -91,5 +91,6 @@
   "iHavePassedTheLevelSeeWhoIsSmarter": "Я прошел, ты можешь пройти?",
   "draw": "привлечь",
   "receive": "получить",
-  "titleGuessIs": "Я думаю это"
+  "titleGuessIs": "Я думаю это",
+  "youBeatLabelOfPeople": "Вы обыграли {label} пользователей!"
 }

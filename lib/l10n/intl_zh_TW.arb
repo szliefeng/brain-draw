@@ -91,5 +91,6 @@
   "iHavePassedTheLevelSeeWhoIsSmarter": "我已經通過了,你能通過嗎?",
   "draw": "畫",
   "receive": "領取",
-  "titleGuessIs": "我猜這是"
+  "titleGuessIs": "我猜這是",
+  "youBeatLabelOfPeople": "您打敗了{label}的用戶!"
 }

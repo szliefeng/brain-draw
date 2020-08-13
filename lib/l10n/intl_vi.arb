@@ -91,5 +91,6 @@
   "iHavePassedTheLevelSeeWhoIsSmarter": "Tôi đã vượt qua, bạn có thể vượt qua?",
   "draw": "vẽ tranh",
   "receive": "nhận được",
-  "titleGuessIs": "Tôi đoán đây là"
+  "titleGuessIs": "Tôi đoán đây là",
+  "youBeatLabelOfPeople": "Bạn đánh bại {label} người dùng!"
 }

@@ -962,6 +962,16 @@ class S {
       args: [],
     );
   }
+
+  /// `You beat {label} of users!`
+  String youBeatLabelOfPeople(Object label) {
+    return Intl.message(
+      'You beat $label of users!',
+      name: 'youBeatLabelOfPeople',
+      desc: '',
+      args: [label],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

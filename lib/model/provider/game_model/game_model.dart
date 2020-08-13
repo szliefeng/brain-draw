@@ -64,9 +64,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   Timer _noOperationTimer;
 
+  bool isNoOperation = false;
+
   Timer _changeErrorAnswerTimer;
 
-  bool isNoOperation = false;
+  Timer _moreThanTimer;
+
+  String moreThanLabel = "";
 
   BuildContext context;
 
@@ -134,6 +138,15 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     FlutterUmplus.startLevel("${_gameProfile.umentTag}");
 
     _hintCount = hintCountConfig;
+
+    ///弹出超过多少比例的标签
+    if ((_customsPass + 1) % 5 == 0) {
+      moreThanLabel = "${(((_customsPass + 1).toDouble() / gameProfileList.length) * 100).floor()}%";
+      _moreThanTimer = Timer(Duration(seconds: 5),(){
+        moreThanLabel = "";
+        notifyListeners();
+      });
+    }
 
     //设置画笔颜色
     paintBoardModel.color = _gameProfile.drawColor;
@@ -480,6 +493,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _timer?.cancel();
     _noOperationTimer?.cancel();
     _changeErrorAnswerTimer?.cancel();
+    _moreThanTimer?.cancel();
     super.dispose();
   }
 

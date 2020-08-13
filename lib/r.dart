@@ -189,6 +189,8 @@ class R {
   static final String assetsImagesHomeSetting = 'assets/images/home_setting.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_lock.png)
   static final String assetsImagesLevelListLock = 'assets/images/level_list_lock.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_more_than_bg.png)
+  static final String assetsImagesGameMoreThanBg = 'assets/images/game_more_than_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_ad_free.png)
   static final String assetsImagesStoreAdFree = 'assets/images/store_ad_free.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_close.png)

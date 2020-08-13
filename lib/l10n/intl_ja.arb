@@ -91,5 +91,6 @@
   "iHavePassedTheLevelSeeWhoIsSmarter": "合格しました、合格できますか？",
   "draw": "ドロー",
   "receive": "受け取る",
-  "titleGuessIs": "これは"
+  "titleGuessIs": "これは",
+  "youBeatLabelOfPeople": "ユーザーの{label}を打ち負かした!"
 }

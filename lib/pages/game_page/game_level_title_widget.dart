@@ -25,13 +25,6 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
         child: Selector2<GameDrawAnswerModel, GameModel, Tuple2<String, String>>(
           selector: (context, answerModel, gameModel) => Tuple2(answerModel.titleExplain, gameModel.currentDetectAnswer),
           builder: (context, tuple2, child) => AnimatedSwitcher(
-//            duration: const Duration(milliseconds: 800),
-//            reverseDuration: const Duration(milliseconds: 250),
-//            switchInCurve: const ElasticOutCurve(0.8),
-//            transitionBuilder: (child, anim) => ScaleTransition(
-//              scale: anim,
-//              child: child,
-//            ),
             duration: const Duration(milliseconds: 250),
             transitionBuilder: (child, animation) => MySlideTransition(
               child: child,
