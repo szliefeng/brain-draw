@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -43,6 +44,8 @@ class GamePage extends StatefulWidget {
 
 class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
 
+  AudioPlayer _player;
+
   final _globalKey = GlobalKey();
 
   @override
@@ -51,12 +54,14 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     umengEvent(name: "enter_game_page");
     WidgetsBinding.instance.addObserver(this);
     Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
-    MusicPlayUtil.playBackgroundMusic(context);
+    MusicPlayUtil.playBackgroundMusic(context).then((player) {
+      _player = player;
+    });
   }
 
   @override
   void dispose() {
-    MusicPlayUtil.play2.stop();
+    _player?.release();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -64,9 +69,9 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
-      MusicPlayUtil.play2.pause();
+      _player?.pause();
     } else if (state == AppLifecycleState.resumed) {
-      MusicPlayUtil.play2.play();
+      _player?.resume();
     }
     super.didChangeAppLifecycleState(state);
   }
