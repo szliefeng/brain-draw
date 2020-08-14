@@ -92,5 +92,12 @@
   "draw": "ドロー",
   "receive": "受け取る",
   "titleGuessIs": "これは",
-  "youBeatLabelOfPeople": "ユーザーの{label}を打ち負かした!"
+  "youBeatLabelOfPeople": "ユーザーの{label}を打ち負かした!",
+  "drawIt": "ドロー",
+  "deficiency": "行方不明",
+  "canPassABarrier": "部分的に合格",
+  "PoorLittle": "ほんの少し",
+  "almostRight": "近づいています",
+  "furtherAwayFromTheAnswer": "あなたは答えからどんどん遠ざかっています",
+  "HowIsThatPossible": "これはどのように正しいのでしょうか"
 }

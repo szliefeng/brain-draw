@@ -45,17 +45,36 @@ class _TutorialDialog extends StatelessWidget {
               )),
           SizedBox(height: 30),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 32),
-            child: Text(
-              S.of(context).justDrawMissing,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 27,
-                  fontWeight: getFontWeight(context),
-                  fontFamily: getFamilyName(context)),
-            ),
-          ),
+              padding: EdgeInsets.symmetric(horizontal: 32),
+              child: RichText(
+                textAlign: TextAlign.center,
+                text: TextSpan(children: [
+                  TextSpan(
+                    text: S.of(context).drawIt,
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 27,
+                        fontWeight: getFontWeight(context),
+                        fontFamily: getFamilyName(context)),
+                  ),
+                  TextSpan(
+                    text: S.of(context).deficiency,
+                    style: TextStyle(
+                        color: Colors.red,
+                        fontSize: 27,
+                        fontWeight: getFontWeight(context),
+                        fontFamily: getFamilyName(context)),
+                  ),
+                  TextSpan(
+                    text: S.of(context).canPassABarrier,
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 27,
+                        fontWeight: getFontWeight(context),
+                        fontFamily: getFamilyName(context)),
+                  ),
+                ]),
+              )),
           SizedBox(height: 18),
           ClickScaleWidget(
               onTap: () async {

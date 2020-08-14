@@ -92,5 +92,12 @@
   "draw": "무승부",
   "receive": "받다",
   "titleGuessIs": "나는 이것이",
-  "youBeatLabelOfPeople": "사용자의 {label}를 이겼습니다!"
+  "youBeatLabelOfPeople": "사용자의 {label}를 이겼습니다!",
+  "drawIt": "무승부",
+  "deficiency": "잃어버린",
+  "canPassABarrier": "부분 통과 가능",
+  "PoorLittle": "조금만",
+  "almostRight": "거의 다가옴",
+  "furtherAwayFromTheAnswer": "답에서 점점 멀어지고 있습니다.",
+  "HowIsThatPossible": "이것이 어떻게 옳을 수 있습니까?"
 }

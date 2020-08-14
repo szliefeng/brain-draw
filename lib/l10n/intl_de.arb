@@ -92,5 +92,12 @@
   "draw": "Malerei",
   "receive": "erhalten",
   "titleGuessIs": "Ich denke das ist",
-  "youBeatLabelOfPeople": "Sie haben {label} der Nutzer geschlagen!"
+  "youBeatLabelOfPeople": "Sie haben {label} der Nutzer geschlagen!",
+  "drawIt": "Zeichnen",
+  "deficiency": "Vermisst",
+  "canPassABarrier": "Teilweise kann vergehen",
+  "PoorLittle": "Nur ein bisschen",
+  "almostRight": "Fast näher",
+  "furtherAwayFromTheAnswer": "Sie entfernen sich immer weiter von der Antwort",
+  "HowIsThatPossible": "Wie könnte das richtig sein"
 }

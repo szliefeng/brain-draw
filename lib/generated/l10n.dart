@@ -972,6 +972,76 @@ class S {
       args: [label],
     );
   }
+
+  /// `Draw`
+  String get drawIt {
+    return Intl.message(
+      'Draw',
+      name: 'drawIt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Missing`
+  String get deficiency {
+    return Intl.message(
+      'Missing',
+      name: 'deficiency',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Partial can pass`
+  String get canPassABarrier {
+    return Intl.message(
+      'Partial can pass',
+      name: 'canPassABarrier',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Just a little bit`
+  String get PoorLittle {
+    return Intl.message(
+      'Just a little bit',
+      name: 'PoorLittle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Almost approaching`
+  String get almostRight {
+    return Intl.message(
+      'Almost approaching',
+      name: 'almostRight',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You are getting further and further away from the answer`
+  String get furtherAwayFromTheAnswer {
+    return Intl.message(
+      'You are getting further and further away from the answer',
+      name: 'furtherAwayFromTheAnswer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How could this be right`
+  String get HowIsThatPossible {
+    return Intl.message(
+      'How could this be right',
+      name: 'HowIsThatPossible',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

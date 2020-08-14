@@ -92,5 +92,12 @@
   "draw": "desenhar",
   "receive": "receber",
   "titleGuessIs": "Eu acho que isso é",
-  "youBeatLabelOfPeople": "Você venceu {label} dos usuários!"
+  "youBeatLabelOfPeople": "Você venceu {label} dos usuários!",
+  "drawIt": "Desenhar",
+  "deficiency": "Ausência de",
+  "canPassABarrier": "Parcial pode passar",
+  "PoorLittle": "Só um pouco",
+  "almostRight": "Quase chegando",
+  "furtherAwayFromTheAnswer": "Você está cada vez mais longe da resposta",
+  "HowIsThatPossible": "Como isso poderia estar certo"
 }

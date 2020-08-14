@@ -92,5 +92,12 @@
   "draw": "draw",
   "receive": "receive",
   "titleGuessIs": "I guess this is",
-  "youBeatLabelOfPeople": "You beat {label} of users!"
+  "youBeatLabelOfPeople": "You beat {label} of users!",
+  "drawIt": "Draw",
+  "deficiency": "Missing",
+  "canPassABarrier": "Partial can pass",
+  "PoorLittle": "Just a little bit",
+  "almostRight": "Almost approaching",
+  "furtherAwayFromTheAnswer": "You are getting further and further away from the answer",
+  "HowIsThatPossible": "How could this be right"
 }

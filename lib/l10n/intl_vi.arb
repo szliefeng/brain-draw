@@ -92,5 +92,12 @@
   "draw": "vẽ tranh",
   "receive": "nhận được",
   "titleGuessIs": "Tôi đoán đây là",
-  "youBeatLabelOfPeople": "Bạn đánh bại {label} người dùng!"
+  "youBeatLabelOfPeople": "Bạn đánh bại {label} người dùng!",
+  "drawIt": "Vẽ tranh",
+  "deficiency": "Còn thiếu",
+  "canPassABarrier": "Một phần có thể vượt qua",
+  "PoorLittle": "Chỉ một ít thôi",
+  "almostRight": "Sắp đến gần",
+  "furtherAwayFromTheAnswer": "Bạn đang ngày càng đi xa câu trả lời",
+  "HowIsThatPossible": "Làm thế nào điều này có thể đúng"
 }

@@ -206,6 +206,7 @@ flutter:
     - assets/music/
     - assets/answers/
     - assets/translation.db
+    - assets/html/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

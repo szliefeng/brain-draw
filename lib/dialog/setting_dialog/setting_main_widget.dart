@@ -1,3 +1,4 @@
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_feedback_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_language_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_muisc_widget.dart';
@@ -36,9 +37,9 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 410 * 1.1),
+            constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 431 * 1.1),
             child: AspectRatio(
-              aspectRatio: 346 / 410,
+              aspectRatio: 346 / 431,
               child: Stack(
                 children: [
                   Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
@@ -59,15 +60,19 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(left: 43, right: 43, top: 80, bottom: 40),
+                    padding: EdgeInsets.only(left: 43, right: 43, top: 80, bottom: 20),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Expanded(flex: 1, child: SettingMusicWidget()),
-                        Expanded(flex: 1, child: SettingRatingWidget()),
-                        Expanded(flex: 1, child: SettingFeedBackWidget()),
-                        Expanded(flex: 1, child: SettingLanguageWidget())
+                        Expanded(flex: 3, child: SettingMusicWidget()),
+                        Expanded(flex: 3, child: SettingRatingWidget()),
+                        Expanded(flex: 3, child: SettingFeedBackWidget()),
+                        Expanded(flex: 3, child: SettingLanguageWidget()),
+                        Expanded(
+                          flex: 2,
+                          child: _PrivacyAndService(),
+                        )
                       ],
                     ),
                   )
@@ -88,6 +93,53 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
               child: Image.asset(R.assetsImagesSettingClose, width: 44, height: 44))
         ],
       ),
+    );
+  }
+}
+
+class _PrivacyAndService extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        InkWell(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          onTap: (){
+            PageConfig.instance.startTermsPage(context);
+          },
+          child: Text(
+            S.of(context).terms,
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 12,
+              fontWeight: getFontWeight(context),
+              decoration: TextDecoration.underline,
+              decorationColor: Colors.black,
+              fontFamily: getFamilyName(context),
+            ),
+          ),
+        ),
+        InkWell(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          onTap: (){
+            PageConfig.instance.startPrivacyPage(context);
+          },
+          child: Text(
+            S.of(context).privacy,
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 12,
+              decoration: TextDecoration.underline,
+              decorationColor: Colors.black,
+              fontWeight: getFontWeight(context),
+              fontFamily: getFamilyName(context),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

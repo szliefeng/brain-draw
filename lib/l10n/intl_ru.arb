@@ -92,5 +92,12 @@
   "draw": "привлечь",
   "receive": "получить",
   "titleGuessIs": "Я думаю это",
-  "youBeatLabelOfPeople": "Вы обыграли {label} пользователей!"
+  "youBeatLabelOfPeople": "Вы обыграли {label} пользователей!",
+  "drawIt": "Привлечь",
+  "deficiency": "Отсутствует",
+  "canPassABarrier": "Частично можно пройти",
+  "PoorLittle": "Только немного",
+  "almostRight": "Почти приближается",
+  "furtherAwayFromTheAnswer": "Вы все дальше и дальше отдаляетесь от ответа",
+  "HowIsThatPossible": "Как это могло быть правильно"
 }

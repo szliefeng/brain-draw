@@ -92,5 +92,12 @@
   "draw": "画",
   "receive": "领取",
   "titleGuessIs": "我猜这是",
-  "youBeatLabelOfPeople": "您打败了{label}的用户!"
+  "youBeatLabelOfPeople": "您打败了{label}的用户!",
+  "drawIt": "画出",
+  "deficiency": "缺失",
+  "canPassABarrier": "部分即可过关",
+  "PoorLittle": "还差一点点",
+  "almostRight": "快接近了",
+  "furtherAwayFromTheAnswer": "你离答案越来越远了",
+  "HowIsThatPossible": "这样怎么可能对"
 }

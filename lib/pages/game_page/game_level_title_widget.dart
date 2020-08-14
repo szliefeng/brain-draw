@@ -22,38 +22,28 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
     return SafeArea(
       child: ClipPath(
         clipper: ClipperPath(clipperPath, Size(464, 80)),
-        child: Selector2<GameDrawAnswerModel, GameModel, Tuple2<String, String>>(
-          selector: (context, answerModel, gameModel) => Tuple2(answerModel.titleExplain, gameModel.currentDetectAnswer),
-          builder: (context, tuple2, child) => AnimatedSwitcher(
+        child: Selector2<GameDrawAnswerModel, GameModel, Tuple3<String, String,int>>(
+          selector: (context, answerModel, gameModel) => Tuple3(answerModel.titleExplain, gameModel.currentTipText,gameModel.minErrorIndex),
+          builder: (context, tuple3, child) => AnimatedSwitcher(
             duration: const Duration(milliseconds: 250),
             transitionBuilder: (child, animation) => MySlideTransition(
               child: child,
               position: animation,
               direction: AxisDirection.up,
             ),
-            child: tuple2.item1.isEmpty
+            child: tuple3.item1.isEmpty
                 ? SizedBox.shrink()
                 : Container(
-                    key: ValueKey(tuple2),
+                    key: ValueKey(tuple3),
                     padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(color: Color(0xFFEBEBEB)),
                     child: RichText(
                       textAlign: TextAlign.center,
                       text: TextSpan(children: <TextSpan>[
                         TextSpan(
-                          text: tuple2.item2.isEmpty ? tuple2.item1 : S.of(context).titleGuessIs,
+                          text: tuple3.item2.isEmpty ? tuple3.item1 : tuple3.item2,
                           style: TextStyle(
                             color: Color(0xff2B2B2B),
-                            fontSize: 14,
-                            height: 0.9,
-                            fontWeight: getTitleFontWeight(context),
-                            fontFamily: getTitleFamilyName(context),
-                          ),
-                        ),
-                        TextSpan(
-                          text: tuple2.item2,
-                          style: TextStyle(
-                            color: Colors.red,
                             fontSize: 14,
                             height: 0.9,
                             fontWeight: getTitleFontWeight(context),

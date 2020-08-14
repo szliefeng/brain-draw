@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:tflite/tflite.dart';
 import 'package:image/image.dart' as img;
+import 'package:tuple/tuple.dart';
 
 typedef DetectCallback(List recognitions);
 
@@ -41,7 +42,7 @@ class TfliteUtils {
     if (result != null) _isLoad = true;
   }
 
-  Future<List> detectImage(ui.Image image, int paintIndex, int numResults, double threshold) async {
+  Future<Tuple2<List,List>> detectImage(ui.Image image, int paintIndex, int numResults, double threshold) async {
     if (!_isLoad) return null;
 
     if (_isDetecting) return null;
@@ -51,14 +52,14 @@ class TfliteUtils {
 
     Uint8List bytes = byteData.buffer.asUint8List();
 
-    List recognitions = await _detect(bytes, paintIndex, numResults, threshold);
+    Tuple2<List,List> recognitions = await _detect(bytes, paintIndex, numResults, threshold);
 
     _isDetecting = false;
 
     return recognitions;
   }
 
-  Future<List> _detect(Uint8List uint8list, int paintIndex, int numResults, double threshold) async {
+  Future<Tuple2<List,List>> _detect(Uint8List uint8list, int paintIndex, int numResults, double threshold) async {
     img.Image oriImage = img.decodeImage(uint8list);
     img.Image resizeImage = img.copyResize(oriImage, width: 28, height: 28);
 
@@ -66,13 +67,21 @@ class TfliteUtils {
 
     var recognitions = await Tflite.runModelOnBinary(
       binary: bytes,
-      numResults: numResults, //第一次取一个，第二次取两个，之后取三个
+      numResults: numResults,
       threshold: threshold, //阈值， 大于这个值才会返回
     ).catchError((msg) {
       debugPrint('tflite检测出错：$msg');
     });
 
-    return recognitions;
+    var recognitions2 = await Tflite.runModelOnBinary(
+      binary: bytes,
+      numResults: numResults + 60,
+      threshold: 0, //阈值， 大于这个值才会返回
+    ).catchError((msg) {
+      debugPrint('tflite检测出错：$msg');
+    });
+
+    return Tuple2(recognitions,recognitions2);
   }
 
   Uint8List _imageToByteList(img.Image image, int inputSize) {

@@ -6,8 +6,10 @@ import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
@@ -22,6 +24,7 @@ import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
 class GameHelper {
@@ -189,14 +192,14 @@ class GameHelper {
     return "";
   }
 
-  static Future<List> specialLevel(List recognitions, GameProfileBean gameProfileBean, int paintIndex, ui.Image image,
+  static Future<Tuple2<List,List>> specialLevel(Tuple2<List,List> recognitions, GameProfileBean gameProfileBean, int paintIndex, ui.Image image,
       TfliteUtils tfliteUtils) async {
     ui.Image rotatedImage;
-    List recognitionList;
+    Tuple2<List,List> recognitionList;
 
     //针对胡萝卜,狗骨头，剃毛刀做特殊处理。第一次识别不到情况下进行180度旋转后第二次识别。
     if (recognitions != null) {
-      List result = recognitions.map((result) => result['label']).toList().cast();
+      List result = recognitions.item1.map((result) => result['label']).toList().cast();
 
       if (gameProfileBean.answer[0] == "carrot" && !isContainsAnswer(result, gameProfileBean)) {
         //针对胡萝卜关卡做180度旋转处理。
@@ -211,7 +214,7 @@ class GameHelper {
           rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 4);
           recognitionList = await tfliteUtils?.detectImage(
               rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
-          result = recognitionList.map((result) => result['label']).toList().cast();
+          result = recognitionList.item1.map((result) => result['label']).toList().cast();
           if (isContainsAnswer(result, gameProfileBean)) {
             break;
           }
@@ -285,4 +288,52 @@ class GameHelper {
     AdjustHelper.setOnlyOnceSp(AdjustHelper.open_level_1);
     }
   }
+
+  static String getErrorHitText(List result, List allResult, GameModel model,BuildContext context){
+
+    //最接近区间的起点
+    int i = result.length;
+    //最接近区间的终点
+    int j = i + 5;
+    int minIndex;
+
+    String errorText;
+
+    ///先判断所有选项是否包含答案
+    var isAllContain = isContainsAnswer(allResult, model.gameProfile);
+    if(isAllContain){
+      ///找到答案里最接近的位置
+      minIndex = findResultMinIndex(allResult, model.gameProfile.answer);
+
+      var isContain = isContainsAnswer(allResult.sublist(i,j), model.gameProfile);
+      if(isContain){
+        errorText =  S.of(context).PoorLittle;
+      }else{
+        if(model.minErrorIndex == null){
+          errorText =  S.of(context).almostRight;
+        }else{
+          if(minIndex > model.minErrorIndex){
+            errorText =  S.of(context).furtherAwayFromTheAnswer;
+          }else{
+            errorText =  S.of(context).almostRight;
+          }
+        }
+        model.minErrorIndex = minIndex;
+      }
+    }else{
+      errorText =  S.of(context).HowIsThatPossible;
+    }
+    return errorText;
+  }
+
+  static int findResultMinIndex(List result,List answer){
+    int minIndex;
+    for(int i = 0; i < result.length;i++){
+      if(answer.contains(result[i])){
+        minIndex = i;
+      }
+    }
+    return minIndex;
+  }
+
 }

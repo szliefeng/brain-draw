@@ -30,6 +30,7 @@ import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 
 import 'package:flutter_umplus/flutter_umplus.dart';
+import 'package:tuple/tuple.dart';
 
 import '../global_model.dart';
 
@@ -89,7 +90,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///画笔的次数
   int drawStrokeNum = 0;
 
-  String currentDetectAnswer = "";
+  String currentTipText = "";
+
+  int minErrorIndex;
 
   GameModel(this.context, {this.selectLevel}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
@@ -120,7 +123,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     userDrawImage = null;
     drawStrokeNum = 0;
-    currentDetectAnswer = "";
+    currentTipText = "";
+    minErrorIndex = null;
 
     //判断是否是故事关卡
     _gameStory = GameHelper.isStoryLevel(gameProfileList[customsPass]);
@@ -224,17 +228,19 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///检查结果
-  void _checkResult(List recognitions) async {
-    gameTestModeModel.testCheckResult(context, _gameProfile, recognitions);
+  void _checkResult(Tuple2<List,List> recognitions) async {
+    gameTestModeModel.testCheckResult(context, _gameProfile, recognitions.item1);
 
-    List list = recognitions.map((result) => result['label']).toList().cast();
+    List list = recognitions.item1.map((result) => result['label']).toList().cast();
     debugPrint("list --> $list");
+    List allList = recognitions.item2.map((result) => result['label']).toList().cast();
+    debugPrint("list --> $allList");
 
-    _showResult(list);
+    _showResult(list,allList);
   }
 
   ///显示识别后的结果
-  void _showResult(List result) async {
+  void _showResult(List result,List allResult) async {
     bool isContains = GameHelper.isContainsAnswer(result,_gameProfile);
 
     if (TEST_DETECT) {
@@ -263,9 +269,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       } else {
         //表示答案错误
         umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
-        currentDetectAnswer = await TranslationHelper.translation(context, result[0]);
-        _changeErrorAnswerTimer = Timer(Duration(seconds: 3),(){
-          currentDetectAnswer = "";
+        currentTipText = GameHelper.getErrorHitText(result, allResult, this,context);
+        _changeErrorAnswerTimer = Timer(Duration(seconds: 2),(){
+          currentTipText = "";
           notifyListeners();
         });
 
@@ -295,7 +301,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void onBottomClear(BuildContext context, FlareControls controls) {
     MusicPlayUtil.playButtonMusic(context);
     _cancelNoOperationTimer();
-    currentDetectAnswer = "";
+    currentTipText = "";
     if (isShowTutorial) {
       return;
     }
