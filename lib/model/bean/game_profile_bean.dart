@@ -151,13 +151,13 @@ final UnmodifiableListView<dynamic> gameProfileList = UnmodifiableListView<dynam
   GameProfileBean(["leaf",],"leaf","assets/animations/leaf_normal.png",RectScope(92, 236, 176, 176),"assets/answers/leaf.png",Color(0xff72BF71)),
 
   GameProfileBean(["eye",],"eye","assets/animations/eye_normal.png",RectScope(100, 56, 176, 176),"assets/answers/eye.png",Color(0xff5F5F5F),tfResultCount: 3),
-  GameProfileBean(["saxophone",],"saxophone","assets/animations/saxophone_normal.png",RectScope(86, 120, 245, 245),"assets/answers/saxophone.png",Color(0xffDBA65C)),
-  GameProfileBean(["umbrella",],"umbrella","assets/animations/umbrella_normal.png",RectScope(52, 62, 254, 254),"assets/answers/umbrella.png",Color(0xffFFEF78)),
+  GameProfileBean(["saxophone",],"saxophone","assets/animations/saxophone_normal.png",RectScope(86, 120, 245, 245),"assets/answers/saxophone.png",Color(0xffDBA65C),tfResultCount: 3,tfThreshold: 0.1),
+  GameProfileBean(["umbrella",],"umbrella","assets/animations/umbrella_normal.png",RectScope(52, 62, 254, 254),"assets/answers/umbrella.png",Color(0xffFFEF78),rangeTextColor: Colors.black),
   GameProfileBean(["penguin",],"penguin","assets/animations/penguin_normal.png",RectScope(99, 93, 254, 254),"assets/answers/penguin.png",Color(0xff313131)),
   GameProfileBean(["hammer",],"hammer","assets/animations/hammer_normal.png",RectScope(21, 87, 254, 254),"assets/answers/hammer.png",Color(0xff9FC3E3),rangeTextColor: Colors.black),
   GameProfileBean(["water","river","ocean"],"water","assets/animations/water_normal.png",RectScope(73, 177, 254, 254),"assets/answers/water.png",Color(0xffD4F6FF),tfResultCount: 2,rangeTextColor: Colors.black),
 
-  GameProfileBean(["lattice","spreadsheet","calendar"],"lattice","assets/animations/lattice_normal.png",RectScope(53, 81, 255, 255),"assets/answers/lattice.png",Color(0xffF8EDD9),rangeTextColor: Colors.black,tfResultCount: 2),
+  GameProfileBean(["lattice","fence","stitches"],"lattice","assets/animations/lattice_normal.png",RectScope(53, 81, 255, 255),"assets/answers/lattice.png",Color(0xffF8EDD9),rangeTextColor: Colors.black,tfResultCount: 2),
   GameProfileBean(["remote control",],"remote_control","assets/animations/remote_control_normal.png",RectScope(29, 185, 246, 246),"assets/answers/remote_control.png",Color(0xff546161)),
   GameProfileBean(["parachute",],"parachute","assets/animations/parachute_normal.png",RectScope(82, 47, 255, 255),"assets/answers/parachute.png",Color(0xffF26F6F)),
   GameProfileBean(["hot dog",],"hot_dog","assets/animations/hot_dog_normal.png",RectScope(109, 112, 246, 246),"assets/answers/hot_dog.png",Color(0xffFFB963)),

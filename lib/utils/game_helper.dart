@@ -167,6 +167,7 @@ class GameHelper {
         child: RewardLightAnimGroup(
           count: count,
           onUpdate: () {
+            Provider.of<GlobalModel>(context,listen: false).tipChangeStr = "";
             Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false);
           },
           onComplete: () {
@@ -207,7 +208,7 @@ class GameHelper {
         recognitionList = await tfliteUtils?.detectImage(
             rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
         rotatedImage.dispose();
-      } else if ((gameProfileBean.answer[0] == "bone" || gameProfileBean.answer[0] == "razor") &&
+      } else if ((gameProfileBean.answer[0] == "bone" || gameProfileBean.answer[0] == "razor" || gameProfileBean.answer[0] == "hammer") &&
           !isContainsAnswer(result, gameProfileBean)) {
         //针对狗骨头和剃毛刀作45度旋转处理
         for (var i = 1; i < 5; i++) {
