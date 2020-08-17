@@ -1,14 +1,10 @@
 import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
-import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/rebound_scale_anim.dart';
-import 'package:bestBrain/widgets/rebound_translate_anim.dart';
 import 'package:bestBrain/widgets/reward_light_anim.dart';
-import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -22,7 +18,6 @@ Future showRewardLightDialog(BuildContext context, {int count = 2}) {
 }
 
 class _RewardLightDialog extends StatefulWidget {
-
   final int count;
 
   _RewardLightDialog(this.count);
@@ -43,9 +38,19 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
         children: <Widget>[
           Align(
             alignment: Alignment.topRight,
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 1100),
-              child: _status ? StoreNumWidget() : Container(),
+            child: Container(
+              height: 64,
+              child: Stack(
+                children: [
+                  Align(
+                    alignment: Alignment(1.0, -0.1),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 250),
+                      child: _status ? StoreNumWidget() : Container(width: 10, height: 10),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           Align(
@@ -72,7 +77,7 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
         R.assetsImagesRewardBag,
         width: 235,
       ),
-      callback: (){
+      callback: () {
         setState(() {
           _status = !_status;
         });
@@ -91,5 +96,4 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
       ),
     );
   }
-
 }
