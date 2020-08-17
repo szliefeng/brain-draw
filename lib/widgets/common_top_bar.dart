@@ -20,7 +20,7 @@ class _CommonTopBarState extends State<CommonTopBar> {
       child: Stack(
         children: [
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: Alignment(-1.0,-0.1),
             child: Padding(
               padding: EdgeInsets.only(left: 12),
               child: GestureDetector(
@@ -29,7 +29,7 @@ class _CommonTopBarState extends State<CommonTopBar> {
             ),
           ),
           Align(
-            alignment: Alignment.centerRight,
+            alignment: Alignment(1.0,-0.1),
             child: StoreNumWidget(),
           ),
         ],

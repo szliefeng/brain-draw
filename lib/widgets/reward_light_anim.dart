@@ -70,7 +70,7 @@ class __RewardLightAnimState extends State<_RewardLightAnim> with SingleTickerPr
       RenderBox renderBox = context.findRenderObject();
       var point = renderBox.localToGlobal(Offset.zero);
       var beginCenter = Offset(point.dx + context.size.width / 2, point.dy + context.size.height / 2);
-      var targetCenter = Offset(MediaQuery.of(context).size.width - 17 - 34 / 2, MediaQueryData.fromWindow(window).padding.top + 11 + 37 / 2);
+      var targetCenter = Offset(MediaQuery.of(context).size.width - 14 - 9 - 34 / 2, MediaQueryData.fromWindow(window).padding.top + 18 + 37 / 2);
 
       debugPrint('target: $targetCenter');
 
