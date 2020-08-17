@@ -30,7 +30,7 @@ class GlobalLogic {
 
     _model.currentLocale = local;
 
-    sp.putStringList(SharedPreferencesKeys.currentLanguageCode, [local.languageCode, local.countryCode]);
+    sp.putStringList(SharedPreferencesKeys.currentLanguageCode, [local.languageCode, local.countryCode?? ""]);
 
     _model.refresh();
   }

@@ -25,7 +25,7 @@ class GameTopBarWidget extends StatelessWidget {
         child: Stack(
           children: [
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: Alignment(-1.0,-0.1),
               child: ClickScaleWidget(
                 onTap: () async {
                   Provider.of<GameModel>(context, listen: false).onTopBack(context, isBackHome);
@@ -40,13 +40,13 @@ class GameTopBarWidget extends StatelessWidget {
               ),
             ),
             Align(
-              alignment: Alignment.center,
+              alignment: Alignment(0.0,-0.1),
               child: Selector<GameModel, Tuple2<int,GameMode>>(
                 selector: (context, model) => Tuple2(model.customsPass,model.gameMode),
                 builder: (context, tuple2, child) => Text(
                   tuple2.item2 == GameMode.normal ? S.of(context).game_level(tuple2.item1 + 1) : "故事模式",
                   style: TextStyle(
-                      fontSize: 28,
+                      fontSize: 23,
                       color: Color(0xff2b2b2b),
                       fontWeight: getFontWeight(context),
                       fontFamily: getFamilyName(context)),
@@ -54,7 +54,7 @@ class GameTopBarWidget extends StatelessWidget {
               ),
             ),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: Alignment(1.0,-0.1),
               child: StoreNumWidget(isClick: true),
             ),
           ],
@@ -87,33 +87,39 @@ class StoreNumWidget extends StatelessWidget {
                 }
               },
               child: Padding(
-                padding: EdgeInsets.all(14),
+                padding: EdgeInsets.only(right: 14),
                 child: Container(
-                  width: 72,
-                  height: 36,
+                  width: 45,
+                  height: 44,
                   child: Stack(
                     children: [
-                      Positioned(
-                        right: 0,
-                        top: 5,
+                      Align(
+                        alignment: Alignment.bottomLeft,
+                        child: Image.asset(R.assetsImagesGameLightNumPic,width: 34,height: 37),
+                      ),
+                      Align(
+                        alignment: Alignment.topRight,
                         child: Container(
-                          width: 56,
-                          height: 26,
-                          alignment: Alignment(0.2, 0.0),
+                          width: 29,
+                          height: 15,
+                          alignment: Alignment.center,
                           decoration: BoxDecoration(
-                              color: Colors.white,
-                              border: Border.all(color: Colors.black, width: 1),
-                              borderRadius:
-                                  BorderRadius.only(topRight: Radius.circular(24), bottomRight: Radius.circular(24))),
+                            image: DecorationImage(
+                              image: AssetImage(R.assetsImagesGameLightNumBg)
+                            )
+                          ),
                           child: Text(
                             "$count",
                             textAlign: TextAlign.center,
                             softWrap: true,
-                            style: TextStyle(fontSize: 18, color: Colors.black, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black
+                            ),
                           ),
                         ),
-                      ),
-                      Image.asset(R.assetsImagesStoreLightBulb, width: 36, height: 36),
+                      )
                     ],
                   ),
                 ),

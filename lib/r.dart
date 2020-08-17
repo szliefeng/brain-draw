@@ -77,6 +77,8 @@ class R {
   static final String assetsImagesPromptStoreBg = 'assets/images/prompt_store_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_reward.png)
   static final String assetsImagesLevelListReward = 'assets/images/level_list_reward.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_light_num_bg.png)
+  static final String assetsImagesGameLightNumBg = 'assets/images/game_light_num_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/skip_dialog_bg.png)
   static final String assetsImagesSkipDialogBg = 'assets/images/skip_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_right_arrow.png)
@@ -189,6 +191,8 @@ class R {
   static final String assetsImagesHomeSetting = 'assets/images/home_setting.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_lock.png)
   static final String assetsImagesLevelListLock = 'assets/images/level_list_lock.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_light_num_pic.png)
+  static final String assetsImagesGameLightNumPic = 'assets/images/game_light_num_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_more_than_bg.png)
   static final String assetsImagesGameMoreThanBg = 'assets/images/game_more_than_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_ad_free.png)

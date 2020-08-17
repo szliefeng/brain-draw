@@ -137,6 +137,7 @@ flutter:
     - assets/images/setting_language_close.png
     - assets/images/prompt_store_bg.png
     - assets/images/level_list_reward.png
+    - assets/images/game_light_num_bg.png
     - assets/images/skip_dialog_bg.png
     - assets/images/setting_right_arrow.png
     - assets/images/reward_label_bg.png
@@ -193,6 +194,7 @@ flutter:
     - assets/images/store_light_bulb.png
     - assets/images/home_setting.png
     - assets/images/level_list_lock.png
+    - assets/images/game_light_num_pic.png
     - assets/images/game_more_than_bg.png
     - assets/images/store_ad_free.png
     - assets/images/remove_ad_close.png

@@ -153,11 +153,11 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
               if (isShow) Overlay(key: GameHelper.overlayKey),
               PaintBoard(),
               if (!isShow) operateWidget,
-              Positioned(
-                bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
-                left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
-                child: GameDrawTipWidget(),
-              ),
+//              Positioned(
+//                bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
+//                left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
+//                child: GameDrawTipWidget(),
+//              ),
               Positioned(
                 bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
                 right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
