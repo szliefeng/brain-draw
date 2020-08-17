@@ -102,8 +102,10 @@ flutter:
     - assets/images/game_complete_start_again.png
     - assets/images/level_list_ban_bg.png
     - assets/images/reward_bag.png
+    - assets/images/mode_select_two_balls.png
     - assets/images/home_store_key.png
     - assets/images/sign_in_7_day_ban_bg.png
+    - assets/images/mode_select_suspect.png
     - assets/images/game_back.png
     - assets/images/sign_in_7_day_signin_bg.png
     - assets/images/level_list_mark.png
@@ -196,6 +198,7 @@ flutter:
     - assets/images/level_list_lock.png
     - assets/images/game_light_num_pic.png
     - assets/images/game_more_than_bg.png
+    - assets/images/mode_select_tattoo.png
     - assets/images/store_ad_free.png
     - assets/images/remove_ad_close.png
     - assets/images/store_ad_not_loading_bg.png

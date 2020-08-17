@@ -31,17 +31,16 @@ class _SelectModeDialog extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
         child: Center(
           child: Container(
-            margin: EdgeInsets.symmetric(horizontal: 28),
-            constraints: BoxConstraints(maxWidth: 309 * 1.1,maxHeight: 534 * 1.1),
+            margin: EdgeInsets.symmetric(horizontal: 22),
+            constraints: BoxConstraints(maxWidth: 317 * 1.1, maxHeight: 607 * 1.1),
             child: AspectRatio(
-              aspectRatio: 309 / 534,
+              aspectRatio: 317 / 607,
               child: Stack(
                 children: [
                   Positioned.fill(child: Image.asset(R.assetsImagesModeSelectDialogBg)),
                   Column(
                     children: <Widget>[
                       SizedBox(height: 42),
-                      Image.asset(R.assetsImagesModeSelectPic, width: 240, height: 194),
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 42, vertical: 5),
                         child: Text(
@@ -57,16 +56,23 @@ class _SelectModeDialog extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child:_ModeItem(S.of(context).multiplayerMode,"multiplayer"),
+                        child: _ModeItem(S.of(context).letThemTogether, "Two_balls", R.assetsImagesModeSelectTwoBalls),
                       ),
                       Expanded(
                         flex: 1,
-                        child: _ModeItem(S.of(context).storyMode,"story"),
+                        child: _ModeItem(S.of(context).drawTheSuspect, "suspect", R.assetsImagesModeSelectSuspect),
                       ),
+                      Expanded(
+                        flex: 1,
+                        child: _ModeItem(S.of(context).helpPeopleTattoo, "tattoo", R.assetsImagesModeSelectTattoo),
+                      ),
+                      SizedBox(
+                        height: 19,
+                      )
                     ],
                   ),
                   Align(
-                    alignment: Alignment(0.85,-0.9),
+                    alignment: Alignment(0.85, -0.92),
                     child: InkWell(
                       splashColor: Colors.transparent,
                       highlightColor: Colors.transparent,
@@ -88,43 +94,42 @@ class _SelectModeDialog extends StatelessWidget {
   }
 }
 
-
 class _ModeItem extends StatelessWidget {
-
   final String text;
 
   final String umentTag;
 
-  _ModeItem(this.text,this.umentTag);
+  final String bg;
+
+  _ModeItem(this.text, this.umentTag, this.bg);
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: (){
+      onTap: () {
         MusicPlayUtil.playButtonMusic(context);
-        umengEvent(name: "mode_select_statistical",label: umentTag);
+        umengEvent(name: "mode_select_statistical", label: umentTag);
         showToast("感谢您的选择，我们已收到了您的建议");
         Navigator.of(context).pop();
       },
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 24,vertical: 5),
-        decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(R.assetsImagesModeSelectButtonBg)
-            )
-        ),
-        alignment: Alignment.center,
-        child: StrokeTextWidget(
-          text: text,
-          fontSize: 24,
-          strokeWidth: 3,
-          fontWeight: getFontWeight(context),
-          fontFamily: getFamilyName(context),
+        margin: EdgeInsets.only(left: 27, right: 21, top: 8),
+        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(bg))),
+        alignment: Alignment.topCenter,
+        child: Container(
+          height: 30,
+          alignment: Alignment.center,
+          child: StrokeTextWidget(
+            text: text,
+            fontSize: 18,
+            strokeWidth: 3,
+            fontWeight: getFontWeight(context),
+            fontFamily: getFamilyName(context),
+          ),
         ),
       ),
     );
   }
 }
-

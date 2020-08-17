@@ -1042,6 +1042,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Let them together`
+  String get letThemTogether {
+    return Intl.message(
+      'Let them together',
+      name: 'letThemTogether',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Draw the suspect`
+  String get drawTheSuspect {
+    return Intl.message(
+      'Draw the suspect',
+      name: 'drawTheSuspect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Help people tattoo`
+  String get helpPeopleTattoo {
+    return Intl.message(
+      'Help people tattoo',
+      name: 'helpPeopleTattoo',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

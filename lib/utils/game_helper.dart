@@ -268,8 +268,8 @@ class GameHelper {
     }
   }
 
-  static Future level4showRatingDialog(int customPass,BuildContext context) async{
-    if (customPass == 3 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showRatingDialog)) {
+  static Future level10showRatingDialog(int customPass,BuildContext context) async{
+    if (customPass == 9 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showRatingDialog)) {
     await showRatingDialog(context);
     AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showRatingDialog);
     }

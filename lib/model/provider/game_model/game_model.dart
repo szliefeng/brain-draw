@@ -190,7 +190,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       return;
     }
     //当在第四关的时候要弹出一个去评价的弹窗。
-    GameHelper.level4showRatingDialog(_customsPass, context);
+    GameHelper.level10showRatingDialog(_customsPass, context);
     //当在第6关的时候弹出一个统计用户选择模式的弹窗。
 //    GameHelper.level6showRatingDialog(_customsPass, context, remoteConfigModel.openModeStatistics);
 
