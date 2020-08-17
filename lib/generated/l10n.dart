@@ -973,20 +973,20 @@ class S {
     );
   }
 
-  /// `Draw`
+  /// `Draw `
   String get drawIt {
     return Intl.message(
-      'Draw',
+      'Draw ',
       name: 'drawIt',
       desc: '',
       args: [],
     );
   }
 
-  /// `Missing`
+  /// `Missing `
   String get deficiency {
     return Intl.message(
-      'Missing',
+      'Missing ',
       name: 'deficiency',
       desc: '',
       args: [],
