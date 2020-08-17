@@ -8,7 +8,6 @@ import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
@@ -295,7 +294,7 @@ class GameHelper {
     //最接近区间的起点
     int i = result.length;
     //最接近区间的终点
-    int j = i + 5;
+    int j = i + 15;
     int minIndex;
 
     String errorText;
