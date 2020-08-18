@@ -109,7 +109,7 @@ final UnmodifiableListView<dynamic> gameProfileList = UnmodifiableListView<dynam
   GameProfileBean(["vase"], "vase", "assets/animations/vase_normal.png", RectScope(53, 79, 255, 255), "assets/answers/vase.png", Color(0xfff8ff99), rangeTextColor: Colors.black),
   GameProfileBean(["scissors"], "scissors", "assets/animations/scissors_normal.png", RectScope(27, 36, 176, 176), "assets/answers/scissors.png", Color(0xffFF0000)),
   GameProfileBean(["suitcase"], "suitcase", "assets/animations/suitcase_normal.png", RectScope(53, 175, 255, 255), "assets/answers/suitcase.png", Color(0xffff0000)),
-  GameProfileBean(["megaphone"], "megaphone", "assets/animations/megaphone_normal.png", RectScope(52, 53, 176, 176), "assets/answers/megaphone.png", Color(0xffff0000)),
+  GameProfileBean(["megaphone"], "megaphone", "assets/animations/megaphone_normal.png", RectScope(46, 74, 176, 176), "assets/answers/megaphone.png", Color(0xffff0000)),
   /// 40
   GameProfileBean(["tornado"], "tornado", "assets/animations/tornado_normal.png", RectScope(105, 37, 255, 255), "assets/answers/tornado.png", Color(0xffffb208)),
   GameProfileBean(["stethoscope"], "stethoscope", "assets/animations/stethoscope_normal.png", RectScope(105, 32, 255, 255), "assets/answers/stethoscope.png", Color(0xff9b9b9b)),
@@ -127,7 +127,7 @@ final UnmodifiableListView<dynamic> gameProfileList = UnmodifiableListView<dynam
   GameProfileBean(["play key","harp","triangle"],"play_key","assets/animations/play_key_normal.png",RectScope(82, 82, 176, 176),"assets/answers/play_key.png",Color(0xffFFAC63)),
   GameProfileBean(["skirt","tent","triangle"],"skirt","assets/animations/skirt_normal.png",RectScope(0, 30, 176, 176),"assets/answers/skirt.png",Color(0xffE2F6FF),rangeTextColor: Colors.black),
   GameProfileBean(["flashlight",],"flashlight","assets/animations/flashlight_normal.png",RectScope(39, 203, 176, 176),"assets/answers/flashlight.png",Color(0xffFF4D4A)),
-  GameProfileBean(["light bulb",],"light_bulb","assets/animations/light_bulb_normal.png",RectScope(53, 30, 255, 255),"assets/answers/light_bulb.png",Color(0xffFFEB00),tfResultCount: 10),
+  GameProfileBean(["light bulb",],"light_bulb","assets/animations/light_bulb_normal.png",RectScope(53, 30, 255, 255),"assets/answers/light_bulb.png",Color(0xffFFEB00),tfResultCount: 10,rangeTextColor: Colors.black),
   GameProfileBean(["mountain",],"mountain","assets/animations/mountain_normal.png",RectScope(53, 70, 255, 255),"assets/answers/mountain.png",Color(0xffA7D6AA)),
   GameProfileBean(["traffic light",],"traffic_light_old_lady","assets/animations/traffic_light_old_lady_normal.png",RectScope(105, 32, 255, 255),"assets/answers/traffic_light_old_lady.png",Color(0xffFF0000)),
   GameProfileBean(["circle",],"circle_archery","assets/animations/circle_archery_normal.png",RectScope(185, 67, 176, 176),"assets/answers/circle_archery.png",Color(0xffEB6854),isScopeDetection: true),

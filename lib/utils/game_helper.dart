@@ -201,7 +201,7 @@ class GameHelper {
     if (recognitions != null) {
       List result = recognitions.item1.map((result) => result['label']).toList().cast();
 
-      if (gameProfileBean.answer[0] == "carrot" && !isContainsAnswer(result, gameProfileBean)) {
+      if ((gameProfileBean.answer[0] == "carrot" || gameProfileBean.answer[0] =="light bulb") && !isContainsAnswer(result, gameProfileBean)) {
         //针对胡萝卜关卡做180度旋转处理。
         rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
         recognitionList = await tfliteUtils?.detectImage(
