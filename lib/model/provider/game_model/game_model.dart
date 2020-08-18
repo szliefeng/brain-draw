@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/share_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
@@ -91,7 +92,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   String currentTipText = "";
 
-  int minErrorIndex;
+  double minErrorIndex;
 
   GameModel(this.context, {this.selectLevel}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
@@ -231,38 +232,55 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     List list = recognitions.item1.map((result) => result['label']).toList().cast();
     debugPrint("list --> $list");
-    List allList = recognitions.item2.map((result) => result['label']).toList().cast();
-    debugPrint("list --> $allList");
 
-    _showResult(list,allList);
+    _showResult(list,recognitions.item2);
   }
 
   ///显示识别后的结果
   void _showResult(List result,List allResult) async {
+
+    var gameSize = gameEffectKey.currentContext.size;
+    var conversionRect = GameHelper.conversionRect(gameProfile.rectScope, gameSize);
+    var offsetRect = GameHelper.globalKeyOffsetRect(gameEffectKey, gameDrawAnswerModel.paintKey, conversionRect);
+
+    var checkRange = GameHelper.checkRange(offsetRect, paintBoardModel.centerOffset);
+
+
     bool isContains = GameHelper.isContainsAnswer(result,_gameProfile);
 
     if (TEST_DETECT) {
       gameTestModeModel.testShowResult(isContains);
     } else {
       if (isContains) {
-        ///表示答案正确
-        successLevelDotEvent();
-        if (_gameMode == GameMode.story && _storySchedule != _gameStory.profileList.length - 1) {
-          //故事模式并且进度没有满
-          _nextStorySchedule();
-        } else {
-          _storySchedule = 0;
-          await _getEmptyLevelUserDrawImage();
-          paintBoardModel.lock = true;
-          _hintCount = hintCountConfig;
-          _gameStatus = GameStatus.correct;
-
-          onClear();
-          gameDrawAnswerModel.passLevel();
+        if (_gameProfile.isScopeDetection && !checkRange) {
+          ///表示答案正确范围错误
+          currentTipText = S.of(context).correctButWrongLocation;
+          _changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {
+            currentTipText = "";
+            notifyListeners();
+          });
+          _gameStatus = GameStatus.error;
           notifyListeners();
+        } else {
+          ///表示答案正确
+          successLevelDotEvent();
+          if (_gameMode == GameMode.story && _storySchedule != _gameStory.profileList.length - 1) {
+            //故事模式并且进度没有满
+            _nextStorySchedule();
+          } else {
+            _storySchedule = 0;
+            await _getEmptyLevelUserDrawImage();
+            paintBoardModel.lock = true;
+            _hintCount = hintCountConfig;
+            _gameStatus = GameStatus.correct;
 
-          GameHelper.saveCustomsPass(pass: selectLevel);
-          selectLevel = null;
+            onClear();
+            gameDrawAnswerModel.passLevel();
+            notifyListeners();
+
+            GameHelper.saveCustomsPass(pass: selectLevel);
+            selectLevel = null;
+          }
         }
       } else {
         //表示答案错误
@@ -273,7 +291,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           notifyListeners();
         });
 
-        gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
+//        gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
         _gameStatus = GameStatus.error;
         notifyListeners();
       }
@@ -300,6 +318,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     MusicPlayUtil.playButtonMusic(context);
     _cancelNoOperationTimer();
     currentTipText = "";
+    minErrorIndex = null;
     if (isShowTutorial) {
       return;
     }

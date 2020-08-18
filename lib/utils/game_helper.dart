@@ -166,7 +166,7 @@ class GameHelper {
         child: RewardLightAnimGroup(
           count: count,
           onUpdate: () {
-            Provider.of<GlobalModel>(context,listen: false).tipChangeStr = "";
+            Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
             Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false);
           },
           onComplete: () {
@@ -192,10 +192,10 @@ class GameHelper {
     return "";
   }
 
-  static Future<Tuple2<List,List>> specialLevel(Tuple2<List,List> recognitions, GameProfileBean gameProfileBean, int paintIndex, ui.Image image,
-      TfliteUtils tfliteUtils) async {
+  static Future<Tuple2<List, List>> specialLevel(Tuple2<List, List> recognitions, GameProfileBean gameProfileBean,
+      int paintIndex, ui.Image image, TfliteUtils tfliteUtils) async {
     ui.Image rotatedImage;
-    Tuple2<List,List> recognitionList;
+    Tuple2<List, List> recognitionList;
 
     //针对胡萝卜,狗骨头，剃毛刀做特殊处理。第一次识别不到情况下进行180度旋转后第二次识别。
     if (recognitions != null) {
@@ -207,7 +207,11 @@ class GameHelper {
         recognitionList = await tfliteUtils?.detectImage(
             rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
         rotatedImage.dispose();
-      } else if ((gameProfileBean.answer[0] == "bone" || gameProfileBean.answer[0] == "razor" || gameProfileBean.answer[0] == "hammer") &&
+      } else if ((gameProfileBean.answer[0] == "bone" ||
+              gameProfileBean.answer[0] == "razor" ||
+              gameProfileBean.answer[0] == "hammer" ||
+              gameProfileBean.answer[0] == "eraser" ||
+              gameProfileBean.answer[0] == "sleeping bag") &&
           !isContainsAnswer(result, gameProfileBean)) {
         //针对狗骨头和剃毛刀作45度旋转处理
         for (var i = 1; i < 5; i++) {
@@ -245,9 +249,9 @@ class GameHelper {
 
   ///是否是故事关卡
   static GameStoryBean isStoryLevel(dynamic bean) {
-    if(bean is GameStoryBean){
+    if (bean is GameStoryBean) {
       return bean;
-    }else{
+    } else {
       return null;
     }
   }
@@ -260,82 +264,101 @@ class GameHelper {
     }
   }
 
-  static String getGameProfileTitle(dynamic bean){
-    if(bean is GameStoryBean){
+  static String getGameProfileTitle(dynamic bean) {
+    if (bean is GameStoryBean) {
       return "故事模式";
-    }else if(bean is GameProfileBean){
+    } else if (bean is GameProfileBean) {
       return bean.answer.toString();
     }
   }
 
-  static Future level10showRatingDialog(int customPass,BuildContext context) async{
+  static Future level10showRatingDialog(int customPass, BuildContext context) async {
     if (customPass == 9 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showRatingDialog)) {
-    await showRatingDialog(context);
-    AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showRatingDialog);
+      await showRatingDialog(context);
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showRatingDialog);
     }
   }
 
-  static Future level6showRatingDialog(int customPass,BuildContext context,bool openModeStatistics) async{
-    var locale = Provider.of<GlobalModel>(context,listen: false).currentLocale?? Localizations.localeOf(context);
+  static Future level6showRatingDialog(int customPass, BuildContext context, bool openModeStatistics) async {
+    var locale = Provider.of<GlobalModel>(context, listen: false).currentLocale ?? Localizations.localeOf(context);
 
-    if (customPass == 5 && locale.toString().contains("en") && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showSelectModeDialog) && openModeStatistics) {
+    if (customPass == 5 &&
+        locale.toString().contains("en") &&
+        !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showSelectModeDialog) &&
+        openModeStatistics) {
       await showSelectModeStatisticalDialog(context);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showSelectModeDialog);
     }
   }
 
-  static Future level1TrackEvent(int customPass) async{
+  static Future level1TrackEvent(int customPass) async {
     if (customPass == 0 && !await AdjustHelper.onlyOnceSp(AdjustHelper.open_level_1)) {
-    AdjustHelper.adjustTrackEvent(AdjustHelper.open_level_1);
-    AdjustHelper.setOnlyOnceSp(AdjustHelper.open_level_1);
+      AdjustHelper.adjustTrackEvent(AdjustHelper.open_level_1);
+      AdjustHelper.setOnlyOnceSp(AdjustHelper.open_level_1);
     }
   }
 
-  static String getErrorHitText(List result, List allResult, GameModel model,BuildContext context){
-
+  static String getErrorHitText(List result, List allResult, GameModel model, BuildContext context) {
     //最接近区间的起点
     int i = result.length;
-    //最接近区间的终点
-    int j = i + 15;
-    int minIndex;
+
+    double minIndex;
 
     String errorText;
+    debugPrint("pre allResult --> ${allResult.length} result --> $allResult");
 
     ///先判断所有选项是否包含答案
-    var isAllContain = isContainsAnswer(allResult, model.gameProfile);
-    if(isAllContain){
-      ///找到答案里最接近的位置
-      minIndex = findResultMinIndex(allResult, model.gameProfile.answer);
+    var filterList = allResult.where((value) => value['confidence'] > 0.001).toList();
 
-      var isContain = isContainsAnswer(allResult.sublist(i,j), model.gameProfile);
-      if(isContain){
-        errorText =  S.of(context).PoorLittle;
-      }else{
+    var filterResult = filterList.map((result) => result['label']).toList().cast();
+
+    debugPrint("next allResult --> ${filterResult.length} result --> $filterResult");
+
+    //最接近区间的终点
+    int j = i + (filterResult.length ~/ 6);
+
+    var isAllContain = isContainsAnswer(filterResult, model.gameProfile);
+
+    debugPrint("isAllContain --> $isAllContain");
+
+    if (isAllContain) {
+      ///找到答案里最接近的位置
+      var index = findResultMinIndex(filterResult, model.gameProfile.answer);
+      var minResult = filterList.firstWhere((element) => element['label'] == filterResult[index]);
+      minIndex = minResult['confidence'];
+
+      var isContain = index >= i && index < j;
+
+      debugPrint("isContain --> $isContain");
+
+      if (isContain && minIndex > 0.05) {
+        errorText = S.of(context).PoorLittle;
+      } else {
         if(model.minErrorIndex == null){
-          errorText =  S.of(context).almostRight;
-        }else{
-          if(minIndex > model.minErrorIndex){
-            errorText =  S.of(context).furtherAwayFromTheAnswer;
-          }else{
-            errorText =  S.of(context).almostRight;
-          }
+          model.minErrorIndex = filterList[filterList.length ~/2]['confidence'];
+        }
+        debugPrint("index --> $index minIndex --> ${minIndex}  model index --> ${model.minErrorIndex}");
+
+        if (minIndex < model.minErrorIndex) {
+          errorText = S.of(context).furtherAwayFromTheAnswer;
+        } else {
+          errorText = S.of(context).almostRight;
         }
         model.minErrorIndex = minIndex;
       }
-    }else{
-      errorText =  S.of(context).HowIsThatPossible;
+    } else {
+      errorText = S.of(context).HowIsThatPossible;
     }
     return errorText;
   }
 
-  static int findResultMinIndex(List result,List answer){
+  static int findResultMinIndex(List result, List answer) {
     int minIndex;
-    for(int i = 0; i < result.length;i++){
-      if(answer.contains(result[i])){
+    for (int i = 0; i < result.length; i++) {
+      if (answer.contains(result[i])) {
         minIndex = i;
       }
     }
     return minIndex;
   }
-
 }

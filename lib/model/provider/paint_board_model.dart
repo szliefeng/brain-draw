@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:flutter/material.dart';
 
 import 'package:bestBrain/model/bean/paint_board_bean.dart';
@@ -77,7 +79,7 @@ class PaintBoardModel with ChangeNotifier {
     canvas.drawPath(_path, _paint);
   }
 
-  void onPointerDown(PointerDownEvent event) {
+  void onPointerDown(PointerDownEvent event,GameModel gameModel) {
     //限制为只能第一个设备输入
     if (this._device != null) return;
 
@@ -97,6 +99,10 @@ class PaintBoardModel with ChangeNotifier {
 
     _path.reset();
     _path.moveTo(offset.dx, offset.dy);
+
+    if(gameModel.gameProfile.isDrawPointDown){
+      _path.lineTo(offset.dx, offset.dy);
+    }
 
     _pointList.add(PointData(offset, _getOffsetTime()));
 

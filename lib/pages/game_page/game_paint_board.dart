@@ -30,7 +30,9 @@ class PaintBoard extends StatelessWidget {
                 builder: (context, model, child) => IgnorePointer(
                   ignoring: model.lock,
                   child: Listener(
-                    onPointerDown: model.onPointerDown,
+                    onPointerDown: (event){
+                      model.onPointerDown(event,gameModel);
+                    },
                     onPointerMove: model.onPointerMove,
                     onPointerUp: model.onPointerUp,
                     onPointerCancel: model.onPointerCancel,
