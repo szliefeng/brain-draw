@@ -56,15 +56,15 @@ class _SelectModeDialog extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: _ModeItem(S.of(context).letThemTogether, "Two_balls", R.assetsImagesModeSelectTwoBalls),
+                        child: _ModeItem("Let them together", "Two_balls", R.assetsImagesModeSelectTwoBalls),
                       ),
                       Expanded(
                         flex: 1,
-                        child: _ModeItem(S.of(context).drawTheSuspect, "suspect", R.assetsImagesModeSelectSuspect),
+                        child: _ModeItem("Draw the suspect", "suspect", R.assetsImagesModeSelectSuspect),
                       ),
                       Expanded(
                         flex: 1,
-                        child: _ModeItem(S.of(context).helpPeopleTattoo, "tattoo", R.assetsImagesModeSelectTattoo),
+                        child: _ModeItem("Help people tattoo", "tattoo", R.assetsImagesModeSelectTattoo),
                       ),
                       SizedBox(
                         height: 19,
@@ -123,7 +123,7 @@ class _ModeItem extends StatelessWidget {
           alignment: Alignment.center,
           child: StrokeTextWidget(
             text: text,
-            fontSize: 18,
+            fontSize: 14,
             strokeWidth: 3,
             fontWeight: getFontWeight(context),
             fontFamily: getFamilyName(context),

@@ -276,7 +276,9 @@ class GameHelper {
   }
 
   static Future level6showRatingDialog(int customPass,BuildContext context,bool openModeStatistics) async{
-    if (customPass == 5 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showSelectModeDialog) && openModeStatistics) {
+    var locale = Provider.of<GlobalModel>(context,listen: false).currentLocale?? Localizations.localeOf(context);
+
+    if (customPass == 5 && locale.toString().contains("en") && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showSelectModeDialog) && openModeStatistics) {
       await showSelectModeStatisticalDialog(context);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showSelectModeDialog);
     }

@@ -14,7 +14,6 @@ import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/time_util.dart';
-import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -192,8 +191,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     //当在第四关的时候要弹出一个去评价的弹窗。
     GameHelper.level10showRatingDialog(_customsPass, context);
     //当在第6关的时候弹出一个统计用户选择模式的弹窗。
-//    GameHelper.level6showRatingDialog(_customsPass, context, remoteConfigModel.openModeStatistics);
-
+    GameHelper.level6showRatingDialog(_customsPass, context, remoteConfigModel.openModeStatistics);
     //恢复默认配置，并且加载下一关的数据
     _hintCount = hintCountConfig;
     _gameStatus = GameStatus.normal;
