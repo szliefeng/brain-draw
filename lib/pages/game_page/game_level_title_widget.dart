@@ -19,7 +19,7 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector2<GameDrawAnswerModel, GameModel, Tuple3<String, String, double>>(
+      child: Selector2<GameDrawAnswerModel, GameModel, Tuple3<String, String, dynamic>>(
         selector: (context, answerModel, gameModel) =>
             Tuple3(answerModel.titleExplain, gameModel.currentTipText, gameModel.minErrorIndex),
         builder: (context, tuple3, child) => tuple3.item1.isEmpty

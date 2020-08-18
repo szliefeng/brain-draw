@@ -357,6 +357,45 @@ class GameHelper {
     return errorText;
   }
 
+  static String getErrorHitText2(List result, List allResult, GameModel model,BuildContext context){
+
+    //最接近区间的起点
+    int i = result.length;
+    //最接近区间的终点
+    int j = i + 15;
+    int minIndex;
+
+    String errorText;
+
+    var filterResult = allResult.map((result) => result['label']).toList().cast();
+
+    ///先判断所有选项是否包含答案
+    var isAllContain = isContainsAnswer(filterResult, model.gameProfile);
+    if(isAllContain){
+      ///找到答案里最接近的位置
+      minIndex = findResultMinIndex(filterResult, model.gameProfile.answer);
+
+      var isContain = isContainsAnswer(filterResult.sublist(i,j), model.gameProfile);
+      if(isContain){
+        errorText =  S.of(context).PoorLittle;
+      }else{
+        if(model.minErrorIndex == null){
+          errorText =  S.of(context).almostRight;
+        }else{
+          if(minIndex > model.minErrorIndex){
+            errorText =  S.of(context).furtherAwayFromTheAnswer;
+          }else{
+            errorText =  S.of(context).almostRight;
+          }
+        }
+        model.minErrorIndex = minIndex;
+      }
+    }else{
+      errorText =  S.of(context).HowIsThatPossible;
+    }
+    return errorText;
+  }
+
   static int findResultMinIndex(List result, List answer) {
     int minIndex;
     for (int i = 0; i < result.length; i++) {
@@ -365,5 +404,9 @@ class GameHelper {
       }
     }
     return minIndex;
+  }
+
+  static double calculateTwoDouble(Offset point1,Offset point2){
+    return sqrt(pow((point1.dx - point2.dx).abs(),2) + pow((point1.dy - point2.dy).abs(),2));
   }
 }

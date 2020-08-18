@@ -49,7 +49,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
-    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Có thể câu trả lời là sai"),
+    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Có thể sai"),
     "OK" : MessageLookupByLibrary.simpleMessage("Ừ"),
     "PoorLittle" : MessageLookupByLibrary.simpleMessage("Có lẽ một chút"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Xóa quảng cáo giảm giá"),

@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/utils/game_helper.dart';
 import 'package:flutter/material.dart';
 
 import 'package:bestBrain/model/bean/paint_board_bean.dart';
@@ -115,6 +116,8 @@ class PaintBoardModel with ChangeNotifier {
 
     if (_lock) return;
 
+    debugPrint("move");
+
     Offset offset = event.localPosition;
 
     _getValidRect(offset);
@@ -171,6 +174,12 @@ class PaintBoardModel with ChangeNotifier {
 
     //没有移动不猜
     if (_pointList.length == 1) return;
+
+    debugPrint("distance --> ${Offset(_maxX - _minX,_maxY - _minY).distance}");
+
+    if(_dataList.length == 1 && Offset(_maxX - _minX,_maxY - _minY).distance < 10){
+      return;
+    }
 
     //延时400，400内再次开始画，则取消上一次延时
     _timer?.cancel();
@@ -231,6 +240,7 @@ class PaintBoardModel with ChangeNotifier {
   }
 
   Future _detectImage() async {
+    debugPrint("length --> ${_dataList.length}");
     listener?.onDetectImage(_dataList.length);
   }
 

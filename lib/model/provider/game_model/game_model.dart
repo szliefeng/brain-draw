@@ -92,7 +92,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   String currentTipText = "";
 
-  double minErrorIndex;
+  dynamic minErrorIndex;
 
   GameModel(this.context, {this.selectLevel}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
@@ -285,7 +285,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       } else {
         //表示答案错误
         umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
-        currentTipText = GameHelper.getErrorHitText(result, allResult, this,context);
+        currentTipText = GameHelper.getErrorHitText2(result, allResult, this,context);
         _changeErrorAnswerTimer = Timer(Duration(seconds: 2),(){
           currentTipText = "";
           notifyListeners();

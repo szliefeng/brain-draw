@@ -1033,10 +1033,10 @@ class S {
     );
   }
 
-  /// `Maybe the answer is wrong`
+  /// `May be wrong`
   String get HowIsThatPossible {
     return Intl.message(
-      'Maybe the answer is wrong',
+      'May be wrong',
       name: 'HowIsThatPossible',
       desc: '',
       args: [],
