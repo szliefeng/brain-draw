@@ -308,9 +308,9 @@ class GameHelper {
     debugPrint("pre allResult --> ${allResult.length} result --> $allResult");
 
     ///先判断所有选项是否包含答案
-    var filterList = allResult.where((value) => value['confidence'] > 0.001).toList();
+//    var filterList = allResult.where((value) => value['confidence'] > 0.001).toList();
 
-    var filterResult = filterList.map((result) => result['label']).toList().cast();
+    var filterResult = allResult.map((result) => result['label']).toList().cast();
 
     debugPrint("next allResult --> ${filterResult.length} result --> $filterResult");
 
@@ -324,7 +324,7 @@ class GameHelper {
     if (isAllContain) {
       ///找到答案里最接近的位置
       var index = findResultMinIndex(filterResult, model.gameProfile.answer);
-      var minResult = filterList.firstWhere((element) => element['label'] == filterResult[index]);
+      var minResult = allResult.firstWhere((element) => element['label'] == filterResult[index]);
       minIndex = minResult['confidence'];
 
       var isContain = index >= i && index < j;
@@ -335,15 +335,20 @@ class GameHelper {
         errorText = S.of(context).PoorLittle;
       } else {
         if(model.minErrorIndex == null){
-          model.minErrorIndex = filterList[filterList.length ~/2]['confidence'];
+          errorText = "继续加油!";
+        }else{
+          if ((minIndex - model.minErrorIndex).abs() > 0.0001) {
+            if (minIndex < model.minErrorIndex) {
+              errorText = S.of(context).furtherAwayFromTheAnswer;
+            } else {
+              errorText = S.of(context).almostRight;
+            }
+          } else {
+            errorText = "继续加油!";
+          }
         }
         debugPrint("index --> $index minIndex --> ${minIndex}  model index --> ${model.minErrorIndex}");
 
-        if (minIndex < model.minErrorIndex) {
-          errorText = S.of(context).furtherAwayFromTheAnswer;
-        } else {
-          errorText = S.of(context).almostRight;
-        }
         model.minErrorIndex = minIndex;
       }
     } else {
