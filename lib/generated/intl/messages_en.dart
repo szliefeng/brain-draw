@@ -49,14 +49,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
-    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("How could this be right"),
+    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Maybe the answer is wrong"),
     "OK" : MessageLookupByLibrary.simpleMessage("OK"),
-    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Just a little bit"),
+    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Maybe a little bit"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Remove Ads Discount"),
     "Success" : MessageLookupByLibrary.simpleMessage("Success"),
     "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("ad not ready"),
-    "almostRight" : MessageLookupByLibrary.simpleMessage("Almost approaching"),
+    "almostRight" : MessageLookupByLibrary.simpleMessage("May be close"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("Already owned"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "backHome" : MessageLookupByLibrary.simpleMessage("BACK HOME"),
@@ -76,7 +76,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "drawIt" : MessageLookupByLibrary.simpleMessage("Draw "),
     "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("Draw the suspect"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
-    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("You are getting further and further away from the answer"),
+    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Maybe you are getting further and further away from the answer"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("CLEAR"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“More exciting is being\n developed, so stay tuned”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("HINT"),

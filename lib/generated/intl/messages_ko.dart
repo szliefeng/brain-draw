@@ -49,14 +49,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
-    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("이것이 어떻게 옳을 수 있습니까?"),
+    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("대답이 틀렸을 수도 있습니다"),
     "OK" : MessageLookupByLibrary.simpleMessage("그래"),
-    "PoorLittle" : MessageLookupByLibrary.simpleMessage("조금만"),
+    "PoorLittle" : MessageLookupByLibrary.simpleMessage("아마 조금"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("광고 할인 제거"),
     "Success" : MessageLookupByLibrary.simpleMessage("성공"),
     "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("광고가 준비되지 않았습니다"),
-    "almostRight" : MessageLookupByLibrary.simpleMessage("거의 다가옴"),
+    "almostRight" : MessageLookupByLibrary.simpleMessage("가까울 수 있음"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("이미 소유"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "backHome" : MessageLookupByLibrary.simpleMessage("집으로 돌아가"),
@@ -76,7 +76,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "drawIt" : MessageLookupByLibrary.simpleMessage("무승부 "),
     "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("용의자 그리기"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
-    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("답에서 점점 멀어지고 있습니다."),
+    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("대답에서 점점 멀어지고있을 수 있습니다."),
     "game_clear" : MessageLookupByLibrary.simpleMessage("명확한"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“더 흥미 진진한 개발이 진행중입니다."),
     "game_hint" : MessageLookupByLibrary.simpleMessage("힌트"),

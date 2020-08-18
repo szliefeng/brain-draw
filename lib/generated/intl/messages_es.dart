@@ -49,14 +49,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
-    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("¿Cómo podría ser esto correcto?"),
+    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Tal vez la respuesta sea incorrecta"),
     "OK" : MessageLookupByLibrary.simpleMessage("OK"),
-    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Solo un poco"),
+    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Tal vez un poco"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Eliminar descuento de anuncios"),
     "Success" : MessageLookupByLibrary.simpleMessage("Éxito"),
     "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("anuncio no listo"),
-    "almostRight" : MessageLookupByLibrary.simpleMessage("Casi acercándose"),
+    "almostRight" : MessageLookupByLibrary.simpleMessage("Puede estar cerca"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("Ya propiedad"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "backHome" : MessageLookupByLibrary.simpleMessage("VOLVER A CASA"),
@@ -76,7 +76,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "drawIt" : MessageLookupByLibrary.simpleMessage("Dibujar "),
     "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("Dibuja al sospechoso"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
-    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Te estás alejando cada vez más de la respuesta"),
+    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Quizás te estás alejando cada vez más de la respuesta"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("CLARO"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Se está desarrollando más emocionante,\nasí que estad atentos”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("SUGERENCIA"),

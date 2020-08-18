@@ -1003,40 +1003,40 @@ class S {
     );
   }
 
-  /// `Just a little bit`
+  /// `Maybe a little bit`
   String get PoorLittle {
     return Intl.message(
-      'Just a little bit',
+      'Maybe a little bit',
       name: 'PoorLittle',
       desc: '',
       args: [],
     );
   }
 
-  /// `Almost approaching`
+  /// `May be close`
   String get almostRight {
     return Intl.message(
-      'Almost approaching',
+      'May be close',
       name: 'almostRight',
       desc: '',
       args: [],
     );
   }
 
-  /// `You are getting further and further away from the answer`
+  /// `Maybe you are getting further and further away from the answer`
   String get furtherAwayFromTheAnswer {
     return Intl.message(
-      'You are getting further and further away from the answer',
+      'Maybe you are getting further and further away from the answer',
       name: 'furtherAwayFromTheAnswer',
       desc: '',
       args: [],
     );
   }
 
-  /// `How could this be right`
+  /// `Maybe the answer is wrong`
   String get HowIsThatPossible {
     return Intl.message(
-      'How could this be right',
+      'Maybe the answer is wrong',
       name: 'HowIsThatPossible',
       desc: '',
       args: [],

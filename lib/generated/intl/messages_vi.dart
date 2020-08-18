@@ -49,14 +49,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
-    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Làm thế nào điều này có thể đúng"),
+    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Có thể câu trả lời là sai"),
     "OK" : MessageLookupByLibrary.simpleMessage("Ừ"),
-    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Chỉ một ít thôi"),
+    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Có lẽ một chút"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Xóa quảng cáo giảm giá"),
     "Success" : MessageLookupByLibrary.simpleMessage("Thành công"),
     "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("quảng cáo chưa sẵn sàng"),
-    "almostRight" : MessageLookupByLibrary.simpleMessage("Sắp đến gần"),
+    "almostRight" : MessageLookupByLibrary.simpleMessage("Có thể gần"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("Đã sở hữu"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "backHome" : MessageLookupByLibrary.simpleMessage("Về nhà"),
@@ -76,7 +76,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "drawIt" : MessageLookupByLibrary.simpleMessage("Vẽ tranh "),
     "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("Rút ra nghi phạm"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
-    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Bạn đang ngày càng đi xa câu trả lời"),
+    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Có thể bạn đang ngày càng đi xa câu trả lời"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("RAR RÀNG"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("Nhiều điều thú vị hơn đang được phát triển, vì vậy hãy tiếp tục theo dõi"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("GỢI Ý"),

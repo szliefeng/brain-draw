@@ -49,14 +49,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
-    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("これはどのように正しいのでしょうか"),
+    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("多分答えは間違っています"),
     "OK" : MessageLookupByLibrary.simpleMessage("OK"),
-    "PoorLittle" : MessageLookupByLibrary.simpleMessage("ほんの少し"),
+    "PoorLittle" : MessageLookupByLibrary.simpleMessage("たぶんちょっと"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("広告割引の削除"),
     "Success" : MessageLookupByLibrary.simpleMessage("成功"),
     "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("広告の準備ができていません"),
-    "almostRight" : MessageLookupByLibrary.simpleMessage("近づいています"),
+    "almostRight" : MessageLookupByLibrary.simpleMessage("近いかもしれません"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("すでに所有されています"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "backHome" : MessageLookupByLibrary.simpleMessage("戻るホーム"),
@@ -76,7 +76,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "drawIt" : MessageLookupByLibrary.simpleMessage("ドロー"),
     "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("容疑者を描きます"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
-    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("あなたは答えからどんどん遠ざかっています"),
+    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("たぶんあなたは答えから遠ざかっています"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("クリア"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“さらにエキサイティングなものが開発されてい\nるので, しばらくお待ちください”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("ヒント"),

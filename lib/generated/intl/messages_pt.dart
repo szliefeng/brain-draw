@@ -49,14 +49,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
-    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Como isso poderia estar certo"),
+    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Talvez a resposta esteja errada"),
     "OK" : MessageLookupByLibrary.simpleMessage("OK"),
-    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Só um pouco"),
+    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Talvez um pouco"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Remover desconto de anúncios"),
     "Success" : MessageLookupByLibrary.simpleMessage("Sucesso"),
     "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("anúncio não está pronto"),
-    "almostRight" : MessageLookupByLibrary.simpleMessage("Quase chegando"),
+    "almostRight" : MessageLookupByLibrary.simpleMessage("Pode estar perto"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("Já possui"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "backHome" : MessageLookupByLibrary.simpleMessage("VOLTAR PARA CASA"),
@@ -76,7 +76,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "drawIt" : MessageLookupByLibrary.simpleMessage("Desenhar "),
     "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("Desenhe o suspeito"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
-    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Você está cada vez mais longe da resposta"),
+    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Talvez você esteja cada vez mais longe da resposta"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("CLARO"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Mais emocionante está sendo\ndesenvolvido, portanto, fique atento”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("DICA"),

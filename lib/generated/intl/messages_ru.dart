@@ -49,14 +49,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
-    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Как это могло быть правильно"),
+    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Может ответ неправильный"),
     "OK" : MessageLookupByLibrary.simpleMessage("ЛАДНО"),
-    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Только немного"),
+    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Может немного"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Удалить скидку с рекламы"),
     "Success" : MessageLookupByLibrary.simpleMessage("Успех"),
     "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("объявление не готово"),
-    "almostRight" : MessageLookupByLibrary.simpleMessage("Почти приближается"),
+    "almostRight" : MessageLookupByLibrary.simpleMessage("Может быть близко"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "backHome" : MessageLookupByLibrary.simpleMessage("ДОМОЙ"),
     "bingo" : MessageLookupByLibrary.simpleMessage("BINGO!"),
@@ -75,7 +75,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "drawIt" : MessageLookupByLibrary.simpleMessage("Привлечь "),
     "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("Нарисуйте подозреваемого"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
-    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Вы все дальше и дальше отдаляетесь от ответа"),
+    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Может быть, вы все дальше и дальше уходите от ответа"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("ЧИСТО"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Более захватывающе разрабатывается,\nтак что следите за обновлениями”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("ПОДСКАЗКА"),

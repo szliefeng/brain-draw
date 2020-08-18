@@ -49,14 +49,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
-    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Comment cela pourrait-il être juste"),
+    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Peut-être que la réponse est fausse"),
     "OK" : MessageLookupByLibrary.simpleMessage("OK"),
-    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Juste un petit peu"),
+    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Peut-être un peu"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Supprimer les remises sur les annonces"),
     "Success" : MessageLookupByLibrary.simpleMessage("Succès"),
     "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("annonce non prête"),
-    "almostRight" : MessageLookupByLibrary.simpleMessage("Presque proche"),
+    "almostRight" : MessageLookupByLibrary.simpleMessage("Peut être proche"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("déjà possédé"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "backHome" : MessageLookupByLibrary.simpleMessage("RETOUR À LA MAISON"),
@@ -76,7 +76,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "drawIt" : MessageLookupByLibrary.simpleMessage("Dessiner "),
     "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("Dessiner le suspect"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
-    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Vous vous éloignez de plus en plus de la réponse"),
+    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Peut-être que vous vous éloignez de plus en plus de la réponse"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("clair"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("Plus excitant est en cours de développement,\nalors restez à l\'écoute "),
     "game_hint" : MessageLookupByLibrary.simpleMessage("allusion"),

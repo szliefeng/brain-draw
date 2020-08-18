@@ -49,14 +49,14 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
-    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Wie könnte das richtig sein"),
+    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Vielleicht ist die Antwort falsch"),
     "OK" : MessageLookupByLibrary.simpleMessage("OK"),
-    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Nur ein bisschen"),
+    "PoorLittle" : MessageLookupByLibrary.simpleMessage("Vielleicht ein bisschen"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Discs Discount entfernen"),
     "Success" : MessageLookupByLibrary.simpleMessage("Erfolg"),
     "Takes1PropsToSkipLevel" : m0,
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("Anzeige nicht bereit"),
-    "almostRight" : MessageLookupByLibrary.simpleMessage("Fast näher"),
+    "almostRight" : MessageLookupByLibrary.simpleMessage("Kann nah sein"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("Bereits besessen"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "backHome" : MessageLookupByLibrary.simpleMessage("BACK HOME"),
@@ -76,7 +76,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "drawIt" : MessageLookupByLibrary.simpleMessage("Zeichnen "),
     "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("Zeichne den Verdächtigen"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
-    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Sie entfernen sich immer weiter von der Antwort"),
+    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Vielleicht entfernen Sie sich immer weiter von der Antwort"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("klar"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Spannender ist das Sein\n entwickelt, also bleibt dran”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("TIPP"),
