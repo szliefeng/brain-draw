@@ -33,7 +33,9 @@ class PaintBoard extends StatelessWidget {
                     onPointerDown: (event){
                       model.onPointerDown(event,gameModel);
                     },
-                    onPointerMove: model.onPointerMove,
+                    onPointerMove: (event){
+                      model.onPointerMove(event,gameModel);
+                    },
                     onPointerUp: model.onPointerUp,
                     onPointerCancel: model.onPointerCancel,
                     child: RepaintBoundary(

@@ -308,11 +308,11 @@ class GameHelper {
     debugPrint("pre allResult --> ${allResult.length} result --> $allResult");
 
     ///先判断所有选项是否包含答案
-    var filterList = allResult.where((value) => value['confidence'] > 0.001).toList();
+//    var filterList = allResult.where((value) => value['confidence'] > 0.001).toList();
 
     var filterResult = allResult.map((result) => result['label']).toList().cast();
 
-    debugPrint("next allResult --> ${filterResult.length} result --> $filterResult");
+    debugPrint("next allResult --> ${filterResult.length} result --> $allResult");
 
     //最接近区间的终点
     int j = i + (filterResult.length ~/ 6);
@@ -334,8 +334,10 @@ class GameHelper {
       if (isContain && minIndex > 0.03) {
         errorText = S.of(context).PoorLittle;
       } else {
-        if(model.minErrorIndex == null){
-          errorText =  S.of(context).almostRight;
+        if (model.minErrorIndex == null) {
+          errorText = S.of(context).almostRight;
+        } else if (minIndex < 0.001) {
+          errorText = S.of(context).furtherAwayFromTheAnswer;
         } else {
           if (minIndex < model.minErrorIndex) {
             errorText = S.of(context).furtherAwayFromTheAnswer;
@@ -344,9 +346,8 @@ class GameHelper {
           }
         }
         debugPrint("index --> $index minIndex --> ${minIndex}  model index --> ${model.minErrorIndex}");
-
-        model.minErrorIndex = minIndex;
       }
+      model.minErrorIndex = minIndex;
     } else {
       errorText = S.of(context).HowIsThatPossible;
     }

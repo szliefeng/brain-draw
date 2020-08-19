@@ -150,9 +150,11 @@ flutter:
     - assets/images/game_level_title_bg.png
     - assets/images/mode_select_pic.png
     - assets/images/reward_label_light.png
+    - assets/images/setting_vibration.png
     - assets/images/reawrd_label_tv.png
     - assets/images/tutorial_light.png
     - assets/images/setting_music_off.png
+    - assets/images/setting_vibration_on.png
     - assets/images/tutorial_hand.png
     - assets/images/game_complete_under_development_bg.png
     - assets/images/sign_in_success_bg.png
@@ -176,6 +178,7 @@ flutter:
     - assets/images/sign_in_bg.png
     - assets/images/level_list_stay.png
     - assets/images/setting_language_back.png
+    - assets/images/setting_vibration_off.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
     - assets/images/home_ad_tag.png

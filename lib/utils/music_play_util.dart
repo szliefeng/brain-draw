@@ -38,4 +38,10 @@ class MusicPlayUtil {
       Vibration.vibrate(duration: time);
     }
   }
+
+  static Future onceVibration2(BuildContext context, {int time = 500}) async {
+    if (await Vibration.hasVibrator()) {
+      Vibration.vibrate(duration: time);
+    }
+  }
 }

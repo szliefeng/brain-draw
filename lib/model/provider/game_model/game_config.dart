@@ -1,3 +1,5 @@
+import 'dart:collection';
+
 enum GameStatus { normal, error, correct }
 
 enum DrawTipStatus { noTip, wrong, correctButLocationWrong }
@@ -19,3 +21,19 @@ const int noOperationTime = 5;
 
 ///从第二笔开始抖动
 const int fewStrokesBeganToWobble = 2;
+
+const Map<int,String> levelPlayerData = {
+  7 : "9",
+  14 : "21",
+  21 : "29",
+  28 : "35",
+  35 : "40",
+  42 : "46",
+  49 : "51",
+  56 : "60",
+  63 : "67",
+  70 : "73",
+  77 : "81",
+  84 : "93",
+  91 : "100",
+};

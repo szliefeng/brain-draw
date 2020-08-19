@@ -124,6 +124,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "setting_music" : MessageLookupByLibrary.simpleMessage("音乐"),
     "setting_rating" : MessageLookupByLibrary.simpleMessage("评分"),
     "setting_set_up" : MessageLookupByLibrary.simpleMessage("设置"),
+    "setting_vibration" : MessageLookupByLibrary.simpleMessage("振动"),
     "share" : MessageLookupByLibrary.simpleMessage("分享"),
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* 订阅用户可以无限制地访问服务. \n* 付款将在购买确认后记入Google Play账户. \n* 订阅将在当前订阅期结束前24小时内自动更新. \n* 你可以在Google Play账户设置中管理和取消订阅 \n* 订阅可以管理和自动更新可以关闭通过进入用户的帐户设置后购买. \n* 免费试用期内任何未使用的部分，如果提供，将在用户购买该出版物的订阅时被没收."),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* 订阅用户可以无限制地访问服务. \n* 购买确认后，付款将被记入iTunes账户. \n* 订阅将在当前订阅期结束前24小时内自动更新. \n* 你可以在App Store账户设置中管理和取消订阅 \n* 订阅可以管理和自动更新可以关闭通过进入用户的帐户设置后购买. \n* 免费试用期内任何未使用的部分，如果提供，将在用户购买该出版物的订阅时被没收."),

@@ -1072,6 +1072,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Vibration`
+  String get setting_vibration {
+    return Intl.message(
+      'Vibration',
+      name: 'setting_vibration',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

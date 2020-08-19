@@ -9,7 +9,6 @@ import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
-import 'package:bestBrain/pages/game_page/game_draw_tip_widget.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/pages/game_page/game_more_than_people_widget.dart';
 import 'package:bestBrain/pages/game_page/game_pen_animation_widget.dart';
@@ -100,13 +99,13 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
             child: GameLevelTitleWidget(),
           ),
         ),
-//        Align(
-//          alignment: Alignment.topCenter,
-//          child: Padding(
-//            padding: EdgeInsets.only(top: 60),
-//            child: GameMoreThanPeopleWidget(),
-//          ),
-//        )
+        Align(
+          alignment: Alignment.topCenter,
+          child: Padding(
+            padding: EdgeInsets.only(top: 55),
+            child: GameMoreThanPeopleWidget(),
+          ),
+        )
       ],
     );
 

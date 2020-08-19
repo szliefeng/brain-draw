@@ -103,12 +103,16 @@ class R {
   static final String assetsImagesModeSelectPic = 'assets/images/mode_select_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/reward_label_light.png)
   static final String assetsImagesRewardLabelLight = 'assets/images/reward_label_light.png';
+  /// ![](http://127.0.0.1:1060/assets/images/setting_vibration.png)
+  static final String assetsImagesSettingVibration = 'assets/images/setting_vibration.png';
   /// ![](http://127.0.0.1:1060/assets/images/reawrd_label_tv.png)
   static final String assetsImagesReawrdLabelTv = 'assets/images/reawrd_label_tv.png';
   /// ![](http://127.0.0.1:1060/assets/images/tutorial_light.png)
   static final String assetsImagesTutorialLight = 'assets/images/tutorial_light.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_music_off.png)
   static final String assetsImagesSettingMusicOff = 'assets/images/setting_music_off.png';
+  /// ![](http://127.0.0.1:1060/assets/images/setting_vibration_on.png)
+  static final String assetsImagesSettingVibrationOn = 'assets/images/setting_vibration_on.png';
   /// ![](http://127.0.0.1:1060/assets/images/tutorial_hand.png)
   static final String assetsImagesTutorialHand = 'assets/images/tutorial_hand.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_complete_under_development_bg.png)
@@ -155,6 +159,8 @@ class R {
   static final String assetsImagesLevelListStay = 'assets/images/level_list_stay.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_back.png)
   static final String assetsImagesSettingLanguageBack = 'assets/images/setting_language_back.png';
+  /// ![](http://127.0.0.1:1060/assets/images/setting_vibration_off.png)
+  static final String assetsImagesSettingVibrationOff = 'assets/images/setting_vibration_off.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_complete_back_home.png)
   static final String assetsImagesGameCompleteBackHome = 'assets/images/game_complete_back_home.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_signin_gift.png)

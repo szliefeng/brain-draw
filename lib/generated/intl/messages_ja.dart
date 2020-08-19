@@ -124,6 +124,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "setting_music" : MessageLookupByLibrary.simpleMessage("音楽"),
     "setting_rating" : MessageLookupByLibrary.simpleMessage("評価"),
     "setting_set_up" : MessageLookupByLibrary.simpleMessage("設定"),
+    "setting_vibration" : MessageLookupByLibrary.simpleMessage("振動"),
     "share" : MessageLookupByLibrary.simpleMessage("共有"),
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("*サブスクライブしたユーザーはサービスに無制限にアクセスできます。\n*支払いは購入確認時にGoogle Playアカウントに請求されます。\n*サブスクリプションは現在のサブスクリプション期間が終了する24時間以内に自動的に更新されます。\n* Google Playアカウント設定でサブスクリプションを管理およびキャンセルできます\n*購入後にユーザーのアカウント設定に移動すると,サブスクリプションが管理され,自動更新がオフになる場合があります。\n*無料試用期間の未使用部分は,提供され,ユーザーが該当する場合,そのパブリケーションへのサブスクリプションを購入すると没収されます。 "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("*サブスクライブしたユーザーはサービスに無制限にアクセスできます。\n*支払いは購入確認時にiTunesアカウントに請求されます。\n*サブスクリプションは現在のサブスクリプション期間が終了する24時間以内に自動的に更新されます。\n*アプリストアのアカウント設定でサブスクリプションを管理およびキャンセルできます\n*購入後にユーザーのアカウント設定に移動することで,サブスクリプションを管理し,自動更新をオフにすることができます。\n*無料試用期間の未使用部分（提供されている場合） ,該当する場合,ユーザーがそのパブリケーションへのサブスクリプションを購入すると没収されます。 "),

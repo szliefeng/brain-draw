@@ -16,10 +16,6 @@ class _GameMaterialViewWidgetState extends State<GameMaterialViewWidget> {
   @override
   Widget build(BuildContext context) {
     return Consumer<GameModel>(builder: (context, model, child) {
-      //TODO 有些关卡要播放一次震动
-//      if (model.isShowHitAnimation() && isRelease) {
-//        MusicPlayUtil.onceVibration(context);
-//      }
       return model.gameProfile?.animationEffect == null
           ? Container(
               key: model.gameEffectKey,

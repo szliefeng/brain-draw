@@ -47,7 +47,7 @@ class GlobalLogic {
 
   Future getIsVibration() async {
     var sp = await SpUtil.instance;
-    _model.isVibration = sp.getBool(SharedPreferencesKeys.isVibration) ?? true;
+    _model.isVibration = sp.getBool(SharedPreferencesKeys.isVibration) ?? false;
   }
 
   Future changeVibration(bool b) async {

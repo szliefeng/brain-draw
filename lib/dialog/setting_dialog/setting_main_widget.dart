@@ -3,6 +3,7 @@ import 'package:bestBrain/dialog/setting_dialog/setting_feedback_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_language_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_muisc_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_rating_widget.dart';
+import 'package:bestBrain/dialog/setting_dialog/setting_vibrator_widget.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/setting_dialog_model.dart';
@@ -38,9 +39,9 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 446 * 1.1),
+            constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 507 * 1.1),
             child: AspectRatio(
-              aspectRatio: 346 / 446,
+              aspectRatio: 346 / 507,
               child: Stack(
                 children: [
                   Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
@@ -61,17 +62,18 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(left: 43, right: 43, top: 80, bottom: 20),
+                    padding: EdgeInsets.only(left: MediaQuery.of(context).size.width / 10, right:  MediaQuery.of(context).size.width / 9, top: 80, bottom: 20),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Expanded(flex: 3, child: SettingMusicWidget()),
-                        Expanded(flex: 3, child: SettingRatingWidget()),
-                        Expanded(flex: 3, child: SettingFeedBackWidget()),
-                        Expanded(flex: 3, child: SettingLanguageWidget()),
+                        Expanded(flex: 1, child: SettingMusicWidget()),
+                        Expanded(flex: 1,child: SettingVibratorWidget()),
+                        Expanded(flex: 1, child: SettingRatingWidget()),
+                        Expanded(flex: 1, child: SettingFeedBackWidget()),
+                        Expanded(flex: 1, child: SettingLanguageWidget()),
                         Expanded(
-                          flex: 3,
+                          flex: 1,
                           child: _PrivacyAndService(),
                         )
                       ],

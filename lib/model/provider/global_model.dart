@@ -9,7 +9,7 @@ class GlobalModel with ChangeNotifier {
 
   Locale currentLocale;
 
-  bool _isVibration = true;
+  bool _isVibration = false;
 
   bool get isVibration => _isVibration;
 

@@ -141,6 +141,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ],
         ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerTop,
         floatingActionButton: isRelease
             ? null
             : RaisedButton(

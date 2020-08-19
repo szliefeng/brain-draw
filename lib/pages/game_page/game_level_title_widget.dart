@@ -24,30 +24,38 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
             Tuple3(answerModel.titleExplain, gameModel.currentTipText, gameModel.minErrorIndex),
         builder: (context, tuple3, child) => tuple3.item1.isEmpty
             ? SizedBox.shrink()
-            : Material(
-                color: Colors.white,
-                shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2),
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                      horizontal: MediaQuery.of(context).size.width / 14,
-                      vertical: MediaQuery.of(context).size.width / 36),
-                  child: RichText(
-                    textAlign: TextAlign.center,
-                    text: TextSpan(children: <TextSpan>[
-                      TextSpan(
-                        text: tuple3.item2.isEmpty ? tuple3.item1 : tuple3.item2,
-                        style: TextStyle(
-                          color: Color(0xff2B2B2B),
-                          fontSize: 14,
-                          height: 0.9,
-                          fontWeight: getTitleFontWeight(context),
-                          fontFamily: getTitleFamilyName(context),
+            : AnimatedSwitcher(
+          duration: Duration(milliseconds: 250),
+              transitionBuilder: (child,animation) => ScaleTransition(
+                scale: animation,
+                child: child,
+              ),
+              child: Material(
+                key: ValueKey("$tuple3"),
+                  color: Colors.white,
+                  shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: MediaQuery.of(context).size.width / 14,
+                        vertical: MediaQuery.of(context).size.width / 36),
+                    child: RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(children: <TextSpan>[
+                        TextSpan(
+                          text: tuple3.item2.isEmpty ? tuple3.item1 : tuple3.item2,
+                          style: TextStyle(
+                            color: Color(0xff2B2B2B),
+                            fontSize: 14,
+                            height: 0.9,
+                            fontWeight: getTitleFontWeight(context),
+                            fontFamily: getTitleFamilyName(context),
+                          ),
                         ),
-                      ),
-                    ]),
+                      ]),
+                    ),
                   ),
                 ),
-              ),
+            ),
       ),
     );
   }

@@ -67,7 +67,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   bool isNoOperation = false;
 
-  Timer _changeErrorAnswerTimer;
+  Timer changeErrorAnswerTimer;
 
   Timer _moreThanTimer;
 
@@ -144,9 +144,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _hintCount = hintCountConfig;
 
     ///弹出超过多少比例的标签
-    if ((_customsPass + 1) % 5 == 0) {
-      moreThanLabel = "${(((_customsPass + 1).toDouble() / gameProfileList.length) * 100).floor()}%";
-      _moreThanTimer = Timer(Duration(seconds: 5),(){
+    if (levelPlayerData.containsKey(customsPass + 1)) {
+      moreThanLabel = "${levelPlayerData[customsPass + 1]}%";
+      _moreThanTimer = Timer(Duration(seconds: 3),(){
         moreThanLabel = "";
         notifyListeners();
       });
@@ -255,7 +255,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         if (_gameProfile.isScopeDetection && !checkRange) {
           ///表示答案正确范围错误
           currentTipText = S.of(context).correctButWrongLocation;
-          _changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {
+          changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {
             currentTipText = "";
             notifyListeners();
           });
@@ -285,8 +285,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       } else {
         //表示答案错误
         umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
-        currentTipText = GameHelper.getErrorHitText2(result, allResult, this,context);
-        _changeErrorAnswerTimer = Timer(Duration(seconds: 2),(){
+        currentTipText = GameHelper.getErrorHitText(result, allResult, this,context);
+        changeErrorAnswerTimer = Timer(Duration(seconds: 2),(){
           currentTipText = "";
           notifyListeners();
         });
@@ -508,14 +508,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   _cancelErrorAnswerTimer(){
-    _changeErrorAnswerTimer?.cancel();
+    changeErrorAnswerTimer?.cancel();
   }
 
   @override
   void dispose() {
     _timer?.cancel();
     _noOperationTimer?.cancel();
-    _changeErrorAnswerTimer?.cancel();
+    changeErrorAnswerTimer?.cancel();
     _moreThanTimer?.cancel();
     super.dispose();
   }

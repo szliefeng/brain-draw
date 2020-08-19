@@ -110,13 +110,11 @@ class PaintBoardModel with ChangeNotifier {
     notifyListeners();
   }
 
-  void onPointerMove(PointerMoveEvent event) {
+  void onPointerMove(PointerMoveEvent event,GameModel gameModel) {
     //限制为只能第一个设备输入
     if (event.device != _device) return;
 
     if (_lock) return;
-
-    debugPrint("move");
 
     Offset offset = event.localPosition;
 
@@ -129,6 +127,8 @@ class PaintBoardModel with ChangeNotifier {
     _lastOffset = offset;
 
     _pointList.add(PointData(offset, _getOffsetTime()));
+
+    gameModel.changeErrorAnswerTimer?.cancel();
 
     notifyListeners();
   }
