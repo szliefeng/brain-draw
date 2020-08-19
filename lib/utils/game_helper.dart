@@ -308,7 +308,7 @@ class GameHelper {
     debugPrint("pre allResult --> ${allResult.length} result --> $allResult");
 
     ///先判断所有选项是否包含答案
-//    var filterList = allResult.where((value) => value['confidence'] > 0.001).toList();
+    var filterList = allResult.where((value) => value['confidence'] > 0.001).toList();
 
     var filterResult = allResult.map((result) => result['label']).toList().cast();
 
@@ -331,20 +331,16 @@ class GameHelper {
 
       debugPrint("isContain --> $isContain");
 
-      if (isContain && minIndex > 0.05) {
+      if (isContain && minIndex > 0.03) {
         errorText = S.of(context).PoorLittle;
       } else {
         if(model.minErrorIndex == null){
-          errorText = "继续加油!";
-        }else{
-          if ((minIndex - model.minErrorIndex).abs() > 0.0001) {
-            if (minIndex < model.minErrorIndex) {
-              errorText = S.of(context).furtherAwayFromTheAnswer;
-            } else {
-              errorText = S.of(context).almostRight;
-            }
+          errorText =  S.of(context).almostRight;
+        } else {
+          if (minIndex < model.minErrorIndex) {
+            errorText = S.of(context).furtherAwayFromTheAnswer;
           } else {
-            errorText = "继续加油!";
+            errorText = S.of(context).almostRight;
           }
         }
         debugPrint("index --> $index minIndex --> ${minIndex}  model index --> ${model.minErrorIndex}");
