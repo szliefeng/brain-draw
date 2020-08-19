@@ -19,15 +19,19 @@ class SettingFeedBackWidget extends StatelessWidget {
         children: [
           Image.asset(R.assetsImagesSettingFeedback, width: 44, height: 44),
           SizedBox(width: 7),
-          Text(
-            S.of(context).setting_feedback,
-            style: TextStyle(
-                fontSize: 19.5,
-                color: Colors.black,
-                fontWeight: getFontWeight(context),
-                fontFamily: getFamilyName(context)),
+          Expanded(
+            flex: 1,
+            child: Text(
+              S.of(context).setting_feedback,
+              overflow: TextOverflow.visible,
+              maxLines: 1,
+              style: TextStyle(
+                  fontSize: 19.5,
+                  color: Colors.black,
+                  fontWeight: getFontWeight(context),
+                  fontFamily: getFamilyName(context)),
+            ),
           ),
-          Spacer(),
           Image.asset(
             R.assetsImagesSettingRightArrow,
             width: 30,

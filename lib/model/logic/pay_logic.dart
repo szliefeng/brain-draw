@@ -257,7 +257,7 @@ class PayLogic {
 
     Dio().post(
       url,
-      data: {'receipt-data': purchasedItem.transactionReceipt, 'password': '6d7d81b4c7d9484b88906fb9ad4e1159'},
+      data: {'receipt-data': purchasedItem.transactionReceipt, 'password': '0e2970f49f224df3a4dbabed671dd096'},
     ).then((result) {
 //      debugPrint('productID:${purchasedItem.productId}  result: $result}');
       if (result == null) {

@@ -4,6 +4,7 @@ import 'package:bestBrain/dialog/setting_dialog/setting_language_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_muisc_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_rating_widget.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/setting_dialog_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
@@ -37,9 +38,9 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 431 * 1.1),
+            constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 446 * 1.1),
             child: AspectRatio(
-              aspectRatio: 346 / 431,
+              aspectRatio: 346 / 446,
               child: Stack(
                 children: [
                   Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
@@ -70,7 +71,7 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
                         Expanded(flex: 3, child: SettingFeedBackWidget()),
                         Expanded(flex: 3, child: SettingLanguageWidget()),
                         Expanded(
-                          flex: 2,
+                          flex: 3,
                           child: _PrivacyAndService(),
                         )
                       ],
@@ -100,44 +101,97 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
 class _PrivacyAndService extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          onTap: (){
-            PageConfig.instance.startTermsPage(context);
-          },
-          child: Text(
-            S.of(context).terms,
-            style: TextStyle(
-              color: Colors.black,
-              fontSize: 12,
-              fontWeight: getFontWeight(context),
-              decoration: TextDecoration.underline,
-              decorationColor: Colors.black,
-              fontFamily: getFamilyName(context),
+        Row(
+          children: [
+            Expanded(
+              flex: 1,
+              child: Center(
+                child: InkWell(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: (){
+                    PageConfig.instance.startTermsPage(context);
+                  },
+                  child: Text(
+                    S.of(context).terms,
+                    maxLines: 1,
+                    overflow: TextOverflow.visible,
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 12,
+                      fontWeight: getFontWeight(context),
+                      decoration: TextDecoration.underline,
+                      decorationColor: Colors.black,
+                      fontFamily: getFamilyName(context),
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
+            Expanded(
+              flex: 1,
+              child: Center(
+                child: InkWell(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: (){
+                    PageConfig.instance.startPrivacyPage(context);
+                  },
+                  child: Text(
+                    S.of(context).privacy,
+                    maxLines: 1,
+                    overflow: TextOverflow.visible,
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 12,
+                      decoration: TextDecoration.underline,
+                      decorationColor: Colors.black,
+                      fontWeight: getFontWeight(context),
+                      fontFamily: getFamilyName(context),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-        InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          onTap: (){
-            PageConfig.instance.startPrivacyPage(context);
-          },
-          child: Text(
-            S.of(context).privacy,
-            style: TextStyle(
-              color: Colors.black,
-              fontSize: 12,
-              decoration: TextDecoration.underline,
-              decorationColor: Colors.black,
-              fontWeight: getFontWeight(context),
-              fontFamily: getFamilyName(context),
+        SizedBox(height: 15),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Expanded(
+              flex: 1,
+              child: Center(
+                child: InkWell(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: (){
+                    Provider.of<PayModel>(context,listen: false).logic.restorePurchase();
+                  },
+                  child: Text(
+                    S.of(context).restore_purchase,
+                    maxLines: 1,
+                    overflow: TextOverflow.visible,
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 12,
+                      fontWeight: getFontWeight(context),
+                      decoration: TextDecoration.underline,
+                      decorationColor: Colors.black,
+                      fontFamily: getFamilyName(context),
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
+            Expanded(
+              flex: 1,
+              child: Container(),
+            )
+          ],
         ),
       ],
     );
