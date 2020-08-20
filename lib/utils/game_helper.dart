@@ -393,6 +393,48 @@ class GameHelper {
     return errorText;
   }
 
+  static String getErrorHitText3(List result, List allResult, GameModel model, BuildContext context) {
+    //最接近区间的起点
+    int i = result.length;
+
+    double minIndex;
+
+    String errorText;
+    debugPrint("pre allResult --> ${allResult.length} result --> $allResult");
+
+    var filterResult = allResult.map((result) => result['label']).toList().cast();
+
+    debugPrint("next allResult --> ${filterResult.length} result --> $allResult");
+
+    //最接近区间的终点
+    int j = i + (filterResult.length ~/ 5);
+
+    var isAllContain = isContainsAnswer(filterResult, model.gameProfile);
+
+    debugPrint("isAllContain --> $isAllContain");
+
+    if (isAllContain) {
+      ///找到答案里最接近的位置
+      var index = findResultMinIndex(filterResult, model.gameProfile.answer);
+      var minResult = allResult.firstWhere((element) => element['label'] == filterResult[index]);
+      minIndex = minResult['confidence'];
+
+      var isContain = index >= i && index < j;
+
+      debugPrint("isContain --> $isContain");
+      if (isContain) {
+        errorText = S.of(context).PoorLittle;
+      } else {
+        errorText = S.of(context).HowIsThatPossible;
+      }
+      debugPrint("index --> $index minIndex --> ${minIndex}  model index --> ${model.minErrorIndex}");
+      model.minErrorIndex = minIndex;
+    } else {
+      errorText = S.of(context).HowIsThatPossible;
+    }
+    return errorText;
+  }
+
   static int findResultMinIndex(List result, List answer) {
     int minIndex;
     for (int i = 0; i < result.length; i++) {

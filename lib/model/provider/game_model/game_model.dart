@@ -285,7 +285,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       } else {
         //表示答案错误
         umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
-        currentTipText = GameHelper.getErrorHitText(result, allResult, this,context);
+        currentTipText = GameHelper.getErrorHitText3(result, allResult, this,context);
         changeErrorAnswerTimer = Timer(Duration(seconds: 2),(){
           currentTipText = "";
           notifyListeners();
