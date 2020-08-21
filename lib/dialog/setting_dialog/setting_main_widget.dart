@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_feedback_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_language_widget.dart';
@@ -62,13 +64,17 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(left: MediaQuery.of(context).size.width / 10, right:  MediaQuery.of(context).size.width / 9, top: 80, bottom: 20),
+                    padding: EdgeInsets.only(
+                        left: min(MediaQuery.of(context).size.width / 10, 45),
+                        right: min(MediaQuery.of(context).size.width / 9, 36),
+                        top: 80,
+                        bottom: 20),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Expanded(flex: 1, child: SettingMusicWidget()),
-                        Expanded(flex: 1,child: SettingVibratorWidget()),
+                        Expanded(flex: 1, child: SettingVibratorWidget()),
                         Expanded(flex: 1, child: SettingRatingWidget()),
                         Expanded(flex: 1, child: SettingFeedBackWidget()),
                         Expanded(flex: 1, child: SettingLanguageWidget()),
@@ -114,7 +120,7 @@ class _PrivacyAndService extends StatelessWidget {
                 child: InkWell(
                   splashColor: Colors.transparent,
                   highlightColor: Colors.transparent,
-                  onTap: (){
+                  onTap: () {
                     PageConfig.instance.startTermsPage(context);
                   },
                   child: Text(
@@ -139,7 +145,7 @@ class _PrivacyAndService extends StatelessWidget {
                 child: InkWell(
                   splashColor: Colors.transparent,
                   highlightColor: Colors.transparent,
-                  onTap: (){
+                  onTap: () {
                     PageConfig.instance.startPrivacyPage(context);
                   },
                   child: Text(
@@ -170,8 +176,8 @@ class _PrivacyAndService extends StatelessWidget {
                 child: InkWell(
                   splashColor: Colors.transparent,
                   highlightColor: Colors.transparent,
-                  onTap: (){
-                    Provider.of<PayModel>(context,listen: false).logic.restorePurchase();
+                  onTap: () {
+                    Provider.of<PayModel>(context, listen: false).logic.restorePurchase();
                   },
                   child: Text(
                     S.of(context).restore_purchase,

@@ -219,9 +219,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
     recognitions = await GameHelper.specialLevel(recognitions, _gameProfile, paintIndex, image, _tfliteUtils);
 
+    debugPrint("11111");
+
+    ///TODO
     image.dispose();
 
     if (recognitions != null) {
+      debugPrint("22222");
       _checkResult(recognitions);
     }
   }

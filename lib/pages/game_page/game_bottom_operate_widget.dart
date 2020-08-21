@@ -247,6 +247,7 @@ class _HintWidgetState extends State<_HintWidget> {
                           fit: BoxFit.contain,
                           controller: _controls,
                           animation: model.lightAnimationName,
+                          antialias: false,
                         ),
                         Positioned(
                           top: 15,

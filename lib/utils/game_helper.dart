@@ -197,12 +197,11 @@ class GameHelper {
     ui.Image rotatedImage;
     Tuple2<List, List> recognitionList;
 
-    //针对胡萝卜,狗骨头，剃毛刀做特殊处理。第一次识别不到情况下进行180度旋转后第二次识别。
     if (recognitions != null) {
       List result = recognitions.item1.map((result) => result['label']).toList().cast();
 
+      //针对特殊关卡做180度旋转处理。
       if ((gameProfileBean.answer[0] == "carrot" || gameProfileBean.answer[0] =="light bulb") && !isContainsAnswer(result, gameProfileBean)) {
-        //针对胡萝卜关卡做180度旋转处理。
         rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
         recognitionList = await tfliteUtils?.detectImage(
             rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
@@ -213,7 +212,7 @@ class GameHelper {
               gameProfileBean.answer[0] == "eraser" ||
               gameProfileBean.answer[0] == "sleeping bag") &&
           !isContainsAnswer(result, gameProfileBean)) {
-        //针对狗骨头和剃毛刀作45度旋转处理
+        //针对特殊关卡作45度旋转处理
         for (var i = 1; i < 5; i++) {
           rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 4);
           recognitionList = await tfliteUtils?.detectImage(
@@ -407,7 +406,7 @@ class GameHelper {
     debugPrint("next allResult --> ${filterResult.length} result --> $allResult");
 
     //最接近区间的终点
-    int j = i + (filterResult.length ~/ 5);
+    int j = i + (filterResult.length ~/ 3);
 
     var isAllContain = isContainsAnswer(filterResult, model.gameProfile);
 

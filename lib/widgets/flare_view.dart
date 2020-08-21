@@ -29,6 +29,7 @@ class _FlareViewState extends State<FlareView> {
       fit: widget.fit,
       controller: widget.controls,
       animation: widget.nextPlayAnimationName,
+      antialias: false,
     );
   }
 }

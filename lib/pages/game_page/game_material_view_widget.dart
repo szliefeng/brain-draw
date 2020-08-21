@@ -77,6 +77,7 @@ class _MaterialViewState extends State<MaterialView> {
                 fit: BoxFit.contain,
                 isPaused: widget.isPause,
                 animation: widget.isGameCorrect ? "2" : "1",
+                antialias: false,
               )
             : AnimatedSwitcher(
                 duration: Duration(milliseconds: 150),

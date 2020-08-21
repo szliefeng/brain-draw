@@ -47,6 +47,7 @@ class _HomePageState extends State<HomePage> {
               fit: BoxFit.cover,
               alignment: Alignment.center,
               animation: "Spin",
+                  antialias: false,
             )),
             Positioned(
               left: 16,
