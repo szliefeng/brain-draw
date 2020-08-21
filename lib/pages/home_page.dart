@@ -47,7 +47,7 @@ class _HomePageState extends State<HomePage> {
               fit: BoxFit.cover,
               alignment: Alignment.center,
               animation: "Spin",
-                  antialias: false,
+              antialias: false,
             )),
             Positioned(
               left: 16,
@@ -136,17 +136,18 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             ),
+            if (!isRelease)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: RaisedButton(
+                  onPressed: () {
+                    PageConfig.instance.startTestPage(context);
+                  },
+                  child: Text("Test"),
+                ),
+              )
           ],
         ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerTop,
-        floatingActionButton: isRelease
-            ? null
-            : RaisedButton(
-                onPressed: () {
-                  PageConfig.instance.startTestPage(context);
-                },
-                child: Text("Test"),
-              ),
       ),
     );
   }

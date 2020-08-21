@@ -91,7 +91,7 @@
   "iHavePassedTheLevelSeeWhoIsSmarter": "Tôi đã vượt qua, bạn có thể vượt qua?",
   "draw": "vẽ tranh",
   "receive": "nhận được",
-  "titleGuessIs": "Tôi đoán đây là",
+  "titleGuessIs": "Câu trả lời sai,Tôi đoán đây là ",
   "youBeatLabelOfPeople": "Bạn đánh bại {label} người dùng!",
   "drawIt": "Vẽ tranh ",
   "deficiency": "Còn thiếu ",
@@ -103,5 +103,6 @@
   "letThemTogether": "Hãy để họ cùng nhau",
   "drawTheSuspect": "Rút ra nghi phạm",
   "helpPeopleTattoo": "Giúp mọi người xăm hình",
-  "setting_vibration": "Rung động"
+  "setting_vibration": "Rung động",
+  "thanksAdvice": "Cảm ơn bạn đã lựa chọn, chúng tôi đã nhận được đề xuất của bạn"
 }

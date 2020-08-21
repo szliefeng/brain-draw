@@ -91,7 +91,7 @@
   "iHavePassedTheLevelSeeWhoIsSmarter": "Я прошел, ты можешь пройти?",
   "draw": "привлечь",
   "receive": "получить",
-  "titleGuessIs": "Я думаю это",
+  "titleGuessIs": "Неправильный ответ,Я думаю это ",
   "youBeatLabelOfPeople": "Вы обыграли {label} пользователей!",
   "drawIt": "Привлечь ",
   "deficiency": "Отсутствует ",
@@ -103,5 +103,6 @@
   "letThemTogether": "Пусть вместе",
   "drawTheSuspect": "Нарисуйте подозреваемого",
   "helpPeopleTattoo": "Помогите людям татуировать",
-  "setting_vibration": "вибрация"
+  "setting_vibration": "вибрация",
+  "thanksAdvice": "Спасибо за ваш выбор, мы получили ваше предложение"
 }

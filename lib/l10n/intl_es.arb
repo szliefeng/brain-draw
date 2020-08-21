@@ -91,7 +91,7 @@
   "iHavePassedTheLevelSeeWhoIsSmarter": "He pasado, ¿puedes pasar?",
   "draw": "pintura",
   "receive": "recibir",
-  "titleGuessIs": "Supongo que esto es",
+  "titleGuessIs": "La respuesta es incorrecta, supongo que lo es ",
   "youBeatLabelOfPeople": "Ganaste al {label} de los usuarios!",
   "drawIt": "Dibujar ",
   "deficiency": "Desaparecido ",
@@ -103,5 +103,6 @@
   "letThemTogether": "Déjalos juntos",
   "drawTheSuspect": "Dibuja al sospechoso",
   "helpPeopleTattoo": "Ayuda a la gente a tatuarse",
-  "setting_vibration": "Vibración"
+  "setting_vibration": "Vibración",
+  "thanksAdvice": "Gracias por su elección, hemos recibido su sugerencia."
 }

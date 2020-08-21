@@ -34,7 +34,7 @@
   "restore_purchase": "恢复购买",
   "shop_tip_ios": "* 订阅用户可以无限制地访问服务. \n* 购买确认后，付款将被记入iTunes账户. \n* 订阅将在当前订阅期结束前24小时内自动更新. \n* 你可以在App Store账户设置中管理和取消订阅 \n* 订阅可以管理和自动更新可以关闭通过进入用户的帐户设置后购买. \n* 免费试用期内任何未使用的部分，如果提供，将在用户购买该出版物的订阅时被没收.",
   "shop_tip_android": "* 订阅用户可以无限制地访问服务. \n* 付款将在购买确认后记入Google Play账户. \n* 订阅将在当前订阅期结束前24小时内自动更新. \n* 你可以在Google Play账户设置中管理和取消订阅 \n* 订阅可以管理和自动更新可以关闭通过进入用户的帐户设置后购买. \n* 免费试用期内任何未使用的部分，如果提供，将在用户购买该出版物的订阅时被没收.",
-  "terms": "服务条件",
+  "terms": "服务条款",
   "privacy": "隐私政策",
   "lock_tip": "3天免费, 然后{price}/1年,你可以\n任何时间取消订阅.",
   "no_ad_tip": "广告不可用，请检查网络后再试一次",
@@ -91,7 +91,7 @@
   "iHavePassedTheLevelSeeWhoIsSmarter": "我已经通过了,你能通过吗?",
   "draw": "画",
   "receive": "领取",
-  "titleGuessIs": "我猜这是",
+  "titleGuessIs": "答错了,我猜这是",
   "youBeatLabelOfPeople": "您打败了{label}的用户!",
   "drawIt": "画出",
   "deficiency": "缺失",
@@ -103,5 +103,6 @@
   "letThemTogether": "让他们在一起",
   "drawTheSuspect": "画出嫌疑人",
   "helpPeopleTattoo": "帮助人们纹身",
-  "setting_vibration": "振动"
+  "setting_vibration": "振动",
+  "thanksAdvice": "感谢您的选择，我们已收到了您的建议"
 }

@@ -1,8 +1,8 @@
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
-import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
@@ -19,19 +19,19 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector2<GameDrawAnswerModel, GameModel, Tuple3<String, String, dynamic>>(
-        selector: (context, answerModel, gameModel) =>
-            Tuple3(answerModel.titleExplain, gameModel.currentTipText, gameModel.minErrorIndex),
-        builder: (context, tuple3, child) => tuple3.item1.isEmpty
+      child: Selector2<GameDrawAnswerModel, GameModel, Tuple4<String, String, String, dynamic>>(
+        selector: (context, answerModel, gameModel) => Tuple4(
+            answerModel.titleExplain, gameModel.currentTipText, gameModel.currentDetectAnswer, gameModel.minErrorIndex),
+        builder: (context, tuple4, child) => tuple4.item1.isEmpty
             ? SizedBox.shrink()
             : AnimatedSwitcher(
-          duration: Duration(milliseconds: 250),
-              transitionBuilder: (child,animation) => ScaleTransition(
-                scale: animation,
-                child: child,
-              ),
-              child: Material(
-                key: ValueKey("$tuple3"),
+                duration: Duration(milliseconds: 250),
+                transitionBuilder: (child, animation) => ScaleTransition(
+                  scale: animation,
+                  child: child,
+                ),
+                child: Material(
+                  key: ValueKey("$tuple4"),
                   color: Colors.white,
                   shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2),
                   child: Container(
@@ -42,9 +42,21 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
                       textAlign: TextAlign.center,
                       text: TextSpan(children: <TextSpan>[
                         TextSpan(
-                          text: tuple3.item2.isEmpty ? tuple3.item1 : tuple3.item2,
+                          text: tuple4.item2.isEmpty
+                              ? tuple4.item3.isEmpty ? tuple4.item1 : S.of(context).titleGuessIs
+                              : tuple4.item2,
                           style: TextStyle(
                             color: Color(0xff2B2B2B),
+                            fontSize: 14,
+                            height: 0.9,
+                            fontWeight: getTitleFontWeight(context),
+                            fontFamily: getTitleFamilyName(context),
+                          ),
+                        ),
+                        TextSpan(
+                          text: tuple4.item3.isNotEmpty && tuple4.item2.isEmpty ? tuple4.item3 : "",
+                          style: TextStyle(
+                            color: Colors.red,
                             fontSize: 14,
                             height: 0.9,
                             fontWeight: getTitleFontWeight(context),
@@ -55,7 +67,7 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
                     ),
                   ),
                 ),
-            ),
+              ),
       ),
     );
   }

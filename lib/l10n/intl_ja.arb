@@ -91,7 +91,7 @@
   "iHavePassedTheLevelSeeWhoIsSmarter": "合格しました、合格できますか？",
   "draw": "ドロー",
   "receive": "受け取る",
-  "titleGuessIs": "これは",
+  "titleGuessIs": "間違った答え、これは",
   "youBeatLabelOfPeople": "ユーザーの{label}を打ち負かした!",
   "drawIt": "ドロー",
   "deficiency": "行方不明",
@@ -103,5 +103,6 @@
   "letThemTogether": "それらを一緒にしましょう",
   "drawTheSuspect": "容疑者を描きます",
   "helpPeopleTattoo": "人々の入れ墨を助ける",
-  "setting_vibration": "振動"
+  "setting_vibration": "振動",
+  "thanksAdvice": "あなたの選択をありがとう、私たちはあなたの提案を受け取りました"
 }

@@ -27,14 +27,14 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>fb220411256011233</string>
+				<string>fb582263609372924</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAppID</key>
-	<string>220411256011233</string>
+	<string>582263609372924</string>
 	<key>FacebookDisplayName</key>
 	<string>Brain Draw</string>
 	<key>FirebaseAppDelegateProxyEnabled</key>

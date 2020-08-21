@@ -6,6 +6,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
@@ -56,15 +57,15 @@ class _SelectModeDialog extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: _ModeItem("Let them together", "Two_balls", R.assetsImagesModeSelectTwoBalls),
+                        child: _ModeItem(S.of(context).letThemTogether, "Two_balls", R.assetsImagesModeSelectTwoBalls,Color(0xffFFB208)),
                       ),
                       Expanded(
                         flex: 1,
-                        child: _ModeItem("Draw the suspect", "suspect", R.assetsImagesModeSelectSuspect),
+                        child: _ModeItem(S.of(context).drawTheSuspect, "suspect", R.assetsImagesModeSelectSuspect,Color(0xff8AD850)),
                       ),
                       Expanded(
                         flex: 1,
-                        child: _ModeItem("Help people tattoo", "tattoo", R.assetsImagesModeSelectTattoo),
+                        child: _ModeItem(S.of(context).helpPeopleTattoo, "tattoo", R.assetsImagesModeSelectTattoo,Color(0xff3B94FF)),
                       ),
                       SizedBox(
                         height: 19,
@@ -94,6 +95,9 @@ class _SelectModeDialog extends StatelessWidget {
   }
 }
 
+const String _clipPath =
+    "M217.58,2.67c-2.63-.27-5.31-.42-7.93-.54C153.47-.59,117-.4,60.75,1,44.17,1.41,21-1.32,8.41,8.6,2.82,13,.85,19.23.23,25.23c-.67,6.42,0,13.05,3.45,19A28.82,28.82,0,0,0,22,57.24c4.58,1.09,9.46,1.19,14.27,1.27C95.53,59.6,135.67,60.45,195,59.73c13.13-.15,27.72-.85,36.79-7.84,10.57-8.14,12.15-24.54,8.39-34.91A19.79,19.79,0,0,0,231,6.22C227.1,4.12,222.42,3.17,217.58,2.67Z";
+
 class _ModeItem extends StatelessWidget {
   final String text;
 
@@ -101,7 +105,9 @@ class _ModeItem extends StatelessWidget {
 
   final String bg;
 
-  _ModeItem(this.text, this.umentTag, this.bg);
+  final Color color;
+
+  _ModeItem(this.text, this.umentTag, this.bg, this.color) : assert(color != null);
 
   @override
   Widget build(BuildContext context) {
@@ -111,23 +117,33 @@ class _ModeItem extends StatelessWidget {
       onTap: () {
         MusicPlayUtil.playButtonMusic(context);
         umengEvent(name: "mode_select_statistical", label: umentTag);
-        showToast("感谢您的选择，我们已收到了您的建议");
+        showToast(S.of(context).thanksAdvice);
         Navigator.of(context).pop();
       },
       child: Container(
         margin: EdgeInsets.only(left: 27, right: 21, top: 8),
-        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(bg))),
-        alignment: Alignment.topCenter,
-        child: Container(
-          height: 30,
-          alignment: Alignment.center,
-          child: StrokeTextWidget(
-            text: text,
-            fontSize: 14,
-            strokeWidth: 3,
-            fontWeight: getFontWeight(context),
-            fontFamily: getFamilyName(context),
-          ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(bg),
+            Align(
+              alignment: Alignment.topCenter,
+              child: Material(
+                color: color,
+                shape: ClipperShapeBorder(_clipPath, Size(242, 60)),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                  child: StrokeTextWidget(
+                    text: text,
+                    fontSize: 14,
+                    strokeWidth: 3,
+                    fontWeight: getFontWeight(context),
+                    fontFamily: getFamilyName(context),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

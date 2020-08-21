@@ -91,7 +91,7 @@
   "iHavePassedTheLevelSeeWhoIsSmarter": "I have passed, can you pass?",
   "draw": "draw",
   "receive": "receive",
-  "titleGuessIs": "I guess this is",
+  "titleGuessIs": "The answer is wrong, I guess it is ",
   "youBeatLabelOfPeople": "You beat {label} of users!",
   "drawIt": "Draw ",
   "deficiency": "Missing ",
@@ -103,5 +103,6 @@
   "letThemTogether": "Let them together",
   "drawTheSuspect": "Draw the suspect",
   "helpPeopleTattoo": "Help people tattoo",
-  "setting_vibration": "Vibration"
+  "setting_vibration": "Vibration",
+  "thanksAdvice": "Thank you for your choice, we have received your suggestion"
 }

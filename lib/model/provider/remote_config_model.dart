@@ -32,6 +32,8 @@ class RemoteConfigModel extends ChangeNotifier {
 
   bool get openModeStatistics => _remoteConfig.getBool("open_mode_statistics");
 
+  int get titleTipMode => _remoteConfig.getInt("title_tip_mode");
+
   Timer _timer;
 
   Random _random;
@@ -47,13 +49,14 @@ class RemoteConfigModel extends ChangeNotifier {
     _remoteConfig.setConfigSettings(RemoteConfigSettings(debugMode: inProduction ? false : true));
     _remoteConfig.setDefaults(<String, dynamic>{
       //指定关卡
-      "specified_level": "5,10,15,20,25,30,35,40",
+      "specified_level": "10,20,30,40,50,60,70,80,90",
       //未用提示前多少时间显示这个奖励label
       "no_tip_time": 20,
       //多少时间后关闭这个奖励label
       "countdown_time": 10,
       "default_rewarded_num" : 2,
-      "open_mode_statistics" : true
+      "open_mode_statistics" : true,
+      "title_tip_mode" : 2
     });
     try {
       await _remoteConfig.fetch();

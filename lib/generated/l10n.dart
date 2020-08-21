@@ -953,10 +953,10 @@ class S {
     );
   }
 
-  /// `I guess this is`
+  /// `The answer is wrong, I guess it is `
   String get titleGuessIs {
     return Intl.message(
-      'I guess this is',
+      'The answer is wrong, I guess it is ',
       name: 'titleGuessIs',
       desc: '',
       args: [],
@@ -1078,6 +1078,16 @@ class S {
     return Intl.message(
       'Vibration',
       name: 'setting_vibration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thank you for your choice, we have received your suggestion`
+  String get thanksAdvice {
+    return Intl.message(
+      'Thank you for your choice, we have received your suggestion',
+      name: 'thanksAdvice',
       desc: '',
       args: [],
     );

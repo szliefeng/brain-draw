@@ -15,6 +15,7 @@ import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/time_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -92,6 +93,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   String currentTipText = "";
 
+  String currentDetectAnswer = "";
+
   dynamic minErrorIndex;
 
   GameModel(this.context, {this.selectLevel}) {
@@ -124,6 +127,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     userDrawImage = null;
     drawStrokeNum = 0;
     currentTipText = "";
+    currentDetectAnswer = "";
     minErrorIndex = null;
 
     //判断是否是故事关卡
@@ -221,10 +225,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     debugPrint("11111");
 
-    ///TODO
     image.dispose();
 
-    if (recognitions != null) {
+    if (recognitions.item1 != null) {
       debugPrint("22222");
       _checkResult(recognitions);
     }
@@ -288,14 +291,23 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         }
       } else {
         //表示答案错误
-        umengEvent(name: "game_wrong_v2", label: "${_gameProfile.umentTag}");
-        currentTipText = GameHelper.getErrorHitText3(result, allResult, this,context);
+        if(result.isEmpty){
+          currentTipText = S.of(context).HowIsThatPossible;
+        }else{
+          if(remoteConfigModel.titleTipMode == 1){
+            //0.9.0版本
+            currentDetectAnswer = await TranslationHelper.translation(context, result[0]);
+          }else{
+            currentTipText = GameHelper.getErrorHitText2(result, allResult, this,context);
+          }
+        }
+
         changeErrorAnswerTimer = Timer(Duration(seconds: 2),(){
           currentTipText = "";
+          currentDetectAnswer = "";
           notifyListeners();
         });
 
-//        gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
         _gameStatus = GameStatus.error;
         notifyListeners();
       }
@@ -322,6 +334,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     MusicPlayUtil.playButtonMusic(context);
     _cancelNoOperationTimer();
     currentTipText = "";
+    currentDetectAnswer = "";
     minErrorIndex = null;
     if (isShowTutorial) {
       return;
