@@ -123,7 +123,7 @@ final UnmodifiableListView<dynamic> gameProfileList = UnmodifiableListView<dynam
   GameProfileBean(["campfire"],"campfire","assets/animations/campfire_normal.png",RectScope(117, 121, 176, 176),"assets/answers/campfire.png",Color(0xffFF963B)),
   ///50
   GameProfileBean(["eyeglasses",],"eyeglasses","assets/animations/eyeglasses_normal.png",RectScope(185, 30, 176, 176),"assets/answers/eyeglasses.png",Color(0xffFFEB00)),
-  GameProfileBean(["play key","harp","triangle"],"play_key","assets/animations/play_key_normal.png",RectScope(82, 82, 176, 176),"assets/answers/play_key.png",Color(0xffFFAC63)),
+  GameProfileBean(["play key","harp","triangle","clock"],"play_key","assets/animations/play_key_normal.png",RectScope(82, 82, 176, 176),"assets/answers/play_key.png",Color(0xffFFAC63)),
   GameProfileBean(["skirt","tent","triangle"],"skirt","assets/animations/skirt_normal.png",RectScope(0, 30, 176, 176),"assets/answers/skirt.png",Color(0xffE2F6FF),rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["flashlight",],"flashlight","assets/animations/flashlight_normal.png",RectScope(39, 203, 176, 176),"assets/answers/flashlight.png",Color(0xffFF4D4A)),
   GameProfileBean(["light bulb",],"light_bulb","assets/animations/game_light_bulb.flr",RectScope(90, 50, 180, 180),"assets/answers/light_bulb.png",Color(0xffFFEB00),tfResultCount: 10,rangeTextColor: Colors.black),
@@ -137,7 +137,7 @@ final UnmodifiableListView<dynamic> gameProfileList = UnmodifiableListView<dynam
   GameProfileBean(["mosquito",],"mosquito","assets/animations/mosquito_normal.png",RectScope(105, 65, 255, 255),"assets/answers/mosquito.png",Color(0xffB4B4B4)),
   GameProfileBean(["scissors",],"scissors_nose_hair","assets/animations/scissors_nose_hair_normal.png",RectScope(92, 104, 176, 176),"assets/answers/scissors_nose_hair.png",Color(0xff00BAFF)),
   GameProfileBean(["sun",],"sun_flower","assets/animations/sun_flower_normal.png",RectScope(105, 30, 255, 255),"assets/answers/sun_flower.png",Color(0xffFFA742),isScopeDetection: true),
-  GameProfileBean(["tooth","square"],"tooth_people","assets/animations/tooth_people_normal.png",RectScope(79, 84, 176, 176),"assets/answers/tooth_people.png",Color(0xffFFFCC0),rangeTextColor: Colors.black),
+  GameProfileBean(["tooth","square"],"tooth_people","assets/animations/tooth_people_normal.png",RectScope(79, 84, 176, 176),"assets/answers/tooth_people.png",Color(0xffFFFCC0),rangeTextColor: Colors.black,tfResultCount: 10),
   GameProfileBean(["pliers",],"pliers","assets/animations/pliers_normal.png",RectScope(32, 71, 255, 255),"assets/answers/pliers.png",Color(0xffBCD0CE),rangeTextColor: Colors.black),
   GameProfileBean(["cloud","pond"], "cloud", "assets/animations/cloud_normal.png", RectScope(105, 30, 255, 255), "assets/answers/cloud.png", Color(0xffEAEAEA),rangeTextColor: Colors.black),
   GameProfileBean(["dishwasher",],"dishwasher","assets/animations/dishwasher_normal.png",RectScope(22, 150, 255, 255),"assets/answers/dishwasher.png",Color(0xffD0E9F5),rangeTextColor: Colors.black,tfThreshold: 0.1),

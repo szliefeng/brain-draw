@@ -99,6 +99,10 @@ class PayLogic {
         //需要消耗的商品
         _checkConsumableState(purchasedItem);
         _rewardConsumableState(purchasedItem);
+      }else{
+        if (purchasedItem.productId == SKU_REMOVE_AD) {
+          AdjustHelper.adjustTrackEvent(AdjustHelper.remove_ad_id);
+        }
       }
 
 //      if (_subscriptionIds.contains(purchasedItem.productId)) {
