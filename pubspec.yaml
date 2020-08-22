@@ -77,7 +77,10 @@ dependencies:
   tutorial_coach_mark: #^0.3.0
     path: plugins/tutorial_coach_mark-0.3.0
   flutter_inapp_purchase: ^2.2.0
-  esys_flutter_share: ^1.0.2
+#  esys_flutter_share: ^1.0.2
+  esys_flutter_share:
+    git:
+      url: https://github.com/aeyrium/esys-flutter-share
 
 dev_dependencies:
   flutter_test:

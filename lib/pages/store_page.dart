@@ -41,37 +41,65 @@ class _StorePageState extends State<StorePage> {
               Align(
                 alignment: Alignment.center,
                 child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 14),
                     constraints: BoxConstraints(
                       maxWidth: 360,
-                      maxHeight: 552,
+                      maxHeight: 582,
                     ),
                     child: AspectRatio(
-                      aspectRatio: 360 / 552,
-                      child: Stack(
+                      aspectRatio: 360 / 582,
+                      child: Column(
                         children: [
-                          Positioned.fill(
-                            child: Container(
-                              decoration:
-                                  BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoreBg))),
-                              child: StoreWidget(
-                                padding: EdgeInsets.only(left: 32, right: 26, top: 65, bottom: 70),
-                              ),
+                          Expanded(
+                            flex: 1,
+                            child: Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: Container(
+                                    decoration:
+                                        BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoreBg))),
+                                    child: StoreWidget(
+                                      padding: EdgeInsets.only(left: 32, right: 26, top: 65, bottom: 70),
+                                    ),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: Alignment.topCenter,
+                                  child: SizedBox(
+                                    width: 100,
+                                    child: Text(
+                                      S.of(context).store,
+                                      maxLines: 1,
+                                      textAlign: TextAlign.center,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                          fontWeight: getFontWeight(context),
+                                          fontFamily: getFamilyName(context),
+                                          fontSize: 26,
+                                          color: Colors.black),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          Align(
-                            alignment: Alignment.topCenter,
-                            child: SizedBox(
-                              width: 100,
+                          InkWell(
+                            splashColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () {
+                              Provider.of<PayModel>(context, listen: false).logic.restorePurchase();
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.all(5),
                               child: Text(
-                                S.of(context).store,
-                                maxLines: 1,
-                                textAlign: TextAlign.center,
-                                overflow: TextOverflow.ellipsis,
+                                S.of(context).restore_purchase,
                                 style: TextStyle(
-                                    fontWeight: getFontWeight(context),
-                                    fontFamily: getFamilyName(context),
-                                    fontSize: 26,
-                                    color: Colors.black),
+                                  color: Colors.black,
+                                  fontSize: 14,
+                                  fontWeight: getFontWeight(context),
+                                  decorationColor: Colors.black,
+                                  fontFamily: getFamilyName(context),
+                                ),
                               ),
                             ),
                           ),
