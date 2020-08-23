@@ -1,0 +1,9 @@
+/* 
+  InfoPlist.strings
+  Runner
+
+  Created by 迷雾 on 2020/8/23.
+  Copyright © 2020 The Chromium Authors. All rights reserved.
+*/
+
+NSPhotoLibraryAddUsageDescription = "카메라 롤에 저장할 수 있습니다";
