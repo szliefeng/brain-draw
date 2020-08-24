@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
@@ -124,7 +125,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
               SafeArea(
                 child: Container(
                   alignment: Alignment.center,
-                  margin: EdgeInsets.only(top: 90, bottom: 130.0 + (Device.get().isTablet ? 100 : 50)),
+                  margin: EdgeInsets.only(top: 90, bottom: min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50)),
                   child: AspectRatio(
                       aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
                       child: Stack(

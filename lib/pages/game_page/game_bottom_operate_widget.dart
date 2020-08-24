@@ -1,9 +1,7 @@
 import 'dart:math';
 
-import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -11,7 +9,6 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
-import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
 import 'package:bestBrain/widgets/rebound_scale_anim.dart';
@@ -28,12 +25,9 @@ class GameBottomOperateWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Container(
-        constraints: BoxConstraints(
-          minHeight: min(120, (MediaQuery.of(context).size.height / 640.0) * 120),
-          maxHeight: max(120, (MediaQuery.of(context).size.height / 640.0) * 120)
-        ),
-        child: Selector<GameModel, Tuple2<GameStatus,int>>(
-          selector: (context, model) => Tuple2(model.gameStatus,model.drawStrokeNum),
+        constraints: BoxConstraints(maxHeight: min(100, (MediaQuery.of(context).size.height / 7))),
+        child: Selector<GameModel, Tuple2<GameStatus, int>>(
+          selector: (context, model) => Tuple2(model.gameStatus, model.drawStrokeNum),
           builder: (context, tuple, child) => tuple.item1 == GameStatus.correct
               ? _NextLevelWidget()
               : Row(
@@ -59,52 +53,59 @@ class _NextLevelWidget extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ReboundScaleAnim(
-            beginDuration: const Duration(milliseconds: 1000),
-            scaleDuration: const Duration(milliseconds: 800),
-            child: Container(
-              height: 46,
-              width: 200,
-              alignment: Alignment.center,
-              child: Text(
-                S.of(context).bingo,
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w900,
-                  color: Colors.black,
+          Expanded(
+            flex: 46,
+            child: ReboundScaleAnim(
+              beginDuration: const Duration(milliseconds: 1000),
+              scaleDuration: const Duration(milliseconds: 800),
+              child: Container(
+                height: 46,
+                width: 200,
+                alignment: Alignment.center,
+                child: Text(
+                  S.of(context).bingo,
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.black,
+                  ),
                 ),
               ),
             ),
           ),
-          ReboundTranslationAnim(
-            beginDuration: const Duration(milliseconds: 1000),
-            beginOffset: const Offset(0, 50),
-            offsetDuration: const Duration(milliseconds: 800),
-            opacityDuration: const Duration(milliseconds: 600),
-            period: 1.2,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                    ClickScaleWidget(
-                      width: 62,
-                      height: 62,
-                      onTap: (){
-                        Provider.of<GameModel>(context,listen: false).onShare(context);
-                      },
-                      child: Image.asset(R.assetsImagesGameShare),
-                    ),
-                    SizedBox(width: 11),
-                    ClickScaleWidget(
-                    onTap: () async {
-                      MusicPlayUtil.playButtonMusic(context);
-                      await showInterstitialFuture(context);
-                      Provider.of<GameModel>(context, listen: false).nextLevel();
+          Expanded(
+            flex: 74,
+            child: ReboundTranslationAnim(
+              beginDuration: const Duration(milliseconds: 1000),
+              beginOffset: const Offset(0, 50),
+              offsetDuration: const Duration(milliseconds: 800),
+              opacityDuration: const Duration(milliseconds: 600),
+              period: 1.2,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  InkWell(
+                    splashColor: Colors.transparent,
+                    highlightColor: Colors.transparent,
+                    onTap: () {
+                      Provider.of<GameModel>(context, listen: false).onShare(context);
                     },
-                    scale: 0.9,
-                    height: 74,
-                    width: 158,
-                    child: Image.asset(R.assetsImagesNextLevel)),
-                  ],
+                    child: Padding(
+                        padding: EdgeInsets.all(4),
+                        child: Image.asset(R.assetsImagesGameShare)),
+                  ),
+                  SizedBox(width: 11),
+                  InkWell(
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () async {
+                        MusicPlayUtil.playButtonMusic(context);
+                        await showInterstitialFuture(context);
+                        Provider.of<GameModel>(context, listen: false).nextLevel();
+                      },
+                      child: Image.asset(R.assetsImagesNextLevel)),
+                ],
+              ),
             ),
           ),
         ],
@@ -136,12 +137,14 @@ class _ClearWidgetState extends State<_ClearWidget> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            height: 79,
-            width: 79,
-            child: FlareView(
-              "assets/animations/xiangpica.flr",
-              controls: _controls,
+          Expanded(
+            flex: 1,
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: FlareView(
+                "assets/animations/xiangpica.flr",
+                controls: _controls,
+              ),
             ),
           ),
           DelayShowBox(
@@ -200,7 +203,10 @@ class _HintWidgetState extends State<_HintWidget> {
     debugPrint("_HintWidget");
     var model = Provider.of<GameModel>(context, listen: false);
     //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，且当前画笔次数大于规定的画笔次数，此时可以摇动提示用户错误。
-    if (model.gameStatus == GameStatus.error && model.customsPass != 0 && model.hintCount != 1 && (model.drawStrokeNum >= fewStrokesBeganToWobble || model.isNoOperation)) {
+    if (model.gameStatus == GameStatus.error &&
+        model.customsPass != 0 &&
+        model.hintCount != 1 &&
+        (model.drawStrokeNum >= fewStrokesBeganToWobble || model.isNoOperation)) {
       control = CustomAnimationControl.LOOP;
     } else {
       control = CustomAnimationControl.STOP;
@@ -219,52 +225,59 @@ class _HintWidgetState extends State<_HintWidget> {
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CustomAnimation<MultiTweenValues<HintTween>>(
-                    control: control,
-                    duration: _tween.duration,
-                    tween: _tween,
-                    builder: (context, child, value) => Transform.translate(
-                      offset: value.get(HintTween.offset),
-                      child: Container(
-                        width: 79,
-                        height: 79,
-                        child: child,
+                  Expanded(
+                    flex: 1,
+                    child: AspectRatio(
+                      aspectRatio: 1,
+                      child: CustomAnimation<MultiTweenValues<HintTween>>(
+                        control: control,
+                        duration: _tween.duration,
+                        tween: _tween,
+                        builder: (context, child, value) => Transform.translate(
+                          offset: value.get(HintTween.offset),
+                          child: child,
+                        ),
+                        child: Stack(
+                          children: [
+                            //控制提示框的范围
+                            Positioned(
+                              key: GameHelper.hintKey,
+                              top: 30,
+                              bottom: 0,
+                              left: 10,
+                              right: 10,
+                              child: Container(),
+                            ),
+                            FlareActor(
+                              "assets/animations/light_bulb.flr",
+                              fit: BoxFit.contain,
+                              controller: _controls,
+                              animation: model.lightAnimationName,
+                              antialias: false,
+                            ),
+                            Positioned.fill(
+                              child: Container(
+                                alignment: Alignment(0.65,-0.5),
+                                child: FractionallySizedBox(
+                                  widthFactor: 0.35,
+                                  heightFactor: 0.35,
+                                  child: Selector2<GlobalModel, GameModel, bool>(
+                                    selector: (context, model1, model2) =>
+                                        model1.tipCount == 0 &&
+                                        model2.customsPass != 0 &&
+                                        model2.hintCount != 1 &&
+                                        !model2.isShowTutorial,
+                                    builder: (context, isShow, child) => AnimatedOpacity(
+                                        opacity: isShow ? 1.0 : 0.0,
+                                        duration: Duration(milliseconds: 300),
+                                        child: Image.asset(R.assetsImagesGameAddHint)),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    child: Stack(
-                      children: [
-                        //控制提示框的范围
-                        Positioned(
-                          key: GameHelper.hintKey,
-                          top: 30,
-                          bottom: 0,
-                          left: 10,
-                          right: 10,
-                          child: Container(),
-                        ),
-                        FlareActor(
-                          "assets/animations/light_bulb.flr",
-                          fit: BoxFit.contain,
-                          controller: _controls,
-                          animation: model.lightAnimationName,
-                          antialias: false,
-                        ),
-                        Positioned(
-                          top: 15,
-                          right: 11.5,
-                          child: Selector2<GlobalModel, GameModel, bool>(
-                            selector: (context, model1, model2) =>
-                                model1.tipCount == 0 &&
-                                model2.customsPass != 0 &&
-                                model2.hintCount != 1 &&
-                                !model2.isShowTutorial,
-                            builder: (context, isShow, child) => AnimatedOpacity(
-                                opacity: isShow ? 1.0 : 0.0,
-                                duration: Duration(milliseconds: 300),
-                                child: Image.asset(R.assetsImagesGameAddHint, width: 24, height: 24)),
-                          ),
-                        ),
-                      ],
                     ),
                   ),
                   DelayShowBox(
