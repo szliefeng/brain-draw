@@ -236,7 +236,16 @@ PODS:
     - Flutter
   - esys_flutter_share (0.0.1):
     - Flutter
+  - FBSDKCoreKit (7.1.1):
+    - FBSDKCoreKit/Basics (= 7.1.1)
+    - FBSDKCoreKit/Core (= 7.1.1)
   - FBSDKCoreKit/Basics (7.1.1)
+  - FBSDKCoreKit/Core (7.1.1):
+    - FBSDKCoreKit/Basics
+  - FBSDKLoginKit (7.1.1):
+    - FBSDKLoginKit/Login (= 7.1.1)
+  - FBSDKLoginKit/Login (7.1.1):
+    - FBSDKCoreKit (~> 7.1.1)
   - Firebase/Analytics (6.28.1):
     - Firebase/Core
   - Firebase/Core (6.28.1):
@@ -340,6 +349,9 @@ PODS:
   - flutter_device_locale (0.0.1):
     - Flutter
   - flutter_inapp_purchase (0.0.1):
+    - Flutter
+  - flutter_login_facebook (0.1.0):
+    - FBSDKLoginKit (~> 7.0)
     - Flutter
   - flutter_qxplay_plugin (1.2.1):
     - Flutter
@@ -526,6 +538,7 @@ DEPENDENCIES:
   - flutter_ad_manager_plugin (from `.symlinks/plugins/flutter_ad_manager_plugin/ios`)
   - flutter_device_locale (from `.symlinks/plugins/flutter_device_locale/ios`)
   - flutter_inapp_purchase (from `.symlinks/plugins/flutter_inapp_purchase/ios`)
+  - flutter_login_facebook (from `.symlinks/plugins/flutter_login_facebook/ios`)
   - flutter_qxplay_plugin (from `.symlinks/plugins/flutter_qxplay_plugin/ios`)
   - flutter_umplus (from `.symlinks/plugins/flutter_umplus/ios`)
   - launch_review (from `.symlinks/plugins/launch_review/ios`)
@@ -549,6 +562,7 @@ SPEC REPOS:
     - Adjust
     - BoringSSL-GRPC
     - FBSDKCoreKit
+    - FBSDKLoginKit
     - Firebase
     - FirebaseABTesting
     - FirebaseAnalytics
@@ -620,6 +634,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/flutter_device_locale/ios"
   flutter_inapp_purchase:
     :path: ".symlinks/plugins/flutter_inapp_purchase/ios"
+  flutter_login_facebook:
+    :path: ".symlinks/plugins/flutter_login_facebook/ios"
   flutter_qxplay_plugin:
     :path: ".symlinks/plugins/flutter_qxplay_plugin/ios"
   flutter_umplus:
@@ -664,6 +680,7 @@ SPEC CHECKSUMS:
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
   esys_flutter_share: 403498dab005b36ce1f8d7aff377e81f0621b0b4
   FBSDKCoreKit: b46507dc8b8cefed31d644e74d7cc30e2a715ef8
+  FBSDKLoginKit: 1a61d79e2b25e2fc0d03dccab1e34b38bbdf2546
   Firebase: ed042590caa0029392257529a8003c25ee82bc18
   firebase_analytics: 2f3ab38886ff9d915b076d5aae2f964dc5ce7549
   firebase_core: 335c02abd48672b7c83c683df833d0488a72e73e
@@ -685,6 +702,7 @@ SPEC CHECKSUMS:
   flutter_ad_manager_plugin: d4c5b9fa4541444b8b5f2ab9c84ec90419705ce9
   flutter_device_locale: 94fbcacb38980dc1a9e31eb4ee8ae6d1c3a73042
   flutter_inapp_purchase: 5c6a1ac3f11b11d0c8c0321c0c41c1f05805e4c8
+  flutter_login_facebook: 7f2123e68cbe29ec9483b7a1111a9f6016ab24ab
   flutter_qxplay_plugin: f689c5f2421b148e56013bd37b21f8106235d258
   flutter_umplus: a1ef0410a92b12f3bab4ec4f7fa02d74eae1bc3a
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
