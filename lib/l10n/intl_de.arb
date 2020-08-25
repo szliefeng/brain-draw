@@ -106,6 +106,6 @@
   "setting_vibration": "Vibration",
   "thanksAdvice": "Vielen Dank für Ihre Wahl, wir haben Ihren Vorschlag erhalten",
   "whichImageDoYouLikeBetter": "Welches Bild gefällt dir besser?",
-  "area_limit": "Eingeschränkten Bereich beantworten",
-  "area_not_limit": "Die Antwort schränkt den Bereich nicht ein"
+  "area_limit": "Zeichnungsbereich einschränken",
+  "area_not_limit": "Zeigen Sie den Zeichenbereich nicht an"
 }

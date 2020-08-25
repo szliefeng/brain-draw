@@ -106,6 +106,6 @@
   "setting_vibration": "Vibration",
   "thanksAdvice": "Thank you for your choice, we have received your suggestion",
   "whichImageDoYouLikeBetter": "Which image do you like better?",
-  "area_limit": "Answer restricted area",
-  "area_not_limit": "The answer does not limit the area"
+  "area_limit": "Restrict drawing area",
+  "area_not_limit": "Do not show the drawing area"
 }
