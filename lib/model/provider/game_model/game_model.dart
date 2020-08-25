@@ -169,8 +169,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       GameHelper.showDefaultRewardDialog(context, _customsPass);
     });
 
-    //第12关，自动打开答案区域的弹框
-    if(_customsPass == 11){
+    //第9关，自动打开答案区域的弹框
+    if(_customsPass == 8){
       GameHelper.autoShowAnswerAreaTipDialog(context);
     }
 
