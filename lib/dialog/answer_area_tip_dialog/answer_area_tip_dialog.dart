@@ -43,8 +43,8 @@ class _Content extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        SizedBox(height: 37),
-        Image.asset(R.assetsImagesImgAreaLimit, width: 117, height: 106),
+        SizedBox(height: 52),
+        Image.asset(R.assetsImagesImgAreaLimit, width: 93),
         Container(
           constraints: BoxConstraints(minHeight: 74),
           padding: EdgeInsets.symmetric(horizontal: 55),
@@ -55,7 +55,7 @@ class _Content extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
         ),
-        Image.asset(R.assetsImagesImgAreaNotLimit, width: 117, height: 106),
+        Image.asset(R.assetsImagesImgAreaNotLimit, width: 93),
         Container(
           constraints: BoxConstraints(minHeight: 74),
           padding: EdgeInsets.symmetric(horizontal: 55),

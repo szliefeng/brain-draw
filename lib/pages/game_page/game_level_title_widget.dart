@@ -30,43 +30,46 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
                   scale: animation,
                   child: child,
                 ),
-                child: Stack(
-                  children: <Widget>[
-                    Material(
-                      key: ValueKey("$tuple4"),
-                      color: Colors.white,
-                      shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 45, vertical: MediaQuery.of(context).size.width / 36),
-                        child: RichText(
-                          textAlign: TextAlign.center,
-                          text: TextSpan(children: <TextSpan>[
-                            TextSpan(
-                              text: tuple4.item2.isEmpty ? tuple4.item3.isEmpty ? tuple4.item1 : S.of(context).titleGuessIs : tuple4.item2,
-                              style: TextStyle(
-                                color: Color(0xff2B2B2B),
-                                fontSize: 14,
-                                height: 0.9,
-                                fontWeight: getTitleFontWeight(context),
-                                fontFamily: getTitleFamilyName(context),
+                child: Material(
+                  key: ValueKey("$tuple4"),
+                  color: Colors.white,
+                  shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      _Area(),
+                      Flexible(
+                        child: Container(
+                          child: RichText(
+                            textAlign: TextAlign.center,
+                            text: TextSpan(children: <TextSpan>[
+                              TextSpan(
+                                text: tuple4.item2.isEmpty ? tuple4.item3.isEmpty ? tuple4.item1 : S.of(context).titleGuessIs : tuple4.item2,
+                                style: TextStyle(
+                                  color: Color(0xff2B2B2B),
+                                  fontSize: 14,
+                                  height: 0.9,
+                                  fontWeight: getTitleFontWeight(context),
+                                  fontFamily: getTitleFamilyName(context),
+                                ),
                               ),
-                            ),
-                            TextSpan(
-                              text: tuple4.item3.isNotEmpty && tuple4.item2.isEmpty ? tuple4.item3 : "",
-                              style: TextStyle(
-                                color: Colors.red,
-                                fontSize: 14,
-                                height: 0.9,
-                                fontWeight: getTitleFontWeight(context),
-                                fontFamily: getTitleFamilyName(context),
+                              TextSpan(
+                                text: tuple4.item3.isNotEmpty && tuple4.item2.isEmpty ? tuple4.item3 : "",
+                                style: TextStyle(
+                                  color: Colors.red,
+                                  fontSize: 14,
+                                  height: 0.9,
+                                  fontWeight: getTitleFontWeight(context),
+                                  fontFamily: getTitleFamilyName(context),
+                                ),
                               ),
-                            ),
-                          ]),
+                            ]),
+                          ),
                         ),
                       ),
-                    ),
-                    _Area(),
-                  ],
+                      SizedBox(width: 27),
+                    ],
+                  ),
                 ),
               ),
       ),
@@ -77,21 +80,17 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
 class _Area extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Transform.translate(
-      offset: Offset(-12, -18),
-      child: InkWell(
-        onTap: () => Provider.of<GameModel>(context, listen: false).onAnswerTip(),
-        highlightColor: Colors.transparent,
-        splashColor: Colors.transparent,
-        child: Padding(
-          padding: EdgeInsets.all(10),
-          child: Selector<GameModel, bool>(
-            selector: (context, model) => model.gameProfile.isScopeDetection,
-            builder: (context, isScopeDetection, child) => Image.asset(
-              isScopeDetection ? R.assetsImagesIcAreaLimit : R.assetsImagesIcAreaNotLimit,
-              width: 48,
-              height: 44,
-            ),
+    return InkWell(
+      onTap: () => Provider.of<GameModel>(context, listen: false).onAnswerTip(),
+      highlightColor: Colors.transparent,
+      splashColor: Colors.transparent,
+      child: Padding(
+        padding: EdgeInsets.all(8),
+        child: Selector<GameModel, bool>(
+          selector: (context, model) => model.gameProfile.isScopeDetection,
+          builder: (context, isScopeDetection, child) => Image.asset(
+            isScopeDetection ? R.assetsImagesIcAreaLimit : R.assetsImagesIcAreaNotLimit,
+            width: 22,
           ),
         ),
       ),
