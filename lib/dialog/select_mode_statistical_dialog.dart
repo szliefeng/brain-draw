@@ -45,7 +45,7 @@ class _SelectModeDialog extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 42, vertical: 5),
                         child: Text(
-                          S.of(context).whichOfTheFollowingFunctionsDoYouWant,
+                          S.of(context).whichImageDoYouLikeBetter,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: Colors.black,
@@ -57,15 +57,15 @@ class _SelectModeDialog extends StatelessWidget {
                       ),
                       Expanded(
                         flex: 1,
-                        child: _ModeItem(S.of(context).letThemTogether, "Two_balls", R.assetsImagesModeSelectTwoBalls,Color(0xffFFB208)),
+                        child: _ModeItem("", "robot", R.assetsImagesModeSelectRobot,Color(0xffFFB208)),
                       ),
                       Expanded(
                         flex: 1,
-                        child: _ModeItem(S.of(context).drawTheSuspect, "suspect", R.assetsImagesModeSelectSuspect,Color(0xff8AD850)),
+                        child: _ModeItem("", "alpaca", R.assetsImagesModeSelectAlpaca,Color(0xff8AD850)),
                       ),
                       Expanded(
                         flex: 1,
-                        child: _ModeItem(S.of(context).helpPeopleTattoo, "tattoo", R.assetsImagesModeSelectTattoo,Color(0xff3B94FF)),
+                        child: _ModeItem("", "pen", R.assetsImagesModeSelectPen,Color(0xff3B94FF)),
                       ),
                       SizedBox(
                         height: 19,
@@ -126,6 +126,7 @@ class _ModeItem extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             Image.asset(bg),
+            if(text.isNotEmpty)
             Align(
               alignment: Alignment.topCenter,
               child: Material(

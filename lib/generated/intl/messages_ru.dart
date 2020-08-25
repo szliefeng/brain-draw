@@ -146,6 +146,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Какое изображение вам больше нравится?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Какие из следующих функций вам нужны?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Неправильный ответ!"),
     "youBeatLabelOfPeople" : m13

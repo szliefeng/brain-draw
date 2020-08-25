@@ -152,6 +152,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Bạn thích hình ảnh nào hơn?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Bạn muốn chức năng nào sau đây?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Trả lời sai!"),
     "youBeatLabelOfPeople" : m13

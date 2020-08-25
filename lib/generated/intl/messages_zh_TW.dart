@@ -152,6 +152,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("您更喜歡哪個圖像?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("您需要以下哪些功能？"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("錯誤的答案!"),
     "youBeatLabelOfPeople" : m13

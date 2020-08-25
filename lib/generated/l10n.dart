@@ -1092,6 +1092,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Which image do you like better?`
+  String get whichImageDoYouLikeBetter {
+    return Intl.message(
+      'Which image do you like better?',
+      name: 'whichImageDoYouLikeBetter',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

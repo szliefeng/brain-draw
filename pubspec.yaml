@@ -105,10 +105,8 @@ flutter:
     - assets/images/game_complete_start_again.png
     - assets/images/level_list_ban_bg.png
     - assets/images/reward_bag.png
-    - assets/images/mode_select_two_balls.png
     - assets/images/home_store_key.png
     - assets/images/sign_in_7_day_ban_bg.png
-    - assets/images/mode_select_suspect.png
     - assets/images/game_back.png
     - assets/images/sign_in_7_day_signin_bg.png
     - assets/images/level_list_mark.png
@@ -142,16 +140,18 @@ flutter:
     - assets/images/setting_language_close.png
     - assets/images/prompt_store_bg.png
     - assets/images/level_list_reward.png
+    - assets/images/mode_select_pen.png
     - assets/images/game_light_num_bg.png
     - assets/images/skip_dialog_bg.png
     - assets/images/setting_right_arrow.png
+    - assets/images/mode_select_robot.png
     - assets/images/reward_label_bg.png
     - assets/images/game_complete_under_development.png
+    - assets/images/mode_select_alpaca.png
     - assets/images/setting_rating.png
     - assets/images/store_bottom_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/game_level_title_bg.png
-    - assets/images/mode_select_pic.png
     - assets/images/reward_label_light.png
     - assets/images/setting_vibration.png
     - assets/images/reawrd_label_tv.png
@@ -175,7 +175,6 @@ flutter:
     - assets/images/setting_language_pic.png
     - assets/images/setting_language_bg.png
     - assets/images/store_bg.png
-    - assets/images/mode_select_button_bg.png
     - assets/images/rating_dialog_bg.png
     - assets/images/no_more_tips.png
     - assets/images/sign_in_bg.png
@@ -204,7 +203,6 @@ flutter:
     - assets/images/level_list_lock.png
     - assets/images/game_light_num_pic.png
     - assets/images/game_more_than_bg.png
-    - assets/images/mode_select_tattoo.png
     - assets/images/store_ad_free.png
     - assets/images/remove_ad_close.png
     - assets/images/store_ad_not_loading_bg.png
