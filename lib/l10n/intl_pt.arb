@@ -105,5 +105,7 @@
   "helpPeopleTattoo": "Ajude as pessoas a tatuar",
   "setting_vibration": "Vibração",
   "thanksAdvice": "Obrigado pela sua escolha, recebemos a sua sugestão",
-  "whichImageDoYouLikeBetter": "Qual imagem você gosta mais?"
+  "whichImageDoYouLikeBetter": "Qual imagem você gosta mais?",
+  "area_limit": "Responder área restrita",
+  "area_not_limit": "A resposta não limita a área"
 }

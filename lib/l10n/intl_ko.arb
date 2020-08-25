@@ -105,5 +105,7 @@
   "helpPeopleTattoo": "사람들의 문신을 도와주세요",
   "setting_vibration": "진동",
   "thanksAdvice": "선택해 주셔서 감사합니다. 제안을 받았습니다.",
-  "whichImageDoYouLikeBetter": "어떤 이미지가 더 좋습니까?"
+  "whichImageDoYouLikeBetter": "어떤 이미지가 더 좋습니까?",
+  "area_limit": "제한 구역 답변",
+  "area_not_limit": "답은 면적을 제한하지 않습니다."
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
@@ -155,6 +156,13 @@ class GameHelper {
     if (customsPass == 2 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
       showRewardLightDialog(context, count: Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
+    }
+  }
+
+  static void autoShowAnswerAreaTipDialog(BuildContext context)async{
+    if (!await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
+      showAnswerAreaTipDialog(context);
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog);
     }
   }
 

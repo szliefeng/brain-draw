@@ -1102,6 +1102,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Answer restricted area`
+  String get area_limit {
+    return Intl.message(
+      'Answer restricted area',
+      name: 'area_limit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The answer does not limit the area`
+  String get area_not_limit {
+    return Intl.message(
+      'The answer does not limit the area',
+      name: 'area_not_limit',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

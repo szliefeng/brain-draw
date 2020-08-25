@@ -105,5 +105,7 @@
   "helpPeopleTattoo": "Помогите людям татуировать",
   "setting_vibration": "вибрация",
   "thanksAdvice": "Спасибо за ваш выбор, мы получили ваше предложение",
-  "whichImageDoYouLikeBetter": "Какое изображение вам больше нравится?"
+  "whichImageDoYouLikeBetter": "Какое изображение вам больше нравится?",
+  "area_limit": "Ответить на запретную зону",
+  "area_not_limit": "Ответ не ограничивает площадь"
 }

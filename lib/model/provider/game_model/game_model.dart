@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
@@ -167,6 +168,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _timer = Timer(Duration(milliseconds: 1000), () {
       GameHelper.showDefaultRewardDialog(context, _customsPass);
     });
+
+    //第12关，自动打开答案区域的弹框
+    if(_customsPass == 11){
+      GameHelper.autoShowAnswerAreaTipDialog(context);
+    }
 
     //配置特定关卡弹出的奖励label
     if (_hintCount == hintCountConfig) {
@@ -526,6 +532,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   _cancelErrorAnswerTimer(){
     changeErrorAnswerTimer?.cancel();
+  }
+
+  void onAnswerTip(){
+    umengEvent(name: 'game_answer_tip', map: {'level': gameProfile.umentTag});
+    showAnswerAreaTipDialog(context);
   }
 
   @override

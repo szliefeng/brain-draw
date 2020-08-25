@@ -59,6 +59,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "almostRight" : MessageLookupByLibrary.simpleMessage("Kann nah sein"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("Bereits besessen"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
+    "area_limit" : MessageLookupByLibrary.simpleMessage("Eingeschränkten Bereich beantworten"),
+    "area_not_limit" : MessageLookupByLibrary.simpleMessage("Die Antwort schränkt den Bereich nicht ein"),
     "backHome" : MessageLookupByLibrary.simpleMessage("BACK HOME"),
     "bingo" : MessageLookupByLibrary.simpleMessage("BINGO!"),
     "buy" : MessageLookupByLibrary.simpleMessage("KAUFEN"),

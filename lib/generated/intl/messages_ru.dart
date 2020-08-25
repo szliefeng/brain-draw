@@ -58,6 +58,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("объявление не готово"),
     "almostRight" : MessageLookupByLibrary.simpleMessage("Может быть близко"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
+    "area_limit" : MessageLookupByLibrary.simpleMessage("Ответить на запретную зону"),
+    "area_not_limit" : MessageLookupByLibrary.simpleMessage("Ответ не ограничивает площадь"),
     "backHome" : MessageLookupByLibrary.simpleMessage("ДОМОЙ"),
     "bingo" : MessageLookupByLibrary.simpleMessage("BINGO!"),
     "buy" : MessageLookupByLibrary.simpleMessage("пока"),

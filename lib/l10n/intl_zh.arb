@@ -105,5 +105,7 @@
   "helpPeopleTattoo": "帮助人们纹身",
   "setting_vibration": "振动",
   "thanksAdvice": "感谢您的选择，我们已收到了您的建议",
-  "whichImageDoYouLikeBetter": "您更喜欢哪个图像?"
+  "whichImageDoYouLikeBetter": "您更喜欢哪个图像?",
+  "area_limit": "答案限制区域",
+  "area_not_limit": "答案不限制区域"
 }

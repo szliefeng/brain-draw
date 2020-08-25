@@ -59,6 +59,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "almostRight" : MessageLookupByLibrary.simpleMessage("가까울 수 있음"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("이미 소유"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
+    "area_limit" : MessageLookupByLibrary.simpleMessage("제한 구역 답변"),
+    "area_not_limit" : MessageLookupByLibrary.simpleMessage("답은 면적을 제한하지 않습니다."),
     "backHome" : MessageLookupByLibrary.simpleMessage("집으로 돌아가"),
     "bingo" : MessageLookupByLibrary.simpleMessage("빙고!"),
     "buy" : MessageLookupByLibrary.simpleMessage("구매"),
