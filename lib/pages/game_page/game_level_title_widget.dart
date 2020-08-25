@@ -67,7 +67,7 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
                           ),
                         ),
                       ),
-                      SizedBox(width: 27),
+                      SizedBox(width: 37),
                     ],
                   ),
                 ),
@@ -85,7 +85,7 @@ class _Area extends StatelessWidget {
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
       child: Padding(
-        padding: EdgeInsets.all(8),
+        padding: EdgeInsets.only(left: 6, top: 9, bottom: 9, right: 9),
         child: Selector<GameModel, bool>(
           selector: (context, model) => model.gameProfile.isScopeDetection,
           builder: (context, isScopeDetection, child) => Image.asset(
