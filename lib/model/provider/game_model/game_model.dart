@@ -170,9 +170,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     });
 
     //第9关，自动打开答案区域的弹框
-    if(_customsPass == 8){
-      GameHelper.autoShowAnswerAreaTipDialog(context);
-    }
+    GameHelper.autoShowAnswerAreaTipDialog(context,_customsPass);
+
+    //当在第10关的时候要弹出一个去评价的弹窗。
+    GameHelper.level10showRatingDialog(_customsPass, context);
+
+    //当在第6关的时候弹出一个统计用户选择模式的弹窗。
+    GameHelper.level6showRatingDialog(_customsPass, context, remoteConfigModel.openModeStatistics);
 
     //配置特定关卡弹出的奖励label
     if (_hintCount == hintCountConfig) {
@@ -199,10 +203,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       PageConfig.instance.startGameCompletePage(context, replace: true);
       return;
     }
-    //当在第四关的时候要弹出一个去评价的弹窗。
-    GameHelper.level10showRatingDialog(_customsPass, context);
-    //当在第6关的时候弹出一个统计用户选择模式的弹窗。
-    GameHelper.level6showRatingDialog(_customsPass, context, remoteConfigModel.openModeStatistics);
     //恢复默认配置，并且加载下一关的数据
     _hintCount = hintCountConfig;
     _gameStatus = GameStatus.normal;

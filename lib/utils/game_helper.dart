@@ -159,8 +159,8 @@ class GameHelper {
     }
   }
 
-  static void autoShowAnswerAreaTipDialog(BuildContext context)async{
-    if (!await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
+  static void autoShowAnswerAreaTipDialog(BuildContext context,int customsPass)async{
+    if (customsPass == 8 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
       showAnswerAreaTipDialog(context);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog);
     }

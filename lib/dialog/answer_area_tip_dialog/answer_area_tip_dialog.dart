@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
@@ -16,20 +18,27 @@ class _AnswerAreaTipDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseDialog(
-      child: Center(
-        child: Container(
-          width: 306,
-          height: 430,
-          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogBg))),
-          child: Stack(
-            alignment: Alignment.topCenter,
-            children: <Widget>[
-              _Content(),
-              Align(
-                alignment: Alignment.topRight,
-                child: _Close(),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+        child: Center(
+          child: Container(
+            margin: EdgeInsets.symmetric(horizontal: 28),
+            constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 430 * 1.1),
+            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogBg))),
+            child: AspectRatio(
+              aspectRatio: 306 / 430,
+              child: Stack(
+                children: <Widget>[
+                  Align(
+                      alignment: Alignment.center,
+                      child: _Content()),
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: _Close(),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -41,13 +50,11 @@ class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        SizedBox(height: 52),
-        Image.asset(R.assetsImagesImgAreaLimit, width: 93),
+        Expanded(flex: 1,child: SizedBox()),
+        Expanded(
+            flex: 2,child: Image.asset(R.assetsImagesImgAreaLimit)),
         Container(
-          constraints: BoxConstraints(minHeight: 74),
-          padding: EdgeInsets.symmetric(horizontal: 55),
           margin: EdgeInsets.only(top: 15),
           child: Text(
             S.of(context).area_limit,
@@ -55,10 +62,11 @@ class _Content extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
         ),
-        Image.asset(R.assetsImagesImgAreaNotLimit, width: 93),
+        SizedBox(height: 58),
+        Expanded(
+            flex: 2,
+            child: Image.asset(R.assetsImagesImgAreaNotLimit)),
         Container(
-          constraints: BoxConstraints(minHeight: 74),
-          padding: EdgeInsets.symmetric(horizontal: 55),
           margin: EdgeInsets.only(top: 15),
           child: Text(
             S.of(context).area_not_limit,
@@ -66,6 +74,7 @@ class _Content extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
         ),
+        Expanded(flex: 1,child: SizedBox()),
       ],
     );
   }

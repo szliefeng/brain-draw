@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/share_dialog.dart';
@@ -100,9 +101,9 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                showShareDialog(context,gameProfileBean:gameProfileList[0],umentTag: gameProfileList[0].umentTag);
+                showAnswerAreaTipDialog(context);
               },
-              child: Text("share dialog"),
+              child: Text("AnswerAreaTip dialog"),
             ),
             RaisedButton(
               onPressed: () async {
