@@ -16,6 +16,7 @@ import 'package:bestBrain/pages/game_page/game_pen_animation_widget.dart';
 import 'package:bestBrain/pages/game_page/game_reward_label_widget.dart';
 import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/hand_tip_widget.dart';
@@ -136,7 +137,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                           Align(
                             alignment: Alignment(0.8, 0.0),
                             child: Selector<GameModel, bool>(
-                                selector: (context, model) => model.customsPass == 0 && !model.isGameStatusCorrect,
+                                selector: (context, model) => model.customsPass == 0 && model.gameMode == normalGame && !model.isGameStatusCorrect,
                                 builder: (context, isShow, child) => isShow
                                     ? DelayShowBox(
                                         child: HandTipWidget(),
@@ -150,14 +151,9 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
               ),
               Selector<GameModel, bool>(selector: (context, model) => model.isGameStatusCorrect, builder: (context, isShow, child) => GameCongratulationsWidget()),
               if (isShow) operateWidget,
-              if (isShow) Overlay(key: GameHelper.overlayKey),
+              if (isShow) Overlay(key: LevelShowDialogHelper.overlayKey),
               PaintBoard(),
               if (!isShow) operateWidget,
-//              Positioned(
-//                bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
-//                left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
-//                child: GameDrawTipWidget(),
-//              ),
               Positioned(
                 bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
                 right: (MediaQuery.of(context).size.width - 79 * 2) / 4,

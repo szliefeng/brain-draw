@@ -1,0 +1,93 @@
+import 'dart:async';
+
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:flutter/cupertino.dart';
+
+class GameLevelTitleModel extends ChangeNotifier {
+  BuildContext context;
+
+  String currentTipText = "";
+
+  String currentDetectAnswer = "";
+
+  dynamic minErrorIndex;
+
+  Timer _changeErrorAnswerTimer;
+
+  Timer _moreThanTimer;
+
+  String moreThanLabel = "";
+
+  GameLevelTitleModel(this.context);
+
+  void initTitleData() {
+    currentTipText = "";
+    currentDetectAnswer = "";
+    minErrorIndex = null;
+    notifyListeners();
+  }
+
+  ///答案正确范围错误
+  void answerCorrectRangeError() {
+    ///表示答案正确范围错误
+    currentTipText = S.of(context).correctButWrongLocation;
+    _changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {
+      currentTipText = "";
+      notifyListeners();
+    });
+    notifyListeners();
+  }
+
+  ///答案错误
+  void answerError(List result, List allResult, GameModel gameModel) async {
+    if (result.isEmpty) {
+      currentTipText = S.of(context).HowIsThatPossible;
+    } else {
+      if (gameModel.remoteConfigModel.titleTipMode == 1) {
+        //0.9.0版本
+        currentDetectAnswer = await TranslationHelper.translation(context, result[0]);
+      } else {
+        currentTipText = GameHelper.getErrorHitText2(result, allResult, gameModel, this, context);
+      }
+    }
+    notifyListeners();
+
+    _changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {
+      currentTipText = "";
+      currentDetectAnswer = "";
+      notifyListeners();
+    });
+  }
+
+  ///显示超过多少的标签
+  void showMoreThanLabel(int customsPass) {
+    ///弹出超过多少比例的标签
+    if (levelPlayerData.containsKey(customsPass + 1)) {
+      moreThanLabel = "${levelPlayerData[customsPass + 1]}%";
+      _moreThanTimer = Timer(Duration(seconds: 3), () {
+        moreThanLabel = "";
+        notifyListeners();
+      });
+      notifyListeners();
+    }
+  }
+
+  void cancelErrorAnswerTimer() {
+    _changeErrorAnswerTimer?.cancel();
+  }
+
+  void cancelMoreThanTimer() {
+    _moreThanTimer?.cancel();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    cancelErrorAnswerTimer();
+    cancelMoreThanTimer();
+  }
+}

@@ -2,9 +2,9 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
-import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -92,7 +92,7 @@ class _TestPageState extends State<TestPage> {
               },
               child: Text("确定"),
             ),
-            Text("当前最大关卡为 ${gameProfileList.length}"),
+            Text("当前最大关卡为 ${gameNormalList.length}"),
             RaisedButton(
               onPressed: () async {
                 Navigator.of(context).pop();
@@ -107,9 +107,9 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                showTutorialDialog(context);
+                PageConfig.instance.startGamePage(context,selectLevel: 0,gameStory: storyGame);
               },
-              child: Text("tutorial dialog"),
+              child: Text("story game"),
             ),
             RaisedButton(
               onPressed: () async {
@@ -144,14 +144,12 @@ class LevelList extends StatefulWidget {
 
 class _LevelListState extends State<LevelList> {
 
-
-
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
         shrinkWrap: true,
         scrollDirection: Axis.vertical,
-        itemCount: gameProfileList.length,
+        itemCount: gameNormalList.length,
         itemBuilder: (context, index) => InkWell(
               onTap: () async {
                 var spUtil = await SpUtil.instance;
@@ -162,7 +160,7 @@ class _LevelListState extends State<LevelList> {
                 height: 50,
                 alignment: Alignment.center,
                 child: Text(
-                  "level ${index + 1}   ${GameHelper.getGameProfileTitle(gameProfileList[index])}",
+                  "level ${index + 1}   ${GameHelper.getGameProfileTitle(gameNormalList[index])}",
                   style: TextStyle(fontSize: 20, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                 ),
               ),

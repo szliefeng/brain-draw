@@ -84,7 +84,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void _initParagraph(GameProfileBean gameProfileBean, BuildContext context) async {
+  Future _initParagraph(GameProfileBean gameProfileBean, BuildContext context) async {
     translateAnswer = await TranslationHelper.translation(context, gameProfileBean.answer[0]);
     await _loadTitleExplain(gameProfileBean, context);
     textLength = getTextLength(context);
@@ -104,7 +104,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   }
 
   void drawRange(ui.Canvas canvas, GameModel gameModel) {
-    if (gameModel?.gameProfile != null && (gameModel?.hintCount == 2) && gameModel.gameProfile.animationEffect != null) {
+    if (gameModel?.gameProfile != null && gameModel?.hintCount == 2) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
@@ -145,7 +145,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   void drawAnswer(ui.Canvas canvas, GameModel gameModel) {
     if (tipAnswerImage != null &&
         gameModel?.gameStatus != GameStatus.correct &&
-        (gameModel?.customsPass == 0 || (gameModel?.hintCount == 1))) {
+        ((gameModel?.customsPass == 0 && gameModel.gameMode == normalGame)  || (gameModel?.hintCount == 1))) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
@@ -163,5 +163,9 @@ class GameDrawAnswerModel extends ChangeNotifier {
           Rect.fromLTWH(dstRect.left, dstRect.top, dstRect.width, dstRect.height),
           _answerPaint);
     }
+  }
+
+  void refresh(){
+    notifyListeners();
   }
 }

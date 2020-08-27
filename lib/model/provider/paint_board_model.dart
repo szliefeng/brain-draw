@@ -2,9 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
 
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/utils/game_helper.dart';
 import 'package:flutter/material.dart';
 
 import 'package:bestBrain/model/bean/paint_board_bean.dart';
@@ -128,7 +126,7 @@ class PaintBoardModel with ChangeNotifier {
 
     _pointList.add(PointData(offset, _getOffsetTime()));
 
-    gameModel.changeErrorAnswerTimer?.cancel();
+    gameModel.gameLevelTitleModel.cancelErrorAnswerTimer();
 
     notifyListeners();
   }

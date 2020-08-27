@@ -1,0 +1,65 @@
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_umplus/flutter_umplus.dart';
+
+class CommonLevelModel {
+  
+  GameModel _model;
+  
+  CommonLevelModel(this._model);
+
+  void loadGameProfile(){
+    _model.gameLevelTitleModel.initTitleData();
+    _model.gameDrawTipModel.initStrokeNum();
+
+    //设置画笔颜色
+    _model.paintBoardModel.color = _model.gameProfile.drawColor;
+    _model.refresh();
+
+    //事件
+    FlutterUmplus.startLevel("${_model.gameProfile.umentTag}");
+
+    //加载范围框
+    _model.gameDrawAnswerModel.loadRangeBoxImage(_model.gameProfile, _model.context);
+
+    _model.gameDrawTipModel.noOperationShake(onNext: (){
+      _model.gameStatus = GameStatus.error;
+      _model.refresh();
+    });
+  }
+
+  void answerCorrectLocationError(){
+    _model.gameLevelTitleModel.answerCorrectRangeError();
+    _model.gameStatus = GameStatus.error;
+    _model.refresh();
+  }
+  
+  void answerError(List result, List allResult){
+    _model.gameLevelTitleModel.answerError(result, allResult, _model);
+    _model.gameStatus = GameStatus.error;
+    _model.refresh();
+  }
+
+  void hintSuccess(){
+    ///去掉奖励label的显示
+    _model.remoteConfigModel.cancel();
+
+    _model.hintCount--;
+    _model.gameDrawAnswerModel.refresh();
+
+    //提示成功后，状态不应该标注为错误，并且应该取消当前这次识别
+    _model.gameStatus = GameStatus.normal;
+    _model.paintBoardModel.cancelDetectImage();
+    _model.refresh();
+
+    //提示机会已经用完，此时清除用户画板。
+    if (_model.hintCount == 0) {
+      _model.clearPaintBoard();
+      //跳过下一关
+      debugPrint("跳过下一关");
+      _model.successLevelDotEvent();
+    }
+  }
+
+}

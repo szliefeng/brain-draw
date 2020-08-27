@@ -1,4 +1,5 @@
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -15,7 +16,7 @@ class _GameMoreThanPeopleWidgetState extends State<GameMoreThanPeopleWidget> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector<GameModel, String>(
+      child: Selector<GameLevelTitleModel, String>(
         selector: (context, model) => model.moreThanLabel,
         builder: (context, label, child) => AnimatedSwitcher(
           duration: Duration(milliseconds: 250),

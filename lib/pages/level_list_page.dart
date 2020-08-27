@@ -93,7 +93,7 @@ class __LevelListWidgetState extends State<_LevelListWidget> with  RouteAware, R
                       },
                       child: GridView.builder(
                         shrinkWrap: true,
-                        itemCount: gameProfileList.length,
+                        itemCount: gameNormalList.length,
                         physics: BouncingScrollPhysics(),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
@@ -187,7 +187,7 @@ class _LevelItemState extends State<LevelItem> {
             top: 21,
             right: 25,
             bottom: 6,
-            child: MaterialView(GameHelper.getGameProfileBean(gameProfileList[widget.index]), widget.index < model.customPass ? true : false),
+            child: MaterialView(GameHelper.getGameProfileBean(gameNormalList[widget.index]), widget.index < model.customPass ? true : false),
           ),
         if (widget.index <= model.customPass)
           Positioned(

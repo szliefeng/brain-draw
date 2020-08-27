@@ -63,10 +63,20 @@ class GameStoryBean{
   //故事模式下的关卡集合
   final List<GameProfileBean> profileList;
 
-  GameStoryBean({this.profileList});
+  final String title;
+
+  GameStoryBean({this.profileList,this.title});
 }
 
-final UnmodifiableListView<dynamic> gameProfileList = UnmodifiableListView<dynamic>([
+final UnmodifiableListView<dynamic> gameStoryList = UnmodifiableListView<dynamic>([
+  GameStoryBean(title: "story1",profileList: [
+    GameProfileBean(["power outlet",],"power_outlet","assets/animations/power_outlet_normal.png",RectScope(152, 33, 176, 176),"assets/answers/power_outlet.png",Color(0xffC2DDED)),
+    GameProfileBean(["fire hydrant",],"fire_hydrant","assets/animations/fire_hydrant.flr",RectScope(101, 250, 176, 176),"assets/answers/fire_hydrant.png",Color(0xffDE5B47)),
+    GameProfileBean(["leaf",],"leaf","assets/animations/leaf.flr",RectScope(92, 236, 176, 176),"assets/answers/leaf.png",Color(0xff72BF71)),
+  ]),
+]);
+
+final UnmodifiableListView<dynamic> gameNormalList = UnmodifiableListView<dynamic>([
   GameProfileBean(["apple"], "apple", "assets/animations/apple.flr", RectScope(133, 32, 200, 200), "assets/answers/apple.png", Color(0xffFF0000),isScopeDetection: true),
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true),
@@ -181,11 +191,6 @@ final UnmodifiableListView<dynamic> gameProfileList = UnmodifiableListView<dynam
   GameProfileBean(["banknote","door","square"],"banknote","assets/animations/banknote_normal.png",RectScope(79, 122, 255, 255),"assets/answers/banknote.png",Color(0xff417043)),
   GameProfileBean(["scissors"],"scissors_parachute","assets/animations/scissors_parachute_normal.png",RectScope(127, 115, 176, 176),"assets/answers/scissors_parachute.png",Color(0xffFF2E2E)),
 
-//  GameStoryBean(profileList: [
-//    GameProfileBean(["power outlet",],"power_outlet","assets/animations/power_outlet_normal.png",RectScope(152, 33, 176, 176),"assets/answers/power_outlet.png",Color(0xffC2DDED)),
-//    GameProfileBean(["fire hydrant",],"fire_hydrant","assets/animations/fire_hydrant_normal.png",RectScope(101, 250, 176, 176),"assets/answers/fire_hydrant.png",Color(0xffDE5B47)),
-//    GameProfileBean(["leaf",],"leaf","assets/animations/leaf_normal.png",RectScope(92, 236, 176, 176),"assets/answers/leaf.png",Color(0xff72BF71)),
-//  ]),
 //  GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon_normal.png",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E)),
 //  GameProfileBean(["toe"], "toe", "assets/animations/toe_normal.png", RectScope(47, 238, 176, 176), "assets/answers/toe.png", Color(0xffffe2c0)),
 //  GameProfileBean(["shoe","flip flops"], "shoe", "assets/animations/shoe_normal.png", RectScope(129, 250, 176, 176), "assets/answers/shoe.png", Color(0xffbf8858)),

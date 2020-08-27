@@ -41,10 +41,10 @@ class GameTopBarWidget extends StatelessWidget {
             ),
             Align(
               alignment: Alignment(0.0,-0.1),
-              child: Selector<GameModel, Tuple2<int,GameMode>>(
+              child: Selector<GameModel, Tuple2<int,int>>(
                 selector: (context, model) => Tuple2(model.customsPass,model.gameMode),
                 builder: (context, tuple2, child) => Text(
-                  tuple2.item2 == GameMode.normal ? S.of(context).game_level(tuple2.item1 + 1) : "故事模式",
+                  tuple2.item2 == normalGame ? S.of(context).game_level(tuple2.item1 + 1) : "故事模式",
                   style: TextStyle(
                       fontSize: 23,
                       color: Color(0xff2b2b2b),

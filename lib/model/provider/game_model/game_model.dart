@@ -1,22 +1,24 @@
 import 'dart:async';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/share_dialog.dart';
-import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/db/provider/story_db_provider.dart';
+import 'package:bestBrain/model/provider/game_model/common_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
+import 'package:bestBrain/model/provider/game_model/normal_level_model.dart';
+import 'package:bestBrain/model/provider/game_model/story_level_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/time_util.dart';
-import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -49,11 +51,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   GameTestModeModel gameTestModeModel;
 
+  GameLevelTitleModel gameLevelTitleModel;
+
   ///关卡
   int _customsPass = 0;
 
-  ///提示次数,下一关时自动重新设置，次数用完就不能继续提示。
-  int _hintCount;
+  ///提示次数。
+  int hintCount;
 
   GameProfileBean _gameProfile;
 
@@ -61,55 +65,42 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   final GlobalKey gameEffectKey = GlobalKey();
 
-  Uint8List userDrawImage;
-
-  Timer _timer;
-
-  Timer _noOperationTimer;
-
-  bool isNoOperation = false;
-
-  Timer changeErrorAnswerTimer;
-
-  Timer _moreThanTimer;
-
-  String moreThanLabel = "";
+  Timer timer;
 
   BuildContext context;
 
   bool _isShowTutorial = true;
 
-  ///当前是否是选择的关卡
-  int selectLevel;
-
   ///当前游戏模式
-  GameMode _gameMode = GameMode.normal;
+  int _gameMode = normalGame;
 
   ///故事进度
-  int _storySchedule = 0;
-  GameStoryBean _gameStory;
+  int storySchedule = 0;
+  GameStoryBean gameStory;
 
-  ///画笔的次数
-  int drawStrokeNum = 0;
+  NormalLevelModel _normalLevelModel;
 
-  String currentTipText = "";
+  CommonLevelModel _commonLevelModel;
 
-  String currentDetectAnswer = "";
+  StoryLevelModel _storyLevelModel;
 
-  dynamic minErrorIndex;
+  StoryDbProvider storyProvider;
 
-  GameModel(this.context, {this.selectLevel}) {
+  GameModel(this.context, {int selectLevel,int gameMode}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     this.gameDrawAnswerModel = Provider.of<GameDrawAnswerModel>(context, listen: false);
     this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
     this.gameTestModeModel = Provider.of<GameTestModeModel>(context, listen: false);
+    this.gameLevelTitleModel = Provider.of<GameLevelTitleModel>(context, listen: false);
+
+    _normalLevelModel = NormalLevelModel(this);
+    _commonLevelModel = CommonLevelModel(this);
+    _storyLevelModel = StoryLevelModel(this);
+    _gameMode = gameMode;
 
     _loadTflite();
-    _loadGameProfile(level: selectLevel).then((value) {
-      //第一关
-      GameHelper.firstShowTutorialDialog(context, _customsPass, _timer);
-    });
+    loadGameProfile(level: selectLevel);
   }
 
   void _loadTflite() {
@@ -117,101 +108,49 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///加载当前关卡配置文件
-  Future _loadGameProfile({int level}) async {
-    if (level != null) {
-      _customsPass = level;
-      _hintCount = hintCountConfig;
+  Future loadGameProfile({int level}) async {
+    if(_gameMode == normalGame){
+      ///普通模式
+      if (level != null) {
+        _customsPass = level;
+        hintCount = hintCountConfig;
+      } else {
+        var sp = await SpUtil.instance;
+        _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+        hintCount = await GameHelper.getLightBulbCount();
+      }
+      _gameProfile = gameNormalList[_customsPass];
+
+      Future.delayed(Duration.zero,(){
+        _commonLevelModel.loadGameProfile();
+        _normalLevelModel.loadGameProfile();
+      });
     } else {
-      var sp = await SpUtil.instance;
-      _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-      _hintCount = await GameHelper.getLightBulbCount();
-    }
+      ///游戏模式
+      if(level != null){
+        ///表示刚进入
+        _customsPass = level;
+        storyProvider = StoryDbProvider();
+        gameStory = gameStoryList[_customsPass];
+        hintCount = hintCountConfig;
 
-    debugPrint("_hintCount --> ${_hintCount}");
+        var storyDb = await storyProvider.queryStory(gameStory.title);
+        if(storyDb != null){
+          storySchedule = storyDb.schedule;
+          hintCount = storyDb.lightBulbNum;
+        }
+        _gameProfile = gameStory.profileList[storySchedule];
+      }else{
+        ///表示下一个阶段
+        hintCount = hintCountConfig;
+        _gameProfile = gameStory.profileList[storySchedule];
+      }
 
-    userDrawImage = null;
-    drawStrokeNum = 0;
-    currentTipText = "";
-    currentDetectAnswer = "";
-    minErrorIndex = null;
-
-    //判断是否是故事关卡
-    _gameStory = GameHelper.isStoryLevel(gameProfileList[customsPass]);
-    if (_gameStory != null) {
-      //故事模式
-      _gameMode = GameMode.story;
-      _gameProfile = _gameStory.profileList[_storySchedule];
-    } else {
-      //普通模式
-      _gameMode = GameMode.normal;
-      _gameProfile = gameProfileList[_customsPass];
-    }
-
-    //事件
-    FlutterUmplus.startLevel("${_gameProfile.umentTag}");
-
-    ///弹出超过多少比例的标签
-    if (levelPlayerData.containsKey(customsPass + 1)) {
-      moreThanLabel = "${levelPlayerData[customsPass + 1]}%";
-      _moreThanTimer = Timer(Duration(seconds: 3),(){
-        moreThanLabel = "";
-        notifyListeners();
+      Future.delayed(Duration.zero,(){
+        _commonLevelModel.loadGameProfile();
+        _storyLevelModel.loadGameProfile();
       });
     }
-
-    //设置画笔颜色
-    paintBoardModel.color = _gameProfile.drawColor;
-    notifyListeners();
-
-    ///打点开启第一关
-    GameHelper.level1TrackEvent(_customsPass);
-
-    //第三关
-    _timer = Timer(Duration(milliseconds: 1000), () {
-      GameHelper.showDefaultRewardDialog(context, _customsPass);
-    });
-
-    //第9关，自动打开答案区域的弹框
-    GameHelper.autoShowAnswerAreaTipDialog(context,_customsPass);
-
-    //当在第10关的时候要弹出一个去评价的弹窗。
-    GameHelper.level10showRatingDialog(_customsPass, context);
-
-    //当在第6关的时候弹出一个统计用户选择模式的弹窗。
-    GameHelper.level6showRatingDialog(_customsPass, context, remoteConfigModel.openModeStatistics);
-
-    //配置特定关卡弹出的奖励label
-    if (_hintCount == hintCountConfig) {
-      remoteConfigModel.configLevel(context, _customsPass + 1);
-    }
-
-    //加载范围框
-    gameDrawAnswerModel.loadRangeBoxImage(_gameProfile, context);
-
-    //显示提示引导教程，第二关
-    _showTipTutorial();
-
-    ///5秒无操作
-    _noOperationTimer = Timer(Duration(seconds: noOperationTime), () {
-      _gameStatus = GameStatus.error;
-      isNoOperation = true;
-      notifyListeners();
-    });
-  }
-
-  ///下一个关卡
-  void nextLevel() async {
-    if (_isAllPassCustoms) {
-      PageConfig.instance.startGameCompletePage(context, replace: true);
-      return;
-    }
-    //恢复默认配置，并且加载下一关的数据
-    _hintCount = hintCountConfig;
-    _gameStatus = GameStatus.normal;
-    _loadGameProfile();
-
-    onClear();
-    paintBoardModel.lock = false;
   }
 
   ///检测图片
@@ -219,9 +158,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void onDetectImage(int paintIndex) async {
     if (!(_tfliteUtils?.isDetectAvailable ?? false)) return;
 
-    _cancelNoOperationTimer();
-    _cancelErrorAnswerTimer();
-    drawStrokeNum ++;
+    gameLevelTitleModel.cancelErrorAnswerTimer();
+    gameDrawTipModel.cancelNoOperationTimer();
+    gameDrawTipModel.addStrokeNum();
 
     ui.Image image = await paintBoardModel.getDetectImage();
 
@@ -231,136 +170,79 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
     recognitions = await GameHelper.specialLevel(recognitions, _gameProfile, paintIndex, image, _tfliteUtils);
 
-    debugPrint("11111");
-
     image.dispose();
 
     if (recognitions.item1 != null) {
-      debugPrint("22222");
       _checkResult(recognitions);
     }
   }
 
   ///检查结果
-  void _checkResult(Tuple2<List,List> recognitions) async {
+  void _checkResult(Tuple2<List, List> recognitions) async {
     gameTestModeModel.testCheckResult(context, _gameProfile, recognitions.item1);
 
     List list = recognitions.item1.map((result) => result['label']).toList().cast();
     debugPrint("list --> $list");
 
-    _showResult(list,recognitions.item2);
+    _showResult(list, recognitions.item2);
   }
 
   ///显示识别后的结果
-  void _showResult(List result,List allResult) async {
-
+  void _showResult(List result, List allResult) async {
     var gameSize = gameEffectKey.currentContext.size;
     var conversionRect = GameHelper.conversionRect(gameProfile.rectScope, gameSize);
     var offsetRect = GameHelper.globalKeyOffsetRect(gameEffectKey, gameDrawAnswerModel.paintKey, conversionRect);
-
     var checkRange = GameHelper.checkRange(offsetRect, paintBoardModel.centerOffset);
 
-
-    bool isContains = GameHelper.isContainsAnswer(result,_gameProfile);
+    bool isContains = GameHelper.isContainsAnswer(result, _gameProfile);
 
     if (TEST_DETECT) {
       gameTestModeModel.testShowResult(isContains);
     } else {
       if (isContains) {
         if (_gameProfile.isScopeDetection && !checkRange) {
-          ///表示答案正确范围错误
-          currentTipText = S.of(context).correctButWrongLocation;
-          changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {
-            currentTipText = "";
-            notifyListeners();
-          });
-          _gameStatus = GameStatus.error;
-          notifyListeners();
+          _commonLevelModel.answerCorrectLocationError();
         } else {
           ///表示答案正确
           successLevelDotEvent();
-          if (_gameMode == GameMode.story && _storySchedule != _gameStory.profileList.length - 1) {
+          if (_gameMode == storyGame) {
             //故事模式并且进度没有满
-            _nextStorySchedule();
+            _storyLevelModel.nextStorySchedule();
           } else {
-            _storySchedule = 0;
-            await _getEmptyLevelUserDrawImage();
-            paintBoardModel.lock = true;
-            _hintCount = hintCountConfig;
-            _gameStatus = GameStatus.correct;
-
-            onClear();
-            gameDrawAnswerModel.passLevel();
-            notifyListeners();
-
-            GameHelper.saveCustomsPass(pass: selectLevel);
-            selectLevel = null;
+            _normalLevelModel.answerCorrect();
           }
         }
       } else {
-        //表示答案错误
-        if(result.isEmpty){
-          currentTipText = S.of(context).HowIsThatPossible;
-        }else{
-          if(remoteConfigModel.titleTipMode == 1){
-            //0.9.0版本
-            currentDetectAnswer = await TranslationHelper.translation(context, result[0]);
-          }else{
-            currentTipText = GameHelper.getErrorHitText2(result, allResult, this,context);
-          }
-        }
-
-        changeErrorAnswerTimer = Timer(Duration(seconds: 2),(){
-          currentTipText = "";
-          currentDetectAnswer = "";
-          notifyListeners();
-        });
-
-        _gameStatus = GameStatus.error;
-        notifyListeners();
+       _commonLevelModel.answerError(result, allResult);
       }
     }
   }
 
   ///清除画板
-  void onClear() {
-    umengEvent(name: "game_Clear");
+  void clearPaintBoard() {
     paintBoardModel.clear();
     gameDrawTipModel.drawTipStatus = DrawTipStatus.noTip;
-  }
-
-  Future _getEmptyLevelUserDrawImage() async {
-    if (_gameProfile.animationEffect == null) {
-      var image = await paintBoardModel.getDrawImage(gameEffectKey);
-      var byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-      userDrawImage = byteData.buffer.asUint8List();
-    }
   }
 
   ///底部清除按钮
   void onBottomClear(BuildContext context, FlareControls controls) {
     MusicPlayUtil.playButtonMusic(context);
-    _cancelNoOperationTimer();
-    currentTipText = "";
-    currentDetectAnswer = "";
-    minErrorIndex = null;
     if (isShowTutorial) {
       return;
     }
+    umengEvent(name: "game_Clear");
+    gameDrawTipModel.cancelNoOperationTimer();
+    gameLevelTitleModel.initTitleData();
     _gameStatus = GameStatus.normal;
-    onClear();
+    clearPaintBoard();
     notifyListeners();
     controls.play("xiangpica", mixSeconds: 0.0);
   }
 
   void onShare(BuildContext context) {
     MusicPlayUtil.playButtonMusic(context);
-    _cancelNoOperationTimer();
-    if (_gameProfile.animationEffect == null) {
-      showShareDialog(context, image: userDrawImage,umentTag: _gameProfile.umentTag);
-    }else{
-      showShareDialog(context, gameProfileBean: _gameProfile,umentTag: _gameProfile.umentTag);
-    }
+    gameDrawTipModel.cancelNoOperationTimer();
+    showShareDialog(context, gameProfileBean: _gameProfile, umentTag: _gameProfile.umentTag);
   }
 
   ///返回按钮
@@ -385,10 +267,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///使用提示
   Future<bool> usingTips(BuildContext context) async {
-    _cancelNoOperationTimer();
+    gameDrawTipModel.cancelNoOperationTimer();
 
     //关卡等于0，此时不需要提示
-    if (_customsPass == 0 || _isShowTutorial) {
+    if ((_customsPass == 0 && _gameMode == normalGame) || _isShowTutorial) {
       return false;
     }
 
@@ -400,42 +282,46 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     //能否使用提示，当提示还剩一次时显示跳过。跳过不需要扣除道具。
     var isSkip;
-    if (_hintCount == 1) {
+    if (hintCount == 1) {
       isSkip = true;
       FlutterUmplus.use(UmengFlag.skipItem, 1, 0);
     } else {
       isSkip = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(1);
-      var spUtil = await SpUtil.instance;
-      if (isSkip && _hintCount == 3) {
+
+      if (isSkip && hintCount == 3) {
         FlutterUmplus.use(UmengFlag.showRangeItem, 1, 1);
-        if(_customsPass == spUtil.get(SharedPreferencesKeys.customsPass) ?? 0){
-          GameHelper.saveLightBulbCount(2);
+        if(_gameMode == normalGame){
+            GameHelper.saveLightBulbCount(2,customsPass: _customsPass);
+        }else{
+          storyProvider.addMaterial(gameStory.title, storySchedule, 2);
         }
-      } else if (isSkip && _hintCount == 2) {
+      } else if (isSkip && hintCount == 2) {
         FlutterUmplus.use(UmengFlag.showAnswerItem, 1, 1);
-        if(_customsPass == spUtil.get(SharedPreferencesKeys.customsPass) ?? 0){
-          GameHelper.saveLightBulbCount(1);
+        if(_gameMode == normalGame){
+          GameHelper.saveLightBulbCount(1,customsPass: _customsPass);
+        }else{
+          storyProvider.addMaterial(gameStory.title, storySchedule, 1);
         }
       }
     }
 
     if (isSkip) {
       //表示可以使用tip提示
-      return _hintSuccess(context);
+      return hintSuccess();
     } else {
       var bool = await checkToday();
-      if(bool){
+      if (bool) {
         PageConfig.instance.startSignInPage(context);
-      }else{
+      } else {
         //是否成功看完激励广告。
         var isReward = await showPromptDialog(context);
         if (isReward) {
-          if (_hintCount == 3) {
+          if (hintCount == 3) {
             FlutterUmplus.use(UmengFlag.rewardRangeItem, 1, 0);
-          } else if (_hintCount == 2) {
+          } else if (hintCount == 2) {
             FlutterUmplus.use(UmengFlag.rewardAnswerItem, 1, 0);
           }
-          return _hintSuccess(context);
+          return hintSuccess();
         }
       }
     }
@@ -444,58 +330,17 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   /// 提示答案
-  bool _hintSuccess(BuildContext context) {
-    ///去掉奖励label的显示
-    remoteConfigModel.cancel();
-
-    if(_gameProfile.animationEffect == null){
-      if(_hintCount == hintCountConfig){
-        _hintCount = 1;
-      }else{
-        _hintCount = 0;
+  bool hintSuccess() {
+    _commonLevelModel.hintSuccess();
+      if(hintCount == 0){
+        if (_gameMode == storyGame ) {
+          //故事模式
+          _storyLevelModel.nextStorySchedule();
+        } else {
+         _normalLevelModel.hintSuccess();
+        }
       }
-    }else{
-      _hintCount--;
-    }
-    gameDrawAnswerModel.notifyListeners();
-
-    //提示成功后，状态不应该标注为错误，并且应该取消当前这次识别
-    _gameStatus = GameStatus.normal;
-    paintBoardModel.cancelDetectImage();
-    notifyListeners();
-
-    //打点
-    umengEvent(name: "game_using_tips_v4", label: "${_customsPass + 1}_${_gameProfile.umentTag}_${3 - _hintCount}");
-
-    //提示机会已经用完，此时清除用户画板。
-    if (_hintCount == 0) {
-      onClear();
-
-      //跳过下一关
-      debugPrint("跳过下一关");
-      successLevelDotEvent();
-
-      if (_gameMode == GameMode.story && _storySchedule != _gameStory.profileList.length - 1) {
-        //故事模式并且进度没有满
-        _nextStorySchedule();
-      } else {
-        _storySchedule = 0;
-        GameHelper.saveCustomsPass(pass: selectLevel);
-        selectLevel = null;
-        nextLevel();
-      }
-    }
     return true;
-  }
-
-  void _nextStorySchedule() {
-    _storySchedule++;
-    _hintCount = hintCountConfig;
-    onClear();
-    gameDrawAnswerModel.passLevel();
-    paintBoardModel.lock = false;
-    _gameStatus = GameStatus.normal;
-    _loadGameProfile();
   }
 
   ///关卡失败时进行关卡统计
@@ -511,54 +356,45 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     FlutterUmplus.finishLevel(_gameProfile.umentTag);
   }
 
-  _showTipTutorial() async {
-    var spUtil = await SpUtil.instance;
-    if (_customsPass == 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
-      paintBoardModel.lock = true;
-      _isShowTutorial = true;
-      notifyListeners();
+  ///引导时改变当前状态
+  void changeTutorial(bool b){
+    paintBoardModel.lock = b;
+    _isShowTutorial = b;
+    notifyListeners();
+  }
 
-      _timer = Timer(Duration(milliseconds: 1000), () {
-        GameHelper.showTutorial(context, () {
-          _hintSuccess(context);
-        }, () {
-          paintBoardModel.lock = false;
-          _isShowTutorial = false;
-          notifyListeners();
-        });
-      });
-    } else {
-      paintBoardModel.lock = false;
-      _isShowTutorial = false;
-      notifyListeners();
+  ///下一个关卡
+  void nextLevel() async {
+    if (_isAllPassCustoms) {
+      PageConfig.instance.startGameCompletePage(context, replace: true);
+      return;
     }
+    //恢复默认配置，并且加载下一关的数据
+    hintCount = hintCountConfig;
+    _gameStatus = GameStatus.normal;
+    loadGameProfile();
+
+    clearPaintBoard();
+    paintBoardModel.lock = false;
   }
 
-  _cancelNoOperationTimer(){
-    isNoOperation = false;
-    _noOperationTimer?.cancel();
-  }
-
-  _cancelErrorAnswerTimer(){
-    changeErrorAnswerTimer?.cancel();
-  }
-
-  void onAnswerTip(){
+  void onAnswerTip() {
     umengEvent(name: 'game_answer_tip', map: {'level': gameProfile.umentTag});
     showAnswerAreaTipDialog(context);
   }
 
+  void refresh(){
+    notifyListeners();
+  }
+
   @override
   void dispose() {
-    _timer?.cancel();
-    _noOperationTimer?.cancel();
-    changeErrorAnswerTimer?.cancel();
-    _moreThanTimer?.cancel();
+    timer?.cancel();
     super.dispose();
   }
 
   ///是否通过所有关卡
-  bool get _isAllPassCustoms => _customsPass >= gameProfileList.length - 1;
+  bool get _isAllPassCustoms => _customsPass >= gameNormalList.length - 1;
 
   ///游戏状态是否成功
   bool get isGameStatusCorrect => _gameStatus == GameStatus.correct;
@@ -571,14 +407,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   set gameStatus(GameStatus status) {
     this._gameStatus = status;
-    notifyListeners();
   }
-
-  int get hintCount => _hintCount;
 
   bool get isShowTutorial => _isShowTutorial;
 
-  String get lightAnimationName => GameHelper.lightAnimationName(_hintCount);
+  String get lightAnimationName => GameHelper.lightAnimationName(hintCount);
 
-  GameMode get gameMode => _gameMode;
+  int get gameMode => _gameMode;
 }

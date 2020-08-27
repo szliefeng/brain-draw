@@ -16,14 +16,7 @@ class _GameMaterialViewWidgetState extends State<GameMaterialViewWidget> {
   @override
   Widget build(BuildContext context) {
     return Consumer<GameModel>(builder: (context, model, child) {
-      return model.gameProfile?.animationEffect == null
-          ? Container(
-              key: model.gameEffectKey,
-              alignment: Alignment.center,
-              padding: EdgeInsets.all(30),
-              child: model.userDrawImage == null ? null :Image.memory(model.userDrawImage),
-            )
-          : AnimatedSwitcher(
+      return model.gameProfile == null ? Container():AnimatedSwitcher(
               key: model.gameEffectKey,
               transitionBuilder: (child, transitions) {
                 return MySlideTransition(
@@ -35,7 +28,7 @@ class _GameMaterialViewWidgetState extends State<GameMaterialViewWidget> {
               duration: Duration(milliseconds: 250),
               child: Container(
                   alignment: Alignment.center,
-                  key: ValueKey("level ${model.customsPass}"),
+                  key: ValueKey("${model.customsPass}_${model.storySchedule}"),
                   child: MaterialView(model.gameProfile, model.isGameStatusCorrect)),
             );
     });

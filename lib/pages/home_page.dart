@@ -10,6 +10,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/firebase_message_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
@@ -29,6 +30,8 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     umengEvent(name: "enter_home_page");
+    ///初始化firebase通知
+    FirebaseMessageHelper.instance;
   }
 
   @override
@@ -158,7 +161,7 @@ class _HomePageState extends State<HomePage> {
     var sp = await SpUtil.instance;
     int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     debugPrint("customsPass --> $customsPass");
-    if (customsPass >= gameProfileList.length) {
+    if (customsPass >= gameNormalList.length) {
       ///表示已通关
       PageConfig.instance.startGameCompletePage(context);
     } else {

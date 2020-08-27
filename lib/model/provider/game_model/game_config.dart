@@ -2,7 +2,9 @@ enum GameStatus { normal, error, correct }
 
 enum DrawTipStatus { noTip, wrong, correctButLocationWrong }
 
-enum GameMode{normal,story}
+const int normalGame = 1;
+
+const int storyGame = 2;
 
 ///答案框路径
 const String pathRangeBox =

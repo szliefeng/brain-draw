@@ -14,13 +14,13 @@ import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 
-Future showShareDialog(BuildContext context,{GameProfileBean gameProfileBean,Uint8List image,String umentTag}) async {
+Future showShareDialog(BuildContext context,{GameProfileBean gameProfileBean,String umentTag}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return await showScaleReboundDialog(
     routeName: "dialog_share",
     context: context,
     builder: (context) => WillPopScope(
-      child: _ShareDialog(gameProfileBean,image,umentTag: umentTag,),
+      child: _ShareDialog(gameProfileBean,umentTag: umentTag,),
       onWillPop: () async => false,
     ),
   );
@@ -29,11 +29,9 @@ Future showShareDialog(BuildContext context,{GameProfileBean gameProfileBean,Uin
 class _ShareDialog extends StatelessWidget {
   final GameProfileBean gameProfileBean;
 
-  final Uint8List image;
-
   final String umentTag;
 
-  _ShareDialog(this.gameProfileBean,this.image,{this.umentTag});
+  _ShareDialog(this.gameProfileBean,{this.umentTag});
 
   final GlobalKey _paintKey = GlobalKey();
 
@@ -69,7 +67,6 @@ class _ShareDialog extends StatelessWidget {
                                     child: Stack(
                                       fit: StackFit.expand,
                                       children: <Widget>[
-                                        if (image != null) Padding(padding: EdgeInsets.all(10),child: Image.memory(image)),
                                         if (gameProfileBean != null) Padding(padding: EdgeInsets.all(10),child: MaterialView(gameProfileBean, false)),
                                         Align(
                                           alignment: Alignment(-0.85, -0.9),

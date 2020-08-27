@@ -1,5 +1,6 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -20,8 +21,8 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector2<GameDrawAnswerModel, GameModel, Tuple4<String, String, String, dynamic>>(
-        selector: (context, answerModel, gameModel) => Tuple4(answerModel.titleExplain, gameModel.currentTipText, gameModel.currentDetectAnswer, gameModel.minErrorIndex),
+      child: Selector2<GameDrawAnswerModel, GameLevelTitleModel, Tuple4<String, String, String, dynamic>>(
+        selector: (context, answerModel, levelTitle) => Tuple4(answerModel.titleExplain, levelTitle.currentTipText, levelTitle.currentDetectAnswer, levelTitle.minErrorIndex),
         builder: (context, tuple4, child) => tuple4.item1.isEmpty
             ? SizedBox.shrink()
             : AnimatedSwitcher(

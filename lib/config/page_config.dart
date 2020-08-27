@@ -1,4 +1,5 @@
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:flutter/cupertino.dart';
 
 import 'package:bestBrain/routers/application.dart';
@@ -24,9 +25,9 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.home}', clearStack: true);
   }
 
-  Future startGamePage(BuildContext context, {String isBackHome = "false",int selectLevel}) {
+  Future startGamePage(BuildContext context, {String isBackHome = "false",int selectLevel,int gameStory = normalGame}) {
     return Application.router.navigateTo(context,
-      '${Routes.game}?isBackHome=${Uri.encodeComponent(isBackHome)}&&level=${Uri.encodeComponent('$selectLevel')}');
+      '${Routes.game}?isBackHome=${Uri.encodeComponent(isBackHome)}&&level=${Uri.encodeComponent('$selectLevel')}&&gameMode=${Uri.encodeComponent('$gameStory')}');
   }
 
   Future startGameCompletePage(BuildContext context, {bool replace = false}) {

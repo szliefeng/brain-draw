@@ -10,8 +10,8 @@ class UmengLevelHelper {
     var tempDir = await getTemporaryDirectory();
     File saveFile = File(tempDir.path + '/level.txt');
     StringBuffer sb = StringBuffer();
-    for (int i = 0; i < gameProfileList.length; i++) {
-      var gameBean = gameProfileList[i];
+    for (int i = 0; i < gameNormalList.length; i++) {
+      var gameBean = gameNormalList[i];
       sb.write("${i + 1},${gameBean.answer[0]},${await TranslationHelper.translation(context, gameBean.answer[0])}\n");
 //      sb.write("${gameBean.umentTag},${await TranslationHelper.translation(context, gameBean.answer[0])}_${i + 1}\n");
     }
