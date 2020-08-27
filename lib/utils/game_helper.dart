@@ -218,7 +218,10 @@ class GameHelper {
               gameProfileBean.answer[0] == "razor" ||
               gameProfileBean.answer[0] == "hammer" ||
               gameProfileBean.answer[0] == "eraser" ||
-              gameProfileBean.answer[0] == "sleeping bag") &&
+              gameProfileBean.answer[0] == "sleeping bag" ||
+              gameProfileBean.answer[0] == "cursor" ||
+              gameProfileBean.answer[0] == "banknote" ||
+              gameProfileBean.answer[0] == "hook") &&
           !isContainsAnswer(result, gameProfileBean)) {
         //针对特殊关卡作45度旋转处理
         for (var i = 1; i < 5; i++) {
