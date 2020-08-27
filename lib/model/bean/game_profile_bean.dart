@@ -173,7 +173,6 @@ final UnmodifiableListView<dynamic> gameProfileList = UnmodifiableListView<dynam
   GameProfileBean(["snorkel",],"snorkel","assets/animations/snorkel_normal.png",RectScope(149, 83, 176, 176),"assets/answers/snorkel.png",Color(0xff9EE5C4),rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["telescope","circle"],"telescope","assets/animations/telescope_normal.png",RectScope(91, 81, 246, 246),"assets/answers/telescope.png",Color(0xff444D54)),
 
-
   GameProfileBean(["hook","ear","leg","nose"],"hook","assets/animations/hook_normal.png",RectScope(98, 85, 176, 176),"assets/answers/hook.png",Color(0xff96B6D6),rangeTextColor: Colors.black),
   GameProfileBean(["balance beam","line"],"balance_beam","assets/animations/balance_beam_normal.png",RectScope(58, 96, 246, 246),"assets/answers/balance_beam.png",Color(0xffBA4545),isDrawPointDown: false,tfThreshold: 0.15),
   GameProfileBean(["cursor","axe","hammer"],"cursor","assets/animations/cursor_normal.png",RectScope(174, 51, 176, 176),"assets/answers/cursor.png",Color(0xffffffff),rangeTextColor: Colors.black),

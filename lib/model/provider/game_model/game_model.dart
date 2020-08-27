@@ -120,10 +120,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   Future _loadGameProfile({int level}) async {
     if (level != null) {
       _customsPass = level;
+      _hintCount = hintCountConfig;
     } else {
       var sp = await SpUtil.instance;
       _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+      _hintCount = await GameHelper.getLightBulbCount();
     }
+
+    debugPrint("_hintCount --> ${_hintCount}");
 
     userDrawImage = null;
     drawStrokeNum = 0;
@@ -145,8 +149,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     //事件
     FlutterUmplus.startLevel("${_gameProfile.umentTag}");
-
-    _hintCount = hintCountConfig;
 
     ///弹出超过多少比例的标签
     if (levelPlayerData.containsKey(customsPass + 1)) {
@@ -403,10 +405,17 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       FlutterUmplus.use(UmengFlag.skipItem, 1, 0);
     } else {
       isSkip = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(1);
+      var spUtil = await SpUtil.instance;
       if (isSkip && _hintCount == 3) {
         FlutterUmplus.use(UmengFlag.showRangeItem, 1, 1);
+        if(_customsPass == spUtil.get(SharedPreferencesKeys.customsPass) ?? 0){
+          GameHelper.saveLightBulbCount(2);
+        }
       } else if (isSkip && _hintCount == 2) {
         FlutterUmplus.use(UmengFlag.showAnswerItem, 1, 1);
+        if(_customsPass == spUtil.get(SharedPreferencesKeys.customsPass) ?? 0){
+          GameHelper.saveLightBulbCount(1);
+        }
       }
     }
 

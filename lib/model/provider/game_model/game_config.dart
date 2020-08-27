@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 enum GameStatus { normal, error, correct }
 
 enum DrawTipStatus { noTip, wrong, correctButLocationWrong }

@@ -28,9 +28,9 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   ui.Paragraph paragraph;
 
-  String translateAnswer;
+  String translateAnswer = "";
 
-  double textLength;
+  double textLength = 0.0;
 
   String titleExplain = "";
 
@@ -127,8 +127,11 @@ class GameDrawAnswerModel extends ChangeNotifier {
           Paint()
             ..style = PaintingStyle.fill
             ..color = gameModel.gameProfile.drawColor);
-      canvas.drawParagraph(
-          paragraph, Offset(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28));
+      try {
+        canvas.drawParagraph(
+                  paragraph, Offset(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28));
+      } catch (e) {
+      }
 
       var matrix4 = Matrix4.identity();
       matrix4.translate(offsetRect.left, offsetRect.top);

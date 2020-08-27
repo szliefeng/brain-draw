@@ -22,7 +22,6 @@ class FlareView extends StatefulWidget {
 class _FlareViewState extends State<FlareView> {
   @override
   Widget build(BuildContext context) {
-    debugPrint("AnimationName --> ${widget.nextPlayAnimationName}");
     return FlareActor(
       widget.assetName,
       alignment: Alignment.center,

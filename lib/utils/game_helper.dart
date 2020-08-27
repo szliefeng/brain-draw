@@ -9,6 +9,7 @@ import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
@@ -85,10 +86,12 @@ class GameHelper {
       customsPass = pass + 1;
       if (pass == defaultPasss) {
         sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
+        GameHelper.restoreLightBulbCount();
       }
     } else {
       customsPass = defaultPasss + 1;
       sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
+      GameHelper.restoreLightBulbCount();
     }
 
     //关卡打点
@@ -159,7 +162,7 @@ class GameHelper {
     }
   }
 
-  static void autoShowAnswerAreaTipDialog(BuildContext context,int customsPass)async{
+  static void autoShowAnswerAreaTipDialog(BuildContext context, int customsPass) async {
     if (customsPass == 8 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
       showAnswerAreaTipDialog(context);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog);
@@ -190,14 +193,16 @@ class GameHelper {
   }
 
   static String lightAnimationName(int hintCount) {
+    var animationName;
     if (hintCount == 3) {
-      return "static";
+      animationName =  "static";
     } else if (hintCount == 2) {
-      return "light bulb";
+      animationName =  "light bulb";
     } else if (hintCount == 1) {
-      return "Switch";
+      animationName =  "Switch";
     }
-    return "";
+    debugPrint("animationName --> $animationName");
+    return animationName;
   }
 
   static Future<Tuple2<List, List>> specialLevel(Tuple2<List, List> recognitions, GameProfileBean gameProfileBean,
@@ -209,7 +214,8 @@ class GameHelper {
       List result = recognitions.item1.map((result) => result['label']).toList().cast();
 
       //针对特殊关卡做180度旋转处理。
-      if ((gameProfileBean.answer[0] == "carrot" || gameProfileBean.answer[0] =="light bulb") && !isContainsAnswer(result, gameProfileBean)) {
+      if ((gameProfileBean.answer[0] == "carrot" || gameProfileBean.answer[0] == "light bulb") &&
+          !isContainsAnswer(result, gameProfileBean)) {
         rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
         recognitionList = await tfliteUtils?.detectImage(
             rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
@@ -361,8 +367,7 @@ class GameHelper {
     return errorText;
   }
 
-  static String getErrorHitText2(List result, List allResult, GameModel model,BuildContext context){
-
+  static String getErrorHitText2(List result, List allResult, GameModel model, BuildContext context) {
     //最接近区间的起点
     int i = result.length;
     //最接近区间的终点
@@ -375,27 +380,27 @@ class GameHelper {
 
     ///先判断所有选项是否包含答案
     var isAllContain = isContainsAnswer(filterResult, model.gameProfile);
-    if(isAllContain){
+    if (isAllContain) {
       ///找到答案里最接近的位置
       minIndex = findResultMinIndex(filterResult, model.gameProfile.answer);
 
-      var isContain = isContainsAnswer(filterResult.sublist(i,j), model.gameProfile);
-      if(isContain){
-        errorText =  S.of(context).PoorLittle;
-      }else{
-        if(model.minErrorIndex == null){
-          errorText =  S.of(context).almostRight;
-        }else{
-          if(minIndex > model.minErrorIndex){
-            errorText =  S.of(context).furtherAwayFromTheAnswer;
-          }else{
-            errorText =  S.of(context).almostRight;
+      var isContain = isContainsAnswer(filterResult.sublist(i, j), model.gameProfile);
+      if (isContain) {
+        errorText = S.of(context).PoorLittle;
+      } else {
+        if (model.minErrorIndex == null) {
+          errorText = S.of(context).almostRight;
+        } else {
+          if (minIndex > model.minErrorIndex) {
+            errorText = S.of(context).furtherAwayFromTheAnswer;
+          } else {
+            errorText = S.of(context).almostRight;
           }
         }
         model.minErrorIndex = minIndex;
       }
-    }else{
-      errorText =  S.of(context).HowIsThatPossible;
+    } else {
+      errorText = S.of(context).HowIsThatPossible;
     }
     return errorText;
   }
@@ -452,7 +457,20 @@ class GameHelper {
     return minIndex;
   }
 
-  static double calculateTwoDouble(Offset point1,Offset point2){
-    return sqrt(pow((point1.dx - point2.dx).abs(),2) + pow((point1.dy - point2.dy).abs(),2));
+  static void restoreLightBulbCount() {
+    debugPrint("restoreLightBulbCount");
+    saveLightBulbCount(hintCountConfig);
   }
+
+  static void saveLightBulbCount(int count) async {
+    var spUtil = await SpUtil.instance;
+    spUtil.putInt(SharedPreferencesKeys.lightBulbCount, count);
+  }
+
+  static Future<int> getLightBulbCount()async{
+    var spUtil = await SpUtil.instance;
+    var count = await spUtil.getInt(SharedPreferencesKeys.lightBulbCount);
+    return count ?? hintCountConfig;
+  }
+
 }

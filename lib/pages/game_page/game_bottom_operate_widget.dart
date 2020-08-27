@@ -217,7 +217,7 @@ class _HintWidgetState extends State<_HintWidget> {
         await model.usingTips(context);
       },
       child: Selector<GameModel, int>(
-        selector: (context, model) => model.customsPass,
+        selector: (context, model) => model.customsPass ,
         builder: (context, customsPass, child) => Opacity(
           opacity: customsPass == 0 ? 0.5 : 1.0,
           child: Stack(
