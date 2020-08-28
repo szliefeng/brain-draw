@@ -120,14 +120,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   Future _loadGameProfile({int level}) async {
     if (level != null) {
       _customsPass = level;
-      _hintCount = hintCountConfig;
+//      _hintCount = hintCountConfig;
     } else {
       var sp = await SpUtil.instance;
       _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-      _hintCount = await GameHelper.getLightBulbCount();
+//      _hintCount = await GameHelper.getLightBulbCount();
     }
 
-    debugPrint("_hintCount --> ${_hintCount}");
+    _hintCount = hintCountConfig;
 
     userDrawImage = null;
     drawStrokeNum = 0;
