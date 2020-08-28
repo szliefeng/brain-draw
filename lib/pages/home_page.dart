@@ -101,12 +101,12 @@ class _HomePage1 extends StatelessWidget {
       children: [
         Positioned.fill(
             child: FlareActor(
-          "assets/animations/Spin.flr",
-          fit: BoxFit.cover,
-          alignment: Alignment.center,
-          animation: "Spin",
-          antialias: false,
-        )),
+              "assets/animations/Spin.flr",
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+              animation: "Spin",
+              antialias: false,
+            )),
         Positioned(
           left: 16,
           top: 16,

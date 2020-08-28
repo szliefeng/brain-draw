@@ -173,7 +173,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     gameTestModeModel.testDetectImage(image);
 
     var recognitions =
-        await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+    await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
     recognitions = await GameHelper.specialLevel(recognitions, _gameProfile, paintIndex, image, _tfliteUtils);
 
     image.dispose();
@@ -219,7 +219,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           }
         }
       } else {
-       _commonLevelModel.answerError(result, allResult);
+        _commonLevelModel.answerError(result, allResult);
       }
     }
   }
@@ -297,7 +297,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       if (isSkip && hintCount == 3) {
         FlutterUmplus.use(UmengFlag.showRangeItem, 1, 1);
         if(_gameMode == normalGame){
-            GameHelper.saveLightBulbCount(2,customsPass: _customsPass);
+          GameHelper.saveLightBulbCount(2,customsPass: _customsPass);
         }else{
           storyProvider.addMaterial(gameStory.title, storySchedule, 2);
         }
@@ -338,14 +338,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   /// 提示答案
   bool hintSuccess() {
     _commonLevelModel.hintSuccess();
-      if(hintCount == 0){
-        if (_gameMode == storyGame ) {
-          //故事模式
-          _storyLevelModel.nextStorySchedule();
-        } else {
-         _normalLevelModel.hintSuccess();
-        }
+    if(hintCount == 0){
+      if (_gameMode == storyGame ) {
+        //故事模式
+        _storyLevelModel.nextStorySchedule();
+      } else {
+        _normalLevelModel.hintSuccess();
       }
+    }
     return true;
   }
 
