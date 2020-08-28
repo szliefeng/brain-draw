@@ -81,7 +81,6 @@ class _MaterialViewState extends State<MaterialView> {
                   );
                 },
                 child: Container(
-                  color: Colors.amber,
                   key: ValueKey(widget.isGameCorrect
                       ? _replaceEffect(widget._gameProfileBean?.animationEffect)
                       : widget._gameProfileBean?.animationEffect),

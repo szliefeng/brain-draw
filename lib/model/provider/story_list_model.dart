@@ -3,10 +3,11 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
 
 class StoryListModel extends ChangeNotifier{
-
 
   BuildContext _context;
 
@@ -40,10 +41,19 @@ class StoryListModel extends ChangeNotifier{
     }
   }
 
-
-  void clickStoryItem(int index){
+  void clickStoryItem(int index)async{
     MusicPlayUtil.playButtonMusic(_context);
-    PageConfig.instance.startGamePage(_context,selectLevel: index, gameStory: storyGame);
+
+    var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title);
+    if(firstWhere == null || firstWhere.schedule == 0){
+      var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle);
+
+      showTransitionAnim(_context, [gameStart], (){
+        PageConfig.instance.startGamePage(_context,selectLevel: index, gameStory: storyGame);
+      });
+    }else{
+      PageConfig.instance.startGamePage(_context,selectLevel: index, gameStory: storyGame);
+    }
   }
 
 }

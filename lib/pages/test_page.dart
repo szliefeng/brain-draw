@@ -119,12 +119,6 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                GameHelper.showStoryEpisodic(context);
-              },
-              child: Text("Story Episodic"),
-            ),
-            RaisedButton(
-              onPressed: () async {
                 PageConfig.instance.startLevelListPage(context);
               },
               child: Text("level List"),
