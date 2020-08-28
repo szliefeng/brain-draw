@@ -163,6 +163,8 @@ class R {
   static final String assetsImagesSettingLanguageUnselectBg = 'assets/images/setting_language_unselect_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_stay_gift.png)
   static final String assetsImagesSignIn7StayGift = 'assets/images/sign_in_7_stay_gift.png';
+  /// ![](http://127.0.0.1:1060/assets/images/story_end_select_bg.png)
+  static final String assetsImagesStoryEndSelectBg = 'assets/images/story_end_select_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_ban_bg.png)
   static final String assetsImagesSignInBanBg = 'assets/images/sign_in_ban_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_pic.png)
@@ -201,6 +203,8 @@ class R {
   static final String assetsImagesLevelListTick = 'assets/images/level_list_tick.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_brush.png)
   static final String assetsImagesGameBrush = 'assets/images/game_brush.png';
+  /// ![](http://127.0.0.1:1060/assets/images/story_end_select_green_bg.png)
+  static final String assetsImagesStoryEndSelectGreenBg = 'assets/images/story_end_select_green_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/share_app_icon.png)
   static final String assetsImagesShareAppIcon = 'assets/images/share_app_icon.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_success_return.png)

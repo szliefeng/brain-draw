@@ -13,6 +13,7 @@ class Routes {
   static String html = "page_html";
   static String levelList = "page_level_list";
   static String test = "page_test";
+  static String storyEnd = "page_story_end";
 
   static void configureRoutes(Router router) {
     router.notFoundHandler = Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
@@ -29,5 +30,6 @@ class Routes {
     router.define(html, handler: htmlHandler, transitionType: TransitionType.cupertino);
     router.define(levelList, handler: levelListHandler, transitionType: TransitionType.material);
     router.define(test, handler: testHandle, transitionType: TransitionType.cupertino);
+    router.define(storyEnd, handler:storyEndHandle,transitionType: TransitionType.cupertino);
   }
 }

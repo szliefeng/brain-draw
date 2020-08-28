@@ -31,7 +31,7 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
       builder: (context, model, child) => Stack(
         children: [
           Align(
-            alignment: Alignment.center,
+            alignment: Alignment.topCenter,
             child: Container(
               padding: EdgeInsets.only(left: 29, right: 23),
               constraints: BoxConstraints(maxWidth: 308 * 1.2),
@@ -53,6 +53,7 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
                   shrinkWrap: true,
                   itemCount: gameNormalList.length,
                   physics: BouncingScrollPhysics(),
+                  padding: EdgeInsets.only(bottom: 15),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
                   itemBuilder: (context, index) => InkWell(
@@ -71,10 +72,6 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
               alignment: Alignment.topCenter,
               child: TopWhiteMask(),
             ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: BottomWhiteMask(),
-          )
         ],
       ),
     );

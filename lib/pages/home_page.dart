@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/remove_ad_dialog.dart';
@@ -66,7 +68,7 @@ class _HomePage2 extends StatelessWidget {
                     top: 70,
                     left: 0,
                     right: 0,
-                    bottom: 0,
+                    bottom: min(102, MediaQuery.of(context).size.height / 6),
                     child: HomeCenterList(),
                   ),
                   Align(
@@ -101,12 +103,12 @@ class _HomePage1 extends StatelessWidget {
       children: [
         Positioned.fill(
             child: FlareActor(
-              "assets/animations/Spin.flr",
-              fit: BoxFit.cover,
-              alignment: Alignment.center,
-              animation: "Spin",
-              antialias: false,
-            )),
+          "assets/animations/Spin.flr",
+          fit: BoxFit.cover,
+          alignment: Alignment.center,
+          animation: "Spin",
+          antialias: false,
+        )),
         Positioned(
           left: 16,
           top: 16,

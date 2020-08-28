@@ -69,10 +69,6 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
                     alignment: Alignment.topCenter,
                     child: TopWhiteMask(),
                   ),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: BottomWhiteMask(),
-                )
               ],
             ));
   }

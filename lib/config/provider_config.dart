@@ -5,6 +5,7 @@ import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
+import 'package:bestBrain/model/provider/game_story_end_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
@@ -81,6 +82,13 @@ class ProviderConfig {
   getSignIn({Widget child}) {
     return ChangeNotifierProvider(
       create: (_) => SignInModel(),
+      child: child,
+    );
+  }
+
+  getGameStoryEnd({Widget child}) {
+    return ChangeNotifierProvider(
+      create: (_) => GameStoryEndModel(),
       child: child,
     );
   }

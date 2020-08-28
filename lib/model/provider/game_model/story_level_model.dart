@@ -22,7 +22,7 @@ class StoryLevelModel {
 
       var gameEnd = await TranslationHelper.translationTitle(_model.context, _model.gameStory.endTitle);
       showTransitionAnim(_model.context, [gameEnd], () {
-        PageConfig.instance.startTestPage(_model.context);
+        PageConfig.instance.startStoryEndPage(_model.context, _model.customsPass,replace: true);
       });
       return;
     }

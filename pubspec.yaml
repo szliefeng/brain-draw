@@ -184,6 +184,7 @@ flutter:
     - assets/images/prompt_dialog_no_ad_bg.png
     - assets/images/setting_language_unselect_bg.png
     - assets/images/sign_in_7_stay_gift.png
+    - assets/images/story_end_select_bg.png
     - assets/images/sign_in_ban_bg.png
     - assets/images/setting_language_pic.png
     - assets/images/setting_language_bg.png
@@ -203,6 +204,7 @@ flutter:
     - assets/images/setting_bg.png
     - assets/images/level_list_tick.png
     - assets/images/game_brush.png
+    - assets/images/story_end_select_green_bg.png
     - assets/images/share_app_icon.png
     - assets/images/sign_in_success_return.png
     - assets/images/skip_dialog_skip_bg.png
