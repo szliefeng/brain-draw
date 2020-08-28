@@ -14,6 +14,7 @@ import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:bestBrain/widgets/home_ad.dart';
+import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
@@ -141,7 +142,12 @@ class _HomePageState extends State<HomePage> {
                 alignment: Alignment.centerLeft,
                 child: RaisedButton(
                   onPressed: () {
-                    PageConfig.instance.startTestPage(context);
+                    showTransitionAnim(
+                      context,
+                      ['在安静的树林里，突然传来求救的声音\n\n公主被龙俘虏\n\n故事才刚刚开始'],
+                      () => PageConfig.instance.startTestPage(context),
+                    );
+                    // PageConfig.instance.startTestPage(context);
                   },
                   child: Text("Test"),
                 ),

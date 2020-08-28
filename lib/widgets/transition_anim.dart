@@ -1,0 +1,183 @@
+import 'dart:async';
+
+import 'package:animated_text_kit/animated_text_kit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
+
+void showTransitionAnim(BuildContext context, List<String> text, VoidCallback onNext) {
+  OverlayEntry overlayEntry;
+  overlayEntry = OverlayEntry(
+    builder: (_) => TransitionAnim(
+      text: text,
+      forwardComplete: onNext,
+      dismiss: () => overlayEntry.remove(),
+    ),
+  );
+
+  Overlay.of(context).insert(overlayEntry);
+}
+
+class TransitionAnim extends StatefulWidget {
+  final List<String> text;
+
+  final Duration bgShowDuration;
+  final Duration contentDelayShowDuration;
+  final Duration contentShowDuration;
+  final Duration dismissDuration;
+  final Duration showTextDuration;
+
+  final VoidCallback forwardComplete;
+  final VoidCallback dismiss;
+
+  TransitionAnim({
+    @required this.text,
+    this.bgShowDuration = const Duration(milliseconds: 250),
+    this.contentDelayShowDuration = const Duration(milliseconds: 250),
+    this.contentShowDuration = const Duration(milliseconds: 250),
+    this.dismissDuration = const Duration(milliseconds: 500),
+    this.showTextDuration = const Duration(milliseconds: 2000),
+    this.forwardComplete,
+    this.dismiss,
+  });
+
+  @override
+  _TransitionAnimState createState() => _TransitionAnimState();
+}
+
+class _TransitionAnimState extends State<TransitionAnim> with TickerProviderStateMixin {
+  AnimationController _forwardController;
+  AnimationController _reversController;
+
+  Animation _bgOpacityAnim;
+  Animation _contentOpacityAnim;
+
+  Timer _timer;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _forwardController = AnimationController(vsync: this);
+    _reversController = AnimationController(vsync: this);
+
+    var forwardSequence = SequenceAnimationBuilder()
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: 1.0),
+          from: Duration.zero,
+          to: widget.bgShowDuration,
+          tag: 'bg_opacity',
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: 0),
+          from: Duration.zero,
+          to: widget.contentDelayShowDuration,
+          tag: 'content_opacity',
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: 1.0),
+          from: widget.contentDelayShowDuration,
+          to: widget.contentDelayShowDuration + widget.contentShowDuration,
+          tag: 'content_opacity',
+        )
+        .animate(_forwardController);
+
+    _forwardController.addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        if (widget.forwardComplete != null) widget.forwardComplete();
+
+        // _delayDismiss();
+      }
+    });
+
+    _bgOpacityAnim = forwardSequence['bg_opacity'];
+    _contentOpacityAnim = forwardSequence['content_opacity'];
+
+    var reverseSequence = SequenceAnimationBuilder()
+        .addAnimatable(
+          animatable: Tween<double>(begin: 1.0, end: 0),
+          from: Duration.zero,
+          to: widget.dismissDuration,
+          tag: 'opacity',
+        )
+        .animate(_reversController);
+
+    _reversController.addStatusListener((status) {
+      if (status == AnimationStatus.forward) {
+        setState(() {
+          _bgOpacityAnim = reverseSequence['opacity'];
+          _contentOpacityAnim = reverseSequence['opacity'];
+        });
+      } else if (status == AnimationStatus.completed) {
+        if (widget.dismiss != null) widget.dismiss();
+      }
+    });
+
+    _forwardController.forward();
+  }
+
+  void _delayDismiss() {
+    // _timer = Timer(widget.showTextDuration, () => _reversController.forward());
+    _reversController.forward();
+  }
+
+  @override
+  void dispose() {
+    _forwardController?.dispose();
+    _reversController?.dispose();
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      type: MaterialType.transparency,
+      child: Stack(
+        alignment: Alignment.center,
+        children: <Widget>[
+          AnimatedBuilder(
+            animation: _bgOpacityAnim,
+            builder: (_, child) => Opacity(
+              opacity: _bgOpacityAnim.value,
+              child: child,
+            ),
+            child: _bg(),
+          ),
+          AnimatedBuilder(
+            animation: _contentOpacityAnim,
+            builder: (_, child) => Opacity(
+              opacity: _contentOpacityAnim.value,
+              child: child,
+            ),
+            child: _content(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _bg() {
+    return Container(
+      color: Colors.black,
+    );
+  }
+
+  Widget _content() {
+    Widget child;
+
+    child = TyperAnimatedTextKit(
+      text: widget.text,
+      textStyle: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+      textAlign: TextAlign.center,
+      onFinished: _delayDismiss,
+      isRepeatingAnimation: false,
+      speed: Duration(milliseconds: 250),
+
+    );
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 60),
+      child: child,
+    );
+  }
+}
