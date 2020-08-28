@@ -130,10 +130,9 @@ class AdMobLogic {
 
   void _init() {
     if (!inProduction) {
-      FlutterQxplayPlugin.setDebug(false);
-      FlutterQxplayPlugin.setAdmobTestId('7B0D69D51A51966C077A6E6BD4A97C2B'); //mi 9
-//      FlutterQxplayPlugin.setAdmobTestId('502a8841af553bbe3e93e63dceb7d164'); //iphone 5,2
-      FlutterQxplayPlugin.setFacebookTestId('2fa5e907-6c79-452b-a6c9-e4222f3f568b'); //mi 9
+      FlutterQxplayPlugin.setDebug(true);
+      FlutterQxplayPlugin.setAdmobTestId('E070B8C94BE8BBA70E89AB62A1DB6D74'); //mi 9
+      FlutterQxplayPlugin.setFacebookTestId('bbba7e42-dc33-4a0f-b34a-794b7a8c6995'); //mi 9
     }
 
     FlutterQxplayPlugin.init(iosAppKey: _iosAppKey);
@@ -296,6 +295,7 @@ class AdMobLogic {
     await _updateRemoveAdState();
 
     if (_isRemoveAd) {
+      _isShowBanner = false;
       FlutterQxplayPlugin.hideBanner();
     } else {
       //vip到期
@@ -320,13 +320,11 @@ class AdMobLogic {
   }
 
   _updateBannerState() async {
-    bool state = await _bannerIsShow();
+    bool state = _isShowBanner;
 
     if (_model.isBanner == state) return;
 
     _model.isBanner = state;
-
-    debugPrint('_updateBannerState ${_model.isBanner}');
 
     _model.refresh();
   }
@@ -362,9 +360,6 @@ class AdMobLogic {
       !_isRemoveAd &&
       _isShowAd &&
       await FlutterQxplayPlugin.hasBanner();
-
-  Future<bool> _bannerIsShow() async =>
-      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_banner && !_isRemoveAd && _isShowAd;
 
   Future<bool> _interstitialReady() async =>
       _adMob != null &&

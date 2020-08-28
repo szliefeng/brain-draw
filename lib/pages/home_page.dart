@@ -5,6 +5,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/remove_ad_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
@@ -42,6 +43,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
+    Provider.of<AdMobModel>(context, listen: false).setContext(context);
 
     return DoubleBackToCloseApp(
       child: Scaffold(resizeToAvoidBottomPadding: false, backgroundColor: Color(0xffffffff), body: _HomePage2()),

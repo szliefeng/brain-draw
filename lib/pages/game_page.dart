@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -80,6 +81,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
+    Provider.of<AdMobModel>(context, listen: false).setContext(context);
 
     var operateWidget = Stack(
       key: _globalKey,
