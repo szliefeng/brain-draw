@@ -107,5 +107,9 @@
   "thanksAdvice": "Vielen Dank für Ihre Wahl, wir haben Ihren Vorschlag erhalten",
   "whichImageDoYouLikeBetter": "Welches Bild gefällt dir besser?",
   "area_limit": "Zeichnungsbereich einschränken",
-  "area_not_limit": "Zeigen Sie den Zeichenbereich nicht an"
+  "area_not_limit": "Zeigen Sie den Zeichenbereich nicht an",
+  "mainLine": "Mainline",
+  "developing": "Entwickeln",
+  "level": "level",
+  "story": "Geschichte"
 }

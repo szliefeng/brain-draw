@@ -107,5 +107,9 @@
   "thanksAdvice": "Thank you for your choice, we have received your suggestion",
   "whichImageDoYouLikeBetter": "Which image do you like better?",
   "area_limit": "Restrict drawing area",
-  "area_not_limit": "Do not show the drawing area"
+  "area_not_limit": "Do not show the drawing area",
+  "mainLine": "Main line",
+  "developing": "Developing",
+  "level": "level",
+  "story": "story"
 }

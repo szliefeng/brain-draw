@@ -107,5 +107,9 @@
   "thanksAdvice": "感謝您的選擇，我們已收到了您的建議",
   "whichImageDoYouLikeBetter": "您更喜歡哪個圖像?",
   "area_limit": "限制畫畫區域",
-  "area_not_limit": "不顯示畫畫區域"
+  "area_not_limit": "不顯示畫畫區域",
+  "mainLine": "主要",
+  "developing": "開發",
+  "level": "關卡",
+  "story": "故事"
 }

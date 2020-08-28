@@ -107,5 +107,9 @@
   "thanksAdvice": "あなたの選択をありがとう、私たちはあなたの提案を受け取りました",
   "whichImageDoYouLikeBetter": "どちらの画像が好きですか？",
   "area_limit": "描画領域を制限する",
-  "area_not_limit": "描画領域を表示しない"
+  "area_not_limit": "描画領域を表示しない",
+  "mainLine": "本線",
+  "developing": "開発",
+  "level": "グレード",
+  "story": "物語"
 }

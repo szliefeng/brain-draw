@@ -107,5 +107,9 @@
   "thanksAdvice": "Gracias por su elección, hemos recibido su sugerencia.",
   "whichImageDoYouLikeBetter": "¿Qué imagen te gusta más?",
   "area_limit": "Restringir el área de dibujo",
-  "area_not_limit": "No mostrar el área de dibujo"
+  "area_not_limit": "No mostrar el área de dibujo",
+  "mainLine": "El Señor",
+  "developing": "Desarrollo",
+  "level": "Control",
+  "story": "historia"
 }

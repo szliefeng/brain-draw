@@ -63,7 +63,7 @@ class _HomePage2 extends StatelessWidget {
                     child: HomeTopBar(),
                   ),
                   Positioned(
-                    top: 78,
+                    top: 70,
                     left: 0,
                     right: 0,
                     bottom: 0,

@@ -107,5 +107,9 @@
   "thanksAdvice": "Merci pour votre choix, nous avons bien reçu votre suggestion",
   "whichImageDoYouLikeBetter": "Quelle image préférez-vous?",
   "area_limit": "Restreindre la zone de dessin",
-  "area_not_limit": "Ne pas afficher la zone de dessin"
+  "area_not_limit": "Ne pas afficher la zone de dessin",
+  "mainLine": "le Seigneur",
+  "developing": "Développement",
+  "level": "classe",
+  "story": "récit"
 }

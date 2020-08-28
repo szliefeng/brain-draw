@@ -1122,6 +1122,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Main line`
+  String get mainLine {
+    return Intl.message(
+      'Main line',
+      name: 'mainLine',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Developing`
+  String get developing {
+    return Intl.message(
+      'Developing',
+      name: 'developing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `level`
+  String get level {
+    return Intl.message(
+      'level',
+      name: 'level',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `story`
+  String get story {
+    return Intl.message(
+      'story',
+      name: 'story',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

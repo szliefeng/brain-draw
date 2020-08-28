@@ -107,5 +107,9 @@
   "thanksAdvice": "Cảm ơn bạn đã lựa chọn, chúng tôi đã nhận được đề xuất của bạn",
   "whichImageDoYouLikeBetter": "Bạn thích hình ảnh nào hơn?",
   "area_limit": "Hạn chế khu vực vẽ",
-  "area_not_limit": "Không hiển thị vùng vẽ"
+  "area_not_limit": "Không hiển thị vùng vẽ",
+  "mainLine": "chủ yếu",
+  "developing": "Phát triển",
+  "level": "cấp",
+  "story": "câu chuyện"
 }

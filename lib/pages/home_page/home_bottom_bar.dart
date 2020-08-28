@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
@@ -38,7 +39,14 @@ class HomeBottomBar extends StatelessWidget {
                       width: 88,
                       height: 88,
                       decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesHomeBottomBarMainLine))),
-                      alignment: Alignment.bottomCenter,
+                      alignment: Alignment(0.0,0.68),
+                      child: Text(
+                        S.of(context).mainLine,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.black
+                        ),
+                      ),
                     ),
                   ),
                 InkWell(
@@ -51,7 +59,14 @@ class HomeBottomBar extends StatelessWidget {
                     width: 88,
                     height: 88,
                     decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesHomeBottomBarDeveloping))),
-                    alignment: Alignment.bottomCenter,
+                    alignment: Alignment(0.0,0.68),
+                    child: Text(
+                      S.of(context).developing,
+                      style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.black
+                      ),
+                    ),
                   ),
                 ),
                 InkWell(
@@ -63,7 +78,14 @@ class HomeBottomBar extends StatelessWidget {
                     width: 88,
                     height: 88,
                     decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesHomeBottomBarDeveloping))),
-                    alignment: Alignment.bottomCenter,
+                    alignment: Alignment(0.0,0.68),
+                    child: Text(
+                      S.of(context).developing,
+                      style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.black
+                      ),
+                    ),
                   ),
                 ),
               ],

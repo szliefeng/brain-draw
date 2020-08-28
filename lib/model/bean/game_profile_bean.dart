@@ -65,14 +65,20 @@ class GameStoryBean{
 
   final String title;
 
-  GameStoryBean({this.profileList,this.title});
+  final String startTitle;
+
+  final String endTitle;
+
+  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle});
 }
 
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
-  GameStoryBean(title: "story1",profileList: [
-    GameProfileBean(["power outlet",],"power_outlet","assets/animations/power_outlet_normal.png",RectScope(152, 33, 176, 176),"assets/answers/power_outlet.png",Color(0xffC2DDED)),
-    GameProfileBean(["fire hydrant",],"fire_hydrant","assets/animations/fire_hydrant.flr",RectScope(101, 250, 176, 176),"assets/answers/fire_hydrant.png",Color(0xffDE5B47)),
-    GameProfileBean(["leaf",],"leaf","assets/animations/leaf.flr",RectScope(92, 236, 176, 176),"assets/answers/leaf.png",Color(0xff72BF71)),
+  GameStoryBean(title: "Rescue Princess", startTitle: "princess_start",endTitle: "princess_end",
+      profileList: [
+    GameProfileBean(["sword",],"princess_sword","assets/story/princess_sword_normal.png",RectScope(0, 132, 254, 254),"assets/story/princess_sword.png",Color(0xffDAF9FF),rangeTextColor: Colors.black),
+    GameProfileBean(["bridge",],"princess_bridge","assets/story/princess_bridge_normal.png",RectScope(104, 115, 254, 254),"assets/story/princess_bridge.png",Color(0xffA17F55)),
+    GameProfileBean(["cannon",],"princess_cannon","assets/story/princess_cannon_normal.png",RectScope(66, 215, 176, 176),"assets/story/princess_cannon.png",Color(0xff4E5061)),
+    GameProfileBean(["ladder",],"princess_ladder","assets/story/princess_ladder_normal.png",RectScope(104, 151, 254, 254),"assets/story/princess_ladder.png",Color(0xffCC9C62)),
   ]),
 ]);
 

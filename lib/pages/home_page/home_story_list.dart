@@ -102,10 +102,13 @@ class _StoryItemState extends State<StoryItem> {
           child: FractionallySizedBox(
             widthFactor: 257 / 297,
             heightFactor: 203 / 280,
-            child: Material(
-              color: Colors.transparent,
-              shape: ClipperShapeBorder(_storyPath, Size(512, 403),borderWidth: 2),
-              child: MaterialView(GameHelper.getGameProfileBean(model.getScheduleAnimation(widget.index)), false),
+            child: Container(
+              color: Colors.red,
+              child: Material(
+                color: Colors.transparent,
+                shape: ClipperShapeBorder(_storyPath, Size(512, 403),borderWidth: 2),
+                child: MaterialView(GameHelper.getGameProfileBean(model.getScheduleAnimation(widget.index)), false),
+              ),
             ),
           ),
         ),
