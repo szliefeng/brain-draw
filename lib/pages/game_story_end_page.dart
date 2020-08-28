@@ -19,34 +19,39 @@ class GameStoryEndPage extends StatelessWidget {
   Widget build(BuildContext context) {
     Provider.of<GameStoryEndModel>(context, listen: false).storyIndex = storyIndex;
 
-    return Scaffold(
-      body: Stack(
-        children: <Widget>[
-          Align(
-            alignment: Alignment.topCenter,
-            child: AspectRatio(
-                aspectRatio: 360 / 430, child: MaterialView(gameStoryList[storyIndex].profileList.last, true)),
-          ),
-          Align(
-              alignment: Alignment(0.0, 0.5),
-              child: Selector<GameStoryEndModel, bool>(
-                selector: (context, model) => model.isEvaluation,
-                builder: (context, isEvaluation, child) => AnimatedSwitcher(
-                    duration: Duration(milliseconds: 350),
-                    transitionBuilder: (child, animation) => ScaleTransition(
-                          scale: animation,
-                          child: child,
-                          alignment: Alignment.center,
-                        ),
-                    child: isEvaluation
-                        ? _StoryEndPage2(
-                            key: ValueKey("$isEvaluation"),
-                          )
-                        : _StoryEndPage1(
-                            key: ValueKey("$isEvaluation"),
-                          )),
-              ))
-        ],
+    return WillPopScope(
+      onWillPop: ()async{
+        return false;
+      },
+      child: Scaffold(
+        body: Stack(
+          children: <Widget>[
+            Align(
+              alignment: Alignment.topCenter,
+              child: AspectRatio(
+                  aspectRatio: 360 / 430, child: MaterialView(gameStoryList[storyIndex].profileList.last, true)),
+            ),
+            Align(
+                alignment: Alignment(0.0, 0.5),
+                child: Selector<GameStoryEndModel, bool>(
+                  selector: (context, model) => model.isEvaluation,
+                  builder: (context, isEvaluation, child) => AnimatedSwitcher(
+                      duration: Duration(milliseconds: 350),
+                      transitionBuilder: (child, animation) => ScaleTransition(
+                            scale: animation,
+                            child: child,
+                            alignment: Alignment.center,
+                          ),
+                      child: isEvaluation
+                          ? _StoryEndPage2(
+                              key: ValueKey("$isEvaluation"),
+                            )
+                          : _StoryEndPage1(
+                              key: ValueKey("$isEvaluation"),
+                            )),
+                ))
+          ],
+        ),
       ),
     );
   }

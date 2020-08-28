@@ -213,7 +213,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           successLevelDotEvent();
           if (_gameMode == storyGame) {
             //故事模式并且进度没有满
-            _storyLevelModel.nextStorySchedule();
+            _storyLevelModel.answerCorrect();
           } else {
             _normalLevelModel.answerCorrect();
           }
@@ -341,7 +341,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if(hintCount == 0){
       if (_gameMode == storyGame ) {
         //故事模式
-        _storyLevelModel.nextStorySchedule();
+        _storyLevelModel.hintSuccess();
       } else {
         _normalLevelModel.hintSuccess();
       }
@@ -371,17 +371,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///下一个关卡
   void nextLevel() async {
-    if (_isAllPassCustoms) {
-      PageConfig.instance.startGameCompletePage(context, replace: true);
-      return;
+    if(_gameMode == normalGame){
+      _normalLevelModel.nextLevel();
+    }else{
+      _storyLevelModel.nextLevel();
     }
-    //恢复默认配置，并且加载下一关的数据
-    hintCount = hintCountConfig;
-    _gameStatus = GameStatus.normal;
-    loadGameProfile();
-
-    clearPaintBoard();
-    paintBoardModel.lock = false;
   }
 
   void onAnswerTip() {
@@ -400,7 +394,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///是否通过所有关卡
-  bool get _isAllPassCustoms => _customsPass >= gameNormalList.length - 1;
+  bool get isAllPassCustoms => _customsPass >= gameNormalList.length - 1;
 
   ///游戏状态是否成功
   bool get isGameStatusCorrect => _gameStatus == GameStatus.correct;
@@ -413,6 +407,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   set gameStatus(GameStatus status) {
     this._gameStatus = status;
+    notifyListeners();
   }
 
   bool get isShowTutorial => _isShowTutorial;
