@@ -2,7 +2,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:flutter/cupertino.dart';
 
-class StoryLevelModel{
+class StoryLevelModel {
 
   GameModel _model;
 

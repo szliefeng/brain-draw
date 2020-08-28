@@ -110,12 +110,18 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///加载当前关卡配置文件
   Future loadGameProfile({int level}) async {
     if(_gameMode == normalGame){
+      var sp = await SpUtil.instance;
+      var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+
       ///普通模式
       if (level != null) {
         _customsPass = level;
-        hintCount = hintCountConfig;
+        if(_customsPass == custom){
+          hintCount = await GameHelper.getLightBulbCount();
+        }else{
+          hintCount = hintCountConfig;
+        }
       } else {
-        var sp = await SpUtil.instance;
         _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
         hintCount = await GameHelper.getLightBulbCount();
       }

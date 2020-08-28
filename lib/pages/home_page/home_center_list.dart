@@ -1,0 +1,133 @@
+import 'package:bestBrain/pages/home_page/home_level_list.dart';
+import 'package:bestBrain/pages/home_page/home_story_list.dart';
+import 'package:bestBrain/r.dart';
+import 'package:flutter/material.dart';
+
+class HomeCenterList extends StatefulWidget {
+  @override
+  _HomeCenterListState createState() => _HomeCenterListState();
+}
+
+class _HomeCenterListState extends State<HomeCenterList> {
+  PageController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = PageController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Column(
+        children: [
+          HomeCenterTopBar(controller: _controller),
+          SizedBox(height: 45),
+          Expanded(
+            flex: 1,
+            child: PageView(
+              scrollDirection: Axis.horizontal,
+              controller: _controller,
+              physics: BouncingScrollPhysics(),
+              children: <Widget>[
+                LevelListWidget(),
+                HomeStoryList(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class HomeCenterTopBar extends StatelessWidget {
+  final PageController controller;
+
+  HomeCenterTopBar({this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        _HomeTopBarWidget("level", controller, 0),
+        SizedBox(width: 20),
+        _HomeTopBarWidget("story", controller, 1),
+      ],
+    );
+  }
+}
+
+class _HomeTopBarWidget extends StatefulWidget {
+  final String text;
+
+  final PageController controller;
+
+  final int index;
+
+  _HomeTopBarWidget(this.text, this.controller, this.index);
+
+  @override
+  __HomeTopBarWidgetState createState() => __HomeTopBarWidgetState();
+}
+
+class __HomeTopBarWidgetState extends State<_HomeTopBarWidget> {
+  double _value;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.addListener(() {
+      var value = widget.controller.page - widget.index;
+      setState(() {
+        _value = (1 - (value.abs())).clamp(0, 1).toDouble();
+      });
+    });
+
+    _value = widget.index == 0 ? 1.0 : 0.0;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Container(
+          alignment: Alignment.center,
+          width: 80,
+          child: Text(
+            widget.text,
+            maxLines: 1,
+            overflow: TextOverflow.visible,
+            style: TextStyle(
+                fontSize: 24,
+                color: Colors.black.withOpacity(_value < 0.4 ? 0.4 : _value),
+                fontWeight: FontWeight.w900),
+          ),
+        ),
+        SizedBox(height: 3),
+        widget.index == 0
+            ? Transform(
+                transform: Matrix4.translationValues(100 - _value * 100, 1.0, 1.0),
+                alignment: Alignment.center,
+                child: Image.asset(R.assetsImagesHomeCenterTopBarPen, width: 52, height: 16))
+            : Container(
+                width: 52,
+                height: 16,
+              ),
+//        Transform(
+//            transform: Matrix4.diagonal3Values(_value , 1.0, 1.0),
+//            alignment: widget.index == 0 ? Alignment.centerRight : Alignment.centerLeft,
+//            child: Image.asset(R.assetsImagesHomeCenterTopBarPen, width: 52, height: 16)),
+      ],
+    );
+  }
+}

@@ -1,7 +1,9 @@
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -44,6 +46,13 @@ class LevelListModel extends ChangeNotifier {
         //未解锁
         return R.assetsImagesLevelListBanBg;
       }
+    }
+  }
+
+  void clickLevelItem(int index){
+    if (index <= _customPass) {
+      MusicPlayUtil.playButtonMusic(_context);
+      PageConfig.instance.startGamePage(_context, selectLevel: index);
     }
   }
 

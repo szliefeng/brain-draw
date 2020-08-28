@@ -15,6 +15,7 @@ import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/widgets/reward_light_anim.dart';
+import 'package:bestBrain/widgets/story_episodic_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
@@ -108,6 +109,19 @@ class GameHelper {
             addLightOverlayEntry?.remove();
             onNext();
           },
+        ),
+      ),
+    );
+
+    Overlay.of(context).insert(addLightOverlayEntry);
+  }
+
+ static void showStoryEpisodic(BuildContext context){
+    OverlayEntry addLightOverlayEntry;
+
+    addLightOverlayEntry = OverlayEntry(
+      builder: (_) => Center(
+        child: StoryEpisodicAnim(
         ),
       ),
     );

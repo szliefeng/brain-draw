@@ -68,7 +68,7 @@ class GameStoryBean{
   GameStoryBean({this.profileList,this.title});
 }
 
-final UnmodifiableListView<dynamic> gameStoryList = UnmodifiableListView<dynamic>([
+final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
   GameStoryBean(title: "story1",profileList: [
     GameProfileBean(["power outlet",],"power_outlet","assets/animations/power_outlet_normal.png",RectScope(152, 33, 176, 176),"assets/answers/power_outlet.png",Color(0xffC2DDED)),
     GameProfileBean(["fire hydrant",],"fire_hydrant","assets/animations/fire_hydrant.flr",RectScope(101, 250, 176, 176),"assets/answers/fire_hydrant.png",Color(0xffDE5B47)),
@@ -76,7 +76,7 @@ final UnmodifiableListView<dynamic> gameStoryList = UnmodifiableListView<dynamic
   ]),
 ]);
 
-final UnmodifiableListView<dynamic> gameNormalList = UnmodifiableListView<dynamic>([
+final UnmodifiableListView<GameProfileBean> gameNormalList = UnmodifiableListView<GameProfileBean>([
   GameProfileBean(["apple"], "apple", "assets/animations/apple.flr", RectScope(133, 32, 200, 200), "assets/answers/apple.png", Color(0xffFF0000),isScopeDetection: true),
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true),

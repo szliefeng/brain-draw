@@ -70,6 +70,16 @@ class StoryDbProvider extends BaseDbProvider {
     return null;
   }
 
+  Future<List<StoryDbProvider>> queryStoryList() async {
+    var db = await getDataBase();
+    var map = await db.query(myTableName);
+
+    if (map.isNotEmpty) {
+      return  map.map((e) => StoryDbProvider.fromMap(e)).toList();
+    }
+    return null;
+  }
+
   ///添加记录,当该条记录已经有的时候变为更新。
   Future<int> addMaterial(String title, int schedule, int lightBulbNum) async {
     var db = await getDataBase();

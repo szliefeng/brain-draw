@@ -119,9 +119,9 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                showRewardLightDialog(context,count:2);
+                GameHelper.showStoryEpisodic(context);
               },
-              child: Text("Reward Light Dialog"),
+              child: Text("Story Episodic"),
             ),
             RaisedButton(
               onPressed: () async {

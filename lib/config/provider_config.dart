@@ -12,6 +12,7 @@ import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';
+import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
@@ -47,8 +48,18 @@ class ProviderConfig {
   }
 
   getHome({Widget child}) {
-    return ChangeNotifierProvider(
-      create: (_) => HomeModel(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => HomeModel(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => LevelListModel(context),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => StoryListModel(context),
+        )
+      ],
       child: child,
     );
   }
