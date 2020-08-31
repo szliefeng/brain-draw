@@ -1,6 +1,8 @@
 class R {
   /// ![](http://127.0.0.1:1060/assets/images/game_pencil.png)
   static final String assetsImagesGamePencil = 'assets/images/game_pencil.png';
+  /// ![](http://127.0.0.1:1060/assets/images/tutorial_story_yes_bg.png)
+  static final String assetsImagesTutorialStoryYesBg = 'assets/images/tutorial_story_yes_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_complete_start_again.png)
   static final String assetsImagesGameCompleteStartAgain = 'assets/images/game_complete_start_again.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_ban_bg.png)
@@ -57,6 +59,8 @@ class R {
   static final String assetsImagesHomeTopBarStore = 'assets/images/home_top_bar_store.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_title_bg.png)
   static final String assetsImagesGameTitleBg = 'assets/images/game_title_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/tutorial_story_no_bg.png)
+  static final String assetsImagesTutorialStoryNoBg = 'assets/images/tutorial_story_no_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_add_hint.png)
   static final String assetsImagesGameAddHint = 'assets/images/game_add_hint.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_bg.png)
@@ -115,6 +119,8 @@ class R {
   static final String assetsImagesImgAreaLimit = 'assets/images/img_area_limit.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_level_title_bg.png)
   static final String assetsImagesGameLevelTitleBg = 'assets/images/game_level_title_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/tutorial_story_dialog_bg.png)
+  static final String assetsImagesTutorialStoryDialogBg = 'assets/images/tutorial_story_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_bottom_bar_developing.png)
   static final String assetsImagesHomeBottomBarDeveloping = 'assets/images/home_bottom_bar_developing.png';
   /// ![](http://127.0.0.1:1060/assets/images/reward_label_light.png)

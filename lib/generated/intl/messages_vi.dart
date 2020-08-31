@@ -104,6 +104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "neither" : MessageLookupByLibrary.simpleMessage("Cũng không"),
     "network_error" : MessageLookupByLibrary.simpleMessage("Mạng không khả dụng"),
     "next" : MessageLookupByLibrary.simpleMessage("TIẾP THEO"),
+    "no" : MessageLookupByLibrary.simpleMessage("Không"),
     "noAds" : MessageLookupByLibrary.simpleMessage("Không có quảng cáo"),
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("không còn lời khuyên nào nữa!"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Quảng cáo không khả dụng, vui lòng thử lại sau khi kiểm tra mạng"),
@@ -164,9 +165,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Có mở chế độ câu chuyện không?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Bạn thích hình ảnh nào hơn?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Bạn muốn chức năng nào sau đây?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Trả lời sai!"),
+    "yes" : MessageLookupByLibrary.simpleMessage("Đúng"),
     "youBeatLabelOfPeople" : m13
   };
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/cupertino.dart';
@@ -64,14 +65,15 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   ///显示超过多少的标签
-  void showMoreThanLabel(int customsPass) {
+  void showMoreThanLabel(int customsPass) async {
     ///弹出超过多少比例的标签
-    if (levelPlayerData.containsKey(customsPass + 1)) {
+    if (levelPlayerData.containsKey(customsPass + 1) && !await AdjustHelper.onlyOnceSp("more_than_${customsPass + 1}")) {
       moreThanLabel = "${levelPlayerData[customsPass + 1]}%";
       _moreThanTimer = Timer(Duration(seconds: 3), () {
         moreThanLabel = "";
         notifyListeners();
       });
+      AdjustHelper.setOnlyOnceSp("more_than_${customsPass + 1}");
       notifyListeners();
     }
   }

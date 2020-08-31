@@ -6,6 +6,7 @@ import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
@@ -52,41 +53,22 @@ class _LevelListWidgetState extends State<LevelListWidget>
 class LevelGridList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      itemCount: gameNormalList.length,
-      physics: BouncingScrollPhysics(),
-      controller: Provider.of<LevelListModel>(context, listen: false).controller,
-      padding: EdgeInsets.only(left: 29, right: 23, bottom: min(112.0, MediaQuery.of(context).size.height / 5)),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
-      itemBuilder: (context, index) => InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          onTap: () {
-            Provider.of<LevelListModel>(context, listen: false).clickLevelItem(index);
-          },
-          child: LevelItem(index)),
-    );
-  }
-}
-
-class LevelGridList1 extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return SliverGrid(
-      delegate: SliverChildBuilderDelegate(
-        (context, index) => InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          onTap: () {
-            Provider.of<LevelListModel>(context, listen: false).clickLevelItem(index);
-          },
-          child: LevelItem(index),
-        ),
-        childCount: gameNormalList.length,
+    return OverScroll(
+      child: GridView.builder(
+        itemCount: gameNormalList.length,
+        physics: ClampingScrollPhysics(),
+        controller: Provider.of<LevelListModel>(context, listen: false).controller,
+        padding: EdgeInsets.only(left: 29, right: 23, bottom: min(112.0, MediaQuery.of(context).size.height / 5)),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
+        itemBuilder: (context, index) => InkWell(
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            onTap: () {
+              Provider.of<LevelListModel>(context, listen: false).clickLevelItem(index);
+            },
+            child: LevelItem(index)),
       ),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
     );
   }
 }

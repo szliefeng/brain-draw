@@ -41,6 +41,8 @@ class SharedPreferencesKeys {
 
   static String showSelectModeDialog = "showSelectModeDialog";
 
+  static String showTutorialStoryDialog = "showTutorialStoryDialog";
+
   static String showAnswerAreaTipDialog = "showAnswerAreaTipDialog";
 
   static String lightBulbCount = "lightBulbCount";

@@ -1222,6 +1222,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Whether to open the story mode?`
+  String get whetherToOpenTheStoryMode {
+    return Intl.message(
+      'Whether to open the story mode?',
+      name: 'whetherToOpenTheStoryMode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Yes`
+  String get yes {
+    return Intl.message(
+      'Yes',
+      name: 'yes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No`
+  String get no {
+    return Intl.message(
+      'No',
+      name: 'no',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -104,6 +104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "neither" : MessageLookupByLibrary.simpleMessage("Neither"),
     "network_error" : MessageLookupByLibrary.simpleMessage("Network Unavailable"),
     "next" : MessageLookupByLibrary.simpleMessage("NEXT"),
+    "no" : MessageLookupByLibrary.simpleMessage("No"),
     "noAds" : MessageLookupByLibrary.simpleMessage("No ads"),
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("no more tips!"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Ad is not available, please try again after checking the network"),
@@ -164,9 +165,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Whether to open the story mode?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Which image do you like better?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Which of the following functions do you want?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Wrong answer!"),
+    "yes" : MessageLookupByLibrary.simpleMessage("Yes"),
     "youBeatLabelOfPeople" : m13
   };
 }

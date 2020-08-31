@@ -117,5 +117,8 @@
   "veryNecessary": "Очень необходимо",
   "need": "необходимость",
   "neither": "Ни то, ни другое",
-  "playAgain": "Играть снова"
+  "playAgain": "Играть снова",
+  "whetherToOpenTheStoryMode": "Стоит ли открывать режим истории?",
+  "yes": "да",
+  "no": "Нет"
 }

@@ -103,6 +103,7 @@ flutter:
     # assets-generator-begin
     # assets/images/*
     - assets/images/game_pencil.png
+    - assets/images/tutorial_story_yes_bg.png
     - assets/images/game_complete_start_again.png
     - assets/images/level_list_ban_bg.png
     - assets/images/reward_bag.png
@@ -131,6 +132,7 @@ flutter:
     - assets/images/setting_musice_on.png
     - assets/images/home_top_bar_store.png
     - assets/images/game_title_bg.png
+    - assets/images/tutorial_story_no_bg.png
     - assets/images/game_add_hint.png
     - assets/images/remove_ad_bg.png
     - assets/images/draw_error_tips.png
@@ -160,6 +162,7 @@ flutter:
     - assets/images/home_top_bar_pen.png
     - assets/images/img_area_limit.png
     - assets/images/game_level_title_bg.png
+    - assets/images/tutorial_story_dialog_bg.png
     - assets/images/home_bottom_bar_developing.png
     - assets/images/reward_label_light.png
     - assets/images/setting_vibration.png

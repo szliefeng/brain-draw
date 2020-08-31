@@ -117,5 +117,8 @@
   "veryNecessary": "非常需要",
   "need": "需要",
   "neither": "不需要",
-  "playAgain": "再玩一次"
+  "playAgain": "再玩一次",
+  "whetherToOpenTheStoryMode": "是否打开故事模式？",
+  "yes": "是",
+  "no": "不是"
 }

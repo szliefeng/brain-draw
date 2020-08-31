@@ -104,6 +104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "neither" : MessageLookupByLibrary.simpleMessage("どちらでもない"),
     "network_error" : MessageLookupByLibrary.simpleMessage("ネットワーク利用不可"),
     "next" : MessageLookupByLibrary.simpleMessage("次へ"),
+    "no" : MessageLookupByLibrary.simpleMessage("番号"),
     "noAds" : MessageLookupByLibrary.simpleMessage("広告なし"),
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("これ以上のヒントはありません！"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("広告は利用できません。ネットワークを確認してから,もう一度お試しください"),
@@ -164,9 +165,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("ストーリーモードを開くかどうか？"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("どちらの画像が好きですか？"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("次の機能のうちどれが必要ですか？"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("間違った答えです！"),
+    "yes" : MessageLookupByLibrary.simpleMessage("はい"),
     "youBeatLabelOfPeople" : m13
   };
 }

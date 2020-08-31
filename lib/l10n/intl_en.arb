@@ -117,5 +117,8 @@
   "veryNecessary": "Very necessary",
   "need": "Need",
   "neither": "Neither",
-  "playAgain": "Play again"
+  "playAgain": "Play again",
+  "whetherToOpenTheStoryMode": "Whether to open the story mode?",
+  "yes": "Yes",
+  "no": "No"
 }

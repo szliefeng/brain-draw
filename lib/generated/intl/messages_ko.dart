@@ -104,6 +104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "neither" : MessageLookupByLibrary.simpleMessage("둘 다"),
     "network_error" : MessageLookupByLibrary.simpleMessage("네트워크를 사용할 수 없음"),
     "next" : MessageLookupByLibrary.simpleMessage("다음"),
+    "no" : MessageLookupByLibrary.simpleMessage("아니"),
     "noAds" : MessageLookupByLibrary.simpleMessage("광고 없음"),
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("더 이상 팁이 없습니다!"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("광고를 사용할 수 없습니다. 네트워크를 확인한 후 다시 시도하십시오"),
@@ -164,9 +165,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("스토리 모드를 열지?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("어떤 이미지가 더 좋습니까?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("다음 중 원하는 기능은 무엇입니까?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("답이 잘못되었습니다!"),
+    "yes" : MessageLookupByLibrary.simpleMessage("예"),
     "youBeatLabelOfPeople" : m13
   };
 }

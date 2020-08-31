@@ -117,5 +117,8 @@
   "veryNecessary": "Rất cần thiết",
   "need": "nhu cầu",
   "neither": "Cũng không",
-  "playAgain": "Chơi lại"
+  "playAgain": "Chơi lại",
+  "whetherToOpenTheStoryMode": "Có mở chế độ câu chuyện không?",
+  "yes": "Đúng",
+  "no": "Không"
 }

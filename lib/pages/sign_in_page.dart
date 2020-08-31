@@ -5,6 +5,7 @@ import 'package:bestBrain/model/provider/sign_in_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/common_top_bar.dart';
+import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -94,18 +95,21 @@ class SignInGridWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 8),
-      child: GridView.builder(
-          shrinkWrap: true,
-          itemCount: 6,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3, crossAxisSpacing: 8, mainAxisSpacing: 14, childAspectRatio: 100 / 126),
-          itemBuilder: (context, index) => InkWell(
-              splashColor: Colors.transparent,
-              highlightColor: Colors.transparent,
-              onTap: () {
-                Provider.of<SignInModel>(context, listen: false).signIn(index, context);
-              },
-              child: SignInGridItemWidget(index))),
+      child: OverScroll(
+        child: GridView.builder(
+            shrinkWrap: true,
+            itemCount: 6,
+            physics: ClampingScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3, crossAxisSpacing: 8, mainAxisSpacing: 14, childAspectRatio: 100 / 126),
+            itemBuilder: (context, index) => InkWell(
+                splashColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                onTap: () {
+                  Provider.of<SignInModel>(context, listen: false).signIn(index, context);
+                },
+                child: SignInGridItemWidget(index))),
+      ),
     );
   }
 }

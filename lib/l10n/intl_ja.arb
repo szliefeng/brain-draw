@@ -117,5 +117,8 @@
   "veryNecessary": "とても必要",
   "need": "必要",
   "neither": "どちらでもない",
-  "playAgain": "もう一度再生"
+  "playAgain": "もう一度再生",
+  "whetherToOpenTheStoryMode": "ストーリーモードを開くかどうか？",
+  "yes": "はい",
+  "no": "番号"
 }

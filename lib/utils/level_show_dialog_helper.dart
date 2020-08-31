@@ -4,6 +4,7 @@ import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.d
 import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
+import 'package:bestBrain/dialog/show_tutorial_story_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
@@ -18,15 +19,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
-class LevelShowDialogHelper{
-
+class LevelShowDialogHelper {
   ///教程遮罩层Key
   static GlobalKey overlayKey = GlobalKey();
 
   //教程步骤Key
   static GlobalKey hintKey = GlobalKey();
 
-  static void showTipTutorial(GameModel model,Timer timer) async {
+  static void showTipTutorial(GameModel model, Timer timer) async {
     var spUtil = await SpUtil.instance;
     if (model.customsPass == 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
       model.changeTutorial(true);
@@ -114,6 +114,13 @@ class LevelShowDialogHelper{
     }
   }
 
+  static Future level5showTutorialDialog(bool openStory, BuildContext context) async {
+    if (openStory && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog)) {
+      await showTutorialStoryDialog(context);
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog);
+    }
+  }
+
   static Future level6showRatingDialog(int customPass, BuildContext context, bool openModeStatistics) async {
     if (customPass == 5 &&
         !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showSelectModeDialog) &&
@@ -129,5 +136,4 @@ class LevelShowDialogHelper{
       AdjustHelper.setOnlyOnceSp(AdjustHelper.open_level_1);
     }
   }
-  
 }

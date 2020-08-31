@@ -104,6 +104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "neither" : MessageLookupByLibrary.simpleMessage("weder"),
     "network_error" : MessageLookupByLibrary.simpleMessage("Netzwerk nicht verfügbar"),
     "next" : MessageLookupByLibrary.simpleMessage("NÄCHSTER"),
+    "no" : MessageLookupByLibrary.simpleMessage("Nein"),
     "noAds" : MessageLookupByLibrary.simpleMessage("Keine Werbung"),
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("keine Tipps mehr!"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Anzeige ist nicht verfügbar, versuchen Sie es erneut, nachdem Sie das Netzwerk überprüft haben"),
@@ -163,9 +164,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Ob der Story-Modus geöffnet werden soll?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Welches Bild gefällt dir besser?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Welche der folgenden Funktionen möchten Sie?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("ÜBERSPRINGEN"),
+    "yes" : MessageLookupByLibrary.simpleMessage("Ja"),
     "youBeatLabelOfPeople" : m13
   };
 }

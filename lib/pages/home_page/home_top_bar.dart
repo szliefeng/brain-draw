@@ -40,15 +40,15 @@ class _HomeTopBarState extends State<HomeTopBar> {
                 height: 44,
                 child: Image.asset(R.assetsImagesHomeSetting)),
             Spacer(),
-            ClickScaleWidget(
-                onTap: () async {
-                  umengEvent(name: "click_pen_list");
-                  MusicPlayUtil.playButtonMusic(context);
-                },
-                scale: 0.9,
-                width: 38,
-                height: 38,
-                child: Image.asset(R.assetsImagesHomeTopBarPen)),
+//            ClickScaleWidget(
+//                onTap: () async {
+//                  umengEvent(name: "click_pen_list");
+//                  MusicPlayUtil.playButtonMusic(context);
+//                },
+//                scale: 0.9,
+//                width: 38,
+//                height: 38,
+//                child: Image.asset(R.assetsImagesHomeTopBarPen)),
             SizedBox(width: 13),
             ClickScaleWidget(
                 onTap: () async {

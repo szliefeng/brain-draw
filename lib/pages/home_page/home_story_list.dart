@@ -8,6 +8,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
+import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -46,19 +47,21 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
                         }
                         return true;
                       },
-                      child: GridView.builder(
-                        itemCount: gameStoryList.length,
-                        physics: BouncingScrollPhysics(),
-                        padding: EdgeInsets.only(left: 29, right : 29,bottom: min(112.0, MediaQuery.of(context).size.height / 5)),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 1, mainAxisSpacing: 45, childAspectRatio: 297 / 280),
-                        itemBuilder: (context, index) => InkWell(
-                            splashColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: (){
-                              Provider.of<StoryListModel>(context,listen: false).clickStoryItem(index);
-                            },
-                            child: StoryItem(index)),
+                      child: OverScroll(
+                        child: GridView.builder(
+                          itemCount: gameStoryList.length,
+                          physics: ClampingScrollPhysics(),
+                          padding: EdgeInsets.only(left: 29, right : 29,bottom: min(112.0, MediaQuery.of(context).size.height / 5)),
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 1, mainAxisSpacing: 45, childAspectRatio: 297 / 280),
+                          itemBuilder: (context, index) => InkWell(
+                              splashColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: (){
+                                Provider.of<StoryListModel>(context,listen: false).clickStoryItem(index);
+                              },
+                              child: StoryItem(index)),
+                        ),
                       ),
                     ),
                   ),

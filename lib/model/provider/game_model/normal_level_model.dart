@@ -7,15 +7,14 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 
-class NormalLevelModel{
-  
+class NormalLevelModel {
   GameModel _model;
-  
+
   NormalLevelModel(this._model);
 
-  void loadGameProfile(){
+  void loadGameProfile() {
     _model.gameLevelTitleModel.showMoreThanLabel(_model.customsPass);
-    
+
     ///打点开启第一关
     LevelShowDialogHelper.level1TrackEvent(_model.customsPass);
 
@@ -30,11 +29,16 @@ class NormalLevelModel{
     //当在第10关的时候要弹出一个去评价的弹窗。
     LevelShowDialogHelper.level10showRatingDialog(_model.customsPass, _model.context);
 
+    if((_model.customsPass + 1) == int.tryParse(_model.remoteConfigModel.tutorialStory[0])){
+      LevelShowDialogHelper.level5showTutorialDialog(_model.remoteConfigModel.tutorialStory[1] == "true", _model.context);
+    }
+
     //当在第6关的时候弹出一个统计用户选择模式的弹窗。
-    LevelShowDialogHelper.level6showRatingDialog(_model.customsPass, _model.context, _model.remoteConfigModel.openModeStatistics);
+    LevelShowDialogHelper.level6showRatingDialog(
+        _model.customsPass, _model.context, _model.remoteConfigModel.openModeStatistics);
 
     //显示提示引导教程，第二关
-    LevelShowDialogHelper.showTipTutorial(_model,_model.timer);
+    LevelShowDialogHelper.showTipTutorial(_model, _model.timer);
 
     //第一关
     LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer);
@@ -45,7 +49,7 @@ class NormalLevelModel{
     }
   }
 
-  void answerCorrect(){
+  void answerCorrect() {
     _model.paintBoardModel.lock = true;
     _model.hintCount = hintCountConfig;
     _model.gameStatus = GameStatus.correct;
@@ -57,15 +61,17 @@ class NormalLevelModel{
     GameHelper.saveCustomsPass(pass: _model.customsPass);
   }
 
-  void hintSuccess(){
+  void hintSuccess() {
     //打点
-    umengEvent(name: "game_using_tips_v4", label: "${_model.customsPass + 1}_${_model.gameProfile.umentTag}_${3 - _model.hintCount}");
+    umengEvent(
+        name: "game_using_tips_v4",
+        label: "${_model.customsPass + 1}_${_model.gameProfile.umentTag}_${3 - _model.hintCount}");
 
     GameHelper.saveCustomsPass(pass: _model.customsPass);
     nextLevel();
   }
 
-  void nextLevel(){
+  void nextLevel() {
     if (_model.isAllPassCustoms) {
       PageConfig.instance.startGameCompletePage(_model.context, replace: true);
       return;
@@ -79,5 +85,4 @@ class NormalLevelModel{
     _model.clearPaintBoard();
     _model.paintBoardModel.lock = false;
   }
-
 }

@@ -117,5 +117,8 @@
   "veryNecessary": "매우 필요함",
   "need": "Need",
   "neither": "둘 다",
-  "playAgain": "다시 재생"
+  "playAgain": "다시 재생",
+  "whetherToOpenTheStoryMode": "스토리 모드를 열지?",
+  "yes": "예",
+  "no": "아니"
 }

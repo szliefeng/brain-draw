@@ -117,5 +117,8 @@
   "veryNecessary": "Très nécessaire",
   "need": "Besoin",
   "neither": "Ni l'un ni l'autre",
-  "playAgain": "Rejouer"
+  "playAgain": "Rejouer",
+  "whetherToOpenTheStoryMode": "Que ce soit pour ouvrir le mode histoire?",
+  "yes": "Oui",
+  "no": "Non"
 }

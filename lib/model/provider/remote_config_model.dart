@@ -24,6 +24,8 @@ class RemoteConfigModel extends ChangeNotifier {
 
   List<String> get configLevels => _remoteConfig.getString("specified_level").split(",");
 
+  List<String> get tutorialStory => _remoteConfig.getString("tutorial_story").split("_");
+
   int get noTipTime => _remoteConfig.getInt("no_tip_time");
 
   int get countdownTime => _remoteConfig.getInt("countdown_time");
@@ -55,8 +57,9 @@ class RemoteConfigModel extends ChangeNotifier {
       //多少时间后关闭这个奖励label
       "countdown_time": 10,
       "default_rewarded_num" : 2,
-      "open_mode_statistics" : true,
-      "title_tip_mode" : 2
+      "open_mode_statistics" : false,
+      "title_tip_mode" : 2,
+      "tutorial_story":"5_false"
     });
     try {
       await _remoteConfig.fetch();

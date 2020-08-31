@@ -60,4 +60,6 @@ share_image,分享图片,0
 story_evaluation,故事模式评价,0
 story_end_play_again,故事结束点击再来一次,0
 story_end_return,故事结束点击返回,0
+story_tutorial_go_play,故事引导弹窗去玩,0
+story_tutorial_close,故事引导弹窗关闭,0
 

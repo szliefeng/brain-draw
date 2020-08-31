@@ -104,6 +104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "neither" : MessageLookupByLibrary.simpleMessage("不需要"),
     "network_error" : MessageLookupByLibrary.simpleMessage("网络不可用"),
     "next" : MessageLookupByLibrary.simpleMessage("下一关"),
+    "no" : MessageLookupByLibrary.simpleMessage("不是"),
     "noAds" : MessageLookupByLibrary.simpleMessage("去除广告"),
     "noMoreTips" : MessageLookupByLibrary.simpleMessage("没有更多的提示！"),
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("广告不可用，请检查网络后再试一次"),
@@ -164,9 +165,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "vip_week_desc" : m10,
     "vip_year" : m11,
     "vip_year_desc" : m12,
+    "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("是否打开故事模式？"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("您更喜欢哪个图像?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("您需要以下哪些功能？"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("错误的答案!"),
+    "yes" : MessageLookupByLibrary.simpleMessage("是"),
     "youBeatLabelOfPeople" : m13
   };
 }
