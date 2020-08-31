@@ -111,5 +111,11 @@
   "mainLine": "本線",
   "developing": "開発",
   "level": "グレード",
-  "story": "物語"
+  "story": "物語",
+  "toBeContinued": "継続する…",
+  "doYouLikeStoriesLikeThisWeNeedToDo": "続編を作成する必要がありますか？",
+  "veryNecessary": "とても必要",
+  "need": "必要",
+  "neither": "どちらでもない",
+  "playAgain": "もう一度再生"
 }

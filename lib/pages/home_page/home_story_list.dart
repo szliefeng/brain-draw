@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
-import 'package:bestBrain/pages/home_page/home_level_list.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -18,8 +18,7 @@ class HomeStoryList extends StatefulWidget {
   _HomeStoryListState createState() => _HomeStoryListState();
 }
 
-class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObserverMixin {
-  bool _isShowTopMask = false;
+class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObserverMixin,AutomaticKeepAliveClientMixin {
 
   @override
   void didPopNext() {
@@ -34,26 +33,23 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
                 Align(
                   alignment: Alignment.topCenter,
                   child: Container(
-                    padding: EdgeInsets.only(left: 29, right: 29),
                     constraints: BoxConstraints(maxWidth: 297 * 1.2),
                     child: NotificationListener<ScrollNotification>(
                       onNotification: (scrollNotification) {
-                        var pixels = scrollNotification.metrics.pixels;
-                        if (pixels > 0) {
-                          setState(() {
-                            _isShowTopMask = true;
-                          });
-                        } else {
-                          setState(() {
-                            _isShowTopMask = false;
-                          });
+                        if(scrollNotification.runtimeType == ScrollUpdateNotification){
+                          var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
+                          if(delta < 0 && delta.abs() > 1){
+                            Provider.of<HomeModel>(context,listen: false).setShrinkageTopBar(false);
+                          }else if(delta > 0 && delta.abs() > 1){
+                            Provider.of<HomeModel>(context,listen: false).setShrinkageTopBar(true);
+                          }
                         }
                         return true;
                       },
                       child: GridView.builder(
                         itemCount: gameStoryList.length,
                         physics: BouncingScrollPhysics(),
-                        padding: EdgeInsets.only(bottom: min(92.0,MediaQuery.of(context).size.height / 6)),
+                        padding: EdgeInsets.only(left: 29, right : 29,bottom: min(112.0, MediaQuery.of(context).size.height / 5)),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 1, mainAxisSpacing: 45, childAspectRatio: 297 / 280),
                         itemBuilder: (context, index) => InkWell(
@@ -67,14 +63,12 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
                     ),
                   ),
                 ),
-                if (_isShowTopMask)
-                  Align(
-                    alignment: Alignment.topCenter,
-                    child: TopWhiteMask(),
-                  ),
               ],
             ));
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }
 
 const String _storyPath =

@@ -111,5 +111,11 @@
   "mainLine": "o Senhor",
   "developing": "Desenvolvimento",
   "level": "grau",
-  "story": "história"
+  "story": "história",
+  "toBeContinued": "Continua…",
+  "doYouLikeStoriesLikeThisWeNeedToDo": "Precisamos fazer uma sequência?",
+  "veryNecessary": "Very needed",
+  "need": "precisa",
+  "neither": "nenhum",
+  "playAgain": "Jogue novamente"
 }

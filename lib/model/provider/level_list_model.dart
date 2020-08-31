@@ -16,11 +16,16 @@ class LevelListModel extends ChangeNotifier {
 
   BuildContext _context;
 
+  ScrollController controller;
+
+  bool isGoJump = false;
+
   LevelListModel(this._context) {
-    initData();
+    controller = ScrollController();
+    initData(true);
   }
 
-  void initData() async {
+  void initData(bool isJump) async {
     var sp = await SpUtil.instance;
     _customPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
 
@@ -28,6 +33,14 @@ class LevelListModel extends ChangeNotifier {
     _specialLevels = remoteConfigModel.configLevels;
 
     notifyListeners();
+    if(isJump){
+      jumpPosition();
+    }
+  }
+
+  void jumpPosition(){
+    controller.jumpTo((_customPass / 2) * (148 + 18));
+    isGoJump = true;
   }
 
   ///根据当前关卡位置等获取不同的item背景

@@ -4,55 +4,25 @@ import 'package:bestBrain/pages/home_page/home_story_list.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 
-class HomeCenterList extends StatefulWidget {
-  @override
-  _HomeCenterListState createState() => _HomeCenterListState();
-}
+class HomePageView extends StatelessWidget {
+  final PageController controller;
 
-class _HomeCenterListState extends State<HomeCenterList> {
-  PageController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = PageController();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+   HomePageView({this.controller});
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Column(
-        children: [
-          HomeCenterTopBar(controller: _controller),
-          SizedBox(height: 18),
-          Expanded(
-            flex: 1,
-            child: PageView(
-              scrollDirection: Axis.horizontal,
-              controller: _controller,
-              physics: BouncingScrollPhysics(),
-              children: <Widget>[
-                LevelListWidget(),
-                HomeStoryList(),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
+    return PageView.builder(
+        controller: controller,
+        itemCount: 2,
+        physics: BouncingScrollPhysics(),
+        itemBuilder: (context, index) => index == 0 ? LevelListWidget() : HomeStoryList());
   }
 }
 
-class HomeCenterTopBar extends StatelessWidget {
+class HomeCenterBarView extends StatelessWidget {
   final PageController controller;
 
-  HomeCenterTopBar({this.controller});
+  HomeCenterBarView({this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +30,7 @@ class HomeCenterTopBar extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         _HomeTopBarWidget(S.of(context).level, controller, 0),
-         SizedBox(width: 20),
+        SizedBox(width: 20),
         _HomeTopBarWidget(S.of(context).story, controller, 1),
       ],
     );
@@ -101,7 +71,7 @@ class __HomeTopBarWidgetState extends State<_HomeTopBarWidget> {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: (){
+      onTap: () {
         widget.controller.animateToPage(widget.index, duration: Duration(milliseconds: 250), curve: Curves.easeIn);
       },
       child: Column(

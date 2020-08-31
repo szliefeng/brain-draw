@@ -111,5 +111,11 @@
   "mainLine": "le Seigneur",
   "developing": "Développement",
   "level": "classe",
-  "story": "récit"
+  "story": "récit",
+  "toBeContinued": "A suivre…",
+  "doYouLikeStoriesLikeThisWeNeedToDo": "Nous devons faire une suite?",
+  "veryNecessary": "Très nécessaire",
+  "need": "Besoin",
+  "neither": "Ni l'un ni l'autre",
+  "playAgain": "Rejouer"
 }

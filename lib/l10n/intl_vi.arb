@@ -111,5 +111,11 @@
   "mainLine": "chủ yếu",
   "developing": "Phát triển",
   "level": "cấp",
-  "story": "câu chuyện"
+  "story": "câu chuyện",
+  "toBeContinued": "Còn tiếp tục…",
+  "doYouLikeStoriesLikeThisWeNeedToDo": "Chúng ta cần làm phần tiếp theo chứ?",
+  "veryNecessary": "Rất cần thiết",
+  "need": "nhu cầu",
+  "neither": "Cũng không",
+  "playAgain": "Chơi lại"
 }

@@ -111,5 +111,11 @@
   "mainLine": "El Señor",
   "developing": "Desarrollo",
   "level": "Control",
-  "story": "historia"
+  "story": "historia",
+  "toBeContinued": "Continuará ...",
+  "doYouLikeStoriesLikeThisWeNeedToDo": "¿Necesitamos hacer una secuela?",
+  "veryNecessary": "Muy necesario",
+  "need": "Need",
+  "neither": "Ninguno",
+  "playAgain": "Reproducir de nuevo"
 }

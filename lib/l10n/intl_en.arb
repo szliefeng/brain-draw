@@ -111,5 +111,11 @@
   "mainLine": "Main line",
   "developing": "Developing",
   "level": "level",
-  "story": "story"
+  "story": "story",
+  "toBeContinued": "To be continued…",
+  "doYouLikeStoriesLikeThisWeNeedToDo": "we need to do a sequel?",
+  "veryNecessary": "Very necessary",
+  "need": "Need",
+  "neither": "Neither",
+  "playAgain": "Play again"
 }

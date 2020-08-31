@@ -111,5 +111,11 @@
   "mainLine": "Mainline",
   "developing": "Entwickeln",
   "level": "level",
-  "story": "Geschichte"
+  "story": "Geschichte",
+  "toBeContinued": "Fortsetzung folgt ...",
+  "doYouLikeStoriesLikeThisWeNeedToDo": "Wir müssen eine Fortsetzung machen?",
+  "veryNecessary": "sehr notwendig",
+  "need": "brauchen",
+  "neither": "weder",
+  "playAgain": "Wieder spielen"
 }

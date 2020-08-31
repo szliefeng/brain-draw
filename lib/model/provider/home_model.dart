@@ -8,6 +8,13 @@ import 'package:flutter/material.dart';
 
 class HomeModel extends ChangeNotifier{
 
+  bool isShrinkageTopBar = false;
+
+  void setShrinkageTopBar(bool b){
+    this.isShrinkageTopBar = b;
+    notifyListeners();
+  }
+
   Future startPlay(BuildContext context) async {
     umengEvent(name: "click_play");
     MusicPlayUtil.playButtonMusic(context);

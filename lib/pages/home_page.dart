@@ -34,12 +34,31 @@ class _HomePageState extends State<HomePage> {
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
 
     return DoubleBackToCloseApp(
-      child: Scaffold(resizeToAvoidBottomPadding: false, backgroundColor: Color(0xffffffff), body: _HomePage2()),
+      child: Scaffold(resizeToAvoidBottomPadding: false, backgroundColor: Color(0xffffffff), body: _HomePage()),
     );
   }
 }
 
-class _HomePage2 extends StatelessWidget {
+class _HomePage extends StatefulWidget {
+  @override
+  __HomePageState createState() => __HomePageState();
+}
+
+class __HomePageState extends State<_HomePage> {
+  PageController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = PageController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -49,17 +68,19 @@ class _HomePage2 extends StatelessWidget {
           children: [
             Expanded(
               child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  Align(
-                    alignment: Alignment.topCenter,
-                    child: HomeTopBar(),
-                  ),
-                  Positioned(
-                    top: 64,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    child: HomeCenterList(),
+                  SafeArea(
+                    child: Column(
+                      children : [
+                        HomeTopBar(),
+                        SizedBox(
+                            height: 76,
+                            child: HomeCenterBarView(controller: _controller)),
+                        Expanded(
+                            flex: 1,
+                            child: HomePageView(controller: _controller,))
+                      ]),
                   ),
                   Align(
                     alignment: Alignment.bottomCenter,

@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
@@ -15,93 +16,77 @@ class LevelListWidget extends StatefulWidget {
   _LevelListWidgetState createState() => _LevelListWidgetState();
 }
 
-class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, RouteObserverMixin {
-  bool _isShowTopMask = false;
-
+class _LevelListWidgetState extends State<LevelListWidget>
+    with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
   @override
   void didPopNext() {
-    Provider.of<LevelListModel>(context, listen: false).initData();
+    Provider.of<LevelListModel>(context, listen: false).initData(false);
   }
 
   @override
   Widget build(BuildContext context) {
     return Consumer<LevelListModel>(
-      builder: (context, model, child) => Stack(
-        children: [
-          Align(
-            alignment: Alignment.topCenter,
-            child: Container(
-              padding: EdgeInsets.only(left: 29, right: 23),
-              constraints: BoxConstraints(maxWidth: 308 * 1.2),
-              child: NotificationListener<ScrollNotification>(
-                onNotification: (scrollNotification) {
-                  var pixels = scrollNotification.metrics.pixels;
-                  if (pixels > 0) {
-                    setState(() {
-                      _isShowTopMask = true;
-                    });
-                  } else {
-                    setState(() {
-                      _isShowTopMask = false;
-                    });
-                  }
-                  return true;
-                },
-                child: GridView.builder(
-                  itemCount: gameNormalList.length,
-                  physics: BouncingScrollPhysics(),
-                  padding: EdgeInsets.only(bottom: min(92.0,MediaQuery.of(context).size.height / 6)),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
-                  itemBuilder: (context, index) => InkWell(
-                      splashColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () {
-                        Provider.of<LevelListModel>(context, listen: false).clickLevelItem(index);
-                      },
-                      child: LevelItem(index)),
-                ),
-              ),
-            ),
-          ),
-          if (_isShowTopMask)
-            Align(
-              alignment: Alignment.topCenter,
-              child: TopWhiteMask(),
-            ),
-        ],
+      builder: (context, model, child) => Container(
+        constraints: BoxConstraints(maxWidth: 308 * 1.2),
+        child: NotificationListener<ScrollNotification>(
+            onNotification: (scrollNotification) {
+              if (scrollNotification.runtimeType == ScrollUpdateNotification) {
+                var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
+                if (delta < 0 && delta.abs() > 1 && model.isGoJump) {
+                  Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
+                } else if (delta > 0 && delta.abs() > 1 && model.isGoJump) {
+                  Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(true);
+                }
+              }
+              return true;
+            },
+            child: LevelGridList()),
       ),
+    );
+  }
+
+  @override
+  bool get wantKeepAlive => true;
+}
+
+class LevelGridList extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      itemCount: gameNormalList.length,
+      physics: BouncingScrollPhysics(),
+      controller: Provider.of<LevelListModel>(context, listen: false).controller,
+      padding: EdgeInsets.only(left: 29, right: 23, bottom: min(112.0, MediaQuery.of(context).size.height / 5)),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
+      itemBuilder: (context, index) => InkWell(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          onTap: () {
+            Provider.of<LevelListModel>(context, listen: false).clickLevelItem(index);
+          },
+          child: LevelItem(index)),
     );
   }
 }
 
-class TopWhiteMask extends StatelessWidget {
+class LevelGridList1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Transform.translate(
-      offset: Offset(0.0, -1),
-      child: Container(
-        height: 46,
-        decoration: BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xffffffff), Color(0xB3ffffff), Color(0x00ffffff)])),
+    return SliverGrid(
+      delegate: SliverChildBuilderDelegate(
+        (context, index) => InkWell(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          onTap: () {
+            Provider.of<LevelListModel>(context, listen: false).clickLevelItem(index);
+          },
+          child: LevelItem(index),
+        ),
+        childCount: gameNormalList.length,
       ),
-    );
-  }
-}
-
-class BottomWhiteMask extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 46,
-      decoration: BoxDecoration(
-          gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0x00ffffff), Color(0xB3ffffff), Color(0xffffffff)])),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
     );
   }
 }
@@ -109,7 +94,7 @@ class BottomWhiteMask extends StatelessWidget {
 class LevelItem extends StatefulWidget {
   final int index;
 
-  LevelItem(this.index);
+  const LevelItem(this.index);
 
   @override
   _LevelItemState createState() => _LevelItemState();
@@ -162,9 +147,13 @@ class _LevelItemState extends State<LevelItem> {
           ),
         Align(
           alignment: Alignment.topCenter,
-          child: Text(
-            "${(widget.index + 1).toString().padLeft(2, '0')}",
-            style: TextStyle(fontFamily: "baloob", fontSize: 21, color: Color(0xff2b2b2b)),
+          child: Container(
+            height: 40,
+            alignment: Alignment(-0.03,-0.2),
+            child: Text(
+              "${(widget.index + 1).toString().padLeft(2, '0')}",
+              style: TextStyle(fontFamily: "baloob", fontSize: 21, color: Color(0xff2b2b2b)),
+            ),
           ),
         ),
       ],

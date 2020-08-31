@@ -18,7 +18,7 @@ class HomeBottomBar extends StatelessWidget {
               alignment: Alignment.bottomCenter,
               child: FractionallySizedBox(
                 widthFactor: 1,
-                heightFactor: 0.45,
+                heightFactor: 0.8,
                 child: Image.asset(R.assetsImagesHomeBottomBarBg,fit: BoxFit.fill),
               ),
             ),

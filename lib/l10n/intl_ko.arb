@@ -111,5 +111,11 @@
   "mainLine": "메인 라인",
   "developing": "개발",
   "level": "등급",
-  "story": "이야기"
+  "story": "이야기",
+  "toBeContinued": "계속하려면…",
+  "doYouLikeStoriesLikeThisWeNeedToDo": "속편을 만들어야합니까?",
+  "veryNecessary": "매우 필요함",
+  "need": "Need",
+  "neither": "둘 다",
+  "playAgain": "다시 재생"
 }

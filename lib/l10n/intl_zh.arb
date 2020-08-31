@@ -111,5 +111,11 @@
   "mainLine": "主线",
   "developing": "开发",
   "level": "关卡",
-  "story": "故事"
+  "story": "故事",
+  "toBeContinued": "待续...",
+  "doYouLikeStoriesLikeThisWeNeedToDo": "我们需要续集吗？",
+  "veryNecessary": "非常需要",
+  "need": "需要",
+  "neither": "不需要",
+  "playAgain": "再玩一次"
 }

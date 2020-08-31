@@ -111,5 +111,11 @@
   "mainLine": "основной",
   "developing": "Развитие",
   "level": "оценка",
-  "story": "история"
+  "story": "история",
+  "toBeContinued": "Продолжение следует…",
+  "doYouLikeStoriesLikeThisWeNeedToDo": "Нам нужно сделать продолжение?",
+  "veryNecessary": "Очень необходимо",
+  "need": "необходимость",
+  "neither": "Ни то, ни другое",
+  "playAgain": "Играть снова"
 }

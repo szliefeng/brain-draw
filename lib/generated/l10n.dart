@@ -1162,6 +1162,66 @@ class S {
       args: [],
     );
   }
+
+  /// `To be continued…`
+  String get toBeContinued {
+    return Intl.message(
+      'To be continued…',
+      name: 'toBeContinued',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `we need to do a sequel?`
+  String get doYouLikeStoriesLikeThisWeNeedToDo {
+    return Intl.message(
+      'we need to do a sequel?',
+      name: 'doYouLikeStoriesLikeThisWeNeedToDo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Very necessary`
+  String get veryNecessary {
+    return Intl.message(
+      'Very necessary',
+      name: 'veryNecessary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Need`
+  String get need {
+    return Intl.message(
+      'Need',
+      name: 'need',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Neither`
+  String get neither {
+    return Intl.message(
+      'Neither',
+      name: 'neither',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Play again`
+  String get playAgain {
+    return Intl.message(
+      'Play again',
+      name: 'playAgain',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

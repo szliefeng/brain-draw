@@ -1,7 +1,9 @@
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_story_end_model.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -76,23 +78,23 @@ class _StoryEndPage1 extends StatelessWidget {
             children: <Widget>[
               SizedBox(height: 19),
               Text(
-                "To be continued…",
-                style: TextStyle(color: Colors.black, fontSize: 21),
+                S.of(context).toBeContinued,
+                style: TextStyle(color: Colors.black, fontSize: 21,fontWeight: getFontWeight(context),fontFamily: getFamilyName(context)),
               ),
               SizedBox(height: 8),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 22),
                 child: Text(
-                  "Do you like stories like this? we need to do a sequel?",
+                  S.of(context).doYouLikeStoriesLikeThisWeNeedToDo,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.black, fontSize: 16),
+                  style: TextStyle(color: Colors.black, fontSize: 16,fontWeight: getFontWeight(context),fontFamily: getFamilyName(context)),
                 ),
               ),
               SizedBox(height: 21),
               Expanded(
                 flex: 1,
                 child: _StoryGameItem(
-                  text: "Very necessary",
+                  text: S.of(context).veryNecessary,
                   imageBg: R.assetsImagesStoryEndSelectBg,
                   onNext: () {
                     Provider.of<GameStoryEndModel>(context, listen: false).haveEvaluation(context,"very necessary");
@@ -103,7 +105,7 @@ class _StoryEndPage1 extends StatelessWidget {
                   flex: 1,
                   child: _StoryGameItem(
                     imageBg: R.assetsImagesStoryEndSelectBg,
-                    text: "Need",
+                    text: S.of(context).need,
                     onNext: (){
                       Provider.of<GameStoryEndModel>(context, listen: false).haveEvaluation(context,"need");
                     },
@@ -112,9 +114,9 @@ class _StoryEndPage1 extends StatelessWidget {
                   flex: 1,
                   child: _StoryGameItem(
                     imageBg: R.assetsImagesStoryEndSelectBg,
-                    text: "Need both",
+                    text: S.of(context).neither,
                     onNext: (){
-                      Provider.of<GameStoryEndModel>(context, listen: false).haveEvaluation(context,"need both");
+                      Provider.of<GameStoryEndModel>(context, listen: false).haveEvaluation(context,"Neither");
                     },
                   )),
               SizedBox(height: 12),
@@ -135,9 +137,9 @@ class _StoryEndPage2 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       key: key,
-      constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 312 * 1.1),
+      constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 252 * 1.1),
       child: AspectRatio(
-        aspectRatio: 306 / 312,
+        aspectRatio: 306 / 252,
         child: Material(
           color: Colors.white,
           shape: ClipperShapeBorder(_clipPathBg, Size(626, 1206), borderWidth: 2),
@@ -145,23 +147,14 @@ class _StoryEndPage2 extends StatelessWidget {
             children: <Widget>[
               SizedBox(height: 27),
               Text(
-                "To be continued…",
-                style: TextStyle(color: Colors.black, fontSize: 21),
+                S.of(context).toBeContinued,
+                style: TextStyle(color: Colors.black, fontSize: 21,fontWeight: getFontWeight(context),fontFamily: getFamilyName(context)),
               ),
               SizedBox(height: 8),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 35),
-                child: Text(
-                  "The princess was captured by the dragon, whatshould the prince do next?",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.black, fontSize: 16),
-                ),
-              ),
-              SizedBox(height: 35),
               Expanded(
                 flex: 1,
                 child: _StoryGameItem(
-                  text: "Play again",
+                  text: S.of(context).playAgain,
                   imageBg: R.assetsImagesStoryEndSelectGreenBg,
                   onNext: () {
                     Provider.of<GameStoryEndModel>(context, listen: false).playAgain(context);
@@ -171,7 +164,7 @@ class _StoryEndPage2 extends StatelessWidget {
               Expanded(
                   flex: 1,
                   child: _StoryGameItem(
-                    text: "Return",
+                    text: S.of(context).reward_dialog_return,
                     imageBg: R.assetsImagesStoryEndSelectBg,
                     onNext: () {
                       Provider.of<GameStoryEndModel>(context, listen: false).popHome(context);
@@ -209,6 +202,8 @@ class _StoryGameItem extends StatelessWidget {
         child: StrokeTextWidget(
           text: text,
           fontSize: 22,
+          fontFamily: getFamilyName(context),
+          fontWeight: getFontWeight(context),
         ),
       ),
     );
