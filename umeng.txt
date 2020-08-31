@@ -57,4 +57,7 @@ sign_in_day,签到事件,0
 mode_select_statistical,统计选择模式的数据,0
 mode_select_statistical_close,关闭选择模式的弹窗,0
 share_image,分享图片,0
+story_evaluation,故事模式评价,0
+story_end_play_again,故事结束点击再来一次,0
+story_end_return,故事结束点击返回,0
 

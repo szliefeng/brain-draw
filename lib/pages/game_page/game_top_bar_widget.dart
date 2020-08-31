@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -43,13 +44,17 @@ class GameTopBarWidget extends StatelessWidget {
               alignment: Alignment(0.0,-0.1),
               child: Selector<GameModel, Tuple2<int,int>>(
                 selector: (context, model) => Tuple2(model.customsPass,model.gameMode),
-                builder: (context, tuple2, child) => Text(
-                  tuple2.item2 == normalGame ? S.of(context).game_level(tuple2.item1 + 1) : "故事模式",
-                  style: TextStyle(
-                      fontSize: 23,
-                      color: Color(0xff2b2b2b),
-                      fontWeight: getFontWeight(context),
-                      fontFamily: getFamilyName(context)),
+                builder: (context, tuple2, child) => FutureBuilder(
+                  future: tuple2.item2 == normalGame ? null : TranslationHelper.translationTitle(context, gameStoryList[tuple2.item1].title),
+                  initialData: "",
+                  builder: (context,builder) => Text(
+                    tuple2.item2 == normalGame ? S.of(context).game_level(tuple2.item1 + 1) : builder.hasData ? builder.data : "",
+                    style: TextStyle(
+                        fontSize: 23,
+                        color: Color(0xff2b2b2b),
+                        fontWeight: getFontWeight(context),
+                        fontFamily: getFamilyName(context)),
+                  ),
                 ),
               ),
             ),

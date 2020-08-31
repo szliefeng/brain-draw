@@ -10,7 +10,7 @@ class HomeBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: BoxConstraints(maxHeight: min(102, MediaQuery.of(context).size.height / 6)),
+      constraints: BoxConstraints(maxHeight: min(92, MediaQuery.of(context).size.height / 6)),
       child: Stack(
         children: <Widget>[
           Positioned.fill(
@@ -18,13 +18,13 @@ class HomeBottomBar extends StatelessWidget {
               alignment: Alignment.bottomCenter,
               child: FractionallySizedBox(
                 widthFactor: 1,
-                heightFactor: 0.5,
+                heightFactor: 0.45,
                 child: Image.asset(R.assetsImagesHomeBottomBarBg,fit: BoxFit.fill),
               ),
             ),
           ),
           Align(
-            alignment: Alignment.center,
+            alignment: Alignment.topCenter,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: <Widget>[

@@ -30,7 +30,7 @@ class _HomeCenterListState extends State<HomeCenterList> {
       child: Column(
         children: [
           HomeCenterTopBar(controller: _controller),
-          SizedBox(height: 30),
+          SizedBox(height: 18),
           Expanded(
             flex: 1,
             child: PageView(

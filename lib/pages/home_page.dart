@@ -67,10 +67,10 @@ class _HomePage2 extends StatelessWidget {
                     child: HomeTopBar(),
                   ),
                   Positioned(
-                    top: 70,
+                    top: 64,
                     left: 0,
                     right: 0,
-                    bottom: min(102, MediaQuery.of(context).size.height / 6),
+                    bottom: 0,
                     child: HomeCenterList(),
                   ),
                   Align(

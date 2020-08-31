@@ -1,12 +1,10 @@
 import 'dart:math';
 
-import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/game_helper.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
@@ -50,17 +48,16 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
                   return true;
                 },
                 child: GridView.builder(
-                  shrinkWrap: true,
                   itemCount: gameNormalList.length,
                   physics: BouncingScrollPhysics(),
-                  padding: EdgeInsets.only(bottom: 15),
+                  padding: EdgeInsets.only(bottom: min(92.0,MediaQuery.of(context).size.height / 6)),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
                   itemBuilder: (context, index) => InkWell(
                       splashColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () {
-                       Provider.of<LevelListModel>(context,listen: false).clickLevelItem(index);
+                        Provider.of<LevelListModel>(context, listen: false).clickLevelItem(index);
                       },
                       child: LevelItem(index)),
                 ),
@@ -78,17 +75,19 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
   }
 }
 
-
 class TopWhiteMask extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 46,
-      decoration: BoxDecoration(
-          gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xffffffff), Color(0xB3ffffff), Color(0x00ffffff)])),
+    return Transform.translate(
+      offset: Offset(0.0, -1),
+      child: Container(
+        height: 46,
+        decoration: BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xffffffff), Color(0xB3ffffff), Color(0x00ffffff)])),
+      ),
     );
   }
 }
@@ -156,10 +155,10 @@ class _LevelItemState extends State<LevelItem> {
             child: widget.index == model.customPass
                 ? _LevelItemMark()
                 : Image.asset(
-              R.assetsImagesLevelListTick,
-              width: 64,
-              height: 64,
-            ),
+                    R.assetsImagesLevelListTick,
+                    width: 64,
+                    height: 64,
+                  ),
           ),
         Align(
           alignment: Alignment.topCenter,

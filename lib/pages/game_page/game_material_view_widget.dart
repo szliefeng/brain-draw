@@ -67,7 +67,7 @@ class _MaterialViewState extends State<MaterialView> {
             ? FlareActor(
                 widget._gameProfileBean?.animationEffect,
                 alignment: Alignment.center,
-                fit: BoxFit.contain,
+                fit: BoxFit.cover,
                 isPaused: widget.isPause,
                 animation: widget.isGameCorrect ? "2" : "1",
                 antialias: false,
@@ -80,7 +80,7 @@ class _MaterialViewState extends State<MaterialView> {
                     child: child,
                   );
                 },
-                child: Container(
+                child: SizedBox.expand(
                   key: ValueKey(widget.isGameCorrect
                       ? _replaceEffect(widget._gameProfileBean?.animationEffect)
                       : widget._gameProfileBean?.animationEffect),
@@ -88,7 +88,7 @@ class _MaterialViewState extends State<MaterialView> {
                       widget.isGameCorrect
                           ? _replaceEffect(widget._gameProfileBean?.animationEffect)
                           : widget._gameProfileBean?.animationEffect,
-                      fit: BoxFit.contain,
+                      fit: BoxFit.cover,
                       gaplessPlayback: true,
                       alignment: Alignment.center),
                 ),

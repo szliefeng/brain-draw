@@ -1,9 +1,12 @@
+import 'dart:math';
+
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/pages/home_page/home_level_list.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -48,9 +51,9 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
                         return true;
                       },
                       child: GridView.builder(
-                        shrinkWrap: true,
                         itemCount: gameStoryList.length,
                         physics: BouncingScrollPhysics(),
+                        padding: EdgeInsets.only(bottom: min(92.0,MediaQuery.of(context).size.height / 6)),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 1, mainAxisSpacing: 45, childAspectRatio: 297 / 280),
                         itemBuilder: (context, index) => InkWell(
@@ -88,8 +91,9 @@ class StoryItem extends StatefulWidget {
 
 class _StoryItemState extends State<StoryItem> {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context){
     var model = Provider.of<StoryListModel>(context, listen: false);
+
     return Stack(
       fit: StackFit.expand,
       children: <Widget>[
@@ -100,7 +104,8 @@ class _StoryItemState extends State<StoryItem> {
             heightFactor: 203 / 280,
             child: Material(
               color: Colors.transparent,
-              shape: ClipperShapeBorder(_storyPath, Size(512, 403),borderWidth: 2),
+              clipBehavior: Clip.antiAlias,
+              shape: ClipperShapeBorder(_storyPath, Size(512, 403),borderWidth: 4),
               child: MaterialView(GameHelper.getGameProfileBean(model.getScheduleAnimation(widget.index)), false),
             ),
           ),
@@ -109,13 +114,17 @@ class _StoryItemState extends State<StoryItem> {
         Align(
           alignment: Alignment.topCenter,
           child: Container(
-            height: 42,
+            height: 46,
             alignment: Alignment.center,
-            child: StrokeTextWidget(
-              text: gameStoryList[widget.index].title,
-              fontSize: 21,
-              secondColor: Color(0xffFFCB20),
-              strokeWidth: 3,
+            child: FutureBuilder(
+              future: TranslationHelper.translationTitle(context, gameStoryList[widget.index].title),
+              initialData: "",
+              builder: (context,builder) => StrokeTextWidget(
+                text: builder.hasData ? builder.data : "",
+                fontSize: 21,
+                secondColor: Color(0xffFFCB20),
+                strokeWidth: 3,
+              ),
             ),
           ),
         ),

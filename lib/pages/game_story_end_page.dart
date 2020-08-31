@@ -95,7 +95,7 @@ class _StoryEndPage1 extends StatelessWidget {
                   text: "Very necessary",
                   imageBg: R.assetsImagesStoryEndSelectBg,
                   onNext: () {
-                    Provider.of<GameStoryEndModel>(context, listen: false).haveEvaluation();
+                    Provider.of<GameStoryEndModel>(context, listen: false).haveEvaluation(context,"very necessary");
                   },
                 ),
               ),
@@ -104,12 +104,18 @@ class _StoryEndPage1 extends StatelessWidget {
                   child: _StoryGameItem(
                     imageBg: R.assetsImagesStoryEndSelectBg,
                     text: "Need",
+                    onNext: (){
+                      Provider.of<GameStoryEndModel>(context, listen: false).haveEvaluation(context,"need");
+                    },
                   )),
               Expanded(
                   flex: 1,
                   child: _StoryGameItem(
                     imageBg: R.assetsImagesStoryEndSelectBg,
                     text: "Need both",
+                    onNext: (){
+                      Provider.of<GameStoryEndModel>(context, listen: false).haveEvaluation(context,"need both");
+                    },
                   )),
               SizedBox(height: 12),
             ],

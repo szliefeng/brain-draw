@@ -73,13 +73,13 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Expanded(flex: 1, child: SettingMusicWidget()),
-                        Expanded(flex: 1, child: SettingVibratorWidget()),
-                        Expanded(flex: 1, child: SettingRatingWidget()),
-                        Expanded(flex: 1, child: SettingFeedBackWidget()),
-                        Expanded(flex: 1, child: SettingLanguageWidget()),
+                        Expanded(flex: 3, child: SettingMusicWidget()),
+                        Expanded(flex: 3, child: SettingVibratorWidget()),
+                        Expanded(flex: 3, child: SettingRatingWidget()),
+                        Expanded(flex: 3, child: SettingFeedBackWidget()),
+                        Expanded(flex: 3, child: SettingLanguageWidget()),
                         Expanded(
-                          flex: 1,
+                          flex: 2,
                           child: _PrivacyAndService(),
                         )
                       ],
@@ -167,40 +167,6 @@ class _PrivacyAndService extends StatelessWidget {
           ],
         ),
         SizedBox(height: 15),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            Expanded(
-              flex: 1,
-              child: Center(
-                child: InkWell(
-                  splashColor: Colors.transparent,
-                  highlightColor: Colors.transparent,
-                  onTap: () {
-                    Provider.of<PayModel>(context, listen: false).logic.restorePurchase();
-                  },
-                  child: Text(
-                    S.of(context).restore_purchase,
-                    maxLines: 1,
-                    overflow: TextOverflow.visible,
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 12,
-                      fontWeight: getFontWeight(context),
-                      decoration: TextDecoration.underline,
-                      decorationColor: Colors.black,
-                      fontFamily: getFamilyName(context),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Expanded(
-              flex: 1,
-              child: Container(),
-            )
-          ],
-        ),
       ],
     );
   }
