@@ -171,8 +171,7 @@ class _TransitionAnimState extends State<TransitionAnim> with TickerProviderStat
       textAlign: TextAlign.center,
       onFinished: _delayDismiss,
       isRepeatingAnimation: false,
-      speed: Duration(milliseconds: 250),
-
+      speed: Duration(milliseconds: 150),
     );
 
     return Padding(

@@ -39,7 +39,7 @@ class LevelListModel extends ChangeNotifier {
   }
 
   void jumpPosition(){
-    controller.jumpTo((_customPass / 2) * (148 + 18));
+    controller.jumpTo((_customPass / 2) * (148 + 18) - 148);
     isGoJump = true;
   }
 
