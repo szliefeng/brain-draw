@@ -106,13 +106,11 @@ flutter:
     - assets/images/game_complete_start_again.png
     - assets/images/level_list_ban_bg.png
     - assets/images/reward_bag.png
-    - assets/images/home_store_key.png
     - assets/images/sign_in_7_day_ban_bg.png
     - assets/images/home_center_top_bar_pen.png
     - assets/images/game_back.png
     - assets/images/sign_in_7_day_signin_bg.png
     - assets/images/level_list_mark.png
-    - assets/images/home_play_key.png
     - assets/images/mode_select_dialog_bg.png
     - assets/images/sign_in_obtain_tick.png
     - assets/images/level_list_lock_top_bg.png
@@ -136,7 +134,6 @@ flutter:
     - assets/images/game_add_hint.png
     - assets/images/remove_ad_bg.png
     - assets/images/draw_error_tips.png
-    - assets/images/home_signin_key.png
     - assets/images/setting_music.png
     - assets/images/prompt_dialog_have_ad_bg.png
     - assets/images/sign_in_success_go_play.png
@@ -212,7 +209,6 @@ flutter:
     - assets/images/correct_wrong_location.png
     - assets/images/reward_light.png
     - assets/images/store_dialog_bg.png
-    - assets/images/home_remove_ad.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
     - assets/images/store_light_bulb.png

@@ -7,8 +7,6 @@ class R {
   static final String assetsImagesLevelListBanBg = 'assets/images/level_list_ban_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/reward_bag.png)
   static final String assetsImagesRewardBag = 'assets/images/reward_bag.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_store_key.png)
-  static final String assetsImagesHomeStoreKey = 'assets/images/home_store_key.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_day_ban_bg.png)
   static final String assetsImagesSignIn7DayBanBg = 'assets/images/sign_in_7_day_ban_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_center_top_bar_pen.png)
@@ -19,8 +17,6 @@ class R {
   static final String assetsImagesSignIn7DaySigninBg = 'assets/images/sign_in_7_day_signin_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_mark.png)
   static final String assetsImagesLevelListMark = 'assets/images/level_list_mark.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_play_key.png)
-  static final String assetsImagesHomePlayKey = 'assets/images/home_play_key.png';
   /// ![](http://127.0.0.1:1060/assets/images/mode_select_dialog_bg.png)
   static final String assetsImagesModeSelectDialogBg = 'assets/images/mode_select_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_obtain_tick.png)
@@ -67,8 +63,6 @@ class R {
   static final String assetsImagesRemoveAdBg = 'assets/images/remove_ad_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/draw_error_tips.png)
   static final String assetsImagesDrawErrorTips = 'assets/images/draw_error_tips.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_signin_key.png)
-  static final String assetsImagesHomeSigninKey = 'assets/images/home_signin_key.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_music.png)
   static final String assetsImagesSettingMusic = 'assets/images/setting_music.png';
   /// ![](http://127.0.0.1:1060/assets/images/prompt_dialog_have_ad_bg.png)
@@ -219,8 +213,6 @@ class R {
   static final String assetsImagesRewardLight = 'assets/images/reward_light.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_dialog_bg.png)
   static final String assetsImagesStoreDialogBg = 'assets/images/store_dialog_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_remove_ad.png)
-  static final String assetsImagesHomeRemoveAd = 'assets/images/home_remove_ad.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_feedback.png)
   static final String assetsImagesSettingFeedback = 'assets/images/setting_feedback.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_close.png)
