@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
@@ -39,7 +41,7 @@ class LevelListModel extends ChangeNotifier {
   }
 
   void jumpPosition(){
-    controller.jumpTo((_customPass / 2) * (148 + 18) - 148);
+    controller.jumpTo(((_customPass) / 2).ceil().toDouble() * (148 + 18));
     isGoJump = true;
   }
 

@@ -131,8 +131,8 @@ class AdMobLogic {
   void _init() {
     if (!inProduction) {
       FlutterQxplayPlugin.setDebug(true);
-      FlutterQxplayPlugin.setAdmobTestId('E070B8C94BE8BBA70E89AB62A1DB6D74'); //mi 9
-      FlutterQxplayPlugin.setFacebookTestId('bbba7e42-dc33-4a0f-b34a-794b7a8c6995'); //mi 9
+      FlutterQxplayPlugin.setAdmobTestId('7B0D69D51A51966C077A6E6BD4A97C2B'); //mi 9
+      FlutterQxplayPlugin.setFacebookTestId('2fa5e907-6c79-452b-a6c9-e4222f3f568b'); //mi 9
     }
 
     FlutterQxplayPlugin.init(iosAppKey: _iosAppKey);

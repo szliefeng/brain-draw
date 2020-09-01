@@ -38,6 +38,11 @@ class _LevelListWidgetState extends State<LevelListWidget>
                 } else if (delta > 0 && delta.abs() > 1 && model.isGoJump) {
                   Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(true);
                 }
+              }else if(scrollNotification.runtimeType == OverscrollNotification){
+                var overscroll = (scrollNotification as OverscrollNotification).overscroll;
+                if (overscroll < 0 && overscroll.abs() > 1) {
+                  Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
+                }
               }
               return true;
             },

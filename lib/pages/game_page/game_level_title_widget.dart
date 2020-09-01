@@ -1,5 +1,6 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/r.dart';
@@ -21,9 +22,15 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector2<GameDrawAnswerModel, GameLevelTitleModel, Tuple4<String, String, String, dynamic>>(
-        selector: (context, answerModel, levelTitle) => Tuple4(answerModel.titleExplain, levelTitle.currentTipText, levelTitle.currentDetectAnswer, levelTitle.minErrorIndex),
-        builder: (context, tuple4, child) => tuple4.item1.isEmpty
+      child: Selector3<GameDrawAnswerModel, GameLevelTitleModel, GameDrawTipModel,
+          Tuple5<String, String, String, dynamic, int>>(
+        selector: (context, answerModel, levelTitleModel, gameDrawTipModel) => Tuple5(
+            answerModel.titleExplain,
+            levelTitleModel.currentTipText,
+            levelTitleModel.currentDetectAnswer,
+            levelTitleModel.minErrorIndex,
+            gameDrawTipModel.drawStrokeNum),
+        builder: (context, tuple5, child) => tuple5.item1.isEmpty
             ? SizedBox.shrink()
             : AnimatedSwitcher(
                 duration: Duration(milliseconds: 250),
@@ -32,7 +39,7 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
                   child: child,
                 ),
                 child: Material(
-                  key: ValueKey("$tuple4"),
+                  key: ValueKey("$tuple5"),
                   color: Colors.white,
                   shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2),
                   child: Row(
@@ -45,7 +52,9 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
                             textAlign: TextAlign.center,
                             text: TextSpan(children: <TextSpan>[
                               TextSpan(
-                                text: tuple4.item2.isEmpty ? tuple4.item3.isEmpty ? tuple4.item1 : S.of(context).titleGuessIs : tuple4.item2,
+                                text: tuple5.item2.isEmpty
+                                    ? tuple5.item3.isEmpty ? tuple5.item1 : S.of(context).titleGuessIs
+                                    : tuple5.item2,
                                 style: TextStyle(
                                   color: Color(0xff2B2B2B),
                                   fontSize: 14,
@@ -55,7 +64,7 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
                                 ),
                               ),
                               TextSpan(
-                                text: tuple4.item3.isNotEmpty && tuple4.item2.isEmpty ? tuple4.item3 : "",
+                                text: tuple5.item3.isNotEmpty && tuple5.item2.isEmpty ? tuple5.item3 : "",
                                 style: TextStyle(
                                   color: Colors.red,
                                   fontSize: 14,
