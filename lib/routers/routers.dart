@@ -1,5 +1,5 @@
 import 'package:bestBrain/routers/router_handler.dart';
-import 'package:fluro/fluro.dart';
+import 'package:fluro/fluro.dart' as fluro;
 import 'package:flutter/material.dart';
 
 class Routes {
@@ -15,21 +15,21 @@ class Routes {
   static String test = "page_test";
   static String storyEnd = "page_story_end";
 
-  static void configureRoutes(Router router) {
-    router.notFoundHandler = Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
+  static void configureRoutes(fluro.Router router) {
+    router.notFoundHandler = fluro.Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
       debugPrint("ROUTE WAS NOT FOUND !!!");
       return;
     });
     router.define(root, handler: splashHandle);
-    router.define(splash, handler: splashHandle, transitionType: TransitionType.material);
-    router.define(home, handler: homeHandler, transitionType: TransitionType.material);
-    router.define(game, handler: gameHandler, transitionType: TransitionType.cupertino);
-    router.define(store, handler: storeHandler, transitionType: TransitionType.cupertino);
-    router.define(signIn, handler: signInHandler, transitionType: TransitionType.material);
-    router.define(gameComplete, handler: gameCompleteHandler, transitionType: TransitionType.cupertino);
-    router.define(html, handler: htmlHandler, transitionType: TransitionType.cupertino);
-    router.define(levelList, handler: levelListHandler, transitionType: TransitionType.material);
-    router.define(test, handler: testHandle, transitionType: TransitionType.cupertino);
-    router.define(storyEnd, handler:storyEndHandle,transitionType: TransitionType.cupertino);
+    router.define(splash, handler: splashHandle, transitionType: fluro.TransitionType.material);
+    router.define(home, handler: homeHandler, transitionType: fluro.TransitionType.material);
+    router.define(game, handler: gameHandler, transitionType: fluro.TransitionType.cupertino);
+    router.define(store, handler: storeHandler, transitionType: fluro.TransitionType.cupertino);
+    router.define(signIn, handler: signInHandler, transitionType: fluro.TransitionType.material);
+    router.define(gameComplete, handler: gameCompleteHandler, transitionType: fluro.TransitionType.cupertino);
+    router.define(html, handler: htmlHandler, transitionType: fluro.TransitionType.cupertino);
+    router.define(levelList, handler: levelListHandler, transitionType: fluro.TransitionType.material);
+    router.define(test, handler: testHandle, transitionType: fluro.TransitionType.cupertino);
+    router.define(storyEnd, handler:storyEndHandle,transitionType: fluro.TransitionType.cupertino);
   }
 }

@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
-import 'package:fluro/fluro.dart';
+import 'package:fluro/fluro.dart' as fluro;
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 
 import 'package:bestBrain/config/provider_config.dart';
@@ -36,7 +36,7 @@ void main() {
 
 class MyApp extends StatefulWidget {
   MyApp() {
-    final router = Router();
+    final router = fluro.Router();
     Routes.configureRoutes(router);
     Application.router = router;
   }
