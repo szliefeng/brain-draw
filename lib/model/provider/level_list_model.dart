@@ -41,7 +41,7 @@ class LevelListModel extends ChangeNotifier {
   }
 
   void jumpPosition(){
-    controller.jumpTo(((_customPass) / 2).ceil().toDouble() * (148 + 18));
+    controller.jumpTo(max((((_customPass) / 2).floor().toDouble() - 1) * ((MediaQuery.of(_context).size.width - 29 - 23 - 12) / 2 + 18),0));
     isGoJump = true;
   }
 

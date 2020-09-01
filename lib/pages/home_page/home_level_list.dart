@@ -27,27 +27,24 @@ class _LevelListWidgetState extends State<LevelListWidget>
   @override
   Widget build(BuildContext context) {
     return Consumer<LevelListModel>(
-      builder: (context, model, child) => Container(
-        constraints: BoxConstraints(maxWidth: 308 * 1.2),
-        child: NotificationListener<ScrollNotification>(
-            onNotification: (scrollNotification) {
-              if (scrollNotification.runtimeType == ScrollUpdateNotification) {
-                var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
-                if (delta < 0 && delta.abs() > 1 && model.isGoJump) {
-                  Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
-                } else if (delta > 0 && delta.abs() > 1 && model.isGoJump) {
-                  Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(true);
-                }
-              }else if(scrollNotification.runtimeType == OverscrollNotification){
-                var overscroll = (scrollNotification as OverscrollNotification).overscroll;
-                if (overscroll < 0 && overscroll.abs() > 1) {
-                  Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
-                }
+      builder: (context, model, child) => NotificationListener<ScrollNotification>(
+          onNotification: (scrollNotification) {
+            if (scrollNotification.runtimeType == ScrollUpdateNotification) {
+              var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
+              if (delta < 0 && delta.abs() > 1 && model.isGoJump) {
+                Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
+              } else if (delta > 0 && delta.abs() > 1 && model.isGoJump) {
+                Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(true);
               }
-              return true;
-            },
-            child: LevelGridList()),
-      ),
+            }else if(scrollNotification.runtimeType == OverscrollNotification){
+              var overscroll = (scrollNotification as OverscrollNotification).overscroll;
+              if (overscroll < 0 && overscroll.abs() > 1) {
+                Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
+              }
+            }
+            return true;
+          },
+          child: LevelGridList()),
     );
   }
 
