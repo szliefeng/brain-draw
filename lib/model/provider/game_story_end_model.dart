@@ -14,7 +14,7 @@ class GameStoryEndModel extends ChangeNotifier {
     MusicPlayUtil.playButtonMusic(context);
     umengEvent(
         name: "story_evaluation",
-        map: {"storyName": "${gameStoryList[storyIndex].title}", "storyEvaluation": evaluation});
+        map: {"storyEvaluation": "${gameStoryList[storyIndex].title}/$evaluation"});
     isEvaluation = true;
     notifyListeners();
   }
