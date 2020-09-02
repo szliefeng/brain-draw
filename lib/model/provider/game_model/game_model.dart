@@ -239,7 +239,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///底部清除按钮
   void onBottomClear(BuildContext context, FlareControls controls) {
     MusicPlayUtil.playButtonMusic(context);
-    if(_gameMode == normalMode && _gameMode == storyMode){
+    if(_gameMode == normalMode || _gameMode == storyMode){
       _commonLevelModel.bottomClear(context, controls);
     }else if(_gameMode == ballsMode){
       ballsLevelModel.bottomClear();
@@ -257,7 +257,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     umengEvent(name: "game_back");
     MusicPlayUtil.playButtonMusic(context);
 
-    if(_gameMode == normalMode && _gameMode == storyMode){
+    if(_gameMode == normalMode || _gameMode == storyMode){
       if (normalLevelModel.isShowTutorial) {
         return;
       }
@@ -344,7 +344,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   bool hintSuccess() {
     hintCount--;
 
-    if(_gameMode == normalMode && _gameMode == storyMode){
+    if(_gameMode == normalMode || _gameMode == storyMode){
       _commonLevelModel.hintSuccess();
     }
 

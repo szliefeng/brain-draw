@@ -45,6 +45,9 @@ android {
         versionName '0.10.0.test'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a","x86_64"
+        }
     }
 
     signingConfigs {
@@ -127,7 +130,7 @@ dependencies {
             force 'com.google.firebase:firebase-storage:19.1.0'
             force 'com.google.firebase:firebase-core:17.2.1'
             exclude group: 'com.umeng.umsdk', module: 'analytics'
-            exclude group:'com.fineboost.ads', module:'sdk'
+            exclude group: 'com.fineboost.ads', module: 'sdk'
         }
     }
 }
