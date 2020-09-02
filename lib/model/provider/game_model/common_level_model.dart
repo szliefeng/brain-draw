@@ -1,5 +1,7 @@
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 
@@ -11,7 +13,7 @@ class CommonLevelModel {
 
   void loadGameProfile(){
     _model.gameLevelTitleModel.initTitleData();
-    _model.gameDrawTipModel.initStrokeNum();
+    _model.noOperationModel.initStrokeNum();
 
     //设置画笔颜色
     _model.paintBoardModel.color = _model.gameProfile.drawColor;
@@ -23,7 +25,7 @@ class CommonLevelModel {
     //加载范围框
     _model.gameDrawAnswerModel.loadRangeBoxImage(_model.gameProfile, _model.context);
 
-    _model.gameDrawTipModel.noOperationShake(onNext: (){
+    _model.noOperationModel.noOperationShake(onNext: (){
       _model.gameStatus = GameStatus.error;
       _model.refresh();
     });
@@ -45,7 +47,6 @@ class CommonLevelModel {
     ///去掉奖励label的显示
     _model.remoteConfigModel.cancel();
 
-    _model.hintCount--;
     _model.gameDrawAnswerModel.refresh();
 
     //提示成功后，状态不应该标注为错误，并且应该取消当前这次识别
@@ -60,6 +61,19 @@ class CommonLevelModel {
       debugPrint("跳过下一关");
       _model.successLevelDotEvent();
     }
+  }
+
+  void bottomClear(BuildContext context, FlareControls controls){
+    if (_model.normalLevelModel.isShowTutorial) {
+      return;
+    }
+    umengEvent(name: "game_Clear");
+    _model.noOperationModel.cancelNoOperationTimer();
+    _model.gameLevelTitleModel.initTitleData();
+    _model.gameStatus = GameStatus.normal;
+    _model.clearPaintBoard();
+    _model.refresh();
+    controls.play("xiangpica", mixSeconds: 0.0);
   }
 
 }

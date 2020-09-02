@@ -45,10 +45,10 @@ class GameTopBarWidget extends StatelessWidget {
               child: Selector<GameModel, Tuple2<int,int>>(
                 selector: (context, model) => Tuple2(model.customsPass,model.gameMode),
                 builder: (context, tuple2, child) => FutureBuilder(
-                  future: tuple2.item2 == normalGame ? null : TranslationHelper.translationTitle(context, gameStoryList[tuple2.item1].title),
+                  future: tuple2.item2 == storyMode ?  TranslationHelper.translationTitle(context, gameStoryList[tuple2.item1].title) : null,
                   initialData: "",
                   builder: (context,builder) => Text(
-                    tuple2.item2 == normalGame ? S.of(context).game_level(tuple2.item1 + 1) : builder.hasData ? builder.data : "",
+                    tuple2.item2 == storyMode ? builder.hasData ? builder.data : "" : S.of(context).game_level(tuple2.item1 + 1),
                     style: TextStyle(
                         fontSize: 23,
                         color: Color(0xff2b2b2b),
@@ -84,7 +84,7 @@ class StoreNumWidget extends StatelessWidget {
                 if (isClick) {
                   umengEvent(name: "game_click_store");
                   MusicPlayUtil.playButtonMusic(context);
-                  if (Provider.of<GameModel>(context, listen: false).isShowTutorial) {
+                  if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
                     return;
                   }
                   Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;

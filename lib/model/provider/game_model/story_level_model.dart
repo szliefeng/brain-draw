@@ -1,4 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -6,6 +8,13 @@ import 'package:bestBrain/widgets/transition_anim.dart';
 
 class StoryLevelModel {
   GameModel _model;
+
+  ///故事进度
+  int storySchedule = 0;
+
+  GameStoryBean gameStory;
+
+  StoryDbProvider storyProvider;
 
   StoryLevelModel(this._model);
 
@@ -19,28 +28,28 @@ class StoryLevelModel {
     _model.gameStatus = GameStatus.correct;
 
     _model.clearPaintBoard();
-    _model.gameDrawAnswerModel.passLevel();
+    _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
 
     Future.delayed(Duration.zero,(){
-      _model.storySchedule++;
-      _model.storyProvider.addMaterial(_model.gameStory.title, _model.storySchedule, hintCountConfig);
+      storySchedule++;
+      storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
     });
   }
 
   void hintSuccess(){
-    _model.storySchedule++;
-    _model.storyProvider.addMaterial(_model.gameStory.title, _model.storySchedule, hintCountConfig);
+    storySchedule++;
+    storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
 
     nextLevel();
   }
 
   void nextLevel() async{
-    if (_model.storySchedule >= _model.gameStory.profileList.length) {
+    if (storySchedule >= gameStory.profileList.length) {
       ///最后一关
-      _model.storyProvider.addMaterial(_model.gameStory.title, 0, hintCountConfig);
+      storyProvider.addMaterial(gameStory.title, 0, hintCountConfig);
 
-      var gameEnd = await TranslationHelper.translationTitle(_model.context, _model.gameStory.endTitle);
+      var gameEnd = await TranslationHelper.translationTitle(_model.context, gameStory.endTitle);
       showTransitionAnim(_model.context, [gameEnd], () {
         PageConfig.instance.startStoryEndPage(_model.context, _model.customsPass,replace: true);
       });

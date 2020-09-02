@@ -9,8 +9,11 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/balls_page/balls_main_widget.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
+import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
+import 'package:bestBrain/pages/game_page/game_level_title_widget.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/pages/game_page/game_more_than_people_widget.dart';
 import 'package:bestBrain/pages/game_page/game_pen_animation_widget.dart';
@@ -30,12 +33,7 @@ import 'package:bestBrain/pages/game_page/game_paint_board.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:tuple/tuple.dart';
 
-import '../model/provider/game_model/game_model.dart';
-import 'game_page/game_hint_change_widget.dart';
-import 'game_page/game_level_title_widget.dart';
-
 class GamePage extends StatefulWidget {
-
   final String isBackHome;
 
   GamePage({this.isBackHome});
@@ -45,10 +43,7 @@ class GamePage extends StatefulWidget {
 }
 
 class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
-
   AudioPlayer _player;
-
-  final _globalKey = GlobalKey();
 
   @override
   void initState() {
@@ -83,36 +78,6 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
 
-    var operateWidget = Stack(
-      key: _globalKey,
-      children: <Widget>[
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
-          child: GameBottomOperateWidget(),
-        ),
-        Align(
-          alignment: Alignment.topCenter,
-          child: GameTopBarWidget(widget.isBackHome),
-        ),
-        Align(
-          alignment: Alignment.topCenter,
-          child: Padding(
-            padding: EdgeInsets.only(top: 60, left: 40, right: 40),
-            child: GameLevelTitleWidget(),
-          ),
-        ),
-        Align(
-          alignment: Alignment.topCenter,
-          child: Padding(
-            padding: EdgeInsets.only(top: 55),
-            child: GameMoreThanPeopleWidget(),
-          ),
-        )
-      ],
-    );
-
     return WillPopScope(
       onWillPop: () async {
         return false;
@@ -121,61 +86,120 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
         resizeToAvoidBottomPadding: false,
         backgroundColor: Color(0xffF1F1F1),
         body: Selector<GameModel, bool>(
-          selector: (context, model) => model.isShowTutorial,
-          builder: (context, isShow, child) => Stack(
-            fit: StackFit.expand,
-            children: [
-              SafeArea(
-                child: Container(
-                  alignment: Alignment.center,
-                  margin: EdgeInsets.only(top: 90, bottom: min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50)),
-                  child: AspectRatio(
-                      aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
-                            child: GameMaterialViewWidget(),
-                          ),
-                          Align(
-                            alignment: Alignment(0.8, 0.0),
-                            child: Selector<GameModel, bool>(
-                                selector: (context, model) => model.customsPass == 0 && model.gameMode == normalGame && !model.isGameStatusCorrect,
-                                builder: (context, isShow, child) => isShow
-                                    ? DelayShowBox(
-                                        child: HandTipWidget(),
-                                        delay: Duration(milliseconds: 500),
-                                      )
-                                    : SizedBox.shrink()),
-                          ),
-                        ],
-                      )),
-                ),
-              ),
-              Selector<GameModel, bool>(selector: (context, model) => model.isGameStatusCorrect, builder: (context, isShow, child) => GameCongratulationsWidget()),
-              if (isShow) operateWidget,
-              if (isShow) Overlay(key: LevelShowDialogHelper.overlayKey),
-              PaintBoard(),
-              if (!isShow) operateWidget,
-              Positioned(
-                bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
-                right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
-                child: Selector<GlobalModel, int>(selector: (context, model) => model.tipCount, builder: (context, tipCount, child) => GameHintChangeWidget()),
-              ),
-              GamePenAnimationWidget(),
-              Positioned(
-                right: 0,
-                top: 64.0 + 35,
-                child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel, builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
-              ),
-              if (TEST_DETECT)
-                Align(
-                  alignment: Alignment.topCenter,
-                  child: _Test(),
-                ),
-            ],
-          ),
-        ),
+            selector: (context, model) => model.isBrainDrawMode,
+            builder: (context, isBrainDrawMode, child) => isBrainDrawMode
+                ? _BrainDrawMainWidget(isBackHome: widget.isBackHome)
+                : BallsMainWidget(isBackHome: widget.isBackHome)),
       ),
+    );
+  }
+}
+
+class _BrainDrawMainWidget extends StatelessWidget {
+  final _globalKey = GlobalKey();
+
+  final String isBackHome;
+
+  _BrainDrawMainWidget({this.isBackHome});
+
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameModel, bool>(
+      selector: (context, model) => model.normalLevelModel.isShowTutorial,
+      builder: (context, isShow, child) {
+        var operateWidget = Stack(
+          key: _globalKey,
+          children: <Widget>[
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
+              child: GameBottomOperateWidget(),
+            ),
+            Align(
+              alignment: Alignment.topCenter,
+              child: GameTopBarWidget(isBackHome),
+            ),
+            Align(
+              alignment: Alignment.topCenter,
+              child: Padding(
+                padding: EdgeInsets.only(top: 60, left: 40, right: 40),
+                child: GameLevelTitleWidget(),
+              ),
+            ),
+            Align(
+              alignment: Alignment.topCenter,
+              child: Padding(
+                padding: EdgeInsets.only(top: 55),
+                child: GameMoreThanPeopleWidget(),
+              ),
+            )
+          ],
+        );
+
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            SafeArea(
+              child: Container(
+                alignment: Alignment.center,
+                margin: EdgeInsets.only(
+                    top: 90,
+                    bottom:
+                        min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50)),
+                child: AspectRatio(
+                    aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: GameMaterialViewWidget(),
+                        ),
+                        Align(
+                          alignment: Alignment(0.8, 0.0),
+                          child: Selector<GameModel, bool>(
+                              selector: (context, model) =>
+                                  model.customsPass == 0 && model.gameMode == normalMode && !model.isGameStatusCorrect,
+                              builder: (context, isShow, child) => isShow
+                                  ? DelayShowBox(
+                                      child: HandTipWidget(),
+                                      delay: Duration(milliseconds: 500),
+                                    )
+                                  : SizedBox.shrink()),
+                        ),
+                      ],
+                    )),
+              ),
+            ),
+            Selector<GameModel, bool>(
+                selector: (context, model) => model.isGameStatusCorrect,
+                builder: (context, isShow, child) => GameCongratulationsWidget()),
+            if (isShow) operateWidget,
+            if (isShow) Overlay(key: LevelShowDialogHelper.overlayKey),
+            PaintBoard(),
+            if (!isShow) operateWidget,
+            Positioned(
+              bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
+              right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
+              child: Selector<GlobalModel, int>(
+                  selector: (context, model) => model.tipCount,
+                  builder: (context, tipCount, child) => GameHintChangeWidget()),
+            ),
+            GamePenAnimationWidget(),
+            Positioned(
+              right: 0,
+              top: 64.0 + 35,
+              child: Selector<RemoteConfigModel, bool>(
+                  selector: (context, model) => model.isShowLabel,
+                  builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
+            ),
+            if (TEST_DETECT)
+              Align(
+                alignment: Alignment.topCenter,
+                child: _Test(),
+              ),
+          ],
+        );
+      },
     );
   }
 }

@@ -141,7 +141,7 @@ class _RewardSuccessDialogState extends State<_RewardSuccessDialog> {
                                 ///表示已通关
                                 PageConfig.instance.startGameCompletePage(context);
                               } else {
-                                PageConfig.instance.startGamePage(context,isBackHome: "true");
+                                PageConfig.instance.startGamePage(context,isStartHome: "true");
                               }
                             },
                             child: Container(

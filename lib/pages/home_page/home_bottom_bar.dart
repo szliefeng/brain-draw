@@ -51,7 +51,7 @@ class HomeBottomBar extends StatelessWidget {
                   ),
                 InkWell(
                   onTap: (){
-
+                    Provider.of<HomeModel>(context, listen: false).startBallsPlay(context);
                   },
                   highlightColor: Colors.transparent,
                   splashColor: Colors.transparent,

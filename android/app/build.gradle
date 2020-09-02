@@ -45,7 +45,6 @@ android {
         versionName '0.10.0.test'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
-
     }
 
     signingConfigs {

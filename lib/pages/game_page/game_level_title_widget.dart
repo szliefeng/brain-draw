@@ -1,6 +1,6 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
-import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/no_operation_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/r.dart';
@@ -22,7 +22,7 @@ class _GameLevelTitleWidgetState extends State<GameLevelTitleWidget> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector3<GameDrawAnswerModel, GameLevelTitleModel, GameDrawTipModel,
+      child: Selector3<GameDrawAnswerModel, GameLevelTitleModel, NoOperationModel,
           Tuple5<String, String, String, dynamic, int>>(
         selector: (context, answerModel, levelTitleModel, gameDrawTipModel) => Tuple5(
             answerModel.titleExplain,

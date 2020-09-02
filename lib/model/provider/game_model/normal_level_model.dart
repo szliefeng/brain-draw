@@ -10,6 +10,8 @@ import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 class NormalLevelModel {
   GameModel _model;
 
+  bool isShowTutorial = true;
+
   NormalLevelModel(this._model);
 
   void loadGameProfile() {
@@ -55,7 +57,7 @@ class NormalLevelModel {
     _model.gameStatus = GameStatus.correct;
 
     _model.clearPaintBoard();
-    _model.gameDrawAnswerModel.passLevel();
+    _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
 
     GameHelper.saveCustomsPass(pass: _model.customsPass);
