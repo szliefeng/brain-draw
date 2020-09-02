@@ -14,6 +14,8 @@ import 'package:provider/provider.dart';
 
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 
+import 'balls_unity_container.dart';
+
 class BallsMainWidget extends StatefulWidget {
   final String isBackHome;
 
@@ -34,11 +36,7 @@ class _BallsMainWidgetState extends State<BallsMainWidget> with WidgetsBindingOb
           bottom: min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50),
           left: 0,
           right: 0,
-          child: SafeArea(
-            child: Container(
-              color: Colors.red,
-            ),
-          ),
+          child: BallsUnityContainer(),
         ),
         Selector<GameModel, bool>(
             selector: (context, model) => model.isGameStatusCorrect,
@@ -68,17 +66,6 @@ class _BallsMainWidgetState extends State<BallsMainWidget> with WidgetsBindingOb
               builder: (context, tipCount, child) => GameHintChangeWidget()),
         ),
         GamePenAnimationWidget(),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: RaisedButton(
-            onPressed: () {
-              Provider.of<GameModel>(context,listen: false).ballsLevelModel.answerCorrect();
-            },
-            child: Text(
-              "correct"
-            ),
-          ),
-        )
       ],
     );
   }
