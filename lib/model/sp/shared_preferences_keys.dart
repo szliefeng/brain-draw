@@ -15,6 +15,8 @@ class SharedPreferencesKeys {
 
   static String isVibration = "isVibration";
 
+  static String isShowCartoon = "isShowCartoon";
+
   static String isRate = "isRate";
 
   static String customsPass = "customsPass";

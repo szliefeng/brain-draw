@@ -73,3 +73,14 @@
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 /.flutter-plugins-dependencies
 /.fvmbin/flutter
+/ios/Flutter/.last_build_id
+/plugins/firebase_in_app_messaging-0.1.2/example/build/ios/XCBuildData/6fb42dde9ed5bcb0203fad8434525970-desc.xcbuild
+/plugins/firebase_in_app_messaging-0.1.2/example/build/ios/XCBuildData/6fb42dde9ed5bcb0203fad8434525970-manifest.xcbuild
+/plugins/firebase_in_app_messaging-0.1.2/example/build/ios/XCBuildData/8e87d8887327cca9089c71218f2d7895-desc.xcbuild
+/plugins/firebase_in_app_messaging-0.1.2/example/build/ios/XCBuildData/8e87d8887327cca9089c71218f2d7895-manifest.xcbuild
+/plugins/firebase_in_app_messaging-0.1.2/example/build/ios/XCBuildData/BuildDescriptionCacheIndex-63f6397f734706e3f1033aabf8515d64
+/plugins/firebase_in_app_messaging-0.1.2/example/build/ios/Runner.build/Release-iphoneos/Runner.build/dgph
+/ios/fvm
+/fvm
+/plugins/tutorial_coach_mark-0.3.0/example/pubspec.lock
+/plugins/tutorial_coach_mark-0.3.0/pubspec.lock

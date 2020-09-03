@@ -9,13 +9,13 @@ class GlobalModel with ChangeNotifier {
 
   Locale currentLocale;
 
-  bool _isVibration = false;
-
-  bool get isVibration => _isVibration;
-
   int tipCount;
 
   String tipChangeStr = "";
+
+  bool _isVibration = false;
+
+  bool get isVibration => _isVibration;
 
   set isVibration(bool b) {
     this._isVibration = b;
@@ -33,6 +33,16 @@ class GlobalModel with ChangeNotifier {
     notifyListeners();
   }
 
+  bool _isShowCartoon = true;
+
+  bool get isShowCartoon => _isShowCartoon;
+
+  set isShowCartoon(bool b) {
+    this._isShowCartoon = b;
+    logic.changeShowCartoon(b);
+    notifyListeners();
+  }
+
   ///是否从游戏界面到商店界面
   bool isGameToStore = false;
 
@@ -47,6 +57,7 @@ class GlobalModel with ChangeNotifier {
       await logic.getLanguage();
       await logic.getIsPlayMusic();
       await logic.getIsVibration();
+      await logic.getIsShowCartoon();
       await logic.initTipCount();
       refresh();
     }

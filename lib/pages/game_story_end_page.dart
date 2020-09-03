@@ -93,7 +93,7 @@ class _StoryEndPage1 extends StatelessWidget {
               SizedBox(height: 21),
               Expanded(
                 flex: 1,
-                child: _StoryGameItem(
+                child: StoryGameItem(
                   text: S.of(context).veryNecessary,
                   imageBg: R.assetsImagesStoryEndSelectBg,
                   onNext: () {
@@ -103,7 +103,7 @@ class _StoryEndPage1 extends StatelessWidget {
               ),
               Expanded(
                   flex: 1,
-                  child: _StoryGameItem(
+                  child: StoryGameItem(
                     imageBg: R.assetsImagesStoryEndSelectBg,
                     text: S.of(context).need,
                     onNext: (){
@@ -112,7 +112,7 @@ class _StoryEndPage1 extends StatelessWidget {
                   )),
               Expanded(
                   flex: 1,
-                  child: _StoryGameItem(
+                  child: StoryGameItem(
                     imageBg: R.assetsImagesStoryEndSelectBg,
                     text: S.of(context).neither,
                     onNext: (){
@@ -153,7 +153,7 @@ class _StoryEndPage2 extends StatelessWidget {
               SizedBox(height: 8),
               Expanded(
                 flex: 1,
-                child: _StoryGameItem(
+                child: StoryGameItem(
                   text: S.of(context).playAgain,
                   imageBg: R.assetsImagesStoryEndSelectGreenBg,
                   onNext: () {
@@ -163,7 +163,7 @@ class _StoryEndPage2 extends StatelessWidget {
               ),
               Expanded(
                   flex: 1,
-                  child: _StoryGameItem(
+                  child: StoryGameItem(
                     text: S.of(context).reward_dialog_return,
                     imageBg: R.assetsImagesStoryEndSelectBg,
                     onNext: () {
@@ -179,12 +179,12 @@ class _StoryEndPage2 extends StatelessWidget {
   }
 }
 
-class _StoryGameItem extends StatelessWidget {
+class StoryGameItem extends StatelessWidget {
   final String imageBg;
   final VoidCallback onNext;
   final String text;
 
-  _StoryGameItem({this.imageBg, this.onNext, this.text});
+  StoryGameItem({this.imageBg, this.onNext, this.text});
 
   @override
   Widget build(BuildContext context) {

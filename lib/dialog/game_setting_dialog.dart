@@ -1,0 +1,242 @@
+import 'dart:ui';
+
+import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+Future showGameSettingDialog(BuildContext context, {VoidCallback exitGameCall}) {
+  // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
+  return showScaleReboundDialog(
+    routeName: "dialog_game_setting",
+    context: context,
+    builder: (context) => WillPopScope(
+      child: _GameSettingDialog(
+        exitGameCall: exitGameCall,
+      ),
+      onWillPop: () async => false,
+    ),
+  );
+}
+
+class _GameSettingDialog extends StatefulWidget {
+
+  final VoidCallback exitGameCall;
+
+  _GameSettingDialog({this.exitGameCall});
+
+  @override
+  __GameSettingDialogState createState() => __GameSettingDialogState();
+}
+
+class __GameSettingDialogState extends State<_GameSettingDialog> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+          child: Center(
+            child: Container(
+              margin: EdgeInsets.only(left: 30, right: 23),
+              constraints: BoxConstraints(maxWidth: 307 * 1.1, maxHeight: 292 * 1.1),
+              child: AspectRatio(
+                aspectRatio: 307 / 292,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Positioned.fill(child: Image.asset(R.assetsImagesGameSettingBg)),
+                    Column(
+                      children: [
+                        Expanded(
+                          flex: 5,
+                          child: Center(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _SettingMusic(),
+                                SizedBox(width: 30),
+                                _SettingVibration(),
+                                SizedBox(width: 30),
+                                _SettingCartoon(),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 3,
+                          child: Center(child: _ContinuePlay()),
+                        ),
+                        Expanded(
+                          flex: 3,
+                          child: Center(child: _ExitGame(exitGameCall: widget.exitGameCall,)),
+                        ),
+                        SizedBox(height: 16),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            ),
+          )),
+    );
+  }
+}
+
+class _ExitGame extends StatelessWidget {
+
+  final VoidCallback exitGameCall;
+
+  const _ExitGame({this.exitGameCall});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () {
+        Navigator.of(context).pop();
+        exitGameCall();
+      },
+      child: Container(
+        width: 250,
+        height: 55,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoryEndSelectBg))),
+        child: StrokeTextWidget(
+          text: "Go away",
+          fontSize: 22,
+          fontFamily: getFamilyName(context),
+          fontWeight: getFontWeight(context),
+        ),
+      ),
+    );
+  }
+}
+
+class _ContinuePlay extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () {
+        MusicPlayUtil.playButtonMusic(context);
+        Navigator.of(context).pop();
+      },
+      child: Container(
+        width: 250,
+        height: 55,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoryEndSelectGreenBg))),
+        child: StrokeTextWidget(
+          text: "Continue to play",
+          fontSize: 22,
+          fontFamily: getFamilyName(context),
+          fontWeight: getFontWeight(context),
+        ),
+      ),
+    );
+  }
+}
+
+class _SettingMusic extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GlobalModel, bool>(
+        selector: (context, model) => model.isPlayMusic,
+        builder: (context, isPlay, child) => GestureDetector(
+              onTap: () {
+                umengEvent(name: "setting_play_music", label: "${!isPlay}");
+                if (!isPlay) {
+                  MusicPlayUtil.playButtonMusic2(context);
+                }
+                Provider.of<GlobalModel>(context, listen: false).isPlayMusic = !isPlay;
+              },
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset(
+                    isPlay ? R.assetsImagesGameSettingMusicOn : R.assetsImagesGameSettingMusicOff,
+                    width: 55,
+                    height: 55,
+                  ),
+                  SizedBox(height: 9),
+                  Text(
+                    S.of(context).setting_music,
+                    style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+                  )
+                ],
+              ),
+            ));
+  }
+}
+
+class _SettingVibration extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GlobalModel, bool>(
+        selector: (context, model) => model.isVibration,
+        builder: (context, isPlay, child) => GestureDetector(
+              onTap: () {
+                umengEvent(name: "setting_vibration", label: "${!isPlay}");
+                if (!isPlay) {
+                  MusicPlayUtil.onceVibration2(context);
+                }
+                Provider.of<GlobalModel>(context, listen: false).isVibration = !isPlay;
+              },
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset(
+                    isPlay ? R.assetsImagesGameSettingVibrationOn : R.assetsImagesGameSettingVibrationOff,
+                    width: 55,
+                    height: 55,
+                  ),
+                  SizedBox(height: 9),
+                  Text(
+                    S.of(context).setting_vibration,
+                    style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+                  )
+                ],
+              ),
+            ));
+  }
+}
+
+class _SettingCartoon extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GlobalModel, bool>(
+        selector: (context, model) => model.isShowCartoon,
+        builder: (context, isPlay, child) => GestureDetector(
+              onTap: () {
+                umengEvent(name: "setting_showCartoon", label: "${!isPlay}");
+                MusicPlayUtil.playButtonMusic(context);
+                Provider.of<GlobalModel>(context, listen: false).isShowCartoon = !isPlay;
+              },
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset(
+                    isPlay ? R.assetsImagesGameSettingCartoonOn : R.assetsImagesGameSettingCartoonOff,
+                    width: 55,
+                    height: 55,
+                  ),
+                  SizedBox(height: 9),
+                  Text(
+                    "cartoon",
+                    style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+                  )
+                ],
+              ),
+            ));
+  }
+}

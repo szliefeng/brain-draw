@@ -21,8 +21,8 @@ import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/hand_tip_widget.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 
@@ -35,7 +35,6 @@ import 'game_page/game_hint_change_widget.dart';
 import 'game_page/game_level_title_widget.dart';
 
 class GamePage extends StatefulWidget {
-
   final String isBackHome;
 
   GamePage({this.isBackHome});
@@ -45,7 +44,6 @@ class GamePage extends StatefulWidget {
 }
 
 class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
-
   AudioPlayer _player;
 
   final _globalKey = GlobalKey();
@@ -97,16 +95,18 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
           child: GameTopBarWidget(widget.isBackHome),
         ),
         Align(
-          alignment: Alignment.topCenter,
-          child: Padding(
-            padding: EdgeInsets.only(top: 60, left: 40, right: 40),
-            child: GameLevelTitleWidget(),
-          ),
-        ),
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: EdgeInsets.only(left: 40, right: 40, top: 54),
+              child: GameLevelTitleWidget(),
+            )),
+        Align(
+            alignment: Alignment.topLeft,
+            child: Padding(padding: EdgeInsets.only(left: 55, right: 100, top: 54), child: GameCartoonWidget())),
         Align(
           alignment: Alignment.topCenter,
           child: Padding(
-            padding: EdgeInsets.only(top: 55),
+            padding: EdgeInsets.only(top: 49),
             child: GameMoreThanPeopleWidget(),
           ),
         )
@@ -119,16 +119,21 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
       },
       child: Scaffold(
         resizeToAvoidBottomPadding: false,
-        backgroundColor: Color(0xffF1F1F1),
+        backgroundColor: Color(0xfff1f1f1),
         body: Selector<GameModel, bool>(
           selector: (context, model) => model.isShowTutorial,
-          builder: (context, isShow, child) => Stack(
-            fit: StackFit.expand,
-            children: [
-              SafeArea(
-                child: Container(
+          builder: (context, isShow, child) => Container(
+            color: Color(0xfff1f1f1),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Container(
                   alignment: Alignment.center,
-                  margin: EdgeInsets.only(top: 90, bottom: min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50)),
+                  margin: EdgeInsets.only(
+                      top: 90,
+                      bottom: min(100.0, MediaQuery.of(context).size.height / 7) +
+                          10.0 +
+                          (Device.get().isTablet ? 100 : 50)),
                   child: AspectRatio(
                       aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
                       child: Stack(
@@ -139,7 +144,10 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                           Align(
                             alignment: Alignment(0.8, 0.0),
                             child: Selector<GameModel, bool>(
-                                selector: (context, model) => model.customsPass == 0 && model.gameMode == normalGame && !model.isGameStatusCorrect,
+                                selector: (context, model) =>
+                                    model.customsPass == 0 &&
+                                    model.gameMode == normalGame &&
+                                    !model.isGameStatusCorrect,
                                 builder: (context, isShow, child) => isShow
                                     ? DelayShowBox(
                                         child: HandTipWidget(),
@@ -150,29 +158,35 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
                         ],
                       )),
                 ),
-              ),
-              Selector<GameModel, bool>(selector: (context, model) => model.isGameStatusCorrect, builder: (context, isShow, child) => GameCongratulationsWidget()),
-              if (isShow) operateWidget,
-              if (isShow) Overlay(key: LevelShowDialogHelper.overlayKey),
-              PaintBoard(),
-              if (!isShow) operateWidget,
-              Positioned(
-                bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
-                right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
-                child: Selector<GlobalModel, int>(selector: (context, model) => model.tipCount, builder: (context, tipCount, child) => GameHintChangeWidget()),
-              ),
-              GamePenAnimationWidget(),
-              Positioned(
-                right: 0,
-                top: 64.0 + 35,
-                child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel, builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
-              ),
-              if (TEST_DETECT)
-                Align(
-                  alignment: Alignment.topCenter,
-                  child: _Test(),
+                Selector<GameModel, bool>(
+                    selector: (context, model) => model.isGameStatusCorrect,
+                    builder: (context, isShow, child) => GameCongratulationsWidget()),
+                if (isShow) operateWidget,
+                if (isShow) Overlay(key: LevelShowDialogHelper.overlayKey),
+                PaintBoard(),
+                if (!isShow) operateWidget,
+                Positioned(
+                  bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
+                  right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
+                  child: Selector<GlobalModel, int>(
+                      selector: (context, model) => model.tipCount,
+                      builder: (context, tipCount, child) => GameHintChangeWidget()),
                 ),
-            ],
+                GamePenAnimationWidget(),
+                Positioned(
+                  right: 0,
+                  top: 66.0 + 35,
+                  child: Selector<RemoteConfigModel, bool>(
+                      selector: (context, model) => model.isShowLabel,
+                      builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
+                ),
+                if (TEST_DETECT)
+                  Align(
+                    alignment: Alignment.topCenter,
+                    child: _Test(),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

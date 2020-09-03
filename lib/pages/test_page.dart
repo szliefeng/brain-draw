@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
+import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/show_tutorial_story_dialog.dart';
@@ -102,15 +103,21 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                showAnswerAreaTipDialog(context);
+                showGameSettingDialog(context);
               },
-              child: Text("AnswerAreaTip dialog"),
+              child: Text("game Setting dialog"),
             ),
             RaisedButton(
               onPressed: () async {
                 showTutorialStoryDialog(context);
               },
               child: Text("Tutorial Story"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                PageConfig.instance.startGameCompletePage(context);
+              },
+              child: Text("game complete"),
             ),
             RaisedButton(
               onPressed: () async {

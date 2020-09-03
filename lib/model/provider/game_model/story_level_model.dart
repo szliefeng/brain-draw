@@ -3,6 +3,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
+import 'package:flutter/cupertino.dart';
 
 class StoryLevelModel {
   GameModel _model;
@@ -20,29 +21,34 @@ class StoryLevelModel {
 
     _model.clearPaintBoard();
     _model.gameDrawAnswerModel.passLevel();
-    _model.refresh();
 
-    Future.delayed(Duration.zero,(){
+    Future.delayed(Duration.zero, () {
       _model.storySchedule++;
       _model.storyProvider.addMaterial(_model.gameStory.title, _model.storySchedule, hintCountConfig);
+      _model.refresh();
+
+      if (_model.storySchedule >= _model.gameStory.profileList.length) {
+        ///最后一关
+        _model.storyProvider.addMaterial(_model.gameStory.title, 0, hintCountConfig);
+      }
     });
   }
 
-  void hintSuccess(){
+  void hintSuccess() {
     _model.storySchedule++;
     _model.storyProvider.addMaterial(_model.gameStory.title, _model.storySchedule, hintCountConfig);
 
     nextLevel();
   }
 
-  void nextLevel() async{
+  void nextLevel() async {
     if (_model.storySchedule >= _model.gameStory.profileList.length) {
       ///最后一关
       _model.storyProvider.addMaterial(_model.gameStory.title, 0, hintCountConfig);
 
       var gameEnd = await TranslationHelper.translationTitle(_model.context, _model.gameStory.endTitle);
       showTransitionAnim(_model.context, [gameEnd], () {
-        PageConfig.instance.startStoryEndPage(_model.context, _model.customsPass,replace: true);
+        PageConfig.instance.startStoryEndPage(_model.context, _model.customsPass, replace: true);
       });
       return;
     }
@@ -54,5 +60,7 @@ class StoryLevelModel {
     _model.loadGameProfile();
   }
 
-
+  double calculateProgressLength(double width) {
+      return (width / _model.gameStory.profileList.length) * _model.storySchedule;
+  }
 }

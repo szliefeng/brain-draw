@@ -36,22 +36,14 @@ android {
         disable 'InvalidPackage'
     }
 
-    splits {
-        abi {
-            enable true
-            reset()
-            include 'armeabi-v7a', 'arm64-v8a'
-            universalApk false
-        }
-    }
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId "com.game.brain.draw"
         minSdkVersion 19
         targetSdkVersion 29
-        versionCode 28
-        versionName '0.10.0'
+        versionCode 32
+        versionName '0.10.1'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
 //        ndk {
@@ -83,14 +75,14 @@ android {
         }
     }
 
-//    applicationVariants.all {
-//        variant ->
-//            variant.outputs.all {
-//                if (buildType.name == 'release') {
-//                    outputFileName = "flutter_" + defaultConfig.applicationId + "_v" + defaultConfig.versionName + "_" + new Date().format("yyyy.MM.dd_HH.mm.ss") + "_" + buildType.name + ".apk"
-//                }
-//            }
-//    }
+    applicationVariants.all {
+        variant ->
+            variant.outputs.all {
+                if (buildType.name == 'release') {
+                    outputFileName = "flutter_" + defaultConfig.applicationId + "_v" + defaultConfig.versionName + "_" + new Date().format("yyyy.MM.dd_HH.mm.ss") + "_" + buildType.name + ".apk"
+                }
+            }
+    }
 
     aaptOptions {
         noCompress 'tflite'

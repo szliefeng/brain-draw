@@ -1,6 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -9,9 +9,9 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tuple/tuple.dart';
 
 class GameTopBarWidget extends StatelessWidget {
   final String isBackHome;
@@ -20,49 +20,168 @@ class GameTopBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Container(
-        height: 64,
-        child: Stack(
-          children: [
-            Align(
-              alignment: Alignment(-1.0,-0.1),
-              child: ClickScaleWidget(
-                onTap: () async {
-                  Provider.of<GameModel>(context, listen: false).onTopBack(context, isBackHome);
-                },
-                scale: 0.9,
-                width: 56,
-                height: 56,
-                child: Padding(
-                  padding: EdgeInsets.all(14),
-                  child: Image.asset(R.assetsImagesGameBack),
+    var model = Provider.of<GameModel>(context, listen: false);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          color: Color(0xffd6d6d6),
+          height: MediaQuery.of(context).padding.top,
+        ),
+        Container(
+          height: 66,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                  child: Image.asset(
+                R.assetsImagesGameTopBarBg,
+                fit: BoxFit.fill,
+              )),
+              Selector<GlobalModel, bool>(
+                selector: (context, model) => model.isShowCartoon,
+                builder: (context, isShowCartoon, child) => Row(
+                  children: [
+                    if (isShowCartoon) _GameTopBarCartoon(),
+                    if (!isShowCartoon)
+                      Align(
+                        alignment: Alignment(0.0, -0.1),
+                        child: _GameTopBarSetting(
+                          isBackHome: isBackHome,
+                        ),
+                      ),
+                    SizedBox(
+                      width: 16,
+                    ),
+                    Expanded(child: model.gameMode == storyGame ? _GameTopBarProgress() : Container()),
+                    if(isShowCartoon)
+                    Align(
+                      alignment: Alignment(0.0, -0.1),
+                      child: _GameTopBarSetting(
+                        isBackHome: isBackHome,
+                      ),
+                    ),
+                    SizedBox(width: 16),
+                    Align(alignment: Alignment(0.0, -0.55), child: StoreNumWidget(isClick: true)),
+                  ],
                 ),
               ),
-            ),
-            Align(
-              alignment: Alignment(0.0,-0.1),
-              child: Selector<GameModel, Tuple2<int,int>>(
-                selector: (context, model) => Tuple2(model.customsPass,model.gameMode),
-                builder: (context, tuple2, child) => FutureBuilder(
-                  future: tuple2.item2 == normalGame ? null : TranslationHelper.translationTitle(context, gameStoryList[tuple2.item1].title),
-                  initialData: "",
-                  builder: (context,builder) => Text(
-                    tuple2.item2 == normalGame ? S.of(context).game_level(tuple2.item1 + 1) : builder.hasData ? builder.data : "",
-                    style: TextStyle(
-                        fontSize: 23,
-                        color: Color(0xff2b2b2b),
-                        fontWeight: getFontWeight(context),
-                        fontFamily: getFamilyName(context)),
+              if (model.gameMode != storyGame)
+                Align(
+                  alignment: Alignment(0.0, -0.1),
+                  child: Selector<GameModel, int>(
+                    selector: (context, model) => model.customsPass,
+                    builder: (context, customsPass, child) => Text(
+                      S.of(context).game_level(customsPass + 1),
+                      style: TextStyle(
+                          fontSize: 23,
+                          color: Color(0xff2b2b2b),
+                          fontWeight: getFontWeight(context),
+                          fontFamily: getFamilyName(context)),
+                    ),
                   ),
                 ),
-              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _GameTopBarProgress extends StatefulWidget {
+  @override
+  __GameTopBarProgressState createState() => __GameTopBarProgressState();
+}
+
+class __GameTopBarProgressState extends State<_GameTopBarProgress> {
+  @override
+  Widget build(BuildContext context) {
+    var model = Provider.of<GameModel>(context, listen: false);
+
+    return Selector<GameModel, int>(
+      selector: (context, model) => model.storySchedule,
+      builder: (context, schedule, child) => LayoutBuilder(
+        builder: (context, constraints) {
+          double value = model.storyLevelModel.calculateProgressLength(constraints.maxWidth - 6);
+          return Container(
+            child: Stack(
+              children: [
+                Align(
+                  alignment: Alignment(-1.0, 0.1),
+                  child: Container(
+                    margin: EdgeInsets.only(right: 6),
+                    height: 13,
+                    decoration: BoxDecoration(
+                      color: Color(0xff9B7700),
+                      borderRadius: BorderRadius.all(Radius.circular(12)),
+                      border: Border.all(),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment(-1.0, 0.1),
+                  child: AnimatedContainer(
+                    height: 13,
+                    width: value,
+                    margin: EdgeInsets.only(right: 6),
+                    duration: Duration(milliseconds: 1500),
+                    decoration: BoxDecoration(
+                      color: Color(0xffFFCB20),
+                      borderRadius: BorderRadius.all(Radius.circular(12)),
+                      border: Border.all(),
+                    ),
+                  ),
+                ),
+                AnimatedPositioned(
+                    left: value - 18 < 0 ? 0 : value - 18,
+                    top: 6,
+                    duration: Duration(milliseconds: 1500),
+                    child: Image.asset(R.assetsImagesGameTopBarPrincessProgress, width: 24, height: 40)),
+              ],
             ),
-            Align(
-              alignment: Alignment(1.0,-0.1),
-              child: StoreNumWidget(isClick: true),
-            ),
-          ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _GameTopBarCartoon extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(left: 3),
+      child: Image.asset(
+        R.assetsImagesGameTopBarCartoon,
+        width: 60,
+        height: 60,
+        fit: BoxFit.contain,
+      ),
+    );
+  }
+}
+
+class _GameTopBarSetting extends StatelessWidget {
+  final String isBackHome;
+
+  const _GameTopBarSetting({this.isBackHome});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () {
+        showGameSettingDialog(context, exitGameCall: () {
+          Provider.of<GameModel>(context, listen: false).onTopBack(context, isBackHome);
+        });
+      },
+      child: Padding(
+        padding: EdgeInsets.only(left: 16),
+        child: Image.asset(
+          R.assetsImagesGameTopBarSetting,
+          width: 33,
+          height: 34,
         ),
       ),
     );
@@ -100,7 +219,7 @@ class StoreNumWidget extends StatelessWidget {
                     children: [
                       Align(
                         alignment: Alignment.bottomLeft,
-                        child: Image.asset(R.assetsImagesGameLightNumPic,width: 34,height: 37),
+                        child: Image.asset(R.assetsImagesGameLightNumPic, width: 34, height: 37),
                       ),
                       Align(
                         alignment: Alignment.topRight,
@@ -108,20 +227,13 @@ class StoreNumWidget extends StatelessWidget {
                           width: 29,
                           height: 15,
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage(R.assetsImagesGameLightNumBg)
-                            )
-                          ),
+                          decoration:
+                              BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
                           child: Text(
                             "$count",
                             textAlign: TextAlign.center,
                             softWrap: true,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black
-                            ),
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
                           ),
                         ),
                       )

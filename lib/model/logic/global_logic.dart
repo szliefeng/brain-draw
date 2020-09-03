@@ -55,6 +55,16 @@ class GlobalLogic {
     sp.putBool(SharedPreferencesKeys.isVibration, b);
   }
 
+  Future getIsShowCartoon() async {
+    var sp = await SpUtil.instance;
+    _model.isShowCartoon = sp.getBool(SharedPreferencesKeys.isShowCartoon) ?? true;
+  }
+
+  Future changeShowCartoon(bool b) async {
+    var sp = await SpUtil.instance;
+    sp.putBool(SharedPreferencesKeys.isShowCartoon, b);
+  }
+
   initTipCount() async {
     _model.tipCount = await TipCountHelper.getTipCount();
   }

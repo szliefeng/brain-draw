@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 
 void showTransitionAnim(BuildContext context, List<String> text, VoidCallback onNext) {
@@ -131,34 +132,66 @@ class _TransitionAnimState extends State<TransitionAnim> with TickerProviderStat
   @override
   Widget build(BuildContext context) {
     return Material(
-      type: MaterialType.transparency,
-      child: Stack(
-        alignment: Alignment.center,
-        children: <Widget>[
-          AnimatedBuilder(
-            animation: _bgOpacityAnim,
-            builder: (_, child) => Opacity(
-              opacity: _bgOpacityAnim.value,
-              child: child,
+        type: MaterialType.transparency,
+        child: Stack(
+          children: <Widget>[
+            AnimatedBuilder(
+              animation: _bgOpacityAnim,
+              builder: (_, child) => Opacity(
+                opacity: _bgOpacityAnim.value,
+                child: child,
+              ),
+              child: _bg(),
             ),
-            child: _bg(),
-          ),
-          AnimatedBuilder(
-            animation: _contentOpacityAnim,
-            builder: (_, child) => Opacity(
-              opacity: _contentOpacityAnim.value,
-              child: child,
+            Align(
+              alignment: Alignment.center,
+              child: AnimatedBuilder(
+                animation: _contentOpacityAnim,
+                builder: (_, child) => Opacity(
+                  opacity: _contentOpacityAnim.value,
+                  child: child,
+                ),
+                child: _content(),
+              ),
             ),
-            child: _content(),
-          ),
-        ],
-      ),
-    );
+            Align(
+              alignment: Alignment(0.8, 0.9),
+              child: AnimatedBuilder(
+                animation: _contentOpacityAnim,
+                builder: (_, child) => Opacity(
+                  opacity: _contentOpacityAnim.value,
+                  child: child,
+                ),
+                child: _skip(),
+              ),
+            )
+          ],
+        ));
   }
 
   Widget _bg() {
     return Container(
       color: Colors.black,
+    );
+  }
+
+  Widget _skip() {
+    return InkWell(
+      onTap: (){
+        _delayDismiss();
+      },
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      child: Padding(
+          padding: EdgeInsets.all(16),
+          child: Text(
+            "skip",
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.bold
+            ),
+          )),
     );
   }
 

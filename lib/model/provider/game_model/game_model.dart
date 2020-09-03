@@ -82,7 +82,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   CommonLevelModel _commonLevelModel;
 
-  StoryLevelModel _storyLevelModel;
+  StoryLevelModel storyLevelModel;
 
   StoryDbProvider storyProvider;
 
@@ -96,7 +96,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     _normalLevelModel = NormalLevelModel(this);
     _commonLevelModel = CommonLevelModel(this);
-    _storyLevelModel = StoryLevelModel(this);
+    storyLevelModel = StoryLevelModel(this);
     _gameMode = gameMode;
 
     _loadTflite();
@@ -154,7 +154,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
       Future.delayed(Duration.zero,(){
         _commonLevelModel.loadGameProfile();
-        _storyLevelModel.loadGameProfile();
+        storyLevelModel.loadGameProfile();
       });
     }
   }
@@ -213,7 +213,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           successLevelDotEvent();
           if (_gameMode == storyGame) {
             //故事模式并且进度没有满
-            _storyLevelModel.answerCorrect();
+            storyLevelModel.answerCorrect();
           } else {
             _normalLevelModel.answerCorrect();
           }
@@ -252,7 +252,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///返回按钮
-  void onTopBack(BuildContext context, String isBackHome) async {
+  Future onTopBack(BuildContext context, String isBackHome) async {
     umengEvent(name: "game_back");
     MusicPlayUtil.playButtonMusic(context);
     if (isShowTutorial) {
@@ -341,7 +341,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if(hintCount == 0){
       if (_gameMode == storyGame ) {
         //故事模式
-        _storyLevelModel.hintSuccess();
+        storyLevelModel.hintSuccess();
       } else {
         _normalLevelModel.hintSuccess();
       }
@@ -374,7 +374,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if(_gameMode == normalGame){
       _normalLevelModel.nextLevel();
     }else{
-      _storyLevelModel.nextLevel();
+      storyLevelModel.nextLevel();
     }
   }
 
