@@ -16,14 +16,15 @@ class GameLevelTitleWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Selector4<GameDrawAnswerModel, GameLevelTitleModel, GameDrawTipModel, GlobalModel,
-              Tuple5<String, String, String, int, bool>>(
-          selector: (context, answerModel, levelTitleModel, gameDrawTipModel, globalModel) => Tuple5(
+              Tuple6<String, String, String,dynamic, int, bool>>(
+          selector: (context, answerModel, levelTitleModel, gameDrawTipModel, globalModel) => Tuple6(
               answerModel.titleExplain,
               levelTitleModel.currentTipText,
               levelTitleModel.currentDetectAnswer,
+              levelTitleModel.minErrorIndex,
               gameDrawTipModel.drawStrokeNum,
               globalModel.isShowCartoon),
-          builder: (context, tuple5, child) => tuple5.item1.isEmpty
+          builder: (context, tuple, child) => tuple.item1.isEmpty
               ? SizedBox.shrink()
               : AnimatedSwitcher(
                   duration: Duration(milliseconds: 350),
@@ -33,9 +34,9 @@ class GameLevelTitleWidget extends StatelessWidget {
                         scale: animation,
                         child: child,
                       ),
-                  child: (tuple5.item2.isEmpty && tuple5.item3.isEmpty) || !tuple5.item5
+                  child: (tuple.item2.isEmpty && tuple.item3.isEmpty) || !tuple.item6
                       ? _LevelTitle(
-                          tuple5.item1,
+                          tuple.item1,
                         )
                       : SizedBox.shrink())),
     );
@@ -47,14 +48,15 @@ class GameCartoonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Selector4<GameDrawAnswerModel, GameLevelTitleModel, GameDrawTipModel, GlobalModel,
-              Tuple5<String, String, String, int, bool>>(
-          selector: (context, answerModel, levelTitleModel, gameDrawTipModel, globalModel) => Tuple5(
+              Tuple6<String, String, String, dynamic,int, bool>>(
+          selector: (context, answerModel, levelTitleModel, gameDrawTipModel, globalModel) => Tuple6(
               answerModel.titleExplain,
               levelTitleModel.currentTipText,
               levelTitleModel.currentDetectAnswer,
+              levelTitleModel.minErrorIndex,
               gameDrawTipModel.drawStrokeNum,
               globalModel.isShowCartoon),
-          builder: (context, tuple5, child) => AnimatedSwitcher(
+          builder: (context, tuple, child) => AnimatedSwitcher(
               duration: Duration(milliseconds: 225),
               reverseDuration: Duration(milliseconds: 150),
               switchInCurve: Curves.ease,
@@ -63,13 +65,13 @@ class GameCartoonWidget extends StatelessWidget {
                     child: child,
                     alignment: Alignment.topLeft,
                   ),
-              child: (tuple5.item2.isEmpty && tuple5.item3.isEmpty) || !tuple5.item5
+              child: (tuple.item2.isEmpty && tuple.item3.isEmpty)||tuple.item1.isEmpty || !tuple.item6
                   ? SizedBox.shrink()
                   : Container(
-                      key: ValueKey("$tuple5"),
+                      key: ValueKey("$tuple"),
                       alignment: Alignment.topLeft,
                       child: _CartoonMessage(
-                        Tuple2(tuple5.item2, tuple5.item3),
+                        Tuple2(tuple.item2, tuple.item3),
                       )))),
     );
   }

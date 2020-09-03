@@ -1,6 +1,9 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/cupertino.dart';
@@ -30,6 +33,7 @@ class StoryLevelModel {
       if (_model.storySchedule >= _model.gameStory.profileList.length) {
         ///最后一关
         _model.storyProvider.addMaterial(_model.gameStory.title, 0, hintCountConfig);
+        _saveCustomsPass(_model.customsPass);
       }
     });
   }
@@ -45,6 +49,7 @@ class StoryLevelModel {
     if (_model.storySchedule >= _model.gameStory.profileList.length) {
       ///最后一关
       _model.storyProvider.addMaterial(_model.gameStory.title, 0, hintCountConfig);
+      _saveCustomsPass(_model.customsPass);
 
       var gameEnd = await TranslationHelper.translationTitle(_model.context, _model.gameStory.endTitle);
       showTransitionAnim(_model.context, [gameEnd], () {
@@ -62,5 +67,14 @@ class StoryLevelModel {
 
   double calculateProgressLength(double width) {
       return (width / _model.gameStory.profileList.length) * _model.storySchedule;
+  }
+
+  void _saveCustomsPass(int pass) async {
+    var sp = await SpUtil.instance;
+    var defaultPasss = sp.get(SharedPreferencesKeys.storyCustomsPass) ?? 0;
+
+    if (pass == defaultPasss) {
+      sp.putInt(SharedPreferencesKeys.storyCustomsPass, pass + 1);
+    }
   }
 }

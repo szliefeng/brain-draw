@@ -1,7 +1,9 @@
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
+import 'package:provider/provider.dart';
 
 class CommonLevelModel {
   
@@ -31,12 +33,18 @@ class CommonLevelModel {
 
   void answerCorrectLocationError(){
     _model.gameLevelTitleModel.answerCorrectRangeError();
+    if(!Provider.of<GlobalModel>(_model.context,listen: false).isShowCartoon){
+      _model.gameDrawTipModel.showDrawTip(DrawTipStatus.correctButLocationWrong);
+    }
     _model.gameStatus = GameStatus.error;
     _model.refresh();
   }
   
   void answerError(List result, List allResult){
     _model.gameLevelTitleModel.answerError(result, allResult, _model);
+    if(!Provider.of<GlobalModel>(_model.context,listen: false).isShowCartoon){
+      _model.gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
+    }
     _model.gameStatus = GameStatus.error;
     _model.refresh();
   }

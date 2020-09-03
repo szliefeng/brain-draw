@@ -116,6 +116,7 @@ class LevelShowDialogHelper {
 
   static Future level5showTutorialDialog(bool openStory, BuildContext context) async {
     if (openStory && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog)) {
+      umengEvent(name: "show_tutorial_story_dialog");
       await showTutorialStoryDialog(context);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog);
     }

@@ -63,4 +63,5 @@ story_end_return,故事结束点击返回,0
 story_tutorial_go_play,故事引导弹窗去玩,0
 story_tutorial_close,故事引导弹窗关闭,0
 game_complete_go_story,游戏通关页面点击去故事模式,0
+show_tutorial_story_dialog,显示故事引导弹窗事件,0
 
