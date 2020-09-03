@@ -6,7 +6,7 @@
     <meta-data android:name="unity.splash-mode" android:value="0" />
     <meta-data android:name="unity.splash-enable" android:value="True" />
     <meta-data android:name="notch.config" android:value="portrait|landscape" />
-    <meta-data android:name="unity.build-id" android:value="04b4556b-0573-478c-a237-1621f9aae37a" />
+    <meta-data android:name="unity.build-id" android:value="9b99e662-040e-4d92-b3a1-1d848ddf8137" />
   </application>
   <uses-feature android:glEsVersion="0x00030000" />
   <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
