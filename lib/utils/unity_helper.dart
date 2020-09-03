@@ -9,6 +9,7 @@ typedef Error(String error);
 const String TYPE_SET_LEVEL_TITLE = "setLevelTitle";
 const String TYPE_COMPLETE = "complete";
 const String TYPE_ERROR_MESSAGE = "errorMessage";
+const String TYPE_SHOW = "show";
 
 class UnityHelper {
   UnityViewController _unityViewController;
@@ -17,16 +18,19 @@ class UnityHelper {
   VoidCallback _onSuccess;
   UpdateLevelTitle _onUpdateLevelTitle;
   Error _onError;
+  VoidCallback _onShow;
 
   UnityHelper({
     @required VoidCallback onCreate,
     @required VoidCallback onSuccess,
     @required UpdateLevelTitle onUpdateLevelTitle,
     Error onError,
+    @required VoidCallback onShow,
   })  : this._onCreate = onCreate,
         this._onSuccess = onSuccess,
         this._onUpdateLevelTitle = onUpdateLevelTitle,
-        this._onError = onError;
+        this._onError = onError,
+        this._onShow = onShow;
 
   void onCreate(UnityViewController controller) {
     debugPrint('unity create');
@@ -55,6 +59,9 @@ class UnityHelper {
       case TYPE_ERROR_MESSAGE:
         debugPrint('unity error $data');
         _onError?.call(data);
+        break;
+      case TYPE_SHOW:
+        _onShow?.call();
         break;
     }
   }

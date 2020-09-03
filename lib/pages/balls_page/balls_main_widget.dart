@@ -14,7 +14,7 @@ import 'package:provider/provider.dart';
 
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 
-import 'balls_unity_container.dart';
+import 'unity_container.dart';
 
 class BallsMainWidget extends StatefulWidget {
   final String isBackHome;
@@ -36,7 +36,7 @@ class _BallsMainWidgetState extends State<BallsMainWidget> with WidgetsBindingOb
           bottom: min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50),
           left: 0,
           right: 0,
-          child: BallsUnityContainer(),
+          child: UnityContainer(),
         ),
         Selector<GameModel, bool>(selector: (context, model) => model.isGameStatusCorrect, builder: (context, isShow, child) => GameCongratulationsWidget()),
         Align(

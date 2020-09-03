@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
@@ -9,6 +11,8 @@ const String TYPE_SET_LEVEL_TITLE = "setLevelTitle";
 const String TYPE_COMPLETE = "complete";
 const String TYPE_ERROR_MESSAGE = "errorMessage";
 
+int index = 0;
+
 class BallsLevelModel {
   GameModel _model;
 
@@ -16,12 +20,27 @@ class BallsLevelModel {
 
   UnityHelper unityHelper;
 
+  bool show = index == 0; //第一次Unity启动页直接显示，之后先隐藏
+
+  Timer _timer;
+
   BallsLevelModel(this._model) {
     unityHelper = UnityHelper(
       onCreate: () => unityHelper.startLevel(gameBallsBean.levelId),
       onSuccess: answerCorrect,
       onUpdateLevelTitle: loadingLevelTitle,
+      onShow: _show,
     );
+  }
+
+  void _show() {
+    _timer?.cancel();
+    //延时50再显示，避免闪黑屏
+    _timer = Timer(const Duration(milliseconds: 50), () {
+      index++;
+      show = true;
+      _model.refresh();
+    });
   }
 
   void loadGameProfile() {
@@ -47,7 +66,7 @@ class BallsLevelModel {
 
   ///下一关
   void nextLevel() {
-    if(_model.customsPass >= gameBallList.length - 1){
+    if (_model.customsPass >= gameBallList.length - 1) {
       showToast('没有了');
       Navigator.pop(_model.context);
       return;
@@ -64,5 +83,9 @@ class BallsLevelModel {
   void answerCorrect() async {
     _model.gameStatus = GameStatus.correct;
     _model.refresh();
+  }
+
+  void dispose() {
+    _timer?.cancel();
   }
 }
