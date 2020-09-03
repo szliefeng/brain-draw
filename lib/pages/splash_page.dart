@@ -16,6 +16,7 @@ import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_unity/flutter_unity.dart';
 import 'package:provider/provider.dart';
 
 class SplashPage extends StatefulWidget {
@@ -41,7 +42,7 @@ class _SplashPageState extends State<SplashPage> {
     UserDbManager().init();
     MusicPlayUtil.init();
 
-    Future.delayed(Duration(milliseconds: 2000), () async {
+    Future.delayed(Duration(milliseconds: 2500), () async {
       await _recordUserSplash();
 
       var spUtil = await SpUtil.instance;
@@ -101,7 +102,11 @@ class _SplashPageState extends State<SplashPage> {
                 )
               ],
             ),
-          )
+          ),
+          Opacity(
+            opacity: 0,
+            child: UnityView(),
+          ),
         ],
       ),
     );

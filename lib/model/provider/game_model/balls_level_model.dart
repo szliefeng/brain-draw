@@ -11,8 +11,6 @@ const String TYPE_SET_LEVEL_TITLE = "setLevelTitle";
 const String TYPE_COMPLETE = "complete";
 const String TYPE_ERROR_MESSAGE = "errorMessage";
 
-int index = 0;
-
 class BallsLevelModel {
   GameModel _model;
 
@@ -20,7 +18,7 @@ class BallsLevelModel {
 
   UnityHelper unityHelper;
 
-  bool show = index == 0; //第一次Unity启动页直接显示，之后先隐藏
+  bool show = false; //第一次Unity启动页直接显示，之后先隐藏
 
   Timer _timer;
 
@@ -37,7 +35,6 @@ class BallsLevelModel {
     _timer?.cancel();
     //延时50再显示，避免闪黑屏
     _timer = Timer(const Duration(milliseconds: 50), () {
-      index++;
       show = true;
       _model.refresh();
     });
