@@ -1,3 +1,4 @@
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/utils/unity_helper.dart';
@@ -11,21 +12,13 @@ const String TYPE_ERROR_MESSAGE = "errorMessage";
 class BallsLevelModel {
   GameModel _model;
 
-  UnityHelper unityHelper;
+  GameBallsBean gameBallsBean;
 
-  var _levelList = [
-    'Level_1',
-    'Level_2',
-    'Level_3',
-    'Level_4',
-    'Level_5',
-    'Level_6',
-  ];
-  var _index = 0;
+  UnityHelper unityHelper;
 
   BallsLevelModel(this._model) {
     unityHelper = UnityHelper(
-      onCreate: () => unityHelper.startLevel(_levelList[_index]),
+      onCreate: () => unityHelper.startLevel(gameBallsBean.levelId),
       onSuccess: answerCorrect,
       onUpdateLevelTitle: loadingLevelTitle,
     );
@@ -37,16 +30,13 @@ class BallsLevelModel {
 
   ///加载标题
   void loadingLevelTitle(String title) {
-    debugPrint('loadingLevelTitle  $title');
     _model.gameDrawAnswerModel.titleExplain = title;
-    _model.refresh();
-    debugPrint("balls loading LevelTitle");
+    _model.gameDrawAnswerModel.refresh();
   }
 
   ///底部按钮清除
   void bottomClear() {
-    debugPrint("balls clear");
-    unityHelper.reset(_levelList[_index]);
+    unityHelper.reset(gameBallsBean.levelId);
   }
 
   ///提示成功
@@ -57,24 +47,22 @@ class BallsLevelModel {
 
   ///下一关
   void nextLevel() {
-    debugPrint("nextLevel");
+    if(_model.customsPass >= gameBallList.length - 1){
+      showToast('没有了');
+      Navigator.pop(_model.context);
+      return;
+    }
 
     _model.hintCount = ballsCountConfig;
     _model.gameStatus = GameStatus.normal;
     _model.loadGameProfile(level: _model.customsPass + 1);
 
-    if (_index > _levelList.length - 1) {
-      showToast('没有了');
-      return;
-    }
-    _index++;
-    unityHelper.nextLevel(_levelList[_index]);
+    unityHelper.nextLevel(gameBallsBean.levelId);
   }
 
   ///回答正确
   void answerCorrect() async {
     _model.gameStatus = GameStatus.correct;
     _model.refresh();
-    debugPrint("answerCorrect");
   }
 }

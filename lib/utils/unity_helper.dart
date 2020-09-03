@@ -60,11 +60,11 @@ class UnityHelper {
   }
 
   void startLevel(String levelId) {
-    _unityViewController.send('GameManager', 'StartLevel', json.encode({'levelId': levelId}));
+    _unityViewController?.send('GameManager', 'StartLevel', json.encode({'levelId': levelId}));
   }
 
   void reset(String levelId) {
-    _unityViewController.send('GameManager', 'StartLevel', json.encode({'levelId': levelId}));
+    _unityViewController?.send('GameManager', 'StartLevel', json.encode({'levelId': levelId}));
   }
 
   void nextLevel(String levelId) {

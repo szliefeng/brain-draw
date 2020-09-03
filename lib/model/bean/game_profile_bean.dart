@@ -72,6 +72,23 @@ class GameStoryBean{
   GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle});
 }
 
+///球球模式
+class GameBallsBean{
+  final String levelId;
+  final String umengTag;
+
+  GameBallsBean(this.levelId, {this.umengTag});
+}
+
+final UnmodifiableListView<GameBallsBean> gameBallList = UnmodifiableListView<GameBallsBean>([
+  GameBallsBean('Level_1'),
+  GameBallsBean('Level_2'),
+  GameBallsBean('Level_3'),
+  GameBallsBean('Level_4'),
+  GameBallsBean('Level_5'),
+  GameBallsBean('Level_6'),
+]);
+
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
   GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end",
       profileList: [
@@ -203,3 +220,4 @@ final UnmodifiableListView<GameProfileBean> gameNormalList = UnmodifiableListVie
 //  GameProfileBean(["cup", "mug"], "cup", "assets/animations/cup.flr", RectScope(167, 119, 176, 176), "assets/answers/cup.png", Color(0xffFFB616)),
 //  GameProfileBean(["wine glass"], "wine_glass", "assets/animations/wine_glass_normal.png", RectScope(92, 162, 255, 255), "assets/answers/wine_glass.png", Color(0xffFF2B73)),
 ]);
+

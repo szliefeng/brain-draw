@@ -156,7 +156,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }else if(_gameMode == ballsMode){
       if(level != null){
         _customsPass = level;
+      }else{
+        //获取上次玩到第几关
+        _customsPass = 0;
       }
+
+      ballsLevelModel.gameBallsBean = gameBallList[_customsPass];
+
       hintCount = ballsCountConfig;
       notifyListeners();
 

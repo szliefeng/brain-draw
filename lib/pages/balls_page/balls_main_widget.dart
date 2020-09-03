@@ -38,9 +38,7 @@ class _BallsMainWidgetState extends State<BallsMainWidget> with WidgetsBindingOb
           right: 0,
           child: BallsUnityContainer(),
         ),
-        Selector<GameModel, bool>(
-            selector: (context, model) => model.isGameStatusCorrect,
-            builder: (context, isShow, child) => GameCongratulationsWidget()),
+        Selector<GameModel, bool>(selector: (context, model) => model.isGameStatusCorrect, builder: (context, isShow, child) => GameCongratulationsWidget()),
         Align(
           alignment: Alignment.topCenter,
           child: GameTopBarWidget(widget.isBackHome),
@@ -61,9 +59,7 @@ class _BallsMainWidgetState extends State<BallsMainWidget> with WidgetsBindingOb
         Positioned(
           bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
           right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
-          child: Selector<GlobalModel, int>(
-              selector: (context, model) => model.tipCount,
-              builder: (context, tipCount, child) => GameHintChangeWidget()),
+          child: Selector<GlobalModel, int>(selector: (context, model) => model.tipCount, builder: (context, tipCount, child) => GameHintChangeWidget()),
         ),
         GamePenAnimationWidget(),
       ],
