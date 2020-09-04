@@ -15,6 +15,15 @@ class HomeModel extends ChangeNotifier{
     notifyListeners();
   }
 
+  int _currentTab = 0;
+
+  int get currentTab => _currentTab;
+
+  void setCurrentTab(int index){
+    this._currentTab = index;
+    notifyListeners();
+  }
+
   Future startPlay(BuildContext context) async {
     umengEvent(name: "click_play");
     MusicPlayUtil.playButtonMusic(context);

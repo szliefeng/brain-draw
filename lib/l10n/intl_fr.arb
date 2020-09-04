@@ -120,5 +120,9 @@
   "playAgain": "Rejouer",
   "whetherToOpenTheStoryMode": "Que ce soit pour ouvrir le mode histoire?",
   "yes": "Oui",
-  "no": "Non"
+  "no": "Non",
+  "continueToPlay": "Continuer le jeu",
+  "exitGame": "Quitter le jeu",
+  "cartoon": "animés",
+  "sometimesImRightAndSometimesImWrong": "Parfois j'ai raison et parfois j'ai tort"
 }

@@ -46,9 +46,9 @@ android {
         versionName '0.10.1'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
-//        ndk {
-//            abiFilters "armeabi-v7a", "arm64-v8a"
-//        }
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a"
+        }
     }
 
 

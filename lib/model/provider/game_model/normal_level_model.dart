@@ -29,8 +29,9 @@ class NormalLevelModel {
     //当在第10关的时候要弹出一个去评价的弹窗。
     LevelShowDialogHelper.level10showRatingDialog(_model.customsPass, _model.context);
 
-    if((_model.customsPass + 1) == int.tryParse(_model.remoteConfigModel.tutorialStory[0])){
-      LevelShowDialogHelper.level5showTutorialDialog(_model.remoteConfigModel.tutorialStory[1] == "true", _model.context);
+    if ((_model.customsPass + 1) == int.tryParse(_model.remoteConfigModel.tutorialStory[0])) {
+      LevelShowDialogHelper.level5showTutorialDialog(
+          _model.remoteConfigModel.tutorialStory[1] == "true", _model.context);
     }
 
     //当在第6关的时候弹出一个统计用户选择模式的弹窗。
@@ -42,6 +43,8 @@ class NormalLevelModel {
 
     //第一关
     LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer);
+
+    _model.gameLevelTitleModel.showCartoonsDefaultDiscourse(_model);
 
     //配置特定关卡弹出的奖励label
     if (_model.hintCount == hintCountConfig) {

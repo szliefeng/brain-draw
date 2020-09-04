@@ -68,7 +68,7 @@
   "store": "TIENDA",
   "buy": "compra",
   "noAds": "Sin anuncios",
-  "skip": "SKIP",
+  "skip": "Omitir",
   "wrongAnswer": "¡Respuesta incorrecta!",
   "correctButWrongLocation": "¡Ubicación correcta pero incorrecta!",
   "Takes1PropsToSkipLevel": "Se necesitan {count} accesorios para saltar \nel nivel",
@@ -120,5 +120,9 @@
   "playAgain": "Reproducir de nuevo",
   "whetherToOpenTheStoryMode": "¿Abrir el modo historia?",
   "yes": "si",
-  "no": "No"
+  "no": "No",
+  "continueToPlay": "Continua el juego",
+  "exitGame": "Salir del juego",
+  "cartoon": "Dibujos",
+  "sometimesImRightAndSometimesImWrong": "A veces tengo razón y a veces me equivoco"
 }

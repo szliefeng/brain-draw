@@ -160,6 +160,7 @@ flutter:
     - assets/images/game_top_bar_princess_progress.png
     - assets/images/mode_select_robot.png
     - assets/images/reward_label_bg.png
+    - assets/images/home_bottom_bar_main_line_on.png
     - assets/images/game_complete_under_development.png
     - assets/images/mode_select_alpaca.png
     - assets/images/game_setting_bg.png
@@ -200,7 +201,6 @@ flutter:
     - assets/images/store_bg.png
     - assets/images/rating_dialog_bg.png
     - assets/images/no_more_tips.png
-    - assets/images/home_bottom_bar_main_line.png
     - assets/images/sign_in_bg.png
     - assets/images/level_list_stay.png
     - assets/images/home_top_bar_signin.png

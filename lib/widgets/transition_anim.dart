@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:animated_text_kit/animated_text_kit.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
@@ -185,7 +186,7 @@ class _TransitionAnimState extends State<TransitionAnim> with TickerProviderStat
       child: Padding(
           padding: EdgeInsets.all(16),
           child: Text(
-            "skip",
+            S.of(context).skip,
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,

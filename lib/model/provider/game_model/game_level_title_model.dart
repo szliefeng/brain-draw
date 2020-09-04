@@ -25,6 +25,17 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   GameLevelTitleModel(this.context);
 
+  void showCartoonsDefaultDiscourse(GameModel model) async {
+    if ((model.customsPass == 2 || model.customsPass == 14) &&
+        !await AdjustHelper.onlyOnceSp("DefaultDiscourse_${model.customsPass}")) {
+      currentTipText = S.of(context).sometimesImRightAndSometimesImWrong;
+      notifyListeners();
+
+      AdjustHelper.setOnlyOnceSp("DefaultDiscourse_${model.customsPass}");
+      _delayHideLevelTip();
+    }
+  }
+
   void initTitleData() {
     currentTipText = "";
     currentDetectAnswer = "";
@@ -36,11 +47,9 @@ class GameLevelTitleModel extends ChangeNotifier {
   void answerCorrectRangeError() {
     ///表示答案正确范围错误
     currentTipText = S.of(context).correctButWrongLocation;
-    _changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {
-      currentTipText = "";
-      notifyListeners();
-    });
     notifyListeners();
+
+    _delayHideLevelTip();
   }
 
   ///答案错误
@@ -57,6 +66,10 @@ class GameLevelTitleModel extends ChangeNotifier {
     }
     notifyListeners();
 
+    _delayHideLevelTip();
+  }
+
+  void _delayHideLevelTip() {
     _changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {
       currentTipText = "";
       currentDetectAnswer = "";
@@ -67,7 +80,8 @@ class GameLevelTitleModel extends ChangeNotifier {
   ///显示超过多少的标签
   void showMoreThanLabel(int customsPass) async {
     ///弹出超过多少比例的标签
-    if (levelPlayerData.containsKey(customsPass + 1) && !await AdjustHelper.onlyOnceSp("more_than_${customsPass + 1}")) {
+    if (levelPlayerData.containsKey(customsPass + 1) &&
+        !await AdjustHelper.onlyOnceSp("more_than_${customsPass + 1}")) {
       moreThanLabel = "${levelPlayerData[customsPass + 1]}%";
       _moreThanTimer = Timer(Duration(seconds: 3), () {
         moreThanLabel = "";

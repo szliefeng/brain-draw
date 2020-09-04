@@ -723,10 +723,10 @@ class S {
     );
   }
 
-  /// `SKIP`
+  /// `Skip`
   String get skip {
     return Intl.message(
-      'SKIP',
+      'Skip',
       name: 'skip',
       desc: '',
       args: [],
@@ -1248,6 +1248,46 @@ class S {
     return Intl.message(
       'No',
       name: 'no',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue game`
+  String get continueToPlay {
+    return Intl.message(
+      'Continue game',
+      name: 'continueToPlay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Exit game`
+  String get exitGame {
+    return Intl.message(
+      'Exit game',
+      name: 'exitGame',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cartoons`
+  String get cartoon {
+    return Intl.message(
+      'Cartoons',
+      name: 'cartoon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sometimes I'm right and sometimes I'm wrong`
+  String get sometimesImRightAndSometimesImWrong {
+    return Intl.message(
+      'Sometimes I\'m right and sometimes I\'m wrong',
+      name: 'sometimesImRightAndSometimesImWrong',
       desc: '',
       args: [],
     );

@@ -91,19 +91,22 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
           bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
           child: GameBottomOperateWidget(),
         ),
+        Positioned(
+            left: 40,
+            right: 40,
+            top: 58,
+            child: SafeArea(
+              child: GameLevelTitleWidget(),
+            )),
         Align(
           alignment: Alignment.topCenter,
           child: GameTopBarWidget(widget.isBackHome),
         ),
-        Align(
-            alignment: Alignment.topCenter,
-            child: Padding(
-              padding: EdgeInsets.only(left: 40, right: 40, top: 54),
-              child: GameLevelTitleWidget(),
-            )),
-        Align(
-            alignment: Alignment.topLeft,
-            child: Padding(padding: EdgeInsets.only(left: 55, right: 100, top: 54), child: GameCartoonWidget())),
+        Positioned(
+            left: 50,
+            right: MediaQuery.of(context).size.width / 4,
+            top: 50,
+            child: SafeArea(child: GameCartoonWidget())),
         Align(
           alignment: Alignment.topCenter,
           child: Padding(

@@ -120,5 +120,9 @@
   "playAgain": "もう一度再生",
   "whetherToOpenTheStoryMode": "ストーリーモードを開くかどうか？",
   "yes": "はい",
-  "no": "番号"
+  "no": "番号",
+  "continueToPlay": "ゲームを続ける",
+  "exitGame": "ゲームを終了",
+  "cartoon": "画像",
+  "sometimesImRightAndSometimesImWrong": "時々私は正しく、時々私は間違っています"
 }

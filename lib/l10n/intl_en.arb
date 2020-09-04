@@ -68,7 +68,7 @@
   "store": "STORE",
   "buy": "BUY",
   "noAds": "No ads",
-  "skip": "SKIP",
+  "skip": "Skip",
   "wrongAnswer": "Wrong answer!",
   "correctButWrongLocation": "Correct, but wrong location!",
   "Takes1PropsToSkipLevel": "It takes {count} props to skip\nthe level",
@@ -120,5 +120,9 @@
   "playAgain": "Play again",
   "whetherToOpenTheStoryMode": "Whether to open the story mode?",
   "yes": "Yes",
-  "no": "No"
+  "no": "No",
+  "continueToPlay": "Continue game",
+  "exitGame": "Exit game",
+  "cartoon": "Cartoons",
+  "sometimesImRightAndSometimesImWrong": "Sometimes I'm right and sometimes I'm wrong"
 }

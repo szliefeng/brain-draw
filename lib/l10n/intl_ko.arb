@@ -120,5 +120,9 @@
   "playAgain": "다시 재생",
   "whetherToOpenTheStoryMode": "스토리 모드를 열지?",
   "yes": "예",
-  "no": "아니"
+  "no": "아니",
+  "continueToPlay": "게임 계속",
+  "exitGame": "게임 종료",
+  "cartoon": "만화",
+  "sometimesImRightAndSometimesImWrong": "때로는 내가 옳고 때로는 내가 틀렸어"
 }

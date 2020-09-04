@@ -120,5 +120,9 @@
   "playAgain": "再玩一次",
   "whetherToOpenTheStoryMode": "是否打开故事模式？",
   "yes": "是",
-  "no": "不是"
+  "no": "不是",
+  "continueToPlay": "继续游戏",
+  "exitGame": "退出游戏",
+  "cartoon": "卡通",
+  "sometimesImRightAndSometimesImWrong": "有时候我是对的，有时候我是错的"
 }

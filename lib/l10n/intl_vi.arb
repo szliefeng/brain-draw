@@ -120,5 +120,9 @@
   "playAgain": "Chơi lại",
   "whetherToOpenTheStoryMode": "Có mở chế độ câu chuyện không?",
   "yes": "Đúng",
-  "no": "Không"
+  "no": "Không",
+  "continueToPlay": "Tiếp tục trò chơi",
+  "exitGame": "Thoát trò chơi",
+  "cartoon": "hình ảnh",
+  "sometimesImRightAndSometimesImWrong": "Đôi khi tôi đúng và đôi khi tôi sai"
 }

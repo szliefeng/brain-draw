@@ -108,10 +108,10 @@ class _ExitGame extends StatelessWidget {
       child: Container(
         width: 250,
         height: 55,
-        alignment: Alignment.center,
+        alignment: Alignment(0.0,-0.2),
         decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoryEndSelectBg))),
         child: StrokeTextWidget(
-          text: "Go away",
+          text: S.of(context).exitGame,
           fontSize: 22,
           fontFamily: getFamilyName(context),
           fontWeight: getFontWeight(context),
@@ -134,10 +134,10 @@ class _ContinuePlay extends StatelessWidget {
       child: Container(
         width: 250,
         height: 55,
-        alignment: Alignment.center,
+        alignment: Alignment(0.0,-0.2),
         decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoryEndSelectGreenBg))),
         child: StrokeTextWidget(
-          text: "Continue to play",
+          text: S.of(context).continueToPlay,
           fontSize: 22,
           fontFamily: getFamilyName(context),
           fontWeight: getFontWeight(context),
@@ -232,7 +232,7 @@ class _SettingCartoon extends StatelessWidget {
                   ),
                   SizedBox(height: 9),
                   Text(
-                    "cartoon",
+                    S.of(context).cartoon,
                     style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
                   )
                 ],

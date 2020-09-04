@@ -59,7 +59,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "default_rewarded_num" : 2,
       "open_mode_statistics" : false,
       "title_tip_mode" : 2,
-      "tutorial_story":"5_false"
+      "tutorial_story":"5_false",
     });
     try {
       await _remoteConfig.fetch();

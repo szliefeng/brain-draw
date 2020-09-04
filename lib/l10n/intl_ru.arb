@@ -120,5 +120,9 @@
   "playAgain": "Играть снова",
   "whetherToOpenTheStoryMode": "Стоит ли открывать режим истории?",
   "yes": "да",
-  "no": "Нет"
+  "no": "Нет",
+  "continueToPlay": "Продолжить игру",
+  "exitGame": "Выйти из игры",
+  "cartoon": "картина",
+  "sometimesImRightAndSometimesImWrong": "Иногда я прав, а иногда ошибаюсь"
 }
