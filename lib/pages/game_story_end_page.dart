@@ -136,8 +136,8 @@ class _StoryEndPage2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      key: key,
-      constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 252 * 1.1),
+      alignment: Alignment.center,
+      constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 335 * 1.1),
       child: AspectRatio(
         aspectRatio: 306 / 252,
         child: Material(
