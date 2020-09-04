@@ -96,44 +96,47 @@ class _StoryItemState extends State<StoryItem> {
     var model = Provider.of<StoryListModel>(context, listen: false);
 
     return model.isLockStory(widget.index)
-        ? AspectRatio(
-            aspectRatio: 297 / 280,
-            child: Stack(
-              fit: StackFit.expand,
-              children: <Widget>[
-                Container(
-                  alignment: Alignment.center,
-                  child: FractionallySizedBox(
-                    widthFactor: 257 / 297,
-                    heightFactor: 203 / 280,
-                    child: Material(
-                      color: Colors.transparent,
-                      clipBehavior: Clip.antiAlias,
-                      shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4),
-                      child:
-                          MaterialView(GameHelper.getGameProfileBean(model.getScheduleAnimation(widget.index)), false),
-                    ),
-                  ),
-                ),
-                Positioned.fill(child: Image.asset(R.assetsImagesStoryItemLockBg)),
-                Align(
-                  alignment: Alignment.topCenter,
-                  child: Container(
-                    height: 46,
+        ? Padding(
+            padding: EdgeInsets.only(bottom: 50),
+            child: AspectRatio(
+              aspectRatio: 297 / 280,
+              child: Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  Container(
                     alignment: Alignment.center,
-                    child: FutureBuilder(
-                      future: TranslationHelper.translationTitle(context, gameStoryList[widget.index].title),
-                      initialData: "",
-                      builder: (context, builder) => StrokeTextWidget(
-                        text: builder.hasData ? builder.data : "",
-                        fontSize: 21,
-                        secondColor: Color(0xffFFCB20),
-                        strokeWidth: 3,
+                    child: FractionallySizedBox(
+                      widthFactor: 257 / 297,
+                      heightFactor: 203 / 280,
+                      child: Material(
+                        color: Colors.transparent,
+                        clipBehavior: Clip.antiAlias,
+                        shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4),
+                        child: MaterialView(
+                            GameHelper.getGameProfileBean(model.getScheduleAnimation(widget.index)), false),
                       ),
                     ),
                   ),
-                ),
-              ],
+                  Positioned.fill(child: Image.asset(R.assetsImagesStoryItemLockBg)),
+                  Align(
+                    alignment: Alignment.topCenter,
+                    child: Container(
+                      height: 46,
+                      alignment: Alignment.center,
+                      child: FutureBuilder(
+                        future: TranslationHelper.translationTitle(context, gameStoryList[widget.index].title),
+                        initialData: "",
+                        builder: (context, builder) => StrokeTextWidget(
+                          text: builder.hasData ? builder.data : "",
+                          fontSize: 21,
+                          secondColor: Color(0xffFFCB20),
+                          strokeWidth: 3,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           )
         : Container(

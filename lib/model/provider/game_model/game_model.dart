@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
@@ -73,6 +74,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///当前游戏模式
   int _gameMode = normalGame;
+
+  AudioPlayer player;
 
   ///故事进度
   int storySchedule = 0;

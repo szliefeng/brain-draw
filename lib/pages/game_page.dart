@@ -45,7 +45,6 @@ class GamePage extends StatefulWidget {
 }
 
 class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
-  AudioPlayer _player;
 
   final _globalKey = GlobalKey();
 
@@ -56,13 +55,13 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
     MusicPlayUtil.playBackgroundMusic(context).then((player) {
-      _player = player;
+      Provider.of<GameModel>(context,listen: false).player = player;
     });
   }
 
   @override
   void dispose() {
-    _player?.release();
+    Provider.of<GameModel>(context,listen: false).player?.release();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -70,9 +69,9 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
-      _player?.pause();
+      Provider.of<GameModel>(context,listen: false).player?.pause();
     } else if (state == AppLifecycleState.resumed) {
-      _player?.resume();
+      Provider.of<GameModel>(context,listen: false).player?.resume();
     }
     super.didChangeAppLifecycleState(state);
   }

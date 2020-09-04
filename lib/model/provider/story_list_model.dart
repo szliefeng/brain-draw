@@ -11,8 +11,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
 
-class StoryListModel extends ChangeNotifier{
-
+class StoryListModel extends ChangeNotifier {
   int _customPass = 0;
 
   int get customPass => _customPass;
@@ -29,7 +28,7 @@ class StoryListModel extends ChangeNotifier{
     initData(true);
   }
 
-  void initData(bool isJump)async{
+  void initData(bool isJump) async {
     var sp = await SpUtil.instance;
     _customPass = sp.getInt(SharedPreferencesKeys.storyCustomsPass) ?? 0;
 
@@ -39,41 +38,42 @@ class StoryListModel extends ChangeNotifier{
     notifyListeners();
   }
 
-  bool isLockStory(int index){
-    return index<= _customPass;
+  bool isLockStory(int index) {
+    return index <= _customPass;
   }
 
-  GameProfileBean getScheduleAnimation(int index){
+  GameProfileBean getScheduleAnimation(int index) {
     var story = gameStoryList[index];
 
-    if(_storyList == null){
+    debugPrint("list --> ${_storyList.length}");
+
+    if (_storyList == null) {
       return story.profileList[0];
     }
 
-    var firstWhere = _storyList.firstWhere((element) => element.title == story.title);
-    if(firstWhere == null){
+    var firstWhere = _storyList.firstWhere((element) => element.title == story.title, orElse: () => null);
+    if (firstWhere == null) {
       return story.profileList[0];
-    }else{
+    } else {
       return story.profileList[firstWhere.schedule];
     }
   }
 
-  void clickStoryItem(int index)async{
+  void clickStoryItem(int index) async {
     MusicPlayUtil.playButtonMusic(_context);
-    if(!isLockStory(index)){
+    if (!isLockStory(index)) {
       return;
     }
 
     var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title);
-    if(firstWhere == null || firstWhere.schedule == 0){
+    if (firstWhere == null || firstWhere.schedule == 0) {
       var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle);
 
-      showTransitionAnim(_context, [gameStart], (){
-        PageConfig.instance.startGamePage(_context,selectLevel: index, gameStory: storyGame);
+      showTransitionAnim(_context, [gameStart], () {
+        PageConfig.instance.startGamePage(_context, selectLevel: index, gameStory: storyGame);
       });
-    }else{
-      PageConfig.instance.startGamePage(_context,selectLevel: index, gameStory: storyGame);
+    } else {
+      PageConfig.instance.startGamePage(_context, selectLevel: index, gameStory: storyGame);
     }
   }
-
 }

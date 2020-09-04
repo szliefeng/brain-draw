@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -12,13 +13,16 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Future showGameSettingDialog(BuildContext context, {VoidCallback exitGameCall}) {
+Future showGameSettingDialog(BuildContext context,
+    {AudioPlayer player, VoidCallback playMusic, VoidCallback exitGameCall}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_game_setting",
     context: context,
     builder: (context) => WillPopScope(
       child: _GameSettingDialog(
+        player: player,
+        playMusic: playMusic,
         exitGameCall: exitGameCall,
       ),
       onWillPop: () async => false,
@@ -27,10 +31,13 @@ Future showGameSettingDialog(BuildContext context, {VoidCallback exitGameCall}) 
 }
 
 class _GameSettingDialog extends StatefulWidget {
-
   final VoidCallback exitGameCall;
 
-  _GameSettingDialog({this.exitGameCall});
+  final VoidCallback playMusic;
+
+  final AudioPlayer player;
+
+  const _GameSettingDialog({this.playMusic, this.exitGameCall, this.player});
 
   @override
   __GameSettingDialogState createState() => __GameSettingDialogState();
@@ -61,7 +68,10 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                _SettingMusic(),
+                                _SettingMusic(
+                                  player: widget.player,
+                                  playMusic: widget.playMusic,
+                                ),
                                 SizedBox(width: 30),
                                 _SettingVibration(),
                                 SizedBox(width: 30),
@@ -76,7 +86,10 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                         ),
                         Expanded(
                           flex: 3,
-                          child: Center(child: _ExitGame(exitGameCall: widget.exitGameCall,)),
+                          child: Center(
+                              child: _ExitGame(
+                            exitGameCall: widget.exitGameCall,
+                          )),
                         ),
                         SizedBox(height: 16),
                       ],
@@ -91,7 +104,6 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
 }
 
 class _ExitGame extends StatelessWidget {
-
   final VoidCallback exitGameCall;
 
   const _ExitGame({this.exitGameCall});
@@ -108,7 +120,7 @@ class _ExitGame extends StatelessWidget {
       child: Container(
         width: 250,
         height: 55,
-        alignment: Alignment(0.0,-0.2),
+        alignment: Alignment(0.0, -0.2),
         decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoryEndSelectBg))),
         child: StrokeTextWidget(
           text: S.of(context).exitGame,
@@ -134,7 +146,7 @@ class _ContinuePlay extends StatelessWidget {
       child: Container(
         width: 250,
         height: 55,
-        alignment: Alignment(0.0,-0.2),
+        alignment: Alignment(0.0, -0.2),
         decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoryEndSelectGreenBg))),
         child: StrokeTextWidget(
           text: S.of(context).continueToPlay,
@@ -148,6 +160,12 @@ class _ContinuePlay extends StatelessWidget {
 }
 
 class _SettingMusic extends StatelessWidget {
+  final AudioPlayer player;
+
+  final VoidCallback playMusic;
+
+  const _SettingMusic({this.player, this.playMusic});
+
   @override
   Widget build(BuildContext context) {
     return Selector<GlobalModel, bool>(
@@ -157,6 +175,9 @@ class _SettingMusic extends StatelessWidget {
                 umengEvent(name: "setting_play_music", label: "${!isPlay}");
                 if (!isPlay) {
                   MusicPlayUtil.playButtonMusic2(context);
+                  player?.resume();
+                } else {
+                  player?.pause();
                 }
                 Provider.of<GlobalModel>(context, listen: false).isPlayMusic = !isPlay;
               },

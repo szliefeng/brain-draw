@@ -81,7 +81,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
     GameProfileBean(["ladder",],"princess_ladder","assets/story/princess_ladder_normal.png",RectScope(104, 151, 254, 254),"assets/story/princess_ladder.png",Color(0xffCC9C62)),
 
     GameProfileBean(["bow",],"princess_bow","assets/story/princess_bow_normal.png",RectScope(134, 142, 176, 176),"assets/story/princess_bow.png",Color(0xff976B56)),
-    GameProfileBean(["horse",],"princess_horse","assets/story/princess_horse_normal.png",RectScope(71, 136, 254, 254),"assets/story/princess_bonfire.png",Color(0xffA1654C)),
+    GameProfileBean(["horse",],"princess_horse","assets/story/princess_horse_normal.png",RectScope(71, 136, 254, 254),"assets/story/princess_horse.png",Color(0xffA1654C)),
     GameProfileBean(["rabbit",],"princess_rabbit","assets/story/princess_rabbit_normal.png",RectScope(44, 224, 176, 176),"assets/story/princess_rabbit.png",Color(0xffFFFEEC),rangeTextColor: Colors.black),
     GameProfileBean(["bonfire",],"princess_bonfire","assets/story/princess_bonfire_normal.png",RectScope(25, 229, 180, 180),"assets/story/princess_bonfire.png",Color(0xffFF963B)),
   ]),

@@ -1,3 +1,4 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
@@ -8,13 +9,13 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
-import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class GameTopBarWidget extends StatelessWidget {
   final String isBackHome;
+
 
   GameTopBarWidget(this.isBackHome);
 
@@ -53,13 +54,13 @@ class GameTopBarWidget extends StatelessWidget {
                       width: 16,
                     ),
                     Expanded(child: model.gameMode == storyGame ? _GameTopBarProgress() : Container()),
-                    if(isShowCartoon)
-                    Align(
-                      alignment: Alignment(0.0, -0.25),
-                      child: _GameTopBarSetting(
-                        isBackHome: isBackHome,
+                    if (isShowCartoon)
+                      Align(
+                        alignment: Alignment(0.0, -0.25),
+                        child: _GameTopBarSetting(
+                          isBackHome: isBackHome,
+                        ),
                       ),
-                    ),
                     SizedBox(width: 16),
                     Align(alignment: Alignment(0.0, -0.55), child: StoreNumWidget(isClick: true)),
                   ],
@@ -169,8 +170,12 @@ class _GameTopBarSetting extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () {
-        showGameSettingDialog(context, exitGameCall: () {
+        showGameSettingDialog(context,player: Provider.of<GameModel>(context, listen: false).player, exitGameCall: () {
           Provider.of<GameModel>(context, listen: false).onTopBack(context, isBackHome);
+        },playMusic: (){
+          MusicPlayUtil.playBackgroundMusic(context).then((player) {
+            Provider.of<GameModel>(context,listen: false).player = player;
+          });
         });
       },
       child: Padding(
