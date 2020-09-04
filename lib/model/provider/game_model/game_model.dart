@@ -393,6 +393,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   @override
   void dispose() {
     timer?.cancel();
+    player?.release();
     super.dispose();
   }
 

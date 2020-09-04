@@ -173,9 +173,7 @@ class _GameTopBarSetting extends StatelessWidget {
         showGameSettingDialog(context,player: Provider.of<GameModel>(context, listen: false).player, exitGameCall: () {
           Provider.of<GameModel>(context, listen: false).onTopBack(context, isBackHome);
         },playMusic: (){
-          MusicPlayUtil.playBackgroundMusic(context).then((player) {
-            Provider.of<GameModel>(context,listen: false).player = player;
-          });
+
         });
       },
       child: Padding(

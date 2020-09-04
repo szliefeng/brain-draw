@@ -145,7 +145,6 @@ class _CartoonMessage extends StatelessWidget {
               style: TextStyle(
                 color: Color(0xff2B2B2B),
                 fontSize: 14,
-                height: 0.9,
                 fontWeight: getTitleFontWeight(context),
                 fontFamily: getTitleFamilyName(context),
               ),
@@ -155,7 +154,6 @@ class _CartoonMessage extends StatelessWidget {
               style: TextStyle(
                 color: Colors.red,
                 fontSize: 14,
-                height: 0.9,
                 fontWeight: getTitleFontWeight(context),
                 fontFamily: getTitleFamilyName(context),
               ),

@@ -45,8 +45,6 @@ class StoryListModel extends ChangeNotifier {
   GameProfileBean getScheduleAnimation(int index) {
     var story = gameStoryList[index];
 
-    debugPrint("list --> ${_storyList.length}");
-
     if (_storyList == null) {
       return story.profileList[0];
     }
@@ -65,7 +63,7 @@ class StoryListModel extends ChangeNotifier {
       return;
     }
 
-    var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title);
+    var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title,orElse: () => null);
     if (firstWhere == null || firstWhere.schedule == 0) {
       var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle);
 

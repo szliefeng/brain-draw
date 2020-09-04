@@ -61,7 +61,6 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
 
   @override
   void dispose() {
-    Provider.of<GameModel>(context,listen: false).player?.release();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

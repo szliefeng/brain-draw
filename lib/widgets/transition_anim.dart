@@ -189,7 +189,7 @@ class _TransitionAnimState extends State<TransitionAnim> with TickerProviderStat
             S.of(context).skip,
             style: TextStyle(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 14,
               fontWeight: FontWeight.bold
             ),
           )),
