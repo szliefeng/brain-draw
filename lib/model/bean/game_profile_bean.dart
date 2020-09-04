@@ -80,12 +80,10 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
     GameProfileBean(["cannon",],"princess_cannon","assets/story/princess_cannon_normal.png",RectScope(66, 215, 176, 176),"assets/story/princess_cannon.png",Color(0xff4E5061)),
     GameProfileBean(["ladder",],"princess_ladder","assets/story/princess_ladder_normal.png",RectScope(104, 151, 254, 254),"assets/story/princess_ladder.png",Color(0xffCC9C62)),
 
-
     GameProfileBean(["bow",],"princess_bow","assets/story/princess_bow_normal.png",RectScope(134, 142, 176, 176),"assets/story/princess_bow.png",Color(0xff976B56)),
-    GameProfileBean(["horse",],"princess_horse","assets/story/princess_horse_correct.png",RectScope(71, 136, 254, 254),"assets/story/princess_bonfire.png",Color(0xffA1654C)),
-    GameProfileBean(["rabbit",],"princess_rabbit","assets/story/princess_rabbit_correct.png",RectScope(44, 224, 176, 176),"assets/story/princess_rabbit.png",Color(0xffFFFEEC),rangeTextColor: Colors.black),
-    GameProfileBean(["bonfire",],"princess_bonfire","assets/story/princess_bonfire_correct.png",RectScope(25, 229, 180, 180),"assets/story/princess_bonfire.png",Color(0xffFF963B)),
-
+    GameProfileBean(["horse",],"princess_horse","assets/story/princess_horse_normal.png",RectScope(71, 136, 254, 254),"assets/story/princess_bonfire.png",Color(0xffA1654C)),
+    GameProfileBean(["rabbit",],"princess_rabbit","assets/story/princess_rabbit_normal.png",RectScope(44, 224, 176, 176),"assets/story/princess_rabbit.png",Color(0xffFFFEEC),rangeTextColor: Colors.black),
+    GameProfileBean(["bonfire",],"princess_bonfire","assets/story/princess_bonfire_normal.png",RectScope(25, 229, 180, 180),"assets/story/princess_bonfire.png",Color(0xffFF963B)),
   ]),
 
   GameStoryBean(title: "person_life",startTitle: "life_start",endTitle: "life_end",
@@ -96,7 +94,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
     GameProfileBean(["eyeglasses",],"life_eyeglasses","assets/story/life_eyeglasses_normal.png",RectScope(185, 28, 176, 176),"assets/story/life_eyeglasses.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
     GameProfileBean(["pants",],"life_pants","assets/story/life_pants_normal.png",RectScope(185, 193, 176, 176),"assets/story/life_pants.png",Color(0xff826844)),
     GameProfileBean(["diamond",],"life_ring","assets/story/life_ring_normal.png",RectScope(93, 128, 176, 176),"assets/story/life_ring.png",Color(0xffBFEFFF),rangeTextColor: Colors.black),
-    GameProfileBean(["hair","grass"],"life_hair","assets/story/life_hair_normal.png",RectScope(100, 53, 176, 176),"assets/story/life_hair.png",Color(0xff615439)),
+//    GameProfileBean(["hair","grass"],"life_hair","assets/story/life_hair_normal.png",RectScope(100, 53, 176, 176),"assets/story/life_hair.png",Color(0xff615439)),
   ]),
 ]);
 

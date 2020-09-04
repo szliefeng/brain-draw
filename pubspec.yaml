@@ -226,6 +226,7 @@ flutter:
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
     - assets/images/store_light_bulb.png
+    - assets/images/home_story_list_unlock_bg.png
     - assets/images/home_setting.png
     - assets/images/level_list_lock.png
     - assets/images/game_light_num_pic.png

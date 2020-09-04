@@ -197,7 +197,6 @@ class R {
   static final String assetsImagesRatingDialogBg = 'assets/images/rating_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/no_more_tips.png)
   static final String assetsImagesNoMoreTips = 'assets/images/no_more_tips.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_bottom_bar_main_line.png)
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_bg.png)
   static final String assetsImagesSignInBg = 'assets/images/sign_in_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_stay.png)
@@ -248,6 +247,8 @@ class R {
   static final String assetsImagesSettingClose = 'assets/images/setting_close.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_light_bulb.png)
   static final String assetsImagesStoreLightBulb = 'assets/images/store_light_bulb.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_story_list_unlock_bg.png)
+  static final String assetsImagesHomeStoryListUnlockBg = 'assets/images/home_story_list_unlock_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_setting.png)
   static final String assetsImagesHomeSetting = 'assets/images/home_setting.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_lock.png)
