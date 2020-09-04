@@ -26,7 +26,7 @@ class GameLevelTitleModel extends ChangeNotifier {
   GameLevelTitleModel(this.context);
 
   void showCartoonsDefaultDiscourse(GameModel model) async {
-    if ((model.customsPass == 2 || model.customsPass == 14) &&
+    if ((model.customsPass == 3 || model.customsPass == 14) &&
         !await AdjustHelper.onlyOnceSp("DefaultDiscourse_${model.customsPass}")) {
       currentTipText = S.of(context).sometimesImRightAndSometimesImWrong;
       notifyListeners();

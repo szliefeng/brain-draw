@@ -17,6 +17,8 @@ class R {
   static final String assetsImagesHomeCenterTopBarPen = 'assets/images/home_center_top_bar_pen.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_back.png)
   static final String assetsImagesGameBack = 'assets/images/game_back.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_top_bar_life_progress.png)
+  static final String assetsImagesGameTopBarLifeProgress = 'assets/images/game_top_bar_life_progress.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_day_signin_bg.png)
   static final String assetsImagesSignIn7DaySigninBg = 'assets/images/sign_in_7_day_signin_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_mark.png)

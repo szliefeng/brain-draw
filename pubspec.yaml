@@ -111,6 +111,7 @@ flutter:
     - assets/images/sign_in_7_day_ban_bg.png
     - assets/images/home_center_top_bar_pen.png
     - assets/images/game_back.png
+    - assets/images/game_top_bar_life_progress.png
     - assets/images/sign_in_7_day_signin_bg.png
     - assets/images/level_list_mark.png
     - assets/images/game_setting_cartoon_off.png

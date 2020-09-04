@@ -6,6 +6,7 @@ import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
@@ -62,6 +63,8 @@ class StoryListModel extends ChangeNotifier {
     if (!isLockStory(index)) {
       return;
     }
+
+    umengEvent(name: "story_list_click_index",label: "${gameStoryList[index].title}");
 
     var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title,orElse: () => null);
     if (firstWhere == null || firstWhere.schedule == 0) {
