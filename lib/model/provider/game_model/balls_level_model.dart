@@ -79,6 +79,7 @@ class BallsLevelModel {
   ///回答正确
   void answerCorrect() async {
     _model.gameStatus = GameStatus.correct;
+    _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
   }
 

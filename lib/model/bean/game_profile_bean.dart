@@ -88,6 +88,12 @@ final UnmodifiableListView<GameBallsBean> gameBallList = UnmodifiableListView<Ga
   GameBallsBean('Level_5'),
   GameBallsBean('Level_6'),
   GameBallsBean('Level_7'),
+  GameBallsBean('Level_8'),
+  GameBallsBean('Level_9'),
+  GameBallsBean('Level_10'),
+  GameBallsBean('Level_11'),
+  GameBallsBean('Level_12'),
+  GameBallsBean('Level_13'),
 ]);
 
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([

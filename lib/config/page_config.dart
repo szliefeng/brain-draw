@@ -63,4 +63,8 @@ class PageConfig {
   Future startStoryEndPage(BuildContext context,int index,{bool replace = true}) {
     return Application.router.navigateTo(context, '${Routes.storyEnd}?index=${Uri.encodeComponent('$index')}',replace: replace);
   }
+
+  Future startTestBallsPage(BuildContext context) {
+    return Application.router.navigateTo(context, '${Routes.testBalls}');
+  }
 }

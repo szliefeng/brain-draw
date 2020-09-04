@@ -95,6 +95,16 @@ class __HomePageState extends State<_HomePage> {
                         },
                         child: Text("Test"),
                       ),
+                    ),
+                  if (!isRelease)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: RaisedButton(
+                        onPressed: () {
+                          PageConfig.instance.startTestBallsPage(context);
+                        },
+                        child: Text("Test Balls"),
+                      ),
                     )
                 ],
               ),
