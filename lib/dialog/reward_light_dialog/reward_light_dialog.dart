@@ -39,11 +39,11 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
           Align(
             alignment: Alignment.topRight,
             child: Container(
-              height: 64,
+              height: 66,
               child: Stack(
                 children: [
                   Align(
-                    alignment: Alignment(1.0, -0.1),
+                    alignment: Alignment(1.0, -0.55),
                     child: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 250),
                       child: _status ? StoreNumWidget() : Container(width: 10, height: 10),
