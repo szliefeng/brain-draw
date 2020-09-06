@@ -8,8 +8,8 @@ dependencies {
 }
 
 android {
-    compileSdkVersion 29
-    buildToolsVersion '29.0.3'
+    compileSdkVersion 28
+    buildToolsVersion '28.0.3'
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -18,7 +18,7 @@ android {
 
     defaultConfig {
         minSdkVersion 19
-        targetSdkVersion 29
+        targetSdkVersion 28
         ndk {
             abiFilters 'armeabi-v7a', 'arm64-v8a'
         }
@@ -44,4 +44,3 @@ android {
         profile {}
     }
 }
-
