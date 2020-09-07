@@ -168,7 +168,7 @@ class _LevelListState extends State<LevelList> {
                 height: 50,
                 alignment: Alignment.center,
                 child: Text(
-                  "level ${index + 1}   ${GameHelper.getGameProfileTitle(gameNormalList[index])}",
+                  "level ${index + 1}  ${gameNormalList[index].answer.toString()}",
                   style: TextStyle(fontSize: 20, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                 ),
               ),

@@ -1,10 +1,12 @@
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/home_page/home_ball_pageview.dart';
 import 'package:bestBrain/pages/home_page/home_bottom_bar.dart';
-import 'package:bestBrain/pages/home_page/home_center_list.dart';
+import 'package:bestBrain/pages/home_page/home_brain_draw_pageview.dart';
 import 'package:bestBrain/pages/home_page/home_top_bar.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/firebase_message_helper.dart';
@@ -45,20 +47,6 @@ class _HomePage extends StatefulWidget {
 }
 
 class __HomePageState extends State<_HomePage> {
-  PageController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = PageController();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -70,18 +58,7 @@ class __HomePageState extends State<_HomePage> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  SafeArea(
-                    child: Column(
-                      children : [
-                        HomeTopBar(),
-                        SizedBox(
-                            height: 76,
-                            child: HomeCenterBarView(controller: _controller)),
-                        Expanded(
-                            flex: 1,
-                            child: HomePageView(controller: _controller,))
-                      ]),
-                  ),
+                  Column(children: [HomeTopBar(),Expanded(child: _HomeCenterView())]),
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: HomeBottomBar(),
@@ -113,6 +90,28 @@ class __HomePageState extends State<_HomePage> {
           ],
         ),
       ],
+    );
+  }
+}
+
+class _HomeCenterView extends StatefulWidget {
+  @override
+  __HomeCenterViewState createState() => __HomeCenterViewState();
+}
+
+class __HomeCenterViewState extends State<_HomeCenterView> {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<HomeModel, int>(
+      builder: (_, currentTab, child){
+        if (currentTab == 0) {
+          return HomeBrainDrawPageView();
+        } else if (currentTab == 1) {
+          return HomeBallPageView();
+        }
+        return HomeBrainDrawPageView();
+      },
+      selector: (_, model) => model.currentTab,
     );
   }
 }

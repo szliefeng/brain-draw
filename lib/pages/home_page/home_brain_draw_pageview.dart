@@ -4,6 +4,43 @@ import 'package:bestBrain/pages/home_page/home_story_list.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 
+
+class HomeBrainDrawPageView extends StatefulWidget {
+  @override
+  _HomeBrainDrawPageViewState createState() => _HomeBrainDrawPageViewState();
+}
+
+class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
+
+  PageController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = PageController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+  
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+        children: [
+          SizedBox(
+              height: 76,
+              child: HomeCenterBarView(controller: _controller)),
+          Expanded(
+              flex: 1,
+              child: HomePageView(controller: _controller,))
+        ]);
+  }
+}
+
+
 class HomePageView extends StatelessWidget {
   final PageController controller;
 

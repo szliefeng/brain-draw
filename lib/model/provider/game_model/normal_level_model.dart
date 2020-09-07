@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
@@ -63,7 +65,7 @@ class NormalLevelModel {
     _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
 
-    GameHelper.saveCustomsPass(pass: _model.customsPass);
+    GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
   }
 
   void hintSuccess() {
@@ -72,12 +74,12 @@ class NormalLevelModel {
         name: "game_using_tips_v4",
         label: "${_model.customsPass + 1}_${_model.gameProfile.umentTag}_${3 - _model.hintCount}");
 
-    GameHelper.saveCustomsPass(pass: _model.customsPass);
+    GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
     nextLevel();
   }
 
   void nextLevel() {
-    if (_model.isAllPassCustoms) {
+    if (isAllPassCustoms) {
       PageConfig.instance.startGameCompletePage(_model.context, replace: true);
       return;
     }
@@ -90,4 +92,7 @@ class NormalLevelModel {
     _model.clearPaintBoard();
     _model.paintBoardModel.lock = false;
   }
+
+  ///是否通过所有关卡
+  bool get isAllPassCustoms => _model.customsPass >= gameNormalList.length - 1;
 }

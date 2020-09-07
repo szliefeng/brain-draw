@@ -62,20 +62,20 @@ class GameHelper {
   }
 
   ///保存当前关卡数据
-  static void saveCustomsPass({int pass}) async {
+  static void saveCustomsPass({String key ,int pass}) async {
     var sp = await SpUtil.instance;
     var customsPass;
-    var defaultPasss = sp.get(SharedPreferencesKeys.customsPass) ?? 0;
+    var defaultPasss = sp.get(key) ?? 0;
 
     if (pass != null) {
       customsPass = pass + 1;
       if (pass == defaultPasss) {
-        sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
+        sp.putInt(key, customsPass);
         GameHelper.restoreLightBulbCount();
       }
     } else {
       customsPass = defaultPasss + 1;
-      sp.putInt(SharedPreferencesKeys.customsPass, customsPass);
+      sp.putInt(key, customsPass);
       GameHelper.restoreLightBulbCount();
     }
 
@@ -200,14 +200,6 @@ class GameHelper {
       return bean;
     } else if (bean is GameStoryBean) {
       return bean.profileList[0];
-    }
-  }
-
-  static String getGameProfileTitle(dynamic bean) {
-    if (bean is GameStoryBean) {
-      return "故事模式";
-    } else if (bean is GameProfileBean) {
-      return bean.answer.toString();
     }
   }
 

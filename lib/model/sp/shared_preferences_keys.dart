@@ -23,6 +23,8 @@ class SharedPreferencesKeys {
 
   static String storyCustomsPass = "storyCustomsPass";
 
+  static String ballCustomsPass = "ballCustomsPass";
+
   static String tipCount = "tipCount";
 
   static String isShowRangeBoxText = "isShowRangeBoxText";

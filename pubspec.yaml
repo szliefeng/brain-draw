@@ -124,6 +124,7 @@ flutter:
     - assets/images/sign_in_obtain_bg.png
     - assets/images/next_level.png
     - assets/images/answer_area_tip_dialog_bg.png
+    - assets/images/home_bottom_bar_main_line_off.png
     - assets/images/ic_close.png
     - assets/images/ic_area_not_limit.png
     - assets/images/home_brain_draw.png
@@ -146,6 +147,7 @@ flutter:
     - assets/images/game_share.png
     - assets/images/store_buy.png
     - assets/images/sign_in_7_ban_gift.png
+    - assets/images/home_ball_list_bg.png
     - assets/images/share_image_bg.png
     - assets/images/setting_language_close.png
     - assets/images/game_setting_vibration_off.png
@@ -163,11 +165,13 @@ flutter:
     - assets/images/mode_select_alpaca.png
     - assets/images/game_setting_bg.png
     - assets/images/setting_rating.png
+    - assets/images/ball_item_unlock_bg.png
     - assets/images/store_bottom_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
     - assets/images/img_area_limit.png
     - assets/images/game_level_title_bg.png
+    - assets/images/ball_item_lock_bg.png
     - assets/images/tutorial_story_dialog_bg.png
     - assets/images/home_bottom_bar_developing.png
     - assets/images/reward_label_light.png
@@ -189,6 +193,7 @@ flutter:
     - assets/images/home_store.png
     - assets/images/game_top_bar_setting.png
     - assets/images/prompt_dialog_no_ad_bg.png
+    - assets/images/home_bottom_bar_balls_off.png
     - assets/images/setting_language_unselect_bg.png
     - assets/images/sign_in_7_stay_gift.png
     - assets/images/game_setting_vibration_on.png
@@ -208,6 +213,7 @@ flutter:
     - assets/images/sign_in_7_signin_gift.png
     - assets/images/home_ad_tag.png
     - assets/images/remove_ad_trash.png
+    - assets/images/home_bottom_bar_balls_on.png
     - assets/images/setting_bg.png
     - assets/images/level_list_tick.png
     - assets/images/game_brush.png
@@ -220,6 +226,7 @@ flutter:
     - assets/images/correct_wrong_location.png
     - assets/images/reward_light.png
     - assets/images/game_setting_music_on.png
+    - assets/images/home_ball_list_go_bg.png
     - assets/images/store_dialog_bg.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png

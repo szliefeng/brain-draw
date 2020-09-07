@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/unity_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
@@ -58,6 +60,7 @@ class BallsLevelModel {
   ///提示成功
   void hintSuccess() {
     debugPrint("hintSuccess");
+    GameHelper.saveCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
     nextLevel();
   }
 
@@ -81,6 +84,8 @@ class BallsLevelModel {
     _model.gameStatus = GameStatus.correct;
     _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
+
+    GameHelper.saveCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
   }
 
   void dispose() {

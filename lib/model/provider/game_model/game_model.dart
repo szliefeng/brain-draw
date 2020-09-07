@@ -415,9 +415,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     super.dispose();
   }
 
-  ///是否通过所有关卡
-  bool get isAllPassCustoms => _customsPass >= gameNormalList.length - 1;
-
   ///游戏状态是否成功
   bool get isGameStatusCorrect => _gameStatus == GameStatus.correct;
 

@@ -122,7 +122,7 @@ class _LevelItemState extends State<LevelItem> {
             right: 0,
             bottom: 2,
             child: widget.index == model.customPass
-                ? _LevelItemMark()
+                ? LevelItemMark(width: 64,)
                 : Image.asset(
                     R.assetsImagesLevelListTick,
                     width: 64,
@@ -147,12 +147,17 @@ class _LevelItemState extends State<LevelItem> {
 
 enum MarkTween { angle }
 
-class _LevelItemMark extends StatefulWidget {
+class LevelItemMark extends StatefulWidget {
+
+  final double width;
+
+  const LevelItemMark({this.width}): assert (width > 0);
+
   @override
-  __LevelItemMarkState createState() => __LevelItemMarkState();
+  _LevelItemMarkState createState() => _LevelItemMarkState();
 }
 
-class __LevelItemMarkState extends State<_LevelItemMark> {
+class _LevelItemMarkState extends State<LevelItemMark> {
   final _tween = MultiTween<MarkTween>();
 
   CustomAnimationControl control = CustomAnimationControl.STOP;
@@ -180,6 +185,6 @@ class __LevelItemMarkState extends State<_LevelItemMark> {
         builder: (context, child, value) => Transform.rotate(
             angle: value.get(MarkTween.angle),
             alignment: Alignment(0.0, 0.7),
-            child: Image.asset(R.assetsImagesLevelListMark, width: 64, height: 64)));
+            child: Image.asset(R.assetsImagesLevelListMark, width: widget.width, height: widget.width)));
   }
 }
