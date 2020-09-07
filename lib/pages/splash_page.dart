@@ -103,10 +103,10 @@ class _SplashPageState extends State<SplashPage> {
               ],
             ),
           ),
-//          Opacity(
-//            opacity: 0,
-//            child: UnityView(),
-//          ),
+         Opacity(
+           opacity: 0,
+           child: UnityView(),
+         ),
         ],
       ),
     );
