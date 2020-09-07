@@ -39,16 +39,17 @@ class _BallsMainWidgetState extends State<BallsMainWidget> with WidgetsBindingOb
           child: UnityContainer(),
         ),
         Selector<GameModel, bool>(selector: (context, model) => model.isGameStatusCorrect, builder: (context, isShow, child) => GameCongratulationsWidget()),
-        Align(
-          alignment: Alignment.topCenter,
-          child: GameTopBarWidget(widget.isBackHome),
+        Positioned(
+          left: 40,
+          right: 40,
+          top: 58,
+          child: SafeArea(
+            child: GameLevelTitleWidget(),
+          ),
         ),
         Align(
           alignment: Alignment.topCenter,
-          child: Padding(
-            padding: EdgeInsets.only(top: 60, left: 40, right: 40),
-            child: GameLevelTitleWidget(),
-          ),
+          child: GameTopBarWidget(widget.isBackHome),
         ),
         Positioned(
           left: 0,
