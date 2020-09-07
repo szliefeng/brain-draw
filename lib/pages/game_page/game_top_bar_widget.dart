@@ -16,7 +16,6 @@ import 'package:provider/provider.dart';
 class GameTopBarWidget extends StatelessWidget {
   final String isBackHome;
 
-
   GameTopBarWidget(this.isBackHome);
 
   @override
@@ -203,7 +202,7 @@ class StoreNumWidget extends StatelessWidget {
                 if (isClick) {
                   umengEvent(name: "game_click_store");
                   MusicPlayUtil.playButtonMusic(context);
-                  if (Provider.of<GameModel>(context, listen: false).isShowTutorial) {
+                  if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
                     return;
                   }
                   Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;

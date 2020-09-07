@@ -175,7 +175,7 @@ class _Area extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.only(left: 12, top: 9, bottom: 9, right: 9),
         child: Selector<GameModel, bool>(
-          selector: (context, model) => model.gameProfile.isScopeDetection,
+          selector: (context, model) => model.gameProfile?.isScopeDetection ?? false,
           builder: (context, isScopeDetection, child) => Image.asset(
             isScopeDetection ? R.assetsImagesIcAreaLimit : R.assetsImagesIcAreaNotLimit,
             width: 22,

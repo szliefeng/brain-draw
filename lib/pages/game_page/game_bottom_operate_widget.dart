@@ -3,11 +3,10 @@ import 'dart:math';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/no_operation_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -28,7 +27,7 @@ class GameBottomOperateWidget extends StatelessWidget {
     return SafeArea(
       child: Container(
         constraints: BoxConstraints(maxHeight: min(100, (MediaQuery.of(context).size.height / 7))),
-        child: Selector2<GameModel, GameDrawTipModel, Tuple2<GameStatus, int>>(
+        child: Selector2<GameModel, NoOperationModel, Tuple2<GameStatus, int>>(
           selector: (context, model, model2) => Tuple2(model.gameStatus, model2.drawStrokeNum),
           builder: (context, tuple, child) => tuple.item1 == GameStatus.correct
               ? _NextLevelWidget()
@@ -201,10 +200,10 @@ class _HintWidgetState extends State<_HintWidget> {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
-    var tipModel = Provider.of<GameDrawTipModel>(context, listen: false);
+    var tipModel = Provider.of<NoOperationModel>(context, listen: false);
     //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，且当前画笔次数大于规定的画笔次数，此时可以摇动提示用户错误。
     if (model.gameStatus == GameStatus.error &&
-        (model.customsPass != 0 || (model.customsPass == 0 && model.gameMode == storyGame)) &&
+        (model.customsPass != 0 || (model.customsPass == 0 && model.gameMode == storyMode)) &&
         model.hintCount != 1 &&
         (tipModel.drawStrokeNum >= fewStrokesBeganToWobble || tipModel.isNoOperation)) {
       control = CustomAnimationControl.LOOP;
@@ -219,7 +218,7 @@ class _HintWidgetState extends State<_HintWidget> {
       child: Selector<GameModel, Tuple2<int, int>>(
         selector: (context, model) => Tuple2(model.customsPass, model.gameMode),
         builder: (context, tuple2, child) => Opacity(
-          opacity: tuple2.item1 == 0 && tuple2.item2 == normalGame ? 0.5 : 1.0,
+          opacity: tuple2.item1 == 0 && tuple2.item2 == normalMode ? 0.5 : 1.0,
           child: Stack(
             children: [
               Column(
@@ -265,9 +264,9 @@ class _HintWidgetState extends State<_HintWidget> {
                                     selector: (context, model1, model2) =>
                                         model1.tipCount == 0 &&
                                         (model2.customsPass != 0 ||
-                                            (model2.customsPass == 0 && model2.gameMode == storyGame)) &&
+                                            (model2.customsPass == 0 && model2.gameMode == storyMode)) &&
                                         model2.hintCount != 1 &&
-                                        !model2.isShowTutorial,
+                                        !model2.normalLevelModel.isShowTutorial,
                                     builder: (context, isShow, child) => AnimatedOpacity(
                                         opacity: isShow ? 1.0 : 0.0,
                                         duration: Duration(milliseconds: 300),

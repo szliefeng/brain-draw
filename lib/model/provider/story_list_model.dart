@@ -72,9 +72,13 @@ class StoryListModel extends ChangeNotifier {
 
       showTransitionAnim(_context, [gameStart], () {
         PageConfig.instance.startGamePage(_context, selectLevel: index, gameStory: storyGame);
+      showTransitionAnim(_context, [gameStart], (){
+        PageConfig.instance.startGamePage(_context,selectLevel: index, gameMode: storyMode);
       });
     } else {
       PageConfig.instance.startGamePage(_context, selectLevel: index, gameStory: storyGame);
+    }else{
+      PageConfig.instance.startGamePage(_context,selectLevel: index, gameMode: storyMode);
     }
   }
 }

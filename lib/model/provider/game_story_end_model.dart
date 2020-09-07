@@ -22,7 +22,7 @@ class GameStoryEndModel extends ChangeNotifier {
   void playAgain(BuildContext context) {
     MusicPlayUtil.playButtonMusic(context);
     umengEvent(name: "story_end_play_again", label: gameStoryList[storyIndex].title);
-    PageConfig.instance.startGamePage(context, selectLevel: storyIndex, gameStory: storyGame, replace: true);
+    PageConfig.instance.startGamePage(context, selectLevel: storyIndex, gameMode: storyMode, replace: true);
   }
 
   void popHome(BuildContext context) {

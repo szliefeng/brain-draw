@@ -101,7 +101,7 @@ class _TutorialStoryDialogState extends State<_TutorialStoryDialog> {
                       MusicPlayUtil.playButtonMusic(context);
                       umengEvent(name: "story_tutorial_go_play");
                       Navigator.of(context).pop();
-                      PageConfig.instance.startGamePage(context ,selectLevel: widget.storyIndex, gameStory: storyGame,replace: true);
+                      PageConfig.instance.startGamePage(context ,selectLevel: widget.storyIndex, gameMode: storyMode,replace: true);
                     },
                     child: Container(
                       width: 140,

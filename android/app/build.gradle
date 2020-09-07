@@ -34,8 +34,9 @@ android {
 
     lintOptions {
         disable 'InvalidPackage'
+        checkReleaseBuilds false
+        abortOnError false
     }
-
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
@@ -132,7 +133,7 @@ dependencies {
             force 'com.google.firebase:firebase-storage:19.1.0'
             force 'com.google.firebase:firebase-core:17.2.1'
             exclude group: 'com.umeng.umsdk', module: 'analytics'
-            exclude group:'com.fineboost.ads', module:'sdk'
+            exclude group: 'com.fineboost.ads', module: 'sdk'
         }
     }
 }
