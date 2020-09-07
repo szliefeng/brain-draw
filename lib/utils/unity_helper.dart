@@ -66,6 +66,10 @@ class UnityHelper {
     }
   }
 
+  void setLanguage(String language){
+    _unityViewController?.send('GameManager', 'SetLanguage', json.encode({'language': language}));
+  }
+
   void startLevel(String levelId) {
     _unityViewController?.send('GameManager', 'StartLevel', json.encode({'levelId': levelId}));
   }

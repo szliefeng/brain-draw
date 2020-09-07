@@ -3,11 +3,13 @@ import 'dart:async';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/unity_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
+import 'package:provider/provider.dart';
 
 const String TYPE_SET_LEVEL_TITLE = "setLevelTitle";
 const String TYPE_COMPLETE = "complete";
@@ -26,7 +28,11 @@ class BallsLevelModel {
 
   BallsLevelModel(this._model) {
     unityHelper = UnityHelper(
-      onCreate: () => unityHelper.startLevel(gameBallsBean.levelId),
+      onCreate: () {
+        var model = Provider.of<GlobalModel>(_model.context, listen: false);
+        unityHelper.setLanguage(model.currentLocale?.toLanguageTag() ?? '');
+        unityHelper.startLevel(gameBallsBean.levelId);
+      },
       onSuccess: answerCorrect,
       onUpdateLevelTitle: loadingLevelTitle,
       onShow: _show,
