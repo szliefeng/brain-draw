@@ -1,6 +1,8 @@
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
@@ -13,7 +15,7 @@ class CommonLevelModel {
 
   void loadGameProfile(){
     _model.gameLevelTitleModel.initTitleData();
-    _model.noOperationModel.initStrokeNum();
+    _model.gameDrawTipModel.initStrokeNum();
 
     //设置画笔颜色
     _model.paintBoardModel.color = _model.gameProfile.drawColor;
@@ -25,7 +27,7 @@ class CommonLevelModel {
     //加载范围框
     _model.gameDrawAnswerModel.loadRangeBoxImage(_model.gameProfile, _model.context);
 
-    _model.noOperationModel.noOperationShake(onNext: (){
+    _model.gameDrawTipModel.noOperationShake(onNext: (){
       _model.gameStatus = GameStatus.error;
       _model.refresh();
     });
@@ -74,7 +76,7 @@ class CommonLevelModel {
       return;
     }
     umengEvent(name: "game_Clear");
-    _model.noOperationModel.cancelNoOperationTimer();
+    _model.gameDrawTipModel.cancelNoOperationTimer();
     _model.gameLevelTitleModel.initTitleData();
     _model.gameStatus = GameStatus.normal;
     _model.clearPaintBoard();

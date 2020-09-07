@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/game_model/no_operation_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/r.dart';
@@ -27,7 +27,7 @@ class GameBottomOperateWidget extends StatelessWidget {
     return SafeArea(
       child: Container(
         constraints: BoxConstraints(maxHeight: min(100, (MediaQuery.of(context).size.height / 7))),
-        child: Selector2<GameModel, NoOperationModel, Tuple2<GameStatus, int>>(
+        child: Selector2<GameModel, GameDrawTipModel, Tuple2<GameStatus, int>>(
           selector: (context, model, model2) => Tuple2(model.gameStatus, model2.drawStrokeNum),
           builder: (context, tuple, child) => tuple.item1 == GameStatus.correct
               ? _NextLevelWidget()
@@ -200,7 +200,7 @@ class _HintWidgetState extends State<_HintWidget> {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
-    var tipModel = Provider.of<NoOperationModel>(context, listen: false);
+    var tipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，且当前画笔次数大于规定的画笔次数，此时可以摇动提示用户错误。
     if (model.gameStatus == GameStatus.error &&
         (model.customsPass != 0 || (model.customsPass == 0 && model.gameMode == storyMode)) &&

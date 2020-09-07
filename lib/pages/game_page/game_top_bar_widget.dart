@@ -52,7 +52,7 @@ class GameTopBarWidget extends StatelessWidget {
                     SizedBox(
                       width: 16,
                     ),
-                    Expanded(child: model.gameMode == storyGame ? _GameTopBarProgress() : Container()),
+                    Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : Container()),
                     if (isShowCartoon)
                       Align(
                         alignment: Alignment(0.0, -0.25),
@@ -65,7 +65,7 @@ class GameTopBarWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              if (model.gameMode != storyGame)
+              if (model.gameMode != storyMode)
                 Align(
                   alignment: Alignment(0.0, -0.1),
                   child: Selector<GameModel, int>(
@@ -99,7 +99,7 @@ class __GameTopBarProgressState extends State<_GameTopBarProgress> {
     var model = Provider.of<GameModel>(context, listen: false);
 
     return Selector<GameModel, int>(
-      selector: (context, model) => model.storySchedule,
+      selector: (context, model) => model.storyLevelModel.storySchedule,
       builder: (context, schedule, child) => LayoutBuilder(
         builder: (context, constraints) {
           double value = model.storyLevelModel.calculateProgressLength(constraints.maxWidth - 6);

@@ -1,6 +1,10 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 
@@ -29,34 +33,34 @@ class StoryLevelModel {
     _model.gameDrawAnswerModel.clearTitleExplain();
 
     Future.delayed(Duration.zero, () {
-      _model.storySchedule++;
-      _model.storyProvider.addMaterial(_model.gameStory.title, _model.storySchedule, hintCountConfig);
+      storySchedule++;
+      storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
       _model.refresh();
 
-      if (_model.storySchedule >= _model.gameStory.profileList.length) {
+      if (storySchedule >= gameStory.profileList.length) {
         ///最后一关
-        _model.storyProvider.addMaterial(_model.gameStory.title, 0, hintCountConfig);
+        storyProvider.addMaterial(gameStory.title, 0, hintCountConfig);
         _saveCustomsPass(_model.customsPass);
       }
     });
   }
 
-  void hintSuccess(){
+  void hintSuccess() {
     storySchedule++;
     storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
 
     nextLevel();
   }
 
-  void nextLevel() async{
-    if (_model.storySchedule >= _model.gameStory.profileList.length) {
+  void nextLevel() async {
+    if (storySchedule >= gameStory.profileList.length) {
       ///最后一关
       storyProvider.addMaterial(gameStory.title, 0, hintCountConfig);
       _saveCustomsPass(_model.customsPass);
 
       var gameEnd = await TranslationHelper.translationTitle(_model.context, gameStory.endTitle);
       showTransitionAnim(_model.context, [gameEnd], () {
-        PageConfig.instance.startStoryEndPage(_model.context, _model.customsPass,replace: true);
+        PageConfig.instance.startStoryEndPage(_model.context, _model.customsPass, replace: true);
       });
       return;
     }
@@ -69,7 +73,7 @@ class StoryLevelModel {
   }
 
   double calculateProgressLength(double width) {
-      return (width / _model.gameStory.profileList.length) * _model.storySchedule;
+    return (width / gameStory.profileList.length) * storySchedule;
   }
 
   void _saveCustomsPass(int pass) async {

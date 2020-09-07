@@ -23,13 +23,11 @@ class StoryListModel extends ChangeNotifier {
 
   List<StoryDbProvider> _storyList;
 
-  bool isGoJump = false;
-
   StoryListModel(this._context) {
-    initData(true);
+    initData();
   }
 
-  void initData(bool isJump) async {
+  void initData() async {
     var sp = await SpUtil.instance;
     _customPass = sp.getInt(SharedPreferencesKeys.storyCustomsPass) ?? 0;
 
@@ -70,14 +68,10 @@ class StoryListModel extends ChangeNotifier {
     if (firstWhere == null || firstWhere.schedule == 0) {
       var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle);
 
-      showTransitionAnim(_context, [gameStart], () {
-        PageConfig.instance.startGamePage(_context, selectLevel: index, gameStory: storyGame);
       showTransitionAnim(_context, [gameStart], (){
         PageConfig.instance.startGamePage(_context,selectLevel: index, gameMode: storyMode);
       });
     } else {
-      PageConfig.instance.startGamePage(_context, selectLevel: index, gameStory: storyGame);
-    }else{
       PageConfig.instance.startGamePage(_context,selectLevel: index, gameMode: storyMode);
     }
   }

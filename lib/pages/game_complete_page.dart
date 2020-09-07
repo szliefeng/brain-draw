@@ -108,7 +108,7 @@ class GameCompletePage extends StatelessWidget {
                                     MusicPlayUtil.playButtonMusic(context);
                                     umengEvent(name: "game_complete_go_story");
                                     PageConfig.instance
-                                        .startGamePage(context, selectLevel: 0, gameStory: storyGame, replace: true);
+                                        .startGamePage(context, selectLevel: 0, gameMode: storyMode, replace: true);
                                   },
                                 ),
                               ),
@@ -131,7 +131,7 @@ class GameCompletePage extends StatelessWidget {
                                       Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
                                       var sp = await SpUtil.instance;
                                       sp.putInt(SharedPreferencesKeys.customsPass, 0);
-                                      PageConfig.instance.startGamePage(context, isBackHome: "true");
+                                      PageConfig.instance.startGamePage(context, isStartHome: "true");
                                     },
                                   )),
                               SizedBox(height: 12),

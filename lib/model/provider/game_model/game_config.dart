@@ -1,5 +1,7 @@
 enum GameStatus { normal, error, correct }
 
+enum DrawTipStatus { noTip, wrong, correctButLocationWrong }
+
 const int normalMode = 1;
 
 const int storyMode = 2;

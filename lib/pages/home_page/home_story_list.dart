@@ -23,7 +23,7 @@ class _HomeStoryListState extends State<HomeStoryList>
     with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
   @override
   void didPopNext() {
-    Provider.of<StoryListModel>(context, listen: false).initData(false);
+    Provider.of<StoryListModel>(context, listen: false).initData();
   }
 
   @override
