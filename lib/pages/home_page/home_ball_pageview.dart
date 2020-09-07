@@ -107,9 +107,9 @@ class _BallGridList extends StatelessWidget {
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
           onTap: () {
-            Provider.of<BallListModel>(context,listen: false).clickBallsItem(index);
+            Provider.of<BallListModel>(context,listen: false).clickBallsItem(index + page * 9);
           },
-          child: _ballItem(index)),
+          child: _ballItem(index + page * 9)),
     ));
   }
 }

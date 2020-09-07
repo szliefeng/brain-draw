@@ -1,7 +1,11 @@
+import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:flutter/material.dart';
+
+import 'game_model/game_config.dart';
 
 class BallListModel extends ChangeNotifier {
   PageController controller;
@@ -31,10 +35,20 @@ class BallListModel extends ChangeNotifier {
   void clickBallsItem(int index) {
     if (index <= _customPass) {
       MusicPlayUtil.playButtonMusic(_context);
+      PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: ballsMode);
     }
   }
 
-  void playBall() {}
+  void playBall() async {
+    var sp = await SpUtil.instance;
+    var customsPass = sp.getInt(SharedPreferencesKeys.ballCustomsPass) ?? 0;
+    if (customsPass >= gameBallList.length) {
+      ///表示已通关
+      PageConfig.instance.startGameCompletePage(_context);
+    } else {
+      PageConfig.instance.startGamePage(_context, selectLevel: customsPass, gameMode: ballsMode);
+    }
+  }
 
   void jumpPage() {
     var page = _customPass ~/ 9;
