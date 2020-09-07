@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
@@ -97,24 +99,28 @@ class _LevelTitle extends StatelessWidget {
     return Material(
       color: Colors.white,
       shape: ClipperShapeBorder(clipperPath, Size(492, 124), borderWidth: 2),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          _Area(),
-          Flexible(
-            child: Text(
-              levelTitle,
-              style: TextStyle(
-                color: Color(0xff2B2B2B),
-                fontSize: 14,
-                height: 0.9,
-                fontWeight: getTitleFontWeight(context),
-                fontFamily: getTitleFamilyName(context),
+      child: Container(
+        constraints: BoxConstraints(minWidth: min(180,MediaQuery.of(context).size.width / 2)),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            _Area(),
+            Flexible(
+              child: Text(
+                levelTitle,
+                style: TextStyle(
+                  color: Color(0xff2B2B2B),
+                  fontSize: 14,
+                  height: 0.9,
+                  fontWeight: getTitleFontWeight(context),
+                  fontFamily: getTitleFamilyName(context),
+                ),
               ),
             ),
-          ),
-          SizedBox(width: 30),
-        ],
+            SizedBox(width: 30),
+          ],
+        ),
       ),
     );
   }
