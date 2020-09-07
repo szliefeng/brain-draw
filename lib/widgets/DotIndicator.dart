@@ -41,6 +41,10 @@ class DotIndicator extends StatelessWidget {
           child: new Container(
             width: dotSize,
             height: dotSize,
+            decoration: BoxDecoration(
+              border: Border.all(color: const Color(0xff262626), width: 2),
+              borderRadius: BorderRadius.circular(99),
+            ),
           ),
         ),
       ),

@@ -139,7 +139,7 @@ class _ballItem extends StatelessWidget {
           alignment: Alignment.center,
           child: Text(
             "${index + 1}",
-            style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20, color: Colors.black),
+            style: TextStyle(fontSize: 42, color: Colors.black, fontFamily: "baloob"),
           ),
         ),
         if (index <= model.customPass)
