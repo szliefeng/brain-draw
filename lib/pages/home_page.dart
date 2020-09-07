@@ -14,6 +14,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class HomePage extends StatefulWidget {
+
+  final int initPage;
+
+  HomePage({this.initPage});
+
   @override
   _HomePageState createState() => _HomePageState();
 }
@@ -34,12 +39,17 @@ class _HomePageState extends State<HomePage> {
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
 
     return DoubleBackToCloseApp(
-      child: Scaffold(resizeToAvoidBottomPadding: false, backgroundColor: Color(0xffffffff), body: _HomePage()),
+      child: Scaffold(resizeToAvoidBottomPadding: false, backgroundColor: Color(0xffffffff), body: _HomePage(initPage: widget.initPage,)),
     );
   }
 }
 
 class _HomePage extends StatefulWidget {
+
+  final int initPage;
+
+  _HomePage({this.initPage});
+
   @override
   __HomePageState createState() => __HomePageState();
 }
@@ -51,6 +61,9 @@ class __HomePageState extends State<_HomePage> {
   void initState() {
     super.initState();
     _controller = PageController();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _controller.animateToPage(widget.initPage, duration: Duration(milliseconds: 10), curve: Curves.ease);
+    });
   }
 
   @override

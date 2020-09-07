@@ -21,8 +21,8 @@ class PageConfig {
 
   PageConfig._internal();
 
-  Future startHomePage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.home}', clearStack: true);
+  Future startHomePage(BuildContext context,{int initPage = 0}) {
+    return Application.router.navigateTo(context, '${Routes.home}?initPage=${Uri.encodeComponent("$initPage")}', clearStack: true);
   }
 
   Future startGamePage(BuildContext context, {String isBackHome = "false",int selectLevel,int gameStory = normalGame,bool replace = false}) {

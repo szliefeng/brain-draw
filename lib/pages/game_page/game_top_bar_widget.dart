@@ -166,12 +166,13 @@ class _GameTopBarSetting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var model = Provider.of<GameModel>(context,listen: false);
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () {
-        showGameSettingDialog(context,player: Provider.of<GameModel>(context, listen: false).player, exitGameCall: () {
-          Provider.of<GameModel>(context, listen: false).onTopBack(context, isBackHome);
+        showGameSettingDialog(context,player: model.player, exitGameCall: () {
+          model.onTopBack(context, isBackHome);
         },playMusic: (){
 
         });
