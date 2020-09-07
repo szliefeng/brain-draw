@@ -76,10 +76,12 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
           .player
           ?.pause();
     } else if (state == AppLifecycleState.resumed) {
-      Provider
-          .of<GameModel>(context, listen: false)
-          .player
-          ?.resume();
+      if(Provider.of<GlobalModel>(context,listen: false).isPlayMusic){
+        Provider
+            .of<GameModel>(context, listen: false)
+            .player
+            ?.resume();
+      }
     }
     super.didChangeAppLifecycleState(state);
   }

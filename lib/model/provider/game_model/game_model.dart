@@ -264,7 +264,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///返回按钮
-  Future onTopBack(BuildContext context, String isBackHome) async {
+  Future onTopBack() async {
     umengEvent(name: "game_back");
     MusicPlayUtil.playButtonMusic(context);
 
@@ -276,13 +276,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
 
     Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
-    await showInterstitialFuture(context);
 
-    if (isBackHome == "true") {
-      PageConfig.instance.startHomePage(context);
-    } else {
-      Navigator.of(context).pop();
-    }
+    await showInterstitialFuture(context);
   }
 
   DateTime _lassPressedAt;

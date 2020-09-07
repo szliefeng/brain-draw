@@ -37,7 +37,7 @@ dependencies:
   firebase_analytics: # ^5.0.6  去掉pageRoute限制，把dialog也统计
     path: plugins/firebase_analytics-5.0.6
   firebase_core: ^0.4.3+3
-  cloud_firestore: ^0.13.6
+  cloud_firestore: ^0.12.9+4
   firebase_storage: ^3.1.1
   firebase_remote_config: ^0.3.1
   firebase_messaging: ^6.0.16

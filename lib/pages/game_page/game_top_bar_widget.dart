@@ -136,7 +136,12 @@ class __GameTopBarProgressState extends State<_GameTopBarProgress> {
                     left: value - 18 < 0 ? 0 : value - 18,
                     top: 6,
                     duration: Duration(milliseconds: 1500),
-                    child: Image.asset(model.customsPass == 0? R.assetsImagesGameTopBarPrincessProgress:R.assetsImagesGameTopBarLifeProgress, width: 24, height: 40)),
+                    child: Image.asset(
+                        model.customsPass == 0
+                            ? R.assetsImagesGameTopBarPrincessProgress
+                            : R.assetsImagesGameTopBarLifeProgress,
+                        width: 24,
+                        height: 40)),
               ],
             ),
           );
@@ -165,14 +170,13 @@ class _GameTopBarSetting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var model = Provider.of<GameModel>(context,listen: false);
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () {
-        showGameSettingDialog(context,player: Provider.of<GameModel>(context, listen: false).player, exitGameCall: () {
-          Provider.of<GameModel>(context, listen: false).onTopBack(context, isBackHome);
-        },playMusic: (){
-
+        showGameSettingDialog(context,isBackHome: isBackHome, player: model.player, exitGameCall: () {
+          model.onTopBack();
         });
       },
       child: Padding(

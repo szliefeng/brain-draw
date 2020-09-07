@@ -1,8 +1,10 @@
 import 'dart:ui';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
@@ -13,8 +15,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Future showGameSettingDialog(BuildContext context,
-    {AudioPlayer player, VoidCallback playMusic, VoidCallback exitGameCall}) {
+Future showGameSettingDialog(BuildContext context, {AudioPlayer player, String isBackHome, VoidCallback exitGameCall}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_game_setting",
@@ -22,8 +23,8 @@ Future showGameSettingDialog(BuildContext context,
     builder: (context) => WillPopScope(
       child: _GameSettingDialog(
         player: player,
-        playMusic: playMusic,
         exitGameCall: exitGameCall,
+        isBackHome: isBackHome,
       ),
       onWillPop: () async => false,
     ),
@@ -33,11 +34,11 @@ Future showGameSettingDialog(BuildContext context,
 class _GameSettingDialog extends StatefulWidget {
   final VoidCallback exitGameCall;
 
-  final VoidCallback playMusic;
-
   final AudioPlayer player;
 
-  const _GameSettingDialog({this.playMusic, this.exitGameCall, this.player});
+  final String isBackHome;
+
+  const _GameSettingDialog({this.player, this.exitGameCall, this.isBackHome});
 
   @override
   __GameSettingDialogState createState() => __GameSettingDialogState();
@@ -70,7 +71,6 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                               children: [
                                 _SettingMusic(
                                   player: widget.player,
-                                  playMusic: widget.playMusic,
                                 ),
                                 SizedBox(width: 30),
                                 _SettingVibration(),
@@ -89,6 +89,7 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                           child: Center(
                               child: _ExitGame(
                             exitGameCall: widget.exitGameCall,
+                            isBackHome: widget.isBackHome,
                           )),
                         ),
                         SizedBox(height: 16),
@@ -106,7 +107,9 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
 class _ExitGame extends StatelessWidget {
   final VoidCallback exitGameCall;
 
-  const _ExitGame({this.exitGameCall});
+  final String isBackHome;
+
+  const _ExitGame({this.exitGameCall, this.isBackHome});
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +118,13 @@ class _ExitGame extends StatelessWidget {
       highlightColor: Colors.transparent,
       onTap: () {
         Navigator.of(context).pop();
+
         exitGameCall();
+        if (isBackHome == "true") {
+          PageConfig.instance.startHomePage(context);
+        } else {
+          Navigator.of(context).pop();
+        }
       },
       child: Container(
         width: 250,
@@ -159,25 +168,28 @@ class _ContinuePlay extends StatelessWidget {
   }
 }
 
-class _SettingMusic extends StatelessWidget {
+class _SettingMusic extends StatefulWidget {
   final AudioPlayer player;
 
-  final VoidCallback playMusic;
+  const _SettingMusic({this.player});
 
-  const _SettingMusic({this.player, this.playMusic});
+  @override
+  __SettingMusicState createState() => __SettingMusicState();
+}
 
+class __SettingMusicState extends State<_SettingMusic> {
   @override
   Widget build(BuildContext context) {
     return Selector<GlobalModel, bool>(
         selector: (context, model) => model.isPlayMusic,
-        builder: (context, isPlay, child) => GestureDetector(
+        builder: (_, isPlay, child) => GestureDetector(
               onTap: () {
                 umengEvent(name: "setting_play_music", label: "${!isPlay}");
                 if (!isPlay) {
                   MusicPlayUtil.playButtonMusic2(context);
-                  player?.resume();
+                  widget.player?.resume();
                 } else {
-                  player?.pause();
+                  widget.player?.pause();
                 }
                 Provider.of<GlobalModel>(context, listen: false).isPlayMusic = !isPlay;
               },
