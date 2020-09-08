@@ -20,10 +20,7 @@ const String _bgPath =
 class HomeBallPageView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<BallListModel>(
-        create: (context) => BallListModel(context),
-        builder: (_, child) => child,
-        child: Container(alignment: Alignment(0.0, -0.4), child: _BallView()));
+    return Container(alignment: Alignment(0.0, -0.4), child: _BallView());
   }
 }
 
@@ -36,7 +33,7 @@ class _BallViewState extends State<_BallView>  with RouteAware, RouteObserverMix
 
   @override
   void didPopNext() {
-    Provider.of<BallListModel>(context, listen: false).initData(false);
+    Provider.of<BallListModel>(context, listen: false).initData();
   }
 
   @override

@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/ball_list_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -36,6 +37,7 @@ class HomeBottomBar extends StatelessWidget {
                     onTap: () async {
                       MusicPlayUtil.playButtonMusic(context);
                       Provider.of<HomeModel>(context, listen: false).setCurrentTab(0);
+                      Provider.of<BallListModel>(context, listen: false).initData();
                     },
                     highlightColor: Colors.transparent,
                     splashColor: Colors.transparent,
@@ -47,7 +49,7 @@ class HomeBottomBar extends StatelessWidget {
                               image: AssetImage(index == 0
                                   ? R.assetsImagesHomeBottomBarMainLineOn
                                   : R.assetsImagesHomeBottomBarMainLineOff))),
-                      alignment: Alignment(0.0, index == 0 ? 0.74 : 0.75),
+                      alignment: Alignment(0.0, index == 0 ? 0.74 : 0.80),
                       child: Text(
                         S.of(context).mainLine,
                         style: TextStyle(fontSize: 11, color: Colors.black),
@@ -69,9 +71,9 @@ class HomeBottomBar extends StatelessWidget {
                               image: AssetImage(index == 1
                                   ? R.assetsImagesHomeBottomBarBallsOn
                                   : R.assetsImagesHomeBottomBarBallsOff))),
-                      alignment: Alignment(0.0, index == 1 ? 0.74 : 0.75),
+                      alignment: Alignment(0.0, index == 1 ? 0.74 : 0.80),
                       child: Text(
-                        S.of(context).developing,
+                        S.of(context).ball,
                         style: TextStyle(fontSize: 11, color: Colors.black),
                       ),
                     ),
@@ -85,7 +87,7 @@ class HomeBottomBar extends StatelessWidget {
                       height: index == 2 ? 84 : 69,
                       decoration: BoxDecoration(
                           image: DecorationImage(image: AssetImage(R.assetsImagesHomeBottomBarDeveloping))),
-                      alignment: Alignment(0.0, index == 1 ? 0.74 : 0.75),
+                      alignment: Alignment(0.0, index == 2 ? 0.74 : 0.80),
                       child: Text(
                         S.of(context).developing,
                         style: TextStyle(fontSize: 11, color: Colors.black),

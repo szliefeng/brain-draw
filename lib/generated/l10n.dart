@@ -1292,6 +1292,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Ball`
+  String get ball {
+    return Intl.message(
+      'Ball',
+      name: 'ball',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

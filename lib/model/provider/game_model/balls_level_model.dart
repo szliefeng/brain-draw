@@ -6,6 +6,7 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/utils/unity_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
@@ -29,8 +30,7 @@ class BallsLevelModel {
   BallsLevelModel(this._model) {
     unityHelper = UnityHelper(
       onCreate: () {
-        var model = Provider.of<GlobalModel>(_model.context, listen: false);
-        unityHelper.setLanguage(model.currentLocale?.toLanguageTag() ?? '');
+        unityHelper.setLanguage(getLocale(_model.context).toLanguageTag());
         unityHelper.startLevel(gameBallsBean.levelId);
       },
       onSuccess: answerCorrect,
@@ -71,7 +71,7 @@ class BallsLevelModel {
   }
 
   ///下一关
-  void nextLevel() {
+  void nextLevel()async {
     if (_model.customsPass >= gameBallList.length - 1) {
       showToast('没有了');
       Navigator.pop(_model.context);
@@ -80,7 +80,7 @@ class BallsLevelModel {
 
     _model.hintCount = ballsCountConfig;
     _model.gameStatus = GameStatus.normal;
-    _model.loadGameProfile();
+    await _model.loadGameProfile();
 
     unityHelper.nextLevel(gameBallsBean.levelId);
   }

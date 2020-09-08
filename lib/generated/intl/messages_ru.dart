@@ -61,6 +61,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "area_limit" : MessageLookupByLibrary.simpleMessage("Ограничить область рисования"),
     "area_not_limit" : MessageLookupByLibrary.simpleMessage("Не показывать область рисования"),
     "backHome" : MessageLookupByLibrary.simpleMessage("ДОМОЙ"),
+    "ball" : MessageLookupByLibrary.simpleMessage("Мяч"),
     "bingo" : MessageLookupByLibrary.simpleMessage("BINGO!"),
     "buy" : MessageLookupByLibrary.simpleMessage("пока"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("Частично можно пройти"),

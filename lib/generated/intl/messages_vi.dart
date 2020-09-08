@@ -62,6 +62,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "area_limit" : MessageLookupByLibrary.simpleMessage("Hạn chế khu vực vẽ"),
     "area_not_limit" : MessageLookupByLibrary.simpleMessage("Không hiển thị vùng vẽ"),
     "backHome" : MessageLookupByLibrary.simpleMessage("Về nhà"),
+    "ball" : MessageLookupByLibrary.simpleMessage("Trái bóng"),
     "bingo" : MessageLookupByLibrary.simpleMessage("CHƠI LÔ TÔ!"),
     "buy" : MessageLookupByLibrary.simpleMessage("MUA"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("Một phần có thể vượt qua"),

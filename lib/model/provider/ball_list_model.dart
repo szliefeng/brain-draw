@@ -18,17 +18,15 @@ class BallListModel extends ChangeNotifier {
 
   BallListModel(this._context) {
     controller = PageController();
-    initData(true);
+    initData();
   }
 
-  void initData(bool isJump) async {
+  void initData() async {
     var sp = await SpUtil.instance;
     _customPass = sp.getInt(SharedPreferencesKeys.ballCustomsPass) ?? 0;
     notifyListeners();
 
-    if (isJump) {
-      jumpPage();
-    }
+    jumpPage();
   }
 
   ///点击item
@@ -52,6 +50,6 @@ class BallListModel extends ChangeNotifier {
 
   void jumpPage() {
     var page = _customPass ~/ 9;
-    controller.animateToPage(page, duration: Duration(milliseconds: 200), curve: Curves.ease);
+    controller.animateToPage(page, duration: Duration(milliseconds: 10), curve: Curves.ease);
   }
 }

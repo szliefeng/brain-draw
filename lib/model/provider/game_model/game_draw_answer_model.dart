@@ -80,7 +80,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   }
 
   Future _initParagraph(GameProfileBean gameProfileBean, BuildContext context) async {
-    translateAnswer = await TranslationHelper.translation(context, gameProfileBean.answer[0]);
+    translateAnswer = await TranslationHelper.translationAnswer(context, gameProfileBean.answer[0]);
     await _loadTitleExplain(gameProfileBean, context);
     textLength = getTextLength(context);
     ui.ParagraphBuilder pb = ui.ParagraphBuilder(ui.ParagraphStyle(

@@ -5,7 +5,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 
 class TranslationHelper {
-  static Future<String> translation(BuildContext context, String answer) async {
+  
+  ///翻译答案
+  static Future<String> translationAnswer(BuildContext context, String answer) async {
     if (answer == null || answer.isEmpty) return answer;
 
     String value = answer.replaceAll(' ', '_').replaceAll('-', '_').toLowerCase();
@@ -15,12 +17,13 @@ class TranslationHelper {
     if (result == null) return answer;
 
     Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
-    String translateText = getTranslateText(context, locale, result);
+    String translateText = _getTranslateAnswerLocale(context, locale, result);
     debugPrint("translateText --> $translateText");
 
     return translateText.toString().replaceAll('_', ' ') ?? answer;
   }
 
+  ///翻译标题
   static Future<String> translationTitle(BuildContext context, String answer) async {
     if (answer == null || answer.isEmpty) return answer;
 
@@ -29,12 +32,12 @@ class TranslationHelper {
     if (result == null) return answer;
 
     Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
-    String translateText = getTranslateTitle(context, locale, result);
+    String translateText = _getTranslateTitleLocale(context, locale, result);
 
     return translateText.toString() ?? answer;
   }
 
-  static String getTranslateText(BuildContext context, Locale locale, TranslateDbProvider provider) {
+   static String _getTranslateAnswerLocale(BuildContext context, Locale locale, TranslateDbProvider provider) {
     if (locale == null) {
       locale = Localizations.localeOf(context);
     }
@@ -70,7 +73,7 @@ class TranslationHelper {
     }
   }
 
-  static String getTranslateTitle(BuildContext context, Locale locale, TitleDbProvider provider) {
+  static String _getTranslateTitleLocale(BuildContext context, Locale locale, TitleDbProvider provider) {
     if (locale == null) {
       locale = Localizations.localeOf(context);
     }
@@ -142,10 +145,7 @@ class TranslationHelper {
 }
 
 String getFamilyName(BuildContext context) {
-  Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
-  if (locale == null) {
-    locale = Localizations.localeOf(context);
-  }
+  Locale locale = getLocale(context);
   var language = locale.toString();
 
   if (language.contains("ja") || language.contains("TW")) {
@@ -160,10 +160,7 @@ String getFamilyName(BuildContext context) {
 }
 
 FontWeight getFontWeight(BuildContext context) {
-  Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
-  if (locale == null) {
-    locale = Localizations.localeOf(context);
-  }
+  Locale locale = getLocale(context);
   var language = locale.toString();
   if (language.contains("ru") || language.contains("ko")) {
     return FontWeight.bold;
@@ -172,10 +169,7 @@ FontWeight getFontWeight(BuildContext context) {
 }
 
 String getTitleFamilyName(BuildContext context) {
-  Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
-  if (locale == null) {
-    locale = Localizations.localeOf(context);
-  }
+  Locale locale = getLocale(context);
   var language = locale.toString();
 
   if (language.contains("ja") || language.contains("TW")) {
@@ -187,23 +181,25 @@ String getTitleFamilyName(BuildContext context) {
   }
 }
 
-FontWeight getTitleFontWeight(BuildContext context) {
+Locale getLocale(BuildContext context) {
   Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
   if (locale == null) {
     locale = Localizations.localeOf(context);
   }
+  return locale;
+}
+
+FontWeight getTitleFontWeight(BuildContext context) {
+  Locale locale = getLocale(context);
   var language = locale.toString();
-  if (language.contains("ru") || language.contains("ko")||language.contains("vi")) {
+  if (language.contains("ru") || language.contains("ko") || language.contains("vi")) {
     return FontWeight.bold;
   }
   return null;
 }
 
 double getTextLength(BuildContext context) {
-  Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
-  if (locale == null) {
-    locale = Localizations.localeOf(context);
-  }
+  Locale locale = getLocale(context);
   var language = locale.toString();
   if (language.contains("zh") || language.contains("TW") || language.contains("ko")) {
     return 22.0;

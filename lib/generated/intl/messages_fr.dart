@@ -62,6 +62,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "area_limit" : MessageLookupByLibrary.simpleMessage("Restreindre la zone de dessin"),
     "area_not_limit" : MessageLookupByLibrary.simpleMessage("Ne pas afficher la zone de dessin"),
     "backHome" : MessageLookupByLibrary.simpleMessage("RETOUR À LA MAISON"),
+    "ball" : MessageLookupByLibrary.simpleMessage("Balle"),
     "bingo" : MessageLookupByLibrary.simpleMessage("BINGO!"),
     "buy" : MessageLookupByLibrary.simpleMessage("acheter"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("Partiel peut passer"),

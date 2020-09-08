@@ -62,6 +62,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "area_limit" : MessageLookupByLibrary.simpleMessage("限制画画区域"),
     "area_not_limit" : MessageLookupByLibrary.simpleMessage("不限制画画区域"),
     "backHome" : MessageLookupByLibrary.simpleMessage("回到主页"),
+    "ball" : MessageLookupByLibrary.simpleMessage("球"),
     "bingo" : MessageLookupByLibrary.simpleMessage("答对了!"),
     "buy" : MessageLookupByLibrary.simpleMessage("买"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("部分即可过关"),

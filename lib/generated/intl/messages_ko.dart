@@ -62,6 +62,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "area_limit" : MessageLookupByLibrary.simpleMessage("그리기 영역 제한"),
     "area_not_limit" : MessageLookupByLibrary.simpleMessage("도면 영역을 표시하지 않음"),
     "backHome" : MessageLookupByLibrary.simpleMessage("집으로 돌아가"),
+    "ball" : MessageLookupByLibrary.simpleMessage("공"),
     "bingo" : MessageLookupByLibrary.simpleMessage("빙고!"),
     "buy" : MessageLookupByLibrary.simpleMessage("구매"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("부분 통과 가능"),

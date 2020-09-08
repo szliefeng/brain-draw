@@ -59,7 +59,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     } else {
       if (gameModel.remoteConfigModel.titleTipMode == 1) {
         //0.9.0版本
-        currentDetectAnswer = await TranslationHelper.translation(context, result[0]);
+        currentDetectAnswer = await TranslationHelper.translationAnswer(context, result[0]);
       } else {
         currentTipText = GameHelper.getErrorHitText2(result, allResult, gameModel, this, context);
       }

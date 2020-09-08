@@ -24,14 +24,14 @@ class GameTestModeModel extends ChangeNotifier {
 
       resultList = [];
       for (var json in recognitions) {
-        var text = await TranslationHelper.translation(context, json['label']);
+        var text = await TranslationHelper.translationAnswer(context, json['label']);
         var map = Map.from(json);
         map['label'] += ' -> $text';
         resultList.add(map);
       }
 
       for (int i = 0; i < answer.length; i++) {
-        var text = await TranslationHelper.translation(context, answer[i]);
+        var text = await TranslationHelper.translationAnswer(context, answer[i]);
         answer[i] += ' -> $text';
       }
 
