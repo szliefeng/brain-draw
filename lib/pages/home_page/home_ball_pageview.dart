@@ -52,7 +52,7 @@ class _BallViewState extends State<_BallView>  with RouteAware, RouteObserverMix
             children: [
               Expanded(
                   child: Material(
-                color: Colors.transparent,
+                color: Colors.white,
                 shape: ClipperShapeBorder(_bgPath, Size(645, 706), borderWidth: 4),
                 clipBehavior: Clip.antiAlias,
                 child: Column(

@@ -22,7 +22,7 @@ class CommonLevelModel {
     _model.refresh();
 
     //事件
-    FlutterUmplus.startLevel("${_model.gameProfile.umentTag}");
+    FlutterUmplus.startLevel("${_model.umentTag}");
 
     //加载范围框
     _model.gameDrawAnswerModel.loadRangeBoxImage(_model.gameProfile, _model.context);

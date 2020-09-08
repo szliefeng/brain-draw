@@ -62,6 +62,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   int hintCount;
 
   GameProfileBean _gameProfile;
+  
+  String umentTag = "";
 
   GameStatus _gameStatus = GameStatus.normal;
 
@@ -126,6 +128,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         hintCount = await GameHelper.getLightBulbCount();
       }
       _gameProfile = gameNormalList[_customsPass];
+      umentTag = _gameProfile.umentTag;
 
       Future.delayed(Duration.zero, () {
         _commonLevelModel.loadGameProfile();
@@ -151,20 +154,25 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         hintCount = hintCountConfig;
         _gameProfile = storyLevelModel.gameStory.profileList[storyLevelModel.storySchedule];
       }
+      umentTag = _gameProfile.umentTag;
 
       Future.delayed(Duration.zero, () {
         _commonLevelModel.loadGameProfile();
         storyLevelModel.loadGameProfile();
       });
     } else if (_gameMode == ballsMode) {
+      var sp = await SpUtil.instance;
+      ///普通模式
       if (level != null) {
         _customsPass = level;
       } else {
-        //获取上次玩到第几关
-        _customsPass = 0;
+        _customsPass = sp.getInt(SharedPreferencesKeys.ballCustomsPass) ?? 0;
       }
 
+      debugPrint("ball -> $_customsPass");
+
       ballsLevelModel.gameBallsBean = gameBallList[_customsPass];
+      umentTag = ballsLevelModel.gameBallsBean.levelId;
 
       hintCount = ballsCountConfig;
       notifyListeners();
@@ -259,7 +267,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void onShare(BuildContext context) {
     MusicPlayUtil.playButtonMusic(context);
     gameDrawTipModel.cancelNoOperationTimer();
-    showShareDialog(context, gameProfileBean: _gameProfile, umentTag: _gameProfile.umentTag);
+    showShareDialog(context, gameProfileBean: _gameProfile, umentTag: umentTag);
   }
 
   ///返回按钮
@@ -369,14 +377,14 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///关卡失败时进行关卡统计
   void failLevelDotEvent() {
     if (!isGameStatusCorrect) {
-      FlutterUmplus.failLevel(_gameProfile.umentTag);
+      FlutterUmplus.failLevel(umentTag);
     }
     remoteConfigModel.cancel();
   }
 
   ///关卡成功时进行关卡统计
   void successLevelDotEvent() {
-    FlutterUmplus.finishLevel(_gameProfile.umentTag);
+    FlutterUmplus.finishLevel(umentTag);
   }
 
   ///引导时改变当前状态
@@ -398,7 +406,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   void onAnswerTip() {
-    umengEvent(name: 'game_answer_tip', map: {'level': gameProfile.umentTag});
+    umengEvent(name: 'game_answer_tip', map: {'level': umentTag});
     showAnswerAreaTipDialog(context);
   }
 

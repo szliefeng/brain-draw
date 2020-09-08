@@ -54,7 +54,6 @@ class GameDrawAnswerModel extends ChangeNotifier {
   }
 
   void loadRangeBoxImage(GameProfileBean gameProfileBean, BuildContext context) {
-    debugPrint("gameProfile --> ${gameProfileBean.umentTag}");
     rangeBoxPath = parseSvgPathData(pathRangeBox);
     _initParagraph(gameProfileBean, context);
     //加载答案

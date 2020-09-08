@@ -66,7 +66,7 @@ class BallsLevelModel {
   ///提示成功
   void hintSuccess() {
     debugPrint("hintSuccess");
-    GameHelper.saveCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
+    GameHelper.saveBallCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
     nextLevel();
   }
 
@@ -80,7 +80,7 @@ class BallsLevelModel {
 
     _model.hintCount = ballsCountConfig;
     _model.gameStatus = GameStatus.normal;
-    _model.loadGameProfile(level: _model.customsPass + 1);
+    _model.loadGameProfile();
 
     unityHelper.nextLevel(gameBallsBean.levelId);
   }
@@ -91,7 +91,9 @@ class BallsLevelModel {
     _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
 
-    GameHelper.saveCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
+
+
+    GameHelper.saveBallCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
   }
 
   void dispose() {
