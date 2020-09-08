@@ -96,7 +96,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     normalLevelModel = NormalLevelModel(this);
     _commonLevelModel = CommonLevelModel(this);
     storyLevelModel = StoryLevelModel(this);
-    storyLevelModel = StoryLevelModel(this);
     ballsLevelModel = BallsLevelModel(this);
 
     _gameMode = gameMode;

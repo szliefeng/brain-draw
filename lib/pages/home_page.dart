@@ -103,14 +103,13 @@ class __HomeCenterViewState extends State<_HomeCenterView> {
   @override
   Widget build(BuildContext context) {
     return Selector<HomeModel, int>(
-      builder: (_, currentTab, child){
-        if (currentTab == 0) {
-          return HomeBrainDrawPageView();
-        } else if (currentTab == 1) {
-          return HomeBallPageView();
-        }
-        return HomeBrainDrawPageView();
-      },
+      builder: (_, currentTab, child)=>IndexedStack(
+        index: currentTab,
+        children: [
+          HomeBrainDrawPageView(),
+          HomeBallPageView(),
+        ],
+      ),
       selector: (_, model) => model.currentTab,
     );
   }

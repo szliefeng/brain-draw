@@ -54,7 +54,7 @@ class BallsLevelModel {
 
   ///加载标题
   void loadingLevelTitle(String title) {
-    _model.gameDrawAnswerModel.titleExplain = title;
+    _model.gameDrawAnswerModel.titleExplain = title??"";
     _model.gameDrawAnswerModel.refresh();
   }
 

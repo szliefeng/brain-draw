@@ -71,11 +71,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   }
 
   Future _loadTitleExplain(GameProfileBean gameProfileBean, BuildContext context) async {
-    if(gameProfileBean.animationEffect == null){
-      titleExplain = "${S.of(context).draw} $translateAnswer";
-    }else{
-      titleExplain = await TranslationHelper.translationTitle(context, gameProfileBean.umentTag);
-    }
+    titleExplain = await TranslationHelper.translationTitle(context, gameProfileBean.umentTag);
     notifyListeners();
   }
 
@@ -129,9 +125,8 @@ class GameDrawAnswerModel extends ChangeNotifier {
             ..color = gameModel.gameProfile.drawColor);
       try {
         canvas.drawParagraph(
-                  paragraph, Offset(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28));
-      } catch (e) {
-      }
+            paragraph, Offset(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28));
+      } catch (e) {}
 
       var matrix4 = Matrix4.identity();
       matrix4.translate(offsetRect.left, offsetRect.top);
@@ -145,7 +140,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   void drawAnswer(ui.Canvas canvas, GameModel gameModel) {
     if (tipAnswerImage != null &&
         gameModel?.gameStatus != GameStatus.correct &&
-        ((gameModel?.customsPass == 0 && gameModel.gameMode == normalMode)  || (gameModel?.hintCount == 1))) {
+        ((gameModel?.customsPass == 0 && gameModel.gameMode == normalMode) || (gameModel?.hintCount == 1))) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
@@ -165,7 +160,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
     }
   }
 
-  void refresh(){
+  void refresh() {
     notifyListeners();
   }
 }
