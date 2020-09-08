@@ -63,12 +63,14 @@ class BallsLevelModel {
     unityHelper.reset(gameBallsBean.levelId);
   }
 
-  ///提示成功
-  void hintSuccess() {
-    debugPrint("hintSuccess");
+  void hintSuccess(){
+    unityHelper.setTipStatus();
+  }
+
+  ///跳过成功
+  void skipSuccess() {
     GameHelper.saveBallCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
     nextLevel();
-    unityHelper.setTipStatus();
   }
 
   ///下一关

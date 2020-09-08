@@ -45,7 +45,7 @@ class StoryLevelModel {
     });
   }
 
-  void hintSuccess() {
+  void skipSuccess() {
     storySchedule++;
     storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
 

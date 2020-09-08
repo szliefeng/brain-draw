@@ -68,7 +68,7 @@ class NormalLevelModel {
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
   }
 
-  void hintSuccess() {
+  void skipSuccess() {
     //打点
     umengEvent(
         name: "game_using_tips_v4",
