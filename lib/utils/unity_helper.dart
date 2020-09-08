@@ -70,15 +70,19 @@ class UnityHelper {
     _unityViewController?.send('GameManager', 'SetLanguage', json.encode({'language': language}));
   }
 
-  void startLevel(String levelId) {
-    _unityViewController?.send('GameManager', 'StartLevel', json.encode({'levelId': levelId}));
+  void startLevel(String levelId, {bool tip = false}) {
+    _unityViewController?.send('GameManager', 'StartLevel', json.encode({'levelId': levelId, 'tipStatus': tip}));
+  }
+
+  void nextLevel(String levelId, {bool tip = false}) {
+    _unityViewController.send('GameManager', 'NextLevel', json.encode({'levelId': levelId, 'tipStatus': tip}));
   }
 
   void reset(String levelId) {
-    _unityViewController?.send('GameManager', 'StartLevel', json.encode({'levelId': levelId}));
-  }
-
-  void nextLevel(String levelId) {
-    _unityViewController.send('GameManager', 'NextLevel', json.encode({'levelId': levelId}));
+    _unityViewController?.send('GameManager', 'Reset', json.encode({'levelId': levelId}));
+    }
+  
+  void setTipStatus({bool tip = true}){
+    _unityViewController?.send('GameManager', 'SetLevelTipStatus', json.encode({'tipStatus': tip}));
   }
 }

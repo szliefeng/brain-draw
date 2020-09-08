@@ -68,6 +68,7 @@ class BallsLevelModel {
     debugPrint("hintSuccess");
     GameHelper.saveBallCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
     nextLevel();
+    unityHelper.setTipStatus();
   }
 
   ///下一关
