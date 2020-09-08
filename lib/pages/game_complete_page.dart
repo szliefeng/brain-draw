@@ -135,7 +135,11 @@ class GameCompletePage extends StatelessWidget {
                                     onNext: () async {
                                       Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
                                       var sp = await SpUtil.instance;
-                                      sp.putInt(SharedPreferencesKeys.customsPass, 0);
+                                      if(gameModel == ballsMode){
+                                        sp.putInt(SharedPreferencesKeys.ballCustomsPass, 0);
+                                      } else{
+                                        sp.putInt(SharedPreferencesKeys.customsPass, 0);
+                                      }
                                       PageConfig.instance.startGamePage(context, isStartHome: "true", gameMode: gameModel);
                                     },
                                   )),
