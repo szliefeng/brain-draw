@@ -367,7 +367,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       if (_gameMode == storyMode) {
         //故事模式
         storyLevelModel.skipSuccess();
-      } else if (_gameMode == storyMode) {
+      } else if (_gameMode == normalMode) {
         normalLevelModel.skipSuccess();
       } else if (_gameMode == ballsMode) {
         ballsLevelModel.skipSuccess();

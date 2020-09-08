@@ -54,7 +54,6 @@ class CommonLevelModel {
   void hintSuccess(){
     ///去掉奖励label的显示
     _model.remoteConfigModel.cancel();
-
     _model.gameDrawAnswerModel.refresh();
 
     //提示成功后，状态不应该标注为错误，并且应该取消当前这次识别
