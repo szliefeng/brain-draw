@@ -22,7 +22,8 @@ class HomeModel extends ChangeNotifier{
 
   void setCurrentTab(int index){
     this._currentTab = index;
-    notifyListeners();
+    setShrinkageTopBar(false);
+    // notifyListeners();
   }
 
   Future startPlay(BuildContext context) async {
