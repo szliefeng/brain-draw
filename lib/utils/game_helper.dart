@@ -115,9 +115,9 @@ class GameHelper {
     Overlay.of(context).insert(addLightOverlayEntry);
   }
 
-  static String lightAnimationName(int hintCount) {
+  static String lightAnimationName(int hintCount,int storyMode) {
     var animationName;
-    if (hintCount == 3) {
+    if (hintCount == 3|| (hintCount == 2 && storyMode == ballsMode)) {
       animationName = "static";
     } else if (hintCount == 2) {
       animationName = "light bulb";

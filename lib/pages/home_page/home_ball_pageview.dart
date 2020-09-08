@@ -41,45 +41,45 @@ class _BallViewState extends State<_BallView>  with RouteAware, RouteObserverMix
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<BallListModel>(context, listen: false);
-
-    return Container(
-      margin: EdgeInsets.only(left: 22, right: 16),
-      constraints: BoxConstraints(maxWidth: 323 * 1.1, maxHeight: 448 * 1.1),
-      alignment: Alignment.center,
-      child: AspectRatio(
-        aspectRatio: 323 / 448,
-        child: Column(
-          children: [
-            Expanded(
-                child: Material(
-              color: Colors.transparent,
-              shape: ClipperShapeBorder(_bgPath, Size(645, 706), borderWidth: 4),
-              clipBehavior: Clip.antiAlias,
-              child: Column(
-                children: [
-                  Expanded(
-                      child: PageView.builder(
-                          physics: BouncingScrollPhysics(),
-                          onPageChanged: (index) {
-                            setState(() {});
-                          },
-                          controller: model.controller,
-                          itemCount: (gameBallList.length / 9).ceil(),
-                          itemBuilder: (context, index) => _BallGridList(index))),
-                  Container(
-                    height: 52,
-                    alignment: Alignment(0.0, -0.4),
-                    child: DotIndicator(
-                      controller: model.controller,
-                      itemCount: (gameBallList.length / 9).ceil(),
+    return Consumer<BallListModel>(
+      builder: (context,model,child) => Container(
+        margin: EdgeInsets.only(left: 22, right: 16),
+        constraints: BoxConstraints(maxWidth: 323 * 1.1, maxHeight: 448 * 1.1),
+        alignment: Alignment.center,
+        child: AspectRatio(
+          aspectRatio: 323 / 448,
+          child: Column(
+            children: [
+              Expanded(
+                  child: Material(
+                color: Colors.transparent,
+                shape: ClipperShapeBorder(_bgPath, Size(645, 706), borderWidth: 4),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: [
+                    Expanded(
+                        child: PageView.builder(
+                            physics: BouncingScrollPhysics(),
+                            onPageChanged: (index) {
+                              setState(() {});
+                            },
+                            controller: model.controller,
+                            itemCount: (gameBallList.length / 9).ceil(),
+                            itemBuilder: (context, index) => _BallGridList(index))),
+                    Container(
+                      height: 52,
+                      alignment: Alignment(0.0, -0.4),
+                      child: DotIndicator(
+                        controller: model.controller,
+                        itemCount: (gameBallList.length / 9).ceil(),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            )),
-            _GoPlayBall(),
-          ],
+                  ],
+                ),
+              )),
+              _GoPlayBall(),
+            ],
+          ),
         ),
       ),
     );

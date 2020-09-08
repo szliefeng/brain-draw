@@ -430,7 +430,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   bool get isBrainDrawMode => _gameMode != ballsMode;
 
-  String get lightAnimationName => GameHelper.lightAnimationName(hintCount);
+  String get lightAnimationName => GameHelper.lightAnimationName(hintCount,_gameMode);
 
   int get gameMode => _gameMode;
 }

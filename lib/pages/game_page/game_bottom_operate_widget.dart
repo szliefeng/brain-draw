@@ -85,13 +85,16 @@ class _NextLevelWidget extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  InkWell(
-                    splashColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    onTap: () {
-                      Provider.of<GameModel>(context, listen: false).onShare(context);
-                    },
-                    child: Padding(padding: EdgeInsets.all(4), child: Image.asset(R.assetsImagesGameShare)),
+                  Visibility(
+                    visible: Provider.of<GameModel>(context,listen: false).gameMode != ballsMode,
+                    child: InkWell(
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () {
+                        Provider.of<GameModel>(context, listen: false).onShare(context);
+                      },
+                      child: Padding(padding: EdgeInsets.all(4), child: Image.asset(R.assetsImagesGameShare)),
+                    ),
                   ),
                   SizedBox(width: 11),
                   InkWell(
@@ -264,7 +267,7 @@ class _HintWidgetState extends State<_HintWidget> {
                                     selector: (context, model1, model2) =>
                                         model1.tipCount == 0 &&
                                         (model2.customsPass != 0 ||
-                                            (model2.customsPass == 0 && model2.gameMode == storyMode)) &&
+                                            (model2.customsPass == 0 && model2.gameMode != normalMode)) &&
                                         model2.hintCount != 1 &&
                                         !model2.normalLevelModel.isShowTutorial,
                                     builder: (context, isShow, child) => AnimatedOpacity(
