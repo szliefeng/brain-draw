@@ -42,7 +42,7 @@ class BallListModel extends ChangeNotifier {
     var customsPass = sp.getInt(SharedPreferencesKeys.ballCustomsPass) ?? 0;
     if (customsPass >= gameBallList.length) {
       ///表示已通关
-      PageConfig.instance.startGameCompletePage(_context);
+      PageConfig.instance.startGameCompletePage(_context, gameModel: ballsMode);
     } else {
       PageConfig.instance.startGamePage(_context, selectLevel: customsPass, gameMode: ballsMode);
     }

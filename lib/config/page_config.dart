@@ -30,8 +30,8 @@ class PageConfig {
       '${Routes.game}?isBackHome=${Uri.encodeComponent(isStartHome)}&&level=${Uri.encodeComponent('$selectLevel')}&&gameMode=${Uri.encodeComponent('$gameMode')}',replace: replace);
   }
 
-  Future startGameCompletePage(BuildContext context, {bool replace = false}) {
-    return Application.router.navigateTo(context, '${Routes.gameComplete}', replace: replace);
+  Future startGameCompletePage(BuildContext context, {bool replace = false, int gameModel = normalMode}) {
+    return Application.router.navigateTo(context, '${Routes.gameComplete}?gameModel=$gameModel', replace: replace);
   }
 
   Future startStorePage(BuildContext context) {

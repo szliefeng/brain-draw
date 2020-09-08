@@ -18,7 +18,11 @@ var homeHandler = Handler(handlerFunc: (context, params) => ProviderConfig.insta
 
 var gameHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getGame(child: GamePage(isBackHome: params['isBackHome']?.first),level: int.tryParse(params['level']?.first),gameMode: int.tryParse(params['gameMode']?.first)));
 
-var gameCompleteHandler = Handler(handlerFunc: (context, params) => GameCompletePage());
+var gameCompleteHandler = Handler(
+  handlerFunc: (context, params) => GameCompletePage(
+    gameModel: int.tryParse(params['gameModel']?.first),
+  ),
+);
 
 var storeHandler = Handler(handlerFunc: (context, params) => StorePage());
 

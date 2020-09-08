@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
@@ -76,8 +77,7 @@ class BallsLevelModel {
   ///下一关
   void nextLevel()async {
     if (_model.customsPass >= gameBallList.length - 1) {
-      showToast('没有了');
-      Navigator.pop(_model.context);
+      PageConfig.instance.startGameCompletePage(_model.context, replace: true, gameModel: ballsMode);
       return;
     }
 

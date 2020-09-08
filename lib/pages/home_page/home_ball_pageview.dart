@@ -143,15 +143,18 @@ class _ballItem extends StatelessWidget {
           Positioned(
             right: 0,
             bottom: 0,
-            child: index == model.customPass
-                ? LevelItemMark(
-                    width: 41,
-                  )
-                : Image.asset(
-                    R.assetsImagesLevelListTick,
-                    width: 41,
-                    height: 41,
-                  ),
+            child: Transform.translate(
+              offset: Offset(3, 0),
+              child: index == model.customPass
+                  ? LevelItemMark(
+                      width: 41,
+                    )
+                  : Image.asset(
+                      R.assetsImagesLevelListTick,
+                      width: 41,
+                      height: 41,
+                    ),
+            ),
           ),
       ],
     );
