@@ -128,7 +128,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
     GameProfileBean(["book",],"life_book","assets/story/life_book_normal.png",RectScope(180, 137, 176, 176),"assets/story/life_book.png",Color(0xffE0EFFF),rangeTextColor: Colors.black),
     GameProfileBean(["eyeglasses",],"life_eyeglasses","assets/story/life_eyeglasses_normal.png",RectScope(185, 28, 176, 176),"assets/story/life_eyeglasses.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
     GameProfileBean(["pants",],"life_pants","assets/story/life_pants_normal.png",RectScope(185, 193, 176, 176),"assets/story/life_pants.png",Color(0xff826844)),
-    GameProfileBean(["diamond",],"life_ring","assets/story/life_ring_normal.png",RectScope(93, 128, 176, 176),"assets/story/life_ring.png",Color(0xffBFEFFF),rangeTextColor: Colors.black),
+    GameProfileBean(["diamond","apple"],"life_ring","assets/story/life_ring_normal.png",RectScope(93, 128, 176, 176),"assets/story/life_ring.png",Color(0xffBFEFFF),rangeTextColor: Colors.black,tfResultCount: 10),
 //    GameProfileBean(["hair","grass"],"life_hair","assets/story/life_hair_normal.png",RectScope(100, 53, 176, 176),"assets/story/life_hair.png",Color(0xff615439)),
   ]),
 ]);
@@ -233,7 +233,7 @@ final UnmodifiableListView<GameProfileBean> gameNormalList = UnmodifiableListVie
   GameProfileBean(["hot dog",],"hot_dog","assets/animations/hot_dog_normal.png",RectScope(109, 112, 246, 246),"assets/answers/hot_dog.png",Color(0xffFFB963),isScopeDetection: true),
   GameProfileBean(["barn",],"barn","assets/animations/barn_normal.png",RectScope(92, 162, 246, 246),"assets/answers/barn.png",Color(0xffAD7944),isScopeDetection: true),
   ///90
-  GameProfileBean(["sleeping bag",],"sleeping_bag","assets/animations/sleeping_bag_normal.png",RectScope(41, 110, 255, 255),"assets/answers/sleeping_bag.png",Color(0xff59669C),isScopeDetection: true),
+  GameProfileBean(["sleeping bag",],"sleeping_bag","assets/animations/sleeping_bag_normal.png",RectScope(41, 110, 255, 255),"assets/answers/sleeping_bag.png",Color(0xff59669C),isScopeDetection: true,tfResultCount: 10),
   GameProfileBean(["lighthouse",],"lighthouse","assets/animations/lighthouse_normal.png",RectScope(105, 30, 255, 255),"assets/answers/lighthouse.png",Color(0xffFFE180),rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["magnifier","frying pan"],"magnifier","assets/animations/magnifier_normal.png",RectScope(100, 168, 176, 176),"assets/answers/magnifier.png",Color(0xffDE6262)),
   GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true),
