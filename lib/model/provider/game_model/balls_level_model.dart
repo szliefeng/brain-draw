@@ -94,8 +94,6 @@ class BallsLevelModel {
     _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
 
-
-
     GameHelper.saveBallCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
   }
 

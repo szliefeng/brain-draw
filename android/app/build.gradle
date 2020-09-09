@@ -24,6 +24,7 @@ if (flutterVersionName == null) {
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
+apply plugin: 'io.fabric'
 
 android {
     compileSdkVersion 29
@@ -43,8 +44,8 @@ android {
         applicationId "com.game.brain.draw"
         minSdkVersion 19
         targetSdkVersion 29
-        versionCode 32
-        versionName '0.10.1'
+        versionCode 33
+        versionName '0.10.2'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         ndk {

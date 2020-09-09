@@ -62,7 +62,7 @@ class GameHelper {
   }
 
   ///保存当前关卡数据
-  static void saveCustomsPass({String key ,int pass}) async {
+  static void saveCustomsPass({String key, int pass}) async {
     var sp = await SpUtil.instance;
     var customsPass;
     var defaultPasss = sp.get(key) ?? 0;
@@ -86,13 +86,13 @@ class GameHelper {
       debugPrint("打点完成整个关卡");
 
       ///表示已通关。
-      umengEvent(name: "have_customs_clearance");
+      umengEvent(name: "have_customs_clearance",label: "normalMode");
       AdjustHelper.adjustTrackEvent(AdjustHelper.pass_level_last);
       AdjustHelper.setOnlyOnceSp(AdjustHelper.pass_level_last);
     }
   }
 
-  static void saveBallCustomsPass({String key ,int pass}) async {
+  static void saveBallCustomsPass({String key, int pass}) async {
     var sp = await SpUtil.instance;
     var customsPass;
     var defaultPasss = sp.get(key) ?? 0;
@@ -110,6 +110,11 @@ class GameHelper {
     if (!await AdjustHelper.onlyOnceSp("ball_level:$pass")) {
       umengEvent(name: "ball_pass_level", label: "$pass");
       AdjustHelper.setOnlyOnceSp("ball_level:$pass");
+    }
+
+    if (customsPass >= gameBallList.length && !await AdjustHelper.onlyOnceSp("ball_pass_all")) {
+      umengEvent(name: "have_customs_clearance", label : "ballMode");
+      AdjustHelper.setOnlyOnceSp("ball_pass_all");
     }
   }
 
@@ -136,9 +141,9 @@ class GameHelper {
     Overlay.of(context).insert(addLightOverlayEntry);
   }
 
-  static String lightAnimationName(int hintCount,int storyMode) {
+  static String lightAnimationName(int hintCount, int storyMode) {
     var animationName;
-    if (hintCount == 3|| (hintCount == 2 && storyMode == ballsMode)) {
+    if (hintCount == 3 || (hintCount == 2 && storyMode == ballsMode)) {
       animationName = "static";
     } else if (hintCount == 2) {
       animationName = "light bulb";

@@ -66,4 +66,5 @@ game_complete_go_story,游戏通关页面点击去故事模式,0
 show_tutorial_story_dialog,显示故事引导弹窗事件,0
 story_list_click_index,故事列表点击次数,0
 ball_pass_level,球球通过关卡,0
-
+home_play_balls,首页点击去玩球球按钮,0
+home_click_balls_item,首页球球列表点击某个关卡,0

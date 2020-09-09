@@ -156,7 +156,7 @@ class _TransitionAnimState extends State<TransitionAnim> with TickerProviderStat
               ),
             ),
             Align(
-              alignment: Alignment(0.8, 0.9),
+              alignment: Alignment(0.8, 0.8),
               child: AnimatedBuilder(
                 animation: _contentOpacityAnim,
                 builder: (_, child) => Opacity(

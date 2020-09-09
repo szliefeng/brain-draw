@@ -271,7 +271,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///返回按钮
-  Future onTopBack() async {
+  void onTopBack() {
     umengEvent(name: "game_back");
     MusicPlayUtil.playButtonMusic(context);
 
@@ -283,8 +283,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
 
     Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
-
-    await showInterstitialFuture(context);
   }
 
   DateTime _lassPressedAt;

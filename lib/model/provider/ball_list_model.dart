@@ -2,6 +2,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:flutter/material.dart';
 
@@ -32,12 +33,14 @@ class BallListModel extends ChangeNotifier {
   ///点击item
   void clickBallsItem(int index) {
     if (index <= _customPass) {
+      umengEvent(name: "home_click_balls_item",label: "${gameBallList[index].levelId}");
       MusicPlayUtil.playButtonMusic(_context);
       PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: ballsMode);
     }
   }
 
   void playBall() async {
+    umengEvent(name: "home_play_balls");
     var sp = await SpUtil.instance;
     var customsPass = sp.getInt(SharedPreferencesKeys.ballCustomsPass) ?? 0;
     if (customsPass >= gameBallList.length) {
