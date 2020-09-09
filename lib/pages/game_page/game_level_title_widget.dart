@@ -28,26 +28,12 @@ class GameLevelTitleWidget extends StatelessWidget {
             globalModel.isShowCartoon),
         builder: (context, tuple, child) => tuple.item1.isEmpty
             ? SizedBox.shrink()
-            : AnimatedSwitcher(
-                duration: Duration(milliseconds: 350),
-                reverseDuration: Duration(milliseconds: 250),
-                switchInCurve: Curves.easeOutBack,
-                switchOutCurve: Curves.easeInOutBack,
-                transitionBuilder: (child, animation) => MySlideTransition(
-                      position: animation,
-                      direction: (tuple.item2.isEmpty && tuple.item3.isEmpty) || !tuple.item6
-                          ? AxisDirection.down
-                          : AxisDirection.up,
-                      child: child,
-                    ),
-                child: (tuple.item2.isEmpty && tuple.item3.isEmpty) || !tuple.item6
-                    ? Container(
-                        alignment: Alignment.center,
-                        child: _LevelTitle(
-                          tuple.item1,
-                        ),
-                      )
-                    : SizedBox.shrink()));
+            : Container(
+                alignment: Alignment.center,
+                child: _LevelTitle(
+                  tuple.item1,
+                ),
+              ));
   }
 }
 
@@ -100,7 +86,7 @@ class _LevelTitle extends StatelessWidget {
       color: Colors.white,
       shape: ClipperShapeBorder(clipperPath, Size(492, 124), borderWidth: 2),
       child: Container(
-        constraints: BoxConstraints(minWidth: min(180,MediaQuery.of(context).size.width / 2)),
+        constraints: BoxConstraints(minWidth: min(180, MediaQuery.of(context).size.width / 2)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
@@ -182,10 +168,12 @@ class _Area extends StatelessWidget {
         padding: EdgeInsets.only(left: 12, top: 9, bottom: 9, right: 9),
         child: Selector<GameModel, bool>(
           selector: (context, model) => model.gameProfile?.isScopeDetection,
-          builder: (context, isScopeDetection, child) => isScopeDetection == null ? SizedBox(height: 22) : Image.asset(
-            isScopeDetection ? R.assetsImagesIcAreaLimit : R.assetsImagesIcAreaNotLimit,
-            width: 22,
-          ),
+          builder: (context, isScopeDetection, child) => isScopeDetection == null
+              ? SizedBox(height: 22)
+              : Image.asset(
+                  isScopeDetection ? R.assetsImagesIcAreaLimit : R.assetsImagesIcAreaNotLimit,
+                  width: 22,
+                ),
         ),
       ),
     );

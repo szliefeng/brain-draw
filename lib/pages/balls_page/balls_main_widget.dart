@@ -52,6 +52,13 @@ class _BallsMainWidgetState extends State<BallsMainWidget> with WidgetsBindingOb
           child: GameTopBarWidget(widget.isBackHome),
         ),
         Positioned(
+          left: -38,
+          top: 5,
+          child: SafeArea(
+            child: GameTopBarCartoon(),
+          ),
+        ),
+        Positioned(
           left: 0,
           right: 0,
           bottom: 10.0 + (Device.get().isTablet ? 100 : 50),

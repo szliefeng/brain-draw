@@ -21,69 +21,57 @@ class GameTopBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          color: Color(0xffd6d6d6),
-          height: MediaQuery.of(context).padding.top,
-        ),
-        Container(
-          height: 66,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                  child: Image.asset(
-                R.assetsImagesGameTopBarBg,
-                fit: BoxFit.fill,
-              )),
-              Selector<GlobalModel, bool>(
-                selector: (context, model) => model.isShowCartoon,
-                builder: (context, isShowCartoon, child) => Row(
-                  children: [
-                    if (isShowCartoon) _GameTopBarCartoon(),
-                    if (!isShowCartoon)
-                      Align(
-                        alignment: Alignment(0.0, -0.25),
-                        child: _GameTopBarSetting(
-                          isBackHome: isBackHome,
-                        ),
+    return SafeArea(
+      child: Container(
+        height: 66,
+        child: Stack(
+          children: [
+            Selector<GlobalModel, bool>(
+              selector: (context, model) => model.isShowCartoon,
+              builder: (context, isShowCartoon, child) => Row(
+                children: [
+                  if (isShowCartoon) _GameTopBarEmpty(),
+                  if (!isShowCartoon)
+                    Align(
+                      alignment: Alignment(0.0, -0.25),
+                      child: _GameTopBarSetting(
+                        isBackHome: isBackHome,
                       ),
-                    SizedBox(
-                      width: 16,
                     ),
-                    Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : Container()),
-                    if (isShowCartoon)
-                      Align(
-                        alignment: Alignment(0.0, -0.25),
-                        child: _GameTopBarSetting(
-                          isBackHome: isBackHome,
-                        ),
+                  SizedBox(
+                    width: 16,
+                  ),
+                  Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : Container()),
+                  if (isShowCartoon)
+                    Align(
+                      alignment: Alignment(0.0, -0.25),
+                      child: _GameTopBarSetting(
+                        isBackHome: isBackHome,
                       ),
-                    SizedBox(width: 16),
-                    Align(alignment: Alignment(0.0, -0.55), child: StoreNumWidget(isClick: true)),
-                  ],
-                ),
+                    ),
+                  SizedBox(width: 16),
+                  Align(alignment: Alignment(0.0, -0.55), child: StoreNumWidget(isClick: true)),
+                ],
               ),
-              if (model.gameMode != storyMode)
-                Align(
-                  alignment: Alignment(0.0, -0.1),
-                  child: Selector<GameModel, int>(
-                    selector: (context, model) => model.customsPass,
-                    builder: (context, customsPass, child) => Text(
-                      S.of(context).game_level(customsPass + 1),
-                      style: TextStyle(
-                          fontSize: 23,
-                          color: Color(0xff2b2b2b),
-                          fontWeight: getFontWeight(context),
-                          fontFamily: getFamilyName(context)),
-                    ),
+            ),
+            if (model.gameMode != storyMode)
+              Align(
+                alignment: Alignment(0.0, -0.1),
+                child: Selector<GameModel, int>(
+                  selector: (context, model) => model.customsPass,
+                  builder: (context, customsPass, child) => Text(
+                    S.of(context).game_level(customsPass + 1),
+                    style: TextStyle(
+                        fontSize: 23,
+                        color: Color(0xff2b2b2b),
+                        fontWeight: getFontWeight(context),
+                        fontFamily: getFamilyName(context)),
                   ),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
@@ -151,14 +139,27 @@ class __GameTopBarProgressState extends State<_GameTopBarProgress> {
   }
 }
 
-class _GameTopBarCartoon extends StatelessWidget {
+class _GameTopBarEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      R.assetsImagesGameTopBarCartoon,
-      width: 76,
-      height: 60,
-      fit: BoxFit.contain,
+    return SizedBox(width: 76,height: 60);
+  }
+}
+
+class GameTopBarCartoon extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GlobalModel,bool>(
+    selector: (context, model) => model.isShowCartoon,
+    builder: (context, isShowCartoon, child) => Visibility(
+      visible: isShowCartoon,
+      child: Image.asset(
+          R.assetsImagesGameTopBarCartoon,
+          width: 108,
+          height: 92,
+          fit: BoxFit.contain,
+        ),
+    ),
     );
   }
 }

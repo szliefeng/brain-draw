@@ -144,12 +144,19 @@ class _BrainDrawMainWidget extends StatelessWidget {
                 child: GameTopBarWidget(isBackHome),
               ),
               Positioned(
-                  left: 50,
+                left: -38,
+                top: 5,
+                child: SafeArea(
+                  child: GameTopBarCartoon(),
+                ),
+              ),
+              Positioned(
+                  left: 45,
                   right: MediaQuery
                       .of(context)
                       .size
                       .width / 4,
-                  top: 50,
+                  top: 65,
                   child: SafeArea(child: GameCartoonWidget())),
               Align(
                 alignment: Alignment.topCenter,
