@@ -65,6 +65,8 @@ class BallsLevelModel {
   }
 
   void hintSuccess(){
+    //提示的时候，清空已经画的内容
+    unityHelper.reset(gameBallsBean.levelId);
     unityHelper.setTipStatus();
   }
 
