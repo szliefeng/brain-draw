@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:adjust_sdk/adjust.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -28,10 +30,15 @@ void main() {
   if (Platform.isIOS) {
     SystemChrome.setEnabledSystemUIOverlays([]);
   }
+  Crashlytics.instance.enableInDevMode = !isRelease;
+  FlutterError.onError = Crashlytics.instance.recordFlutterError;
+
   initUmeng();
-  runApp(ProviderConfig.instance.getGlobal(
-    child: MyApp(),
-  ));
+  runZoned(() {
+    runApp(ProviderConfig.instance.getGlobal(
+      child: MyApp(),
+    ));
+  }, onError: Crashlytics.instance.recordError);
 }
 
 class MyApp extends StatefulWidget {
