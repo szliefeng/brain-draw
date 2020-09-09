@@ -100,9 +100,8 @@ class _NextLevelWidget extends StatelessWidget {
                   InkWell(
                       splashColor: Colors.transparent,
                       highlightColor: Colors.transparent,
-                      onTap: () async {
+                      onTap: (){
                         MusicPlayUtil.playButtonMusic(context);
-                        await showInterstitialFuture(context);
                         Provider.of<GameModel>(context, listen: false).nextLevel();
                       },
                       child: Image.asset(R.assetsImagesNextLevel)),

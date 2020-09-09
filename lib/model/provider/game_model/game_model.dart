@@ -397,10 +397,15 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///下一个关卡
   void nextLevel() async {
     if (_gameMode == normalMode) {
+      if(_customsPass >2){
+        await showInterstitialFuture(context);
+      }
       normalLevelModel.nextLevel();
     } else if (_gameMode == storyMode) {
+      await showInterstitialFuture(context);
       storyLevelModel.nextLevel();
     } else if (_gameMode == ballsMode) {
+      await showInterstitialFuture(context);
       ballsLevelModel.nextLevel();
     }
   }
