@@ -80,6 +80,7 @@ dependencies:
   animated_text_kit: ^2.2.0
   flutter_unity: ^0.2.1+5
   firebase_crashlytics: ^0.1.4+1
+  firebase_performance: ^0.3.2
 
 dev_dependencies:
   flutter_test:

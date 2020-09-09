@@ -185,6 +185,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "6.0.16"
+  firebase_performance:
+    dependency: "direct main"
+    description:
+      name: firebase_performance
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.3.2"
   firebase_remote_config:
     dependency: "direct main"
     description:
