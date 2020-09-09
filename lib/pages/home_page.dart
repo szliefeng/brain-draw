@@ -15,6 +15,8 @@ import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'home_page/home_detective_pageview.dart';
+
 class HomePage extends StatefulWidget {
   @override
   _HomePageState createState() => _HomePageState();
@@ -108,6 +110,7 @@ class __HomeCenterViewState extends State<_HomeCenterView> {
         children: [
           HomeBrainDrawPageView(),
           HomeBallPageView(),
+          HomeDetectivePageView(),
         ],
       ),
       selector: (_, model) => model.currentTab,

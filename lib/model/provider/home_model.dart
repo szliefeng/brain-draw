@@ -45,4 +45,8 @@ class HomeModel extends ChangeNotifier{
     PageConfig.instance.startGamePage(context, selectLevel: 0, gameMode: ballsMode);
   }
 
+  void startDetective(BuildContext context){
+    MusicPlayUtil.playButtonMusic(context);
+    PageConfig.instance.startDetectivePage(context);
+  }
 }

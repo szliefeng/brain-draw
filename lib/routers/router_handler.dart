@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/provider_config.dart';
+import 'package:bestBrain/pages/detective_page/detective_page.dart';
 import 'package:bestBrain/pages/game_complete_page.dart';
 import 'package:bestBrain/pages/game_page.dart';
 import 'package:bestBrain/pages/game_story_end_page.dart';
@@ -14,9 +15,19 @@ import 'package:fluro/fluro.dart';
 
 var splashHandle = Handler(handlerFunc: (context, params) => SplashPage());
 
-var homeHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getHome(child: HomePage()));
+var homeHandler = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getHome(
+    child: HomePage(),
+  ),
+);
 
-var gameHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getGame(child: GamePage(isBackHome: params['isBackHome']?.first),level: int.tryParse(params['level']?.first),gameMode: int.tryParse(params['gameMode']?.first)));
+var gameHandler = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getGame(
+    child: GamePage(isBackHome: params['isBackHome']?.first),
+    level: int.tryParse(params['level']?.first),
+    gameMode: int.tryParse(params['gameMode']?.first),
+  ),
+);
 
 var gameCompleteHandler = Handler(
   handlerFunc: (context, params) => GameCompletePage(
@@ -26,18 +37,34 @@ var gameCompleteHandler = Handler(
 
 var storeHandler = Handler(handlerFunc: (context, params) => StorePage());
 
-var signInHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getSignIn(child: SignInPage(isBackHome: params['isBackHome']?.first)));
+var signInHandler = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getSignIn(
+    child: SignInPage(isBackHome: params['isBackHome']?.first),
+  ),
+);
 
 var htmlHandler = Handler(
   handlerFunc: (context, params) => HtmlPage(title: params['title']?.first, path: params['path']?.first),
 );
 
 var levelListHandler = Handler(
-  handlerFunc: (context,params) => ProviderConfig.instance.getLevelListModel(child: LevelListPage())
+  handlerFunc: (context, params) => ProviderConfig.instance.getLevelListModel(
+    child: LevelListPage(),
+  ),
 );
 
 var testHandle = Handler(handlerFunc: (context, params) => TestPage());
 
-var storyEndHandle = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getGameStoryEnd(child: GameStoryEndPage(int.tryParse(params['index']?.first))));
+var storyEndHandle = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getGameStoryEnd(
+    child: GameStoryEndPage(int.tryParse(params['index']?.first)),
+  ),
+);
 
 var testBallsHandle = Handler(handlerFunc: (context, params) => TestBallsPage());
+
+var detectiveHandler = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getDetectiveModel(
+    child: DetectivePage(),
+  ),
+);

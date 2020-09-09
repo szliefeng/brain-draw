@@ -67,4 +67,8 @@ class PageConfig {
   Future startTestBallsPage(BuildContext context) {
     return Application.router.navigateTo(context, '${Routes.testBalls}');
   }
+
+  Future startDetectivePage(BuildContext context) {
+    return Application.router.navigateTo(context, '${Routes.detective}');
+  }
 }

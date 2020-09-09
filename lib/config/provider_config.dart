@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/ball_list_model.dart';
+import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
@@ -61,13 +62,13 @@ class ProviderConfig {
         ChangeNotifierProvider(
           create: (context) => StoryListModel(context),
         ),
-        ChangeNotifierProvider(create: (context) =>BallListModel(context))
+        ChangeNotifierProvider(create: (context) => BallListModel(context))
       ],
       child: child,
     );
   }
 
-  getGame({Widget child,int level,int gameMode}) {
+  getGame({Widget child, int level, int gameMode}) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => GameDrawTipModel()),
@@ -75,7 +76,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => GameTestModeModel()),
         ChangeNotifierProvider(create: (_) => PaintBoardModel()),
         ChangeNotifierProvider(create: (context) => GameLevelTitleModel(context)),
-        ChangeNotifierProvider(create: (context) => GameModel(context,selectLevel: level,gameMode: gameMode)),
+        ChangeNotifierProvider(create: (context) => GameModel(context, selectLevel: level, gameMode: gameMode)),
       ],
       child: child,
     );
@@ -95,9 +96,18 @@ class ProviderConfig {
     );
   }
 
-  getLevelListModel({Widget child}){
+  getLevelListModel({Widget child}) {
     return ChangeNotifierProvider(
       create: (context) => LevelListModel(context),
+      child: child,
+    );
+  }
+
+  getDetectiveModel({Widget child}) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => DetectiveModel()),
+      ],
       child: child,
     );
   }
