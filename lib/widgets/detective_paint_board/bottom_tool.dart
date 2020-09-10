@@ -2,6 +2,7 @@ import 'package:bestBrain/model/provider/color_paint_board.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
+import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
@@ -13,7 +14,8 @@ class BottomTool extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          _Clear(),
+          _Erase(),
+          SizedBox(width: 15),
           Selector<DetectivePaintBoardModel, Tuple2>(
             builder: (_, tuple2, child) => GridView.builder(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
@@ -25,21 +27,34 @@ class BottomTool extends StatelessWidget {
             ),
             selector: (_, model) => Tuple2(model.colorList, model.colorList.length),
           ),
-          SizedBox(width: 15),
         ],
       ),
     );
   }
 }
 
-class _Clear extends StatelessWidget {
+class _Erase extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => Provider.of<ColorPaintBoardModel>(context, listen: false).logic.clear(),
-      child: Image.asset(
-        R.assetsImagesIcClear,
-        width: 96.5,
+      onTap: () => Provider.of<ColorPaintBoardModel>(context, listen: false).logic.erase(),
+      child: Selector<ColorPaintBoardModel, bool>(
+        builder: (_, erase, child) => Container(
+          width: 66.5,
+          height: 66.5,
+          padding: EdgeInsets.only(left: 11, top: 8.5, right: 7.5, bottom: 9.5),
+          decoration: BoxDecoration(
+            color: erase ? HexColor('#9CD564') : Colors.white,
+            border: Border.all(width: 2, color: Colors.white),
+            borderRadius: BorderRadius.all(Radius.circular(15)),
+            boxShadow: [
+              BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 10, offset: Offset(0, 1.5)),
+            ],
+          ),
+          child: child,
+        ),
+        selector: (_, model) => model.erase,
+        child: Image.asset(R.assetsImagesIcErase),
       ),
     );
   }
@@ -61,7 +76,7 @@ class _Item extends StatelessWidget {
             visible: selected,
             child: _SelectedColorTip(),
           ),
-          selector: (_, model) => model.logic.color.value == color.value,
+          selector: (_, model) => !model.erase && model.logic.color.value == color.value,
         ),
       ],
     );

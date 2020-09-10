@@ -1,4 +1,6 @@
 class R {
+  /// ![](http://127.0.0.1:1080/assets/images/ic_undo_gray.png)
+  static final String assetsImagesIcUndoGray = 'assets/images/ic_undo_gray.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_pencil.png)
   static final String assetsImagesGamePencil = 'assets/images/game_pencil.png';
   /// ![](http://127.0.0.1:1080/assets/images/tutorial_story_yes_bg.png)
@@ -31,6 +33,8 @@ class R {
   static final String assetsImagesSignInObtainTick = 'assets/images/sign_in_obtain_tick.png';
   /// ![](http://127.0.0.1:1080/assets/images/level_list_lock_top_bg.png)
   static final String assetsImagesLevelListLockTopBg = 'assets/images/level_list_lock_top_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_erase.png)
+  static final String assetsImagesIcErase = 'assets/images/ic_erase.png';
   /// ![](http://127.0.0.1:1080/assets/images/share_share_bg.png)
   static final String assetsImagesShareShareBg = 'assets/images/share_share_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_back.png)
@@ -139,8 +143,6 @@ class R {
   static final String assetsImagesHomeTopBarPen = 'assets/images/home_top_bar_pen.png';
   /// ![](http://127.0.0.1:1080/assets/images/img_area_limit.png)
   static final String assetsImagesImgAreaLimit = 'assets/images/img_area_limit.png';
-  /// ![](http://127.0.0.1:1080/assets/images/ic_clear.png)
-  static final String assetsImagesIcClear = 'assets/images/ic_clear.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_level_title_bg.png)
   static final String assetsImagesGameLevelTitleBg = 'assets/images/game_level_title_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ball_item_lock_bg.png)
@@ -263,6 +265,8 @@ class R {
   static final String assetsImagesSettingClose = 'assets/images/setting_close.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_light_bulb.png)
   static final String assetsImagesStoreLightBulb = 'assets/images/store_light_bulb.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_undo.png)
+  static final String assetsImagesIcUndo = 'assets/images/ic_undo.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_story_list_unlock_bg.png)
   static final String assetsImagesHomeStoryListUnlockBg = 'assets/images/home_story_list_unlock_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_setting.png)

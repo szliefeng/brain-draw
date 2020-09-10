@@ -23,7 +23,7 @@ class ColorPaintBoardLogic {
   Size _size;
 
   //限制画板单指输入
- int device;
+  int device;
 
   Color get color => _paint?.color ?? _color;
 
@@ -44,8 +44,16 @@ class ColorPaintBoardLogic {
     if (_size != size) {
       _size = size;
     }
+
+    canvas.saveLayer(Rect.fromLTWH(0, 0, size.width, size.height), new Paint());
+
     if (_picture != null) canvas.drawPicture(_picture);
+
+    _paint.blendMode = _model.erase ? BlendMode.clear : BlendMode.srcOver;
+
     canvas.drawPath(_path, _paint);
+
+    canvas.restore();
   }
 
   void onPointerDown(PointerDownEvent event) {
@@ -105,6 +113,10 @@ class ColorPaintBoardLogic {
   void _cancel() {
     if (device == null) return;
 
+    //缓存上一张
+    _model.previousPicture?.dispose();
+    _model.previousPicture = _copyPicture(_picture);
+
     ui.PictureRecorder recorder = ui.PictureRecorder();
     Canvas canvas = Canvas(recorder);
 
@@ -120,6 +132,15 @@ class ColorPaintBoardLogic {
     _model.refresh();
 
     device = null;
+  }
+
+  ui.Picture _copyPicture(ui.Picture picture){
+    if(picture == null) return null;
+
+    ui.PictureRecorder recorder = ui.PictureRecorder();
+    Canvas canvas = Canvas(recorder);
+    canvas.drawPicture(picture);
+    return recorder.endRecording();
   }
 
   void clear() {
@@ -147,9 +168,25 @@ class ColorPaintBoardLogic {
     _model.refresh();
   }
 
-  void setColor(Color color){
+  void setColor(Color color) {
     _color = color;
     _paint?.color = color;
+    _model.erase = false;
+
+    _model.refresh();
+  }
+
+  void erase() {
+    _model.erase = true;
+    _model.refresh();
+  }
+
+  void undo(){
+    if(_model.previousPicture == null) return;
+
+    _picture?.dispose();
+    _picture = _copyPicture(_model.previousPicture);
+    _model.previousPicture = null;
 
     _model.refresh();
   }
@@ -185,6 +222,9 @@ class ColorPaintBoardLogic {
   void dispose() {
     _picture?.dispose();
     _picture = null;
+
+    _model.previousPicture?.dispose();
+    _model.previousPicture = null;
 
     _timer?.cancel();
   }

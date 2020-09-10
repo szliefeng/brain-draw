@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/provider/color_paint_board.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
+import 'package:bestBrain/widgets/detective_paint_board/top_tool.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:native_color/native_color.dart';
@@ -35,7 +36,15 @@ class _DetectivePaintBoard extends StatelessWidget {
       child: Column(
         children: <Widget>[
           Expanded(
-            child: CenterPaintBoard(),
+            child: Padding(
+              padding: EdgeInsets.only(left: 15, right: 15, top: 15),
+              child: Stack(
+                children: <Widget>[
+                  CenterPaintBoard(),
+                  TopTool(),
+                ],
+              ),
+            ),
           ),
           BottomTool(),
           Container(height: Device.get().isTablet ? 100 : 50),

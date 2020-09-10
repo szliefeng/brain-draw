@@ -6,7 +6,6 @@ class CenterPaintBoard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      margin: EdgeInsets.only(left: 15, right: 15, top: 15),
       child: Stack(
         fit: StackFit.expand,
         children: <Widget>[

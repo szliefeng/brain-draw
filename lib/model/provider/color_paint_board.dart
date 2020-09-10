@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/logic/color_paint_board_logic.dart';
 import 'package:flutter/material.dart';
+import 'dart:ui' as ui;
 
 class ColorPaintBoardModel with ChangeNotifier{
 
@@ -7,6 +8,10 @@ class ColorPaintBoardModel with ChangeNotifier{
   ColorPaintBoardLogic logic;
 
   bool lock = false;
+
+  bool erase = false;
+
+  ui.Picture previousPicture;
 
   final bool delayDetect;
 
