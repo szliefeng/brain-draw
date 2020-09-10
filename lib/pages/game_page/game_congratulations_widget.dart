@@ -7,18 +7,22 @@ import 'package:provider/provider.dart';
 class GameCongratulationsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<GameModel>(context, listen: false);
-    if(model.isGameStatusCorrect){
-      MusicPlayUtil.onceVibration(context);
-    }
-    return model.isGameStatusCorrect
-        ? FlareActor(
-            "assets/animations/congratulations.flr",
-            alignment: Alignment.center,
-            fit: BoxFit.cover,
-            animation: "congratulations",
-      antialias: false,
-          )
-        : SizedBox.shrink();
+    return Selector<GameModel, bool>(
+        selector: (context, model) => model.isGameStatusCorrect,
+        builder: (context, isShow, child) {
+          if (isShow) {
+            MusicPlayUtil.onceVibration(context);
+          }
+
+          return isShow
+              ? FlareActor(
+                  "assets/animations/congratulations.flr",
+                  alignment: Alignment.center,
+                  fit: BoxFit.cover,
+                  animation: "congratulations",
+                  antialias: false,
+                )
+              : SizedBox.shrink();
+        });
   }
 }

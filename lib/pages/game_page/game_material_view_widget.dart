@@ -4,6 +4,7 @@ import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
 
 class GameMaterialViewWidget extends StatefulWidget {
   GameMaterialViewWidget({Key key}) : super(key: key);
@@ -15,8 +16,12 @@ class GameMaterialViewWidget extends StatefulWidget {
 class _GameMaterialViewWidgetState extends State<GameMaterialViewWidget> {
   @override
   Widget build(BuildContext context) {
-    return Consumer<GameModel>(builder: (context, model, child) {
-      return model.gameProfile == null ? Container() : AnimatedSwitcher(
+    var model = Provider.of<GameModel>(context,listen: false);
+
+    return Selector<GameModel,Tuple2<String,bool>>(
+        selector: (context,model) => Tuple2(model.gameProfile.animationEffect,model.isGameStatusCorrect),
+        builder: (context, tuple2, child) {
+      return tuple2.item1 == null ? Container() : AnimatedSwitcher(
               key: model.gameEffectKey,
               transitionBuilder: (child, transitions) {
                 return MySlideTransition(

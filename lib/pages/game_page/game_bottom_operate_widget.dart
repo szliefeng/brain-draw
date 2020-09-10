@@ -9,7 +9,6 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
-import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
 import 'package:bestBrain/widgets/rebound_scale_anim.dart';
 import 'package:bestBrain/widgets/rebound_translate_anim.dart';
@@ -26,17 +25,15 @@ class GameBottomOperateWidget extends StatelessWidget {
     return SafeArea(
       child: Container(
         constraints: BoxConstraints(maxHeight: min(100, (MediaQuery.of(context).size.height / 7))),
-        child: Selector2<GameModel, GameDrawTipModel, Tuple2<GameStatus, int>>(
-          selector: (context, model, model2) => Tuple2(model.gameStatus, model2.drawStrokeNum),
-          builder: (context, tuple, child) => tuple.item1 == GameStatus.correct
+        child: Selector<GameModel, GameStatus>(
+          selector: (context, model) => model.gameStatus,
+          builder: (context, gameStatus, child) => gameStatus == GameStatus.correct
               ? _NextLevelWidget()
               : Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     _ClearWidget(),
-                    Selector<GameModel, String>(
-                        selector: (context, model) => model.lightAnimationName,
-                        builder: (context, gameStatus, child) => _HintWidget()),
+                    _HintWidget(),
                   ],
                 ),
         ),
@@ -85,7 +82,7 @@ class _NextLevelWidget extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Visibility(
-                    visible: Provider.of<GameModel>(context,listen: false).gameMode != ballsMode,
+                    visible: Provider.of<GameModel>(context, listen: false).gameMode != ballsMode,
                     child: InkWell(
                       splashColor: Colors.transparent,
                       highlightColor: Colors.transparent,
@@ -99,7 +96,7 @@ class _NextLevelWidget extends StatelessWidget {
                   InkWell(
                       splashColor: Colors.transparent,
                       highlightColor: Colors.transparent,
-                      onTap: (){
+                      onTap: () {
                         MusicPlayUtil.playButtonMusic(context);
                         Provider.of<GameModel>(context, listen: false).nextLevel();
                       },
@@ -196,6 +193,8 @@ class _HintWidgetState extends State<_HintWidget> {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint("hint build");
+
     var model = Provider.of<GameModel>(context, listen: false);
     var tipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，且当前画笔次数大于规定的画笔次数，此时可以摇动提示用户错误。
@@ -212,8 +211,8 @@ class _HintWidgetState extends State<_HintWidget> {
         MusicPlayUtil.playButtonMusic(context);
         await model.usingTips(context);
       },
-      child: Selector<GameModel, Tuple2<int, int>>(
-        selector: (context, model) => Tuple2(model.customsPass, model.gameMode),
+      child: Selector<GameModel, Tuple3<int, int, String>>(
+        selector: (context, model) => Tuple3(model.customsPass, model.gameMode, model.lightAnimationName),
         builder: (context, tuple2, child) => Opacity(
           opacity: tuple2.item1 == 0 && tuple2.item2 == normalMode ? 0.5 : 1.0,
           child: Stack(
@@ -287,9 +286,8 @@ class _GameBottomAddHint extends StatelessWidget {
         heightFactor: 0.35,
         child: Selector2<GlobalModel, GameModel, bool>(
           selector: (context, model1, model2) =>
-          model1.tipCount == 0 &&
-              (model2.customsPass != 0 ||
-                  (model2.customsPass == 0 && model2.gameMode != normalMode)) &&
+              model1.tipCount == 0 &&
+              (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) &&
               model2.hintCount != 1 &&
               !model2.normalLevelModel.isShowTutorial,
           builder: (context, isShow, child) => AnimatedOpacity(
@@ -301,4 +299,3 @@ class _GameBottomAddHint extends StatelessWidget {
     );
   }
 }
-

@@ -31,6 +31,8 @@ class GameDrawTipModel extends ChangeNotifier {
 
   int get drawStrokeNum => _drawStrokeNum;
 
+  String tipChangeStr = "";
+
   void initStrokeNum(){
     _drawStrokeNum = 0;
     notifyListeners();
@@ -64,6 +66,12 @@ class GameDrawTipModel extends ChangeNotifier {
       _drawTipStatus = DrawTipStatus.noTip;
       notifyListeners();
     });
+  }
+
+  void showTipCountStr(int count){
+    tipChangeStr = "";
+    tipChangeStr = "$count";
+    notifyListeners();
   }
 
   @override

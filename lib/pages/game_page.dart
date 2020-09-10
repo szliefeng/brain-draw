@@ -38,7 +38,6 @@ import 'game_page/game_hint_change_widget.dart';
 import 'game_page/game_level_title_widget.dart';
 
 class GamePage extends StatefulWidget {
-
   final String isBackHome;
 
   GamePage({this.isBackHome});
@@ -48,17 +47,13 @@ class GamePage extends StatefulWidget {
 }
 
 class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
-
   @override
   void initState() {
     super.initState();
     umengEvent(name: "enter_game_page");
     WidgetsBinding.instance.addObserver(this);
-    Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
     MusicPlayUtil.playBackgroundMusic(context).then((player) {
-      Provider
-          .of<GameModel>(context, listen: false)
-          .player = player;
+      Provider.of<GameModel>(context, listen: false).player = player;
     });
   }
 
@@ -71,16 +66,10 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
-      Provider
-          .of<GameModel>(context, listen: false)
-          .player
-          ?.pause();
+      Provider.of<GameModel>(context, listen: false).player?.pause();
     } else if (state == AppLifecycleState.resumed) {
-      if(Provider.of<GlobalModel>(context,listen: false).isPlayMusic){
-        Provider
-            .of<GameModel>(context, listen: false)
-            .player
-            ?.resume();
+      if (Provider.of<GlobalModel>(context, listen: false).isPlayMusic) {
+        Provider.of<GameModel>(context, listen: false).player?.resume();
       }
     }
     super.didChangeAppLifecycleState(state);
@@ -91,6 +80,8 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
 
+    debugPrint("GamePage build");
+
     return WillPopScope(
       onWillPop: () async {
         return false;
@@ -100,8 +91,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
         backgroundColor: Color(0xffF1F1F1),
         body: Selector<GameModel, bool>(
             selector: (context, model) => model.isBrainDrawMode,
-            builder: (context, isBrainDrawMode, child) =>
-            isBrainDrawMode
+            builder: (context, isBrainDrawMode, child) => isBrainDrawMode
                 ? _BrainDrawMainWidget(isBackHome: widget.isBackHome)
                 : BallsMainWidget(isBackHome: widget.isBackHome)),
       ),
@@ -109,24 +99,29 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   }
 }
 
-class _BrainDrawMainWidget extends StatelessWidget {
-  final _globalKey = GlobalKey();
-
+class _BrainDrawMainWidget extends StatefulWidget {
   final String isBackHome;
 
   _BrainDrawMainWidget({this.isBackHome});
 
   @override
+  __BrainDrawMainWidgetState createState() => __BrainDrawMainWidgetState();
+}
+
+class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
+  final _globalKey = GlobalKey();
+
+  @override
   Widget build(BuildContext context) {
+    debugPrint("_BrainDrawMainWidget build");
+
     var operateWidget = Stack(
       key: _globalKey,
       children: <Widget>[
         Positioned(
           left: 0,
           right: 0,
-          bottom: 10.0 + (Device
-              .get()
-              .isTablet ? 100 : 50),
+          bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
           child: GameBottomOperateWidget(),
         ),
         Positioned(
@@ -138,7 +133,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
             )),
         Align(
           alignment: Alignment.topCenter,
-          child: GameTopBarWidget(isBackHome),
+          child: GameTopBarWidget(widget.isBackHome),
         ),
         Positioned(
           left: -38,
@@ -149,10 +144,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
         ),
         Positioned(
             left: 45,
-            right: MediaQuery
-                .of(context)
-                .size
-                .width / 4,
+            right: MediaQuery.of(context).size.width / 4,
             top: 65,
             child: SafeArea(child: GameCartoonWidget())),
         Align(
@@ -164,101 +156,76 @@ class _BrainDrawMainWidget extends StatelessWidget {
         )
       ],
     );
-
     return Selector<GameModel, bool>(
         selector: (context, model) => model.normalLevelModel.isShowTutorial,
-        builder: (context, isShow, child) {
-
-          return WillPopScope(
-            onWillPop: () async {
-              return false;
-            },
-            child: Scaffold(
-              resizeToAvoidBottomPadding: false,
-              backgroundColor: Color(0xffF1F1F1),
-              body: Selector<GameModel, bool>(
-                selector: (context, model) => model.normalLevelModel.isShowTutorial,
-                builder: (context, isShow, child) =>
-                    Stack(
-                      fit: StackFit.expand,
+        builder: (context, isShow, child) => Stack(
+          fit: StackFit.expand,
+          children: [
+            SafeArea(
+              child: Container(
+                alignment: Alignment.center,
+                margin: EdgeInsets.only(
+                    top: 90,
+                    bottom: min(100.0, MediaQuery.of(context).size.height / 7) +
+                        10.0 +
+                        (Device.get().isTablet ? 100 : 50)),
+                child: AspectRatio(
+                    aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
+                    child: Stack(
                       children: [
-                        SafeArea(
-                          child: Container(
-                            alignment: Alignment.center,
-                            margin: EdgeInsets.only(top: 90, bottom: min(100.0, MediaQuery
-                                .of(context)
-                                .size
-                                .height / 7) + 10.0 + (Device
-                                .get()
-                                .isTablet ? 100 : 50)),
-                            child: AspectRatio(
-                                aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
-                                child: Stack(
-                                  children: [
-                                    Positioned.fill(
-                                      child: GameMaterialViewWidget(),
-                                    ),
-                                    Align(
-                                      alignment: Alignment(0.8, 0.0),
-                                      child: Selector<GameModel, bool>(
-                                          selector: (context, model) =>
-                                          model.customsPass == 0 && model.gameMode == normalMode &&
-                                              !model.isGameStatusCorrect,
-                                          builder: (context, isShow, child) =>
-                                          isShow
-                                              ? DelayShowBox(
-                                            child: HandTipWidget(),
-                                            delay: Duration(milliseconds: 500),
-                                          )
-                                              : SizedBox.shrink()),
-                                    ),
-                                  ],
-                                )),
-                          ),
+                        Positioned.fill(
+                          child: GameMaterialViewWidget(),
                         ),
-                        Selector<GameModel, bool>(selector: (context, model) => model.isGameStatusCorrect,
-                            builder: (context, isShow, child) => GameCongratulationsWidget()),
-                        if (isShow) operateWidget,
-                        if (isShow) Overlay(key: LevelShowDialogHelper.overlayKey),
-                        PaintBoard(),
-                        if (!isShow) operateWidget,
-                        Positioned(
-                          bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
-                          left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
-                          child: GameDrawTipWidget(),
+                        Align(
+                          alignment: Alignment(0.8, 0.0),
+                          child: Selector<GameModel, bool>(
+                              selector: (context, model) =>
+                                  model.customsPass == 0 &&
+                                  model.gameMode == normalMode &&
+                                  !model.isGameStatusCorrect,
+                              builder: (context, isShow, child) => isShow
+                                  ? DelayShowBox(
+                                      child: HandTipWidget(),
+                                      delay: Duration(milliseconds: 500),
+                                    )
+                                  : SizedBox.shrink()),
                         ),
-                        Positioned(
-                          bottom: 80 + (Device
-                              .get()
-                              .isTablet ? 100 : 50).toDouble(),
-                          right: (MediaQuery
-                              .of(context)
-                              .size
-                              .width - 79 * 2) / 4,
-                          child: Selector<GlobalModel, int>(selector: (context, model) => model.tipCount,
-                              builder: (context, tipCount, child) => GameHintChangeWidget()),
-                        ),
-                        GamePenAnimationWidget(),
-                        Positioned(
-                          right: 0,
-                          top: 64.0 + 35,
-                          child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel,
-                              builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
-                        ),
-                        if (TEST_DETECT)
-                          Align(
-                            alignment: Alignment.topCenter,
-                            child: _Test(),
-                          ),
                       ],
-                    ),
+                    )),
               ),
             ),
-          );
-        });
+            GameCongratulationsWidget(),
+            if (isShow) operateWidget,
+            if (isShow) Overlay(key: LevelShowDialogHelper.overlayKey),
+            PaintBoard(),
+            if (!isShow) operateWidget,
+            Positioned(
+              bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
+              left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
+              child: GameDrawTipWidget(),
+            ),
+            Positioned(
+                bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
+                right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
+                child: GameHintChangeWidget()),
+            GamePenAnimationWidget(),
+            Positioned(
+              right: 0,
+              top: 64.0 + 35,
+              child: Selector<RemoteConfigModel, bool>(
+                  selector: (context, model) => model.isShowLabel,
+                  builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
+            ),
+            if (TEST_DETECT)
+              Align(
+                alignment: Alignment.topCenter,
+                child: _Test(),
+              ),
+          ],
+        ),
+      );
   }
 }
-
 
 class _Test extends StatelessWidget {
   @override
@@ -300,9 +267,9 @@ class _Test extends StatelessWidget {
                     Selector<GameTestModeModel, bool>(
                       builder: (_, isContains, child) => isContains != null
                           ? Text(
-                        'isContains: $isContains',
-                        style: TextStyle(color: isContains ? Colors.green : Colors.red),
-                      )
+                              'isContains: $isContains',
+                              style: TextStyle(color: isContains ? Colors.green : Colors.red),
+                            )
                           : Container(),
                       selector: (_, model) => model.isContains,
                     ),
@@ -323,4 +290,3 @@ class _Test extends StatelessWidget {
     );
   }
 }
-

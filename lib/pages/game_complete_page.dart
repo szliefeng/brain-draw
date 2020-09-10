@@ -123,7 +123,6 @@ class GameCompletePage extends StatelessWidget {
                                     imageBg: R.assetsImagesStoryEndSelectBg,
                                     text: S.of(context).backHome,
                                     onNext: () {
-                                      Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
                                       PageConfig.instance.startHomePage(context);
                                     },
                                   )),
@@ -133,7 +132,6 @@ class GameCompletePage extends StatelessWidget {
                                     imageBg: R.assetsImagesStoryEndSelectBg,
                                     text: S.of(context).startAgain,
                                     onNext: () async {
-                                      Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
                                       var sp = await SpUtil.instance;
                                       if(gameModel == ballsMode){
                                         sp.putInt(SharedPreferencesKeys.ballCustomsPass, 0);

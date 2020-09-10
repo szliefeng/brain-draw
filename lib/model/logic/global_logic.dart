@@ -77,7 +77,6 @@ class GlobalLogic {
     var bool = await TipCountHelper.reduceTipCount(count);
     if (bool) {
       _model.tipCount -= count;
-      _model.tipChangeStr = "-$count";
     }
     _model.refresh();
 
@@ -85,10 +84,6 @@ class GlobalLogic {
   }
 
   increaseTipCount(int count, {bool isUpdate = true}) async {
-    if(isUpdate){
-      _model.tipChangeStr = "+$count";
-    }
-
     TipCountHelper.addTipCount(count);
     _model.tipCount += count;
     _model.refresh();

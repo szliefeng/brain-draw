@@ -129,7 +129,10 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
     GameProfileBean(["eyeglasses",],"life_eyeglasses","assets/story/life_eyeglasses_normal.png",RectScope(185, 28, 176, 176),"assets/story/life_eyeglasses.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
     GameProfileBean(["pants",],"life_pants","assets/story/life_pants_normal.png",RectScope(185, 193, 176, 176),"assets/story/life_pants.png",Color(0xff826844)),
     GameProfileBean(["diamond","apple","snowman"],"life_ring","assets/story/life_ring_normal.png",RectScope(93, 128, 176, 176),"assets/story/life_ring.png",Color(0xffBFEFFF),rangeTextColor: Colors.black,tfResultCount: 10),
-//    GameProfileBean(["hair","grass"],"life_hair","assets/story/life_hair_normal.png",RectScope(100, 53, 176, 176),"assets/story/life_hair.png",Color(0xff615439)),
+    GameProfileBean(["hair","grass","helmet"],"life_hair","assets/story/life_hair_normal.png",RectScope(100, 53, 176, 176),"assets/story/life_hair.png",Color(0xff615439)),
+    GameProfileBean(["family","yoga"],"life_family","assets/story/life_family_normal.png",RectScope(53,114, 255, 255),"assets/story/life_family.png",Color(0xffFFE4E0),rangeTextColor: Colors.black,tfResultCount: 10),
+    GameProfileBean(["wheelchair","tractor","toilet"],"life_wheelchair","assets/story/life_wheelchair_normal.png",RectScope(145, 210, 176, 176),"assets/story/life_wheelchair.png",Color(0xffCCE4EC),rangeTextColor: Colors.black),
+    GameProfileBean(["alarm clock"],"life_alarm_clock","assets/story/life_alarm_clock_normal.png",RectScope(173, 96, 176, 176),"assets/story/life_alarm_clock.png",Color(0xffF0504D)),
   ]),
 ]);
 

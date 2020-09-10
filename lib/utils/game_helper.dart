@@ -126,7 +126,6 @@ class GameHelper {
         child: RewardLightAnimGroup(
           count: count,
           onUpdate: () {
-            Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
             Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false);
           },
           onComplete: () {
