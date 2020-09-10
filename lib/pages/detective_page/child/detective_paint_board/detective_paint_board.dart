@@ -1,6 +1,5 @@
 import 'package:bestBrain/model/provider/color_paint_board.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
-import 'package:bestBrain/widgets/detective_paint_board/top_tool.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:native_color/native_color.dart';
@@ -8,6 +7,8 @@ import 'package:provider/provider.dart';
 
 import 'bottom_tool.dart';
 import 'center_paint_board.dart';
+import 'complete_hide.dart';
+import 'top_tool.dart';
 
 class DetectivePaintBoard extends StatelessWidget {
   @override
@@ -41,7 +42,9 @@ class _DetectivePaintBoard extends StatelessWidget {
               child: Stack(
                 children: <Widget>[
                   CenterPaintBoard(),
-                  TopTool(),
+                  CompleteHide(
+                    child: TopTool(),
+                  ),
                 ],
               ),
             ),

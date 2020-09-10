@@ -13,6 +13,9 @@ class ColorPaintBoardModel with ChangeNotifier{
 
   ui.Picture previousPicture;
 
+  //是否有操作过
+  bool isPainted = false;
+
   final bool delayDetect;
 
   ColorPaintBoardModel({this.delayDetect = true}){

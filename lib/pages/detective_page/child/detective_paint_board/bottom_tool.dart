@@ -6,28 +6,32 @@ import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
+import 'complete_hide.dart';
+
 class BottomTool extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 105,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          _Erase(),
-          SizedBox(width: 15),
-          Selector<DetectivePaintBoardModel, Tuple2>(
-            builder: (_, tuple2, child) => GridView.builder(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
-              itemBuilder: (_, index) => _Item(tuple2.item1[index]),
-              scrollDirection: Axis.horizontal,
-              itemCount: tuple2.item2,
-              shrinkWrap: true,
-              padding: EdgeInsets.symmetric(vertical: 7),
+      child: CompleteHide(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            _Erase(),
+            SizedBox(width: 15),
+            Selector<DetectivePaintBoardModel, Tuple2>(
+              builder: (_, tuple2, child) => GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
+                itemBuilder: (_, index) => _Item(tuple2.item1[index]),
+                scrollDirection: Axis.horizontal,
+                itemCount: tuple2.item2,
+                shrinkWrap: true,
+                padding: EdgeInsets.symmetric(vertical: 7),
+              ),
+              selector: (_, model) => Tuple2(model.colorList, model.colorList.length),
             ),
-            selector: (_, model) => Tuple2(model.colorList, model.colorList.length),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -1,7 +1,24 @@
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 
-class DetectivePaintBoardLogic{
+class DetectivePaintBoardLogic {
   DetectivePaintBoardModel _model;
 
   DetectivePaintBoardLogic(this._model);
+
+  void onNext() {
+    _model.detectiveModel.logic.onNext();
+    _model.colorPaintBoardModel.logic
+      ..setPaintedStatus(false)
+      ..clearCache();
+  }
+
+  void onComplete() {
+    _model.detectiveModel.logic.onComplete();
+    _model.colorPaintBoardModel.logic
+      ..setPaintedStatus(false)
+      ..clearCache()
+      ..lock();
+    _model.isComplete = true;
+    _model.refresh();
+  }
 }

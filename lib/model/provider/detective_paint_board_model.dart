@@ -1,9 +1,18 @@
 import 'package:bestBrain/model/logic/detective_paint_board_logic.dart';
+import 'package:bestBrain/model/provider/color_paint_board.dart';
+import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
+import 'package:provider/provider.dart';
 
 class DetectivePaintBoardModel with ChangeNotifier {
   BuildContext context;
+
+  DetectivePaintBoardLogic logic;
+
+  DetectiveModel detectiveModel;
+
+  ColorPaintBoardModel colorPaintBoardModel;
 
   final List<Color> colorList = [
     Colors.black,
@@ -20,7 +29,7 @@ class DetectivePaintBoardModel with ChangeNotifier {
     HexColor('#51321D'),
   ];
 
-  DetectivePaintBoardLogic logic;
+  bool isComplete = false;
 
   DetectivePaintBoardModel() {
     logic = DetectivePaintBoardLogic(this);
@@ -29,6 +38,8 @@ class DetectivePaintBoardModel with ChangeNotifier {
   void setContext(BuildContext context) async {
     if (this.context == null) {
       this.context = context;
+      detectiveModel = Provider.of<DetectiveModel>(context, listen: false);
+      colorPaintBoardModel = Provider.of<ColorPaintBoardModel>(context, listen: false);
     }
   }
 

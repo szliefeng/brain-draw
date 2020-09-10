@@ -1,9 +1,11 @@
 import 'package:bestBrain/model/provider/detective_model.dart';
-import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
-import 'package:bestBrain/widgets/detective_paint_board/detective_paint_board.dart';
+import 'package:bestBrain/pages/detective_page/child/top_cartoon_message_box.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
+
+import 'child/detective_paint_board/detective_paint_board.dart';
+import 'child/top_cartoon.dart';
 
 class DetectivePage extends StatelessWidget {
   @override
@@ -25,7 +27,13 @@ class DetectivePage extends StatelessWidget {
             Positioned(
               left: -38,
               top: 5,
-              child: GameTopBarCartoon(),
+              child: TopCartoon(),
+            ),
+            Positioned(
+              left: 45,
+              right: MediaQuery.of(context).size.width / 4,
+              top: 65,
+              child: TopCartoonMessageBox(),
             ),
           ],
         ),

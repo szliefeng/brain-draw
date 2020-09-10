@@ -2,6 +2,7 @@ import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/ball_list_model.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
+import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
@@ -53,15 +54,9 @@ class ProviderConfig {
   getHome({Widget child}) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(
-          create: (_) => HomeModel(),
-        ),
-        ChangeNotifierProvider(
-          create: (context) => LevelListModel(context),
-        ),
-        ChangeNotifierProvider(
-          create: (context) => StoryListModel(context),
-        ),
+        ChangeNotifierProvider(create: (_) => HomeModel()),
+        ChangeNotifierProvider(create: (context) => LevelListModel(context)),
+        ChangeNotifierProvider(create: (context) => StoryListModel(context)),
         ChangeNotifierProvider(create: (context) => BallListModel(context))
       ],
       child: child,

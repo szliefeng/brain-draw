@@ -75,6 +75,8 @@ class ColorPaintBoardLogic {
     _path.moveTo(offset.dx, offset.dy);
     _path.lineTo(offset.dx, offset.dy);
 
+    _model.isPainted = true;
+
     _model.refresh();
   }
 
@@ -115,6 +117,7 @@ class ColorPaintBoardLogic {
 
     //缓存上一张
     _model.previousPicture?.dispose();
+    _model.previousPicture = null;
     _model.previousPicture = _copyPicture(_picture);
 
     ui.PictureRecorder recorder = ui.PictureRecorder();
@@ -134,12 +137,10 @@ class ColorPaintBoardLogic {
     device = null;
   }
 
-  ui.Picture _copyPicture(ui.Picture picture){
-    if(picture == null) return null;
-
+  ui.Picture _copyPicture(ui.Picture picture) {
     ui.PictureRecorder recorder = ui.PictureRecorder();
     Canvas canvas = Canvas(recorder);
-    canvas.drawPicture(picture);
+    if (picture != null) canvas.drawPicture(picture);
     return recorder.endRecording();
   }
 
@@ -181,11 +182,25 @@ class ColorPaintBoardLogic {
     _model.refresh();
   }
 
-  void undo(){
-    if(_model.previousPicture == null) return;
+  void undo() {
+    if (_model.previousPicture == null) return;
 
     _picture?.dispose();
     _picture = _copyPicture(_model.previousPicture);
+
+    _model.previousPicture?.dispose();
+    _model.previousPicture = null;
+
+    _model.refresh();
+  }
+
+  void setPaintedStatus(bool status) {
+    _model.isPainted = status;
+    _model.refresh();
+  }
+
+  void clearCache() {
+    _model.previousPicture?.dispose();
     _model.previousPicture = null;
 
     _model.refresh();

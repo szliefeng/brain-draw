@@ -6,6 +6,12 @@ class DetectiveModel with ChangeNotifier {
 
   DetectiveLogic logic;
 
+  List<String> list;
+
+  int index = 0;
+
+  String tipText;
+
   DetectiveModel() {
     logic = DetectiveLogic(this);
   }
@@ -13,6 +19,10 @@ class DetectiveModel with ChangeNotifier {
   void setContext(BuildContext context) async {
     if (this.context == null) {
       this.context = context;
+
+      await logic.getData();
+
+      refresh();
     }
   }
 
