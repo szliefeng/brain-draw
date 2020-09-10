@@ -48,7 +48,7 @@ class AdjustHelper {
   }
 
   static void adjustTrackEvent(String eventId) {
-    debugPrint("adjustTrackEvent -- ${eventId}");
+    debugPrint("adjustTrackEvent -- $eventId");
     AdjustEvent adjustEvent = new AdjustEvent(eventId);
     Adjust.trackEvent(adjustEvent);
   }

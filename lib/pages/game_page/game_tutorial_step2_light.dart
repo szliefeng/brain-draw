@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';

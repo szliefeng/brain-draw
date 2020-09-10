@@ -7,7 +7,6 @@ import 'package:bestBrain/dialog/setting_dialog/setting_muisc_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_rating_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_vibrator_widget.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/setting_dialog_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';

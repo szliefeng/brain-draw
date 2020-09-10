@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
@@ -10,9 +9,6 @@ import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_device_type/flutter_device_type.dart';
-import 'package:provider/provider.dart';
-
-import 'package:bestBrain/model/provider/game_model/game_model.dart';
 
 import 'unity_container.dart';
 

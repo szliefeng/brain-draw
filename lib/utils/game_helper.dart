@@ -36,7 +36,7 @@ class GameHelper {
 
   static RectScope globalKeyOffsetRect(GlobalKey gameEffectKey, GlobalKey paintKey, RectScope rectScope) {
     var offsetXY = getOffset(gameEffectKey, paintKey);
-    debugPrint("offsetXy --> ${offsetXY}");
+    debugPrint("offsetXy --> $offsetXY");
     return RectScope(rectScope.left + offsetXY.dx, rectScope.top + offsetXY.dy, rectScope.width, rectScope.height);
   }
 
@@ -276,7 +276,7 @@ class GameHelper {
             errorText = S.of(context).almostRight;
           }
         }
-        debugPrint("index --> $index minIndex --> ${minIndex}  model index --> ${levelTitleModel.minErrorIndex}");
+        debugPrint("index --> $index minIndex --> $minIndex  model index --> ${levelTitleModel.minErrorIndex}");
       }
       levelTitleModel.minErrorIndex = minIndex;
     } else {
