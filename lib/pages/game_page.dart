@@ -118,55 +118,56 @@ class _BrainDrawMainWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var operateWidget = Stack(
+      key: _globalKey,
+      children: <Widget>[
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 10.0 + (Device
+              .get()
+              .isTablet ? 100 : 50),
+          child: GameBottomOperateWidget(),
+        ),
+        Positioned(
+            left: 40,
+            right: 40,
+            top: 68,
+            child: SafeArea(
+              child: GameLevelTitleWidget(),
+            )),
+        Align(
+          alignment: Alignment.topCenter,
+          child: GameTopBarWidget(isBackHome),
+        ),
+        Positioned(
+          left: -38,
+          top: 5,
+          child: SafeArea(
+            child: GameTopBarCartoon(),
+          ),
+        ),
+        Positioned(
+            left: 45,
+            right: MediaQuery
+                .of(context)
+                .size
+                .width / 4,
+            top: 65,
+            child: SafeArea(child: GameCartoonWidget())),
+        Align(
+          alignment: Alignment.topCenter,
+          child: Padding(
+            padding: EdgeInsets.only(top: 49),
+            child: GameMoreThanPeopleWidget(),
+          ),
+        )
+      ],
+    );
+
     return Selector<GameModel, bool>(
         selector: (context, model) => model.normalLevelModel.isShowTutorial,
         builder: (context, isShow, child) {
-          var operateWidget = Stack(
-            key: _globalKey,
-            children: <Widget>[
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 10.0 + (Device
-                    .get()
-                    .isTablet ? 100 : 50),
-                child: GameBottomOperateWidget(),
-              ),
-              Positioned(
-                  left: 40,
-                  right: 40,
-                  top: 58,
-                  child: SafeArea(
-                    child: GameLevelTitleWidget(),
-                  )),
-              Align(
-                alignment: Alignment.topCenter,
-                child: GameTopBarWidget(isBackHome),
-              ),
-              Positioned(
-                left: -38,
-                top: 5,
-                child: SafeArea(
-                  child: GameTopBarCartoon(),
-                ),
-              ),
-              Positioned(
-                  left: 45,
-                  right: MediaQuery
-                      .of(context)
-                      .size
-                      .width / 4,
-                  top: 65,
-                  child: SafeArea(child: GameCartoonWidget())),
-              Align(
-                alignment: Alignment.topCenter,
-                child: Padding(
-                  padding: EdgeInsets.only(top: 49),
-                  child: GameMoreThanPeopleWidget(),
-                ),
-              )
-            ],
-          );
 
           return WillPopScope(
             onWillPop: () async {

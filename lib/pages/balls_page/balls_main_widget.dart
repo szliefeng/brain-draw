@@ -42,7 +42,7 @@ class _BallsMainWidgetState extends State<BallsMainWidget> with WidgetsBindingOb
         Positioned(
           left: 40,
           right: 40,
-          top: 58,
+          top: 68,
           child: SafeArea(
             child: GameLevelTitleWidget(),
           ),

@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
@@ -148,17 +147,13 @@ class _ClearWidgetState extends State<_ClearWidget> {
               ),
             ),
           ),
-          DelayShowBox(
-            child: Text(
-              S.of(context).game_clear,
-              style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.black,
-                  fontWeight: getFontWeight(context),
-                  fontFamily: getFamilyName(context)),
-            ),
-            time: Duration(milliseconds: 100),
-            delay: Duration(milliseconds: 50),
+          Text(
+            S.of(context).game_clear,
+            style: TextStyle(
+                fontSize: 16,
+                color: Colors.black,
+                fontWeight: getFontWeight(context),
+                fontFamily: getFamilyName(context)),
           )
         ],
       ),
@@ -257,42 +252,20 @@ class _HintWidgetState extends State<_HintWidget> {
                               antialias: false,
                             ),
                             Positioned.fill(
-                              child: Container(
-                                alignment: Alignment(0.65, -0.5),
-                                child: FractionallySizedBox(
-                                  widthFactor: 0.35,
-                                  heightFactor: 0.35,
-                                  child: Selector2<GlobalModel, GameModel, bool>(
-                                    selector: (context, model1, model2) =>
-                                        model1.tipCount == 0 &&
-                                        (model2.customsPass != 0 ||
-                                            (model2.customsPass == 0 && model2.gameMode != normalMode)) &&
-                                        model2.hintCount != 1 &&
-                                        !model2.normalLevelModel.isShowTutorial,
-                                    builder: (context, isShow, child) => AnimatedOpacity(
-                                        opacity: isShow ? 1.0 : 0.0,
-                                        duration: Duration(milliseconds: 300),
-                                        child: Image.asset(R.assetsImagesGameAddHint)),
-                                  ),
-                                ),
-                              ),
+                              child: _GameBottomAddHint(),
                             ),
                           ],
                         ),
                       ),
                     ),
                   ),
-                  DelayShowBox(
-                    child: Text(
-                      model.lightAnimationName == "Switch" ? S.of(context).skip : S.of(context).game_hint,
-                      style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.black,
-                          fontWeight: getFontWeight(context),
-                          fontFamily: getFamilyName(context)),
-                    ),
-                    time: Duration(milliseconds: 100),
-                    delay: Duration(milliseconds: 50),
+                  Text(
+                    model.lightAnimationName == "Switch" ? S.of(context).skip : S.of(context).game_hint,
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                        fontWeight: getFontWeight(context),
+                        fontFamily: getFamilyName(context)),
                   )
                 ],
               ),
@@ -303,3 +276,29 @@ class _HintWidgetState extends State<_HintWidget> {
     );
   }
 }
+
+class _GameBottomAddHint extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      alignment: Alignment(0.65, -0.5),
+      child: FractionallySizedBox(
+        widthFactor: 0.35,
+        heightFactor: 0.35,
+        child: Selector2<GlobalModel, GameModel, bool>(
+          selector: (context, model1, model2) =>
+          model1.tipCount == 0 &&
+              (model2.customsPass != 0 ||
+                  (model2.customsPass == 0 && model2.gameMode != normalMode)) &&
+              model2.hintCount != 1 &&
+              !model2.normalLevelModel.isShowTutorial,
+          builder: (context, isShow, child) => AnimatedOpacity(
+              opacity: isShow ? 1.0 : 0.0,
+              duration: Duration(milliseconds: 300),
+              child: Image.asset(R.assetsImagesGameAddHint)),
+        ),
+      ),
+    );
+  }
+}
+
