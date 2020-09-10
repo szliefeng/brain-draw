@@ -69,7 +69,9 @@ class GameStoryBean{
 
   final String endTitle;
 
-  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle});
+  bool isStoryOver;
+
+  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver});
 }
 
 ///球球模式
@@ -108,7 +110,7 @@ final UnmodifiableListView<GameBallsBean> gameBallList = UnmodifiableListView<Ga
 ]);
 
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
-  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end",
+  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end",isStoryOver: false,
       profileList: [
     GameProfileBean(["sword",],"princess_sword","assets/story/princess_sword_normal.png",RectScope(0, 132, 254, 254),"assets/story/princess_sword.png",Color(0xffDAF9FF),rangeTextColor: Colors.black),
     GameProfileBean(["bridge",],"princess_bridge","assets/story/princess_bridge_normal.png",RectScope(104, 115, 254, 254),"assets/story/princess_bridge.png",Color(0xffA17F55)),
@@ -121,7 +123,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
     GameProfileBean(['campfire',"bonfire"],"princess_bonfire","assets/story/princess_bonfire_normal.png",RectScope(25, 229, 180, 180),"assets/story/princess_bonfire.png",Color(0xffFF963B)),
   ]),
 
-  GameStoryBean(title: "person_life",startTitle: "life_start",endTitle: "life_end",
+  GameStoryBean(title: "person_life",startTitle: "life_start",endTitle: "life_end", isStoryOver: true,
   profileList: [
     GameProfileBean(["bottle", 'candle','marker','square'],"life_bottle","assets/story/life_bottle_normal.png",RectScope(53, 78, 254, 254),"assets/story/life_bottle.png",Color(0xffF8EDD9),rangeTextColor: Colors.black),
     GameProfileBean(["circle",],"life_circle","assets/story/life_circle_normal.png",RectScope(136, 200, 176, 176),"assets/story/life_circle.png",Color(0xffF0504D)),
