@@ -35,41 +35,43 @@ class LevelListModel extends ChangeNotifier {
     _specialLevels = remoteConfigModel.configLevels;
 
     notifyListeners();
-    if(isJump){
+    if (isJump) {
       jumpPosition();
     }
   }
 
-  void jumpPosition(){
-    controller.jumpTo(max((((_customPass) / 2).floor().toDouble() - 1) * ((MediaQuery.of(_context).size.width - 29 - 23 - 12) / 2 + 18),0));
+  void jumpPosition() {
+    controller.jumpTo(max(
+        (((_customPass) / 2).floor().toDouble() - 1) * ((MediaQuery.of(_context).size.width - 29 - 23 - 12) / 2 + 18),
+        0));
     isGoJump = true;
   }
 
   ///根据当前关卡位置等获取不同的item背景
-  String getLevelItemBg(int index) {
-    if (index < _customPass) {
+  Widget getLevelItemBg(int index) {
+    if (index <= _customPass) {
       //表示已解锁
-      return R.assetsImagesLevelListLock;
-    } else if (index == _customPass) {
-      //待开启的关卡
-      return R.assetsImagesLevelListStay;
+      return Text(
+        "${(index + 1).toString().padLeft(2, '0')}",
+        style: TextStyle(fontFamily: "baloob", fontSize: 21, color: Color(0xff2b2b2b)),
+      );
     } else {
-      if (_specialLevels !=null && _specialLevels.contains("${index + 1}")) {
+      if (_specialLevels != null && _specialLevels.contains("${index + 1}")) {
         //该关卡是一个特殊关卡
-        return R.assetsImagesLevelListReward;
+        return FractionallySizedBox(
+            widthFactor: 45 / 100, heightFactor: 54 / 86, child: Image.asset(R.assetsImagesLevelListReward));
       } else {
         //未解锁
-        return R.assetsImagesLevelListBanBg;
+        return FractionallySizedBox(
+            widthFactor: 30 / 100, heightFactor: 36 / 86, child: Image.asset(R.assetsImagesLevelListBanBg));
       }
     }
   }
 
-  void clickLevelItem(int index){
+  void clickLevelItem(int index) {
     if (index <= _customPass) {
       MusicPlayUtil.playButtonMusic(_context);
       PageConfig.instance.startGamePage(_context, selectLevel: index);
     }
   }
-
-
 }

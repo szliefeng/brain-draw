@@ -44,13 +44,13 @@ dependencies:
   flutter_qxplay_plugin:
     git:
       url: https://bitbucket.org/liefeng/flutter_qxplay_plugin.git
-      ref: eyewind_android_5026_ios_5010
+      ref: eyewind_android_5026_ios_5010_1
   flutter_ad_manager_plugin:
       git: https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git
   flutter_umplus:
     git:
       url: https://bitbucket.org/pengkr/flutter_umplus.git
-      ref: 1.1.1
+      ref: 1.1.2
   flutter_html: ^0.11.1
   url_launcher: ^5.4.10
   device_info: ^0.4.2+4
@@ -116,7 +116,6 @@ flutter:
     - assets/images/game_setting_cartoon_off.png
     - assets/images/mode_select_dialog_bg.png
     - assets/images/sign_in_obtain_tick.png
-    - assets/images/level_list_lock_top_bg.png
     - assets/images/share_share_bg.png
     - assets/images/store_back.png
     - assets/images/home_hand.png
@@ -206,7 +205,6 @@ flutter:
     - assets/images/rating_dialog_bg.png
     - assets/images/no_more_tips.png
     - assets/images/sign_in_bg.png
-    - assets/images/level_list_stay.png
     - assets/images/home_top_bar_signin.png
     - assets/images/setting_language_back.png
     - assets/images/setting_vibration_off.png
@@ -223,7 +221,6 @@ flutter:
     - assets/images/sign_in_success_return.png
     - assets/images/game_top_bar_cartoon.png
     - assets/images/skip_dialog_skip_bg.png
-    - assets/images/level_list_stay_top_bg.png
     - assets/images/correct_wrong_location.png
     - assets/images/reward_light.png
     - assets/images/game_setting_music_on.png

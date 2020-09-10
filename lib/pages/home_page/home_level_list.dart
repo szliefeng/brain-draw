@@ -36,7 +36,7 @@ class _LevelListWidgetState extends State<LevelListWidget>
               } else if (delta > 0 && delta.abs() > 1 && model.isGoJump) {
                 Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(true);
               }
-            }else if(scrollNotification.runtimeType == OverscrollNotification){
+            } else if (scrollNotification.runtimeType == OverscrollNotification) {
               var overscroll = (scrollNotification as OverscrollNotification).overscroll;
               if (overscroll < 0 && overscroll.abs() > 1) {
                 Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
@@ -60,9 +60,9 @@ class LevelGridList extends StatelessWidget {
         itemCount: gameNormalList.length,
         physics: ClampingScrollPhysics(),
         controller: Provider.of<LevelListModel>(context, listen: false).controller,
-        padding: EdgeInsets.only(left: 29, right: 23, bottom: min(112.0, MediaQuery.of(context).size.height / 5)),
+        padding: EdgeInsets.only(left: 27, right: 16, bottom: min(112.0, MediaQuery.of(context).size.height / 5)),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2, crossAxisSpacing: 6, mainAxisSpacing: 18, childAspectRatio: 151 / 148),
+            crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 13, childAspectRatio: 100 / 86),
         itemBuilder: (context, index) => InkWell(
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
@@ -75,71 +75,43 @@ class LevelGridList extends StatelessWidget {
   }
 }
 
-class LevelItem extends StatefulWidget {
+class LevelItem extends StatelessWidget {
   final int index;
 
   const LevelItem(this.index);
 
   @override
-  _LevelItemState createState() => _LevelItemState();
-}
-
-class _LevelItemState extends State<LevelItem> {
-  @override
   Widget build(BuildContext context) {
     var model = Provider.of<LevelListModel>(context, listen: false);
     return Stack(
+      fit: StackFit.expand,
       children: <Widget>[
-        Positioned(
-          left: 0,
-          top: 0,
-          bottom: 0,
-          right: 6,
-          child: Image.asset(model.getLevelItemBg(widget.index), width: 145, height: 148),
-        ),
-        if (widget.index <= model.customPass)
-          Positioned(
-            left: 20,
-            top: 21,
-            right: 25,
-            bottom: 6,
-            child: MaterialView(GameHelper.getGameProfileBean(gameNormalList[widget.index]),
-                widget.index < model.customPass ? true : false),
-          ),
-        if (widget.index <= model.customPass)
-          Positioned(
-            left: 0,
-            top: 0,
-            bottom: 0,
-            right: 6,
-            child: Image.asset(
-                widget.index == model.customPass ? R.assetsImagesLevelListStayTopBg : R.assetsImagesLevelListLockTopBg,
-                width: 145,
-                height: 148),
-          ),
-        if (widget.index <= model.customPass)
-          Positioned(
-            right: 0,
-            bottom: 2,
-            child: widget.index == model.customPass
-                ? LevelItemMark(width: 64,)
-                : Image.asset(
-                    R.assetsImagesLevelListTick,
-                    width: 64,
-                    height: 64,
-                  ),
-          ),
         Align(
-          alignment: Alignment.topCenter,
-          child: Container(
-            height: 40,
-            alignment: Alignment(-0.03,-0.2),
-            child: Text(
-              "${(widget.index + 1).toString().padLeft(2, '0')}",
-              style: TextStyle(fontFamily: "baloob", fontSize: 21, color: Color(0xff2b2b2b)),
+          alignment: Alignment.topLeft,
+          child: FractionallySizedBox(
+              widthFactor: 90 / 100,
+              heightFactor: 82 / 86,
+              child: Image.asset(
+                R.assetsImagesLevelListLock,
+                fit: BoxFit.contain,
+              )),
+        ),
+        if (index <= model.customPass)
+          Align(
+            alignment: Alignment.bottomRight,
+            child: FractionallySizedBox(
+              widthFactor: 39 / 100,
+              heightFactor: 39 / 86,
+              child: index == model.customPass
+                  ? LevelItemMark(width: 39)
+                  : Image.asset(
+                      R.assetsImagesLevelListTick,
+                      width: 39,
+                      height: 39,
+                    ),
             ),
           ),
-        ),
+        Align(alignment: Alignment(-0.12, 0.0), child: model.getLevelItemBg(index)),
       ],
     );
   }
@@ -148,10 +120,9 @@ class _LevelItemState extends State<LevelItem> {
 enum MarkTween { angle }
 
 class LevelItemMark extends StatefulWidget {
-
   final double width;
 
-  const LevelItemMark({this.width}): assert (width > 0);
+  const LevelItemMark({this.width}) : assert(width > 0);
 
   @override
   _LevelItemMarkState createState() => _LevelItemMarkState();

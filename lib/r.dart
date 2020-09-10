@@ -29,8 +29,6 @@ class R {
   static final String assetsImagesModeSelectDialogBg = 'assets/images/mode_select_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_obtain_tick.png)
   static final String assetsImagesSignInObtainTick = 'assets/images/sign_in_obtain_tick.png';
-  /// ![](http://127.0.0.1:1060/assets/images/level_list_lock_top_bg.png)
-  static final String assetsImagesLevelListLockTopBg = 'assets/images/level_list_lock_top_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/share_share_bg.png)
   static final String assetsImagesShareShareBg = 'assets/images/share_share_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_back.png)
@@ -209,8 +207,6 @@ class R {
   static final String assetsImagesNoMoreTips = 'assets/images/no_more_tips.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_bg.png)
   static final String assetsImagesSignInBg = 'assets/images/sign_in_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/level_list_stay.png)
-  static final String assetsImagesLevelListStay = 'assets/images/level_list_stay.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_top_bar_signin.png)
   static final String assetsImagesHomeTopBarSignin = 'assets/images/home_top_bar_signin.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_back.png)
@@ -243,8 +239,6 @@ class R {
   static final String assetsImagesGameTopBarCartoon = 'assets/images/game_top_bar_cartoon.png';
   /// ![](http://127.0.0.1:1060/assets/images/skip_dialog_skip_bg.png)
   static final String assetsImagesSkipDialogSkipBg = 'assets/images/skip_dialog_skip_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/level_list_stay_top_bg.png)
-  static final String assetsImagesLevelListStayTopBg = 'assets/images/level_list_stay_top_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/correct_wrong_location.png)
   static final String assetsImagesCorrectWrongLocation = 'assets/images/correct_wrong_location.png';
   /// ![](http://127.0.0.1:1060/assets/images/reward_light.png)
