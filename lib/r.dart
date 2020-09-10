@@ -221,6 +221,8 @@ class R {
   static final String assetsImagesSettingLanguageBack = 'assets/images/setting_language_back.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_vibration_off.png)
   static final String assetsImagesSettingVibrationOff = 'assets/images/setting_vibration_off.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_arrest.png)
+  static final String assetsImagesIcArrest = 'assets/images/ic_arrest.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_complete_back_home.png)
   static final String assetsImagesGameCompleteBackHome = 'assets/images/game_complete_back_home.png';
   /// ![](http://127.0.0.1:1080/assets/images/sign_in_7_signin_gift.png)
@@ -255,10 +257,14 @@ class R {
   static final String assetsImagesRewardLight = 'assets/images/reward_light.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_setting_music_on.png)
   static final String assetsImagesGameSettingMusicOn = 'assets/images/game_setting_music_on.png';
+  /// ![](http://127.0.0.1:1080/assets/images/test_people_2.png)
+  static final String assetsImagesTestPeople2 = 'assets/images/test_people_2.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_ball_list_go_bg.png)
   static final String assetsImagesHomeBallListGoBg = 'assets/images/home_ball_list_go_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_dialog_bg.png)
   static final String assetsImagesStoreDialogBg = 'assets/images/store_dialog_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/test_people_3.png)
+  static final String assetsImagesTestPeople3 = 'assets/images/test_people_3.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_feedback.png)
   static final String assetsImagesSettingFeedback = 'assets/images/setting_feedback.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_close.png)
@@ -277,6 +283,8 @@ class R {
   static final String assetsImagesGameLightNumPic = 'assets/images/game_light_num_pic.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_more_than_bg.png)
   static final String assetsImagesGameMoreThanBg = 'assets/images/game_more_than_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/test_people_1.png)
+  static final String assetsImagesTestPeople1 = 'assets/images/test_people_1.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_ad_free.png)
   static final String assetsImagesStoreAdFree = 'assets/images/store_ad_free.png';
   /// ![](http://127.0.0.1:1080/assets/images/remove_ad_close.png)

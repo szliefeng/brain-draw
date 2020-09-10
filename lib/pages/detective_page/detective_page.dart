@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
 
-import 'child/detective_paint_board/detective_paint_board.dart';
+import 'child/detective_content.dart';
 import 'child/top_cartoon.dart';
 
 class DetectivePage extends StatelessWidget {
@@ -22,7 +22,7 @@ class DetectivePage extends StatelessWidget {
           children: <Widget>[
             Padding(
               padding: EdgeInsets.only(top: 86),
-              child: DetectivePaintBoard(),
+              child: DetectiveContent(),
             ),
             Positioned(
               left: -38,

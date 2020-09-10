@@ -71,7 +71,7 @@ class _Progress extends StatelessWidget {
                 style: TextStyle(fontSize: 20, fontFamily: 'baloob'),
               ),
             ),
-      selector: (_, model) => Tuple2(model.index + 1, model.list?.length),
+      selector: (_, model) => Tuple2(model.index + 1, model.clueList?.length),
     );
   }
 }
@@ -112,7 +112,7 @@ class _Button extends StatelessWidget {
           );
         }
       },
-      selector: (_, model, colorPaintBoardModel) => Tuple3(model.index, model.list?.length ?? 0, colorPaintBoardModel.isPainted),
+      selector: (_, model, colorPaintBoardModel) => Tuple3(model.index, model.clueList?.length ?? 0, colorPaintBoardModel.isPainted),
     );
   }
 }

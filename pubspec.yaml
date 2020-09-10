@@ -213,6 +213,7 @@ flutter:
     - assets/images/home_top_bar_signin.png
     - assets/images/setting_language_back.png
     - assets/images/setting_vibration_off.png
+    - assets/images/ic_arrest.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
     - assets/images/home_ad_tag.png
@@ -230,8 +231,10 @@ flutter:
     - assets/images/correct_wrong_location.png
     - assets/images/reward_light.png
     - assets/images/game_setting_music_on.png
+    - assets/images/test_people_2.png
     - assets/images/home_ball_list_go_bg.png
     - assets/images/store_dialog_bg.png
+    - assets/images/test_people_3.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
     - assets/images/store_light_bulb.png
@@ -241,6 +244,7 @@ flutter:
     - assets/images/level_list_lock.png
     - assets/images/game_light_num_pic.png
     - assets/images/game_more_than_bg.png
+    - assets/images/test_people_1.png
     - assets/images/store_ad_free.png
     - assets/images/remove_ad_close.png
     - assets/images/store_ad_not_loading_bg.png
