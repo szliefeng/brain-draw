@@ -57,6 +57,7 @@ class PeopleChooseLogic {
 
   void arrest() {
     if (_model.chooseIndex == null) return;
+    if (_scrollerTimer?.isActive ?? false) return;
 
     var status = _model.chooseIndex == _model.answerIndex;
 
@@ -68,7 +69,7 @@ class PeopleChooseLogic {
 
     //抓对了 就把其他人移出去
     // if(status)
-      _startMoveOutAnim();
+    _startMoveOutAnim();
   }
 
   void _startMoveOutAnim() {
@@ -83,9 +84,7 @@ class PeopleChooseLogic {
       return;
     }
 
-    if (_model.itemControllerMap.containsKey(_model.chooseIndex)) {
-      _model.itemControllerMap[_model.chooseIndex]?.controller?.reverse();
-    }
+    _reverseItem();
 
     _model.chooseIndex = index;
     _model.showArrest = true;
@@ -98,8 +97,8 @@ class PeopleChooseLogic {
     RenderBox renderBox = key.currentContext.findRenderObject();
     var moveX = renderBox.localToGlobal(Offset.zero).dx - (MediaQueryData.fromWindow(window).size.width - 160) / 2;
 
-    int time = (moveX.abs() * 1.5).toInt();
-    if (time > 250) time = 250;
+    int time = (moveX.abs() * 3).toInt();
+    if (time > 500) time = 500;
 
     _model.scrollController.animateTo(_model.scrollController.offset + moveX, duration: Duration(milliseconds: time), curve: Curves.ease);
 
@@ -107,12 +106,16 @@ class PeopleChooseLogic {
     _scrollerTimer = Timer(Duration(milliseconds: time + 50), callback);
   }
 
-  void _cancelChoose() {
-    if (_model.chooseIndex == null) return;
-
+  void _reverseItem() {
     if (_model.itemControllerMap.containsKey(_model.chooseIndex)) {
       _model.itemControllerMap[_model.chooseIndex]?.controller?.reverse();
     }
+  }
+
+  void _cancelChoose() {
+    if (_model.chooseIndex == null) return;
+
+    _reverseItem();
     _model.chooseIndex = null;
     _model.showArrest = false;
     _model.isScrolled = true;

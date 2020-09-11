@@ -109,7 +109,7 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
             child: Container(
-              width: 160,
+              width: 174,
               alignment: Alignment.bottomCenter,
               child: AnimatedBuilder(
                 animation: _controller,
@@ -120,7 +120,7 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
                     child: child,
                   ),
                 ),
-                child: Image.asset(widget.image, width: 106),
+                child: Image.asset(widget.image, width: 121),
               ),
             ),
           ),
