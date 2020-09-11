@@ -11,16 +11,16 @@ class PeopleListContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     var model = Provider.of<PeopleChooseModel>(context, listen: false)..setContext(context);
 
-    return Selector<PeopleChooseModel, Tuple2>(
-      builder: (_, tuple2, child) => ListView.builder(
+    return Selector<PeopleChooseModel, Tuple3>(
+      builder: (_, tuple3, child) => ListView.builder(
         controller: model.scrollController,
-        physics: BouncingScrollPhysics(),
-        itemBuilder: (_, index) => PeopleItem(index, tuple2.item1[index]),
-        itemCount: tuple2.item2,
+        physics: tuple3.item3 ? BouncingScrollPhysics() : NeverScrollableScrollPhysics(),
+        itemBuilder: (_, index) => PeopleItem(index, tuple3.item1[index]),
+        itemCount: tuple3.item2,
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.symmetric(horizontal: (MediaQueryData.fromWindow(window).size.width - 160) / 2),
       ),
-      selector: (_, model) => Tuple2(model.peopleList, model.peopleList?.length ?? 0),
+      selector: (_, model) => Tuple3(model.peopleList, model.peopleList?.length ?? 0, model.isScrolled),
     );
   }
 }

@@ -11,6 +11,9 @@ import 'complete_hide.dart';
 import 'top_tool.dart';
 
 class DetectivePaintBoard extends StatelessWidget {
+
+  DetectivePaintBoard({Key key}): super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(

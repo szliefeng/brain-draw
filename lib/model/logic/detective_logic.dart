@@ -34,23 +34,53 @@ class DetectiveLogic {
     _model.refresh();
   }
 
-  void onComplete() {
+  void onChoosePeople() {
     _delayChangeTipText('找找是哪个', const Duration(milliseconds: 1000));
 
     _model.peopleChooseModel.logic.init(_model.clueList);
 
-    _startAnim();
+    _startMoveDownAnim();
   }
 
-  void _startAnim() {
-    RenderBox renderBox = _model.contentKey.currentContext.findRenderObject();
+  void onComplete(bool status) {
+    debugPrint('complete');
+
+    _startMoveOutAnim();
+  }
+
+  //画板向下移除屏幕外
+  void _startMoveOutAnim() {
+    RenderBox renderBox = _model.paintBoardKey.currentContext.findRenderObject();
+    var currentY = renderBox.localToGlobal(Offset.zero).dy;
+    var targetY = renderBox.size.height;
+
+    var duration = const Duration(seconds: 1);
+
+    var sequenceAnimation = SequenceAnimationBuilder().addAnimatable(
+      animatable: Tween<Offset>(begin: Offset(0, currentY), end: Offset(0, targetY)),
+      from: Duration.zero,
+      to: duration,
+      tag: 'offset',
+      curve: Curves.ease,
+    ).animate(_model.moveOutController);
+
+    _model.offsetAnim = sequenceAnimation['offset'];
+
+    _model.refresh();
+
+    _model.moveOutController.forward();
+  }
+
+  //画板全屏移到下方
+  void _startMoveDownAnim() {
+    RenderBox renderBox = _model.paintBoardKey.currentContext.findRenderObject();
     //去掉底部安全距离 banner高度 一半 再往上移15
     var targetY = (renderBox.size.height - MediaQueryData.fromWindow(window).padding.bottom - (Device.get().isTablet ? 100 : 50)) / 2 - 15;
     var targetScale = 0.66;
 
     var duration = const Duration(seconds: 1);
 
-    _model.sequenceAnimation = SequenceAnimationBuilder()
+    var sequenceAnimation = SequenceAnimationBuilder()
         .addAnimatable(
           animatable: Tween<Offset>(begin: Offset.zero, end: Offset(0, targetY)),
           from: Duration.zero,
@@ -79,11 +109,16 @@ class DetectiveLogic {
           tag: 'opacity_hand',
           curve: Curves.ease,
         )
-        .animate(_model.animController);
+        .animate(_model.moveDownController);
+
+    _model.offsetAnim = sequenceAnimation['offset'];
+    _model.scaleAnim = sequenceAnimation['scale'];
+    _model.offsetPeopleAnim = sequenceAnimation['offset_people'];
+    _model.opacityHandAnim = sequenceAnimation['opacity_hand'];
 
     _model.refresh();
 
-    _model.animController.forward();
+    _model.moveDownController.forward();
   }
 
   void _delayChangeTipText(String text, Duration duration) {

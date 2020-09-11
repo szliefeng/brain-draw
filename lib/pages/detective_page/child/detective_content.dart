@@ -16,81 +16,92 @@ class DetectiveContent extends StatefulWidget {
   _DetectiveContentState createState() => _DetectiveContentState();
 }
 
-class _DetectiveContentState extends State<DetectiveContent> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
+class _DetectiveContentState extends State<DetectiveContent> with TickerProviderStateMixin {
+  AnimationController _moveDownController;
+  AnimationController _moveOutController;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this);
+    _moveDownController = AnimationController(vsync: this);
+    _moveOutController = AnimationController(vsync: this);
   }
 
   @override
   void dispose() {
-    _controller?.dispose();
+    _moveDownController?.dispose();
+    _moveOutController?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<DetectiveModel>(context, listen: false)..setAnimController(_controller);
+    var model = Provider.of<DetectiveModel>(context, listen: false)..setAnimController(_moveDownController, _moveOutController);
 
-    return Selector<DetectiveModel, SequenceAnimation>(
-      builder: (_, sequenceAnimation, child) => Stack(
-        key: model.contentKey,
-        children: <Widget>[
-          //选人
-          Column(
-            children: <Widget>[
-              Expanded(
-                child: AnimatedBuilder(
-                  animation: _controller,
-                  builder: (_, child) => Transform.translate(
-                    offset: sequenceAnimation == null ? Offset.zero : sequenceAnimation['offset_people'].value,
-                    child: child,
+    return Selector<DetectiveModel, Tuple4>(
+      builder: (_, tuple4, child) {
+        var offsetAnim = tuple4.item1;
+        var scaleAnim = tuple4.item2;
+        var offsetPeopleAnim = tuple4.item3;
+        var opacityHandAnim = tuple4.item4;
+
+        return Stack(
+          children: <Widget>[
+            //选人
+            Column(
+              children: <Widget>[
+                Expanded(
+                  child: AnimatedBuilder(
+                    animation: offsetPeopleAnim ?? _moveDownController,
+                    builder: (_, child) => Transform.translate(
+                      offset: offsetPeopleAnim?.value ?? Offset.zero,
+                      child: child,
+                    ),
+                    child: PeopleListContainer(),
                   ),
-                  child: PeopleListContainer(),
                 ),
-              ),
-              Container(height: Device.get().isTablet ? 100 : 50),
-              Container(height: MediaQuery.of(context).padding.bottom),
-            ],
-          ),
-          //画板
-          AnimatedBuilder(
-            animation: _controller,
-            builder: (_, child) => Transform.translate(
-              offset: sequenceAnimation == null ? Offset.zero : sequenceAnimation['offset'].value,
-              child: Transform.scale(
-                scale: sequenceAnimation == null ? 1.0 : sequenceAnimation['scale'].value,
-                alignment: Alignment.topCenter,
-                child: HandOutside(
-                  child: child,
-                  animation: sequenceAnimation == null ? null : sequenceAnimation['opacity_hand'],
-                ),
-              ),
+                Container(height: Device.get().isTablet ? 100 : 50),
+                Container(height: MediaQuery.of(context).padding.bottom),
+              ],
             ),
-            child: child,
-          ),
-          //逮捕按钮
-          Column(
-            children: <Widget>[
-              Expanded(
-                child: Center(
-                  child: Transform.translate(
-                    offset: Offset(0, -15),
-                    child: PeopleArrest(),
+            //画板
+            AnimatedBuilder(
+              animation: offsetAnim ?? _moveDownController,
+              builder: (_, child) => Transform.translate(
+                offset: offsetAnim?.value ?? Offset.zero,
+                child: Transform.scale(
+                  scale: scaleAnim?.value ?? 1.0,
+                  alignment: Alignment.topCenter,
+                  child: HandOutside(
+                    child: child,
+                    animation: opacityHandAnim,
                   ),
                 ),
               ),
-              Container(height: Device.get().isTablet ? 100 : 50),
-              Container(height: MediaQuery.of(context).padding.bottom),
-            ],
-          ),
-        ],
+              child: child,
+            ),
+            //逮捕按钮
+            Column(
+              children: <Widget>[
+                Expanded(
+                  child: Center(
+                    child: Transform.translate(
+                      offset: Offset(0, -15),
+                      child: PeopleArrest(),
+                    ),
+                  ),
+                ),
+                Container(height: Device.get().isTablet ? 100 : 50),
+                Container(height: MediaQuery.of(context).padding.bottom),
+              ],
+            ),
+          ],
+        );
+      },
+      selector: (_, model) => Tuple4(model.offsetAnim, model.scaleAnim, model.offsetPeopleAnim, model.opacityHandAnim),
+      child: DetectivePaintBoard(
+        key: model.paintBoardKey,
       ),
-      selector: (_, model) => model.sequenceAnimation,
-      child: DetectivePaintBoard(),
     );
   }
 }

@@ -12,8 +12,8 @@ class DetectivePaintBoardLogic {
       ..clearCache();
   }
 
-  void onComplete() {
-    _model.detectiveModel.logic.onComplete();
+  void onDone() {
+    _model.detectiveModel.logic.onChoosePeople();
     _model.colorPaintBoardModel.logic
       ..setPaintedStatus(false)
       ..clearCache()

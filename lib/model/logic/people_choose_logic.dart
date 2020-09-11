@@ -5,7 +5,6 @@ import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/material.dart';
-import 'package:oktoast/oktoast.dart';
 
 class PeopleChooseLogic {
   PeopleChooseModel _model;
@@ -43,23 +42,29 @@ class PeopleChooseLogic {
 
   void initScrollList() {
     _model.scrollController.addListener(() {
-      _cancelChoose();
+      if(_model.isScrolled) _cancelChoose();
     });
   }
 
   void choosePeople(GlobalKey key, int index, AnimationController controller) {
+    if(!_model.isScrolled) return;
+
+    _model.isScrolled = false;
+    _model.refresh();
+
     _scrollCurrentItem(key, index, () => _choosePeople(index, controller));
   }
 
   void arrest() {
     if(_model.chooseIndex == null) return;
 
-    //判断是否成功
-    if(_model.chooseIndex == _model.answerIndex){
-      showToast('逮捕 ${_model.chooseIndex}, 正确');
-    }else{
-      showToast('逮捕 ${_model.chooseIndex}, 错误');
-    }
+    var status = _model.chooseIndex == _model.answerIndex;
+
+    _model.showArrest = false;
+    _model.isScrolled = false;
+    _model.refresh();
+
+    _model.detectiveModel.logic.onComplete(status);
   }
 
   void _choosePeople(int index, AnimationController controller) {
@@ -73,6 +78,8 @@ class PeopleChooseLogic {
     }
 
     _model.chooseIndex = index;
+    _model.showArrest = true;
+    _model.isScrolled = true;
     controller.forward();
     _model.refresh();
   }
@@ -97,6 +104,8 @@ class PeopleChooseLogic {
       _model.itemAnimControllerMap[_model.chooseIndex]?.reverse();
     }
     _model.chooseIndex = null;
+    _model.showArrest = false;
+    _model.isScrolled = true;
     _model.refresh();
   }
 

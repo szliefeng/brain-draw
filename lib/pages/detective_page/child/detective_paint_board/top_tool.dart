@@ -89,7 +89,7 @@ class _Button extends StatelessWidget {
           var onTap;
           if (tuple3.item1 >= tuple3.item2 - 1) {
             text = S.of(context).done;
-            onTap = () => Provider.of<DetectivePaintBoardModel>(context, listen: false).logic.onComplete();
+            onTap = () => Provider.of<DetectivePaintBoardModel>(context, listen: false).logic.onDone();
           } else {
             text = S.of(context).next_2;
             onTap = () => Provider.of<DetectivePaintBoardModel>(context, listen: false).logic.onNext();

@@ -17,7 +17,7 @@ class PeopleArrest extends StatelessWidget {
           child: _Arrest(),
         ),
       ),
-      selector: (_, model) => model.chooseIndex != null,
+      selector: (_, model) => model.showArrest,
     );
   }
 }

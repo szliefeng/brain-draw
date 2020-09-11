@@ -17,9 +17,13 @@ class DetectiveModel with ChangeNotifier {
 
   String tipText;
 
-  GlobalKey contentKey = GlobalKey();
-  AnimationController animController;
-  SequenceAnimation sequenceAnimation;
+  GlobalKey paintBoardKey = GlobalKey();
+  AnimationController moveDownController;
+  AnimationController moveOutController;
+  Animation<Offset> offsetAnim;
+  Animation scaleAnim;
+  Animation<Offset> offsetPeopleAnim;
+  Animation opacityHandAnim;
 
   DetectiveModel() {
     logic = DetectiveLogic(this);
@@ -36,8 +40,9 @@ class DetectiveModel with ChangeNotifier {
     }
   }
 
-  void setAnimController(AnimationController controller) {
-    this.animController = controller;
+  void setAnimController(AnimationController moveDownController, AnimationController moveOutController) {
+    this.moveDownController = moveDownController;
+    this.moveOutController = moveOutController;
   }
 
   void refresh() {
