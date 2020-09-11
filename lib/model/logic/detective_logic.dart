@@ -6,11 +6,13 @@ import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
+import 'package:oktoast/oktoast.dart';
 
 class DetectiveLogic {
   DetectiveModel _model;
 
   Timer _tipTimer;
+  Timer _reChooseTimer;
 
   DetectiveLogic(this._model);
 
@@ -51,13 +53,61 @@ class DetectiveLogic {
     _model.tipText = null;
     _model.refresh();
 
-    _startMoveOutAnim();
+    _startMoveOutAnim(onComplete: () {
+      _model.completeStatus = status ? CompleteStatus.SUCCESS : CompleteStatus.FAILURE;
+      _model.refresh();
+    });
+  }
+
+  //重新挑人
+  void onReChoose(AnimationController controller) async {
+    _reverseAnimController(controller).then((value) {
+      _model.completeStatus = CompleteStatus.NONE;
+      _model.refresh();
+    });
+
+    _reverseAnimController(_model.moveOutController);
+
+    _reChooseTimer?.cancel();
+    _reChooseTimer = Timer(const Duration(milliseconds: 500), () {
+      _model.peopleChooseModel.logic.onReChoose();
+    });
+  }
+
+  //不用谢谢  重新开始画特征
+  void onNoThanks(AnimationController controller) async {
+    await _reverseAnimController(controller);
+
+    _model.completeStatus = CompleteStatus.NONE;
+    _model.refresh();
+
+    showToast('效果还没做');
+  }
+
+  Future _reverseAnimController(AnimationController controller) {
+    var complete = Completer();
+
+    var statusListener;
+    statusListener = (AnimationStatus status) {
+      if (status == AnimationStatus.dismissed) {
+        controller.removeStatusListener(statusListener);
+
+        complete.complete();
+      }
+    };
+
+    controller.addStatusListener(statusListener);
+    controller.reverse();
+
+    return complete.future;
   }
 
   //画板向下移除屏幕外
-  void _startMoveOutAnim() {
+  void _startMoveOutAnim({VoidCallback onComplete}) {
+    RenderBox contentRenderBox = _model.contentKey.currentContext.findRenderObject();
     RenderBox renderBox = _model.paintBoardKey.currentContext.findRenderObject();
-    var currentY = renderBox.localToGlobal(Offset.zero).dy;
+
+    var currentY = renderBox.localToGlobal(Offset.zero).dy - contentRenderBox.localToGlobal(Offset.zero).dy;
     var targetY = renderBox.size.height;
 
     RenderBox peopleRenderBox = _model.peopleKey.currentContext.findRenderObject();
@@ -96,6 +146,10 @@ class DetectiveLogic {
     _model.refresh();
 
     _model.moveOutController.forward();
+
+    _model.moveOutController.addStatusListener((status) {
+      if (status == AnimationStatus.completed) onComplete?.call();
+    });
   }
 
   //画板全屏移到下方
@@ -168,5 +222,7 @@ class DetectiveLogic {
   void dispose() {
     _tipTimer?.cancel();
     _tipTimer = null;
+    _reChooseTimer?.cancel();
+    _reChooseTimer = null;
   }
 }

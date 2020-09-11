@@ -68,8 +68,16 @@ class PeopleChooseLogic {
     _model.detectiveModel.logic.onComplete(status);
 
     //抓对了 就把其他人移出去
-    // if(status)
-    _startMoveOutAnim();
+    if (status) _startMoveOutAnim();
+  }
+
+  //重新选人
+  void onReChoose(){
+    _reverseItemAnim();
+    _model.isScrolled = true;
+    _model.chooseIndex = null;
+    _model.showArrest = false;
+    _model.refresh();
   }
 
   void _startMoveOutAnim() {
@@ -84,7 +92,7 @@ class PeopleChooseLogic {
       return;
     }
 
-    _reverseItem();
+    _reverseItemAnim();
 
     _model.chooseIndex = index;
     _model.showArrest = true;
@@ -106,7 +114,7 @@ class PeopleChooseLogic {
     _scrollerTimer = Timer(Duration(milliseconds: time + 50), callback);
   }
 
-  void _reverseItem() {
+  void _reverseItemAnim() {
     if (_model.itemControllerMap.containsKey(_model.chooseIndex)) {
       _model.itemControllerMap[_model.chooseIndex]?.controller?.reverse();
     }
@@ -115,7 +123,7 @@ class PeopleChooseLogic {
   void _cancelChoose() {
     if (_model.chooseIndex == null) return;
 
-    _reverseItem();
+    _reverseItemAnim();
     _model.chooseIndex = null;
     _model.showArrest = false;
     _model.isScrolled = true;

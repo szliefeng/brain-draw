@@ -47,6 +47,7 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
         var scalePeopleAnim = tuple.item5;
 
         return Stack(
+          key: model.contentKey,
           children: <Widget>[
             //选人
             Column(

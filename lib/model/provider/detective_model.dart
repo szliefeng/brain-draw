@@ -1,9 +1,13 @@
-import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/model/logic/detective_logic.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:provider/provider.dart';
+
+enum CompleteStatus{
+  NONE,
+  SUCCESS,
+  FAILURE,
+}
 
 class DetectiveModel with ChangeNotifier {
   BuildContext context;
@@ -18,6 +22,7 @@ class DetectiveModel with ChangeNotifier {
 
   String tipText;
 
+  GlobalKey contentKey = GlobalKey();
   GlobalKey paintBoardKey = GlobalKey();
   GlobalKey peopleKey = GlobalKey();
   AnimationController moveDownController;
@@ -27,6 +32,8 @@ class DetectiveModel with ChangeNotifier {
   Animation<Offset> offsetPeopleAnim;
   Animation scalePeopleAnim;
   Animation opacityHandAnim;
+
+  CompleteStatus completeStatus = CompleteStatus.NONE;
 
   DetectiveModel() {
     logic = DetectiveLogic(this);
