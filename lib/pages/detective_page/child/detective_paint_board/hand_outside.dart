@@ -10,21 +10,17 @@ class HandOutside extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var opacity = animation?.value ?? 0;
-
     return Stack(
       children: <Widget>[
-        if (opacity > 0)
-          Opacity(
-            opacity: opacity,
-            child: _rightHand(),
-          ),
+        Opacity(
+          opacity: animation?.value ?? 0,
+          child: _rightHand(),
+        ),
         child,
-        if (opacity > 0)
-          Opacity(
-            opacity: opacity,
-            child: _leftHand(),
-          ),
+        Opacity(
+          opacity: animation?.value ?? 0,
+          child: _leftHand(),
+        ),
       ],
     );
   }
