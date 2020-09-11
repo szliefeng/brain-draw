@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:bestBrain/utils/adjust_helper.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/bean/admob_bean.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_qxplay_plugin/flutter_qxplay_plugin.dart';
@@ -53,6 +53,8 @@ class AdMobLogic {
 
   //是否已经初始化
   bool _isInit = false;
+  
+  Timer _cancelShowInterstitialTimer;
 
   AdMobLogic(this._model);
 
@@ -99,6 +101,10 @@ class AdMobLogic {
 
     _adMob = AdMob.fromJson(snapshot.data);
 
+    //测试用
+//    _adMob = AdMob(true, true, true, 0, 0, ['1.000'], 1);
+
+
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     String versionName = packageInfo.version;
 
@@ -130,9 +136,12 @@ class AdMobLogic {
 
   void _init() {
     if (!inProduction) {
-      FlutterQxplayPlugin.setDebug(true);
-      FlutterQxplayPlugin.setAdmobTestId('7B0D69D51A51966C077A6E6BD4A97C2B'); //mi 9
-      FlutterQxplayPlugin.setFacebookTestId('2fa5e907-6c79-452b-a6c9-e4222f3f568b'); //mi 9
+      FlutterQxplayPlugin.setDebug(false);
+ FlutterQxplayPlugin.setAdmobTestId('E070B8C94BE8BBA70E89AB62A1DB6D74'); //mi 9
+       FlutterQxplayPlugin.setFacebookTestId('8cd1f076-a4d5-4f4b-9c80-e9d8b93e4ba6'); //mi 9
+
+//      FlutterQxplayPlugin.setAdmobTestId('D38166120DF2219B22CC1082D4BC8E62'); //mi 8
+//      FlutterQxplayPlugin.setFacebookTestId('eba95116-d405-4f79-91f9-64b8e05a0bb9'); //mi 8
     }
 
     FlutterQxplayPlugin.init(iosAppKey: _iosAppKey);
@@ -140,12 +149,17 @@ class AdMobLogic {
     FlutterQxplayPlugin.adListener(
       log: !inProduction,
       onLoadSucceeded: (type, name, id) {
+        debugPrint("xushiwei --> onLoadSucceeded --> type= $type name= $name");
         if (type == FlutterQxplayPlugin.TYPE_BANNER && !_isShowBanner) {
           _showBanner();
         }
         _updateState();
       },
+      onError: (type,name,id,msg){
+        debugPrint("xushiwei --> onError --> type= $type name= $name msg=$msg");
+      },
       onShow: (type, name, id) {
+        debugPrint("xushiwei --> onShow --> type= $type name= $name");
         if (type == FlutterQxplayPlugin.TYPE_BANNER) {
           _isShowBanner = true;
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_banner_id);
@@ -153,12 +167,16 @@ class AdMobLogic {
           _isRewardedState = false;
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_id);
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
+          _cancelShowInterstitialTimer?.cancel();
+          _cancelShowInterstitialTimer = null;
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_interstitial_id);
         }
         AdjustHelper.adShowTrackEvent(type, name, id);
         _updateState();
       },
       onClosed: (type, name, id) {
+        debugPrint("xushiwei --> onClosed --> type= $type name= $name");
+
         if (type == FlutterQxplayPlugin.TYPE_BANNER) {
           _isShowBanner = false;
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
@@ -240,6 +258,12 @@ class AdMobLogic {
       umengEventLocale(name: "showInterstitial_success");
       _interstitialCallback = callback;
       FlutterQxplayPlugin.showInterstitial();
+      _cancelShowInterstitialTimer?.cancel();
+      _cancelShowInterstitialTimer = Timer(Duration(milliseconds: 50),(){
+        _interstitialCallback?.onNoAd();
+        _interstitialCallback = null;
+        FlutterQxplayPlugin.hideInterstitial();
+      });
     } else {
       if (callback?.onNoAd != null) {
         umengEventLocale(name: "showInterstitial_fail");
@@ -317,6 +341,7 @@ class AdMobLogic {
     _timer?.cancel();
     _interstitialTimer?.cancel();
     _rewardedTimer?.cancel();
+    _cancelShowInterstitialTimer?.cancel();
   }
 
   _updateBannerState() async {

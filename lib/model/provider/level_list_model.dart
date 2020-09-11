@@ -53,7 +53,7 @@ class LevelListModel extends ChangeNotifier {
       //表示已解锁
       return Text(
         "${(index + 1).toString().padLeft(2, '0')}",
-        style: TextStyle(fontFamily: "baloob", fontSize: 21, color: Color(0xff2b2b2b)),
+        style: TextStyle(fontFamily: "baloob", fontSize: 32, color: Colors.black),
       );
     } else {
       if (_specialLevels != null && _specialLevels.contains("${index + 1}")) {
