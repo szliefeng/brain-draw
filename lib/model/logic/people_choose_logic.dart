@@ -42,12 +42,12 @@ class PeopleChooseLogic {
 
   void initScrollList() {
     _model.scrollController.addListener(() {
-      if(_model.isScrolled) _cancelChoose();
+      if (_model.isScrolled) _cancelChoose();
     });
   }
 
   void choosePeople(GlobalKey key, int index, AnimationController controller) {
-    if(!_model.isScrolled) return;
+    if (!_model.isScrolled) return;
 
     _model.isScrolled = false;
     _model.refresh();
@@ -56,7 +56,7 @@ class PeopleChooseLogic {
   }
 
   void arrest() {
-    if(_model.chooseIndex == null) return;
+    if (_model.chooseIndex == null) return;
 
     var status = _model.chooseIndex == _model.answerIndex;
 
@@ -65,6 +65,16 @@ class PeopleChooseLogic {
     _model.refresh();
 
     _model.detectiveModel.logic.onComplete(status);
+
+    //抓对了 就把其他人移出去
+    // if(status)
+      _startMoveOutAnim();
+  }
+
+  void _startMoveOutAnim() {
+    _model.itemControllerMap.forEach((key, value) {
+      if (key != _model.chooseIndex) value.moveOut?.call();
+    });
   }
 
   void _choosePeople(int index, AnimationController controller) {
@@ -73,8 +83,8 @@ class PeopleChooseLogic {
       return;
     }
 
-    if (_model.itemAnimControllerMap.containsKey(_model.chooseIndex)) {
-      _model.itemAnimControllerMap[_model.chooseIndex]?.reverse();
+    if (_model.itemControllerMap.containsKey(_model.chooseIndex)) {
+      _model.itemControllerMap[_model.chooseIndex]?.controller?.reverse();
     }
 
     _model.chooseIndex = index;
@@ -100,8 +110,8 @@ class PeopleChooseLogic {
   void _cancelChoose() {
     if (_model.chooseIndex == null) return;
 
-    if (_model.itemAnimControllerMap.containsKey(_model.chooseIndex)) {
-      _model.itemAnimControllerMap[_model.chooseIndex]?.reverse();
+    if (_model.itemControllerMap.containsKey(_model.chooseIndex)) {
+      _model.itemControllerMap[_model.chooseIndex]?.controller?.reverse();
     }
     _model.chooseIndex = null;
     _model.showArrest = false;

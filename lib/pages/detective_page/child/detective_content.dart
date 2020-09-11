@@ -38,12 +38,13 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
   Widget build(BuildContext context) {
     var model = Provider.of<DetectiveModel>(context, listen: false)..setAnimController(_moveDownController, _moveOutController);
 
-    return Selector<DetectiveModel, Tuple4>(
-      builder: (_, tuple4, child) {
-        var offsetAnim = tuple4.item1;
-        var scaleAnim = tuple4.item2;
-        var offsetPeopleAnim = tuple4.item3;
-        var opacityHandAnim = tuple4.item4;
+    return Selector<DetectiveModel, Tuple5>(
+      builder: (_, tuple, child) {
+        var offsetAnim = tuple.item1;
+        var scaleAnim = tuple.item2;
+        var offsetPeopleAnim = tuple.item3;
+        var opacityHandAnim = tuple.item4;
+        var scalePeopleAnim = tuple.item5;
 
         return Stack(
           children: <Widget>[
@@ -55,9 +56,12 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
                     animation: offsetPeopleAnim ?? _moveDownController,
                     builder: (_, child) => Transform.translate(
                       offset: offsetPeopleAnim?.value ?? Offset.zero,
-                      child: child,
+                      child: Transform.scale(
+                        scale: scalePeopleAnim?.value ?? 1.0,
+                        child: child,
+                      ),
                     ),
-                    child: PeopleListContainer(),
+                    child: PeopleListContainer(key: model.peopleKey),
                   ),
                 ),
                 Container(height: Device.get().isTablet ? 100 : 50),
@@ -98,7 +102,7 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
           ],
         );
       },
-      selector: (_, model) => Tuple4(model.offsetAnim, model.scaleAnim, model.offsetPeopleAnim, model.opacityHandAnim),
+      selector: (_, model) => Tuple5(model.offsetAnim, model.scaleAnim, model.offsetPeopleAnim, model.opacityHandAnim, model.scalePeopleAnim),
       child: DetectivePaintBoard(
         key: model.paintBoardKey,
       ),

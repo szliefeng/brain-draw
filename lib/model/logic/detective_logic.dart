@@ -35,7 +35,7 @@ class DetectiveLogic {
   }
 
   void onChoosePeople() {
-    _delayChangeTipText('找找是哪个', const Duration(milliseconds: 1000));
+    _delayChangeTipText('找找是哪个  4', const Duration(milliseconds: 1000));
 
     _model.peopleChooseModel.logic.init(_model.clueList);
 
@@ -43,7 +43,8 @@ class DetectiveLogic {
   }
 
   void onComplete(bool status) {
-    debugPrint('complete');
+    _model.tipText = null;
+    _model.refresh();
 
     _startMoveOutAnim();
   }
@@ -54,17 +55,38 @@ class DetectiveLogic {
     var currentY = renderBox.localToGlobal(Offset.zero).dy;
     var targetY = renderBox.size.height;
 
+    RenderBox peopleRenderBox = _model.peopleKey.currentContext.findRenderObject();
+    var peopleTargetY = peopleRenderBox.size.height / 8;
+
     var duration = const Duration(seconds: 1);
 
-    var sequenceAnimation = SequenceAnimationBuilder().addAnimatable(
-      animatable: Tween<Offset>(begin: Offset(0, currentY), end: Offset(0, targetY)),
-      from: Duration.zero,
-      to: duration,
-      tag: 'offset',
-      curve: Curves.ease,
-    ).animate(_model.moveOutController);
+    var sequenceAnimation = SequenceAnimationBuilder()
+        .addAnimatable(
+          animatable: Tween<Offset>(begin: Offset(0, currentY), end: Offset(0, targetY)),
+          from: Duration.zero,
+          to: duration,
+          tag: 'offset',
+          curve: Curves.ease,
+        )
+        .addAnimatable(
+          animatable: Tween<Offset>(begin: Offset.zero, end: Offset(0, peopleTargetY)),
+          from: Duration.zero,
+          to: duration,
+          tag: 'offset_people',
+          curve: Curves.ease,
+        )
+        .addAnimatable(
+          animatable: Tween(begin: 1.0, end: 1.2),
+          from: Duration.zero,
+          to: duration,
+          tag: 'scale_people',
+          curve: Curves.ease,
+        )
+        .animate(_model.moveOutController);
 
     _model.offsetAnim = sequenceAnimation['offset'];
+    _model.offsetPeopleAnim = sequenceAnimation['offset_people'];
+    _model.scalePeopleAnim = sequenceAnimation['scale_people'];
 
     _model.refresh();
 

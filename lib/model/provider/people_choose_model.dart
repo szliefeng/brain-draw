@@ -3,6 +3,13 @@ import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+class PeopleItemController {
+  AnimationController controller;
+  VoidCallback moveOut;
+
+  PeopleItemController(this.controller, this.moveOut);
+}
+
 class PeopleChooseModel with ChangeNotifier {
   BuildContext context;
 
@@ -18,7 +25,7 @@ class PeopleChooseModel with ChangeNotifier {
 
   int chooseIndex;
 
-  Map<int, AnimationController> itemAnimControllerMap = {};
+  Map<int, PeopleItemController> itemControllerMap = {};
 
   ScrollController scrollController = ScrollController();
   bool isScrolled = true; //控制能否滑动
@@ -38,12 +45,16 @@ class PeopleChooseModel with ChangeNotifier {
     }
   }
 
-  void updateItemAnimControllerMap(int index, AnimationController controller) {
-    if (itemAnimControllerMap.containsKey(index)) {
-      itemAnimControllerMap[index] = controller;
+  void updateItemControllerMap(Object key, PeopleItemController controller) {
+    if (itemControllerMap.containsKey(key)) {
+      itemControllerMap[key] = controller;
     } else {
-      itemAnimControllerMap.putIfAbsent(index, () => controller);
+      itemControllerMap.putIfAbsent(key, () => controller);
     }
+  }
+
+  void removeItemControllerMap(Object key) {
+    if (itemControllerMap.containsKey(key)) itemControllerMap.remove(key);
   }
 
   void refresh() {

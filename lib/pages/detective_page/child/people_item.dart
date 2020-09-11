@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
@@ -13,19 +15,23 @@ class PeopleItem extends StatefulWidget {
   _PeopleItemState createState() => _PeopleItemState();
 }
 
-class _PeopleItemState extends State<PeopleItem> with SingleTickerProviderStateMixin {
+class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
   AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
+  AnimationController _scaleController;
+  AnimationController _moveController;
   PeopleChooseModel model;
+
+  Animation<Offset> offsetAnim;
+  Animation scaleAnim;
 
   GlobalKey key = GlobalKey();
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this);
+    _scaleController = AnimationController(vsync: this);
 
-    _sequenceAnimation = SequenceAnimationBuilder()
+    var sequenceAnimation = SequenceAnimationBuilder()
         .addAnimatable(
           animatable: Tween<double>(begin: 1.0, end: 1.5),
           from: Duration.zero,
@@ -33,20 +39,62 @@ class _PeopleItemState extends State<PeopleItem> with SingleTickerProviderStateM
           tag: 'scale',
           curve: Curves.ease,
         )
-        .animate(_controller);
+        .animate(_scaleController);
+
+    scaleAnim = sequenceAnimation['scale'];
 
     model = Provider.of<PeopleChooseModel>(context, listen: false);
-    model.updateItemAnimControllerMap(widget.index, _controller);
+    model.updateItemControllerMap(widget.index, PeopleItemController(_scaleController, startMoveOutAnim));
 
     if (model.chooseIndex == widget.index) {
-      _controller.forward(from: 1.0);
+      _scaleController.forward(from: 1.0);
     }
+
+    _controller = _scaleController;
+  }
+
+  void startMoveOutAnim() {
+    _moveController = AnimationController(vsync: this);
+
+    RenderBox renderBox = key.currentContext.findRenderObject();
+    var currentX = renderBox.localToGlobal(Offset.zero).dx;
+    var width = renderBox.size.width;
+    var screenWidth = MediaQueryData.fromWindow(window).size.width;
+
+    var targetX;
+
+    if (currentX < screenWidth / 2) {
+      targetX = -width;
+    } else {
+      targetX = screenWidth;
+    }
+
+    var moveX = targetX - currentX;
+    int time = moveX.abs().toInt() * 5;
+
+    var sequenceAnimation = SequenceAnimationBuilder()
+        .addAnimatable(
+          animatable: Tween<Offset>(begin: Offset.zero, end: Offset(moveX, 0)),
+          from: Duration.zero,
+          to: Duration(milliseconds: time),
+          tag: 'offset',
+        )
+        .animate(_moveController);
+
+    offsetAnim = sequenceAnimation['offset'];
+
+    _moveController.forward();
+
+    _controller = _moveController;
+
+    setState(() {});
   }
 
   @override
   void dispose() {
-    _controller?.dispose();
-    model.updateItemAnimControllerMap(widget.index, null);
+    _scaleController?.dispose();
+    _moveController?.dispose();
+    model?.removeItemControllerMap(widget.index);
     super.dispose();
   }
 
@@ -57,7 +105,7 @@ class _PeopleItemState extends State<PeopleItem> with SingleTickerProviderStateM
         Expanded(
           child: InkWell(
             key: key,
-            onTap: () => Provider.of<PeopleChooseModel>(context, listen: false).logic.choosePeople(key, widget.index, _controller),
+            onTap: () => Provider.of<PeopleChooseModel>(context, listen: false).logic.choosePeople(key, widget.index, _scaleController),
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
             child: Container(
@@ -65,9 +113,12 @@ class _PeopleItemState extends State<PeopleItem> with SingleTickerProviderStateM
               alignment: Alignment.bottomCenter,
               child: AnimatedBuilder(
                 animation: _controller,
-                builder: (_, child) => Transform.scale(
-                  scale: _sequenceAnimation['scale'].value,
-                  child: child,
+                builder: (_, child) => Transform.translate(
+                  offset: offsetAnim?.value ?? Offset.zero,
+                  child: Transform.scale(
+                    scale: scaleAnim?.value ?? 1.0,
+                    child: child,
+                  ),
                 ),
                 child: Image.asset(widget.image, width: 106),
               ),

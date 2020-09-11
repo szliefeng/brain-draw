@@ -7,6 +7,8 @@ import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
 class PeopleListContainer extends StatelessWidget {
+  PeopleListContainer({Key key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<PeopleChooseModel>(context, listen: false)..setContext(context);

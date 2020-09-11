@@ -18,11 +18,13 @@ class DetectiveModel with ChangeNotifier {
   String tipText;
 
   GlobalKey paintBoardKey = GlobalKey();
+  GlobalKey peopleKey = GlobalKey();
   AnimationController moveDownController;
   AnimationController moveOutController;
   Animation<Offset> offsetAnim;
   Animation scaleAnim;
   Animation<Offset> offsetPeopleAnim;
+  Animation scalePeopleAnim;
   Animation opacityHandAnim;
 
   DetectiveModel() {
