@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import 'child/detective_content.dart';
 import 'child/top_cartoon.dart';
+import 'child/top_home.dart';
 
 class DetectivePage extends StatelessWidget {
   @override
@@ -28,6 +29,11 @@ class DetectivePage extends StatelessWidget {
               left: -38,
               top: 5,
               child: TopCartoon(),
+            ),
+            Positioned(
+              right: 16,
+              top: 5,
+              child: TopHome(),
             ),
             Positioned(
               left: 45,

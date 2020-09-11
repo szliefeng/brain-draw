@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
@@ -24,6 +25,10 @@ class DetectiveLogic {
     ];
 
     _delayChangeTipText(_model.clueList[_model.index], const Duration(milliseconds: 350));
+  }
+
+  void onHome() {
+    showGameSettingDialog(_model.context, exitGameCall: () {});
   }
 
   void onNext() {

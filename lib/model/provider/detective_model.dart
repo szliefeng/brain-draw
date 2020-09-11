@@ -1,3 +1,4 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/model/logic/detective_logic.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:flutter/material.dart';
