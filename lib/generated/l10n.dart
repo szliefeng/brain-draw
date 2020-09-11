@@ -1302,6 +1302,36 @@ class S {
       args: [],
     );
   }
+
+  /// `next`
+  String get next_2 {
+    return Intl.message(
+      'next',
+      name: 'next_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `done`
+  String get done {
+    return Intl.message(
+      'done',
+      name: 'done',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `arrest`
+  String get arrest {
+    return Intl.message(
+      'arrest',
+      name: 'arrest',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

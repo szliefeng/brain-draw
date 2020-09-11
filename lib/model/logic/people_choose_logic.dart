@@ -37,6 +37,8 @@ class PeopleChooseLogic {
       R.assetsImagesTestPeople2,
       R.assetsImagesTestPeople3,
     ];
+
+    _model.answerIndex = 3;
   }
 
   void initScrollList() {
@@ -50,7 +52,14 @@ class PeopleChooseLogic {
   }
 
   void arrest() {
-    showToast('逮捕 ${_model.chooseIndex}');
+    if(_model.chooseIndex == null) return;
+
+    //判断是否成功
+    if(_model.chooseIndex == _model.answerIndex){
+      showToast('逮捕 ${_model.chooseIndex}, 正确');
+    }else{
+      showToast('逮捕 ${_model.chooseIndex}, 错误');
+    }
   }
 
   void _choosePeople(int index, AnimationController controller) {
@@ -74,8 +83,6 @@ class PeopleChooseLogic {
 
     int time = (moveX.abs() * 1.5).toInt();
     if (time > 250) time = 250;
-
-    debugPrint('time: $time');
 
     _model.scrollController.animateTo(_model.scrollController.offset + moveX, duration: Duration(milliseconds: time), curve: Curves.ease);
 

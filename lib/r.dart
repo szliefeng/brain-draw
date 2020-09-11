@@ -47,6 +47,8 @@ class R {
   static final String assetsImagesStoryItemLockBg = 'assets/images/story_item_lock_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_area_limit.png)
   static final String assetsImagesIcAreaLimit = 'assets/images/ic_area_limit.png';
+  /// ![](http://127.0.0.1:1080/assets/images/hand_right.png)
+  static final String assetsImagesHandRight = 'assets/images/hand_right.png';
   /// ![](http://127.0.0.1:1080/assets/images/sign_in_obtain_bg.png)
   static final String assetsImagesSignInObtainBg = 'assets/images/sign_in_obtain_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/next_level.png)
@@ -259,12 +261,16 @@ class R {
   static final String assetsImagesGameSettingMusicOn = 'assets/images/game_setting_music_on.png';
   /// ![](http://127.0.0.1:1080/assets/images/test_people_2.png)
   static final String assetsImagesTestPeople2 = 'assets/images/test_people_2.png';
+  /// ![](http://127.0.0.1:1080/assets/images/hand_left.png)
+  static final String assetsImagesHandLeft = 'assets/images/hand_left.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_ball_list_go_bg.png)
   static final String assetsImagesHomeBallListGoBg = 'assets/images/home_ball_list_go_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_dialog_bg.png)
   static final String assetsImagesStoreDialogBg = 'assets/images/store_dialog_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/test_people_3.png)
   static final String assetsImagesTestPeople3 = 'assets/images/test_people_3.png';
+  /// ![](http://127.0.0.1:1080/assets/images/people_mask.png)
+  static final String assetsImagesPeopleMask = 'assets/images/people_mask.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_feedback.png)
   static final String assetsImagesSettingFeedback = 'assets/images/setting_feedback.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_close.png)

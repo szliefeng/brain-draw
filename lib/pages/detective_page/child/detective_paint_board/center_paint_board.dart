@@ -1,3 +1,4 @@
+import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/color_paint_board.dart';
 import 'package:flutter/material.dart';
 
@@ -13,7 +14,20 @@ class CenterPaintBoard extends StatelessWidget {
             borderRadius: BorderRadius.all(Radius.circular(30)),
             child: Container(
               color: Colors.white,
-              child: ColorPaintBoard(),
+              child: Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  FractionallySizedBox(
+                    widthFactor: 0.8,
+                    heightFactor: 0.8,
+                    child: Image.asset(
+                      R.assetsImagesPeopleMask,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  ColorPaintBoard(),
+                ],
+              ),
             ),
           ),
           IgnorePointer(

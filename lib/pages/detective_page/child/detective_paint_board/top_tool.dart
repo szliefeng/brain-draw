@@ -1,3 +1,4 @@
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/color_paint_board.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
@@ -87,10 +88,10 @@ class _Button extends StatelessWidget {
           var text;
           var onTap;
           if (tuple3.item1 >= tuple3.item2 - 1) {
-            text = 'done';
+            text = S.of(context).done;
             onTap = () => Provider.of<DetectivePaintBoardModel>(context, listen: false).logic.onComplete();
           } else {
-            text = 'next';
+            text = S.of(context).next_2;
             onTap = () => Provider.of<DetectivePaintBoardModel>(context, listen: false).logic.onNext();
           }
 

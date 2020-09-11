@@ -125,5 +125,8 @@
   "exitGame": "Exit game",
   "cartoon": "Cartoons",
   "sometimesImRightAndSometimesImWrong": "Sometimes I'm right and sometimes I'm wrong",
-  "ball": "Ball"
+  "ball": "Ball",
+  "next_2": "next",
+  "done": "done",
+  "arrest": "arrest"
 }

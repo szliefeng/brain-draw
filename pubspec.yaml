@@ -126,6 +126,7 @@ flutter:
     - assets/images/sign_in_white_light.png
     - assets/images/story_item_lock_bg.png
     - assets/images/ic_area_limit.png
+    - assets/images/hand_right.png
     - assets/images/sign_in_obtain_bg.png
     - assets/images/next_level.png
     - assets/images/answer_area_tip_dialog_bg.png
@@ -232,9 +233,11 @@ flutter:
     - assets/images/reward_light.png
     - assets/images/game_setting_music_on.png
     - assets/images/test_people_2.png
+    - assets/images/hand_left.png
     - assets/images/home_ball_list_go_bg.png
     - assets/images/store_dialog_bg.png
     - assets/images/test_people_3.png
+    - assets/images/people_mask.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
     - assets/images/store_light_bulb.png

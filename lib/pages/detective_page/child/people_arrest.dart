@@ -1,3 +1,4 @@
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -34,7 +35,7 @@ class _Arrest extends StatelessWidget {
         ),
         alignment: Alignment.center,
         child: StrokeTextWidget(
-          text: 'arrest',
+          text: S.of(context).arrest,
           fontSize: 26,
         ),
       ),

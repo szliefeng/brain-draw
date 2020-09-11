@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/provider/detective_model.dart';
+import 'package:bestBrain/pages/detective_page/child/detective_paint_board/hand_outside.dart';
 import 'package:bestBrain/pages/detective_page/child/people_arrest.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
@@ -38,6 +39,7 @@ class _DetectiveContentState extends State<DetectiveContent> with SingleTickerPr
       builder: (_, sequenceAnimation, child) => Stack(
         key: model.contentKey,
         children: <Widget>[
+          //选人
           Column(
             children: <Widget>[
               Expanded(
@@ -54,6 +56,7 @@ class _DetectiveContentState extends State<DetectiveContent> with SingleTickerPr
               Container(height: MediaQuery.of(context).padding.bottom),
             ],
           ),
+          //画板
           AnimatedBuilder(
             animation: _controller,
             builder: (_, child) => Transform.translate(
@@ -61,11 +64,15 @@ class _DetectiveContentState extends State<DetectiveContent> with SingleTickerPr
               child: Transform.scale(
                 scale: sequenceAnimation == null ? 1.0 : sequenceAnimation['scale'].value,
                 alignment: Alignment.topCenter,
-                child: child,
+                child: HandOutside(
+                  child: child,
+                  animation: sequenceAnimation == null ? null : sequenceAnimation['opacity_hand'],
+                ),
               ),
             ),
             child: child,
           ),
+          //逮捕按钮
           Column(
             children: <Widget>[
               Expanded(

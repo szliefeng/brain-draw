@@ -46,7 +46,7 @@ class DetectiveLogic {
     RenderBox renderBox = _model.contentKey.currentContext.findRenderObject();
     //去掉底部安全距离 banner高度 一半 再往上移15
     var targetY = (renderBox.size.height - MediaQueryData.fromWindow(window).padding.bottom - (Device.get().isTablet ? 100 : 50)) / 2 - 15;
-    var targetScale = 0.6;
+    var targetScale = 0.66;
 
     var duration = const Duration(seconds: 1);
 
@@ -70,6 +70,13 @@ class DetectiveLogic {
           from: Duration.zero,
           to: duration,
           tag: 'offset_people',
+          curve: Curves.ease,
+        )
+        .addAnimatable(
+          animatable: Tween(begin: 0.0, end: 1.0),
+          from: Duration.zero,
+          to: const Duration(milliseconds: 150),
+          tag: 'opacity_hand',
           curve: Curves.ease,
         )
         .animate(_model.animController);

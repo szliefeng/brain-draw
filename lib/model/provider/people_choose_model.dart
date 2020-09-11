@@ -9,6 +9,9 @@ class PeopleChooseModel with ChangeNotifier {
   //后面换成people的bean数据
   List<String> peopleList;
 
+  //正确答案
+  int answerIndex;
+
   int chooseIndex;
 
   Map<int, AnimationController> itemAnimControllerMap = {};
