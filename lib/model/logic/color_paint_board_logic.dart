@@ -15,6 +15,9 @@ class ColorPaintBoardLogic {
   Path _path;
   Offset _lastOffset;
 
+  double _strokeWidth = 10;
+  double _eraseStrokeWidth = 20;
+
   //有效区域
   double _minX = -1, _minY = -1, _maxX = -1, _maxY = -1;
 
@@ -33,7 +36,7 @@ class ColorPaintBoardLogic {
     _paint = Paint()
       ..isAntiAlias = true
       ..color = _color
-      ..strokeWidth = 10
+      ..strokeWidth = _strokeWidth
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
@@ -49,7 +52,15 @@ class ColorPaintBoardLogic {
 
     if (_picture != null) canvas.drawPicture(_picture);
 
-    _paint.blendMode = _model.erase ? BlendMode.clear : BlendMode.srcOver;
+    if (_model.erase) {
+      _paint
+        ..blendMode = BlendMode.clear
+        ..strokeWidth = _eraseStrokeWidth;
+    } else {
+      _paint
+        ..blendMode = BlendMode.srcOver
+        ..strokeWidth = _strokeWidth;
+    }
 
     canvas.drawPath(_path, _paint);
 
