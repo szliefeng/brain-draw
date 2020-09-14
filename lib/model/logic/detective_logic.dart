@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:oktoast/oktoast.dart';
 
 class DetectiveLogic {
   DetectiveModel _model;
@@ -27,7 +29,7 @@ class DetectiveLogic {
     _showClueTipFirst();
   }
 
-  void _showClueTipFirst(){
+  void _showClueTipFirst() {
     _delayChangeTipText(_model.clueList[_model.index], const Duration(milliseconds: 350));
   }
 
@@ -64,8 +66,18 @@ class DetectiveLogic {
     });
   }
 
+  void onTryAgain(AnimationController controller) async {
+    // var result = await showRewarded(_model.context);
+    // if(result){
+    //   _onReChoose(controller);
+    // }
+
+    showToast('看广告');
+    _onReChoose(controller);
+  }
+
   //重新挑人
-  void onReChoose(AnimationController controller) async {
+  void _onReChoose(AnimationController controller) async {
     _delayChangeTipText('是谁干的  4', const Duration(milliseconds: 1000));
 
     _reverseAnimController(controller).then((value) {
@@ -81,12 +93,14 @@ class DetectiveLogic {
     });
   }
 
-  //不用谢谢  重新开始画特征
-  void onNoThanks(AnimationController controller) async {
-    _reverseAnimController(controller);
+  //重新开始画特征
+  void onRestart(AnimationController controller) async {
+    _reverseAnimController(controller).then((value) {
+      _model.completeStatus = CompleteStatus.NONE;
+      _model.refresh();
+    });
 
     _model.index = 0;
-    _model.completeStatus = CompleteStatus.NONE;
     _model.refresh();
 
     _model.detectiveAnimModel.logic.startMoveInAnim();
@@ -94,7 +108,7 @@ class DetectiveLogic {
     _model.detectivePaintBoardModel.logic.showTool();
 
     _noThanksTimer?.cancel();
-    _noThanksTimer = Timer(const Duration(milliseconds: 900), (){
+    _noThanksTimer = Timer(const Duration(milliseconds: 900), () {
       _showClueTipFirst();
       _model.peopleChooseModel.logic.onReChoose();
       _model.peopleChooseModel.logic.resetScroller();

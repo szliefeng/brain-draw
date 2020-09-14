@@ -1,4 +1,10 @@
+import 'dart:ui';
+
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
+import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:provider/provider.dart';
@@ -12,6 +18,8 @@ class _CompleteFailureState extends State<CompleteFailure> with SingleTickerProv
   AnimationController _controller;
   SequenceAnimation _sequenceAnimation;
 
+  final double _scale = 1.08;
+
   @override
   void initState() {
     super.initState();
@@ -19,7 +27,7 @@ class _CompleteFailureState extends State<CompleteFailure> with SingleTickerProv
 
     _sequenceAnimation = SequenceAnimationBuilder()
         .addAnimatable(
-          animatable: Tween<Offset>(begin: Offset(0, 200), end: Offset.zero),
+          animatable: Tween<Offset>(begin: Offset(0, _scale * MediaQueryData.fromWindow(window).size.height / 3), end: Offset.zero),
           from: Duration.zero,
           to: const Duration(milliseconds: 500),
           tag: 'offset',
@@ -48,34 +56,83 @@ class _CompleteFailureState extends State<CompleteFailure> with SingleTickerProv
               offset: _sequenceAnimation['offset'].value,
               child: child,
             ),
-            child: _content(),
+            child: _contentBox(),
           ),
         ),
       ],
     );
   }
 
-  Widget _content() {
-    return Container(
-      height: 200,
-      width: 250,
-      color: Colors.red,
+  Widget _contentBox() {
+    return SafeArea(
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Text(
-            '错误',
-            style: TextStyle(fontSize: 30, color: Colors.white),
+          Container(
+            height: MediaQueryData.fromWindow(window).size.height / 3,
+            width: double.infinity,
+            child: AspectRatio(
+              aspectRatio: 1168 / 829,
+              child: Transform.scale(
+                scale: _scale,
+                child: Container(
+                  decoration: BoxDecoration(
+                    image: DecorationImage(image: AssetImage(R.assetsImagesImgDetectiveBg)),
+                  ),
+                  child: _content(),
+                ),
+              ),
+            ),
           ),
-          RaisedButton(
-            onPressed: () => Provider.of<DetectiveModel>(context, listen: false).logic.onReChoose(_controller),
-            child: Text('看广告，再挑一次'),
-          ),
-          RaisedButton(
-            onPressed: () => Provider.of<DetectiveModel>(context, listen: false).logic.onNoThanks(_controller),
-            child: Text('不用，谢谢'),
-          ),
+          TmpAdMobBanner(),
         ],
       ),
+    );
+  }
+
+  Widget _content() {
+    return Column(
+      children: <Widget>[
+        Container(height: 10),
+        Container(
+          height: 52,
+          alignment: Alignment.center,
+          child: Text(
+            S.of(context).got_the_wrong_man,
+            style: TextStyle(fontSize: 20, fontFamily: 'baloob'),
+          ),
+        ),
+        InkWell(
+          onTap: ()=> Provider.of<DetectiveModel>(context, listen: false).logic.onTryAgain(_controller),
+          child: Container(
+            width: 177.7,
+            height: 71,
+            decoration: BoxDecoration(
+              image: DecorationImage(image: AssetImage(R.assetsImagesDetectiveTryAgain)),
+            ),
+            alignment: Alignment(0, 0.1),
+            child: StrokeTextWidget(
+              text: S.of(context).try_again,
+              fontSize: 22,
+            ),
+          ),
+        ),
+        InkWell(
+          onTap: ()=> Provider.of<DetectiveModel>(context, listen: false).logic.onRestart(_controller),
+          child: Container(
+            width: 175,
+            height: 68,
+            decoration: BoxDecoration(
+              image: DecorationImage(image: AssetImage(R.assetsImagesDetectiveRestart)),
+            ),
+            alignment: Alignment.center,
+            child: StrokeTextWidget(
+              text: S.of(context).restart,
+              fontSize: 22,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

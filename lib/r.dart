@@ -13,6 +13,8 @@ class R {
   static final String assetsImagesGameSettingCartoonOn = 'assets/images/game_setting_cartoon_on.png';
   /// ![](http://127.0.0.1:1080/assets/images/sign_in_7_day_ban_bg.png)
   static final String assetsImagesSignIn7DayBanBg = 'assets/images/sign_in_7_day_ban_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/detective_try_again.png)
+  static final String assetsImagesDetectiveTryAgain = 'assets/images/detective_try_again.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_center_top_bar_pen.png)
   static final String assetsImagesHomeCenterTopBarPen = 'assets/images/home_center_top_bar_pen.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_back.png)
@@ -51,6 +53,8 @@ class R {
   static final String assetsImagesSignInObtainBg = 'assets/images/sign_in_obtain_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/next_level.png)
   static final String assetsImagesNextLevel = 'assets/images/next_level.png';
+  /// ![](http://127.0.0.1:1080/assets/images/img_detective_bg.png)
+  static final String assetsImagesImgDetectiveBg = 'assets/images/img_detective_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/answer_area_tip_dialog_bg.png)
   static final String assetsImagesAnswerAreaTipDialogBg = 'assets/images/answer_area_tip_dialog_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_bottom_bar_main_line_off.png)
@@ -117,6 +121,8 @@ class R {
   static final String assetsImagesSkipDialogBg = 'assets/images/skip_dialog_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_right_arrow.png)
   static final String assetsImagesSettingRightArrow = 'assets/images/setting_right_arrow.png';
+  /// ![](http://127.0.0.1:1080/assets/images/img_detective_success_bg.png)
+  static final String assetsImagesImgDetectiveSuccessBg = 'assets/images/img_detective_success_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_top_bar_princess_progress.png)
   static final String assetsImagesGameTopBarPrincessProgress = 'assets/images/game_top_bar_princess_progress.png';
   /// ![](http://127.0.0.1:1080/assets/images/mode_select_robot.png)
@@ -149,6 +155,8 @@ class R {
   static final String assetsImagesBallItemLockBg = 'assets/images/ball_item_lock_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/tutorial_story_dialog_bg.png)
   static final String assetsImagesTutorialStoryDialogBg = 'assets/images/tutorial_story_dialog_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/detective_restart.png)
+  static final String assetsImagesDetectiveRestart = 'assets/images/detective_restart.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_bottom_bar_developing.png)
   static final String assetsImagesHomeBottomBarDeveloping = 'assets/images/home_bottom_bar_developing.png';
   /// ![](http://127.0.0.1:1080/assets/images/reward_label_light.png)

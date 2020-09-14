@@ -128,5 +128,9 @@
   "ball": "Ball",
   "next_2": "next",
   "done": "done",
-  "arrest": "arrest"
+  "arrest": "arrest",
+  "guilty": "GUILTY",
+  "got_the_wrong_man": "Got the wrong man!",
+  "try_again": "TRY AGAIN",
+  "restart": "Restart"
 }

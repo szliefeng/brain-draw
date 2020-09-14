@@ -109,6 +109,7 @@ flutter:
     - assets/images/reward_bag.png
     - assets/images/game_setting_cartoon_on.png
     - assets/images/sign_in_7_day_ban_bg.png
+    - assets/images/detective_try_again.png
     - assets/images/home_center_top_bar_pen.png
     - assets/images/game_back.png
     - assets/images/game_top_bar_life_progress.png
@@ -128,6 +129,7 @@ flutter:
     - assets/images/hand_right.png
     - assets/images/sign_in_obtain_bg.png
     - assets/images/next_level.png
+    - assets/images/img_detective_bg.png
     - assets/images/answer_area_tip_dialog_bg.png
     - assets/images/home_bottom_bar_main_line_off.png
     - assets/images/ic_close.png
@@ -161,6 +163,7 @@ flutter:
     - assets/images/game_light_num_bg.png
     - assets/images/skip_dialog_bg.png
     - assets/images/setting_right_arrow.png
+    - assets/images/img_detective_success_bg.png
     - assets/images/game_top_bar_princess_progress.png
     - assets/images/mode_select_robot.png
     - assets/images/reward_label_bg.png
@@ -177,6 +180,7 @@ flutter:
     - assets/images/game_level_title_bg.png
     - assets/images/ball_item_lock_bg.png
     - assets/images/tutorial_story_dialog_bg.png
+    - assets/images/detective_restart.png
     - assets/images/home_bottom_bar_developing.png
     - assets/images/reward_label_light.png
     - assets/images/setting_vibration.png

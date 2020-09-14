@@ -1,7 +1,12 @@
 import 'dart:async';
+import 'dart:ui';
 
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
+import 'package:native_color/native_color.dart';
 import 'package:oktoast/oktoast.dart';
 
 class CompleteSuccess extends StatefulWidget {
@@ -14,6 +19,8 @@ class _CompleteSuccessState extends State<CompleteSuccess> with SingleTickerProv
   SequenceAnimation _sequenceAnimation;
   Timer _timer;
 
+  final double _scale = 1.08;
+
   @override
   void initState() {
     super.initState();
@@ -22,7 +29,7 @@ class _CompleteSuccessState extends State<CompleteSuccess> with SingleTickerProv
 
     _sequenceAnimation = SequenceAnimationBuilder()
         .addAnimatable(
-          animatable: Tween<Offset>(begin: Offset(0, 200), end: Offset.zero),
+          animatable: Tween<Offset>(begin: Offset(0, _scale * MediaQueryData.fromWindow(window).size.height / 3), end: Offset.zero),
           from: Duration.zero,
           to: const Duration(milliseconds: 500),
           tag: 'offset',
@@ -58,19 +65,52 @@ class _CompleteSuccessState extends State<CompleteSuccess> with SingleTickerProv
               offset: _sequenceAnimation['offset']?.value,
               child: child,
             ),
-            child: _content(),
+            child: _contentBox(),
           ),
         ),
       ],
     );
   }
 
-  Widget _content() {
-    return Container(
-      height: 200,
-      width: 250,
-      color: Colors.green,
-      child: Text('正确，出来盖章，然后自动收回去，切到监狱页面'),
+  Widget _contentBox() {
+    return SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Container(
+            height: MediaQueryData.fromWindow(window).size.height / 3,
+            width: double.infinity,
+            child: AspectRatio(
+              aspectRatio: 1168 / 829,
+              child: Transform.scale(
+                scale: _scale,
+                child: Container(
+                  decoration: BoxDecoration(
+                    image: DecorationImage(image: AssetImage(R.assetsImagesImgDetectiveSuccessBg)),
+                  ),
+                  child: _content(),
+                ),
+              ),
+            ),
+          ),
+          TmpAdMobBanner(),
+        ],
+      ),
+    );
+  }
+
+  Widget _content(){
+    return Stack(
+      alignment: Alignment.center,
+      children: <Widget>[
+        Positioned(
+          top: 10,
+          child: Text(
+            S.of(context).guilty,
+            style: TextStyle(color: HexColor('#DE5C54'), fontSize: 40, fontFamily: 'baloob'),
+          ),
+        ),
+      ],
     );
   }
 }

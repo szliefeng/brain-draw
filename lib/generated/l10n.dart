@@ -1332,6 +1332,46 @@ class S {
       args: [],
     );
   }
+
+  /// `GUILTY`
+  String get guilty {
+    return Intl.message(
+      'GUILTY',
+      name: 'guilty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Got the wrong man!`
+  String get got_the_wrong_man {
+    return Intl.message(
+      'Got the wrong man!',
+      name: 'got_the_wrong_man',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `TRY AGAIN`
+  String get try_again {
+    return Intl.message(
+      'TRY AGAIN',
+      name: 'try_again',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restart`
+  String get restart {
+    return Intl.message(
+      'Restart',
+      name: 'restart',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
