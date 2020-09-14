@@ -258,12 +258,15 @@ class AdMobLogic {
       umengEventLocale(name: "showInterstitial_success");
       _interstitialCallback = callback;
       FlutterQxplayPlugin.showInterstitial();
-      _cancelShowInterstitialTimer?.cancel();
-      _cancelShowInterstitialTimer = Timer(Duration(milliseconds: 50),(){
-        _interstitialCallback?.onNoAd();
-        _interstitialCallback = null;
-        FlutterQxplayPlugin.hideInterstitial();
-      });
+
+      if(Platform.isAndroid){
+        _cancelShowInterstitialTimer?.cancel();
+        _cancelShowInterstitialTimer = Timer(Duration(milliseconds: 50),(){
+          _interstitialCallback?.onNoAd();
+          _interstitialCallback = null;
+          FlutterQxplayPlugin.hideInterstitial();
+        });
+      }
     } else {
       if (callback?.onNoAd != null) {
         umengEventLocale(name: "showInterstitial_fail");

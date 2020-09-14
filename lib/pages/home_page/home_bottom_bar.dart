@@ -64,12 +64,10 @@ class HomeBottomBar extends StatelessWidget {
                       height: index == 1 ? 84 : 69,
                       decoration: BoxDecoration(
                           image: DecorationImage(
-                              image: AssetImage(index == 1
-                                  ? R.assetsImagesHomeBottomBarBallsOn
-                                  : R.assetsImagesHomeBottomBarBallsOff))),
+                              image: AssetImage(R.assetsImagesHomeBottomBarDeveloping))),
                       alignment: Alignment(0.0, index == 1 ? 0.74 : 0.80),
                       child: Text(
-                        S.of(context).ball,
+                        S.of(context).developing,
                         style: TextStyle(fontSize: 11, color: Colors.black),
                       ),
                     ),
