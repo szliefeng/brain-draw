@@ -21,8 +21,8 @@ class PageConfig {
 
   PageConfig._internal();
 
-  Future startHomePage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.home}', clearStack: true);
+  Future startHomePage(BuildContext context,{int initPage = 0}) {
+    return Application.router.navigateTo(context, '${Routes.home}?initPage=${Uri.encodeComponent("$initPage")}', clearStack: true);
   }
 
   Future startGamePage(BuildContext context, {String isStartHome = "false",int selectLevel,int gameMode = normalMode,bool replace = false}) {
@@ -64,7 +64,4 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.storyEnd}?index=${Uri.encodeComponent('$index')}',replace: replace);
   }
 
-  Future startTestBallsPage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.testBalls}');
-  }
 }

@@ -8,13 +8,12 @@ import 'package:bestBrain/pages/level_list_page.dart';
 import 'package:bestBrain/pages/sign_in_page.dart';
 import 'package:bestBrain/pages/splash_page.dart';
 import 'package:bestBrain/pages/store_page.dart';
-import 'package:bestBrain/pages/test_balls_page.dart';
 import 'package:bestBrain/pages/test_page.dart';
 import 'package:fluro/fluro.dart';
 
 var splashHandle = Handler(handlerFunc: (context, params) => SplashPage());
 
-var homeHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getHome(child: HomePage()));
+var homeHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getHome(child: HomePage(initPage: int.tryParse(params['initPage']?.first))));
 
 var gameHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getGame(child: GamePage(isBackHome: params['isBackHome']?.first),level: int.tryParse(params['level']?.first),gameMode: int.tryParse(params['gameMode']?.first)));
 
@@ -39,5 +38,3 @@ var levelListHandler = Handler(
 var testHandle = Handler(handlerFunc: (context, params) => TestPage());
 
 var storyEndHandle = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getGameStoryEnd(child: GameStoryEndPage(int.tryParse(params['index']?.first))));
-
-var testBallsHandle = Handler(handlerFunc: (context, params) => TestBallsPage());

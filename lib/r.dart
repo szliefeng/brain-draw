@@ -91,8 +91,6 @@ class R {
   static final String assetsImagesStoreBuy = 'assets/images/store_buy.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_ban_gift.png)
   static final String assetsImagesSignIn7BanGift = 'assets/images/sign_in_7_ban_gift.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_ball_list_bg.png)
-  static final String assetsImagesHomeBallListBg = 'assets/images/home_ball_list_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/share_image_bg.png)
   static final String assetsImagesShareImageBg = 'assets/images/share_image_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_close.png)
@@ -127,8 +125,6 @@ class R {
   static final String assetsImagesGameSettingBg = 'assets/images/game_setting_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_rating.png)
   static final String assetsImagesSettingRating = 'assets/images/setting_rating.png';
-  /// ![](http://127.0.0.1:1060/assets/images/ball_item_unlock_bg.png)
-  static final String assetsImagesBallItemUnlockBg = 'assets/images/ball_item_unlock_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_bottom_bg.png)
   static final String assetsImagesStoreBottomBg = 'assets/images/store_bottom_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_ad_bg.png)
@@ -139,8 +135,6 @@ class R {
   static final String assetsImagesImgAreaLimit = 'assets/images/img_area_limit.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_level_title_bg.png)
   static final String assetsImagesGameLevelTitleBg = 'assets/images/game_level_title_bg.png';
-  /// ![](http://127.0.0.1:1060/assets/images/ball_item_lock_bg.png)
-  static final String assetsImagesBallItemLockBg = 'assets/images/ball_item_lock_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/tutorial_story_dialog_bg.png)
   static final String assetsImagesTutorialStoryDialogBg = 'assets/images/tutorial_story_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_bottom_bar_developing.png)
@@ -245,8 +239,6 @@ class R {
   static final String assetsImagesRewardLight = 'assets/images/reward_light.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_setting_music_on.png)
   static final String assetsImagesGameSettingMusicOn = 'assets/images/game_setting_music_on.png';
-  /// ![](http://127.0.0.1:1060/assets/images/home_ball_list_go_bg.png)
-  static final String assetsImagesHomeBallListGoBg = 'assets/images/home_ball_list_go_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_dialog_bg.png)
   static final String assetsImagesStoreDialogBg = 'assets/images/store_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_feedback.png)

@@ -4,7 +4,6 @@ import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/home_page/home_ball_pageview.dart';
 import 'package:bestBrain/pages/home_page/home_bottom_bar.dart';
 import 'package:bestBrain/pages/home_page/home_brain_draw_pageview.dart';
 import 'package:bestBrain/pages/home_page/home_top_bar.dart';
@@ -16,6 +15,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class HomePage extends StatefulWidget {
+
+  final int initPage;
+
+  HomePage({this.initPage});
+
   @override
   _HomePageState createState() => _HomePageState();
 }
@@ -34,6 +38,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
+    Provider.of<HomeModel>(context,listen: false).initPage = widget.initPage;
 
     return DoubleBackToCloseApp(
       child: Scaffold(resizeToAvoidBottomPadding: false, backgroundColor: Color(0xffffffff), body: _HomePage()),
@@ -42,11 +47,13 @@ class _HomePageState extends State<HomePage> {
 }
 
 class _HomePage extends StatefulWidget {
+
   @override
   __HomePageState createState() => __HomePageState();
 }
 
 class __HomePageState extends State<_HomePage> {
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -73,16 +80,6 @@ class __HomePageState extends State<_HomePage> {
                         child: Text("Test"),
                       ),
                     ),
-                  if (!isRelease)
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: RaisedButton(
-                        onPressed: () {
-                          PageConfig.instance.startTestBallsPage(context);
-                        },
-                        child: Text("Test Balls"),
-                      ),
-                    )
                 ],
               ),
             ),
@@ -107,7 +104,6 @@ class __HomeCenterViewState extends State<_HomeCenterView> {
         index: currentTab,
         children: [
           HomeBrainDrawPageView(),
-          HomeBallPageView(),
         ],
       ),
       selector: (_, model) => model.currentTab,

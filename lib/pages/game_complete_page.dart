@@ -53,8 +53,8 @@ class GameCompletePage extends StatelessWidget {
                               alignment: Alignment(0.0, -0.3),
                               decoration: BoxDecoration(
                                   image: DecorationImage(
-                                image: AssetImage(R.assetsImagesGameCompleteUnderDevelopmentBg),
-                              )),
+                                    image: AssetImage(R.assetsImagesGameCompleteUnderDevelopmentBg),
+                                  )),
                               child: Text(
                                 S.of(context).underDevelopment,
                                 style: TextStyle(
@@ -110,8 +110,7 @@ class GameCompletePage extends StatelessWidget {
                                   onNext: () {
                                     MusicPlayUtil.playButtonMusic(context);
                                     umengEvent(name: "game_complete_go_story");
-                                    PageConfig.instance
-                                        .startGamePage(context, selectLevel: 0, gameMode: storyMode, replace: true);
+                                    PageConfig.instance.startHomePage(context, initPage: 1);
                                   },
                                 ),
                               ),
