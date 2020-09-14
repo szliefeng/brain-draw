@@ -29,7 +29,7 @@ class DetectivePaintBoardModel with ChangeNotifier {
     HexColor('#51321D'),
   ];
 
-  bool isComplete = false;
+  bool isShowTool = true;
 
   DetectivePaintBoardModel() {
     logic = DetectivePaintBoardLogic(this);

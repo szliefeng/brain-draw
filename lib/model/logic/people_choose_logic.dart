@@ -80,6 +80,10 @@ class PeopleChooseLogic {
     _model.refresh();
   }
 
+  void resetScroller(){
+    _model.scrollController?.jumpTo(0);
+  }
+
   void _startMoveOutAnim() {
     _model.itemControllerMap.forEach((key, value) {
       if (key != _model.chooseIndex) value.moveOut?.call();
@@ -106,7 +110,7 @@ class PeopleChooseLogic {
     var moveX = renderBox.localToGlobal(Offset.zero).dx - (MediaQueryData.fromWindow(window).size.width - 160) / 2;
 
     int time = (moveX.abs() * 3).toInt();
-    if (time > 500) time = 500;
+    if (time > 350) time = 350;
 
     _model.scrollController.animateTo(_model.scrollController.offset + moveX, duration: Duration(milliseconds: time), curve: Curves.ease);
 

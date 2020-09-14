@@ -18,7 +18,16 @@ class DetectivePaintBoardLogic {
       ..setPaintedStatus(false)
       ..clearCache()
       ..lock();
-    _model.isComplete = true;
+    _model.isShowTool = false;
     _model.refresh();
+  }
+
+  void showTool(){
+    _model.isShowTool = true;
+    _model.refresh();
+  }
+
+  void unlock(){
+    _model.colorPaintBoardModel.logic..setPaintedStatus(false)..unlock();
   }
 }

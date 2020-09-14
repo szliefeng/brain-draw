@@ -1,6 +1,4 @@
 class R {
-  /// ![](http://127.0.0.1:1080/assets/images/ic_undo_gray.png)
-  static final String assetsImagesIcUndoGray = 'assets/images/ic_undo_gray.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_pencil.png)
   static final String assetsImagesGamePencil = 'assets/images/game_pencil.png';
   /// ![](http://127.0.0.1:1080/assets/images/tutorial_story_yes_bg.png)
@@ -277,8 +275,6 @@ class R {
   static final String assetsImagesSettingClose = 'assets/images/setting_close.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_light_bulb.png)
   static final String assetsImagesStoreLightBulb = 'assets/images/store_light_bulb.png';
-  /// ![](http://127.0.0.1:1080/assets/images/ic_undo.png)
-  static final String assetsImagesIcUndo = 'assets/images/ic_undo.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_story_list_unlock_bg.png)
   static final String assetsImagesHomeStoryListUnlockBg = 'assets/images/home_story_list_unlock_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_setting.png)

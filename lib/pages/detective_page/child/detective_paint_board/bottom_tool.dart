@@ -6,14 +6,14 @@ import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
-import 'complete_hide.dart';
+import 'tool_hide.dart';
 
 class BottomTool extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 105,
-      child: CompleteHide(
+      child: ToolHide(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[

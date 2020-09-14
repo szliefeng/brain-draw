@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 
 import 'bottom_tool.dart';
 import 'center_paint_board.dart';
-import 'complete_hide.dart';
+import 'tool_hide.dart';
 import 'top_tool.dart';
 
 class DetectivePaintBoard extends StatelessWidget {
@@ -18,7 +18,6 @@ class DetectivePaintBoard extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => DetectivePaintBoardModel()),
         ChangeNotifierProvider(create: (_) => ColorPaintBoardModel()),
       ],
       child: _DetectivePaintBoard(),
@@ -45,9 +44,7 @@ class _DetectivePaintBoard extends StatelessWidget {
               child: Stack(
                 children: <Widget>[
                   CenterPaintBoard(),
-                  CompleteHide(
-                    child: TopTool(),
-                  ),
+                  TopTool(),
                 ],
               ),
             ),

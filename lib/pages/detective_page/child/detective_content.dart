@@ -1,10 +1,9 @@
+import 'package:bestBrain/model/provider/detective_anim_model.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/pages/detective_page/child/detective_paint_board/hand_outside.dart';
 import 'package:bestBrain/pages/detective_page/child/people_arrest.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
-import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
-import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
@@ -19,26 +18,30 @@ class DetectiveContent extends StatefulWidget {
 class _DetectiveContentState extends State<DetectiveContent> with TickerProviderStateMixin {
   AnimationController _moveDownController;
   AnimationController _moveOutController;
+  AnimationController _moveInController;
 
   @override
   void initState() {
     super.initState();
     _moveDownController = AnimationController(vsync: this);
     _moveOutController = AnimationController(vsync: this);
+    _moveInController = AnimationController(vsync: this);
   }
 
   @override
   void dispose() {
     _moveDownController?.dispose();
     _moveOutController?.dispose();
+    _moveInController?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<DetectiveModel>(context, listen: false)..setAnimController(_moveDownController, _moveOutController);
+    Provider.of<DetectiveModel>(context, listen: false);
+    var animModel = Provider.of<DetectiveAnimModel>(context, listen: false)..setAnimController(_moveDownController, _moveOutController, _moveInController);
 
-    return Selector<DetectiveModel, Tuple5>(
+    return Selector<DetectiveAnimModel, Tuple5>(
       builder: (_, tuple, child) {
         var offsetAnim = tuple.item1;
         var scaleAnim = tuple.item2;
@@ -47,7 +50,6 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
         var scalePeopleAnim = tuple.item5;
 
         return Stack(
-          key: model.contentKey,
           children: <Widget>[
             //选人
             Column(
@@ -62,7 +64,7 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
                         child: child,
                       ),
                     ),
-                    child: PeopleListContainer(key: model.peopleKey),
+                    child: PeopleListContainer(key: animModel.peopleKey),
                   ),
                 ),
                 Container(height: Device.get().isTablet ? 100 : 50),
@@ -105,7 +107,7 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
       },
       selector: (_, model) => Tuple5(model.offsetAnim, model.scaleAnim, model.offsetPeopleAnim, model.opacityHandAnim, model.scalePeopleAnim),
       child: DetectivePaintBoard(
-        key: model.paintBoardKey,
+        key: animModel.paintBoardKey,
       ),
     );
   }

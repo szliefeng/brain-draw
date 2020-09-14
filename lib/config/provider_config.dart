@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/ball_list_model.dart';
+import 'package:bestBrain/model/provider/detective_anim_model.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
@@ -104,6 +105,8 @@ class ProviderConfig {
       providers: [
         ChangeNotifierProvider(create: (_) => DetectiveModel()),
         ChangeNotifierProvider(create: (_) => PeopleChooseModel()),
+        ChangeNotifierProvider(create: (_) => DetectiveAnimModel()),
+        ChangeNotifierProvider(create: (_) => DetectivePaintBoardModel()),
       ],
       child: child,
     );

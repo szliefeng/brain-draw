@@ -1,7 +1,10 @@
 import 'package:bestBrain/model/logic/detective_logic.dart';
+import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import 'detective_anim_model.dart';
 
 enum CompleteStatus{
   NONE,
@@ -16,22 +19,15 @@ class DetectiveModel with ChangeNotifier {
 
   PeopleChooseModel peopleChooseModel;
 
+  DetectiveAnimModel detectiveAnimModel;
+
+  DetectivePaintBoardModel detectivePaintBoardModel;
+
   List<String> clueList;
 
   int index = 0;
 
   String tipText;
-
-  GlobalKey contentKey = GlobalKey();
-  GlobalKey paintBoardKey = GlobalKey();
-  GlobalKey peopleKey = GlobalKey();
-  AnimationController moveDownController;
-  AnimationController moveOutController;
-  Animation<Offset> offsetAnim;
-  Animation scaleAnim;
-  Animation<Offset> offsetPeopleAnim;
-  Animation scalePeopleAnim;
-  Animation opacityHandAnim;
 
   CompleteStatus completeStatus = CompleteStatus.NONE;
 
@@ -43,16 +39,13 @@ class DetectiveModel with ChangeNotifier {
     if (this.context == null) {
       this.context = context;
       peopleChooseModel = Provider.of<PeopleChooseModel>(context, listen: false);
+      detectiveAnimModel = Provider.of<DetectiveAnimModel>(context, listen: false);
+      detectivePaintBoardModel = Provider.of<DetectivePaintBoardModel>(context, listen: false);
 
       await logic.getClueData();
 
       refresh();
     }
-  }
-
-  void setAnimController(AnimationController moveDownController, AnimationController moveOutController) {
-    this.moveDownController = moveDownController;
-    this.moveOutController = moveOutController;
   }
 
   void refresh() {

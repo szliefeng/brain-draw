@@ -2,6 +2,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/color_paint_board.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
+import 'package:bestBrain/pages/detective_page/child/detective_paint_board/tool_hide.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -12,27 +13,29 @@ import 'package:tuple/tuple.dart';
 class TopTool extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: <Widget>[
-        Positioned(
-          left: 8.5,
-          top: 10,
-          child: _Undo(),
-        ),
-        Positioned(
-          right: 15,
-          top: 15,
-          child: _Progress(),
-        ),
-        Positioned(
-          right: 13,
-          top: 53,
-          child: Selector<ColorPaintBoardModel, bool>(
-            builder: (_, isPainted, child) => isPainted ? _Button() : SizedBox.shrink(),
-            selector: (_, model) => model.isPainted,
+    return ToolHide(
+      child: Stack(
+        children: <Widget>[
+          Positioned(
+            left: 8.5,
+            top: 10,
+            child: _Undo(),
           ),
-        ),
-      ],
+          Positioned(
+            right: 15,
+            top: 15,
+            child: _Progress(),
+          ),
+          Positioned(
+            right: 13,
+            top: 53,
+            child: Selector<ColorPaintBoardModel, bool>(
+              builder: (_, isPainted, child) => isPainted ? _Button() : SizedBox.shrink(),
+              selector: (_, model) => model.isPainted,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -42,12 +45,24 @@ class _Undo extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () => Provider.of<ColorPaintBoardModel>(context, listen: false).logic.undo(),
-      child: Selector<ColorPaintBoardModel, bool>(
-        builder: (_, undo, child) => Image.asset(
-          undo ? R.assetsImagesIcUndo : R.assetsImagesIcUndoGray,
-          width: 43,
+      child: Padding(
+        padding: EdgeInsets.all(5),
+        child: Selector<ColorPaintBoardModel, bool>(
+          builder: (_, undo, child) => Container(
+            width: 33,
+            height: 33,
+            decoration: BoxDecoration(
+              color: undo ? HexColor('#F7CC4D') : HexColor('#D6D6D6'),
+              border: Border.all(color: Colors.white, width: 2),
+              borderRadius: BorderRadius.circular(30),
+              boxShadow: [
+                BoxShadow(color: Colors.black.withOpacity(0.16), blurRadius: 3, offset: Offset(0, 1.5)),
+              ],
+            ),
+            child: Icon(Icons.refresh, size: 25),
+          ),
+          selector: (_, model) => model.previousPicture != null,
         ),
-        selector: (_, model) => model.previousPicture != null,
       ),
     );
   }

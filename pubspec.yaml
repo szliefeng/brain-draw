@@ -102,7 +102,6 @@ flutter:
   assets:
     # assets-generator-begin
     # assets/images/*
-    - assets/images/ic_undo_gray.png
     - assets/images/game_pencil.png
     - assets/images/tutorial_story_yes_bg.png
     - assets/images/game_complete_start_again.png
@@ -241,7 +240,6 @@ flutter:
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
     - assets/images/store_light_bulb.png
-    - assets/images/ic_undo.png
     - assets/images/home_story_list_unlock_bg.png
     - assets/images/home_setting.png
     - assets/images/level_list_lock.png
