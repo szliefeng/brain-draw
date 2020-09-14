@@ -60,6 +60,7 @@ class ProviderConfig {
         ChangeNotifierProvider(
           create: (context) => StoryListModel(context),
         ),
+        ChangeNotifierProvider(create: (context) => BallListModel(context))
       ],
       child: child,
     );

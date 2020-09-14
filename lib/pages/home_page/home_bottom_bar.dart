@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/ball_list_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -36,6 +37,7 @@ class HomeBottomBar extends StatelessWidget {
                     onTap: () async {
                       MusicPlayUtil.playButtonMusic(context);
                       Provider.of<HomeModel>(context, listen: false).setCurrentTab(0);
+                      Provider.of<BallListModel>(context, listen: false).initData();
                     },
                     highlightColor: Colors.transparent,
                     splashColor: Colors.transparent,
@@ -56,6 +58,8 @@ class HomeBottomBar extends StatelessWidget {
                   ),
                   InkWell(
                     onTap: () {
+                      MusicPlayUtil.playButtonMusic(context);
+                      Provider.of<HomeModel>(context, listen: false).setCurrentTab(1);
                     },
                     highlightColor: Colors.transparent,
                     splashColor: Colors.transparent,

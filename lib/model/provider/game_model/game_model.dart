@@ -8,6 +8,7 @@ import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/db/provider/story_db_provider.dart';
+import 'package:bestBrain/model/provider/game_model/balls_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/common_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
@@ -83,6 +84,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   StoryLevelModel storyLevelModel;
 
+  BallsLevelModel ballsLevelModel;
 
   GameModel(this.context, {int selectLevel, int gameMode}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
@@ -96,6 +98,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     normalLevelModel = NormalLevelModel(this);
     _commonLevelModel = CommonLevelModel(this);
     storyLevelModel = StoryLevelModel(this);
+    ballsLevelModel = BallsLevelModel(this);
 
     _gameMode = gameMode;
 
@@ -158,7 +161,25 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         storyLevelModel.loadGameProfile();
       });
     } else if (_gameMode == ballsMode) {
+      var sp = await SpUtil.instance;
+      ///普通模式
+      if (level != null) {
+        _customsPass = level;
+      } else {
+        _customsPass = sp.getInt(SharedPreferencesKeys.ballCustomsPass) ?? 0;
+      }
 
+      debugPrint("ball -> $_customsPass");
+
+      ballsLevelModel.gameBallsBean = gameBallList[_customsPass];
+      umentTag = ballsLevelModel.gameBallsBean.levelId;
+
+      hintCount = ballsCountConfig;
+      notifyListeners();
+
+      Future.delayed(Duration.zero, () {
+        ballsLevelModel.loadGameProfile();
+      });
     }
   }
 
@@ -239,6 +260,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if (_gameMode == normalMode || _gameMode == storyMode) {
       _commonLevelModel.bottomClear(context, controls);
     } else if (_gameMode == ballsMode) {
+      ballsLevelModel.bottomClear();
     }
   }
 
@@ -340,6 +362,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if (_gameMode == normalMode || _gameMode == storyMode) {
       _commonLevelModel.hintSuccess();
     } else if (_gameMode == ballsMode){
+      ballsLevelModel.hintSuccess();
     }
 
     if (hintCount == 0) {
@@ -349,6 +372,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       } else if (_gameMode == normalMode) {
         normalLevelModel.skipSuccess();
       } else if (_gameMode == ballsMode) {
+        ballsLevelModel.skipSuccess();
       }
     }
     return true;
@@ -386,6 +410,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       storyLevelModel.nextLevel();
     } else if (_gameMode == ballsMode) {
       await showInterstitialFuture(context);
+      ballsLevelModel.nextLevel();
     }
   }
 
@@ -401,6 +426,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   @override
   void dispose() {
     timer?.cancel();
+    ballsLevelModel?.dispose();
     player?.release();
     super.dispose();
   }

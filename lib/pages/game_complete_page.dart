@@ -110,7 +110,8 @@ class GameCompletePage extends StatelessWidget {
                                   onNext: () {
                                     MusicPlayUtil.playButtonMusic(context);
                                     umengEvent(name: "game_complete_go_story");
-                                    PageConfig.instance.startHomePage(context, initPage: 1);
+                                    PageConfig.instance
+                                        .startGamePage(context, selectLevel: 0, gameMode: storyMode, replace: true);
                                   },
                                 ),
                               ),

@@ -74,6 +74,40 @@ class GameStoryBean{
   GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver});
 }
 
+///球球模式
+class GameBallsBean{
+  final String levelId;
+  final String umengTag;
+
+  GameBallsBean(this.levelId, {this.umengTag});
+}
+
+final UnmodifiableListView<GameBallsBean> gameBallList = UnmodifiableListView<GameBallsBean>([
+  GameBallsBean('Level_1'),
+  GameBallsBean('Level_2'),
+  GameBallsBean('Level_3'),
+  GameBallsBean('Level_4'),
+  GameBallsBean('Level_5'),
+  GameBallsBean('Level_6'),
+  GameBallsBean('Level_7'),
+  GameBallsBean('Level_8'),
+  GameBallsBean('Level_9'),
+  GameBallsBean('Level_10'),
+  /// 10
+  GameBallsBean('Level_11'),
+  GameBallsBean('Level_12'),
+  // GameBallsBean('Level_13'),
+  GameBallsBean('Level_14'),
+  GameBallsBean('Level_15'),
+  GameBallsBean('Level_16'),
+  GameBallsBean('Level_17'),
+  GameBallsBean('Level_18'),
+  GameBallsBean('Level_19'),
+  GameBallsBean('Level_20'),
+  // GameBallsBean('Level_21'),
+  GameBallsBean('Level_22'),
+  /// 20
+]);
 
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
   GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end",isStoryOver: false,

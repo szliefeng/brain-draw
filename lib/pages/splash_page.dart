@@ -15,6 +15,7 @@ import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_unity/flutter_unity.dart';
 import 'package:provider/provider.dart';
 
 class SplashPage extends StatefulWidget {
@@ -100,6 +101,10 @@ class _SplashPageState extends State<SplashPage> {
               ],
             ),
           ),
+         Opacity(
+           opacity: 0,
+           child: UnityView(),
+         ),
         ],
       ),
     );
