@@ -27,12 +27,23 @@ class GameLevelTitleWidget extends StatelessWidget {
             globalModel.isShowCartoon),
         builder: (context, tuple, child) => tuple.item1.isEmpty
             ? SizedBox.shrink()
-            : Container(
-                alignment: Alignment.center,
-                child: _LevelTitle(
-                  tuple.item1,
-                ),
-              ));
+            : AnimatedSwitcher(
+                duration: Duration(milliseconds: 350),
+                reverseDuration: Duration(milliseconds: 250),
+                switchInCurve: Curves.easeOutBack,
+                switchOutCurve: Curves.easeOut,
+                transitionBuilder: (child, animation) => ScaleTransition(
+                      scale: animation,
+                      child: child,
+                    ),
+                child: (tuple.item2.isEmpty && tuple.item3.isEmpty) || !tuple.item6
+                    ? Container(
+                        alignment: Alignment.center,
+                        child: _LevelTitle(
+                          tuple.item1,
+                        ),
+                      )
+                    : SizedBox.shrink()));
   }
 }
 
