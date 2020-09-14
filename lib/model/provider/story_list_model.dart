@@ -56,9 +56,6 @@ class StoryListModel extends ChangeNotifier {
 
   void clickStoryItem(int index) async {
     MusicPlayUtil.playButtonMusic(_context);
-    if (!isLockStory(index)) {
-      return;
-    }
 
     umengEvent(name: "story_list_click_index",label: "${gameStoryList[index].title}");
 
