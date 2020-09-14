@@ -64,7 +64,7 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
                         child: child,
                       ),
                     ),
-                    child: PeopleListContainer(key: animModel.peopleKey),
+                    child: PeopleListContainer(),
                   ),
                 ),
                 Container(height: Device.get().isTablet ? 100 : 50),

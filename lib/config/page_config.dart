@@ -71,4 +71,8 @@ class PageConfig {
   Future startDetectivePage(BuildContext context) {
     return Application.router.navigateTo(context, '${Routes.detective}');
   }
+
+  Future startJailPage(BuildContext context, {@required String people, @required String tag, bool replace = true}){
+    return Application.router.navigateTo(context, '${Routes.jail}?people=${Uri.encodeComponent(people)}&&tag=$tag', replace: replace);
+  }
 }

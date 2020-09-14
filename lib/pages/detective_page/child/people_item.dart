@@ -120,13 +120,20 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
                     child: child,
                   ),
                 ),
-                child: Image.asset(widget.image, width: 121),
+                child: _peopleImage(),
               ),
             ),
           ),
         ),
         Expanded(child: Container()),
       ],
+    );
+  }
+
+  Widget _peopleImage() {
+    return Hero(
+      tag: 'tag_${widget.index}',
+      child: Image.asset(widget.image, width: 121),
     );
   }
 }

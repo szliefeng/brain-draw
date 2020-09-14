@@ -12,6 +12,7 @@ import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_story_end_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
@@ -107,6 +108,15 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => PeopleChooseModel()),
         ChangeNotifierProvider(create: (_) => DetectiveAnimModel()),
         ChangeNotifierProvider(create: (_) => DetectivePaintBoardModel()),
+      ],
+      child: child,
+    );
+  }
+
+  getJailModel({Widget child, String people, String tag}) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => JailModel(people, tag)),
       ],
       child: child,
     );

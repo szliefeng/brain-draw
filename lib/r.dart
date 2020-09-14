@@ -215,6 +215,8 @@ class R {
   static final String assetsImagesSettingLanguageBg = 'assets/images/setting_language_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_bg.png)
   static final String assetsImagesStoreBg = 'assets/images/store_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/img_jail_bg.png)
+  static final String assetsImagesImgJailBg = 'assets/images/img_jail_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/rating_dialog_bg.png)
   static final String assetsImagesRatingDialogBg = 'assets/images/rating_dialog_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/no_more_tips.png)

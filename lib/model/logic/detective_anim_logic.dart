@@ -76,8 +76,8 @@ class DetectiveAnimLogic {
 
     var targetY = renderBox.size.height;
 
-    RenderBox peopleRenderBox = _model.peopleKey.currentContext.findRenderObject();
-    var peopleTargetY = peopleRenderBox.size.height / 8;
+    var data = MediaQueryData.fromWindow(window);
+    var peopleTargetY = (data.size.height - data.padding.top - data.padding.bottom - (Device.get().isTablet ? 100 : 50)) / 8;
 
     var duration = const Duration(seconds: 1);
 

@@ -2,12 +2,14 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:native_color/native_color.dart';
 import 'package:oktoast/oktoast.dart';
+import 'package:provider/provider.dart';
 
 class CompleteSuccess extends StatefulWidget {
   @override
@@ -42,7 +44,8 @@ class _CompleteSuccessState extends State<CompleteSuccess> with SingleTickerProv
     //模拟盖章动画完成后，
     _timer = Timer(const Duration(milliseconds: 2000), () {
       _controller?.reverse();
-      showToast('切到监狱页面');
+
+      Provider.of<PeopleChooseModel>(context, listen: false).logic.onStartJail();
     });
   }
 

@@ -16,6 +16,7 @@ class Routes {
   static String storyEnd = "page_story_end";
   static String testBalls = "page_test_balls";
   static String detective = "page_detective";
+  static String jail = "page_jail";
 
   static void configureRoutes(fluro.Router router) {
     router.notFoundHandler = fluro.Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
@@ -35,5 +36,6 @@ class Routes {
     router.define(storyEnd, handler:storyEndHandle,transitionType: fluro.TransitionType.cupertino);
     router.define(testBalls, handler: testBallsHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(detective, handler: detectiveHandler, transitionType: fluro.TransitionType.cupertino);
+    router.define(jail, handler: jailHandler, transitionType: fluro.TransitionType.fadeIn);
   }
 }

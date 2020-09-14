@@ -5,6 +5,7 @@ import 'package:bestBrain/pages/game_page.dart';
 import 'package:bestBrain/pages/game_story_end_page.dart';
 import 'package:bestBrain/pages/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';
+import 'package:bestBrain/pages/jail_page/jail_page.dart';
 import 'package:bestBrain/pages/level_list_page.dart';
 import 'package:bestBrain/pages/sign_in_page.dart';
 import 'package:bestBrain/pages/splash_page.dart';
@@ -66,5 +67,13 @@ var testBallsHandle = Handler(handlerFunc: (context, params) => TestBallsPage())
 var detectiveHandler = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getDetectiveModel(
     child: DetectivePage(),
+  ),
+);
+
+var jailHandler = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getJailModel(
+    child: JailPage(),
+    people: params['people']?.first,
+    tag: params['tag']?.first,
   ),
 );

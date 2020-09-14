@@ -7,7 +7,6 @@ class DetectiveAnimModel with ChangeNotifier {
   DetectiveAnimLogic logic;
 
   GlobalKey paintBoardKey = GlobalKey();
-  GlobalKey peopleKey = GlobalKey();
 
   AnimationController moveDownController;
   AnimationController moveOutController;

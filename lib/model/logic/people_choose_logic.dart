@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/animation.dart';
@@ -84,6 +85,10 @@ class PeopleChooseLogic {
     _model.scrollController?.jumpTo(0);
   }
 
+  void onStartJail(){
+    PageConfig.instance.startJailPage(_model.context, people: _model.peopleList[_model.chooseIndex], tag: 'tag_${_model.chooseIndex}');
+  }
+
   void _startMoveOutAnim() {
     _model.itemControllerMap.forEach((key, value) {
       if (key != _model.chooseIndex) value.moveOut?.call();
@@ -107,7 +112,7 @@ class PeopleChooseLogic {
 
   void _scrollCurrentItem(GlobalKey key, int index, VoidCallback callback) {
     RenderBox renderBox = key.currentContext.findRenderObject();
-    var moveX = renderBox.localToGlobal(Offset.zero).dx - (MediaQueryData.fromWindow(window).size.width - 160) / 2;
+    var moveX = renderBox.localToGlobal(Offset.zero).dx - (MediaQueryData.fromWindow(window).size.width - renderBox.size.width) / 2;
 
     int time = (moveX.abs() * 3).toInt();
     if (time > 350) time = 350;

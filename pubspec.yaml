@@ -210,6 +210,7 @@ flutter:
     - assets/images/setting_language_pic.png
     - assets/images/setting_language_bg.png
     - assets/images/store_bg.png
+    - assets/images/img_jail_bg.png
     - assets/images/rating_dialog_bg.png
     - assets/images/no_more_tips.png
     - assets/images/sign_in_bg.png
