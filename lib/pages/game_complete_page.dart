@@ -53,8 +53,8 @@ class GameCompletePage extends StatelessWidget {
                               alignment: Alignment(0.0, -0.3),
                               decoration: BoxDecoration(
                                   image: DecorationImage(
-                                image: AssetImage(R.assetsImagesGameCompleteUnderDevelopmentBg),
-                              )),
+                                    image: AssetImage(R.assetsImagesGameCompleteUnderDevelopmentBg),
+                                  )),
                               child: Text(
                                 S.of(context).underDevelopment,
                                 style: TextStyle(
