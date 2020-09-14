@@ -8,7 +8,6 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/balls_page/balls_main_widget.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
@@ -93,7 +92,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
             selector: (context, model) => model.isBrainDrawMode,
             builder: (context, isBrainDrawMode, child) => isBrainDrawMode
                 ? _BrainDrawMainWidget(isBackHome: widget.isBackHome)
-                : BallsMainWidget(isBackHome: widget.isBackHome)),
+                : Container()),
       ),
     );
   }

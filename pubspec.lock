@@ -311,13 +311,6 @@ packages:
       url: "https://bitbucket.org/pengkr/flutter_umplus.git"
     source: git
     version: "0.0.1"
-  flutter_unity:
-    dependency: "direct main"
-    description:
-      name: flutter_unity
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.2.1+5"
   flutter_web_plugins:
     dependency: transitive
     description: flutter
@@ -358,13 +351,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "0.16.1"
-  io:
-    dependency: transitive
-    description:
-      name: io
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.3.4"
   js:
     dependency: transitive
     description:
