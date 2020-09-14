@@ -3,7 +3,6 @@ import 'package:bestBrain/model/provider/color_paint_board.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/pages/detective_page/child/detective_paint_board/tool_hide.dart';
-import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
@@ -13,29 +12,34 @@ import 'package:tuple/tuple.dart';
 class TopTool extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ToolHide(
-      child: Stack(
-        children: <Widget>[
-          Positioned(
-            left: 8.5,
-            top: 10,
+    return Stack(
+      children: <Widget>[
+        Positioned(
+          left: 8.5,
+          top: 10,
+          child: ToolHide(
+            duration: Duration.zero,
             child: _Undo(),
           ),
-          Positioned(
-            right: 15,
-            top: 15,
+        ),
+        Positioned(
+          right: 15,
+          top: 15,
+          child: ToolHide(
             child: _Progress(),
           ),
-          Positioned(
-            right: 13,
-            top: 53,
+        ),
+        Positioned(
+          right: 13,
+          top: 53,
+          child: ToolHide(
             child: Selector<ColorPaintBoardModel, bool>(
               builder: (_, isPainted, child) => isPainted ? _Button() : SizedBox.shrink(),
               selector: (_, model) => model.isPainted,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

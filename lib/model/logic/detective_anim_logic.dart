@@ -14,7 +14,7 @@ class DetectiveAnimLogic {
   DetectiveAnimLogic(this._model);
 
   void startMoveInAnim() {
-    var duration = const Duration(seconds: 1, milliseconds: 200);
+    var duration = const Duration(seconds: 1);
 
     var sequenceAnimation = SequenceAnimationBuilder()
         .addAnimatable(
@@ -149,13 +149,6 @@ class DetectiveAnimLogic {
           from: Duration.zero,
           to: const Duration(milliseconds: 150),
           tag: 'opacity_hand',
-          curve: Curves.ease,
-        )
-        .addAnimatable(
-          animatable: Tween<Offset>(begin: Offset(- 100 / DownScale, 0), end: Offset.zero),
-          from: Duration.zero,
-          to: const Duration(milliseconds: 250),
-          tag: 'offset_hand',
           curve: Curves.ease,
         )
         .animate(_model.moveDownController);

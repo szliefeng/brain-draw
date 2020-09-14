@@ -94,7 +94,7 @@ class DetectiveLogic {
     _model.detectivePaintBoardModel.logic.showTool();
 
     _noThanksTimer?.cancel();
-    _noThanksTimer = Timer(const Duration(milliseconds: 1100), (){
+    _noThanksTimer = Timer(const Duration(milliseconds: 900), (){
       _showClueTipFirst();
       _model.peopleChooseModel.logic.onReChoose();
       _model.peopleChooseModel.logic.resetScroller();

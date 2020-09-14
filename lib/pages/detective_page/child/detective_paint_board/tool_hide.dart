@@ -4,14 +4,15 @@ import 'package:provider/provider.dart';
 
 class ToolHide extends StatelessWidget {
   final Widget child;
+  final Duration duration;
 
-  ToolHide({@required this.child});
+  ToolHide({@required this.child, this.duration = const Duration(milliseconds: 500)});
 
   @override
   Widget build(BuildContext context) {
     return Selector<DetectivePaintBoardModel, bool>(
       builder: (_, isShowTool, child) => AnimatedSwitcher(
-        duration: const Duration(milliseconds: 150),
+        duration: duration,
         child: Visibility(
           key: ValueKey(isShowTool),
           visible: isShowTool,
