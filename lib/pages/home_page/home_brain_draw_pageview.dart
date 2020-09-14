@@ -1,9 +1,10 @@
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/pages/home_page/home_level_list.dart';
 import 'package:bestBrain/pages/home_page/home_story_list.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
 
 class HomeBrainDrawPageView extends StatefulWidget {
   @override
@@ -11,13 +12,16 @@ class HomeBrainDrawPageView extends StatefulWidget {
 }
 
 class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
-
   PageController _controller;
 
   @override
   void initState() {
     super.initState();
     _controller = PageController();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _controller.animateToPage(Provider.of<HomeModel>(context, listen: false).initPage,
+          duration: Duration(milliseconds: 10), curve: Curves.ease);
+    });
   }
 
   @override
@@ -25,26 +29,24 @@ class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
     _controller.dispose();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
-    return Column(
-        children: [
-          SizedBox(
-              height: 76,
-              child: HomeCenterBarView(controller: _controller)),
-          Expanded(
-              flex: 1,
-              child: HomePageView(controller: _controller,))
-        ]);
+    return Column(children: [
+      SizedBox(height: 76, child: HomeCenterBarView(controller: _controller)),
+      Expanded(
+          flex: 1,
+          child: HomePageView(
+            controller: _controller,
+          ))
+    ]);
   }
 }
-
 
 class HomePageView extends StatelessWidget {
   final PageController controller;
 
-   HomePageView({this.controller});
+  HomePageView({this.controller});
 
   @override
   Widget build(BuildContext context) {

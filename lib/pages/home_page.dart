@@ -15,6 +15,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class HomePage extends StatefulWidget {
+
+  final int initPage;
+
+  HomePage({this.initPage});
+
   @override
   _HomePageState createState() => _HomePageState();
 }
@@ -33,6 +38,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
+    Provider.of<HomeModel>(context,listen: false).initPage = widget.initPage;
 
     return DoubleBackToCloseApp(
       child: Scaffold(resizeToAvoidBottomPadding: false, backgroundColor: Color(0xffffffff), body: _HomePage()),
@@ -41,11 +47,13 @@ class _HomePageState extends State<HomePage> {
 }
 
 class _HomePage extends StatefulWidget {
+
   @override
   __HomePageState createState() => __HomePageState();
 }
 
 class __HomePageState extends State<_HomePage> {
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -72,15 +80,6 @@ class __HomePageState extends State<_HomePage> {
                         child: Text("Test"),
                       ),
                     ),
-                  if (!isRelease)
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: RaisedButton(
-                        onPressed: () {
-                        },
-                        child: Text("Test Balls"),
-                      ),
-                    )
                 ],
               ),
             ),
