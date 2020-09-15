@@ -45,7 +45,9 @@ class _CompleteSuccessState extends State<CompleteSuccess> with SingleTickerProv
     _timer = Timer(const Duration(milliseconds: 2000), () {
       _controller?.reverse();
 
-      Provider.of<PeopleChooseModel>(context, listen: false).logic.onStartJail();
+      _timer = Timer(const Duration(milliseconds: 500), () {
+        Provider.of<PeopleChooseModel>(context, listen: false).logic.onStartJail();
+      });
     });
   }
 

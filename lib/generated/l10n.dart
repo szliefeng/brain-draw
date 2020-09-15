@@ -1372,6 +1372,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Next case`
+  String get next_case {
+    return Intl.message(
+      'Next case',
+      name: 'next_case',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

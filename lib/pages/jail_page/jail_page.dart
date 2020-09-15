@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/provider/jail_model.dart';
+import 'package:bestBrain/pages/jail_page/child/bottom_container.dart';
 import 'package:bestBrain/pages/jail_page/child/jail_people.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +20,7 @@ class JailPage extends StatelessWidget {
         backgroundColor: HexColor('#CECECE'),
         body: Container(
           decoration: BoxDecoration(
-            image: DecorationImage(image: AssetImage(R.assetsImagesImgJailBg), fit: BoxFit.cover),
+            image: DecorationImage(image: AssetImage(R.assetsImagesImgJailBg), fit: BoxFit.cover, alignment: Alignment.bottomCenter),
           ),
           child: SafeArea(
             bottom: false,
@@ -44,6 +45,10 @@ class JailPage extends StatelessWidget {
                   right: MediaQuery.of(context).size.width / 4,
                   top: 65,
                   child: TopCartoonMessageBox(),
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: BottomContainer(),
                 ),
               ],
             ),
