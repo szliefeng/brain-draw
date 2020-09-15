@@ -29,8 +29,8 @@ class DetectiveLogic {
     _showClueTipFirst();
   }
 
-  void _showClueTipFirst() {
-    _delayChangeTipText(_model.clueList[_model.index], const Duration(milliseconds: 350));
+  void _showClueTipFirst({Duration duration = const Duration(milliseconds: 300)}) {
+    _delayChangeTipText(_model.clueList[_model.index], duration);
   }
 
   void onHome() {
@@ -41,12 +41,12 @@ class DetectiveLogic {
     if (_model.index >= _model.clueList.length - 1) return;
 
     _model.index++;
-    _delayChangeTipText(_model.clueList[_model.index], const Duration(milliseconds: 800));
+    _delayChangeTipText(_model.clueList[_model.index], const Duration(milliseconds: 300));
     _model.refresh();
   }
 
   void onChoosePeople() {
-    _delayChangeTipText('是谁干的  4', const Duration(milliseconds: 1000));
+    _delayChangeTipText('是谁干的  4', const Duration(milliseconds: 800));
 
     _model.peopleChooseModel.logic.init(_model.clueList);
 
@@ -78,7 +78,7 @@ class DetectiveLogic {
 
   //重新挑人
   void _onReChoose(AnimationController controller) async {
-    _delayChangeTipText('是谁干的  4', const Duration(milliseconds: 1000));
+    _delayChangeTipText('是谁干的  4', const Duration(milliseconds: 800));
 
     _reverseAnimController(controller).then((value) {
       _model.completeStatus = CompleteStatus.NONE;
@@ -109,7 +109,7 @@ class DetectiveLogic {
 
     _noThanksTimer?.cancel();
     _noThanksTimer = Timer(const Duration(milliseconds: 900), () {
-      _showClueTipFirst();
+      _showClueTipFirst(duration: Duration.zero);
       _model.peopleChooseModel.logic.onReChoose();
       _model.peopleChooseModel.logic.resetScroller();
       _model.detectivePaintBoardModel.logic.unlock();
