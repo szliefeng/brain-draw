@@ -14,6 +14,8 @@ class DetectiveLogic {
   Timer _completeTimer;
   Timer _noThanksTimer;
 
+  bool _isComplete = false;
+
   DetectiveLogic(this._model);
 
   Future getClueData() async {
@@ -34,6 +36,8 @@ class DetectiveLogic {
   }
 
   void onHome() {
+    if(_isComplete) return;
+
     showGameSettingDialog(_model.context, exitGameCall: () {});
   }
 
@@ -54,6 +58,8 @@ class DetectiveLogic {
   }
 
   void onComplete(bool status) {
+    _isComplete = status;
+
     _model.tipText = null;
     _model.refresh();
 
