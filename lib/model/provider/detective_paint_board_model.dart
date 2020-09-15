@@ -30,6 +30,10 @@ class DetectivePaintBoardModel with ChangeNotifier {
   ];
 
   bool isShowTool = true;
+  bool isShowClear = false;
+
+  //是否有操作过
+  bool isPainted = false;
 
   DetectivePaintBoardModel() {
     logic = DetectivePaintBoardLogic(this);
@@ -39,7 +43,7 @@ class DetectivePaintBoardModel with ChangeNotifier {
     if (this.context == null) {
       this.context = context;
       detectiveModel = Provider.of<DetectiveModel>(context, listen: false);
-      colorPaintBoardModel = Provider.of<ColorPaintBoardModel>(context, listen: false);
+      colorPaintBoardModel = Provider.of<ColorPaintBoardModel>(context, listen: false)..logic.downCallback = logic.downCallback;
     }
   }
 

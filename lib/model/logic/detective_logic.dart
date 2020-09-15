@@ -105,7 +105,7 @@ class DetectiveLogic {
 
     _model.detectiveAnimModel.logic.startMoveInAnim();
 
-    _model.detectivePaintBoardModel.logic.showTool();
+    _model.detectivePaintBoardModel.logic.restart();
 
     _noThanksTimer?.cancel();
     _noThanksTimer = Timer(const Duration(milliseconds: 900), () {

@@ -19,7 +19,21 @@ class TopTool extends StatelessWidget {
           top: 10,
           child: ToolHide(
             duration: Duration.zero,
-            child: _Undo(),
+            child: Selector<DetectivePaintBoardModel, bool>(
+              builder: (_, isPainted, child) => isPainted ? _Undo() : SizedBox.shrink(),
+              selector: (_, model) => !model.isShowClear,
+            ),
+          ),
+        ),
+        Positioned(
+          left: 13,
+          top: 13,
+          child: ToolHide(
+            duration: Duration.zero,
+            child: Selector<DetectivePaintBoardModel, bool>(
+              builder: (_, isPainted, child) => isPainted ? _Clear() : SizedBox.shrink(),
+              selector: (_, model) => model.isShowClear,
+            ),
           ),
         ),
         Positioned(
@@ -33,8 +47,8 @@ class TopTool extends StatelessWidget {
           right: 13,
           top: 53,
           child: ToolHide(
-            child: Selector<ColorPaintBoardModel, bool>(
-              builder: (_, isPainted, child) => isPainted ? _Button() : SizedBox.shrink(),
+            child: Selector<DetectivePaintBoardModel, bool>(
+              builder: (_, isPainted, child) => isPainted ? _NextButton() : SizedBox.shrink(),
               selector: (_, model) => model.isPainted,
             ),
           ),
@@ -96,10 +110,10 @@ class _Progress extends StatelessWidget {
   }
 }
 
-class _Button extends StatelessWidget {
+class _NextButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector2<DetectiveModel, ColorPaintBoardModel, Tuple3>(
+    return Selector2<DetectiveModel, DetectivePaintBoardModel, Tuple3>(
       builder: (_, tuple3, child) {
         if (tuple3.item2 == 0 || !tuple3.item3) {
           return SizedBox.shrink();
@@ -132,7 +146,29 @@ class _Button extends StatelessWidget {
           );
         }
       },
-      selector: (_, model, colorPaintBoardModel) => Tuple3(model.index, model.clueList?.length ?? 0, colorPaintBoardModel.isPainted),
+      selector: (_, model, detectivePaintBoardModel) => Tuple3(model.index, model.clueList?.length ?? 0, detectivePaintBoardModel.isPainted),
+    );
+  }
+}
+
+class _Clear extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: ()=> Provider.of<DetectivePaintBoardModel>(context, listen: false).logic.onClear(),
+      child: Container(
+        constraints: BoxConstraints(minWidth: 73, minHeight: 34),
+        decoration: BoxDecoration(
+          color: HexColor('#FFCB20'),
+          borderRadius: BorderRadius.all(Radius.circular(45)),
+          border: Border.all(width: 2),
+        ),
+        alignment: Alignment.center,
+        child: StrokeTextWidget(
+          text: S.of(context).clear,
+          fontSize: 20,
+        ),
+      ),
     );
   }
 }

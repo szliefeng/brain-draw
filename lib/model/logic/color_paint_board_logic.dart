@@ -30,6 +30,8 @@ class ColorPaintBoardLogic {
 
   Color get color => _paint?.color ?? _color;
 
+  VoidCallback downCallback;
+
   ColorPaintBoardLogic(this._model);
 
   void init() {
@@ -86,7 +88,7 @@ class ColorPaintBoardLogic {
     _path.moveTo(offset.dx, offset.dy);
     _path.lineTo(offset.dx, offset.dy);
 
-    _model.isPainted = true;
+    downCallback?.call();
 
     _model.refresh();
   }
@@ -161,6 +163,9 @@ class ColorPaintBoardLogic {
     _picture?.dispose();
     _picture = null;
 
+    _model.previousPicture?.dispose();
+    _model.previousPicture = null;
+
     _path.reset();
 
     _timer?.cancel();
@@ -202,11 +207,6 @@ class ColorPaintBoardLogic {
     _model.previousPicture?.dispose();
     _model.previousPicture = null;
 
-    _model.refresh();
-  }
-
-  void setPaintedStatus(bool status) {
-    _model.isPainted = status;
     _model.refresh();
   }
 
