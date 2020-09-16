@@ -58,10 +58,7 @@ class _HomeStoryListState extends State<HomeStoryList>
                           itemCount: gameStoryList.length,
                           physics: ClampingScrollPhysics(),
                           padding: EdgeInsets.only(
-                              left: 29, right: 29, bottom: min(112.0, MediaQuery
-                              .of(context)
-                              .size
-                              .height / 5)),
+                              left: 29, right: 29, bottom: min(95, MediaQuery.of(context).size.height / 6) + 60.0 - 50.0),
                           itemBuilder: (context, index) =>
                               InkWell(
                                   splashColor: Colors.transparent,
