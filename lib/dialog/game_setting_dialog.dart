@@ -15,7 +15,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Future showGameSettingDialog(BuildContext context, {AudioPlayer player, String isBackHome, VoidCallback exitGameCall}) {
+Future showGameSettingDialog(BuildContext context, {AudioPlayer player, String isBackHome, VoidCallback exitGameCall, bool bgBlur = true}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_game_setting",
@@ -25,6 +25,7 @@ Future showGameSettingDialog(BuildContext context, {AudioPlayer player, String i
         player: player,
         exitGameCall: exitGameCall,
         isBackHome: isBackHome,
+        bgBlur: bgBlur,
       ),
       onWillPop: () async => false,
     ),
@@ -38,7 +39,9 @@ class _GameSettingDialog extends StatefulWidget {
 
   final String isBackHome;
 
-  const _GameSettingDialog({this.player, this.exitGameCall, this.isBackHome});
+  final bool bgBlur;
+
+  const _GameSettingDialog({this.player, this.exitGameCall, this.isBackHome, this.bgBlur = true});
 
   @override
   __GameSettingDialogState createState() => __GameSettingDialogState();
@@ -47,59 +50,69 @@ class _GameSettingDialog extends StatefulWidget {
 class __GameSettingDialogState extends State<_GameSettingDialog> {
   @override
   Widget build(BuildContext context) {
+    var child = _body();
+
+    if(widget.bgBlur){
+      child = BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+          child: _body());
+    }
+
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
-          child: Center(
-            child: Container(
-              margin: EdgeInsets.only(left: 30, right: 23),
-              constraints: BoxConstraints(maxWidth: 307 * 1.1, maxHeight: 292 * 1.1),
-              child: AspectRatio(
-                aspectRatio: 307 / 292,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Positioned.fill(child: Image.asset(R.assetsImagesGameSettingBg)),
-                    Column(
-                      children: [
-                        Expanded(
-                          flex: 5,
-                          child: Center(
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                _SettingMusic(
-                                  player: widget.player,
-                                ),
-                                SizedBox(width: 30),
-                                _SettingVibration(),
-                                SizedBox(width: 30),
-                                _SettingCartoon(),
-                              ],
-                            ),
+      body: child,
+    );
+  }
+
+  Widget _body(){
+    return Center(
+      child: Container(
+        margin: EdgeInsets.only(left: 30, right: 23),
+        constraints: BoxConstraints(maxWidth: 307 * 1.1, maxHeight: 292 * 1.1),
+        child: AspectRatio(
+          aspectRatio: 307 / 292,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned.fill(child: Image.asset(R.assetsImagesGameSettingBg)),
+              Column(
+                children: [
+                  Expanded(
+                    flex: 5,
+                    child: Center(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _SettingMusic(
+                            player: widget.player,
                           ),
-                        ),
-                        Expanded(
-                          flex: 3,
-                          child: Center(child: _ContinuePlay()),
-                        ),
-                        Expanded(
-                          flex: 3,
-                          child: Center(
-                              child: _ExitGame(
-                            exitGameCall: widget.exitGameCall,
-                            isBackHome: widget.isBackHome,
-                          )),
-                        ),
-                        SizedBox(height: 16),
-                      ],
-                    )
-                  ],
-                ),
-              ),
-            ),
-          )),
+                          SizedBox(width: 30),
+                          _SettingVibration(),
+                          SizedBox(width: 30),
+                          _SettingCartoon(),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Center(child: _ContinuePlay()),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Center(
+                        child: _ExitGame(
+                          exitGameCall: widget.exitGameCall,
+                          isBackHome: widget.isBackHome,
+                        )),
+                  ),
+                  SizedBox(height: 16),
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

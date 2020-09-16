@@ -382,6 +382,8 @@ PODS:
     - UMCCommon
     - UMCCommonLog
     - UMCErrorCatch
+  - flutter_unity (0.0.1):
+    - Flutter
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
@@ -560,6 +562,7 @@ DEPENDENCIES:
   - flutter_inapp_purchase (from `.symlinks/plugins/flutter_inapp_purchase/ios`)
   - flutter_qxplay_plugin (from `.symlinks/plugins/flutter_qxplay_plugin/ios`)
   - flutter_umplus (from `.symlinks/plugins/flutter_umplus/ios`)
+  - flutter_unity (from `.symlinks/plugins/flutter_unity/ios`)
   - launch_review (from `.symlinks/plugins/launch_review/ios`)
   - package_info (from `.symlinks/plugins/package_info/ios`)
   - path_provider (from `.symlinks/plugins/path_provider/ios`)
@@ -662,6 +665,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/flutter_qxplay_plugin/ios"
   flutter_umplus:
     :path: ".symlinks/plugins/flutter_umplus/ios"
+  flutter_unity:
+    :path: ".symlinks/plugins/flutter_unity/ios"
   launch_review:
     :path: ".symlinks/plugins/launch_review/ios"
   package_info:
@@ -730,6 +735,7 @@ SPEC CHECKSUMS:
   flutter_inapp_purchase: 5c6a1ac3f11b11d0c8c0321c0c41c1f05805e4c8
   flutter_qxplay_plugin: e44e6d3ceccee66038d8188caef37164202b5695
   flutter_umplus: a1ef0410a92b12f3bab4ec4f7fa02d74eae1bc3a
+  flutter_unity: 6b3a3f90b8b19f70b52794ed3178881feec2c92b
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   Google-Mobile-Ads-SDK: c92c27666fbf684c964259785a6b3cdd3068e06f
   GoogleAppMeasurement: e3618c6e9f5166a6b320b03b759da3b04ec2a101
