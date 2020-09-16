@@ -88,6 +88,7 @@
 		85494991A58633B64DBFE34F /* Il2CppReversePInvokeWrapperTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 61CA4B4EBDB77633A7CF8A5F /* Il2CppReversePInvokeWrapperTable.cpp */; };
 		862C245020AEC7AC006FB4AD /* UnityWebRequest.mm in Sources */ = {isa = PBXBuildFile; fileRef = 862C244F20AEC7AC006FB4AD /* UnityWebRequest.mm */; };
 		88743C9B2511B65500ECDD01 /* Data in Resources */ = {isa = PBXBuildFile; fileRef = AA31BF961B55660D0013FB1B /* Data */; };
+		88743CA62511EB6500ECDD01 /* Data in Resources */ = {isa = PBXBuildFile; fileRef = AA31BF961B55660D0013FB1B /* Data */; };
 		8A20382D213D4B3C005E6C56 /* AVKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8A20382C213D4B3C005E6C56 /* AVKit.framework */; };
 		8CCE42F4B407A618CFFFEDCB /* Generics1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D9F741ECADBB719E7B2D2501 /* Generics1.cpp */; };
 		8F96426C91B95C987C770935 /* LeanCommon_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = F8194CD888DFC59DD7E8EF89 /* LeanCommon_CodeGen.c */; };
@@ -158,7 +159,6 @@
 		9D690CDD21BFD3D0005026B1 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 83B2570A0E62FF8A00468741 /* QuartzCore.framework */; };
 		9D690CDE21BFD3D9005026B1 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 56BCBA380FCF049A0030C3B2 /* SystemConfiguration.framework */; };
 		9D690CDF21BFD3E3005026B1 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 830B5C100E5ED4C100C7819F /* UIKit.framework */; };
-		9D9DE4EA221D84E60049D9A1 /* Data in Resources */ = {isa = PBXBuildFile; fileRef = AA31BF961B55660D0013FB1B /* Data */; };
 		9DA3B0442174CB96001678C7 /* main.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9DA3B0432174CB96001678C7 /* main.mm */; };
 		9DC67E8521CBBEBB005F9FA1 /* UnityAppController.h in Headers */ = {isa = PBXBuildFile; fileRef = 8A851BA816FB3AD000E911DB /* UnityAppController.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		9DC67E8621CBBEC7005F9FA1 /* UndefinePlatforms.h in Headers */ = {isa = PBXBuildFile; fileRef = 9D16CD8021C938B300DD46C0 /* UndefinePlatforms.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -1061,13 +1061,13 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9D9DE4EA221D84E60049D9A1 /* Data in Resources */,
 				56C56C9817D6015200616839 /* Images.xcassets in Resources */,
 				AF274612B17D3FD42E258049 /* LaunchScreen-iPhone.storyboard in Resources */,
 				078641E589C33ABBD782B48B /* LaunchScreen-iPhonePortrait.png in Resources */,
 				A41B4B4086F8EF3D1AD25494 /* LaunchScreen-iPhoneLandscape.png in Resources */,
 				98244DC8963AC6BDD728615E /* LaunchScreen-iPad.storyboard in Resources */,
 				C1754A7BA21B939C91162F1B /* LaunchScreen-iPad.png in Resources */,
+				88743CA62511EB6500ECDD01 /* Data in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1524,6 +1524,7 @@
 				GCC_USE_INDIRECT_FUNCTION_CALLS = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				OTHER_LDFLAGS = "-Wl,-U,_FlutterUnityPluginOnMessage";
 				PRODUCT_NAME_APP = BrainItOut;
 				SDKROOT = iphoneos;
@@ -1634,6 +1635,7 @@
 				GCC_USE_INDIRECT_FUNCTION_CALLS = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				OTHER_LDFLAGS = "-Wl,-U,_FlutterUnityPluginOnMessage";
 				PRODUCT_NAME_APP = BrainItOut;
 				SDKROOT = iphoneos;
@@ -2050,6 +2052,7 @@
 				GCC_USE_INDIRECT_FUNCTION_CALLS = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				ONLY_ACTIVE_ARCH = NO;
 				OTHER_LDFLAGS = "-Wl,-U,_FlutterUnityPluginOnMessage";
 				PRODUCT_NAME_APP = BrainItOut;
@@ -2072,6 +2075,7 @@
 				GCC_USE_INDIRECT_FUNCTION_CALLS = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				OTHER_LDFLAGS = "-Wl,-U,_FlutterUnityPluginOnMessage";
 				PRODUCT_NAME_APP = BrainItOut;
 				SDKROOT = iphoneos;
