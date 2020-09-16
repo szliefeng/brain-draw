@@ -84,6 +84,13 @@ class __HomePageState extends State<_HomePage> {
               ),
             ),
             TmpAdMobBanner(),
+            Selector<AdMobModel, bool>(
+              builder: (_, isBanner, child) => Container(
+                height: MediaQuery.of(context).padding.bottom,
+                color: isBanner ? Colors.black : Colors.white,
+              ),
+              selector: (_, model) => model.isBanner,
+            ),
           ],
         ),
       ],
