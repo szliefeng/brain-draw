@@ -93,18 +93,10 @@ extern bool _supportsMSAA;
 
 - (void)recreateRenderingSurfaceIfNeeded
 {
-    float requestedContentScaleFactor = UnityScreenScaleFactor([UIScreen mainScreen]);
-    if (abs(requestedContentScaleFactor - self.contentScaleFactor) > FLT_EPSILON)
-    {
-        self.contentScaleFactor = requestedContentScaleFactor;
-        [self onUpdateSurfaceSize: self.bounds.size];
-    }
-
     unsigned requestedW, requestedH;    UnityGetRenderingResolution(&requestedW, &requestedH);
     int requestedMSAA = UnityGetDesiredMSAASampleCount(MSAA_DEFAULT_SAMPLE_COUNT);
     int requestedSRGB = UnityGetSRGBRequested();
     int requestedWideColor = UnityGetWideColorRequested();
-    int requestedHDR = UnityGetHDRModeRequested();
     int requestedMemorylessDepth = UnityMetalMemorylessDepth();
 
     UnityDisplaySurfaceBase* surf = GetMainDisplaySurface();
@@ -115,7 +107,6 @@ extern bool _supportsMSAA;
         ||  (_supportsMSAA && surf->msaaSamples != requestedMSAA)
         ||  surf->srgb != requestedSRGB
         ||  surf->wideColor != requestedWideColor
-        ||  surf->hdr != requestedHDR
         ||  surf->memorylessDepth != requestedMemorylessDepth
     )
     {
@@ -137,7 +128,6 @@ extern bool _supportsMSAA;
             .renderH                = (int)requestedH,
             .srgb                   = UnityGetSRGBRequested(),
             .wideColor              = UnityGetWideColorRequested(),
-            .hdr                    = UnityGetHDRModeRequested(),
             .metalFramebufferOnly   = UnityMetalFramebufferOnly(),
             .metalMemorylessDepth   = UnityMetalMemorylessDepth(),
             .disableDepthAndStencil = UnityDisableDepthAndStencilBuffers(),
@@ -186,7 +176,7 @@ static Class UnityRenderingView_LayerClassGLES(id self_, SEL _cmd)
 
 static Class UnityRenderingView_LayerClassMTL(id self_, SEL _cmd)
 {
-    return NSClassFromString(@"CAMetalLayer");
+    return [[NSBundle bundleWithPath: @"/System/Library/Frameworks/QuartzCore.framework"] classNamed: @"CAMetalLayer"];
 }
 
 @implementation UnityRenderingView
@@ -217,7 +207,6 @@ void ReportSafeAreaChangeForView(UIView* view)
     switch (UnityDeviceGeneration())
     {
         case deviceiPhoneXR:
-        case deviceiPhone11:
         {
             const float x = 184, y = 1726, w = 460, h = 66;
             UnityReportDisplayCutouts(&x, &y, &w, &h, 1);
@@ -225,14 +214,12 @@ void ReportSafeAreaChangeForView(UIView* view)
         }
         case deviceiPhoneX:
         case deviceiPhoneXS:
-        case deviceiPhone11Pro:
         {
             const float x = 250, y = 2346, w = 625, h = 90;
             UnityReportDisplayCutouts(&x, &y, &w, &h, 1);
             break;
         }
         case deviceiPhoneXSMax:
-        case deviceiPhone11ProMax:
         {
             const float x = 308, y = 2598, w = 626, h = 90;
             UnityReportDisplayCutouts(&x, &y, &w, &h, 1);
@@ -248,7 +235,9 @@ CGRect ComputeSafeArea(UIView* view)
     CGSize screenSize = view.bounds.size;
     CGRect screenRect = CGRectMake(0, 0, screenSize.width, screenSize.height);
 
-    UIEdgeInsets insets = [view safeAreaInsets];
+    UIEdgeInsets insets = UIEdgeInsetsMake(0, 0, 0, 0);
+    if (@available(iOS 11.0, tvOS 11.0, *))
+        insets = [view safeAreaInsets];
 
     screenRect.origin.x += insets.left;
     screenRect.origin.y += insets.bottom; // Unity uses bottom left as the origin

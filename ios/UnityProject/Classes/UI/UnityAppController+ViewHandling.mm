@@ -45,6 +45,7 @@ extern bool _unityAppReady;
 {
     UnityDefaultViewController* ret = [[UnityDefaultViewController alloc] init];
 #if PLATFORM_TVOS
+    // This enables game controller use in on-screen keyboard
     ret.controllerUserInteractionEnabled = YES;
 #endif
     return ret;
@@ -275,23 +276,29 @@ extern bool _unityAppReady;
     // Note that we need to update all view controllers because UIKit won't necessarily
     // update the properties of view controllers when orientation is changed.
 #if PLATFORM_IOS
-    [self executeForEveryViewController: ^(UIViewController* vc)
+    if (@available(iOS 11.0, *))
     {
-        // setNeedsUpdateOfHomeIndicatorAutoHidden is not implemented on iOS 11.0.
-        // The bug has been fixed in iOS 11.0.1. See http://www.openradar.me/35127134
-        if ([vc respondsToSelector: @selector(setNeedsUpdateOfHomeIndicatorAutoHidden)])
-            [vc setNeedsUpdateOfHomeIndicatorAutoHidden];
-    }];
+        [self executeForEveryViewController: ^(UIViewController* vc)
+        {
+            // setNeedsUpdateOfHomeIndicatorAutoHidden is not implemented on iOS 11.0.
+            // The bug has been fixed in iOS 11.0.1. See http://www.openradar.me/35127134
+            if ([vc respondsToSelector: @selector(setNeedsUpdateOfHomeIndicatorAutoHidden)])
+                [vc setNeedsUpdateOfHomeIndicatorAutoHidden];
+        }];
+    }
 #endif
 }
 
 - (void)notifyDeferSystemGesturesChange
 {
 #if PLATFORM_IOS
-    [self executeForEveryViewController: ^(UIViewController* vc)
+    if (@available(iOS 11.0, *))
     {
-        [vc setNeedsUpdateOfScreenEdgesDeferringSystemGestures];
-    }];
+        [self executeForEveryViewController: ^(UIViewController* vc)
+        {
+            [vc setNeedsUpdateOfScreenEdgesDeferringSystemGestures];
+        }];
+    }
 #endif
 }
 

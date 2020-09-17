@@ -1,4 +1,4 @@
-﻿#include "pch-cpp.hpp"
+﻿#include "il2cpp-config.h"
 
 #ifndef _MSC_VER
 # include <alloca.h>
@@ -8,6 +8,7 @@
 
 
 
+#include "codegen/il2cpp-codegen.h"
 
 
 

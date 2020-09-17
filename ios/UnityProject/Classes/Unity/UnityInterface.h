@@ -48,7 +48,6 @@ void    UnityBatchPlayerLoop();             // batch mode like player loop, with
 void    UnitySetPlayerFocus(int focused);   // send OnApplicationFocus() message to scripts
 void    UnityLowMemory();
 void    UnityPause(int pause);
-void    UnitySuppressPauseMessage();
 int     UnityIsPaused();                    // 0 if player is running, 1 if paused
 void    UnityWillPause();                   // send the message that app will pause
 void    UnityWillResume();                  // send the message that app will resume
@@ -136,7 +135,6 @@ int     UnityUseAnimatedAutorotation();
 int     UnityGetDesiredMSAASampleCount(int defaultSampleCount);
 int     UnityGetSRGBRequested();
 int     UnityGetWideColorRequested();
-int     UnityGetHDRModeRequested();
 int     UnityGetShowActivityIndicatorOnLoading();
 int     UnityGetAccelerometerFrequency();
 int     UnityGetTargetFPS();

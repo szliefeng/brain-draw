@@ -1,4 +1,5 @@
-﻿#include "pch-c.h"
+﻿#include "il2cpp-config.h"
+
 #ifndef _MSC_VER
 # include <alloca.h>
 #else
@@ -20,1553 +21,1545 @@ IL2CPP_EXTERN_C_END
 
 
 // 0x00000001 System.Single Timer::get_duration()
-extern void Timer_get_duration_m4C3D6C348D8C4B0A4AB0CC26789D01FD78D20D8B ();
+extern void Timer_get_duration_m5D8B661B704BFCBE49DFC9FAC1EE03482F82003E (void);
 // 0x00000002 System.Void Timer::set_duration(System.Single)
-extern void Timer_set_duration_mF84C42EADEA027DB865726BB8C2527D094525621 ();
+extern void Timer_set_duration_m8CA3C09EBFE8505E8A1A2661B0FEB7E7A703E114 (void);
 // 0x00000003 System.Boolean Timer::get_isLooped()
-extern void Timer_get_isLooped_mB50898FCC7E92E0BA05940803953B0CCF4EDC7B4 ();
+extern void Timer_get_isLooped_mE4BC22B805310AE543A32399940D21BED346432E (void);
 // 0x00000004 System.Void Timer::set_isLooped(System.Boolean)
-extern void Timer_set_isLooped_m9D57543FAD8CC37E413ED601FF3EB243AC1A414C ();
+extern void Timer_set_isLooped_m0C381401495D65DCB0EF6DA46428370F2410B042 (void);
 // 0x00000005 System.Boolean Timer::get_isCompleted()
-extern void Timer_get_isCompleted_m7C0D8290CC918E038ADA47E83492EAB409FB2983 ();
+extern void Timer_get_isCompleted_m435D4CB3F0624A1FC5479BDA44443E25F3738EB1 (void);
 // 0x00000006 System.Void Timer::set_isCompleted(System.Boolean)
-extern void Timer_set_isCompleted_m1D6A3B24F805EE541E18A31A88A7CA61ABF5D2F2 ();
+extern void Timer_set_isCompleted_mD79676C8C7007F0AD41E8361B00BE09F9012C8B0 (void);
 // 0x00000007 System.Boolean Timer::get_usesRealTime()
-extern void Timer_get_usesRealTime_m5C9F2330384E42141F104CFC87EC7FD744AB9493 ();
+extern void Timer_get_usesRealTime_m151157DA75AA61BB07BB4836912ED35483C2A58A (void);
 // 0x00000008 System.Void Timer::set_usesRealTime(System.Boolean)
-extern void Timer_set_usesRealTime_mF661CE205037187FC3DF5C3B2264BC5EFBE93C99 ();
+extern void Timer_set_usesRealTime_mA84C4B031EC34738B0E005B1E37995A616BE3B66 (void);
 // 0x00000009 System.Boolean Timer::get_isPaused()
-extern void Timer_get_isPaused_mDAEDB04AFC850D15F5A5B7BDF971742F56740F99 ();
+extern void Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4 (void);
 // 0x0000000A System.Boolean Timer::get_isCancelled()
-extern void Timer_get_isCancelled_mB31C49AA347303FC22FD2E8B8880BCD393226071 ();
+extern void Timer_get_isCancelled_mFFE78B63C926D7D161389DC3D49441D2ADC76678 (void);
 // 0x0000000B System.Boolean Timer::get_isDone()
-extern void Timer_get_isDone_m9C428B49C8C5C52349145BB815B02D6AF81B55A1 ();
+extern void Timer_get_isDone_m078A65F5858E38B2089AEA8E7AAFFF7B67B8127A (void);
 // 0x0000000C Timer Timer::Register(System.Single,System.Action,System.Action`1<System.Single>,System.Boolean,System.Boolean,UnityEngine.MonoBehaviour)
-extern void Timer_Register_m8B525FB5543A452EC17EBAFBAEF22609C0668D13 ();
+extern void Timer_Register_m9C013DBB00A71879C95C5786FE51E64400991B32 (void);
 // 0x0000000D System.Void Timer::Cancel(Timer)
-extern void Timer_Cancel_m769FF40A07E428DD7E93577B3468996F3F51E160 ();
+extern void Timer_Cancel_m6E747EF3F8108797C64819F93F733F44A82499E1 (void);
 // 0x0000000E System.Void Timer::Pause(Timer)
-extern void Timer_Pause_m8AD9F2171D4CC6F62165C3CDE4E2D43B72DD1F3C ();
+extern void Timer_Pause_mD50CEA3CA34B5641B0501F91B2439EEBE4F8102C (void);
 // 0x0000000F System.Void Timer::Resume(Timer)
-extern void Timer_Resume_m64437AA1C7557F450AB1010A07F3EE9CBD79D31D ();
+extern void Timer_Resume_m307618620193E50A35A9BE6942DA455642F01C1F (void);
 // 0x00000010 System.Void Timer::CancelAllRegisteredTimers()
-extern void Timer_CancelAllRegisteredTimers_m9EFF5341400956EFAE8E2BAF77FC46D42C07BA3C ();
+extern void Timer_CancelAllRegisteredTimers_mF92B193252BE2D0BC453724E5FDFEE47682F47EB (void);
 // 0x00000011 System.Void Timer::Cancel()
-extern void Timer_Cancel_mC26833D280CCC0B6B21B45E7096CB067E083D332 ();
+extern void Timer_Cancel_mB479F60AEB0C943CA898276534159863859F66FC (void);
 // 0x00000012 System.Void Timer::Pause()
-extern void Timer_Pause_mA11DA207CCAB9832300F4434A62F7E853743392F ();
+extern void Timer_Pause_m7CA3A06E3D6AF5EC1764D2E8E17DAF0F72A42686 (void);
 // 0x00000013 System.Void Timer::Resume()
-extern void Timer_Resume_mCD5C4183275EA68B2C5E26153F59520CF4D8EB95 ();
+extern void Timer_Resume_mDFDDE51F108D2FA2E94EF9B3DF9E72E05A4AF3EF (void);
 // 0x00000014 System.Single Timer::GetTimeElapsed()
-extern void Timer_GetTimeElapsed_m948F1B9952D768901502171AF8CE3F1AFEA45E4A ();
+extern void Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E (void);
 // 0x00000015 System.Single Timer::GetTimeRemaining()
-extern void Timer_GetTimeRemaining_m428FE0553B8A2251B168CD062734C74E43CC02D2 ();
+extern void Timer_GetTimeRemaining_mD2D59B170AC00CAC03E645BD7C561B7BF5ACD5D7 (void);
 // 0x00000016 System.Single Timer::GetRatioComplete()
-extern void Timer_GetRatioComplete_mD2D56D5E96F4DD7B43FBA37EE11E73764F9C52C0 ();
+extern void Timer_GetRatioComplete_mFDB09D288C78F2E64E321459973500B106C32D4C (void);
 // 0x00000017 System.Single Timer::GetRatioRemaining()
-extern void Timer_GetRatioRemaining_mF2090D3227A690AD0EE83662CCD966062369CBF9 ();
+extern void Timer_GetRatioRemaining_m676E11F21E7390772A8B5BDDE4A85BC002013C91 (void);
 // 0x00000018 System.Boolean Timer::get_isOwnerDestroyed()
-extern void Timer_get_isOwnerDestroyed_mB526B5A119A748A104DCA14D59D04A3FC732ABA2 ();
+extern void Timer_get_isOwnerDestroyed_mC31BC22D12E8D19C56C6D041A2A5FD7FB018767D (void);
 // 0x00000019 System.Void Timer::.ctor(System.Single,System.Action,System.Action`1<System.Single>,System.Boolean,System.Boolean,UnityEngine.MonoBehaviour)
-extern void Timer__ctor_m8271F555C8BADB1A0942BD01E4C5474D7DBD3E76 ();
+extern void Timer__ctor_mE83B378559922949B05E8ECA0124B265A048D5CD (void);
 // 0x0000001A System.Single Timer::GetWorldTime()
-extern void Timer_GetWorldTime_mFBCEF01BE785E1C98AFC33840C062CBEABBB3FBA ();
+extern void Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770 (void);
 // 0x0000001B System.Single Timer::GetFireTime()
-extern void Timer_GetFireTime_m89A2512F09C94F3B2BD8E092E0B26397B1D7A56A ();
+extern void Timer_GetFireTime_m8896E843300699D47249F05B3E7314DC81A0CC74 (void);
 // 0x0000001C System.Single Timer::GetTimeDelta()
-extern void Timer_GetTimeDelta_mC4D51DB10E5DB6F3D3D17AAB0C99BD1EBD0BD261 ();
+extern void Timer_GetTimeDelta_mD332F9820D4CEC560971DAF49857A9DC8352DD9F (void);
 // 0x0000001D System.Void Timer::Update()
-extern void Timer_Update_m6AC6681DBA14683A2EE72B7C1F1C2D001F9F8AD1 ();
-// 0x0000001E System.Void Timer_TimerManager::RegisterTimer(Timer)
-extern void TimerManager_RegisterTimer_mF82533DF397DF736B390CB4396A2013B37DE84F2 ();
-// 0x0000001F System.Void Timer_TimerManager::CancelAllTimers()
-extern void TimerManager_CancelAllTimers_m2DFAB99FAD7C4A6002D8242D8DB25AF18D7CAEF0 ();
-// 0x00000020 System.Void Timer_TimerManager::Update()
-extern void TimerManager_Update_mAAAD1F0982E2E9D184172D3AE90808BC30322921 ();
-// 0x00000021 System.Void Timer_TimerManager::UpdateAllTimers()
-extern void TimerManager_UpdateAllTimers_m2C38CF22DC19BC27669C6C0222B43066BE6518F2 ();
-// 0x00000022 System.Void Timer_TimerManager::.ctor()
-extern void TimerManager__ctor_m7A74A6B56D7F020C2EB4E87A5B0444569DE222F6 ();
-// 0x00000023 System.Void Timer_TimerManager_<>c::.cctor()
-extern void U3CU3Ec__cctor_mB046D891C7E409673461F4A8314A48473E0C72F2 ();
-// 0x00000024 System.Void Timer_TimerManager_<>c::.ctor()
-extern void U3CU3Ec__ctor_m1AB8A32AB570F1B6B9974F66D3C14EC0692B121C ();
-// 0x00000025 System.Boolean Timer_TimerManager_<>c::<UpdateAllTimers>b__5_0(Timer)
-extern void U3CU3Ec_U3CUpdateAllTimersU3Eb__5_0_m4988A6227A6145A49157B8B39754A1A98B6F28A4 ();
-// 0x00000026 System.Void TimerExtensions::AttachTimer(UnityEngine.MonoBehaviour,System.Single,System.Action,System.Action`1<System.Single>,System.Boolean,System.Boolean)
-extern void TimerExtensions_AttachTimer_m0E83A312D653C629C3F93A13923D5AE090AEDB25 ();
-// 0x00000027 System.Void UnityTimer.Examples.TestTimerBehaviour::Awake()
-extern void TestTimerBehaviour_Awake_m55E2BAE992299EAD37648D83F76A10582CD4D873 ();
-// 0x00000028 System.Void UnityTimer.Examples.TestTimerBehaviour::ResetState()
-extern void TestTimerBehaviour_ResetState_mE99B081A6603D3DC149C3BEE0C62175468DD97F4 ();
-// 0x00000029 System.Void UnityTimer.Examples.TestTimerBehaviour::StartTestTimer()
-extern void TestTimerBehaviour_StartTestTimer_m6BD7FD613AE48D75B65D2F522DBB444B91F20BDB ();
-// 0x0000002A System.Void UnityTimer.Examples.TestTimerBehaviour::CancelTestTimer()
-extern void TestTimerBehaviour_CancelTestTimer_mDE48F142F566A6A18D53955A940A96D12DBA7C2C ();
-// 0x0000002B System.Void UnityTimer.Examples.TestTimerBehaviour::PauseTestTimer()
-extern void TestTimerBehaviour_PauseTestTimer_mBAA2074CFA63B5C844522870FEE7A5603C5AA93E ();
-// 0x0000002C System.Void UnityTimer.Examples.TestTimerBehaviour::ResumeTestTimer()
-extern void TestTimerBehaviour_ResumeTestTimer_m405CB7FA034F45CCD419670B062C896FCEBF9E51 ();
-// 0x0000002D System.Void UnityTimer.Examples.TestTimerBehaviour::Update()
-extern void TestTimerBehaviour_Update_m6C41E3D57FC8697F4D016DE9F070E7C692B38D9A ();
-// 0x0000002E System.Boolean UnityTimer.Examples.TestTimerBehaviour::ShouldShowRestartText()
-extern void TestTimerBehaviour_ShouldShowRestartText_mF4D1D6549D3DEABB3CA3DE36D48D2EC30512ED61 ();
-// 0x0000002F System.Single UnityTimer.Examples.TestTimerBehaviour::GetDurationValue()
-extern void TestTimerBehaviour_GetDurationValue_m74D2FE3A59A58515643AD26EEFEB3856333019ED ();
-// 0x00000030 System.Void UnityTimer.Examples.TestTimerBehaviour::.ctor()
-extern void TestTimerBehaviour__ctor_mB5C008FE41F3BC036B85A2272CBA1A56174DEC3F ();
-// 0x00000031 System.Void UnityTimer.Examples.TestTimerBehaviour::<StartTestTimer>b__23_0()
-extern void TestTimerBehaviour_U3CStartTestTimerU3Eb__23_0_m81570B153C99B72BA4C461F0F3761A1D3F794266 ();
-// 0x00000032 System.Void UnityTimer.Examples.TestTimerBehaviour::<StartTestTimer>b__23_1(System.Single)
-extern void TestTimerBehaviour_U3CStartTestTimerU3Eb__23_1_m7418028A684C5460C9CAEDB71AE41EF297CED247 ();
-// 0x00000033 System.Boolean LitJson.IJsonWrapper::get_IsArray()
-// 0x00000034 System.Boolean LitJson.IJsonWrapper::get_IsBoolean()
-// 0x00000035 System.Boolean LitJson.IJsonWrapper::get_IsDouble()
-// 0x00000036 System.Boolean LitJson.IJsonWrapper::get_IsInt()
-// 0x00000037 System.Boolean LitJson.IJsonWrapper::get_IsLong()
-// 0x00000038 System.Boolean LitJson.IJsonWrapper::get_IsObject()
-// 0x00000039 System.Boolean LitJson.IJsonWrapper::get_IsString()
-// 0x0000003A System.Boolean LitJson.IJsonWrapper::GetBoolean()
-// 0x0000003B System.Double LitJson.IJsonWrapper::GetDouble()
-// 0x0000003C System.Int32 LitJson.IJsonWrapper::GetInt()
-// 0x0000003D LitJson.JsonType LitJson.IJsonWrapper::GetJsonType()
-// 0x0000003E System.Int64 LitJson.IJsonWrapper::GetLong()
-// 0x0000003F System.String LitJson.IJsonWrapper::GetString()
-// 0x00000040 System.Void LitJson.IJsonWrapper::SetBoolean(System.Boolean)
-// 0x00000041 System.Void LitJson.IJsonWrapper::SetDouble(System.Double)
-// 0x00000042 System.Void LitJson.IJsonWrapper::SetInt(System.Int32)
-// 0x00000043 System.Void LitJson.IJsonWrapper::SetJsonType(LitJson.JsonType)
-// 0x00000044 System.Void LitJson.IJsonWrapper::SetLong(System.Int64)
-// 0x00000045 System.Void LitJson.IJsonWrapper::SetString(System.String)
-// 0x00000046 System.String LitJson.IJsonWrapper::ToJson()
-// 0x00000047 System.Void LitJson.IJsonWrapper::ToJson(LitJson.JsonWriter)
-// 0x00000048 System.Int32 LitJson.JsonData::get_Count()
-extern void JsonData_get_Count_m25A6CBB1D5BD78FEC6ABF590105006349EDA3F91 ();
-// 0x00000049 System.Boolean LitJson.JsonData::get_IsArray()
-extern void JsonData_get_IsArray_m94C3F71542C91E8F7BE90EAC6B89995FC3D39730 ();
-// 0x0000004A System.Boolean LitJson.JsonData::get_IsBoolean()
-extern void JsonData_get_IsBoolean_mF0906E5A09B20911EDFA96BA143FFF11DA5275FF ();
-// 0x0000004B System.Boolean LitJson.JsonData::get_IsDouble()
-extern void JsonData_get_IsDouble_mDBFCCCACB42E117D834AD8A4C9E6C83DC1AE7FDE ();
-// 0x0000004C System.Boolean LitJson.JsonData::get_IsInt()
-extern void JsonData_get_IsInt_mB083620B30B755104FD2ECAF6B940662A5A289F1 ();
-// 0x0000004D System.Boolean LitJson.JsonData::get_IsLong()
-extern void JsonData_get_IsLong_mA9F88C863061D60FE11ECA369B9063EAAE189E2C ();
-// 0x0000004E System.Boolean LitJson.JsonData::get_IsObject()
-extern void JsonData_get_IsObject_m92BB0320C8A46BDF8505C5E7DF8FC938D4592B61 ();
-// 0x0000004F System.Boolean LitJson.JsonData::get_IsString()
-extern void JsonData_get_IsString_mC386FFF67018EBABF138E83480DCD04F9C009FA1 ();
-// 0x00000050 System.Collections.Generic.ICollection`1<System.String> LitJson.JsonData::get_Keys()
-extern void JsonData_get_Keys_mD2163E0D32A507221B3279ECF4CE914982A7D4F6 ();
-// 0x00000051 System.Boolean LitJson.JsonData::ContainsKey(System.String)
-extern void JsonData_ContainsKey_mAE88C08566E4456820440B22248747CB1D6E048A ();
-// 0x00000052 System.Int32 LitJson.JsonData::System.Collections.ICollection.get_Count()
-extern void JsonData_System_Collections_ICollection_get_Count_m1928693B5C5DBB002E9EFA70169B5B84F294EBD4 ();
-// 0x00000053 System.Boolean LitJson.JsonData::System.Collections.ICollection.get_IsSynchronized()
-extern void JsonData_System_Collections_ICollection_get_IsSynchronized_m6B321D2D34A0A0133B02F693E8CDACF3D0C765C6 ();
-// 0x00000054 System.Object LitJson.JsonData::System.Collections.ICollection.get_SyncRoot()
-extern void JsonData_System_Collections_ICollection_get_SyncRoot_m12D57A06EE9B55E4D0F36ADC2BAD907D4034DF75 ();
-// 0x00000055 System.Boolean LitJson.JsonData::System.Collections.IDictionary.get_IsFixedSize()
-extern void JsonData_System_Collections_IDictionary_get_IsFixedSize_mCD140C00114473FF3443C3502797A24F39529AF4 ();
-// 0x00000056 System.Boolean LitJson.JsonData::System.Collections.IDictionary.get_IsReadOnly()
-extern void JsonData_System_Collections_IDictionary_get_IsReadOnly_m8E81364B5CF26240C95B6F453F3EF0EC85DBC7A3 ();
-// 0x00000057 System.Collections.ICollection LitJson.JsonData::System.Collections.IDictionary.get_Keys()
-extern void JsonData_System_Collections_IDictionary_get_Keys_m1A39C064EA11907530A12B160D8903DE36D770FF ();
-// 0x00000058 System.Collections.ICollection LitJson.JsonData::System.Collections.IDictionary.get_Values()
-extern void JsonData_System_Collections_IDictionary_get_Values_m095FA77F597D705C7281B8D77B3892236D6225A2 ();
-// 0x00000059 System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsArray()
-extern void JsonData_LitJson_IJsonWrapper_get_IsArray_mEF8398E2AB04E09C52BF1FE6609E775BA22C776F ();
-// 0x0000005A System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsBoolean()
-extern void JsonData_LitJson_IJsonWrapper_get_IsBoolean_mFE5A72CD79367A6AB33C3288460A337675B3CE8F ();
-// 0x0000005B System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsDouble()
-extern void JsonData_LitJson_IJsonWrapper_get_IsDouble_m7CF04C8EEAB66816FF00F942E1A66125D0B8968F ();
-// 0x0000005C System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsInt()
-extern void JsonData_LitJson_IJsonWrapper_get_IsInt_mFAF61FBBD58A06EFE7FE4794D33A2936A300A3A5 ();
-// 0x0000005D System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsLong()
-extern void JsonData_LitJson_IJsonWrapper_get_IsLong_m2E14CAAF06D3A48168F4699093A82F781844AE29 ();
-// 0x0000005E System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsObject()
-extern void JsonData_LitJson_IJsonWrapper_get_IsObject_m9E3DEFFF0F47EB64F8D7D07C97E44CD9D8860EF5 ();
-// 0x0000005F System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsString()
-extern void JsonData_LitJson_IJsonWrapper_get_IsString_m047826F46146C9BDE84B04170ED920D3E34150AC ();
-// 0x00000060 System.Boolean LitJson.JsonData::System.Collections.IList.get_IsFixedSize()
-extern void JsonData_System_Collections_IList_get_IsFixedSize_mA7C3FA83B245F2951DAE684A385887F022C6132E ();
-// 0x00000061 System.Boolean LitJson.JsonData::System.Collections.IList.get_IsReadOnly()
-extern void JsonData_System_Collections_IList_get_IsReadOnly_mBEA13AD4F062DDA3010A9E64C361D12C9E2F16C7 ();
-// 0x00000062 System.Object LitJson.JsonData::System.Collections.IDictionary.get_Item(System.Object)
-extern void JsonData_System_Collections_IDictionary_get_Item_m2EE30B45C2E7773B83B31D5D0DF8E42A9BDDD4A8 ();
-// 0x00000063 System.Void LitJson.JsonData::System.Collections.IDictionary.set_Item(System.Object,System.Object)
-extern void JsonData_System_Collections_IDictionary_set_Item_m2F89E5552C55177AF133C0E34080F1FE7EB3DC5C ();
-// 0x00000064 System.Object LitJson.JsonData::System.Collections.Specialized.IOrderedDictionary.get_Item(System.Int32)
-extern void JsonData_System_Collections_Specialized_IOrderedDictionary_get_Item_mFC2DEF9B2BBCE9FAA426518CFAC2D46F5987E3C3 ();
-// 0x00000065 System.Void LitJson.JsonData::System.Collections.Specialized.IOrderedDictionary.set_Item(System.Int32,System.Object)
-extern void JsonData_System_Collections_Specialized_IOrderedDictionary_set_Item_m52EB00DA0B1C32418F0D86FC6661C00C970E6C8F ();
-// 0x00000066 System.Object LitJson.JsonData::System.Collections.IList.get_Item(System.Int32)
-extern void JsonData_System_Collections_IList_get_Item_m24DF9641D363F8E27F9E315C7860E81AF63204CA ();
-// 0x00000067 System.Void LitJson.JsonData::System.Collections.IList.set_Item(System.Int32,System.Object)
-extern void JsonData_System_Collections_IList_set_Item_mE7B3610E355BE2F3654945E8B82965DADBBFB807 ();
-// 0x00000068 LitJson.JsonData LitJson.JsonData::get_Item(System.String)
-extern void JsonData_get_Item_mF64F68AD71069238034FAEE5F9D56145E681CBA9 ();
-// 0x00000069 System.Void LitJson.JsonData::set_Item(System.String,LitJson.JsonData)
-extern void JsonData_set_Item_m791887FF29BF66F06488E7C62FA3559F8853E3A4 ();
-// 0x0000006A LitJson.JsonData LitJson.JsonData::get_Item(System.Int32)
-extern void JsonData_get_Item_mDC7BF4B732525FD9EE3C8BAE6C8A6C3DFD6824ED ();
-// 0x0000006B System.Void LitJson.JsonData::set_Item(System.Int32,LitJson.JsonData)
-extern void JsonData_set_Item_m3709FEF04E9F071E2AB3414D05F16896B0B69897 ();
-// 0x0000006C System.Void LitJson.JsonData::.ctor()
-extern void JsonData__ctor_mEC22F52015302673A1655387716851C8781B6311 ();
-// 0x0000006D System.Void LitJson.JsonData::.ctor(System.Boolean)
-extern void JsonData__ctor_m47B945EB7DE01FEAD5D80E88F7D4B2C84557A059 ();
-// 0x0000006E System.Void LitJson.JsonData::.ctor(System.Double)
-extern void JsonData__ctor_m02CF6506A70CEF1E3B5DF4E41C295D6144A3C245 ();
-// 0x0000006F System.Void LitJson.JsonData::.ctor(System.Int32)
-extern void JsonData__ctor_m217CE987B7C6326D6EF044FDE4FEE0940C9ABD0E ();
-// 0x00000070 System.Void LitJson.JsonData::.ctor(System.Int64)
-extern void JsonData__ctor_m7FADE5635C2833314DDC46AE9D007E0D2BB71050 ();
-// 0x00000071 System.Void LitJson.JsonData::.ctor(System.Object)
-extern void JsonData__ctor_mD6E217274AE44BFB152E36025B26BDE2650688BF ();
-// 0x00000072 System.Void LitJson.JsonData::.ctor(System.String)
-extern void JsonData__ctor_m75CA09FE265A46E3F8C2CADCDF4AE6D58B6A9F23 ();
-// 0x00000073 LitJson.JsonData LitJson.JsonData::op_Implicit(System.Boolean)
-extern void JsonData_op_Implicit_m196E4F7BFFB4DDB8BBDA2831B45AC7F6A7385D0B ();
-// 0x00000074 LitJson.JsonData LitJson.JsonData::op_Implicit(System.Double)
-extern void JsonData_op_Implicit_mA6C6DFF0CA04DEB8C636DBCFD27371E2BE981529 ();
-// 0x00000075 LitJson.JsonData LitJson.JsonData::op_Implicit(System.Int32)
-extern void JsonData_op_Implicit_m013DCF79DB92CAE3DBA9FF71B56B34CFF69A71B7 ();
-// 0x00000076 LitJson.JsonData LitJson.JsonData::op_Implicit(System.Int64)
-extern void JsonData_op_Implicit_mE09BB40B8ABE5F266415F314A299DF3455196E82 ();
-// 0x00000077 LitJson.JsonData LitJson.JsonData::op_Implicit(System.String)
-extern void JsonData_op_Implicit_mF2F9B31D76BAE231D33C12134602FF485FA2FB94 ();
-// 0x00000078 System.Boolean LitJson.JsonData::op_Explicit(LitJson.JsonData)
-extern void JsonData_op_Explicit_m1F2641E51753E5A94EED4B39CBF55317235B7B17 ();
-// 0x00000079 System.Double LitJson.JsonData::op_Explicit(LitJson.JsonData)
-extern void JsonData_op_Explicit_m4C2568422BEB65BE66FFDC22307680527D146A64 ();
-// 0x0000007A System.Int32 LitJson.JsonData::op_Explicit(LitJson.JsonData)
-extern void JsonData_op_Explicit_mEBC772D58CAC267A01CE4E59F61E1B2805BECF12 ();
-// 0x0000007B System.Int64 LitJson.JsonData::op_Explicit(LitJson.JsonData)
-extern void JsonData_op_Explicit_m39CC95A5E1E8FEC6FDA65DB12DE92D0FC6DC283D ();
-// 0x0000007C System.String LitJson.JsonData::op_Explicit(LitJson.JsonData)
-extern void JsonData_op_Explicit_m0952DB32B301AF2E0EB6D4FA4EC31FFE39A0EACB ();
-// 0x0000007D System.Void LitJson.JsonData::System.Collections.ICollection.CopyTo(System.Array,System.Int32)
-extern void JsonData_System_Collections_ICollection_CopyTo_m3939289D5215B2C775107ED0A04C8A3C8465B226 ();
-// 0x0000007E System.Void LitJson.JsonData::System.Collections.IDictionary.Add(System.Object,System.Object)
-extern void JsonData_System_Collections_IDictionary_Add_mFF4488ABC7DD3F87DA543A7F240E0213E573EDEF ();
-// 0x0000007F System.Void LitJson.JsonData::System.Collections.IDictionary.Clear()
-extern void JsonData_System_Collections_IDictionary_Clear_m3D29145E6037476589C2E1FF64A63CF15AA8F7FE ();
-// 0x00000080 System.Boolean LitJson.JsonData::System.Collections.IDictionary.Contains(System.Object)
-extern void JsonData_System_Collections_IDictionary_Contains_m06570F338C8AC474C44E43B3DE03B721538C2F47 ();
-// 0x00000081 System.Collections.IDictionaryEnumerator LitJson.JsonData::System.Collections.IDictionary.GetEnumerator()
-extern void JsonData_System_Collections_IDictionary_GetEnumerator_mD3E969D407FC9A8F360E081F2313DE6B1261D8F8 ();
-// 0x00000082 System.Void LitJson.JsonData::System.Collections.IDictionary.Remove(System.Object)
-extern void JsonData_System_Collections_IDictionary_Remove_m077104BD1A4F922447DD69B5C96C5BB49308F4D9 ();
-// 0x00000083 System.Collections.IEnumerator LitJson.JsonData::System.Collections.IEnumerable.GetEnumerator()
-extern void JsonData_System_Collections_IEnumerable_GetEnumerator_m0C8FFE8E2D4B864D8BEDD6BC0938771A0F003497 ();
-// 0x00000084 System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.GetBoolean()
-extern void JsonData_LitJson_IJsonWrapper_GetBoolean_mA96BA723BF91525BCDB4458C99FDD72AEF1E7FBF ();
-// 0x00000085 System.Double LitJson.JsonData::LitJson.IJsonWrapper.GetDouble()
-extern void JsonData_LitJson_IJsonWrapper_GetDouble_m14A99B57606D8A71C48A5178692D2862721B4342 ();
-// 0x00000086 System.Int32 LitJson.JsonData::LitJson.IJsonWrapper.GetInt()
-extern void JsonData_LitJson_IJsonWrapper_GetInt_m27DA8C808AE499890EB5476ACD857CA8DAA53BFF ();
-// 0x00000087 System.Int64 LitJson.JsonData::LitJson.IJsonWrapper.GetLong()
-extern void JsonData_LitJson_IJsonWrapper_GetLong_m1A0B8F6DD7F3EDFF13AE7AD4C4BD3B1AE2EA4D81 ();
-// 0x00000088 System.String LitJson.JsonData::LitJson.IJsonWrapper.GetString()
-extern void JsonData_LitJson_IJsonWrapper_GetString_mE7D9AFE05F371337C62BBDF5B38E5ED5D44BBF68 ();
-// 0x00000089 System.Void LitJson.JsonData::LitJson.IJsonWrapper.SetBoolean(System.Boolean)
-extern void JsonData_LitJson_IJsonWrapper_SetBoolean_mA9976F2DFB13EEC2C998CAE2063DB6F1114EF353 ();
-// 0x0000008A System.Void LitJson.JsonData::LitJson.IJsonWrapper.SetDouble(System.Double)
-extern void JsonData_LitJson_IJsonWrapper_SetDouble_mD91DB3847433C4DF3CBF224A5997653E3E8156AE ();
-// 0x0000008B System.Void LitJson.JsonData::LitJson.IJsonWrapper.SetInt(System.Int32)
-extern void JsonData_LitJson_IJsonWrapper_SetInt_m61B5C62CC0FD65212B681C64663C4982218D82C0 ();
-// 0x0000008C System.Void LitJson.JsonData::LitJson.IJsonWrapper.SetLong(System.Int64)
-extern void JsonData_LitJson_IJsonWrapper_SetLong_m9AF3E2A89843A8E58A181DBD9396DC183D7579C4 ();
-// 0x0000008D System.Void LitJson.JsonData::LitJson.IJsonWrapper.SetString(System.String)
-extern void JsonData_LitJson_IJsonWrapper_SetString_mDCCEC802BDB8943644A951DC9E68DC665CD3A3F0 ();
-// 0x0000008E System.String LitJson.JsonData::LitJson.IJsonWrapper.ToJson()
-extern void JsonData_LitJson_IJsonWrapper_ToJson_mC311CD1593A088E458B58841662A7D00987B978A ();
-// 0x0000008F System.Void LitJson.JsonData::LitJson.IJsonWrapper.ToJson(LitJson.JsonWriter)
-extern void JsonData_LitJson_IJsonWrapper_ToJson_m3689C48A1614E5BCBCC3F731C84FB46A0C164DE3 ();
-// 0x00000090 System.Int32 LitJson.JsonData::System.Collections.IList.Add(System.Object)
-extern void JsonData_System_Collections_IList_Add_m3284B6E85D8EECBF2373B274EECC1383ABD16766 ();
-// 0x00000091 System.Void LitJson.JsonData::System.Collections.IList.Clear()
-extern void JsonData_System_Collections_IList_Clear_mB77CA9E0F0753FC622FC10698751C125BA26A396 ();
-// 0x00000092 System.Boolean LitJson.JsonData::System.Collections.IList.Contains(System.Object)
-extern void JsonData_System_Collections_IList_Contains_m05CB2212F93056A499C74751F78C92E1D003AE4D ();
-// 0x00000093 System.Int32 LitJson.JsonData::System.Collections.IList.IndexOf(System.Object)
-extern void JsonData_System_Collections_IList_IndexOf_m317BB489A715A1301F4D1769A99B7ADF2BDD0AF7 ();
-// 0x00000094 System.Void LitJson.JsonData::System.Collections.IList.Insert(System.Int32,System.Object)
-extern void JsonData_System_Collections_IList_Insert_m4A06B98BAA16BF6DCB99AE90F7499A0464196A54 ();
-// 0x00000095 System.Void LitJson.JsonData::System.Collections.IList.Remove(System.Object)
-extern void JsonData_System_Collections_IList_Remove_m2C35A500D210748D843970D97CD4537FA45347F3 ();
-// 0x00000096 System.Void LitJson.JsonData::System.Collections.IList.RemoveAt(System.Int32)
-extern void JsonData_System_Collections_IList_RemoveAt_m51CA3F7E107006D42C91A712FAF85261D6693CDE ();
-// 0x00000097 System.Collections.IDictionaryEnumerator LitJson.JsonData::System.Collections.Specialized.IOrderedDictionary.GetEnumerator()
-extern void JsonData_System_Collections_Specialized_IOrderedDictionary_GetEnumerator_m8C5F7424605F49A2B7DA3212E49D6483EF9EEB0D ();
-// 0x00000098 System.Void LitJson.JsonData::System.Collections.Specialized.IOrderedDictionary.Insert(System.Int32,System.Object,System.Object)
-extern void JsonData_System_Collections_Specialized_IOrderedDictionary_Insert_m149EF63258C7C92D81360DA1A281F33B9E2701D8 ();
-// 0x00000099 System.Void LitJson.JsonData::System.Collections.Specialized.IOrderedDictionary.RemoveAt(System.Int32)
-extern void JsonData_System_Collections_Specialized_IOrderedDictionary_RemoveAt_m20C7A74B0581380E97F2F4B36DE93C8A890060B9 ();
-// 0x0000009A System.Collections.ICollection LitJson.JsonData::EnsureCollection()
-extern void JsonData_EnsureCollection_m5C69710C1566E1F2CF1B6AEDC68C0687B6531A82 ();
-// 0x0000009B System.Collections.IDictionary LitJson.JsonData::EnsureDictionary()
-extern void JsonData_EnsureDictionary_m57E4D7256C71CB36A326DCDC6AB281D4D3C6BB10 ();
-// 0x0000009C System.Collections.IList LitJson.JsonData::EnsureList()
-extern void JsonData_EnsureList_m3E22A86E53BB77B92F90F3E1CC950A6872DDFE85 ();
-// 0x0000009D LitJson.JsonData LitJson.JsonData::ToJsonData(System.Object)
-extern void JsonData_ToJsonData_m7A634BCE238AE2438E1CA2FEA733B110358E731F ();
-// 0x0000009E System.Void LitJson.JsonData::WriteJson(LitJson.IJsonWrapper,LitJson.JsonWriter)
-extern void JsonData_WriteJson_m8BBAA6492133BC1D728FE22AC78A13FE61FD4D35 ();
-// 0x0000009F System.Int32 LitJson.JsonData::Add(System.Object)
-extern void JsonData_Add_mD775EBE6405039AF08FD71E7F5302D4145920954 ();
-// 0x000000A0 System.Boolean LitJson.JsonData::Remove(System.Object)
-extern void JsonData_Remove_m4A6C365E3428E67DA81E87C4E87EDE9AD8D80840 ();
-// 0x000000A1 System.Void LitJson.JsonData::Clear()
-extern void JsonData_Clear_m318552A4EA98C41C125EE339B257E9B3ACCD7B7F ();
-// 0x000000A2 System.Boolean LitJson.JsonData::Equals(LitJson.JsonData)
-extern void JsonData_Equals_m0F4E19CB1A675DBE0FBBF2D4EADAD73A835CD417 ();
-// 0x000000A3 LitJson.JsonType LitJson.JsonData::GetJsonType()
-extern void JsonData_GetJsonType_m2005574DA2C80DF742147E10FA9987DF65E02CB6 ();
-// 0x000000A4 System.Void LitJson.JsonData::SetJsonType(LitJson.JsonType)
-extern void JsonData_SetJsonType_m8F54D909A6EDC4CFBC69D680FDFEB625DD1D9C06 ();
-// 0x000000A5 System.String LitJson.JsonData::ToJson()
-extern void JsonData_ToJson_m4DB1B97505A6EAF9FEF567580FA90C8D7A0A6697 ();
-// 0x000000A6 System.Void LitJson.JsonData::ToJson(LitJson.JsonWriter)
-extern void JsonData_ToJson_m06F1AC153DC931E471D7BFB7044B2236356F4153 ();
-// 0x000000A7 System.String LitJson.JsonData::ToString()
-extern void JsonData_ToString_m26636739361254C37335E5E092987A61DCF9AF28 ();
-// 0x000000A8 System.Object LitJson.OrderedDictionaryEnumerator::get_Current()
-extern void OrderedDictionaryEnumerator_get_Current_mA83672A0070EADB33BB425209264859D9DC18072 ();
-// 0x000000A9 System.Collections.DictionaryEntry LitJson.OrderedDictionaryEnumerator::get_Entry()
-extern void OrderedDictionaryEnumerator_get_Entry_m3E449FDD98BC7802B7C34B86052DAE7EE25466A5 ();
-// 0x000000AA System.Object LitJson.OrderedDictionaryEnumerator::get_Key()
-extern void OrderedDictionaryEnumerator_get_Key_m53C9020B2C9A883BB5BA30E79BF9B1D95EA5CB60 ();
-// 0x000000AB System.Object LitJson.OrderedDictionaryEnumerator::get_Value()
-extern void OrderedDictionaryEnumerator_get_Value_m8FC8DE5C29CA7959844FC5657B5B02D093E4E36F ();
-// 0x000000AC System.Void LitJson.OrderedDictionaryEnumerator::.ctor(System.Collections.Generic.IEnumerator`1<System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>>)
-extern void OrderedDictionaryEnumerator__ctor_mC948808AD20BFB59CEB0D3DB3CE8B26AF6E122AF ();
-// 0x000000AD System.Boolean LitJson.OrderedDictionaryEnumerator::MoveNext()
-extern void OrderedDictionaryEnumerator_MoveNext_m654C6DBB1CD3A2A8F261F1D50247CEB9FD9F3027 ();
-// 0x000000AE System.Void LitJson.OrderedDictionaryEnumerator::Reset()
-extern void OrderedDictionaryEnumerator_Reset_m3437F2D150ED95207B9602773EB494172F2F8893 ();
-// 0x000000AF System.Void LitJson.JsonException::.ctor()
-extern void JsonException__ctor_m71531272469EC50EFB7BF531FD9228930AC1C37A ();
-// 0x000000B0 System.Void LitJson.JsonException::.ctor(LitJson.ParserToken)
-extern void JsonException__ctor_m55B83492C08BDE10C78C1E32A4DA8E1A5AFEC968 ();
-// 0x000000B1 System.Void LitJson.JsonException::.ctor(LitJson.ParserToken,System.Exception)
-extern void JsonException__ctor_m078234FD4B8CF1F8C786542A5F5966ADA64A9F5F ();
-// 0x000000B2 System.Void LitJson.JsonException::.ctor(System.Int32)
-extern void JsonException__ctor_m11521F5E4E33799DD1B32CAB32E4BF3D29FFD2F8 ();
-// 0x000000B3 System.Void LitJson.JsonException::.ctor(System.Int32,System.Exception)
-extern void JsonException__ctor_m99DC1D0CAE73FEADAC2EDD4CB7EE18341B462E0C ();
-// 0x000000B4 System.Void LitJson.JsonException::.ctor(System.String)
-extern void JsonException__ctor_m1AAE53527B41D10421798A263901D795370B098E ();
-// 0x000000B5 System.Void LitJson.JsonException::.ctor(System.String,System.Exception)
-extern void JsonException__ctor_mC5C60C2B5EE4525BDBA3AD3C3EF3987302D1F001 ();
-// 0x000000B6 System.Type LitJson.ArrayMetadata::get_ElementType()
-extern void ArrayMetadata_get_ElementType_m58EAE0EA3AF953EC8769BEB8BB197F284B19A919_AdjustorThunk ();
-// 0x000000B7 System.Void LitJson.ArrayMetadata::set_ElementType(System.Type)
-extern void ArrayMetadata_set_ElementType_mEF8021E21EFC8C0A442520C380B6B129A3C98A55_AdjustorThunk ();
-// 0x000000B8 System.Boolean LitJson.ArrayMetadata::get_IsArray()
-extern void ArrayMetadata_get_IsArray_mBE9A013A703E07EE0F6631E3FFACAF7D884B4204_AdjustorThunk ();
-// 0x000000B9 System.Void LitJson.ArrayMetadata::set_IsArray(System.Boolean)
-extern void ArrayMetadata_set_IsArray_m0AD6F9CFDB5950D21131EA0A62D68FFBFDF21E5A_AdjustorThunk ();
-// 0x000000BA System.Boolean LitJson.ArrayMetadata::get_IsList()
-extern void ArrayMetadata_get_IsList_mA81499677DA6E009251EF11989FF04600B044F11_AdjustorThunk ();
-// 0x000000BB System.Void LitJson.ArrayMetadata::set_IsList(System.Boolean)
-extern void ArrayMetadata_set_IsList_m8D8EE4A21D0D364DB7F5C3003DD1E200FB94A639_AdjustorThunk ();
-// 0x000000BC System.Type LitJson.ObjectMetadata::get_ElementType()
-extern void ObjectMetadata_get_ElementType_mC394750DB7474EFD2EADB54A9E32AECDB7BEA34C_AdjustorThunk ();
-// 0x000000BD System.Void LitJson.ObjectMetadata::set_ElementType(System.Type)
-extern void ObjectMetadata_set_ElementType_m11374858E9FA4C6AECC26BBBBC1D91C39A569D58_AdjustorThunk ();
-// 0x000000BE System.Boolean LitJson.ObjectMetadata::get_IsDictionary()
-extern void ObjectMetadata_get_IsDictionary_m636638D9892A22C8EC573CB3A0AF29EB099B5816_AdjustorThunk ();
-// 0x000000BF System.Void LitJson.ObjectMetadata::set_IsDictionary(System.Boolean)
-extern void ObjectMetadata_set_IsDictionary_m2BCEE59A15729FA4D68C916E335DD9B15F55BDA1_AdjustorThunk ();
-// 0x000000C0 System.Collections.Generic.IDictionary`2<System.String,LitJson.PropertyMetadata> LitJson.ObjectMetadata::get_Properties()
-extern void ObjectMetadata_get_Properties_m7C2D9B7988FB983A364D11982D6C6196F1A00276_AdjustorThunk ();
-// 0x000000C1 System.Void LitJson.ObjectMetadata::set_Properties(System.Collections.Generic.IDictionary`2<System.String,LitJson.PropertyMetadata>)
-extern void ObjectMetadata_set_Properties_mED16A8EEDC434B815016CEAD34263F4A65A8120A_AdjustorThunk ();
-// 0x000000C2 System.Void LitJson.ExporterFunc::.ctor(System.Object,System.IntPtr)
-extern void ExporterFunc__ctor_mBAD723C139CEE08A95C86E15373319A33BDE8639 ();
-// 0x000000C3 System.Void LitJson.ExporterFunc::Invoke(System.Object,LitJson.JsonWriter)
-extern void ExporterFunc_Invoke_mAD4FAF6A2A6731BC3C6B2A2B2C29C46CC5BBCCDD ();
-// 0x000000C4 System.IAsyncResult LitJson.ExporterFunc::BeginInvoke(System.Object,LitJson.JsonWriter,System.AsyncCallback,System.Object)
-extern void ExporterFunc_BeginInvoke_m821142704FF3571A3BBEDDD283E4A93CBD8EBE1F ();
-// 0x000000C5 System.Void LitJson.ExporterFunc::EndInvoke(System.IAsyncResult)
-extern void ExporterFunc_EndInvoke_m69FAC37B57A056316D412A8017C2BDB58AF514FB ();
-// 0x000000C6 System.Void LitJson.ExporterFunc`1::.ctor(System.Object,System.IntPtr)
-// 0x000000C7 System.Void LitJson.ExporterFunc`1::Invoke(T,LitJson.JsonWriter)
-// 0x000000C8 System.IAsyncResult LitJson.ExporterFunc`1::BeginInvoke(T,LitJson.JsonWriter,System.AsyncCallback,System.Object)
-// 0x000000C9 System.Void LitJson.ExporterFunc`1::EndInvoke(System.IAsyncResult)
-// 0x000000CA System.Void LitJson.ImporterFunc::.ctor(System.Object,System.IntPtr)
-extern void ImporterFunc__ctor_mED27FFA6B900D2A92F8E87B71F7B07FC043BF704 ();
-// 0x000000CB System.Object LitJson.ImporterFunc::Invoke(System.Object)
-extern void ImporterFunc_Invoke_m3B5AE78BE40FE2F739974DFF143F28B4679B22D9 ();
-// 0x000000CC System.IAsyncResult LitJson.ImporterFunc::BeginInvoke(System.Object,System.AsyncCallback,System.Object)
-extern void ImporterFunc_BeginInvoke_mD95C013011267B6B23B084FDFD7BE96471295257 ();
-// 0x000000CD System.Object LitJson.ImporterFunc::EndInvoke(System.IAsyncResult)
-extern void ImporterFunc_EndInvoke_m15B3E925D744ED03B49FC5ED2E8DDB91A1978348 ();
-// 0x000000CE System.Void LitJson.ImporterFunc`2::.ctor(System.Object,System.IntPtr)
-// 0x000000CF TValue LitJson.ImporterFunc`2::Invoke(TJson)
-// 0x000000D0 System.IAsyncResult LitJson.ImporterFunc`2::BeginInvoke(TJson,System.AsyncCallback,System.Object)
-// 0x000000D1 TValue LitJson.ImporterFunc`2::EndInvoke(System.IAsyncResult)
-// 0x000000D2 System.Void LitJson.WrapperFactory::.ctor(System.Object,System.IntPtr)
-extern void WrapperFactory__ctor_mC67224A24DDFDA4F21D3284F8052FFDB07F61AE8 ();
-// 0x000000D3 LitJson.IJsonWrapper LitJson.WrapperFactory::Invoke()
-extern void WrapperFactory_Invoke_m866F352B3071D5211951CCD0F9CCB438BD6F1BC8 ();
-// 0x000000D4 System.IAsyncResult LitJson.WrapperFactory::BeginInvoke(System.AsyncCallback,System.Object)
-extern void WrapperFactory_BeginInvoke_mE40DA67102E28D6B90AD260F55BA2C539997701D ();
-// 0x000000D5 LitJson.IJsonWrapper LitJson.WrapperFactory::EndInvoke(System.IAsyncResult)
-extern void WrapperFactory_EndInvoke_m5BA3FAD8878FF7FA867A141300927253D64EEEF2 ();
-// 0x000000D6 System.Void LitJson.JsonMapper::.cctor()
-extern void JsonMapper__cctor_m161C8330E9B1877C17A72057A14D5B77310378C5 ();
-// 0x000000D7 System.Void LitJson.JsonMapper::AddArrayMetadata(System.Type)
-extern void JsonMapper_AddArrayMetadata_m1641287735C11EDAF9A8E3CF013B0B0E7B7A1658 ();
-// 0x000000D8 System.Void LitJson.JsonMapper::AddObjectMetadata(System.Type)
-extern void JsonMapper_AddObjectMetadata_m78132B7AF8859572E03A00BF83D4996BE0956BBE ();
-// 0x000000D9 System.Void LitJson.JsonMapper::AddTypeProperties(System.Type)
-extern void JsonMapper_AddTypeProperties_m98105B652132375AE9872C3349DDD7BA71B99B04 ();
-// 0x000000DA System.Reflection.MethodInfo LitJson.JsonMapper::GetConvOp(System.Type,System.Type)
-extern void JsonMapper_GetConvOp_mBF4C9C3116E4A084DF79762DF9CE9EE6F7C3B689 ();
-// 0x000000DB System.Object LitJson.JsonMapper::ReadValue(System.Type,LitJson.JsonReader)
-extern void JsonMapper_ReadValue_m2A6F67885D5B54EE1B97DFE972B91A10D6975535 ();
-// 0x000000DC LitJson.IJsonWrapper LitJson.JsonMapper::ReadValue(LitJson.WrapperFactory,LitJson.JsonReader)
-extern void JsonMapper_ReadValue_mA659A06DCEEF64483E87EC31D70B1D75DDF2B37A ();
-// 0x000000DD System.Void LitJson.JsonMapper::ReadSkip(LitJson.JsonReader)
-extern void JsonMapper_ReadSkip_mA761637C0090B6406E3141DD40E4A0491D3BB082 ();
-// 0x000000DE System.Void LitJson.JsonMapper::RegisterBaseExporters()
-extern void JsonMapper_RegisterBaseExporters_m375CEAFF9E3F1B8034B64A66DCAD59EC4A5D8C84 ();
-// 0x000000DF System.Void LitJson.JsonMapper::RegisterBaseImporters()
-extern void JsonMapper_RegisterBaseImporters_mFA5CF4B958D9F4BA95FB15BD160452CC9227832E ();
-// 0x000000E0 System.Void LitJson.JsonMapper::RegisterImporter(System.Collections.Generic.IDictionary`2<System.Type,System.Collections.Generic.IDictionary`2<System.Type,LitJson.ImporterFunc>>,System.Type,System.Type,LitJson.ImporterFunc)
-extern void JsonMapper_RegisterImporter_m44941FFD55E956BCC447885C5E0521C7297B1BFB ();
-// 0x000000E1 System.Void LitJson.JsonMapper::WriteValue(System.Object,LitJson.JsonWriter,System.Boolean,System.Int32)
-extern void JsonMapper_WriteValue_m3FBB9818CC7290A8953F8EF4B3CF0160E12465D2 ();
-// 0x000000E2 System.String LitJson.JsonMapper::ToJson(System.Object)
-extern void JsonMapper_ToJson_m03070E667F6DDEB1176E223F58E3298BA4F4C4CD ();
-// 0x000000E3 System.Void LitJson.JsonMapper::ToJson(System.Object,LitJson.JsonWriter)
-extern void JsonMapper_ToJson_m37B336C9DD36859F96A70D31024F2AA63E692F37 ();
-// 0x000000E4 LitJson.JsonData LitJson.JsonMapper::ToObject(LitJson.JsonReader)
-extern void JsonMapper_ToObject_mB6C1B7E42181B4FD438187900BFD41B7908F1128 ();
-// 0x000000E5 LitJson.JsonData LitJson.JsonMapper::ToObject(System.IO.TextReader)
-extern void JsonMapper_ToObject_mA749365F5A0F7C40F4B1974CA745469FD73CA8F9 ();
-// 0x000000E6 LitJson.JsonData LitJson.JsonMapper::ToObject(System.String)
-extern void JsonMapper_ToObject_mAE14FFF2D51E3BAAAD0B6E5F7EC2B55144D261FF ();
-// 0x000000E7 T LitJson.JsonMapper::ToObject(LitJson.JsonReader)
-// 0x000000E8 T LitJson.JsonMapper::ToObject(System.IO.TextReader)
-// 0x000000E9 T LitJson.JsonMapper::ToObject(System.String)
-// 0x000000EA System.Object LitJson.JsonMapper::ToObject(System.String,System.Type)
-extern void JsonMapper_ToObject_m90CAC0EF03B286B7496386967A93D166B9BF54DA ();
-// 0x000000EB LitJson.IJsonWrapper LitJson.JsonMapper::ToWrapper(LitJson.WrapperFactory,LitJson.JsonReader)
-extern void JsonMapper_ToWrapper_mB800D034C1734E6D4A39385D2DAD493F11939F95 ();
-// 0x000000EC LitJson.IJsonWrapper LitJson.JsonMapper::ToWrapper(LitJson.WrapperFactory,System.String)
-extern void JsonMapper_ToWrapper_m7B8CABE58DF71A52D3B40B8B55587E6FEC540D5F ();
-// 0x000000ED System.Void LitJson.JsonMapper::RegisterExporter(LitJson.ExporterFunc`1<T>)
-// 0x000000EE System.Void LitJson.JsonMapper::RegisterImporter(LitJson.ImporterFunc`2<TJson,TValue>)
-// 0x000000EF System.Void LitJson.JsonMapper::UnregisterExporters()
-extern void JsonMapper_UnregisterExporters_mB0B44AD5EE00B118721A8EA0A779EE0F373B8B91 ();
-// 0x000000F0 System.Void LitJson.JsonMapper::UnregisterImporters()
-extern void JsonMapper_UnregisterImporters_mF6D39954107C4886C69F17CFCA12A6AA9A1D19CC ();
-// 0x000000F1 System.Void LitJson.JsonMapper::.ctor()
-extern void JsonMapper__ctor_m587DBC95E0A32E5D5B55DC0CF2A3214FF54F860D ();
-// 0x000000F2 System.Void LitJson.JsonMapper_<>c::.cctor()
-extern void U3CU3Ec__cctor_m60C445F73EAD60419010C353E2627B2D83E66384 ();
-// 0x000000F3 System.Void LitJson.JsonMapper_<>c::.ctor()
-extern void U3CU3Ec__ctor_mAEF1D582C001E7C7A0522E80B434CEDEC54CBD3E ();
-// 0x000000F4 LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ReadSkip>b__23_0()
-extern void U3CU3Ec_U3CReadSkipU3Eb__23_0_m64F0A2AC95377F670EE16D82575198F81FA28A90 ();
-// 0x000000F5 System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_0(System.Object,LitJson.JsonWriter)
-extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_0_m8A4AC1D6FE0DF657C0FE00D4BCC010759D4D9C4F ();
-// 0x000000F6 System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_1(System.Object,LitJson.JsonWriter)
-extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_1_mDE1C588E2B65CD85AA3558472929C9DDB5A8D912 ();
-// 0x000000F7 System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_2(System.Object,LitJson.JsonWriter)
-extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_2_m18C5D7DBB3E3ED013B25C14B7117C0857C90CEBB ();
-// 0x000000F8 System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_3(System.Object,LitJson.JsonWriter)
-extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_3_m104EB52721B212EEE1EBB1732BC82A75F9FF78E3 ();
-// 0x000000F9 System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_4(System.Object,LitJson.JsonWriter)
-extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_4_mC6DA2176EA78D44F3D59EB2280918E58DA4F5AEE ();
-// 0x000000FA System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_5(System.Object,LitJson.JsonWriter)
-extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_5_m15C8D82A19CAC524BE35689D0C2F1E1A10C99B7E ();
-// 0x000000FB System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_6(System.Object,LitJson.JsonWriter)
-extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_6_m2757BF7BFA20203F8ADD041F22C57C17677B6536 ();
-// 0x000000FC System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_7(System.Object,LitJson.JsonWriter)
-extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_7_m7CB380C1E8734568345F6EC842BADF258DEFDBCB ();
-// 0x000000FD System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_8(System.Object,LitJson.JsonWriter)
-extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_8_m6E5E388DA9DCB774155E66781506F9E81D32A210 ();
-// 0x000000FE System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_9(System.Object,LitJson.JsonWriter)
-extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_9_mDE2C9818C8FCD614CF4AE2DAC68C35C1DC9D9D9C ();
-// 0x000000FF System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_0(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_0_mA1744C0597AA832E192E0A6E222F9B4A02A03B0A ();
-// 0x00000100 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_1(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_1_mA70ABE5E829AAD64568A73DD2898E198A9B88C2A ();
-// 0x00000101 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_2(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_2_mF4FB7A7711FEB7632B3296B8B6FC986874CBE4C7 ();
-// 0x00000102 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_3(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_3_m0667D6E7C6C60E035655307CBC34446575F3D1AE ();
-// 0x00000103 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_4(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_4_m1AEDB7CFD5A0C421C3028F19B38F069D49024680 ();
-// 0x00000104 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_5(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_5_m5DB70236AA7E7DEFA8B1AB4460C33D3CAAEF7086 ();
-// 0x00000105 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_6(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_6_mC2084E95792826EB53E8E917B664B933F59564C9 ();
-// 0x00000106 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_7(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_7_m90E836F0F9553004792AC8AD775DF4CA6EF4C395 ();
-// 0x00000107 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_8(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_8_m0E45F9F251B9EF0116335059C311409E38B750AC ();
-// 0x00000108 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_9(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_9_mE8D66A1632DC10DB422EE017B7AA10321A7732F5 ();
-// 0x00000109 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_10(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_10_m0E1A2E730DEFD323CA3C15C4A5C42B0235B8FF44 ();
-// 0x0000010A System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_11(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_11_mE33C1C84A9460FF3BCDC0B37A1E806CF40B43656 ();
-// 0x0000010B System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_12(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_12_m42D59E656DACA69A3D6A4EB3F7E96CEF01CE4B14 ();
-// 0x0000010C System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_13(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_13_mAF37E313D053A90C43B94FA1AC01AEE05117B361 ();
-// 0x0000010D System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_14(System.Object)
-extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_14_m49314AB5DECD7B9BBFEBFE101F462C59C88E73F9 ();
-// 0x0000010E LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ToObject>b__30_0()
-extern void U3CU3Ec_U3CToObjectU3Eb__30_0_m01B157A52A5EF470DE82AB90D4093E7D7B929F7E ();
-// 0x0000010F LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ToObject>b__31_0()
-extern void U3CU3Ec_U3CToObjectU3Eb__31_0_m71560222E9C0FB3958C2E47CD221BB650F9E3919 ();
-// 0x00000110 LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ToObject>b__32_0()
-extern void U3CU3Ec_U3CToObjectU3Eb__32_0_m48D6A667BC430E49E8A4030C50A3820A3810A9C9 ();
-// 0x00000111 System.Void LitJson.JsonMapper_<>c__DisplayClass39_0`1::.ctor()
-// 0x00000112 System.Void LitJson.JsonMapper_<>c__DisplayClass39_0`1::<RegisterExporter>b__0(System.Object,LitJson.JsonWriter)
-// 0x00000113 System.Void LitJson.JsonMapper_<>c__DisplayClass40_0`2::.ctor()
-// 0x00000114 System.Object LitJson.JsonMapper_<>c__DisplayClass40_0`2::<RegisterImporter>b__0(System.Object)
-// 0x00000115 System.Boolean LitJson.JsonMockWrapper::get_IsArray()
-extern void JsonMockWrapper_get_IsArray_mB6981C5821D91B815FEB907F8B3752DCD4AF7032 ();
-// 0x00000116 System.Boolean LitJson.JsonMockWrapper::get_IsBoolean()
-extern void JsonMockWrapper_get_IsBoolean_m19CBA47C8F4917FD7D3398C20DEAAC73144B7EE3 ();
-// 0x00000117 System.Boolean LitJson.JsonMockWrapper::get_IsDouble()
-extern void JsonMockWrapper_get_IsDouble_m28F29787690F35663EC9D55F36A101EC37215E19 ();
-// 0x00000118 System.Boolean LitJson.JsonMockWrapper::get_IsInt()
-extern void JsonMockWrapper_get_IsInt_m48613BCBA941D29F8AED8704CE4158110F193D26 ();
-// 0x00000119 System.Boolean LitJson.JsonMockWrapper::get_IsLong()
-extern void JsonMockWrapper_get_IsLong_m8E4103B2BA50741DBB9650286415AC31156A24C2 ();
-// 0x0000011A System.Boolean LitJson.JsonMockWrapper::get_IsObject()
-extern void JsonMockWrapper_get_IsObject_m1D2F860128E651D5B8738EF77C723A5BBC00D665 ();
-// 0x0000011B System.Boolean LitJson.JsonMockWrapper::get_IsString()
-extern void JsonMockWrapper_get_IsString_mF7839D0D0AD7ADE6FB91D3EB8ABA73AA4626E4B4 ();
-// 0x0000011C System.Boolean LitJson.JsonMockWrapper::GetBoolean()
-extern void JsonMockWrapper_GetBoolean_m2825F22BEA2791DEC31C5ECB15D811EDA09F672D ();
-// 0x0000011D System.Double LitJson.JsonMockWrapper::GetDouble()
-extern void JsonMockWrapper_GetDouble_m57E889DCDBA995BF451D66DFB0D6E1C6B487164A ();
-// 0x0000011E System.Int32 LitJson.JsonMockWrapper::GetInt()
-extern void JsonMockWrapper_GetInt_mCA915FE0122E64D9AE19807FB88DE94DC0789E4E ();
-// 0x0000011F LitJson.JsonType LitJson.JsonMockWrapper::GetJsonType()
-extern void JsonMockWrapper_GetJsonType_mA0844FBC3A1799A062A60C426F4A499294F2FEA7 ();
-// 0x00000120 System.Int64 LitJson.JsonMockWrapper::GetLong()
-extern void JsonMockWrapper_GetLong_mD45F2457D4FBD1E44484147D4783C493DBDE885B ();
-// 0x00000121 System.String LitJson.JsonMockWrapper::GetString()
-extern void JsonMockWrapper_GetString_mE5578CA48E619D2164B38E14F58E4A206257931F ();
-// 0x00000122 System.Void LitJson.JsonMockWrapper::SetBoolean(System.Boolean)
-extern void JsonMockWrapper_SetBoolean_m0E95B17FD21CE96945ACA9F04CBF19EFB42DBB19 ();
-// 0x00000123 System.Void LitJson.JsonMockWrapper::SetDouble(System.Double)
-extern void JsonMockWrapper_SetDouble_m3BC7DAC50A9434B9ED7F1F1F72B461FF17AEA482 ();
-// 0x00000124 System.Void LitJson.JsonMockWrapper::SetInt(System.Int32)
-extern void JsonMockWrapper_SetInt_m4205D069E2A17630121B66A19B4657E4974166C5 ();
-// 0x00000125 System.Void LitJson.JsonMockWrapper::SetJsonType(LitJson.JsonType)
-extern void JsonMockWrapper_SetJsonType_mB55B38B7A9CB79061312EE3569DE1AD7DAD62840 ();
-// 0x00000126 System.Void LitJson.JsonMockWrapper::SetLong(System.Int64)
-extern void JsonMockWrapper_SetLong_m600DDE60345D0E9D566207647CD406D23103B1A1 ();
-// 0x00000127 System.Void LitJson.JsonMockWrapper::SetString(System.String)
-extern void JsonMockWrapper_SetString_m1031AB46C9C224B34910A8973F475A4FC8F09CEF ();
-// 0x00000128 System.String LitJson.JsonMockWrapper::ToJson()
-extern void JsonMockWrapper_ToJson_m8A16ADE3A26F5C2E0EFACC727CDD3706FFA74673 ();
-// 0x00000129 System.Void LitJson.JsonMockWrapper::ToJson(LitJson.JsonWriter)
-extern void JsonMockWrapper_ToJson_mAEAC5DDD7DFF68BCFD65326BBBA0163F6C3D617A ();
-// 0x0000012A System.Boolean LitJson.JsonMockWrapper::System.Collections.IList.get_IsFixedSize()
-extern void JsonMockWrapper_System_Collections_IList_get_IsFixedSize_m519514B9C07A88595A50AAF90E77F00474842AE7 ();
-// 0x0000012B System.Boolean LitJson.JsonMockWrapper::System.Collections.IList.get_IsReadOnly()
-extern void JsonMockWrapper_System_Collections_IList_get_IsReadOnly_m4F23D03C167B30BAC622CF4731CFB1B9310F0B86 ();
-// 0x0000012C System.Object LitJson.JsonMockWrapper::System.Collections.IList.get_Item(System.Int32)
-extern void JsonMockWrapper_System_Collections_IList_get_Item_mB2CF16A6068ED4E5F1F783634B2182DE013D6570 ();
-// 0x0000012D System.Void LitJson.JsonMockWrapper::System.Collections.IList.set_Item(System.Int32,System.Object)
-extern void JsonMockWrapper_System_Collections_IList_set_Item_m9D6143266274CA3BB43970B3D3F2653BB1854C64 ();
-// 0x0000012E System.Int32 LitJson.JsonMockWrapper::System.Collections.IList.Add(System.Object)
-extern void JsonMockWrapper_System_Collections_IList_Add_mBBB72E41FE6759C9F469B6160EA77BA466953FA6 ();
-// 0x0000012F System.Void LitJson.JsonMockWrapper::System.Collections.IList.Clear()
-extern void JsonMockWrapper_System_Collections_IList_Clear_mF1C232307AFE28BF2B07FC0C47E348D9FAA3BA49 ();
-// 0x00000130 System.Boolean LitJson.JsonMockWrapper::System.Collections.IList.Contains(System.Object)
-extern void JsonMockWrapper_System_Collections_IList_Contains_m6300F704065CF2AAA2267A616C4DCC1890C85874 ();
-// 0x00000131 System.Int32 LitJson.JsonMockWrapper::System.Collections.IList.IndexOf(System.Object)
-extern void JsonMockWrapper_System_Collections_IList_IndexOf_m133765D9333DE7EADFB88A1CBD447DF54325E94E ();
-// 0x00000132 System.Void LitJson.JsonMockWrapper::System.Collections.IList.Insert(System.Int32,System.Object)
-extern void JsonMockWrapper_System_Collections_IList_Insert_m675D2F049387F278BE132D0786F9A3D1A884CE37 ();
-// 0x00000133 System.Void LitJson.JsonMockWrapper::System.Collections.IList.Remove(System.Object)
-extern void JsonMockWrapper_System_Collections_IList_Remove_m875DCA01AA6B92B343C0D984978C4732C47B3165 ();
-// 0x00000134 System.Void LitJson.JsonMockWrapper::System.Collections.IList.RemoveAt(System.Int32)
-extern void JsonMockWrapper_System_Collections_IList_RemoveAt_m3BB1CF6CBA377925C80B7EE8C7B1403B65F909C1 ();
-// 0x00000135 System.Int32 LitJson.JsonMockWrapper::System.Collections.ICollection.get_Count()
-extern void JsonMockWrapper_System_Collections_ICollection_get_Count_m73B82FC270F0CCD98DDB8563B0722EF7A4BEA970 ();
-// 0x00000136 System.Boolean LitJson.JsonMockWrapper::System.Collections.ICollection.get_IsSynchronized()
-extern void JsonMockWrapper_System_Collections_ICollection_get_IsSynchronized_mAB743F1E1BC954D8126E76D115B3A4084EC80215 ();
-// 0x00000137 System.Object LitJson.JsonMockWrapper::System.Collections.ICollection.get_SyncRoot()
-extern void JsonMockWrapper_System_Collections_ICollection_get_SyncRoot_m87A56EEF22D511E990203D6093841B3B9D9CBDBF ();
-// 0x00000138 System.Void LitJson.JsonMockWrapper::System.Collections.ICollection.CopyTo(System.Array,System.Int32)
-extern void JsonMockWrapper_System_Collections_ICollection_CopyTo_m36E8282A461D3591F9B76C4D06DCD3EE81FB87FE ();
-// 0x00000139 System.Collections.IEnumerator LitJson.JsonMockWrapper::System.Collections.IEnumerable.GetEnumerator()
-extern void JsonMockWrapper_System_Collections_IEnumerable_GetEnumerator_mCDAE991883F708895CB03717EA1BA7479F1CDD3B ();
-// 0x0000013A System.Boolean LitJson.JsonMockWrapper::System.Collections.IDictionary.get_IsFixedSize()
-extern void JsonMockWrapper_System_Collections_IDictionary_get_IsFixedSize_m98672849A5F39B571F95A6DA77A168FC6538CCA2 ();
-// 0x0000013B System.Boolean LitJson.JsonMockWrapper::System.Collections.IDictionary.get_IsReadOnly()
-extern void JsonMockWrapper_System_Collections_IDictionary_get_IsReadOnly_mD24F9B767633611A25C3D8AF1CE0CF36D7F8BC2B ();
-// 0x0000013C System.Collections.ICollection LitJson.JsonMockWrapper::System.Collections.IDictionary.get_Keys()
-extern void JsonMockWrapper_System_Collections_IDictionary_get_Keys_m5298CBF6BDE0F76B3BA4A4FE33089D6F175064FB ();
-// 0x0000013D System.Collections.ICollection LitJson.JsonMockWrapper::System.Collections.IDictionary.get_Values()
-extern void JsonMockWrapper_System_Collections_IDictionary_get_Values_mCFFD09256FB29A582A378A6BDB2FBF957FBA2A00 ();
-// 0x0000013E System.Object LitJson.JsonMockWrapper::System.Collections.IDictionary.get_Item(System.Object)
-extern void JsonMockWrapper_System_Collections_IDictionary_get_Item_mDAE3BE9997746C5FAF96684B4EA18E19D5EF41E3 ();
-// 0x0000013F System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.set_Item(System.Object,System.Object)
-extern void JsonMockWrapper_System_Collections_IDictionary_set_Item_m9276E16D6D22F4123E2FDE0925A9ECE3EC263C79 ();
-// 0x00000140 System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.Add(System.Object,System.Object)
-extern void JsonMockWrapper_System_Collections_IDictionary_Add_m7917073AD4F4A79951B80E25FDB920317880E800 ();
-// 0x00000141 System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.Clear()
-extern void JsonMockWrapper_System_Collections_IDictionary_Clear_mCD7EEFD0328BDE4B08091B60CF5C039F1B2F2052 ();
-// 0x00000142 System.Boolean LitJson.JsonMockWrapper::System.Collections.IDictionary.Contains(System.Object)
-extern void JsonMockWrapper_System_Collections_IDictionary_Contains_m756DB3984861704BA4D9D69390A527149FE12C10 ();
-// 0x00000143 System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.Remove(System.Object)
-extern void JsonMockWrapper_System_Collections_IDictionary_Remove_m6198AF9B9617F68940CAC19B63B2E29E1D612D5F ();
-// 0x00000144 System.Collections.IDictionaryEnumerator LitJson.JsonMockWrapper::System.Collections.IDictionary.GetEnumerator()
-extern void JsonMockWrapper_System_Collections_IDictionary_GetEnumerator_m605EB2FC16E6E0F7BA3B60D6FEDCE08D14AFB6EA ();
-// 0x00000145 System.Object LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.get_Item(System.Int32)
-extern void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_get_Item_mE700BD03930E4B9FD63FA98EC1B3847040FBBEBA ();
-// 0x00000146 System.Void LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.set_Item(System.Int32,System.Object)
-extern void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_set_Item_mCED16D55F2A88E281F1C3DE92E48AA6B43E3E086 ();
-// 0x00000147 System.Collections.IDictionaryEnumerator LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.GetEnumerator()
-extern void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_GetEnumerator_m37CE617E62CA005B3183B0359F1EA2259AF1C5CB ();
-// 0x00000148 System.Void LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.Insert(System.Int32,System.Object,System.Object)
-extern void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_Insert_mEE7B2D51623D61092D66D6EF9917D1D67C93C683 ();
-// 0x00000149 System.Void LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.RemoveAt(System.Int32)
-extern void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_RemoveAt_m6EE01FEA99290431CA2DEC7F64EF6AA8615826CF ();
-// 0x0000014A System.Void LitJson.JsonMockWrapper::.ctor()
-extern void JsonMockWrapper__ctor_m3974919BCA8BF49D96C150A6D13532216EE0F57C ();
-// 0x0000014B System.Boolean LitJson.JsonReader::get_AllowComments()
-extern void JsonReader_get_AllowComments_mE78FC5A3CDA999C26BFA402E55028499B88CE573 ();
-// 0x0000014C System.Void LitJson.JsonReader::set_AllowComments(System.Boolean)
-extern void JsonReader_set_AllowComments_m2A3751FCA97B2FEB5C58FD81C4AA46BC615D85AB ();
-// 0x0000014D System.Boolean LitJson.JsonReader::get_AllowSingleQuotedStrings()
-extern void JsonReader_get_AllowSingleQuotedStrings_m4C5537D305E0B0E458B973328DDBDA989337AC56 ();
-// 0x0000014E System.Void LitJson.JsonReader::set_AllowSingleQuotedStrings(System.Boolean)
-extern void JsonReader_set_AllowSingleQuotedStrings_m46D96166F5D0E6A6484963F9233AD823F67CD8AE ();
-// 0x0000014F System.Boolean LitJson.JsonReader::get_SkipNonMembers()
-extern void JsonReader_get_SkipNonMembers_m7E3AADBA2948724B2898F3FA49DA01C77F83DCBA ();
-// 0x00000150 System.Void LitJson.JsonReader::set_SkipNonMembers(System.Boolean)
-extern void JsonReader_set_SkipNonMembers_mCFA5F49672E9A4BA09733F8B549CF97FA3D1A395 ();
-// 0x00000151 System.Boolean LitJson.JsonReader::get_EndOfInput()
-extern void JsonReader_get_EndOfInput_m32256564F432DEA10451B1A49F4705C02EEED258 ();
-// 0x00000152 System.Boolean LitJson.JsonReader::get_EndOfJson()
-extern void JsonReader_get_EndOfJson_mFB92DC4D6EC898991945755BFB96AA2885BFB971 ();
-// 0x00000153 LitJson.JsonToken LitJson.JsonReader::get_Token()
-extern void JsonReader_get_Token_mBA57BC4BB79716A88DBE21FBD778E9AE4437DF5F ();
-// 0x00000154 System.Object LitJson.JsonReader::get_Value()
-extern void JsonReader_get_Value_m1C4E50B4112D298015CBC6FBB44F05A285880940 ();
-// 0x00000155 System.Void LitJson.JsonReader::.cctor()
-extern void JsonReader__cctor_m64B8238230DACFC6E48BF1E2A959800F974187E4 ();
-// 0x00000156 System.Void LitJson.JsonReader::.ctor(System.String)
-extern void JsonReader__ctor_m9E63D02905C6A0C0B82E1043619CFFD98820BC6A ();
-// 0x00000157 System.Void LitJson.JsonReader::.ctor(System.IO.TextReader)
-extern void JsonReader__ctor_m980422E0E18AF15F675FCAAB0F8E3211297D4C3E ();
-// 0x00000158 System.Void LitJson.JsonReader::.ctor(System.IO.TextReader,System.Boolean)
-extern void JsonReader__ctor_mAB8FA4B337B1204E9E81E46559DD8287DB6D55EE ();
-// 0x00000159 System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>> LitJson.JsonReader::PopulateParseTable()
-extern void JsonReader_PopulateParseTable_m1A9F84E960AD4595CCE7D4F36ED6D0964C7097E9 ();
-// 0x0000015A System.Void LitJson.JsonReader::TableAddCol(System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>,LitJson.ParserToken,System.Int32,System.Int32[])
-extern void JsonReader_TableAddCol_m103246D54A3F0F499A9DD0FE4B3A33CD15AE123E ();
-// 0x0000015B System.Void LitJson.JsonReader::TableAddRow(System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>,LitJson.ParserToken)
-extern void JsonReader_TableAddRow_m44D39F693BEE88509BA07BDBB38FBD19FC3AFB50 ();
-// 0x0000015C System.Void LitJson.JsonReader::ProcessNumber(System.String)
-extern void JsonReader_ProcessNumber_mB7BF352558EDB8F047B7C7C50DB76AD78093B528 ();
-// 0x0000015D System.Void LitJson.JsonReader::ProcessSymbol()
-extern void JsonReader_ProcessSymbol_m964E3D4885116EAE0A0665D5CB2A5B93EFC081B1 ();
-// 0x0000015E System.Boolean LitJson.JsonReader::ReadToken()
-extern void JsonReader_ReadToken_mA7CF2599AE3B85AB408F2FF690E1E19AC361D619 ();
-// 0x0000015F System.Void LitJson.JsonReader::Close()
-extern void JsonReader_Close_mA80BB4DD6D4D0E3254436D87C8C76A9AF5307546 ();
-// 0x00000160 System.Boolean LitJson.JsonReader::Read()
-extern void JsonReader_Read_mB4044E1BB3A3D33F02521F6DF005F0BA0F7AC969 ();
-// 0x00000161 System.Void LitJson.WriterContext::.ctor()
-extern void WriterContext__ctor_mFE0D8E4C4CC1D58CEF284644D512FDCCB304C1E5 ();
-// 0x00000162 System.Int32 LitJson.JsonWriter::get_IndentValue()
-extern void JsonWriter_get_IndentValue_m0B7D2632E8CAEB61B23FB821D41253F47B673A07 ();
-// 0x00000163 System.Void LitJson.JsonWriter::set_IndentValue(System.Int32)
-extern void JsonWriter_set_IndentValue_mEA2F3E5AF1C7790A41A59B384F1E02579DDB395D ();
-// 0x00000164 System.Boolean LitJson.JsonWriter::get_PrettyPrint()
-extern void JsonWriter_get_PrettyPrint_m0A3DEBFDB1C0EA7E50A99EE5B7FA110BC631304A ();
-// 0x00000165 System.Void LitJson.JsonWriter::set_PrettyPrint(System.Boolean)
-extern void JsonWriter_set_PrettyPrint_m86B780A47FCFD2F91AFB5E492DDFC9C85AA5BFFF ();
-// 0x00000166 System.IO.TextWriter LitJson.JsonWriter::get_TextWriter()
-extern void JsonWriter_get_TextWriter_mA3F4E256035B4D3CAEC685D7DBA955D23CE5E0F5 ();
-// 0x00000167 System.Boolean LitJson.JsonWriter::get_Validate()
-extern void JsonWriter_get_Validate_m05FD40CC4008F95D5B18FB871BF587E1AB897936 ();
-// 0x00000168 System.Void LitJson.JsonWriter::set_Validate(System.Boolean)
-extern void JsonWriter_set_Validate_m46C283E745465E1CD8254059FA1E367EEF0C0A70 ();
-// 0x00000169 System.Boolean LitJson.JsonWriter::get_LowerCaseProperties()
-extern void JsonWriter_get_LowerCaseProperties_m15C948733CE383C81116112AB272D7C8A22E2576 ();
-// 0x0000016A System.Void LitJson.JsonWriter::set_LowerCaseProperties(System.Boolean)
-extern void JsonWriter_set_LowerCaseProperties_m1E91A922E8A06C9E4BDA9A3B0264EF2E0A50BD08 ();
-// 0x0000016B System.Void LitJson.JsonWriter::.cctor()
-extern void JsonWriter__cctor_mD2D19CC27DC112B2F72603B887374E95B7F14C74 ();
-// 0x0000016C System.Void LitJson.JsonWriter::.ctor()
-extern void JsonWriter__ctor_m72BA543017B06BA849C9F66174C8F66CA5184A6E ();
-// 0x0000016D System.Void LitJson.JsonWriter::.ctor(System.Text.StringBuilder)
-extern void JsonWriter__ctor_mAD7DADA37B6C598586FADAB382B4D9767D7EB124 ();
-// 0x0000016E System.Void LitJson.JsonWriter::.ctor(System.IO.TextWriter)
-extern void JsonWriter__ctor_m5D9BA771E7823CA2B8CB670D1EB78071A99AB474 ();
-// 0x0000016F System.Void LitJson.JsonWriter::DoValidation(LitJson.Condition)
-extern void JsonWriter_DoValidation_m181C8446DD4064C056FAAB599F78C88A21395029 ();
-// 0x00000170 System.Void LitJson.JsonWriter::Init()
-extern void JsonWriter_Init_mDB4AAEAB544FEED26CA12893EC43AECE7ED3EDE8 ();
-// 0x00000171 System.Void LitJson.JsonWriter::IntToHex(System.Int32,System.Char[])
-extern void JsonWriter_IntToHex_m72FBC248075D4FEA3D7E7FE3EDE97BDCCC839988 ();
-// 0x00000172 System.Void LitJson.JsonWriter::Indent()
-extern void JsonWriter_Indent_m61DCA5FA1E8B503A95429CE7F62A6A84D0A871FC ();
-// 0x00000173 System.Void LitJson.JsonWriter::Put(System.String)
-extern void JsonWriter_Put_m65CFD83E8DB0516524D9B22FFF1D2E46E179EDC0 ();
-// 0x00000174 System.Void LitJson.JsonWriter::PutNewline()
-extern void JsonWriter_PutNewline_m22DD5DFBA85484C50616714788DF4805CCFDF5E0 ();
-// 0x00000175 System.Void LitJson.JsonWriter::PutNewline(System.Boolean)
-extern void JsonWriter_PutNewline_m91D3B56028C2D42A495730A3484D019ADC68FADE ();
-// 0x00000176 System.Void LitJson.JsonWriter::PutString(System.String)
-extern void JsonWriter_PutString_m79480DB4FE5D47FACA0904EFCF52A6AE5BCEE9F6 ();
-// 0x00000177 System.Void LitJson.JsonWriter::Unindent()
-extern void JsonWriter_Unindent_mE79F7F5787322F60D5E8B5FB35C7D46A9B30CB47 ();
-// 0x00000178 System.String LitJson.JsonWriter::ToString()
-extern void JsonWriter_ToString_mFBFBD046C8E9CE3DC286F1E6689342A8F8C79F70 ();
-// 0x00000179 System.Void LitJson.JsonWriter::Reset()
-extern void JsonWriter_Reset_m7691418B0CB57FBED092535D2CEFE3D4617BC79F ();
-// 0x0000017A System.Void LitJson.JsonWriter::Write(System.Boolean)
-extern void JsonWriter_Write_m845D7727F1CFF21EA9A71FBCCDBBC2D537783F47 ();
-// 0x0000017B System.Void LitJson.JsonWriter::Write(System.Decimal)
-extern void JsonWriter_Write_mE1551AC424566363500681D4DB9DD574149480D8 ();
-// 0x0000017C System.Void LitJson.JsonWriter::Write(System.Double)
-extern void JsonWriter_Write_mE15FEA82A9245ED19D0A0C88EE27FF01727D6A18 ();
-// 0x0000017D System.Void LitJson.JsonWriter::Write(System.Single)
-extern void JsonWriter_Write_mC6BC3F29B286E8A1015A828EFE668042AD3E09C8 ();
-// 0x0000017E System.Void LitJson.JsonWriter::Write(System.Int32)
-extern void JsonWriter_Write_m9415C9E9C583168AF931339FB18CBFAA89E80D67 ();
-// 0x0000017F System.Void LitJson.JsonWriter::Write(System.Int64)
-extern void JsonWriter_Write_mE21B855B1C966B7546FC8AC69BD45574C0186D89 ();
-// 0x00000180 System.Void LitJson.JsonWriter::Write(System.String)
-extern void JsonWriter_Write_mCE0D383870DE736F51E37E90634FC722AAE77A33 ();
-// 0x00000181 System.Void LitJson.JsonWriter::Write(System.UInt64)
-extern void JsonWriter_Write_mEF2A471B6A1031E36B6239CC55D8C42E4703A891 ();
-// 0x00000182 System.Void LitJson.JsonWriter::WriteArrayEnd()
-extern void JsonWriter_WriteArrayEnd_m76283D30554B9E2B796F9DE252155E1EB7D1B6FE ();
-// 0x00000183 System.Void LitJson.JsonWriter::WriteArrayStart()
-extern void JsonWriter_WriteArrayStart_mCC01B2FD785090B327FD63D1F60876C2B51CBCB2 ();
-// 0x00000184 System.Void LitJson.JsonWriter::WriteObjectEnd()
-extern void JsonWriter_WriteObjectEnd_m172A833E768062B65D7D90C77606586244F45DB3 ();
-// 0x00000185 System.Void LitJson.JsonWriter::WriteObjectStart()
-extern void JsonWriter_WriteObjectStart_m20680E5939DEFCF388DB7F6F122DB0B4B713972E ();
-// 0x00000186 System.Void LitJson.JsonWriter::WritePropertyName(System.String)
-extern void JsonWriter_WritePropertyName_m1175E52AA12CFCF6525E1C15D2A486F182DD79A7 ();
-// 0x00000187 System.Void LitJson.FsmContext::.ctor()
-extern void FsmContext__ctor_m26B09C29ECAA43461305B7092E382DCC83A258A5 ();
-// 0x00000188 System.Boolean LitJson.Lexer::get_AllowComments()
-extern void Lexer_get_AllowComments_m7246DA8B115988D7FEAA4D5C07045966E4A1F26E ();
-// 0x00000189 System.Void LitJson.Lexer::set_AllowComments(System.Boolean)
-extern void Lexer_set_AllowComments_mC85C5C6BBD2DF49F925AF227CFE8734C0918F56E ();
-// 0x0000018A System.Boolean LitJson.Lexer::get_AllowSingleQuotedStrings()
-extern void Lexer_get_AllowSingleQuotedStrings_mB511D6746A643F67859E36873C1B1016A0D70D15 ();
-// 0x0000018B System.Void LitJson.Lexer::set_AllowSingleQuotedStrings(System.Boolean)
-extern void Lexer_set_AllowSingleQuotedStrings_m5E29A9D444946CA7281DF1F33DF2218E2BE0B282 ();
-// 0x0000018C System.Boolean LitJson.Lexer::get_EndOfInput()
-extern void Lexer_get_EndOfInput_mBADD8516A0A78E362C1BE3749AC273DEBF41F3EE ();
-// 0x0000018D System.Int32 LitJson.Lexer::get_Token()
-extern void Lexer_get_Token_mC20B3EAC839AA9E05E71FBAB68174DDD56BC251E ();
-// 0x0000018E System.String LitJson.Lexer::get_StringValue()
-extern void Lexer_get_StringValue_m04054612586CBCE4240BD9C07A46E93777618878 ();
-// 0x0000018F System.Void LitJson.Lexer::.cctor()
-extern void Lexer__cctor_mAE5F96BB7B89C3BE24D4311477C6DB7A356607DA ();
-// 0x00000190 System.Void LitJson.Lexer::.ctor(System.IO.TextReader)
-extern void Lexer__ctor_mCC4C4396A6C7B4123EBF8A3AC8919DEBDC19D472 ();
-// 0x00000191 System.Int32 LitJson.Lexer::HexValue(System.Int32)
-extern void Lexer_HexValue_m49AC9DAD79F2E1C0F9F68B44DDB0211E1C462DC6 ();
-// 0x00000192 System.Void LitJson.Lexer::PopulateFsmTables(LitJson.Lexer_StateHandler[]&,System.Int32[]&)
-extern void Lexer_PopulateFsmTables_mFA3964F9642469D3BBE50BEC6D850F7DA83153C1 ();
-// 0x00000193 System.Char LitJson.Lexer::ProcessEscChar(System.Int32)
-extern void Lexer_ProcessEscChar_m27029566CFADEAB9E3C7BCB765C3A10DE7872702 ();
-// 0x00000194 System.Boolean LitJson.Lexer::State1(LitJson.FsmContext)
-extern void Lexer_State1_m549F3970609AE6288CA7E30C76237AE6C1B3C2C3 ();
-// 0x00000195 System.Boolean LitJson.Lexer::State2(LitJson.FsmContext)
-extern void Lexer_State2_mCCF482A0E582EA5B7C603998E220E7BCC8FB0635 ();
-// 0x00000196 System.Boolean LitJson.Lexer::State3(LitJson.FsmContext)
-extern void Lexer_State3_m81963A5D968B57A2E3D1FCC072C23D3327AD3DBE ();
-// 0x00000197 System.Boolean LitJson.Lexer::State4(LitJson.FsmContext)
-extern void Lexer_State4_m543ECB84EDD9D75009C14754B50C7DC0BF1714B0 ();
-// 0x00000198 System.Boolean LitJson.Lexer::State5(LitJson.FsmContext)
-extern void Lexer_State5_m3E9E3FF250BC15B0F6966DF2D90D1F1A13057025 ();
-// 0x00000199 System.Boolean LitJson.Lexer::State6(LitJson.FsmContext)
-extern void Lexer_State6_m75A3667C4D24DB97472AA2BA4697300DC97F20B9 ();
-// 0x0000019A System.Boolean LitJson.Lexer::State7(LitJson.FsmContext)
-extern void Lexer_State7_m4970582F6921515AC8E74BF35F674BE7E96E2F42 ();
-// 0x0000019B System.Boolean LitJson.Lexer::State8(LitJson.FsmContext)
-extern void Lexer_State8_m81CEE6CDD6A3AC1245AEBC36DFEED2BFEECDA1D9 ();
-// 0x0000019C System.Boolean LitJson.Lexer::State9(LitJson.FsmContext)
-extern void Lexer_State9_mE35E706D31559A949C862BE8DFE6116D8C615171 ();
-// 0x0000019D System.Boolean LitJson.Lexer::State10(LitJson.FsmContext)
-extern void Lexer_State10_mE6152844D7803725FB8B9978C52954641BF94AA7 ();
-// 0x0000019E System.Boolean LitJson.Lexer::State11(LitJson.FsmContext)
-extern void Lexer_State11_mD9D24C43B667F8BB15DA986CDCDCF9EDEC4CE4AE ();
-// 0x0000019F System.Boolean LitJson.Lexer::State12(LitJson.FsmContext)
-extern void Lexer_State12_mBC2C665C968279CCC0B04A07B6DFAFAC2CA5E9AC ();
-// 0x000001A0 System.Boolean LitJson.Lexer::State13(LitJson.FsmContext)
-extern void Lexer_State13_m01BEF492E5B68E8D3351A52FCEFBB4EEF31A8885 ();
-// 0x000001A1 System.Boolean LitJson.Lexer::State14(LitJson.FsmContext)
-extern void Lexer_State14_m87B33F5154FD0249F39D8B0002048991399CFA9B ();
-// 0x000001A2 System.Boolean LitJson.Lexer::State15(LitJson.FsmContext)
-extern void Lexer_State15_mFAB33E8072D03E40F9D5816AA2A9C2B60DF65A03 ();
-// 0x000001A3 System.Boolean LitJson.Lexer::State16(LitJson.FsmContext)
-extern void Lexer_State16_mAE0042ABF82425DBC204A89FF92DCFA5A9C13B8B ();
-// 0x000001A4 System.Boolean LitJson.Lexer::State17(LitJson.FsmContext)
-extern void Lexer_State17_m0ADEA7A50EA2315B8D7A6C5DA1FD9CB27BD9310E ();
-// 0x000001A5 System.Boolean LitJson.Lexer::State18(LitJson.FsmContext)
-extern void Lexer_State18_m398EA0EED5F6F7710F491298690C6427F5CFEE54 ();
-// 0x000001A6 System.Boolean LitJson.Lexer::State19(LitJson.FsmContext)
-extern void Lexer_State19_mEAFCD011ACE760F50E7737F99B38600A10E49A8F ();
-// 0x000001A7 System.Boolean LitJson.Lexer::State20(LitJson.FsmContext)
-extern void Lexer_State20_m283E5260D21FC02823A407BEBD060F6062091C65 ();
-// 0x000001A8 System.Boolean LitJson.Lexer::State21(LitJson.FsmContext)
-extern void Lexer_State21_mF7F6644DBCD2C7B9CE1F645AE6AF92CC4C5096A2 ();
-// 0x000001A9 System.Boolean LitJson.Lexer::State22(LitJson.FsmContext)
-extern void Lexer_State22_m85C93882BD69FE7B89FF2796CDFE7B4B2708E032 ();
-// 0x000001AA System.Boolean LitJson.Lexer::State23(LitJson.FsmContext)
-extern void Lexer_State23_mD679A6AF10539B2F8E57BD36BE40D3737BBD9A38 ();
-// 0x000001AB System.Boolean LitJson.Lexer::State24(LitJson.FsmContext)
-extern void Lexer_State24_m157BE86DA1FB0978123E84D19B883455741ACA55 ();
-// 0x000001AC System.Boolean LitJson.Lexer::State25(LitJson.FsmContext)
-extern void Lexer_State25_m3FCEBB35C65C9C82B4A9B23C483DDCF339D3E3FB ();
-// 0x000001AD System.Boolean LitJson.Lexer::State26(LitJson.FsmContext)
-extern void Lexer_State26_m78CFA0EC87AB84C138B35C92BA374189173D0E62 ();
-// 0x000001AE System.Boolean LitJson.Lexer::State27(LitJson.FsmContext)
-extern void Lexer_State27_m0E5684FA6C83AFC076F378A96D90D5D8256F9737 ();
-// 0x000001AF System.Boolean LitJson.Lexer::State28(LitJson.FsmContext)
-extern void Lexer_State28_mA35B93666208F96DD31ACB84047B46D766A09CC9 ();
-// 0x000001B0 System.Boolean LitJson.Lexer::GetChar()
-extern void Lexer_GetChar_mA36A69E8FCAF53FE8A4BAC9B97082DFFCC3E3A3E ();
-// 0x000001B1 System.Int32 LitJson.Lexer::NextChar()
-extern void Lexer_NextChar_mB36F9172DBFE5CBD688D43FBF8DC7C06B3D847B0 ();
-// 0x000001B2 System.Boolean LitJson.Lexer::NextToken()
-extern void Lexer_NextToken_m692C4ACC27C6BCEA0E366CB0531252652CE8832E ();
-// 0x000001B3 System.Void LitJson.Lexer::UngetChar()
-extern void Lexer_UngetChar_m14323D27B3EC80A55EA3A342BB8922C6A95E97D6 ();
-// 0x000001B4 System.Void LitJson.Lexer_StateHandler::.ctor(System.Object,System.IntPtr)
-extern void StateHandler__ctor_m09C605F2967A0198110AA6C496D250179540D02E ();
-// 0x000001B5 System.Boolean LitJson.Lexer_StateHandler::Invoke(LitJson.FsmContext)
-extern void StateHandler_Invoke_mD77574483694DC3719F9C3667BC61F4E5D573E65 ();
-// 0x000001B6 System.IAsyncResult LitJson.Lexer_StateHandler::BeginInvoke(LitJson.FsmContext,System.AsyncCallback,System.Object)
-extern void StateHandler_BeginInvoke_m9B7DD5F69EC9A2DC1699C7701698D9C027F2E4C6 ();
-// 0x000001B7 System.Boolean LitJson.Lexer_StateHandler::EndInvoke(System.IAsyncResult)
-extern void StateHandler_EndInvoke_m9875439B5C531A122F42DBBAEFE507B8B25080D7 ();
-// 0x000001B8 FlutterUnityPlugin.Message FlutterUnityPlugin.Message::FromJson(System.String)
-extern void Message_FromJson_mCF8BDC32964C0EA749BE1C776627D1C4C82EEB47 ();
-// 0x000001B9 System.String FlutterUnityPlugin.Message::ToJson()
-extern void Message_ToJson_m4E432719C0B12C99DD7AB57576FEB8D34A21EA24 ();
-// 0x000001BA System.Void FlutterUnityPlugin.Message::.ctor()
-extern void Message__ctor_mF3D95E608990D6BC9B78785B6863DE8552C6FCBB ();
-// 0x000001BB System.Void FlutterUnityPlugin.Messages::Send(FlutterUnityPlugin.Message)
-extern void Messages_Send_mB5959C56295B4D1A6F79AB5380984F8F5312DE57 ();
-// 0x000001BC FlutterUnityPlugin.Message FlutterUnityPlugin.Messages::Receive(System.String)
-extern void Messages_Receive_m81310EEFDC94EB6F63408262F96014A22B69B31F ();
-// 0x000001BD System.Void FlutterUnityPlugin.Messages::FlutterUnityPluginOnMessage(System.String)
-extern void Messages_FlutterUnityPluginOnMessage_mF73737F5DAAFE408A77EC7277B8E7EF1A5A5B2FA ();
-// 0x000001BE DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleAudio::DOFade(UnityEngine.AudioSource,System.Single,System.Single)
-extern void DOTweenModuleAudio_DOFade_mB0A1DEFE27E8F72B69B139BC8DC38C6FEA3E4BF9 ();
-// 0x000001BF DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleAudio::DOPitch(UnityEngine.AudioSource,System.Single,System.Single)
-extern void DOTweenModuleAudio_DOPitch_mED79FD413B765CF753901D63A15E3BAB4F136BF5 ();
-// 0x000001C0 DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleAudio::DOSetFloat(UnityEngine.Audio.AudioMixer,System.String,System.Single,System.Single)
-extern void DOTweenModuleAudio_DOSetFloat_mF674349FF317034791BEAE9809B40CCFA1869B48 ();
-// 0x000001C1 System.Int32 DG.Tweening.DOTweenModuleAudio::DOComplete(UnityEngine.Audio.AudioMixer,System.Boolean)
-extern void DOTweenModuleAudio_DOComplete_mE45F3CE362B143FEE103CCF4529EB3F3618E0374 ();
-// 0x000001C2 System.Int32 DG.Tweening.DOTweenModuleAudio::DOKill(UnityEngine.Audio.AudioMixer,System.Boolean)
-extern void DOTweenModuleAudio_DOKill_m9F3A656D282397AE4D0E8C922EACA496F97451B9 ();
-// 0x000001C3 System.Int32 DG.Tweening.DOTweenModuleAudio::DOFlip(UnityEngine.Audio.AudioMixer)
-extern void DOTweenModuleAudio_DOFlip_mEC014BB3042476E266602A94C3A8D7B0F68F360F ();
-// 0x000001C4 System.Int32 DG.Tweening.DOTweenModuleAudio::DOGoto(UnityEngine.Audio.AudioMixer,System.Single,System.Boolean)
-extern void DOTweenModuleAudio_DOGoto_m08C8ECCEE66D3351AA564933F5E3524FDADA3321 ();
-// 0x000001C5 System.Int32 DG.Tweening.DOTweenModuleAudio::DOPause(UnityEngine.Audio.AudioMixer)
-extern void DOTweenModuleAudio_DOPause_m0CEEBD646BE6B1E365BFFC1A721AB1EC725C79F5 ();
-// 0x000001C6 System.Int32 DG.Tweening.DOTweenModuleAudio::DOPlay(UnityEngine.Audio.AudioMixer)
-extern void DOTweenModuleAudio_DOPlay_m36D439A7E650CF52D9FA10268BE2D2B051457CAB ();
-// 0x000001C7 System.Int32 DG.Tweening.DOTweenModuleAudio::DOPlayBackwards(UnityEngine.Audio.AudioMixer)
-extern void DOTweenModuleAudio_DOPlayBackwards_mB87CC3019D26370C14B31E5CD685EAD9B4A6C807 ();
-// 0x000001C8 System.Int32 DG.Tweening.DOTweenModuleAudio::DOPlayForward(UnityEngine.Audio.AudioMixer)
-extern void DOTweenModuleAudio_DOPlayForward_m3F98B1B4E7FF894DECC8BDD7BFCFBEE05611D236 ();
-// 0x000001C9 System.Int32 DG.Tweening.DOTweenModuleAudio::DORestart(UnityEngine.Audio.AudioMixer)
-extern void DOTweenModuleAudio_DORestart_mBBE976782787A691CACE2AF3F608061EE84066EA ();
-// 0x000001CA System.Int32 DG.Tweening.DOTweenModuleAudio::DORewind(UnityEngine.Audio.AudioMixer)
-extern void DOTweenModuleAudio_DORewind_mAC2F193E7AE357B7262B943BBE8B3E90AE234E43 ();
-// 0x000001CB System.Int32 DG.Tweening.DOTweenModuleAudio::DOSmoothRewind(UnityEngine.Audio.AudioMixer)
-extern void DOTweenModuleAudio_DOSmoothRewind_mE0ECA143026AE852C008B8F72830B1A54288712F ();
-// 0x000001CC System.Int32 DG.Tweening.DOTweenModuleAudio::DOTogglePause(UnityEngine.Audio.AudioMixer)
-extern void DOTweenModuleAudio_DOTogglePause_m50DDFEC4D606FEE2F10D06B2F14CB754130CBF43 ();
-// 0x000001CD System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass0_0::.ctor()
-extern void U3CU3Ec__DisplayClass0_0__ctor_mC9A0CAB6C9AE11C4941DFA9D053070CD2FD516BC ();
-// 0x000001CE System.Single DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass0_0::<DOFade>b__0()
-extern void U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__0_m49FE38C026CC5480F88654B30AFC76E56349778C ();
-// 0x000001CF System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass0_0::<DOFade>b__1(System.Single)
-extern void U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__1_m08E2A8A3819BE9AE4A4C1AFAE018E27119B7DB13 ();
-// 0x000001D0 System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass1_0::.ctor()
-extern void U3CU3Ec__DisplayClass1_0__ctor_m0DDEA1A43F1A3843AA5C62C248793853ACB56FB8 ();
-// 0x000001D1 System.Single DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass1_0::<DOPitch>b__0()
-extern void U3CU3Ec__DisplayClass1_0_U3CDOPitchU3Eb__0_m58DB59F47188A28A5127A320B556E44BA6EB22D1 ();
-// 0x000001D2 System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass1_0::<DOPitch>b__1(System.Single)
-extern void U3CU3Ec__DisplayClass1_0_U3CDOPitchU3Eb__1_m5DB4AFB51E6AAD83942F9E6DFB17DFE6C75E0F74 ();
-// 0x000001D3 System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass2_0::.ctor()
-extern void U3CU3Ec__DisplayClass2_0__ctor_m98D11882C35266F66659B1EE1BF86BD1A10B5682 ();
-// 0x000001D4 System.Single DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass2_0::<DOSetFloat>b__0()
-extern void U3CU3Ec__DisplayClass2_0_U3CDOSetFloatU3Eb__0_mDF96B328362E424BCFAC0784FE3878D968810737 ();
-// 0x000001D5 System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass2_0::<DOSetFloat>b__1(System.Single)
-extern void U3CU3Ec__DisplayClass2_0_U3CDOSetFloatU3Eb__1_mEB3F4011A9EC3F36357547FE0C0DCF2B0657601B ();
-// 0x000001D6 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics::DOMove(UnityEngine.Rigidbody,UnityEngine.Vector3,System.Single,System.Boolean)
-extern void DOTweenModulePhysics_DOMove_m7C104B86167199AAADD840A0F20230E771E23BAC ();
-// 0x000001D7 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics::DOMoveX(UnityEngine.Rigidbody,System.Single,System.Single,System.Boolean)
-extern void DOTweenModulePhysics_DOMoveX_mBF3A0D598A2B21C4A33BF6B57C693A80BA11F04E ();
-// 0x000001D8 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics::DOMoveY(UnityEngine.Rigidbody,System.Single,System.Single,System.Boolean)
-extern void DOTweenModulePhysics_DOMoveY_mE9A0F966009FF670A280698CABC105F2DEC53785 ();
-// 0x000001D9 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics::DOMoveZ(UnityEngine.Rigidbody,System.Single,System.Single,System.Boolean)
-extern void DOTweenModulePhysics_DOMoveZ_m74E324975AD7F83B146499FBA679D2E1CE2954F9 ();
-// 0x000001DA DG.Tweening.Core.TweenerCore`3<UnityEngine.Quaternion,UnityEngine.Vector3,DG.Tweening.Plugins.Options.QuaternionOptions> DG.Tweening.DOTweenModulePhysics::DORotate(UnityEngine.Rigidbody,UnityEngine.Vector3,System.Single,DG.Tweening.RotateMode)
-extern void DOTweenModulePhysics_DORotate_mF410C6772EB409A68E6321B0FE25DB47D07E7ACB ();
-// 0x000001DB DG.Tweening.Core.TweenerCore`3<UnityEngine.Quaternion,UnityEngine.Vector3,DG.Tweening.Plugins.Options.QuaternionOptions> DG.Tweening.DOTweenModulePhysics::DOLookAt(UnityEngine.Rigidbody,UnityEngine.Vector3,System.Single,DG.Tweening.AxisConstraint,System.Nullable`1<UnityEngine.Vector3>)
-extern void DOTweenModulePhysics_DOLookAt_m9538B48E2E89A7D56026F886AF566CE3F54D4FBB ();
-// 0x000001DC DG.Tweening.Sequence DG.Tweening.DOTweenModulePhysics::DOJump(UnityEngine.Rigidbody,UnityEngine.Vector3,System.Single,System.Int32,System.Single,System.Boolean)
-extern void DOTweenModulePhysics_DOJump_m0BB90FDEDE9EA110CC979A9DDDE549A893E1048F ();
-// 0x000001DD DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics::DOPath(UnityEngine.Rigidbody,UnityEngine.Vector3[],System.Single,DG.Tweening.PathType,DG.Tweening.PathMode,System.Int32,System.Nullable`1<UnityEngine.Color>)
-extern void DOTweenModulePhysics_DOPath_m052A26EE319E0FDFE96993555AD285A3FDFFE130 ();
-// 0x000001DE DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics::DOLocalPath(UnityEngine.Rigidbody,UnityEngine.Vector3[],System.Single,DG.Tweening.PathType,DG.Tweening.PathMode,System.Int32,System.Nullable`1<UnityEngine.Color>)
-extern void DOTweenModulePhysics_DOLocalPath_mF29800CD9C3B067EBDD1038CA785AEA459FE3951 ();
-// 0x000001DF DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics::DOPath(UnityEngine.Rigidbody,DG.Tweening.Plugins.Core.PathCore.Path,System.Single,DG.Tweening.PathMode)
-extern void DOTweenModulePhysics_DOPath_mA689B9526195B1CC1ADC554D30F73A4BAAC31DCE ();
-// 0x000001E0 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics::DOLocalPath(UnityEngine.Rigidbody,DG.Tweening.Plugins.Core.PathCore.Path,System.Single,DG.Tweening.PathMode)
-extern void DOTweenModulePhysics_DOLocalPath_m9F7958E2826A48DA8B593A5980D22755B00635C3 ();
-// 0x000001E1 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass0_0::.ctor()
-extern void U3CU3Ec__DisplayClass0_0__ctor_m63ADD398E427E85420399A7A291C8AB3E114E802 ();
-// 0x000001E2 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass0_0::<DOMove>b__0()
-extern void U3CU3Ec__DisplayClass0_0_U3CDOMoveU3Eb__0_m9CCE2617F2DF17E4C81D16589545B91914B6E14F ();
-// 0x000001E3 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass1_0::.ctor()
-extern void U3CU3Ec__DisplayClass1_0__ctor_m118BC92350F85BB6B7D0E4DFD001AC7F14087869 ();
-// 0x000001E4 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass1_0::<DOMoveX>b__0()
-extern void U3CU3Ec__DisplayClass1_0_U3CDOMoveXU3Eb__0_mDAB4C01153C8CB75453B44B664EB12A541F3E8AC ();
-// 0x000001E5 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass2_0::.ctor()
-extern void U3CU3Ec__DisplayClass2_0__ctor_m89CE3B2AD0685D6644943F7F0F11C7A7E6833B50 ();
-// 0x000001E6 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass2_0::<DOMoveY>b__0()
-extern void U3CU3Ec__DisplayClass2_0_U3CDOMoveYU3Eb__0_mF843B9D21CD4FB10E190912B502BCE5936E62BA9 ();
-// 0x000001E7 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass3_0::.ctor()
-extern void U3CU3Ec__DisplayClass3_0__ctor_mB16E21526E8B098B45C43A2E3CB12BC02845FEC0 ();
-// 0x000001E8 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass3_0::<DOMoveZ>b__0()
-extern void U3CU3Ec__DisplayClass3_0_U3CDOMoveZU3Eb__0_mE6BE0287D941A3382FE35DBA638FFE636B4BD5B4 ();
-// 0x000001E9 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass4_0::.ctor()
-extern void U3CU3Ec__DisplayClass4_0__ctor_m4494A87C8737B4326800E02CC5E66162DCACEBA4 ();
-// 0x000001EA UnityEngine.Quaternion DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass4_0::<DORotate>b__0()
-extern void U3CU3Ec__DisplayClass4_0_U3CDORotateU3Eb__0_mF2DACA96604E7E3FA529BB1F3BC1B8D1229D29B0 ();
-// 0x000001EB System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass5_0::.ctor()
-extern void U3CU3Ec__DisplayClass5_0__ctor_m61B7AF03993F87E42AAF65A8EC56F6D595BF15FA ();
-// 0x000001EC UnityEngine.Quaternion DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass5_0::<DOLookAt>b__0()
-extern void U3CU3Ec__DisplayClass5_0_U3CDOLookAtU3Eb__0_m35E9F4DC31C1B39AE7AD17C7FD5494F86986983D ();
-// 0x000001ED System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::.ctor()
-extern void U3CU3Ec__DisplayClass6_0__ctor_m136EBFF341B7C238E9517606B9CAC933AF4DAE3A ();
-// 0x000001EE UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::<DOJump>b__0()
-extern void U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__0_mAB30C048A7DCC1D1B9656E86507A956EE374ACE5 ();
-// 0x000001EF System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::<DOJump>b__1()
-extern void U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__1_m62C7B6DAAEC853E2C48E2F56A0918FC39DDA2E40 ();
-// 0x000001F0 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::<DOJump>b__2()
-extern void U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__2_mC30FDCDD0BE010B84AD37D5F54585F3A77EC4AC5 ();
-// 0x000001F1 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::<DOJump>b__3()
-extern void U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__3_m305EA5A202C011BB907DA1768C055BBF76C938D9 ();
-// 0x000001F2 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::<DOJump>b__4()
-extern void U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__4_m39B304CB49D3BC14B2C9A7F94EF46A28E45E7089 ();
-// 0x000001F3 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass7_0::.ctor()
-extern void U3CU3Ec__DisplayClass7_0__ctor_m7EB4080EE45F71C7B5C7FC8C4397C300F5ACBDD8 ();
-// 0x000001F4 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass7_0::<DOPath>b__0()
-extern void U3CU3Ec__DisplayClass7_0_U3CDOPathU3Eb__0_m124D52228901D80260472F63AA26FD57C4D1055C ();
-// 0x000001F5 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass8_0::.ctor()
-extern void U3CU3Ec__DisplayClass8_0__ctor_m01CA622748CDB6ACEC270067D893562F467C794C ();
-// 0x000001F6 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass8_0::<DOLocalPath>b__0()
-extern void U3CU3Ec__DisplayClass8_0_U3CDOLocalPathU3Eb__0_m14FC5E33F0A124AB11E785DA497603548DBA0C58 ();
-// 0x000001F7 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass8_0::<DOLocalPath>b__1(UnityEngine.Vector3)
-extern void U3CU3Ec__DisplayClass8_0_U3CDOLocalPathU3Eb__1_m87A4D3BD60A9AE2ACF56C51350139E47D971B5FD ();
-// 0x000001F8 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass9_0::.ctor()
-extern void U3CU3Ec__DisplayClass9_0__ctor_m825F7F53873EAA6CE53B2CB914B3D2F51F87100F ();
-// 0x000001F9 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass9_0::<DOPath>b__0()
-extern void U3CU3Ec__DisplayClass9_0_U3CDOPathU3Eb__0_mE6BEB9A34A2ACA95E5E4789FB0A41AD09144D6CC ();
-// 0x000001FA System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass10_0::.ctor()
-extern void U3CU3Ec__DisplayClass10_0__ctor_mD65EDC783B8DA7F8CE6DC579F670BE939068A9FB ();
-// 0x000001FB UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass10_0::<DOLocalPath>b__0()
-extern void U3CU3Ec__DisplayClass10_0_U3CDOLocalPathU3Eb__0_m4AB566ED4A6AD33D97665AEDAF614628027AF26F ();
-// 0x000001FC System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass10_0::<DOLocalPath>b__1(UnityEngine.Vector3)
-extern void U3CU3Ec__DisplayClass10_0_U3CDOLocalPathU3Eb__1_m19F363524123912BC25BEBEBBFB3B5406B699158 ();
-// 0x000001FD DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics2D::DOMove(UnityEngine.Rigidbody2D,UnityEngine.Vector2,System.Single,System.Boolean)
-extern void DOTweenModulePhysics2D_DOMove_m987F6ECB82AAE0D4DB0B99E601383B9485112B5A ();
-// 0x000001FE DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics2D::DOMoveX(UnityEngine.Rigidbody2D,System.Single,System.Single,System.Boolean)
-extern void DOTweenModulePhysics2D_DOMoveX_mF18F09118B41EB441A9087FB0104331E3396DEDE ();
-// 0x000001FF DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics2D::DOMoveY(UnityEngine.Rigidbody2D,System.Single,System.Single,System.Boolean)
-extern void DOTweenModulePhysics2D_DOMoveY_m004E0B3A3AC6801B41D99E2EA737D89A61014075 ();
-// 0x00000200 DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModulePhysics2D::DORotate(UnityEngine.Rigidbody2D,System.Single,System.Single)
-extern void DOTweenModulePhysics2D_DORotate_m3F2AAC844CABD53CA1E2F86D86CC76AFC8DDB0F0 ();
-// 0x00000201 DG.Tweening.Sequence DG.Tweening.DOTweenModulePhysics2D::DOJump(UnityEngine.Rigidbody2D,UnityEngine.Vector2,System.Single,System.Int32,System.Single,System.Boolean)
-extern void DOTweenModulePhysics2D_DOJump_m0A7F94644F5BEFC8CE5043F90F3A165AEA3233FB ();
-// 0x00000202 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics2D::DOPath(UnityEngine.Rigidbody2D,UnityEngine.Vector2[],System.Single,DG.Tweening.PathType,DG.Tweening.PathMode,System.Int32,System.Nullable`1<UnityEngine.Color>)
-extern void DOTweenModulePhysics2D_DOPath_m6FD2B95C52CE291024FB70DD01519F55F95E8E0B ();
-// 0x00000203 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics2D::DOLocalPath(UnityEngine.Rigidbody2D,UnityEngine.Vector2[],System.Single,DG.Tweening.PathType,DG.Tweening.PathMode,System.Int32,System.Nullable`1<UnityEngine.Color>)
-extern void DOTweenModulePhysics2D_DOLocalPath_mC425FC389DC5F01DA97D1974116ED8A30AF8A57B ();
-// 0x00000204 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass0_0::.ctor()
-extern void U3CU3Ec__DisplayClass0_0__ctor_mD5121B8CCB444BDD80CF1A9E3757B55A9ABB9C12 ();
-// 0x00000205 UnityEngine.Vector2 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass0_0::<DOMove>b__0()
-extern void U3CU3Ec__DisplayClass0_0_U3CDOMoveU3Eb__0_mCFD816BA19520401F2B169ED5775476BB24DCC5D ();
-// 0x00000206 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass1_0::.ctor()
-extern void U3CU3Ec__DisplayClass1_0__ctor_mBC28699A1759EF11EC626AECEB04BCA8E3A29E21 ();
-// 0x00000207 UnityEngine.Vector2 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass1_0::<DOMoveX>b__0()
-extern void U3CU3Ec__DisplayClass1_0_U3CDOMoveXU3Eb__0_mFC38E73FD38BE1442DB5F8C6BE0642367BE20B73 ();
-// 0x00000208 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass2_0::.ctor()
-extern void U3CU3Ec__DisplayClass2_0__ctor_m99DCD72B6EBC0698DE92E5360DE96C3B77A08760 ();
-// 0x00000209 UnityEngine.Vector2 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass2_0::<DOMoveY>b__0()
-extern void U3CU3Ec__DisplayClass2_0_U3CDOMoveYU3Eb__0_mB98366A51D3C8AAA935B99D11DE9CACF8BADF093 ();
-// 0x0000020A System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass3_0::.ctor()
-extern void U3CU3Ec__DisplayClass3_0__ctor_m6284017530E3CAE718B57CE0B1A4B5538AE67A0B ();
-// 0x0000020B System.Single DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass3_0::<DORotate>b__0()
-extern void U3CU3Ec__DisplayClass3_0_U3CDORotateU3Eb__0_m30816E46E9AE2707BA6A40BB14AB1CC9FED758E0 ();
-// 0x0000020C System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::.ctor()
-extern void U3CU3Ec__DisplayClass4_0__ctor_mCACB56B32C32686E61CBAF0DB42451D8E3C9D2D6 ();
-// 0x0000020D UnityEngine.Vector2 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__0()
-extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__0_m07B218C5A79A8036DBC75F17CF4E719D58F515FF ();
-// 0x0000020E System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__1_mFA4C0E124D639B83AC861602527C4674B32BE5ED ();
-// 0x0000020F System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__2()
-extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__2_mDE18B38CBAF272EC44518040B4ED92CBAAEBDB5D ();
-// 0x00000210 UnityEngine.Vector2 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__3()
-extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__3_mB6C41172DBCDE9EC8F7C7AC9FCCA12237257CF3F ();
-// 0x00000211 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__4(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__4_m8F939BEEC32E261FC859B4001E445BF37B3C4480 ();
-// 0x00000212 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__5()
-extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__5_m8256969EBC92F019390147EAF159D5D031B5D12C ();
-// 0x00000213 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass5_0::.ctor()
-extern void U3CU3Ec__DisplayClass5_0__ctor_mAA50C827E27780810FD49A9186C8FE9730A8050D ();
-// 0x00000214 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass5_0::<DOPath>b__0()
-extern void U3CU3Ec__DisplayClass5_0_U3CDOPathU3Eb__0_m60FACA3EED8EF251E50C4AF2359626EF8CBC7558 ();
-// 0x00000215 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass5_0::<DOPath>b__1(UnityEngine.Vector3)
-extern void U3CU3Ec__DisplayClass5_0_U3CDOPathU3Eb__1_mB0F5F2CC8D39790B79757A33CE1DCD4547E7EB50 ();
-// 0x00000216 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass6_0::.ctor()
-extern void U3CU3Ec__DisplayClass6_0__ctor_m00FAAED8DFB2827420F97A994E63F3BD6082BD3B ();
-// 0x00000217 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass6_0::<DOLocalPath>b__0()
-extern void U3CU3Ec__DisplayClass6_0_U3CDOLocalPathU3Eb__0_m99C1C98AA603CEA2F8466485D1F1FC02933A7F93 ();
-// 0x00000218 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass6_0::<DOLocalPath>b__1(UnityEngine.Vector3)
-extern void U3CU3Ec__DisplayClass6_0_U3CDOLocalPathU3Eb__1_m869C353E4D757757FF7EAA0086FB9A049CFB7B86 ();
-// 0x00000219 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleSprite::DOColor(UnityEngine.SpriteRenderer,UnityEngine.Color,System.Single)
-extern void DOTweenModuleSprite_DOColor_mC5483201DA04BD9EF3744EE9BB12039148EFDEB8 ();
-// 0x0000021A DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleSprite::DOFade(UnityEngine.SpriteRenderer,System.Single,System.Single)
-extern void DOTweenModuleSprite_DOFade_mEC831B3B29368AFAF17BE5192BC298A5291E429A ();
-// 0x0000021B DG.Tweening.Sequence DG.Tweening.DOTweenModuleSprite::DOGradientColor(UnityEngine.SpriteRenderer,UnityEngine.Gradient,System.Single)
-extern void DOTweenModuleSprite_DOGradientColor_m78FE9EFA7085410CE51EBA5E5A40B1DA89A923D7 ();
-// 0x0000021C DG.Tweening.Tweener DG.Tweening.DOTweenModuleSprite::DOBlendableColor(UnityEngine.SpriteRenderer,UnityEngine.Color,System.Single)
-extern void DOTweenModuleSprite_DOBlendableColor_m811FFD010A4748CE26380DED4333685B6B34BB8F ();
-// 0x0000021D System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass0_0::.ctor()
-extern void U3CU3Ec__DisplayClass0_0__ctor_m6CAF206E9568D6336FBD31D538A6A0FA34E81EF0 ();
-// 0x0000021E UnityEngine.Color DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass0_0::<DOColor>b__0()
-extern void U3CU3Ec__DisplayClass0_0_U3CDOColorU3Eb__0_m7DFAA0E76AA73088F8301C0887A6CA9FA7A393DD ();
-// 0x0000021F System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass0_0::<DOColor>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass0_0_U3CDOColorU3Eb__1_m4526CF01023DFFE3F5728C31BDAC0F90A6C9EBEC ();
-// 0x00000220 System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass1_0::.ctor()
-extern void U3CU3Ec__DisplayClass1_0__ctor_mBC0D7BDCA11CE5E38E24A61DE8168DD96AC1A840 ();
-// 0x00000221 UnityEngine.Color DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass1_0::<DOFade>b__0()
-extern void U3CU3Ec__DisplayClass1_0_U3CDOFadeU3Eb__0_m9D7DE4E2377E078233BB9FF0DF4E3E39759A892B ();
-// 0x00000222 System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass1_0::<DOFade>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass1_0_U3CDOFadeU3Eb__1_m0EE03E1FA86827EC879708FEEC4D68BFF4AD0837 ();
-// 0x00000223 System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass3_0::.ctor()
-extern void U3CU3Ec__DisplayClass3_0__ctor_m708AF2802A87C338E12EA52A4DA08D97BBE16375 ();
-// 0x00000224 UnityEngine.Color DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass3_0::<DOBlendableColor>b__0()
-extern void U3CU3Ec__DisplayClass3_0_U3CDOBlendableColorU3Eb__0_mD3C2065A33BBBA7103E37DBB8B08FB825B1FF49A ();
-// 0x00000225 System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass3_0::<DOBlendableColor>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass3_0_U3CDOBlendableColorU3Eb__1_m8A9D459501EE0E9844F947EE642963955F7E785F ();
-// 0x00000226 DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleUI::DOFade(UnityEngine.CanvasGroup,System.Single,System.Single)
-extern void DOTweenModuleUI_DOFade_mBE8F5B25D6DAB090178C1AE0A97896F09D42136C ();
-// 0x00000227 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOColor(UnityEngine.UI.Graphic,UnityEngine.Color,System.Single)
-extern void DOTweenModuleUI_DOColor_mB297E6DBECD16B7917BEC5C66841B7F9A97EC1D2 ();
-// 0x00000228 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOFade(UnityEngine.UI.Graphic,System.Single,System.Single)
-extern void DOTweenModuleUI_DOFade_m8684861AE6E5AC93CFDA8C324F1127994EFE1D21 ();
-// 0x00000229 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOColor(UnityEngine.UI.Image,UnityEngine.Color,System.Single)
-extern void DOTweenModuleUI_DOColor_mFB279C1658A0C33E18B893B56EB5918AF6B197E2 ();
-// 0x0000022A DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOFade(UnityEngine.UI.Image,System.Single,System.Single)
-extern void DOTweenModuleUI_DOFade_mC5103EC42ADFFC9414B8124AE06A78EEC6CB15E8 ();
-// 0x0000022B DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleUI::DOFillAmount(UnityEngine.UI.Image,System.Single,System.Single)
-extern void DOTweenModuleUI_DOFillAmount_m94B9C82653880C547041682B5584297E764D0FFB ();
-// 0x0000022C DG.Tweening.Sequence DG.Tweening.DOTweenModuleUI::DOGradientColor(UnityEngine.UI.Image,UnityEngine.Gradient,System.Single)
-extern void DOTweenModuleUI_DOGradientColor_m7E77041E72693BD8665A823E9F240C9D3412A37E ();
-// 0x0000022D DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOFlexibleSize(UnityEngine.UI.LayoutElement,UnityEngine.Vector2,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOFlexibleSize_mAE13B0912532252843908941352094EF2CC51A62 ();
-// 0x0000022E DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOMinSize(UnityEngine.UI.LayoutElement,UnityEngine.Vector2,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOMinSize_mFA6A60AD7883E2F33B2C43180CDF505DD77BB3A1 ();
-// 0x0000022F DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOPreferredSize(UnityEngine.UI.LayoutElement,UnityEngine.Vector2,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOPreferredSize_mA76609A9F081BD2654D4806EC926BD9A22BE821A ();
-// 0x00000230 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOColor(UnityEngine.UI.Outline,UnityEngine.Color,System.Single)
-extern void DOTweenModuleUI_DOColor_mAB679CEC795E637B1C5EEAD7D8587FD585038685 ();
-// 0x00000231 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOFade(UnityEngine.UI.Outline,System.Single,System.Single)
-extern void DOTweenModuleUI_DOFade_mA29DCB435C24F977562C78B3F10DAA3CA4002BEA ();
-// 0x00000232 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOScale(UnityEngine.UI.Outline,UnityEngine.Vector2,System.Single)
-extern void DOTweenModuleUI_DOScale_m12677AAAF1D3E459962C2AC5822490CCC4462510 ();
-// 0x00000233 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPos(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOAnchorPos_mF3F0D7B55596FAC36C1626BFE3AFBE8B62D8CEE7 ();
-// 0x00000234 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPosX(UnityEngine.RectTransform,System.Single,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOAnchorPosX_m2AF646AA8418FC9FA314040BF6ACEF0203C86885 ();
-// 0x00000235 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPosY(UnityEngine.RectTransform,System.Single,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOAnchorPosY_mC469FB1A568CA7D1AF1962779DE37AF4435EFDAE ();
-// 0x00000236 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPos3D(UnityEngine.RectTransform,UnityEngine.Vector3,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOAnchorPos3D_m1E6E6DBDFAA9075D543B38E51897E7D3A1ECB6C3 ();
-// 0x00000237 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPos3DX(UnityEngine.RectTransform,System.Single,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOAnchorPos3DX_m4289CECA46B7121C85F77C1DE799F7299E6DF1CF ();
-// 0x00000238 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPos3DY(UnityEngine.RectTransform,System.Single,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOAnchorPos3DY_m5D91164E28D3F06B217F5E58DEA39377575B8B07 ();
-// 0x00000239 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPos3DZ(UnityEngine.RectTransform,System.Single,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOAnchorPos3DZ_mD88C597A518B248666A0D48B64BC1B58B56C9703 ();
-// 0x0000023A DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorMax(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOAnchorMax_m197F8BF707AA13F292821A6ECB7F28C4FF8785C0 ();
-// 0x0000023B DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorMin(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOAnchorMin_m35F8E0D8D4D25AF1267E6881F330375A2B8EEE42 ();
-// 0x0000023C DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOPivot(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single)
-extern void DOTweenModuleUI_DOPivot_mD53B5CF825615686B097049CE62AA8E3491125A8 ();
-// 0x0000023D DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOPivotX(UnityEngine.RectTransform,System.Single,System.Single)
-extern void DOTweenModuleUI_DOPivotX_m1C0A12505CD967E3972BED5D67BF43E6E921AF79 ();
-// 0x0000023E DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOPivotY(UnityEngine.RectTransform,System.Single,System.Single)
-extern void DOTweenModuleUI_DOPivotY_mB5F9616AF3C60BE5C100098D6C036C7D5E7CB5AD ();
-// 0x0000023F DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOSizeDelta(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOSizeDelta_m78D3A33AECD966A309AF8C208D3D6B9314D38F32 ();
-// 0x00000240 DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOPunchAnchorPos(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Int32,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOPunchAnchorPos_mD2BB31D6D9298D4E8495F5E1D10FC7C0B87F10EA ();
-// 0x00000241 DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOShakeAnchorPos(UnityEngine.RectTransform,System.Single,System.Single,System.Int32,System.Single,System.Boolean,System.Boolean)
-extern void DOTweenModuleUI_DOShakeAnchorPos_mC1E8246B2F64FEABE7E605708E7F0698BA618D6A ();
-// 0x00000242 DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOShakeAnchorPos(UnityEngine.RectTransform,System.Single,UnityEngine.Vector2,System.Int32,System.Single,System.Boolean,System.Boolean)
-extern void DOTweenModuleUI_DOShakeAnchorPos_m2D790EA998982A8D6DCEFA40FEBF70AE38C0AD5A ();
-// 0x00000243 DG.Tweening.Sequence DG.Tweening.DOTweenModuleUI::DOJumpAnchorPos(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Int32,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOJumpAnchorPos_m2A51D08D3FB82651DB54F793EB4AD73421D13324 ();
-// 0x00000244 DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DONormalizedPos(UnityEngine.UI.ScrollRect,UnityEngine.Vector2,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DONormalizedPos_m939397030AB516930DBFD9C8D45A3AEDE321405C ();
-// 0x00000245 DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOHorizontalNormalizedPos(UnityEngine.UI.ScrollRect,System.Single,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOHorizontalNormalizedPos_mFACB6552CDAA4D2446AF2A9415FE05BDE892BE7A ();
-// 0x00000246 DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOVerticalNormalizedPos(UnityEngine.UI.ScrollRect,System.Single,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOVerticalNormalizedPos_m57EFC967C31D427F90F677DA374751C0CB2956DA ();
-// 0x00000247 DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleUI::DOValue(UnityEngine.UI.Slider,System.Single,System.Single,System.Boolean)
-extern void DOTweenModuleUI_DOValue_m9907FC2755FEE780DBAAF0452BD4FC6A5CC328EA ();
-// 0x00000248 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOColor(UnityEngine.UI.Text,UnityEngine.Color,System.Single)
-extern void DOTweenModuleUI_DOColor_mD7B708C07D203365A38EF934AFACD21C24B1C165 ();
-// 0x00000249 DG.Tweening.Core.TweenerCore`3<System.Int32,System.Int32,DG.Tweening.Plugins.Options.NoOptions> DG.Tweening.DOTweenModuleUI::DOCounter(UnityEngine.UI.Text,System.Int32,System.Int32,System.Single,System.Boolean,System.Globalization.CultureInfo)
-extern void DOTweenModuleUI_DOCounter_m5FCE25042F0583B46E7E02B9C3C0A325CF115BC6 ();
-// 0x0000024A DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOFade(UnityEngine.UI.Text,System.Single,System.Single)
-extern void DOTweenModuleUI_DOFade_m8486AF190AF2A12A2447B9F151B26A6DFA15D712 ();
-// 0x0000024B DG.Tweening.Core.TweenerCore`3<System.String,System.String,DG.Tweening.Plugins.Options.StringOptions> DG.Tweening.DOTweenModuleUI::DOText(UnityEngine.UI.Text,System.String,System.Single,System.Boolean,DG.Tweening.ScrambleMode,System.String)
-extern void DOTweenModuleUI_DOText_m492C7500E6933DC63649880C1109F5069F091704 ();
-// 0x0000024C DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOBlendableColor(UnityEngine.UI.Graphic,UnityEngine.Color,System.Single)
-extern void DOTweenModuleUI_DOBlendableColor_mB08C0D34D2A3FEFF0467BF3D89D2205182AB8035 ();
-// 0x0000024D DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOBlendableColor(UnityEngine.UI.Image,UnityEngine.Color,System.Single)
-extern void DOTweenModuleUI_DOBlendableColor_m1C41D6AF610C8794B0478893E179B99EFB1C4F04 ();
-// 0x0000024E DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOBlendableColor(UnityEngine.UI.Text,UnityEngine.Color,System.Single)
-extern void DOTweenModuleUI_DOBlendableColor_m960BF5A6F36E365EC0772648264F4AB1528F7D1D ();
-// 0x0000024F UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_Utils::SwitchToRectTransform(UnityEngine.RectTransform,UnityEngine.RectTransform)
-extern void Utils_SwitchToRectTransform_m03DE2A203997D266A289C397CCA1CD2FF868F224 ();
-// 0x00000250 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass0_0::.ctor()
-extern void U3CU3Ec__DisplayClass0_0__ctor_m141C1A36E04A1010B221331919A2DD643737E1F1 ();
-// 0x00000251 System.Single DG.Tweening.DOTweenModuleUI_<>c__DisplayClass0_0::<DOFade>b__0()
-extern void U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__0_m4DC14E1110C69A8007F90B04434A9667CDB71347 ();
-// 0x00000252 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass0_0::<DOFade>b__1(System.Single)
-extern void U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__1_m07B0D13C8F401F39AF1CAA6E711DAEB2631A0C6E ();
-// 0x00000253 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass1_0::.ctor()
-extern void U3CU3Ec__DisplayClass1_0__ctor_mF08B02DF314825A9F3252AA0DB3FBA0438499B71 ();
-// 0x00000254 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass1_0::<DOColor>b__0()
-extern void U3CU3Ec__DisplayClass1_0_U3CDOColorU3Eb__0_m4EB29EC972AC3CFE8D785A37D3EA0FE5919104FF ();
-// 0x00000255 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass1_0::<DOColor>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass1_0_U3CDOColorU3Eb__1_m1C6DB448A2B33AE11FE43DC4D4D978802A846D08 ();
-// 0x00000256 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass2_0::.ctor()
-extern void U3CU3Ec__DisplayClass2_0__ctor_m940E80A7BD91EC634A3063A81705C1CA897441BA ();
-// 0x00000257 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass2_0::<DOFade>b__0()
-extern void U3CU3Ec__DisplayClass2_0_U3CDOFadeU3Eb__0_mCEAD71FEAA2ABFC92DC1E9F2CF424E926C4B3C9E ();
-// 0x00000258 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass2_0::<DOFade>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass2_0_U3CDOFadeU3Eb__1_m5215F02965D28B7BE17F609BD81F4C94E34D9967 ();
-// 0x00000259 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass3_0::.ctor()
-extern void U3CU3Ec__DisplayClass3_0__ctor_mFC1D1AFA961EE54EC3AC45CBD6ACBB2198F9F4D1 ();
-// 0x0000025A UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass3_0::<DOColor>b__0()
-extern void U3CU3Ec__DisplayClass3_0_U3CDOColorU3Eb__0_m0CD987CF99960944A1615486EBD5DECF4DC14263 ();
-// 0x0000025B System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass3_0::<DOColor>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass3_0_U3CDOColorU3Eb__1_mFA47EF72CB09FD706B512F128D84F6FC5CEB06E7 ();
-// 0x0000025C System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass4_0::.ctor()
-extern void U3CU3Ec__DisplayClass4_0__ctor_mAB4D14EE7D6F085ADAC49C1D4084D8E410904ADD ();
-// 0x0000025D UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass4_0::<DOFade>b__0()
-extern void U3CU3Ec__DisplayClass4_0_U3CDOFadeU3Eb__0_m27D07F05CFF165E3EC68A3C4A9C313DF097CFE64 ();
-// 0x0000025E System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass4_0::<DOFade>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass4_0_U3CDOFadeU3Eb__1_mAADA4AEF9FAD900BE9DF963E3D9FD4D1A390FFEB ();
-// 0x0000025F System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass5_0::.ctor()
-extern void U3CU3Ec__DisplayClass5_0__ctor_mA716A695CEF34C1DD9DDBCF87A32B3EA6AC56DEE ();
-// 0x00000260 System.Single DG.Tweening.DOTweenModuleUI_<>c__DisplayClass5_0::<DOFillAmount>b__0()
-extern void U3CU3Ec__DisplayClass5_0_U3CDOFillAmountU3Eb__0_m17681A9FFE53F44E317BB2D74151638AE6D6CA10 ();
-// 0x00000261 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass5_0::<DOFillAmount>b__1(System.Single)
-extern void U3CU3Ec__DisplayClass5_0_U3CDOFillAmountU3Eb__1_m98974BD33AD9B1EE1225CF9425A693E9E9A95BF9 ();
-// 0x00000262 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass7_0::.ctor()
-extern void U3CU3Ec__DisplayClass7_0__ctor_mC33276AAC40B1986BD7D786A13A75BE46D98E575 ();
-// 0x00000263 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass7_0::<DOFlexibleSize>b__0()
-extern void U3CU3Ec__DisplayClass7_0_U3CDOFlexibleSizeU3Eb__0_m0E752801FD65C3CECA2CBA2B0B41F1121273B7DF ();
-// 0x00000264 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass7_0::<DOFlexibleSize>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass7_0_U3CDOFlexibleSizeU3Eb__1_m16B62B9FCEDD3323BB0E707581DCD1095A971E35 ();
-// 0x00000265 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass8_0::.ctor()
-extern void U3CU3Ec__DisplayClass8_0__ctor_mBFB31B6BD9C48D8BBBF9A246C359E814B2F1AA2A ();
-// 0x00000266 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass8_0::<DOMinSize>b__0()
-extern void U3CU3Ec__DisplayClass8_0_U3CDOMinSizeU3Eb__0_m4A4A66B3A15F7DFF6001C080DA64A84D26AA98E2 ();
-// 0x00000267 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass8_0::<DOMinSize>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass8_0_U3CDOMinSizeU3Eb__1_m3F88457C1647900570A9BC38EFE371F5A3446061 ();
-// 0x00000268 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass9_0::.ctor()
-extern void U3CU3Ec__DisplayClass9_0__ctor_m77573B5C974D508FD7B51B458EACEF80C8E97C5A ();
-// 0x00000269 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass9_0::<DOPreferredSize>b__0()
-extern void U3CU3Ec__DisplayClass9_0_U3CDOPreferredSizeU3Eb__0_mA5D6160C3BBF351768B63AE9547F3C39D878FE24 ();
-// 0x0000026A System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass9_0::<DOPreferredSize>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass9_0_U3CDOPreferredSizeU3Eb__1_m197C519DB62AF13D4B15A85F4C3B1F01A47930E0 ();
-// 0x0000026B System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass10_0::.ctor()
-extern void U3CU3Ec__DisplayClass10_0__ctor_mC7ABBF2015432FC179739C7796F200D2A6B624CF ();
-// 0x0000026C UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass10_0::<DOColor>b__0()
-extern void U3CU3Ec__DisplayClass10_0_U3CDOColorU3Eb__0_m902BA935FEFB26FB6274C2CFBFB54600CA093E04 ();
-// 0x0000026D System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass10_0::<DOColor>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass10_0_U3CDOColorU3Eb__1_m443BDCBF61E18262396FD7CCCAB8EA5224C653DC ();
-// 0x0000026E System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass11_0::.ctor()
-extern void U3CU3Ec__DisplayClass11_0__ctor_mFF37C7CB9DDFF2D79FEDE2C307994557E7403CC7 ();
-// 0x0000026F UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass11_0::<DOFade>b__0()
-extern void U3CU3Ec__DisplayClass11_0_U3CDOFadeU3Eb__0_m24EC0BECBC9CE42D544B0DA1A2610A5DF5AE8CB6 ();
-// 0x00000270 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass11_0::<DOFade>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass11_0_U3CDOFadeU3Eb__1_m580E11AA158861453455CEE077B169160022344A ();
-// 0x00000271 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass12_0::.ctor()
-extern void U3CU3Ec__DisplayClass12_0__ctor_m37609BBBCE7805314FEA1780512A34444EFFAC30 ();
-// 0x00000272 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass12_0::<DOScale>b__0()
-extern void U3CU3Ec__DisplayClass12_0_U3CDOScaleU3Eb__0_m154033992493DB776542F0C4D9DF31201DB230FD ();
-// 0x00000273 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass12_0::<DOScale>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass12_0_U3CDOScaleU3Eb__1_m6E6608DBFE9AB8B89C150C2FEECABEDC067EB020 ();
-// 0x00000274 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass13_0::.ctor()
-extern void U3CU3Ec__DisplayClass13_0__ctor_mEC3B6B763DF4E0887CCFE5EB7FE3F483F8C07979 ();
-// 0x00000275 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass13_0::<DOAnchorPos>b__0()
-extern void U3CU3Ec__DisplayClass13_0_U3CDOAnchorPosU3Eb__0_m74C05A6B7DA6E7E588B7D66913B49B7AB3041FB3 ();
-// 0x00000276 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass13_0::<DOAnchorPos>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass13_0_U3CDOAnchorPosU3Eb__1_mC775BAB0715629CA4D07582CC2CF19A1BC8FFA0B ();
-// 0x00000277 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass14_0::.ctor()
-extern void U3CU3Ec__DisplayClass14_0__ctor_m67EA9DE8A36ECA66FEE7C3C548E501E250BFDC46 ();
-// 0x00000278 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass14_0::<DOAnchorPosX>b__0()
-extern void U3CU3Ec__DisplayClass14_0_U3CDOAnchorPosXU3Eb__0_mD702D92407483FB14C76144B9087419DCBE562EA ();
-// 0x00000279 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass14_0::<DOAnchorPosX>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass14_0_U3CDOAnchorPosXU3Eb__1_m8769407CA79C59C2CBD9E162CA195DCCAC96DB1D ();
-// 0x0000027A System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass15_0::.ctor()
-extern void U3CU3Ec__DisplayClass15_0__ctor_m279D9D9F290E99D443091BEA0CEA8AEC6B00B095 ();
-// 0x0000027B UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass15_0::<DOAnchorPosY>b__0()
-extern void U3CU3Ec__DisplayClass15_0_U3CDOAnchorPosYU3Eb__0_mE6323DCC5517513C1D0B773E7D9C165CAFEE3CD2 ();
-// 0x0000027C System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass15_0::<DOAnchorPosY>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass15_0_U3CDOAnchorPosYU3Eb__1_m6D806F973A634624EDCC3FFB4D19ACEE8379767B ();
-// 0x0000027D System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass16_0::.ctor()
-extern void U3CU3Ec__DisplayClass16_0__ctor_mE670638665FE55574F902F01FCE17088CC9B51F7 ();
-// 0x0000027E UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass16_0::<DOAnchorPos3D>b__0()
-extern void U3CU3Ec__DisplayClass16_0_U3CDOAnchorPos3DU3Eb__0_mD8F4CC891541EC9D948A06094D8261EA8AD116BC ();
-// 0x0000027F System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass16_0::<DOAnchorPos3D>b__1(UnityEngine.Vector3)
-extern void U3CU3Ec__DisplayClass16_0_U3CDOAnchorPos3DU3Eb__1_m7B125E2E19261A5A069B51EE5E94702F21A80507 ();
-// 0x00000280 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass17_0::.ctor()
-extern void U3CU3Ec__DisplayClass17_0__ctor_mCD8F6C7BF95D50D747AEE173EB435EF65A689609 ();
-// 0x00000281 UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass17_0::<DOAnchorPos3DX>b__0()
-extern void U3CU3Ec__DisplayClass17_0_U3CDOAnchorPos3DXU3Eb__0_m4419AAF2DAA16C2B4BAB3ECDC0DE54FB382CA62D ();
-// 0x00000282 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass17_0::<DOAnchorPos3DX>b__1(UnityEngine.Vector3)
-extern void U3CU3Ec__DisplayClass17_0_U3CDOAnchorPos3DXU3Eb__1_m6C5D7A6C16983482442E32A16A033B0150FE0CC6 ();
-// 0x00000283 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass18_0::.ctor()
-extern void U3CU3Ec__DisplayClass18_0__ctor_m86AF170A0925E08D0A65541F5FFDF4677DC26993 ();
-// 0x00000284 UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass18_0::<DOAnchorPos3DY>b__0()
-extern void U3CU3Ec__DisplayClass18_0_U3CDOAnchorPos3DYU3Eb__0_m36926693350BD10E98C0FAB23A42BAAAD36A2493 ();
-// 0x00000285 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass18_0::<DOAnchorPos3DY>b__1(UnityEngine.Vector3)
-extern void U3CU3Ec__DisplayClass18_0_U3CDOAnchorPos3DYU3Eb__1_mA1047AB2DA90FDA989A954328B6F1CB245632267 ();
-// 0x00000286 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass19_0::.ctor()
-extern void U3CU3Ec__DisplayClass19_0__ctor_mA57B296946A78BDE4C0996F6620A6BEA7560B293 ();
-// 0x00000287 UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass19_0::<DOAnchorPos3DZ>b__0()
-extern void U3CU3Ec__DisplayClass19_0_U3CDOAnchorPos3DZU3Eb__0_mF1D595979B05ADF33616C34C354882C41849573A ();
-// 0x00000288 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass19_0::<DOAnchorPos3DZ>b__1(UnityEngine.Vector3)
-extern void U3CU3Ec__DisplayClass19_0_U3CDOAnchorPos3DZU3Eb__1_m807CF2B0A4B3E80FBB9AF6B1EB052C81287C638A ();
-// 0x00000289 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass20_0::.ctor()
-extern void U3CU3Ec__DisplayClass20_0__ctor_mDF4289D1B1D2AE224E8B9C38ACE5AC948B7E02FC ();
-// 0x0000028A UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass20_0::<DOAnchorMax>b__0()
-extern void U3CU3Ec__DisplayClass20_0_U3CDOAnchorMaxU3Eb__0_m4793787A220BB6883365AAB5D49C15FCC3603437 ();
-// 0x0000028B System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass20_0::<DOAnchorMax>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass20_0_U3CDOAnchorMaxU3Eb__1_mD4F8D97C6800C59B301EEF002B8AD3E159800DC7 ();
-// 0x0000028C System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass21_0::.ctor()
-extern void U3CU3Ec__DisplayClass21_0__ctor_mCF9593E6690F3231C205ED9D783D2A7B7FDCDC39 ();
-// 0x0000028D UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass21_0::<DOAnchorMin>b__0()
-extern void U3CU3Ec__DisplayClass21_0_U3CDOAnchorMinU3Eb__0_mD3E3F3E0E5AF777235F92F8E889792A48F7D6D39 ();
-// 0x0000028E System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass21_0::<DOAnchorMin>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass21_0_U3CDOAnchorMinU3Eb__1_m3FCAFBC63C0B808C424CBDEFBCA43E384278F078 ();
-// 0x0000028F System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass22_0::.ctor()
-extern void U3CU3Ec__DisplayClass22_0__ctor_mA36790CF12C557DCAE53E28D7F414FEC023EAE31 ();
-// 0x00000290 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass22_0::<DOPivot>b__0()
-extern void U3CU3Ec__DisplayClass22_0_U3CDOPivotU3Eb__0_m657FF3EF015F8C24EB07CAD829F7D7FDC79FE16F ();
-// 0x00000291 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass22_0::<DOPivot>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass22_0_U3CDOPivotU3Eb__1_mE61802FBC7AFA9C5F4C096B11AFE938EBDDE8FAA ();
-// 0x00000292 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass23_0::.ctor()
-extern void U3CU3Ec__DisplayClass23_0__ctor_mA35A93D158559A282A5188A97BCCA9220AF67370 ();
-// 0x00000293 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass23_0::<DOPivotX>b__0()
-extern void U3CU3Ec__DisplayClass23_0_U3CDOPivotXU3Eb__0_m4083146BB0967165276D99BCF35C2E61CACE3E8B ();
-// 0x00000294 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass23_0::<DOPivotX>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass23_0_U3CDOPivotXU3Eb__1_m6190029053544AA7B28529A6D76199BEB5013BBA ();
-// 0x00000295 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass24_0::.ctor()
-extern void U3CU3Ec__DisplayClass24_0__ctor_mEF252993D9AFCE312A8CD692AB8B341B0581798F ();
-// 0x00000296 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass24_0::<DOPivotY>b__0()
-extern void U3CU3Ec__DisplayClass24_0_U3CDOPivotYU3Eb__0_m6E0C3C507A99950035716FB3D920DA38FD6A52AB ();
-// 0x00000297 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass24_0::<DOPivotY>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass24_0_U3CDOPivotYU3Eb__1_m5C473C0B5F6E0D644CBD57C2F92031C6144E4C95 ();
-// 0x00000298 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass25_0::.ctor()
-extern void U3CU3Ec__DisplayClass25_0__ctor_mADF6707C33AE95BE5459C995658C8CB66D3B5E68 ();
-// 0x00000299 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass25_0::<DOSizeDelta>b__0()
-extern void U3CU3Ec__DisplayClass25_0_U3CDOSizeDeltaU3Eb__0_mAB34EEC0EF3CB109FC204F04F56B9EE5ED83EA7C ();
-// 0x0000029A System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass25_0::<DOSizeDelta>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass25_0_U3CDOSizeDeltaU3Eb__1_m8B501473D4692E82386DBB0B1177501BC7B2CE26 ();
-// 0x0000029B System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass26_0::.ctor()
-extern void U3CU3Ec__DisplayClass26_0__ctor_m739B5C4A5F9226F99D697145E1264BEB7C51E3FE ();
-// 0x0000029C UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass26_0::<DOPunchAnchorPos>b__0()
-extern void U3CU3Ec__DisplayClass26_0_U3CDOPunchAnchorPosU3Eb__0_mF3376BA94ED3378565749B29617B355427895913 ();
-// 0x0000029D System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass26_0::<DOPunchAnchorPos>b__1(UnityEngine.Vector3)
-extern void U3CU3Ec__DisplayClass26_0_U3CDOPunchAnchorPosU3Eb__1_mD796519764D5AFA3E5E3ADF9DEE0CCB1E038314A ();
-// 0x0000029E System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass27_0::.ctor()
-extern void U3CU3Ec__DisplayClass27_0__ctor_m27FE3BB51DEF6D4EF9440F1784A6223FDEEFBE09 ();
-// 0x0000029F UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass27_0::<DOShakeAnchorPos>b__0()
-extern void U3CU3Ec__DisplayClass27_0_U3CDOShakeAnchorPosU3Eb__0_mF0A138BBFFEBD350A7A798C3CE1A6BAC8A12AAEC ();
-// 0x000002A0 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass27_0::<DOShakeAnchorPos>b__1(UnityEngine.Vector3)
-extern void U3CU3Ec__DisplayClass27_0_U3CDOShakeAnchorPosU3Eb__1_mD7C8B1865C3264C5A26A46DC1D818EAAD3811F5C ();
-// 0x000002A1 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass28_0::.ctor()
-extern void U3CU3Ec__DisplayClass28_0__ctor_m0749B705541B7643446DDC13757AB711FD6BA4EE ();
-// 0x000002A2 UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass28_0::<DOShakeAnchorPos>b__0()
-extern void U3CU3Ec__DisplayClass28_0_U3CDOShakeAnchorPosU3Eb__0_m937214C17C3B8994C19B4BF1FA11854C23805FE1 ();
-// 0x000002A3 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass28_0::<DOShakeAnchorPos>b__1(UnityEngine.Vector3)
-extern void U3CU3Ec__DisplayClass28_0_U3CDOShakeAnchorPosU3Eb__1_m8ECF7A3C7EEB609D3120E803190A59D791FEAABA ();
-// 0x000002A4 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::.ctor()
-extern void U3CU3Ec__DisplayClass29_0__ctor_m947221A2C6C3E7E7B6CF8BD5049E6F6156A220DE ();
-// 0x000002A5 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__0()
-extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__0_m666972BFD02D183E9CD1A2802C99C8191CBBA172 ();
-// 0x000002A6 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__1_m2E0B34BA143754440C4D00A44A562E0081EE8E89 ();
-// 0x000002A7 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__2()
-extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__2_m3B1ED4F1B580A89FD256913A9E8ADB05D37A1F59 ();
-// 0x000002A8 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__3()
-extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__3_mD88B3091CB8ABE147ABBD65A5C76D4786611715E ();
-// 0x000002A9 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__4(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__4_m3D79AB9382A23E9675B92DEADD0EF7380D4DD3D4 ();
-// 0x000002AA System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__5()
-extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__5_m3A622CEE4C7EE2DD110F96D1D729246009B9C85B ();
-// 0x000002AB System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass30_0::.ctor()
-extern void U3CU3Ec__DisplayClass30_0__ctor_m03D1ABAB0A38CCE0780692DE6D93AF76F9C1EE44 ();
-// 0x000002AC UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass30_0::<DONormalizedPos>b__0()
-extern void U3CU3Ec__DisplayClass30_0_U3CDONormalizedPosU3Eb__0_m761B696496A585F9B0EA0A5D15A68CDF0F42E2F0 ();
-// 0x000002AD System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass30_0::<DONormalizedPos>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass30_0_U3CDONormalizedPosU3Eb__1_m0CDB4E0C9F474A8EAA81F963149AF56DC17BD6BF ();
-// 0x000002AE System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass31_0::.ctor()
-extern void U3CU3Ec__DisplayClass31_0__ctor_m2F12269007BF6FE3291F4FEF4A2FEB1976F3BB62 ();
-// 0x000002AF System.Single DG.Tweening.DOTweenModuleUI_<>c__DisplayClass31_0::<DOHorizontalNormalizedPos>b__0()
-extern void U3CU3Ec__DisplayClass31_0_U3CDOHorizontalNormalizedPosU3Eb__0_mF10881E3C73606BC0CC8612F300827EFA2F9421A ();
-// 0x000002B0 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass31_0::<DOHorizontalNormalizedPos>b__1(System.Single)
-extern void U3CU3Ec__DisplayClass31_0_U3CDOHorizontalNormalizedPosU3Eb__1_mB241BF3812019CDF5065B8EFF948E109024906E5 ();
-// 0x000002B1 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass32_0::.ctor()
-extern void U3CU3Ec__DisplayClass32_0__ctor_mAEFE6D86AB20D7486EDFA2FBC5AED13570E20F43 ();
-// 0x000002B2 System.Single DG.Tweening.DOTweenModuleUI_<>c__DisplayClass32_0::<DOVerticalNormalizedPos>b__0()
-extern void U3CU3Ec__DisplayClass32_0_U3CDOVerticalNormalizedPosU3Eb__0_mEA15A9439D9B20F844F994FB19D718EE44E37429 ();
-// 0x000002B3 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass32_0::<DOVerticalNormalizedPos>b__1(System.Single)
-extern void U3CU3Ec__DisplayClass32_0_U3CDOVerticalNormalizedPosU3Eb__1_m21343C52B802215FED725F28ABDB0CE1B95CB0AC ();
-// 0x000002B4 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass33_0::.ctor()
-extern void U3CU3Ec__DisplayClass33_0__ctor_m0696F3B811BADDC612F4542E58E1E66D128D50F1 ();
-// 0x000002B5 System.Single DG.Tweening.DOTweenModuleUI_<>c__DisplayClass33_0::<DOValue>b__0()
-extern void U3CU3Ec__DisplayClass33_0_U3CDOValueU3Eb__0_mDF51D8475A640B2843B6560D25B5D0DA6D00AF9E ();
-// 0x000002B6 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass33_0::<DOValue>b__1(System.Single)
-extern void U3CU3Ec__DisplayClass33_0_U3CDOValueU3Eb__1_m5BBCAC5F25C4D6080CFCF57EB6674FB5D1D4A4DD ();
-// 0x000002B7 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass34_0::.ctor()
-extern void U3CU3Ec__DisplayClass34_0__ctor_mEDF045706162E16509229F389B46C7BA17394D9C ();
-// 0x000002B8 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass34_0::<DOColor>b__0()
-extern void U3CU3Ec__DisplayClass34_0_U3CDOColorU3Eb__0_m84CB93B80C9F53FB9D43DF6B432D6F1A706B5DCB ();
-// 0x000002B9 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass34_0::<DOColor>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass34_0_U3CDOColorU3Eb__1_m788D00617ABD0E5DFB574A47BB3AD963FEE9F16E ();
-// 0x000002BA System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass35_0::.ctor()
-extern void U3CU3Ec__DisplayClass35_0__ctor_m9FD740E362DCC48E7BD9D7AE5ECBCC3E43388C9D ();
-// 0x000002BB System.Int32 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass35_0::<DOCounter>b__0()
-extern void U3CU3Ec__DisplayClass35_0_U3CDOCounterU3Eb__0_m8E958A032ED76D1ABFBB0CC1ADA05E5E0F04FC20 ();
-// 0x000002BC System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass35_0::<DOCounter>b__1(System.Int32)
-extern void U3CU3Ec__DisplayClass35_0_U3CDOCounterU3Eb__1_m1229BCB1349621EBDF1E85929F5834E27D72EBCD ();
-// 0x000002BD System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass36_0::.ctor()
-extern void U3CU3Ec__DisplayClass36_0__ctor_m1C6DBE0C109255EC8DB7EF1D9DC96AFC25EE1534 ();
-// 0x000002BE UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass36_0::<DOFade>b__0()
-extern void U3CU3Ec__DisplayClass36_0_U3CDOFadeU3Eb__0_m0E974078AA51392F9B2F13D291E5E57BA14188CC ();
-// 0x000002BF System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass36_0::<DOFade>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass36_0_U3CDOFadeU3Eb__1_m794BE13000F3747BBE5C768CFD317242C614DDB7 ();
-// 0x000002C0 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass37_0::.ctor()
-extern void U3CU3Ec__DisplayClass37_0__ctor_mA6A78E6BA75EC11AF74C18ED8E5C9565575031F7 ();
-// 0x000002C1 System.String DG.Tweening.DOTweenModuleUI_<>c__DisplayClass37_0::<DOText>b__0()
-extern void U3CU3Ec__DisplayClass37_0_U3CDOTextU3Eb__0_mD143685572AC22B0B4C884C29F440FD7F76D18C1 ();
-// 0x000002C2 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass37_0::<DOText>b__1(System.String)
-extern void U3CU3Ec__DisplayClass37_0_U3CDOTextU3Eb__1_m78502B08AADA48FCA7C6791831DE20C2EB1B3B9D ();
-// 0x000002C3 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass38_0::.ctor()
-extern void U3CU3Ec__DisplayClass38_0__ctor_m66A09CEBC52DE07C1D50D7B88D64AD0E268CA295 ();
-// 0x000002C4 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass38_0::<DOBlendableColor>b__0()
-extern void U3CU3Ec__DisplayClass38_0_U3CDOBlendableColorU3Eb__0_m5F023AA6E390243271D28465DBA5C741CE266450 ();
-// 0x000002C5 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass38_0::<DOBlendableColor>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass38_0_U3CDOBlendableColorU3Eb__1_m713281AFFE3CA99B69CAE844B7EEB8883DDBE8EB ();
-// 0x000002C6 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass39_0::.ctor()
-extern void U3CU3Ec__DisplayClass39_0__ctor_mB38B5B1876CD03E6025C16B11EAD4B328BB07E59 ();
-// 0x000002C7 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass39_0::<DOBlendableColor>b__0()
-extern void U3CU3Ec__DisplayClass39_0_U3CDOBlendableColorU3Eb__0_m038DCA3479DD16455C79432B77A7044FBDC39948 ();
-// 0x000002C8 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass39_0::<DOBlendableColor>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass39_0_U3CDOBlendableColorU3Eb__1_mB09861A4718E374CC6758B7C65213814FF5610E4 ();
-// 0x000002C9 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass40_0::.ctor()
-extern void U3CU3Ec__DisplayClass40_0__ctor_mD773616857E0E577F59FFDC4E6118336C27AF59E ();
-// 0x000002CA UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass40_0::<DOBlendableColor>b__0()
-extern void U3CU3Ec__DisplayClass40_0_U3CDOBlendableColorU3Eb__0_m3B35E4644C4114D2A02539738B653A8FDA09212B ();
-// 0x000002CB System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass40_0::<DOBlendableColor>b__1(UnityEngine.Color)
-extern void U3CU3Ec__DisplayClass40_0_U3CDOBlendableColorU3Eb__1_m590C89402F7307E38B48CF20810CD1CE043E7CD1 ();
-// 0x000002CC DG.Tweening.Sequence DG.Tweening.DOTweenModuleUnityVersion::DOGradientColor(UnityEngine.Material,UnityEngine.Gradient,System.Single)
-extern void DOTweenModuleUnityVersion_DOGradientColor_m2481629D3A7249FF88BBA02967ACC65DE4B3BF1A ();
-// 0x000002CD DG.Tweening.Sequence DG.Tweening.DOTweenModuleUnityVersion::DOGradientColor(UnityEngine.Material,UnityEngine.Gradient,System.String,System.Single)
-extern void DOTweenModuleUnityVersion_DOGradientColor_m442F630721A1EB3B66DF29C18A2AEAF3B521D7D4 ();
-// 0x000002CE UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForCompletion(DG.Tweening.Tween,System.Boolean)
-extern void DOTweenModuleUnityVersion_WaitForCompletion_m088FEB04A09709E31A69211AB9DE0AEC43B95543 ();
-// 0x000002CF UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForRewind(DG.Tweening.Tween,System.Boolean)
-extern void DOTweenModuleUnityVersion_WaitForRewind_mD4A412B8E08D883BE8B5B92987FA63E06ABD0526 ();
-// 0x000002D0 UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForKill(DG.Tweening.Tween,System.Boolean)
-extern void DOTweenModuleUnityVersion_WaitForKill_m1569FF0CBF305C3C6EC2C68716FBF38B88FF459F ();
-// 0x000002D1 UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForElapsedLoops(DG.Tweening.Tween,System.Int32,System.Boolean)
-extern void DOTweenModuleUnityVersion_WaitForElapsedLoops_m1778D8A9ADF3F4FFA79E3EBAB6435C641A78E72D ();
-// 0x000002D2 UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForPosition(DG.Tweening.Tween,System.Single,System.Boolean)
-extern void DOTweenModuleUnityVersion_WaitForPosition_mED12B668D115E6AD9AFDBB6105F79EF7ECA81940 ();
-// 0x000002D3 UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForStart(DG.Tweening.Tween,System.Boolean)
-extern void DOTweenModuleUnityVersion_WaitForStart_mDF0DA79B71A0C48B7B9AB4357B7972EBA0A16342 ();
-// 0x000002D4 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUnityVersion::DOOffset(UnityEngine.Material,UnityEngine.Vector2,System.Int32,System.Single)
-extern void DOTweenModuleUnityVersion_DOOffset_mA0198BD6CDD74693047812B24DE55E63AC62AEE3 ();
-// 0x000002D5 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUnityVersion::DOTiling(UnityEngine.Material,UnityEngine.Vector2,System.Int32,System.Single)
-extern void DOTweenModuleUnityVersion_DOTiling_mCECBD1E9F943E2044524759B9C3701C07139BC60 ();
-// 0x000002D6 System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForCompletion(DG.Tweening.Tween)
-extern void DOTweenModuleUnityVersion_AsyncWaitForCompletion_mB902946F8997751FD34B45C02072CD521D2B488D ();
-// 0x000002D7 System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForRewind(DG.Tweening.Tween)
-extern void DOTweenModuleUnityVersion_AsyncWaitForRewind_m0A51B9394F968A1AC37304A430D241358916C7A9 ();
-// 0x000002D8 System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForKill(DG.Tweening.Tween)
-extern void DOTweenModuleUnityVersion_AsyncWaitForKill_mC24606201524AB6EEDA13517713DCCDEE84B683A ();
-// 0x000002D9 System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForElapsedLoops(DG.Tweening.Tween,System.Int32)
-extern void DOTweenModuleUnityVersion_AsyncWaitForElapsedLoops_mCC2A02BF06D5EBFD0BFE2CD8904D218375DBBBE2 ();
-// 0x000002DA System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForPosition(DG.Tweening.Tween,System.Single)
-extern void DOTweenModuleUnityVersion_AsyncWaitForPosition_m8ACE33C300180234AA183ACC96518425BD77E3F8 ();
-// 0x000002DB System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForStart(DG.Tweening.Tween)
-extern void DOTweenModuleUnityVersion_AsyncWaitForStart_m5C7F5659DDC019416014E896836394EDE186F2E2 ();
-// 0x000002DC System.Void DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass8_0::.ctor()
-extern void U3CU3Ec__DisplayClass8_0__ctor_m6F9D103276662BC49FE1ED157BE9C581A9363319 ();
-// 0x000002DD UnityEngine.Vector2 DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass8_0::<DOOffset>b__0()
-extern void U3CU3Ec__DisplayClass8_0_U3CDOOffsetU3Eb__0_m8C3BD8E42C1FDD4F8C07E91DBA4E0EF235953798 ();
-// 0x000002DE System.Void DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass8_0::<DOOffset>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass8_0_U3CDOOffsetU3Eb__1_m35102A9B07D6AA99A40902529D951CEFDFE5FA55 ();
-// 0x000002DF System.Void DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass9_0::.ctor()
-extern void U3CU3Ec__DisplayClass9_0__ctor_mC70A530B3CAA981F3C397D1542383389796A3422 ();
-// 0x000002E0 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass9_0::<DOTiling>b__0()
-extern void U3CU3Ec__DisplayClass9_0_U3CDOTilingU3Eb__0_mD661636986CCD0D6637C7954BE9011DFCC662DCE ();
-// 0x000002E1 System.Void DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass9_0::<DOTiling>b__1(UnityEngine.Vector2)
-extern void U3CU3Ec__DisplayClass9_0_U3CDOTilingU3Eb__1_mE5BB70F0F913CEF02333C55808F5FB16BAB60CF1 ();
-// 0x000002E2 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForCompletion>d__10::MoveNext()
-extern void U3CAsyncWaitForCompletionU3Ed__10_MoveNext_m19986616949ED62423EDBE99F4DAEB70FDD70C3D_AdjustorThunk ();
-// 0x000002E3 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForCompletion>d__10::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
-extern void U3CAsyncWaitForCompletionU3Ed__10_SetStateMachine_mFA48688CDBEE844B795981A009A54F2B38F136F9_AdjustorThunk ();
-// 0x000002E4 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForRewind>d__11::MoveNext()
-extern void U3CAsyncWaitForRewindU3Ed__11_MoveNext_mEF162B37908B99CFF948BD2617E73A362A6A2004_AdjustorThunk ();
-// 0x000002E5 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForRewind>d__11::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
-extern void U3CAsyncWaitForRewindU3Ed__11_SetStateMachine_mDD173C965929C8DC333851E28ADCAAB305681CBA_AdjustorThunk ();
-// 0x000002E6 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForKill>d__12::MoveNext()
-extern void U3CAsyncWaitForKillU3Ed__12_MoveNext_m05EA91DC717412C1F74FC0A58120B189AB135C4A_AdjustorThunk ();
-// 0x000002E7 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForKill>d__12::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
-extern void U3CAsyncWaitForKillU3Ed__12_SetStateMachine_m765F310D1CF6A33B443185D95138C5C3E6798C6A_AdjustorThunk ();
-// 0x000002E8 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForElapsedLoops>d__13::MoveNext()
-extern void U3CAsyncWaitForElapsedLoopsU3Ed__13_MoveNext_m09697E4CFC135C583A20921B72A654D2554C62E9_AdjustorThunk ();
-// 0x000002E9 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForElapsedLoops>d__13::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
-extern void U3CAsyncWaitForElapsedLoopsU3Ed__13_SetStateMachine_m68993F95BF124F3B6F3ACF8C16F50F0EEB4EEA26_AdjustorThunk ();
-// 0x000002EA System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForPosition>d__14::MoveNext()
-extern void U3CAsyncWaitForPositionU3Ed__14_MoveNext_m13A4D7405F3CEFA4E0A6CCCD3C3B4A51968F5718_AdjustorThunk ();
-// 0x000002EB System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForPosition>d__14::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
-extern void U3CAsyncWaitForPositionU3Ed__14_SetStateMachine_m0B4D683822C29D1CF7A86766AA82B51C5DA55D0C_AdjustorThunk ();
-// 0x000002EC System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForStart>d__15::MoveNext()
-extern void U3CAsyncWaitForStartU3Ed__15_MoveNext_m791B08379C3D728FE1118238797F3CB237C1D1B2_AdjustorThunk ();
-// 0x000002ED System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForStart>d__15::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
-extern void U3CAsyncWaitForStartU3Ed__15_SetStateMachine_m0AA0EC0DA8DE0C4C885AFCF3414300244E13CD6B_AdjustorThunk ();
-// 0x000002EE System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForCompletion::get_keepWaiting()
-extern void WaitForCompletion_get_keepWaiting_mF0E6ED9B79F7B3137E81D73BDCB871A7FFDD427E ();
-// 0x000002EF System.Void DG.Tweening.DOTweenCYInstruction_WaitForCompletion::.ctor(DG.Tweening.Tween)
-extern void WaitForCompletion__ctor_m7776A76A217F26D17792AAD45969CDBC5664CD94 ();
-// 0x000002F0 System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForRewind::get_keepWaiting()
-extern void WaitForRewind_get_keepWaiting_m72AB45283B51A6B583C8297262FD6D93E380B729 ();
-// 0x000002F1 System.Void DG.Tweening.DOTweenCYInstruction_WaitForRewind::.ctor(DG.Tweening.Tween)
-extern void WaitForRewind__ctor_mA04F7E1D6B5FD87FE5E5CD1706B199C371BB6444 ();
-// 0x000002F2 System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForKill::get_keepWaiting()
-extern void WaitForKill_get_keepWaiting_m9D5736D3C4B308CC106649597BBF5B591C5128FA ();
-// 0x000002F3 System.Void DG.Tweening.DOTweenCYInstruction_WaitForKill::.ctor(DG.Tweening.Tween)
-extern void WaitForKill__ctor_m06E1809436484E10B0B514B8F593D8AD5FD1288E ();
-// 0x000002F4 System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForElapsedLoops::get_keepWaiting()
-extern void WaitForElapsedLoops_get_keepWaiting_mBADBF1056A0555A2002FEE28B0F8C11081D4CD17 ();
-// 0x000002F5 System.Void DG.Tweening.DOTweenCYInstruction_WaitForElapsedLoops::.ctor(DG.Tweening.Tween,System.Int32)
-extern void WaitForElapsedLoops__ctor_mB2E48FE099278BC6035ECDDFF7058119A1CBB692 ();
-// 0x000002F6 System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForPosition::get_keepWaiting()
-extern void WaitForPosition_get_keepWaiting_m1EDE94387F740F202869EB4B0F5A26E0A6942CE7 ();
-// 0x000002F7 System.Void DG.Tweening.DOTweenCYInstruction_WaitForPosition::.ctor(DG.Tweening.Tween,System.Single)
-extern void WaitForPosition__ctor_m91EA36AE55FB50AA7424FF345FCECD9B145EAC53 ();
-// 0x000002F8 System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForStart::get_keepWaiting()
-extern void WaitForStart_get_keepWaiting_mB883320436C331DFF16A1C44A7F15DD913F3A276 ();
-// 0x000002F9 System.Void DG.Tweening.DOTweenCYInstruction_WaitForStart::.ctor(DG.Tweening.Tween)
-extern void WaitForStart__ctor_m14BC2358012D948605484214A1C77409082EBBF5 ();
-// 0x000002FA System.Void DG.Tweening.DOTweenModuleUtils::Init()
-extern void DOTweenModuleUtils_Init_mD1FDBB7E353A91D49F518C9E053F0CD77814D0CD ();
-// 0x000002FB System.Void DG.Tweening.DOTweenModuleUtils::Preserver()
-extern void DOTweenModuleUtils_Preserver_mA1D92B9161C90E3558CF28A7AC5DB75098605201 ();
-// 0x000002FC System.Void DG.Tweening.DOTweenModuleUtils_Physics::SetOrientationOnPath(DG.Tweening.Plugins.Options.PathOptions,DG.Tweening.Tween,UnityEngine.Quaternion,UnityEngine.Transform)
-extern void Physics_SetOrientationOnPath_mDB3D488E218E259EFF57A11D1BE4EBAC6DD81C8B ();
-// 0x000002FD System.Boolean DG.Tweening.DOTweenModuleUtils_Physics::HasRigidbody2D(UnityEngine.Component)
-extern void Physics_HasRigidbody2D_mC466D2DF937DC5188F923D116D8BBA0DF9C9B256 ();
-// 0x000002FE System.Boolean DG.Tweening.DOTweenModuleUtils_Physics::HasRigidbody(UnityEngine.Component)
-extern void Physics_HasRigidbody_m8BE432ECF97A79843D7D4969D4FF4AFE2D291100 ();
-// 0x000002FF DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModuleUtils_Physics::CreateDOTweenPathTween(UnityEngine.MonoBehaviour,System.Boolean,System.Boolean,DG.Tweening.Plugins.Core.PathCore.Path,System.Single,DG.Tweening.PathMode)
-extern void Physics_CreateDOTweenPathTween_mA90F09CAFFEFF7F4B9B1A756179E89EBFBA70E5D ();
+extern void Timer_Update_m83E66858365EFABE416BB61FD85B62EE15EEE7DB (void);
+// 0x0000001E System.Void TimerExtensions::AttachTimer(UnityEngine.MonoBehaviour,System.Single,System.Action,System.Action`1<System.Single>,System.Boolean,System.Boolean)
+extern void TimerExtensions_AttachTimer_m60F7AC8087622148BA4F9AA974D32FD7F9EA6234 (void);
+// 0x0000001F System.Void UnityTimer.Examples.TestTimerBehaviour::Awake()
+extern void TestTimerBehaviour_Awake_m4065C7B30E3278C750DCAC6B13E88256C3255788 (void);
+// 0x00000020 System.Void UnityTimer.Examples.TestTimerBehaviour::ResetState()
+extern void TestTimerBehaviour_ResetState_m41081251FBF21D6E0D90E33D45508544C1CB503C (void);
+// 0x00000021 System.Void UnityTimer.Examples.TestTimerBehaviour::StartTestTimer()
+extern void TestTimerBehaviour_StartTestTimer_m73F425B0F344FBEE90126DD1EC068C8AFBA2EA96 (void);
+// 0x00000022 System.Void UnityTimer.Examples.TestTimerBehaviour::CancelTestTimer()
+extern void TestTimerBehaviour_CancelTestTimer_m60A8537B83D8A8BEE3783EEE5C6CD63879E26652 (void);
+// 0x00000023 System.Void UnityTimer.Examples.TestTimerBehaviour::PauseTestTimer()
+extern void TestTimerBehaviour_PauseTestTimer_m0AA29F645BAABF2962CF52B1422FAFCB516BBC6C (void);
+// 0x00000024 System.Void UnityTimer.Examples.TestTimerBehaviour::ResumeTestTimer()
+extern void TestTimerBehaviour_ResumeTestTimer_m46C52AB9DB9B69AD486545B1E4DC825C725C3C71 (void);
+// 0x00000025 System.Void UnityTimer.Examples.TestTimerBehaviour::Update()
+extern void TestTimerBehaviour_Update_mA224475A323D0AD411A63BFB3CE675044C4518B7 (void);
+// 0x00000026 System.Boolean UnityTimer.Examples.TestTimerBehaviour::ShouldShowRestartText()
+extern void TestTimerBehaviour_ShouldShowRestartText_mB239DA0236F4FD100F87A93F509EB3CDB8811643 (void);
+// 0x00000027 System.Single UnityTimer.Examples.TestTimerBehaviour::GetDurationValue()
+extern void TestTimerBehaviour_GetDurationValue_mF16B06D295DC161683B5C9F865AA159E709A755D (void);
+// 0x00000028 System.Void UnityTimer.Examples.TestTimerBehaviour::.ctor()
+extern void TestTimerBehaviour__ctor_m1689D24455DAD85196BF148E6F58564EF550D02A (void);
+// 0x00000029 System.Void UnityTimer.Examples.TestTimerBehaviour::<StartTestTimer>b__23_0()
+extern void TestTimerBehaviour_U3CStartTestTimerU3Eb__23_0_m83D6D0192054B06E9057D24C51064D4567289E12 (void);
+// 0x0000002A System.Void UnityTimer.Examples.TestTimerBehaviour::<StartTestTimer>b__23_1(System.Single)
+extern void TestTimerBehaviour_U3CStartTestTimerU3Eb__23_1_m864BEAD3F443D46F963F5BCEB521E3C29957A48B (void);
+// 0x0000002B System.Boolean LitJson.IJsonWrapper::get_IsArray()
+// 0x0000002C System.Boolean LitJson.IJsonWrapper::get_IsBoolean()
+// 0x0000002D System.Boolean LitJson.IJsonWrapper::get_IsDouble()
+// 0x0000002E System.Boolean LitJson.IJsonWrapper::get_IsInt()
+// 0x0000002F System.Boolean LitJson.IJsonWrapper::get_IsLong()
+// 0x00000030 System.Boolean LitJson.IJsonWrapper::get_IsObject()
+// 0x00000031 System.Boolean LitJson.IJsonWrapper::get_IsString()
+// 0x00000032 System.Boolean LitJson.IJsonWrapper::GetBoolean()
+// 0x00000033 System.Double LitJson.IJsonWrapper::GetDouble()
+// 0x00000034 System.Int32 LitJson.IJsonWrapper::GetInt()
+// 0x00000035 LitJson.JsonType LitJson.IJsonWrapper::GetJsonType()
+// 0x00000036 System.Int64 LitJson.IJsonWrapper::GetLong()
+// 0x00000037 System.String LitJson.IJsonWrapper::GetString()
+// 0x00000038 System.Void LitJson.IJsonWrapper::SetBoolean(System.Boolean)
+// 0x00000039 System.Void LitJson.IJsonWrapper::SetDouble(System.Double)
+// 0x0000003A System.Void LitJson.IJsonWrapper::SetInt(System.Int32)
+// 0x0000003B System.Void LitJson.IJsonWrapper::SetJsonType(LitJson.JsonType)
+// 0x0000003C System.Void LitJson.IJsonWrapper::SetLong(System.Int64)
+// 0x0000003D System.Void LitJson.IJsonWrapper::SetString(System.String)
+// 0x0000003E System.String LitJson.IJsonWrapper::ToJson()
+// 0x0000003F System.Void LitJson.IJsonWrapper::ToJson(LitJson.JsonWriter)
+// 0x00000040 System.Int32 LitJson.JsonData::get_Count()
+extern void JsonData_get_Count_m2F3E9E6581B891219D52DEAD5DEB076798BDFF49 (void);
+// 0x00000041 System.Boolean LitJson.JsonData::get_IsArray()
+extern void JsonData_get_IsArray_mA419B0FAA9C5085755C937C33EE6694E1E51E5C3 (void);
+// 0x00000042 System.Boolean LitJson.JsonData::get_IsBoolean()
+extern void JsonData_get_IsBoolean_m33D12D78BE0B9D39D92ADE8540AA4B13CB8743F4 (void);
+// 0x00000043 System.Boolean LitJson.JsonData::get_IsDouble()
+extern void JsonData_get_IsDouble_mA9244C1BCB5CF7A979E853374CBD51F186F2C133 (void);
+// 0x00000044 System.Boolean LitJson.JsonData::get_IsInt()
+extern void JsonData_get_IsInt_mA9AFAF09F63039DA8367E4C19F73DAB23E7181F9 (void);
+// 0x00000045 System.Boolean LitJson.JsonData::get_IsLong()
+extern void JsonData_get_IsLong_mFEB4DDF7D776E292E2B6AD55F7C63D16CBDD6793 (void);
+// 0x00000046 System.Boolean LitJson.JsonData::get_IsObject()
+extern void JsonData_get_IsObject_m6FB5A0E6EF2A1BB8159F9C7C12693E3CDEA37569 (void);
+// 0x00000047 System.Boolean LitJson.JsonData::get_IsString()
+extern void JsonData_get_IsString_mD21CF6D2A0F8DA93D463097D89175CAE79A0BBA3 (void);
+// 0x00000048 System.Collections.Generic.ICollection`1<System.String> LitJson.JsonData::get_Keys()
+extern void JsonData_get_Keys_m325A141DAD8481B33606E25FBF3A54241D1D6E9F (void);
+// 0x00000049 System.Boolean LitJson.JsonData::ContainsKey(System.String)
+extern void JsonData_ContainsKey_mAEBA367E3085449005B5D0782B40A45905B84782 (void);
+// 0x0000004A System.Int32 LitJson.JsonData::System.Collections.ICollection.get_Count()
+extern void JsonData_System_Collections_ICollection_get_Count_m87A008E85583C75B45E6E5000679B876E98213B2 (void);
+// 0x0000004B System.Boolean LitJson.JsonData::System.Collections.ICollection.get_IsSynchronized()
+extern void JsonData_System_Collections_ICollection_get_IsSynchronized_m1A5AE1DF64C0AA10D218D7373FD82112F5FA72EE (void);
+// 0x0000004C System.Object LitJson.JsonData::System.Collections.ICollection.get_SyncRoot()
+extern void JsonData_System_Collections_ICollection_get_SyncRoot_mDE089CE7CE9B56986B157633B9FAFEB0622B72A7 (void);
+// 0x0000004D System.Boolean LitJson.JsonData::System.Collections.IDictionary.get_IsFixedSize()
+extern void JsonData_System_Collections_IDictionary_get_IsFixedSize_mFCEB74229A55A30ED927CC8564FED25BAF28028D (void);
+// 0x0000004E System.Boolean LitJson.JsonData::System.Collections.IDictionary.get_IsReadOnly()
+extern void JsonData_System_Collections_IDictionary_get_IsReadOnly_mB56231E6C94D7013CCD0BB01EFE9F1EA95039191 (void);
+// 0x0000004F System.Collections.ICollection LitJson.JsonData::System.Collections.IDictionary.get_Keys()
+extern void JsonData_System_Collections_IDictionary_get_Keys_m9B311EBA6973E7BEA19E86BBD4ABAEF4ECD07D96 (void);
+// 0x00000050 System.Collections.ICollection LitJson.JsonData::System.Collections.IDictionary.get_Values()
+extern void JsonData_System_Collections_IDictionary_get_Values_m88E4834DF754E1FEAEE86A509455E2D98AEE0253 (void);
+// 0x00000051 System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsArray()
+extern void JsonData_LitJson_IJsonWrapper_get_IsArray_m356D4549F4C06AC06B8FA795229FD38935C02290 (void);
+// 0x00000052 System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsBoolean()
+extern void JsonData_LitJson_IJsonWrapper_get_IsBoolean_mC5CD7E60D8FA81FA81FCDB81C4CF4226D4CB9575 (void);
+// 0x00000053 System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsDouble()
+extern void JsonData_LitJson_IJsonWrapper_get_IsDouble_m92C66CA5962F9979EB76223A74E06F64EC951C09 (void);
+// 0x00000054 System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsInt()
+extern void JsonData_LitJson_IJsonWrapper_get_IsInt_mD14CA665655275A178C8A47E8D218BDC29DD8430 (void);
+// 0x00000055 System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsLong()
+extern void JsonData_LitJson_IJsonWrapper_get_IsLong_m1B7168F00F810A6DA504AEB5AF00842704075D90 (void);
+// 0x00000056 System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsObject()
+extern void JsonData_LitJson_IJsonWrapper_get_IsObject_m5135F109ED61D8FA1E1053AF3018501B33C394BB (void);
+// 0x00000057 System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.get_IsString()
+extern void JsonData_LitJson_IJsonWrapper_get_IsString_mE25FEF0239ABB70817E9E4757C1A913A584BF900 (void);
+// 0x00000058 System.Boolean LitJson.JsonData::System.Collections.IList.get_IsFixedSize()
+extern void JsonData_System_Collections_IList_get_IsFixedSize_m50DEA0996CE4B26BE7EA7B6302035C85C0CB4F58 (void);
+// 0x00000059 System.Boolean LitJson.JsonData::System.Collections.IList.get_IsReadOnly()
+extern void JsonData_System_Collections_IList_get_IsReadOnly_m7AB4B9DDBBF049837C1CFF9B6E709D60F766FF42 (void);
+// 0x0000005A System.Object LitJson.JsonData::System.Collections.IDictionary.get_Item(System.Object)
+extern void JsonData_System_Collections_IDictionary_get_Item_m7915FB6CB8DECE95960EDBC01EFB39F39F20460D (void);
+// 0x0000005B System.Void LitJson.JsonData::System.Collections.IDictionary.set_Item(System.Object,System.Object)
+extern void JsonData_System_Collections_IDictionary_set_Item_mDB79ECA9234B99C16644D7F5FF4295CE30104EDA (void);
+// 0x0000005C System.Object LitJson.JsonData::System.Collections.Specialized.IOrderedDictionary.get_Item(System.Int32)
+extern void JsonData_System_Collections_Specialized_IOrderedDictionary_get_Item_mFB4A4E6B17FD346B487B87789BC41254106ED618 (void);
+// 0x0000005D System.Void LitJson.JsonData::System.Collections.Specialized.IOrderedDictionary.set_Item(System.Int32,System.Object)
+extern void JsonData_System_Collections_Specialized_IOrderedDictionary_set_Item_m8890FDC9BCB9E61DD23FC99ADC6FDCDF6021B841 (void);
+// 0x0000005E System.Object LitJson.JsonData::System.Collections.IList.get_Item(System.Int32)
+extern void JsonData_System_Collections_IList_get_Item_mA64A2CCCF6A9B5702CCEBB192B4689A6612F176F (void);
+// 0x0000005F System.Void LitJson.JsonData::System.Collections.IList.set_Item(System.Int32,System.Object)
+extern void JsonData_System_Collections_IList_set_Item_mE37854ED67A920E1F674261DAA1C4553E01D3CAF (void);
+// 0x00000060 LitJson.JsonData LitJson.JsonData::get_Item(System.String)
+extern void JsonData_get_Item_m16B2288CE5EABA61DA5B3A7E7E8855F2726E0BFE (void);
+// 0x00000061 System.Void LitJson.JsonData::set_Item(System.String,LitJson.JsonData)
+extern void JsonData_set_Item_mE36A6EF2AAC82BEC0F65B26CB6C0F9D11245212B (void);
+// 0x00000062 LitJson.JsonData LitJson.JsonData::get_Item(System.Int32)
+extern void JsonData_get_Item_m60D0F7CFBBE820A49A5CEE5D9159AF4B5B585E72 (void);
+// 0x00000063 System.Void LitJson.JsonData::set_Item(System.Int32,LitJson.JsonData)
+extern void JsonData_set_Item_m3560535F00942E413CDC2F04F93C8656E4553BE7 (void);
+// 0x00000064 System.Void LitJson.JsonData::.ctor()
+extern void JsonData__ctor_m7E491FD569CD5FF3F3AF2E070513DBF0557D0FCB (void);
+// 0x00000065 System.Void LitJson.JsonData::.ctor(System.Boolean)
+extern void JsonData__ctor_m95CEB113ACC23820BAF8126EB0788F370F8F1123 (void);
+// 0x00000066 System.Void LitJson.JsonData::.ctor(System.Double)
+extern void JsonData__ctor_m2F714665F9AC0EBEFEBD3BF7ABA6DF1598B21BA6 (void);
+// 0x00000067 System.Void LitJson.JsonData::.ctor(System.Int32)
+extern void JsonData__ctor_mC505C90F46B7091B3CB65324BA8936EF90FD6193 (void);
+// 0x00000068 System.Void LitJson.JsonData::.ctor(System.Int64)
+extern void JsonData__ctor_m74CBCC687D5B201842E8FE653D692F492112D516 (void);
+// 0x00000069 System.Void LitJson.JsonData::.ctor(System.Object)
+extern void JsonData__ctor_m65F0059C5DBA1B1E5ADE379A6F7CAA56FDB903C3 (void);
+// 0x0000006A System.Void LitJson.JsonData::.ctor(System.String)
+extern void JsonData__ctor_m0ABBB65469F35B99DB1E22D47915FF821AD806CE (void);
+// 0x0000006B LitJson.JsonData LitJson.JsonData::op_Implicit(System.Boolean)
+extern void JsonData_op_Implicit_m324D1A18DAF1DA7DB8E844B19164687FCDC19D69 (void);
+// 0x0000006C LitJson.JsonData LitJson.JsonData::op_Implicit(System.Double)
+extern void JsonData_op_Implicit_mF518F23A4F62F865A2A66789DF13FD873F537F3E (void);
+// 0x0000006D LitJson.JsonData LitJson.JsonData::op_Implicit(System.Int32)
+extern void JsonData_op_Implicit_m3468CFF6A5E4C81E7EACADCAE9AA2ACFA6D6FC9B (void);
+// 0x0000006E LitJson.JsonData LitJson.JsonData::op_Implicit(System.Int64)
+extern void JsonData_op_Implicit_m108E19E63559577061049A029182C1145D9AFB83 (void);
+// 0x0000006F LitJson.JsonData LitJson.JsonData::op_Implicit(System.String)
+extern void JsonData_op_Implicit_mB6C72D280482BD7B2830CED72870917D79A31DFD (void);
+// 0x00000070 System.Boolean LitJson.JsonData::op_Explicit(LitJson.JsonData)
+extern void JsonData_op_Explicit_m926366E08E0A8CB0F53ED57E386806C53F0FF4E4 (void);
+// 0x00000071 System.Double LitJson.JsonData::op_Explicit(LitJson.JsonData)
+extern void JsonData_op_Explicit_m430655E22B75700E1BA99EA67CAF987D300384C5 (void);
+// 0x00000072 System.Int32 LitJson.JsonData::op_Explicit(LitJson.JsonData)
+extern void JsonData_op_Explicit_mDA9C48A8EFCCF71C20FC5617C02E70713822B13D (void);
+// 0x00000073 System.Int64 LitJson.JsonData::op_Explicit(LitJson.JsonData)
+extern void JsonData_op_Explicit_m47365DBADAF13D9D02EE5F13AF4FA237BF07FD23 (void);
+// 0x00000074 System.String LitJson.JsonData::op_Explicit(LitJson.JsonData)
+extern void JsonData_op_Explicit_m6A7A6B4CD7229618769D566A1FE27435C847DF09 (void);
+// 0x00000075 System.Void LitJson.JsonData::System.Collections.ICollection.CopyTo(System.Array,System.Int32)
+extern void JsonData_System_Collections_ICollection_CopyTo_m0DBCA79421B12712FCC7A47B410EB388DF777471 (void);
+// 0x00000076 System.Void LitJson.JsonData::System.Collections.IDictionary.Add(System.Object,System.Object)
+extern void JsonData_System_Collections_IDictionary_Add_mC27872BE0430D79790AD799CD119EAA0CD3EB7A1 (void);
+// 0x00000077 System.Void LitJson.JsonData::System.Collections.IDictionary.Clear()
+extern void JsonData_System_Collections_IDictionary_Clear_m76D00188FDB5CE057F6210C80C71A8331E646C7B (void);
+// 0x00000078 System.Boolean LitJson.JsonData::System.Collections.IDictionary.Contains(System.Object)
+extern void JsonData_System_Collections_IDictionary_Contains_mFD61D78BC09100E897F5366C3864D4A224502D1A (void);
+// 0x00000079 System.Collections.IDictionaryEnumerator LitJson.JsonData::System.Collections.IDictionary.GetEnumerator()
+extern void JsonData_System_Collections_IDictionary_GetEnumerator_m0C80907086E73D3D0441413842B119660612FA21 (void);
+// 0x0000007A System.Void LitJson.JsonData::System.Collections.IDictionary.Remove(System.Object)
+extern void JsonData_System_Collections_IDictionary_Remove_m15D4D038FAB47F42BC1A51F9F27F5620EE5C4E7F (void);
+// 0x0000007B System.Collections.IEnumerator LitJson.JsonData::System.Collections.IEnumerable.GetEnumerator()
+extern void JsonData_System_Collections_IEnumerable_GetEnumerator_m1B56DDCE1C6F17051BCA26FDC1EE481C2388AEDD (void);
+// 0x0000007C System.Boolean LitJson.JsonData::LitJson.IJsonWrapper.GetBoolean()
+extern void JsonData_LitJson_IJsonWrapper_GetBoolean_m52C85B6758F67A558D3C138224F3EC16CCA218F6 (void);
+// 0x0000007D System.Double LitJson.JsonData::LitJson.IJsonWrapper.GetDouble()
+extern void JsonData_LitJson_IJsonWrapper_GetDouble_mB841DE459CCB4612FBD3AF30F66D354FB045123D (void);
+// 0x0000007E System.Int32 LitJson.JsonData::LitJson.IJsonWrapper.GetInt()
+extern void JsonData_LitJson_IJsonWrapper_GetInt_m71D25015BF809493CFA812E377F78995C75107A3 (void);
+// 0x0000007F System.Int64 LitJson.JsonData::LitJson.IJsonWrapper.GetLong()
+extern void JsonData_LitJson_IJsonWrapper_GetLong_mCE9661D17D827DD739518934E445819CDE17FE5D (void);
+// 0x00000080 System.String LitJson.JsonData::LitJson.IJsonWrapper.GetString()
+extern void JsonData_LitJson_IJsonWrapper_GetString_m146EAB9DEFBF9AC26BDA06ECF922D5CA89228D6E (void);
+// 0x00000081 System.Void LitJson.JsonData::LitJson.IJsonWrapper.SetBoolean(System.Boolean)
+extern void JsonData_LitJson_IJsonWrapper_SetBoolean_m1736DFE9F2CAD020DD46DA0D25003A5BB3DFCEAC (void);
+// 0x00000082 System.Void LitJson.JsonData::LitJson.IJsonWrapper.SetDouble(System.Double)
+extern void JsonData_LitJson_IJsonWrapper_SetDouble_m221ECD4817F916EE4A2BF355D33B7D9F0CBB97BB (void);
+// 0x00000083 System.Void LitJson.JsonData::LitJson.IJsonWrapper.SetInt(System.Int32)
+extern void JsonData_LitJson_IJsonWrapper_SetInt_mA5F09C98057A90897FFF24CB1376BE12C9BC44EF (void);
+// 0x00000084 System.Void LitJson.JsonData::LitJson.IJsonWrapper.SetLong(System.Int64)
+extern void JsonData_LitJson_IJsonWrapper_SetLong_m4723E05B12D684CD2211F5B0C2DEC9B2BFC3A488 (void);
+// 0x00000085 System.Void LitJson.JsonData::LitJson.IJsonWrapper.SetString(System.String)
+extern void JsonData_LitJson_IJsonWrapper_SetString_mC2FB53C2A6B41F9FB7105BA0A8CACEF5E08D80D8 (void);
+// 0x00000086 System.String LitJson.JsonData::LitJson.IJsonWrapper.ToJson()
+extern void JsonData_LitJson_IJsonWrapper_ToJson_mFC998D5B07271BB90A9A69979607D71AE6CB97B5 (void);
+// 0x00000087 System.Void LitJson.JsonData::LitJson.IJsonWrapper.ToJson(LitJson.JsonWriter)
+extern void JsonData_LitJson_IJsonWrapper_ToJson_mDFEB7E021344E8315726949DEF0AA3565057F420 (void);
+// 0x00000088 System.Int32 LitJson.JsonData::System.Collections.IList.Add(System.Object)
+extern void JsonData_System_Collections_IList_Add_mC5418D766408DB631BF0AF79C50BAF00154A006D (void);
+// 0x00000089 System.Void LitJson.JsonData::System.Collections.IList.Clear()
+extern void JsonData_System_Collections_IList_Clear_m3E6080AEB765DCAE9AB204BDE4D61B4B9D312820 (void);
+// 0x0000008A System.Boolean LitJson.JsonData::System.Collections.IList.Contains(System.Object)
+extern void JsonData_System_Collections_IList_Contains_mE9917D7CF0E6C05B44DEF48386D7B6FB35D052E0 (void);
+// 0x0000008B System.Int32 LitJson.JsonData::System.Collections.IList.IndexOf(System.Object)
+extern void JsonData_System_Collections_IList_IndexOf_m20105855BAA4ED79D30EB2DCE36BEC91370FF9C2 (void);
+// 0x0000008C System.Void LitJson.JsonData::System.Collections.IList.Insert(System.Int32,System.Object)
+extern void JsonData_System_Collections_IList_Insert_m9A6E9C1D893C75133BDB04F431D9A0E1D0D9BE71 (void);
+// 0x0000008D System.Void LitJson.JsonData::System.Collections.IList.Remove(System.Object)
+extern void JsonData_System_Collections_IList_Remove_m95729FE720B4D0BE0FF4A40F12EDEEDA93D14378 (void);
+// 0x0000008E System.Void LitJson.JsonData::System.Collections.IList.RemoveAt(System.Int32)
+extern void JsonData_System_Collections_IList_RemoveAt_m5DB21F6C716C23B817B9AE1F9308E6F65EE521DF (void);
+// 0x0000008F System.Collections.IDictionaryEnumerator LitJson.JsonData::System.Collections.Specialized.IOrderedDictionary.GetEnumerator()
+extern void JsonData_System_Collections_Specialized_IOrderedDictionary_GetEnumerator_mDA27E820D4F32B4453E141E7D3B898B185B79AAA (void);
+// 0x00000090 System.Void LitJson.JsonData::System.Collections.Specialized.IOrderedDictionary.Insert(System.Int32,System.Object,System.Object)
+extern void JsonData_System_Collections_Specialized_IOrderedDictionary_Insert_mC2FF64C01F29BBDB7083E281F70414E09295710D (void);
+// 0x00000091 System.Void LitJson.JsonData::System.Collections.Specialized.IOrderedDictionary.RemoveAt(System.Int32)
+extern void JsonData_System_Collections_Specialized_IOrderedDictionary_RemoveAt_mC7B413164F9AFED4C8414A415CE7D6784C6389F4 (void);
+// 0x00000092 System.Collections.ICollection LitJson.JsonData::EnsureCollection()
+extern void JsonData_EnsureCollection_m533F29AF1CC0C90D5BF93ADBEFA89EDFBB293BB0 (void);
+// 0x00000093 System.Collections.IDictionary LitJson.JsonData::EnsureDictionary()
+extern void JsonData_EnsureDictionary_m981B2F3FAE4A6E995AB6AF580EA0AF2FBA5D6751 (void);
+// 0x00000094 System.Collections.IList LitJson.JsonData::EnsureList()
+extern void JsonData_EnsureList_mC3D7EF402B9C76A3462C38AB40FC880B0D336CB0 (void);
+// 0x00000095 LitJson.JsonData LitJson.JsonData::ToJsonData(System.Object)
+extern void JsonData_ToJsonData_m2C10C17A1AF15CC6439DE323E2956381CCEC8F2A (void);
+// 0x00000096 System.Void LitJson.JsonData::WriteJson(LitJson.IJsonWrapper,LitJson.JsonWriter)
+extern void JsonData_WriteJson_m9D840F4B16C5F17795F9E2A315A4DD51A72D16EC (void);
+// 0x00000097 System.Int32 LitJson.JsonData::Add(System.Object)
+extern void JsonData_Add_m72CE1862F7E0E4BF3DBF278261549F9B77F8ED3B (void);
+// 0x00000098 System.Boolean LitJson.JsonData::Remove(System.Object)
+extern void JsonData_Remove_mDB813309EED59BA9B2FA464415A8B4F1C8BE816F (void);
+// 0x00000099 System.Void LitJson.JsonData::Clear()
+extern void JsonData_Clear_m0C5ABEFA9E94467E7140C029DF1F7BF41CE11E04 (void);
+// 0x0000009A System.Boolean LitJson.JsonData::Equals(LitJson.JsonData)
+extern void JsonData_Equals_m8497D80ACE85A9A7645AF3E9E35492B0A858A360 (void);
+// 0x0000009B LitJson.JsonType LitJson.JsonData::GetJsonType()
+extern void JsonData_GetJsonType_m1075C98F907136B0C877A4724D8C7FF4D1F15CE4 (void);
+// 0x0000009C System.Void LitJson.JsonData::SetJsonType(LitJson.JsonType)
+extern void JsonData_SetJsonType_m5B92C634B5A7BCADD0F4F6A6102E771EE4CE7508 (void);
+// 0x0000009D System.String LitJson.JsonData::ToJson()
+extern void JsonData_ToJson_m6F06777BAF86C06BCF8B63284EFD08486543E834 (void);
+// 0x0000009E System.Void LitJson.JsonData::ToJson(LitJson.JsonWriter)
+extern void JsonData_ToJson_m5910BADDB179A20A377DD5C39D2A8719465B104A (void);
+// 0x0000009F System.String LitJson.JsonData::ToString()
+extern void JsonData_ToString_mF03FCA7FD3AED4D415CFA3ABB458BE10C15A866B (void);
+// 0x000000A0 System.Object LitJson.OrderedDictionaryEnumerator::get_Current()
+extern void OrderedDictionaryEnumerator_get_Current_m8797BCF8C282BDCCA7C692BC5655DD3259BA0407 (void);
+// 0x000000A1 System.Collections.DictionaryEntry LitJson.OrderedDictionaryEnumerator::get_Entry()
+extern void OrderedDictionaryEnumerator_get_Entry_m7896C43C25A028664A0CF5D63D03BC8F21DB2A48 (void);
+// 0x000000A2 System.Object LitJson.OrderedDictionaryEnumerator::get_Key()
+extern void OrderedDictionaryEnumerator_get_Key_mF6164D9D04D697AFB4B523AD2779C9DBB702C400 (void);
+// 0x000000A3 System.Object LitJson.OrderedDictionaryEnumerator::get_Value()
+extern void OrderedDictionaryEnumerator_get_Value_mC5D72591A50B4C5E7D2209F4331AFA7FB49510D6 (void);
+// 0x000000A4 System.Void LitJson.OrderedDictionaryEnumerator::.ctor(System.Collections.Generic.IEnumerator`1<System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>>)
+extern void OrderedDictionaryEnumerator__ctor_mC8CC94B2C687B7C0D9171B266326BF0394AE0EC0 (void);
+// 0x000000A5 System.Boolean LitJson.OrderedDictionaryEnumerator::MoveNext()
+extern void OrderedDictionaryEnumerator_MoveNext_mCEEE53951E10858EEE330FAFB28D270128F9004F (void);
+// 0x000000A6 System.Void LitJson.OrderedDictionaryEnumerator::Reset()
+extern void OrderedDictionaryEnumerator_Reset_m9F3A3C623704A02D1D5921147008B2F0C4A0C63B (void);
+// 0x000000A7 System.Void LitJson.JsonException::.ctor()
+extern void JsonException__ctor_m5A25471DA3B776327081ADA847605B5D47F7DE71 (void);
+// 0x000000A8 System.Void LitJson.JsonException::.ctor(LitJson.ParserToken)
+extern void JsonException__ctor_m23C59D093AA7A94D81E363D0C2535C1DCD3291E7 (void);
+// 0x000000A9 System.Void LitJson.JsonException::.ctor(LitJson.ParserToken,System.Exception)
+extern void JsonException__ctor_mC593E430F6126C6F4BCCA01D5C8CE00D4F60E70C (void);
+// 0x000000AA System.Void LitJson.JsonException::.ctor(System.Int32)
+extern void JsonException__ctor_m85AD32DD7C4A3D93EA0E5F2DFBEC3465E0D5E85D (void);
+// 0x000000AB System.Void LitJson.JsonException::.ctor(System.Int32,System.Exception)
+extern void JsonException__ctor_mC10901658FC0E86EE3DA488F8B391A8A42B757A5 (void);
+// 0x000000AC System.Void LitJson.JsonException::.ctor(System.String)
+extern void JsonException__ctor_m5425969D8F31B0A3D3E190D87F4757474CE2B330 (void);
+// 0x000000AD System.Void LitJson.JsonException::.ctor(System.String,System.Exception)
+extern void JsonException__ctor_mCFA797879B948DDB5F6358A1616D36D9A0885EE8 (void);
+// 0x000000AE System.Type LitJson.ArrayMetadata::get_ElementType()
+extern void ArrayMetadata_get_ElementType_mCE49B44D043BFAE20D1436A704B39159F43683B6_AdjustorThunk (void);
+// 0x000000AF System.Void LitJson.ArrayMetadata::set_ElementType(System.Type)
+extern void ArrayMetadata_set_ElementType_m0863CD37A1692E3CC0F28FEA30A4AABD20791786_AdjustorThunk (void);
+// 0x000000B0 System.Boolean LitJson.ArrayMetadata::get_IsArray()
+extern void ArrayMetadata_get_IsArray_mB7FCFEBE08FE1A351DCABF27F91C6218361AC13B_AdjustorThunk (void);
+// 0x000000B1 System.Void LitJson.ArrayMetadata::set_IsArray(System.Boolean)
+extern void ArrayMetadata_set_IsArray_mD3597948DE9FD74049C993E6D8F43C75DFB12A18_AdjustorThunk (void);
+// 0x000000B2 System.Boolean LitJson.ArrayMetadata::get_IsList()
+extern void ArrayMetadata_get_IsList_m3F276BF91146E8FCBCBF285253BC1C408B5100DA_AdjustorThunk (void);
+// 0x000000B3 System.Void LitJson.ArrayMetadata::set_IsList(System.Boolean)
+extern void ArrayMetadata_set_IsList_m386B3704E5D15DD609BF217F736427B2472AAA0A_AdjustorThunk (void);
+// 0x000000B4 System.Type LitJson.ObjectMetadata::get_ElementType()
+extern void ObjectMetadata_get_ElementType_m9CC92252460FDBF4BA0C1ABF3E6B796E6ED22F87_AdjustorThunk (void);
+// 0x000000B5 System.Void LitJson.ObjectMetadata::set_ElementType(System.Type)
+extern void ObjectMetadata_set_ElementType_m0439B75DC82CF10BC8F149D9CD5A1976D6385AD9_AdjustorThunk (void);
+// 0x000000B6 System.Boolean LitJson.ObjectMetadata::get_IsDictionary()
+extern void ObjectMetadata_get_IsDictionary_m79CA72951F5CADE1D4719D184774DFCA158069FA_AdjustorThunk (void);
+// 0x000000B7 System.Void LitJson.ObjectMetadata::set_IsDictionary(System.Boolean)
+extern void ObjectMetadata_set_IsDictionary_m83720D2372732C2E7B518606E4D3D7F9A87926BA_AdjustorThunk (void);
+// 0x000000B8 System.Collections.Generic.IDictionary`2<System.String,LitJson.PropertyMetadata> LitJson.ObjectMetadata::get_Properties()
+extern void ObjectMetadata_get_Properties_m79E6985B67AD4F498F6D7BF5496099D35488A125_AdjustorThunk (void);
+// 0x000000B9 System.Void LitJson.ObjectMetadata::set_Properties(System.Collections.Generic.IDictionary`2<System.String,LitJson.PropertyMetadata>)
+extern void ObjectMetadata_set_Properties_m7DA76B66A4C06FA0422D59C7451CB50D27C1EFE3_AdjustorThunk (void);
+// 0x000000BA System.Void LitJson.ExporterFunc::.ctor(System.Object,System.IntPtr)
+extern void ExporterFunc__ctor_mBA7B476A3B2161C3F56B2CDAC645D37E707C3035 (void);
+// 0x000000BB System.Void LitJson.ExporterFunc::Invoke(System.Object,LitJson.JsonWriter)
+extern void ExporterFunc_Invoke_mA99995449C3AD49F2C27209246DFF868B337F8B3 (void);
+// 0x000000BC System.IAsyncResult LitJson.ExporterFunc::BeginInvoke(System.Object,LitJson.JsonWriter,System.AsyncCallback,System.Object)
+extern void ExporterFunc_BeginInvoke_m07B2E52B75889784EAB0E53554386323430CD876 (void);
+// 0x000000BD System.Void LitJson.ExporterFunc::EndInvoke(System.IAsyncResult)
+extern void ExporterFunc_EndInvoke_m10F36B971D7320770DAAC5AB2A69D058FABE5EEB (void);
+// 0x000000BE System.Void LitJson.ExporterFunc`1::.ctor(System.Object,System.IntPtr)
+// 0x000000BF System.Void LitJson.ExporterFunc`1::Invoke(T,LitJson.JsonWriter)
+// 0x000000C0 System.IAsyncResult LitJson.ExporterFunc`1::BeginInvoke(T,LitJson.JsonWriter,System.AsyncCallback,System.Object)
+// 0x000000C1 System.Void LitJson.ExporterFunc`1::EndInvoke(System.IAsyncResult)
+// 0x000000C2 System.Void LitJson.ImporterFunc::.ctor(System.Object,System.IntPtr)
+extern void ImporterFunc__ctor_m14F3AABC52F996B5CE6CB554E7392725E062C91F (void);
+// 0x000000C3 System.Object LitJson.ImporterFunc::Invoke(System.Object)
+extern void ImporterFunc_Invoke_m8DECC83A5CD17402A62D66B8AC6701C3C83A2A5D (void);
+// 0x000000C4 System.IAsyncResult LitJson.ImporterFunc::BeginInvoke(System.Object,System.AsyncCallback,System.Object)
+extern void ImporterFunc_BeginInvoke_mC26648F2E112C8279B6C94AD6A40A6F31F5BBE22 (void);
+// 0x000000C5 System.Object LitJson.ImporterFunc::EndInvoke(System.IAsyncResult)
+extern void ImporterFunc_EndInvoke_mC9D3E96227DD4DA9BAEA1D71A643161B724232DA (void);
+// 0x000000C6 System.Void LitJson.ImporterFunc`2::.ctor(System.Object,System.IntPtr)
+// 0x000000C7 TValue LitJson.ImporterFunc`2::Invoke(TJson)
+// 0x000000C8 System.IAsyncResult LitJson.ImporterFunc`2::BeginInvoke(TJson,System.AsyncCallback,System.Object)
+// 0x000000C9 TValue LitJson.ImporterFunc`2::EndInvoke(System.IAsyncResult)
+// 0x000000CA System.Void LitJson.WrapperFactory::.ctor(System.Object,System.IntPtr)
+extern void WrapperFactory__ctor_m27BA8FFCDE25566F872F792FA01A6D6402483218 (void);
+// 0x000000CB LitJson.IJsonWrapper LitJson.WrapperFactory::Invoke()
+extern void WrapperFactory_Invoke_mC79B3B1C971C0CB877144C05D90E37D8C5B26B44 (void);
+// 0x000000CC System.IAsyncResult LitJson.WrapperFactory::BeginInvoke(System.AsyncCallback,System.Object)
+extern void WrapperFactory_BeginInvoke_m5DA7F85F6991C700ABB7EF615D88DFB54642CD18 (void);
+// 0x000000CD LitJson.IJsonWrapper LitJson.WrapperFactory::EndInvoke(System.IAsyncResult)
+extern void WrapperFactory_EndInvoke_m62FFC7D5B2CB1102E2D0BFA3D439D4A817E65376 (void);
+// 0x000000CE System.Void LitJson.JsonMapper::.cctor()
+extern void JsonMapper__cctor_m72BC0F1F63279A3F078A049242CABB6DD7348AF1 (void);
+// 0x000000CF System.Void LitJson.JsonMapper::AddArrayMetadata(System.Type)
+extern void JsonMapper_AddArrayMetadata_mA4DDECC4A5900D72C0568B5BDA966134825BFB51 (void);
+// 0x000000D0 System.Void LitJson.JsonMapper::AddObjectMetadata(System.Type)
+extern void JsonMapper_AddObjectMetadata_mBF31A3F075D9ECEDD7A5772A3609C44097CFE404 (void);
+// 0x000000D1 System.Void LitJson.JsonMapper::AddTypeProperties(System.Type)
+extern void JsonMapper_AddTypeProperties_mAE7E96EA355DD8971C2467C43FD68BCC34247A56 (void);
+// 0x000000D2 System.Reflection.MethodInfo LitJson.JsonMapper::GetConvOp(System.Type,System.Type)
+extern void JsonMapper_GetConvOp_mB6C7F6CC9869D0BBF05D02161DAB5329D4BB4B88 (void);
+// 0x000000D3 System.Object LitJson.JsonMapper::ReadValue(System.Type,LitJson.JsonReader)
+extern void JsonMapper_ReadValue_mD56EAF4CBF68CA37F58A0A266EDD75811B70D770 (void);
+// 0x000000D4 LitJson.IJsonWrapper LitJson.JsonMapper::ReadValue(LitJson.WrapperFactory,LitJson.JsonReader)
+extern void JsonMapper_ReadValue_mD9CB6767979E2CE0F11A8C0C0F88FE1A4514F115 (void);
+// 0x000000D5 System.Void LitJson.JsonMapper::ReadSkip(LitJson.JsonReader)
+extern void JsonMapper_ReadSkip_m78B6D19B5878F105DCCEB1FD2D0C9E97B7CE6E40 (void);
+// 0x000000D6 System.Void LitJson.JsonMapper::RegisterBaseExporters()
+extern void JsonMapper_RegisterBaseExporters_m0C0B1A2EFBEFD63252C265330B26FAAAAD2D69EE (void);
+// 0x000000D7 System.Void LitJson.JsonMapper::RegisterBaseImporters()
+extern void JsonMapper_RegisterBaseImporters_m42E5293C945152954A55EB1FAEE2517F20D2894B (void);
+// 0x000000D8 System.Void LitJson.JsonMapper::RegisterImporter(System.Collections.Generic.IDictionary`2<System.Type,System.Collections.Generic.IDictionary`2<System.Type,LitJson.ImporterFunc>>,System.Type,System.Type,LitJson.ImporterFunc)
+extern void JsonMapper_RegisterImporter_m24FB2EC3D770880771940DFA6303CDAFBA91DFB9 (void);
+// 0x000000D9 System.Void LitJson.JsonMapper::WriteValue(System.Object,LitJson.JsonWriter,System.Boolean,System.Int32)
+extern void JsonMapper_WriteValue_m452065E02848DD4513C48F9F2F42EABAAB0C90AB (void);
+// 0x000000DA System.String LitJson.JsonMapper::ToJson(System.Object)
+extern void JsonMapper_ToJson_mD3F70D53B4D9C06F52FE0870118EC4D063A466D1 (void);
+// 0x000000DB System.Void LitJson.JsonMapper::ToJson(System.Object,LitJson.JsonWriter)
+extern void JsonMapper_ToJson_m95F0EF64AFAF5EE9A410A3C69AE22414B196AA42 (void);
+// 0x000000DC LitJson.JsonData LitJson.JsonMapper::ToObject(LitJson.JsonReader)
+extern void JsonMapper_ToObject_m61562B0005DEA110B95386029A8D1BC7C87ADA9C (void);
+// 0x000000DD LitJson.JsonData LitJson.JsonMapper::ToObject(System.IO.TextReader)
+extern void JsonMapper_ToObject_m7498F224FDD5594207239B04F3FB6801618F65CA (void);
+// 0x000000DE LitJson.JsonData LitJson.JsonMapper::ToObject(System.String)
+extern void JsonMapper_ToObject_m279A72D9D81CDE9A00F03AF7311194EA3589FED8 (void);
+// 0x000000DF T LitJson.JsonMapper::ToObject(LitJson.JsonReader)
+// 0x000000E0 T LitJson.JsonMapper::ToObject(System.IO.TextReader)
+// 0x000000E1 T LitJson.JsonMapper::ToObject(System.String)
+// 0x000000E2 System.Object LitJson.JsonMapper::ToObject(System.String,System.Type)
+extern void JsonMapper_ToObject_m103691F0AA750C9CC564FAD6799425A9EFE6475C (void);
+// 0x000000E3 LitJson.IJsonWrapper LitJson.JsonMapper::ToWrapper(LitJson.WrapperFactory,LitJson.JsonReader)
+extern void JsonMapper_ToWrapper_mF9E6B5F2540F344C4473203AC181E52049B2C46D (void);
+// 0x000000E4 LitJson.IJsonWrapper LitJson.JsonMapper::ToWrapper(LitJson.WrapperFactory,System.String)
+extern void JsonMapper_ToWrapper_m9FF614FA41A164BEA529B23F07AD0E7240EAD176 (void);
+// 0x000000E5 System.Void LitJson.JsonMapper::RegisterExporter(LitJson.ExporterFunc`1<T>)
+// 0x000000E6 System.Void LitJson.JsonMapper::RegisterImporter(LitJson.ImporterFunc`2<TJson,TValue>)
+// 0x000000E7 System.Void LitJson.JsonMapper::UnregisterExporters()
+extern void JsonMapper_UnregisterExporters_mBC689A02A35E5D93C2B502E48229489E852FF4CA (void);
+// 0x000000E8 System.Void LitJson.JsonMapper::UnregisterImporters()
+extern void JsonMapper_UnregisterImporters_m95FCBCF7A38B025220C4055DADC0D6381C8BDCB2 (void);
+// 0x000000E9 System.Void LitJson.JsonMapper::.ctor()
+extern void JsonMapper__ctor_m22BD63640A52E2872DA8F463E851D4EE8A5B5A46 (void);
+// 0x000000EA System.Boolean LitJson.JsonMockWrapper::get_IsArray()
+extern void JsonMockWrapper_get_IsArray_mB2B2F8289419CBF6533A19FAA9CD2743D027CF5E (void);
+// 0x000000EB System.Boolean LitJson.JsonMockWrapper::get_IsBoolean()
+extern void JsonMockWrapper_get_IsBoolean_m066C67D485E31A92ED400AB05D1CE52BAC8DE608 (void);
+// 0x000000EC System.Boolean LitJson.JsonMockWrapper::get_IsDouble()
+extern void JsonMockWrapper_get_IsDouble_m07FF7C8CE59C08FD4241F21B76806FDF2EB39C3D (void);
+// 0x000000ED System.Boolean LitJson.JsonMockWrapper::get_IsInt()
+extern void JsonMockWrapper_get_IsInt_mDD309431DCA02CE4BEAB69BA97CAC912029AB479 (void);
+// 0x000000EE System.Boolean LitJson.JsonMockWrapper::get_IsLong()
+extern void JsonMockWrapper_get_IsLong_mBC82B5E6E96580AB3F932811E9E971222634ADF8 (void);
+// 0x000000EF System.Boolean LitJson.JsonMockWrapper::get_IsObject()
+extern void JsonMockWrapper_get_IsObject_m658F901D461303C5A1BD3FB0128FDF8DCFAFB770 (void);
+// 0x000000F0 System.Boolean LitJson.JsonMockWrapper::get_IsString()
+extern void JsonMockWrapper_get_IsString_mBA8C1E1E01BAEF331408C81AAABFDC0D17EB4B8B (void);
+// 0x000000F1 System.Boolean LitJson.JsonMockWrapper::GetBoolean()
+extern void JsonMockWrapper_GetBoolean_mBEF075C1260F6892CC0E21114083B4272B793738 (void);
+// 0x000000F2 System.Double LitJson.JsonMockWrapper::GetDouble()
+extern void JsonMockWrapper_GetDouble_mD206D6F94ABA679965D2AA995985858C144B381A (void);
+// 0x000000F3 System.Int32 LitJson.JsonMockWrapper::GetInt()
+extern void JsonMockWrapper_GetInt_mC7479AFF54411CE98DDCE4AE922DDE24B3F6C190 (void);
+// 0x000000F4 LitJson.JsonType LitJson.JsonMockWrapper::GetJsonType()
+extern void JsonMockWrapper_GetJsonType_m7EA0DBC82ADC430D0B1FCB310C76875594DA4958 (void);
+// 0x000000F5 System.Int64 LitJson.JsonMockWrapper::GetLong()
+extern void JsonMockWrapper_GetLong_m3D9DE4DC922A0F56D98E345DD89E649DABEDE143 (void);
+// 0x000000F6 System.String LitJson.JsonMockWrapper::GetString()
+extern void JsonMockWrapper_GetString_m48D1F28CCC4F79728C51871F6C4A534EFABC2F75 (void);
+// 0x000000F7 System.Void LitJson.JsonMockWrapper::SetBoolean(System.Boolean)
+extern void JsonMockWrapper_SetBoolean_mA7CB2AC1574D03C388B0951D4E2E2577AEB7E1FA (void);
+// 0x000000F8 System.Void LitJson.JsonMockWrapper::SetDouble(System.Double)
+extern void JsonMockWrapper_SetDouble_m37FF079213A286A161385BD96BB748C9948CB09A (void);
+// 0x000000F9 System.Void LitJson.JsonMockWrapper::SetInt(System.Int32)
+extern void JsonMockWrapper_SetInt_m8B1CE2AFB91943549625987F85B5F51CC3ED5E14 (void);
+// 0x000000FA System.Void LitJson.JsonMockWrapper::SetJsonType(LitJson.JsonType)
+extern void JsonMockWrapper_SetJsonType_mFCA44DA3F2FCEE8B76214BD9E931BD2982474842 (void);
+// 0x000000FB System.Void LitJson.JsonMockWrapper::SetLong(System.Int64)
+extern void JsonMockWrapper_SetLong_mF8A443F0510F798A8EF6FB40553574FAC70444B5 (void);
+// 0x000000FC System.Void LitJson.JsonMockWrapper::SetString(System.String)
+extern void JsonMockWrapper_SetString_m6C9080EB109D387B0C8526C73932A727CF5CDC90 (void);
+// 0x000000FD System.String LitJson.JsonMockWrapper::ToJson()
+extern void JsonMockWrapper_ToJson_m352370595CA8473B433A2609A51E5AA99DE5F73B (void);
+// 0x000000FE System.Void LitJson.JsonMockWrapper::ToJson(LitJson.JsonWriter)
+extern void JsonMockWrapper_ToJson_m26B88BDA1E416C5C93C331F0514010AFBC2AF31D (void);
+// 0x000000FF System.Boolean LitJson.JsonMockWrapper::System.Collections.IList.get_IsFixedSize()
+extern void JsonMockWrapper_System_Collections_IList_get_IsFixedSize_m8FD6B70F3BB69AEA7C2C789847F4E5054243CF95 (void);
+// 0x00000100 System.Boolean LitJson.JsonMockWrapper::System.Collections.IList.get_IsReadOnly()
+extern void JsonMockWrapper_System_Collections_IList_get_IsReadOnly_mFA5D6AF22C8FED67F604666FBDBB891FA9DED9A3 (void);
+// 0x00000101 System.Object LitJson.JsonMockWrapper::System.Collections.IList.get_Item(System.Int32)
+extern void JsonMockWrapper_System_Collections_IList_get_Item_m760924F34F2172204E7ED357093617A1690155ED (void);
+// 0x00000102 System.Void LitJson.JsonMockWrapper::System.Collections.IList.set_Item(System.Int32,System.Object)
+extern void JsonMockWrapper_System_Collections_IList_set_Item_mED4631F673C9A4095B950C482535A1621C636DB4 (void);
+// 0x00000103 System.Int32 LitJson.JsonMockWrapper::System.Collections.IList.Add(System.Object)
+extern void JsonMockWrapper_System_Collections_IList_Add_m5CE1B21AF235A896E40079CDAE036CFB1774DF9B (void);
+// 0x00000104 System.Void LitJson.JsonMockWrapper::System.Collections.IList.Clear()
+extern void JsonMockWrapper_System_Collections_IList_Clear_mDB6D962484CE7941DF03BB3A0E795B02BA1A6271 (void);
+// 0x00000105 System.Boolean LitJson.JsonMockWrapper::System.Collections.IList.Contains(System.Object)
+extern void JsonMockWrapper_System_Collections_IList_Contains_m1A51DB93E5109DECA86C85392925B1D0817B117B (void);
+// 0x00000106 System.Int32 LitJson.JsonMockWrapper::System.Collections.IList.IndexOf(System.Object)
+extern void JsonMockWrapper_System_Collections_IList_IndexOf_mE4ED82873D1AAF89D3FB27AD8E2AA877676671ED (void);
+// 0x00000107 System.Void LitJson.JsonMockWrapper::System.Collections.IList.Insert(System.Int32,System.Object)
+extern void JsonMockWrapper_System_Collections_IList_Insert_m0351E54812E4CCDDC6A65E5FAD4C47AB4FE1F897 (void);
+// 0x00000108 System.Void LitJson.JsonMockWrapper::System.Collections.IList.Remove(System.Object)
+extern void JsonMockWrapper_System_Collections_IList_Remove_m1EBA5D3AAD81F341E0946F5F6EFE86B0BC6FBB65 (void);
+// 0x00000109 System.Void LitJson.JsonMockWrapper::System.Collections.IList.RemoveAt(System.Int32)
+extern void JsonMockWrapper_System_Collections_IList_RemoveAt_m705F7F933908EF20DC28CC15ED1D6844919CE29A (void);
+// 0x0000010A System.Int32 LitJson.JsonMockWrapper::System.Collections.ICollection.get_Count()
+extern void JsonMockWrapper_System_Collections_ICollection_get_Count_mEEC08FE48D7EA99CC8BAC0BCF3FCAF78AFFB4BDD (void);
+// 0x0000010B System.Boolean LitJson.JsonMockWrapper::System.Collections.ICollection.get_IsSynchronized()
+extern void JsonMockWrapper_System_Collections_ICollection_get_IsSynchronized_mE27496D110A15B63E853250A263BF400CC8F6F51 (void);
+// 0x0000010C System.Object LitJson.JsonMockWrapper::System.Collections.ICollection.get_SyncRoot()
+extern void JsonMockWrapper_System_Collections_ICollection_get_SyncRoot_m5A341E46AA6D9B903D9FFF7301779CDFDA26F1BC (void);
+// 0x0000010D System.Void LitJson.JsonMockWrapper::System.Collections.ICollection.CopyTo(System.Array,System.Int32)
+extern void JsonMockWrapper_System_Collections_ICollection_CopyTo_mD238FC7A3CB574B78A1C21C9CC50ABEFE638ECF8 (void);
+// 0x0000010E System.Collections.IEnumerator LitJson.JsonMockWrapper::System.Collections.IEnumerable.GetEnumerator()
+extern void JsonMockWrapper_System_Collections_IEnumerable_GetEnumerator_m900BBF331D89BD05EE73998582DFB62845B4BC72 (void);
+// 0x0000010F System.Boolean LitJson.JsonMockWrapper::System.Collections.IDictionary.get_IsFixedSize()
+extern void JsonMockWrapper_System_Collections_IDictionary_get_IsFixedSize_mAA983AAF5A10F0EDD1FB59DD3B15442E58D9EE6F (void);
+// 0x00000110 System.Boolean LitJson.JsonMockWrapper::System.Collections.IDictionary.get_IsReadOnly()
+extern void JsonMockWrapper_System_Collections_IDictionary_get_IsReadOnly_mB27B825AB090DC814AFBD025E909BE20AFC400B7 (void);
+// 0x00000111 System.Collections.ICollection LitJson.JsonMockWrapper::System.Collections.IDictionary.get_Keys()
+extern void JsonMockWrapper_System_Collections_IDictionary_get_Keys_m3EE338673F3BCD02F1455B94B67925937DF7597D (void);
+// 0x00000112 System.Collections.ICollection LitJson.JsonMockWrapper::System.Collections.IDictionary.get_Values()
+extern void JsonMockWrapper_System_Collections_IDictionary_get_Values_m64CF07B2DBDD5EB464B764A15D1FB0445BB3732B (void);
+// 0x00000113 System.Object LitJson.JsonMockWrapper::System.Collections.IDictionary.get_Item(System.Object)
+extern void JsonMockWrapper_System_Collections_IDictionary_get_Item_m343236711A261EE104A33DD2E26A6510085CA75E (void);
+// 0x00000114 System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.set_Item(System.Object,System.Object)
+extern void JsonMockWrapper_System_Collections_IDictionary_set_Item_m2C8CAD873D1830AF34438C5E50C34DD0175F4A81 (void);
+// 0x00000115 System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.Add(System.Object,System.Object)
+extern void JsonMockWrapper_System_Collections_IDictionary_Add_m79D8ADC704569A1C8734E64ABAE8D4A853C31480 (void);
+// 0x00000116 System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.Clear()
+extern void JsonMockWrapper_System_Collections_IDictionary_Clear_mBDCC32E6ACD1F57F7778E9C6041C85704D47C554 (void);
+// 0x00000117 System.Boolean LitJson.JsonMockWrapper::System.Collections.IDictionary.Contains(System.Object)
+extern void JsonMockWrapper_System_Collections_IDictionary_Contains_mEA88C5D96B0288A25E3EFB034B7541A35EDF4723 (void);
+// 0x00000118 System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.Remove(System.Object)
+extern void JsonMockWrapper_System_Collections_IDictionary_Remove_mC3B93C8706F0B60CCFFB638A4444F14BCD588FEB (void);
+// 0x00000119 System.Collections.IDictionaryEnumerator LitJson.JsonMockWrapper::System.Collections.IDictionary.GetEnumerator()
+extern void JsonMockWrapper_System_Collections_IDictionary_GetEnumerator_m03740CAB6B3BF8C2DE0CBB3452604BF93A20EB4B (void);
+// 0x0000011A System.Object LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.get_Item(System.Int32)
+extern void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_get_Item_mE60976B52B77F0B88A890B0E32D403F02EA6DDF8 (void);
+// 0x0000011B System.Void LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.set_Item(System.Int32,System.Object)
+extern void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_set_Item_mBC8B9D10EA01ADF2DDC6AC1DED9FE8F7EBEF7370 (void);
+// 0x0000011C System.Collections.IDictionaryEnumerator LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.GetEnumerator()
+extern void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_GetEnumerator_mE36465C2D6E40B9453C73D483E926B861B0EC926 (void);
+// 0x0000011D System.Void LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.Insert(System.Int32,System.Object,System.Object)
+extern void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_Insert_m9DAC03318F2CC5519C8D63834C6737BC799CBA0E (void);
+// 0x0000011E System.Void LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.RemoveAt(System.Int32)
+extern void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_RemoveAt_mF96E841C282D02DB86556661F966817E21163E7D (void);
+// 0x0000011F System.Void LitJson.JsonMockWrapper::.ctor()
+extern void JsonMockWrapper__ctor_m31B9EFEBE0BCA9D781EC568EF768A4D975EBAD20 (void);
+// 0x00000120 System.Boolean LitJson.JsonReader::get_AllowComments()
+extern void JsonReader_get_AllowComments_mB8CB3F09ED1F540564A229177D2D51268A5DD7DE (void);
+// 0x00000121 System.Void LitJson.JsonReader::set_AllowComments(System.Boolean)
+extern void JsonReader_set_AllowComments_m12664950F7615EA6746D5C66CB08000B166DD67F (void);
+// 0x00000122 System.Boolean LitJson.JsonReader::get_AllowSingleQuotedStrings()
+extern void JsonReader_get_AllowSingleQuotedStrings_m4D91D611377BDF458736B1DB1DFFB80077D0A307 (void);
+// 0x00000123 System.Void LitJson.JsonReader::set_AllowSingleQuotedStrings(System.Boolean)
+extern void JsonReader_set_AllowSingleQuotedStrings_mE7247730A72B28C4259DC4ABE102603421CC2824 (void);
+// 0x00000124 System.Boolean LitJson.JsonReader::get_SkipNonMembers()
+extern void JsonReader_get_SkipNonMembers_m90B71F4CFA12930B271BDD72C6D653FD9C6744C5 (void);
+// 0x00000125 System.Void LitJson.JsonReader::set_SkipNonMembers(System.Boolean)
+extern void JsonReader_set_SkipNonMembers_m4D98A81A9B1A345F5D164A1D96FBE1BD136F6D88 (void);
+// 0x00000126 System.Boolean LitJson.JsonReader::get_EndOfInput()
+extern void JsonReader_get_EndOfInput_mD75E67AA9BA18D96C32C79867DF7E0EB55E0CA2C (void);
+// 0x00000127 System.Boolean LitJson.JsonReader::get_EndOfJson()
+extern void JsonReader_get_EndOfJson_mBB94BDEF44D929799A3F1B47A69B82ECB505E5DB (void);
+// 0x00000128 LitJson.JsonToken LitJson.JsonReader::get_Token()
+extern void JsonReader_get_Token_m552C25B52F101611BCE1DD670C4FA8B9315D01A2 (void);
+// 0x00000129 System.Object LitJson.JsonReader::get_Value()
+extern void JsonReader_get_Value_mFF7B13700E73F227AA37A26E511BD12384A37B0C (void);
+// 0x0000012A System.Void LitJson.JsonReader::.cctor()
+extern void JsonReader__cctor_m2EB9D99CAEE17127FB4CF8D05D441ECF8366B01C (void);
+// 0x0000012B System.Void LitJson.JsonReader::.ctor(System.String)
+extern void JsonReader__ctor_m7ECAD072F5BA5DDEFD23E26C13AA745FC3B75AB8 (void);
+// 0x0000012C System.Void LitJson.JsonReader::.ctor(System.IO.TextReader)
+extern void JsonReader__ctor_m6F0BB28FA719D42D19B89F493720663A297E7F3F (void);
+// 0x0000012D System.Void LitJson.JsonReader::.ctor(System.IO.TextReader,System.Boolean)
+extern void JsonReader__ctor_m0BAEACCF0DDA89A9DC6E1EE401D392AA21B660FA (void);
+// 0x0000012E System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>> LitJson.JsonReader::PopulateParseTable()
+extern void JsonReader_PopulateParseTable_mEAC0D8283630DD2A05829B70168C74F2C57632F6 (void);
+// 0x0000012F System.Void LitJson.JsonReader::TableAddCol(System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>,LitJson.ParserToken,System.Int32,System.Int32[])
+extern void JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB (void);
+// 0x00000130 System.Void LitJson.JsonReader::TableAddRow(System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>,LitJson.ParserToken)
+extern void JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0 (void);
+// 0x00000131 System.Void LitJson.JsonReader::ProcessNumber(System.String)
+extern void JsonReader_ProcessNumber_m75B9B55C5883FF2A2723CFF89BC75D2F448A54AB (void);
+// 0x00000132 System.Void LitJson.JsonReader::ProcessSymbol()
+extern void JsonReader_ProcessSymbol_mFD140E5C74D436A89E9D6480A37BB1F3778FCE91 (void);
+// 0x00000133 System.Boolean LitJson.JsonReader::ReadToken()
+extern void JsonReader_ReadToken_m69919EB475C89B0D3750B5A5037A537F2EB7409E (void);
+// 0x00000134 System.Void LitJson.JsonReader::Close()
+extern void JsonReader_Close_m37A23819AD2604F87A75F3C4FAE349B0C53D872E (void);
+// 0x00000135 System.Boolean LitJson.JsonReader::Read()
+extern void JsonReader_Read_m580F2A4865265FE9F9860CD8FA17F746375D9544 (void);
+// 0x00000136 System.Void LitJson.WriterContext::.ctor()
+extern void WriterContext__ctor_m6286185D6E32533FFE45933B819AEB590230E021 (void);
+// 0x00000137 System.Int32 LitJson.JsonWriter::get_IndentValue()
+extern void JsonWriter_get_IndentValue_mEC7058A4F4355A297A0C655DC80D424EC86AD339 (void);
+// 0x00000138 System.Void LitJson.JsonWriter::set_IndentValue(System.Int32)
+extern void JsonWriter_set_IndentValue_mDB89925B32DD7745DDD36BCC242EE8AFAB7926CF (void);
+// 0x00000139 System.Boolean LitJson.JsonWriter::get_PrettyPrint()
+extern void JsonWriter_get_PrettyPrint_m3DADEFE982D8290391DE6C1A74E1B8F99B5DC6AC (void);
+// 0x0000013A System.Void LitJson.JsonWriter::set_PrettyPrint(System.Boolean)
+extern void JsonWriter_set_PrettyPrint_m5D50A5A0E022A3A932B58648837F8A2D1089E5A9 (void);
+// 0x0000013B System.IO.TextWriter LitJson.JsonWriter::get_TextWriter()
+extern void JsonWriter_get_TextWriter_mBE22E1416DEB201AD4A5B7ABBD8CB83A6AFF0B7E (void);
+// 0x0000013C System.Boolean LitJson.JsonWriter::get_Validate()
+extern void JsonWriter_get_Validate_mE1E7C0401A2B5AC2E76005DA36AD0DADBEF157B1 (void);
+// 0x0000013D System.Void LitJson.JsonWriter::set_Validate(System.Boolean)
+extern void JsonWriter_set_Validate_m60D859072B418C9F746FDC6DBDA2127772B7689B (void);
+// 0x0000013E System.Boolean LitJson.JsonWriter::get_LowerCaseProperties()
+extern void JsonWriter_get_LowerCaseProperties_m15517C198501C08740FE746F9DA7985DCB231F6F (void);
+// 0x0000013F System.Void LitJson.JsonWriter::set_LowerCaseProperties(System.Boolean)
+extern void JsonWriter_set_LowerCaseProperties_m6EBB1B5377DF31E99DDAA04CF5BA478A3801C789 (void);
+// 0x00000140 System.Void LitJson.JsonWriter::.cctor()
+extern void JsonWriter__cctor_mC5818408CD8F0D341F5B25BB9356B6783B6710BB (void);
+// 0x00000141 System.Void LitJson.JsonWriter::.ctor()
+extern void JsonWriter__ctor_m10785A103B602FF17A965CFF68AB9AB91E85D1B7 (void);
+// 0x00000142 System.Void LitJson.JsonWriter::.ctor(System.Text.StringBuilder)
+extern void JsonWriter__ctor_m36B37B4893FFB6EED634E4C8DBFF8C90AA2542D4 (void);
+// 0x00000143 System.Void LitJson.JsonWriter::.ctor(System.IO.TextWriter)
+extern void JsonWriter__ctor_m0DB999544FB20AD2E956BAB1371BDB0F4314AC8A (void);
+// 0x00000144 System.Void LitJson.JsonWriter::DoValidation(LitJson.Condition)
+extern void JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606 (void);
+// 0x00000145 System.Void LitJson.JsonWriter::Init()
+extern void JsonWriter_Init_mA6DB30ECED5EF7D50D29A2EC3EB0E3D4248E9FDC (void);
+// 0x00000146 System.Void LitJson.JsonWriter::IntToHex(System.Int32,System.Char[])
+extern void JsonWriter_IntToHex_m15C30F64B17161B238486A3973EF34C77D4D1378 (void);
+// 0x00000147 System.Void LitJson.JsonWriter::Indent()
+extern void JsonWriter_Indent_m347787B591F891DCC3179013C2DFE78A326D9551 (void);
+// 0x00000148 System.Void LitJson.JsonWriter::Put(System.String)
+extern void JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE (void);
+// 0x00000149 System.Void LitJson.JsonWriter::PutNewline()
+extern void JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D (void);
+// 0x0000014A System.Void LitJson.JsonWriter::PutNewline(System.Boolean)
+extern void JsonWriter_PutNewline_m4BB58ADD3D45DAE43F71194C9033B69C58F57EBF (void);
+// 0x0000014B System.Void LitJson.JsonWriter::PutString(System.String)
+extern void JsonWriter_PutString_mD766823C2D032D2DA562F034D4870100F4071C44 (void);
+// 0x0000014C System.Void LitJson.JsonWriter::Unindent()
+extern void JsonWriter_Unindent_m89BF83C6C305A06076735895FF4B3BFAC700741A (void);
+// 0x0000014D System.String LitJson.JsonWriter::ToString()
+extern void JsonWriter_ToString_m8C4D4F7AB4ECD35DA58F32E9544AD9D4A476AE3B (void);
+// 0x0000014E System.Void LitJson.JsonWriter::Reset()
+extern void JsonWriter_Reset_mA17ABA9DB02E686C71CED0223F190940FA8A61DF (void);
+// 0x0000014F System.Void LitJson.JsonWriter::Write(System.Boolean)
+extern void JsonWriter_Write_m646E9B2E0362F703D65CEB476B3EBC34728767B3 (void);
+// 0x00000150 System.Void LitJson.JsonWriter::Write(System.Decimal)
+extern void JsonWriter_Write_mD755A579D9A6E395B97A07158B421150165A2D02 (void);
+// 0x00000151 System.Void LitJson.JsonWriter::Write(System.Double)
+extern void JsonWriter_Write_m61DB24F5D754DE4FC8B54E7C219DC9093796F8AD (void);
+// 0x00000152 System.Void LitJson.JsonWriter::Write(System.Single)
+extern void JsonWriter_Write_mED8881C24336C84EC20DE0A81DF4F028C26014B0 (void);
+// 0x00000153 System.Void LitJson.JsonWriter::Write(System.Int32)
+extern void JsonWriter_Write_mCD046ECD800F1F71683C1825BB8BCD5637E0BC23 (void);
+// 0x00000154 System.Void LitJson.JsonWriter::Write(System.Int64)
+extern void JsonWriter_Write_m83C43280EBBBD1114A74E5E4B958D4EF5584F60C (void);
+// 0x00000155 System.Void LitJson.JsonWriter::Write(System.String)
+extern void JsonWriter_Write_m26656ED2CA92476016C77F65C85F904A1F261DCB (void);
+// 0x00000156 System.Void LitJson.JsonWriter::Write(System.UInt64)
+extern void JsonWriter_Write_mB3D17E5CFE1FD972303F4E5CBA13E02EC071A3E8 (void);
+// 0x00000157 System.Void LitJson.JsonWriter::WriteArrayEnd()
+extern void JsonWriter_WriteArrayEnd_m6DD88463D2F02E942427F0D70BA1647247ED9F43 (void);
+// 0x00000158 System.Void LitJson.JsonWriter::WriteArrayStart()
+extern void JsonWriter_WriteArrayStart_m0B1E929ECE189EC75644486F21F12AE2190871F6 (void);
+// 0x00000159 System.Void LitJson.JsonWriter::WriteObjectEnd()
+extern void JsonWriter_WriteObjectEnd_m94ACE480406DADBF293B0E3378163849A862F824 (void);
+// 0x0000015A System.Void LitJson.JsonWriter::WriteObjectStart()
+extern void JsonWriter_WriteObjectStart_mF7237B570A320AE06ADBB45A8DD6EB6E354C0627 (void);
+// 0x0000015B System.Void LitJson.JsonWriter::WritePropertyName(System.String)
+extern void JsonWriter_WritePropertyName_m9F176FCB90730E06DBB1F03437B1B0F5A6475FC0 (void);
+// 0x0000015C System.Void LitJson.FsmContext::.ctor()
+extern void FsmContext__ctor_mBB924748A7ED33E3004C7AE69150622B7DB261C6 (void);
+// 0x0000015D System.Boolean LitJson.Lexer::get_AllowComments()
+extern void Lexer_get_AllowComments_m5D925EE95D82619BB6A83DD17A8B684DB8C9DC61 (void);
+// 0x0000015E System.Void LitJson.Lexer::set_AllowComments(System.Boolean)
+extern void Lexer_set_AllowComments_m7D691446DB98BDEA735AFFAC3BB501BC2A012709 (void);
+// 0x0000015F System.Boolean LitJson.Lexer::get_AllowSingleQuotedStrings()
+extern void Lexer_get_AllowSingleQuotedStrings_mEF4B6F38341C3AF38FEA6CB608EAFBA114B51980 (void);
+// 0x00000160 System.Void LitJson.Lexer::set_AllowSingleQuotedStrings(System.Boolean)
+extern void Lexer_set_AllowSingleQuotedStrings_m4AC64052EEB6196552E9DD6C00D8F54139D999A2 (void);
+// 0x00000161 System.Boolean LitJson.Lexer::get_EndOfInput()
+extern void Lexer_get_EndOfInput_mCEE3ADEB5655A55BD75D0D0EA7281B5B662E04DE (void);
+// 0x00000162 System.Int32 LitJson.Lexer::get_Token()
+extern void Lexer_get_Token_m7E48E89BF8DCB37B2E6F3B0A7E8A2B33E7BD21D2 (void);
+// 0x00000163 System.String LitJson.Lexer::get_StringValue()
+extern void Lexer_get_StringValue_mB1F35FC016F6E87A0481901903AC726FAECD06F7 (void);
+// 0x00000164 System.Void LitJson.Lexer::.cctor()
+extern void Lexer__cctor_mAF811868170D34FAB3A087BED260B866F9228137 (void);
+// 0x00000165 System.Void LitJson.Lexer::.ctor(System.IO.TextReader)
+extern void Lexer__ctor_m4E541D0BF4D639119357D0FD02B0FAA2E6CD377D (void);
+// 0x00000166 System.Int32 LitJson.Lexer::HexValue(System.Int32)
+extern void Lexer_HexValue_m3BD1D6597EA422CEB4A920D1508AFCFB2EBFB38C (void);
+// 0x00000167 System.Void LitJson.Lexer::PopulateFsmTables(LitJson.Lexer_StateHandler[]&,System.Int32[]&)
+extern void Lexer_PopulateFsmTables_m4C60C83FA3E8E0FEBA9F89E9A1B786C9E32A17B9 (void);
+// 0x00000168 System.Char LitJson.Lexer::ProcessEscChar(System.Int32)
+extern void Lexer_ProcessEscChar_m1E41C09CA18AB0BA287C623F7875DE7395FA11AF (void);
+// 0x00000169 System.Boolean LitJson.Lexer::State1(LitJson.FsmContext)
+extern void Lexer_State1_m515737C29220E0F2FA3A908BA3C1D651E63EC348 (void);
+// 0x0000016A System.Boolean LitJson.Lexer::State2(LitJson.FsmContext)
+extern void Lexer_State2_m43C756443F02DCAD0066800647D9C255447AC8EA (void);
+// 0x0000016B System.Boolean LitJson.Lexer::State3(LitJson.FsmContext)
+extern void Lexer_State3_m75DE4663F7A7E552908245B5ED31BE3B0B5B7998 (void);
+// 0x0000016C System.Boolean LitJson.Lexer::State4(LitJson.FsmContext)
+extern void Lexer_State4_m4C319EB53F3FC786CEF55AB12F235F0B9AB28EFE (void);
+// 0x0000016D System.Boolean LitJson.Lexer::State5(LitJson.FsmContext)
+extern void Lexer_State5_m635DEE35E2129B1926EB4794B8CFDC11C609B1DF (void);
+// 0x0000016E System.Boolean LitJson.Lexer::State6(LitJson.FsmContext)
+extern void Lexer_State6_m54A7CDC90ED3B545F51C8C5EF49ED1C8A8BA5C56 (void);
+// 0x0000016F System.Boolean LitJson.Lexer::State7(LitJson.FsmContext)
+extern void Lexer_State7_mAAABD1BC0248FBBA4540CE80731837248F5596EB (void);
+// 0x00000170 System.Boolean LitJson.Lexer::State8(LitJson.FsmContext)
+extern void Lexer_State8_mF75478B1A14406EFCBB983F1234F322BA5454D17 (void);
+// 0x00000171 System.Boolean LitJson.Lexer::State9(LitJson.FsmContext)
+extern void Lexer_State9_m9C5EE9AFA2E3FC95886CC0A689E899C2F824E56E (void);
+// 0x00000172 System.Boolean LitJson.Lexer::State10(LitJson.FsmContext)
+extern void Lexer_State10_m87D37C725796795538A2FB35CA69DA647F124ED0 (void);
+// 0x00000173 System.Boolean LitJson.Lexer::State11(LitJson.FsmContext)
+extern void Lexer_State11_mA51DA8E5146A19E09EF837ACE8C42FF9E83DC79F (void);
+// 0x00000174 System.Boolean LitJson.Lexer::State12(LitJson.FsmContext)
+extern void Lexer_State12_mAC7481CD302E7E7D9767F942A8783D79F8491E3A (void);
+// 0x00000175 System.Boolean LitJson.Lexer::State13(LitJson.FsmContext)
+extern void Lexer_State13_m9446D3C54BB5A1BCAE717150E43F40E29BE89A5C (void);
+// 0x00000176 System.Boolean LitJson.Lexer::State14(LitJson.FsmContext)
+extern void Lexer_State14_m0F18345A4689AA0F1B8C4ACC3200F086814F71BE (void);
+// 0x00000177 System.Boolean LitJson.Lexer::State15(LitJson.FsmContext)
+extern void Lexer_State15_m0A0632130712CAA1C8547F9A0BADF0F54940FC1E (void);
+// 0x00000178 System.Boolean LitJson.Lexer::State16(LitJson.FsmContext)
+extern void Lexer_State16_m33105992A4E837A4F9ED27839056E4C71CB0E91E (void);
+// 0x00000179 System.Boolean LitJson.Lexer::State17(LitJson.FsmContext)
+extern void Lexer_State17_mDA342C7135C39613548F10B353C56E9E5F985510 (void);
+// 0x0000017A System.Boolean LitJson.Lexer::State18(LitJson.FsmContext)
+extern void Lexer_State18_m4EF88FEC390B274B5E2146756C6160493EF012A6 (void);
+// 0x0000017B System.Boolean LitJson.Lexer::State19(LitJson.FsmContext)
+extern void Lexer_State19_m9C7A38FF166ED09DA5FCF363211F43E8E70130B7 (void);
+// 0x0000017C System.Boolean LitJson.Lexer::State20(LitJson.FsmContext)
+extern void Lexer_State20_mD5E5ACDEA2413A3FA202E45DD1834F7021745AA5 (void);
+// 0x0000017D System.Boolean LitJson.Lexer::State21(LitJson.FsmContext)
+extern void Lexer_State21_mD2EED0253EC5A106BF0C67013EF8AF0CC24CB178 (void);
+// 0x0000017E System.Boolean LitJson.Lexer::State22(LitJson.FsmContext)
+extern void Lexer_State22_mFE04D5383369692EDED79FF2102508953AD558F3 (void);
+// 0x0000017F System.Boolean LitJson.Lexer::State23(LitJson.FsmContext)
+extern void Lexer_State23_m59C5B6A6B00C7CAECDE8D2D3511BBBCE5943D572 (void);
+// 0x00000180 System.Boolean LitJson.Lexer::State24(LitJson.FsmContext)
+extern void Lexer_State24_m3F1D3E414D20D160D91257A140F623E23A0700C3 (void);
+// 0x00000181 System.Boolean LitJson.Lexer::State25(LitJson.FsmContext)
+extern void Lexer_State25_m7F3118190C5EEB6FF89788D1E5BE57D740D73D72 (void);
+// 0x00000182 System.Boolean LitJson.Lexer::State26(LitJson.FsmContext)
+extern void Lexer_State26_mE2806B1C4C804E38E8E00DEE0E654ABBB556EFB0 (void);
+// 0x00000183 System.Boolean LitJson.Lexer::State27(LitJson.FsmContext)
+extern void Lexer_State27_m665133737690BD67AE9E5B682A6A104F2F5D3B0A (void);
+// 0x00000184 System.Boolean LitJson.Lexer::State28(LitJson.FsmContext)
+extern void Lexer_State28_m148240B8596AD1BAF48D2F7434C8697AC27001FE (void);
+// 0x00000185 System.Boolean LitJson.Lexer::GetChar()
+extern void Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C (void);
+// 0x00000186 System.Int32 LitJson.Lexer::NextChar()
+extern void Lexer_NextChar_m5485D6896370DC6686B178208CC1ED463A9BDE1E (void);
+// 0x00000187 System.Boolean LitJson.Lexer::NextToken()
+extern void Lexer_NextToken_m97D43E98AB1F5CE061A048C02C73E5E17AC375EB (void);
+// 0x00000188 System.Void LitJson.Lexer::UngetChar()
+extern void Lexer_UngetChar_m95445D04009EF33638A00FC0975AAF95FC33A530 (void);
+// 0x00000189 FlutterUnityPlugin.Message FlutterUnityPlugin.Message::FromJson(System.String)
+extern void Message_FromJson_m510517DECF5F2208D674D06F8D4DEEF68A749B57 (void);
+// 0x0000018A System.String FlutterUnityPlugin.Message::ToJson()
+extern void Message_ToJson_m8DED08ADC89D378C3BC9CC37DA58630190A40700 (void);
+// 0x0000018B System.Void FlutterUnityPlugin.Message::.ctor()
+extern void Message__ctor_m7F7DA7B9681983AB8802CD16EDBDBE90BC815DFE (void);
+// 0x0000018C System.Void FlutterUnityPlugin.Messages::Send(FlutterUnityPlugin.Message)
+extern void Messages_Send_m7DCDD813D96ACBB7A504F4849C7BDFF612C63D5A (void);
+// 0x0000018D FlutterUnityPlugin.Message FlutterUnityPlugin.Messages::Receive(System.String)
+extern void Messages_Receive_m5CD720592297E243F82A550092291F526173C73A (void);
+// 0x0000018E System.Void FlutterUnityPlugin.Messages::FlutterUnityPluginOnMessage(System.String)
+extern void Messages_FlutterUnityPluginOnMessage_m0ABA1BBFD8DE146535471AB9D0FCAD6D9DAEE16E (void);
+// 0x0000018F DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleAudio::DOFade(UnityEngine.AudioSource,System.Single,System.Single)
+extern void DOTweenModuleAudio_DOFade_mF0738A29E5C81C765CF93B511FDF4FBADBC75A00 (void);
+// 0x00000190 DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleAudio::DOPitch(UnityEngine.AudioSource,System.Single,System.Single)
+extern void DOTweenModuleAudio_DOPitch_m14B252BB12CA9A096871187CF0CF4AF78169A4BB (void);
+// 0x00000191 DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleAudio::DOSetFloat(UnityEngine.Audio.AudioMixer,System.String,System.Single,System.Single)
+extern void DOTweenModuleAudio_DOSetFloat_mFEC250F699DBCF463BB67E99B343E145520599B9 (void);
+// 0x00000192 System.Int32 DG.Tweening.DOTweenModuleAudio::DOComplete(UnityEngine.Audio.AudioMixer,System.Boolean)
+extern void DOTweenModuleAudio_DOComplete_mF1060051D4EEE40248051D13B6781776E652E0AD (void);
+// 0x00000193 System.Int32 DG.Tweening.DOTweenModuleAudio::DOKill(UnityEngine.Audio.AudioMixer,System.Boolean)
+extern void DOTweenModuleAudio_DOKill_m6309AF9B9F2F0D496971DE6F35F4CE72A2FDB764 (void);
+// 0x00000194 System.Int32 DG.Tweening.DOTweenModuleAudio::DOFlip(UnityEngine.Audio.AudioMixer)
+extern void DOTweenModuleAudio_DOFlip_mA914E1EB9017192D1C6D2B1E67BEDE55C2D2D071 (void);
+// 0x00000195 System.Int32 DG.Tweening.DOTweenModuleAudio::DOGoto(UnityEngine.Audio.AudioMixer,System.Single,System.Boolean)
+extern void DOTweenModuleAudio_DOGoto_m865C6FC76A42BCDA7FEC3597EF75769409D488BD (void);
+// 0x00000196 System.Int32 DG.Tweening.DOTweenModuleAudio::DOPause(UnityEngine.Audio.AudioMixer)
+extern void DOTweenModuleAudio_DOPause_mFD0286D27D3CF31209A043B2BF923C54E7961552 (void);
+// 0x00000197 System.Int32 DG.Tweening.DOTweenModuleAudio::DOPlay(UnityEngine.Audio.AudioMixer)
+extern void DOTweenModuleAudio_DOPlay_m8255112F7DF6D5EE9FA118F3758185C803615A06 (void);
+// 0x00000198 System.Int32 DG.Tweening.DOTweenModuleAudio::DOPlayBackwards(UnityEngine.Audio.AudioMixer)
+extern void DOTweenModuleAudio_DOPlayBackwards_m18F17881408F372F71F13D40B3CA4ECFE878F108 (void);
+// 0x00000199 System.Int32 DG.Tweening.DOTweenModuleAudio::DOPlayForward(UnityEngine.Audio.AudioMixer)
+extern void DOTweenModuleAudio_DOPlayForward_m47E13E55A376E8800101D1A165C009C3C4325B54 (void);
+// 0x0000019A System.Int32 DG.Tweening.DOTweenModuleAudio::DORestart(UnityEngine.Audio.AudioMixer)
+extern void DOTweenModuleAudio_DORestart_m5D1A5DA4FF2E743D563B6E68F38E95FA3BDE8058 (void);
+// 0x0000019B System.Int32 DG.Tweening.DOTweenModuleAudio::DORewind(UnityEngine.Audio.AudioMixer)
+extern void DOTweenModuleAudio_DORewind_mABE7485693BF7E730009999E667C0BB5BFE80170 (void);
+// 0x0000019C System.Int32 DG.Tweening.DOTweenModuleAudio::DOSmoothRewind(UnityEngine.Audio.AudioMixer)
+extern void DOTweenModuleAudio_DOSmoothRewind_mC15D75966C967D11BEC1F73538451BED259805A7 (void);
+// 0x0000019D System.Int32 DG.Tweening.DOTweenModuleAudio::DOTogglePause(UnityEngine.Audio.AudioMixer)
+extern void DOTweenModuleAudio_DOTogglePause_mC1B83D478B39D762175D6CF7B313957B9D2AE4CA (void);
+// 0x0000019E DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics::DOMove(UnityEngine.Rigidbody,UnityEngine.Vector3,System.Single,System.Boolean)
+extern void DOTweenModulePhysics_DOMove_m9E1ED2D53EC0462F8468C86B0B933BEA32F5EA92 (void);
+// 0x0000019F DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics::DOMoveX(UnityEngine.Rigidbody,System.Single,System.Single,System.Boolean)
+extern void DOTweenModulePhysics_DOMoveX_mB2E96DBC1850BAD7DC371C8C4E4FC4CF9C4FAF6B (void);
+// 0x000001A0 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics::DOMoveY(UnityEngine.Rigidbody,System.Single,System.Single,System.Boolean)
+extern void DOTweenModulePhysics_DOMoveY_m20C9C3085CFFD41A9046DA4A5DD9180AFBFD1337 (void);
+// 0x000001A1 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics::DOMoveZ(UnityEngine.Rigidbody,System.Single,System.Single,System.Boolean)
+extern void DOTweenModulePhysics_DOMoveZ_m7D1BF0E70FF006AF94F45F72C687B90B35DBC305 (void);
+// 0x000001A2 DG.Tweening.Core.TweenerCore`3<UnityEngine.Quaternion,UnityEngine.Vector3,DG.Tweening.Plugins.Options.QuaternionOptions> DG.Tweening.DOTweenModulePhysics::DORotate(UnityEngine.Rigidbody,UnityEngine.Vector3,System.Single,DG.Tweening.RotateMode)
+extern void DOTweenModulePhysics_DORotate_m89DF21FDAD81BA04B33BA84EF4DCB4F47EE7056B (void);
+// 0x000001A3 DG.Tweening.Core.TweenerCore`3<UnityEngine.Quaternion,UnityEngine.Vector3,DG.Tweening.Plugins.Options.QuaternionOptions> DG.Tweening.DOTweenModulePhysics::DOLookAt(UnityEngine.Rigidbody,UnityEngine.Vector3,System.Single,DG.Tweening.AxisConstraint,System.Nullable`1<UnityEngine.Vector3>)
+extern void DOTweenModulePhysics_DOLookAt_mCEFEFD0D988FAF38A76732614B0C723AE9CFD426 (void);
+// 0x000001A4 DG.Tweening.Sequence DG.Tweening.DOTweenModulePhysics::DOJump(UnityEngine.Rigidbody,UnityEngine.Vector3,System.Single,System.Int32,System.Single,System.Boolean)
+extern void DOTweenModulePhysics_DOJump_m4DF90EBAECB11279A6B18B4966C4BE504E568141 (void);
+// 0x000001A5 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics::DOPath(UnityEngine.Rigidbody,UnityEngine.Vector3[],System.Single,DG.Tweening.PathType,DG.Tweening.PathMode,System.Int32,System.Nullable`1<UnityEngine.Color>)
+extern void DOTweenModulePhysics_DOPath_mA92218E05A6ED0103F49B54528C020861D954ADB (void);
+// 0x000001A6 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics::DOLocalPath(UnityEngine.Rigidbody,UnityEngine.Vector3[],System.Single,DG.Tweening.PathType,DG.Tweening.PathMode,System.Int32,System.Nullable`1<UnityEngine.Color>)
+extern void DOTweenModulePhysics_DOLocalPath_mFF8764D9B427868513010A7ACEC2BF2EB58F451F (void);
+// 0x000001A7 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics::DOPath(UnityEngine.Rigidbody,DG.Tweening.Plugins.Core.PathCore.Path,System.Single,DG.Tweening.PathMode)
+extern void DOTweenModulePhysics_DOPath_m60EEB92967C2866A24E8D9EB7378D3607AC1342A (void);
+// 0x000001A8 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics::DOLocalPath(UnityEngine.Rigidbody,DG.Tweening.Plugins.Core.PathCore.Path,System.Single,DG.Tweening.PathMode)
+extern void DOTweenModulePhysics_DOLocalPath_mB5616B5803A0D499B30368E0EE7E6255C7891A48 (void);
+// 0x000001A9 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics2D::DOMove(UnityEngine.Rigidbody2D,UnityEngine.Vector2,System.Single,System.Boolean)
+extern void DOTweenModulePhysics2D_DOMove_m9FAD8698434155E99B8F2C091D3541D1E544DAC4 (void);
+// 0x000001AA DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics2D::DOMoveX(UnityEngine.Rigidbody2D,System.Single,System.Single,System.Boolean)
+extern void DOTweenModulePhysics2D_DOMoveX_mD9A9D25E1F03CB522C7ADFAAE19A46D7D7095602 (void);
+// 0x000001AB DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModulePhysics2D::DOMoveY(UnityEngine.Rigidbody2D,System.Single,System.Single,System.Boolean)
+extern void DOTweenModulePhysics2D_DOMoveY_m0DBECC2A84C97643677F8BFF7E5E8ABFA57FAFFC (void);
+// 0x000001AC DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModulePhysics2D::DORotate(UnityEngine.Rigidbody2D,System.Single,System.Single)
+extern void DOTweenModulePhysics2D_DORotate_mCF9693EA74B2675E5611945DCE684E22CA23D79A (void);
+// 0x000001AD DG.Tweening.Sequence DG.Tweening.DOTweenModulePhysics2D::DOJump(UnityEngine.Rigidbody2D,UnityEngine.Vector2,System.Single,System.Int32,System.Single,System.Boolean)
+extern void DOTweenModulePhysics2D_DOJump_mDD54A1F85DE2AB647FCB6F79CED94B5767F4A9B6 (void);
+// 0x000001AE DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics2D::DOPath(UnityEngine.Rigidbody2D,UnityEngine.Vector2[],System.Single,DG.Tweening.PathType,DG.Tweening.PathMode,System.Int32,System.Nullable`1<UnityEngine.Color>)
+extern void DOTweenModulePhysics2D_DOPath_m79B735D3B36A6919FE6FA1AEB708DFA7B28D31E4 (void);
+// 0x000001AF DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModulePhysics2D::DOLocalPath(UnityEngine.Rigidbody2D,UnityEngine.Vector2[],System.Single,DG.Tweening.PathType,DG.Tweening.PathMode,System.Int32,System.Nullable`1<UnityEngine.Color>)
+extern void DOTweenModulePhysics2D_DOLocalPath_m052044DC8F02C0A39D6EEA4ACB84B0609D6DDC38 (void);
+// 0x000001B0 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleSprite::DOColor(UnityEngine.SpriteRenderer,UnityEngine.Color,System.Single)
+extern void DOTweenModuleSprite_DOColor_m9BBC0A505DE332BB8EA510A264FF67EA51409A3D (void);
+// 0x000001B1 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleSprite::DOFade(UnityEngine.SpriteRenderer,System.Single,System.Single)
+extern void DOTweenModuleSprite_DOFade_m7487463DD7D513921DBB0922CB79A32BA98755E8 (void);
+// 0x000001B2 DG.Tweening.Sequence DG.Tweening.DOTweenModuleSprite::DOGradientColor(UnityEngine.SpriteRenderer,UnityEngine.Gradient,System.Single)
+extern void DOTweenModuleSprite_DOGradientColor_m89B07031433C7812DB748DE4945D944DCE03B50B (void);
+// 0x000001B3 DG.Tweening.Tweener DG.Tweening.DOTweenModuleSprite::DOBlendableColor(UnityEngine.SpriteRenderer,UnityEngine.Color,System.Single)
+extern void DOTweenModuleSprite_DOBlendableColor_m79A1516041D9576D659FA2830148E53D796BFC7E (void);
+// 0x000001B4 DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleUI::DOFade(UnityEngine.CanvasGroup,System.Single,System.Single)
+extern void DOTweenModuleUI_DOFade_m155931F6EA0142F9C4015D02D91E1A0F767F12DF (void);
+// 0x000001B5 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOColor(UnityEngine.UI.Graphic,UnityEngine.Color,System.Single)
+extern void DOTweenModuleUI_DOColor_mBCD21411AE8308D32E4DD657DE628ADA0CF54BF3 (void);
+// 0x000001B6 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOFade(UnityEngine.UI.Graphic,System.Single,System.Single)
+extern void DOTweenModuleUI_DOFade_m8196232633CA1D27F6B052ECC42E5552F6278EB8 (void);
+// 0x000001B7 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOColor(UnityEngine.UI.Image,UnityEngine.Color,System.Single)
+extern void DOTweenModuleUI_DOColor_mC58656D09FD5728BB26F38A6C5853358BB9B146C (void);
+// 0x000001B8 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOFade(UnityEngine.UI.Image,System.Single,System.Single)
+extern void DOTweenModuleUI_DOFade_mA178E1A7BAD1678B8FFB65F01F548A2BC70C1AB7 (void);
+// 0x000001B9 DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleUI::DOFillAmount(UnityEngine.UI.Image,System.Single,System.Single)
+extern void DOTweenModuleUI_DOFillAmount_mA1FD012152803B13F874158443C2494DC6166C9C (void);
+// 0x000001BA DG.Tweening.Sequence DG.Tweening.DOTweenModuleUI::DOGradientColor(UnityEngine.UI.Image,UnityEngine.Gradient,System.Single)
+extern void DOTweenModuleUI_DOGradientColor_mD683119FF953A4CEE1BCDBE4FFA60C80BBAEF056 (void);
+// 0x000001BB DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOFlexibleSize(UnityEngine.UI.LayoutElement,UnityEngine.Vector2,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOFlexibleSize_mD0E13B9972055316CAC80B41DB6456B1182D0D09 (void);
+// 0x000001BC DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOMinSize(UnityEngine.UI.LayoutElement,UnityEngine.Vector2,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOMinSize_m4BC581D1954A33C1F591B9A33ED9C89F6D919381 (void);
+// 0x000001BD DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOPreferredSize(UnityEngine.UI.LayoutElement,UnityEngine.Vector2,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOPreferredSize_mB988111B84420D60E35FDE976CC9647872A8C0A7 (void);
+// 0x000001BE DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOColor(UnityEngine.UI.Outline,UnityEngine.Color,System.Single)
+extern void DOTweenModuleUI_DOColor_mB779127C96ED2A9471DEFC92D2AC54883E2BA46D (void);
+// 0x000001BF DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOFade(UnityEngine.UI.Outline,System.Single,System.Single)
+extern void DOTweenModuleUI_DOFade_m39C7C13FDE8F8679756E3AD65341169C2448EE09 (void);
+// 0x000001C0 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOScale(UnityEngine.UI.Outline,UnityEngine.Vector2,System.Single)
+extern void DOTweenModuleUI_DOScale_m6B7DD580361CB45ED69081EF1C7552FD5E81F264 (void);
+// 0x000001C1 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPos(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOAnchorPos_mDC0EC2489CDF30A4E9A4D935D359C79BB5816029 (void);
+// 0x000001C2 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPosX(UnityEngine.RectTransform,System.Single,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOAnchorPosX_m9859D7B773744AA8E8412743E9CD6D2CF07D0E94 (void);
+// 0x000001C3 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPosY(UnityEngine.RectTransform,System.Single,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOAnchorPosY_mB1D7608D7280396D94EC80292FCEF6826F21257B (void);
+// 0x000001C4 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPos3D(UnityEngine.RectTransform,UnityEngine.Vector3,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOAnchorPos3D_m8B79C20CBE65C5A385A9E976D51A8CBEB7633C4E (void);
+// 0x000001C5 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPos3DX(UnityEngine.RectTransform,System.Single,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOAnchorPos3DX_m7819B5928610E0E5C9109846604094EF8BFA6B90 (void);
+// 0x000001C6 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPos3DY(UnityEngine.RectTransform,System.Single,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOAnchorPos3DY_m5A01BE0897901C6EF3BFEB3BCE4D621ECABF628E (void);
+// 0x000001C7 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorPos3DZ(UnityEngine.RectTransform,System.Single,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOAnchorPos3DZ_m5795B45310DD3C2F2C7E1F02BAC30C0751C8908A (void);
+// 0x000001C8 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorMax(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOAnchorMax_m2111A9103285BBFF871A53CCE6C82C6990DE76CB (void);
+// 0x000001C9 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOAnchorMin(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOAnchorMin_m7D47329520B4150B3947988C2368356A7E46642E (void);
+// 0x000001CA DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOPivot(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single)
+extern void DOTweenModuleUI_DOPivot_m61A43C1F077011C441B8EF5442D9D5847FD128A8 (void);
+// 0x000001CB DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOPivotX(UnityEngine.RectTransform,System.Single,System.Single)
+extern void DOTweenModuleUI_DOPivotX_m305FF9E255C07E6C45427042B46F25AF271576B7 (void);
+// 0x000001CC DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOPivotY(UnityEngine.RectTransform,System.Single,System.Single)
+extern void DOTweenModuleUI_DOPivotY_mEF49CAA98E7C898FD976C77237B64080E8E78285 (void);
+// 0x000001CD DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUI::DOSizeDelta(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOSizeDelta_m72056C00BDF3E22658A7B4A40B9A0376E637362C (void);
+// 0x000001CE DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOPunchAnchorPos(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Int32,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOPunchAnchorPos_m5C69C51189D79103BBE2719BA560E5E0C323976F (void);
+// 0x000001CF DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOShakeAnchorPos(UnityEngine.RectTransform,System.Single,System.Single,System.Int32,System.Single,System.Boolean,System.Boolean)
+extern void DOTweenModuleUI_DOShakeAnchorPos_mF0239785EFE358A1D1BBC1A67A6A7A97E5D698BD (void);
+// 0x000001D0 DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOShakeAnchorPos(UnityEngine.RectTransform,System.Single,UnityEngine.Vector2,System.Int32,System.Single,System.Boolean,System.Boolean)
+extern void DOTweenModuleUI_DOShakeAnchorPos_m28AA894225288D4ED8B01973A9CDAA91CB127C55 (void);
+// 0x000001D1 DG.Tweening.Sequence DG.Tweening.DOTweenModuleUI::DOJumpAnchorPos(UnityEngine.RectTransform,UnityEngine.Vector2,System.Single,System.Int32,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOJumpAnchorPos_m3C080EC9044CB7B6D52993FB00D30F24EA8E5AE2 (void);
+// 0x000001D2 DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DONormalizedPos(UnityEngine.UI.ScrollRect,UnityEngine.Vector2,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DONormalizedPos_m040F4485D22C5F1F783D4A349E6194EF1424E299 (void);
+// 0x000001D3 DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOHorizontalNormalizedPos(UnityEngine.UI.ScrollRect,System.Single,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOHorizontalNormalizedPos_mB44E60E0F24DCC9074031574FB57E2E393EF805F (void);
+// 0x000001D4 DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOVerticalNormalizedPos(UnityEngine.UI.ScrollRect,System.Single,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOVerticalNormalizedPos_m37CC6CB7099F3444E2CBDB8A5D97B59E19CD8E45 (void);
+// 0x000001D5 DG.Tweening.Core.TweenerCore`3<System.Single,System.Single,DG.Tweening.Plugins.Options.FloatOptions> DG.Tweening.DOTweenModuleUI::DOValue(UnityEngine.UI.Slider,System.Single,System.Single,System.Boolean)
+extern void DOTweenModuleUI_DOValue_mEE07E2A1C4BF8023B6D7EAA914C41CF69C2394C2 (void);
+// 0x000001D6 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOColor(UnityEngine.UI.Text,UnityEngine.Color,System.Single)
+extern void DOTweenModuleUI_DOColor_m95B278A7E529F56A94E306B0CB52B4009582E7B8 (void);
+// 0x000001D7 DG.Tweening.Core.TweenerCore`3<System.Int32,System.Int32,DG.Tweening.Plugins.Options.NoOptions> DG.Tweening.DOTweenModuleUI::DOCounter(UnityEngine.UI.Text,System.Int32,System.Int32,System.Single,System.Boolean,System.Globalization.CultureInfo)
+extern void DOTweenModuleUI_DOCounter_mDF7A507DD92A76830BF5D7AF43F7065B42C2F791 (void);
+// 0x000001D8 DG.Tweening.Core.TweenerCore`3<UnityEngine.Color,UnityEngine.Color,DG.Tweening.Plugins.Options.ColorOptions> DG.Tweening.DOTweenModuleUI::DOFade(UnityEngine.UI.Text,System.Single,System.Single)
+extern void DOTweenModuleUI_DOFade_m068E96FB461AF4821F58AE248F675448D463B944 (void);
+// 0x000001D9 DG.Tweening.Core.TweenerCore`3<System.String,System.String,DG.Tweening.Plugins.Options.StringOptions> DG.Tweening.DOTweenModuleUI::DOText(UnityEngine.UI.Text,System.String,System.Single,System.Boolean,DG.Tweening.ScrambleMode,System.String)
+extern void DOTweenModuleUI_DOText_mFA475D626E9F05C7D9DF0276A892AD4929605A73 (void);
+// 0x000001DA DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOBlendableColor(UnityEngine.UI.Graphic,UnityEngine.Color,System.Single)
+extern void DOTweenModuleUI_DOBlendableColor_m7BAC43575E9DBBEADA2E7D8D62DFAF0A4E72A4CA (void);
+// 0x000001DB DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOBlendableColor(UnityEngine.UI.Image,UnityEngine.Color,System.Single)
+extern void DOTweenModuleUI_DOBlendableColor_m3523AEB8C6192C6F430ABBC2D2E33B66FC180B5D (void);
+// 0x000001DC DG.Tweening.Tweener DG.Tweening.DOTweenModuleUI::DOBlendableColor(UnityEngine.UI.Text,UnityEngine.Color,System.Single)
+extern void DOTweenModuleUI_DOBlendableColor_m03403866D5BCF3E424460EEE6C40159534EC6F81 (void);
+// 0x000001DD DG.Tweening.Sequence DG.Tweening.DOTweenModuleUnityVersion::DOGradientColor(UnityEngine.Material,UnityEngine.Gradient,System.Single)
+extern void DOTweenModuleUnityVersion_DOGradientColor_mF2494E9D98E124EB3640BA7E6AB7C61FCD630332 (void);
+// 0x000001DE DG.Tweening.Sequence DG.Tweening.DOTweenModuleUnityVersion::DOGradientColor(UnityEngine.Material,UnityEngine.Gradient,System.String,System.Single)
+extern void DOTweenModuleUnityVersion_DOGradientColor_m1D0F3699FFA0BFADC086254E93EA5E6B568E2035 (void);
+// 0x000001DF UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForCompletion(DG.Tweening.Tween,System.Boolean)
+extern void DOTweenModuleUnityVersion_WaitForCompletion_m7015525766A0696299656F8FF8A5386110109B17 (void);
+// 0x000001E0 UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForRewind(DG.Tweening.Tween,System.Boolean)
+extern void DOTweenModuleUnityVersion_WaitForRewind_m10508DDF40907600D8165ABED70304EDDC35C3F4 (void);
+// 0x000001E1 UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForKill(DG.Tweening.Tween,System.Boolean)
+extern void DOTweenModuleUnityVersion_WaitForKill_m2F91E3FB4A722D6B28F842777C108123409EC824 (void);
+// 0x000001E2 UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForElapsedLoops(DG.Tweening.Tween,System.Int32,System.Boolean)
+extern void DOTweenModuleUnityVersion_WaitForElapsedLoops_m65CBF0D0648ECC9E7DB5BBA583F32765DBF1B20E (void);
+// 0x000001E3 UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForPosition(DG.Tweening.Tween,System.Single,System.Boolean)
+extern void DOTweenModuleUnityVersion_WaitForPosition_m78B35E55DE81BBFF68A69B1EB699F7FEFF0E26DD (void);
+// 0x000001E4 UnityEngine.CustomYieldInstruction DG.Tweening.DOTweenModuleUnityVersion::WaitForStart(DG.Tweening.Tween,System.Boolean)
+extern void DOTweenModuleUnityVersion_WaitForStart_mB0C34CB31302897778C75242F492870A4C069337 (void);
+// 0x000001E5 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUnityVersion::DOOffset(UnityEngine.Material,UnityEngine.Vector2,System.Int32,System.Single)
+extern void DOTweenModuleUnityVersion_DOOffset_m3250C0F606FE51524B035EBCBE281C5BBBF51180 (void);
+// 0x000001E6 DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector2,UnityEngine.Vector2,DG.Tweening.Plugins.Options.VectorOptions> DG.Tweening.DOTweenModuleUnityVersion::DOTiling(UnityEngine.Material,UnityEngine.Vector2,System.Int32,System.Single)
+extern void DOTweenModuleUnityVersion_DOTiling_mF7B7B13E647885B39A61D75FA7349A76F2CBC3B1 (void);
+// 0x000001E7 System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForCompletion(DG.Tweening.Tween)
+extern void DOTweenModuleUnityVersion_AsyncWaitForCompletion_m3CC102A230C3C80AD9C63162E85C82B5E2A27CC0 (void);
+// 0x000001E8 System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForRewind(DG.Tweening.Tween)
+extern void DOTweenModuleUnityVersion_AsyncWaitForRewind_mE8B331769C4739E523D73889EE07A327F6B7AAFA (void);
+// 0x000001E9 System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForKill(DG.Tweening.Tween)
+extern void DOTweenModuleUnityVersion_AsyncWaitForKill_mDC4833B6F036BB4C1FEFD06571D7DB4158B5F93F (void);
+// 0x000001EA System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForElapsedLoops(DG.Tweening.Tween,System.Int32)
+extern void DOTweenModuleUnityVersion_AsyncWaitForElapsedLoops_mD06D672348B7662859D05E9357AA00800461D3BC (void);
+// 0x000001EB System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForPosition(DG.Tweening.Tween,System.Single)
+extern void DOTweenModuleUnityVersion_AsyncWaitForPosition_m3F793CCD52B0E668098C5DB633161C531F772887 (void);
+// 0x000001EC System.Threading.Tasks.Task DG.Tweening.DOTweenModuleUnityVersion::AsyncWaitForStart(DG.Tweening.Tween)
+extern void DOTweenModuleUnityVersion_AsyncWaitForStart_mCCD95E4E80D068B9AF2EAB1833A3F25FE86E9ABB (void);
+// 0x000001ED System.Void DG.Tweening.DOTweenModuleUtils::Init()
+extern void DOTweenModuleUtils_Init_m044F6DEA7BE03F2440F8BA086E2ACCDBC142F183 (void);
+// 0x000001EE System.Void DG.Tweening.DOTweenModuleUtils::Preserver()
+extern void DOTweenModuleUtils_Preserver_mF9411816F05292651CB0EC78906FA7B6B7E8DC98 (void);
+// 0x000001EF System.Void Timer_TimerManager::RegisterTimer(Timer)
+extern void TimerManager_RegisterTimer_mCC1AFE04BD0AFB329689FEE56942694E48229F5F (void);
+// 0x000001F0 System.Void Timer_TimerManager::CancelAllTimers()
+extern void TimerManager_CancelAllTimers_mA098C21CB60DA53E13A7605C6703D1715ADBE8F6 (void);
+// 0x000001F1 System.Void Timer_TimerManager::Update()
+extern void TimerManager_Update_m466A89F11BFB7BFCF88FB727D99A10C0332F879E (void);
+// 0x000001F2 System.Void Timer_TimerManager::UpdateAllTimers()
+extern void TimerManager_UpdateAllTimers_m4AAE0217FE77E4799F94F02A2D5FEA8131CC6C20 (void);
+// 0x000001F3 System.Void Timer_TimerManager::.ctor()
+extern void TimerManager__ctor_mAB071C50DBBDC605F5B97057CF5091C4EEFA17DA (void);
+// 0x000001F4 System.Void LitJson.JsonMapper_<>c::.cctor()
+extern void U3CU3Ec__cctor_mD121749916CFE928F7A5467797E8DF01FC516A7E (void);
+// 0x000001F5 System.Void LitJson.JsonMapper_<>c::.ctor()
+extern void U3CU3Ec__ctor_m99C1F726844AE4BC98F2DCFF0443672A24404B98 (void);
+// 0x000001F6 LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ReadSkip>b__23_0()
+extern void U3CU3Ec_U3CReadSkipU3Eb__23_0_m7D56A8E8DD12463B9A28B650683F584F5CE52F28 (void);
+// 0x000001F7 System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_0(System.Object,LitJson.JsonWriter)
+extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_0_m75031B07DB39D48CB5DECF544E1D0C971017F0BB (void);
+// 0x000001F8 System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_1(System.Object,LitJson.JsonWriter)
+extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_1_m1A560EBAD4F2F934D9FA157C04DC9EC8C0F953D4 (void);
+// 0x000001F9 System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_2(System.Object,LitJson.JsonWriter)
+extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_2_m06008C052E65A8FA9F58F39A4F7147632AD44E91 (void);
+// 0x000001FA System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_3(System.Object,LitJson.JsonWriter)
+extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_3_m3149E9652C871B4626B487FB09CD4249E02E0807 (void);
+// 0x000001FB System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_4(System.Object,LitJson.JsonWriter)
+extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_4_mAB59C626803A616B1DCB9BDE3136921076BB8317 (void);
+// 0x000001FC System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_5(System.Object,LitJson.JsonWriter)
+extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_5_m2A535E56A0833A7ABD8E0EAF416CE920D9E87221 (void);
+// 0x000001FD System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_6(System.Object,LitJson.JsonWriter)
+extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_6_m28D05211D2F30485CFD8598EFF64D31A75A89CC1 (void);
+// 0x000001FE System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_7(System.Object,LitJson.JsonWriter)
+extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_7_mB3C797EAE6C85A8423B1BFA50F4834D99145E9CF (void);
+// 0x000001FF System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_8(System.Object,LitJson.JsonWriter)
+extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_8_m9EE27E45B4B89E4AB270B3548E553BF395BF82EB (void);
+// 0x00000200 System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_9(System.Object,LitJson.JsonWriter)
+extern void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_9_mBFB0BDBA71CC6EEC24DE11D70A1A25E6BBD7C115 (void);
+// 0x00000201 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_0(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_0_mECFA0CC9A07DF410AFCF1925CE5CB17A2EFDA13B (void);
+// 0x00000202 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_1(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_1_mE9685817A624B566A4C9D5891C35C0764E768101 (void);
+// 0x00000203 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_2(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_2_m295394AA75DCDEADCDAD3FC308EE997D5D4930E8 (void);
+// 0x00000204 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_3(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_3_mD71478AED72F14566D7BB8A6746B01497AE6FBE6 (void);
+// 0x00000205 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_4(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_4_m87018ACC4E0B816E429A9D6967CC9327D5D3D401 (void);
+// 0x00000206 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_5(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_5_m01F92E1679BE4D3F4F47272882FB1262DB2361F0 (void);
+// 0x00000207 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_6(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_6_m8E72D917426DCC2E8232BC32B512896F73E3185A (void);
+// 0x00000208 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_7(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_7_m6D45F40CCE1A04C4E9C5B3F34B7595B3604E2F52 (void);
+// 0x00000209 System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_8(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_8_mE29F19DADDE7E8B8B7E554B54F5C59BF5A5B9B1B (void);
+// 0x0000020A System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_9(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_9_m00996B15471D25A8D6AC1F2836736FF0EC80C702 (void);
+// 0x0000020B System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_10(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_10_m1DFA3CF3C3C27739306C9AB1F48553BFD57B8A6B (void);
+// 0x0000020C System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_11(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_11_m0419DDC2EE47D6B5005D3085BDA949D3F60B54BB (void);
+// 0x0000020D System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_12(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_12_mC39B53876FC090BE825E29CD59722B3361086CE7 (void);
+// 0x0000020E System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_13(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_13_m7C5FA7D5A2A46292041E6723A79A0E92928175C2 (void);
+// 0x0000020F System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_14(System.Object)
+extern void U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_14_mDFDB2EDCEEF40B67B5943A1712011DDAD8B72178 (void);
+// 0x00000210 LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ToObject>b__30_0()
+extern void U3CU3Ec_U3CToObjectU3Eb__30_0_mDFA79E59CD0F9B66E912E04DDECCDAB0ED03B3BE (void);
+// 0x00000211 LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ToObject>b__31_0()
+extern void U3CU3Ec_U3CToObjectU3Eb__31_0_m9368AC60E766A1879B6643A10385538887C3F033 (void);
+// 0x00000212 LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ToObject>b__32_0()
+extern void U3CU3Ec_U3CToObjectU3Eb__32_0_mDDC1F96AFD8A925E5D0650D6600BB5940AD7BCCA (void);
+// 0x00000213 System.Void LitJson.JsonMapper_<>c__DisplayClass39_0`1::.ctor()
+// 0x00000214 System.Void LitJson.JsonMapper_<>c__DisplayClass39_0`1::<RegisterExporter>b__0(System.Object,LitJson.JsonWriter)
+// 0x00000215 System.Void LitJson.JsonMapper_<>c__DisplayClass40_0`2::.ctor()
+// 0x00000216 System.Object LitJson.JsonMapper_<>c__DisplayClass40_0`2::<RegisterImporter>b__0(System.Object)
+// 0x00000217 System.Void LitJson.Lexer_StateHandler::.ctor(System.Object,System.IntPtr)
+extern void StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95 (void);
+// 0x00000218 System.Boolean LitJson.Lexer_StateHandler::Invoke(LitJson.FsmContext)
+extern void StateHandler_Invoke_mAE0F5751A88510B8803EB6BE237E1604391BB955 (void);
+// 0x00000219 System.IAsyncResult LitJson.Lexer_StateHandler::BeginInvoke(LitJson.FsmContext,System.AsyncCallback,System.Object)
+extern void StateHandler_BeginInvoke_mD55EF25635829D39EA6CDF7696F51A02F3400266 (void);
+// 0x0000021A System.Boolean LitJson.Lexer_StateHandler::EndInvoke(System.IAsyncResult)
+extern void StateHandler_EndInvoke_mB3A15783D2E00161156DB0396E0F256E49FF7DB4 (void);
+// 0x0000021B System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass0_0::.ctor()
+extern void U3CU3Ec__DisplayClass0_0__ctor_m8AFC0095F7C846916673824A3C0278A73C126DE0 (void);
+// 0x0000021C System.Single DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass0_0::<DOFade>b__0()
+extern void U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__0_m53C10913BC56DB697EB033A27E9CC87EFCABED79 (void);
+// 0x0000021D System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass0_0::<DOFade>b__1(System.Single)
+extern void U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__1_m71ADDBC8569042504BC418ADC68EF872223FE086 (void);
+// 0x0000021E System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass1_0::.ctor()
+extern void U3CU3Ec__DisplayClass1_0__ctor_m1EC056A52F80B5DD85C6DD078CC54673C67404EF (void);
+// 0x0000021F System.Single DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass1_0::<DOPitch>b__0()
+extern void U3CU3Ec__DisplayClass1_0_U3CDOPitchU3Eb__0_m5CD1E84BA34090371710A3F95A2BED00584B1B39 (void);
+// 0x00000220 System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass1_0::<DOPitch>b__1(System.Single)
+extern void U3CU3Ec__DisplayClass1_0_U3CDOPitchU3Eb__1_mE84EC2752E47B2EA1333A64818CDD074346FB6FD (void);
+// 0x00000221 System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass2_0::.ctor()
+extern void U3CU3Ec__DisplayClass2_0__ctor_m82E65BF0E840081598EF5BB9947476D9589EE489 (void);
+// 0x00000222 System.Single DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass2_0::<DOSetFloat>b__0()
+extern void U3CU3Ec__DisplayClass2_0_U3CDOSetFloatU3Eb__0_mB543D5FA7B12351321BF44B0DD01BD44C2C1B5D4 (void);
+// 0x00000223 System.Void DG.Tweening.DOTweenModuleAudio_<>c__DisplayClass2_0::<DOSetFloat>b__1(System.Single)
+extern void U3CU3Ec__DisplayClass2_0_U3CDOSetFloatU3Eb__1_mC41AA7EEB9945FC606CB856F0F89E8FB62347E2A (void);
+// 0x00000224 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass0_0::.ctor()
+extern void U3CU3Ec__DisplayClass0_0__ctor_m34EB2010BB30347C619CEAEB5440FF555D2BF454 (void);
+// 0x00000225 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass0_0::<DOMove>b__0()
+extern void U3CU3Ec__DisplayClass0_0_U3CDOMoveU3Eb__0_m6D639DA5AF1F1070919A2AD6CFFB5C2DFC674CEF (void);
+// 0x00000226 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass1_0::.ctor()
+extern void U3CU3Ec__DisplayClass1_0__ctor_m347FBC4AFFEED6D73814F88F7BBC2E53EDC5EA5C (void);
+// 0x00000227 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass1_0::<DOMoveX>b__0()
+extern void U3CU3Ec__DisplayClass1_0_U3CDOMoveXU3Eb__0_m3728CFC4A5D5D57207EC9C0FE05C208362CD61E5 (void);
+// 0x00000228 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass2_0::.ctor()
+extern void U3CU3Ec__DisplayClass2_0__ctor_mF7AD10293BE129A38788D632318C87A4C1D4A92A (void);
+// 0x00000229 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass2_0::<DOMoveY>b__0()
+extern void U3CU3Ec__DisplayClass2_0_U3CDOMoveYU3Eb__0_m26D852ED9489654A1F4F2783F1A1379952718554 (void);
+// 0x0000022A System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass3_0::.ctor()
+extern void U3CU3Ec__DisplayClass3_0__ctor_m66F2093736B09E67A13FB82089A51A40B1EB7720 (void);
+// 0x0000022B UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass3_0::<DOMoveZ>b__0()
+extern void U3CU3Ec__DisplayClass3_0_U3CDOMoveZU3Eb__0_m10A9F6B598BC53801C9FBFC517EBA855BB7F088B (void);
+// 0x0000022C System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass4_0::.ctor()
+extern void U3CU3Ec__DisplayClass4_0__ctor_m7008875357E7106317CAB3DCAE8C09F6043A186D (void);
+// 0x0000022D UnityEngine.Quaternion DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass4_0::<DORotate>b__0()
+extern void U3CU3Ec__DisplayClass4_0_U3CDORotateU3Eb__0_m1D42EF9DF4A2359CB646B559D74156F5337DA19C (void);
+// 0x0000022E System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass5_0::.ctor()
+extern void U3CU3Ec__DisplayClass5_0__ctor_m787B668C6116C354C0F0154DC21EF62F5B80E4EA (void);
+// 0x0000022F UnityEngine.Quaternion DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass5_0::<DOLookAt>b__0()
+extern void U3CU3Ec__DisplayClass5_0_U3CDOLookAtU3Eb__0_m44E2401A5E5BF3BCD6F32CAC9265AB855891ABE6 (void);
+// 0x00000230 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::.ctor()
+extern void U3CU3Ec__DisplayClass6_0__ctor_m9619449D9B9A5426F633471CCE518CABC16F8CFC (void);
+// 0x00000231 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::<DOJump>b__0()
+extern void U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__0_mF9631396276B023DE2F01B2881BF896580058089 (void);
+// 0x00000232 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::<DOJump>b__1()
+extern void U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__1_m4F29CAEF40E43E519FE397391425DD2D45672DEB (void);
+// 0x00000233 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::<DOJump>b__2()
+extern void U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__2_mFE960B15DC2191AC258134DC69D42820C8BBA4AC (void);
+// 0x00000234 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::<DOJump>b__3()
+extern void U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__3_m750600C44CEF5FBAD9B81A3AB29DFA963E369A82 (void);
+// 0x00000235 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass6_0::<DOJump>b__4()
+extern void U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__4_mDCA59ABEA6BF6334853FF3FEA5E0FC6354D1EA61 (void);
+// 0x00000236 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass7_0::.ctor()
+extern void U3CU3Ec__DisplayClass7_0__ctor_m019A5BD89327E92FFFC3FF1E32B419BD8262C250 (void);
+// 0x00000237 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass7_0::<DOPath>b__0()
+extern void U3CU3Ec__DisplayClass7_0_U3CDOPathU3Eb__0_m80CA4871DE4B68B81FE817354C066A20D1CE2532 (void);
+// 0x00000238 System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass8_0::.ctor()
+extern void U3CU3Ec__DisplayClass8_0__ctor_mE6B709ACB90A3052AC1B9CC53F118B0A3AECE3D5 (void);
+// 0x00000239 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass8_0::<DOLocalPath>b__0()
+extern void U3CU3Ec__DisplayClass8_0_U3CDOLocalPathU3Eb__0_mFC29F40E26FD9AB1ED15E7252015EB636A901F16 (void);
+// 0x0000023A System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass8_0::<DOLocalPath>b__1(UnityEngine.Vector3)
+extern void U3CU3Ec__DisplayClass8_0_U3CDOLocalPathU3Eb__1_mAC78522CC98E73B75225E88DEB17AA393243D00E (void);
+// 0x0000023B System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass9_0::.ctor()
+extern void U3CU3Ec__DisplayClass9_0__ctor_mA21EB9517A4E3F3F7463453045B8ABDAB98D49ED (void);
+// 0x0000023C UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass9_0::<DOPath>b__0()
+extern void U3CU3Ec__DisplayClass9_0_U3CDOPathU3Eb__0_m7D3154BA32BBC522A7B022C8BCB38B83AD162D21 (void);
+// 0x0000023D System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass10_0::.ctor()
+extern void U3CU3Ec__DisplayClass10_0__ctor_mAA486B6FCC0A608D73407EC43CDFE48AB178310C (void);
+// 0x0000023E UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass10_0::<DOLocalPath>b__0()
+extern void U3CU3Ec__DisplayClass10_0_U3CDOLocalPathU3Eb__0_m431E707654D8B7DA87663674ABB75CFC9421B5D1 (void);
+// 0x0000023F System.Void DG.Tweening.DOTweenModulePhysics_<>c__DisplayClass10_0::<DOLocalPath>b__1(UnityEngine.Vector3)
+extern void U3CU3Ec__DisplayClass10_0_U3CDOLocalPathU3Eb__1_m16441FF0094CE11C4D13AC37DD887D8E903125F7 (void);
+// 0x00000240 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass0_0::.ctor()
+extern void U3CU3Ec__DisplayClass0_0__ctor_m45CE87A44B3B5B3CD9018EAA1B26CBDEF62F127C (void);
+// 0x00000241 UnityEngine.Vector2 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass0_0::<DOMove>b__0()
+extern void U3CU3Ec__DisplayClass0_0_U3CDOMoveU3Eb__0_mAAA4470F96A27457911C5E2DD5AAFB634F9063D4 (void);
+// 0x00000242 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass1_0::.ctor()
+extern void U3CU3Ec__DisplayClass1_0__ctor_mC3BC0F51097A1E360F36FCEE30CA6C6DC8900303 (void);
+// 0x00000243 UnityEngine.Vector2 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass1_0::<DOMoveX>b__0()
+extern void U3CU3Ec__DisplayClass1_0_U3CDOMoveXU3Eb__0_mDB08C891796EA4B4C3B111166165B2B5335B48FA (void);
+// 0x00000244 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass2_0::.ctor()
+extern void U3CU3Ec__DisplayClass2_0__ctor_m528D456EBA3F3BE4FEEFF601589F213E14DAFD46 (void);
+// 0x00000245 UnityEngine.Vector2 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass2_0::<DOMoveY>b__0()
+extern void U3CU3Ec__DisplayClass2_0_U3CDOMoveYU3Eb__0_mA4C7FA3BAE450758E38B0AF38B0D9B123F9CB160 (void);
+// 0x00000246 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass3_0::.ctor()
+extern void U3CU3Ec__DisplayClass3_0__ctor_mCBE3464848480C87B1A12366F4FE479853EAB190 (void);
+// 0x00000247 System.Single DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass3_0::<DORotate>b__0()
+extern void U3CU3Ec__DisplayClass3_0_U3CDORotateU3Eb__0_m1DE3EC91C0536DF748E300FC1C4E209FB6DA67E5 (void);
+// 0x00000248 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::.ctor()
+extern void U3CU3Ec__DisplayClass4_0__ctor_m547C353A31D258CEB3318F49CC65DA2FFB64F45F (void);
+// 0x00000249 UnityEngine.Vector2 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__0()
+extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__0_mD3AD7B539BF754001FAE15CC5C5190E7108B13C6 (void);
+// 0x0000024A System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__1_m4BF030FC3055F24B3C8A5988C14BFE748C562A2C (void);
+// 0x0000024B System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__2()
+extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__2_mAE8586997787A9B221177F96DEACE7AC93391DE2 (void);
+// 0x0000024C UnityEngine.Vector2 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__3()
+extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__3_mE871DBCA3C2C4A20DD6DF40603CE929F6B728C17 (void);
+// 0x0000024D System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__4(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__4_m5B41FF019C156E118AB53AFC5AC3F23D4C0EAFFE (void);
+// 0x0000024E System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass4_0::<DOJump>b__5()
+extern void U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__5_mA1FE502F63A0BC05C841603DC9D645C446C2BA53 (void);
+// 0x0000024F System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass5_0::.ctor()
+extern void U3CU3Ec__DisplayClass5_0__ctor_mDB09A6CC4C6C4B41B2BE2892E7F7F27AABCEEE13 (void);
+// 0x00000250 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass5_0::<DOPath>b__0()
+extern void U3CU3Ec__DisplayClass5_0_U3CDOPathU3Eb__0_m8F9D5E2B6A15FC25A6FE82BA74DBB9B1DE9776DC (void);
+// 0x00000251 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass5_0::<DOPath>b__1(UnityEngine.Vector3)
+extern void U3CU3Ec__DisplayClass5_0_U3CDOPathU3Eb__1_m699844C787C1FBE18E21BBD79CDCE83F5E0D2307 (void);
+// 0x00000252 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass6_0::.ctor()
+extern void U3CU3Ec__DisplayClass6_0__ctor_mF03900634C668F6C55038DCA6BB1920248C92FE2 (void);
+// 0x00000253 UnityEngine.Vector3 DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass6_0::<DOLocalPath>b__0()
+extern void U3CU3Ec__DisplayClass6_0_U3CDOLocalPathU3Eb__0_m9FAC46A73884CEC27CA5BCE8EDCBB7CE40D17947 (void);
+// 0x00000254 System.Void DG.Tweening.DOTweenModulePhysics2D_<>c__DisplayClass6_0::<DOLocalPath>b__1(UnityEngine.Vector3)
+extern void U3CU3Ec__DisplayClass6_0_U3CDOLocalPathU3Eb__1_m10B378A7DCA292D6D1F3380B85F25E37408214A8 (void);
+// 0x00000255 System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass0_0::.ctor()
+extern void U3CU3Ec__DisplayClass0_0__ctor_m7A858DA11854CE0E23EC87B6DDECC82E81011B4D (void);
+// 0x00000256 UnityEngine.Color DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass0_0::<DOColor>b__0()
+extern void U3CU3Ec__DisplayClass0_0_U3CDOColorU3Eb__0_m4D09BE9FA37B0F054B64878C7589ACAA63D7E9E7 (void);
+// 0x00000257 System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass0_0::<DOColor>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass0_0_U3CDOColorU3Eb__1_mE2EB2BA75A472302F7F97F2071635F025D64245F (void);
+// 0x00000258 System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass1_0::.ctor()
+extern void U3CU3Ec__DisplayClass1_0__ctor_m6685A1FCA3AC2E0383FAC82562D249F7F6F0B582 (void);
+// 0x00000259 UnityEngine.Color DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass1_0::<DOFade>b__0()
+extern void U3CU3Ec__DisplayClass1_0_U3CDOFadeU3Eb__0_mC0E4CD30D9BAF4B4DB0C18D40FF5D009C259F974 (void);
+// 0x0000025A System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass1_0::<DOFade>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass1_0_U3CDOFadeU3Eb__1_m7338A04AA73E9D8623DB1B974764F0723C9634B3 (void);
+// 0x0000025B System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass3_0::.ctor()
+extern void U3CU3Ec__DisplayClass3_0__ctor_m53E9E41C4B3C66FAC6785E6984381768EAD1F528 (void);
+// 0x0000025C UnityEngine.Color DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass3_0::<DOBlendableColor>b__0()
+extern void U3CU3Ec__DisplayClass3_0_U3CDOBlendableColorU3Eb__0_m119DDCF7364B723DF560FC5A49515A485FB20F63 (void);
+// 0x0000025D System.Void DG.Tweening.DOTweenModuleSprite_<>c__DisplayClass3_0::<DOBlendableColor>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass3_0_U3CDOBlendableColorU3Eb__1_m71578E02406FE483A4FFFE58F765D2D66735AB9F (void);
+// 0x0000025E UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_Utils::SwitchToRectTransform(UnityEngine.RectTransform,UnityEngine.RectTransform)
+extern void Utils_SwitchToRectTransform_m587394DF33387D8FFD49567ACF0D3D72A1E9348B (void);
+// 0x0000025F System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass0_0::.ctor()
+extern void U3CU3Ec__DisplayClass0_0__ctor_m48EDB44A773D1B6CA935D5E71E9FFDD8F4B84DBF (void);
+// 0x00000260 System.Single DG.Tweening.DOTweenModuleUI_<>c__DisplayClass0_0::<DOFade>b__0()
+extern void U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__0_m2B617D88015896D2F281DEFB19FCD48CAC9FD983 (void);
+// 0x00000261 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass0_0::<DOFade>b__1(System.Single)
+extern void U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__1_m521DCB92E1848D68CA3D15C8A2DCAC1629DF4749 (void);
+// 0x00000262 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass1_0::.ctor()
+extern void U3CU3Ec__DisplayClass1_0__ctor_m9E953118830C4FB9237EDFD5C67C37FD7B66B6D9 (void);
+// 0x00000263 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass1_0::<DOColor>b__0()
+extern void U3CU3Ec__DisplayClass1_0_U3CDOColorU3Eb__0_mF2954B74DFF433419CDEBC960721F61CA6DDC7AB (void);
+// 0x00000264 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass1_0::<DOColor>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass1_0_U3CDOColorU3Eb__1_m5283B8F03A0192D89C19E303B70C6EA1181C7B5E (void);
+// 0x00000265 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass2_0::.ctor()
+extern void U3CU3Ec__DisplayClass2_0__ctor_m7598C45090BEC30449258F7410C8424D67B2D188 (void);
+// 0x00000266 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass2_0::<DOFade>b__0()
+extern void U3CU3Ec__DisplayClass2_0_U3CDOFadeU3Eb__0_m6657306991563E41E037C07818139BE80438ED8C (void);
+// 0x00000267 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass2_0::<DOFade>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass2_0_U3CDOFadeU3Eb__1_m749B56A95AA8251456C7A2FF4E816F8CFC7B216F (void);
+// 0x00000268 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass3_0::.ctor()
+extern void U3CU3Ec__DisplayClass3_0__ctor_mFC82FD3444E11087426BF86AEE4E16CE1E0725BB (void);
+// 0x00000269 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass3_0::<DOColor>b__0()
+extern void U3CU3Ec__DisplayClass3_0_U3CDOColorU3Eb__0_mEE30B8BD593EF80709EF57F5E377D0375A6BE2C7 (void);
+// 0x0000026A System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass3_0::<DOColor>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass3_0_U3CDOColorU3Eb__1_m39D44375C8D07802D55E50F82A300501D2A5B2EE (void);
+// 0x0000026B System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass4_0::.ctor()
+extern void U3CU3Ec__DisplayClass4_0__ctor_mD15ED9D56698DD8DF8A566302BF91F6EAECEB668 (void);
+// 0x0000026C UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass4_0::<DOFade>b__0()
+extern void U3CU3Ec__DisplayClass4_0_U3CDOFadeU3Eb__0_mBA25EAFC5BAD1C0BB16EA5F359814BB13F8066D7 (void);
+// 0x0000026D System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass4_0::<DOFade>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass4_0_U3CDOFadeU3Eb__1_mA9A0CA3897201A7E50F215B73BABFB4922F622E4 (void);
+// 0x0000026E System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass5_0::.ctor()
+extern void U3CU3Ec__DisplayClass5_0__ctor_mDC4379E84FFD460F2497529AF7099CFEE740A213 (void);
+// 0x0000026F System.Single DG.Tweening.DOTweenModuleUI_<>c__DisplayClass5_0::<DOFillAmount>b__0()
+extern void U3CU3Ec__DisplayClass5_0_U3CDOFillAmountU3Eb__0_m20FFA9B4943E579678CBCD1817664D9BE69571EB (void);
+// 0x00000270 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass5_0::<DOFillAmount>b__1(System.Single)
+extern void U3CU3Ec__DisplayClass5_0_U3CDOFillAmountU3Eb__1_mA9AC20DEEA36E97F3D806D822AAEF1031514038F (void);
+// 0x00000271 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass7_0::.ctor()
+extern void U3CU3Ec__DisplayClass7_0__ctor_m55126AF7E0A600A39362DDECBFCB7A47514088D7 (void);
+// 0x00000272 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass7_0::<DOFlexibleSize>b__0()
+extern void U3CU3Ec__DisplayClass7_0_U3CDOFlexibleSizeU3Eb__0_m9BE6F420825B56A735DC4ED217E4F579AC904D03 (void);
+// 0x00000273 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass7_0::<DOFlexibleSize>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass7_0_U3CDOFlexibleSizeU3Eb__1_m7E5964702551C147CD600BA43A1B6C4D16FFAE5E (void);
+// 0x00000274 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass8_0::.ctor()
+extern void U3CU3Ec__DisplayClass8_0__ctor_mF99964647E8BA274880501D38648F2BEDDF6692E (void);
+// 0x00000275 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass8_0::<DOMinSize>b__0()
+extern void U3CU3Ec__DisplayClass8_0_U3CDOMinSizeU3Eb__0_mE2D6CF43309A578A1EB0AE3B5A029F08085A4A9A (void);
+// 0x00000276 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass8_0::<DOMinSize>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass8_0_U3CDOMinSizeU3Eb__1_mC7A2E9A6BED2FAFD7B81D887E2DB691F6244965E (void);
+// 0x00000277 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass9_0::.ctor()
+extern void U3CU3Ec__DisplayClass9_0__ctor_m9AC56E8752AA7098AF4587DAA53D425DCD53D9CF (void);
+// 0x00000278 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass9_0::<DOPreferredSize>b__0()
+extern void U3CU3Ec__DisplayClass9_0_U3CDOPreferredSizeU3Eb__0_mD79F05224F02EF24DA4E5F1B9430494FBD13C991 (void);
+// 0x00000279 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass9_0::<DOPreferredSize>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass9_0_U3CDOPreferredSizeU3Eb__1_mFDECAA3CE4D02D6A96AC6B234C33F4625C508F34 (void);
+// 0x0000027A System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass10_0::.ctor()
+extern void U3CU3Ec__DisplayClass10_0__ctor_mA080DE57C2F69F231282FC32CD5FDD25B0AEF870 (void);
+// 0x0000027B UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass10_0::<DOColor>b__0()
+extern void U3CU3Ec__DisplayClass10_0_U3CDOColorU3Eb__0_mFC3529F25FC1E4FE81AE923D79752E20D32186FD (void);
+// 0x0000027C System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass10_0::<DOColor>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass10_0_U3CDOColorU3Eb__1_m53AA2AD9550DB388FD148649383F0F1D16D27655 (void);
+// 0x0000027D System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass11_0::.ctor()
+extern void U3CU3Ec__DisplayClass11_0__ctor_m08D2FD3BA0563023BC512F2CA82E0A2FE49711A0 (void);
+// 0x0000027E UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass11_0::<DOFade>b__0()
+extern void U3CU3Ec__DisplayClass11_0_U3CDOFadeU3Eb__0_mBE8F5EE84C08A6127A749BF303073D5D6B7CFD6F (void);
+// 0x0000027F System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass11_0::<DOFade>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass11_0_U3CDOFadeU3Eb__1_mAFD176103AD219A05418FA7E17F115E2DD4F0505 (void);
+// 0x00000280 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass12_0::.ctor()
+extern void U3CU3Ec__DisplayClass12_0__ctor_m733763F9E0907B3E1098C2BD23C50B32080DE27F (void);
+// 0x00000281 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass12_0::<DOScale>b__0()
+extern void U3CU3Ec__DisplayClass12_0_U3CDOScaleU3Eb__0_m3BA1AF0ED10AA0AB85419F3314F09E39613D9274 (void);
+// 0x00000282 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass12_0::<DOScale>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass12_0_U3CDOScaleU3Eb__1_m4C81ED98161857E7F8C275A3778FEA4117554296 (void);
+// 0x00000283 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass13_0::.ctor()
+extern void U3CU3Ec__DisplayClass13_0__ctor_m6890953AC74FF80C1781D7FB7E700231F53F7EB6 (void);
+// 0x00000284 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass13_0::<DOAnchorPos>b__0()
+extern void U3CU3Ec__DisplayClass13_0_U3CDOAnchorPosU3Eb__0_m8448DB43B34DC403A54FD076DA1A939163132F2E (void);
+// 0x00000285 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass13_0::<DOAnchorPos>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass13_0_U3CDOAnchorPosU3Eb__1_m3B44244A3A6FB07E7D90260E5F98E5ABED50C303 (void);
+// 0x00000286 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass14_0::.ctor()
+extern void U3CU3Ec__DisplayClass14_0__ctor_m62123287F5A04FE88DDDA87AE2E16A010F277F14 (void);
+// 0x00000287 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass14_0::<DOAnchorPosX>b__0()
+extern void U3CU3Ec__DisplayClass14_0_U3CDOAnchorPosXU3Eb__0_mA77379A317EDC6EC6D6B9CF994F4F5A1C4AF11CA (void);
+// 0x00000288 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass14_0::<DOAnchorPosX>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass14_0_U3CDOAnchorPosXU3Eb__1_m26078B2593ABC03D4380D81733249F78BDD16F4C (void);
+// 0x00000289 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass15_0::.ctor()
+extern void U3CU3Ec__DisplayClass15_0__ctor_m39E8CBBEF6FC70AD4BB6C28AD54E67FBFE4A7234 (void);
+// 0x0000028A UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass15_0::<DOAnchorPosY>b__0()
+extern void U3CU3Ec__DisplayClass15_0_U3CDOAnchorPosYU3Eb__0_m87B8CF6051C5DF301DFA23CBCC090BFB2BF9644F (void);
+// 0x0000028B System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass15_0::<DOAnchorPosY>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass15_0_U3CDOAnchorPosYU3Eb__1_m7BCE372B82BCDAD8B19FDDFD6B7D5848A23D4E49 (void);
+// 0x0000028C System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass16_0::.ctor()
+extern void U3CU3Ec__DisplayClass16_0__ctor_mF4E22F4B94BBB4EA4BC00089AD2CDD5D7F6A4F76 (void);
+// 0x0000028D UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass16_0::<DOAnchorPos3D>b__0()
+extern void U3CU3Ec__DisplayClass16_0_U3CDOAnchorPos3DU3Eb__0_m509844967852E71C964B003A85857622695072A5 (void);
+// 0x0000028E System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass16_0::<DOAnchorPos3D>b__1(UnityEngine.Vector3)
+extern void U3CU3Ec__DisplayClass16_0_U3CDOAnchorPos3DU3Eb__1_mC49E12A91752C8EA653B726437261BE168B250E8 (void);
+// 0x0000028F System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass17_0::.ctor()
+extern void U3CU3Ec__DisplayClass17_0__ctor_m7ACCFF7170DDE1722D9FFC987626F6ADCD88E590 (void);
+// 0x00000290 UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass17_0::<DOAnchorPos3DX>b__0()
+extern void U3CU3Ec__DisplayClass17_0_U3CDOAnchorPos3DXU3Eb__0_m9F0F2C2A9C1B5D0BC15642C125BEFBC20BF9D173 (void);
+// 0x00000291 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass17_0::<DOAnchorPos3DX>b__1(UnityEngine.Vector3)
+extern void U3CU3Ec__DisplayClass17_0_U3CDOAnchorPos3DXU3Eb__1_mC574D7F73CC9020C6DCABE1AFDD2598690F346F2 (void);
+// 0x00000292 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass18_0::.ctor()
+extern void U3CU3Ec__DisplayClass18_0__ctor_mD1261A6AC4652DE79E2A22EEC720CEE315114335 (void);
+// 0x00000293 UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass18_0::<DOAnchorPos3DY>b__0()
+extern void U3CU3Ec__DisplayClass18_0_U3CDOAnchorPos3DYU3Eb__0_mA2A8E3A1047F3956638F8ED5BAF2F33F0348B292 (void);
+// 0x00000294 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass18_0::<DOAnchorPos3DY>b__1(UnityEngine.Vector3)
+extern void U3CU3Ec__DisplayClass18_0_U3CDOAnchorPos3DYU3Eb__1_m92215126A4584602ED76A883B05106D0A0E36DA6 (void);
+// 0x00000295 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass19_0::.ctor()
+extern void U3CU3Ec__DisplayClass19_0__ctor_mEEF0466F67E4373A8F29AD82F797ADF85E04422B (void);
+// 0x00000296 UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass19_0::<DOAnchorPos3DZ>b__0()
+extern void U3CU3Ec__DisplayClass19_0_U3CDOAnchorPos3DZU3Eb__0_m5FF6AE83E8F55A381F4152F7886345950E6C2EB9 (void);
+// 0x00000297 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass19_0::<DOAnchorPos3DZ>b__1(UnityEngine.Vector3)
+extern void U3CU3Ec__DisplayClass19_0_U3CDOAnchorPos3DZU3Eb__1_mA7BA2103185145B19937B3E1DDE940F1C21C31D8 (void);
+// 0x00000298 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass20_0::.ctor()
+extern void U3CU3Ec__DisplayClass20_0__ctor_m10DC1F374FC758C4E847F194A91883C048E91FF5 (void);
+// 0x00000299 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass20_0::<DOAnchorMax>b__0()
+extern void U3CU3Ec__DisplayClass20_0_U3CDOAnchorMaxU3Eb__0_m679B143365FA775A1515D24991CF4655A8E7F1B5 (void);
+// 0x0000029A System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass20_0::<DOAnchorMax>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass20_0_U3CDOAnchorMaxU3Eb__1_mE86B72D07A043BD7657A7B8F79367FFB5B59144D (void);
+// 0x0000029B System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass21_0::.ctor()
+extern void U3CU3Ec__DisplayClass21_0__ctor_mDB79B6054C0D1A3E2F25F7DC6AC9A4F29C0A0FF1 (void);
+// 0x0000029C UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass21_0::<DOAnchorMin>b__0()
+extern void U3CU3Ec__DisplayClass21_0_U3CDOAnchorMinU3Eb__0_mC77FADB47D8CDC6A3D3B7E72BB48353704EAB95D (void);
+// 0x0000029D System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass21_0::<DOAnchorMin>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass21_0_U3CDOAnchorMinU3Eb__1_mCC27536838C19011D0E7162741E8239D8EEE7ED7 (void);
+// 0x0000029E System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass22_0::.ctor()
+extern void U3CU3Ec__DisplayClass22_0__ctor_m38CBD7BFF64063E8D54ECEDFC72BDC7F87EADBBC (void);
+// 0x0000029F UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass22_0::<DOPivot>b__0()
+extern void U3CU3Ec__DisplayClass22_0_U3CDOPivotU3Eb__0_m628D7EE4274F663EF57D9C6B5352135EDD94303A (void);
+// 0x000002A0 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass22_0::<DOPivot>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass22_0_U3CDOPivotU3Eb__1_mDA453747D1F451EF890B7D24C55BBFD3AB9DAD12 (void);
+// 0x000002A1 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass23_0::.ctor()
+extern void U3CU3Ec__DisplayClass23_0__ctor_mBA280B7C2E596F1444970C7CC433B07CE075FFD3 (void);
+// 0x000002A2 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass23_0::<DOPivotX>b__0()
+extern void U3CU3Ec__DisplayClass23_0_U3CDOPivotXU3Eb__0_mC879B312D787AA978C651C145219973E08CCBEF7 (void);
+// 0x000002A3 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass23_0::<DOPivotX>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass23_0_U3CDOPivotXU3Eb__1_m8B3607EEFCB3D043BC8D17D1FA09C0A7EBBEFBFB (void);
+// 0x000002A4 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass24_0::.ctor()
+extern void U3CU3Ec__DisplayClass24_0__ctor_mCAD50B3A7552F8D7D4C0829F287528659263F96C (void);
+// 0x000002A5 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass24_0::<DOPivotY>b__0()
+extern void U3CU3Ec__DisplayClass24_0_U3CDOPivotYU3Eb__0_m9EC674DED204F15F1C8DB419633B1124640FB886 (void);
+// 0x000002A6 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass24_0::<DOPivotY>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass24_0_U3CDOPivotYU3Eb__1_m03FFB8C7526E76C30450579892A6DF0863C44B23 (void);
+// 0x000002A7 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass25_0::.ctor()
+extern void U3CU3Ec__DisplayClass25_0__ctor_m3D386965024C9DCCE178B49375F820D7E2B582A8 (void);
+// 0x000002A8 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass25_0::<DOSizeDelta>b__0()
+extern void U3CU3Ec__DisplayClass25_0_U3CDOSizeDeltaU3Eb__0_mBE6DBDBD3EADB003D181A9DFD11983872C7C442A (void);
+// 0x000002A9 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass25_0::<DOSizeDelta>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass25_0_U3CDOSizeDeltaU3Eb__1_m27696B43DF94BC3256A2074DCDAA8CB0B3CF2590 (void);
+// 0x000002AA System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass26_0::.ctor()
+extern void U3CU3Ec__DisplayClass26_0__ctor_m7D8BA504CFD5513ACDE4BDCEFE9832A2FED54398 (void);
+// 0x000002AB UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass26_0::<DOPunchAnchorPos>b__0()
+extern void U3CU3Ec__DisplayClass26_0_U3CDOPunchAnchorPosU3Eb__0_mC39D8DDD1ECE2E3B5E9E0498EAB9053F87255466 (void);
+// 0x000002AC System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass26_0::<DOPunchAnchorPos>b__1(UnityEngine.Vector3)
+extern void U3CU3Ec__DisplayClass26_0_U3CDOPunchAnchorPosU3Eb__1_m69FD9027E629FCA8588E60EFF680663FA3900084 (void);
+// 0x000002AD System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass27_0::.ctor()
+extern void U3CU3Ec__DisplayClass27_0__ctor_mB1F374285A96FF51FBDBCD66E2DB04B66CE60B94 (void);
+// 0x000002AE UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass27_0::<DOShakeAnchorPos>b__0()
+extern void U3CU3Ec__DisplayClass27_0_U3CDOShakeAnchorPosU3Eb__0_m0A50C59F05CACD972A9F98BC0BEF2A9E871AAFC2 (void);
+// 0x000002AF System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass27_0::<DOShakeAnchorPos>b__1(UnityEngine.Vector3)
+extern void U3CU3Ec__DisplayClass27_0_U3CDOShakeAnchorPosU3Eb__1_m8350259DA06D2FF78107CBE2F69F6775DA273FC9 (void);
+// 0x000002B0 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass28_0::.ctor()
+extern void U3CU3Ec__DisplayClass28_0__ctor_m71E5DD8397E155E7FF83490217FCF743332A36CD (void);
+// 0x000002B1 UnityEngine.Vector3 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass28_0::<DOShakeAnchorPos>b__0()
+extern void U3CU3Ec__DisplayClass28_0_U3CDOShakeAnchorPosU3Eb__0_mF4702E1505986C12553795321B548A1A9750F5D9 (void);
+// 0x000002B2 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass28_0::<DOShakeAnchorPos>b__1(UnityEngine.Vector3)
+extern void U3CU3Ec__DisplayClass28_0_U3CDOShakeAnchorPosU3Eb__1_m012F7EDD917E2629B2AE620BCB0D938E7EA2DF28 (void);
+// 0x000002B3 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::.ctor()
+extern void U3CU3Ec__DisplayClass29_0__ctor_m03C473D99597CE82D9B4412E80DE6F8826357A6F (void);
+// 0x000002B4 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__0()
+extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__0_m26D1B1FBEC75E21C3BC7460A6F6AEDF3869BD02E (void);
+// 0x000002B5 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__1_m5DB14F68C1CB9A4FFE6C2B952FE450CB85DFBD82 (void);
+// 0x000002B6 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__2()
+extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__2_mF5C8235588392B08E52CB0E9D40A225C259471DF (void);
+// 0x000002B7 UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__3()
+extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__3_m25B6B4053D4DDA398B31C8C3D432CFD64F2D99D1 (void);
+// 0x000002B8 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__4(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__4_m53D3459D05F41385B6F23C6CE64B0D6A055E591E (void);
+// 0x000002B9 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass29_0::<DOJumpAnchorPos>b__5()
+extern void U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__5_m73B40F3EC1C370F61A28B915980E49E6648E9B90 (void);
+// 0x000002BA System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass30_0::.ctor()
+extern void U3CU3Ec__DisplayClass30_0__ctor_m6B0EE4D25B52B2C2CEF82F74E3920EF30BB22C99 (void);
+// 0x000002BB UnityEngine.Vector2 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass30_0::<DONormalizedPos>b__0()
+extern void U3CU3Ec__DisplayClass30_0_U3CDONormalizedPosU3Eb__0_m4C242B50758F1472DDF1095D409D95B17596DC0E (void);
+// 0x000002BC System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass30_0::<DONormalizedPos>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass30_0_U3CDONormalizedPosU3Eb__1_m27485077B3D6C66B26662611E7E6F40F56851C72 (void);
+// 0x000002BD System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass31_0::.ctor()
+extern void U3CU3Ec__DisplayClass31_0__ctor_mEEEF360ADBCC3FB7A5A8002E48238183DD12627E (void);
+// 0x000002BE System.Single DG.Tweening.DOTweenModuleUI_<>c__DisplayClass31_0::<DOHorizontalNormalizedPos>b__0()
+extern void U3CU3Ec__DisplayClass31_0_U3CDOHorizontalNormalizedPosU3Eb__0_mCBE0723A2762BD58B9DFB9736A2EDB4348BA68D1 (void);
+// 0x000002BF System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass31_0::<DOHorizontalNormalizedPos>b__1(System.Single)
+extern void U3CU3Ec__DisplayClass31_0_U3CDOHorizontalNormalizedPosU3Eb__1_mE06875323315778867BFC9CA8FA3E21A0FEAA36C (void);
+// 0x000002C0 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass32_0::.ctor()
+extern void U3CU3Ec__DisplayClass32_0__ctor_m4D15582EF1DA6E9E5099B2E1B2CF5ACCD046E85B (void);
+// 0x000002C1 System.Single DG.Tweening.DOTweenModuleUI_<>c__DisplayClass32_0::<DOVerticalNormalizedPos>b__0()
+extern void U3CU3Ec__DisplayClass32_0_U3CDOVerticalNormalizedPosU3Eb__0_mED6131174927D41AC26F4BE616578CD736102783 (void);
+// 0x000002C2 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass32_0::<DOVerticalNormalizedPos>b__1(System.Single)
+extern void U3CU3Ec__DisplayClass32_0_U3CDOVerticalNormalizedPosU3Eb__1_m657C8311D8B4B5F4147A03EE7FF5471DCAE22664 (void);
+// 0x000002C3 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass33_0::.ctor()
+extern void U3CU3Ec__DisplayClass33_0__ctor_m7D030942EE283448AF9BCB66BC4D6B6F332D97E9 (void);
+// 0x000002C4 System.Single DG.Tweening.DOTweenModuleUI_<>c__DisplayClass33_0::<DOValue>b__0()
+extern void U3CU3Ec__DisplayClass33_0_U3CDOValueU3Eb__0_m449476A2DE1CCB316EBDBF7E60FF7755EAEC9A14 (void);
+// 0x000002C5 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass33_0::<DOValue>b__1(System.Single)
+extern void U3CU3Ec__DisplayClass33_0_U3CDOValueU3Eb__1_m63B0580EFD378C43D4B11B23426642F5D8CCC57F (void);
+// 0x000002C6 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass34_0::.ctor()
+extern void U3CU3Ec__DisplayClass34_0__ctor_m2CA94D715DA19BE6DC4DF6A1F5CB855E31A94151 (void);
+// 0x000002C7 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass34_0::<DOColor>b__0()
+extern void U3CU3Ec__DisplayClass34_0_U3CDOColorU3Eb__0_m395886181C1C9F00F94E95441EAF42A7F4DA5961 (void);
+// 0x000002C8 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass34_0::<DOColor>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass34_0_U3CDOColorU3Eb__1_mA6485EBF140EF90AEDDED6841F64C58079B02A31 (void);
+// 0x000002C9 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass35_0::.ctor()
+extern void U3CU3Ec__DisplayClass35_0__ctor_m1BDD760B844A46DA31926D36D83750FB36EAE742 (void);
+// 0x000002CA System.Int32 DG.Tweening.DOTweenModuleUI_<>c__DisplayClass35_0::<DOCounter>b__0()
+extern void U3CU3Ec__DisplayClass35_0_U3CDOCounterU3Eb__0_mC0B32564210593961A95D1CC44327919EC4E2E71 (void);
+// 0x000002CB System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass35_0::<DOCounter>b__1(System.Int32)
+extern void U3CU3Ec__DisplayClass35_0_U3CDOCounterU3Eb__1_mD202FC1FF8D349C9A780BAE7940029221FFC27BF (void);
+// 0x000002CC System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass36_0::.ctor()
+extern void U3CU3Ec__DisplayClass36_0__ctor_m0907D9087F19EFFDFABBA0A236C6051DD02673EA (void);
+// 0x000002CD UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass36_0::<DOFade>b__0()
+extern void U3CU3Ec__DisplayClass36_0_U3CDOFadeU3Eb__0_m72863DEF930A265133E32414FF2E46C82790D227 (void);
+// 0x000002CE System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass36_0::<DOFade>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass36_0_U3CDOFadeU3Eb__1_m652BEBD077861F67AC42577D69116C6EA0358391 (void);
+// 0x000002CF System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass37_0::.ctor()
+extern void U3CU3Ec__DisplayClass37_0__ctor_m764CE03D718CFD965E2DB5A86C5F7C0F87D645E7 (void);
+// 0x000002D0 System.String DG.Tweening.DOTweenModuleUI_<>c__DisplayClass37_0::<DOText>b__0()
+extern void U3CU3Ec__DisplayClass37_0_U3CDOTextU3Eb__0_m7B29F38329DF3EBD6B78548C944DFB4FA154BA09 (void);
+// 0x000002D1 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass37_0::<DOText>b__1(System.String)
+extern void U3CU3Ec__DisplayClass37_0_U3CDOTextU3Eb__1_mE90265DEE2D16C917A5936EF237A6D2EB21E2C99 (void);
+// 0x000002D2 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass38_0::.ctor()
+extern void U3CU3Ec__DisplayClass38_0__ctor_m71952B72C44D231BF687AAEF7273A8FE5A73E0E7 (void);
+// 0x000002D3 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass38_0::<DOBlendableColor>b__0()
+extern void U3CU3Ec__DisplayClass38_0_U3CDOBlendableColorU3Eb__0_m386B242E76F3CA79F0E819516D71413C1BA40D15 (void);
+// 0x000002D4 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass38_0::<DOBlendableColor>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass38_0_U3CDOBlendableColorU3Eb__1_m4562A57CCFB664E0ADC815DC36E8F779735FF29E (void);
+// 0x000002D5 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass39_0::.ctor()
+extern void U3CU3Ec__DisplayClass39_0__ctor_m208F9E377E9837CD5C2B6E422F758E2F593D1535 (void);
+// 0x000002D6 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass39_0::<DOBlendableColor>b__0()
+extern void U3CU3Ec__DisplayClass39_0_U3CDOBlendableColorU3Eb__0_m7EBBEACAFEF74FDCF6F5D266DD0A09A3E8859104 (void);
+// 0x000002D7 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass39_0::<DOBlendableColor>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass39_0_U3CDOBlendableColorU3Eb__1_m38706712DD36A66D05B3A8BF0F1E81D545F1564C (void);
+// 0x000002D8 System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass40_0::.ctor()
+extern void U3CU3Ec__DisplayClass40_0__ctor_m65AC8A4E1CF1EA0C9AE14CF47130890332D3FDF7 (void);
+// 0x000002D9 UnityEngine.Color DG.Tweening.DOTweenModuleUI_<>c__DisplayClass40_0::<DOBlendableColor>b__0()
+extern void U3CU3Ec__DisplayClass40_0_U3CDOBlendableColorU3Eb__0_m317F5EAE3318F8ADCCCFCFB02E8234E891F7C6C4 (void);
+// 0x000002DA System.Void DG.Tweening.DOTweenModuleUI_<>c__DisplayClass40_0::<DOBlendableColor>b__1(UnityEngine.Color)
+extern void U3CU3Ec__DisplayClass40_0_U3CDOBlendableColorU3Eb__1_m89CFF8F6218959F81DA2FA0733C0B8378EDFA621 (void);
+// 0x000002DB System.Void DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass8_0::.ctor()
+extern void U3CU3Ec__DisplayClass8_0__ctor_mDCD978237DF7E567359F75293B91977988850F98 (void);
+// 0x000002DC UnityEngine.Vector2 DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass8_0::<DOOffset>b__0()
+extern void U3CU3Ec__DisplayClass8_0_U3CDOOffsetU3Eb__0_m8E405CF03EFF4C3C4D9D73DE056BC984CCFBFD15 (void);
+// 0x000002DD System.Void DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass8_0::<DOOffset>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass8_0_U3CDOOffsetU3Eb__1_mB4A16816B4BE4FF32A1CD97A58F6AB329BFF3B1B (void);
+// 0x000002DE System.Void DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass9_0::.ctor()
+extern void U3CU3Ec__DisplayClass9_0__ctor_m6F79B37E41A4B5384332D989D3292C14F733D62E (void);
+// 0x000002DF UnityEngine.Vector2 DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass9_0::<DOTiling>b__0()
+extern void U3CU3Ec__DisplayClass9_0_U3CDOTilingU3Eb__0_m13A85E8BF1EBC69FB32059DD893D9D6A80F18A88 (void);
+// 0x000002E0 System.Void DG.Tweening.DOTweenModuleUnityVersion_<>c__DisplayClass9_0::<DOTiling>b__1(UnityEngine.Vector2)
+extern void U3CU3Ec__DisplayClass9_0_U3CDOTilingU3Eb__1_m4371EC90629583E47C39FA0BE3F4EC1C6D9BA53C (void);
+// 0x000002E1 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForCompletion>d__10::MoveNext()
+extern void U3CAsyncWaitForCompletionU3Ed__10_MoveNext_m08A966D6667AE8329D1796EFD23886846532D516_AdjustorThunk (void);
+// 0x000002E2 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForCompletion>d__10::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+extern void U3CAsyncWaitForCompletionU3Ed__10_SetStateMachine_mFE0385296F5567B8057C1766EBB7EA05F09757F9_AdjustorThunk (void);
+// 0x000002E3 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForRewind>d__11::MoveNext()
+extern void U3CAsyncWaitForRewindU3Ed__11_MoveNext_m018CB32760875A53AFE1689FB9C8E899D5364C49_AdjustorThunk (void);
+// 0x000002E4 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForRewind>d__11::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+extern void U3CAsyncWaitForRewindU3Ed__11_SetStateMachine_mB8EB55BB4CD49C567EBBB534D3ABB7ECA61BB496_AdjustorThunk (void);
+// 0x000002E5 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForKill>d__12::MoveNext()
+extern void U3CAsyncWaitForKillU3Ed__12_MoveNext_mD1E9FD8D3B0123795666C4465987D39F3CAED7C4_AdjustorThunk (void);
+// 0x000002E6 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForKill>d__12::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+extern void U3CAsyncWaitForKillU3Ed__12_SetStateMachine_m8D0D9FCD68F3C5514FFF257D118DB4DDE5B01E53_AdjustorThunk (void);
+// 0x000002E7 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForElapsedLoops>d__13::MoveNext()
+extern void U3CAsyncWaitForElapsedLoopsU3Ed__13_MoveNext_m8C621DBCA75D414881B8761A2A65B20F1EC09C7E_AdjustorThunk (void);
+// 0x000002E8 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForElapsedLoops>d__13::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+extern void U3CAsyncWaitForElapsedLoopsU3Ed__13_SetStateMachine_mC2255C31AB6D384CB3DF4363F66113FEFA4462F7_AdjustorThunk (void);
+// 0x000002E9 System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForPosition>d__14::MoveNext()
+extern void U3CAsyncWaitForPositionU3Ed__14_MoveNext_m0AC3BE6CDA59BEA82E2AA8959CDF416C4D813F6C_AdjustorThunk (void);
+// 0x000002EA System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForPosition>d__14::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+extern void U3CAsyncWaitForPositionU3Ed__14_SetStateMachine_m93C429EB847B7F92C01617945EBA7F20E4F8416F_AdjustorThunk (void);
+// 0x000002EB System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForStart>d__15::MoveNext()
+extern void U3CAsyncWaitForStartU3Ed__15_MoveNext_m3DE954A2E1A676A0B60CF643F82F935EB0100038_AdjustorThunk (void);
+// 0x000002EC System.Void DG.Tweening.DOTweenModuleUnityVersion_<AsyncWaitForStart>d__15::SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+extern void U3CAsyncWaitForStartU3Ed__15_SetStateMachine_mA12415774717D25FB8BAA2706A21456C7A955CD3_AdjustorThunk (void);
+// 0x000002ED System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForCompletion::get_keepWaiting()
+extern void WaitForCompletion_get_keepWaiting_m5D8B2CC1E911F521E616D55D24E4A0E2836357BD (void);
+// 0x000002EE System.Void DG.Tweening.DOTweenCYInstruction_WaitForCompletion::.ctor(DG.Tweening.Tween)
+extern void WaitForCompletion__ctor_mE98B6A76890A0A1C009E04F758A2B51143730541 (void);
+// 0x000002EF System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForRewind::get_keepWaiting()
+extern void WaitForRewind_get_keepWaiting_m25824A986833A8ACB45730C2F5119331F7182522 (void);
+// 0x000002F0 System.Void DG.Tweening.DOTweenCYInstruction_WaitForRewind::.ctor(DG.Tweening.Tween)
+extern void WaitForRewind__ctor_m147493C23EA80BCDBA23E5B218B1A92C22CAF0CD (void);
+// 0x000002F1 System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForKill::get_keepWaiting()
+extern void WaitForKill_get_keepWaiting_m02305D28EB3F2F4BC694C33CE38A14692413C77F (void);
+// 0x000002F2 System.Void DG.Tweening.DOTweenCYInstruction_WaitForKill::.ctor(DG.Tweening.Tween)
+extern void WaitForKill__ctor_mD3AADB822C686CB1B323E7B48B4B482593383E4C (void);
+// 0x000002F3 System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForElapsedLoops::get_keepWaiting()
+extern void WaitForElapsedLoops_get_keepWaiting_m6CA5B7504C3A031F65027B937686BFD57635890C (void);
+// 0x000002F4 System.Void DG.Tweening.DOTweenCYInstruction_WaitForElapsedLoops::.ctor(DG.Tweening.Tween,System.Int32)
+extern void WaitForElapsedLoops__ctor_mBBC90D554A3A8D7B5BA6E41EC0AFAF78D80E56FE (void);
+// 0x000002F5 System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForPosition::get_keepWaiting()
+extern void WaitForPosition_get_keepWaiting_m8732611A579206487614D95E3CB9D1F3ECD81CEC (void);
+// 0x000002F6 System.Void DG.Tweening.DOTweenCYInstruction_WaitForPosition::.ctor(DG.Tweening.Tween,System.Single)
+extern void WaitForPosition__ctor_mB5B951AA4B58753E5D40DFC017529726E085FCA5 (void);
+// 0x000002F7 System.Boolean DG.Tweening.DOTweenCYInstruction_WaitForStart::get_keepWaiting()
+extern void WaitForStart_get_keepWaiting_m674D299733B09845C0B0C74DB47ED44898A34532 (void);
+// 0x000002F8 System.Void DG.Tweening.DOTweenCYInstruction_WaitForStart::.ctor(DG.Tweening.Tween)
+extern void WaitForStart__ctor_m4121FFD500DC6A2CBEF477015FD7D116D951F632 (void);
+// 0x000002F9 System.Void DG.Tweening.DOTweenModuleUtils_Physics::SetOrientationOnPath(DG.Tweening.Plugins.Options.PathOptions,DG.Tweening.Tween,UnityEngine.Quaternion,UnityEngine.Transform)
+extern void Physics_SetOrientationOnPath_m92D99CD983609106C571C7EF5D7AEFFF7CB4CDBA (void);
+// 0x000002FA System.Boolean DG.Tweening.DOTweenModuleUtils_Physics::HasRigidbody2D(UnityEngine.Component)
+extern void Physics_HasRigidbody2D_mF4DFA8818A6312EDD9B20758107A70E0A3706BDF (void);
+// 0x000002FB System.Boolean DG.Tweening.DOTweenModuleUtils_Physics::HasRigidbody(UnityEngine.Component)
+extern void Physics_HasRigidbody_m3DD5D1BBA1407E90CF8D9FD87A4B87FBA7780136 (void);
+// 0x000002FC DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3,DG.Tweening.Plugins.Core.PathCore.Path,DG.Tweening.Plugins.Options.PathOptions> DG.Tweening.DOTweenModuleUtils_Physics::CreateDOTweenPathTween(UnityEngine.MonoBehaviour,System.Boolean,System.Boolean,DG.Tweening.Plugins.Core.PathCore.Path,System.Single,DG.Tweening.PathMode)
+extern void Physics_CreateDOTweenPathTween_mBC99A8A04BC67284F22417387620450284DBF4CF (void);
+// 0x000002FD System.Void Timer_TimerManager_<>c::.cctor()
+extern void U3CU3Ec__cctor_m3D49513D10863F524579FBCE32F768C1F20A06A9 (void);
+// 0x000002FE System.Void Timer_TimerManager_<>c::.ctor()
+extern void U3CU3Ec__ctor_m178083A41CEE3934EA11C2B257ADF1296BE5A1F0 (void);
+// 0x000002FF System.Boolean Timer_TimerManager_<>c::<UpdateAllTimers>b__5_0(Timer)
+extern void U3CU3Ec_U3CUpdateAllTimersU3Eb__5_0_m26CA5544B3C6FD03D89F07D2B5846EF835D5CA95 (void);
 static Il2CppMethodPointer s_methodPointers[767] = 
 {
-	Timer_get_duration_m4C3D6C348D8C4B0A4AB0CC26789D01FD78D20D8B,
-	Timer_set_duration_mF84C42EADEA027DB865726BB8C2527D094525621,
-	Timer_get_isLooped_mB50898FCC7E92E0BA05940803953B0CCF4EDC7B4,
-	Timer_set_isLooped_m9D57543FAD8CC37E413ED601FF3EB243AC1A414C,
-	Timer_get_isCompleted_m7C0D8290CC918E038ADA47E83492EAB409FB2983,
-	Timer_set_isCompleted_m1D6A3B24F805EE541E18A31A88A7CA61ABF5D2F2,
-	Timer_get_usesRealTime_m5C9F2330384E42141F104CFC87EC7FD744AB9493,
-	Timer_set_usesRealTime_mF661CE205037187FC3DF5C3B2264BC5EFBE93C99,
-	Timer_get_isPaused_mDAEDB04AFC850D15F5A5B7BDF971742F56740F99,
-	Timer_get_isCancelled_mB31C49AA347303FC22FD2E8B8880BCD393226071,
-	Timer_get_isDone_m9C428B49C8C5C52349145BB815B02D6AF81B55A1,
-	Timer_Register_m8B525FB5543A452EC17EBAFBAEF22609C0668D13,
-	Timer_Cancel_m769FF40A07E428DD7E93577B3468996F3F51E160,
-	Timer_Pause_m8AD9F2171D4CC6F62165C3CDE4E2D43B72DD1F3C,
-	Timer_Resume_m64437AA1C7557F450AB1010A07F3EE9CBD79D31D,
-	Timer_CancelAllRegisteredTimers_m9EFF5341400956EFAE8E2BAF77FC46D42C07BA3C,
-	Timer_Cancel_mC26833D280CCC0B6B21B45E7096CB067E083D332,
-	Timer_Pause_mA11DA207CCAB9832300F4434A62F7E853743392F,
-	Timer_Resume_mCD5C4183275EA68B2C5E26153F59520CF4D8EB95,
-	Timer_GetTimeElapsed_m948F1B9952D768901502171AF8CE3F1AFEA45E4A,
-	Timer_GetTimeRemaining_m428FE0553B8A2251B168CD062734C74E43CC02D2,
-	Timer_GetRatioComplete_mD2D56D5E96F4DD7B43FBA37EE11E73764F9C52C0,
-	Timer_GetRatioRemaining_mF2090D3227A690AD0EE83662CCD966062369CBF9,
-	Timer_get_isOwnerDestroyed_mB526B5A119A748A104DCA14D59D04A3FC732ABA2,
-	Timer__ctor_m8271F555C8BADB1A0942BD01E4C5474D7DBD3E76,
-	Timer_GetWorldTime_mFBCEF01BE785E1C98AFC33840C062CBEABBB3FBA,
-	Timer_GetFireTime_m89A2512F09C94F3B2BD8E092E0B26397B1D7A56A,
-	Timer_GetTimeDelta_mC4D51DB10E5DB6F3D3D17AAB0C99BD1EBD0BD261,
-	Timer_Update_m6AC6681DBA14683A2EE72B7C1F1C2D001F9F8AD1,
-	TimerManager_RegisterTimer_mF82533DF397DF736B390CB4396A2013B37DE84F2,
-	TimerManager_CancelAllTimers_m2DFAB99FAD7C4A6002D8242D8DB25AF18D7CAEF0,
-	TimerManager_Update_mAAAD1F0982E2E9D184172D3AE90808BC30322921,
-	TimerManager_UpdateAllTimers_m2C38CF22DC19BC27669C6C0222B43066BE6518F2,
-	TimerManager__ctor_m7A74A6B56D7F020C2EB4E87A5B0444569DE222F6,
-	U3CU3Ec__cctor_mB046D891C7E409673461F4A8314A48473E0C72F2,
-	U3CU3Ec__ctor_m1AB8A32AB570F1B6B9974F66D3C14EC0692B121C,
-	U3CU3Ec_U3CUpdateAllTimersU3Eb__5_0_m4988A6227A6145A49157B8B39754A1A98B6F28A4,
-	TimerExtensions_AttachTimer_m0E83A312D653C629C3F93A13923D5AE090AEDB25,
-	TestTimerBehaviour_Awake_m55E2BAE992299EAD37648D83F76A10582CD4D873,
-	TestTimerBehaviour_ResetState_mE99B081A6603D3DC149C3BEE0C62175468DD97F4,
-	TestTimerBehaviour_StartTestTimer_m6BD7FD613AE48D75B65D2F522DBB444B91F20BDB,
-	TestTimerBehaviour_CancelTestTimer_mDE48F142F566A6A18D53955A940A96D12DBA7C2C,
-	TestTimerBehaviour_PauseTestTimer_mBAA2074CFA63B5C844522870FEE7A5603C5AA93E,
-	TestTimerBehaviour_ResumeTestTimer_m405CB7FA034F45CCD419670B062C896FCEBF9E51,
-	TestTimerBehaviour_Update_m6C41E3D57FC8697F4D016DE9F070E7C692B38D9A,
-	TestTimerBehaviour_ShouldShowRestartText_mF4D1D6549D3DEABB3CA3DE36D48D2EC30512ED61,
-	TestTimerBehaviour_GetDurationValue_m74D2FE3A59A58515643AD26EEFEB3856333019ED,
-	TestTimerBehaviour__ctor_mB5C008FE41F3BC036B85A2272CBA1A56174DEC3F,
-	TestTimerBehaviour_U3CStartTestTimerU3Eb__23_0_m81570B153C99B72BA4C461F0F3761A1D3F794266,
-	TestTimerBehaviour_U3CStartTestTimerU3Eb__23_1_m7418028A684C5460C9CAEDB71AE41EF297CED247,
+	Timer_get_duration_m5D8B661B704BFCBE49DFC9FAC1EE03482F82003E,
+	Timer_set_duration_m8CA3C09EBFE8505E8A1A2661B0FEB7E7A703E114,
+	Timer_get_isLooped_mE4BC22B805310AE543A32399940D21BED346432E,
+	Timer_set_isLooped_m0C381401495D65DCB0EF6DA46428370F2410B042,
+	Timer_get_isCompleted_m435D4CB3F0624A1FC5479BDA44443E25F3738EB1,
+	Timer_set_isCompleted_mD79676C8C7007F0AD41E8361B00BE09F9012C8B0,
+	Timer_get_usesRealTime_m151157DA75AA61BB07BB4836912ED35483C2A58A,
+	Timer_set_usesRealTime_mA84C4B031EC34738B0E005B1E37995A616BE3B66,
+	Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4,
+	Timer_get_isCancelled_mFFE78B63C926D7D161389DC3D49441D2ADC76678,
+	Timer_get_isDone_m078A65F5858E38B2089AEA8E7AAFFF7B67B8127A,
+	Timer_Register_m9C013DBB00A71879C95C5786FE51E64400991B32,
+	Timer_Cancel_m6E747EF3F8108797C64819F93F733F44A82499E1,
+	Timer_Pause_mD50CEA3CA34B5641B0501F91B2439EEBE4F8102C,
+	Timer_Resume_m307618620193E50A35A9BE6942DA455642F01C1F,
+	Timer_CancelAllRegisteredTimers_mF92B193252BE2D0BC453724E5FDFEE47682F47EB,
+	Timer_Cancel_mB479F60AEB0C943CA898276534159863859F66FC,
+	Timer_Pause_m7CA3A06E3D6AF5EC1764D2E8E17DAF0F72A42686,
+	Timer_Resume_mDFDDE51F108D2FA2E94EF9B3DF9E72E05A4AF3EF,
+	Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E,
+	Timer_GetTimeRemaining_mD2D59B170AC00CAC03E645BD7C561B7BF5ACD5D7,
+	Timer_GetRatioComplete_mFDB09D288C78F2E64E321459973500B106C32D4C,
+	Timer_GetRatioRemaining_m676E11F21E7390772A8B5BDDE4A85BC002013C91,
+	Timer_get_isOwnerDestroyed_mC31BC22D12E8D19C56C6D041A2A5FD7FB018767D,
+	Timer__ctor_mE83B378559922949B05E8ECA0124B265A048D5CD,
+	Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770,
+	Timer_GetFireTime_m8896E843300699D47249F05B3E7314DC81A0CC74,
+	Timer_GetTimeDelta_mD332F9820D4CEC560971DAF49857A9DC8352DD9F,
+	Timer_Update_m83E66858365EFABE416BB61FD85B62EE15EEE7DB,
+	TimerExtensions_AttachTimer_m60F7AC8087622148BA4F9AA974D32FD7F9EA6234,
+	TestTimerBehaviour_Awake_m4065C7B30E3278C750DCAC6B13E88256C3255788,
+	TestTimerBehaviour_ResetState_m41081251FBF21D6E0D90E33D45508544C1CB503C,
+	TestTimerBehaviour_StartTestTimer_m73F425B0F344FBEE90126DD1EC068C8AFBA2EA96,
+	TestTimerBehaviour_CancelTestTimer_m60A8537B83D8A8BEE3783EEE5C6CD63879E26652,
+	TestTimerBehaviour_PauseTestTimer_m0AA29F645BAABF2962CF52B1422FAFCB516BBC6C,
+	TestTimerBehaviour_ResumeTestTimer_m46C52AB9DB9B69AD486545B1E4DC825C725C3C71,
+	TestTimerBehaviour_Update_mA224475A323D0AD411A63BFB3CE675044C4518B7,
+	TestTimerBehaviour_ShouldShowRestartText_mB239DA0236F4FD100F87A93F509EB3CDB8811643,
+	TestTimerBehaviour_GetDurationValue_mF16B06D295DC161683B5C9F865AA159E709A755D,
+	TestTimerBehaviour__ctor_m1689D24455DAD85196BF148E6F58564EF550D02A,
+	TestTimerBehaviour_U3CStartTestTimerU3Eb__23_0_m83D6D0192054B06E9057D24C51064D4567289E12,
+	TestTimerBehaviour_U3CStartTestTimerU3Eb__23_1_m864BEAD3F443D46F963F5BCEB521E3C29957A48B,
 	NULL,
 	NULL,
 	NULL,
@@ -1588,702 +1581,710 @@ static Il2CppMethodPointer s_methodPointers[767] =
 	NULL,
 	NULL,
 	NULL,
-	JsonData_get_Count_m25A6CBB1D5BD78FEC6ABF590105006349EDA3F91,
-	JsonData_get_IsArray_m94C3F71542C91E8F7BE90EAC6B89995FC3D39730,
-	JsonData_get_IsBoolean_mF0906E5A09B20911EDFA96BA143FFF11DA5275FF,
-	JsonData_get_IsDouble_mDBFCCCACB42E117D834AD8A4C9E6C83DC1AE7FDE,
-	JsonData_get_IsInt_mB083620B30B755104FD2ECAF6B940662A5A289F1,
-	JsonData_get_IsLong_mA9F88C863061D60FE11ECA369B9063EAAE189E2C,
-	JsonData_get_IsObject_m92BB0320C8A46BDF8505C5E7DF8FC938D4592B61,
-	JsonData_get_IsString_mC386FFF67018EBABF138E83480DCD04F9C009FA1,
-	JsonData_get_Keys_mD2163E0D32A507221B3279ECF4CE914982A7D4F6,
-	JsonData_ContainsKey_mAE88C08566E4456820440B22248747CB1D6E048A,
-	JsonData_System_Collections_ICollection_get_Count_m1928693B5C5DBB002E9EFA70169B5B84F294EBD4,
-	JsonData_System_Collections_ICollection_get_IsSynchronized_m6B321D2D34A0A0133B02F693E8CDACF3D0C765C6,
-	JsonData_System_Collections_ICollection_get_SyncRoot_m12D57A06EE9B55E4D0F36ADC2BAD907D4034DF75,
-	JsonData_System_Collections_IDictionary_get_IsFixedSize_mCD140C00114473FF3443C3502797A24F39529AF4,
-	JsonData_System_Collections_IDictionary_get_IsReadOnly_m8E81364B5CF26240C95B6F453F3EF0EC85DBC7A3,
-	JsonData_System_Collections_IDictionary_get_Keys_m1A39C064EA11907530A12B160D8903DE36D770FF,
-	JsonData_System_Collections_IDictionary_get_Values_m095FA77F597D705C7281B8D77B3892236D6225A2,
-	JsonData_LitJson_IJsonWrapper_get_IsArray_mEF8398E2AB04E09C52BF1FE6609E775BA22C776F,
-	JsonData_LitJson_IJsonWrapper_get_IsBoolean_mFE5A72CD79367A6AB33C3288460A337675B3CE8F,
-	JsonData_LitJson_IJsonWrapper_get_IsDouble_m7CF04C8EEAB66816FF00F942E1A66125D0B8968F,
-	JsonData_LitJson_IJsonWrapper_get_IsInt_mFAF61FBBD58A06EFE7FE4794D33A2936A300A3A5,
-	JsonData_LitJson_IJsonWrapper_get_IsLong_m2E14CAAF06D3A48168F4699093A82F781844AE29,
-	JsonData_LitJson_IJsonWrapper_get_IsObject_m9E3DEFFF0F47EB64F8D7D07C97E44CD9D8860EF5,
-	JsonData_LitJson_IJsonWrapper_get_IsString_m047826F46146C9BDE84B04170ED920D3E34150AC,
-	JsonData_System_Collections_IList_get_IsFixedSize_mA7C3FA83B245F2951DAE684A385887F022C6132E,
-	JsonData_System_Collections_IList_get_IsReadOnly_mBEA13AD4F062DDA3010A9E64C361D12C9E2F16C7,
-	JsonData_System_Collections_IDictionary_get_Item_m2EE30B45C2E7773B83B31D5D0DF8E42A9BDDD4A8,
-	JsonData_System_Collections_IDictionary_set_Item_m2F89E5552C55177AF133C0E34080F1FE7EB3DC5C,
-	JsonData_System_Collections_Specialized_IOrderedDictionary_get_Item_mFC2DEF9B2BBCE9FAA426518CFAC2D46F5987E3C3,
-	JsonData_System_Collections_Specialized_IOrderedDictionary_set_Item_m52EB00DA0B1C32418F0D86FC6661C00C970E6C8F,
-	JsonData_System_Collections_IList_get_Item_m24DF9641D363F8E27F9E315C7860E81AF63204CA,
-	JsonData_System_Collections_IList_set_Item_mE7B3610E355BE2F3654945E8B82965DADBBFB807,
-	JsonData_get_Item_mF64F68AD71069238034FAEE5F9D56145E681CBA9,
-	JsonData_set_Item_m791887FF29BF66F06488E7C62FA3559F8853E3A4,
-	JsonData_get_Item_mDC7BF4B732525FD9EE3C8BAE6C8A6C3DFD6824ED,
-	JsonData_set_Item_m3709FEF04E9F071E2AB3414D05F16896B0B69897,
-	JsonData__ctor_mEC22F52015302673A1655387716851C8781B6311,
-	JsonData__ctor_m47B945EB7DE01FEAD5D80E88F7D4B2C84557A059,
-	JsonData__ctor_m02CF6506A70CEF1E3B5DF4E41C295D6144A3C245,
-	JsonData__ctor_m217CE987B7C6326D6EF044FDE4FEE0940C9ABD0E,
-	JsonData__ctor_m7FADE5635C2833314DDC46AE9D007E0D2BB71050,
-	JsonData__ctor_mD6E217274AE44BFB152E36025B26BDE2650688BF,
-	JsonData__ctor_m75CA09FE265A46E3F8C2CADCDF4AE6D58B6A9F23,
-	JsonData_op_Implicit_m196E4F7BFFB4DDB8BBDA2831B45AC7F6A7385D0B,
-	JsonData_op_Implicit_mA6C6DFF0CA04DEB8C636DBCFD27371E2BE981529,
-	JsonData_op_Implicit_m013DCF79DB92CAE3DBA9FF71B56B34CFF69A71B7,
-	JsonData_op_Implicit_mE09BB40B8ABE5F266415F314A299DF3455196E82,
-	JsonData_op_Implicit_mF2F9B31D76BAE231D33C12134602FF485FA2FB94,
-	JsonData_op_Explicit_m1F2641E51753E5A94EED4B39CBF55317235B7B17,
-	JsonData_op_Explicit_m4C2568422BEB65BE66FFDC22307680527D146A64,
-	JsonData_op_Explicit_mEBC772D58CAC267A01CE4E59F61E1B2805BECF12,
-	JsonData_op_Explicit_m39CC95A5E1E8FEC6FDA65DB12DE92D0FC6DC283D,
-	JsonData_op_Explicit_m0952DB32B301AF2E0EB6D4FA4EC31FFE39A0EACB,
-	JsonData_System_Collections_ICollection_CopyTo_m3939289D5215B2C775107ED0A04C8A3C8465B226,
-	JsonData_System_Collections_IDictionary_Add_mFF4488ABC7DD3F87DA543A7F240E0213E573EDEF,
-	JsonData_System_Collections_IDictionary_Clear_m3D29145E6037476589C2E1FF64A63CF15AA8F7FE,
-	JsonData_System_Collections_IDictionary_Contains_m06570F338C8AC474C44E43B3DE03B721538C2F47,
-	JsonData_System_Collections_IDictionary_GetEnumerator_mD3E969D407FC9A8F360E081F2313DE6B1261D8F8,
-	JsonData_System_Collections_IDictionary_Remove_m077104BD1A4F922447DD69B5C96C5BB49308F4D9,
-	JsonData_System_Collections_IEnumerable_GetEnumerator_m0C8FFE8E2D4B864D8BEDD6BC0938771A0F003497,
-	JsonData_LitJson_IJsonWrapper_GetBoolean_mA96BA723BF91525BCDB4458C99FDD72AEF1E7FBF,
-	JsonData_LitJson_IJsonWrapper_GetDouble_m14A99B57606D8A71C48A5178692D2862721B4342,
-	JsonData_LitJson_IJsonWrapper_GetInt_m27DA8C808AE499890EB5476ACD857CA8DAA53BFF,
-	JsonData_LitJson_IJsonWrapper_GetLong_m1A0B8F6DD7F3EDFF13AE7AD4C4BD3B1AE2EA4D81,
-	JsonData_LitJson_IJsonWrapper_GetString_mE7D9AFE05F371337C62BBDF5B38E5ED5D44BBF68,
-	JsonData_LitJson_IJsonWrapper_SetBoolean_mA9976F2DFB13EEC2C998CAE2063DB6F1114EF353,
-	JsonData_LitJson_IJsonWrapper_SetDouble_mD91DB3847433C4DF3CBF224A5997653E3E8156AE,
-	JsonData_LitJson_IJsonWrapper_SetInt_m61B5C62CC0FD65212B681C64663C4982218D82C0,
-	JsonData_LitJson_IJsonWrapper_SetLong_m9AF3E2A89843A8E58A181DBD9396DC183D7579C4,
-	JsonData_LitJson_IJsonWrapper_SetString_mDCCEC802BDB8943644A951DC9E68DC665CD3A3F0,
-	JsonData_LitJson_IJsonWrapper_ToJson_mC311CD1593A088E458B58841662A7D00987B978A,
-	JsonData_LitJson_IJsonWrapper_ToJson_m3689C48A1614E5BCBCC3F731C84FB46A0C164DE3,
-	JsonData_System_Collections_IList_Add_m3284B6E85D8EECBF2373B274EECC1383ABD16766,
-	JsonData_System_Collections_IList_Clear_mB77CA9E0F0753FC622FC10698751C125BA26A396,
-	JsonData_System_Collections_IList_Contains_m05CB2212F93056A499C74751F78C92E1D003AE4D,
-	JsonData_System_Collections_IList_IndexOf_m317BB489A715A1301F4D1769A99B7ADF2BDD0AF7,
-	JsonData_System_Collections_IList_Insert_m4A06B98BAA16BF6DCB99AE90F7499A0464196A54,
-	JsonData_System_Collections_IList_Remove_m2C35A500D210748D843970D97CD4537FA45347F3,
-	JsonData_System_Collections_IList_RemoveAt_m51CA3F7E107006D42C91A712FAF85261D6693CDE,
-	JsonData_System_Collections_Specialized_IOrderedDictionary_GetEnumerator_m8C5F7424605F49A2B7DA3212E49D6483EF9EEB0D,
-	JsonData_System_Collections_Specialized_IOrderedDictionary_Insert_m149EF63258C7C92D81360DA1A281F33B9E2701D8,
-	JsonData_System_Collections_Specialized_IOrderedDictionary_RemoveAt_m20C7A74B0581380E97F2F4B36DE93C8A890060B9,
-	JsonData_EnsureCollection_m5C69710C1566E1F2CF1B6AEDC68C0687B6531A82,
-	JsonData_EnsureDictionary_m57E4D7256C71CB36A326DCDC6AB281D4D3C6BB10,
-	JsonData_EnsureList_m3E22A86E53BB77B92F90F3E1CC950A6872DDFE85,
-	JsonData_ToJsonData_m7A634BCE238AE2438E1CA2FEA733B110358E731F,
-	JsonData_WriteJson_m8BBAA6492133BC1D728FE22AC78A13FE61FD4D35,
-	JsonData_Add_mD775EBE6405039AF08FD71E7F5302D4145920954,
-	JsonData_Remove_m4A6C365E3428E67DA81E87C4E87EDE9AD8D80840,
-	JsonData_Clear_m318552A4EA98C41C125EE339B257E9B3ACCD7B7F,
-	JsonData_Equals_m0F4E19CB1A675DBE0FBBF2D4EADAD73A835CD417,
-	JsonData_GetJsonType_m2005574DA2C80DF742147E10FA9987DF65E02CB6,
-	JsonData_SetJsonType_m8F54D909A6EDC4CFBC69D680FDFEB625DD1D9C06,
-	JsonData_ToJson_m4DB1B97505A6EAF9FEF567580FA90C8D7A0A6697,
-	JsonData_ToJson_m06F1AC153DC931E471D7BFB7044B2236356F4153,
-	JsonData_ToString_m26636739361254C37335E5E092987A61DCF9AF28,
-	OrderedDictionaryEnumerator_get_Current_mA83672A0070EADB33BB425209264859D9DC18072,
-	OrderedDictionaryEnumerator_get_Entry_m3E449FDD98BC7802B7C34B86052DAE7EE25466A5,
-	OrderedDictionaryEnumerator_get_Key_m53C9020B2C9A883BB5BA30E79BF9B1D95EA5CB60,
-	OrderedDictionaryEnumerator_get_Value_m8FC8DE5C29CA7959844FC5657B5B02D093E4E36F,
-	OrderedDictionaryEnumerator__ctor_mC948808AD20BFB59CEB0D3DB3CE8B26AF6E122AF,
-	OrderedDictionaryEnumerator_MoveNext_m654C6DBB1CD3A2A8F261F1D50247CEB9FD9F3027,
-	OrderedDictionaryEnumerator_Reset_m3437F2D150ED95207B9602773EB494172F2F8893,
-	JsonException__ctor_m71531272469EC50EFB7BF531FD9228930AC1C37A,
-	JsonException__ctor_m55B83492C08BDE10C78C1E32A4DA8E1A5AFEC968,
-	JsonException__ctor_m078234FD4B8CF1F8C786542A5F5966ADA64A9F5F,
-	JsonException__ctor_m11521F5E4E33799DD1B32CAB32E4BF3D29FFD2F8,
-	JsonException__ctor_m99DC1D0CAE73FEADAC2EDD4CB7EE18341B462E0C,
-	JsonException__ctor_m1AAE53527B41D10421798A263901D795370B098E,
-	JsonException__ctor_mC5C60C2B5EE4525BDBA3AD3C3EF3987302D1F001,
-	ArrayMetadata_get_ElementType_m58EAE0EA3AF953EC8769BEB8BB197F284B19A919_AdjustorThunk,
-	ArrayMetadata_set_ElementType_mEF8021E21EFC8C0A442520C380B6B129A3C98A55_AdjustorThunk,
-	ArrayMetadata_get_IsArray_mBE9A013A703E07EE0F6631E3FFACAF7D884B4204_AdjustorThunk,
-	ArrayMetadata_set_IsArray_m0AD6F9CFDB5950D21131EA0A62D68FFBFDF21E5A_AdjustorThunk,
-	ArrayMetadata_get_IsList_mA81499677DA6E009251EF11989FF04600B044F11_AdjustorThunk,
-	ArrayMetadata_set_IsList_m8D8EE4A21D0D364DB7F5C3003DD1E200FB94A639_AdjustorThunk,
-	ObjectMetadata_get_ElementType_mC394750DB7474EFD2EADB54A9E32AECDB7BEA34C_AdjustorThunk,
-	ObjectMetadata_set_ElementType_m11374858E9FA4C6AECC26BBBBC1D91C39A569D58_AdjustorThunk,
-	ObjectMetadata_get_IsDictionary_m636638D9892A22C8EC573CB3A0AF29EB099B5816_AdjustorThunk,
-	ObjectMetadata_set_IsDictionary_m2BCEE59A15729FA4D68C916E335DD9B15F55BDA1_AdjustorThunk,
-	ObjectMetadata_get_Properties_m7C2D9B7988FB983A364D11982D6C6196F1A00276_AdjustorThunk,
-	ObjectMetadata_set_Properties_mED16A8EEDC434B815016CEAD34263F4A65A8120A_AdjustorThunk,
-	ExporterFunc__ctor_mBAD723C139CEE08A95C86E15373319A33BDE8639,
-	ExporterFunc_Invoke_mAD4FAF6A2A6731BC3C6B2A2B2C29C46CC5BBCCDD,
-	ExporterFunc_BeginInvoke_m821142704FF3571A3BBEDDD283E4A93CBD8EBE1F,
-	ExporterFunc_EndInvoke_m69FAC37B57A056316D412A8017C2BDB58AF514FB,
+	JsonData_get_Count_m2F3E9E6581B891219D52DEAD5DEB076798BDFF49,
+	JsonData_get_IsArray_mA419B0FAA9C5085755C937C33EE6694E1E51E5C3,
+	JsonData_get_IsBoolean_m33D12D78BE0B9D39D92ADE8540AA4B13CB8743F4,
+	JsonData_get_IsDouble_mA9244C1BCB5CF7A979E853374CBD51F186F2C133,
+	JsonData_get_IsInt_mA9AFAF09F63039DA8367E4C19F73DAB23E7181F9,
+	JsonData_get_IsLong_mFEB4DDF7D776E292E2B6AD55F7C63D16CBDD6793,
+	JsonData_get_IsObject_m6FB5A0E6EF2A1BB8159F9C7C12693E3CDEA37569,
+	JsonData_get_IsString_mD21CF6D2A0F8DA93D463097D89175CAE79A0BBA3,
+	JsonData_get_Keys_m325A141DAD8481B33606E25FBF3A54241D1D6E9F,
+	JsonData_ContainsKey_mAEBA367E3085449005B5D0782B40A45905B84782,
+	JsonData_System_Collections_ICollection_get_Count_m87A008E85583C75B45E6E5000679B876E98213B2,
+	JsonData_System_Collections_ICollection_get_IsSynchronized_m1A5AE1DF64C0AA10D218D7373FD82112F5FA72EE,
+	JsonData_System_Collections_ICollection_get_SyncRoot_mDE089CE7CE9B56986B157633B9FAFEB0622B72A7,
+	JsonData_System_Collections_IDictionary_get_IsFixedSize_mFCEB74229A55A30ED927CC8564FED25BAF28028D,
+	JsonData_System_Collections_IDictionary_get_IsReadOnly_mB56231E6C94D7013CCD0BB01EFE9F1EA95039191,
+	JsonData_System_Collections_IDictionary_get_Keys_m9B311EBA6973E7BEA19E86BBD4ABAEF4ECD07D96,
+	JsonData_System_Collections_IDictionary_get_Values_m88E4834DF754E1FEAEE86A509455E2D98AEE0253,
+	JsonData_LitJson_IJsonWrapper_get_IsArray_m356D4549F4C06AC06B8FA795229FD38935C02290,
+	JsonData_LitJson_IJsonWrapper_get_IsBoolean_mC5CD7E60D8FA81FA81FCDB81C4CF4226D4CB9575,
+	JsonData_LitJson_IJsonWrapper_get_IsDouble_m92C66CA5962F9979EB76223A74E06F64EC951C09,
+	JsonData_LitJson_IJsonWrapper_get_IsInt_mD14CA665655275A178C8A47E8D218BDC29DD8430,
+	JsonData_LitJson_IJsonWrapper_get_IsLong_m1B7168F00F810A6DA504AEB5AF00842704075D90,
+	JsonData_LitJson_IJsonWrapper_get_IsObject_m5135F109ED61D8FA1E1053AF3018501B33C394BB,
+	JsonData_LitJson_IJsonWrapper_get_IsString_mE25FEF0239ABB70817E9E4757C1A913A584BF900,
+	JsonData_System_Collections_IList_get_IsFixedSize_m50DEA0996CE4B26BE7EA7B6302035C85C0CB4F58,
+	JsonData_System_Collections_IList_get_IsReadOnly_m7AB4B9DDBBF049837C1CFF9B6E709D60F766FF42,
+	JsonData_System_Collections_IDictionary_get_Item_m7915FB6CB8DECE95960EDBC01EFB39F39F20460D,
+	JsonData_System_Collections_IDictionary_set_Item_mDB79ECA9234B99C16644D7F5FF4295CE30104EDA,
+	JsonData_System_Collections_Specialized_IOrderedDictionary_get_Item_mFB4A4E6B17FD346B487B87789BC41254106ED618,
+	JsonData_System_Collections_Specialized_IOrderedDictionary_set_Item_m8890FDC9BCB9E61DD23FC99ADC6FDCDF6021B841,
+	JsonData_System_Collections_IList_get_Item_mA64A2CCCF6A9B5702CCEBB192B4689A6612F176F,
+	JsonData_System_Collections_IList_set_Item_mE37854ED67A920E1F674261DAA1C4553E01D3CAF,
+	JsonData_get_Item_m16B2288CE5EABA61DA5B3A7E7E8855F2726E0BFE,
+	JsonData_set_Item_mE36A6EF2AAC82BEC0F65B26CB6C0F9D11245212B,
+	JsonData_get_Item_m60D0F7CFBBE820A49A5CEE5D9159AF4B5B585E72,
+	JsonData_set_Item_m3560535F00942E413CDC2F04F93C8656E4553BE7,
+	JsonData__ctor_m7E491FD569CD5FF3F3AF2E070513DBF0557D0FCB,
+	JsonData__ctor_m95CEB113ACC23820BAF8126EB0788F370F8F1123,
+	JsonData__ctor_m2F714665F9AC0EBEFEBD3BF7ABA6DF1598B21BA6,
+	JsonData__ctor_mC505C90F46B7091B3CB65324BA8936EF90FD6193,
+	JsonData__ctor_m74CBCC687D5B201842E8FE653D692F492112D516,
+	JsonData__ctor_m65F0059C5DBA1B1E5ADE379A6F7CAA56FDB903C3,
+	JsonData__ctor_m0ABBB65469F35B99DB1E22D47915FF821AD806CE,
+	JsonData_op_Implicit_m324D1A18DAF1DA7DB8E844B19164687FCDC19D69,
+	JsonData_op_Implicit_mF518F23A4F62F865A2A66789DF13FD873F537F3E,
+	JsonData_op_Implicit_m3468CFF6A5E4C81E7EACADCAE9AA2ACFA6D6FC9B,
+	JsonData_op_Implicit_m108E19E63559577061049A029182C1145D9AFB83,
+	JsonData_op_Implicit_mB6C72D280482BD7B2830CED72870917D79A31DFD,
+	JsonData_op_Explicit_m926366E08E0A8CB0F53ED57E386806C53F0FF4E4,
+	JsonData_op_Explicit_m430655E22B75700E1BA99EA67CAF987D300384C5,
+	JsonData_op_Explicit_mDA9C48A8EFCCF71C20FC5617C02E70713822B13D,
+	JsonData_op_Explicit_m47365DBADAF13D9D02EE5F13AF4FA237BF07FD23,
+	JsonData_op_Explicit_m6A7A6B4CD7229618769D566A1FE27435C847DF09,
+	JsonData_System_Collections_ICollection_CopyTo_m0DBCA79421B12712FCC7A47B410EB388DF777471,
+	JsonData_System_Collections_IDictionary_Add_mC27872BE0430D79790AD799CD119EAA0CD3EB7A1,
+	JsonData_System_Collections_IDictionary_Clear_m76D00188FDB5CE057F6210C80C71A8331E646C7B,
+	JsonData_System_Collections_IDictionary_Contains_mFD61D78BC09100E897F5366C3864D4A224502D1A,
+	JsonData_System_Collections_IDictionary_GetEnumerator_m0C80907086E73D3D0441413842B119660612FA21,
+	JsonData_System_Collections_IDictionary_Remove_m15D4D038FAB47F42BC1A51F9F27F5620EE5C4E7F,
+	JsonData_System_Collections_IEnumerable_GetEnumerator_m1B56DDCE1C6F17051BCA26FDC1EE481C2388AEDD,
+	JsonData_LitJson_IJsonWrapper_GetBoolean_m52C85B6758F67A558D3C138224F3EC16CCA218F6,
+	JsonData_LitJson_IJsonWrapper_GetDouble_mB841DE459CCB4612FBD3AF30F66D354FB045123D,
+	JsonData_LitJson_IJsonWrapper_GetInt_m71D25015BF809493CFA812E377F78995C75107A3,
+	JsonData_LitJson_IJsonWrapper_GetLong_mCE9661D17D827DD739518934E445819CDE17FE5D,
+	JsonData_LitJson_IJsonWrapper_GetString_m146EAB9DEFBF9AC26BDA06ECF922D5CA89228D6E,
+	JsonData_LitJson_IJsonWrapper_SetBoolean_m1736DFE9F2CAD020DD46DA0D25003A5BB3DFCEAC,
+	JsonData_LitJson_IJsonWrapper_SetDouble_m221ECD4817F916EE4A2BF355D33B7D9F0CBB97BB,
+	JsonData_LitJson_IJsonWrapper_SetInt_mA5F09C98057A90897FFF24CB1376BE12C9BC44EF,
+	JsonData_LitJson_IJsonWrapper_SetLong_m4723E05B12D684CD2211F5B0C2DEC9B2BFC3A488,
+	JsonData_LitJson_IJsonWrapper_SetString_mC2FB53C2A6B41F9FB7105BA0A8CACEF5E08D80D8,
+	JsonData_LitJson_IJsonWrapper_ToJson_mFC998D5B07271BB90A9A69979607D71AE6CB97B5,
+	JsonData_LitJson_IJsonWrapper_ToJson_mDFEB7E021344E8315726949DEF0AA3565057F420,
+	JsonData_System_Collections_IList_Add_mC5418D766408DB631BF0AF79C50BAF00154A006D,
+	JsonData_System_Collections_IList_Clear_m3E6080AEB765DCAE9AB204BDE4D61B4B9D312820,
+	JsonData_System_Collections_IList_Contains_mE9917D7CF0E6C05B44DEF48386D7B6FB35D052E0,
+	JsonData_System_Collections_IList_IndexOf_m20105855BAA4ED79D30EB2DCE36BEC91370FF9C2,
+	JsonData_System_Collections_IList_Insert_m9A6E9C1D893C75133BDB04F431D9A0E1D0D9BE71,
+	JsonData_System_Collections_IList_Remove_m95729FE720B4D0BE0FF4A40F12EDEEDA93D14378,
+	JsonData_System_Collections_IList_RemoveAt_m5DB21F6C716C23B817B9AE1F9308E6F65EE521DF,
+	JsonData_System_Collections_Specialized_IOrderedDictionary_GetEnumerator_mDA27E820D4F32B4453E141E7D3B898B185B79AAA,
+	JsonData_System_Collections_Specialized_IOrderedDictionary_Insert_mC2FF64C01F29BBDB7083E281F70414E09295710D,
+	JsonData_System_Collections_Specialized_IOrderedDictionary_RemoveAt_mC7B413164F9AFED4C8414A415CE7D6784C6389F4,
+	JsonData_EnsureCollection_m533F29AF1CC0C90D5BF93ADBEFA89EDFBB293BB0,
+	JsonData_EnsureDictionary_m981B2F3FAE4A6E995AB6AF580EA0AF2FBA5D6751,
+	JsonData_EnsureList_mC3D7EF402B9C76A3462C38AB40FC880B0D336CB0,
+	JsonData_ToJsonData_m2C10C17A1AF15CC6439DE323E2956381CCEC8F2A,
+	JsonData_WriteJson_m9D840F4B16C5F17795F9E2A315A4DD51A72D16EC,
+	JsonData_Add_m72CE1862F7E0E4BF3DBF278261549F9B77F8ED3B,
+	JsonData_Remove_mDB813309EED59BA9B2FA464415A8B4F1C8BE816F,
+	JsonData_Clear_m0C5ABEFA9E94467E7140C029DF1F7BF41CE11E04,
+	JsonData_Equals_m8497D80ACE85A9A7645AF3E9E35492B0A858A360,
+	JsonData_GetJsonType_m1075C98F907136B0C877A4724D8C7FF4D1F15CE4,
+	JsonData_SetJsonType_m5B92C634B5A7BCADD0F4F6A6102E771EE4CE7508,
+	JsonData_ToJson_m6F06777BAF86C06BCF8B63284EFD08486543E834,
+	JsonData_ToJson_m5910BADDB179A20A377DD5C39D2A8719465B104A,
+	JsonData_ToString_mF03FCA7FD3AED4D415CFA3ABB458BE10C15A866B,
+	OrderedDictionaryEnumerator_get_Current_m8797BCF8C282BDCCA7C692BC5655DD3259BA0407,
+	OrderedDictionaryEnumerator_get_Entry_m7896C43C25A028664A0CF5D63D03BC8F21DB2A48,
+	OrderedDictionaryEnumerator_get_Key_mF6164D9D04D697AFB4B523AD2779C9DBB702C400,
+	OrderedDictionaryEnumerator_get_Value_mC5D72591A50B4C5E7D2209F4331AFA7FB49510D6,
+	OrderedDictionaryEnumerator__ctor_mC8CC94B2C687B7C0D9171B266326BF0394AE0EC0,
+	OrderedDictionaryEnumerator_MoveNext_mCEEE53951E10858EEE330FAFB28D270128F9004F,
+	OrderedDictionaryEnumerator_Reset_m9F3A3C623704A02D1D5921147008B2F0C4A0C63B,
+	JsonException__ctor_m5A25471DA3B776327081ADA847605B5D47F7DE71,
+	JsonException__ctor_m23C59D093AA7A94D81E363D0C2535C1DCD3291E7,
+	JsonException__ctor_mC593E430F6126C6F4BCCA01D5C8CE00D4F60E70C,
+	JsonException__ctor_m85AD32DD7C4A3D93EA0E5F2DFBEC3465E0D5E85D,
+	JsonException__ctor_mC10901658FC0E86EE3DA488F8B391A8A42B757A5,
+	JsonException__ctor_m5425969D8F31B0A3D3E190D87F4757474CE2B330,
+	JsonException__ctor_mCFA797879B948DDB5F6358A1616D36D9A0885EE8,
+	ArrayMetadata_get_ElementType_mCE49B44D043BFAE20D1436A704B39159F43683B6_AdjustorThunk,
+	ArrayMetadata_set_ElementType_m0863CD37A1692E3CC0F28FEA30A4AABD20791786_AdjustorThunk,
+	ArrayMetadata_get_IsArray_mB7FCFEBE08FE1A351DCABF27F91C6218361AC13B_AdjustorThunk,
+	ArrayMetadata_set_IsArray_mD3597948DE9FD74049C993E6D8F43C75DFB12A18_AdjustorThunk,
+	ArrayMetadata_get_IsList_m3F276BF91146E8FCBCBF285253BC1C408B5100DA_AdjustorThunk,
+	ArrayMetadata_set_IsList_m386B3704E5D15DD609BF217F736427B2472AAA0A_AdjustorThunk,
+	ObjectMetadata_get_ElementType_m9CC92252460FDBF4BA0C1ABF3E6B796E6ED22F87_AdjustorThunk,
+	ObjectMetadata_set_ElementType_m0439B75DC82CF10BC8F149D9CD5A1976D6385AD9_AdjustorThunk,
+	ObjectMetadata_get_IsDictionary_m79CA72951F5CADE1D4719D184774DFCA158069FA_AdjustorThunk,
+	ObjectMetadata_set_IsDictionary_m83720D2372732C2E7B518606E4D3D7F9A87926BA_AdjustorThunk,
+	ObjectMetadata_get_Properties_m79E6985B67AD4F498F6D7BF5496099D35488A125_AdjustorThunk,
+	ObjectMetadata_set_Properties_m7DA76B66A4C06FA0422D59C7451CB50D27C1EFE3_AdjustorThunk,
+	ExporterFunc__ctor_mBA7B476A3B2161C3F56B2CDAC645D37E707C3035,
+	ExporterFunc_Invoke_mA99995449C3AD49F2C27209246DFF868B337F8B3,
+	ExporterFunc_BeginInvoke_m07B2E52B75889784EAB0E53554386323430CD876,
+	ExporterFunc_EndInvoke_m10F36B971D7320770DAAC5AB2A69D058FABE5EEB,
 	NULL,
 	NULL,
 	NULL,
 	NULL,
-	ImporterFunc__ctor_mED27FFA6B900D2A92F8E87B71F7B07FC043BF704,
-	ImporterFunc_Invoke_m3B5AE78BE40FE2F739974DFF143F28B4679B22D9,
-	ImporterFunc_BeginInvoke_mD95C013011267B6B23B084FDFD7BE96471295257,
-	ImporterFunc_EndInvoke_m15B3E925D744ED03B49FC5ED2E8DDB91A1978348,
+	ImporterFunc__ctor_m14F3AABC52F996B5CE6CB554E7392725E062C91F,
+	ImporterFunc_Invoke_m8DECC83A5CD17402A62D66B8AC6701C3C83A2A5D,
+	ImporterFunc_BeginInvoke_mC26648F2E112C8279B6C94AD6A40A6F31F5BBE22,
+	ImporterFunc_EndInvoke_mC9D3E96227DD4DA9BAEA1D71A643161B724232DA,
 	NULL,
 	NULL,
 	NULL,
 	NULL,
-	WrapperFactory__ctor_mC67224A24DDFDA4F21D3284F8052FFDB07F61AE8,
-	WrapperFactory_Invoke_m866F352B3071D5211951CCD0F9CCB438BD6F1BC8,
-	WrapperFactory_BeginInvoke_mE40DA67102E28D6B90AD260F55BA2C539997701D,
-	WrapperFactory_EndInvoke_m5BA3FAD8878FF7FA867A141300927253D64EEEF2,
-	JsonMapper__cctor_m161C8330E9B1877C17A72057A14D5B77310378C5,
-	JsonMapper_AddArrayMetadata_m1641287735C11EDAF9A8E3CF013B0B0E7B7A1658,
-	JsonMapper_AddObjectMetadata_m78132B7AF8859572E03A00BF83D4996BE0956BBE,
-	JsonMapper_AddTypeProperties_m98105B652132375AE9872C3349DDD7BA71B99B04,
-	JsonMapper_GetConvOp_mBF4C9C3116E4A084DF79762DF9CE9EE6F7C3B689,
-	JsonMapper_ReadValue_m2A6F67885D5B54EE1B97DFE972B91A10D6975535,
-	JsonMapper_ReadValue_mA659A06DCEEF64483E87EC31D70B1D75DDF2B37A,
-	JsonMapper_ReadSkip_mA761637C0090B6406E3141DD40E4A0491D3BB082,
-	JsonMapper_RegisterBaseExporters_m375CEAFF9E3F1B8034B64A66DCAD59EC4A5D8C84,
-	JsonMapper_RegisterBaseImporters_mFA5CF4B958D9F4BA95FB15BD160452CC9227832E,
-	JsonMapper_RegisterImporter_m44941FFD55E956BCC447885C5E0521C7297B1BFB,
-	JsonMapper_WriteValue_m3FBB9818CC7290A8953F8EF4B3CF0160E12465D2,
-	JsonMapper_ToJson_m03070E667F6DDEB1176E223F58E3298BA4F4C4CD,
-	JsonMapper_ToJson_m37B336C9DD36859F96A70D31024F2AA63E692F37,
-	JsonMapper_ToObject_mB6C1B7E42181B4FD438187900BFD41B7908F1128,
-	JsonMapper_ToObject_mA749365F5A0F7C40F4B1974CA745469FD73CA8F9,
-	JsonMapper_ToObject_mAE14FFF2D51E3BAAAD0B6E5F7EC2B55144D261FF,
+	WrapperFactory__ctor_m27BA8FFCDE25566F872F792FA01A6D6402483218,
+	WrapperFactory_Invoke_mC79B3B1C971C0CB877144C05D90E37D8C5B26B44,
+	WrapperFactory_BeginInvoke_m5DA7F85F6991C700ABB7EF615D88DFB54642CD18,
+	WrapperFactory_EndInvoke_m62FFC7D5B2CB1102E2D0BFA3D439D4A817E65376,
+	JsonMapper__cctor_m72BC0F1F63279A3F078A049242CABB6DD7348AF1,
+	JsonMapper_AddArrayMetadata_mA4DDECC4A5900D72C0568B5BDA966134825BFB51,
+	JsonMapper_AddObjectMetadata_mBF31A3F075D9ECEDD7A5772A3609C44097CFE404,
+	JsonMapper_AddTypeProperties_mAE7E96EA355DD8971C2467C43FD68BCC34247A56,
+	JsonMapper_GetConvOp_mB6C7F6CC9869D0BBF05D02161DAB5329D4BB4B88,
+	JsonMapper_ReadValue_mD56EAF4CBF68CA37F58A0A266EDD75811B70D770,
+	JsonMapper_ReadValue_mD9CB6767979E2CE0F11A8C0C0F88FE1A4514F115,
+	JsonMapper_ReadSkip_m78B6D19B5878F105DCCEB1FD2D0C9E97B7CE6E40,
+	JsonMapper_RegisterBaseExporters_m0C0B1A2EFBEFD63252C265330B26FAAAAD2D69EE,
+	JsonMapper_RegisterBaseImporters_m42E5293C945152954A55EB1FAEE2517F20D2894B,
+	JsonMapper_RegisterImporter_m24FB2EC3D770880771940DFA6303CDAFBA91DFB9,
+	JsonMapper_WriteValue_m452065E02848DD4513C48F9F2F42EABAAB0C90AB,
+	JsonMapper_ToJson_mD3F70D53B4D9C06F52FE0870118EC4D063A466D1,
+	JsonMapper_ToJson_m95F0EF64AFAF5EE9A410A3C69AE22414B196AA42,
+	JsonMapper_ToObject_m61562B0005DEA110B95386029A8D1BC7C87ADA9C,
+	JsonMapper_ToObject_m7498F224FDD5594207239B04F3FB6801618F65CA,
+	JsonMapper_ToObject_m279A72D9D81CDE9A00F03AF7311194EA3589FED8,
 	NULL,
 	NULL,
 	NULL,
-	JsonMapper_ToObject_m90CAC0EF03B286B7496386967A93D166B9BF54DA,
-	JsonMapper_ToWrapper_mB800D034C1734E6D4A39385D2DAD493F11939F95,
-	JsonMapper_ToWrapper_m7B8CABE58DF71A52D3B40B8B55587E6FEC540D5F,
+	JsonMapper_ToObject_m103691F0AA750C9CC564FAD6799425A9EFE6475C,
+	JsonMapper_ToWrapper_mF9E6B5F2540F344C4473203AC181E52049B2C46D,
+	JsonMapper_ToWrapper_m9FF614FA41A164BEA529B23F07AD0E7240EAD176,
 	NULL,
 	NULL,
-	JsonMapper_UnregisterExporters_mB0B44AD5EE00B118721A8EA0A779EE0F373B8B91,
-	JsonMapper_UnregisterImporters_mF6D39954107C4886C69F17CFCA12A6AA9A1D19CC,
-	JsonMapper__ctor_m587DBC95E0A32E5D5B55DC0CF2A3214FF54F860D,
-	U3CU3Ec__cctor_m60C445F73EAD60419010C353E2627B2D83E66384,
-	U3CU3Ec__ctor_mAEF1D582C001E7C7A0522E80B434CEDEC54CBD3E,
-	U3CU3Ec_U3CReadSkipU3Eb__23_0_m64F0A2AC95377F670EE16D82575198F81FA28A90,
-	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_0_m8A4AC1D6FE0DF657C0FE00D4BCC010759D4D9C4F,
-	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_1_mDE1C588E2B65CD85AA3558472929C9DDB5A8D912,
-	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_2_m18C5D7DBB3E3ED013B25C14B7117C0857C90CEBB,
-	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_3_m104EB52721B212EEE1EBB1732BC82A75F9FF78E3,
-	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_4_mC6DA2176EA78D44F3D59EB2280918E58DA4F5AEE,
-	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_5_m15C8D82A19CAC524BE35689D0C2F1E1A10C99B7E,
-	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_6_m2757BF7BFA20203F8ADD041F22C57C17677B6536,
-	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_7_m7CB380C1E8734568345F6EC842BADF258DEFDBCB,
-	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_8_m6E5E388DA9DCB774155E66781506F9E81D32A210,
-	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_9_mDE2C9818C8FCD614CF4AE2DAC68C35C1DC9D9D9C,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_0_mA1744C0597AA832E192E0A6E222F9B4A02A03B0A,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_1_mA70ABE5E829AAD64568A73DD2898E198A9B88C2A,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_2_mF4FB7A7711FEB7632B3296B8B6FC986874CBE4C7,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_3_m0667D6E7C6C60E035655307CBC34446575F3D1AE,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_4_m1AEDB7CFD5A0C421C3028F19B38F069D49024680,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_5_m5DB70236AA7E7DEFA8B1AB4460C33D3CAAEF7086,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_6_mC2084E95792826EB53E8E917B664B933F59564C9,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_7_m90E836F0F9553004792AC8AD775DF4CA6EF4C395,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_8_m0E45F9F251B9EF0116335059C311409E38B750AC,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_9_mE8D66A1632DC10DB422EE017B7AA10321A7732F5,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_10_m0E1A2E730DEFD323CA3C15C4A5C42B0235B8FF44,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_11_mE33C1C84A9460FF3BCDC0B37A1E806CF40B43656,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_12_m42D59E656DACA69A3D6A4EB3F7E96CEF01CE4B14,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_13_mAF37E313D053A90C43B94FA1AC01AEE05117B361,
-	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_14_m49314AB5DECD7B9BBFEBFE101F462C59C88E73F9,
-	U3CU3Ec_U3CToObjectU3Eb__30_0_m01B157A52A5EF470DE82AB90D4093E7D7B929F7E,
-	U3CU3Ec_U3CToObjectU3Eb__31_0_m71560222E9C0FB3958C2E47CD221BB650F9E3919,
-	U3CU3Ec_U3CToObjectU3Eb__32_0_m48D6A667BC430E49E8A4030C50A3820A3810A9C9,
+	JsonMapper_UnregisterExporters_mBC689A02A35E5D93C2B502E48229489E852FF4CA,
+	JsonMapper_UnregisterImporters_m95FCBCF7A38B025220C4055DADC0D6381C8BDCB2,
+	JsonMapper__ctor_m22BD63640A52E2872DA8F463E851D4EE8A5B5A46,
+	JsonMockWrapper_get_IsArray_mB2B2F8289419CBF6533A19FAA9CD2743D027CF5E,
+	JsonMockWrapper_get_IsBoolean_m066C67D485E31A92ED400AB05D1CE52BAC8DE608,
+	JsonMockWrapper_get_IsDouble_m07FF7C8CE59C08FD4241F21B76806FDF2EB39C3D,
+	JsonMockWrapper_get_IsInt_mDD309431DCA02CE4BEAB69BA97CAC912029AB479,
+	JsonMockWrapper_get_IsLong_mBC82B5E6E96580AB3F932811E9E971222634ADF8,
+	JsonMockWrapper_get_IsObject_m658F901D461303C5A1BD3FB0128FDF8DCFAFB770,
+	JsonMockWrapper_get_IsString_mBA8C1E1E01BAEF331408C81AAABFDC0D17EB4B8B,
+	JsonMockWrapper_GetBoolean_mBEF075C1260F6892CC0E21114083B4272B793738,
+	JsonMockWrapper_GetDouble_mD206D6F94ABA679965D2AA995985858C144B381A,
+	JsonMockWrapper_GetInt_mC7479AFF54411CE98DDCE4AE922DDE24B3F6C190,
+	JsonMockWrapper_GetJsonType_m7EA0DBC82ADC430D0B1FCB310C76875594DA4958,
+	JsonMockWrapper_GetLong_m3D9DE4DC922A0F56D98E345DD89E649DABEDE143,
+	JsonMockWrapper_GetString_m48D1F28CCC4F79728C51871F6C4A534EFABC2F75,
+	JsonMockWrapper_SetBoolean_mA7CB2AC1574D03C388B0951D4E2E2577AEB7E1FA,
+	JsonMockWrapper_SetDouble_m37FF079213A286A161385BD96BB748C9948CB09A,
+	JsonMockWrapper_SetInt_m8B1CE2AFB91943549625987F85B5F51CC3ED5E14,
+	JsonMockWrapper_SetJsonType_mFCA44DA3F2FCEE8B76214BD9E931BD2982474842,
+	JsonMockWrapper_SetLong_mF8A443F0510F798A8EF6FB40553574FAC70444B5,
+	JsonMockWrapper_SetString_m6C9080EB109D387B0C8526C73932A727CF5CDC90,
+	JsonMockWrapper_ToJson_m352370595CA8473B433A2609A51E5AA99DE5F73B,
+	JsonMockWrapper_ToJson_m26B88BDA1E416C5C93C331F0514010AFBC2AF31D,
+	JsonMockWrapper_System_Collections_IList_get_IsFixedSize_m8FD6B70F3BB69AEA7C2C789847F4E5054243CF95,
+	JsonMockWrapper_System_Collections_IList_get_IsReadOnly_mFA5D6AF22C8FED67F604666FBDBB891FA9DED9A3,
+	JsonMockWrapper_System_Collections_IList_get_Item_m760924F34F2172204E7ED357093617A1690155ED,
+	JsonMockWrapper_System_Collections_IList_set_Item_mED4631F673C9A4095B950C482535A1621C636DB4,
+	JsonMockWrapper_System_Collections_IList_Add_m5CE1B21AF235A896E40079CDAE036CFB1774DF9B,
+	JsonMockWrapper_System_Collections_IList_Clear_mDB6D962484CE7941DF03BB3A0E795B02BA1A6271,
+	JsonMockWrapper_System_Collections_IList_Contains_m1A51DB93E5109DECA86C85392925B1D0817B117B,
+	JsonMockWrapper_System_Collections_IList_IndexOf_mE4ED82873D1AAF89D3FB27AD8E2AA877676671ED,
+	JsonMockWrapper_System_Collections_IList_Insert_m0351E54812E4CCDDC6A65E5FAD4C47AB4FE1F897,
+	JsonMockWrapper_System_Collections_IList_Remove_m1EBA5D3AAD81F341E0946F5F6EFE86B0BC6FBB65,
+	JsonMockWrapper_System_Collections_IList_RemoveAt_m705F7F933908EF20DC28CC15ED1D6844919CE29A,
+	JsonMockWrapper_System_Collections_ICollection_get_Count_mEEC08FE48D7EA99CC8BAC0BCF3FCAF78AFFB4BDD,
+	JsonMockWrapper_System_Collections_ICollection_get_IsSynchronized_mE27496D110A15B63E853250A263BF400CC8F6F51,
+	JsonMockWrapper_System_Collections_ICollection_get_SyncRoot_m5A341E46AA6D9B903D9FFF7301779CDFDA26F1BC,
+	JsonMockWrapper_System_Collections_ICollection_CopyTo_mD238FC7A3CB574B78A1C21C9CC50ABEFE638ECF8,
+	JsonMockWrapper_System_Collections_IEnumerable_GetEnumerator_m900BBF331D89BD05EE73998582DFB62845B4BC72,
+	JsonMockWrapper_System_Collections_IDictionary_get_IsFixedSize_mAA983AAF5A10F0EDD1FB59DD3B15442E58D9EE6F,
+	JsonMockWrapper_System_Collections_IDictionary_get_IsReadOnly_mB27B825AB090DC814AFBD025E909BE20AFC400B7,
+	JsonMockWrapper_System_Collections_IDictionary_get_Keys_m3EE338673F3BCD02F1455B94B67925937DF7597D,
+	JsonMockWrapper_System_Collections_IDictionary_get_Values_m64CF07B2DBDD5EB464B764A15D1FB0445BB3732B,
+	JsonMockWrapper_System_Collections_IDictionary_get_Item_m343236711A261EE104A33DD2E26A6510085CA75E,
+	JsonMockWrapper_System_Collections_IDictionary_set_Item_m2C8CAD873D1830AF34438C5E50C34DD0175F4A81,
+	JsonMockWrapper_System_Collections_IDictionary_Add_m79D8ADC704569A1C8734E64ABAE8D4A853C31480,
+	JsonMockWrapper_System_Collections_IDictionary_Clear_mBDCC32E6ACD1F57F7778E9C6041C85704D47C554,
+	JsonMockWrapper_System_Collections_IDictionary_Contains_mEA88C5D96B0288A25E3EFB034B7541A35EDF4723,
+	JsonMockWrapper_System_Collections_IDictionary_Remove_mC3B93C8706F0B60CCFFB638A4444F14BCD588FEB,
+	JsonMockWrapper_System_Collections_IDictionary_GetEnumerator_m03740CAB6B3BF8C2DE0CBB3452604BF93A20EB4B,
+	JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_get_Item_mE60976B52B77F0B88A890B0E32D403F02EA6DDF8,
+	JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_set_Item_mBC8B9D10EA01ADF2DDC6AC1DED9FE8F7EBEF7370,
+	JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_GetEnumerator_mE36465C2D6E40B9453C73D483E926B861B0EC926,
+	JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_Insert_m9DAC03318F2CC5519C8D63834C6737BC799CBA0E,
+	JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_RemoveAt_mF96E841C282D02DB86556661F966817E21163E7D,
+	JsonMockWrapper__ctor_m31B9EFEBE0BCA9D781EC568EF768A4D975EBAD20,
+	JsonReader_get_AllowComments_mB8CB3F09ED1F540564A229177D2D51268A5DD7DE,
+	JsonReader_set_AllowComments_m12664950F7615EA6746D5C66CB08000B166DD67F,
+	JsonReader_get_AllowSingleQuotedStrings_m4D91D611377BDF458736B1DB1DFFB80077D0A307,
+	JsonReader_set_AllowSingleQuotedStrings_mE7247730A72B28C4259DC4ABE102603421CC2824,
+	JsonReader_get_SkipNonMembers_m90B71F4CFA12930B271BDD72C6D653FD9C6744C5,
+	JsonReader_set_SkipNonMembers_m4D98A81A9B1A345F5D164A1D96FBE1BD136F6D88,
+	JsonReader_get_EndOfInput_mD75E67AA9BA18D96C32C79867DF7E0EB55E0CA2C,
+	JsonReader_get_EndOfJson_mBB94BDEF44D929799A3F1B47A69B82ECB505E5DB,
+	JsonReader_get_Token_m552C25B52F101611BCE1DD670C4FA8B9315D01A2,
+	JsonReader_get_Value_mFF7B13700E73F227AA37A26E511BD12384A37B0C,
+	JsonReader__cctor_m2EB9D99CAEE17127FB4CF8D05D441ECF8366B01C,
+	JsonReader__ctor_m7ECAD072F5BA5DDEFD23E26C13AA745FC3B75AB8,
+	JsonReader__ctor_m6F0BB28FA719D42D19B89F493720663A297E7F3F,
+	JsonReader__ctor_m0BAEACCF0DDA89A9DC6E1EE401D392AA21B660FA,
+	JsonReader_PopulateParseTable_mEAC0D8283630DD2A05829B70168C74F2C57632F6,
+	JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB,
+	JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0,
+	JsonReader_ProcessNumber_m75B9B55C5883FF2A2723CFF89BC75D2F448A54AB,
+	JsonReader_ProcessSymbol_mFD140E5C74D436A89E9D6480A37BB1F3778FCE91,
+	JsonReader_ReadToken_m69919EB475C89B0D3750B5A5037A537F2EB7409E,
+	JsonReader_Close_m37A23819AD2604F87A75F3C4FAE349B0C53D872E,
+	JsonReader_Read_m580F2A4865265FE9F9860CD8FA17F746375D9544,
+	WriterContext__ctor_m6286185D6E32533FFE45933B819AEB590230E021,
+	JsonWriter_get_IndentValue_mEC7058A4F4355A297A0C655DC80D424EC86AD339,
+	JsonWriter_set_IndentValue_mDB89925B32DD7745DDD36BCC242EE8AFAB7926CF,
+	JsonWriter_get_PrettyPrint_m3DADEFE982D8290391DE6C1A74E1B8F99B5DC6AC,
+	JsonWriter_set_PrettyPrint_m5D50A5A0E022A3A932B58648837F8A2D1089E5A9,
+	JsonWriter_get_TextWriter_mBE22E1416DEB201AD4A5B7ABBD8CB83A6AFF0B7E,
+	JsonWriter_get_Validate_mE1E7C0401A2B5AC2E76005DA36AD0DADBEF157B1,
+	JsonWriter_set_Validate_m60D859072B418C9F746FDC6DBDA2127772B7689B,
+	JsonWriter_get_LowerCaseProperties_m15517C198501C08740FE746F9DA7985DCB231F6F,
+	JsonWriter_set_LowerCaseProperties_m6EBB1B5377DF31E99DDAA04CF5BA478A3801C789,
+	JsonWriter__cctor_mC5818408CD8F0D341F5B25BB9356B6783B6710BB,
+	JsonWriter__ctor_m10785A103B602FF17A965CFF68AB9AB91E85D1B7,
+	JsonWriter__ctor_m36B37B4893FFB6EED634E4C8DBFF8C90AA2542D4,
+	JsonWriter__ctor_m0DB999544FB20AD2E956BAB1371BDB0F4314AC8A,
+	JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606,
+	JsonWriter_Init_mA6DB30ECED5EF7D50D29A2EC3EB0E3D4248E9FDC,
+	JsonWriter_IntToHex_m15C30F64B17161B238486A3973EF34C77D4D1378,
+	JsonWriter_Indent_m347787B591F891DCC3179013C2DFE78A326D9551,
+	JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE,
+	JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D,
+	JsonWriter_PutNewline_m4BB58ADD3D45DAE43F71194C9033B69C58F57EBF,
+	JsonWriter_PutString_mD766823C2D032D2DA562F034D4870100F4071C44,
+	JsonWriter_Unindent_m89BF83C6C305A06076735895FF4B3BFAC700741A,
+	JsonWriter_ToString_m8C4D4F7AB4ECD35DA58F32E9544AD9D4A476AE3B,
+	JsonWriter_Reset_mA17ABA9DB02E686C71CED0223F190940FA8A61DF,
+	JsonWriter_Write_m646E9B2E0362F703D65CEB476B3EBC34728767B3,
+	JsonWriter_Write_mD755A579D9A6E395B97A07158B421150165A2D02,
+	JsonWriter_Write_m61DB24F5D754DE4FC8B54E7C219DC9093796F8AD,
+	JsonWriter_Write_mED8881C24336C84EC20DE0A81DF4F028C26014B0,
+	JsonWriter_Write_mCD046ECD800F1F71683C1825BB8BCD5637E0BC23,
+	JsonWriter_Write_m83C43280EBBBD1114A74E5E4B958D4EF5584F60C,
+	JsonWriter_Write_m26656ED2CA92476016C77F65C85F904A1F261DCB,
+	JsonWriter_Write_mB3D17E5CFE1FD972303F4E5CBA13E02EC071A3E8,
+	JsonWriter_WriteArrayEnd_m6DD88463D2F02E942427F0D70BA1647247ED9F43,
+	JsonWriter_WriteArrayStart_m0B1E929ECE189EC75644486F21F12AE2190871F6,
+	JsonWriter_WriteObjectEnd_m94ACE480406DADBF293B0E3378163849A862F824,
+	JsonWriter_WriteObjectStart_mF7237B570A320AE06ADBB45A8DD6EB6E354C0627,
+	JsonWriter_WritePropertyName_m9F176FCB90730E06DBB1F03437B1B0F5A6475FC0,
+	FsmContext__ctor_mBB924748A7ED33E3004C7AE69150622B7DB261C6,
+	Lexer_get_AllowComments_m5D925EE95D82619BB6A83DD17A8B684DB8C9DC61,
+	Lexer_set_AllowComments_m7D691446DB98BDEA735AFFAC3BB501BC2A012709,
+	Lexer_get_AllowSingleQuotedStrings_mEF4B6F38341C3AF38FEA6CB608EAFBA114B51980,
+	Lexer_set_AllowSingleQuotedStrings_m4AC64052EEB6196552E9DD6C00D8F54139D999A2,
+	Lexer_get_EndOfInput_mCEE3ADEB5655A55BD75D0D0EA7281B5B662E04DE,
+	Lexer_get_Token_m7E48E89BF8DCB37B2E6F3B0A7E8A2B33E7BD21D2,
+	Lexer_get_StringValue_mB1F35FC016F6E87A0481901903AC726FAECD06F7,
+	Lexer__cctor_mAF811868170D34FAB3A087BED260B866F9228137,
+	Lexer__ctor_m4E541D0BF4D639119357D0FD02B0FAA2E6CD377D,
+	Lexer_HexValue_m3BD1D6597EA422CEB4A920D1508AFCFB2EBFB38C,
+	Lexer_PopulateFsmTables_m4C60C83FA3E8E0FEBA9F89E9A1B786C9E32A17B9,
+	Lexer_ProcessEscChar_m1E41C09CA18AB0BA287C623F7875DE7395FA11AF,
+	Lexer_State1_m515737C29220E0F2FA3A908BA3C1D651E63EC348,
+	Lexer_State2_m43C756443F02DCAD0066800647D9C255447AC8EA,
+	Lexer_State3_m75DE4663F7A7E552908245B5ED31BE3B0B5B7998,
+	Lexer_State4_m4C319EB53F3FC786CEF55AB12F235F0B9AB28EFE,
+	Lexer_State5_m635DEE35E2129B1926EB4794B8CFDC11C609B1DF,
+	Lexer_State6_m54A7CDC90ED3B545F51C8C5EF49ED1C8A8BA5C56,
+	Lexer_State7_mAAABD1BC0248FBBA4540CE80731837248F5596EB,
+	Lexer_State8_mF75478B1A14406EFCBB983F1234F322BA5454D17,
+	Lexer_State9_m9C5EE9AFA2E3FC95886CC0A689E899C2F824E56E,
+	Lexer_State10_m87D37C725796795538A2FB35CA69DA647F124ED0,
+	Lexer_State11_mA51DA8E5146A19E09EF837ACE8C42FF9E83DC79F,
+	Lexer_State12_mAC7481CD302E7E7D9767F942A8783D79F8491E3A,
+	Lexer_State13_m9446D3C54BB5A1BCAE717150E43F40E29BE89A5C,
+	Lexer_State14_m0F18345A4689AA0F1B8C4ACC3200F086814F71BE,
+	Lexer_State15_m0A0632130712CAA1C8547F9A0BADF0F54940FC1E,
+	Lexer_State16_m33105992A4E837A4F9ED27839056E4C71CB0E91E,
+	Lexer_State17_mDA342C7135C39613548F10B353C56E9E5F985510,
+	Lexer_State18_m4EF88FEC390B274B5E2146756C6160493EF012A6,
+	Lexer_State19_m9C7A38FF166ED09DA5FCF363211F43E8E70130B7,
+	Lexer_State20_mD5E5ACDEA2413A3FA202E45DD1834F7021745AA5,
+	Lexer_State21_mD2EED0253EC5A106BF0C67013EF8AF0CC24CB178,
+	Lexer_State22_mFE04D5383369692EDED79FF2102508953AD558F3,
+	Lexer_State23_m59C5B6A6B00C7CAECDE8D2D3511BBBCE5943D572,
+	Lexer_State24_m3F1D3E414D20D160D91257A140F623E23A0700C3,
+	Lexer_State25_m7F3118190C5EEB6FF89788D1E5BE57D740D73D72,
+	Lexer_State26_mE2806B1C4C804E38E8E00DEE0E654ABBB556EFB0,
+	Lexer_State27_m665133737690BD67AE9E5B682A6A104F2F5D3B0A,
+	Lexer_State28_m148240B8596AD1BAF48D2F7434C8697AC27001FE,
+	Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C,
+	Lexer_NextChar_m5485D6896370DC6686B178208CC1ED463A9BDE1E,
+	Lexer_NextToken_m97D43E98AB1F5CE061A048C02C73E5E17AC375EB,
+	Lexer_UngetChar_m95445D04009EF33638A00FC0975AAF95FC33A530,
+	Message_FromJson_m510517DECF5F2208D674D06F8D4DEEF68A749B57,
+	Message_ToJson_m8DED08ADC89D378C3BC9CC37DA58630190A40700,
+	Message__ctor_m7F7DA7B9681983AB8802CD16EDBDBE90BC815DFE,
+	Messages_Send_m7DCDD813D96ACBB7A504F4849C7BDFF612C63D5A,
+	Messages_Receive_m5CD720592297E243F82A550092291F526173C73A,
+	Messages_FlutterUnityPluginOnMessage_m0ABA1BBFD8DE146535471AB9D0FCAD6D9DAEE16E,
+	DOTweenModuleAudio_DOFade_mF0738A29E5C81C765CF93B511FDF4FBADBC75A00,
+	DOTweenModuleAudio_DOPitch_m14B252BB12CA9A096871187CF0CF4AF78169A4BB,
+	DOTweenModuleAudio_DOSetFloat_mFEC250F699DBCF463BB67E99B343E145520599B9,
+	DOTweenModuleAudio_DOComplete_mF1060051D4EEE40248051D13B6781776E652E0AD,
+	DOTweenModuleAudio_DOKill_m6309AF9B9F2F0D496971DE6F35F4CE72A2FDB764,
+	DOTweenModuleAudio_DOFlip_mA914E1EB9017192D1C6D2B1E67BEDE55C2D2D071,
+	DOTweenModuleAudio_DOGoto_m865C6FC76A42BCDA7FEC3597EF75769409D488BD,
+	DOTweenModuleAudio_DOPause_mFD0286D27D3CF31209A043B2BF923C54E7961552,
+	DOTweenModuleAudio_DOPlay_m8255112F7DF6D5EE9FA118F3758185C803615A06,
+	DOTweenModuleAudio_DOPlayBackwards_m18F17881408F372F71F13D40B3CA4ECFE878F108,
+	DOTweenModuleAudio_DOPlayForward_m47E13E55A376E8800101D1A165C009C3C4325B54,
+	DOTweenModuleAudio_DORestart_m5D1A5DA4FF2E743D563B6E68F38E95FA3BDE8058,
+	DOTweenModuleAudio_DORewind_mABE7485693BF7E730009999E667C0BB5BFE80170,
+	DOTweenModuleAudio_DOSmoothRewind_mC15D75966C967D11BEC1F73538451BED259805A7,
+	DOTweenModuleAudio_DOTogglePause_mC1B83D478B39D762175D6CF7B313957B9D2AE4CA,
+	DOTweenModulePhysics_DOMove_m9E1ED2D53EC0462F8468C86B0B933BEA32F5EA92,
+	DOTweenModulePhysics_DOMoveX_mB2E96DBC1850BAD7DC371C8C4E4FC4CF9C4FAF6B,
+	DOTweenModulePhysics_DOMoveY_m20C9C3085CFFD41A9046DA4A5DD9180AFBFD1337,
+	DOTweenModulePhysics_DOMoveZ_m7D1BF0E70FF006AF94F45F72C687B90B35DBC305,
+	DOTweenModulePhysics_DORotate_m89DF21FDAD81BA04B33BA84EF4DCB4F47EE7056B,
+	DOTweenModulePhysics_DOLookAt_mCEFEFD0D988FAF38A76732614B0C723AE9CFD426,
+	DOTweenModulePhysics_DOJump_m4DF90EBAECB11279A6B18B4966C4BE504E568141,
+	DOTweenModulePhysics_DOPath_mA92218E05A6ED0103F49B54528C020861D954ADB,
+	DOTweenModulePhysics_DOLocalPath_mFF8764D9B427868513010A7ACEC2BF2EB58F451F,
+	DOTweenModulePhysics_DOPath_m60EEB92967C2866A24E8D9EB7378D3607AC1342A,
+	DOTweenModulePhysics_DOLocalPath_mB5616B5803A0D499B30368E0EE7E6255C7891A48,
+	DOTweenModulePhysics2D_DOMove_m9FAD8698434155E99B8F2C091D3541D1E544DAC4,
+	DOTweenModulePhysics2D_DOMoveX_mD9A9D25E1F03CB522C7ADFAAE19A46D7D7095602,
+	DOTweenModulePhysics2D_DOMoveY_m0DBECC2A84C97643677F8BFF7E5E8ABFA57FAFFC,
+	DOTweenModulePhysics2D_DORotate_mCF9693EA74B2675E5611945DCE684E22CA23D79A,
+	DOTweenModulePhysics2D_DOJump_mDD54A1F85DE2AB647FCB6F79CED94B5767F4A9B6,
+	DOTweenModulePhysics2D_DOPath_m79B735D3B36A6919FE6FA1AEB708DFA7B28D31E4,
+	DOTweenModulePhysics2D_DOLocalPath_m052044DC8F02C0A39D6EEA4ACB84B0609D6DDC38,
+	DOTweenModuleSprite_DOColor_m9BBC0A505DE332BB8EA510A264FF67EA51409A3D,
+	DOTweenModuleSprite_DOFade_m7487463DD7D513921DBB0922CB79A32BA98755E8,
+	DOTweenModuleSprite_DOGradientColor_m89B07031433C7812DB748DE4945D944DCE03B50B,
+	DOTweenModuleSprite_DOBlendableColor_m79A1516041D9576D659FA2830148E53D796BFC7E,
+	DOTweenModuleUI_DOFade_m155931F6EA0142F9C4015D02D91E1A0F767F12DF,
+	DOTweenModuleUI_DOColor_mBCD21411AE8308D32E4DD657DE628ADA0CF54BF3,
+	DOTweenModuleUI_DOFade_m8196232633CA1D27F6B052ECC42E5552F6278EB8,
+	DOTweenModuleUI_DOColor_mC58656D09FD5728BB26F38A6C5853358BB9B146C,
+	DOTweenModuleUI_DOFade_mA178E1A7BAD1678B8FFB65F01F548A2BC70C1AB7,
+	DOTweenModuleUI_DOFillAmount_mA1FD012152803B13F874158443C2494DC6166C9C,
+	DOTweenModuleUI_DOGradientColor_mD683119FF953A4CEE1BCDBE4FFA60C80BBAEF056,
+	DOTweenModuleUI_DOFlexibleSize_mD0E13B9972055316CAC80B41DB6456B1182D0D09,
+	DOTweenModuleUI_DOMinSize_m4BC581D1954A33C1F591B9A33ED9C89F6D919381,
+	DOTweenModuleUI_DOPreferredSize_mB988111B84420D60E35FDE976CC9647872A8C0A7,
+	DOTweenModuleUI_DOColor_mB779127C96ED2A9471DEFC92D2AC54883E2BA46D,
+	DOTweenModuleUI_DOFade_m39C7C13FDE8F8679756E3AD65341169C2448EE09,
+	DOTweenModuleUI_DOScale_m6B7DD580361CB45ED69081EF1C7552FD5E81F264,
+	DOTweenModuleUI_DOAnchorPos_mDC0EC2489CDF30A4E9A4D935D359C79BB5816029,
+	DOTweenModuleUI_DOAnchorPosX_m9859D7B773744AA8E8412743E9CD6D2CF07D0E94,
+	DOTweenModuleUI_DOAnchorPosY_mB1D7608D7280396D94EC80292FCEF6826F21257B,
+	DOTweenModuleUI_DOAnchorPos3D_m8B79C20CBE65C5A385A9E976D51A8CBEB7633C4E,
+	DOTweenModuleUI_DOAnchorPos3DX_m7819B5928610E0E5C9109846604094EF8BFA6B90,
+	DOTweenModuleUI_DOAnchorPos3DY_m5A01BE0897901C6EF3BFEB3BCE4D621ECABF628E,
+	DOTweenModuleUI_DOAnchorPos3DZ_m5795B45310DD3C2F2C7E1F02BAC30C0751C8908A,
+	DOTweenModuleUI_DOAnchorMax_m2111A9103285BBFF871A53CCE6C82C6990DE76CB,
+	DOTweenModuleUI_DOAnchorMin_m7D47329520B4150B3947988C2368356A7E46642E,
+	DOTweenModuleUI_DOPivot_m61A43C1F077011C441B8EF5442D9D5847FD128A8,
+	DOTweenModuleUI_DOPivotX_m305FF9E255C07E6C45427042B46F25AF271576B7,
+	DOTweenModuleUI_DOPivotY_mEF49CAA98E7C898FD976C77237B64080E8E78285,
+	DOTweenModuleUI_DOSizeDelta_m72056C00BDF3E22658A7B4A40B9A0376E637362C,
+	DOTweenModuleUI_DOPunchAnchorPos_m5C69C51189D79103BBE2719BA560E5E0C323976F,
+	DOTweenModuleUI_DOShakeAnchorPos_mF0239785EFE358A1D1BBC1A67A6A7A97E5D698BD,
+	DOTweenModuleUI_DOShakeAnchorPos_m28AA894225288D4ED8B01973A9CDAA91CB127C55,
+	DOTweenModuleUI_DOJumpAnchorPos_m3C080EC9044CB7B6D52993FB00D30F24EA8E5AE2,
+	DOTweenModuleUI_DONormalizedPos_m040F4485D22C5F1F783D4A349E6194EF1424E299,
+	DOTweenModuleUI_DOHorizontalNormalizedPos_mB44E60E0F24DCC9074031574FB57E2E393EF805F,
+	DOTweenModuleUI_DOVerticalNormalizedPos_m37CC6CB7099F3444E2CBDB8A5D97B59E19CD8E45,
+	DOTweenModuleUI_DOValue_mEE07E2A1C4BF8023B6D7EAA914C41CF69C2394C2,
+	DOTweenModuleUI_DOColor_m95B278A7E529F56A94E306B0CB52B4009582E7B8,
+	DOTweenModuleUI_DOCounter_mDF7A507DD92A76830BF5D7AF43F7065B42C2F791,
+	DOTweenModuleUI_DOFade_m068E96FB461AF4821F58AE248F675448D463B944,
+	DOTweenModuleUI_DOText_mFA475D626E9F05C7D9DF0276A892AD4929605A73,
+	DOTweenModuleUI_DOBlendableColor_m7BAC43575E9DBBEADA2E7D8D62DFAF0A4E72A4CA,
+	DOTweenModuleUI_DOBlendableColor_m3523AEB8C6192C6F430ABBC2D2E33B66FC180B5D,
+	DOTweenModuleUI_DOBlendableColor_m03403866D5BCF3E424460EEE6C40159534EC6F81,
+	DOTweenModuleUnityVersion_DOGradientColor_mF2494E9D98E124EB3640BA7E6AB7C61FCD630332,
+	DOTweenModuleUnityVersion_DOGradientColor_m1D0F3699FFA0BFADC086254E93EA5E6B568E2035,
+	DOTweenModuleUnityVersion_WaitForCompletion_m7015525766A0696299656F8FF8A5386110109B17,
+	DOTweenModuleUnityVersion_WaitForRewind_m10508DDF40907600D8165ABED70304EDDC35C3F4,
+	DOTweenModuleUnityVersion_WaitForKill_m2F91E3FB4A722D6B28F842777C108123409EC824,
+	DOTweenModuleUnityVersion_WaitForElapsedLoops_m65CBF0D0648ECC9E7DB5BBA583F32765DBF1B20E,
+	DOTweenModuleUnityVersion_WaitForPosition_m78B35E55DE81BBFF68A69B1EB699F7FEFF0E26DD,
+	DOTweenModuleUnityVersion_WaitForStart_mB0C34CB31302897778C75242F492870A4C069337,
+	DOTweenModuleUnityVersion_DOOffset_m3250C0F606FE51524B035EBCBE281C5BBBF51180,
+	DOTweenModuleUnityVersion_DOTiling_mF7B7B13E647885B39A61D75FA7349A76F2CBC3B1,
+	DOTweenModuleUnityVersion_AsyncWaitForCompletion_m3CC102A230C3C80AD9C63162E85C82B5E2A27CC0,
+	DOTweenModuleUnityVersion_AsyncWaitForRewind_mE8B331769C4739E523D73889EE07A327F6B7AAFA,
+	DOTweenModuleUnityVersion_AsyncWaitForKill_mDC4833B6F036BB4C1FEFD06571D7DB4158B5F93F,
+	DOTweenModuleUnityVersion_AsyncWaitForElapsedLoops_mD06D672348B7662859D05E9357AA00800461D3BC,
+	DOTweenModuleUnityVersion_AsyncWaitForPosition_m3F793CCD52B0E668098C5DB633161C531F772887,
+	DOTweenModuleUnityVersion_AsyncWaitForStart_mCCD95E4E80D068B9AF2EAB1833A3F25FE86E9ABB,
+	DOTweenModuleUtils_Init_m044F6DEA7BE03F2440F8BA086E2ACCDBC142F183,
+	DOTweenModuleUtils_Preserver_mF9411816F05292651CB0EC78906FA7B6B7E8DC98,
+	TimerManager_RegisterTimer_mCC1AFE04BD0AFB329689FEE56942694E48229F5F,
+	TimerManager_CancelAllTimers_mA098C21CB60DA53E13A7605C6703D1715ADBE8F6,
+	TimerManager_Update_m466A89F11BFB7BFCF88FB727D99A10C0332F879E,
+	TimerManager_UpdateAllTimers_m4AAE0217FE77E4799F94F02A2D5FEA8131CC6C20,
+	TimerManager__ctor_mAB071C50DBBDC605F5B97057CF5091C4EEFA17DA,
+	U3CU3Ec__cctor_mD121749916CFE928F7A5467797E8DF01FC516A7E,
+	U3CU3Ec__ctor_m99C1F726844AE4BC98F2DCFF0443672A24404B98,
+	U3CU3Ec_U3CReadSkipU3Eb__23_0_m7D56A8E8DD12463B9A28B650683F584F5CE52F28,
+	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_0_m75031B07DB39D48CB5DECF544E1D0C971017F0BB,
+	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_1_m1A560EBAD4F2F934D9FA157C04DC9EC8C0F953D4,
+	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_2_m06008C052E65A8FA9F58F39A4F7147632AD44E91,
+	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_3_m3149E9652C871B4626B487FB09CD4249E02E0807,
+	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_4_mAB59C626803A616B1DCB9BDE3136921076BB8317,
+	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_5_m2A535E56A0833A7ABD8E0EAF416CE920D9E87221,
+	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_6_m28D05211D2F30485CFD8598EFF64D31A75A89CC1,
+	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_7_mB3C797EAE6C85A8423B1BFA50F4834D99145E9CF,
+	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_8_m9EE27E45B4B89E4AB270B3548E553BF395BF82EB,
+	U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_9_mBFB0BDBA71CC6EEC24DE11D70A1A25E6BBD7C115,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_0_mECFA0CC9A07DF410AFCF1925CE5CB17A2EFDA13B,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_1_mE9685817A624B566A4C9D5891C35C0764E768101,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_2_m295394AA75DCDEADCDAD3FC308EE997D5D4930E8,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_3_mD71478AED72F14566D7BB8A6746B01497AE6FBE6,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_4_m87018ACC4E0B816E429A9D6967CC9327D5D3D401,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_5_m01F92E1679BE4D3F4F47272882FB1262DB2361F0,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_6_m8E72D917426DCC2E8232BC32B512896F73E3185A,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_7_m6D45F40CCE1A04C4E9C5B3F34B7595B3604E2F52,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_8_mE29F19DADDE7E8B8B7E554B54F5C59BF5A5B9B1B,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_9_m00996B15471D25A8D6AC1F2836736FF0EC80C702,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_10_m1DFA3CF3C3C27739306C9AB1F48553BFD57B8A6B,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_11_m0419DDC2EE47D6B5005D3085BDA949D3F60B54BB,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_12_mC39B53876FC090BE825E29CD59722B3361086CE7,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_13_m7C5FA7D5A2A46292041E6723A79A0E92928175C2,
+	U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_14_mDFDB2EDCEEF40B67B5943A1712011DDAD8B72178,
+	U3CU3Ec_U3CToObjectU3Eb__30_0_mDFA79E59CD0F9B66E912E04DDECCDAB0ED03B3BE,
+	U3CU3Ec_U3CToObjectU3Eb__31_0_m9368AC60E766A1879B6643A10385538887C3F033,
+	U3CU3Ec_U3CToObjectU3Eb__32_0_mDDC1F96AFD8A925E5D0650D6600BB5940AD7BCCA,
 	NULL,
 	NULL,
 	NULL,
 	NULL,
-	JsonMockWrapper_get_IsArray_mB6981C5821D91B815FEB907F8B3752DCD4AF7032,
-	JsonMockWrapper_get_IsBoolean_m19CBA47C8F4917FD7D3398C20DEAAC73144B7EE3,
-	JsonMockWrapper_get_IsDouble_m28F29787690F35663EC9D55F36A101EC37215E19,
-	JsonMockWrapper_get_IsInt_m48613BCBA941D29F8AED8704CE4158110F193D26,
-	JsonMockWrapper_get_IsLong_m8E4103B2BA50741DBB9650286415AC31156A24C2,
-	JsonMockWrapper_get_IsObject_m1D2F860128E651D5B8738EF77C723A5BBC00D665,
-	JsonMockWrapper_get_IsString_mF7839D0D0AD7ADE6FB91D3EB8ABA73AA4626E4B4,
-	JsonMockWrapper_GetBoolean_m2825F22BEA2791DEC31C5ECB15D811EDA09F672D,
-	JsonMockWrapper_GetDouble_m57E889DCDBA995BF451D66DFB0D6E1C6B487164A,
-	JsonMockWrapper_GetInt_mCA915FE0122E64D9AE19807FB88DE94DC0789E4E,
-	JsonMockWrapper_GetJsonType_mA0844FBC3A1799A062A60C426F4A499294F2FEA7,
-	JsonMockWrapper_GetLong_mD45F2457D4FBD1E44484147D4783C493DBDE885B,
-	JsonMockWrapper_GetString_mE5578CA48E619D2164B38E14F58E4A206257931F,
-	JsonMockWrapper_SetBoolean_m0E95B17FD21CE96945ACA9F04CBF19EFB42DBB19,
-	JsonMockWrapper_SetDouble_m3BC7DAC50A9434B9ED7F1F1F72B461FF17AEA482,
-	JsonMockWrapper_SetInt_m4205D069E2A17630121B66A19B4657E4974166C5,
-	JsonMockWrapper_SetJsonType_mB55B38B7A9CB79061312EE3569DE1AD7DAD62840,
-	JsonMockWrapper_SetLong_m600DDE60345D0E9D566207647CD406D23103B1A1,
-	JsonMockWrapper_SetString_m1031AB46C9C224B34910A8973F475A4FC8F09CEF,
-	JsonMockWrapper_ToJson_m8A16ADE3A26F5C2E0EFACC727CDD3706FFA74673,
-	JsonMockWrapper_ToJson_mAEAC5DDD7DFF68BCFD65326BBBA0163F6C3D617A,
-	JsonMockWrapper_System_Collections_IList_get_IsFixedSize_m519514B9C07A88595A50AAF90E77F00474842AE7,
-	JsonMockWrapper_System_Collections_IList_get_IsReadOnly_m4F23D03C167B30BAC622CF4731CFB1B9310F0B86,
-	JsonMockWrapper_System_Collections_IList_get_Item_mB2CF16A6068ED4E5F1F783634B2182DE013D6570,
-	JsonMockWrapper_System_Collections_IList_set_Item_m9D6143266274CA3BB43970B3D3F2653BB1854C64,
-	JsonMockWrapper_System_Collections_IList_Add_mBBB72E41FE6759C9F469B6160EA77BA466953FA6,
-	JsonMockWrapper_System_Collections_IList_Clear_mF1C232307AFE28BF2B07FC0C47E348D9FAA3BA49,
-	JsonMockWrapper_System_Collections_IList_Contains_m6300F704065CF2AAA2267A616C4DCC1890C85874,
-	JsonMockWrapper_System_Collections_IList_IndexOf_m133765D9333DE7EADFB88A1CBD447DF54325E94E,
-	JsonMockWrapper_System_Collections_IList_Insert_m675D2F049387F278BE132D0786F9A3D1A884CE37,
-	JsonMockWrapper_System_Collections_IList_Remove_m875DCA01AA6B92B343C0D984978C4732C47B3165,
-	JsonMockWrapper_System_Collections_IList_RemoveAt_m3BB1CF6CBA377925C80B7EE8C7B1403B65F909C1,
-	JsonMockWrapper_System_Collections_ICollection_get_Count_m73B82FC270F0CCD98DDB8563B0722EF7A4BEA970,
-	JsonMockWrapper_System_Collections_ICollection_get_IsSynchronized_mAB743F1E1BC954D8126E76D115B3A4084EC80215,
-	JsonMockWrapper_System_Collections_ICollection_get_SyncRoot_m87A56EEF22D511E990203D6093841B3B9D9CBDBF,
-	JsonMockWrapper_System_Collections_ICollection_CopyTo_m36E8282A461D3591F9B76C4D06DCD3EE81FB87FE,
-	JsonMockWrapper_System_Collections_IEnumerable_GetEnumerator_mCDAE991883F708895CB03717EA1BA7479F1CDD3B,
-	JsonMockWrapper_System_Collections_IDictionary_get_IsFixedSize_m98672849A5F39B571F95A6DA77A168FC6538CCA2,
-	JsonMockWrapper_System_Collections_IDictionary_get_IsReadOnly_mD24F9B767633611A25C3D8AF1CE0CF36D7F8BC2B,
-	JsonMockWrapper_System_Collections_IDictionary_get_Keys_m5298CBF6BDE0F76B3BA4A4FE33089D6F175064FB,
-	JsonMockWrapper_System_Collections_IDictionary_get_Values_mCFFD09256FB29A582A378A6BDB2FBF957FBA2A00,
-	JsonMockWrapper_System_Collections_IDictionary_get_Item_mDAE3BE9997746C5FAF96684B4EA18E19D5EF41E3,
-	JsonMockWrapper_System_Collections_IDictionary_set_Item_m9276E16D6D22F4123E2FDE0925A9ECE3EC263C79,
-	JsonMockWrapper_System_Collections_IDictionary_Add_m7917073AD4F4A79951B80E25FDB920317880E800,
-	JsonMockWrapper_System_Collections_IDictionary_Clear_mCD7EEFD0328BDE4B08091B60CF5C039F1B2F2052,
-	JsonMockWrapper_System_Collections_IDictionary_Contains_m756DB3984861704BA4D9D69390A527149FE12C10,
-	JsonMockWrapper_System_Collections_IDictionary_Remove_m6198AF9B9617F68940CAC19B63B2E29E1D612D5F,
-	JsonMockWrapper_System_Collections_IDictionary_GetEnumerator_m605EB2FC16E6E0F7BA3B60D6FEDCE08D14AFB6EA,
-	JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_get_Item_mE700BD03930E4B9FD63FA98EC1B3847040FBBEBA,
-	JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_set_Item_mCED16D55F2A88E281F1C3DE92E48AA6B43E3E086,
-	JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_GetEnumerator_m37CE617E62CA005B3183B0359F1EA2259AF1C5CB,
-	JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_Insert_mEE7B2D51623D61092D66D6EF9917D1D67C93C683,
-	JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_RemoveAt_m6EE01FEA99290431CA2DEC7F64EF6AA8615826CF,
-	JsonMockWrapper__ctor_m3974919BCA8BF49D96C150A6D13532216EE0F57C,
-	JsonReader_get_AllowComments_mE78FC5A3CDA999C26BFA402E55028499B88CE573,
-	JsonReader_set_AllowComments_m2A3751FCA97B2FEB5C58FD81C4AA46BC615D85AB,
-	JsonReader_get_AllowSingleQuotedStrings_m4C5537D305E0B0E458B973328DDBDA989337AC56,
-	JsonReader_set_AllowSingleQuotedStrings_m46D96166F5D0E6A6484963F9233AD823F67CD8AE,
-	JsonReader_get_SkipNonMembers_m7E3AADBA2948724B2898F3FA49DA01C77F83DCBA,
-	JsonReader_set_SkipNonMembers_mCFA5F49672E9A4BA09733F8B549CF97FA3D1A395,
-	JsonReader_get_EndOfInput_m32256564F432DEA10451B1A49F4705C02EEED258,
-	JsonReader_get_EndOfJson_mFB92DC4D6EC898991945755BFB96AA2885BFB971,
-	JsonReader_get_Token_mBA57BC4BB79716A88DBE21FBD778E9AE4437DF5F,
-	JsonReader_get_Value_m1C4E50B4112D298015CBC6FBB44F05A285880940,
-	JsonReader__cctor_m64B8238230DACFC6E48BF1E2A959800F974187E4,
-	JsonReader__ctor_m9E63D02905C6A0C0B82E1043619CFFD98820BC6A,
-	JsonReader__ctor_m980422E0E18AF15F675FCAAB0F8E3211297D4C3E,
-	JsonReader__ctor_mAB8FA4B337B1204E9E81E46559DD8287DB6D55EE,
-	JsonReader_PopulateParseTable_m1A9F84E960AD4595CCE7D4F36ED6D0964C7097E9,
-	JsonReader_TableAddCol_m103246D54A3F0F499A9DD0FE4B3A33CD15AE123E,
-	JsonReader_TableAddRow_m44D39F693BEE88509BA07BDBB38FBD19FC3AFB50,
-	JsonReader_ProcessNumber_mB7BF352558EDB8F047B7C7C50DB76AD78093B528,
-	JsonReader_ProcessSymbol_m964E3D4885116EAE0A0665D5CB2A5B93EFC081B1,
-	JsonReader_ReadToken_mA7CF2599AE3B85AB408F2FF690E1E19AC361D619,
-	JsonReader_Close_mA80BB4DD6D4D0E3254436D87C8C76A9AF5307546,
-	JsonReader_Read_mB4044E1BB3A3D33F02521F6DF005F0BA0F7AC969,
-	WriterContext__ctor_mFE0D8E4C4CC1D58CEF284644D512FDCCB304C1E5,
-	JsonWriter_get_IndentValue_m0B7D2632E8CAEB61B23FB821D41253F47B673A07,
-	JsonWriter_set_IndentValue_mEA2F3E5AF1C7790A41A59B384F1E02579DDB395D,
-	JsonWriter_get_PrettyPrint_m0A3DEBFDB1C0EA7E50A99EE5B7FA110BC631304A,
-	JsonWriter_set_PrettyPrint_m86B780A47FCFD2F91AFB5E492DDFC9C85AA5BFFF,
-	JsonWriter_get_TextWriter_mA3F4E256035B4D3CAEC685D7DBA955D23CE5E0F5,
-	JsonWriter_get_Validate_m05FD40CC4008F95D5B18FB871BF587E1AB897936,
-	JsonWriter_set_Validate_m46C283E745465E1CD8254059FA1E367EEF0C0A70,
-	JsonWriter_get_LowerCaseProperties_m15C948733CE383C81116112AB272D7C8A22E2576,
-	JsonWriter_set_LowerCaseProperties_m1E91A922E8A06C9E4BDA9A3B0264EF2E0A50BD08,
-	JsonWriter__cctor_mD2D19CC27DC112B2F72603B887374E95B7F14C74,
-	JsonWriter__ctor_m72BA543017B06BA849C9F66174C8F66CA5184A6E,
-	JsonWriter__ctor_mAD7DADA37B6C598586FADAB382B4D9767D7EB124,
-	JsonWriter__ctor_m5D9BA771E7823CA2B8CB670D1EB78071A99AB474,
-	JsonWriter_DoValidation_m181C8446DD4064C056FAAB599F78C88A21395029,
-	JsonWriter_Init_mDB4AAEAB544FEED26CA12893EC43AECE7ED3EDE8,
-	JsonWriter_IntToHex_m72FBC248075D4FEA3D7E7FE3EDE97BDCCC839988,
-	JsonWriter_Indent_m61DCA5FA1E8B503A95429CE7F62A6A84D0A871FC,
-	JsonWriter_Put_m65CFD83E8DB0516524D9B22FFF1D2E46E179EDC0,
-	JsonWriter_PutNewline_m22DD5DFBA85484C50616714788DF4805CCFDF5E0,
-	JsonWriter_PutNewline_m91D3B56028C2D42A495730A3484D019ADC68FADE,
-	JsonWriter_PutString_m79480DB4FE5D47FACA0904EFCF52A6AE5BCEE9F6,
-	JsonWriter_Unindent_mE79F7F5787322F60D5E8B5FB35C7D46A9B30CB47,
-	JsonWriter_ToString_mFBFBD046C8E9CE3DC286F1E6689342A8F8C79F70,
-	JsonWriter_Reset_m7691418B0CB57FBED092535D2CEFE3D4617BC79F,
-	JsonWriter_Write_m845D7727F1CFF21EA9A71FBCCDBBC2D537783F47,
-	JsonWriter_Write_mE1551AC424566363500681D4DB9DD574149480D8,
-	JsonWriter_Write_mE15FEA82A9245ED19D0A0C88EE27FF01727D6A18,
-	JsonWriter_Write_mC6BC3F29B286E8A1015A828EFE668042AD3E09C8,
-	JsonWriter_Write_m9415C9E9C583168AF931339FB18CBFAA89E80D67,
-	JsonWriter_Write_mE21B855B1C966B7546FC8AC69BD45574C0186D89,
-	JsonWriter_Write_mCE0D383870DE736F51E37E90634FC722AAE77A33,
-	JsonWriter_Write_mEF2A471B6A1031E36B6239CC55D8C42E4703A891,
-	JsonWriter_WriteArrayEnd_m76283D30554B9E2B796F9DE252155E1EB7D1B6FE,
-	JsonWriter_WriteArrayStart_mCC01B2FD785090B327FD63D1F60876C2B51CBCB2,
-	JsonWriter_WriteObjectEnd_m172A833E768062B65D7D90C77606586244F45DB3,
-	JsonWriter_WriteObjectStart_m20680E5939DEFCF388DB7F6F122DB0B4B713972E,
-	JsonWriter_WritePropertyName_m1175E52AA12CFCF6525E1C15D2A486F182DD79A7,
-	FsmContext__ctor_m26B09C29ECAA43461305B7092E382DCC83A258A5,
-	Lexer_get_AllowComments_m7246DA8B115988D7FEAA4D5C07045966E4A1F26E,
-	Lexer_set_AllowComments_mC85C5C6BBD2DF49F925AF227CFE8734C0918F56E,
-	Lexer_get_AllowSingleQuotedStrings_mB511D6746A643F67859E36873C1B1016A0D70D15,
-	Lexer_set_AllowSingleQuotedStrings_m5E29A9D444946CA7281DF1F33DF2218E2BE0B282,
-	Lexer_get_EndOfInput_mBADD8516A0A78E362C1BE3749AC273DEBF41F3EE,
-	Lexer_get_Token_mC20B3EAC839AA9E05E71FBAB68174DDD56BC251E,
-	Lexer_get_StringValue_m04054612586CBCE4240BD9C07A46E93777618878,
-	Lexer__cctor_mAE5F96BB7B89C3BE24D4311477C6DB7A356607DA,
-	Lexer__ctor_mCC4C4396A6C7B4123EBF8A3AC8919DEBDC19D472,
-	Lexer_HexValue_m49AC9DAD79F2E1C0F9F68B44DDB0211E1C462DC6,
-	Lexer_PopulateFsmTables_mFA3964F9642469D3BBE50BEC6D850F7DA83153C1,
-	Lexer_ProcessEscChar_m27029566CFADEAB9E3C7BCB765C3A10DE7872702,
-	Lexer_State1_m549F3970609AE6288CA7E30C76237AE6C1B3C2C3,
-	Lexer_State2_mCCF482A0E582EA5B7C603998E220E7BCC8FB0635,
-	Lexer_State3_m81963A5D968B57A2E3D1FCC072C23D3327AD3DBE,
-	Lexer_State4_m543ECB84EDD9D75009C14754B50C7DC0BF1714B0,
-	Lexer_State5_m3E9E3FF250BC15B0F6966DF2D90D1F1A13057025,
-	Lexer_State6_m75A3667C4D24DB97472AA2BA4697300DC97F20B9,
-	Lexer_State7_m4970582F6921515AC8E74BF35F674BE7E96E2F42,
-	Lexer_State8_m81CEE6CDD6A3AC1245AEBC36DFEED2BFEECDA1D9,
-	Lexer_State9_mE35E706D31559A949C862BE8DFE6116D8C615171,
-	Lexer_State10_mE6152844D7803725FB8B9978C52954641BF94AA7,
-	Lexer_State11_mD9D24C43B667F8BB15DA986CDCDCF9EDEC4CE4AE,
-	Lexer_State12_mBC2C665C968279CCC0B04A07B6DFAFAC2CA5E9AC,
-	Lexer_State13_m01BEF492E5B68E8D3351A52FCEFBB4EEF31A8885,
-	Lexer_State14_m87B33F5154FD0249F39D8B0002048991399CFA9B,
-	Lexer_State15_mFAB33E8072D03E40F9D5816AA2A9C2B60DF65A03,
-	Lexer_State16_mAE0042ABF82425DBC204A89FF92DCFA5A9C13B8B,
-	Lexer_State17_m0ADEA7A50EA2315B8D7A6C5DA1FD9CB27BD9310E,
-	Lexer_State18_m398EA0EED5F6F7710F491298690C6427F5CFEE54,
-	Lexer_State19_mEAFCD011ACE760F50E7737F99B38600A10E49A8F,
-	Lexer_State20_m283E5260D21FC02823A407BEBD060F6062091C65,
-	Lexer_State21_mF7F6644DBCD2C7B9CE1F645AE6AF92CC4C5096A2,
-	Lexer_State22_m85C93882BD69FE7B89FF2796CDFE7B4B2708E032,
-	Lexer_State23_mD679A6AF10539B2F8E57BD36BE40D3737BBD9A38,
-	Lexer_State24_m157BE86DA1FB0978123E84D19B883455741ACA55,
-	Lexer_State25_m3FCEBB35C65C9C82B4A9B23C483DDCF339D3E3FB,
-	Lexer_State26_m78CFA0EC87AB84C138B35C92BA374189173D0E62,
-	Lexer_State27_m0E5684FA6C83AFC076F378A96D90D5D8256F9737,
-	Lexer_State28_mA35B93666208F96DD31ACB84047B46D766A09CC9,
-	Lexer_GetChar_mA36A69E8FCAF53FE8A4BAC9B97082DFFCC3E3A3E,
-	Lexer_NextChar_mB36F9172DBFE5CBD688D43FBF8DC7C06B3D847B0,
-	Lexer_NextToken_m692C4ACC27C6BCEA0E366CB0531252652CE8832E,
-	Lexer_UngetChar_m14323D27B3EC80A55EA3A342BB8922C6A95E97D6,
-	StateHandler__ctor_m09C605F2967A0198110AA6C496D250179540D02E,
-	StateHandler_Invoke_mD77574483694DC3719F9C3667BC61F4E5D573E65,
-	StateHandler_BeginInvoke_m9B7DD5F69EC9A2DC1699C7701698D9C027F2E4C6,
-	StateHandler_EndInvoke_m9875439B5C531A122F42DBBAEFE507B8B25080D7,
-	Message_FromJson_mCF8BDC32964C0EA749BE1C776627D1C4C82EEB47,
-	Message_ToJson_m4E432719C0B12C99DD7AB57576FEB8D34A21EA24,
-	Message__ctor_mF3D95E608990D6BC9B78785B6863DE8552C6FCBB,
-	Messages_Send_mB5959C56295B4D1A6F79AB5380984F8F5312DE57,
-	Messages_Receive_m81310EEFDC94EB6F63408262F96014A22B69B31F,
-	Messages_FlutterUnityPluginOnMessage_mF73737F5DAAFE408A77EC7277B8E7EF1A5A5B2FA,
-	DOTweenModuleAudio_DOFade_mB0A1DEFE27E8F72B69B139BC8DC38C6FEA3E4BF9,
-	DOTweenModuleAudio_DOPitch_mED79FD413B765CF753901D63A15E3BAB4F136BF5,
-	DOTweenModuleAudio_DOSetFloat_mF674349FF317034791BEAE9809B40CCFA1869B48,
-	DOTweenModuleAudio_DOComplete_mE45F3CE362B143FEE103CCF4529EB3F3618E0374,
-	DOTweenModuleAudio_DOKill_m9F3A656D282397AE4D0E8C922EACA496F97451B9,
-	DOTweenModuleAudio_DOFlip_mEC014BB3042476E266602A94C3A8D7B0F68F360F,
-	DOTweenModuleAudio_DOGoto_m08C8ECCEE66D3351AA564933F5E3524FDADA3321,
-	DOTweenModuleAudio_DOPause_m0CEEBD646BE6B1E365BFFC1A721AB1EC725C79F5,
-	DOTweenModuleAudio_DOPlay_m36D439A7E650CF52D9FA10268BE2D2B051457CAB,
-	DOTweenModuleAudio_DOPlayBackwards_mB87CC3019D26370C14B31E5CD685EAD9B4A6C807,
-	DOTweenModuleAudio_DOPlayForward_m3F98B1B4E7FF894DECC8BDD7BFCFBEE05611D236,
-	DOTweenModuleAudio_DORestart_mBBE976782787A691CACE2AF3F608061EE84066EA,
-	DOTweenModuleAudio_DORewind_mAC2F193E7AE357B7262B943BBE8B3E90AE234E43,
-	DOTweenModuleAudio_DOSmoothRewind_mE0ECA143026AE852C008B8F72830B1A54288712F,
-	DOTweenModuleAudio_DOTogglePause_m50DDFEC4D606FEE2F10D06B2F14CB754130CBF43,
-	U3CU3Ec__DisplayClass0_0__ctor_mC9A0CAB6C9AE11C4941DFA9D053070CD2FD516BC,
-	U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__0_m49FE38C026CC5480F88654B30AFC76E56349778C,
-	U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__1_m08E2A8A3819BE9AE4A4C1AFAE018E27119B7DB13,
-	U3CU3Ec__DisplayClass1_0__ctor_m0DDEA1A43F1A3843AA5C62C248793853ACB56FB8,
-	U3CU3Ec__DisplayClass1_0_U3CDOPitchU3Eb__0_m58DB59F47188A28A5127A320B556E44BA6EB22D1,
-	U3CU3Ec__DisplayClass1_0_U3CDOPitchU3Eb__1_m5DB4AFB51E6AAD83942F9E6DFB17DFE6C75E0F74,
-	U3CU3Ec__DisplayClass2_0__ctor_m98D11882C35266F66659B1EE1BF86BD1A10B5682,
-	U3CU3Ec__DisplayClass2_0_U3CDOSetFloatU3Eb__0_mDF96B328362E424BCFAC0784FE3878D968810737,
-	U3CU3Ec__DisplayClass2_0_U3CDOSetFloatU3Eb__1_mEB3F4011A9EC3F36357547FE0C0DCF2B0657601B,
-	DOTweenModulePhysics_DOMove_m7C104B86167199AAADD840A0F20230E771E23BAC,
-	DOTweenModulePhysics_DOMoveX_mBF3A0D598A2B21C4A33BF6B57C693A80BA11F04E,
-	DOTweenModulePhysics_DOMoveY_mE9A0F966009FF670A280698CABC105F2DEC53785,
-	DOTweenModulePhysics_DOMoveZ_m74E324975AD7F83B146499FBA679D2E1CE2954F9,
-	DOTweenModulePhysics_DORotate_mF410C6772EB409A68E6321B0FE25DB47D07E7ACB,
-	DOTweenModulePhysics_DOLookAt_m9538B48E2E89A7D56026F886AF566CE3F54D4FBB,
-	DOTweenModulePhysics_DOJump_m0BB90FDEDE9EA110CC979A9DDDE549A893E1048F,
-	DOTweenModulePhysics_DOPath_m052A26EE319E0FDFE96993555AD285A3FDFFE130,
-	DOTweenModulePhysics_DOLocalPath_mF29800CD9C3B067EBDD1038CA785AEA459FE3951,
-	DOTweenModulePhysics_DOPath_mA689B9526195B1CC1ADC554D30F73A4BAAC31DCE,
-	DOTweenModulePhysics_DOLocalPath_m9F7958E2826A48DA8B593A5980D22755B00635C3,
-	U3CU3Ec__DisplayClass0_0__ctor_m63ADD398E427E85420399A7A291C8AB3E114E802,
-	U3CU3Ec__DisplayClass0_0_U3CDOMoveU3Eb__0_m9CCE2617F2DF17E4C81D16589545B91914B6E14F,
-	U3CU3Ec__DisplayClass1_0__ctor_m118BC92350F85BB6B7D0E4DFD001AC7F14087869,
-	U3CU3Ec__DisplayClass1_0_U3CDOMoveXU3Eb__0_mDAB4C01153C8CB75453B44B664EB12A541F3E8AC,
-	U3CU3Ec__DisplayClass2_0__ctor_m89CE3B2AD0685D6644943F7F0F11C7A7E6833B50,
-	U3CU3Ec__DisplayClass2_0_U3CDOMoveYU3Eb__0_mF843B9D21CD4FB10E190912B502BCE5936E62BA9,
-	U3CU3Ec__DisplayClass3_0__ctor_mB16E21526E8B098B45C43A2E3CB12BC02845FEC0,
-	U3CU3Ec__DisplayClass3_0_U3CDOMoveZU3Eb__0_mE6BE0287D941A3382FE35DBA638FFE636B4BD5B4,
-	U3CU3Ec__DisplayClass4_0__ctor_m4494A87C8737B4326800E02CC5E66162DCACEBA4,
-	U3CU3Ec__DisplayClass4_0_U3CDORotateU3Eb__0_mF2DACA96604E7E3FA529BB1F3BC1B8D1229D29B0,
-	U3CU3Ec__DisplayClass5_0__ctor_m61B7AF03993F87E42AAF65A8EC56F6D595BF15FA,
-	U3CU3Ec__DisplayClass5_0_U3CDOLookAtU3Eb__0_m35E9F4DC31C1B39AE7AD17C7FD5494F86986983D,
-	U3CU3Ec__DisplayClass6_0__ctor_m136EBFF341B7C238E9517606B9CAC933AF4DAE3A,
-	U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__0_mAB30C048A7DCC1D1B9656E86507A956EE374ACE5,
-	U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__1_m62C7B6DAAEC853E2C48E2F56A0918FC39DDA2E40,
-	U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__2_mC30FDCDD0BE010B84AD37D5F54585F3A77EC4AC5,
-	U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__3_m305EA5A202C011BB907DA1768C055BBF76C938D9,
-	U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__4_m39B304CB49D3BC14B2C9A7F94EF46A28E45E7089,
-	U3CU3Ec__DisplayClass7_0__ctor_m7EB4080EE45F71C7B5C7FC8C4397C300F5ACBDD8,
-	U3CU3Ec__DisplayClass7_0_U3CDOPathU3Eb__0_m124D52228901D80260472F63AA26FD57C4D1055C,
-	U3CU3Ec__DisplayClass8_0__ctor_m01CA622748CDB6ACEC270067D893562F467C794C,
-	U3CU3Ec__DisplayClass8_0_U3CDOLocalPathU3Eb__0_m14FC5E33F0A124AB11E785DA497603548DBA0C58,
-	U3CU3Ec__DisplayClass8_0_U3CDOLocalPathU3Eb__1_m87A4D3BD60A9AE2ACF56C51350139E47D971B5FD,
-	U3CU3Ec__DisplayClass9_0__ctor_m825F7F53873EAA6CE53B2CB914B3D2F51F87100F,
-	U3CU3Ec__DisplayClass9_0_U3CDOPathU3Eb__0_mE6BEB9A34A2ACA95E5E4789FB0A41AD09144D6CC,
-	U3CU3Ec__DisplayClass10_0__ctor_mD65EDC783B8DA7F8CE6DC579F670BE939068A9FB,
-	U3CU3Ec__DisplayClass10_0_U3CDOLocalPathU3Eb__0_m4AB566ED4A6AD33D97665AEDAF614628027AF26F,
-	U3CU3Ec__DisplayClass10_0_U3CDOLocalPathU3Eb__1_m19F363524123912BC25BEBEBBFB3B5406B699158,
-	DOTweenModulePhysics2D_DOMove_m987F6ECB82AAE0D4DB0B99E601383B9485112B5A,
-	DOTweenModulePhysics2D_DOMoveX_mF18F09118B41EB441A9087FB0104331E3396DEDE,
-	DOTweenModulePhysics2D_DOMoveY_m004E0B3A3AC6801B41D99E2EA737D89A61014075,
-	DOTweenModulePhysics2D_DORotate_m3F2AAC844CABD53CA1E2F86D86CC76AFC8DDB0F0,
-	DOTweenModulePhysics2D_DOJump_m0A7F94644F5BEFC8CE5043F90F3A165AEA3233FB,
-	DOTweenModulePhysics2D_DOPath_m6FD2B95C52CE291024FB70DD01519F55F95E8E0B,
-	DOTweenModulePhysics2D_DOLocalPath_mC425FC389DC5F01DA97D1974116ED8A30AF8A57B,
-	U3CU3Ec__DisplayClass0_0__ctor_mD5121B8CCB444BDD80CF1A9E3757B55A9ABB9C12,
-	U3CU3Ec__DisplayClass0_0_U3CDOMoveU3Eb__0_mCFD816BA19520401F2B169ED5775476BB24DCC5D,
-	U3CU3Ec__DisplayClass1_0__ctor_mBC28699A1759EF11EC626AECEB04BCA8E3A29E21,
-	U3CU3Ec__DisplayClass1_0_U3CDOMoveXU3Eb__0_mFC38E73FD38BE1442DB5F8C6BE0642367BE20B73,
-	U3CU3Ec__DisplayClass2_0__ctor_m99DCD72B6EBC0698DE92E5360DE96C3B77A08760,
-	U3CU3Ec__DisplayClass2_0_U3CDOMoveYU3Eb__0_mB98366A51D3C8AAA935B99D11DE9CACF8BADF093,
-	U3CU3Ec__DisplayClass3_0__ctor_m6284017530E3CAE718B57CE0B1A4B5538AE67A0B,
-	U3CU3Ec__DisplayClass3_0_U3CDORotateU3Eb__0_m30816E46E9AE2707BA6A40BB14AB1CC9FED758E0,
-	U3CU3Ec__DisplayClass4_0__ctor_mCACB56B32C32686E61CBAF0DB42451D8E3C9D2D6,
-	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__0_m07B218C5A79A8036DBC75F17CF4E719D58F515FF,
-	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__1_mFA4C0E124D639B83AC861602527C4674B32BE5ED,
-	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__2_mDE18B38CBAF272EC44518040B4ED92CBAAEBDB5D,
-	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__3_mB6C41172DBCDE9EC8F7C7AC9FCCA12237257CF3F,
-	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__4_m8F939BEEC32E261FC859B4001E445BF37B3C4480,
-	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__5_m8256969EBC92F019390147EAF159D5D031B5D12C,
-	U3CU3Ec__DisplayClass5_0__ctor_mAA50C827E27780810FD49A9186C8FE9730A8050D,
-	U3CU3Ec__DisplayClass5_0_U3CDOPathU3Eb__0_m60FACA3EED8EF251E50C4AF2359626EF8CBC7558,
-	U3CU3Ec__DisplayClass5_0_U3CDOPathU3Eb__1_mB0F5F2CC8D39790B79757A33CE1DCD4547E7EB50,
-	U3CU3Ec__DisplayClass6_0__ctor_m00FAAED8DFB2827420F97A994E63F3BD6082BD3B,
-	U3CU3Ec__DisplayClass6_0_U3CDOLocalPathU3Eb__0_m99C1C98AA603CEA2F8466485D1F1FC02933A7F93,
-	U3CU3Ec__DisplayClass6_0_U3CDOLocalPathU3Eb__1_m869C353E4D757757FF7EAA0086FB9A049CFB7B86,
-	DOTweenModuleSprite_DOColor_mC5483201DA04BD9EF3744EE9BB12039148EFDEB8,
-	DOTweenModuleSprite_DOFade_mEC831B3B29368AFAF17BE5192BC298A5291E429A,
-	DOTweenModuleSprite_DOGradientColor_m78FE9EFA7085410CE51EBA5E5A40B1DA89A923D7,
-	DOTweenModuleSprite_DOBlendableColor_m811FFD010A4748CE26380DED4333685B6B34BB8F,
-	U3CU3Ec__DisplayClass0_0__ctor_m6CAF206E9568D6336FBD31D538A6A0FA34E81EF0,
-	U3CU3Ec__DisplayClass0_0_U3CDOColorU3Eb__0_m7DFAA0E76AA73088F8301C0887A6CA9FA7A393DD,
-	U3CU3Ec__DisplayClass0_0_U3CDOColorU3Eb__1_m4526CF01023DFFE3F5728C31BDAC0F90A6C9EBEC,
-	U3CU3Ec__DisplayClass1_0__ctor_mBC0D7BDCA11CE5E38E24A61DE8168DD96AC1A840,
-	U3CU3Ec__DisplayClass1_0_U3CDOFadeU3Eb__0_m9D7DE4E2377E078233BB9FF0DF4E3E39759A892B,
-	U3CU3Ec__DisplayClass1_0_U3CDOFadeU3Eb__1_m0EE03E1FA86827EC879708FEEC4D68BFF4AD0837,
-	U3CU3Ec__DisplayClass3_0__ctor_m708AF2802A87C338E12EA52A4DA08D97BBE16375,
-	U3CU3Ec__DisplayClass3_0_U3CDOBlendableColorU3Eb__0_mD3C2065A33BBBA7103E37DBB8B08FB825B1FF49A,
-	U3CU3Ec__DisplayClass3_0_U3CDOBlendableColorU3Eb__1_m8A9D459501EE0E9844F947EE642963955F7E785F,
-	DOTweenModuleUI_DOFade_mBE8F5B25D6DAB090178C1AE0A97896F09D42136C,
-	DOTweenModuleUI_DOColor_mB297E6DBECD16B7917BEC5C66841B7F9A97EC1D2,
-	DOTweenModuleUI_DOFade_m8684861AE6E5AC93CFDA8C324F1127994EFE1D21,
-	DOTweenModuleUI_DOColor_mFB279C1658A0C33E18B893B56EB5918AF6B197E2,
-	DOTweenModuleUI_DOFade_mC5103EC42ADFFC9414B8124AE06A78EEC6CB15E8,
-	DOTweenModuleUI_DOFillAmount_m94B9C82653880C547041682B5584297E764D0FFB,
-	DOTweenModuleUI_DOGradientColor_m7E77041E72693BD8665A823E9F240C9D3412A37E,
-	DOTweenModuleUI_DOFlexibleSize_mAE13B0912532252843908941352094EF2CC51A62,
-	DOTweenModuleUI_DOMinSize_mFA6A60AD7883E2F33B2C43180CDF505DD77BB3A1,
-	DOTweenModuleUI_DOPreferredSize_mA76609A9F081BD2654D4806EC926BD9A22BE821A,
-	DOTweenModuleUI_DOColor_mAB679CEC795E637B1C5EEAD7D8587FD585038685,
-	DOTweenModuleUI_DOFade_mA29DCB435C24F977562C78B3F10DAA3CA4002BEA,
-	DOTweenModuleUI_DOScale_m12677AAAF1D3E459962C2AC5822490CCC4462510,
-	DOTweenModuleUI_DOAnchorPos_mF3F0D7B55596FAC36C1626BFE3AFBE8B62D8CEE7,
-	DOTweenModuleUI_DOAnchorPosX_m2AF646AA8418FC9FA314040BF6ACEF0203C86885,
-	DOTweenModuleUI_DOAnchorPosY_mC469FB1A568CA7D1AF1962779DE37AF4435EFDAE,
-	DOTweenModuleUI_DOAnchorPos3D_m1E6E6DBDFAA9075D543B38E51897E7D3A1ECB6C3,
-	DOTweenModuleUI_DOAnchorPos3DX_m4289CECA46B7121C85F77C1DE799F7299E6DF1CF,
-	DOTweenModuleUI_DOAnchorPos3DY_m5D91164E28D3F06B217F5E58DEA39377575B8B07,
-	DOTweenModuleUI_DOAnchorPos3DZ_mD88C597A518B248666A0D48B64BC1B58B56C9703,
-	DOTweenModuleUI_DOAnchorMax_m197F8BF707AA13F292821A6ECB7F28C4FF8785C0,
-	DOTweenModuleUI_DOAnchorMin_m35F8E0D8D4D25AF1267E6881F330375A2B8EEE42,
-	DOTweenModuleUI_DOPivot_mD53B5CF825615686B097049CE62AA8E3491125A8,
-	DOTweenModuleUI_DOPivotX_m1C0A12505CD967E3972BED5D67BF43E6E921AF79,
-	DOTweenModuleUI_DOPivotY_mB5F9616AF3C60BE5C100098D6C036C7D5E7CB5AD,
-	DOTweenModuleUI_DOSizeDelta_m78D3A33AECD966A309AF8C208D3D6B9314D38F32,
-	DOTweenModuleUI_DOPunchAnchorPos_mD2BB31D6D9298D4E8495F5E1D10FC7C0B87F10EA,
-	DOTweenModuleUI_DOShakeAnchorPos_mC1E8246B2F64FEABE7E605708E7F0698BA618D6A,
-	DOTweenModuleUI_DOShakeAnchorPos_m2D790EA998982A8D6DCEFA40FEBF70AE38C0AD5A,
-	DOTweenModuleUI_DOJumpAnchorPos_m2A51D08D3FB82651DB54F793EB4AD73421D13324,
-	DOTweenModuleUI_DONormalizedPos_m939397030AB516930DBFD9C8D45A3AEDE321405C,
-	DOTweenModuleUI_DOHorizontalNormalizedPos_mFACB6552CDAA4D2446AF2A9415FE05BDE892BE7A,
-	DOTweenModuleUI_DOVerticalNormalizedPos_m57EFC967C31D427F90F677DA374751C0CB2956DA,
-	DOTweenModuleUI_DOValue_m9907FC2755FEE780DBAAF0452BD4FC6A5CC328EA,
-	DOTweenModuleUI_DOColor_mD7B708C07D203365A38EF934AFACD21C24B1C165,
-	DOTweenModuleUI_DOCounter_m5FCE25042F0583B46E7E02B9C3C0A325CF115BC6,
-	DOTweenModuleUI_DOFade_m8486AF190AF2A12A2447B9F151B26A6DFA15D712,
-	DOTweenModuleUI_DOText_m492C7500E6933DC63649880C1109F5069F091704,
-	DOTweenModuleUI_DOBlendableColor_mB08C0D34D2A3FEFF0467BF3D89D2205182AB8035,
-	DOTweenModuleUI_DOBlendableColor_m1C41D6AF610C8794B0478893E179B99EFB1C4F04,
-	DOTweenModuleUI_DOBlendableColor_m960BF5A6F36E365EC0772648264F4AB1528F7D1D,
-	Utils_SwitchToRectTransform_m03DE2A203997D266A289C397CCA1CD2FF868F224,
-	U3CU3Ec__DisplayClass0_0__ctor_m141C1A36E04A1010B221331919A2DD643737E1F1,
-	U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__0_m4DC14E1110C69A8007F90B04434A9667CDB71347,
-	U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__1_m07B0D13C8F401F39AF1CAA6E711DAEB2631A0C6E,
-	U3CU3Ec__DisplayClass1_0__ctor_mF08B02DF314825A9F3252AA0DB3FBA0438499B71,
-	U3CU3Ec__DisplayClass1_0_U3CDOColorU3Eb__0_m4EB29EC972AC3CFE8D785A37D3EA0FE5919104FF,
-	U3CU3Ec__DisplayClass1_0_U3CDOColorU3Eb__1_m1C6DB448A2B33AE11FE43DC4D4D978802A846D08,
-	U3CU3Ec__DisplayClass2_0__ctor_m940E80A7BD91EC634A3063A81705C1CA897441BA,
-	U3CU3Ec__DisplayClass2_0_U3CDOFadeU3Eb__0_mCEAD71FEAA2ABFC92DC1E9F2CF424E926C4B3C9E,
-	U3CU3Ec__DisplayClass2_0_U3CDOFadeU3Eb__1_m5215F02965D28B7BE17F609BD81F4C94E34D9967,
-	U3CU3Ec__DisplayClass3_0__ctor_mFC1D1AFA961EE54EC3AC45CBD6ACBB2198F9F4D1,
-	U3CU3Ec__DisplayClass3_0_U3CDOColorU3Eb__0_m0CD987CF99960944A1615486EBD5DECF4DC14263,
-	U3CU3Ec__DisplayClass3_0_U3CDOColorU3Eb__1_mFA47EF72CB09FD706B512F128D84F6FC5CEB06E7,
-	U3CU3Ec__DisplayClass4_0__ctor_mAB4D14EE7D6F085ADAC49C1D4084D8E410904ADD,
-	U3CU3Ec__DisplayClass4_0_U3CDOFadeU3Eb__0_m27D07F05CFF165E3EC68A3C4A9C313DF097CFE64,
-	U3CU3Ec__DisplayClass4_0_U3CDOFadeU3Eb__1_mAADA4AEF9FAD900BE9DF963E3D9FD4D1A390FFEB,
-	U3CU3Ec__DisplayClass5_0__ctor_mA716A695CEF34C1DD9DDBCF87A32B3EA6AC56DEE,
-	U3CU3Ec__DisplayClass5_0_U3CDOFillAmountU3Eb__0_m17681A9FFE53F44E317BB2D74151638AE6D6CA10,
-	U3CU3Ec__DisplayClass5_0_U3CDOFillAmountU3Eb__1_m98974BD33AD9B1EE1225CF9425A693E9E9A95BF9,
-	U3CU3Ec__DisplayClass7_0__ctor_mC33276AAC40B1986BD7D786A13A75BE46D98E575,
-	U3CU3Ec__DisplayClass7_0_U3CDOFlexibleSizeU3Eb__0_m0E752801FD65C3CECA2CBA2B0B41F1121273B7DF,
-	U3CU3Ec__DisplayClass7_0_U3CDOFlexibleSizeU3Eb__1_m16B62B9FCEDD3323BB0E707581DCD1095A971E35,
-	U3CU3Ec__DisplayClass8_0__ctor_mBFB31B6BD9C48D8BBBF9A246C359E814B2F1AA2A,
-	U3CU3Ec__DisplayClass8_0_U3CDOMinSizeU3Eb__0_m4A4A66B3A15F7DFF6001C080DA64A84D26AA98E2,
-	U3CU3Ec__DisplayClass8_0_U3CDOMinSizeU3Eb__1_m3F88457C1647900570A9BC38EFE371F5A3446061,
-	U3CU3Ec__DisplayClass9_0__ctor_m77573B5C974D508FD7B51B458EACEF80C8E97C5A,
-	U3CU3Ec__DisplayClass9_0_U3CDOPreferredSizeU3Eb__0_mA5D6160C3BBF351768B63AE9547F3C39D878FE24,
-	U3CU3Ec__DisplayClass9_0_U3CDOPreferredSizeU3Eb__1_m197C519DB62AF13D4B15A85F4C3B1F01A47930E0,
-	U3CU3Ec__DisplayClass10_0__ctor_mC7ABBF2015432FC179739C7796F200D2A6B624CF,
-	U3CU3Ec__DisplayClass10_0_U3CDOColorU3Eb__0_m902BA935FEFB26FB6274C2CFBFB54600CA093E04,
-	U3CU3Ec__DisplayClass10_0_U3CDOColorU3Eb__1_m443BDCBF61E18262396FD7CCCAB8EA5224C653DC,
-	U3CU3Ec__DisplayClass11_0__ctor_mFF37C7CB9DDFF2D79FEDE2C307994557E7403CC7,
-	U3CU3Ec__DisplayClass11_0_U3CDOFadeU3Eb__0_m24EC0BECBC9CE42D544B0DA1A2610A5DF5AE8CB6,
-	U3CU3Ec__DisplayClass11_0_U3CDOFadeU3Eb__1_m580E11AA158861453455CEE077B169160022344A,
-	U3CU3Ec__DisplayClass12_0__ctor_m37609BBBCE7805314FEA1780512A34444EFFAC30,
-	U3CU3Ec__DisplayClass12_0_U3CDOScaleU3Eb__0_m154033992493DB776542F0C4D9DF31201DB230FD,
-	U3CU3Ec__DisplayClass12_0_U3CDOScaleU3Eb__1_m6E6608DBFE9AB8B89C150C2FEECABEDC067EB020,
-	U3CU3Ec__DisplayClass13_0__ctor_mEC3B6B763DF4E0887CCFE5EB7FE3F483F8C07979,
-	U3CU3Ec__DisplayClass13_0_U3CDOAnchorPosU3Eb__0_m74C05A6B7DA6E7E588B7D66913B49B7AB3041FB3,
-	U3CU3Ec__DisplayClass13_0_U3CDOAnchorPosU3Eb__1_mC775BAB0715629CA4D07582CC2CF19A1BC8FFA0B,
-	U3CU3Ec__DisplayClass14_0__ctor_m67EA9DE8A36ECA66FEE7C3C548E501E250BFDC46,
-	U3CU3Ec__DisplayClass14_0_U3CDOAnchorPosXU3Eb__0_mD702D92407483FB14C76144B9087419DCBE562EA,
-	U3CU3Ec__DisplayClass14_0_U3CDOAnchorPosXU3Eb__1_m8769407CA79C59C2CBD9E162CA195DCCAC96DB1D,
-	U3CU3Ec__DisplayClass15_0__ctor_m279D9D9F290E99D443091BEA0CEA8AEC6B00B095,
-	U3CU3Ec__DisplayClass15_0_U3CDOAnchorPosYU3Eb__0_mE6323DCC5517513C1D0B773E7D9C165CAFEE3CD2,
-	U3CU3Ec__DisplayClass15_0_U3CDOAnchorPosYU3Eb__1_m6D806F973A634624EDCC3FFB4D19ACEE8379767B,
-	U3CU3Ec__DisplayClass16_0__ctor_mE670638665FE55574F902F01FCE17088CC9B51F7,
-	U3CU3Ec__DisplayClass16_0_U3CDOAnchorPos3DU3Eb__0_mD8F4CC891541EC9D948A06094D8261EA8AD116BC,
-	U3CU3Ec__DisplayClass16_0_U3CDOAnchorPos3DU3Eb__1_m7B125E2E19261A5A069B51EE5E94702F21A80507,
-	U3CU3Ec__DisplayClass17_0__ctor_mCD8F6C7BF95D50D747AEE173EB435EF65A689609,
-	U3CU3Ec__DisplayClass17_0_U3CDOAnchorPos3DXU3Eb__0_m4419AAF2DAA16C2B4BAB3ECDC0DE54FB382CA62D,
-	U3CU3Ec__DisplayClass17_0_U3CDOAnchorPos3DXU3Eb__1_m6C5D7A6C16983482442E32A16A033B0150FE0CC6,
-	U3CU3Ec__DisplayClass18_0__ctor_m86AF170A0925E08D0A65541F5FFDF4677DC26993,
-	U3CU3Ec__DisplayClass18_0_U3CDOAnchorPos3DYU3Eb__0_m36926693350BD10E98C0FAB23A42BAAAD36A2493,
-	U3CU3Ec__DisplayClass18_0_U3CDOAnchorPos3DYU3Eb__1_mA1047AB2DA90FDA989A954328B6F1CB245632267,
-	U3CU3Ec__DisplayClass19_0__ctor_mA57B296946A78BDE4C0996F6620A6BEA7560B293,
-	U3CU3Ec__DisplayClass19_0_U3CDOAnchorPos3DZU3Eb__0_mF1D595979B05ADF33616C34C354882C41849573A,
-	U3CU3Ec__DisplayClass19_0_U3CDOAnchorPos3DZU3Eb__1_m807CF2B0A4B3E80FBB9AF6B1EB052C81287C638A,
-	U3CU3Ec__DisplayClass20_0__ctor_mDF4289D1B1D2AE224E8B9C38ACE5AC948B7E02FC,
-	U3CU3Ec__DisplayClass20_0_U3CDOAnchorMaxU3Eb__0_m4793787A220BB6883365AAB5D49C15FCC3603437,
-	U3CU3Ec__DisplayClass20_0_U3CDOAnchorMaxU3Eb__1_mD4F8D97C6800C59B301EEF002B8AD3E159800DC7,
-	U3CU3Ec__DisplayClass21_0__ctor_mCF9593E6690F3231C205ED9D783D2A7B7FDCDC39,
-	U3CU3Ec__DisplayClass21_0_U3CDOAnchorMinU3Eb__0_mD3E3F3E0E5AF777235F92F8E889792A48F7D6D39,
-	U3CU3Ec__DisplayClass21_0_U3CDOAnchorMinU3Eb__1_m3FCAFBC63C0B808C424CBDEFBCA43E384278F078,
-	U3CU3Ec__DisplayClass22_0__ctor_mA36790CF12C557DCAE53E28D7F414FEC023EAE31,
-	U3CU3Ec__DisplayClass22_0_U3CDOPivotU3Eb__0_m657FF3EF015F8C24EB07CAD829F7D7FDC79FE16F,
-	U3CU3Ec__DisplayClass22_0_U3CDOPivotU3Eb__1_mE61802FBC7AFA9C5F4C096B11AFE938EBDDE8FAA,
-	U3CU3Ec__DisplayClass23_0__ctor_mA35A93D158559A282A5188A97BCCA9220AF67370,
-	U3CU3Ec__DisplayClass23_0_U3CDOPivotXU3Eb__0_m4083146BB0967165276D99BCF35C2E61CACE3E8B,
-	U3CU3Ec__DisplayClass23_0_U3CDOPivotXU3Eb__1_m6190029053544AA7B28529A6D76199BEB5013BBA,
-	U3CU3Ec__DisplayClass24_0__ctor_mEF252993D9AFCE312A8CD692AB8B341B0581798F,
-	U3CU3Ec__DisplayClass24_0_U3CDOPivotYU3Eb__0_m6E0C3C507A99950035716FB3D920DA38FD6A52AB,
-	U3CU3Ec__DisplayClass24_0_U3CDOPivotYU3Eb__1_m5C473C0B5F6E0D644CBD57C2F92031C6144E4C95,
-	U3CU3Ec__DisplayClass25_0__ctor_mADF6707C33AE95BE5459C995658C8CB66D3B5E68,
-	U3CU3Ec__DisplayClass25_0_U3CDOSizeDeltaU3Eb__0_mAB34EEC0EF3CB109FC204F04F56B9EE5ED83EA7C,
-	U3CU3Ec__DisplayClass25_0_U3CDOSizeDeltaU3Eb__1_m8B501473D4692E82386DBB0B1177501BC7B2CE26,
-	U3CU3Ec__DisplayClass26_0__ctor_m739B5C4A5F9226F99D697145E1264BEB7C51E3FE,
-	U3CU3Ec__DisplayClass26_0_U3CDOPunchAnchorPosU3Eb__0_mF3376BA94ED3378565749B29617B355427895913,
-	U3CU3Ec__DisplayClass26_0_U3CDOPunchAnchorPosU3Eb__1_mD796519764D5AFA3E5E3ADF9DEE0CCB1E038314A,
-	U3CU3Ec__DisplayClass27_0__ctor_m27FE3BB51DEF6D4EF9440F1784A6223FDEEFBE09,
-	U3CU3Ec__DisplayClass27_0_U3CDOShakeAnchorPosU3Eb__0_mF0A138BBFFEBD350A7A798C3CE1A6BAC8A12AAEC,
-	U3CU3Ec__DisplayClass27_0_U3CDOShakeAnchorPosU3Eb__1_mD7C8B1865C3264C5A26A46DC1D818EAAD3811F5C,
-	U3CU3Ec__DisplayClass28_0__ctor_m0749B705541B7643446DDC13757AB711FD6BA4EE,
-	U3CU3Ec__DisplayClass28_0_U3CDOShakeAnchorPosU3Eb__0_m937214C17C3B8994C19B4BF1FA11854C23805FE1,
-	U3CU3Ec__DisplayClass28_0_U3CDOShakeAnchorPosU3Eb__1_m8ECF7A3C7EEB609D3120E803190A59D791FEAABA,
-	U3CU3Ec__DisplayClass29_0__ctor_m947221A2C6C3E7E7B6CF8BD5049E6F6156A220DE,
-	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__0_m666972BFD02D183E9CD1A2802C99C8191CBBA172,
-	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__1_m2E0B34BA143754440C4D00A44A562E0081EE8E89,
-	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__2_m3B1ED4F1B580A89FD256913A9E8ADB05D37A1F59,
-	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__3_mD88B3091CB8ABE147ABBD65A5C76D4786611715E,
-	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__4_m3D79AB9382A23E9675B92DEADD0EF7380D4DD3D4,
-	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__5_m3A622CEE4C7EE2DD110F96D1D729246009B9C85B,
-	U3CU3Ec__DisplayClass30_0__ctor_m03D1ABAB0A38CCE0780692DE6D93AF76F9C1EE44,
-	U3CU3Ec__DisplayClass30_0_U3CDONormalizedPosU3Eb__0_m761B696496A585F9B0EA0A5D15A68CDF0F42E2F0,
-	U3CU3Ec__DisplayClass30_0_U3CDONormalizedPosU3Eb__1_m0CDB4E0C9F474A8EAA81F963149AF56DC17BD6BF,
-	U3CU3Ec__DisplayClass31_0__ctor_m2F12269007BF6FE3291F4FEF4A2FEB1976F3BB62,
-	U3CU3Ec__DisplayClass31_0_U3CDOHorizontalNormalizedPosU3Eb__0_mF10881E3C73606BC0CC8612F300827EFA2F9421A,
-	U3CU3Ec__DisplayClass31_0_U3CDOHorizontalNormalizedPosU3Eb__1_mB241BF3812019CDF5065B8EFF948E109024906E5,
-	U3CU3Ec__DisplayClass32_0__ctor_mAEFE6D86AB20D7486EDFA2FBC5AED13570E20F43,
-	U3CU3Ec__DisplayClass32_0_U3CDOVerticalNormalizedPosU3Eb__0_mEA15A9439D9B20F844F994FB19D718EE44E37429,
-	U3CU3Ec__DisplayClass32_0_U3CDOVerticalNormalizedPosU3Eb__1_m21343C52B802215FED725F28ABDB0CE1B95CB0AC,
-	U3CU3Ec__DisplayClass33_0__ctor_m0696F3B811BADDC612F4542E58E1E66D128D50F1,
-	U3CU3Ec__DisplayClass33_0_U3CDOValueU3Eb__0_mDF51D8475A640B2843B6560D25B5D0DA6D00AF9E,
-	U3CU3Ec__DisplayClass33_0_U3CDOValueU3Eb__1_m5BBCAC5F25C4D6080CFCF57EB6674FB5D1D4A4DD,
-	U3CU3Ec__DisplayClass34_0__ctor_mEDF045706162E16509229F389B46C7BA17394D9C,
-	U3CU3Ec__DisplayClass34_0_U3CDOColorU3Eb__0_m84CB93B80C9F53FB9D43DF6B432D6F1A706B5DCB,
-	U3CU3Ec__DisplayClass34_0_U3CDOColorU3Eb__1_m788D00617ABD0E5DFB574A47BB3AD963FEE9F16E,
-	U3CU3Ec__DisplayClass35_0__ctor_m9FD740E362DCC48E7BD9D7AE5ECBCC3E43388C9D,
-	U3CU3Ec__DisplayClass35_0_U3CDOCounterU3Eb__0_m8E958A032ED76D1ABFBB0CC1ADA05E5E0F04FC20,
-	U3CU3Ec__DisplayClass35_0_U3CDOCounterU3Eb__1_m1229BCB1349621EBDF1E85929F5834E27D72EBCD,
-	U3CU3Ec__DisplayClass36_0__ctor_m1C6DBE0C109255EC8DB7EF1D9DC96AFC25EE1534,
-	U3CU3Ec__DisplayClass36_0_U3CDOFadeU3Eb__0_m0E974078AA51392F9B2F13D291E5E57BA14188CC,
-	U3CU3Ec__DisplayClass36_0_U3CDOFadeU3Eb__1_m794BE13000F3747BBE5C768CFD317242C614DDB7,
-	U3CU3Ec__DisplayClass37_0__ctor_mA6A78E6BA75EC11AF74C18ED8E5C9565575031F7,
-	U3CU3Ec__DisplayClass37_0_U3CDOTextU3Eb__0_mD143685572AC22B0B4C884C29F440FD7F76D18C1,
-	U3CU3Ec__DisplayClass37_0_U3CDOTextU3Eb__1_m78502B08AADA48FCA7C6791831DE20C2EB1B3B9D,
-	U3CU3Ec__DisplayClass38_0__ctor_m66A09CEBC52DE07C1D50D7B88D64AD0E268CA295,
-	U3CU3Ec__DisplayClass38_0_U3CDOBlendableColorU3Eb__0_m5F023AA6E390243271D28465DBA5C741CE266450,
-	U3CU3Ec__DisplayClass38_0_U3CDOBlendableColorU3Eb__1_m713281AFFE3CA99B69CAE844B7EEB8883DDBE8EB,
-	U3CU3Ec__DisplayClass39_0__ctor_mB38B5B1876CD03E6025C16B11EAD4B328BB07E59,
-	U3CU3Ec__DisplayClass39_0_U3CDOBlendableColorU3Eb__0_m038DCA3479DD16455C79432B77A7044FBDC39948,
-	U3CU3Ec__DisplayClass39_0_U3CDOBlendableColorU3Eb__1_mB09861A4718E374CC6758B7C65213814FF5610E4,
-	U3CU3Ec__DisplayClass40_0__ctor_mD773616857E0E577F59FFDC4E6118336C27AF59E,
-	U3CU3Ec__DisplayClass40_0_U3CDOBlendableColorU3Eb__0_m3B35E4644C4114D2A02539738B653A8FDA09212B,
-	U3CU3Ec__DisplayClass40_0_U3CDOBlendableColorU3Eb__1_m590C89402F7307E38B48CF20810CD1CE043E7CD1,
-	DOTweenModuleUnityVersion_DOGradientColor_m2481629D3A7249FF88BBA02967ACC65DE4B3BF1A,
-	DOTweenModuleUnityVersion_DOGradientColor_m442F630721A1EB3B66DF29C18A2AEAF3B521D7D4,
-	DOTweenModuleUnityVersion_WaitForCompletion_m088FEB04A09709E31A69211AB9DE0AEC43B95543,
-	DOTweenModuleUnityVersion_WaitForRewind_mD4A412B8E08D883BE8B5B92987FA63E06ABD0526,
-	DOTweenModuleUnityVersion_WaitForKill_m1569FF0CBF305C3C6EC2C68716FBF38B88FF459F,
-	DOTweenModuleUnityVersion_WaitForElapsedLoops_m1778D8A9ADF3F4FFA79E3EBAB6435C641A78E72D,
-	DOTweenModuleUnityVersion_WaitForPosition_mED12B668D115E6AD9AFDBB6105F79EF7ECA81940,
-	DOTweenModuleUnityVersion_WaitForStart_mDF0DA79B71A0C48B7B9AB4357B7972EBA0A16342,
-	DOTweenModuleUnityVersion_DOOffset_mA0198BD6CDD74693047812B24DE55E63AC62AEE3,
-	DOTweenModuleUnityVersion_DOTiling_mCECBD1E9F943E2044524759B9C3701C07139BC60,
-	DOTweenModuleUnityVersion_AsyncWaitForCompletion_mB902946F8997751FD34B45C02072CD521D2B488D,
-	DOTweenModuleUnityVersion_AsyncWaitForRewind_m0A51B9394F968A1AC37304A430D241358916C7A9,
-	DOTweenModuleUnityVersion_AsyncWaitForKill_mC24606201524AB6EEDA13517713DCCDEE84B683A,
-	DOTweenModuleUnityVersion_AsyncWaitForElapsedLoops_mCC2A02BF06D5EBFD0BFE2CD8904D218375DBBBE2,
-	DOTweenModuleUnityVersion_AsyncWaitForPosition_m8ACE33C300180234AA183ACC96518425BD77E3F8,
-	DOTweenModuleUnityVersion_AsyncWaitForStart_m5C7F5659DDC019416014E896836394EDE186F2E2,
-	U3CU3Ec__DisplayClass8_0__ctor_m6F9D103276662BC49FE1ED157BE9C581A9363319,
-	U3CU3Ec__DisplayClass8_0_U3CDOOffsetU3Eb__0_m8C3BD8E42C1FDD4F8C07E91DBA4E0EF235953798,
-	U3CU3Ec__DisplayClass8_0_U3CDOOffsetU3Eb__1_m35102A9B07D6AA99A40902529D951CEFDFE5FA55,
-	U3CU3Ec__DisplayClass9_0__ctor_mC70A530B3CAA981F3C397D1542383389796A3422,
-	U3CU3Ec__DisplayClass9_0_U3CDOTilingU3Eb__0_mD661636986CCD0D6637C7954BE9011DFCC662DCE,
-	U3CU3Ec__DisplayClass9_0_U3CDOTilingU3Eb__1_mE5BB70F0F913CEF02333C55808F5FB16BAB60CF1,
-	U3CAsyncWaitForCompletionU3Ed__10_MoveNext_m19986616949ED62423EDBE99F4DAEB70FDD70C3D_AdjustorThunk,
-	U3CAsyncWaitForCompletionU3Ed__10_SetStateMachine_mFA48688CDBEE844B795981A009A54F2B38F136F9_AdjustorThunk,
-	U3CAsyncWaitForRewindU3Ed__11_MoveNext_mEF162B37908B99CFF948BD2617E73A362A6A2004_AdjustorThunk,
-	U3CAsyncWaitForRewindU3Ed__11_SetStateMachine_mDD173C965929C8DC333851E28ADCAAB305681CBA_AdjustorThunk,
-	U3CAsyncWaitForKillU3Ed__12_MoveNext_m05EA91DC717412C1F74FC0A58120B189AB135C4A_AdjustorThunk,
-	U3CAsyncWaitForKillU3Ed__12_SetStateMachine_m765F310D1CF6A33B443185D95138C5C3E6798C6A_AdjustorThunk,
-	U3CAsyncWaitForElapsedLoopsU3Ed__13_MoveNext_m09697E4CFC135C583A20921B72A654D2554C62E9_AdjustorThunk,
-	U3CAsyncWaitForElapsedLoopsU3Ed__13_SetStateMachine_m68993F95BF124F3B6F3ACF8C16F50F0EEB4EEA26_AdjustorThunk,
-	U3CAsyncWaitForPositionU3Ed__14_MoveNext_m13A4D7405F3CEFA4E0A6CCCD3C3B4A51968F5718_AdjustorThunk,
-	U3CAsyncWaitForPositionU3Ed__14_SetStateMachine_m0B4D683822C29D1CF7A86766AA82B51C5DA55D0C_AdjustorThunk,
-	U3CAsyncWaitForStartU3Ed__15_MoveNext_m791B08379C3D728FE1118238797F3CB237C1D1B2_AdjustorThunk,
-	U3CAsyncWaitForStartU3Ed__15_SetStateMachine_m0AA0EC0DA8DE0C4C885AFCF3414300244E13CD6B_AdjustorThunk,
-	WaitForCompletion_get_keepWaiting_mF0E6ED9B79F7B3137E81D73BDCB871A7FFDD427E,
-	WaitForCompletion__ctor_m7776A76A217F26D17792AAD45969CDBC5664CD94,
-	WaitForRewind_get_keepWaiting_m72AB45283B51A6B583C8297262FD6D93E380B729,
-	WaitForRewind__ctor_mA04F7E1D6B5FD87FE5E5CD1706B199C371BB6444,
-	WaitForKill_get_keepWaiting_m9D5736D3C4B308CC106649597BBF5B591C5128FA,
-	WaitForKill__ctor_m06E1809436484E10B0B514B8F593D8AD5FD1288E,
-	WaitForElapsedLoops_get_keepWaiting_mBADBF1056A0555A2002FEE28B0F8C11081D4CD17,
-	WaitForElapsedLoops__ctor_mB2E48FE099278BC6035ECDDFF7058119A1CBB692,
-	WaitForPosition_get_keepWaiting_m1EDE94387F740F202869EB4B0F5A26E0A6942CE7,
-	WaitForPosition__ctor_m91EA36AE55FB50AA7424FF345FCECD9B145EAC53,
-	WaitForStart_get_keepWaiting_mB883320436C331DFF16A1C44A7F15DD913F3A276,
-	WaitForStart__ctor_m14BC2358012D948605484214A1C77409082EBBF5,
-	DOTweenModuleUtils_Init_mD1FDBB7E353A91D49F518C9E053F0CD77814D0CD,
-	DOTweenModuleUtils_Preserver_mA1D92B9161C90E3558CF28A7AC5DB75098605201,
-	Physics_SetOrientationOnPath_mDB3D488E218E259EFF57A11D1BE4EBAC6DD81C8B,
-	Physics_HasRigidbody2D_mC466D2DF937DC5188F923D116D8BBA0DF9C9B256,
-	Physics_HasRigidbody_m8BE432ECF97A79843D7D4969D4FF4AFE2D291100,
-	Physics_CreateDOTweenPathTween_mA90F09CAFFEFF7F4B9B1A756179E89EBFBA70E5D,
+	StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95,
+	StateHandler_Invoke_mAE0F5751A88510B8803EB6BE237E1604391BB955,
+	StateHandler_BeginInvoke_mD55EF25635829D39EA6CDF7696F51A02F3400266,
+	StateHandler_EndInvoke_mB3A15783D2E00161156DB0396E0F256E49FF7DB4,
+	U3CU3Ec__DisplayClass0_0__ctor_m8AFC0095F7C846916673824A3C0278A73C126DE0,
+	U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__0_m53C10913BC56DB697EB033A27E9CC87EFCABED79,
+	U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__1_m71ADDBC8569042504BC418ADC68EF872223FE086,
+	U3CU3Ec__DisplayClass1_0__ctor_m1EC056A52F80B5DD85C6DD078CC54673C67404EF,
+	U3CU3Ec__DisplayClass1_0_U3CDOPitchU3Eb__0_m5CD1E84BA34090371710A3F95A2BED00584B1B39,
+	U3CU3Ec__DisplayClass1_0_U3CDOPitchU3Eb__1_mE84EC2752E47B2EA1333A64818CDD074346FB6FD,
+	U3CU3Ec__DisplayClass2_0__ctor_m82E65BF0E840081598EF5BB9947476D9589EE489,
+	U3CU3Ec__DisplayClass2_0_U3CDOSetFloatU3Eb__0_mB543D5FA7B12351321BF44B0DD01BD44C2C1B5D4,
+	U3CU3Ec__DisplayClass2_0_U3CDOSetFloatU3Eb__1_mC41AA7EEB9945FC606CB856F0F89E8FB62347E2A,
+	U3CU3Ec__DisplayClass0_0__ctor_m34EB2010BB30347C619CEAEB5440FF555D2BF454,
+	U3CU3Ec__DisplayClass0_0_U3CDOMoveU3Eb__0_m6D639DA5AF1F1070919A2AD6CFFB5C2DFC674CEF,
+	U3CU3Ec__DisplayClass1_0__ctor_m347FBC4AFFEED6D73814F88F7BBC2E53EDC5EA5C,
+	U3CU3Ec__DisplayClass1_0_U3CDOMoveXU3Eb__0_m3728CFC4A5D5D57207EC9C0FE05C208362CD61E5,
+	U3CU3Ec__DisplayClass2_0__ctor_mF7AD10293BE129A38788D632318C87A4C1D4A92A,
+	U3CU3Ec__DisplayClass2_0_U3CDOMoveYU3Eb__0_m26D852ED9489654A1F4F2783F1A1379952718554,
+	U3CU3Ec__DisplayClass3_0__ctor_m66F2093736B09E67A13FB82089A51A40B1EB7720,
+	U3CU3Ec__DisplayClass3_0_U3CDOMoveZU3Eb__0_m10A9F6B598BC53801C9FBFC517EBA855BB7F088B,
+	U3CU3Ec__DisplayClass4_0__ctor_m7008875357E7106317CAB3DCAE8C09F6043A186D,
+	U3CU3Ec__DisplayClass4_0_U3CDORotateU3Eb__0_m1D42EF9DF4A2359CB646B559D74156F5337DA19C,
+	U3CU3Ec__DisplayClass5_0__ctor_m787B668C6116C354C0F0154DC21EF62F5B80E4EA,
+	U3CU3Ec__DisplayClass5_0_U3CDOLookAtU3Eb__0_m44E2401A5E5BF3BCD6F32CAC9265AB855891ABE6,
+	U3CU3Ec__DisplayClass6_0__ctor_m9619449D9B9A5426F633471CCE518CABC16F8CFC,
+	U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__0_mF9631396276B023DE2F01B2881BF896580058089,
+	U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__1_m4F29CAEF40E43E519FE397391425DD2D45672DEB,
+	U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__2_mFE960B15DC2191AC258134DC69D42820C8BBA4AC,
+	U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__3_m750600C44CEF5FBAD9B81A3AB29DFA963E369A82,
+	U3CU3Ec__DisplayClass6_0_U3CDOJumpU3Eb__4_mDCA59ABEA6BF6334853FF3FEA5E0FC6354D1EA61,
+	U3CU3Ec__DisplayClass7_0__ctor_m019A5BD89327E92FFFC3FF1E32B419BD8262C250,
+	U3CU3Ec__DisplayClass7_0_U3CDOPathU3Eb__0_m80CA4871DE4B68B81FE817354C066A20D1CE2532,
+	U3CU3Ec__DisplayClass8_0__ctor_mE6B709ACB90A3052AC1B9CC53F118B0A3AECE3D5,
+	U3CU3Ec__DisplayClass8_0_U3CDOLocalPathU3Eb__0_mFC29F40E26FD9AB1ED15E7252015EB636A901F16,
+	U3CU3Ec__DisplayClass8_0_U3CDOLocalPathU3Eb__1_mAC78522CC98E73B75225E88DEB17AA393243D00E,
+	U3CU3Ec__DisplayClass9_0__ctor_mA21EB9517A4E3F3F7463453045B8ABDAB98D49ED,
+	U3CU3Ec__DisplayClass9_0_U3CDOPathU3Eb__0_m7D3154BA32BBC522A7B022C8BCB38B83AD162D21,
+	U3CU3Ec__DisplayClass10_0__ctor_mAA486B6FCC0A608D73407EC43CDFE48AB178310C,
+	U3CU3Ec__DisplayClass10_0_U3CDOLocalPathU3Eb__0_m431E707654D8B7DA87663674ABB75CFC9421B5D1,
+	U3CU3Ec__DisplayClass10_0_U3CDOLocalPathU3Eb__1_m16441FF0094CE11C4D13AC37DD887D8E903125F7,
+	U3CU3Ec__DisplayClass0_0__ctor_m45CE87A44B3B5B3CD9018EAA1B26CBDEF62F127C,
+	U3CU3Ec__DisplayClass0_0_U3CDOMoveU3Eb__0_mAAA4470F96A27457911C5E2DD5AAFB634F9063D4,
+	U3CU3Ec__DisplayClass1_0__ctor_mC3BC0F51097A1E360F36FCEE30CA6C6DC8900303,
+	U3CU3Ec__DisplayClass1_0_U3CDOMoveXU3Eb__0_mDB08C891796EA4B4C3B111166165B2B5335B48FA,
+	U3CU3Ec__DisplayClass2_0__ctor_m528D456EBA3F3BE4FEEFF601589F213E14DAFD46,
+	U3CU3Ec__DisplayClass2_0_U3CDOMoveYU3Eb__0_mA4C7FA3BAE450758E38B0AF38B0D9B123F9CB160,
+	U3CU3Ec__DisplayClass3_0__ctor_mCBE3464848480C87B1A12366F4FE479853EAB190,
+	U3CU3Ec__DisplayClass3_0_U3CDORotateU3Eb__0_m1DE3EC91C0536DF748E300FC1C4E209FB6DA67E5,
+	U3CU3Ec__DisplayClass4_0__ctor_m547C353A31D258CEB3318F49CC65DA2FFB64F45F,
+	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__0_mD3AD7B539BF754001FAE15CC5C5190E7108B13C6,
+	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__1_m4BF030FC3055F24B3C8A5988C14BFE748C562A2C,
+	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__2_mAE8586997787A9B221177F96DEACE7AC93391DE2,
+	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__3_mE871DBCA3C2C4A20DD6DF40603CE929F6B728C17,
+	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__4_m5B41FF019C156E118AB53AFC5AC3F23D4C0EAFFE,
+	U3CU3Ec__DisplayClass4_0_U3CDOJumpU3Eb__5_mA1FE502F63A0BC05C841603DC9D645C446C2BA53,
+	U3CU3Ec__DisplayClass5_0__ctor_mDB09A6CC4C6C4B41B2BE2892E7F7F27AABCEEE13,
+	U3CU3Ec__DisplayClass5_0_U3CDOPathU3Eb__0_m8F9D5E2B6A15FC25A6FE82BA74DBB9B1DE9776DC,
+	U3CU3Ec__DisplayClass5_0_U3CDOPathU3Eb__1_m699844C787C1FBE18E21BBD79CDCE83F5E0D2307,
+	U3CU3Ec__DisplayClass6_0__ctor_mF03900634C668F6C55038DCA6BB1920248C92FE2,
+	U3CU3Ec__DisplayClass6_0_U3CDOLocalPathU3Eb__0_m9FAC46A73884CEC27CA5BCE8EDCBB7CE40D17947,
+	U3CU3Ec__DisplayClass6_0_U3CDOLocalPathU3Eb__1_m10B378A7DCA292D6D1F3380B85F25E37408214A8,
+	U3CU3Ec__DisplayClass0_0__ctor_m7A858DA11854CE0E23EC87B6DDECC82E81011B4D,
+	U3CU3Ec__DisplayClass0_0_U3CDOColorU3Eb__0_m4D09BE9FA37B0F054B64878C7589ACAA63D7E9E7,
+	U3CU3Ec__DisplayClass0_0_U3CDOColorU3Eb__1_mE2EB2BA75A472302F7F97F2071635F025D64245F,
+	U3CU3Ec__DisplayClass1_0__ctor_m6685A1FCA3AC2E0383FAC82562D249F7F6F0B582,
+	U3CU3Ec__DisplayClass1_0_U3CDOFadeU3Eb__0_mC0E4CD30D9BAF4B4DB0C18D40FF5D009C259F974,
+	U3CU3Ec__DisplayClass1_0_U3CDOFadeU3Eb__1_m7338A04AA73E9D8623DB1B974764F0723C9634B3,
+	U3CU3Ec__DisplayClass3_0__ctor_m53E9E41C4B3C66FAC6785E6984381768EAD1F528,
+	U3CU3Ec__DisplayClass3_0_U3CDOBlendableColorU3Eb__0_m119DDCF7364B723DF560FC5A49515A485FB20F63,
+	U3CU3Ec__DisplayClass3_0_U3CDOBlendableColorU3Eb__1_m71578E02406FE483A4FFFE58F765D2D66735AB9F,
+	Utils_SwitchToRectTransform_m587394DF33387D8FFD49567ACF0D3D72A1E9348B,
+	U3CU3Ec__DisplayClass0_0__ctor_m48EDB44A773D1B6CA935D5E71E9FFDD8F4B84DBF,
+	U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__0_m2B617D88015896D2F281DEFB19FCD48CAC9FD983,
+	U3CU3Ec__DisplayClass0_0_U3CDOFadeU3Eb__1_m521DCB92E1848D68CA3D15C8A2DCAC1629DF4749,
+	U3CU3Ec__DisplayClass1_0__ctor_m9E953118830C4FB9237EDFD5C67C37FD7B66B6D9,
+	U3CU3Ec__DisplayClass1_0_U3CDOColorU3Eb__0_mF2954B74DFF433419CDEBC960721F61CA6DDC7AB,
+	U3CU3Ec__DisplayClass1_0_U3CDOColorU3Eb__1_m5283B8F03A0192D89C19E303B70C6EA1181C7B5E,
+	U3CU3Ec__DisplayClass2_0__ctor_m7598C45090BEC30449258F7410C8424D67B2D188,
+	U3CU3Ec__DisplayClass2_0_U3CDOFadeU3Eb__0_m6657306991563E41E037C07818139BE80438ED8C,
+	U3CU3Ec__DisplayClass2_0_U3CDOFadeU3Eb__1_m749B56A95AA8251456C7A2FF4E816F8CFC7B216F,
+	U3CU3Ec__DisplayClass3_0__ctor_mFC82FD3444E11087426BF86AEE4E16CE1E0725BB,
+	U3CU3Ec__DisplayClass3_0_U3CDOColorU3Eb__0_mEE30B8BD593EF80709EF57F5E377D0375A6BE2C7,
+	U3CU3Ec__DisplayClass3_0_U3CDOColorU3Eb__1_m39D44375C8D07802D55E50F82A300501D2A5B2EE,
+	U3CU3Ec__DisplayClass4_0__ctor_mD15ED9D56698DD8DF8A566302BF91F6EAECEB668,
+	U3CU3Ec__DisplayClass4_0_U3CDOFadeU3Eb__0_mBA25EAFC5BAD1C0BB16EA5F359814BB13F8066D7,
+	U3CU3Ec__DisplayClass4_0_U3CDOFadeU3Eb__1_mA9A0CA3897201A7E50F215B73BABFB4922F622E4,
+	U3CU3Ec__DisplayClass5_0__ctor_mDC4379E84FFD460F2497529AF7099CFEE740A213,
+	U3CU3Ec__DisplayClass5_0_U3CDOFillAmountU3Eb__0_m20FFA9B4943E579678CBCD1817664D9BE69571EB,
+	U3CU3Ec__DisplayClass5_0_U3CDOFillAmountU3Eb__1_mA9AC20DEEA36E97F3D806D822AAEF1031514038F,
+	U3CU3Ec__DisplayClass7_0__ctor_m55126AF7E0A600A39362DDECBFCB7A47514088D7,
+	U3CU3Ec__DisplayClass7_0_U3CDOFlexibleSizeU3Eb__0_m9BE6F420825B56A735DC4ED217E4F579AC904D03,
+	U3CU3Ec__DisplayClass7_0_U3CDOFlexibleSizeU3Eb__1_m7E5964702551C147CD600BA43A1B6C4D16FFAE5E,
+	U3CU3Ec__DisplayClass8_0__ctor_mF99964647E8BA274880501D38648F2BEDDF6692E,
+	U3CU3Ec__DisplayClass8_0_U3CDOMinSizeU3Eb__0_mE2D6CF43309A578A1EB0AE3B5A029F08085A4A9A,
+	U3CU3Ec__DisplayClass8_0_U3CDOMinSizeU3Eb__1_mC7A2E9A6BED2FAFD7B81D887E2DB691F6244965E,
+	U3CU3Ec__DisplayClass9_0__ctor_m9AC56E8752AA7098AF4587DAA53D425DCD53D9CF,
+	U3CU3Ec__DisplayClass9_0_U3CDOPreferredSizeU3Eb__0_mD79F05224F02EF24DA4E5F1B9430494FBD13C991,
+	U3CU3Ec__DisplayClass9_0_U3CDOPreferredSizeU3Eb__1_mFDECAA3CE4D02D6A96AC6B234C33F4625C508F34,
+	U3CU3Ec__DisplayClass10_0__ctor_mA080DE57C2F69F231282FC32CD5FDD25B0AEF870,
+	U3CU3Ec__DisplayClass10_0_U3CDOColorU3Eb__0_mFC3529F25FC1E4FE81AE923D79752E20D32186FD,
+	U3CU3Ec__DisplayClass10_0_U3CDOColorU3Eb__1_m53AA2AD9550DB388FD148649383F0F1D16D27655,
+	U3CU3Ec__DisplayClass11_0__ctor_m08D2FD3BA0563023BC512F2CA82E0A2FE49711A0,
+	U3CU3Ec__DisplayClass11_0_U3CDOFadeU3Eb__0_mBE8F5EE84C08A6127A749BF303073D5D6B7CFD6F,
+	U3CU3Ec__DisplayClass11_0_U3CDOFadeU3Eb__1_mAFD176103AD219A05418FA7E17F115E2DD4F0505,
+	U3CU3Ec__DisplayClass12_0__ctor_m733763F9E0907B3E1098C2BD23C50B32080DE27F,
+	U3CU3Ec__DisplayClass12_0_U3CDOScaleU3Eb__0_m3BA1AF0ED10AA0AB85419F3314F09E39613D9274,
+	U3CU3Ec__DisplayClass12_0_U3CDOScaleU3Eb__1_m4C81ED98161857E7F8C275A3778FEA4117554296,
+	U3CU3Ec__DisplayClass13_0__ctor_m6890953AC74FF80C1781D7FB7E700231F53F7EB6,
+	U3CU3Ec__DisplayClass13_0_U3CDOAnchorPosU3Eb__0_m8448DB43B34DC403A54FD076DA1A939163132F2E,
+	U3CU3Ec__DisplayClass13_0_U3CDOAnchorPosU3Eb__1_m3B44244A3A6FB07E7D90260E5F98E5ABED50C303,
+	U3CU3Ec__DisplayClass14_0__ctor_m62123287F5A04FE88DDDA87AE2E16A010F277F14,
+	U3CU3Ec__DisplayClass14_0_U3CDOAnchorPosXU3Eb__0_mA77379A317EDC6EC6D6B9CF994F4F5A1C4AF11CA,
+	U3CU3Ec__DisplayClass14_0_U3CDOAnchorPosXU3Eb__1_m26078B2593ABC03D4380D81733249F78BDD16F4C,
+	U3CU3Ec__DisplayClass15_0__ctor_m39E8CBBEF6FC70AD4BB6C28AD54E67FBFE4A7234,
+	U3CU3Ec__DisplayClass15_0_U3CDOAnchorPosYU3Eb__0_m87B8CF6051C5DF301DFA23CBCC090BFB2BF9644F,
+	U3CU3Ec__DisplayClass15_0_U3CDOAnchorPosYU3Eb__1_m7BCE372B82BCDAD8B19FDDFD6B7D5848A23D4E49,
+	U3CU3Ec__DisplayClass16_0__ctor_mF4E22F4B94BBB4EA4BC00089AD2CDD5D7F6A4F76,
+	U3CU3Ec__DisplayClass16_0_U3CDOAnchorPos3DU3Eb__0_m509844967852E71C964B003A85857622695072A5,
+	U3CU3Ec__DisplayClass16_0_U3CDOAnchorPos3DU3Eb__1_mC49E12A91752C8EA653B726437261BE168B250E8,
+	U3CU3Ec__DisplayClass17_0__ctor_m7ACCFF7170DDE1722D9FFC987626F6ADCD88E590,
+	U3CU3Ec__DisplayClass17_0_U3CDOAnchorPos3DXU3Eb__0_m9F0F2C2A9C1B5D0BC15642C125BEFBC20BF9D173,
+	U3CU3Ec__DisplayClass17_0_U3CDOAnchorPos3DXU3Eb__1_mC574D7F73CC9020C6DCABE1AFDD2598690F346F2,
+	U3CU3Ec__DisplayClass18_0__ctor_mD1261A6AC4652DE79E2A22EEC720CEE315114335,
+	U3CU3Ec__DisplayClass18_0_U3CDOAnchorPos3DYU3Eb__0_mA2A8E3A1047F3956638F8ED5BAF2F33F0348B292,
+	U3CU3Ec__DisplayClass18_0_U3CDOAnchorPos3DYU3Eb__1_m92215126A4584602ED76A883B05106D0A0E36DA6,
+	U3CU3Ec__DisplayClass19_0__ctor_mEEF0466F67E4373A8F29AD82F797ADF85E04422B,
+	U3CU3Ec__DisplayClass19_0_U3CDOAnchorPos3DZU3Eb__0_m5FF6AE83E8F55A381F4152F7886345950E6C2EB9,
+	U3CU3Ec__DisplayClass19_0_U3CDOAnchorPos3DZU3Eb__1_mA7BA2103185145B19937B3E1DDE940F1C21C31D8,
+	U3CU3Ec__DisplayClass20_0__ctor_m10DC1F374FC758C4E847F194A91883C048E91FF5,
+	U3CU3Ec__DisplayClass20_0_U3CDOAnchorMaxU3Eb__0_m679B143365FA775A1515D24991CF4655A8E7F1B5,
+	U3CU3Ec__DisplayClass20_0_U3CDOAnchorMaxU3Eb__1_mE86B72D07A043BD7657A7B8F79367FFB5B59144D,
+	U3CU3Ec__DisplayClass21_0__ctor_mDB79B6054C0D1A3E2F25F7DC6AC9A4F29C0A0FF1,
+	U3CU3Ec__DisplayClass21_0_U3CDOAnchorMinU3Eb__0_mC77FADB47D8CDC6A3D3B7E72BB48353704EAB95D,
+	U3CU3Ec__DisplayClass21_0_U3CDOAnchorMinU3Eb__1_mCC27536838C19011D0E7162741E8239D8EEE7ED7,
+	U3CU3Ec__DisplayClass22_0__ctor_m38CBD7BFF64063E8D54ECEDFC72BDC7F87EADBBC,
+	U3CU3Ec__DisplayClass22_0_U3CDOPivotU3Eb__0_m628D7EE4274F663EF57D9C6B5352135EDD94303A,
+	U3CU3Ec__DisplayClass22_0_U3CDOPivotU3Eb__1_mDA453747D1F451EF890B7D24C55BBFD3AB9DAD12,
+	U3CU3Ec__DisplayClass23_0__ctor_mBA280B7C2E596F1444970C7CC433B07CE075FFD3,
+	U3CU3Ec__DisplayClass23_0_U3CDOPivotXU3Eb__0_mC879B312D787AA978C651C145219973E08CCBEF7,
+	U3CU3Ec__DisplayClass23_0_U3CDOPivotXU3Eb__1_m8B3607EEFCB3D043BC8D17D1FA09C0A7EBBEFBFB,
+	U3CU3Ec__DisplayClass24_0__ctor_mCAD50B3A7552F8D7D4C0829F287528659263F96C,
+	U3CU3Ec__DisplayClass24_0_U3CDOPivotYU3Eb__0_m9EC674DED204F15F1C8DB419633B1124640FB886,
+	U3CU3Ec__DisplayClass24_0_U3CDOPivotYU3Eb__1_m03FFB8C7526E76C30450579892A6DF0863C44B23,
+	U3CU3Ec__DisplayClass25_0__ctor_m3D386965024C9DCCE178B49375F820D7E2B582A8,
+	U3CU3Ec__DisplayClass25_0_U3CDOSizeDeltaU3Eb__0_mBE6DBDBD3EADB003D181A9DFD11983872C7C442A,
+	U3CU3Ec__DisplayClass25_0_U3CDOSizeDeltaU3Eb__1_m27696B43DF94BC3256A2074DCDAA8CB0B3CF2590,
+	U3CU3Ec__DisplayClass26_0__ctor_m7D8BA504CFD5513ACDE4BDCEFE9832A2FED54398,
+	U3CU3Ec__DisplayClass26_0_U3CDOPunchAnchorPosU3Eb__0_mC39D8DDD1ECE2E3B5E9E0498EAB9053F87255466,
+	U3CU3Ec__DisplayClass26_0_U3CDOPunchAnchorPosU3Eb__1_m69FD9027E629FCA8588E60EFF680663FA3900084,
+	U3CU3Ec__DisplayClass27_0__ctor_mB1F374285A96FF51FBDBCD66E2DB04B66CE60B94,
+	U3CU3Ec__DisplayClass27_0_U3CDOShakeAnchorPosU3Eb__0_m0A50C59F05CACD972A9F98BC0BEF2A9E871AAFC2,
+	U3CU3Ec__DisplayClass27_0_U3CDOShakeAnchorPosU3Eb__1_m8350259DA06D2FF78107CBE2F69F6775DA273FC9,
+	U3CU3Ec__DisplayClass28_0__ctor_m71E5DD8397E155E7FF83490217FCF743332A36CD,
+	U3CU3Ec__DisplayClass28_0_U3CDOShakeAnchorPosU3Eb__0_mF4702E1505986C12553795321B548A1A9750F5D9,
+	U3CU3Ec__DisplayClass28_0_U3CDOShakeAnchorPosU3Eb__1_m012F7EDD917E2629B2AE620BCB0D938E7EA2DF28,
+	U3CU3Ec__DisplayClass29_0__ctor_m03C473D99597CE82D9B4412E80DE6F8826357A6F,
+	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__0_m26D1B1FBEC75E21C3BC7460A6F6AEDF3869BD02E,
+	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__1_m5DB14F68C1CB9A4FFE6C2B952FE450CB85DFBD82,
+	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__2_mF5C8235588392B08E52CB0E9D40A225C259471DF,
+	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__3_m25B6B4053D4DDA398B31C8C3D432CFD64F2D99D1,
+	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__4_m53D3459D05F41385B6F23C6CE64B0D6A055E591E,
+	U3CU3Ec__DisplayClass29_0_U3CDOJumpAnchorPosU3Eb__5_m73B40F3EC1C370F61A28B915980E49E6648E9B90,
+	U3CU3Ec__DisplayClass30_0__ctor_m6B0EE4D25B52B2C2CEF82F74E3920EF30BB22C99,
+	U3CU3Ec__DisplayClass30_0_U3CDONormalizedPosU3Eb__0_m4C242B50758F1472DDF1095D409D95B17596DC0E,
+	U3CU3Ec__DisplayClass30_0_U3CDONormalizedPosU3Eb__1_m27485077B3D6C66B26662611E7E6F40F56851C72,
+	U3CU3Ec__DisplayClass31_0__ctor_mEEEF360ADBCC3FB7A5A8002E48238183DD12627E,
+	U3CU3Ec__DisplayClass31_0_U3CDOHorizontalNormalizedPosU3Eb__0_mCBE0723A2762BD58B9DFB9736A2EDB4348BA68D1,
+	U3CU3Ec__DisplayClass31_0_U3CDOHorizontalNormalizedPosU3Eb__1_mE06875323315778867BFC9CA8FA3E21A0FEAA36C,
+	U3CU3Ec__DisplayClass32_0__ctor_m4D15582EF1DA6E9E5099B2E1B2CF5ACCD046E85B,
+	U3CU3Ec__DisplayClass32_0_U3CDOVerticalNormalizedPosU3Eb__0_mED6131174927D41AC26F4BE616578CD736102783,
+	U3CU3Ec__DisplayClass32_0_U3CDOVerticalNormalizedPosU3Eb__1_m657C8311D8B4B5F4147A03EE7FF5471DCAE22664,
+	U3CU3Ec__DisplayClass33_0__ctor_m7D030942EE283448AF9BCB66BC4D6B6F332D97E9,
+	U3CU3Ec__DisplayClass33_0_U3CDOValueU3Eb__0_m449476A2DE1CCB316EBDBF7E60FF7755EAEC9A14,
+	U3CU3Ec__DisplayClass33_0_U3CDOValueU3Eb__1_m63B0580EFD378C43D4B11B23426642F5D8CCC57F,
+	U3CU3Ec__DisplayClass34_0__ctor_m2CA94D715DA19BE6DC4DF6A1F5CB855E31A94151,
+	U3CU3Ec__DisplayClass34_0_U3CDOColorU3Eb__0_m395886181C1C9F00F94E95441EAF42A7F4DA5961,
+	U3CU3Ec__DisplayClass34_0_U3CDOColorU3Eb__1_mA6485EBF140EF90AEDDED6841F64C58079B02A31,
+	U3CU3Ec__DisplayClass35_0__ctor_m1BDD760B844A46DA31926D36D83750FB36EAE742,
+	U3CU3Ec__DisplayClass35_0_U3CDOCounterU3Eb__0_mC0B32564210593961A95D1CC44327919EC4E2E71,
+	U3CU3Ec__DisplayClass35_0_U3CDOCounterU3Eb__1_mD202FC1FF8D349C9A780BAE7940029221FFC27BF,
+	U3CU3Ec__DisplayClass36_0__ctor_m0907D9087F19EFFDFABBA0A236C6051DD02673EA,
+	U3CU3Ec__DisplayClass36_0_U3CDOFadeU3Eb__0_m72863DEF930A265133E32414FF2E46C82790D227,
+	U3CU3Ec__DisplayClass36_0_U3CDOFadeU3Eb__1_m652BEBD077861F67AC42577D69116C6EA0358391,
+	U3CU3Ec__DisplayClass37_0__ctor_m764CE03D718CFD965E2DB5A86C5F7C0F87D645E7,
+	U3CU3Ec__DisplayClass37_0_U3CDOTextU3Eb__0_m7B29F38329DF3EBD6B78548C944DFB4FA154BA09,
+	U3CU3Ec__DisplayClass37_0_U3CDOTextU3Eb__1_mE90265DEE2D16C917A5936EF237A6D2EB21E2C99,
+	U3CU3Ec__DisplayClass38_0__ctor_m71952B72C44D231BF687AAEF7273A8FE5A73E0E7,
+	U3CU3Ec__DisplayClass38_0_U3CDOBlendableColorU3Eb__0_m386B242E76F3CA79F0E819516D71413C1BA40D15,
+	U3CU3Ec__DisplayClass38_0_U3CDOBlendableColorU3Eb__1_m4562A57CCFB664E0ADC815DC36E8F779735FF29E,
+	U3CU3Ec__DisplayClass39_0__ctor_m208F9E377E9837CD5C2B6E422F758E2F593D1535,
+	U3CU3Ec__DisplayClass39_0_U3CDOBlendableColorU3Eb__0_m7EBBEACAFEF74FDCF6F5D266DD0A09A3E8859104,
+	U3CU3Ec__DisplayClass39_0_U3CDOBlendableColorU3Eb__1_m38706712DD36A66D05B3A8BF0F1E81D545F1564C,
+	U3CU3Ec__DisplayClass40_0__ctor_m65AC8A4E1CF1EA0C9AE14CF47130890332D3FDF7,
+	U3CU3Ec__DisplayClass40_0_U3CDOBlendableColorU3Eb__0_m317F5EAE3318F8ADCCCFCFB02E8234E891F7C6C4,
+	U3CU3Ec__DisplayClass40_0_U3CDOBlendableColorU3Eb__1_m89CFF8F6218959F81DA2FA0733C0B8378EDFA621,
+	U3CU3Ec__DisplayClass8_0__ctor_mDCD978237DF7E567359F75293B91977988850F98,
+	U3CU3Ec__DisplayClass8_0_U3CDOOffsetU3Eb__0_m8E405CF03EFF4C3C4D9D73DE056BC984CCFBFD15,
+	U3CU3Ec__DisplayClass8_0_U3CDOOffsetU3Eb__1_mB4A16816B4BE4FF32A1CD97A58F6AB329BFF3B1B,
+	U3CU3Ec__DisplayClass9_0__ctor_m6F79B37E41A4B5384332D989D3292C14F733D62E,
+	U3CU3Ec__DisplayClass9_0_U3CDOTilingU3Eb__0_m13A85E8BF1EBC69FB32059DD893D9D6A80F18A88,
+	U3CU3Ec__DisplayClass9_0_U3CDOTilingU3Eb__1_m4371EC90629583E47C39FA0BE3F4EC1C6D9BA53C,
+	U3CAsyncWaitForCompletionU3Ed__10_MoveNext_m08A966D6667AE8329D1796EFD23886846532D516_AdjustorThunk,
+	U3CAsyncWaitForCompletionU3Ed__10_SetStateMachine_mFE0385296F5567B8057C1766EBB7EA05F09757F9_AdjustorThunk,
+	U3CAsyncWaitForRewindU3Ed__11_MoveNext_m018CB32760875A53AFE1689FB9C8E899D5364C49_AdjustorThunk,
+	U3CAsyncWaitForRewindU3Ed__11_SetStateMachine_mB8EB55BB4CD49C567EBBB534D3ABB7ECA61BB496_AdjustorThunk,
+	U3CAsyncWaitForKillU3Ed__12_MoveNext_mD1E9FD8D3B0123795666C4465987D39F3CAED7C4_AdjustorThunk,
+	U3CAsyncWaitForKillU3Ed__12_SetStateMachine_m8D0D9FCD68F3C5514FFF257D118DB4DDE5B01E53_AdjustorThunk,
+	U3CAsyncWaitForElapsedLoopsU3Ed__13_MoveNext_m8C621DBCA75D414881B8761A2A65B20F1EC09C7E_AdjustorThunk,
+	U3CAsyncWaitForElapsedLoopsU3Ed__13_SetStateMachine_mC2255C31AB6D384CB3DF4363F66113FEFA4462F7_AdjustorThunk,
+	U3CAsyncWaitForPositionU3Ed__14_MoveNext_m0AC3BE6CDA59BEA82E2AA8959CDF416C4D813F6C_AdjustorThunk,
+	U3CAsyncWaitForPositionU3Ed__14_SetStateMachine_m93C429EB847B7F92C01617945EBA7F20E4F8416F_AdjustorThunk,
+	U3CAsyncWaitForStartU3Ed__15_MoveNext_m3DE954A2E1A676A0B60CF643F82F935EB0100038_AdjustorThunk,
+	U3CAsyncWaitForStartU3Ed__15_SetStateMachine_mA12415774717D25FB8BAA2706A21456C7A955CD3_AdjustorThunk,
+	WaitForCompletion_get_keepWaiting_m5D8B2CC1E911F521E616D55D24E4A0E2836357BD,
+	WaitForCompletion__ctor_mE98B6A76890A0A1C009E04F758A2B51143730541,
+	WaitForRewind_get_keepWaiting_m25824A986833A8ACB45730C2F5119331F7182522,
+	WaitForRewind__ctor_m147493C23EA80BCDBA23E5B218B1A92C22CAF0CD,
+	WaitForKill_get_keepWaiting_m02305D28EB3F2F4BC694C33CE38A14692413C77F,
+	WaitForKill__ctor_mD3AADB822C686CB1B323E7B48B4B482593383E4C,
+	WaitForElapsedLoops_get_keepWaiting_m6CA5B7504C3A031F65027B937686BFD57635890C,
+	WaitForElapsedLoops__ctor_mBBC90D554A3A8D7B5BA6E41EC0AFAF78D80E56FE,
+	WaitForPosition_get_keepWaiting_m8732611A579206487614D95E3CB9D1F3ECD81CEC,
+	WaitForPosition__ctor_mB5B951AA4B58753E5D40DFC017529726E085FCA5,
+	WaitForStart_get_keepWaiting_m674D299733B09845C0B0C74DB47ED44898A34532,
+	WaitForStart__ctor_m4121FFD500DC6A2CBEF477015FD7D116D951F632,
+	Physics_SetOrientationOnPath_m92D99CD983609106C571C7EF5D7AEFFF7CB4CDBA,
+	Physics_HasRigidbody2D_mF4DFA8818A6312EDD9B20758107A70E0A3706BDF,
+	Physics_HasRigidbody_m3DD5D1BBA1407E90CF8D9FD87A4B87FBA7780136,
+	Physics_CreateDOTweenPathTween_mBC99A8A04BC67284F22417387620450284DBF4CF,
+	U3CU3Ec__cctor_m3D49513D10863F524579FBCE32F768C1F20A06A9,
+	U3CU3Ec__ctor_m178083A41CEE3934EA11C2B257ADF1296BE5A1F0,
+	U3CU3Ec_U3CUpdateAllTimersU3Eb__5_0_m26CA5544B3C6FD03D89F07D2B5846EF835D5CA95,
 };
 static const int32_t s_InvokerIndices[767] = 
 {
@@ -2298,7 +2299,7 @@ static const int32_t s_InvokerIndices[767] =
 	102,
 	102,
 	102,
-	1676,
+	1667,
 	111,
 	111,
 	111,
@@ -2311,20 +2312,12 @@ static const int32_t s_InvokerIndices[767] =
 	671,
 	671,
 	102,
-	1677,
+	1668,
 	671,
 	671,
 	671,
 	23,
-	26,
-	23,
-	23,
-	23,
-	23,
-	3,
-	23,
-	9,
-	1678,
+	1669,
 	23,
 	23,
 	23,
@@ -2510,8 +2503,8 @@ static const int32_t s_InvokerIndices[767] =
 	111,
 	3,
 	3,
-	1679,
-	1680,
+	1670,
+	1671,
 	0,
 	122,
 	0,
@@ -2528,41 +2521,6 @@ static const int32_t s_InvokerIndices[767] =
 	3,
 	3,
 	23,
-	3,
-	23,
-	14,
-	27,
-	27,
-	27,
-	27,
-	27,
-	27,
-	27,
-	27,
-	27,
-	27,
-	28,
-	28,
-	28,
-	28,
-	28,
-	28,
-	28,
-	28,
-	28,
-	28,
-	28,
-	28,
-	28,
-	28,
-	28,
-	14,
-	14,
-	14,
-	-1,
-	-1,
-	-1,
-	-1,
 	102,
 	102,
 	102,
@@ -2722,31 +2680,152 @@ static const int32_t s_InvokerIndices[767] =
 	10,
 	102,
 	23,
-	163,
-	9,
-	166,
-	9,
 	0,
 	14,
 	23,
 	111,
 	0,
 	111,
-	1455,
-	1455,
-	1415,
-	1432,
-	1432,
+	1448,
+	1448,
+	1408,
+	1425,
+	1425,
 	186,
-	1434,
-	186,
-	186,
+	1427,
 	186,
 	186,
 	186,
 	186,
 	186,
 	186,
+	186,
+	186,
+	1462,
+	1463,
+	1463,
+	1463,
+	1464,
+	1467,
+	1468,
+	1472,
+	1472,
+	1473,
+	1473,
+	1672,
+	1463,
+	1463,
+	1448,
+	1673,
+	1472,
+	1472,
+	1449,
+	1448,
+	1444,
+	1449,
+	1448,
+	1449,
+	1448,
+	1449,
+	1448,
+	1448,
+	1444,
+	1672,
+	1672,
+	1672,
+	1449,
+	1448,
+	1458,
+	1672,
+	1463,
+	1463,
+	1462,
+	1463,
+	1463,
+	1463,
+	1672,
+	1672,
+	1458,
+	1448,
+	1448,
+	1672,
+	1673,
+	1470,
+	1674,
+	1673,
+	1672,
+	1463,
+	1463,
+	1463,
+	1449,
+	1675,
+	1448,
+	1676,
+	1449,
+	1449,
+	1449,
+	1444,
+	1412,
+	110,
+	110,
+	110,
+	643,
+	1487,
+	110,
+	1678,
+	1678,
+	0,
+	0,
+	0,
+	152,
+	1441,
+	0,
+	3,
+	3,
+	26,
+	23,
+	23,
+	23,
+	23,
+	3,
+	23,
+	14,
+	27,
+	27,
+	27,
+	27,
+	27,
+	27,
+	27,
+	27,
+	27,
+	27,
+	28,
+	28,
+	28,
+	28,
+	28,
+	28,
+	28,
+	28,
+	28,
+	28,
+	28,
+	28,
+	28,
+	28,
+	28,
+	14,
+	14,
+	14,
+	-1,
+	-1,
+	-1,
+	-1,
+	163,
+	9,
+	166,
+	9,
 	23,
 	671,
 	287,
@@ -2756,17 +2835,6 @@ static const int32_t s_InvokerIndices[767] =
 	23,
 	671,
 	287,
-	1469,
-	1470,
-	1470,
-	1470,
-	1471,
-	1474,
-	1475,
-	1479,
-	1479,
-	1480,
-	1480,
 	23,
 	1028,
 	23,
@@ -2776,9 +2844,9 @@ static const int32_t s_InvokerIndices[767] =
 	23,
 	1028,
 	23,
-	1175,
+	1171,
 	23,
-	1175,
+	1171,
 	23,
 	1028,
 	23,
@@ -2795,13 +2863,6 @@ static const int32_t s_InvokerIndices[767] =
 	23,
 	1028,
 	1029,
-	1681,
-	1470,
-	1470,
-	1455,
-	1682,
-	1479,
-	1479,
 	23,
 	1036,
 	23,
@@ -2823,10 +2884,6 @@ static const int32_t s_InvokerIndices[767] =
 	23,
 	1028,
 	1029,
-	1456,
-	1455,
-	1451,
-	1456,
 	23,
 	1012,
 	1013,
@@ -2836,48 +2893,7 @@ static const int32_t s_InvokerIndices[767] =
 	23,
 	1012,
 	1013,
-	1455,
-	1456,
-	1455,
-	1456,
-	1455,
-	1455,
-	1451,
-	1681,
-	1681,
-	1681,
-	1456,
-	1455,
-	1465,
-	1681,
-	1470,
-	1470,
-	1469,
-	1470,
-	1470,
-	1470,
-	1681,
-	1681,
-	1465,
-	1455,
-	1455,
-	1681,
-	1682,
-	1477,
-	1683,
-	1682,
-	1681,
-	1470,
-	1470,
-	1470,
-	1456,
-	1684,
-	1455,
-	1685,
-	1456,
-	1456,
-	1456,
-	1686,
+	1677,
 	23,
 	671,
 	287,
@@ -3002,22 +3018,6 @@ static const int32_t s_InvokerIndices[767] =
 	23,
 	1012,
 	1013,
-	1451,
-	1419,
-	110,
-	110,
-	110,
-	643,
-	1494,
-	110,
-	1687,
-	1687,
-	0,
-	0,
-	0,
-	152,
-	1448,
-	0,
 	23,
 	1036,
 	1052,
@@ -3048,45 +3048,46 @@ static const int32_t s_InvokerIndices[767] =
 	848,
 	102,
 	26,
-	3,
-	3,
-	1567,
+	1560,
 	109,
 	109,
-	1688,
+	1679,
+	3,
+	23,
+	9,
 };
 static const Il2CppTokenRangePair s_rgctxIndices[7] = 
 {
-	{ 0x02000016, { 15, 2 } },
-	{ 0x02000017, { 17, 3 } },
-	{ 0x060000E7, { 0, 2 } },
-	{ 0x060000E8, { 2, 2 } },
-	{ 0x060000E9, { 4, 2 } },
-	{ 0x060000ED, { 6, 4 } },
-	{ 0x060000EE, { 10, 5 } },
+	{ 0x02000029, { 15, 2 } },
+	{ 0x0200002A, { 17, 3 } },
+	{ 0x060000DF, { 0, 2 } },
+	{ 0x060000E0, { 2, 2 } },
+	{ 0x060000E1, { 4, 2 } },
+	{ 0x060000E5, { 6, 4 } },
+	{ 0x060000E6, { 10, 5 } },
 };
 static const Il2CppRGCTXDefinition s_rgctxValues[20] = 
 {
-	{ (Il2CppRGCTXDataType)1, 8683 },
-	{ (Il2CppRGCTXDataType)2, 8683 },
-	{ (Il2CppRGCTXDataType)1, 8684 },
-	{ (Il2CppRGCTXDataType)2, 8684 },
-	{ (Il2CppRGCTXDataType)1, 8685 },
-	{ (Il2CppRGCTXDataType)2, 8685 },
-	{ (Il2CppRGCTXDataType)2, 9212 },
-	{ (Il2CppRGCTXDataType)3, 8484 },
-	{ (Il2CppRGCTXDataType)3, 8485 },
-	{ (Il2CppRGCTXDataType)1, 8687 },
-	{ (Il2CppRGCTXDataType)2, 9213 },
-	{ (Il2CppRGCTXDataType)3, 8486 },
-	{ (Il2CppRGCTXDataType)3, 8487 },
-	{ (Il2CppRGCTXDataType)1, 8689 },
-	{ (Il2CppRGCTXDataType)1, 8690 },
-	{ (Il2CppRGCTXDataType)2, 8708 },
+	{ (Il2CppRGCTXDataType)1, 13681 },
+	{ (Il2CppRGCTXDataType)2, 13681 },
+	{ (Il2CppRGCTXDataType)1, 13682 },
+	{ (Il2CppRGCTXDataType)2, 13682 },
+	{ (Il2CppRGCTXDataType)1, 13683 },
+	{ (Il2CppRGCTXDataType)2, 13683 },
+	{ (Il2CppRGCTXDataType)2, 14161 },
 	{ (Il2CppRGCTXDataType)3, 8488 },
-	{ (Il2CppRGCTXDataType)2, 8712 },
 	{ (Il2CppRGCTXDataType)3, 8489 },
-	{ (Il2CppRGCTXDataType)2, 8713 },
+	{ (Il2CppRGCTXDataType)1, 13685 },
+	{ (Il2CppRGCTXDataType)2, 14162 },
+	{ (Il2CppRGCTXDataType)3, 8490 },
+	{ (Il2CppRGCTXDataType)3, 8491 },
+	{ (Il2CppRGCTXDataType)1, 13687 },
+	{ (Il2CppRGCTXDataType)1, 13688 },
+	{ (Il2CppRGCTXDataType)2, 13706 },
+	{ (Il2CppRGCTXDataType)3, 8492 },
+	{ (Il2CppRGCTXDataType)2, 13710 },
+	{ (Il2CppRGCTXDataType)3, 8493 },
+	{ (Il2CppRGCTXDataType)2, 13711 },
 };
 extern const Il2CppCodeGenModule g_AssemblyU2DCSharpU2DfirstpassCodeGenModule;
 const Il2CppCodeGenModule g_AssemblyU2DCSharpU2DfirstpassCodeGenModule = 

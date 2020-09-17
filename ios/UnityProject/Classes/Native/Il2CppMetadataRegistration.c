@@ -1,4 +1,5 @@
-﻿#include "pch-c.h"
+﻿#include "il2cpp-config.h"
+
 #ifndef _MSC_VER
 # include <alloca.h>
 #else
@@ -30,20 +31,20 @@ extern void** const g_MetadataUsages[];
 extern const Il2CppMetadataRegistration g_MetadataRegistration;
 const Il2CppMetadataRegistration g_MetadataRegistration = 
 {
-	954,
+	5717,
 	s_Il2CppGenericTypes,
-	720,
+	999,
 	g_Il2CppGenericInstTable,
-	7922,
+	7923,
 	s_Il2CppGenericMethodFunctions,
-	9451,
+	14203,
 	g_Il2CppTypeTable,
-	8490,
+	8494,
 	g_Il2CppMethodSpecTable,
-	2696,
+	2686,
 	g_FieldOffsetTable,
-	2696,
+	2686,
 	g_Il2CppTypeDefinitionSizesTable,
-	9501,
+	9474,
 	g_MetadataUsages,
 };

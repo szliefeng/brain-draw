@@ -1,5 +1,6 @@
 #pragma once
 
+#include <assert.h>
 #include <stddef.h> // ptrdiff_t
 
 #if defined(__aarch64__) && defined(__arm__)
@@ -70,6 +71,10 @@
 #else
 #define IL2CPP_TARGET_OSX 1
 #define IL2CPP_PLATFORM_SUPPORTS_SYSTEM_CERTIFICATES 1
+#endif
+
+#if TARGET_OS_TV || TARGET_TVOS_SIMULATOR
+#define IL2CPP_TARGET_TVOS 1
 #endif
 
 #define IL2CPP_PLATFORM_SUPPORTS_CUSTOM_SECTIONS (!(IL2CPP_TARGET_IOS && IL2CPP_TARGET_ARMV7) && !IL2CPP_MONO_DEBUGGER)
@@ -145,6 +150,10 @@
 #define IL2CPP_TARGET_IOS 0
 #endif
 
+#ifndef IL2CPP_TARGET_TVOS
+#define IL2CPP_TARGET_TVOS 0
+#endif
+
 #ifndef IL2CPP_TARGET_OSX
 #define IL2CPP_TARGET_OSX 0
 #endif
@@ -215,6 +224,17 @@
 
 #ifndef IL2CPP_DEBUG
 #define IL2CPP_DEBUG 0
+#endif
+
+#if !IL2CPP_DEBUG
+#define IL2CPP_ASSERT(expr) (void(0))
+#elif IL2CPP_TARGET_WINDOWS || IL2CPP_TARGET_XBOXONE || IL2CPP_TARGET_WINRT
+#include <crtdbg.h>
+#define IL2CPP_ASSERT(expr) \
+    _ASSERTE(expr)
+#else
+#define IL2CPP_ASSERT(expr) \
+    assert(expr)
 #endif
 
 #ifndef IL2CPP_PLATFORM_SUPPORTS_CPU_INFO

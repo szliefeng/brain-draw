@@ -13,10 +13,8 @@
 #include "UnityInterface.h"
 
 #ifndef __OBJC__
-    #if defined(__cplusplus)
-        #include "pch-cpp.hpp"
-    #else
-        #include "pch-c.h"
+    #if USE_IL2CPP_PCH
+        #include "il2cpp_precompiled_header.h"
     #endif
 #endif
 

@@ -1,4 +1,5 @@
-﻿#include "pch-c.h"
+﻿#include "il2cpp-config.h"
+
 #ifndef _MSC_VER
 # include <alloca.h>
 #else
@@ -20,24 +21,24 @@ IL2CPP_EXTERN_C_END
 
 
 // 0x00000001 System.String UnityEngine.JsonUtility::ToJsonInternal(System.Object,System.Boolean)
-extern void JsonUtility_ToJsonInternal_mDAAB37A1A4B7452DD48256B6884A11FB8E48B38D ();
+extern void JsonUtility_ToJsonInternal_m9BE2809ED2EE4486F4636C638F60342849ED9C7D (void);
 // 0x00000002 System.Object UnityEngine.JsonUtility::FromJsonInternal(System.String,System.Object,System.Type)
-extern void JsonUtility_FromJsonInternal_m7353836E98A52C702E713DBE5E9C431BD8EC830A ();
+extern void JsonUtility_FromJsonInternal_mE4EF48FC77B4B25155BB039E477D4181E9E55E69 (void);
 // 0x00000003 System.String UnityEngine.JsonUtility::ToJson(System.Object)
-extern void JsonUtility_ToJson_mF4F097C9AEC7699970E3E7E99EF8FF2F44DA1B5C ();
+extern void JsonUtility_ToJson_m588D3BCFA6FC7FA342FC221D4CB02729E901E573 (void);
 // 0x00000004 System.String UnityEngine.JsonUtility::ToJson(System.Object,System.Boolean)
-extern void JsonUtility_ToJson_m624247F6B1FDBD1B02C133B4878E4F3C8CEA30DA ();
+extern void JsonUtility_ToJson_m7726F8B90F5F4049147B9463CC08672A29B603FA (void);
 // 0x00000005 T UnityEngine.JsonUtility::FromJson(System.String)
 // 0x00000006 System.Object UnityEngine.JsonUtility::FromJson(System.String,System.Type)
-extern void JsonUtility_FromJson_m81FC2A7DCB9231E8E201EAD8E160F921B1D2E25C ();
+extern void JsonUtility_FromJson_mD891C9EDB2D0B95536CD2A3F2BEFF3DCFEE30A45 (void);
 static Il2CppMethodPointer s_methodPointers[6] = 
 {
-	JsonUtility_ToJsonInternal_mDAAB37A1A4B7452DD48256B6884A11FB8E48B38D,
-	JsonUtility_FromJsonInternal_m7353836E98A52C702E713DBE5E9C431BD8EC830A,
-	JsonUtility_ToJson_mF4F097C9AEC7699970E3E7E99EF8FF2F44DA1B5C,
-	JsonUtility_ToJson_m624247F6B1FDBD1B02C133B4878E4F3C8CEA30DA,
+	JsonUtility_ToJsonInternal_m9BE2809ED2EE4486F4636C638F60342849ED9C7D,
+	JsonUtility_FromJsonInternal_mE4EF48FC77B4B25155BB039E477D4181E9E55E69,
+	JsonUtility_ToJson_m588D3BCFA6FC7FA342FC221D4CB02729E901E573,
+	JsonUtility_ToJson_m7726F8B90F5F4049147B9463CC08672A29B603FA,
 	NULL,
-	JsonUtility_FromJson_m81FC2A7DCB9231E8E201EAD8E160F921B1D2E25C,
+	JsonUtility_FromJson_mD891C9EDB2D0B95536CD2A3F2BEFF3DCFEE30A45,
 };
 static const int32_t s_InvokerIndices[6] = 
 {
@@ -54,8 +55,8 @@ static const Il2CppTokenRangePair s_rgctxIndices[1] =
 };
 static const Il2CppRGCTXDefinition s_rgctxValues[2] = 
 {
-	{ (Il2CppRGCTXDataType)1, 7046 },
-	{ (Il2CppRGCTXDataType)2, 7046 },
+	{ (Il2CppRGCTXDataType)1, 12154 },
+	{ (Il2CppRGCTXDataType)2, 12154 },
 };
 extern const Il2CppCodeGenModule g_UnityEngine_JSONSerializeModuleCodeGenModule;
 const Il2CppCodeGenModule g_UnityEngine_JSONSerializeModuleCodeGenModule = 

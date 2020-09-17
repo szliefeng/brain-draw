@@ -4,8 +4,6 @@
   <dict>
     <key>CADisableMinimumFrameDuration</key>
     <false />
-    <key>CFBundleAllowMixedLocalizations</key>
-    <true />
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
@@ -23,7 +21,7 @@
     <key>CFBundleShortVersionString</key>
     <string>0.1</string>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>0</string>
     <key>LSRequiresIPhoneOS</key>
     <true />
     <key>NSAppTransportSecurity</key>
@@ -43,8 +41,9 @@
     <false />
     <key>UIRequiredDeviceCapabilities</key>
     <array>
-      <string>arm64</string>
+      <string>armv7</string>
       <string>metal</string>
+      <string>arm64</string>
     </array>
     <key>UIRequiresFullScreen</key>
     <true />
