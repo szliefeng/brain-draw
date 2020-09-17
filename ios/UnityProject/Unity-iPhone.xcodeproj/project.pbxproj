@@ -8,93 +8,90 @@
 
 /* Begin PBXBuildFile section */
 		00000000008063A1000160D3 /* libiPhone-lib.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D8A1C72A0E8063A1000160D3 /* libiPhone-lib.a */; };
-		001B4B90A00E53B134A4A776 /* mscorlib.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C57842FCBF9B9A3C65FE32AA /* mscorlib.cpp */; };
-		023947C39E510420A5097C3F /* System.Xml.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CC1547FDB894934CC931B2D3 /* System.Xml.cpp */; };
-		03C64891B9FF1FE84AE04B13 /* netstandard.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B79C4912A82B903C00A00433 /* netstandard.cpp */; };
-		046E4B008FFEB1642BE3D8ED /* UnityEngine.SharedInternalsModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7AF24C97833F0C4E6EB6C8AE /* UnityEngine.SharedInternalsModule.cpp */; };
-		08644A0EB7FC77C386F6901E /* LeanCommon.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 30B5499DB069B3FFBE7A22BA /* LeanCommon.cpp */; };
-		0A534CAA9EE6F722E1563D2D /* System.Configuration_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = D1B8408EA64C4A581656CB53 /* System.Configuration_CodeGen.c */; };
-		11E34F179B528FB08A7EEA68 /* UnityEngine_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 29A540DEB3B0A84CD9E9847D /* UnityEngine_CodeGen.c */; };
-		12CB486188C2F60D49E93930 /* libil2cpp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AF194DB7A7A47597382BE199 /* libil2cpp.a */; };
-		15EA44DAB7E9A7D6407E1E24 /* Mono.Security_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 09214B5D872B5A26EAB5D530 /* Mono.Security_CodeGen.c */; };
-		17BD4283B924C6A750A0226B /* Il2CppInvokerTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6E3E4650A5EA3ED7E53800C8 /* Il2CppInvokerTable.cpp */; };
-		19AB4C2790C7B06F55F6901C /* UnityEngine.AudioModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E8240F48AEC8481B274F475 /* UnityEngine.AudioModule.cpp */; };
-		19D045E59F07CFF956AB4AD3 /* LeanLocalization_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 9BAC4D5A9E6E120C4607DD8D /* LeanLocalization_CodeGen.c */; };
-		1F004051AA1254BBEE95F6F1 /* Il2CppMetadataRegistration.c in Sources */ = {isa = PBXBuildFile; fileRef = D1464E10B3CBECB69BA2FCFA /* Il2CppMetadataRegistration.c */; };
-		22C74C42B83774C6CC21D080 /* Il2CppCompilerCalculateTypeValues1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E1B044B9947FA2A9E3F9A4B4 /* Il2CppCompilerCalculateTypeValues1.cpp */; };
-		28DB47A29F49DE43B473292C /* mscorlib9.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D6524FB182F4930EC75BE1EE /* mscorlib9.cpp */; };
-		2A6C4130B9C2620D2B9488D4 /* Assembly-CSharp-firstpass_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 2AE64322BAE8A7A0B0221FB3 /* Assembly-CSharp-firstpass_CodeGen.c */; };
-		2ACC424FA153F03B93D2DE13 /* UnityEngine.IMGUIModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4E8C4B959AC4C082B1A02B23 /* UnityEngine.IMGUIModule.cpp */; };
-		2AED4426B37DB8BCCE22D79D /* Il2CppReversePInvokeWrapperTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6EA64588AD6D99E740A244AC /* Il2CppReversePInvokeWrapperTable.cpp */; };
-		2AEF472B994D52D5E651C3BB /* Generics8.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DE1A453A923FBA81DDC00F0C /* Generics8.cpp */; };
-		33DB4B7B98C68C980A26B4B4 /* Mono.Security.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E4D14672A3EEB87036A5D676 /* Mono.Security.cpp */; };
-		34154E3CB6A13CE80DAF1A55 /* UnityICallRegistration.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8BF34ADA9E6482DECC546A30 /* UnityICallRegistration.cpp */; };
-		3833482F88D2CCB24698FAE5 /* UnityEngine.AndroidJNIModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = B04240F4979A4D13CB98B8E9 /* UnityEngine.AndroidJNIModule_CodeGen.c */; };
-		397F4CCABF3795909D089DAF /* Il2CppMetadataUsage.c in Sources */ = {isa = PBXBuildFile; fileRef = 09A04DD3974E785B50DEEC23 /* Il2CppMetadataUsage.c */; };
-		3BDD4B809368C8DD1941363F /* GenericMethods2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 70F64FEF88B7FA6C25137E65 /* GenericMethods2.cpp */; };
-		3D1141D9B62558640BF04FBB /* UnityEngine.PhysicsModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 768D4FBFB30EB8F4924BE7DA /* UnityEngine.PhysicsModule.cpp */; };
-		3F76427DAF696DCE908E01FE /* Generics3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 92FA4A23871FE195109FAEC8 /* Generics3.cpp */; };
-		42DE41F1873A450ACE2F5FB3 /* LaunchScreen-iPhoneLandscape.png in Resources */ = {isa = PBXBuildFile; fileRef = ACAF4E9686DC981F88EF8E6A /* LaunchScreen-iPhoneLandscape.png */; };
-		44334C58B88B34E7C00D839F /* mscorlib5.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 317047C58A5C9847B2815217 /* mscorlib5.cpp */; };
-		46F9404588F8983A5B93D164 /* LeanCommon_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 2FE04FBB8CFC4F25982B5ED1 /* LeanCommon_CodeGen.c */; };
-		47CE440BA4A14C2F66D7628F /* Il2CppGenericComDefinitions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7E264690B6C0A28F83C863A6 /* Il2CppGenericComDefinitions.cpp */; };
-		487D4E3383F30E183FCD089F /* GenericMethods3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F48F4B5B9CEC7F66186E4782 /* GenericMethods3.cpp */; };
-		4B684C7697C05AC9208A3A07 /* UnityEngine.InputLegacyModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = F34143EBBBA1C4D39B9AC9D2 /* UnityEngine.InputLegacyModule_CodeGen.c */; };
-		4BC74F23BF71FB714B65E706 /* Generics9.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7CEE408FA3149331C336F910 /* Generics9.cpp */; };
-		4C0E4C45A677BC157169C35F /* LaunchScreen-iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = EDCA46B882B8655783A5CCA7 /* LaunchScreen-iPad.storyboard */; };
-		4E384F5F98AF293F6FE194EA /* UnityClassRegistration.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E98943118D3FF6FF01BAD4A5 /* UnityClassRegistration.cpp */; };
-		4EDE472DBFED60929600630F /* mscorlib10.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 91D348AA9D632234B2491553 /* mscorlib10.cpp */; };
-		54BA4642BB2CCE1B21E7EF4D /* UnityEngine.GameCenterModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 40314369AA494BE381DE36E4 /* UnityEngine.GameCenterModule_CodeGen.c */; };
-		559A4D5687BC40DB49A7ECF3 /* LeanLocalization.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F78D473E823D10AE3A2F3EC2 /* LeanLocalization.cpp */; };
+		02094B0CBCEA0DD15073EF50 /* UnityEngine.UIModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FDA94D8D924798532508FECC /* UnityEngine.UIModule.cpp */; };
+		03064F8992B8E6B128ECA702 /* Generics8.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DD3048589A6E979DFC4CEFAD /* Generics8.cpp */; };
+		04CF45FC9FD3D8E22F22A106 /* GenericMethods1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 66FB46F1A8BE744F17880A96 /* GenericMethods1.cpp */; };
+		055B42689A7CCB9B4E40F0B6 /* System.Globalization.Extensions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6153401AA0D3F24238F44179 /* System.Globalization.Extensions.cpp */; };
+		061A4BB7B7EDBD3136B75F8D /* UnityEngine.ImageConversionModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D86D4444BEE91F2B28D89384 /* UnityEngine.ImageConversionModule.cpp */; };
+		067B40C0BCC2EC70E4A92736 /* Generics4.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F59446CB9D17BE3E92E320E0 /* Generics4.cpp */; };
+		0B724CFBB6286927C3648CD9 /* GenericMethods4.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 27A74BD6B47E497C89E1059C /* GenericMethods4.cpp */; };
+		0E754F68A2CB8B1E876FC762 /* UnityEngine.SharedInternalsModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 5E9A4E45BA54F35A17BEE3C7 /* UnityEngine.SharedInternalsModule_CodeGen.c */; };
+		0FA4490DB22B439C37717411 /* Assembly-CSharp-firstpass_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = F7DF487290EEF50F5661A176 /* Assembly-CSharp-firstpass_CodeGen.c */; };
+		115D42FE806BE547500685F4 /* Mono.Security_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 484E43F295670A33098BE03B /* Mono.Security_CodeGen.c */; };
+		11C949689120FE5B24A58123 /* System2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DB76433A89401AEAE494D4E5 /* System2.cpp */; };
+		13D142D393EAA61149AD513A /* Il2CppReversePInvokeWrapperTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 930143ABA13F6E5213683061 /* Il2CppReversePInvokeWrapperTable.cpp */; };
+		170841E6A3D06DA16549ED61 /* Il2CppCompilerCalculateTypeValuesTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 933A410A995D045BDE749905 /* Il2CppCompilerCalculateTypeValuesTable.cpp */; };
+		1A104F9B816A8F187ABB82EA /* UnityEngine.Physics2DModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 788B4D96B9D974C39FF989C8 /* UnityEngine.Physics2DModule_CodeGen.c */; };
+		1D294C3B9C53E1280521B809 /* mscorlib16.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B1A943D9AD4D5879B88CC5EE /* mscorlib16.cpp */; };
+		1DC041A4959C8DD00AA8229B /* UnityEngine.GameCenterModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = A8464AE58687D4F54D6EC615 /* UnityEngine.GameCenterModule_CodeGen.c */; };
+		1F4D4794964764C7CF992017 /* Mono.Security.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E1A84CA7BFFCDD908A254E01 /* Mono.Security.cpp */; };
+		20B6415692D9C6BA2EEBCC8A /* UnityEngine.InputLegacyModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = D9DE4A86AA5CCEAA50013347 /* UnityEngine.InputLegacyModule_CodeGen.c */; };
+		22C545F28B97A3724A9CD40A /* mscorlib3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 24B44ADD8FDFC8731FFC1FF9 /* mscorlib3.cpp */; };
+		25284FE7AC17B00A910A3E4D /* UnityEngine.AndroidJNIModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = F6194C18BF149E567B063ED4 /* UnityEngine.AndroidJNIModule_CodeGen.c */; };
+		267A463A8CD2E31C0394EB61 /* UnityEngine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 87F248C1A93F364950E02D22 /* UnityEngine.cpp */; };
+		27E444899127431BFBB5DAAF /* Generics.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0B1045E684875623B9888879 /* Generics.cpp */; };
+		293A4C63B8A4156D4E29DDC5 /* LeanLocalization.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A64845CA8D6BD3BA33803604 /* LeanLocalization.cpp */; };
+		2AB04AF1A4522D160205EE64 /* LeanLocalization_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 50444BEBBAB6FEE364391E3E /* LeanLocalization_CodeGen.c */; };
+		2B4742F6B94EEB4B9E8B0BA8 /* UnityEngine.IMGUIModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 51324A8792BF55AFA837BF13 /* UnityEngine.IMGUIModule_CodeGen.c */; };
+		2BDE4DCE947C3EFB4B4212C4 /* Assembly-CSharp-firstpass1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 471D4786B81C1AB273B82EBD /* Assembly-CSharp-firstpass1.cpp */; };
+		2C094455A27C257EE5263A6A /* UnityEngine.Physics2DModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6A464223BD320BC09A8D822E /* UnityEngine.Physics2DModule.cpp */; };
+		2DEE428A9258701488D6334F /* UnityEngine.ImageConversionModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 23644C6886777F8F6A6A3346 /* UnityEngine.ImageConversionModule_CodeGen.c */; };
+		2F604E88884FCE51E0F80986 /* LeanCommon.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 598E4566908DD34DFE820AEB /* LeanCommon.cpp */; };
+		33414C2A82A9F9315D03CDB8 /* UnityEngine.IMGUIModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3A5845C8B2D1F60A6B35DAFC /* UnityEngine.IMGUIModule.cpp */; };
+		34654069B21E0F34070B2726 /* netstandard_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 1E844E0180DAA8481F4CAB0D /* netstandard_CodeGen.c */; };
+		37724FB8A556C7E58348EC25 /* Assembly-CSharp_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 86714314BF3294FFAE62F3E0 /* Assembly-CSharp_CodeGen.c */; };
+		3AAF466F86B31E99107B7BD3 /* UnityEngine.AudioModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5C9D47DAADD0AC689A56F3BB /* UnityEngine.AudioModule.cpp */; };
+		3E954C4B84D750B499C70BE1 /* UnityEngine.JSONSerializeModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = AB2D49CAB1944D2D5C6F1899 /* UnityEngine.JSONSerializeModule_CodeGen.c */; };
+		3F2C40999AAAD01FF560D530 /* System.Xml_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = BFB84B0B8824F8C21586D02D /* System.Xml_CodeGen.c */; };
+		3FC147A5A4F59BAEA40B41E1 /* mscorlib15.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 318D4BED9CB74882A444C63B /* mscorlib15.cpp */; };
+		406E40BB85230AE4C3E973A1 /* UnityEngine.InputLegacyModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 758342BAAE2E3F786D8D6EC3 /* UnityEngine.InputLegacyModule.cpp */; };
+		436F44788325DE3A7B536E16 /* LaunchScreen-iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E642498AAD1AFE95B57801EF /* LaunchScreen-iPad.storyboard */; };
+		44614A5D8FFC6BA23C4AC48E /* GenericMethods.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 14D747C199999CB1C7C8C56F /* GenericMethods.cpp */; };
+		46CC4507A9F67C091AD8D011 /* UnityEngine.TextRenderingModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 265F4EE2B15C44B7A336DEA0 /* UnityEngine.TextRenderingModule_CodeGen.c */; };
+		47124689AC0BAC4DBF073C78 /* System.Globalization.Extensions_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 0F6946CBADA53D934D3E932A /* System.Globalization.Extensions_CodeGen.c */; };
+		483145A3A8BFC43EA9A0D271 /* Il2CppGenericComDefinitions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A6604E1BBA354888E07096CD /* Il2CppGenericComDefinitions.cpp */; };
+		48BD4BE8B09EF4F177F2BA9D /* mscorlib12.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C1EF46BC9B15357348037788 /* mscorlib12.cpp */; };
+		48F543DF904C31330E856658 /* mscorlib7.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B525430FB0EFB853482168B8 /* mscorlib7.cpp */; };
+		4AE44BF7993B738B8882341B /* mscorlib.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 943A4D52B6BE9FF9B6705D99 /* mscorlib.cpp */; };
+		4C204353AF2B5EC2199FFA43 /* Il2CppAttributes.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9B5944B59886D7CDA49A09E2 /* Il2CppAttributes.cpp */; };
+		4EA34F549ED0937634F0F67A /* UnityEngine.AndroidJNIModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D77B4014AB9457BFFA8824DC /* UnityEngine.AndroidJNIModule.cpp */; };
+		4FA04306B647A5721EC8F2EA /* mscorlib8.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E0F248349380159E2B78EA80 /* mscorlib8.cpp */; };
+		50BF4E9D90774ACFCA1095A6 /* UnityEngine.PhysicsModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = A8E84679AB4535032A565B20 /* UnityEngine.PhysicsModule_CodeGen.c */; };
 		5623C57617FDCB0800090B9E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1D30AB110D05D00D00671497 /* Foundation.framework */; };
 		5623C57717FDCB0800090B9E /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 830B5C100E5ED4C100C7819F /* UIKit.framework */; };
 		5623C57D17FDCB0900090B9E /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5623C57B17FDCB0900090B9E /* InfoPlist.strings */; };
 		5623C57F17FDCB0900090B9E /* Unity_iPhone_Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5623C57E17FDCB0900090B9E /* Unity_iPhone_Tests.m */; };
+		56734E16A2287C7BA99A2467 /* UnityEngine.SharedInternalsModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CCD545678F2C7F5E68B7DFC2 /* UnityEngine.SharedInternalsModule.cpp */; };
 		56C56C9817D6015200616839 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 56C56C9717D6015100616839 /* Images.xcassets */; };
-		5CBE4685BF1B695DAE1822E1 /* Il2CppCompilerCalculateTypeValuesTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F2714B6DA3505DC42FB7DBBE /* Il2CppCompilerCalculateTypeValuesTable.cpp */; };
-		5FA04EEC9AF2A4F012126534 /* Assembly-CSharp-firstpass.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 40244CFB8C37EB8736CB6438 /* Assembly-CSharp-firstpass.cpp */; };
-		600E42E396C9862348B227CA /* UnityEngine.AnimationModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 34E84700839164EC6E3F2AFE /* UnityEngine.AnimationModule_CodeGen.c */; };
-		60CC4F418BA07125EDB44924 /* System_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 871949628C8897CEBDDF0C90 /* System_CodeGen.c */; };
-		61504B329F33BDE86FB0A3F7 /* GameController.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB5A442983B3571126FB3F76 /* GameController.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
-		64C649C3A2AEF3572E352518 /* Il2CppGenericInstDefinitions.c in Sources */ = {isa = PBXBuildFile; fileRef = 385645B09FC3FE5264717987 /* Il2CppGenericInstDefinitions.c */; };
-		658B4D7D95167B23C3F9779A /* mscorlib12.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 806B4038BF98D83E6E0B273E /* mscorlib12.cpp */; };
-		668049E296FACBA2B6A6786A /* Assembly-CSharp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F78F420A8EB2CAB351173A90 /* Assembly-CSharp.cpp */; };
-		67C34191B70B8A02BF712182 /* mscorlib14.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7DCF4803B0929968BE974061 /* mscorlib14.cpp */; };
-		6832449AAE9ADFB98C084ED2 /* Il2CppCodeRegistration.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C71F4BE696C440BDD06F355C /* Il2CppCodeRegistration.cpp */; };
-		683C415FA770B97BB11ED063 /* mscorlib8.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F4324EE8B5DC98E3D28D52D2 /* mscorlib8.cpp */; };
-		68B34E0C84FC242B860C9B05 /* UnityEngine.UI2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 48FE4AF0BE32247F3E5EF54B /* UnityEngine.UI2.cpp */; };
-		699B47B0AE52145A4CCC0E37 /* System.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 355D4E0585C34F4D0C086B36 /* System.cpp */; };
-		69C3458F96F32750A1EF40D3 /* UnityEngine.TextRenderingModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = EEF94F9DBFECD903A3862C46 /* UnityEngine.TextRenderingModule_CodeGen.c */; };
-		6A5F40FEAA3AF1FD768A7973 /* UnityEngine.CoreModule1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B9B7441C96F98CB117A0915B /* UnityEngine.CoreModule1.cpp */; };
-		6C2347388D09863851218292 /* UnityEngine.UIModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = EABA40BCB026B5739522A40F /* UnityEngine.UIModule_CodeGen.c */; };
-		6CD54D48AFF5C236513922D4 /* UnityEngine.JSONSerializeModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0E8045E38AC439B8112C63D0 /* UnityEngine.JSONSerializeModule.cpp */; };
-		6DD84266B5BDD5890FCB550D /* System.Diagnostics.StackTrace_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 6A144557BC3EA4CC62E081C3 /* System.Diagnostics.StackTrace_CodeGen.c */; };
-		6E054516B8913285712B1DB1 /* Generics5.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AB364B73BFAA62E629BC1162 /* Generics5.cpp */; };
-		73644867B2735F035C6BFA2B /* LaunchScreen-iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4F0E436F858DF89E51DF7B1A /* LaunchScreen-iPhone.storyboard */; };
-		7649431D8F6F972342ECC5E5 /* UnityEngine.Physics2DModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 26F246C2B3C73F656CBAA502 /* UnityEngine.Physics2DModule.cpp */; };
-		77D0475E9D66321C2895F4BF /* Il2CppGenericMethodTable.c in Sources */ = {isa = PBXBuildFile; fileRef = 813E4CEC9838D7967816D10A /* Il2CppGenericMethodTable.c */; };
-		783944948C6C80CC63B1C161 /* UnityEngine.ImageConversionModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 2ED2486BBDBB8835F726CB76 /* UnityEngine.ImageConversionModule_CodeGen.c */; };
-		7B264D338AB311F47130CD4F /* UnityEngine.UIModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D8E344CDADCC1266B5562A30 /* UnityEngine.UIModule.cpp */; };
-		7BF04A66A1753E87C308D820 /* DOTween.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 759C4A119888FE9116AAD9BB /* DOTween.cpp */; };
-		7C1841BEBECA6BC2DF5871CE /* Il2CppTypeDefinitions.c in Sources */ = {isa = PBXBuildFile; fileRef = 799646F79953602BD8B0251D /* Il2CppTypeDefinitions.c */; };
-		7F2F44E794A623E915A5D684 /* System.Globalization.Extensions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1A354225BAF4BE5CD648F8DA /* System.Globalization.Extensions.cpp */; };
-		821542E2A64630B77036982B /* mscorlib3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33954DF295076FF70FD6B0C6 /* mscorlib3.cpp */; };
-		82C44ADF863B14991CC6F34E /* Il2CppGenericClassTable.c in Sources */ = {isa = PBXBuildFile; fileRef = 11904DF6888DFEC68D3C854F /* Il2CppGenericClassTable.c */; };
-		860D46D1B191EC447CB2DF4E /* GenericMethods.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DF2E457CBBA2C3551AF51FB3 /* GenericMethods.cpp */; };
+		576543939DCF184489237507 /* mscorlib5.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8D00429692044CEF5561EE20 /* mscorlib5.cpp */; };
+		58EF4F72A6D1C1D9D3EDBDA4 /* DOTween1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 02DE4DF7911A7BD74BB4F6B7 /* DOTween1.cpp */; };
+		592748DC9DCD6B6EDAB3F448 /* System1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = EC0E48B3882153363AD93084 /* System1.cpp */; };
+		5B264BA5AFD3101AD1C4B234 /* IUnityGraphics.h in Headers */ = {isa = PBXBuildFile; fileRef = D3A74F4DB7CFD4EA5405EE97 /* IUnityGraphics.h */; };
+		5FF949BD908278F99079747D /* UnityEngine.PhysicsModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 87D2412DB8E80512E89D90D1 /* UnityEngine.PhysicsModule.cpp */; };
+		66844723A8F5DC975A1BA144 /* mscorlib9.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7AC141ACA5539D8E2E17293F /* mscorlib9.cpp */; };
+		6795428B9466D07EBE4D8DA7 /* UnityEngine.CoreModule1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 01E84CBC9BC6BD4EE93458C7 /* UnityEngine.CoreModule1.cpp */; };
+		71A94D82953C2A17AB6C3E60 /* DOTween.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8E614A3E9348F553607B0845 /* DOTween.cpp */; };
+		727B41C79901B312A4F26EB8 /* Il2CppCodeRegistration.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8C8145CE8CAF0A5DFF1F87E1 /* Il2CppCodeRegistration.cpp */; };
+		768340888C0F458AF3ACD811 /* IUnityGraphicsMetal.h in Headers */ = {isa = PBXBuildFile; fileRef = 53C241EFA3B4B6B316F66CCB /* IUnityGraphicsMetal.h */; };
+		77C14694ACC6D08CEA84D1C3 /* DOTween2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BC5C4BB8BED3EC9877FF6B0C /* DOTween2.cpp */; };
+		7B134386A4F9C745B8CD758D /* UnityEngine.JSONSerializeModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5DC24401A12F366A0BE98870 /* UnityEngine.JSONSerializeModule.cpp */; };
+		7B634EDCA1791CC93DBFA44E /* Il2CppGenericMethodPointerTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D46943049742EA393EFF2BF3 /* Il2CppGenericMethodPointerTable.cpp */; };
+		7EEC4D0BA88A392CA6353AB0 /* Il2CppInteropDataTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A6DC4A4A820FF9CDA7A7DCE0 /* Il2CppInteropDataTable.cpp */; };
+		8221487B9E1238918FCED288 /* mscorlib10.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 07B4457D86E0189C35A18F97 /* mscorlib10.cpp */; };
+		843A42E184DDF450F3394903 /* Generics7.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5079458BA085147B33535A5B /* Generics7.cpp */; };
+		855A4B5D939E2B1EE806C1D2 /* UnityEngine.UIModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = F4B54029978397E77A54EDAA /* UnityEngine.UIModule_CodeGen.c */; };
 		862C245020AEC7AC006FB4AD /* UnityWebRequest.mm in Sources */ = {isa = PBXBuildFile; fileRef = 862C244F20AEC7AC006FB4AD /* UnityWebRequest.mm */; };
-		88C58AB025133A0200761369 /* Data in Resources */ = {isa = PBXBuildFile; fileRef = AA31BF961B55660D0013FB1B /* Data */; };
+		87554F8CA8A678862AFB7422 /* UnityEngine.AudioModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = EFCF4946BD208F1CFDDD452A /* UnityEngine.AudioModule_CodeGen.c */; };
+		88C58AC42513585C00761369 /* Data in Resources */ = {isa = PBXBuildFile; fileRef = AA31BF961B55660D0013FB1B /* Data */; };
 		8A20382D213D4B3C005E6C56 /* AVKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8A20382C213D4B3C005E6C56 /* AVKit.framework */; };
-		8B114384A336487BCA31D250 /* mscorlib1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4F3549E2BBC03C49E0B782DC /* mscorlib1.cpp */; };
-		8B7E4452B61319566CA6F2CF /* mscorlib7.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4CB942BAA4F76D2A0E200002 /* mscorlib7.cpp */; };
-		8D9441E2ABB7FA84717145DE /* Assembly-CSharp-firstpass1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A70840EE9B0F583952B0A860 /* Assembly-CSharp-firstpass1.cpp */; };
-		8DB54A7F9981010FE9B4F728 /* Generics1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1D74494BA5AD14D1B4851674 /* Generics1.cpp */; };
-		8FFD4AE19529717900FFF774 /* UnityEngine.UI_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = D8DE4DDEB95230A71CC050A5 /* UnityEngine.UI_CodeGen.c */; };
-		92C949AAA98DD5F8404EC8BC /* Generics7.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DEB14371BC08A8F1DD4DF175 /* Generics7.cpp */; };
-		931D47128394746FC0F71853 /* UnityEngine.GameCenterModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F7A94E78AA4FB7B48E91C1AF /* UnityEngine.GameCenterModule.cpp */; };
-		9461472DBB7D705F61339A98 /* UnityEngine.InputLegacyModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 831D4A128D3253400C79F5A3 /* UnityEngine.InputLegacyModule.cpp */; };
-		971345DE9850B1AEABEC1DA9 /* netstandard_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 4FE94D6B8937B964ADAA9F0A /* netstandard_CodeGen.c */; };
-		9A5F4FD0BF4DADAFE0605AE7 /* mscorlib11.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E6FF44EA8081DDBE5AA902E6 /* mscorlib11.cpp */; };
-		9CF342E2874C777DE5E8FD95 /* Il2CppAttributes.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 79C1445E919397D47CD2778A /* Il2CppAttributes.cpp */; };
+		8C554966A20E49F11B22F833 /* UnresolvedVirtualCallStubs.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5FD74705838AAF5F484944C2 /* UnresolvedVirtualCallStubs.cpp */; };
+		8C854E9BB039B2F3C0A0610A /* LaunchScreen-iPhoneLandscape.png in Resources */ = {isa = PBXBuildFile; fileRef = 6EAC48C3BF6B36552822D11D /* LaunchScreen-iPhoneLandscape.png */; };
+		91D246FCAB839A31B8CF6C5A /* UnityEngine.UI3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A06B4AAB9EEA54F98AA3E28A /* UnityEngine.UI3.cpp */; };
+		93AB42A485A723BC67091CEA /* mscorlib_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 5FDE40F4A85DAAEC5F645EB6 /* mscorlib_CodeGen.c */; };
+		94A441ED81B0E5A61DE42A54 /* DOTween_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 9B8C42028AFBD6409D43CC1A /* DOTween_CodeGen.c */; };
+		96B24A499DC735CE00F021D6 /* UnityEngine.CoreModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 35174B21BCA6B4DB758DB787 /* UnityEngine.CoreModule_CodeGen.c */; };
+		99414F4CBF4885C12F282EC9 /* System.Core.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AE814C4A9705B7C4ACF7568B /* System.Core.cpp */; };
+		9BF94556BEBC2A25CF9B3915 /* System.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 20214CEB9FCDD1F4D5379DD8 /* System.cpp */; };
 		9D0A618B21BFE7F30094DC33 /* libiconv.2.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 9D0A618A21BFE7F30094DC33 /* libiconv.2.tbd */; };
 		9D25ABA1213FB47800354C27 /* UnityFramework.h in Headers */ = {isa = PBXBuildFile; fileRef = 9D25AB9F213FB47800354C27 /* UnityFramework.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		9D25ABA5213FB47800354C27 /* UnityFramework.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 9D25AB9D213FB47800354C27 /* UnityFramework.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -165,59 +162,62 @@
 		9DC67E8821CBBED5005F9FA1 /* RenderPluginDelegate.h in Headers */ = {isa = PBXBuildFile; fileRef = 8A5C1490174E662D0006EB36 /* RenderPluginDelegate.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		9DC67E8921CBBEDF005F9FA1 /* LifeCycleListener.h in Headers */ = {isa = PBXBuildFile; fileRef = 8A292A9717992CE100409BA4 /* LifeCycleListener.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		9DFA7F9D21410F2E00C2880E /* main.mm in Sources */ = {isa = PBXBuildFile; fileRef = D82DCFBB0E8000A5005D6AD8 /* main.mm */; };
-		9F114CFF8FEF8C82C767D74E /* UnityEngine.UI3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4D924D6E94D315335F3CA5A3 /* UnityEngine.UI3.cpp */; };
-		A3B8429DBFCE2CF475610180 /* DOTween2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 42E749C8B8B836146A78EFC7 /* DOTween2.cpp */; };
-		A3F3411F9D16D92C2885DBFB /* LaunchScreen-iPad.png in Resources */ = {isa = PBXBuildFile; fileRef = 02694CA0B496985A5618FDD0 /* LaunchScreen-iPad.png */; };
-		A49E48BF9869A62D4BE84F43 /* Il2CppGenericMethodPointerTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B8C4479794022F1FD8DD441E /* Il2CppGenericMethodPointerTable.cpp */; };
-		A57B4A9D9CB7B0C13EF79EF4 /* Il2CppInteropDataTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5DC542D5B63E2ADF0588BE19 /* Il2CppInteropDataTable.cpp */; };
-		A8724A84B035BADC2B128322 /* System2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 42AC40C1AB8BE9EF1AE7CFE2 /* System2.cpp */; };
-		AC59402082684473CBF46B0C /* System.Configuration.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 00C24824A37FF5F23F672377 /* System.Configuration.cpp */; };
-		AD29450396A57AD6ED4A8270 /* UnityEngine.AudioModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 70E34FD49A385DC1CFA5E09C /* UnityEngine.AudioModule_CodeGen.c */; };
-		AE5A4983B8AB712E19D62085 /* UnityEngine.SharedInternalsModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = D31042D387D1329D8F2B3AD9 /* UnityEngine.SharedInternalsModule_CodeGen.c */; };
-		B62146A98112AE7472BAACC4 /* Assembly-CSharp_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = A5484CC39F75016F6A94FD63 /* Assembly-CSharp_CodeGen.c */; };
-		B632406898266EF0DAA90E4E /* mscorlib6.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DADF4F0FAC09AA592720D519 /* mscorlib6.cpp */; };
-		B716458388CD174BC5D32C44 /* UnityEngine.Physics2DModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 0D02496EA4E8F39E8A5C02D8 /* UnityEngine.Physics2DModule_CodeGen.c */; };
-		B7874AC68ECAD3648AD566F0 /* UnresolvedVirtualCallStubs.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 41014B75B487C309C17F012C /* UnresolvedVirtualCallStubs.cpp */; };
-		B89742299176DF7ADC9B22C4 /* mscorlib16.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5E0F4B0885157BB9F142F659 /* mscorlib16.cpp */; };
-		BA8247B3AB61BA2718120F5C /* UnityEngine.UI.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 93BA48418E514BD73E874E48 /* UnityEngine.UI.cpp */; };
-		BB3D41F7B10A7F3EFFFBAB11 /* Generics4.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 320043F397CFBB49893A8829 /* Generics4.cpp */; };
-		BCE9484AA6282183DDFA3A0F /* System.Xml_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = F9FF4FDEBBA3633E38FFBA1F /* System.Xml_CodeGen.c */; };
-		BD894A0997B6129484EB190B /* mscorlib15.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BE7C4732BFEB99C06DF654CA /* mscorlib15.cpp */; };
-		C1354CCE851300876E8664B3 /* UnityEngine.JSONSerializeModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = D1864CDF8ACE016DDC9607DC /* UnityEngine.JSONSerializeModule_CodeGen.c */; };
-		C16E479D9DA2241112676CA2 /* GenericMethods1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AE664DD2BA22C9AFE90A7366 /* GenericMethods1.cpp */; };
-		C5074DA18ACB00B657316191 /* IUnityGraphics.h in Headers */ = {isa = PBXBuildFile; fileRef = DED44F2B9C81800358674F4B /* IUnityGraphics.h */; };
-		CA4748C0B585F690C96E0786 /* System1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 067A495DB9E57DDBAA7ED3F3 /* System1.cpp */; };
-		CA504AA9B0CCF0ED66FC8F3C /* Generics6.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 039D47B0A90E9A680ABA2CA3 /* Generics6.cpp */; };
-		CA7047A8AF0B5A0301F654D2 /* System.Globalization.Extensions_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 30F9418788E32AF480403D2C /* System.Globalization.Extensions_CodeGen.c */; };
-		CBCE46988C59316605E219E6 /* mscorlib_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = E3444902BE2F67F9AE0EEC32 /* mscorlib_CodeGen.c */; };
-		CC614CFA8BE50CCF5F795BC2 /* Generics2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D9B84C6E80775B216D65C2B9 /* Generics2.cpp */; };
-		CDCE44B3A3EAC1BCC6FEED5C /* UnityEngine.AndroidJNIModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5DA146A9BB16A77169F67885 /* UnityEngine.AndroidJNIModule.cpp */; };
-		CDFC48D18D8B01E1CEB9B3E2 /* IUnityGraphicsMetal.h in Headers */ = {isa = PBXBuildFile; fileRef = 4AEB4C109B0410238683A270 /* IUnityGraphicsMetal.h */; };
-		CF514AB9938E926AD889DDAE /* UnityEngine.TextRenderingModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 02174C0290BB1E1892B809EC /* UnityEngine.TextRenderingModule.cpp */; };
-		D12846D2A1636EC0E45BE630 /* UnityEngine.UI1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6632486B8F64FAAD304BC7D0 /* UnityEngine.UI1.cpp */; };
-		D6BD4CEE8BA32CC8A893156D /* DOTween_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 39B54B6C99B6DCBAAA04BC8B /* DOTween_CodeGen.c */; };
-		D6E14E9EBB8FBB2D07A7BFB4 /* UnityEngine.CoreModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8B54441E987E375CA2B5D6E8 /* UnityEngine.CoreModule.cpp */; };
-		D72A4B998FB7DAAE603CCF3E /* UnityEngine.AnimationModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9E664AC6B10284AC7A0BE099 /* UnityEngine.AnimationModule.cpp */; };
-		D9584CEFB6D5133810D06933 /* mscorlib13.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9CF1454AA9488F10CCFC525E /* mscorlib13.cpp */; };
-		DE37479C8294067F1808F392 /* LaunchScreen-iPhonePortrait.png in Resources */ = {isa = PBXBuildFile; fileRef = 635C4840968ACDD8B2709CF4 /* LaunchScreen-iPhonePortrait.png */; };
-		DE6D46A59B1AC7ED71DB1C00 /* UnityEngine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 42C0408AB5C54E5219F2F1CB /* UnityEngine.cpp */; };
-		DEEF4DABA6341E8B401F3863 /* System.Core.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 60DC4AD5AE96D62B22A1C38D /* System.Core.cpp */; };
-		E1AF4BECA49DDD27EC92BF09 /* Il2CppGenericMethodDefinitions.c in Sources */ = {isa = PBXBuildFile; fileRef = 64E74CA0ADC6FC8F01542E13 /* Il2CppGenericMethodDefinitions.c */; };
-		E57141EF99C68E01F37893A7 /* UnityEngine.PhysicsModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 310F47B5B2633200BAB15C07 /* UnityEngine.PhysicsModule_CodeGen.c */; };
-		EABB46BA9B69C213A6664632 /* mscorlib4.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6BEF46D9BB834E59F187753D /* mscorlib4.cpp */; };
-		ECF148939CDAD486C2BF6B74 /* DOTween1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 62E741B2BF430AA20EC32F27 /* DOTween1.cpp */; };
-		ED6041A19B865FF8AC36C18C /* System.Core_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 27794D97A58DFE418A987264 /* System.Core_CodeGen.c */; };
-		EFE444C9BD633D166DD7C1B1 /* Il2CppCompilerCalculateTypeValues.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 50A54F218ADE25F6997EC3B8 /* Il2CppCompilerCalculateTypeValues.cpp */; };
-		F0984F34B3F9A95D3B7761D6 /* System.Diagnostics.StackTrace.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 93744B7A935180A62980C5FD /* System.Diagnostics.StackTrace.cpp */; };
-		F0A24C7887DD860EE86AADF5 /* IUnityInterface.h in Headers */ = {isa = PBXBuildFile; fileRef = 6E88453C995DBE87CB931780 /* IUnityInterface.h */; };
-		F18245168FA98A59596F112F /* Generics.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9844487C8779B79D868EDE3E /* Generics.cpp */; };
-		F19245DD8D3A044FB915E2E5 /* Generics10.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1C944042AF1C8025E7354A4D /* Generics10.cpp */; };
-		F6FA4AFD91A137FB62E202D7 /* UnityEngine.IMGUIModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 9745432292BDC1382CE553AD /* UnityEngine.IMGUIModule_CodeGen.c */; };
-		F9444C6E85F63721640AA830 /* mscorlib2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 80D24DCEB205728A97252121 /* mscorlib2.cpp */; };
-		FA0D4847BE84EE0C04FBAEA1 /* UnityEngine.ImageConversionModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 158F4004AA4614123F85CAC0 /* UnityEngine.ImageConversionModule.cpp */; };
-		FAC744E39401DF8B7C77890B /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 25074350B1C1C0B4798752CB /* Metal.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
-		FBDD4DEABD064166407E98BD /* UnityEngine.CoreModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 84E240D68116292708E21220 /* UnityEngine.CoreModule_CodeGen.c */; };
-		FE0343C1A6A5438D0AF5D0AA /* GenericMethods4.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 431841DC867B2ED78A262A22 /* GenericMethods4.cpp */; };
+		9F2043189F863DF54DA6D4CF /* Il2CppGenericClassTable.c in Sources */ = {isa = PBXBuildFile; fileRef = 3CF9485E88CBE7B391FAD732 /* Il2CppGenericClassTable.c */; };
+		A01341D3A0591886FF0AF06E /* GenericMethods3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2F5C4C548EA262E54BA0C00E /* GenericMethods3.cpp */; };
+		A1D54258A3E73403DDF062EE /* netstandard.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FC874BD6B0B77B8C03232035 /* netstandard.cpp */; };
+		A28942D5A0A65AC61CB97E26 /* GenericMethods2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8DDD4E129C67C4ABA13CD7EE /* GenericMethods2.cpp */; };
+		A42F41FE99140FEDC5767DBF /* UnityEngine.UI_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 652E48C48F5E12E2916BE274 /* UnityEngine.UI_CodeGen.c */; };
+		A6CF4977B38B46A1EC3A03CD /* UnityICallRegistration.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FFC0440CA9429FE43286152E /* UnityICallRegistration.cpp */; };
+		A78147D886AA2470374BACD6 /* Il2CppInvokerTable.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 663E4506AF9524A5A1D09592 /* Il2CppInvokerTable.cpp */; };
+		A8C4452EA23869E84C8C69BC /* Generics10.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0AB3435EB54D97F8F501D2A9 /* Generics10.cpp */; };
+		A9C14E50B5A563584E426949 /* GameController.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AE514D9B91B360EE719699D0 /* GameController.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
+		AAB04C328A91AC57C492F996 /* Generics2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3804441586A2BFC176D53E39 /* Generics2.cpp */; };
+		ABF24974893DF79C5BCA0412 /* System.Diagnostics.StackTrace.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2CF402C83D16C3F15446799 /* System.Diagnostics.StackTrace.cpp */; };
+		ADA14B16B5E80AB2DB02F94A /* System.Configuration.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A51B4AC39AD83933E21BFD6E /* System.Configuration.cpp */; };
+		ADF1486AA716154F959C1F22 /* Il2CppMetadataUsage.c in Sources */ = {isa = PBXBuildFile; fileRef = B9FF4F45A508CB4BBFFFB3C2 /* Il2CppMetadataUsage.c */; };
+		AF3941AABD4FDDFDB29F31BA /* UnityEngine.AnimationModule_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 355942309F47274ABB2071CA /* UnityEngine.AnimationModule_CodeGen.c */; };
+		AFEE442DAF1F14BC99DCEBFA /* mscorlib2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = ECF341B0B78BED50CA67AD66 /* mscorlib2.cpp */; };
+		B22D455AA886B7DC6449D563 /* mscorlib6.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B4F04DCE9432FD8909A5B1DE /* mscorlib6.cpp */; };
+		B2FD47D69EEA2C60A502A465 /* LaunchScreen-iPhonePortrait.png in Resources */ = {isa = PBXBuildFile; fileRef = 78EC400E929765DF3EC15858 /* LaunchScreen-iPhonePortrait.png */; };
+		B46E4A2CB4CFF516DC513248 /* Assembly-CSharp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 117047709BDECB7404417094 /* Assembly-CSharp.cpp */; };
+		B5664B3CB1DDA7B05F12ECB7 /* System_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 835B405DAF8F49A1B4BECCB6 /* System_CodeGen.c */; };
+		B9D64AB2834C7ADB1047EEF2 /* UnityEngine_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = C4454B169751A2F6CB75A392 /* UnityEngine_CodeGen.c */; };
+		BD10431C952DD29676BB26BE /* UnityEngine.UI1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C1F34129A4ACE1A91347A4AC /* UnityEngine.UI1.cpp */; };
+		BD924ABEAE53ADD5B962233D /* Il2CppGenericInstDefinitions.c in Sources */ = {isa = PBXBuildFile; fileRef = BCE546229D62E4E7110D8EC9 /* Il2CppGenericInstDefinitions.c */; };
+		C17E4045A78D79C65765E443 /* Generics3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 51A34687AD5805FF5718C100 /* Generics3.cpp */; };
+		C1C446CCB899A9714DBA4A21 /* mscorlib13.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 85A14669BB6C11A3DAE75AF0 /* mscorlib13.cpp */; };
+		C20C4A999DA260CF2BD67989 /* libil2cpp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 855E461AA7E91862E55C52DA /* libil2cpp.a */; };
+		C68C4AF9B41295E1ED89B260 /* UnityEngine.GameCenterModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F1DA418D9D35621398ECED06 /* UnityEngine.GameCenterModule.cpp */; };
+		C91741B5B1C330BEB80436C8 /* Generics5.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7F7F448295E9E7CEF83B8633 /* Generics5.cpp */; };
+		CB8D4608B00BF958D6C3DAB8 /* UnityEngine.UI.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B23A4E5E93C000AB946A562A /* UnityEngine.UI.cpp */; };
+		CBD84FB2B62FBD4783484199 /* UnityEngine.AnimationModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 53B0461587CF09A70F923605 /* UnityEngine.AnimationModule.cpp */; };
+		CC69456D873076D0552AE463 /* mscorlib11.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7B4C48DEA9457FEDE027EA4C /* mscorlib11.cpp */; };
+		CCCE4CF89E800608761E7E93 /* mscorlib1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0C4447E9B4292E831F8A50B5 /* mscorlib1.cpp */; };
+		CF5B445EA251458608A29A7F /* Il2CppGenericMethodDefinitions.c in Sources */ = {isa = PBXBuildFile; fileRef = 23B04AC7ADB8B161002079AE /* Il2CppGenericMethodDefinitions.c */; };
+		CFA74D888831016B05A447FC /* mscorlib14.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DA04930BEE2D1CFB38666AC /* mscorlib14.cpp */; };
+		CFEF4B998CCA13176426C9A7 /* UnityEngine.CoreModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C5B8421F858C189FEC227BA3 /* UnityEngine.CoreModule.cpp */; };
+		DC2F4127A05BC0B410E84737 /* UnityEngine.TextRenderingModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BE39484EBADE48D1076F0147 /* UnityEngine.TextRenderingModule.cpp */; };
+		DEA14EB192F269144D8A70A2 /* mscorlib4.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C3404063ADCEA4A8B32BE689 /* mscorlib4.cpp */; };
+		E025444A9B0F4BE1FAAE05C7 /* Il2CppCompilerCalculateTypeValues.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E7F841298D5E2655C3ED0540 /* Il2CppCompilerCalculateTypeValues.cpp */; };
+		E1854641B9EC92F1168A6BC3 /* LeanCommon_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = 074343A192A1A4158DBB3619 /* LeanCommon_CodeGen.c */; };
+		E3664A9B98EA36F0FA1BDB01 /* Generics1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 41D74C519AFFC9B97599B900 /* Generics1.cpp */; };
+		E3AF4DAF81A6C500A2317905 /* Il2CppTypeDefinitions.c in Sources */ = {isa = PBXBuildFile; fileRef = CC7F4197AD011E860A2BC7B2 /* Il2CppTypeDefinitions.c */; };
+		E53143A2A98DD5D62E1F7682 /* IUnityInterface.h in Headers */ = {isa = PBXBuildFile; fileRef = 62BB453DAF9DCB53D71015EF /* IUnityInterface.h */; };
+		E9F34D4CA8B5A13C0BE24877 /* Assembly-CSharp-firstpass.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 733A4998A839E83F38F242BB /* Assembly-CSharp-firstpass.cpp */; };
+		EB124EBDAABC30B55774681F /* System.Configuration_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = F19E4CCA9118A38969953390 /* System.Configuration_CodeGen.c */; };
+		ECFC4292A3964832F47AA933 /* UnityEngine.UI2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 71944CDA96A2C957F101D059 /* UnityEngine.UI2.cpp */; };
+		EF2F4ED1B401DA9866530DC8 /* UnityClassRegistration.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A02D43C29103CB0D1985A06E /* UnityClassRegistration.cpp */; };
+		F02F4B81A9FD57ED76619C3B /* Il2CppGenericMethodTable.c in Sources */ = {isa = PBXBuildFile; fileRef = EA5A4EDBAF286EC576E6A8D6 /* Il2CppGenericMethodTable.c */; };
+		F2614B47ACC351386882CACA /* System.Diagnostics.StackTrace_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = F34348CDBDB810797D130A24 /* System.Diagnostics.StackTrace_CodeGen.c */; };
+		F3C0457DB1A469102398FEEF /* System.Xml.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E15148509363638A0EF1D841 /* System.Xml.cpp */; };
+		F4594083B6C58503A5888B6B /* Il2CppCompilerCalculateTypeValues1.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A7E24494B7E0D83676B5287F /* Il2CppCompilerCalculateTypeValues1.cpp */; };
+		F48B42C1BEE908BDF557D326 /* LaunchScreen-iPad.png in Resources */ = {isa = PBXBuildFile; fileRef = 65024D0194E6BBE8F15FD78F /* LaunchScreen-iPad.png */; };
+		F4AF4CD1B07E1997918DB84D /* Generics9.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D46B442B84E6CDDFCBD4FD3F /* Generics9.cpp */; };
+		F53D485493DF6DF87412D2D4 /* Il2CppMetadataRegistration.c in Sources */ = {isa = PBXBuildFile; fileRef = B7154B56BDA23B73511DCDAF /* Il2CppMetadataRegistration.c */; };
+		F5994664AAEAB16209082B45 /* System.Core_CodeGen.c in Sources */ = {isa = PBXBuildFile; fileRef = D9E04A06A059EA9029AA7EE8 /* System.Core_CodeGen.c */; };
+		FA704C298D7DE84D52F8D2F0 /* LaunchScreen-iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B10F4042B668AEA7972A74A9 /* LaunchScreen-iPhone.storyboard */; };
+		FD3342F7AD476F2CC47FA040 /* Generics6.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B6CA4EF6B8C77A810D4B8D8D /* Generics6.cpp */; };
+		FFF148CB9C1ACBD2B3011430 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B9274983A9F42B8A820817E4 /* Metal.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -261,59 +261,45 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		00C24824A37FF5F23F672377 /* System.Configuration.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.Configuration.cpp; path = Classes/Native/System.Configuration.cpp; sourceTree = SOURCE_ROOT; };
-		02174C0290BB1E1892B809EC /* UnityEngine.TextRenderingModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.TextRenderingModule.cpp; path = Classes/Native/UnityEngine.TextRenderingModule.cpp; sourceTree = SOURCE_ROOT; };
-		02694CA0B496985A5618FDD0 /* LaunchScreen-iPad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LaunchScreen-iPad.png"; sourceTree = SOURCE_ROOT; };
-		039D47B0A90E9A680ABA2CA3 /* Generics6.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics6.cpp; path = Classes/Native/Generics6.cpp; sourceTree = SOURCE_ROOT; };
+		01E84CBC9BC6BD4EE93458C7 /* UnityEngine.CoreModule1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.CoreModule1.cpp; path = Classes/Native/UnityEngine.CoreModule1.cpp; sourceTree = SOURCE_ROOT; };
+		02DE4DF7911A7BD74BB4F6B7 /* DOTween1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = DOTween1.cpp; path = Classes/Native/DOTween1.cpp; sourceTree = SOURCE_ROOT; };
 		03F528621B447098000F4FB8 /* Il2CppOptions.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Il2CppOptions.cpp; sourceTree = "<group>"; };
-		067A495DB9E57DDBAA7ED3F3 /* System1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System1.cpp; path = Classes/Native/System1.cpp; sourceTree = SOURCE_ROOT; };
-		09214B5D872B5A26EAB5D530 /* Mono.Security_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Mono.Security_CodeGen.c; path = Classes/Native/Mono.Security_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		09A04DD3974E785B50DEEC23 /* Il2CppMetadataUsage.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppMetadataUsage.c; path = Classes/Native/Il2CppMetadataUsage.c; sourceTree = SOURCE_ROOT; };
-		0D02496EA4E8F39E8A5C02D8 /* UnityEngine.Physics2DModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.Physics2DModule_CodeGen.c; path = Classes/Native/UnityEngine.Physics2DModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		0E8045E38AC439B8112C63D0 /* UnityEngine.JSONSerializeModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.JSONSerializeModule.cpp; path = Classes/Native/UnityEngine.JSONSerializeModule.cpp; sourceTree = SOURCE_ROOT; };
-		11904DF6888DFEC68D3C854F /* Il2CppGenericClassTable.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppGenericClassTable.c; path = Classes/Native/Il2CppGenericClassTable.c; sourceTree = SOURCE_ROOT; };
-		158F4004AA4614123F85CAC0 /* UnityEngine.ImageConversionModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.ImageConversionModule.cpp; path = Classes/Native/UnityEngine.ImageConversionModule.cpp; sourceTree = SOURCE_ROOT; };
+		074343A192A1A4158DBB3619 /* LeanCommon_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = LeanCommon_CodeGen.c; path = Classes/Native/LeanCommon_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		07B4457D86E0189C35A18F97 /* mscorlib10.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib10.cpp; path = Classes/Native/mscorlib10.cpp; sourceTree = SOURCE_ROOT; };
+		0AB3435EB54D97F8F501D2A9 /* Generics10.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics10.cpp; path = Classes/Native/Generics10.cpp; sourceTree = SOURCE_ROOT; };
+		0B1045E684875623B9888879 /* Generics.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics.cpp; path = Classes/Native/Generics.cpp; sourceTree = SOURCE_ROOT; };
+		0C4447E9B4292E831F8A50B5 /* mscorlib1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib1.cpp; path = Classes/Native/mscorlib1.cpp; sourceTree = SOURCE_ROOT; };
+		0F6946CBADA53D934D3E932A /* System.Globalization.Extensions_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System.Globalization.Extensions_CodeGen.c; path = Classes/Native/System.Globalization.Extensions_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		117047709BDECB7404417094 /* Assembly-CSharp.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp.cpp"; path = "Classes/Native/Assembly-CSharp.cpp"; sourceTree = SOURCE_ROOT; };
+		14D747C199999CB1C7C8C56F /* GenericMethods.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = GenericMethods.cpp; path = Classes/Native/GenericMethods.cpp; sourceTree = SOURCE_ROOT; };
 		1859EA9A19214E7B0022C3D3 /* MetalHelper.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = MetalHelper.mm; sourceTree = "<group>"; };
-		1A354225BAF4BE5CD648F8DA /* System.Globalization.Extensions.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.Globalization.Extensions.cpp; path = Classes/Native/System.Globalization.Extensions.cpp; sourceTree = SOURCE_ROOT; };
-		1C944042AF1C8025E7354A4D /* Generics10.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics10.cpp; path = Classes/Native/Generics10.cpp; sourceTree = SOURCE_ROOT; };
 		1D30AB110D05D00D00671497 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		1D6058910D05DD3D006BFB54 /* Unity-Target-New.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = "Unity-Target-New.app"; path = BrainItOut.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		1D74494BA5AD14D1B4851674 /* Generics1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics1.cpp; path = Classes/Native/Generics1.cpp; sourceTree = SOURCE_ROOT; };
-		1E8240F48AEC8481B274F475 /* UnityEngine.AudioModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.AudioModule.cpp; path = Classes/Native/UnityEngine.AudioModule.cpp; sourceTree = SOURCE_ROOT; };
-		25074350B1C1C0B4798752CB /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
-		26F246C2B3C73F656CBAA502 /* UnityEngine.Physics2DModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.Physics2DModule.cpp; path = Classes/Native/UnityEngine.Physics2DModule.cpp; sourceTree = SOURCE_ROOT; };
-		27794D97A58DFE418A987264 /* System.Core_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System.Core_CodeGen.c; path = Classes/Native/System.Core_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		29A540DEB3B0A84CD9E9847D /* UnityEngine_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine_CodeGen.c; path = Classes/Native/UnityEngine_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		2AE64322BAE8A7A0B0221FB3 /* Assembly-CSharp-firstpass_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Assembly-CSharp-firstpass_CodeGen.c"; path = "Classes/Native/Assembly-CSharp-firstpass_CodeGen.c"; sourceTree = SOURCE_ROOT; };
-		2ED2486BBDBB8835F726CB76 /* UnityEngine.ImageConversionModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.ImageConversionModule_CodeGen.c; path = Classes/Native/UnityEngine.ImageConversionModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		2FE04FBB8CFC4F25982B5ED1 /* LeanCommon_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = LeanCommon_CodeGen.c; path = Classes/Native/LeanCommon_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		30B5499DB069B3FFBE7A22BA /* LeanCommon.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = LeanCommon.cpp; path = Classes/Native/LeanCommon.cpp; sourceTree = SOURCE_ROOT; };
-		30F9418788E32AF480403D2C /* System.Globalization.Extensions_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System.Globalization.Extensions_CodeGen.c; path = Classes/Native/System.Globalization.Extensions_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		310F47B5B2633200BAB15C07 /* UnityEngine.PhysicsModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.PhysicsModule_CodeGen.c; path = Classes/Native/UnityEngine.PhysicsModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		317047C58A5C9847B2815217 /* mscorlib5.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib5.cpp; path = Classes/Native/mscorlib5.cpp; sourceTree = SOURCE_ROOT; };
-		320043F397CFBB49893A8829 /* Generics4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics4.cpp; path = Classes/Native/Generics4.cpp; sourceTree = SOURCE_ROOT; };
-		33954DF295076FF70FD6B0C6 /* mscorlib3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib3.cpp; path = Classes/Native/mscorlib3.cpp; sourceTree = SOURCE_ROOT; };
-		34E84700839164EC6E3F2AFE /* UnityEngine.AnimationModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.AnimationModule_CodeGen.c; path = Classes/Native/UnityEngine.AnimationModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		355D4E0585C34F4D0C086B36 /* System.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.cpp; path = Classes/Native/System.cpp; sourceTree = SOURCE_ROOT; };
-		385645B09FC3FE5264717987 /* Il2CppGenericInstDefinitions.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppGenericInstDefinitions.c; path = Classes/Native/Il2CppGenericInstDefinitions.c; sourceTree = SOURCE_ROOT; };
-		39B54B6C99B6DCBAAA04BC8B /* DOTween_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = DOTween_CodeGen.c; path = Classes/Native/DOTween_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		40244CFB8C37EB8736CB6438 /* Assembly-CSharp-firstpass.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp-firstpass.cpp"; path = "Classes/Native/Assembly-CSharp-firstpass.cpp"; sourceTree = SOURCE_ROOT; };
-		40314369AA494BE381DE36E4 /* UnityEngine.GameCenterModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.GameCenterModule_CodeGen.c; path = Classes/Native/UnityEngine.GameCenterModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		41014B75B487C309C17F012C /* UnresolvedVirtualCallStubs.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnresolvedVirtualCallStubs.cpp; path = Classes/Native/UnresolvedVirtualCallStubs.cpp; sourceTree = SOURCE_ROOT; };
-		42AC40C1AB8BE9EF1AE7CFE2 /* System2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System2.cpp; path = Classes/Native/System2.cpp; sourceTree = SOURCE_ROOT; };
-		42C0408AB5C54E5219F2F1CB /* UnityEngine.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.cpp; path = Classes/Native/UnityEngine.cpp; sourceTree = SOURCE_ROOT; };
-		42E749C8B8B836146A78EFC7 /* DOTween2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = DOTween2.cpp; path = Classes/Native/DOTween2.cpp; sourceTree = SOURCE_ROOT; };
-		431841DC867B2ED78A262A22 /* GenericMethods4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = GenericMethods4.cpp; path = Classes/Native/GenericMethods4.cpp; sourceTree = SOURCE_ROOT; };
-		48FE4AF0BE32247F3E5EF54B /* UnityEngine.UI2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UI2.cpp; path = Classes/Native/UnityEngine.UI2.cpp; sourceTree = SOURCE_ROOT; };
-		4AEB4C109B0410238683A270 /* IUnityGraphicsMetal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = IUnityGraphicsMetal.h; path = Classes/Unity/IUnityGraphicsMetal.h; sourceTree = SOURCE_ROOT; };
-		4CB942BAA4F76D2A0E200002 /* mscorlib7.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib7.cpp; path = Classes/Native/mscorlib7.cpp; sourceTree = SOURCE_ROOT; };
-		4D924D6E94D315335F3CA5A3 /* UnityEngine.UI3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UI3.cpp; path = Classes/Native/UnityEngine.UI3.cpp; sourceTree = SOURCE_ROOT; };
+		1E844E0180DAA8481F4CAB0D /* netstandard_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = netstandard_CodeGen.c; path = Classes/Native/netstandard_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		20214CEB9FCDD1F4D5379DD8 /* System.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.cpp; path = Classes/Native/System.cpp; sourceTree = SOURCE_ROOT; };
+		23644C6886777F8F6A6A3346 /* UnityEngine.ImageConversionModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.ImageConversionModule_CodeGen.c; path = Classes/Native/UnityEngine.ImageConversionModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		23B04AC7ADB8B161002079AE /* Il2CppGenericMethodDefinitions.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppGenericMethodDefinitions.c; path = Classes/Native/Il2CppGenericMethodDefinitions.c; sourceTree = SOURCE_ROOT; };
+		24B44ADD8FDFC8731FFC1FF9 /* mscorlib3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib3.cpp; path = Classes/Native/mscorlib3.cpp; sourceTree = SOURCE_ROOT; };
+		265F4EE2B15C44B7A336DEA0 /* UnityEngine.TextRenderingModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.TextRenderingModule_CodeGen.c; path = Classes/Native/UnityEngine.TextRenderingModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		27A74BD6B47E497C89E1059C /* GenericMethods4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = GenericMethods4.cpp; path = Classes/Native/GenericMethods4.cpp; sourceTree = SOURCE_ROOT; };
+		2DA04930BEE2D1CFB38666AC /* mscorlib14.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib14.cpp; path = Classes/Native/mscorlib14.cpp; sourceTree = SOURCE_ROOT; };
+		2F5C4C548EA262E54BA0C00E /* GenericMethods3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = GenericMethods3.cpp; path = Classes/Native/GenericMethods3.cpp; sourceTree = SOURCE_ROOT; };
+		318D4BED9CB74882A444C63B /* mscorlib15.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib15.cpp; path = Classes/Native/mscorlib15.cpp; sourceTree = SOURCE_ROOT; };
+		35174B21BCA6B4DB758DB787 /* UnityEngine.CoreModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.CoreModule_CodeGen.c; path = Classes/Native/UnityEngine.CoreModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		355942309F47274ABB2071CA /* UnityEngine.AnimationModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.AnimationModule_CodeGen.c; path = Classes/Native/UnityEngine.AnimationModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		3804441586A2BFC176D53E39 /* Generics2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics2.cpp; path = Classes/Native/Generics2.cpp; sourceTree = SOURCE_ROOT; };
+		3A5845C8B2D1F60A6B35DAFC /* UnityEngine.IMGUIModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.IMGUIModule.cpp; path = Classes/Native/UnityEngine.IMGUIModule.cpp; sourceTree = SOURCE_ROOT; };
+		3CF9485E88CBE7B391FAD732 /* Il2CppGenericClassTable.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppGenericClassTable.c; path = Classes/Native/Il2CppGenericClassTable.c; sourceTree = SOURCE_ROOT; };
+		41D74C519AFFC9B97599B900 /* Generics1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics1.cpp; path = Classes/Native/Generics1.cpp; sourceTree = SOURCE_ROOT; };
+		471D4786B81C1AB273B82EBD /* Assembly-CSharp-firstpass1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp-firstpass1.cpp"; path = "Classes/Native/Assembly-CSharp-firstpass1.cpp"; sourceTree = SOURCE_ROOT; };
+		484E43F295670A33098BE03B /* Mono.Security_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Mono.Security_CodeGen.c; path = Classes/Native/Mono.Security_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		4E090A331F27884B0077B28D /* StoreReview.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = StoreReview.m; sourceTree = "<group>"; };
-		4E8C4B959AC4C082B1A02B23 /* UnityEngine.IMGUIModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.IMGUIModule.cpp; path = Classes/Native/UnityEngine.IMGUIModule.cpp; sourceTree = SOURCE_ROOT; };
-		4F0E436F858DF89E51DF7B1A /* LaunchScreen-iPhone.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "LaunchScreen-iPhone.storyboard"; sourceTree = SOURCE_ROOT; };
-		4F3549E2BBC03C49E0B782DC /* mscorlib1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib1.cpp; path = Classes/Native/mscorlib1.cpp; sourceTree = SOURCE_ROOT; };
-		4FE94D6B8937B964ADAA9F0A /* netstandard_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = netstandard_CodeGen.c; path = Classes/Native/netstandard_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		50A54F218ADE25F6997EC3B8 /* Il2CppCompilerCalculateTypeValues.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppCompilerCalculateTypeValues.cpp; path = Classes/Native/Il2CppCompilerCalculateTypeValues.cpp; sourceTree = SOURCE_ROOT; };
+		50444BEBBAB6FEE364391E3E /* LeanLocalization_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = LeanLocalization_CodeGen.c; path = Classes/Native/LeanLocalization_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		5079458BA085147B33535A5B /* Generics7.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics7.cpp; path = Classes/Native/Generics7.cpp; sourceTree = SOURCE_ROOT; };
+		51324A8792BF55AFA837BF13 /* UnityEngine.IMGUIModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.IMGUIModule_CodeGen.c; path = Classes/Native/UnityEngine.IMGUIModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		51A34687AD5805FF5718C100 /* Generics3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics3.cpp; path = Classes/Native/Generics3.cpp; sourceTree = SOURCE_ROOT; };
+		53B0461587CF09A70F923605 /* UnityEngine.AnimationModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.AnimationModule.cpp; path = Classes/Native/UnityEngine.AnimationModule.cpp; sourceTree = SOURCE_ROOT; };
+		53C241EFA3B4B6B316F66CCB /* IUnityGraphicsMetal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = IUnityGraphicsMetal.h; path = Classes/Unity/IUnityGraphicsMetal.h; sourceTree = SOURCE_ROOT; };
 		5623C57317FDCB0800090B9E /* Unity-iPhone Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Unity-iPhone Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5623C57A17FDCB0900090B9E /* Unity-iPhone Tests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Unity-iPhone Tests-Info.plist"; sourceTree = "<group>"; };
 		5623C57C17FDCB0900090B9E /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -327,49 +313,48 @@
 		56DBF99C15E3CDC9007A4A8D /* iPhone_Sensors.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = iPhone_Sensors.mm; sourceTree = "<group>"; };
 		56DBF99E15E3CE85007A4A8D /* iPhone_Sensors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iPhone_Sensors.h; sourceTree = "<group>"; };
 		56FD43950ED4745200FE3770 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
+		598E4566908DD34DFE820AEB /* LeanCommon.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = LeanCommon.cpp; path = Classes/Native/LeanCommon.cpp; sourceTree = SOURCE_ROOT; };
 		5BAD78601F2B5A59006103DE /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
-		5DA146A9BB16A77169F67885 /* UnityEngine.AndroidJNIModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.AndroidJNIModule.cpp; path = Classes/Native/UnityEngine.AndroidJNIModule.cpp; sourceTree = SOURCE_ROOT; };
-		5DC542D5B63E2ADF0588BE19 /* Il2CppInteropDataTable.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppInteropDataTable.cpp; path = Classes/Native/Il2CppInteropDataTable.cpp; sourceTree = SOURCE_ROOT; };
-		5E0F4B0885157BB9F142F659 /* mscorlib16.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib16.cpp; path = Classes/Native/mscorlib16.cpp; sourceTree = SOURCE_ROOT; };
-		60DC4AD5AE96D62B22A1C38D /* System.Core.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.Core.cpp; path = Classes/Native/System.Core.cpp; sourceTree = SOURCE_ROOT; };
-		62E741B2BF430AA20EC32F27 /* DOTween1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = DOTween1.cpp; path = Classes/Native/DOTween1.cpp; sourceTree = SOURCE_ROOT; };
-		635C4840968ACDD8B2709CF4 /* LaunchScreen-iPhonePortrait.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LaunchScreen-iPhonePortrait.png"; sourceTree = SOURCE_ROOT; };
-		64E74CA0ADC6FC8F01542E13 /* Il2CppGenericMethodDefinitions.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppGenericMethodDefinitions.c; path = Classes/Native/Il2CppGenericMethodDefinitions.c; sourceTree = SOURCE_ROOT; };
-		6632486B8F64FAAD304BC7D0 /* UnityEngine.UI1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UI1.cpp; path = Classes/Native/UnityEngine.UI1.cpp; sourceTree = SOURCE_ROOT; };
-		6A144557BC3EA4CC62E081C3 /* System.Diagnostics.StackTrace_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System.Diagnostics.StackTrace_CodeGen.c; path = Classes/Native/System.Diagnostics.StackTrace_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		6BEF46D9BB834E59F187753D /* mscorlib4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib4.cpp; path = Classes/Native/mscorlib4.cpp; sourceTree = SOURCE_ROOT; };
-		6E3E4650A5EA3ED7E53800C8 /* Il2CppInvokerTable.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppInvokerTable.cpp; path = Classes/Native/Il2CppInvokerTable.cpp; sourceTree = SOURCE_ROOT; };
-		6E88453C995DBE87CB931780 /* IUnityInterface.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = IUnityInterface.h; path = Classes/Unity/IUnityInterface.h; sourceTree = SOURCE_ROOT; };
-		6EA64588AD6D99E740A244AC /* Il2CppReversePInvokeWrapperTable.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppReversePInvokeWrapperTable.cpp; path = Classes/Native/Il2CppReversePInvokeWrapperTable.cpp; sourceTree = SOURCE_ROOT; };
-		70E34FD49A385DC1CFA5E09C /* UnityEngine.AudioModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.AudioModule_CodeGen.c; path = Classes/Native/UnityEngine.AudioModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		70F64FEF88B7FA6C25137E65 /* GenericMethods2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = GenericMethods2.cpp; path = Classes/Native/GenericMethods2.cpp; sourceTree = SOURCE_ROOT; };
-		759C4A119888FE9116AAD9BB /* DOTween.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = DOTween.cpp; path = Classes/Native/DOTween.cpp; sourceTree = SOURCE_ROOT; };
-		768D4FBFB30EB8F4924BE7DA /* UnityEngine.PhysicsModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.PhysicsModule.cpp; path = Classes/Native/UnityEngine.PhysicsModule.cpp; sourceTree = SOURCE_ROOT; };
-		799646F79953602BD8B0251D /* Il2CppTypeDefinitions.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppTypeDefinitions.c; path = Classes/Native/Il2CppTypeDefinitions.c; sourceTree = SOURCE_ROOT; };
-		79C1445E919397D47CD2778A /* Il2CppAttributes.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppAttributes.cpp; path = Classes/Native/Il2CppAttributes.cpp; sourceTree = SOURCE_ROOT; };
-		7AF24C97833F0C4E6EB6C8AE /* UnityEngine.SharedInternalsModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.SharedInternalsModule.cpp; path = Classes/Native/UnityEngine.SharedInternalsModule.cpp; sourceTree = SOURCE_ROOT; };
-		7CEE408FA3149331C336F910 /* Generics9.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics9.cpp; path = Classes/Native/Generics9.cpp; sourceTree = SOURCE_ROOT; };
-		7DCF4803B0929968BE974061 /* mscorlib14.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib14.cpp; path = Classes/Native/mscorlib14.cpp; sourceTree = SOURCE_ROOT; };
-		7E264690B6C0A28F83C863A6 /* Il2CppGenericComDefinitions.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppGenericComDefinitions.cpp; path = Classes/Native/Il2CppGenericComDefinitions.cpp; sourceTree = SOURCE_ROOT; };
+		5C9D47DAADD0AC689A56F3BB /* UnityEngine.AudioModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.AudioModule.cpp; path = Classes/Native/UnityEngine.AudioModule.cpp; sourceTree = SOURCE_ROOT; };
+		5DC24401A12F366A0BE98870 /* UnityEngine.JSONSerializeModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.JSONSerializeModule.cpp; path = Classes/Native/UnityEngine.JSONSerializeModule.cpp; sourceTree = SOURCE_ROOT; };
+		5E9A4E45BA54F35A17BEE3C7 /* UnityEngine.SharedInternalsModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.SharedInternalsModule_CodeGen.c; path = Classes/Native/UnityEngine.SharedInternalsModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		5FD74705838AAF5F484944C2 /* UnresolvedVirtualCallStubs.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnresolvedVirtualCallStubs.cpp; path = Classes/Native/UnresolvedVirtualCallStubs.cpp; sourceTree = SOURCE_ROOT; };
+		5FDE40F4A85DAAEC5F645EB6 /* mscorlib_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = mscorlib_CodeGen.c; path = Classes/Native/mscorlib_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		6153401AA0D3F24238F44179 /* System.Globalization.Extensions.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.Globalization.Extensions.cpp; path = Classes/Native/System.Globalization.Extensions.cpp; sourceTree = SOURCE_ROOT; };
+		62BB453DAF9DCB53D71015EF /* IUnityInterface.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = IUnityInterface.h; path = Classes/Unity/IUnityInterface.h; sourceTree = SOURCE_ROOT; };
+		65024D0194E6BBE8F15FD78F /* LaunchScreen-iPad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LaunchScreen-iPad.png"; sourceTree = SOURCE_ROOT; };
+		652E48C48F5E12E2916BE274 /* UnityEngine.UI_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.UI_CodeGen.c; path = Classes/Native/UnityEngine.UI_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		663E4506AF9524A5A1D09592 /* Il2CppInvokerTable.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppInvokerTable.cpp; path = Classes/Native/Il2CppInvokerTable.cpp; sourceTree = SOURCE_ROOT; };
+		66FB46F1A8BE744F17880A96 /* GenericMethods1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = GenericMethods1.cpp; path = Classes/Native/GenericMethods1.cpp; sourceTree = SOURCE_ROOT; };
+		6A464223BD320BC09A8D822E /* UnityEngine.Physics2DModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.Physics2DModule.cpp; path = Classes/Native/UnityEngine.Physics2DModule.cpp; sourceTree = SOURCE_ROOT; };
+		6EAC48C3BF6B36552822D11D /* LaunchScreen-iPhoneLandscape.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LaunchScreen-iPhoneLandscape.png"; sourceTree = SOURCE_ROOT; };
+		71944CDA96A2C957F101D059 /* UnityEngine.UI2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UI2.cpp; path = Classes/Native/UnityEngine.UI2.cpp; sourceTree = SOURCE_ROOT; };
+		733A4998A839E83F38F242BB /* Assembly-CSharp-firstpass.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp-firstpass.cpp"; path = "Classes/Native/Assembly-CSharp-firstpass.cpp"; sourceTree = SOURCE_ROOT; };
+		758342BAAE2E3F786D8D6EC3 /* UnityEngine.InputLegacyModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.InputLegacyModule.cpp; path = Classes/Native/UnityEngine.InputLegacyModule.cpp; sourceTree = SOURCE_ROOT; };
+		788B4D96B9D974C39FF989C8 /* UnityEngine.Physics2DModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.Physics2DModule_CodeGen.c; path = Classes/Native/UnityEngine.Physics2DModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		78EC400E929765DF3EC15858 /* LaunchScreen-iPhonePortrait.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LaunchScreen-iPhonePortrait.png"; sourceTree = SOURCE_ROOT; };
+		7AC141ACA5539D8E2E17293F /* mscorlib9.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib9.cpp; path = Classes/Native/mscorlib9.cpp; sourceTree = SOURCE_ROOT; };
+		7B4C48DEA9457FEDE027EA4C /* mscorlib11.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib11.cpp; path = Classes/Native/mscorlib11.cpp; sourceTree = SOURCE_ROOT; };
 		7F36C10E13C5C673007FBDD9 /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
 		7F36C10F13C5C673007FBDD9 /* CoreVideo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreVideo.framework; path = System/Library/Frameworks/CoreVideo.framework; sourceTree = SDKROOT; };
 		7F36C11013C5C673007FBDD9 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
-		806B4038BF98D83E6E0B273E /* mscorlib12.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib12.cpp; path = Classes/Native/mscorlib12.cpp; sourceTree = SOURCE_ROOT; };
-		80D24DCEB205728A97252121 /* mscorlib2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib2.cpp; path = Classes/Native/mscorlib2.cpp; sourceTree = SOURCE_ROOT; };
-		813E4CEC9838D7967816D10A /* Il2CppGenericMethodTable.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppGenericMethodTable.c; path = Classes/Native/Il2CppGenericMethodTable.c; sourceTree = SOURCE_ROOT; };
+		7F7F448295E9E7CEF83B8633 /* Generics5.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics5.cpp; path = Classes/Native/Generics5.cpp; sourceTree = SOURCE_ROOT; };
 		830B5C100E5ED4C100C7819F /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
-		831D4A128D3253400C79F5A3 /* UnityEngine.InputLegacyModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.InputLegacyModule.cpp; path = Classes/Native/UnityEngine.InputLegacyModule.cpp; sourceTree = SOURCE_ROOT; };
 		8358D1B70ED1CC3700E3A684 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		835B405DAF8F49A1B4BECCB6 /* System_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System_CodeGen.c; path = Classes/Native/System_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		83B256E10E62FEA000468741 /* OpenGLES.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGLES.framework; path = System/Library/Frameworks/OpenGLES.framework; sourceTree = SDKROOT; };
 		83B2570A0E62FF8A00468741 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		83B2574B0E63022200468741 /* OpenAL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenAL.framework; path = System/Library/Frameworks/OpenAL.framework; sourceTree = SDKROOT; };
 		848031E01C5160D700FCEAB7 /* UnityReplayKit_Scripting.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = UnityReplayKit_Scripting.mm; sourceTree = "<group>"; };
 		84DC28F51C5137FE00BC67D7 /* UnityReplayKit.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = UnityReplayKit.mm; sourceTree = "<group>"; };
 		84DC28F71C51383500BC67D7 /* UnityReplayKit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnityReplayKit.h; sourceTree = "<group>"; };
-		84E240D68116292708E21220 /* UnityEngine.CoreModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.CoreModule_CodeGen.c; path = Classes/Native/UnityEngine.CoreModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		855E461AA7E91862E55C52DA /* libil2cpp.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libil2cpp.a; path = Libraries/libil2cpp.a; sourceTree = SOURCE_ROOT; };
+		85A14669BB6C11A3DAE75AF0 /* mscorlib13.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib13.cpp; path = Classes/Native/mscorlib13.cpp; sourceTree = SOURCE_ROOT; };
 		85E5623620F4F4D1001DFEF6 /* UnityView+Keyboard.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = "UnityView+Keyboard.mm"; sourceTree = "<group>"; };
 		862C244F20AEC7AC006FB4AD /* UnityWebRequest.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = UnityWebRequest.mm; sourceTree = "<group>"; };
-		871949628C8897CEBDDF0C90 /* System_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System_CodeGen.c; path = Classes/Native/System_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		86714314BF3294FFAE62F3E0 /* Assembly-CSharp_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Assembly-CSharp_CodeGen.c"; path = "Classes/Native/Assembly-CSharp_CodeGen.c"; sourceTree = SOURCE_ROOT; };
+		87D2412DB8E80512E89D90D1 /* UnityEngine.PhysicsModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.PhysicsModule.cpp; path = Classes/Native/UnityEngine.PhysicsModule.cpp; sourceTree = SOURCE_ROOT; };
+		87F248C1A93F364950E02D22 /* UnityEngine.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.cpp; path = Classes/Native/UnityEngine.cpp; sourceTree = SOURCE_ROOT; };
 		8A0FED471649699200E9727D /* EAGLContextHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EAGLContextHelper.h; sourceTree = "<group>"; };
 		8A0FED481649699200E9727D /* EAGLContextHelper.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = EAGLContextHelper.mm; sourceTree = "<group>"; };
 		8A142DC41636943E00DD87CA /* Keyboard.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Keyboard.h; sourceTree = "<group>"; };
@@ -436,20 +421,19 @@
 		8AECDC781950835600CB29E8 /* UnityMetalSupport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnityMetalSupport.h; sourceTree = "<group>"; };
 		8AF7755E17997D1300341121 /* AppDelegateListener.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegateListener.h; sourceTree = "<group>"; };
 		8AF7755F17997D1300341121 /* AppDelegateListener.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = AppDelegateListener.mm; sourceTree = "<group>"; };
-		8B54441E987E375CA2B5D6E8 /* UnityEngine.CoreModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.CoreModule.cpp; path = Classes/Native/UnityEngine.CoreModule.cpp; sourceTree = SOURCE_ROOT; };
-		8BF34ADA9E6482DECC546A30 /* UnityICallRegistration.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityICallRegistration.cpp; path = Classes/Native/UnityICallRegistration.cpp; sourceTree = SOURCE_ROOT; };
+		8C8145CE8CAF0A5DFF1F87E1 /* Il2CppCodeRegistration.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppCodeRegistration.cpp; path = Classes/Native/Il2CppCodeRegistration.cpp; sourceTree = SOURCE_ROOT; };
+		8D00429692044CEF5561EE20 /* mscorlib5.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib5.cpp; path = Classes/Native/mscorlib5.cpp; sourceTree = SOURCE_ROOT; };
 		8D1107310486CEB800E47090 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		91D348AA9D632234B2491553 /* mscorlib10.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib10.cpp; path = Classes/Native/mscorlib10.cpp; sourceTree = SOURCE_ROOT; };
-		92FA4A23871FE195109FAEC8 /* Generics3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics3.cpp; path = Classes/Native/Generics3.cpp; sourceTree = SOURCE_ROOT; };
-		93744B7A935180A62980C5FD /* System.Diagnostics.StackTrace.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.Diagnostics.StackTrace.cpp; path = Classes/Native/System.Diagnostics.StackTrace.cpp; sourceTree = SOURCE_ROOT; };
-		93BA48418E514BD73E874E48 /* UnityEngine.UI.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UI.cpp; path = Classes/Native/UnityEngine.UI.cpp; sourceTree = SOURCE_ROOT; };
+		8DDD4E129C67C4ABA13CD7EE /* GenericMethods2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = GenericMethods2.cpp; path = Classes/Native/GenericMethods2.cpp; sourceTree = SOURCE_ROOT; };
+		8E614A3E9348F553607B0845 /* DOTween.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = DOTween.cpp; path = Classes/Native/DOTween.cpp; sourceTree = SOURCE_ROOT; };
+		930143ABA13F6E5213683061 /* Il2CppReversePInvokeWrapperTable.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppReversePInvokeWrapperTable.cpp; path = Classes/Native/Il2CppReversePInvokeWrapperTable.cpp; sourceTree = SOURCE_ROOT; };
+		933A410A995D045BDE749905 /* Il2CppCompilerCalculateTypeValuesTable.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppCompilerCalculateTypeValuesTable.cpp; path = Classes/Native/Il2CppCompilerCalculateTypeValuesTable.cpp; sourceTree = SOURCE_ROOT; };
+		943A4D52B6BE9FF9B6705D99 /* mscorlib.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib.cpp; path = Classes/Native/mscorlib.cpp; sourceTree = SOURCE_ROOT; };
 		960391211D6CE46E003BF157 /* MediaToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaToolbox.framework; path = System/Library/Frameworks/MediaToolbox.framework; sourceTree = SDKROOT; };
-		9745432292BDC1382CE553AD /* UnityEngine.IMGUIModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.IMGUIModule_CodeGen.c; path = Classes/Native/UnityEngine.IMGUIModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		9844487C8779B79D868EDE3E /* Generics.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics.cpp; path = Classes/Native/Generics.cpp; sourceTree = SOURCE_ROOT; };
 		9994751F1A7BC3AE00178130 /* UnityAdsUnityWrapper.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = UnityAdsUnityWrapper.mm; path = UnityAds/UnityAdsUnityWrapper.mm; sourceTree = "<group>"; };
 		999475381A80DBC300178130 /* UnityAdsConfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = UnityAdsConfig.h; path = UnityAds/UnityAdsConfig.h; sourceTree = "<group>"; };
-		9BAC4D5A9E6E120C4607DD8D /* LeanLocalization_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = LeanLocalization_CodeGen.c; path = Classes/Native/LeanLocalization_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		9CF1454AA9488F10CCFC525E /* mscorlib13.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib13.cpp; path = Classes/Native/mscorlib13.cpp; sourceTree = SOURCE_ROOT; };
+		9B5944B59886D7CDA49A09E2 /* Il2CppAttributes.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppAttributes.cpp; path = Classes/Native/Il2CppAttributes.cpp; sourceTree = SOURCE_ROOT; };
+		9B8C42028AFBD6409D43CC1A /* DOTween_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = DOTween_CodeGen.c; path = Classes/Native/DOTween_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		9D0A618A21BFE7F30094DC33 /* libiconv.2.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libiconv.2.tbd; path = usr/lib/libiconv.2.tbd; sourceTree = SDKROOT; };
 		9D16CD8021C938B300DD46C0 /* UndefinePlatforms.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UndefinePlatforms.h; sourceTree = "<group>"; };
 		9D16CD8121C938BB00DD46C0 /* RedefinePlatforms.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RedefinePlatforms.h; sourceTree = "<group>"; };
@@ -457,65 +441,81 @@
 		9D25AB9F213FB47800354C27 /* UnityFramework.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UnityFramework.h; sourceTree = "<group>"; };
 		9D25ABA0213FB47800354C27 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9DA3B0432174CB96001678C7 /* main.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = main.mm; sourceTree = "<group>"; };
-		9E664AC6B10284AC7A0BE099 /* UnityEngine.AnimationModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.AnimationModule.cpp; path = Classes/Native/UnityEngine.AnimationModule.cpp; sourceTree = SOURCE_ROOT; };
-		A5484CC39F75016F6A94FD63 /* Assembly-CSharp_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Assembly-CSharp_CodeGen.c"; path = "Classes/Native/Assembly-CSharp_CodeGen.c"; sourceTree = SOURCE_ROOT; };
-		A70840EE9B0F583952B0A860 /* Assembly-CSharp-firstpass1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp-firstpass1.cpp"; path = "Classes/Native/Assembly-CSharp-firstpass1.cpp"; sourceTree = SOURCE_ROOT; };
+		A02D43C29103CB0D1985A06E /* UnityClassRegistration.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityClassRegistration.cpp; path = Classes/Native/UnityClassRegistration.cpp; sourceTree = SOURCE_ROOT; };
+		A06B4AAB9EEA54F98AA3E28A /* UnityEngine.UI3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UI3.cpp; path = Classes/Native/UnityEngine.UI3.cpp; sourceTree = SOURCE_ROOT; };
+		A2CF402C83D16C3F15446799 /* System.Diagnostics.StackTrace.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.Diagnostics.StackTrace.cpp; path = Classes/Native/System.Diagnostics.StackTrace.cpp; sourceTree = SOURCE_ROOT; };
+		A51B4AC39AD83933E21BFD6E /* System.Configuration.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.Configuration.cpp; path = Classes/Native/System.Configuration.cpp; sourceTree = SOURCE_ROOT; };
+		A64845CA8D6BD3BA33803604 /* LeanLocalization.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = LeanLocalization.cpp; path = Classes/Native/LeanLocalization.cpp; sourceTree = SOURCE_ROOT; };
+		A6604E1BBA354888E07096CD /* Il2CppGenericComDefinitions.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppGenericComDefinitions.cpp; path = Classes/Native/Il2CppGenericComDefinitions.cpp; sourceTree = SOURCE_ROOT; };
+		A6DC4A4A820FF9CDA7A7DCE0 /* Il2CppInteropDataTable.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppInteropDataTable.cpp; path = Classes/Native/Il2CppInteropDataTable.cpp; sourceTree = SOURCE_ROOT; };
+		A7E24494B7E0D83676B5287F /* Il2CppCompilerCalculateTypeValues1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppCompilerCalculateTypeValues1.cpp; path = Classes/Native/Il2CppCompilerCalculateTypeValues1.cpp; sourceTree = SOURCE_ROOT; };
+		A8464AE58687D4F54D6EC615 /* UnityEngine.GameCenterModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.GameCenterModule_CodeGen.c; path = Classes/Native/UnityEngine.GameCenterModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		A8E84679AB4535032A565B20 /* UnityEngine.PhysicsModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.PhysicsModule_CodeGen.c; path = Classes/Native/UnityEngine.PhysicsModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		AA31BF961B55660D0013FB1B /* Data */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Data; sourceTree = "<group>"; };
 		AA5D99861AFAD3C800B27605 /* CoreText.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreText.framework; path = System/Library/Frameworks/CoreText.framework; sourceTree = SDKROOT; };
 		AAC3E38B1A68945900F6174A /* RegisterFeatures.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = RegisterFeatures.cpp; sourceTree = "<group>"; };
 		AAC3E38C1A68945900F6174A /* RegisterFeatures.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterFeatures.h; sourceTree = "<group>"; };
 		AAFE69D019F187C200638316 /* UnityViewControllerListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnityViewControllerListener.h; sourceTree = "<group>"; };
 		AAFE69D119F187C200638316 /* UnityViewControllerListener.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = UnityViewControllerListener.mm; sourceTree = "<group>"; };
-		AB364B73BFAA62E629BC1162 /* Generics5.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics5.cpp; path = Classes/Native/Generics5.cpp; sourceTree = SOURCE_ROOT; };
-		ACAF4E9686DC981F88EF8E6A /* LaunchScreen-iPhoneLandscape.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LaunchScreen-iPhoneLandscape.png"; sourceTree = SOURCE_ROOT; };
-		AE664DD2BA22C9AFE90A7366 /* GenericMethods1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = GenericMethods1.cpp; path = Classes/Native/GenericMethods1.cpp; sourceTree = SOURCE_ROOT; };
-		AF194DB7A7A47597382BE199 /* libil2cpp.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libil2cpp.a; path = Libraries/libil2cpp.a; sourceTree = SOURCE_ROOT; };
-		B04240F4979A4D13CB98B8E9 /* UnityEngine.AndroidJNIModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.AndroidJNIModule_CodeGen.c; path = Classes/Native/UnityEngine.AndroidJNIModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		B79C4912A82B903C00A00433 /* netstandard.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = netstandard.cpp; path = Classes/Native/netstandard.cpp; sourceTree = SOURCE_ROOT; };
-		B8C4479794022F1FD8DD441E /* Il2CppGenericMethodPointerTable.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppGenericMethodPointerTable.cpp; path = Classes/Native/Il2CppGenericMethodPointerTable.cpp; sourceTree = SOURCE_ROOT; };
-		B9B7441C96F98CB117A0915B /* UnityEngine.CoreModule1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.CoreModule1.cpp; path = Classes/Native/UnityEngine.CoreModule1.cpp; sourceTree = SOURCE_ROOT; };
-		BB5A442983B3571126FB3F76 /* GameController.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameController.framework; path = System/Library/Frameworks/GameController.framework; sourceTree = SDKROOT; };
-		BE7C4732BFEB99C06DF654CA /* mscorlib15.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib15.cpp; path = Classes/Native/mscorlib15.cpp; sourceTree = SOURCE_ROOT; };
-		C57842FCBF9B9A3C65FE32AA /* mscorlib.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib.cpp; path = Classes/Native/mscorlib.cpp; sourceTree = SOURCE_ROOT; };
-		C71F4BE696C440BDD06F355C /* Il2CppCodeRegistration.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppCodeRegistration.cpp; path = Classes/Native/Il2CppCodeRegistration.cpp; sourceTree = SOURCE_ROOT; };
-		CC1547FDB894934CC931B2D3 /* System.Xml.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.Xml.cpp; path = Classes/Native/System.Xml.cpp; sourceTree = SOURCE_ROOT; };
-		D1464E10B3CBECB69BA2FCFA /* Il2CppMetadataRegistration.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppMetadataRegistration.c; path = Classes/Native/Il2CppMetadataRegistration.c; sourceTree = SOURCE_ROOT; };
-		D1864CDF8ACE016DDC9607DC /* UnityEngine.JSONSerializeModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.JSONSerializeModule_CodeGen.c; path = Classes/Native/UnityEngine.JSONSerializeModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		D1B8408EA64C4A581656CB53 /* System.Configuration_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System.Configuration_CodeGen.c; path = Classes/Native/System.Configuration_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		D31042D387D1329D8F2B3AD9 /* UnityEngine.SharedInternalsModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.SharedInternalsModule_CodeGen.c; path = Classes/Native/UnityEngine.SharedInternalsModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		D6524FB182F4930EC75BE1EE /* mscorlib9.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib9.cpp; path = Classes/Native/mscorlib9.cpp; sourceTree = SOURCE_ROOT; };
+		AB2D49CAB1944D2D5C6F1899 /* UnityEngine.JSONSerializeModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.JSONSerializeModule_CodeGen.c; path = Classes/Native/UnityEngine.JSONSerializeModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		AE514D9B91B360EE719699D0 /* GameController.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameController.framework; path = System/Library/Frameworks/GameController.framework; sourceTree = SDKROOT; };
+		AE814C4A9705B7C4ACF7568B /* System.Core.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.Core.cpp; path = Classes/Native/System.Core.cpp; sourceTree = SOURCE_ROOT; };
+		B10F4042B668AEA7972A74A9 /* LaunchScreen-iPhone.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "LaunchScreen-iPhone.storyboard"; sourceTree = SOURCE_ROOT; };
+		B1A943D9AD4D5879B88CC5EE /* mscorlib16.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib16.cpp; path = Classes/Native/mscorlib16.cpp; sourceTree = SOURCE_ROOT; };
+		B23A4E5E93C000AB946A562A /* UnityEngine.UI.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UI.cpp; path = Classes/Native/UnityEngine.UI.cpp; sourceTree = SOURCE_ROOT; };
+		B4F04DCE9432FD8909A5B1DE /* mscorlib6.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib6.cpp; path = Classes/Native/mscorlib6.cpp; sourceTree = SOURCE_ROOT; };
+		B525430FB0EFB853482168B8 /* mscorlib7.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib7.cpp; path = Classes/Native/mscorlib7.cpp; sourceTree = SOURCE_ROOT; };
+		B6CA4EF6B8C77A810D4B8D8D /* Generics6.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics6.cpp; path = Classes/Native/Generics6.cpp; sourceTree = SOURCE_ROOT; };
+		B7154B56BDA23B73511DCDAF /* Il2CppMetadataRegistration.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppMetadataRegistration.c; path = Classes/Native/Il2CppMetadataRegistration.c; sourceTree = SOURCE_ROOT; };
+		B9274983A9F42B8A820817E4 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		B9FF4F45A508CB4BBFFFB3C2 /* Il2CppMetadataUsage.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppMetadataUsage.c; path = Classes/Native/Il2CppMetadataUsage.c; sourceTree = SOURCE_ROOT; };
+		BC5C4BB8BED3EC9877FF6B0C /* DOTween2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = DOTween2.cpp; path = Classes/Native/DOTween2.cpp; sourceTree = SOURCE_ROOT; };
+		BCE546229D62E4E7110D8EC9 /* Il2CppGenericInstDefinitions.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppGenericInstDefinitions.c; path = Classes/Native/Il2CppGenericInstDefinitions.c; sourceTree = SOURCE_ROOT; };
+		BE39484EBADE48D1076F0147 /* UnityEngine.TextRenderingModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.TextRenderingModule.cpp; path = Classes/Native/UnityEngine.TextRenderingModule.cpp; sourceTree = SOURCE_ROOT; };
+		BFB84B0B8824F8C21586D02D /* System.Xml_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System.Xml_CodeGen.c; path = Classes/Native/System.Xml_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		C1EF46BC9B15357348037788 /* mscorlib12.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib12.cpp; path = Classes/Native/mscorlib12.cpp; sourceTree = SOURCE_ROOT; };
+		C1F34129A4ACE1A91347A4AC /* UnityEngine.UI1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UI1.cpp; path = Classes/Native/UnityEngine.UI1.cpp; sourceTree = SOURCE_ROOT; };
+		C3404063ADCEA4A8B32BE689 /* mscorlib4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib4.cpp; path = Classes/Native/mscorlib4.cpp; sourceTree = SOURCE_ROOT; };
+		C4454B169751A2F6CB75A392 /* UnityEngine_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine_CodeGen.c; path = Classes/Native/UnityEngine_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		C5B8421F858C189FEC227BA3 /* UnityEngine.CoreModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.CoreModule.cpp; path = Classes/Native/UnityEngine.CoreModule.cpp; sourceTree = SOURCE_ROOT; };
+		CC7F4197AD011E860A2BC7B2 /* Il2CppTypeDefinitions.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppTypeDefinitions.c; path = Classes/Native/Il2CppTypeDefinitions.c; sourceTree = SOURCE_ROOT; };
+		CCD545678F2C7F5E68B7DFC2 /* UnityEngine.SharedInternalsModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.SharedInternalsModule.cpp; path = Classes/Native/UnityEngine.SharedInternalsModule.cpp; sourceTree = SOURCE_ROOT; };
+		D3A74F4DB7CFD4EA5405EE97 /* IUnityGraphics.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = IUnityGraphics.h; path = Classes/Unity/IUnityGraphics.h; sourceTree = SOURCE_ROOT; };
+		D46943049742EA393EFF2BF3 /* Il2CppGenericMethodPointerTable.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppGenericMethodPointerTable.cpp; path = Classes/Native/Il2CppGenericMethodPointerTable.cpp; sourceTree = SOURCE_ROOT; };
+		D46B442B84E6CDDFCBD4FD3F /* Generics9.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics9.cpp; path = Classes/Native/Generics9.cpp; sourceTree = SOURCE_ROOT; };
+		D77B4014AB9457BFFA8824DC /* UnityEngine.AndroidJNIModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.AndroidJNIModule.cpp; path = Classes/Native/UnityEngine.AndroidJNIModule.cpp; sourceTree = SOURCE_ROOT; };
 		D82DCFBB0E8000A5005D6AD8 /* main.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = main.mm; path = Classes/main.mm; sourceTree = SOURCE_ROOT; };
+		D86D4444BEE91F2B28D89384 /* UnityEngine.ImageConversionModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.ImageConversionModule.cpp; path = Classes/Native/UnityEngine.ImageConversionModule.cpp; sourceTree = SOURCE_ROOT; };
 		D8A1C7240E80637F000160D3 /* RegisterMonoModules.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = RegisterMonoModules.cpp; path = Libraries/RegisterMonoModules.cpp; sourceTree = SOURCE_ROOT; };
 		D8A1C72A0E8063A1000160D3 /* libiPhone-lib.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = "libiPhone-lib.a"; path = "Libraries/libiPhone-lib.a"; sourceTree = SOURCE_ROOT; };
-		D8DE4DDEB95230A71CC050A5 /* UnityEngine.UI_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.UI_CodeGen.c; path = Classes/Native/UnityEngine.UI_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		D8E344CDADCC1266B5562A30 /* UnityEngine.UIModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UIModule.cpp; path = Classes/Native/UnityEngine.UIModule.cpp; sourceTree = SOURCE_ROOT; };
-		D9B84C6E80775B216D65C2B9 /* Generics2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics2.cpp; path = Classes/Native/Generics2.cpp; sourceTree = SOURCE_ROOT; };
-		DADF4F0FAC09AA592720D519 /* mscorlib6.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib6.cpp; path = Classes/Native/mscorlib6.cpp; sourceTree = SOURCE_ROOT; };
-		DE1A453A923FBA81DDC00F0C /* Generics8.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics8.cpp; path = Classes/Native/Generics8.cpp; sourceTree = SOURCE_ROOT; };
-		DEB14371BC08A8F1DD4DF175 /* Generics7.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics7.cpp; path = Classes/Native/Generics7.cpp; sourceTree = SOURCE_ROOT; };
-		DED44F2B9C81800358674F4B /* IUnityGraphics.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = IUnityGraphics.h; path = Classes/Unity/IUnityGraphics.h; sourceTree = SOURCE_ROOT; };
-		DF2E457CBBA2C3551AF51FB3 /* GenericMethods.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = GenericMethods.cpp; path = Classes/Native/GenericMethods.cpp; sourceTree = SOURCE_ROOT; };
-		E1B044B9947FA2A9E3F9A4B4 /* Il2CppCompilerCalculateTypeValues1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppCompilerCalculateTypeValues1.cpp; path = Classes/Native/Il2CppCompilerCalculateTypeValues1.cpp; sourceTree = SOURCE_ROOT; };
-		E3444902BE2F67F9AE0EEC32 /* mscorlib_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = mscorlib_CodeGen.c; path = Classes/Native/mscorlib_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		E4D14672A3EEB87036A5D676 /* Mono.Security.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Mono.Security.cpp; path = Classes/Native/Mono.Security.cpp; sourceTree = SOURCE_ROOT; };
-		E6FF44EA8081DDBE5AA902E6 /* mscorlib11.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib11.cpp; path = Classes/Native/mscorlib11.cpp; sourceTree = SOURCE_ROOT; };
-		E98943118D3FF6FF01BAD4A5 /* UnityClassRegistration.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityClassRegistration.cpp; path = Classes/Native/UnityClassRegistration.cpp; sourceTree = SOURCE_ROOT; };
-		EABA40BCB026B5739522A40F /* UnityEngine.UIModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.UIModule_CodeGen.c; path = Classes/Native/UnityEngine.UIModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		EDCA46B882B8655783A5CCA7 /* LaunchScreen-iPad.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "LaunchScreen-iPad.storyboard"; sourceTree = SOURCE_ROOT; };
-		EEF94F9DBFECD903A3862C46 /* UnityEngine.TextRenderingModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.TextRenderingModule_CodeGen.c; path = Classes/Native/UnityEngine.TextRenderingModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		F2714B6DA3505DC42FB7DBBE /* Il2CppCompilerCalculateTypeValuesTable.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppCompilerCalculateTypeValuesTable.cpp; path = Classes/Native/Il2CppCompilerCalculateTypeValuesTable.cpp; sourceTree = SOURCE_ROOT; };
-		F34143EBBBA1C4D39B9AC9D2 /* UnityEngine.InputLegacyModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.InputLegacyModule_CodeGen.c; path = Classes/Native/UnityEngine.InputLegacyModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
-		F4324EE8B5DC98E3D28D52D2 /* mscorlib8.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib8.cpp; path = Classes/Native/mscorlib8.cpp; sourceTree = SOURCE_ROOT; };
-		F48F4B5B9CEC7F66186E4782 /* GenericMethods3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = GenericMethods3.cpp; path = Classes/Native/GenericMethods3.cpp; sourceTree = SOURCE_ROOT; };
+		D9DE4A86AA5CCEAA50013347 /* UnityEngine.InputLegacyModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.InputLegacyModule_CodeGen.c; path = Classes/Native/UnityEngine.InputLegacyModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		D9E04A06A059EA9029AA7EE8 /* System.Core_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System.Core_CodeGen.c; path = Classes/Native/System.Core_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		DB76433A89401AEAE494D4E5 /* System2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System2.cpp; path = Classes/Native/System2.cpp; sourceTree = SOURCE_ROOT; };
+		DD3048589A6E979DFC4CEFAD /* Generics8.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics8.cpp; path = Classes/Native/Generics8.cpp; sourceTree = SOURCE_ROOT; };
+		E0F248349380159E2B78EA80 /* mscorlib8.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib8.cpp; path = Classes/Native/mscorlib8.cpp; sourceTree = SOURCE_ROOT; };
+		E15148509363638A0EF1D841 /* System.Xml.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.Xml.cpp; path = Classes/Native/System.Xml.cpp; sourceTree = SOURCE_ROOT; };
+		E1A84CA7BFFCDD908A254E01 /* Mono.Security.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Mono.Security.cpp; path = Classes/Native/Mono.Security.cpp; sourceTree = SOURCE_ROOT; };
+		E642498AAD1AFE95B57801EF /* LaunchScreen-iPad.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "LaunchScreen-iPad.storyboard"; sourceTree = SOURCE_ROOT; };
+		E7F841298D5E2655C3ED0540 /* Il2CppCompilerCalculateTypeValues.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppCompilerCalculateTypeValues.cpp; path = Classes/Native/Il2CppCompilerCalculateTypeValues.cpp; sourceTree = SOURCE_ROOT; };
+		EA5A4EDBAF286EC576E6A8D6 /* Il2CppGenericMethodTable.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppGenericMethodTable.c; path = Classes/Native/Il2CppGenericMethodTable.c; sourceTree = SOURCE_ROOT; };
+		EC0E48B3882153363AD93084 /* System1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System1.cpp; path = Classes/Native/System1.cpp; sourceTree = SOURCE_ROOT; };
+		ECF341B0B78BED50CA67AD66 /* mscorlib2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib2.cpp; path = Classes/Native/mscorlib2.cpp; sourceTree = SOURCE_ROOT; };
+		EFCF4946BD208F1CFDDD452A /* UnityEngine.AudioModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.AudioModule_CodeGen.c; path = Classes/Native/UnityEngine.AudioModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		F19E4CCA9118A38969953390 /* System.Configuration_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System.Configuration_CodeGen.c; path = Classes/Native/System.Configuration_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		F1DA418D9D35621398ECED06 /* UnityEngine.GameCenterModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.GameCenterModule.cpp; path = Classes/Native/UnityEngine.GameCenterModule.cpp; sourceTree = SOURCE_ROOT; };
+		F34348CDBDB810797D130A24 /* System.Diagnostics.StackTrace_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System.Diagnostics.StackTrace_CodeGen.c; path = Classes/Native/System.Diagnostics.StackTrace_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		F4B54029978397E77A54EDAA /* UnityEngine.UIModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.UIModule_CodeGen.c; path = Classes/Native/UnityEngine.UIModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		F59446CB9D17BE3E92E320E0 /* Generics4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics4.cpp; path = Classes/Native/Generics4.cpp; sourceTree = SOURCE_ROOT; };
+		F6194C18BF149E567B063ED4 /* UnityEngine.AndroidJNIModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.AndroidJNIModule_CodeGen.c; path = Classes/Native/UnityEngine.AndroidJNIModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		F6361BB52195CE5D00F61766 /* UnitySharedDecls.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UnitySharedDecls.h; sourceTree = "<group>"; };
-		F78D473E823D10AE3A2F3EC2 /* LeanLocalization.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = LeanLocalization.cpp; path = Classes/Native/LeanLocalization.cpp; sourceTree = SOURCE_ROOT; };
-		F78F420A8EB2CAB351173A90 /* Assembly-CSharp.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp.cpp"; path = "Classes/Native/Assembly-CSharp.cpp"; sourceTree = SOURCE_ROOT; };
-		F7A94E78AA4FB7B48E91C1AF /* UnityEngine.GameCenterModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.GameCenterModule.cpp; path = Classes/Native/UnityEngine.GameCenterModule.cpp; sourceTree = SOURCE_ROOT; };
-		F9FF4FDEBBA3633E38FFBA1F /* System.Xml_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = System.Xml_CodeGen.c; path = Classes/Native/System.Xml_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		F7DF487290EEF50F5661A176 /* Assembly-CSharp-firstpass_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Assembly-CSharp-firstpass_CodeGen.c"; path = "Classes/Native/Assembly-CSharp-firstpass_CodeGen.c"; sourceTree = SOURCE_ROOT; };
 		FC0B20A11B7A4F0B00FDFC55 /* OnDemandResources.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = OnDemandResources.mm; sourceTree = "<group>"; };
 		FC3D7EBE16D2621600D1BD0D /* CrashReporter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CrashReporter.h; sourceTree = "<group>"; };
 		FC85CCB916C3ED8000BAF7C7 /* CrashReporter.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = CrashReporter.mm; sourceTree = "<group>"; };
 		FC85CCBA16C3ED8000BAF7C7 /* PLCrashReporter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PLCrashReporter.h; sourceTree = "<group>"; };
+		FC874BD6B0B77B8C03232035 /* netstandard.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = netstandard.cpp; path = Classes/Native/netstandard.cpp; sourceTree = SOURCE_ROOT; };
+		FDA94D8D924798532508FECC /* UnityEngine.UIModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UIModule.cpp; path = Classes/Native/UnityEngine.UIModule.cpp; sourceTree = SOURCE_ROOT; };
+		FFC0440CA9429FE43286152E /* UnityICallRegistration.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityICallRegistration.cpp; path = Classes/Native/UnityICallRegistration.cpp; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -558,9 +558,9 @@
 				9D690CDE21BFD3D9005026B1 /* SystemConfiguration.framework in Frameworks */,
 				9D690CDF21BFD3E3005026B1 /* UIKit.framework in Frameworks */,
 				9D0A618B21BFE7F30094DC33 /* libiconv.2.tbd in Frameworks */,
-				12CB486188C2F60D49E93930 /* libil2cpp.a in Frameworks */,
-				FAC744E39401DF8B7C77890B /* Metal.framework in Frameworks */,
-				61504B329F33BDE86FB0A3F7 /* GameController.framework in Frameworks */,
+				C20C4A999DA260CF2BD67989 /* libil2cpp.a in Frameworks */,
+				FFF148CB9C1ACBD2B3011430 /* Metal.framework in Frameworks */,
+				A9C14E50B5A563584E426949 /* GameController.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -590,11 +590,11 @@
 				D8A1C7220E80637F000160D3 /* Libraries */,
 				19C28FACFE9D520D11CA2CBB /* Products */,
 				8D1107310486CEB800E47090 /* Info.plist */,
-				4F0E436F858DF89E51DF7B1A /* LaunchScreen-iPhone.storyboard */,
-				635C4840968ACDD8B2709CF4 /* LaunchScreen-iPhonePortrait.png */,
-				ACAF4E9686DC981F88EF8E6A /* LaunchScreen-iPhoneLandscape.png */,
-				EDCA46B882B8655783A5CCA7 /* LaunchScreen-iPad.storyboard */,
-				02694CA0B496985A5618FDD0 /* LaunchScreen-iPad.png */,
+				B10F4042B668AEA7972A74A9 /* LaunchScreen-iPhone.storyboard */,
+				78EC400E929765DF3EC15858 /* LaunchScreen-iPhonePortrait.png */,
+				6EAC48C3BF6B36552822D11D /* LaunchScreen-iPhoneLandscape.png */,
+				E642498AAD1AFE95B57801EF /* LaunchScreen-iPad.storyboard */,
+				65024D0194E6BBE8F15FD78F /* LaunchScreen-iPad.png */,
 			);
 			name = CustomTemplate;
 			sourceTree = "<group>";
@@ -621,8 +621,8 @@
 				83B2570A0E62FF8A00468741 /* QuartzCore.framework */,
 				56BCBA380FCF049A0030C3B2 /* SystemConfiguration.framework */,
 				830B5C100E5ED4C100C7819F /* UIKit.framework */,
-				25074350B1C1C0B4798752CB /* Metal.framework */,
-				BB5A442983B3571126FB3F76 /* GameController.framework */,
+				B9274983A9F42B8A820817E4 /* Metal.framework */,
+				AE514D9B91B360EE719699D0 /* GameController.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -730,139 +730,11 @@
 				8AA568AC1827DD79004969C7 /* WWWConnection.h */,
 				8AA568AD1827DD79004969C7 /* WWWConnection.mm */,
 				862C244F20AEC7AC006FB4AD /* UnityWebRequest.mm */,
-				6E88453C995DBE87CB931780 /* IUnityInterface.h */,
-				DED44F2B9C81800358674F4B /* IUnityGraphics.h */,
-				4AEB4C109B0410238683A270 /* IUnityGraphicsMetal.h */,
+				62BB453DAF9DCB53D71015EF /* IUnityInterface.h */,
+				D3A74F4DB7CFD4EA5405EE97 /* IUnityGraphics.h */,
+				53C241EFA3B4B6B316F66CCB /* IUnityGraphicsMetal.h */,
 			);
 			path = Unity;
-			sourceTree = "<group>";
-		};
-		8EF44C0ABCEB6E5FAA9C982C /* Native */ = {
-			isa = PBXGroup;
-			children = (
-				40244CFB8C37EB8736CB6438 /* Assembly-CSharp-firstpass.cpp */,
-				A70840EE9B0F583952B0A860 /* Assembly-CSharp-firstpass1.cpp */,
-				2AE64322BAE8A7A0B0221FB3 /* Assembly-CSharp-firstpass_CodeGen.c */,
-				F78F420A8EB2CAB351173A90 /* Assembly-CSharp.cpp */,
-				A5484CC39F75016F6A94FD63 /* Assembly-CSharp_CodeGen.c */,
-				759C4A119888FE9116AAD9BB /* DOTween.cpp */,
-				62E741B2BF430AA20EC32F27 /* DOTween1.cpp */,
-				42E749C8B8B836146A78EFC7 /* DOTween2.cpp */,
-				39B54B6C99B6DCBAAA04BC8B /* DOTween_CodeGen.c */,
-				DF2E457CBBA2C3551AF51FB3 /* GenericMethods.cpp */,
-				AE664DD2BA22C9AFE90A7366 /* GenericMethods1.cpp */,
-				70F64FEF88B7FA6C25137E65 /* GenericMethods2.cpp */,
-				F48F4B5B9CEC7F66186E4782 /* GenericMethods3.cpp */,
-				431841DC867B2ED78A262A22 /* GenericMethods4.cpp */,
-				9844487C8779B79D868EDE3E /* Generics.cpp */,
-				1D74494BA5AD14D1B4851674 /* Generics1.cpp */,
-				1C944042AF1C8025E7354A4D /* Generics10.cpp */,
-				D9B84C6E80775B216D65C2B9 /* Generics2.cpp */,
-				92FA4A23871FE195109FAEC8 /* Generics3.cpp */,
-				320043F397CFBB49893A8829 /* Generics4.cpp */,
-				AB364B73BFAA62E629BC1162 /* Generics5.cpp */,
-				039D47B0A90E9A680ABA2CA3 /* Generics6.cpp */,
-				DEB14371BC08A8F1DD4DF175 /* Generics7.cpp */,
-				DE1A453A923FBA81DDC00F0C /* Generics8.cpp */,
-				7CEE408FA3149331C336F910 /* Generics9.cpp */,
-				79C1445E919397D47CD2778A /* Il2CppAttributes.cpp */,
-				C71F4BE696C440BDD06F355C /* Il2CppCodeRegistration.cpp */,
-				50A54F218ADE25F6997EC3B8 /* Il2CppCompilerCalculateTypeValues.cpp */,
-				E1B044B9947FA2A9E3F9A4B4 /* Il2CppCompilerCalculateTypeValues1.cpp */,
-				F2714B6DA3505DC42FB7DBBE /* Il2CppCompilerCalculateTypeValuesTable.cpp */,
-				11904DF6888DFEC68D3C854F /* Il2CppGenericClassTable.c */,
-				7E264690B6C0A28F83C863A6 /* Il2CppGenericComDefinitions.cpp */,
-				385645B09FC3FE5264717987 /* Il2CppGenericInstDefinitions.c */,
-				64E74CA0ADC6FC8F01542E13 /* Il2CppGenericMethodDefinitions.c */,
-				B8C4479794022F1FD8DD441E /* Il2CppGenericMethodPointerTable.cpp */,
-				813E4CEC9838D7967816D10A /* Il2CppGenericMethodTable.c */,
-				5DC542D5B63E2ADF0588BE19 /* Il2CppInteropDataTable.cpp */,
-				6E3E4650A5EA3ED7E53800C8 /* Il2CppInvokerTable.cpp */,
-				D1464E10B3CBECB69BA2FCFA /* Il2CppMetadataRegistration.c */,
-				09A04DD3974E785B50DEEC23 /* Il2CppMetadataUsage.c */,
-				6EA64588AD6D99E740A244AC /* Il2CppReversePInvokeWrapperTable.cpp */,
-				799646F79953602BD8B0251D /* Il2CppTypeDefinitions.c */,
-				30B5499DB069B3FFBE7A22BA /* LeanCommon.cpp */,
-				2FE04FBB8CFC4F25982B5ED1 /* LeanCommon_CodeGen.c */,
-				F78D473E823D10AE3A2F3EC2 /* LeanLocalization.cpp */,
-				9BAC4D5A9E6E120C4607DD8D /* LeanLocalization_CodeGen.c */,
-				E4D14672A3EEB87036A5D676 /* Mono.Security.cpp */,
-				09214B5D872B5A26EAB5D530 /* Mono.Security_CodeGen.c */,
-				00C24824A37FF5F23F672377 /* System.Configuration.cpp */,
-				D1B8408EA64C4A581656CB53 /* System.Configuration_CodeGen.c */,
-				60DC4AD5AE96D62B22A1C38D /* System.Core.cpp */,
-				27794D97A58DFE418A987264 /* System.Core_CodeGen.c */,
-				93744B7A935180A62980C5FD /* System.Diagnostics.StackTrace.cpp */,
-				6A144557BC3EA4CC62E081C3 /* System.Diagnostics.StackTrace_CodeGen.c */,
-				1A354225BAF4BE5CD648F8DA /* System.Globalization.Extensions.cpp */,
-				30F9418788E32AF480403D2C /* System.Globalization.Extensions_CodeGen.c */,
-				CC1547FDB894934CC931B2D3 /* System.Xml.cpp */,
-				F9FF4FDEBBA3633E38FFBA1F /* System.Xml_CodeGen.c */,
-				355D4E0585C34F4D0C086B36 /* System.cpp */,
-				067A495DB9E57DDBAA7ED3F3 /* System1.cpp */,
-				42AC40C1AB8BE9EF1AE7CFE2 /* System2.cpp */,
-				871949628C8897CEBDDF0C90 /* System_CodeGen.c */,
-				E98943118D3FF6FF01BAD4A5 /* UnityClassRegistration.cpp */,
-				5DA146A9BB16A77169F67885 /* UnityEngine.AndroidJNIModule.cpp */,
-				B04240F4979A4D13CB98B8E9 /* UnityEngine.AndroidJNIModule_CodeGen.c */,
-				9E664AC6B10284AC7A0BE099 /* UnityEngine.AnimationModule.cpp */,
-				34E84700839164EC6E3F2AFE /* UnityEngine.AnimationModule_CodeGen.c */,
-				1E8240F48AEC8481B274F475 /* UnityEngine.AudioModule.cpp */,
-				70E34FD49A385DC1CFA5E09C /* UnityEngine.AudioModule_CodeGen.c */,
-				8B54441E987E375CA2B5D6E8 /* UnityEngine.CoreModule.cpp */,
-				B9B7441C96F98CB117A0915B /* UnityEngine.CoreModule1.cpp */,
-				84E240D68116292708E21220 /* UnityEngine.CoreModule_CodeGen.c */,
-				F7A94E78AA4FB7B48E91C1AF /* UnityEngine.GameCenterModule.cpp */,
-				40314369AA494BE381DE36E4 /* UnityEngine.GameCenterModule_CodeGen.c */,
-				4E8C4B959AC4C082B1A02B23 /* UnityEngine.IMGUIModule.cpp */,
-				9745432292BDC1382CE553AD /* UnityEngine.IMGUIModule_CodeGen.c */,
-				158F4004AA4614123F85CAC0 /* UnityEngine.ImageConversionModule.cpp */,
-				2ED2486BBDBB8835F726CB76 /* UnityEngine.ImageConversionModule_CodeGen.c */,
-				831D4A128D3253400C79F5A3 /* UnityEngine.InputLegacyModule.cpp */,
-				F34143EBBBA1C4D39B9AC9D2 /* UnityEngine.InputLegacyModule_CodeGen.c */,
-				0E8045E38AC439B8112C63D0 /* UnityEngine.JSONSerializeModule.cpp */,
-				D1864CDF8ACE016DDC9607DC /* UnityEngine.JSONSerializeModule_CodeGen.c */,
-				26F246C2B3C73F656CBAA502 /* UnityEngine.Physics2DModule.cpp */,
-				0D02496EA4E8F39E8A5C02D8 /* UnityEngine.Physics2DModule_CodeGen.c */,
-				768D4FBFB30EB8F4924BE7DA /* UnityEngine.PhysicsModule.cpp */,
-				310F47B5B2633200BAB15C07 /* UnityEngine.PhysicsModule_CodeGen.c */,
-				7AF24C97833F0C4E6EB6C8AE /* UnityEngine.SharedInternalsModule.cpp */,
-				D31042D387D1329D8F2B3AD9 /* UnityEngine.SharedInternalsModule_CodeGen.c */,
-				02174C0290BB1E1892B809EC /* UnityEngine.TextRenderingModule.cpp */,
-				EEF94F9DBFECD903A3862C46 /* UnityEngine.TextRenderingModule_CodeGen.c */,
-				93BA48418E514BD73E874E48 /* UnityEngine.UI.cpp */,
-				6632486B8F64FAAD304BC7D0 /* UnityEngine.UI1.cpp */,
-				48FE4AF0BE32247F3E5EF54B /* UnityEngine.UI2.cpp */,
-				4D924D6E94D315335F3CA5A3 /* UnityEngine.UI3.cpp */,
-				D8E344CDADCC1266B5562A30 /* UnityEngine.UIModule.cpp */,
-				EABA40BCB026B5739522A40F /* UnityEngine.UIModule_CodeGen.c */,
-				D8DE4DDEB95230A71CC050A5 /* UnityEngine.UI_CodeGen.c */,
-				42C0408AB5C54E5219F2F1CB /* UnityEngine.cpp */,
-				29A540DEB3B0A84CD9E9847D /* UnityEngine_CodeGen.c */,
-				8BF34ADA9E6482DECC546A30 /* UnityICallRegistration.cpp */,
-				41014B75B487C309C17F012C /* UnresolvedVirtualCallStubs.cpp */,
-				C57842FCBF9B9A3C65FE32AA /* mscorlib.cpp */,
-				4F3549E2BBC03C49E0B782DC /* mscorlib1.cpp */,
-				91D348AA9D632234B2491553 /* mscorlib10.cpp */,
-				E6FF44EA8081DDBE5AA902E6 /* mscorlib11.cpp */,
-				806B4038BF98D83E6E0B273E /* mscorlib12.cpp */,
-				9CF1454AA9488F10CCFC525E /* mscorlib13.cpp */,
-				7DCF4803B0929968BE974061 /* mscorlib14.cpp */,
-				BE7C4732BFEB99C06DF654CA /* mscorlib15.cpp */,
-				5E0F4B0885157BB9F142F659 /* mscorlib16.cpp */,
-				80D24DCEB205728A97252121 /* mscorlib2.cpp */,
-				33954DF295076FF70FD6B0C6 /* mscorlib3.cpp */,
-				6BEF46D9BB834E59F187753D /* mscorlib4.cpp */,
-				317047C58A5C9847B2815217 /* mscorlib5.cpp */,
-				DADF4F0FAC09AA592720D519 /* mscorlib6.cpp */,
-				4CB942BAA4F76D2A0E200002 /* mscorlib7.cpp */,
-				F4324EE8B5DC98E3D28D52D2 /* mscorlib8.cpp */,
-				D6524FB182F4930EC75BE1EE /* mscorlib9.cpp */,
-				E3444902BE2F67F9AE0EEC32 /* mscorlib_CodeGen.c */,
-				B79C4912A82B903C00A00433 /* netstandard.cpp */,
-				4FE94D6B8937B964ADAA9F0A /* netstandard_CodeGen.c */,
-			);
-			path = Native;
 			sourceTree = "<group>";
 		};
 		999475211A7BC3B100178130 /* UnityAds */ = {
@@ -915,7 +787,7 @@
 				8A8D90D81A274A7800456C4E /* UnityAppController+UnityInterface.h */,
 				8A8D90D91A274A7800456C4E /* UnityAppController+UnityInterface.mm */,
 				8AA6ADDB17818CFD00A1C5F1 /* UnityTrampolineConfigure.h */,
-				8EF44C0ABCEB6E5FAA9C982C /* Native */,
+				FC2543CFB4D49C1884CF215E /* Native */,
 			);
 			path = Classes;
 			sourceTree = SOURCE_ROOT;
@@ -928,10 +800,138 @@
 				D8A1C72A0E8063A1000160D3 /* libiPhone-lib.a */,
 				D8A1C7240E80637F000160D3 /* RegisterMonoModules.cpp */,
 				03F528621B447098000F4FB8 /* Il2CppOptions.cpp */,
-				AF194DB7A7A47597382BE199 /* libil2cpp.a */,
+				855E461AA7E91862E55C52DA /* libil2cpp.a */,
 			);
 			path = Libraries;
 			sourceTree = SOURCE_ROOT;
+		};
+		FC2543CFB4D49C1884CF215E /* Native */ = {
+			isa = PBXGroup;
+			children = (
+				733A4998A839E83F38F242BB /* Assembly-CSharp-firstpass.cpp */,
+				471D4786B81C1AB273B82EBD /* Assembly-CSharp-firstpass1.cpp */,
+				F7DF487290EEF50F5661A176 /* Assembly-CSharp-firstpass_CodeGen.c */,
+				117047709BDECB7404417094 /* Assembly-CSharp.cpp */,
+				86714314BF3294FFAE62F3E0 /* Assembly-CSharp_CodeGen.c */,
+				8E614A3E9348F553607B0845 /* DOTween.cpp */,
+				02DE4DF7911A7BD74BB4F6B7 /* DOTween1.cpp */,
+				BC5C4BB8BED3EC9877FF6B0C /* DOTween2.cpp */,
+				9B8C42028AFBD6409D43CC1A /* DOTween_CodeGen.c */,
+				14D747C199999CB1C7C8C56F /* GenericMethods.cpp */,
+				66FB46F1A8BE744F17880A96 /* GenericMethods1.cpp */,
+				8DDD4E129C67C4ABA13CD7EE /* GenericMethods2.cpp */,
+				2F5C4C548EA262E54BA0C00E /* GenericMethods3.cpp */,
+				27A74BD6B47E497C89E1059C /* GenericMethods4.cpp */,
+				0B1045E684875623B9888879 /* Generics.cpp */,
+				41D74C519AFFC9B97599B900 /* Generics1.cpp */,
+				0AB3435EB54D97F8F501D2A9 /* Generics10.cpp */,
+				3804441586A2BFC176D53E39 /* Generics2.cpp */,
+				51A34687AD5805FF5718C100 /* Generics3.cpp */,
+				F59446CB9D17BE3E92E320E0 /* Generics4.cpp */,
+				7F7F448295E9E7CEF83B8633 /* Generics5.cpp */,
+				B6CA4EF6B8C77A810D4B8D8D /* Generics6.cpp */,
+				5079458BA085147B33535A5B /* Generics7.cpp */,
+				DD3048589A6E979DFC4CEFAD /* Generics8.cpp */,
+				D46B442B84E6CDDFCBD4FD3F /* Generics9.cpp */,
+				9B5944B59886D7CDA49A09E2 /* Il2CppAttributes.cpp */,
+				8C8145CE8CAF0A5DFF1F87E1 /* Il2CppCodeRegistration.cpp */,
+				E7F841298D5E2655C3ED0540 /* Il2CppCompilerCalculateTypeValues.cpp */,
+				A7E24494B7E0D83676B5287F /* Il2CppCompilerCalculateTypeValues1.cpp */,
+				933A410A995D045BDE749905 /* Il2CppCompilerCalculateTypeValuesTable.cpp */,
+				3CF9485E88CBE7B391FAD732 /* Il2CppGenericClassTable.c */,
+				A6604E1BBA354888E07096CD /* Il2CppGenericComDefinitions.cpp */,
+				BCE546229D62E4E7110D8EC9 /* Il2CppGenericInstDefinitions.c */,
+				23B04AC7ADB8B161002079AE /* Il2CppGenericMethodDefinitions.c */,
+				D46943049742EA393EFF2BF3 /* Il2CppGenericMethodPointerTable.cpp */,
+				EA5A4EDBAF286EC576E6A8D6 /* Il2CppGenericMethodTable.c */,
+				A6DC4A4A820FF9CDA7A7DCE0 /* Il2CppInteropDataTable.cpp */,
+				663E4506AF9524A5A1D09592 /* Il2CppInvokerTable.cpp */,
+				B7154B56BDA23B73511DCDAF /* Il2CppMetadataRegistration.c */,
+				B9FF4F45A508CB4BBFFFB3C2 /* Il2CppMetadataUsage.c */,
+				930143ABA13F6E5213683061 /* Il2CppReversePInvokeWrapperTable.cpp */,
+				CC7F4197AD011E860A2BC7B2 /* Il2CppTypeDefinitions.c */,
+				598E4566908DD34DFE820AEB /* LeanCommon.cpp */,
+				074343A192A1A4158DBB3619 /* LeanCommon_CodeGen.c */,
+				A64845CA8D6BD3BA33803604 /* LeanLocalization.cpp */,
+				50444BEBBAB6FEE364391E3E /* LeanLocalization_CodeGen.c */,
+				E1A84CA7BFFCDD908A254E01 /* Mono.Security.cpp */,
+				484E43F295670A33098BE03B /* Mono.Security_CodeGen.c */,
+				A51B4AC39AD83933E21BFD6E /* System.Configuration.cpp */,
+				F19E4CCA9118A38969953390 /* System.Configuration_CodeGen.c */,
+				AE814C4A9705B7C4ACF7568B /* System.Core.cpp */,
+				D9E04A06A059EA9029AA7EE8 /* System.Core_CodeGen.c */,
+				A2CF402C83D16C3F15446799 /* System.Diagnostics.StackTrace.cpp */,
+				F34348CDBDB810797D130A24 /* System.Diagnostics.StackTrace_CodeGen.c */,
+				6153401AA0D3F24238F44179 /* System.Globalization.Extensions.cpp */,
+				0F6946CBADA53D934D3E932A /* System.Globalization.Extensions_CodeGen.c */,
+				E15148509363638A0EF1D841 /* System.Xml.cpp */,
+				BFB84B0B8824F8C21586D02D /* System.Xml_CodeGen.c */,
+				20214CEB9FCDD1F4D5379DD8 /* System.cpp */,
+				EC0E48B3882153363AD93084 /* System1.cpp */,
+				DB76433A89401AEAE494D4E5 /* System2.cpp */,
+				835B405DAF8F49A1B4BECCB6 /* System_CodeGen.c */,
+				A02D43C29103CB0D1985A06E /* UnityClassRegistration.cpp */,
+				D77B4014AB9457BFFA8824DC /* UnityEngine.AndroidJNIModule.cpp */,
+				F6194C18BF149E567B063ED4 /* UnityEngine.AndroidJNIModule_CodeGen.c */,
+				53B0461587CF09A70F923605 /* UnityEngine.AnimationModule.cpp */,
+				355942309F47274ABB2071CA /* UnityEngine.AnimationModule_CodeGen.c */,
+				5C9D47DAADD0AC689A56F3BB /* UnityEngine.AudioModule.cpp */,
+				EFCF4946BD208F1CFDDD452A /* UnityEngine.AudioModule_CodeGen.c */,
+				C5B8421F858C189FEC227BA3 /* UnityEngine.CoreModule.cpp */,
+				01E84CBC9BC6BD4EE93458C7 /* UnityEngine.CoreModule1.cpp */,
+				35174B21BCA6B4DB758DB787 /* UnityEngine.CoreModule_CodeGen.c */,
+				F1DA418D9D35621398ECED06 /* UnityEngine.GameCenterModule.cpp */,
+				A8464AE58687D4F54D6EC615 /* UnityEngine.GameCenterModule_CodeGen.c */,
+				3A5845C8B2D1F60A6B35DAFC /* UnityEngine.IMGUIModule.cpp */,
+				51324A8792BF55AFA837BF13 /* UnityEngine.IMGUIModule_CodeGen.c */,
+				D86D4444BEE91F2B28D89384 /* UnityEngine.ImageConversionModule.cpp */,
+				23644C6886777F8F6A6A3346 /* UnityEngine.ImageConversionModule_CodeGen.c */,
+				758342BAAE2E3F786D8D6EC3 /* UnityEngine.InputLegacyModule.cpp */,
+				D9DE4A86AA5CCEAA50013347 /* UnityEngine.InputLegacyModule_CodeGen.c */,
+				5DC24401A12F366A0BE98870 /* UnityEngine.JSONSerializeModule.cpp */,
+				AB2D49CAB1944D2D5C6F1899 /* UnityEngine.JSONSerializeModule_CodeGen.c */,
+				6A464223BD320BC09A8D822E /* UnityEngine.Physics2DModule.cpp */,
+				788B4D96B9D974C39FF989C8 /* UnityEngine.Physics2DModule_CodeGen.c */,
+				87D2412DB8E80512E89D90D1 /* UnityEngine.PhysicsModule.cpp */,
+				A8E84679AB4535032A565B20 /* UnityEngine.PhysicsModule_CodeGen.c */,
+				CCD545678F2C7F5E68B7DFC2 /* UnityEngine.SharedInternalsModule.cpp */,
+				5E9A4E45BA54F35A17BEE3C7 /* UnityEngine.SharedInternalsModule_CodeGen.c */,
+				BE39484EBADE48D1076F0147 /* UnityEngine.TextRenderingModule.cpp */,
+				265F4EE2B15C44B7A336DEA0 /* UnityEngine.TextRenderingModule_CodeGen.c */,
+				B23A4E5E93C000AB946A562A /* UnityEngine.UI.cpp */,
+				C1F34129A4ACE1A91347A4AC /* UnityEngine.UI1.cpp */,
+				71944CDA96A2C957F101D059 /* UnityEngine.UI2.cpp */,
+				A06B4AAB9EEA54F98AA3E28A /* UnityEngine.UI3.cpp */,
+				FDA94D8D924798532508FECC /* UnityEngine.UIModule.cpp */,
+				F4B54029978397E77A54EDAA /* UnityEngine.UIModule_CodeGen.c */,
+				652E48C48F5E12E2916BE274 /* UnityEngine.UI_CodeGen.c */,
+				87F248C1A93F364950E02D22 /* UnityEngine.cpp */,
+				C4454B169751A2F6CB75A392 /* UnityEngine_CodeGen.c */,
+				FFC0440CA9429FE43286152E /* UnityICallRegistration.cpp */,
+				5FD74705838AAF5F484944C2 /* UnresolvedVirtualCallStubs.cpp */,
+				943A4D52B6BE9FF9B6705D99 /* mscorlib.cpp */,
+				0C4447E9B4292E831F8A50B5 /* mscorlib1.cpp */,
+				07B4457D86E0189C35A18F97 /* mscorlib10.cpp */,
+				7B4C48DEA9457FEDE027EA4C /* mscorlib11.cpp */,
+				C1EF46BC9B15357348037788 /* mscorlib12.cpp */,
+				85A14669BB6C11A3DAE75AF0 /* mscorlib13.cpp */,
+				2DA04930BEE2D1CFB38666AC /* mscorlib14.cpp */,
+				318D4BED9CB74882A444C63B /* mscorlib15.cpp */,
+				B1A943D9AD4D5879B88CC5EE /* mscorlib16.cpp */,
+				ECF341B0B78BED50CA67AD66 /* mscorlib2.cpp */,
+				24B44ADD8FDFC8731FFC1FF9 /* mscorlib3.cpp */,
+				C3404063ADCEA4A8B32BE689 /* mscorlib4.cpp */,
+				8D00429692044CEF5561EE20 /* mscorlib5.cpp */,
+				B4F04DCE9432FD8909A5B1DE /* mscorlib6.cpp */,
+				B525430FB0EFB853482168B8 /* mscorlib7.cpp */,
+				E0F248349380159E2B78EA80 /* mscorlib8.cpp */,
+				7AC141ACA5539D8E2E17293F /* mscorlib9.cpp */,
+				5FDE40F4A85DAAEC5F645EB6 /* mscorlib_CodeGen.c */,
+				FC874BD6B0B77B8C03232035 /* netstandard.cpp */,
+				1E844E0180DAA8481F4CAB0D /* netstandard_CodeGen.c */,
+			);
+			path = Native;
+			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
@@ -946,9 +946,9 @@
 				9DC67E8621CBBEC7005F9FA1 /* UndefinePlatforms.h in Headers */,
 				9DC67E8721CBBEC7005F9FA1 /* RedefinePlatforms.h in Headers */,
 				9DC67E8921CBBEDF005F9FA1 /* LifeCycleListener.h in Headers */,
-				F0A24C7887DD860EE86AADF5 /* IUnityInterface.h in Headers */,
-				C5074DA18ACB00B657316191 /* IUnityGraphics.h in Headers */,
-				CDFC48D18D8B01E1CEB9B3E2 /* IUnityGraphicsMetal.h in Headers */,
+				E53143A2A98DD5D62E1F7682 /* IUnityInterface.h in Headers */,
+				5B264BA5AFD3101AD1C4B234 /* IUnityGraphics.h in Headers */,
+				768340888C0F458AF3ACD811 /* IUnityGraphicsMetal.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1066,11 +1066,11 @@
 			files = (
 				9D9DE4EA221D84E60049D9A1 /* Data in Resources */,
 				56C56C9817D6015200616839 /* Images.xcassets in Resources */,
-				73644867B2735F035C6BFA2B /* LaunchScreen-iPhone.storyboard in Resources */,
-				DE37479C8294067F1808F392 /* LaunchScreen-iPhonePortrait.png in Resources */,
-				42DE41F1873A450ACE2F5FB3 /* LaunchScreen-iPhoneLandscape.png in Resources */,
-				4C0E4C45A677BC157169C35F /* LaunchScreen-iPad.storyboard in Resources */,
-				A3F3411F9D16D92C2885DBFB /* LaunchScreen-iPad.png in Resources */,
+				FA704C298D7DE84D52F8D2F0 /* LaunchScreen-iPhone.storyboard in Resources */,
+				B2FD47D69EEA2C60A502A465 /* LaunchScreen-iPhonePortrait.png in Resources */,
+				8C854E9BB039B2F3C0A0610A /* LaunchScreen-iPhoneLandscape.png in Resources */,
+				436F44788325DE3A7B536E16 /* LaunchScreen-iPad.storyboard in Resources */,
+				F48B42C1BEE908BDF557D326 /* LaunchScreen-iPad.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1086,7 +1086,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				88C58AB025133A0200761369 /* Data in Resources */,
+				88C58AC42513585C00761369 /* Data in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1178,127 +1178,127 @@
 				9D25ABCE213FB6F800354C27 /* WWWConnection.mm in Sources */,
 				9D25ABC9213FB6F800354C27 /* MetalHelper.mm in Sources */,
 				9D25ABE8213FB7C800354C27 /* RegisterMonoModules.cpp in Sources */,
-				5FA04EEC9AF2A4F012126534 /* Assembly-CSharp-firstpass.cpp in Sources */,
-				8D9441E2ABB7FA84717145DE /* Assembly-CSharp-firstpass1.cpp in Sources */,
-				2A6C4130B9C2620D2B9488D4 /* Assembly-CSharp-firstpass_CodeGen.c in Sources */,
-				668049E296FACBA2B6A6786A /* Assembly-CSharp.cpp in Sources */,
-				B62146A98112AE7472BAACC4 /* Assembly-CSharp_CodeGen.c in Sources */,
-				7BF04A66A1753E87C308D820 /* DOTween.cpp in Sources */,
-				ECF148939CDAD486C2BF6B74 /* DOTween1.cpp in Sources */,
-				A3B8429DBFCE2CF475610180 /* DOTween2.cpp in Sources */,
-				D6BD4CEE8BA32CC8A893156D /* DOTween_CodeGen.c in Sources */,
-				860D46D1B191EC447CB2DF4E /* GenericMethods.cpp in Sources */,
-				C16E479D9DA2241112676CA2 /* GenericMethods1.cpp in Sources */,
-				3BDD4B809368C8DD1941363F /* GenericMethods2.cpp in Sources */,
-				487D4E3383F30E183FCD089F /* GenericMethods3.cpp in Sources */,
-				FE0343C1A6A5438D0AF5D0AA /* GenericMethods4.cpp in Sources */,
-				F18245168FA98A59596F112F /* Generics.cpp in Sources */,
-				8DB54A7F9981010FE9B4F728 /* Generics1.cpp in Sources */,
-				F19245DD8D3A044FB915E2E5 /* Generics10.cpp in Sources */,
-				CC614CFA8BE50CCF5F795BC2 /* Generics2.cpp in Sources */,
-				3F76427DAF696DCE908E01FE /* Generics3.cpp in Sources */,
-				BB3D41F7B10A7F3EFFFBAB11 /* Generics4.cpp in Sources */,
-				6E054516B8913285712B1DB1 /* Generics5.cpp in Sources */,
-				CA504AA9B0CCF0ED66FC8F3C /* Generics6.cpp in Sources */,
-				92C949AAA98DD5F8404EC8BC /* Generics7.cpp in Sources */,
-				2AEF472B994D52D5E651C3BB /* Generics8.cpp in Sources */,
-				4BC74F23BF71FB714B65E706 /* Generics9.cpp in Sources */,
-				9CF342E2874C777DE5E8FD95 /* Il2CppAttributes.cpp in Sources */,
-				6832449AAE9ADFB98C084ED2 /* Il2CppCodeRegistration.cpp in Sources */,
-				EFE444C9BD633D166DD7C1B1 /* Il2CppCompilerCalculateTypeValues.cpp in Sources */,
-				22C74C42B83774C6CC21D080 /* Il2CppCompilerCalculateTypeValues1.cpp in Sources */,
-				5CBE4685BF1B695DAE1822E1 /* Il2CppCompilerCalculateTypeValuesTable.cpp in Sources */,
-				82C44ADF863B14991CC6F34E /* Il2CppGenericClassTable.c in Sources */,
-				47CE440BA4A14C2F66D7628F /* Il2CppGenericComDefinitions.cpp in Sources */,
-				64C649C3A2AEF3572E352518 /* Il2CppGenericInstDefinitions.c in Sources */,
-				E1AF4BECA49DDD27EC92BF09 /* Il2CppGenericMethodDefinitions.c in Sources */,
-				A49E48BF9869A62D4BE84F43 /* Il2CppGenericMethodPointerTable.cpp in Sources */,
-				77D0475E9D66321C2895F4BF /* Il2CppGenericMethodTable.c in Sources */,
-				A57B4A9D9CB7B0C13EF79EF4 /* Il2CppInteropDataTable.cpp in Sources */,
-				17BD4283B924C6A750A0226B /* Il2CppInvokerTable.cpp in Sources */,
-				1F004051AA1254BBEE95F6F1 /* Il2CppMetadataRegistration.c in Sources */,
-				397F4CCABF3795909D089DAF /* Il2CppMetadataUsage.c in Sources */,
-				2AED4426B37DB8BCCE22D79D /* Il2CppReversePInvokeWrapperTable.cpp in Sources */,
-				7C1841BEBECA6BC2DF5871CE /* Il2CppTypeDefinitions.c in Sources */,
-				08644A0EB7FC77C386F6901E /* LeanCommon.cpp in Sources */,
-				46F9404588F8983A5B93D164 /* LeanCommon_CodeGen.c in Sources */,
-				559A4D5687BC40DB49A7ECF3 /* LeanLocalization.cpp in Sources */,
-				19D045E59F07CFF956AB4AD3 /* LeanLocalization_CodeGen.c in Sources */,
-				33DB4B7B98C68C980A26B4B4 /* Mono.Security.cpp in Sources */,
-				15EA44DAB7E9A7D6407E1E24 /* Mono.Security_CodeGen.c in Sources */,
-				AC59402082684473CBF46B0C /* System.Configuration.cpp in Sources */,
-				0A534CAA9EE6F722E1563D2D /* System.Configuration_CodeGen.c in Sources */,
-				DEEF4DABA6341E8B401F3863 /* System.Core.cpp in Sources */,
-				ED6041A19B865FF8AC36C18C /* System.Core_CodeGen.c in Sources */,
-				F0984F34B3F9A95D3B7761D6 /* System.Diagnostics.StackTrace.cpp in Sources */,
-				6DD84266B5BDD5890FCB550D /* System.Diagnostics.StackTrace_CodeGen.c in Sources */,
-				7F2F44E794A623E915A5D684 /* System.Globalization.Extensions.cpp in Sources */,
-				CA7047A8AF0B5A0301F654D2 /* System.Globalization.Extensions_CodeGen.c in Sources */,
-				023947C39E510420A5097C3F /* System.Xml.cpp in Sources */,
-				BCE9484AA6282183DDFA3A0F /* System.Xml_CodeGen.c in Sources */,
-				699B47B0AE52145A4CCC0E37 /* System.cpp in Sources */,
-				CA4748C0B585F690C96E0786 /* System1.cpp in Sources */,
-				A8724A84B035BADC2B128322 /* System2.cpp in Sources */,
-				60CC4F418BA07125EDB44924 /* System_CodeGen.c in Sources */,
-				4E384F5F98AF293F6FE194EA /* UnityClassRegistration.cpp in Sources */,
-				CDCE44B3A3EAC1BCC6FEED5C /* UnityEngine.AndroidJNIModule.cpp in Sources */,
-				3833482F88D2CCB24698FAE5 /* UnityEngine.AndroidJNIModule_CodeGen.c in Sources */,
-				D72A4B998FB7DAAE603CCF3E /* UnityEngine.AnimationModule.cpp in Sources */,
-				600E42E396C9862348B227CA /* UnityEngine.AnimationModule_CodeGen.c in Sources */,
-				19AB4C2790C7B06F55F6901C /* UnityEngine.AudioModule.cpp in Sources */,
-				AD29450396A57AD6ED4A8270 /* UnityEngine.AudioModule_CodeGen.c in Sources */,
-				D6E14E9EBB8FBB2D07A7BFB4 /* UnityEngine.CoreModule.cpp in Sources */,
-				6A5F40FEAA3AF1FD768A7973 /* UnityEngine.CoreModule1.cpp in Sources */,
-				FBDD4DEABD064166407E98BD /* UnityEngine.CoreModule_CodeGen.c in Sources */,
-				931D47128394746FC0F71853 /* UnityEngine.GameCenterModule.cpp in Sources */,
-				54BA4642BB2CCE1B21E7EF4D /* UnityEngine.GameCenterModule_CodeGen.c in Sources */,
-				2ACC424FA153F03B93D2DE13 /* UnityEngine.IMGUIModule.cpp in Sources */,
-				F6FA4AFD91A137FB62E202D7 /* UnityEngine.IMGUIModule_CodeGen.c in Sources */,
-				FA0D4847BE84EE0C04FBAEA1 /* UnityEngine.ImageConversionModule.cpp in Sources */,
-				783944948C6C80CC63B1C161 /* UnityEngine.ImageConversionModule_CodeGen.c in Sources */,
-				9461472DBB7D705F61339A98 /* UnityEngine.InputLegacyModule.cpp in Sources */,
-				4B684C7697C05AC9208A3A07 /* UnityEngine.InputLegacyModule_CodeGen.c in Sources */,
-				6CD54D48AFF5C236513922D4 /* UnityEngine.JSONSerializeModule.cpp in Sources */,
-				C1354CCE851300876E8664B3 /* UnityEngine.JSONSerializeModule_CodeGen.c in Sources */,
-				7649431D8F6F972342ECC5E5 /* UnityEngine.Physics2DModule.cpp in Sources */,
-				B716458388CD174BC5D32C44 /* UnityEngine.Physics2DModule_CodeGen.c in Sources */,
-				3D1141D9B62558640BF04FBB /* UnityEngine.PhysicsModule.cpp in Sources */,
-				E57141EF99C68E01F37893A7 /* UnityEngine.PhysicsModule_CodeGen.c in Sources */,
-				046E4B008FFEB1642BE3D8ED /* UnityEngine.SharedInternalsModule.cpp in Sources */,
-				AE5A4983B8AB712E19D62085 /* UnityEngine.SharedInternalsModule_CodeGen.c in Sources */,
-				CF514AB9938E926AD889DDAE /* UnityEngine.TextRenderingModule.cpp in Sources */,
-				69C3458F96F32750A1EF40D3 /* UnityEngine.TextRenderingModule_CodeGen.c in Sources */,
-				BA8247B3AB61BA2718120F5C /* UnityEngine.UI.cpp in Sources */,
-				D12846D2A1636EC0E45BE630 /* UnityEngine.UI1.cpp in Sources */,
-				68B34E0C84FC242B860C9B05 /* UnityEngine.UI2.cpp in Sources */,
-				9F114CFF8FEF8C82C767D74E /* UnityEngine.UI3.cpp in Sources */,
-				7B264D338AB311F47130CD4F /* UnityEngine.UIModule.cpp in Sources */,
-				6C2347388D09863851218292 /* UnityEngine.UIModule_CodeGen.c in Sources */,
-				8FFD4AE19529717900FFF774 /* UnityEngine.UI_CodeGen.c in Sources */,
-				DE6D46A59B1AC7ED71DB1C00 /* UnityEngine.cpp in Sources */,
-				11E34F179B528FB08A7EEA68 /* UnityEngine_CodeGen.c in Sources */,
-				34154E3CB6A13CE80DAF1A55 /* UnityICallRegistration.cpp in Sources */,
-				B7874AC68ECAD3648AD566F0 /* UnresolvedVirtualCallStubs.cpp in Sources */,
-				001B4B90A00E53B134A4A776 /* mscorlib.cpp in Sources */,
-				8B114384A336487BCA31D250 /* mscorlib1.cpp in Sources */,
-				4EDE472DBFED60929600630F /* mscorlib10.cpp in Sources */,
-				9A5F4FD0BF4DADAFE0605AE7 /* mscorlib11.cpp in Sources */,
-				658B4D7D95167B23C3F9779A /* mscorlib12.cpp in Sources */,
-				D9584CEFB6D5133810D06933 /* mscorlib13.cpp in Sources */,
-				67C34191B70B8A02BF712182 /* mscorlib14.cpp in Sources */,
-				BD894A0997B6129484EB190B /* mscorlib15.cpp in Sources */,
-				B89742299176DF7ADC9B22C4 /* mscorlib16.cpp in Sources */,
-				F9444C6E85F63721640AA830 /* mscorlib2.cpp in Sources */,
-				821542E2A64630B77036982B /* mscorlib3.cpp in Sources */,
-				EABB46BA9B69C213A6664632 /* mscorlib4.cpp in Sources */,
-				44334C58B88B34E7C00D839F /* mscorlib5.cpp in Sources */,
-				B632406898266EF0DAA90E4E /* mscorlib6.cpp in Sources */,
-				8B7E4452B61319566CA6F2CF /* mscorlib7.cpp in Sources */,
-				683C415FA770B97BB11ED063 /* mscorlib8.cpp in Sources */,
-				28DB47A29F49DE43B473292C /* mscorlib9.cpp in Sources */,
-				CBCE46988C59316605E219E6 /* mscorlib_CodeGen.c in Sources */,
-				03C64891B9FF1FE84AE04B13 /* netstandard.cpp in Sources */,
-				971345DE9850B1AEABEC1DA9 /* netstandard_CodeGen.c in Sources */,
+				E9F34D4CA8B5A13C0BE24877 /* Assembly-CSharp-firstpass.cpp in Sources */,
+				2BDE4DCE947C3EFB4B4212C4 /* Assembly-CSharp-firstpass1.cpp in Sources */,
+				0FA4490DB22B439C37717411 /* Assembly-CSharp-firstpass_CodeGen.c in Sources */,
+				B46E4A2CB4CFF516DC513248 /* Assembly-CSharp.cpp in Sources */,
+				37724FB8A556C7E58348EC25 /* Assembly-CSharp_CodeGen.c in Sources */,
+				71A94D82953C2A17AB6C3E60 /* DOTween.cpp in Sources */,
+				58EF4F72A6D1C1D9D3EDBDA4 /* DOTween1.cpp in Sources */,
+				77C14694ACC6D08CEA84D1C3 /* DOTween2.cpp in Sources */,
+				94A441ED81B0E5A61DE42A54 /* DOTween_CodeGen.c in Sources */,
+				44614A5D8FFC6BA23C4AC48E /* GenericMethods.cpp in Sources */,
+				04CF45FC9FD3D8E22F22A106 /* GenericMethods1.cpp in Sources */,
+				A28942D5A0A65AC61CB97E26 /* GenericMethods2.cpp in Sources */,
+				A01341D3A0591886FF0AF06E /* GenericMethods3.cpp in Sources */,
+				0B724CFBB6286927C3648CD9 /* GenericMethods4.cpp in Sources */,
+				27E444899127431BFBB5DAAF /* Generics.cpp in Sources */,
+				E3664A9B98EA36F0FA1BDB01 /* Generics1.cpp in Sources */,
+				A8C4452EA23869E84C8C69BC /* Generics10.cpp in Sources */,
+				AAB04C328A91AC57C492F996 /* Generics2.cpp in Sources */,
+				C17E4045A78D79C65765E443 /* Generics3.cpp in Sources */,
+				067B40C0BCC2EC70E4A92736 /* Generics4.cpp in Sources */,
+				C91741B5B1C330BEB80436C8 /* Generics5.cpp in Sources */,
+				FD3342F7AD476F2CC47FA040 /* Generics6.cpp in Sources */,
+				843A42E184DDF450F3394903 /* Generics7.cpp in Sources */,
+				03064F8992B8E6B128ECA702 /* Generics8.cpp in Sources */,
+				F4AF4CD1B07E1997918DB84D /* Generics9.cpp in Sources */,
+				4C204353AF2B5EC2199FFA43 /* Il2CppAttributes.cpp in Sources */,
+				727B41C79901B312A4F26EB8 /* Il2CppCodeRegistration.cpp in Sources */,
+				E025444A9B0F4BE1FAAE05C7 /* Il2CppCompilerCalculateTypeValues.cpp in Sources */,
+				F4594083B6C58503A5888B6B /* Il2CppCompilerCalculateTypeValues1.cpp in Sources */,
+				170841E6A3D06DA16549ED61 /* Il2CppCompilerCalculateTypeValuesTable.cpp in Sources */,
+				9F2043189F863DF54DA6D4CF /* Il2CppGenericClassTable.c in Sources */,
+				483145A3A8BFC43EA9A0D271 /* Il2CppGenericComDefinitions.cpp in Sources */,
+				BD924ABEAE53ADD5B962233D /* Il2CppGenericInstDefinitions.c in Sources */,
+				CF5B445EA251458608A29A7F /* Il2CppGenericMethodDefinitions.c in Sources */,
+				7B634EDCA1791CC93DBFA44E /* Il2CppGenericMethodPointerTable.cpp in Sources */,
+				F02F4B81A9FD57ED76619C3B /* Il2CppGenericMethodTable.c in Sources */,
+				7EEC4D0BA88A392CA6353AB0 /* Il2CppInteropDataTable.cpp in Sources */,
+				A78147D886AA2470374BACD6 /* Il2CppInvokerTable.cpp in Sources */,
+				F53D485493DF6DF87412D2D4 /* Il2CppMetadataRegistration.c in Sources */,
+				ADF1486AA716154F959C1F22 /* Il2CppMetadataUsage.c in Sources */,
+				13D142D393EAA61149AD513A /* Il2CppReversePInvokeWrapperTable.cpp in Sources */,
+				E3AF4DAF81A6C500A2317905 /* Il2CppTypeDefinitions.c in Sources */,
+				2F604E88884FCE51E0F80986 /* LeanCommon.cpp in Sources */,
+				E1854641B9EC92F1168A6BC3 /* LeanCommon_CodeGen.c in Sources */,
+				293A4C63B8A4156D4E29DDC5 /* LeanLocalization.cpp in Sources */,
+				2AB04AF1A4522D160205EE64 /* LeanLocalization_CodeGen.c in Sources */,
+				1F4D4794964764C7CF992017 /* Mono.Security.cpp in Sources */,
+				115D42FE806BE547500685F4 /* Mono.Security_CodeGen.c in Sources */,
+				ADA14B16B5E80AB2DB02F94A /* System.Configuration.cpp in Sources */,
+				EB124EBDAABC30B55774681F /* System.Configuration_CodeGen.c in Sources */,
+				99414F4CBF4885C12F282EC9 /* System.Core.cpp in Sources */,
+				F5994664AAEAB16209082B45 /* System.Core_CodeGen.c in Sources */,
+				ABF24974893DF79C5BCA0412 /* System.Diagnostics.StackTrace.cpp in Sources */,
+				F2614B47ACC351386882CACA /* System.Diagnostics.StackTrace_CodeGen.c in Sources */,
+				055B42689A7CCB9B4E40F0B6 /* System.Globalization.Extensions.cpp in Sources */,
+				47124689AC0BAC4DBF073C78 /* System.Globalization.Extensions_CodeGen.c in Sources */,
+				F3C0457DB1A469102398FEEF /* System.Xml.cpp in Sources */,
+				3F2C40999AAAD01FF560D530 /* System.Xml_CodeGen.c in Sources */,
+				9BF94556BEBC2A25CF9B3915 /* System.cpp in Sources */,
+				592748DC9DCD6B6EDAB3F448 /* System1.cpp in Sources */,
+				11C949689120FE5B24A58123 /* System2.cpp in Sources */,
+				B5664B3CB1DDA7B05F12ECB7 /* System_CodeGen.c in Sources */,
+				EF2F4ED1B401DA9866530DC8 /* UnityClassRegistration.cpp in Sources */,
+				4EA34F549ED0937634F0F67A /* UnityEngine.AndroidJNIModule.cpp in Sources */,
+				25284FE7AC17B00A910A3E4D /* UnityEngine.AndroidJNIModule_CodeGen.c in Sources */,
+				CBD84FB2B62FBD4783484199 /* UnityEngine.AnimationModule.cpp in Sources */,
+				AF3941AABD4FDDFDB29F31BA /* UnityEngine.AnimationModule_CodeGen.c in Sources */,
+				3AAF466F86B31E99107B7BD3 /* UnityEngine.AudioModule.cpp in Sources */,
+				87554F8CA8A678862AFB7422 /* UnityEngine.AudioModule_CodeGen.c in Sources */,
+				CFEF4B998CCA13176426C9A7 /* UnityEngine.CoreModule.cpp in Sources */,
+				6795428B9466D07EBE4D8DA7 /* UnityEngine.CoreModule1.cpp in Sources */,
+				96B24A499DC735CE00F021D6 /* UnityEngine.CoreModule_CodeGen.c in Sources */,
+				C68C4AF9B41295E1ED89B260 /* UnityEngine.GameCenterModule.cpp in Sources */,
+				1DC041A4959C8DD00AA8229B /* UnityEngine.GameCenterModule_CodeGen.c in Sources */,
+				33414C2A82A9F9315D03CDB8 /* UnityEngine.IMGUIModule.cpp in Sources */,
+				2B4742F6B94EEB4B9E8B0BA8 /* UnityEngine.IMGUIModule_CodeGen.c in Sources */,
+				061A4BB7B7EDBD3136B75F8D /* UnityEngine.ImageConversionModule.cpp in Sources */,
+				2DEE428A9258701488D6334F /* UnityEngine.ImageConversionModule_CodeGen.c in Sources */,
+				406E40BB85230AE4C3E973A1 /* UnityEngine.InputLegacyModule.cpp in Sources */,
+				20B6415692D9C6BA2EEBCC8A /* UnityEngine.InputLegacyModule_CodeGen.c in Sources */,
+				7B134386A4F9C745B8CD758D /* UnityEngine.JSONSerializeModule.cpp in Sources */,
+				3E954C4B84D750B499C70BE1 /* UnityEngine.JSONSerializeModule_CodeGen.c in Sources */,
+				2C094455A27C257EE5263A6A /* UnityEngine.Physics2DModule.cpp in Sources */,
+				1A104F9B816A8F187ABB82EA /* UnityEngine.Physics2DModule_CodeGen.c in Sources */,
+				5FF949BD908278F99079747D /* UnityEngine.PhysicsModule.cpp in Sources */,
+				50BF4E9D90774ACFCA1095A6 /* UnityEngine.PhysicsModule_CodeGen.c in Sources */,
+				56734E16A2287C7BA99A2467 /* UnityEngine.SharedInternalsModule.cpp in Sources */,
+				0E754F68A2CB8B1E876FC762 /* UnityEngine.SharedInternalsModule_CodeGen.c in Sources */,
+				DC2F4127A05BC0B410E84737 /* UnityEngine.TextRenderingModule.cpp in Sources */,
+				46CC4507A9F67C091AD8D011 /* UnityEngine.TextRenderingModule_CodeGen.c in Sources */,
+				CB8D4608B00BF958D6C3DAB8 /* UnityEngine.UI.cpp in Sources */,
+				BD10431C952DD29676BB26BE /* UnityEngine.UI1.cpp in Sources */,
+				ECFC4292A3964832F47AA933 /* UnityEngine.UI2.cpp in Sources */,
+				91D246FCAB839A31B8CF6C5A /* UnityEngine.UI3.cpp in Sources */,
+				02094B0CBCEA0DD15073EF50 /* UnityEngine.UIModule.cpp in Sources */,
+				855A4B5D939E2B1EE806C1D2 /* UnityEngine.UIModule_CodeGen.c in Sources */,
+				A42F41FE99140FEDC5767DBF /* UnityEngine.UI_CodeGen.c in Sources */,
+				267A463A8CD2E31C0394EB61 /* UnityEngine.cpp in Sources */,
+				B9D64AB2834C7ADB1047EEF2 /* UnityEngine_CodeGen.c in Sources */,
+				A6CF4977B38B46A1EC3A03CD /* UnityICallRegistration.cpp in Sources */,
+				8C554966A20E49F11B22F833 /* UnresolvedVirtualCallStubs.cpp in Sources */,
+				4AE44BF7993B738B8882341B /* mscorlib.cpp in Sources */,
+				CCCE4CF89E800608761E7E93 /* mscorlib1.cpp in Sources */,
+				8221487B9E1238918FCED288 /* mscorlib10.cpp in Sources */,
+				CC69456D873076D0552AE463 /* mscorlib11.cpp in Sources */,
+				48BD4BE8B09EF4F177F2BA9D /* mscorlib12.cpp in Sources */,
+				C1C446CCB899A9714DBA4A21 /* mscorlib13.cpp in Sources */,
+				CFA74D888831016B05A447FC /* mscorlib14.cpp in Sources */,
+				3FC147A5A4F59BAEA40B41E1 /* mscorlib15.cpp in Sources */,
+				1D294C3B9C53E1280521B809 /* mscorlib16.cpp in Sources */,
+				AFEE442DAF1F14BC99DCEBFA /* mscorlib2.cpp in Sources */,
+				22C545F28B97A3724A9CD40A /* mscorlib3.cpp in Sources */,
+				DEA14EB192F269144D8A70A2 /* mscorlib4.cpp in Sources */,
+				576543939DCF184489237507 /* mscorlib5.cpp in Sources */,
+				B22D455AA886B7DC6449D563 /* mscorlib6.cpp in Sources */,
+				48F543DF904C31330E856658 /* mscorlib7.cpp in Sources */,
+				4FA04306B647A5721EC8F2EA /* mscorlib8.cpp in Sources */,
+				66844723A8F5DC975A1BA144 /* mscorlib9.cpp in Sources */,
+				93AB42A485A723BC67091CEA /* mscorlib_CodeGen.c in Sources */,
+				A1D54258A3E73403DDF062EE /* netstandard.cpp in Sources */,
+				34654069B21E0F34070B2726 /* netstandard_CodeGen.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
