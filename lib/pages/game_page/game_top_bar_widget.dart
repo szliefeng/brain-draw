@@ -175,7 +175,7 @@ class _GameTopBarSetting extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () {
-        showGameSettingDialog(context,isBackHome: isBackHome, player: model.player, exitGameCall: () {
+        showGameSettingDialog(context,isBackHome: isBackHome, exitGameCall: () {
           model.onTopBack();
         });
       },

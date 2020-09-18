@@ -37,10 +37,10 @@ class _SplashPageState extends State<SplashPage> {
     AdjustHelper.initAdJust();
     DataDbManager().init();
     UserDbManager().init();
-    MusicPlayUtil.init();
 
     Future.delayed(Duration(milliseconds: 2500), () async {
       await _recordUserSplash();
+      MusicPlayUtil.init(context);
 
       var spUtil = await SpUtil.instance;
       var isFirstApp = spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false;

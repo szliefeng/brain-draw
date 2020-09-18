@@ -32,7 +32,7 @@ class LevelListModel extends ChangeNotifier {
     _customPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
 
     var remoteConfigModel = Provider.of<RemoteConfigModel>(_context, listen: false);
-    _specialLevels = remoteConfigModel.configLevels;
+    _specialLevels = remoteConfigModel.rewardLevelList;
 
     notifyListeners();
     if (isJump) {

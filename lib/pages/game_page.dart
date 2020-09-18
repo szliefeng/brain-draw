@@ -51,27 +51,12 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     super.initState();
     umengEvent(name: "enter_game_page");
     WidgetsBinding.instance.addObserver(this);
-    MusicPlayUtil.playBackgroundMusic(context).then((player) {
-      Provider.of<GameModel>(context, listen: false).player = player;
-    });
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
-      Provider.of<GameModel>(context, listen: false).player?.pause();
-    } else if (state == AppLifecycleState.resumed) {
-      if (Provider.of<GlobalModel>(context, listen: false).isPlayMusic) {
-        Provider.of<GameModel>(context, listen: false).player?.resume();
-      }
-    }
-    super.didChangeAppLifecycleState(state);
   }
 
   @override

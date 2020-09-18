@@ -30,13 +30,15 @@ class SettingMusicWidget extends StatelessWidget {
             builder: (context, isPlay, child) => GestureDetector(
                   onTap: () {
                     umengEvent(name: "setting_play_music", label: "${!isPlay}");
+                    Provider.of<GlobalModel>(context, listen: false).isPlayMusic = !isPlay;
                     if (!isPlay) {
                       MusicPlayUtil.playButtonMusic2(context);
+                      MusicPlayUtil.onResumeBackgroundMusic(context);
                     } else {
                       //关闭音乐打点
                       AdjustHelper.adjustTrackEvent(AdjustHelper.close_music);
+                      MusicPlayUtil.audioPlayer?.pause();
                     }
-                    Provider.of<GlobalModel>(context, listen: false).isPlayMusic = !isPlay;
                   },
                   child: Image.asset(
                     isPlay ? R.assetsImagesSettingMusiceOn : R.assetsImagesSettingMusicOff,

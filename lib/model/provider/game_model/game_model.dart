@@ -75,8 +75,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///当前游戏模式
   int _gameMode = normalMode;
 
-  AudioPlayer player;
-
   NormalLevelModel normalLevelModel;
 
   CommonLevelModel _commonLevelModel;
@@ -401,7 +399,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   @override
   void dispose() {
     timer?.cancel();
-    player?.release();
     super.dispose();
   }
 
