@@ -76,8 +76,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///当前游戏模式
   int _gameMode = normalMode;
 
-  AudioPlayer player;
-
   NormalLevelModel normalLevelModel;
 
   CommonLevelModel _commonLevelModel;
@@ -410,7 +408,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       storyLevelModel.nextLevel();
     } else if (_gameMode == ballsMode) {
       await showInterstitialFuture(context);
-      ballsLevelModel.nextLevel();
     }
   }
 
@@ -427,7 +424,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void dispose() {
     timer?.cancel();
     ballsLevelModel?.dispose();
-    player?.release();
     super.dispose();
   }
 

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:adjust_sdk/adjust.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -62,6 +63,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    MusicPlayUtil.audioPlayer?.release();
     super.dispose();
   }
 
@@ -70,9 +72,11 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
     super.didChangeAppLifecycleState(state);
     switch (state) {
       case AppLifecycleState.inactive:
+        MusicPlayUtil.audioPlayer?.pause();
         break;
       case AppLifecycleState.resumed:
         Adjust.onResume();
+        MusicPlayUtil.onResumeBackgroundMusic(context);
         //从后台切到前台
         try {
           Provider.of<PayModel>(context, listen: false).logic.updateState();
@@ -80,6 +84,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
         break;
       case AppLifecycleState.paused:
         Adjust.onPause();
+        MusicPlayUtil.audioPlayer?.pause();
         break;
       case AppLifecycleState.detached:
         break;
@@ -91,23 +96,25 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
     Provider.of<GlobalModel>(context, listen: false)..setContext(context);
     Provider.of<RemoteConfigModel>(context, listen: false)..setupRemoteConfig();
 
-    return MediaQuery(
-      data: MediaQueryData.fromWindow(WidgetsBinding.instance.window).copyWith(textScaleFactor: 1),
-      child: OKToast(
-        textStyle: TextStyle(fontSize: 16.0, color: Colors.white),
-        textPadding: EdgeInsets.all(10),
-        position: ToastPosition.bottom,
-        child: MaterialApp(
-          debugShowCheckedModeBanner: false,
+    return Selector<GlobalModel, Locale>(
+      selector: (context, model) => model.currentLocale,
+      builder: (context, local, child) => MediaQuery(
+        data: MediaQueryData.fromWindow(WidgetsBinding.instance.window).copyWith(textScaleFactor: 1),
+        child: OKToast(
+          textStyle: TextStyle(fontSize: 16.0, color: Colors.white),
+          textPadding: EdgeInsets.all(10),
+          position: ToastPosition.bottom,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
 //            showPerformanceOverlay: inProduction ? false : true,
-          title: "Brain Draw",
-          localizationsDelegates: const [
-            S.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-          ],
-          supportedLocales: S.delegate.supportedLocales,
+            title: "Brain Draw",
+            localizationsDelegates: const [
+              S.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+            ],
+            supportedLocales: S.delegate.supportedLocales,
 //              supportedLocales: [
 //                const Locale("en"),
 //                const Locale("de"),
@@ -122,12 +129,13 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
 //                const Locale("zh", "TW"),
 //                const Locale("vi"),
 //              ],
-          locale: Provider.of<GlobalModel>(context,listen: false).currentLocale,
-          onGenerateRoute: Application.router.generator,
-          navigatorObservers: [
-            RouteObserverProvider.of(context),
-            Analytics.observer,
-          ],
+            locale: local,
+            onGenerateRoute: Application.router.generator,
+            navigatorObservers: [
+              RouteObserverProvider.of(context),
+              Analytics.observer,
+            ],
+          ),
         ),
       ),
     );

@@ -68,3 +68,4 @@ story_list_click_index,故事列表点击次数,0
 ball_pass_level,球球通过关卡,0
 home_play_balls,首页点击去玩球球按钮,0
 home_click_balls_item,首页球球列表点击某个关卡,0
+enter_home_story_list,进入首页故事列表事件,0
