@@ -69,8 +69,8 @@ class __HomePageState extends State<_HomePage> {
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: Selector2<HomeModel, GlobalModel, Tuple2<int, Locale>>(
-                      selector: (context, model, globalModel) => Tuple2(model.currentTab, globalModel.currentLocale),
-                      builder: (context, tuple2, child) =>HomeBottomBar(tuple2)),
+                        selector: (context, model, globalModel) => Tuple2(model.currentTab, globalModel.currentLocale),
+                        builder: (context, tuple2, child) =>HomeBottomBar(tuple2)),
                   ),
                   if (!isRelease)
                     Align(
