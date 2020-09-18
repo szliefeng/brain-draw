@@ -1,6 +1,7 @@
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -13,9 +14,9 @@ import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
 
 class HomePage extends StatefulWidget {
-
   final int initPage;
 
   HomePage({this.initPage});
@@ -38,7 +39,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
-    Provider.of<HomeModel>(context,listen: false).initPage = widget.initPage;
+    Provider.of<HomeModel>(context, listen: false).initPage = widget.initPage;
 
     return DoubleBackToCloseApp(
       child: Scaffold(resizeToAvoidBottomPadding: false, backgroundColor: Color(0xffffffff), body: _HomePage()),
@@ -47,13 +48,11 @@ class _HomePageState extends State<HomePage> {
 }
 
 class _HomePage extends StatefulWidget {
-
   @override
   __HomePageState createState() => __HomePageState();
 }
 
 class __HomePageState extends State<_HomePage> {
-
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -65,10 +64,12 @@ class __HomePageState extends State<_HomePage> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Column(children: [HomeTopBar(),Expanded(child: _HomeCenterView())]),
+                  Column(children: [HomeTopBar(), Expanded(child: _HomeCenterView())]),
                   Align(
                     alignment: Alignment.bottomCenter,
-                    child: HomeBottomBar(),
+                    child: Selector2<HomeModel, GlobalModel, Tuple2<int, Locale>>(
+                        selector: (context, model, globalModel) => Tuple2(model.currentTab, globalModel.currentLocale),
+                        builder: (context, tuple2, child) => HomeBottomBar(tuple2)),
                   ),
                   if (!isRelease)
                     Align(
@@ -107,7 +108,7 @@ class __HomeCenterViewState extends State<_HomeCenterView> {
   @override
   Widget build(BuildContext context) {
     return Selector<HomeModel, int>(
-      builder: (_, currentTab, child)=>IndexedStack(
+      builder: (_, currentTab, child) => IndexedStack(
         index: currentTab,
         children: [
           HomeBrainDrawPageView(),

@@ -86,7 +86,7 @@ class LevelShowDialogHelper {
         timer = Timer(Duration(milliseconds: 1000), () async {
           umengEvent(name: "show_tutorial_dialog");
           await showTutorialDialog(context);
-          timer = Timer(Duration(milliseconds: 1500),(){
+          timer = Timer(Duration(milliseconds: 500),(){
             onNext();
           });
         });
