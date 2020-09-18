@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/ball_list_model.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -11,11 +10,14 @@ import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
 class HomeBottomBar extends StatelessWidget {
+
+  final Tuple2 tuple2;
+
+  const HomeBottomBar(this.tuple2);
+
   @override
   Widget build(BuildContext context) {
-    return Selector2<HomeModel, GlobalModel, Tuple2<int, Locale>>(
-      selector: (context, model, globalModel) => Tuple2(model.currentTab, globalModel.currentLocale),
-      builder: (context, tuple2, child) => Container(
+    return  Container(
         constraints: BoxConstraints(maxHeight: min(95, MediaQuery.of(context).size.height / 6)),
         child: Stack(
           children: <Widget>[
@@ -101,7 +103,6 @@ class HomeBottomBar extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }
