@@ -15,7 +15,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Future showGameSettingDialog(BuildContext context, {String isBackHome, VoidCallback exitGameCall}) {
+Future showGameSettingDialog(BuildContext context, {String isBackHome, VoidCallback exitGameCall,bool bgBlur = true}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_game_setting",

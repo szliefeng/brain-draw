@@ -90,9 +90,9 @@ class LevelShowDialogHelper {
             onNext();
           });
         });
-      }else{
-        onNext();
       }
+    }else{
+      onNext();
     }
   }
 

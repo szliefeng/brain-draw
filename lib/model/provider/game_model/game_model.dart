@@ -408,6 +408,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       storyLevelModel.nextLevel();
     } else if (_gameMode == ballsMode) {
       await showInterstitialFuture(context);
+      ballsLevelModel.nextLevel();
     }
   }
 
