@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 class JailPeople extends StatelessWidget {
@@ -51,10 +52,7 @@ class _People extends StatelessWidget {
 
     return Hero(
       tag: model.tag,
-      child: Image.asset(
-        model.people,
-        width: 121,
-      ),
+      child: SvgPicture.asset(model.peopleSvgPath, width: 121),
     );
   }
 }

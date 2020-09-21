@@ -82,6 +82,7 @@ dependencies:
   firebase_crashlytics: ^0.1.4+1
   firebase_performance: ^0.3.2
   native_color: ^1.0.0
+  flutter_svg: ^0.17.4
 
 dev_dependencies:
   flutter_test:
@@ -233,11 +234,9 @@ flutter:
     - assets/images/correct_wrong_location.png
     - assets/images/reward_light.png
     - assets/images/game_setting_music_on.png
-    - assets/images/test_people_2.png
     - assets/images/hand_left.png
     - assets/images/home_ball_list_go_bg.png
     - assets/images/store_dialog_bg.png
-    - assets/images/test_people_3.png
     - assets/images/people_mask.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
@@ -247,7 +246,6 @@ flutter:
     - assets/images/level_list_lock.png
     - assets/images/game_light_num_pic.png
     - assets/images/game_more_than_bg.png
-    - assets/images/test_people_1.png
     - assets/images/store_ad_free.png
     - assets/images/remove_ad_close.png
     - assets/images/store_ad_not_loading_bg.png
@@ -262,6 +260,7 @@ flutter:
     - assets/translation.db
     - assets/html/
     - assets/story/
+    - assets/people/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

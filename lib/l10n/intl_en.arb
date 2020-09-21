@@ -134,5 +134,11 @@
   "try_again": "TRY AGAIN",
   "restart": "Restart",
   "next_case": "Next case",
-  "clear": "Clear"
+  "clear": "Clear",
+  "detective_title_1": "拼图捣乱分子 en",
+  "detective_desc_1_1": "她穿着一条橙色裙子 en",
+  "detective_desc_1_2": "并且一头金发 en",
+  "detective_title_2": "晕头转向的闯入者 en",
+  "detective_desc_2_1": "闯入者晕头转向 en",
+  "detective_desc_2_2": "那人还戴着棕色帽子 en"
 }

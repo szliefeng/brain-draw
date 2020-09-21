@@ -1,3 +1,4 @@
+import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/logic/detective_logic.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
@@ -23,7 +24,7 @@ class DetectiveModel with ChangeNotifier {
 
   DetectivePaintBoardModel detectivePaintBoardModel;
 
-  List<String> clueList;
+  GameDetectiveBean gameDetectiveBean;
 
   int index = 0;
 
@@ -42,7 +43,7 @@ class DetectiveModel with ChangeNotifier {
       detectiveAnimModel = Provider.of<DetectiveAnimModel>(context, listen: false);
       detectivePaintBoardModel = Provider.of<DetectivePaintBoardModel>(context, listen: false);
 
-      await logic.getClueData();
+      await logic.getGameDetectiveBean();
 
       refresh();
     }

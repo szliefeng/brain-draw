@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/build_text.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/material.dart';
 
@@ -14,31 +15,10 @@ class PeopleChooseLogic {
 
   PeopleChooseLogic(this._model);
 
-  void init(List<String> clueList) async {
-    await _getPeopleList();
+  void init(List<String> peopleSvgList, int answerIndex) async {
+    _model.peopleList = peopleSvgList;
+    _model.answerIndex = answerIndex;
     _model.refresh();
-  }
-
-  Future _getPeopleList() async {
-    //模拟 根据线索 提供候选人列表
-    await Future.delayed(const Duration(milliseconds: 50));
-
-    _model.peopleList = [
-      R.assetsImagesTestPeople1,
-      R.assetsImagesTestPeople2,
-      R.assetsImagesTestPeople3,
-      R.assetsImagesTestPeople1,
-      R.assetsImagesTestPeople2,
-      R.assetsImagesTestPeople3,
-      R.assetsImagesTestPeople1,
-      R.assetsImagesTestPeople2,
-      R.assetsImagesTestPeople3,
-      R.assetsImagesTestPeople1,
-      R.assetsImagesTestPeople2,
-      R.assetsImagesTestPeople3,
-    ];
-
-    _model.answerIndex = 3;
   }
 
   void initScrollList() {

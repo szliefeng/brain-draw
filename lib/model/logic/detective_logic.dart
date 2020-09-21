@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:oktoast/oktoast.dart';
 
@@ -18,41 +21,40 @@ class DetectiveLogic {
 
   DetectiveLogic(this._model);
 
-  Future getClueData() async {
-    //模拟 获取当前关卡的线索
-    await Future.delayed(const Duration(milliseconds: 50));
+  Future getGameDetectiveBean() async {
+    var sp = await SpUtil.instance;
+    //获取当前玩到第几关
+    int index = 0;
 
-    _model.clueList = [
-      '特征描述1',
-      '特征描述2',
-      '特征描述3',
-    ];
+    _model.gameDetectiveBean = gameDetectiveList[index];
 
-    _showClueTipFirst();
+    _showDescTipFirst();
   }
 
-  void _showClueTipFirst({Duration duration = const Duration(milliseconds: 300)}) {
-    _delayChangeTipText(_model.clueList[_model.index], duration);
+  void _showDescTipFirst({Duration duration = const Duration(milliseconds: 300)}) {
+    var text = _model.gameDetectiveBean.descList[_model.index].value;
+    _delayChangeTipText(text, duration);
   }
 
   void onHome() {
-    if(_isComplete) return;
+    if (_isComplete) return;
 
     showGameSettingDialog(_model.context, exitGameCall: () {});
   }
 
   void onNext() {
-    if (_model.index >= _model.clueList.length - 1) return;
+    if (_model.index >= _model.gameDetectiveBean.descList.length - 1) return;
 
     _model.index++;
-    _delayChangeTipText(_model.clueList[_model.index], const Duration(milliseconds: 300));
+    var text = _model.gameDetectiveBean.descList[_model.index].value;
+    _delayChangeTipText(text, const Duration(milliseconds: 300));
     _model.refresh();
   }
 
   void onChoosePeople() {
-    _delayChangeTipText('是谁干的  4', const Duration(milliseconds: 800));
+    _delayChangeTipText('是谁干的  ${_model.gameDetectiveBean.answerIndex}', const Duration(milliseconds: 800));
 
-    _model.peopleChooseModel.logic.init(_model.clueList);
+    _model.peopleChooseModel.logic.init(_model.gameDetectiveBean.peopleSvgPathList, _model.gameDetectiveBean.answerIndex);
 
     _model.detectiveAnimModel.logic.startMoveDownAnim();
   }
@@ -115,7 +117,7 @@ class DetectiveLogic {
 
     _noThanksTimer?.cancel();
     _noThanksTimer = Timer(const Duration(milliseconds: 900), () {
-      _showClueTipFirst(duration: Duration.zero);
+      _showDescTipFirst(duration: Duration.zero);
       _model.peopleChooseModel.logic.onReChoose();
       _model.peopleChooseModel.logic.resetScroller();
       _model.detectivePaintBoardModel.logic.unlock();

@@ -105,7 +105,7 @@ class _Progress extends StatelessWidget {
                 style: TextStyle(fontSize: 20, fontFamily: 'baloob'),
               ),
             ),
-      selector: (_, model) => Tuple2(model.index + 1, model.clueList?.length),
+      selector: (_, model) => Tuple2(model.index + 1, model.gameDetectiveBean?.descList?.length),
     );
   }
 }
@@ -146,7 +146,7 @@ class _NextButton extends StatelessWidget {
           );
         }
       },
-      selector: (_, model, detectivePaintBoardModel) => Tuple3(model.index, model.clueList?.length ?? 0, detectivePaintBoardModel.isPainted),
+      selector: (_, model, detectivePaintBoardModel) => Tuple3(model.index, model.gameDetectiveBean?.descList?.length ?? 0, detectivePaintBoardModel.isPainted),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -14,6 +15,7 @@ import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
 
 import 'home_page/home_detective_pageview.dart';
 
@@ -68,7 +70,9 @@ class __HomePageState extends State<_HomePage> {
                   Column(children: [HomeTopBar(), Expanded(child: _HomeCenterView())]),
                   Align(
                     alignment: Alignment.bottomCenter,
-                    child: HomeBottomBar(),
+                    child: Selector2<HomeModel, GlobalModel, Tuple2<int, Locale>>(
+                        selector: (context, model, globalModel) => Tuple2(model.currentTab, globalModel.currentLocale),
+                        builder: (context, tuple2, child) =>HomeBottomBar(tuple2)),
                   ),
                   if (!isRelease)
                     Align(

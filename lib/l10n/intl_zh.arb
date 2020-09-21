@@ -125,5 +125,11 @@
   "exitGame": "退出游戏",
   "cartoon": "卡通",
   "sometimesImRightAndSometimesImWrong": "有时候我是对的，有时候我是错的",
-  "ball": "球"
+  "ball": "球",
+  "detective_title_1": "拼图捣乱分子",
+  "detective_desc_1_1": "她穿着一条橙色裙子",
+  "detective_desc_1_2": "并且一头金发",
+  "detective_title_2": "晕头转向的闯入者",
+  "detective_desc_2_1": "闯入者晕头转向",
+  "detective_desc_2_2": "那人还戴着棕色帽子"
 }

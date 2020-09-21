@@ -7,13 +7,17 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
 
 class HomeBottomBar extends StatelessWidget {
+
+  final Tuple2 tuple2;
+
+  const HomeBottomBar(this.tuple2);
+
   @override
   Widget build(BuildContext context) {
-    return Selector<HomeModel, int>(
-      selector: (context, model) => model.currentTab,
-      builder: (context, index, child) => Container(
+    return Container(
         constraints: BoxConstraints(maxHeight: min(95, MediaQuery.of(context).size.height / 6)),
         child: Stack(
           children: <Widget>[
@@ -42,14 +46,14 @@ class HomeBottomBar extends StatelessWidget {
                     highlightColor: Colors.transparent,
                     splashColor: Colors.transparent,
                     child: Container(
-                      width: index == 0 ? 88 : 72,
-                      height: index == 0 ? 84 : 69,
+                      width: tuple2.item1 == 0 ? 88 : 72,
+                      height: tuple2.item1 == 0 ? 84 : 69,
                       decoration: BoxDecoration(
                           image: DecorationImage(
-                              image: AssetImage(index == 0
+                              image: AssetImage(tuple2.item1 == 0
                                   ? R.assetsImagesHomeBottomBarMainLineOn
                                   : R.assetsImagesHomeBottomBarMainLineOff))),
-                      alignment: Alignment(0.0, index == 0 ? 0.74 : 0.80),
+                      alignment: Alignment(0.0, tuple2.item1 == 0 ? 0.74 : 0.80),
                       child: Text(
                         S.of(context).mainLine,
                         style: TextStyle(fontSize: 11, color: Colors.black),
@@ -64,14 +68,14 @@ class HomeBottomBar extends StatelessWidget {
                     highlightColor: Colors.transparent,
                     splashColor: Colors.transparent,
                     child: Container(
-                      width: index == 1 ? 88 : 72,
-                      height: index == 1 ? 84 : 69,
+                      width: tuple2.item1 == 1 ? 88 : 72,
+                      height: tuple2.item1 == 1 ? 84 : 69,
                       decoration: BoxDecoration(
                           image: DecorationImage(
-                              image: AssetImage(index == 1
+                              image: AssetImage(tuple2.item1 == 1
                                   ? R.assetsImagesHomeBottomBarBallsOn
                                   : R.assetsImagesHomeBottomBarBallsOff))),
-                      alignment: Alignment(0.0, index == 1 ? 0.74 : 0.80),
+                      alignment: Alignment(0.0, tuple2.item1 == 1 ? 0.74 : 0.80),
                       child: Text(
                         S.of(context).ball,
                         style: TextStyle(fontSize: 11, color: Colors.black),
@@ -86,11 +90,11 @@ class HomeBottomBar extends StatelessWidget {
                     highlightColor: Colors.transparent,
                     splashColor: Colors.transparent,
                     child: Container(
-                      width: index == 2 ? 88 : 72,
-                      height: index == 2 ? 84 : 69,
+                      width: tuple2.item1 == 2 ? 88 : 72,
+                      height: tuple2.item1 == 2 ? 84 : 69,
                       decoration: BoxDecoration(
                           image: DecorationImage(image: AssetImage(R.assetsImagesHomeBottomBarDeveloping))),
-                      alignment: Alignment(0.0, index == 2 ? 0.74 : 0.80),
+                      alignment: Alignment(0.0, tuple2.item1 == 2 ? 0.74 : 0.80),
                       child: Text(
                         S.of(context).developing,
                         style: TextStyle(fontSize: 11, color: Colors.black),
@@ -102,7 +106,6 @@ class HomeBottomBar extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }

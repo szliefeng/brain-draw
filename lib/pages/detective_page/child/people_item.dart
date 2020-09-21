@@ -3,13 +3,14 @@ import 'dart:ui';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 class PeopleItem extends StatefulWidget {
   final int index;
-  final String image;
+  final String peopleSvgPath;
 
-  PeopleItem(this.index, this.image, {Key key}) : super(key: key);
+  PeopleItem(this.index, this.peopleSvgPath, {Key key}) : super(key: key);
 
   @override
   _PeopleItemState createState() => _PeopleItemState();
@@ -133,7 +134,7 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
   Widget _peopleImage() {
     return Hero(
       tag: 'tag_${widget.index}',
-      child: Image.asset(widget.image, width: 121),
+      child: SvgPicture.asset(widget.peopleSvgPath, width: 121),
     );
   }
 }

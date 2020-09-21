@@ -6,13 +6,13 @@ class JailModel with ChangeNotifier {
 
   JailLogic logic;
 
-  final String people;
+  final String peopleSvgPath;
 
   final String tag;
 
   String tipText;
 
-  JailModel(this.people, this.tag) {
+  JailModel(this.peopleSvgPath, this.tag) {
     logic = JailLogic(this);
   }
 

@@ -1392,6 +1392,66 @@ class S {
       args: [],
     );
   }
+
+  /// `拼图捣乱分子 en`
+  String get detective_title_1 {
+    return Intl.message(
+      '拼图捣乱分子 en',
+      name: 'detective_title_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `她穿着一条橙色裙子 en`
+  String get detective_desc_1_1 {
+    return Intl.message(
+      '她穿着一条橙色裙子 en',
+      name: 'detective_desc_1_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `并且一头金发 en`
+  String get detective_desc_1_2 {
+    return Intl.message(
+      '并且一头金发 en',
+      name: 'detective_desc_1_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `晕头转向的闯入者 en`
+  String get detective_title_2 {
+    return Intl.message(
+      '晕头转向的闯入者 en',
+      name: 'detective_title_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `闯入者晕头转向 en`
+  String get detective_desc_2_1 {
+    return Intl.message(
+      '闯入者晕头转向 en',
+      name: 'detective_desc_2_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `那人还戴着棕色帽子 en`
+  String get detective_desc_2_2 {
+    return Intl.message(
+      '那人还戴着棕色帽子 en',
+      name: 'detective_desc_2_2',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
