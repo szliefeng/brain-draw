@@ -96,7 +96,7 @@ class _LevelTitle extends StatelessWidget {
       color: Colors.white,
       shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2),
       child: Container(
-        constraints: BoxConstraints(minWidth: min(180, MediaQuery.of(context).size.width / 2)),
+        constraints: BoxConstraints(minWidth: min(240, MediaQuery.of(context).size.width / 2)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
