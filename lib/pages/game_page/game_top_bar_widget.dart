@@ -151,16 +151,16 @@ class GameTopBarCartoon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<GlobalModel,bool>(
-    selector: (context, model) => model.isShowCartoon,
-    builder: (context, isShowCartoon, child) => Visibility(
-      visible: isShowCartoon,
-      child: Image.asset(
+      selector: (context, model) => model.isShowCartoon,
+      builder: (context, isShowCartoon, child) => Visibility(
+        visible: isShowCartoon,
+        child: Image.asset(
           R.assetsImagesGameTopBarCartoon,
           width: 108,
           height: 92,
           fit: BoxFit.contain,
         ),
-    ),
+      ),
     );
   }
 }
@@ -181,7 +181,7 @@ class _GameTopBarSetting extends StatelessWidget {
 
         if(Platform.isIOS) bgBlur = model.gameMode != ballsMode;
 
-        showGameSettingDialog(context,isBackHome: isBackHome, player: model.player, exitGameCall: () {
+        showGameSettingDialog(context,isBackHome: isBackHome, exitGameCall: () {
           model.onTopBack();
         }, bgBlur: bgBlur);
       },
@@ -207,49 +207,49 @@ class StoreNumWidget extends StatelessWidget {
     return Selector<GlobalModel, int>(
         selector: (context, model) => model.tipCount,
         builder: (context, count, child) => GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                if (isClick) {
-                  umengEvent(name: "game_click_store");
-                  MusicPlayUtil.playButtonMusic(context);
-                  if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
-                    return;
-                  }
-                  Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
-                  PageConfig.instance.startStorePage(context);
-                }
-              },
-              child: Padding(
-                padding: EdgeInsets.only(right: 14),
-                child: Container(
-                  width: 45,
-                  height: 44,
-                  child: Stack(
-                    children: [
-                      Align(
-                        alignment: Alignment.bottomLeft,
-                        child: Image.asset(R.assetsImagesGameLightNumPic, width: 34, height: 37),
-                      ),
-                      Align(
-                        alignment: Alignment.topRight,
-                        child: Container(
-                          width: 29,
-                          height: 15,
-                          alignment: Alignment.center,
-                          decoration:
-                              BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
-                          child: Text(
-                            "$count",
-                            textAlign: TextAlign.center,
-                            softWrap: true,
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
-                          ),
-                        ),
-                      )
-                    ],
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            if (isClick) {
+              umengEvent(name: "game_click_store");
+              MusicPlayUtil.playButtonMusic(context);
+              if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
+                return;
+              }
+              Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
+              PageConfig.instance.startStorePage(context);
+            }
+          },
+          child: Padding(
+            padding: EdgeInsets.only(right: 14),
+            child: Container(
+              width: 45,
+              height: 44,
+              child: Stack(
+                children: [
+                  Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Image.asset(R.assetsImagesGameLightNumPic, width: 34, height: 37),
                   ),
-                ),
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: Container(
+                      width: 29,
+                      height: 15,
+                      alignment: Alignment.center,
+                      decoration:
+                      BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
+                      child: Text(
+                        "$count",
+                        textAlign: TextAlign.center,
+                        softWrap: true,
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
+                      ),
+                    ),
+                  )
+                ],
               ),
-            ));
+            ),
+          ),
+        ));
   }
 }

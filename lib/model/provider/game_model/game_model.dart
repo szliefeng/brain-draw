@@ -58,6 +58,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///关卡
   int _customsPass = 0;
 
+  String isStartHome = "";
+
   ///提示次数。
   int hintCount;
 
@@ -75,8 +77,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///当前游戏模式
   int _gameMode = normalMode;
-
-  AudioPlayer player;
 
   NormalLevelModel normalLevelModel;
 
@@ -427,7 +427,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void dispose() {
     timer?.cancel();
     ballsLevelModel?.dispose();
-    player?.release();
     super.dispose();
   }
 

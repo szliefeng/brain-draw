@@ -24,6 +24,8 @@ class RemoteConfigModel extends ChangeNotifier {
 
   List<String> get configLevels => _remoteConfig.getString("specified_level").split(",");
 
+  List<String> get rewardLevelList => _remoteConfig.getString("reward_level_list").split(",");
+
   List<String> get tutorialStory => _remoteConfig.getString("tutorial_story").split("_");
 
   int get noTipTime => _remoteConfig.getInt("no_tip_time");
@@ -31,6 +33,8 @@ class RemoteConfigModel extends ChangeNotifier {
   int get countdownTime => _remoteConfig.getInt("countdown_time");
 
   int get defaultsRewardedNum => _remoteConfig.getInt("default_rewarded_num");
+
+  int get levelRewardedNum => _remoteConfig.getInt("level_rewarded_num");
 
   bool get openModeStatistics => _remoteConfig.getBool("open_mode_statistics");
 
@@ -50,16 +54,18 @@ class RemoteConfigModel extends ChangeNotifier {
 
     _remoteConfig.setConfigSettings(RemoteConfigSettings(debugMode: inProduction ? false : true));
     _remoteConfig.setDefaults(<String, dynamic>{
-      //指定关卡
+      //指定关卡,右上角
       "specified_level": "10,20,30,40,50,60,70,80,90",
       //未用提示前多少时间显示这个奖励label
       "no_tip_time": 20,
       //多少时间后关闭这个奖励label
       "countdown_time": 10,
-      "default_rewarded_num" : 2,
-      "open_mode_statistics" : false,
-      "title_tip_mode" : 2,
-      "tutorial_story":"5_false",
+      "default_rewarded_num": 2,
+      "open_mode_statistics": false,
+      "title_tip_mode": 2,
+      "tutorial_story": "5_false",
+      "reward_level_list": "30,60,90",
+      "level_rewarded_num": 1,
     });
     try {
       await _remoteConfig.fetch();
@@ -75,7 +81,8 @@ class RemoteConfigModel extends ChangeNotifier {
 
   ///是否是在配置的关卡中
   void configLevel(BuildContext context, int level) {
-    debugPrint("configLevels --> ${configLevels.toString()} noTipTime--> $noTipTime countdownTime --> $countdownTime default_rewarded_num --> $defaultsRewardedNum open_mode_statistics--> $openModeStatistics");
+    debugPrint(
+        "configLevels --> ${configLevels.toString()} noTipTime--> $noTipTime countdownTime --> $countdownTime default_rewarded_num --> $defaultsRewardedNum open_mode_statistics--> $openModeStatistics");
 
     if (_remoteConfig == null) {
       debugPrint("remoteConfig is null");

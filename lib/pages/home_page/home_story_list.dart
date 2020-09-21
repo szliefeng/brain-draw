@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/game_helper.dart';
@@ -21,6 +22,13 @@ class HomeStoryList extends StatefulWidget {
 
 class _HomeStoryListState extends State<HomeStoryList>
     with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
+
+  @override
+  void initState() {
+    super.initState();
+    umengEvent(name: "enter_home_story_list");
+  }
+
   @override
   void didPopNext() {
     Provider.of<StoryListModel>(context, listen: false).initData();

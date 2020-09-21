@@ -35,7 +35,7 @@ class NormalLevelModel {
 
     if ((_model.customsPass + 1) == int.tryParse(_model.remoteConfigModel.tutorialStory[0])) {
       LevelShowDialogHelper.level5showTutorialDialog(
-          _model.remoteConfigModel.tutorialStory[1] == "true", _model.context);
+          _model.remoteConfigModel.tutorialStory[1] == "true", _model.isStartHome, _model.context);
     }
 
     //当在第6关的时候弹出一个统计用户选择模式的弹窗。
@@ -46,14 +46,19 @@ class NormalLevelModel {
     LevelShowDialogHelper.showTipTutorial(_model, _model.timer);
 
     //第一关
-    LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer);
-
-    _model.gameLevelTitleModel.showCartoonsDefaultDiscourse(_model);
+    LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer,(){
+      _model.gameLevelTitleModel.showCartoonsDefaultDiscourse(_model);
+    });
 
     //配置特定关卡弹出的奖励label
     if (_model.hintCount == hintCountConfig) {
       _model.remoteConfigModel.configLevel(_model.context, _model.customsPass + 1);
     }
+
+    //奖励关卡送道具
+    _model.timer = Timer(Duration(milliseconds: 1000), () {
+      LevelShowDialogHelper.showRewardLevelListDialog(_model.context, _model.customsPass,_model.remoteConfigModel.rewardLevelList);
+    });
   }
 
   void answerCorrect() {
