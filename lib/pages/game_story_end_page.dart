@@ -44,7 +44,7 @@ class GameStoryEndPage extends StatelessWidget {
                             child: child,
                             alignment: Alignment.center,
                           ),
-                      child: isEvaluation
+                      child: isEvaluation || gameStoryList[storyIndex].isStoryOver
                           ? _StoryEndPage2(
                               key: ValueKey("$isEvaluation"),
                             )

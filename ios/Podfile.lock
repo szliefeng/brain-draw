@@ -230,32 +230,38 @@ PODS:
     - Firebase/Core
     - Firebase/Firestore (~> 6.0)
     - Flutter
-  - cloud_firestore_web (0.1.0):
-    - Flutter
+  - Crashlytics (3.14.0):
+    - Fabric (~> 1.10.2)
   - device_info (0.0.1):
     - Flutter
   - esys_flutter_share (0.0.1):
     - Flutter
+  - Fabric (1.10.2)
+  - FBAudienceNetwork (5.10.1):
+    - FBSDKCoreKit/Basics (>= 5.6.0)
   - FBSDKCoreKit/Basics (7.1.1)
-  - Firebase/Analytics (6.28.1):
+  - Firebase/Analytics (6.32.0):
     - Firebase/Core
-  - Firebase/Core (6.28.1):
+  - Firebase/Core (6.32.0):
     - Firebase/CoreOnly
-    - FirebaseAnalytics (= 6.6.2)
-  - Firebase/CoreOnly (6.28.1):
-    - FirebaseCore (= 6.9.1)
-  - Firebase/Firestore (6.28.1):
+    - FirebaseAnalytics (= 6.8.1)
+  - Firebase/CoreOnly (6.32.0):
+    - FirebaseCore (= 6.10.2)
+  - Firebase/Firestore (6.32.0):
     - Firebase/CoreOnly
-    - FirebaseFirestore (~> 1.16.2)
-  - Firebase/Messaging (6.28.1):
+    - FirebaseFirestore (~> 1.17.1)
+  - Firebase/Messaging (6.32.0):
     - Firebase/CoreOnly
-    - FirebaseMessaging (~> 4.6.0)
-  - Firebase/RemoteConfig (6.28.1):
+    - FirebaseMessaging (~> 4.6.2)
+  - Firebase/Performance (6.32.0):
     - Firebase/CoreOnly
-    - FirebaseRemoteConfig (~> 4.7.0)
-  - Firebase/Storage (6.28.1):
+    - FirebasePerformance (~> 3.3.0)
+  - Firebase/RemoteConfig (6.32.0):
     - Firebase/CoreOnly
-    - FirebaseStorage (~> 3.8.0)
+    - FirebaseRemoteConfig (~> 4.9.0)
+  - Firebase/Storage (6.32.0):
+    - Firebase/CoreOnly
+    - FirebaseStorage (~> 3.9.0)
   - firebase_analytics (0.0.1):
     - Firebase/Analytics (~> 6.0)
     - Firebase/Core
@@ -265,9 +271,18 @@ PODS:
     - Flutter
   - firebase_core_web (0.1.0):
     - Flutter
+  - firebase_crashlytics (0.0.1):
+    - Crashlytics
+    - Fabric
+    - Firebase/Core
+    - Flutter
   - firebase_messaging (0.0.1):
     - Firebase/Core
     - Firebase/Messaging
+    - Flutter
+  - firebase_performance (0.0.1):
+    - Firebase/Core
+    - Firebase/Performance
     - Flutter
   - firebase_remote_config (0.0.1):
     - Firebase/RemoteConfig
@@ -275,27 +290,27 @@ PODS:
   - firebase_storage (0.0.1):
     - Firebase/Storage
     - Flutter
-  - FirebaseABTesting (4.0.0):
-    - FirebaseCore (~> 6.8)
-  - FirebaseAnalytics (6.6.2):
-    - FirebaseCore (~> 6.8)
-    - FirebaseInstallations (~> 1.4)
-    - GoogleAppMeasurement (= 6.6.2)
-    - GoogleUtilities/AppDelegateSwizzler (~> 6.0)
-    - GoogleUtilities/MethodSwizzler (~> 6.0)
-    - GoogleUtilities/Network (~> 6.0)
-    - "GoogleUtilities/NSData+zlib (~> 6.0)"
-    - nanopb (~> 1.30905.0)
-  - FirebaseCore (6.9.1):
-    - FirebaseCoreDiagnostics (~> 1.3)
+  - FirebaseABTesting (4.2.0):
+    - FirebaseCore (~> 6.10)
+  - FirebaseAnalytics (6.8.1):
+    - FirebaseCore (~> 6.10)
+    - FirebaseInstallations (~> 1.6)
+    - GoogleAppMeasurement (= 6.8.1)
+    - GoogleUtilities/AppDelegateSwizzler (~> 6.7)
+    - GoogleUtilities/MethodSwizzler (~> 6.7)
+    - GoogleUtilities/Network (~> 6.7)
+    - "GoogleUtilities/NSData+zlib (~> 6.7)"
+    - nanopb (~> 1.30906.0)
+  - FirebaseCore (6.10.2):
+    - FirebaseCoreDiagnostics (~> 1.6)
     - GoogleUtilities/Environment (~> 6.7)
     - GoogleUtilities/Logger (~> 6.7)
-  - FirebaseCoreDiagnostics (1.5.0):
-    - GoogleDataTransport (~> 7.0)
+  - FirebaseCoreDiagnostics (1.6.0):
+    - GoogleDataTransport (~> 7.2)
     - GoogleUtilities/Environment (~> 6.7)
     - GoogleUtilities/Logger (~> 6.7)
-    - nanopb (~> 1.30905.0)
-  - FirebaseFirestore (1.16.2):
+    - nanopb (~> 1.30906.0)
+  - FirebaseFirestore (1.17.1):
     - abseil/algorithm (= 0.20200225.0)
     - abseil/base (= 0.20200225.0)
     - abseil/memory (= 0.20200225.0)
@@ -303,36 +318,48 @@ PODS:
     - abseil/strings/strings (= 0.20200225.0)
     - abseil/time (= 0.20200225.0)
     - abseil/types (= 0.20200225.0)
-    - FirebaseCore (~> 6.8)
+    - FirebaseCore (~> 6.10)
     - "gRPC-C++ (~> 1.28.0)"
     - leveldb-library (~> 1.22)
-    - nanopb (~> 1.30905.0)
-  - FirebaseInstallations (1.5.0):
-    - FirebaseCore (~> 6.8)
+    - nanopb (~> 1.30906.0)
+  - FirebaseInstallations (1.7.0):
+    - FirebaseCore (~> 6.10)
     - GoogleUtilities/Environment (~> 6.7)
     - GoogleUtilities/UserDefaults (~> 6.7)
     - PromisesObjC (~> 1.2)
-  - FirebaseInstanceID (4.5.0):
-    - FirebaseCore (~> 6.8)
-    - FirebaseInstallations (~> 1.0)
+  - FirebaseInstanceID (4.6.0):
+    - FirebaseCore (~> 6.10)
+    - FirebaseInstallations (~> 1.6)
     - GoogleUtilities/Environment (~> 6.7)
     - GoogleUtilities/UserDefaults (~> 6.7)
-  - FirebaseMessaging (4.6.0):
-    - FirebaseCore (~> 6.8)
-    - FirebaseInstanceID (~> 4.3)
+  - FirebaseMessaging (4.6.2):
+    - FirebaseCore (~> 6.10)
+    - FirebaseInstanceID (~> 4.6)
     - GoogleUtilities/AppDelegateSwizzler (~> 6.7)
     - GoogleUtilities/Environment (~> 6.7)
     - GoogleUtilities/Reachability (~> 6.7)
     - GoogleUtilities/UserDefaults (~> 6.7)
     - Protobuf (>= 3.9.2, ~> 3.9)
-  - FirebaseRemoteConfig (4.7.0):
-    - FirebaseABTesting (~> 4.0)
-    - FirebaseCore (~> 6.8)
-    - FirebaseInstallations (~> 1.1)
+  - FirebasePerformance (3.3.0):
+    - FirebaseCore (~> 6.9)
+    - FirebaseInstallations (~> 1.5)
+    - FirebaseRemoteConfig (~> 4.7)
+    - GoogleDataTransport (~> 7.0)
+    - GoogleToolboxForMac/Logger (~> 2.1)
+    - "GoogleToolboxForMac/NSData+zlib (~> 2.1)"
+    - GoogleUtilities/Environment (~> 6.2)
+    - GoogleUtilities/ISASwizzler (~> 6.2)
+    - GoogleUtilities/MethodSwizzler (~> 6.2)
+    - GTMSessionFetcher/Core (~> 1.1)
+    - Protobuf (~> 3.12)
+  - FirebaseRemoteConfig (4.9.0):
+    - FirebaseABTesting (~> 4.2)
+    - FirebaseCore (~> 6.10)
+    - FirebaseInstallations (~> 1.6)
     - GoogleUtilities/Environment (~> 6.7)
     - "GoogleUtilities/NSData+zlib (~> 6.7)"
-  - FirebaseStorage (3.8.0):
-    - FirebaseCore (~> 6.8)
+  - FirebaseStorage (3.9.0):
+    - FirebaseCore (~> 6.10)
     - GTMSessionFetcher/Core (~> 1.1)
   - Flutter (1.0.0)
   - flutter_ad_manager_plugin (0.0.1):
@@ -341,51 +368,59 @@ PODS:
     - Flutter
   - flutter_inapp_purchase (0.0.1):
     - Flutter
-  - flutter_qxplay_plugin (1.2.1):
+  - flutter_qxplay_plugin (1.2.2):
     - Flutter
-    - YF_FineAdSDK/AdMob (= 5007)
-    - YF_FineAdSDK/Facebook (= 5007)
-    - YF_FineAdSDK/FBBidding (= 5007)
-    - YF_FineAdSDK/IronSource (= 5007)
-    - YF_FineAdSDK/UnityAds (= 5007)
-    - YF_FineAdSDK/Vungle (= 5007)
+    - YF_FineAdSDK/AdMob (= 5010)
+    - YF_FineAdSDK/Facebook (= 5010)
+    - YF_FineAdSDK/FBBidding (= 5010)
+    - YF_FineAdSDK/IronSource (= 5010)
+    - YF_FineAdSDK/UnityAds (= 5010)
+    - YF_FineAdSDK/Vungle (= 5010)
   - flutter_umplus (1.1.0):
     - Flutter
     - "UMCAnalyticsGame (= 7.1.1+G)"
     - UMCCommon
     - UMCCommonLog
     - UMCErrorCatch
+  - flutter_unity (0.0.1):
+    - Flutter
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
-  - Google-Mobile-Ads-SDK (7.57.0):
+  - Google-Mobile-Ads-SDK (7.62.0):
     - GoogleAppMeasurement (~> 6.0)
-  - GoogleAppMeasurement (6.6.2):
-    - GoogleUtilities/AppDelegateSwizzler (~> 6.0)
-    - GoogleUtilities/MethodSwizzler (~> 6.0)
-    - GoogleUtilities/Network (~> 6.0)
-    - "GoogleUtilities/NSData+zlib (~> 6.0)"
-    - nanopb (~> 1.30905.0)
-  - GoogleDataTransport (7.0.0):
-    - nanopb (~> 1.30905.0)
-  - GoogleUtilities/AppDelegateSwizzler (6.7.1):
+  - GoogleAppMeasurement (6.8.1):
+    - GoogleUtilities/AppDelegateSwizzler (~> 6.7)
+    - GoogleUtilities/MethodSwizzler (~> 6.7)
+    - GoogleUtilities/Network (~> 6.7)
+    - "GoogleUtilities/NSData+zlib (~> 6.7)"
+    - nanopb (~> 1.30906.0)
+  - GoogleDataTransport (7.3.0):
+    - nanopb (~> 1.30906.0)
+  - GoogleToolboxForMac/Defines (2.2.2)
+  - GoogleToolboxForMac/Logger (2.2.2):
+    - GoogleToolboxForMac/Defines (= 2.2.2)
+  - "GoogleToolboxForMac/NSData+zlib (2.2.2)":
+    - GoogleToolboxForMac/Defines (= 2.2.2)
+  - GoogleUtilities/AppDelegateSwizzler (6.7.2):
     - GoogleUtilities/Environment
     - GoogleUtilities/Logger
     - GoogleUtilities/Network
-  - GoogleUtilities/Environment (6.7.1):
+  - GoogleUtilities/Environment (6.7.2):
     - PromisesObjC (~> 1.2)
-  - GoogleUtilities/Logger (6.7.1):
+  - GoogleUtilities/ISASwizzler (6.7.2)
+  - GoogleUtilities/Logger (6.7.2):
     - GoogleUtilities/Environment
-  - GoogleUtilities/MethodSwizzler (6.7.1):
+  - GoogleUtilities/MethodSwizzler (6.7.2):
     - GoogleUtilities/Logger
-  - GoogleUtilities/Network (6.7.1):
+  - GoogleUtilities/Network (6.7.2):
     - GoogleUtilities/Logger
     - "GoogleUtilities/NSData+zlib"
     - GoogleUtilities/Reachability
-  - "GoogleUtilities/NSData+zlib (6.7.1)"
-  - GoogleUtilities/Reachability (6.7.1):
+  - "GoogleUtilities/NSData+zlib (6.7.2)"
+  - GoogleUtilities/Reachability (6.7.2):
     - GoogleUtilities/Logger
-  - GoogleUtilities/UserDefaults (6.7.1):
+  - GoogleUtilities/UserDefaults (6.7.2):
     - GoogleUtilities/Logger
   - "gRPC-C++ (1.28.2)":
     - "gRPC-C++/Implementation (= 1.28.2)"
@@ -412,15 +447,15 @@ PODS:
     - gRPC-Core/Interface (= 1.28.2)
   - gRPC-Core/Interface (1.28.2)
   - GTMSessionFetcher/Core (1.4.0)
-  - IronSourceSDK (6.16.0.0)
+  - IronSourceSDK (6.17.0.1)
   - launch_review (0.0.1):
     - Flutter
   - leveldb-library (1.22)
-  - nanopb (1.30905.0):
-    - nanopb/decode (= 1.30905.0)
-    - nanopb/encode (= 1.30905.0)
-  - nanopb/decode (1.30905.0)
-  - nanopb/encode (1.30905.0)
+  - nanopb (1.30906.0):
+    - nanopb/decode (= 1.30906.0)
+    - nanopb/encode (= 1.30906.0)
+  - nanopb/decode (1.30906.0)
+  - nanopb/encode (1.30906.0)
   - package_info (0.0.1):
     - Flutter
   - path_provider (0.0.1):
@@ -429,8 +464,8 @@ PODS:
     - Flutter
   - path_provider_macos (0.0.1):
     - Flutter
-  - PromisesObjC (1.2.9)
-  - Protobuf (3.12.0)
+  - PromisesObjC (1.2.10)
+  - Protobuf (3.13.0)
   - shared_preferences (0.0.1):
     - Flutter
   - shared_preferences_macos (0.0.1):
@@ -446,10 +481,11 @@ PODS:
     - TensorFlowLite
   - "UMCAnalyticsGame (7.1.1+G)":
     - UMCCommon
-  - UMCCommon (7.1.0)
+  - UMCCommon (7.1.1)
   - UMCCommonLog (2.0.0)
   - UMCErrorCatch (1.0.0):
     - UMCCommon
+  - UnityAds (3.4.6)
   - url_launcher (0.0.1):
     - Flutter
   - url_launcher_macos (0.0.1):
@@ -458,68 +494,66 @@ PODS:
     - Flutter
   - vibration (1.4.0):
     - Flutter
-  - VungleSDK-iOS (6.5.3)
-  - YF_Core (1.0.7):
-    - YF_Utils (~> 1.0.5)
+  - VungleSDK-iOS (6.7.0)
+  - YF_Core (1.0.9):
+    - YF_Utils (>= 1.0.5)
   - YF_Data (1.1.2):
     - YF_Core
-  - YF_Facebook (5.9.0):
-    - FBSDKCoreKit/Basics
-  - YF_FBBiddingKit (2.0.0)
-  - YF_FineAdSDK/AdMob (5007):
-    - Google-Mobile-Ads-SDK (= 7.57.0)
+  - YF_FBBiddingKit (2.0.1)
+  - YF_FineAdSDK/AdMob (5010):
+    - Google-Mobile-Ads-SDK (= 7.62.0)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/Facebook (5007):
-    - YF_Core
-    - YF_Data
-    - YF_Facebook (= 5.9.0)
-    - YF_FineAdSDK/FineSDK
-    - YF_Utils
-  - YF_FineAdSDK/FBBidding (5007):
-    - YF_Core
-    - YF_Data
-    - YF_FBBiddingKit (= 2.0.0)
-    - YF_FineAdSDK/FineSDK
-    - YF_Utils
-  - YF_FineAdSDK/FineSDK (5007):
-    - YF_Core
-    - YF_Data
-    - YF_Utils
-  - YF_FineAdSDK/IronSource (5007):
-    - IronSourceSDK (= 6.16.0.0)
+  - YF_FineAdSDK/Facebook (5010):
+    - FBAudienceNetwork (= 5.10.1)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/UnityAds (5007):
+  - YF_FineAdSDK/FBBidding (5010):
+    - YF_Core
+    - YF_Data
+    - YF_FBBiddingKit (= 2.0.1)
+    - YF_FineAdSDK/FineSDK
+    - YF_Utils
+  - YF_FineAdSDK/FineSDK (5010):
+    - YF_Core
+    - YF_Data
+    - YF_Utils
+  - YF_FineAdSDK/IronSource (5010):
+    - IronSourceSDK (= 6.17.0.1)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
-    - YF_Unity (= 3.4.2)
     - YF_Utils
-  - YF_FineAdSDK/Vungle (5007):
-    - VungleSDK-iOS (= 6.5.3)
+  - YF_FineAdSDK/UnityAds (5010):
+    - UnityAds (= 3.4.6)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_Unity (3.4.2)
+  - YF_FineAdSDK/Vungle (5010):
+    - VungleSDK-iOS (= 6.7.0)
+    - YF_Core
+    - YF_Data
+    - YF_FineAdSDK/FineSDK
+    - YF_Utils
   - YF_Utils (1.0.6)
 
 DEPENDENCIES:
   - adjust_sdk (from `.symlinks/plugins/adjust_sdk/ios`)
   - audioplayers (from `.symlinks/plugins/audioplayers/ios`)
   - cloud_firestore (from `.symlinks/plugins/cloud_firestore/ios`)
-  - cloud_firestore_web (from `.symlinks/plugins/cloud_firestore_web/ios`)
   - device_info (from `.symlinks/plugins/device_info/ios`)
   - esys_flutter_share (from `.symlinks/plugins/esys_flutter_share/ios`)
   - firebase_analytics (from `.symlinks/plugins/firebase_analytics/ios`)
   - firebase_core (from `.symlinks/plugins/firebase_core/ios`)
   - firebase_core_web (from `.symlinks/plugins/firebase_core_web/ios`)
+  - firebase_crashlytics (from `.symlinks/plugins/firebase_crashlytics/ios`)
   - firebase_messaging (from `.symlinks/plugins/firebase_messaging/ios`)
+  - firebase_performance (from `.symlinks/plugins/firebase_performance/ios`)
   - firebase_remote_config (from `.symlinks/plugins/firebase_remote_config/ios`)
   - firebase_storage (from `.symlinks/plugins/firebase_storage/ios`)
   - Flutter (from `Flutter`)
@@ -528,6 +562,7 @@ DEPENDENCIES:
   - flutter_inapp_purchase (from `.symlinks/plugins/flutter_inapp_purchase/ios`)
   - flutter_qxplay_plugin (from `.symlinks/plugins/flutter_qxplay_plugin/ios`)
   - flutter_umplus (from `.symlinks/plugins/flutter_umplus/ios`)
+  - flutter_unity (from `.symlinks/plugins/flutter_unity/ios`)
   - launch_review (from `.symlinks/plugins/launch_review/ios`)
   - package_info (from `.symlinks/plugins/package_info/ios`)
   - path_provider (from `.symlinks/plugins/path_provider/ios`)
@@ -548,6 +583,9 @@ SPEC REPOS:
     - abseil
     - Adjust
     - BoringSSL-GRPC
+    - Crashlytics
+    - Fabric
+    - FBAudienceNetwork
     - FBSDKCoreKit
     - Firebase
     - FirebaseABTesting
@@ -558,12 +596,14 @@ SPEC REPOS:
     - FirebaseInstallations
     - FirebaseInstanceID
     - FirebaseMessaging
+    - FirebasePerformance
     - FirebaseRemoteConfig
     - FirebaseStorage
     - FMDB
     - Google-Mobile-Ads-SDK
     - GoogleAppMeasurement
     - GoogleDataTransport
+    - GoogleToolboxForMac
     - GoogleUtilities
     - "gRPC-C++"
     - gRPC-Core
@@ -578,13 +618,12 @@ SPEC REPOS:
     - UMCCommon
     - UMCCommonLog
     - UMCErrorCatch
+    - UnityAds
     - VungleSDK-iOS
     - YF_Core
     - YF_Data
-    - YF_Facebook
     - YF_FBBiddingKit
     - YF_FineAdSDK
-    - YF_Unity
     - YF_Utils
 
 EXTERNAL SOURCES:
@@ -594,8 +633,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/audioplayers/ios"
   cloud_firestore:
     :path: ".symlinks/plugins/cloud_firestore/ios"
-  cloud_firestore_web:
-    :path: ".symlinks/plugins/cloud_firestore_web/ios"
   device_info:
     :path: ".symlinks/plugins/device_info/ios"
   esys_flutter_share:
@@ -606,8 +643,12 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/firebase_core/ios"
   firebase_core_web:
     :path: ".symlinks/plugins/firebase_core_web/ios"
+  firebase_crashlytics:
+    :path: ".symlinks/plugins/firebase_crashlytics/ios"
   firebase_messaging:
     :path: ".symlinks/plugins/firebase_messaging/ios"
+  firebase_performance:
+    :path: ".symlinks/plugins/firebase_performance/ios"
   firebase_remote_config:
     :path: ".symlinks/plugins/firebase_remote_config/ios"
   firebase_storage:
@@ -624,6 +665,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/flutter_qxplay_plugin/ios"
   flutter_umplus:
     :path: ".symlinks/plugins/flutter_umplus/ios"
+  flutter_unity:
+    :path: ".symlinks/plugins/flutter_unity/ios"
   launch_review:
     :path: ".symlinks/plugins/launch_review/ios"
   package_info:
@@ -659,52 +702,59 @@ SPEC CHECKSUMS:
   adjust_sdk: dc957745075bddd3f999693c7400e2d7e7803192
   audioplayers: 84f968cea3f2deab00ec4f8ff53358b3c0b3992c
   BoringSSL-GRPC: 8edf627ee524575e2f8d19d56f068b448eea3879
-  cloud_firestore: 2a4f8f802fb0b701cf809b283b6bec7477ebaa6f
-  cloud_firestore_web: 9ec3dc7f5f98de5129339802d491c1204462bfec
+  cloud_firestore: 10fd4a09ebffc33efd64708106e2e7de701fe9ae
+  Crashlytics: 540b7e5f5da5a042647227a5e3ac51d85eed06df
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
   esys_flutter_share: 403498dab005b36ce1f8d7aff377e81f0621b0b4
+  Fabric: 706c8b8098fff96c33c0db69cbf81f9c551d0d74
+  FBAudienceNetwork: 6cdcc40aa475e8045ab14398e181a3dc90a5014e
   FBSDKCoreKit: b46507dc8b8cefed31d644e74d7cc30e2a715ef8
-  Firebase: ed042590caa0029392257529a8003c25ee82bc18
+  Firebase: afa030f17f5421810f379a42b0e5d3302d27eb26
   firebase_analytics: 2f3ab38886ff9d915b076d5aae2f964dc5ce7549
   firebase_core: 335c02abd48672b7c83c683df833d0488a72e73e
   firebase_core_web: d501d8b946b60c8af265428ce483b0fff5ad52d1
+  firebase_crashlytics: cc468e94e5a637364aeeeec5c8a96d92ea75ec7b
   firebase_messaging: 21344b3b3a7d9d325d63a70e3750c0c798fe1e03
+  firebase_performance: ab604e5c4be7ce595ad263e2d1981d60b5eb7e5f
   firebase_remote_config: ee2579b6e504b0131bb74c2368cc532992097a2f
   firebase_storage: 22966fce4aa6e8848cbaa017df62107cee29f327
-  FirebaseABTesting: dc041951b2d9d9279c300222647b0cba48022d1f
-  FirebaseAnalytics: 5fa308e1b13f838d0f6dc74719ac2a72e8c5afc4
-  FirebaseCore: 687b8e6a0a4337b898a6326d68254c2f80c143af
-  FirebaseCoreDiagnostics: 7535fe695737f8c5b350584292a70b7f8ff0357b
-  FirebaseFirestore: 436c2de95f42495fbb6daf86bebde483e66706c3
-  FirebaseInstallations: 3c520c951305cbf9ca54eb891ff9e6d1fd384881
-  FirebaseInstanceID: 358d5cb393d2750a745569ede06827c35aea530b
-  FirebaseMessaging: bdd4d573eab37ebee29bad4e7c4b0ef18fa1a952
-  FirebaseRemoteConfig: a7d272194b5336a66ca3e35beb5de67f18c79b91
-  FirebaseStorage: 3ef81ca5fa7817f85451ca09d516a34d2c7542a7
+  FirebaseABTesting: 8a9d8df3acc2b43f4a22014ddf9f601bca6af699
+  FirebaseAnalytics: a4d98464f455f5056063932123fa441025322f30
+  FirebaseCore: 1d697bb944bf2af5fc248f1a66e165c9dd88bf97
+  FirebaseCoreDiagnostics: 7415bfb3883b3500c5a95c42b6ba66baae78f600
+  FirebaseFirestore: f178b761bf05a890749e4d87095ac5a77f11df2f
+  FirebaseInstallations: 466c7b4d1f58fe16707693091da253726a731ed2
+  FirebaseInstanceID: 84f5f5762f1bee94ca2254f693bbf5aec6666504
+  FirebaseMessaging: 82d75b3770a78bbce470769a6980429608b4c407
+  FirebasePerformance: 269607f1dcf37bb1f21e3b3ae0ab5b2691644c54
+  FirebaseRemoteConfig: e40f9e084658210c4d9c341cfa9f6cab6ad4f67e
+  FirebaseStorage: 33b92875a9b556824886cc7a65120c7d2cb3a8d8
   Flutter: 0e3d915762c693b495b44d77113d4970485de6ec
   flutter_ad_manager_plugin: d4c5b9fa4541444b8b5f2ab9c84ec90419705ce9
   flutter_device_locale: 94fbcacb38980dc1a9e31eb4ee8ae6d1c3a73042
   flutter_inapp_purchase: 5c6a1ac3f11b11d0c8c0321c0c41c1f05805e4c8
-  flutter_qxplay_plugin: f689c5f2421b148e56013bd37b21f8106235d258
+  flutter_qxplay_plugin: e44e6d3ceccee66038d8188caef37164202b5695
   flutter_umplus: a1ef0410a92b12f3bab4ec4f7fa02d74eae1bc3a
+  flutter_unity: 6b3a3f90b8b19f70b52794ed3178881feec2c92b
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
-  Google-Mobile-Ads-SDK: ec897018b9ab9b447e7aa4876e7f75aba13ba2de
-  GoogleAppMeasurement: 8cd1f289d60e629cf16ab03363b9e89c776b9651
-  GoogleDataTransport: 8a40cb194ad242b6f6dfe72c14fe40fc67c4dcd7
-  GoogleUtilities: e121a3867449ce16b0e35ddf1797ea7a389ffdf2
+  Google-Mobile-Ads-SDK: c92c27666fbf684c964259785a6b3cdd3068e06f
+  GoogleAppMeasurement: e3618c6e9f5166a6b320b03b759da3b04ec2a101
+  GoogleDataTransport: e85fb700c9b027079ce182c3d08e12e0f9618bb4
+  GoogleToolboxForMac: 800648f8b3127618c1b59c7f97684427630c5ea3
+  GoogleUtilities: 7f2f5a07f888cdb145101d6042bc4422f57e70b3
   "gRPC-C++": 13d8ccef97d5c3c441b7e3c529ef28ebee86fad2
   gRPC-Core: 4afa11bfbedf7cdecd04de535a9e046893404ed5
   GTMSessionFetcher: 6f5c8abbab8a9bce4bb3f057e317728ec6182b10
-  IronSourceSDK: 60f16cbdc91777e554f110a4d556c6aec2347609
+  IronSourceSDK: 976260cbbd69f43ed287ab0919a6053fd7a630f7
   launch_review: 75d5a956ba8eaa493e9c9d4bf4c05e505e8d5ed0
   leveldb-library: 55d93ee664b4007aac644a782d11da33fba316f7
-  nanopb: c43f40fadfe79e8b8db116583945847910cbabc9
+  nanopb: 59317e09cf1f1a0af72f12af412d54edf52603fc
   package_info: 873975fc26034f0b863a300ad47e7f1ac6c7ec62
   path_provider: abfe2b5c733d04e238b0d8691db0cfd63a27a93c
   path_provider_linux: 4d630dc393e1f20364f3e3b4a2ff41d9674a84e4
   path_provider_macos: f760a3c5b04357c380e2fddb6f9db6f3015897e0
-  PromisesObjC: b48e0338dbbac2207e611750777895f7a5811b75
-  Protobuf: 2793fcd0622a00b546c60e7cbbcc493e043e9bb9
+  PromisesObjC: b14b1c6b68e306650688599de8a45e49fae81151
+  Protobuf: 3dac39b34a08151c6d949560efe3f86134a3f748
   shared_preferences: af6bfa751691cdc24be3045c43ec037377ada40d
   shared_preferences_macos: f3f29b71ccbb56bf40c9dd6396c9acf15e214087
   shared_preferences_web: 141cce0c3ed1a1c5bf2a0e44f52d31eeb66e5ea9
@@ -712,20 +762,19 @@ SPEC CHECKSUMS:
   TensorFlowLite: 8b9dc4eb32eac0f8cb660c66bca7604da56dcc5a
   tflite: 487522100c94a00c227074f4f1cd5372c75ba961
   UMCAnalyticsGame: 259e3449bf2a9ac3768883301e1f79116c843f1a
-  UMCCommon: 4e80f93492d300245683236668763dc5d0b04dbd
+  UMCCommon: f455f92c125342e360d6ad9eafe484945351eeb5
   UMCCommonLog: 9b7ddde5d14a52fc1986ba5ac3121b8b2f433638
   UMCErrorCatch: 51f1b68f920233e90a3fa6d51f0456174507ec78
+  UnityAds: 74c947800ab94551a12df87de852bcad44b152ab
   url_launcher: 6fef411d543ceb26efce54b05a0a40bfd74cbbef
   url_launcher_macos: fd7894421cd39320dce5f292fc99ea9270b2a313
   url_launcher_web: e5527357f037c87560776e36436bf2b0288b965c
   vibration: 2275f5e3ab5da73de1d948dc96c026799e08ff6d
-  VungleSDK-iOS: f54778abc3ebe6542e1000e5a83e5e35716e0d09
-  YF_Core: a6f76957919e940faa0645602f5ee4fab8d7f6e1
+  VungleSDK-iOS: 85456e060a3f26a0e03f9d4841495976326a7d05
+  YF_Core: b52c701d1c867144c5302988262c7f9bdb297f93
   YF_Data: 75363427c41080f2c4940b0b290a39a0e7bb75cf
-  YF_Facebook: 593bd785d1571f9cc319b21b8e9ba841e32d73e6
-  YF_FBBiddingKit: cdb2130013fd20329fbb5f6c27399cc3d0c8648b
-  YF_FineAdSDK: cc6f05036704dc7ecbfd004c4476ba58b4e09c1e
-  YF_Unity: bd7d32872458abca6544ed0e1171cbcd71d0e995
+  YF_FBBiddingKit: 5737ec2d4e5d050c3bbbe52afa6346fca18fdbe4
+  YF_FineAdSDK: 3987d0d0301ef2396f9e521b00695e9313b2ac9e
   YF_Utils: 65d1ce2290f178a7034e9cdece5d16f6fb3b7410
 
 PODFILE CHECKSUM: c1b34269bf95e90b6647bf1a6afe1ab381fe5ad6

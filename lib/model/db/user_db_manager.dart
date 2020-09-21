@@ -25,9 +25,8 @@ class UserDbManager extends BaseDbManager {
     });
   }
 
-  /**
-   * 表是否存在
-   */
+
+   ///表是否存在
   @override
   isTableExits(String tableName) async {
     await getCurrentDatabase();

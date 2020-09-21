@@ -2,7 +2,6 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';

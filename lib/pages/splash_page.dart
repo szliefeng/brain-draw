@@ -12,7 +12,6 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
-import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +36,6 @@ class _SplashPageState extends State<SplashPage> {
     super.initState();
     umengEvent(name: "splash_init");
     AdjustHelper.initAdJust();
-    TfliteUtils.instance;
     DataDbManager().init();
     UserDbManager().init();
     MusicPlayUtil.init();

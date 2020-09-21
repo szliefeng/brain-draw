@@ -1,4 +1,4 @@
-import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -31,7 +31,8 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> {
   Widget build(BuildContext context) {
     _control = CustomAnimationControl.PLAY_FROM_START;
 
-    return CustomAnimation<MultiTweenValues<GameHintChangeTween>>(
+    return Selector<GameModel, String>(selector: (context, model) => model.gameDrawTipModel.tipChangeStr,
+    builder: (context, tipChangeStr, child) => CustomAnimation<MultiTweenValues<GameHintChangeTween>>(
       tween: _tween,
       control: _control,
       duration: _tween.duration,
@@ -44,7 +45,7 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> {
           width: 79,
           alignment: Alignment.center,
           child: StrokeTextWidget(
-            text: Provider.of<GlobalModel>(context, listen: false).tipChangeStr,
+            text: tipChangeStr,
             fontSize: 22,
             fontFamily: "baloob",
             firstColor: Colors.black,
@@ -52,6 +53,6 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

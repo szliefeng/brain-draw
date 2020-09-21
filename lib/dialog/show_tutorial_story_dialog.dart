@@ -3,11 +3,7 @@ import 'dart:ui';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
-import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -16,7 +12,6 @@ import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 Future showTutorialStoryDialog(BuildContext context, {int storyIndex = 0}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog

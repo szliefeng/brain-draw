@@ -73,7 +73,7 @@ class TfliteUtils {
       debugPrint('tflite检测出错：$msg');
     });
 
-    debugPrint("recognitions --> ${recognitions}");
+    debugPrint("recognitions --> $recognitions");
 
     var recognitions2 = await Tflite.runModelOnBinary(
       binary: bytes,

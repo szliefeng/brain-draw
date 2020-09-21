@@ -29,7 +29,8 @@ class _HomeStoryListState extends State<HomeStoryList>
   @override
   Widget build(BuildContext context) {
     return Consumer<StoryListModel>(
-        builder: (context, model, child) => Stack(
+        builder: (context, model, child) =>
+            Stack(
               children: <Widget>[
                 Align(
                   alignment: Alignment.topCenter,
@@ -57,14 +58,15 @@ class _HomeStoryListState extends State<HomeStoryList>
                           itemCount: gameStoryList.length,
                           physics: ClampingScrollPhysics(),
                           padding: EdgeInsets.only(
-                              left: 29, right: 29, bottom: min(112.0, MediaQuery.of(context).size.height / 5)),
-                          itemBuilder: (context, index) => InkWell(
-                              splashColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () {
-                                Provider.of<StoryListModel>(context, listen: false).clickStoryItem(index);
-                              },
-                              child: StoryItem(index)),
+                              left: 29, right: 29, bottom: min(95, MediaQuery.of(context).size.height / 6) + 60.0 - 50.0),
+                          itemBuilder: (context, index) =>
+                              InkWell(
+                                  splashColor: Colors.transparent,
+                                  highlightColor: Colors.transparent,
+                                  onTap: () {
+                                    Provider.of<StoryListModel>(context, listen: false).clickStoryItem(index);
+                                  },
+                                  child: StoryItem(index)),
                         ),
                       ),
                     ),
@@ -95,57 +97,49 @@ class _StoryItemState extends State<StoryItem> {
   Widget build(BuildContext context) {
     var model = Provider.of<StoryListModel>(context, listen: false);
 
-    return model.isLockStory(widget.index)
-        ? Padding(
-            padding: EdgeInsets.only(bottom: 50),
-            child: AspectRatio(
-              aspectRatio: 297 / 280,
-              child: Stack(
-                fit: StackFit.expand,
-                children: <Widget>[
-                  Container(
-                    alignment: Alignment.center,
-                    child: FractionallySizedBox(
-                      widthFactor: 257 / 297,
-                      heightFactor: 203 / 280,
-                      child: Material(
-                        color: Colors.transparent,
-                        clipBehavior: Clip.antiAlias,
-                        shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4),
-                        child: MaterialView(
-                            GameHelper.getGameProfileBean(model.getScheduleAnimation(widget.index)), false),
-                      ),
-                    ),
-                  ),
-                  Positioned.fill(child: Image.asset(R.assetsImagesStoryItemLockBg)),
-                  Align(
-                    alignment: Alignment.topCenter,
-                    child: Container(
-                      height: 46,
-                      alignment: Alignment.center,
-                      child: FutureBuilder(
-                        future: TranslationHelper.translationTitle(context, gameStoryList[widget.index].title),
-                        initialData: "",
-                        builder: (context, builder) => StrokeTextWidget(
-                          text: builder.hasData ? builder.data : "",
-                          fontSize: 21,
-                          secondColor: Color(0xffFFCB20),
-                          strokeWidth: 3,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+    return Padding(
+      padding: EdgeInsets.only(bottom: 50),
+      child: AspectRatio(
+        aspectRatio: 297 / 280,
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            Container(
+              alignment: Alignment.center,
+              child: FractionallySizedBox(
+                widthFactor: 257 / 297,
+                heightFactor: 203 / 280,
+                child: Material(
+                  color: Colors.transparent,
+                  clipBehavior: Clip.antiAlias,
+                  shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4),
+                  child: MaterialView(
+                      GameHelper.getGameProfileBean(model.getScheduleAnimation(widget.index)), false),
+                ),
               ),
             ),
-          )
-        : Container(
-            margin: EdgeInsets.only(top: 50),
-            alignment: Alignment.center,
-            child: Image.asset(
-              R.assetsImagesHomeStoryListUnlockBg,
-              fit: BoxFit.contain,
+            Positioned.fill(child: Image.asset(R.assetsImagesStoryItemLockBg)),
+            Align(
+              alignment: Alignment.topCenter,
+              child: Container(
+                height: 46,
+                alignment: Alignment.center,
+                child: FutureBuilder(
+                  future: TranslationHelper.translationTitle(context, gameStoryList[widget.index].title),
+                  initialData: "",
+                  builder: (context, builder) =>
+                      StrokeTextWidget(
+                        text: builder.hasData ? builder.data : "",
+                        fontSize: 21,
+                        secondColor: Color(0xffFFCB20),
+                        strokeWidth: 3,
+                      ),
+                ),
+              ),
             ),
-          );
+          ],
+        ),
+      ),
+    );
   }
 }

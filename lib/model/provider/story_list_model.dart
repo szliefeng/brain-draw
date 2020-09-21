@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/provider/story_db_provider.dart';
@@ -58,9 +56,6 @@ class StoryListModel extends ChangeNotifier {
 
   void clickStoryItem(int index) async {
     MusicPlayUtil.playButtonMusic(_context);
-    if (!isLockStory(index)) {
-      return;
-    }
 
     umengEvent(name: "story_list_click_index",label: "${gameStoryList[index].title}");
 

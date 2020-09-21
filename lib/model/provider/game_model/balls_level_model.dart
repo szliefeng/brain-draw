@@ -4,14 +4,10 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/utils/unity_helper.dart';
-import 'package:flutter/material.dart';
-import 'package:oktoast/oktoast.dart';
-import 'package:provider/provider.dart';
 
 const String TYPE_SET_LEVEL_TITLE = "setLevelTitle";
 const String TYPE_COMPLETE = "complete";

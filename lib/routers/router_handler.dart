@@ -18,17 +18,15 @@ var splashHandle = Handler(handlerFunc: (context, params) => SplashPage());
 
 var homeHandler = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getHome(
-    child: HomePage(),
+    child: HomePage(
+      initPage: int.tryParse(params['initPage']?.first),
+    ),
   ),
 );
 
 var gameHandler = Handler(
-  handlerFunc: (context, params) => ProviderConfig.instance.getGame(
-    child: GamePage(isBackHome: params['isBackHome']?.first),
-    level: int.tryParse(params['level']?.first),
-    gameMode: int.tryParse(params['gameMode']?.first),
-  ),
-);
+    handlerFunc: (context, params) =>
+        ProviderConfig.instance.getGame(child: GamePage(isBackHome: params['isBackHome']?.first), level: int.tryParse(params['level']?.first), gameMode: int.tryParse(params['gameMode']?.first)));
 
 var gameCompleteHandler = Handler(
   handlerFunc: (context, params) => GameCompletePage(
@@ -38,11 +36,7 @@ var gameCompleteHandler = Handler(
 
 var storeHandler = Handler(handlerFunc: (context, params) => StorePage());
 
-var signInHandler = Handler(
-  handlerFunc: (context, params) => ProviderConfig.instance.getSignIn(
-    child: SignInPage(isBackHome: params['isBackHome']?.first),
-  ),
-);
+var signInHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getSignIn(child: SignInPage(isBackHome: params['isBackHome']?.first)));
 
 var htmlHandler = Handler(
   handlerFunc: (context, params) => HtmlPage(title: params['title']?.first, path: params['path']?.first),

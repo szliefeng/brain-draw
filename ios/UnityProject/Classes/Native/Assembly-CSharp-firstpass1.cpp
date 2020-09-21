@@ -1,0 +1,19020 @@
+﻿#include "il2cpp-config.h"
+
+#ifndef _MSC_VER
+# include <alloca.h>
+#else
+# include <malloc.h>
+#endif
+
+
+#include <cstring>
+#include <string.h>
+#include <stdio.h>
+#include <cmath>
+#include <limits>
+#include <assert.h>
+#include <stdint.h>
+
+#include "codegen/il2cpp-codegen.h"
+#include "il2cpp-object-internals.h"
+
+template <typename T1>
+struct VirtActionInvoker1
+{
+	typedef void (*Action)(void*, T1, const RuntimeMethod*);
+
+	static inline void Invoke (Il2CppMethodSlot slot, RuntimeObject* obj, T1 p1)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_virtual_invoke_data(slot, obj);
+		((Action)invokeData.methodPtr)(obj, p1, invokeData.method);
+	}
+};
+template <typename R>
+struct VirtFuncInvoker0
+{
+	typedef R (*Func)(void*, const RuntimeMethod*);
+
+	static inline R Invoke (Il2CppMethodSlot slot, RuntimeObject* obj)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_virtual_invoke_data(slot, obj);
+		return ((Func)invokeData.methodPtr)(obj, invokeData.method);
+	}
+};
+template <typename R, typename T1>
+struct VirtFuncInvoker1
+{
+	typedef R (*Func)(void*, T1, const RuntimeMethod*);
+
+	static inline R Invoke (Il2CppMethodSlot slot, RuntimeObject* obj, T1 p1)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_virtual_invoke_data(slot, obj);
+		return ((Func)invokeData.methodPtr)(obj, p1, invokeData.method);
+	}
+};
+template <typename R>
+struct GenericVirtFuncInvoker0
+{
+	typedef R (*Func)(void*, const RuntimeMethod*);
+
+	static inline R Invoke (const RuntimeMethod* method, RuntimeObject* obj)
+	{
+		VirtualInvokeData invokeData;
+		il2cpp_codegen_get_generic_virtual_invoke_data(method, obj, &invokeData);
+		return ((Func)invokeData.methodPtr)(obj, invokeData.method);
+	}
+};
+template <typename R, typename T1>
+struct GenericVirtFuncInvoker1
+{
+	typedef R (*Func)(void*, T1, const RuntimeMethod*);
+
+	static inline R Invoke (const RuntimeMethod* method, RuntimeObject* obj, T1 p1)
+	{
+		VirtualInvokeData invokeData;
+		il2cpp_codegen_get_generic_virtual_invoke_data(method, obj, &invokeData);
+		return ((Func)invokeData.methodPtr)(obj, p1, invokeData.method);
+	}
+};
+template <typename R, typename T1>
+struct InterfaceFuncInvoker1
+{
+	typedef R (*Func)(void*, T1, const RuntimeMethod*);
+
+	static inline R Invoke (Il2CppMethodSlot slot, RuntimeClass* declaringInterface, RuntimeObject* obj, T1 p1)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_interface_invoke_data(slot, obj, declaringInterface);
+		return ((Func)invokeData.methodPtr)(obj, p1, invokeData.method);
+	}
+};
+template <typename T1, typename T2>
+struct InterfaceActionInvoker2
+{
+	typedef void (*Action)(void*, T1, T2, const RuntimeMethod*);
+
+	static inline void Invoke (Il2CppMethodSlot slot, RuntimeClass* declaringInterface, RuntimeObject* obj, T1 p1, T2 p2)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_interface_invoke_data(slot, obj, declaringInterface);
+		((Action)invokeData.methodPtr)(obj, p1, p2, invokeData.method);
+	}
+};
+struct InterfaceActionInvoker0
+{
+	typedef void (*Action)(void*, const RuntimeMethod*);
+
+	static inline void Invoke (Il2CppMethodSlot slot, RuntimeClass* declaringInterface, RuntimeObject* obj)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_interface_invoke_data(slot, obj, declaringInterface);
+		((Action)invokeData.methodPtr)(obj, invokeData.method);
+	}
+};
+template <typename R>
+struct InterfaceFuncInvoker0
+{
+	typedef R (*Func)(void*, const RuntimeMethod*);
+
+	static inline R Invoke (Il2CppMethodSlot slot, RuntimeClass* declaringInterface, RuntimeObject* obj)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_interface_invoke_data(slot, obj, declaringInterface);
+		return ((Func)invokeData.methodPtr)(obj, invokeData.method);
+	}
+};
+template <typename R>
+struct GenericInterfaceFuncInvoker0
+{
+	typedef R (*Func)(void*, const RuntimeMethod*);
+
+	static inline R Invoke (const RuntimeMethod* method, RuntimeObject* obj)
+	{
+		VirtualInvokeData invokeData;
+		il2cpp_codegen_get_generic_interface_invoke_data(method, obj, &invokeData);
+		return ((Func)invokeData.methodPtr)(obj, invokeData.method);
+	}
+};
+template <typename R, typename T1>
+struct GenericInterfaceFuncInvoker1
+{
+	typedef R (*Func)(void*, T1, const RuntimeMethod*);
+
+	static inline R Invoke (const RuntimeMethod* method, RuntimeObject* obj, T1 p1)
+	{
+		VirtualInvokeData invokeData;
+		il2cpp_codegen_get_generic_interface_invoke_data(method, obj, &invokeData);
+		return ((Func)invokeData.methodPtr)(obj, p1, invokeData.method);
+	}
+};
+
+// LitJson.ExporterFunc
+struct ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E;
+// LitJson.FsmContext
+struct FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E;
+// LitJson.IJsonWrapper
+struct IJsonWrapper_tFB2D2467E96941E999ED1234A40E54EE0E2A43D9;
+// LitJson.ImporterFunc
+struct ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6;
+// LitJson.JsonData
+struct JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676;
+// LitJson.JsonException
+struct JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5;
+// LitJson.JsonMapper/<>c
+struct U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA;
+// LitJson.JsonMockWrapper
+struct JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3;
+// LitJson.JsonReader
+struct JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69;
+// LitJson.JsonWriter
+struct JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2;
+// LitJson.Lexer
+struct Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C;
+// LitJson.Lexer/StateHandler
+struct StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F;
+// LitJson.Lexer/StateHandler[]
+struct StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A;
+// LitJson.OrderedDictionaryEnumerator
+struct OrderedDictionaryEnumerator_tAFD5660C73FD57D7C9104A83CDD12E4218421674;
+// LitJson.WrapperFactory
+struct WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494;
+// LitJson.WriterContext
+struct WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA;
+// LitJson.WriterContext[]
+struct WriterContextU5BU5D_tC780A63585D4F44765688D5B672F022765CAA7DA;
+// System.Action
+struct Action_t591D2A86165F896B4B800BB5C25CE18672A55579;
+// System.Action`1<System.Object>
+struct Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0;
+// System.Action`1<System.Single>
+struct Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB;
+// System.ArgumentNullException
+struct ArgumentNullException_t581DF992B1F3E0EC6EFB30CC5DC43519A79B27AD;
+// System.AsyncCallback
+struct AsyncCallback_t3F3DA3BEDAEE81DD1D24125DF8EB30E85EE14DA4;
+// System.Byte[]
+struct ByteU5BU5D_tD06FDBE8142446525DF1C40351D523A228373821;
+// System.Char[]
+struct CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2;
+// System.Collections.Generic.Dictionary`2/Entry<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>[]
+struct EntryU5BU5D_t34529BCDA514A4B732743F9ECFB151ACDA234A0D;
+// System.Collections.Generic.Dictionary`2/Entry<System.Int32,System.Int32[]>[]
+struct EntryU5BU5D_tCD0B6D5B175769B62C42E700E3BD815C2C7A036A;
+// System.Collections.Generic.Dictionary`2/KeyCollection<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>
+struct KeyCollection_tBA886BCCB62C563822086A237A6F2CAB804470B6;
+// System.Collections.Generic.Dictionary`2/KeyCollection<System.Int32,System.Int32[]>
+struct KeyCollection_tF187B6F8D8F11EFD2F5CAC1156B7BA5C92BA0261;
+// System.Collections.Generic.Dictionary`2/ValueCollection<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>
+struct ValueCollection_t1E9D6D0BA2ED3ADC3E9533487CF6EB26A22165B0;
+// System.Collections.Generic.Dictionary`2/ValueCollection<System.Int32,System.Int32[]>
+struct ValueCollection_tA37D44227B51EDB527E2D460A76584D8CEE5573F;
+// System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>
+struct Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D;
+// System.Collections.Generic.Dictionary`2<System.Int32,System.Globalization.CultureInfo>
+struct Dictionary_2_tC88A56872F7C79DBB9582D4F3FC22ED5D8E0B98B;
+// System.Collections.Generic.Dictionary`2<System.Int32,System.Int32[]>
+struct Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095;
+// System.Collections.Generic.Dictionary`2<System.Int32,System.Object>
+struct Dictionary_2_t03608389BB57475AA3F4B2B79D176A27807BC884;
+// System.Collections.Generic.Dictionary`2<System.String,System.Globalization.CultureInfo>
+struct Dictionary_2_tBA5388DBB42BF620266F9A48E8B859BBBB224E25;
+// System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>
+struct IDictionary_2_t7B23E29157468C53BB7F16C63AD5D7B5E3AC9159;
+// System.Collections.Generic.IDictionary`2<System.String,LitJson.JsonData>
+struct IDictionary_2_tD242EAA23356A4341B0645F25F752F2985A0CD8E;
+// System.Collections.Generic.IDictionary`2<System.String,LitJson.PropertyMetadata>
+struct IDictionary_2_t7CFC2A49F9246B77F4FD367420D9933B74A9ABE9;
+// System.Collections.Generic.IDictionary`2<System.Type,LitJson.ArrayMetadata>
+struct IDictionary_2_t5BDF0FB1E7EDA383DB637DDB13017C2E7168663B;
+// System.Collections.Generic.IDictionary`2<System.Type,LitJson.ExporterFunc>
+struct IDictionary_2_t613E17D0ADD651F4575AED51F8C5D7E9A46ECDF7;
+// System.Collections.Generic.IDictionary`2<System.Type,LitJson.ObjectMetadata>
+struct IDictionary_2_t451682E54171FB37654DA9F3944C96A9EF7DCE76;
+// System.Collections.Generic.IDictionary`2<System.Type,System.Collections.Generic.IDictionary`2<System.Type,LitJson.ImporterFunc>>
+struct IDictionary_2_t66A327C4ECA1ED481D0B89C3120050A37C949C6B;
+// System.Collections.Generic.IDictionary`2<System.Type,System.Collections.Generic.IDictionary`2<System.Type,System.Reflection.MethodInfo>>
+struct IDictionary_2_t6D3EA94113A5C720E032BB52D87D1AE3B615C45E;
+// System.Collections.Generic.IDictionary`2<System.Type,System.Collections.Generic.IList`1<LitJson.PropertyMetadata>>
+struct IDictionary_2_t936CFF408B4E77B732855D2CCF3D9501DE26B8B6;
+// System.Collections.Generic.IEnumerable`1<System.Object>
+struct IEnumerable_1_t2F75FCBEC68AFE08982DA43985F9D04056E2BE73;
+// System.Collections.Generic.IEnumerable`1<Timer>
+struct IEnumerable_1_t123F2C35B71E5628D6468C7C58EE0B198AA68E10;
+// System.Collections.Generic.IEnumerator`1<System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>>
+struct IEnumerator_1_t7EFDC1638E9F560D763CC3B394441A2D6E43D864;
+// System.Collections.Generic.IEqualityComparer`1<System.Int32>
+struct IEqualityComparer_1_t7B82AA0F8B96BAAA21E36DDF7A1FE4348BDDBE95;
+// System.Collections.Generic.IList`1<LitJson.JsonData>
+struct IList_1_tE09D78A121D440F2303D7C8C95BCF562CB4AA5A2;
+// System.Collections.Generic.IList`1<System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>>
+struct IList_1_t4CDB5540884C8FCACCC252BFA14E955F0A8193BC;
+// System.Collections.Generic.List`1<System.Object>
+struct List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D;
+// System.Collections.Generic.List`1<Timer>
+struct List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098;
+// System.Collections.Generic.List`1<UnityEngine.CanvasGroup>
+struct List_1_t053DAB6E2110E276A0339D73497193F464BC1F82;
+// System.Collections.Generic.Stack`1<LitJson.WriterContext>
+struct Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5;
+// System.Collections.Generic.Stack`1<System.Int32>
+struct Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819;
+// System.Collections.Generic.Stack`1<System.Object>
+struct Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8;
+// System.Collections.ICollection
+struct ICollection_tA3BAB2482E28132A7CA9E0E21393027353C28B54;
+// System.Collections.IDictionary
+struct IDictionary_t1BD5C1546718A374EA8122FBD6C6EE45331E8CE7;
+// System.Collections.IDictionaryEnumerator
+struct IDictionaryEnumerator_t456EB67407D2045A257B66A3A25A825E883FD027;
+// System.Collections.IEnumerator
+struct IEnumerator_t8789118187258CC88B77AFAC6315B5AF87D3E18A;
+// System.Delegate
+struct Delegate_t;
+// System.DelegateData
+struct DelegateData_t1BF9F691B56DAE5F8C28C5E084FDE94F15F27BBE;
+// System.Delegate[]
+struct DelegateU5BU5D_tDFCDEE2A6322F96C0FE49AF47E9ADB8C4B294E86;
+// System.Diagnostics.StackTrace[]
+struct StackTraceU5BU5D_t855F09649EA34DEE7C1B6F088E0538E3CCC3F196;
+// System.Exception
+struct Exception_t;
+// System.Func`2<System.Object,System.Int32>
+struct Func_2_t8B2DA3FB30280CE3D92F50E9CCAACEE4828789A6;
+// System.Func`2<System.Object,System.String>
+struct Func_2_t44B347E67E515867D995E8BD5EFD67FA88CE53CF;
+// System.Globalization.Calendar
+struct Calendar_tF55A785ACD277504CF0D2F2C6AD56F76C6E91BD5;
+// System.Globalization.CompareInfo
+struct CompareInfo_tB9A071DBC11AC00AF2EA2066D0C2AE1DCB1865D1;
+// System.Globalization.CultureData
+struct CultureData_tF43B080FFA6EB278F4F289BCDA3FB74B6C208ECD;
+// System.Globalization.CultureInfo
+struct CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F;
+// System.Globalization.DateTimeFormatInfo
+struct DateTimeFormatInfo_tF4BB3AA482C2F772D2A9022F78BF8727830FAF5F;
+// System.Globalization.NumberFormatInfo
+struct NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8;
+// System.Globalization.TextInfo
+struct TextInfo_t5F1E697CB6A7E5EC80F0DC3A968B9B4A70C291D8;
+// System.IAsyncResult
+struct IAsyncResult_t8E194308510B375B42432981AE5E7488C458D598;
+// System.IFormatProvider
+struct IFormatProvider_t4247E13AE2D97A079B88D594B7ABABF313259901;
+// System.IO.StringReader
+struct StringReader_t3095DEB3D26F40D1A7F9B76835D80AFE70E47E12;
+// System.IO.StringWriter
+struct StringWriter_t194EF1526E072B93984370042AA80926C2EB6139;
+// System.IO.TextReader
+struct TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A;
+// System.IO.TextWriter
+struct TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0;
+// System.Int32[]
+struct Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83;
+// System.IntPtr[]
+struct IntPtrU5BU5D_t4DC01DCB9A6DF6C9792A6513595D7A11E637DCDD;
+// System.Object[]
+struct ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A;
+// System.Predicate`1<System.Object>
+struct Predicate_1_t4AA10EFD4C5497CA1CD0FE35A6AF5990FF5D0979;
+// System.Predicate`1<Timer>
+struct Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955;
+// System.Reflection.Binder
+struct Binder_t4D5CB06963501D32847C057B57157D6DC49CA759;
+// System.Reflection.MemberFilter
+struct MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381;
+// System.Reflection.MemberInfo
+struct MemberInfo_t;
+// System.Reflection.MethodInfo
+struct MethodInfo_t;
+// System.Runtime.Serialization.SafeSerializationManager
+struct SafeSerializationManager_t4A754D86B0F784B18CBC36C073BA564BED109770;
+// System.String
+struct String_t;
+// System.String[]
+struct StringU5BU5D_t933FB07893230EA91C40FF900D5400665E87B14E;
+// System.Text.StringBuilder
+struct StringBuilder_t;
+// System.Type
+struct Type_t;
+// System.Type[]
+struct TypeU5BU5D_t7FE623A666B49176DE123306221193E888A12F5F;
+// System.UInt32[]
+struct UInt32U5BU5D_t9AA834AF2940E75BBF8E3F08FF0D20D266DB71CB;
+// System.Void
+struct Void_t22962CB4C05B1D89B55A6E1139F0E87A90987017;
+// Timer
+struct Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D;
+// Timer/TimerManager
+struct TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F;
+// Timer/TimerManager/<>c
+struct U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A;
+// Timer[]
+struct TimerU5BU5D_t9DBB44858E4A75DAAB61C94F984E4EF522E1DBCE;
+// UnityEngine.Canvas
+struct Canvas_tBC28BF1DD8D8499A89B5781505833D3728CF8591;
+// UnityEngine.CanvasRenderer
+struct CanvasRenderer_tB4D9C9FE77FD5C9C4546FC022D6E956960BC2B72;
+// UnityEngine.Component
+struct Component_t05064EF382ABCAF4B8C94F8A350EA85184C26621;
+// UnityEngine.Coroutine
+struct Coroutine_tAE7DB2FC70A0AE6477F896F852057CB0754F06EC;
+// UnityEngine.Event
+struct Event_t187FF6A6B357447B83EC2064823EE0AEC5263210;
+// UnityEngine.Events.UnityAction
+struct UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4;
+// UnityEngine.GameObject
+struct GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F;
+// UnityEngine.Material
+struct Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598;
+// UnityEngine.Mesh
+struct Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C;
+// UnityEngine.MonoBehaviour
+struct MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429;
+// UnityEngine.Object
+struct Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0;
+// UnityEngine.RectTransform
+struct RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20;
+// UnityEngine.Sprite
+struct Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198;
+// UnityEngine.TextGenerator
+struct TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8;
+// UnityEngine.Texture2D
+struct Texture2D_tBBF96AC337723E2EF156DF17E09D4379FD05DE1C;
+// UnityEngine.TouchScreenKeyboard
+struct TouchScreenKeyboard_t2A69F85698E9780470181532D3F2BC903623FD90;
+// UnityEngine.Transform
+struct Transform_tBB9E78A2766C3C83599A8F66EDE7D1FCAFC66EDA;
+// UnityEngine.UI.AnimationTriggers
+struct AnimationTriggers_t164EF8B310E294B7D0F6BF1A87376731EBD06DC5;
+// UnityEngine.UI.Button
+struct Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B;
+// UnityEngine.UI.Button/ButtonClickedEvent
+struct ButtonClickedEvent_t975D9C903BC4880557ADD7D3ACFB01CB2B3D6DDB;
+// UnityEngine.UI.CoroutineTween.TweenRunner`1<UnityEngine.UI.CoroutineTween.ColorTween>
+struct TweenRunner_1_t56CEB168ADE3739A1BDDBF258FDC759DF8927172;
+// UnityEngine.UI.FontData
+struct FontData_t29F4568F4FB8C463AAFE6DD21FA7A812B4FF1494;
+// UnityEngine.UI.Graphic
+struct Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8;
+// UnityEngine.UI.Image
+struct Image_t18FED07D8646917E1C563745518CF3DD57FF0B3E;
+// UnityEngine.UI.InputField
+struct InputField_t533609195B110760BCFF00B746C87D81969CB005;
+// UnityEngine.UI.InputField/OnChangeEvent
+struct OnChangeEvent_t6C3C7DD6AEA262BB97AD53B0E669EC7EC19BCC1A;
+// UnityEngine.UI.InputField/OnValidateInput
+struct OnValidateInput_t3E857B491A319A5B22F6AD3D02CFD22C1BBFD8D0;
+// UnityEngine.UI.InputField/SubmitEvent
+struct SubmitEvent_tE1EC12ACD7DE7D57B9ECBBACA05493E226E53E4A;
+// UnityEngine.UI.MaskableGraphic/CullStateChangedEvent
+struct CullStateChangedEvent_t6BC3E87DBC04B585798460D55F56B86C23B62FE4;
+// UnityEngine.UI.RectMask2D
+struct RectMask2D_tF2CF19F2A4FE2D2FFC7E6F7809374757CA2F377B;
+// UnityEngine.UI.Selectable
+struct Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A;
+// UnityEngine.UI.Selectable[]
+struct SelectableU5BU5D_t98F7C5A863B20CD5DBE49CE288038BA954C83F02;
+// UnityEngine.UI.Slider
+struct Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09;
+// UnityEngine.UI.Slider/SliderEvent
+struct SliderEvent_t64A824F56F80FC8E2F233F0A0FB0821702DF416C;
+// UnityEngine.UI.Text
+struct Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030;
+// UnityEngine.UI.Toggle
+struct Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106;
+// UnityEngine.UI.Toggle/ToggleEvent
+struct ToggleEvent_t50D925F8E220FB47DA738411CEF9C57FF7E1DC43;
+// UnityEngine.UI.ToggleGroup
+struct ToggleGroup_t11E2B254D3C968C7D0DA11C606CC06D7D7F0D786;
+// UnityEngine.UI.VertexHelper
+struct VertexHelper_t27373EA2CF0F5810EC8CF873D0A6D6C0B23DAC3F;
+// UnityEngine.UIVertex[]
+struct UIVertexU5BU5D_tB560F9F9269864891FCE1677971F603A08AA857A;
+// UnityEngine.Vector2[]
+struct Vector2U5BU5D_tA065A07DFC060C1B8786BBAA5F3A6577CCEB27D6;
+// UnityEngine.Vector3[]
+struct Vector3U5BU5D_tB9EC3346CC4A0EA5447D968E84A9AC1F6F372C28;
+// UnityEngine.WaitForSecondsRealtime
+struct WaitForSecondsRealtime_t0CF361107C4A9E25E0D4CF2F37732CE785235739;
+// UnityTimer.Examples.TestTimerBehaviour
+struct TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23;
+
+IL2CPP_EXTERN_C RuntimeClass* Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Action_t591D2A86165F896B4B800BB5C25CE18672A55579_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* ArgumentNullException_t581DF992B1F3E0EC6EFB30CC5DC43519A79B27AD_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Boolean_tB53F6830F670160873277339AA58F15CAED4399C_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Byte_tF87C579059BD4633E6840EBBBEEF899C6E33EF07_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Char_tBF22D9FC341BE970735250BB6FF1A4A92BBA58B9_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Double_t358B8F23BDC52A5DD700E727E204F9F7CDE12409_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IDictionary_2_t328C9031233F2EBB425EFE05B8AF2EEC59BE7E69_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IDictionary_2_t7B23E29157468C53BB7F16C63AD5D7B5E3AC9159_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IDisposable_t7218B22548186B208D65EA5B7870503810A2D15A_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IEnumerator_1_t7EFDC1638E9F560D763CC3B394441A2D6E43D864_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IEnumerator_t8789118187258CC88B77AFAC6315B5AF87D3E18A_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Int16_t823A20635DAF5A3D93A1E01CFBF3CBA27CF00B4D_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Int64_t7A386C2FF7B0280A0F516992401DDFCF0FF7B436_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* KeyNotFoundException_tC28F8B9E114291001A5D135723673C6F292438E2_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Mathf_tFBDE6467D269BFE410605C7D806FD9991D4A89CB_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* SByte_t9070AEA2966184235653CB9B4D33B149CDA831DF_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Single_tDDDA9169C4E4E308AC6D7A824F9B28DC82204AE1_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* StringBuilder_t_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* StringReader_t3095DEB3D26F40D1A7F9B76835D80AFE70E47E12_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* StringWriter_t194EF1526E072B93984370042AA80926C2EB6139_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* String_t_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Type_t_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* UInt16_tAE45CEF73BF720100519F6867F32145D075F928E_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* UInt32_t4980FA09003AFAAB5A6E361BA2748EA9A005709B_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* UInt64_tA02DF3B59C8FC4A849BD207DA11038CC64E4CB4E_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0_FieldInfo_var;
+IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____50B1635D1FB2907A171B71751E1A3FA79423CA17_1_FieldInfo_var;
+IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____5CF7299F6558A8AC3F821B4F2F65F23798D319D3_2_FieldInfo_var;
+IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____AAF72C1002FDBCAE040DAE16A10D82184CE83679_3_FieldInfo_var;
+IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____B67A7FB4648C62F6A1337CA473436D0E787E8633_4_FieldInfo_var;
+IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F_5_FieldInfo_var;
+IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____FAD52931F5B79811D31566BB18B6E0B5D2E2A164_6_FieldInfo_var;
+IL2CPP_EXTERN_C String_t* _stringLiteral153809851B33CE0CDCE06E5A572C675E18D0C3B5;
+IL2CPP_EXTERN_C String_t* _stringLiteral1E5C2F367F02E47A8C160CDA1CD9D91DECBAC441;
+IL2CPP_EXTERN_C String_t* _stringLiteral2415F851B5F332880B529DAB00A36E4D6EB0200D;
+IL2CPP_EXTERN_C String_t* _stringLiteral24B55FE81E9E7B11798D3A4E4677DD48FFC81559;
+IL2CPP_EXTERN_C String_t* _stringLiteral2BE88CA4242C76E8253AC62474851065032D6833;
+IL2CPP_EXTERN_C String_t* _stringLiteral4629CA1B60E263BDC4326334B23323E0434717A5;
+IL2CPP_EXTERN_C String_t* _stringLiteral4FF447B8EF42CA51FA6FB287BED8D40F49BE58F1;
+IL2CPP_EXTERN_C String_t* _stringLiteral53C44B2B93C7F97C5385D97F275C54FC27BE59DC;
+IL2CPP_EXTERN_C String_t* _stringLiteral554C6DBE0800FB90CE862EE9B17611F1BE40E742;
+IL2CPP_EXTERN_C String_t* _stringLiteral5F58FEB810BB0D43FC02DE9260BAF565FE2C6879;
+IL2CPP_EXTERN_C String_t* _stringLiteral5FFE533B830F08A0326348A9160AFAFC8ADA44DB;
+IL2CPP_EXTERN_C String_t* _stringLiteral604466FB729B49BD31A57573A077D2DDDF6780BD;
+IL2CPP_EXTERN_C String_t* _stringLiteral60BA4B2DAA4ED4D070FEC06687E249E0E6F9EE45;
+IL2CPP_EXTERN_C String_t* _stringLiteral6484E66670FCDF870DC21D9C20E40CD6F0056B67;
+IL2CPP_EXTERN_C String_t* _stringLiteral6703B0239861ABBE4F1F76F63EF8AD3EBC394E40;
+IL2CPP_EXTERN_C String_t* _stringLiteral6F1D431A12A53DFDA3744ACCC856B7F0694B5C46;
+IL2CPP_EXTERN_C String_t* _stringLiteral794A729D2E4FFBB094FEC03AE9B3ACD219371385;
+IL2CPP_EXTERN_C String_t* _stringLiteral7CB6EFB98BA5972A9B5090DC2E517FE14D12CB04;
+IL2CPP_EXTERN_C String_t* _stringLiteral8BF81043E29DFC96A6FE1F30F7116F552DE6E7D7;
+IL2CPP_EXTERN_C String_t* _stringLiteral9291AA1658502FAC86A8371BE70913BB2D603283;
+IL2CPP_EXTERN_C String_t* _stringLiteral97629CE304162C43F08FCEFEB814CC3CB6724728;
+IL2CPP_EXTERN_C String_t* _stringLiteral99335FE5A851B8D6DE6C4F3960B91381442A9C4B;
+IL2CPP_EXTERN_C String_t* _stringLiteralA32913E473695E4D73AE916AB2033D9F42042B83;
+IL2CPP_EXTERN_C String_t* _stringLiteralA39F7616B9BB60D3C3FD2BCDCC6E09F4CE6A8CB1;
+IL2CPP_EXTERN_C String_t* _stringLiteralBE101362718475DAD19D92CBB08995C773D5CB3A;
+IL2CPP_EXTERN_C String_t* _stringLiteralC08ECE7D87BEA19F5BEB3929F2645FAA2A46714C;
+IL2CPP_EXTERN_C String_t* _stringLiteralC096E36FA356DFE4E722800B885321CF36399A4A;
+IL2CPP_EXTERN_C String_t* _stringLiteralC2B7DF6201FDD3362399091F0A29550DF3505B6A;
+IL2CPP_EXTERN_C String_t* _stringLiteralCB25FCDC451014C4732C68718918824E6679FE84;
+IL2CPP_EXTERN_C String_t* _stringLiteralCECA32E904728D1645727CB2B9CDEAA153807D77;
+IL2CPP_EXTERN_C String_t* _stringLiteralD7F14D48EDF39BCB94C2A2F219FB39B9CE5CEF69;
+IL2CPP_EXTERN_C String_t* _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709;
+IL2CPP_EXTERN_C String_t* _stringLiteralE6816349A8502B93DEEF3110B026078572F9A015;
+IL2CPP_EXTERN_C String_t* _stringLiteralEF7E6794CA9C6A06B54B66F279237FB8DAAAEEA8;
+IL2CPP_EXTERN_C String_t* _stringLiteralF12C84902108895980702C88DB900CEEA2D2EC01;
+IL2CPP_EXTERN_C String_t* _stringLiteralFAE13CA253363E593621DD7CCF4DF1DCA39E2817;
+IL2CPP_EXTERN_C String_t* _stringLiteralFE28F10D2C6DAB4E315F2659ADAA6A4F16B5E4B8;
+IL2CPP_EXTERN_C const RuntimeMethod* Action_1_Invoke_m55B40D28F52C723538E0931710217972D6386F55_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Action_1__ctor_m31BC390E2E0368C57885B41C5A9D480DE46FD72D_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2__ctor_m512B03DE0AD6C70B18257A12631630A43B5E7BB6_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2__ctor_m9BA4AFA62C3CA8C600DE5CCA67378FB7AF64A6A8_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Enumerator_Dispose_mCE4B6179D4C9BEF9C22D62CF286B413AA4368DDC_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Enumerator_MoveNext_m9B44E9DAD9D6A1D3ECBF2B3CC8509E12E17AFDA8_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Enumerator_get_Current_m70C51962C83F3E12E533C87BCAF3377B1706F24B_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* GameObject_AddComponent_TisTimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F_mF37891190FCD343F8B709D8F0B61D6C60AB41D3D_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* JsonReader_Read_m580F2A4865265FE9F9860CD8FA17F746375D9544_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* JsonReader__ctor_m0BAEACCF0DDA89A9DC6E1EE401D392AA21B660FA_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* JsonWriter__ctor_m0DB999544FB20AD2E956BAB1371BDB0F4314AC8A_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* KeyValuePair_2_get_Key_m206F5750F93B1CC87068FE3960F360FE56A3AF96_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* KeyValuePair_2_get_Value_m5A004BCEEE953B7F90CE53A91A83111D4F76DC2C_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_NextToken_m97D43E98AB1F5CE061A048C02C73E5E17AC375EB_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State10_m87D37C725796795538A2FB35CA69DA647F124ED0_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State11_mA51DA8E5146A19E09EF837ACE8C42FF9E83DC79F_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State12_mAC7481CD302E7E7D9767F942A8783D79F8491E3A_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State13_m9446D3C54BB5A1BCAE717150E43F40E29BE89A5C_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State14_m0F18345A4689AA0F1B8C4ACC3200F086814F71BE_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State15_m0A0632130712CAA1C8547F9A0BADF0F54940FC1E_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State16_m33105992A4E837A4F9ED27839056E4C71CB0E91E_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State17_mDA342C7135C39613548F10B353C56E9E5F985510_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State18_m4EF88FEC390B274B5E2146756C6160493EF012A6_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State19_m9C7A38FF166ED09DA5FCF363211F43E8E70130B7_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State1_m515737C29220E0F2FA3A908BA3C1D651E63EC348_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State20_mD5E5ACDEA2413A3FA202E45DD1834F7021745AA5_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State21_mD2EED0253EC5A106BF0C67013EF8AF0CC24CB178_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State22_mFE04D5383369692EDED79FF2102508953AD558F3_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State23_m59C5B6A6B00C7CAECDE8D2D3511BBBCE5943D572_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State24_m3F1D3E414D20D160D91257A140F623E23A0700C3_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State25_m7F3118190C5EEB6FF89788D1E5BE57D740D73D72_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State26_mE2806B1C4C804E38E8E00DEE0E654ABBB556EFB0_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State27_m665133737690BD67AE9E5B682A6A104F2F5D3B0A_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State28_m148240B8596AD1BAF48D2F7434C8697AC27001FE_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State2_m43C756443F02DCAD0066800647D9C255447AC8EA_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State3_m75DE4663F7A7E552908245B5ED31BE3B0B5B7998_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State4_m4C319EB53F3FC786CEF55AB12F235F0B9AB28EFE_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State5_m635DEE35E2129B1926EB4794B8CFDC11C609B1DF_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State6_m54A7CDC90ED3B545F51C8C5EF49ED1C8A8BA5C56_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State7_mAAABD1BC0248FBBA4540CE80731837248F5596EB_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State8_mF75478B1A14406EFCBB983F1234F322BA5454D17_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Lexer_State9_m9C5EE9AFA2E3FC95886CC0A689E899C2F824E56E_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_AddRange_m884EDC8F461A5033912DDC8E9034A573D2FAEFBA_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_Add_m5A5830BF76C5EE5EF997D53BEED5F7CE6312F965_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_Clear_m73DC3F3FCE1A274FBA48423E72DC1CAF1CCE2984_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_GetEnumerator_m6F1EDD6F3BE4E712F96069139A49FE74B3A43375_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_RemoveAll_mE9011C0443E0A91BEE24ED3965D30E39C699FD37_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1__ctor_mB0CDBE1BED59DCEAD0160F54D28B49B2543E07C7_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_get_Count_m0A5D1E1D3F6C96EE7E570771A1F92CDADF6F9CDA_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Nullable_1_GetValueOrDefault_m7BAB8742251485D832E41061D91A8747D836E29C_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Nullable_1__ctor_m8E40FBAD670E5EBFA67A5AC355FC03A0D67F77C7_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Object_FindObjectOfType_TisTimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F_m5F1648196DC46AFB4790323D956C0FBB871496E5_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Predicate_1__ctor_mA4B790284724BC37EB5E10C1CFF2283D0CAB5E63_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1_Clear_m20D5235810C872B305048822B54FAA6CF0608D3B_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1_Clear_m9BA9EE69451E294B7609CB0DB6F0C036767FF67F_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1_Peek_m4AEF28F140350F8866D8D3D19B00393ACA64B91A_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1_Peek_mE0AC81FB6510FAA86D96CCDFECBEBE1DD62CDD4F_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1_Pop_m0D141C9A169AA2C5FB2BED5ADA6059F5734B7D75_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1_Pop_mF8C5E33243886A98506D401E4FCF0216640FD69A_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1_Push_mA7BBCE456A0940F6E2EB98CD8B09ED6FEFA13DB9_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1__ctor_m7EC9FD60C45C2BA0B590D6D92D5DFD1F5CB3A984_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1__ctor_m88E0B8D402B748F195BFFF0CEDA131A141616BBB_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1_get_Count_mC658D5A9FCAAAE95E2DC7AE7CA627E1D0FAE715B_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* TestTimerBehaviour_U3CStartTestTimerU3Eb__23_0_m83D6D0192054B06E9057D24C51064D4567289E12_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* TestTimerBehaviour_U3CStartTestTimerU3Eb__23_1_m864BEAD3F443D46F963F5BCEB521E3C29957A48B_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* U3CU3Ec_U3CUpdateAllTimersU3Eb__5_0_m26CA5544B3C6FD03D89F07D2B5846EF835D5CA95_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeType* JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676_0_0_0_var;
+IL2CPP_EXTERN_C const uint32_t JsonMockWrapper_GetString_m48D1F28CCC4F79728C51871F6C4A534EFABC2F75_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonMockWrapper_ToJson_m352370595CA8473B433A2609A51E5AA99DE5F73B_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonReader_Close_m37A23819AD2604F87A75F3C4FAE349B0C53D872E_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonReader_PopulateParseTable_mEAC0D8283630DD2A05829B70168C74F2C57632F6_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonReader_ProcessNumber_m75B9B55C5883FF2A2723CFF89BC75D2F448A54AB_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonReader_ProcessSymbol_mFD140E5C74D436A89E9D6480A37BB1F3778FCE91_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonReader_Read_m580F2A4865265FE9F9860CD8FA17F746375D9544_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonReader__cctor_m2EB9D99CAEE17127FB4CF8D05D441ECF8366B01C_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonReader__ctor_m0BAEACCF0DDA89A9DC6E1EE401D392AA21B660FA_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonReader__ctor_m7ECAD072F5BA5DDEFD23E26C13AA745FC3B75AB8_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_Init_mA6DB30ECED5EF7D50D29A2EC3EB0E3D4248E9FDC_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_PutString_mD766823C2D032D2DA562F034D4870100F4071C44_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_Reset_mA17ABA9DB02E686C71CED0223F190940FA8A61DF_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_ToString_m8C4D4F7AB4ECD35DA58F32E9544AD9D4A476AE3B_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_WriteArrayEnd_m6DD88463D2F02E942427F0D70BA1647247ED9F43_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_WriteArrayStart_m0B1E929ECE189EC75644486F21F12AE2190871F6_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_WriteObjectEnd_m94ACE480406DADBF293B0E3378163849A862F824_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_WriteObjectStart_mF7237B570A320AE06ADBB45A8DD6EB6E354C0627_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_WritePropertyName_m9F176FCB90730E06DBB1F03437B1B0F5A6475FC0_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_Write_m26656ED2CA92476016C77F65C85F904A1F261DCB_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_Write_m61DB24F5D754DE4FC8B54E7C219DC9093796F8AD_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_Write_m646E9B2E0362F703D65CEB476B3EBC34728767B3_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_Write_m83C43280EBBBD1114A74E5E4B958D4EF5584F60C_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_Write_mB3D17E5CFE1FD972303F4E5CBA13E02EC071A3E8_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_Write_mCD046ECD800F1F71683C1825BB8BCD5637E0BC23_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_Write_mD755A579D9A6E395B97A07158B421150165A2D02_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter_Write_mED8881C24336C84EC20DE0A81DF4F028C26014B0_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter__cctor_mC5818408CD8F0D341F5B25BB9356B6783B6710BB_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter__ctor_m0DB999544FB20AD2E956BAB1371BDB0F4314AC8A_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter__ctor_m10785A103B602FF17A965CFF68AB9AB91E85D1B7_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t JsonWriter__ctor_m36B37B4893FFB6EED634E4C8DBFF8C90AA2542D4_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Lexer_NextToken_m97D43E98AB1F5CE061A048C02C73E5E17AC375EB_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Lexer_PopulateFsmTables_m4C60C83FA3E8E0FEBA9F89E9A1B786C9E32A17B9_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Lexer_ProcessEscChar_m1E41C09CA18AB0BA287C623F7875DE7395FA11AF_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Lexer_State21_mD2EED0253EC5A106BF0C67013EF8AF0CC24CB178_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Lexer_State22_mFE04D5383369692EDED79FF2102508953AD558F3_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Lexer__cctor_mAF811868170D34FAB3A087BED260B866F9228137_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Lexer__ctor_m4E541D0BF4D639119357D0FD02B0FAA2E6CD377D_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t ObjectMetadata_get_ElementType_m9CC92252460FDBF4BA0C1ABF3E6B796E6ED22F87_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t OrderedDictionaryEnumerator_MoveNext_mCEEE53951E10858EEE330FAFB28D270128F9004F_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t OrderedDictionaryEnumerator_Reset_m9F3A3C623704A02D1D5921147008B2F0C4A0C63B_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t OrderedDictionaryEnumerator_get_Current_m8797BCF8C282BDCCA7C692BC5655DD3259BA0407_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t OrderedDictionaryEnumerator_get_Entry_m7896C43C25A028664A0CF5D63D03BC8F21DB2A48_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t OrderedDictionaryEnumerator_get_Key_mF6164D9D04D697AFB4B523AD2779C9DBB702C400_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t OrderedDictionaryEnumerator_get_Value_mC5D72591A50B4C5E7D2209F4331AFA7FB49510D6_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t TestTimerBehaviour_ShouldShowRestartText_mB239DA0236F4FD100F87A93F509EB3CDB8811643_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t TestTimerBehaviour_StartTestTimer_m73F425B0F344FBEE90126DD1EC068C8AFBA2EA96_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t TestTimerBehaviour_U3CStartTestTimerU3Eb__23_1_m864BEAD3F443D46F963F5BCEB521E3C29957A48B_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t TestTimerBehaviour_Update_mA224475A323D0AD411A63BFB3CE675044C4518B7_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t TimerManager_CancelAllTimers_mA098C21CB60DA53E13A7605C6703D1715ADBE8F6_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t TimerManager_RegisterTimer_mCC1AFE04BD0AFB329689FEE56942694E48229F5F_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t TimerManager_UpdateAllTimers_m4AAE0217FE77E4799F94F02A2D5FEA8131CC6C20_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t TimerManager__ctor_mAB071C50DBBDC605F5B97057CF5091C4EEFA17DA_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Timer_CancelAllRegisteredTimers_mF92B193252BE2D0BC453724E5FDFEE47682F47EB_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Timer_Cancel_mB479F60AEB0C943CA898276534159863859F66FC_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Timer_Pause_m7CA3A06E3D6AF5EC1764D2E8E17DAF0F72A42686_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Timer_Register_m9C013DBB00A71879C95C5786FE51E64400991B32_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Timer_Update_m83E66858365EFABE416BB61FD85B62EE15EEE7DB_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Timer__ctor_mE83B378559922949B05E8ECA0124B265A048D5CD_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Timer_get_isCancelled_mFFE78B63C926D7D161389DC3D49441D2ADC76678_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Timer_get_isOwnerDestroyed_mC31BC22D12E8D19C56C6D041A2A5FD7FB018767D_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CReadSkipU3Eb__23_0_m7D56A8E8DD12463B9A28B650683F584F5CE52F28_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_0_m75031B07DB39D48CB5DECF544E1D0C971017F0BB_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_1_m1A560EBAD4F2F934D9FA157C04DC9EC8C0F953D4_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_2_m06008C052E65A8FA9F58F39A4F7147632AD44E91_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_3_m3149E9652C871B4626B487FB09CD4249E02E0807_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_4_mAB59C626803A616B1DCB9BDE3136921076BB8317_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_5_m2A535E56A0833A7ABD8E0EAF416CE920D9E87221_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_6_m28D05211D2F30485CFD8598EFF64D31A75A89CC1_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_7_mB3C797EAE6C85A8423B1BFA50F4834D99145E9CF_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_8_m9EE27E45B4B89E4AB270B3548E553BF395BF82EB_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_9_mBFB0BDBA71CC6EEC24DE11D70A1A25E6BBD7C115_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_0_mECFA0CC9A07DF410AFCF1925CE5CB17A2EFDA13B_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_10_m1DFA3CF3C3C27739306C9AB1F48553BFD57B8A6B_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_11_m0419DDC2EE47D6B5005D3085BDA949D3F60B54BB_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_12_mC39B53876FC090BE825E29CD59722B3361086CE7_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_13_m7C5FA7D5A2A46292041E6723A79A0E92928175C2_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_14_mDFDB2EDCEEF40B67B5943A1712011DDAD8B72178_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_1_mE9685817A624B566A4C9D5891C35C0764E768101_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_2_m295394AA75DCDEADCDAD3FC308EE997D5D4930E8_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_3_mD71478AED72F14566D7BB8A6746B01497AE6FBE6_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_4_m87018ACC4E0B816E429A9D6967CC9327D5D3D401_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_5_m01F92E1679BE4D3F4F47272882FB1262DB2361F0_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_6_m8E72D917426DCC2E8232BC32B512896F73E3185A_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_7_m6D45F40CCE1A04C4E9C5B3F34B7595B3604E2F52_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_8_mE29F19DADDE7E8B8B7E554B54F5C59BF5A5B9B1B_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_9_m00996B15471D25A8D6AC1F2836736FF0EC80C702_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CToObjectU3Eb__30_0_mDFA79E59CD0F9B66E912E04DDECCDAB0ED03B3BE_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CToObjectU3Eb__31_0_m9368AC60E766A1879B6643A10385538887C3F033_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec_U3CToObjectU3Eb__32_0_mDDC1F96AFD8A925E5D0650D6600BB5940AD7BCCA_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec__cctor_m3D49513D10863F524579FBCE32F768C1F20A06A9_MetadataUsageId;
+IL2CPP_EXTERN_C const uint32_t U3CU3Ec__cctor_mD121749916CFE928F7A5467797E8DF01FC516A7E_MetadataUsageId;
+struct CultureData_tF43B080FFA6EB278F4F289BCDA3FB74B6C208ECD_marshaled_com;
+struct CultureData_tF43B080FFA6EB278F4F289BCDA3FB74B6C208ECD_marshaled_pinvoke;
+struct CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_marshaled_com;
+struct CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_marshaled_pinvoke;
+struct Delegate_t_marshaled_com;
+struct Delegate_t_marshaled_pinvoke;
+struct Exception_t_marshaled_com;
+struct Exception_t_marshaled_pinvoke;
+
+struct StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A;
+struct CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2;
+struct DelegateU5BU5D_tDFCDEE2A6322F96C0FE49AF47E9ADB8C4B294E86;
+struct Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83;
+
+IL2CPP_EXTERN_C_BEGIN
+IL2CPP_EXTERN_C_END
+
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+
+// System.Object
+
+
+// LitJson.FsmContext
+struct  FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E  : public RuntimeObject
+{
+public:
+	// System.Boolean LitJson.FsmContext::Return
+	bool ___Return_0;
+	// System.Int32 LitJson.FsmContext::NextState
+	int32_t ___NextState_1;
+	// LitJson.Lexer LitJson.FsmContext::L
+	Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * ___L_2;
+	// System.Int32 LitJson.FsmContext::StateStack
+	int32_t ___StateStack_3;
+
+public:
+	inline static int32_t get_offset_of_Return_0() { return static_cast<int32_t>(offsetof(FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E, ___Return_0)); }
+	inline bool get_Return_0() const { return ___Return_0; }
+	inline bool* get_address_of_Return_0() { return &___Return_0; }
+	inline void set_Return_0(bool value)
+	{
+		___Return_0 = value;
+	}
+
+	inline static int32_t get_offset_of_NextState_1() { return static_cast<int32_t>(offsetof(FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E, ___NextState_1)); }
+	inline int32_t get_NextState_1() const { return ___NextState_1; }
+	inline int32_t* get_address_of_NextState_1() { return &___NextState_1; }
+	inline void set_NextState_1(int32_t value)
+	{
+		___NextState_1 = value;
+	}
+
+	inline static int32_t get_offset_of_L_2() { return static_cast<int32_t>(offsetof(FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E, ___L_2)); }
+	inline Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * get_L_2() const { return ___L_2; }
+	inline Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C ** get_address_of_L_2() { return &___L_2; }
+	inline void set_L_2(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * value)
+	{
+		___L_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___L_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_StateStack_3() { return static_cast<int32_t>(offsetof(FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E, ___StateStack_3)); }
+	inline int32_t get_StateStack_3() const { return ___StateStack_3; }
+	inline int32_t* get_address_of_StateStack_3() { return &___StateStack_3; }
+	inline void set_StateStack_3(int32_t value)
+	{
+		___StateStack_3 = value;
+	}
+};
+
+
+// LitJson.JsonMapper
+struct  JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A  : public RuntimeObject
+{
+public:
+
+public:
+};
+
+struct JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields
+{
+public:
+	// System.Int32 LitJson.JsonMapper::max_nesting_depth
+	int32_t ___max_nesting_depth_0;
+	// System.IFormatProvider LitJson.JsonMapper::datetime_format
+	RuntimeObject* ___datetime_format_1;
+	// System.Collections.Generic.IDictionary`2<System.Type,LitJson.ExporterFunc> LitJson.JsonMapper::base_exporters_table
+	RuntimeObject* ___base_exporters_table_2;
+	// System.Collections.Generic.IDictionary`2<System.Type,LitJson.ExporterFunc> LitJson.JsonMapper::custom_exporters_table
+	RuntimeObject* ___custom_exporters_table_3;
+	// System.Collections.Generic.IDictionary`2<System.Type,System.Collections.Generic.IDictionary`2<System.Type,LitJson.ImporterFunc>> LitJson.JsonMapper::base_importers_table
+	RuntimeObject* ___base_importers_table_4;
+	// System.Collections.Generic.IDictionary`2<System.Type,System.Collections.Generic.IDictionary`2<System.Type,LitJson.ImporterFunc>> LitJson.JsonMapper::custom_importers_table
+	RuntimeObject* ___custom_importers_table_5;
+	// System.Collections.Generic.IDictionary`2<System.Type,LitJson.ArrayMetadata> LitJson.JsonMapper::array_metadata
+	RuntimeObject* ___array_metadata_6;
+	// System.Object LitJson.JsonMapper::array_metadata_lock
+	RuntimeObject * ___array_metadata_lock_7;
+	// System.Collections.Generic.IDictionary`2<System.Type,System.Collections.Generic.IDictionary`2<System.Type,System.Reflection.MethodInfo>> LitJson.JsonMapper::conv_ops
+	RuntimeObject* ___conv_ops_8;
+	// System.Object LitJson.JsonMapper::conv_ops_lock
+	RuntimeObject * ___conv_ops_lock_9;
+	// System.Collections.Generic.IDictionary`2<System.Type,LitJson.ObjectMetadata> LitJson.JsonMapper::object_metadata
+	RuntimeObject* ___object_metadata_10;
+	// System.Object LitJson.JsonMapper::object_metadata_lock
+	RuntimeObject * ___object_metadata_lock_11;
+	// System.Collections.Generic.IDictionary`2<System.Type,System.Collections.Generic.IList`1<LitJson.PropertyMetadata>> LitJson.JsonMapper::type_properties
+	RuntimeObject* ___type_properties_12;
+	// System.Object LitJson.JsonMapper::type_properties_lock
+	RuntimeObject * ___type_properties_lock_13;
+	// LitJson.JsonWriter LitJson.JsonMapper::static_writer
+	JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___static_writer_14;
+	// System.Object LitJson.JsonMapper::static_writer_lock
+	RuntimeObject * ___static_writer_lock_15;
+
+public:
+	inline static int32_t get_offset_of_max_nesting_depth_0() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___max_nesting_depth_0)); }
+	inline int32_t get_max_nesting_depth_0() const { return ___max_nesting_depth_0; }
+	inline int32_t* get_address_of_max_nesting_depth_0() { return &___max_nesting_depth_0; }
+	inline void set_max_nesting_depth_0(int32_t value)
+	{
+		___max_nesting_depth_0 = value;
+	}
+
+	inline static int32_t get_offset_of_datetime_format_1() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___datetime_format_1)); }
+	inline RuntimeObject* get_datetime_format_1() const { return ___datetime_format_1; }
+	inline RuntimeObject** get_address_of_datetime_format_1() { return &___datetime_format_1; }
+	inline void set_datetime_format_1(RuntimeObject* value)
+	{
+		___datetime_format_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___datetime_format_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_base_exporters_table_2() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___base_exporters_table_2)); }
+	inline RuntimeObject* get_base_exporters_table_2() const { return ___base_exporters_table_2; }
+	inline RuntimeObject** get_address_of_base_exporters_table_2() { return &___base_exporters_table_2; }
+	inline void set_base_exporters_table_2(RuntimeObject* value)
+	{
+		___base_exporters_table_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___base_exporters_table_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_custom_exporters_table_3() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___custom_exporters_table_3)); }
+	inline RuntimeObject* get_custom_exporters_table_3() const { return ___custom_exporters_table_3; }
+	inline RuntimeObject** get_address_of_custom_exporters_table_3() { return &___custom_exporters_table_3; }
+	inline void set_custom_exporters_table_3(RuntimeObject* value)
+	{
+		___custom_exporters_table_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___custom_exporters_table_3), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_base_importers_table_4() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___base_importers_table_4)); }
+	inline RuntimeObject* get_base_importers_table_4() const { return ___base_importers_table_4; }
+	inline RuntimeObject** get_address_of_base_importers_table_4() { return &___base_importers_table_4; }
+	inline void set_base_importers_table_4(RuntimeObject* value)
+	{
+		___base_importers_table_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___base_importers_table_4), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_custom_importers_table_5() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___custom_importers_table_5)); }
+	inline RuntimeObject* get_custom_importers_table_5() const { return ___custom_importers_table_5; }
+	inline RuntimeObject** get_address_of_custom_importers_table_5() { return &___custom_importers_table_5; }
+	inline void set_custom_importers_table_5(RuntimeObject* value)
+	{
+		___custom_importers_table_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___custom_importers_table_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_array_metadata_6() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___array_metadata_6)); }
+	inline RuntimeObject* get_array_metadata_6() const { return ___array_metadata_6; }
+	inline RuntimeObject** get_address_of_array_metadata_6() { return &___array_metadata_6; }
+	inline void set_array_metadata_6(RuntimeObject* value)
+	{
+		___array_metadata_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___array_metadata_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_array_metadata_lock_7() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___array_metadata_lock_7)); }
+	inline RuntimeObject * get_array_metadata_lock_7() const { return ___array_metadata_lock_7; }
+	inline RuntimeObject ** get_address_of_array_metadata_lock_7() { return &___array_metadata_lock_7; }
+	inline void set_array_metadata_lock_7(RuntimeObject * value)
+	{
+		___array_metadata_lock_7 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___array_metadata_lock_7), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_conv_ops_8() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___conv_ops_8)); }
+	inline RuntimeObject* get_conv_ops_8() const { return ___conv_ops_8; }
+	inline RuntimeObject** get_address_of_conv_ops_8() { return &___conv_ops_8; }
+	inline void set_conv_ops_8(RuntimeObject* value)
+	{
+		___conv_ops_8 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___conv_ops_8), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_conv_ops_lock_9() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___conv_ops_lock_9)); }
+	inline RuntimeObject * get_conv_ops_lock_9() const { return ___conv_ops_lock_9; }
+	inline RuntimeObject ** get_address_of_conv_ops_lock_9() { return &___conv_ops_lock_9; }
+	inline void set_conv_ops_lock_9(RuntimeObject * value)
+	{
+		___conv_ops_lock_9 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___conv_ops_lock_9), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_object_metadata_10() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___object_metadata_10)); }
+	inline RuntimeObject* get_object_metadata_10() const { return ___object_metadata_10; }
+	inline RuntimeObject** get_address_of_object_metadata_10() { return &___object_metadata_10; }
+	inline void set_object_metadata_10(RuntimeObject* value)
+	{
+		___object_metadata_10 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___object_metadata_10), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_object_metadata_lock_11() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___object_metadata_lock_11)); }
+	inline RuntimeObject * get_object_metadata_lock_11() const { return ___object_metadata_lock_11; }
+	inline RuntimeObject ** get_address_of_object_metadata_lock_11() { return &___object_metadata_lock_11; }
+	inline void set_object_metadata_lock_11(RuntimeObject * value)
+	{
+		___object_metadata_lock_11 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___object_metadata_lock_11), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_type_properties_12() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___type_properties_12)); }
+	inline RuntimeObject* get_type_properties_12() const { return ___type_properties_12; }
+	inline RuntimeObject** get_address_of_type_properties_12() { return &___type_properties_12; }
+	inline void set_type_properties_12(RuntimeObject* value)
+	{
+		___type_properties_12 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___type_properties_12), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_type_properties_lock_13() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___type_properties_lock_13)); }
+	inline RuntimeObject * get_type_properties_lock_13() const { return ___type_properties_lock_13; }
+	inline RuntimeObject ** get_address_of_type_properties_lock_13() { return &___type_properties_lock_13; }
+	inline void set_type_properties_lock_13(RuntimeObject * value)
+	{
+		___type_properties_lock_13 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___type_properties_lock_13), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_static_writer_14() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___static_writer_14)); }
+	inline JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * get_static_writer_14() const { return ___static_writer_14; }
+	inline JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 ** get_address_of_static_writer_14() { return &___static_writer_14; }
+	inline void set_static_writer_14(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * value)
+	{
+		___static_writer_14 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___static_writer_14), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_static_writer_lock_15() { return static_cast<int32_t>(offsetof(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields, ___static_writer_lock_15)); }
+	inline RuntimeObject * get_static_writer_lock_15() const { return ___static_writer_lock_15; }
+	inline RuntimeObject ** get_address_of_static_writer_lock_15() { return &___static_writer_lock_15; }
+	inline void set_static_writer_lock_15(RuntimeObject * value)
+	{
+		___static_writer_lock_15 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___static_writer_lock_15), (void*)value);
+	}
+};
+
+
+// LitJson.JsonMapper_<>c
+struct  U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA  : public RuntimeObject
+{
+public:
+
+public:
+};
+
+struct U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields
+{
+public:
+	// LitJson.JsonMapper_<>c LitJson.JsonMapper_<>c::<>9
+	U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * ___U3CU3E9_0;
+	// LitJson.WrapperFactory LitJson.JsonMapper_<>c::<>9__23_0
+	WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * ___U3CU3E9__23_0_1;
+	// LitJson.ExporterFunc LitJson.JsonMapper_<>c::<>9__24_0
+	ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * ___U3CU3E9__24_0_2;
+	// LitJson.ExporterFunc LitJson.JsonMapper_<>c::<>9__24_1
+	ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * ___U3CU3E9__24_1_3;
+	// LitJson.ExporterFunc LitJson.JsonMapper_<>c::<>9__24_2
+	ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * ___U3CU3E9__24_2_4;
+	// LitJson.ExporterFunc LitJson.JsonMapper_<>c::<>9__24_3
+	ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * ___U3CU3E9__24_3_5;
+	// LitJson.ExporterFunc LitJson.JsonMapper_<>c::<>9__24_4
+	ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * ___U3CU3E9__24_4_6;
+	// LitJson.ExporterFunc LitJson.JsonMapper_<>c::<>9__24_5
+	ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * ___U3CU3E9__24_5_7;
+	// LitJson.ExporterFunc LitJson.JsonMapper_<>c::<>9__24_6
+	ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * ___U3CU3E9__24_6_8;
+	// LitJson.ExporterFunc LitJson.JsonMapper_<>c::<>9__24_7
+	ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * ___U3CU3E9__24_7_9;
+	// LitJson.ExporterFunc LitJson.JsonMapper_<>c::<>9__24_8
+	ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * ___U3CU3E9__24_8_10;
+	// LitJson.ExporterFunc LitJson.JsonMapper_<>c::<>9__24_9
+	ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * ___U3CU3E9__24_9_11;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_0
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_0_12;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_1
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_1_13;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_2
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_2_14;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_3
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_3_15;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_4
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_4_16;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_5
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_5_17;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_6
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_6_18;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_7
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_7_19;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_8
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_8_20;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_9
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_9_21;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_10
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_10_22;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_11
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_11_23;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_12
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_12_24;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_13
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_13_25;
+	// LitJson.ImporterFunc LitJson.JsonMapper_<>c::<>9__25_14
+	ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * ___U3CU3E9__25_14_26;
+	// LitJson.WrapperFactory LitJson.JsonMapper_<>c::<>9__30_0
+	WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * ___U3CU3E9__30_0_27;
+	// LitJson.WrapperFactory LitJson.JsonMapper_<>c::<>9__31_0
+	WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * ___U3CU3E9__31_0_28;
+	// LitJson.WrapperFactory LitJson.JsonMapper_<>c::<>9__32_0
+	WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * ___U3CU3E9__32_0_29;
+
+public:
+	inline static int32_t get_offset_of_U3CU3E9_0() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9_0)); }
+	inline U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * get_U3CU3E9_0() const { return ___U3CU3E9_0; }
+	inline U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA ** get_address_of_U3CU3E9_0() { return &___U3CU3E9_0; }
+	inline void set_U3CU3E9_0(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * value)
+	{
+		___U3CU3E9_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__23_0_1() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__23_0_1)); }
+	inline WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * get_U3CU3E9__23_0_1() const { return ___U3CU3E9__23_0_1; }
+	inline WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 ** get_address_of_U3CU3E9__23_0_1() { return &___U3CU3E9__23_0_1; }
+	inline void set_U3CU3E9__23_0_1(WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * value)
+	{
+		___U3CU3E9__23_0_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__23_0_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__24_0_2() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__24_0_2)); }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * get_U3CU3E9__24_0_2() const { return ___U3CU3E9__24_0_2; }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E ** get_address_of_U3CU3E9__24_0_2() { return &___U3CU3E9__24_0_2; }
+	inline void set_U3CU3E9__24_0_2(ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * value)
+	{
+		___U3CU3E9__24_0_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__24_0_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__24_1_3() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__24_1_3)); }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * get_U3CU3E9__24_1_3() const { return ___U3CU3E9__24_1_3; }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E ** get_address_of_U3CU3E9__24_1_3() { return &___U3CU3E9__24_1_3; }
+	inline void set_U3CU3E9__24_1_3(ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * value)
+	{
+		___U3CU3E9__24_1_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__24_1_3), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__24_2_4() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__24_2_4)); }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * get_U3CU3E9__24_2_4() const { return ___U3CU3E9__24_2_4; }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E ** get_address_of_U3CU3E9__24_2_4() { return &___U3CU3E9__24_2_4; }
+	inline void set_U3CU3E9__24_2_4(ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * value)
+	{
+		___U3CU3E9__24_2_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__24_2_4), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__24_3_5() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__24_3_5)); }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * get_U3CU3E9__24_3_5() const { return ___U3CU3E9__24_3_5; }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E ** get_address_of_U3CU3E9__24_3_5() { return &___U3CU3E9__24_3_5; }
+	inline void set_U3CU3E9__24_3_5(ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * value)
+	{
+		___U3CU3E9__24_3_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__24_3_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__24_4_6() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__24_4_6)); }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * get_U3CU3E9__24_4_6() const { return ___U3CU3E9__24_4_6; }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E ** get_address_of_U3CU3E9__24_4_6() { return &___U3CU3E9__24_4_6; }
+	inline void set_U3CU3E9__24_4_6(ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * value)
+	{
+		___U3CU3E9__24_4_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__24_4_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__24_5_7() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__24_5_7)); }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * get_U3CU3E9__24_5_7() const { return ___U3CU3E9__24_5_7; }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E ** get_address_of_U3CU3E9__24_5_7() { return &___U3CU3E9__24_5_7; }
+	inline void set_U3CU3E9__24_5_7(ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * value)
+	{
+		___U3CU3E9__24_5_7 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__24_5_7), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__24_6_8() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__24_6_8)); }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * get_U3CU3E9__24_6_8() const { return ___U3CU3E9__24_6_8; }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E ** get_address_of_U3CU3E9__24_6_8() { return &___U3CU3E9__24_6_8; }
+	inline void set_U3CU3E9__24_6_8(ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * value)
+	{
+		___U3CU3E9__24_6_8 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__24_6_8), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__24_7_9() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__24_7_9)); }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * get_U3CU3E9__24_7_9() const { return ___U3CU3E9__24_7_9; }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E ** get_address_of_U3CU3E9__24_7_9() { return &___U3CU3E9__24_7_9; }
+	inline void set_U3CU3E9__24_7_9(ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * value)
+	{
+		___U3CU3E9__24_7_9 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__24_7_9), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__24_8_10() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__24_8_10)); }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * get_U3CU3E9__24_8_10() const { return ___U3CU3E9__24_8_10; }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E ** get_address_of_U3CU3E9__24_8_10() { return &___U3CU3E9__24_8_10; }
+	inline void set_U3CU3E9__24_8_10(ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * value)
+	{
+		___U3CU3E9__24_8_10 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__24_8_10), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__24_9_11() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__24_9_11)); }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * get_U3CU3E9__24_9_11() const { return ___U3CU3E9__24_9_11; }
+	inline ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E ** get_address_of_U3CU3E9__24_9_11() { return &___U3CU3E9__24_9_11; }
+	inline void set_U3CU3E9__24_9_11(ExporterFunc_t9698A51F5A0CEC9DC4263E517D3F8B15C6AA423E * value)
+	{
+		___U3CU3E9__24_9_11 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__24_9_11), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_0_12() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_0_12)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_0_12() const { return ___U3CU3E9__25_0_12; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_0_12() { return &___U3CU3E9__25_0_12; }
+	inline void set_U3CU3E9__25_0_12(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_0_12 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_0_12), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_1_13() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_1_13)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_1_13() const { return ___U3CU3E9__25_1_13; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_1_13() { return &___U3CU3E9__25_1_13; }
+	inline void set_U3CU3E9__25_1_13(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_1_13 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_1_13), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_2_14() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_2_14)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_2_14() const { return ___U3CU3E9__25_2_14; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_2_14() { return &___U3CU3E9__25_2_14; }
+	inline void set_U3CU3E9__25_2_14(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_2_14 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_2_14), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_3_15() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_3_15)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_3_15() const { return ___U3CU3E9__25_3_15; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_3_15() { return &___U3CU3E9__25_3_15; }
+	inline void set_U3CU3E9__25_3_15(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_3_15 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_3_15), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_4_16() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_4_16)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_4_16() const { return ___U3CU3E9__25_4_16; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_4_16() { return &___U3CU3E9__25_4_16; }
+	inline void set_U3CU3E9__25_4_16(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_4_16 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_4_16), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_5_17() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_5_17)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_5_17() const { return ___U3CU3E9__25_5_17; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_5_17() { return &___U3CU3E9__25_5_17; }
+	inline void set_U3CU3E9__25_5_17(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_5_17 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_5_17), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_6_18() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_6_18)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_6_18() const { return ___U3CU3E9__25_6_18; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_6_18() { return &___U3CU3E9__25_6_18; }
+	inline void set_U3CU3E9__25_6_18(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_6_18 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_6_18), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_7_19() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_7_19)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_7_19() const { return ___U3CU3E9__25_7_19; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_7_19() { return &___U3CU3E9__25_7_19; }
+	inline void set_U3CU3E9__25_7_19(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_7_19 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_7_19), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_8_20() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_8_20)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_8_20() const { return ___U3CU3E9__25_8_20; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_8_20() { return &___U3CU3E9__25_8_20; }
+	inline void set_U3CU3E9__25_8_20(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_8_20 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_8_20), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_9_21() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_9_21)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_9_21() const { return ___U3CU3E9__25_9_21; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_9_21() { return &___U3CU3E9__25_9_21; }
+	inline void set_U3CU3E9__25_9_21(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_9_21 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_9_21), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_10_22() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_10_22)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_10_22() const { return ___U3CU3E9__25_10_22; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_10_22() { return &___U3CU3E9__25_10_22; }
+	inline void set_U3CU3E9__25_10_22(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_10_22 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_10_22), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_11_23() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_11_23)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_11_23() const { return ___U3CU3E9__25_11_23; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_11_23() { return &___U3CU3E9__25_11_23; }
+	inline void set_U3CU3E9__25_11_23(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_11_23 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_11_23), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_12_24() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_12_24)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_12_24() const { return ___U3CU3E9__25_12_24; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_12_24() { return &___U3CU3E9__25_12_24; }
+	inline void set_U3CU3E9__25_12_24(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_12_24 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_12_24), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_13_25() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_13_25)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_13_25() const { return ___U3CU3E9__25_13_25; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_13_25() { return &___U3CU3E9__25_13_25; }
+	inline void set_U3CU3E9__25_13_25(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_13_25 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_13_25), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__25_14_26() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__25_14_26)); }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * get_U3CU3E9__25_14_26() const { return ___U3CU3E9__25_14_26; }
+	inline ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 ** get_address_of_U3CU3E9__25_14_26() { return &___U3CU3E9__25_14_26; }
+	inline void set_U3CU3E9__25_14_26(ImporterFunc_t6A26A76F575E3D1D29C826A87C69D89B081B33A6 * value)
+	{
+		___U3CU3E9__25_14_26 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__25_14_26), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__30_0_27() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__30_0_27)); }
+	inline WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * get_U3CU3E9__30_0_27() const { return ___U3CU3E9__30_0_27; }
+	inline WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 ** get_address_of_U3CU3E9__30_0_27() { return &___U3CU3E9__30_0_27; }
+	inline void set_U3CU3E9__30_0_27(WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * value)
+	{
+		___U3CU3E9__30_0_27 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__30_0_27), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__31_0_28() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__31_0_28)); }
+	inline WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * get_U3CU3E9__31_0_28() const { return ___U3CU3E9__31_0_28; }
+	inline WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 ** get_address_of_U3CU3E9__31_0_28() { return &___U3CU3E9__31_0_28; }
+	inline void set_U3CU3E9__31_0_28(WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * value)
+	{
+		___U3CU3E9__31_0_28 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__31_0_28), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__32_0_29() { return static_cast<int32_t>(offsetof(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields, ___U3CU3E9__32_0_29)); }
+	inline WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * get_U3CU3E9__32_0_29() const { return ___U3CU3E9__32_0_29; }
+	inline WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 ** get_address_of_U3CU3E9__32_0_29() { return &___U3CU3E9__32_0_29; }
+	inline void set_U3CU3E9__32_0_29(WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * value)
+	{
+		___U3CU3E9__32_0_29 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__32_0_29), (void*)value);
+	}
+};
+
+
+// LitJson.JsonMockWrapper
+struct  JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3  : public RuntimeObject
+{
+public:
+
+public:
+};
+
+
+// LitJson.JsonWriter
+struct  JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2  : public RuntimeObject
+{
+public:
+	// LitJson.WriterContext LitJson.JsonWriter::context
+	WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * ___context_1;
+	// System.Collections.Generic.Stack`1<LitJson.WriterContext> LitJson.JsonWriter::ctx_stack
+	Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * ___ctx_stack_2;
+	// System.Boolean LitJson.JsonWriter::has_reached_end
+	bool ___has_reached_end_3;
+	// System.Char[] LitJson.JsonWriter::hex_seq
+	CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* ___hex_seq_4;
+	// System.Int32 LitJson.JsonWriter::indentation
+	int32_t ___indentation_5;
+	// System.Int32 LitJson.JsonWriter::indent_value
+	int32_t ___indent_value_6;
+	// System.Text.StringBuilder LitJson.JsonWriter::inst_string_builder
+	StringBuilder_t * ___inst_string_builder_7;
+	// System.Boolean LitJson.JsonWriter::pretty_print
+	bool ___pretty_print_8;
+	// System.Boolean LitJson.JsonWriter::validate
+	bool ___validate_9;
+	// System.Boolean LitJson.JsonWriter::lower_case_properties
+	bool ___lower_case_properties_10;
+	// System.IO.TextWriter LitJson.JsonWriter::writer
+	TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * ___writer_11;
+
+public:
+	inline static int32_t get_offset_of_context_1() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2, ___context_1)); }
+	inline WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * get_context_1() const { return ___context_1; }
+	inline WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA ** get_address_of_context_1() { return &___context_1; }
+	inline void set_context_1(WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * value)
+	{
+		___context_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___context_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_ctx_stack_2() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2, ___ctx_stack_2)); }
+	inline Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * get_ctx_stack_2() const { return ___ctx_stack_2; }
+	inline Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 ** get_address_of_ctx_stack_2() { return &___ctx_stack_2; }
+	inline void set_ctx_stack_2(Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * value)
+	{
+		___ctx_stack_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___ctx_stack_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_has_reached_end_3() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2, ___has_reached_end_3)); }
+	inline bool get_has_reached_end_3() const { return ___has_reached_end_3; }
+	inline bool* get_address_of_has_reached_end_3() { return &___has_reached_end_3; }
+	inline void set_has_reached_end_3(bool value)
+	{
+		___has_reached_end_3 = value;
+	}
+
+	inline static int32_t get_offset_of_hex_seq_4() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2, ___hex_seq_4)); }
+	inline CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* get_hex_seq_4() const { return ___hex_seq_4; }
+	inline CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2** get_address_of_hex_seq_4() { return &___hex_seq_4; }
+	inline void set_hex_seq_4(CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* value)
+	{
+		___hex_seq_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___hex_seq_4), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_indentation_5() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2, ___indentation_5)); }
+	inline int32_t get_indentation_5() const { return ___indentation_5; }
+	inline int32_t* get_address_of_indentation_5() { return &___indentation_5; }
+	inline void set_indentation_5(int32_t value)
+	{
+		___indentation_5 = value;
+	}
+
+	inline static int32_t get_offset_of_indent_value_6() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2, ___indent_value_6)); }
+	inline int32_t get_indent_value_6() const { return ___indent_value_6; }
+	inline int32_t* get_address_of_indent_value_6() { return &___indent_value_6; }
+	inline void set_indent_value_6(int32_t value)
+	{
+		___indent_value_6 = value;
+	}
+
+	inline static int32_t get_offset_of_inst_string_builder_7() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2, ___inst_string_builder_7)); }
+	inline StringBuilder_t * get_inst_string_builder_7() const { return ___inst_string_builder_7; }
+	inline StringBuilder_t ** get_address_of_inst_string_builder_7() { return &___inst_string_builder_7; }
+	inline void set_inst_string_builder_7(StringBuilder_t * value)
+	{
+		___inst_string_builder_7 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___inst_string_builder_7), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_pretty_print_8() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2, ___pretty_print_8)); }
+	inline bool get_pretty_print_8() const { return ___pretty_print_8; }
+	inline bool* get_address_of_pretty_print_8() { return &___pretty_print_8; }
+	inline void set_pretty_print_8(bool value)
+	{
+		___pretty_print_8 = value;
+	}
+
+	inline static int32_t get_offset_of_validate_9() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2, ___validate_9)); }
+	inline bool get_validate_9() const { return ___validate_9; }
+	inline bool* get_address_of_validate_9() { return &___validate_9; }
+	inline void set_validate_9(bool value)
+	{
+		___validate_9 = value;
+	}
+
+	inline static int32_t get_offset_of_lower_case_properties_10() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2, ___lower_case_properties_10)); }
+	inline bool get_lower_case_properties_10() const { return ___lower_case_properties_10; }
+	inline bool* get_address_of_lower_case_properties_10() { return &___lower_case_properties_10; }
+	inline void set_lower_case_properties_10(bool value)
+	{
+		___lower_case_properties_10 = value;
+	}
+
+	inline static int32_t get_offset_of_writer_11() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2, ___writer_11)); }
+	inline TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * get_writer_11() const { return ___writer_11; }
+	inline TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 ** get_address_of_writer_11() { return &___writer_11; }
+	inline void set_writer_11(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * value)
+	{
+		___writer_11 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___writer_11), (void*)value);
+	}
+};
+
+struct JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_StaticFields
+{
+public:
+	// System.Globalization.NumberFormatInfo LitJson.JsonWriter::number_format
+	NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * ___number_format_0;
+
+public:
+	inline static int32_t get_offset_of_number_format_0() { return static_cast<int32_t>(offsetof(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_StaticFields, ___number_format_0)); }
+	inline NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * get_number_format_0() const { return ___number_format_0; }
+	inline NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 ** get_address_of_number_format_0() { return &___number_format_0; }
+	inline void set_number_format_0(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * value)
+	{
+		___number_format_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___number_format_0), (void*)value);
+	}
+};
+
+
+// LitJson.Lexer
+struct  Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C  : public RuntimeObject
+{
+public:
+	// System.Boolean LitJson.Lexer::allow_comments
+	bool ___allow_comments_2;
+	// System.Boolean LitJson.Lexer::allow_single_quoted_strings
+	bool ___allow_single_quoted_strings_3;
+	// System.Boolean LitJson.Lexer::end_of_input
+	bool ___end_of_input_4;
+	// LitJson.FsmContext LitJson.Lexer::fsm_context
+	FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___fsm_context_5;
+	// System.Int32 LitJson.Lexer::input_buffer
+	int32_t ___input_buffer_6;
+	// System.Int32 LitJson.Lexer::input_char
+	int32_t ___input_char_7;
+	// System.IO.TextReader LitJson.Lexer::reader
+	TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * ___reader_8;
+	// System.Int32 LitJson.Lexer::state
+	int32_t ___state_9;
+	// System.Text.StringBuilder LitJson.Lexer::string_buffer
+	StringBuilder_t * ___string_buffer_10;
+	// System.String LitJson.Lexer::string_value
+	String_t* ___string_value_11;
+	// System.Int32 LitJson.Lexer::token
+	int32_t ___token_12;
+	// System.Int32 LitJson.Lexer::unichar
+	int32_t ___unichar_13;
+
+public:
+	inline static int32_t get_offset_of_allow_comments_2() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___allow_comments_2)); }
+	inline bool get_allow_comments_2() const { return ___allow_comments_2; }
+	inline bool* get_address_of_allow_comments_2() { return &___allow_comments_2; }
+	inline void set_allow_comments_2(bool value)
+	{
+		___allow_comments_2 = value;
+	}
+
+	inline static int32_t get_offset_of_allow_single_quoted_strings_3() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___allow_single_quoted_strings_3)); }
+	inline bool get_allow_single_quoted_strings_3() const { return ___allow_single_quoted_strings_3; }
+	inline bool* get_address_of_allow_single_quoted_strings_3() { return &___allow_single_quoted_strings_3; }
+	inline void set_allow_single_quoted_strings_3(bool value)
+	{
+		___allow_single_quoted_strings_3 = value;
+	}
+
+	inline static int32_t get_offset_of_end_of_input_4() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___end_of_input_4)); }
+	inline bool get_end_of_input_4() const { return ___end_of_input_4; }
+	inline bool* get_address_of_end_of_input_4() { return &___end_of_input_4; }
+	inline void set_end_of_input_4(bool value)
+	{
+		___end_of_input_4 = value;
+	}
+
+	inline static int32_t get_offset_of_fsm_context_5() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___fsm_context_5)); }
+	inline FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * get_fsm_context_5() const { return ___fsm_context_5; }
+	inline FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E ** get_address_of_fsm_context_5() { return &___fsm_context_5; }
+	inline void set_fsm_context_5(FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * value)
+	{
+		___fsm_context_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___fsm_context_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_input_buffer_6() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___input_buffer_6)); }
+	inline int32_t get_input_buffer_6() const { return ___input_buffer_6; }
+	inline int32_t* get_address_of_input_buffer_6() { return &___input_buffer_6; }
+	inline void set_input_buffer_6(int32_t value)
+	{
+		___input_buffer_6 = value;
+	}
+
+	inline static int32_t get_offset_of_input_char_7() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___input_char_7)); }
+	inline int32_t get_input_char_7() const { return ___input_char_7; }
+	inline int32_t* get_address_of_input_char_7() { return &___input_char_7; }
+	inline void set_input_char_7(int32_t value)
+	{
+		___input_char_7 = value;
+	}
+
+	inline static int32_t get_offset_of_reader_8() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___reader_8)); }
+	inline TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * get_reader_8() const { return ___reader_8; }
+	inline TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A ** get_address_of_reader_8() { return &___reader_8; }
+	inline void set_reader_8(TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * value)
+	{
+		___reader_8 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___reader_8), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_state_9() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___state_9)); }
+	inline int32_t get_state_9() const { return ___state_9; }
+	inline int32_t* get_address_of_state_9() { return &___state_9; }
+	inline void set_state_9(int32_t value)
+	{
+		___state_9 = value;
+	}
+
+	inline static int32_t get_offset_of_string_buffer_10() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___string_buffer_10)); }
+	inline StringBuilder_t * get_string_buffer_10() const { return ___string_buffer_10; }
+	inline StringBuilder_t ** get_address_of_string_buffer_10() { return &___string_buffer_10; }
+	inline void set_string_buffer_10(StringBuilder_t * value)
+	{
+		___string_buffer_10 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___string_buffer_10), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_string_value_11() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___string_value_11)); }
+	inline String_t* get_string_value_11() const { return ___string_value_11; }
+	inline String_t** get_address_of_string_value_11() { return &___string_value_11; }
+	inline void set_string_value_11(String_t* value)
+	{
+		___string_value_11 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___string_value_11), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_token_12() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___token_12)); }
+	inline int32_t get_token_12() const { return ___token_12; }
+	inline int32_t* get_address_of_token_12() { return &___token_12; }
+	inline void set_token_12(int32_t value)
+	{
+		___token_12 = value;
+	}
+
+	inline static int32_t get_offset_of_unichar_13() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C, ___unichar_13)); }
+	inline int32_t get_unichar_13() const { return ___unichar_13; }
+	inline int32_t* get_address_of_unichar_13() { return &___unichar_13; }
+	inline void set_unichar_13(int32_t value)
+	{
+		___unichar_13 = value;
+	}
+};
+
+struct Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_StaticFields
+{
+public:
+	// System.Int32[] LitJson.Lexer::fsm_return_table
+	Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* ___fsm_return_table_0;
+	// LitJson.Lexer_StateHandler[] LitJson.Lexer::fsm_handler_table
+	StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* ___fsm_handler_table_1;
+
+public:
+	inline static int32_t get_offset_of_fsm_return_table_0() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_StaticFields, ___fsm_return_table_0)); }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* get_fsm_return_table_0() const { return ___fsm_return_table_0; }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** get_address_of_fsm_return_table_0() { return &___fsm_return_table_0; }
+	inline void set_fsm_return_table_0(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* value)
+	{
+		___fsm_return_table_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___fsm_return_table_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_fsm_handler_table_1() { return static_cast<int32_t>(offsetof(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_StaticFields, ___fsm_handler_table_1)); }
+	inline StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* get_fsm_handler_table_1() const { return ___fsm_handler_table_1; }
+	inline StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A** get_address_of_fsm_handler_table_1() { return &___fsm_handler_table_1; }
+	inline void set_fsm_handler_table_1(StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* value)
+	{
+		___fsm_handler_table_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___fsm_handler_table_1), (void*)value);
+	}
+};
+
+
+// LitJson.OrderedDictionaryEnumerator
+struct  OrderedDictionaryEnumerator_tAFD5660C73FD57D7C9104A83CDD12E4218421674  : public RuntimeObject
+{
+public:
+	// System.Collections.Generic.IEnumerator`1<System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>> LitJson.OrderedDictionaryEnumerator::list_enumerator
+	RuntimeObject* ___list_enumerator_0;
+
+public:
+	inline static int32_t get_offset_of_list_enumerator_0() { return static_cast<int32_t>(offsetof(OrderedDictionaryEnumerator_tAFD5660C73FD57D7C9104A83CDD12E4218421674, ___list_enumerator_0)); }
+	inline RuntimeObject* get_list_enumerator_0() const { return ___list_enumerator_0; }
+	inline RuntimeObject** get_address_of_list_enumerator_0() { return &___list_enumerator_0; }
+	inline void set_list_enumerator_0(RuntimeObject* value)
+	{
+		___list_enumerator_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___list_enumerator_0), (void*)value);
+	}
+};
+
+
+// LitJson.WriterContext
+struct  WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA  : public RuntimeObject
+{
+public:
+	// System.Int32 LitJson.WriterContext::Count
+	int32_t ___Count_0;
+	// System.Boolean LitJson.WriterContext::InArray
+	bool ___InArray_1;
+	// System.Boolean LitJson.WriterContext::InObject
+	bool ___InObject_2;
+	// System.Boolean LitJson.WriterContext::ExpectingValue
+	bool ___ExpectingValue_3;
+	// System.Int32 LitJson.WriterContext::Padding
+	int32_t ___Padding_4;
+
+public:
+	inline static int32_t get_offset_of_Count_0() { return static_cast<int32_t>(offsetof(WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA, ___Count_0)); }
+	inline int32_t get_Count_0() const { return ___Count_0; }
+	inline int32_t* get_address_of_Count_0() { return &___Count_0; }
+	inline void set_Count_0(int32_t value)
+	{
+		___Count_0 = value;
+	}
+
+	inline static int32_t get_offset_of_InArray_1() { return static_cast<int32_t>(offsetof(WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA, ___InArray_1)); }
+	inline bool get_InArray_1() const { return ___InArray_1; }
+	inline bool* get_address_of_InArray_1() { return &___InArray_1; }
+	inline void set_InArray_1(bool value)
+	{
+		___InArray_1 = value;
+	}
+
+	inline static int32_t get_offset_of_InObject_2() { return static_cast<int32_t>(offsetof(WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA, ___InObject_2)); }
+	inline bool get_InObject_2() const { return ___InObject_2; }
+	inline bool* get_address_of_InObject_2() { return &___InObject_2; }
+	inline void set_InObject_2(bool value)
+	{
+		___InObject_2 = value;
+	}
+
+	inline static int32_t get_offset_of_ExpectingValue_3() { return static_cast<int32_t>(offsetof(WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA, ___ExpectingValue_3)); }
+	inline bool get_ExpectingValue_3() const { return ___ExpectingValue_3; }
+	inline bool* get_address_of_ExpectingValue_3() { return &___ExpectingValue_3; }
+	inline void set_ExpectingValue_3(bool value)
+	{
+		___ExpectingValue_3 = value;
+	}
+
+	inline static int32_t get_offset_of_Padding_4() { return static_cast<int32_t>(offsetof(WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA, ___Padding_4)); }
+	inline int32_t get_Padding_4() const { return ___Padding_4; }
+	inline int32_t* get_address_of_Padding_4() { return &___Padding_4; }
+	inline void set_Padding_4(int32_t value)
+	{
+		___Padding_4 = value;
+	}
+};
+
+struct Il2CppArrayBounds;
+
+// System.Array
+
+
+// System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>
+struct  Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D  : public RuntimeObject
+{
+public:
+	// System.Int32[] System.Collections.Generic.Dictionary`2::buckets
+	Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* ___buckets_0;
+	// System.Collections.Generic.Dictionary`2_Entry<TKey,TValue>[] System.Collections.Generic.Dictionary`2::entries
+	EntryU5BU5D_t34529BCDA514A4B732743F9ECFB151ACDA234A0D* ___entries_1;
+	// System.Int32 System.Collections.Generic.Dictionary`2::count
+	int32_t ___count_2;
+	// System.Int32 System.Collections.Generic.Dictionary`2::version
+	int32_t ___version_3;
+	// System.Int32 System.Collections.Generic.Dictionary`2::freeList
+	int32_t ___freeList_4;
+	// System.Int32 System.Collections.Generic.Dictionary`2::freeCount
+	int32_t ___freeCount_5;
+	// System.Collections.Generic.IEqualityComparer`1<TKey> System.Collections.Generic.Dictionary`2::comparer
+	RuntimeObject* ___comparer_6;
+	// System.Collections.Generic.Dictionary`2_KeyCollection<TKey,TValue> System.Collections.Generic.Dictionary`2::keys
+	KeyCollection_tBA886BCCB62C563822086A237A6F2CAB804470B6 * ___keys_7;
+	// System.Collections.Generic.Dictionary`2_ValueCollection<TKey,TValue> System.Collections.Generic.Dictionary`2::values
+	ValueCollection_t1E9D6D0BA2ED3ADC3E9533487CF6EB26A22165B0 * ___values_8;
+	// System.Object System.Collections.Generic.Dictionary`2::_syncRoot
+	RuntimeObject * ____syncRoot_9;
+
+public:
+	inline static int32_t get_offset_of_buckets_0() { return static_cast<int32_t>(offsetof(Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D, ___buckets_0)); }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* get_buckets_0() const { return ___buckets_0; }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** get_address_of_buckets_0() { return &___buckets_0; }
+	inline void set_buckets_0(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* value)
+	{
+		___buckets_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___buckets_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_entries_1() { return static_cast<int32_t>(offsetof(Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D, ___entries_1)); }
+	inline EntryU5BU5D_t34529BCDA514A4B732743F9ECFB151ACDA234A0D* get_entries_1() const { return ___entries_1; }
+	inline EntryU5BU5D_t34529BCDA514A4B732743F9ECFB151ACDA234A0D** get_address_of_entries_1() { return &___entries_1; }
+	inline void set_entries_1(EntryU5BU5D_t34529BCDA514A4B732743F9ECFB151ACDA234A0D* value)
+	{
+		___entries_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___entries_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_count_2() { return static_cast<int32_t>(offsetof(Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D, ___count_2)); }
+	inline int32_t get_count_2() const { return ___count_2; }
+	inline int32_t* get_address_of_count_2() { return &___count_2; }
+	inline void set_count_2(int32_t value)
+	{
+		___count_2 = value;
+	}
+
+	inline static int32_t get_offset_of_version_3() { return static_cast<int32_t>(offsetof(Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D, ___version_3)); }
+	inline int32_t get_version_3() const { return ___version_3; }
+	inline int32_t* get_address_of_version_3() { return &___version_3; }
+	inline void set_version_3(int32_t value)
+	{
+		___version_3 = value;
+	}
+
+	inline static int32_t get_offset_of_freeList_4() { return static_cast<int32_t>(offsetof(Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D, ___freeList_4)); }
+	inline int32_t get_freeList_4() const { return ___freeList_4; }
+	inline int32_t* get_address_of_freeList_4() { return &___freeList_4; }
+	inline void set_freeList_4(int32_t value)
+	{
+		___freeList_4 = value;
+	}
+
+	inline static int32_t get_offset_of_freeCount_5() { return static_cast<int32_t>(offsetof(Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D, ___freeCount_5)); }
+	inline int32_t get_freeCount_5() const { return ___freeCount_5; }
+	inline int32_t* get_address_of_freeCount_5() { return &___freeCount_5; }
+	inline void set_freeCount_5(int32_t value)
+	{
+		___freeCount_5 = value;
+	}
+
+	inline static int32_t get_offset_of_comparer_6() { return static_cast<int32_t>(offsetof(Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D, ___comparer_6)); }
+	inline RuntimeObject* get_comparer_6() const { return ___comparer_6; }
+	inline RuntimeObject** get_address_of_comparer_6() { return &___comparer_6; }
+	inline void set_comparer_6(RuntimeObject* value)
+	{
+		___comparer_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___comparer_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_keys_7() { return static_cast<int32_t>(offsetof(Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D, ___keys_7)); }
+	inline KeyCollection_tBA886BCCB62C563822086A237A6F2CAB804470B6 * get_keys_7() const { return ___keys_7; }
+	inline KeyCollection_tBA886BCCB62C563822086A237A6F2CAB804470B6 ** get_address_of_keys_7() { return &___keys_7; }
+	inline void set_keys_7(KeyCollection_tBA886BCCB62C563822086A237A6F2CAB804470B6 * value)
+	{
+		___keys_7 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___keys_7), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_values_8() { return static_cast<int32_t>(offsetof(Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D, ___values_8)); }
+	inline ValueCollection_t1E9D6D0BA2ED3ADC3E9533487CF6EB26A22165B0 * get_values_8() const { return ___values_8; }
+	inline ValueCollection_t1E9D6D0BA2ED3ADC3E9533487CF6EB26A22165B0 ** get_address_of_values_8() { return &___values_8; }
+	inline void set_values_8(ValueCollection_t1E9D6D0BA2ED3ADC3E9533487CF6EB26A22165B0 * value)
+	{
+		___values_8 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___values_8), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__syncRoot_9() { return static_cast<int32_t>(offsetof(Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D, ____syncRoot_9)); }
+	inline RuntimeObject * get__syncRoot_9() const { return ____syncRoot_9; }
+	inline RuntimeObject ** get_address_of__syncRoot_9() { return &____syncRoot_9; }
+	inline void set__syncRoot_9(RuntimeObject * value)
+	{
+		____syncRoot_9 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____syncRoot_9), (void*)value);
+	}
+};
+
+
+// System.Collections.Generic.Dictionary`2<System.Int32,System.Int32[]>
+struct  Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095  : public RuntimeObject
+{
+public:
+	// System.Int32[] System.Collections.Generic.Dictionary`2::buckets
+	Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* ___buckets_0;
+	// System.Collections.Generic.Dictionary`2_Entry<TKey,TValue>[] System.Collections.Generic.Dictionary`2::entries
+	EntryU5BU5D_tCD0B6D5B175769B62C42E700E3BD815C2C7A036A* ___entries_1;
+	// System.Int32 System.Collections.Generic.Dictionary`2::count
+	int32_t ___count_2;
+	// System.Int32 System.Collections.Generic.Dictionary`2::version
+	int32_t ___version_3;
+	// System.Int32 System.Collections.Generic.Dictionary`2::freeList
+	int32_t ___freeList_4;
+	// System.Int32 System.Collections.Generic.Dictionary`2::freeCount
+	int32_t ___freeCount_5;
+	// System.Collections.Generic.IEqualityComparer`1<TKey> System.Collections.Generic.Dictionary`2::comparer
+	RuntimeObject* ___comparer_6;
+	// System.Collections.Generic.Dictionary`2_KeyCollection<TKey,TValue> System.Collections.Generic.Dictionary`2::keys
+	KeyCollection_tF187B6F8D8F11EFD2F5CAC1156B7BA5C92BA0261 * ___keys_7;
+	// System.Collections.Generic.Dictionary`2_ValueCollection<TKey,TValue> System.Collections.Generic.Dictionary`2::values
+	ValueCollection_tA37D44227B51EDB527E2D460A76584D8CEE5573F * ___values_8;
+	// System.Object System.Collections.Generic.Dictionary`2::_syncRoot
+	RuntimeObject * ____syncRoot_9;
+
+public:
+	inline static int32_t get_offset_of_buckets_0() { return static_cast<int32_t>(offsetof(Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095, ___buckets_0)); }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* get_buckets_0() const { return ___buckets_0; }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** get_address_of_buckets_0() { return &___buckets_0; }
+	inline void set_buckets_0(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* value)
+	{
+		___buckets_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___buckets_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_entries_1() { return static_cast<int32_t>(offsetof(Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095, ___entries_1)); }
+	inline EntryU5BU5D_tCD0B6D5B175769B62C42E700E3BD815C2C7A036A* get_entries_1() const { return ___entries_1; }
+	inline EntryU5BU5D_tCD0B6D5B175769B62C42E700E3BD815C2C7A036A** get_address_of_entries_1() { return &___entries_1; }
+	inline void set_entries_1(EntryU5BU5D_tCD0B6D5B175769B62C42E700E3BD815C2C7A036A* value)
+	{
+		___entries_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___entries_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_count_2() { return static_cast<int32_t>(offsetof(Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095, ___count_2)); }
+	inline int32_t get_count_2() const { return ___count_2; }
+	inline int32_t* get_address_of_count_2() { return &___count_2; }
+	inline void set_count_2(int32_t value)
+	{
+		___count_2 = value;
+	}
+
+	inline static int32_t get_offset_of_version_3() { return static_cast<int32_t>(offsetof(Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095, ___version_3)); }
+	inline int32_t get_version_3() const { return ___version_3; }
+	inline int32_t* get_address_of_version_3() { return &___version_3; }
+	inline void set_version_3(int32_t value)
+	{
+		___version_3 = value;
+	}
+
+	inline static int32_t get_offset_of_freeList_4() { return static_cast<int32_t>(offsetof(Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095, ___freeList_4)); }
+	inline int32_t get_freeList_4() const { return ___freeList_4; }
+	inline int32_t* get_address_of_freeList_4() { return &___freeList_4; }
+	inline void set_freeList_4(int32_t value)
+	{
+		___freeList_4 = value;
+	}
+
+	inline static int32_t get_offset_of_freeCount_5() { return static_cast<int32_t>(offsetof(Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095, ___freeCount_5)); }
+	inline int32_t get_freeCount_5() const { return ___freeCount_5; }
+	inline int32_t* get_address_of_freeCount_5() { return &___freeCount_5; }
+	inline void set_freeCount_5(int32_t value)
+	{
+		___freeCount_5 = value;
+	}
+
+	inline static int32_t get_offset_of_comparer_6() { return static_cast<int32_t>(offsetof(Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095, ___comparer_6)); }
+	inline RuntimeObject* get_comparer_6() const { return ___comparer_6; }
+	inline RuntimeObject** get_address_of_comparer_6() { return &___comparer_6; }
+	inline void set_comparer_6(RuntimeObject* value)
+	{
+		___comparer_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___comparer_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_keys_7() { return static_cast<int32_t>(offsetof(Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095, ___keys_7)); }
+	inline KeyCollection_tF187B6F8D8F11EFD2F5CAC1156B7BA5C92BA0261 * get_keys_7() const { return ___keys_7; }
+	inline KeyCollection_tF187B6F8D8F11EFD2F5CAC1156B7BA5C92BA0261 ** get_address_of_keys_7() { return &___keys_7; }
+	inline void set_keys_7(KeyCollection_tF187B6F8D8F11EFD2F5CAC1156B7BA5C92BA0261 * value)
+	{
+		___keys_7 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___keys_7), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_values_8() { return static_cast<int32_t>(offsetof(Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095, ___values_8)); }
+	inline ValueCollection_tA37D44227B51EDB527E2D460A76584D8CEE5573F * get_values_8() const { return ___values_8; }
+	inline ValueCollection_tA37D44227B51EDB527E2D460A76584D8CEE5573F ** get_address_of_values_8() { return &___values_8; }
+	inline void set_values_8(ValueCollection_tA37D44227B51EDB527E2D460A76584D8CEE5573F * value)
+	{
+		___values_8 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___values_8), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__syncRoot_9() { return static_cast<int32_t>(offsetof(Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095, ____syncRoot_9)); }
+	inline RuntimeObject * get__syncRoot_9() const { return ____syncRoot_9; }
+	inline RuntimeObject ** get_address_of__syncRoot_9() { return &____syncRoot_9; }
+	inline void set__syncRoot_9(RuntimeObject * value)
+	{
+		____syncRoot_9 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____syncRoot_9), (void*)value);
+	}
+};
+
+
+// System.Collections.Generic.List`1<System.Object>
+struct  List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D  : public RuntimeObject
+{
+public:
+	// T[] System.Collections.Generic.List`1::_items
+	ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A* ____items_1;
+	// System.Int32 System.Collections.Generic.List`1::_size
+	int32_t ____size_2;
+	// System.Int32 System.Collections.Generic.List`1::_version
+	int32_t ____version_3;
+	// System.Object System.Collections.Generic.List`1::_syncRoot
+	RuntimeObject * ____syncRoot_4;
+
+public:
+	inline static int32_t get_offset_of__items_1() { return static_cast<int32_t>(offsetof(List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D, ____items_1)); }
+	inline ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A* get__items_1() const { return ____items_1; }
+	inline ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A** get_address_of__items_1() { return &____items_1; }
+	inline void set__items_1(ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A* value)
+	{
+		____items_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____items_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__size_2() { return static_cast<int32_t>(offsetof(List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D, ____size_2)); }
+	inline int32_t get__size_2() const { return ____size_2; }
+	inline int32_t* get_address_of__size_2() { return &____size_2; }
+	inline void set__size_2(int32_t value)
+	{
+		____size_2 = value;
+	}
+
+	inline static int32_t get_offset_of__version_3() { return static_cast<int32_t>(offsetof(List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D, ____version_3)); }
+	inline int32_t get__version_3() const { return ____version_3; }
+	inline int32_t* get_address_of__version_3() { return &____version_3; }
+	inline void set__version_3(int32_t value)
+	{
+		____version_3 = value;
+	}
+
+	inline static int32_t get_offset_of__syncRoot_4() { return static_cast<int32_t>(offsetof(List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D, ____syncRoot_4)); }
+	inline RuntimeObject * get__syncRoot_4() const { return ____syncRoot_4; }
+	inline RuntimeObject ** get_address_of__syncRoot_4() { return &____syncRoot_4; }
+	inline void set__syncRoot_4(RuntimeObject * value)
+	{
+		____syncRoot_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____syncRoot_4), (void*)value);
+	}
+};
+
+struct List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D_StaticFields
+{
+public:
+	// T[] System.Collections.Generic.List`1::_emptyArray
+	ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A* ____emptyArray_5;
+
+public:
+	inline static int32_t get_offset_of__emptyArray_5() { return static_cast<int32_t>(offsetof(List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D_StaticFields, ____emptyArray_5)); }
+	inline ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A* get__emptyArray_5() const { return ____emptyArray_5; }
+	inline ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A** get_address_of__emptyArray_5() { return &____emptyArray_5; }
+	inline void set__emptyArray_5(ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A* value)
+	{
+		____emptyArray_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____emptyArray_5), (void*)value);
+	}
+};
+
+
+// System.Collections.Generic.List`1<Timer>
+struct  List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098  : public RuntimeObject
+{
+public:
+	// T[] System.Collections.Generic.List`1::_items
+	TimerU5BU5D_t9DBB44858E4A75DAAB61C94F984E4EF522E1DBCE* ____items_1;
+	// System.Int32 System.Collections.Generic.List`1::_size
+	int32_t ____size_2;
+	// System.Int32 System.Collections.Generic.List`1::_version
+	int32_t ____version_3;
+	// System.Object System.Collections.Generic.List`1::_syncRoot
+	RuntimeObject * ____syncRoot_4;
+
+public:
+	inline static int32_t get_offset_of__items_1() { return static_cast<int32_t>(offsetof(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098, ____items_1)); }
+	inline TimerU5BU5D_t9DBB44858E4A75DAAB61C94F984E4EF522E1DBCE* get__items_1() const { return ____items_1; }
+	inline TimerU5BU5D_t9DBB44858E4A75DAAB61C94F984E4EF522E1DBCE** get_address_of__items_1() { return &____items_1; }
+	inline void set__items_1(TimerU5BU5D_t9DBB44858E4A75DAAB61C94F984E4EF522E1DBCE* value)
+	{
+		____items_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____items_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__size_2() { return static_cast<int32_t>(offsetof(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098, ____size_2)); }
+	inline int32_t get__size_2() const { return ____size_2; }
+	inline int32_t* get_address_of__size_2() { return &____size_2; }
+	inline void set__size_2(int32_t value)
+	{
+		____size_2 = value;
+	}
+
+	inline static int32_t get_offset_of__version_3() { return static_cast<int32_t>(offsetof(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098, ____version_3)); }
+	inline int32_t get__version_3() const { return ____version_3; }
+	inline int32_t* get_address_of__version_3() { return &____version_3; }
+	inline void set__version_3(int32_t value)
+	{
+		____version_3 = value;
+	}
+
+	inline static int32_t get_offset_of__syncRoot_4() { return static_cast<int32_t>(offsetof(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098, ____syncRoot_4)); }
+	inline RuntimeObject * get__syncRoot_4() const { return ____syncRoot_4; }
+	inline RuntimeObject ** get_address_of__syncRoot_4() { return &____syncRoot_4; }
+	inline void set__syncRoot_4(RuntimeObject * value)
+	{
+		____syncRoot_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____syncRoot_4), (void*)value);
+	}
+};
+
+struct List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098_StaticFields
+{
+public:
+	// T[] System.Collections.Generic.List`1::_emptyArray
+	TimerU5BU5D_t9DBB44858E4A75DAAB61C94F984E4EF522E1DBCE* ____emptyArray_5;
+
+public:
+	inline static int32_t get_offset_of__emptyArray_5() { return static_cast<int32_t>(offsetof(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098_StaticFields, ____emptyArray_5)); }
+	inline TimerU5BU5D_t9DBB44858E4A75DAAB61C94F984E4EF522E1DBCE* get__emptyArray_5() const { return ____emptyArray_5; }
+	inline TimerU5BU5D_t9DBB44858E4A75DAAB61C94F984E4EF522E1DBCE** get_address_of__emptyArray_5() { return &____emptyArray_5; }
+	inline void set__emptyArray_5(TimerU5BU5D_t9DBB44858E4A75DAAB61C94F984E4EF522E1DBCE* value)
+	{
+		____emptyArray_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____emptyArray_5), (void*)value);
+	}
+};
+
+
+// System.Collections.Generic.Stack`1<LitJson.WriterContext>
+struct  Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5  : public RuntimeObject
+{
+public:
+	// T[] System.Collections.Generic.Stack`1::_array
+	WriterContextU5BU5D_tC780A63585D4F44765688D5B672F022765CAA7DA* ____array_0;
+	// System.Int32 System.Collections.Generic.Stack`1::_size
+	int32_t ____size_1;
+	// System.Int32 System.Collections.Generic.Stack`1::_version
+	int32_t ____version_2;
+	// System.Object System.Collections.Generic.Stack`1::_syncRoot
+	RuntimeObject * ____syncRoot_3;
+
+public:
+	inline static int32_t get_offset_of__array_0() { return static_cast<int32_t>(offsetof(Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5, ____array_0)); }
+	inline WriterContextU5BU5D_tC780A63585D4F44765688D5B672F022765CAA7DA* get__array_0() const { return ____array_0; }
+	inline WriterContextU5BU5D_tC780A63585D4F44765688D5B672F022765CAA7DA** get_address_of__array_0() { return &____array_0; }
+	inline void set__array_0(WriterContextU5BU5D_tC780A63585D4F44765688D5B672F022765CAA7DA* value)
+	{
+		____array_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____array_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__size_1() { return static_cast<int32_t>(offsetof(Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5, ____size_1)); }
+	inline int32_t get__size_1() const { return ____size_1; }
+	inline int32_t* get_address_of__size_1() { return &____size_1; }
+	inline void set__size_1(int32_t value)
+	{
+		____size_1 = value;
+	}
+
+	inline static int32_t get_offset_of__version_2() { return static_cast<int32_t>(offsetof(Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5, ____version_2)); }
+	inline int32_t get__version_2() const { return ____version_2; }
+	inline int32_t* get_address_of__version_2() { return &____version_2; }
+	inline void set__version_2(int32_t value)
+	{
+		____version_2 = value;
+	}
+
+	inline static int32_t get_offset_of__syncRoot_3() { return static_cast<int32_t>(offsetof(Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5, ____syncRoot_3)); }
+	inline RuntimeObject * get__syncRoot_3() const { return ____syncRoot_3; }
+	inline RuntimeObject ** get_address_of__syncRoot_3() { return &____syncRoot_3; }
+	inline void set__syncRoot_3(RuntimeObject * value)
+	{
+		____syncRoot_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____syncRoot_3), (void*)value);
+	}
+};
+
+
+// System.Collections.Generic.Stack`1<System.Int32>
+struct  Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819  : public RuntimeObject
+{
+public:
+	// T[] System.Collections.Generic.Stack`1::_array
+	Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* ____array_0;
+	// System.Int32 System.Collections.Generic.Stack`1::_size
+	int32_t ____size_1;
+	// System.Int32 System.Collections.Generic.Stack`1::_version
+	int32_t ____version_2;
+	// System.Object System.Collections.Generic.Stack`1::_syncRoot
+	RuntimeObject * ____syncRoot_3;
+
+public:
+	inline static int32_t get_offset_of__array_0() { return static_cast<int32_t>(offsetof(Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819, ____array_0)); }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* get__array_0() const { return ____array_0; }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** get_address_of__array_0() { return &____array_0; }
+	inline void set__array_0(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* value)
+	{
+		____array_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____array_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__size_1() { return static_cast<int32_t>(offsetof(Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819, ____size_1)); }
+	inline int32_t get__size_1() const { return ____size_1; }
+	inline int32_t* get_address_of__size_1() { return &____size_1; }
+	inline void set__size_1(int32_t value)
+	{
+		____size_1 = value;
+	}
+
+	inline static int32_t get_offset_of__version_2() { return static_cast<int32_t>(offsetof(Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819, ____version_2)); }
+	inline int32_t get__version_2() const { return ____version_2; }
+	inline int32_t* get_address_of__version_2() { return &____version_2; }
+	inline void set__version_2(int32_t value)
+	{
+		____version_2 = value;
+	}
+
+	inline static int32_t get_offset_of__syncRoot_3() { return static_cast<int32_t>(offsetof(Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819, ____syncRoot_3)); }
+	inline RuntimeObject * get__syncRoot_3() const { return ____syncRoot_3; }
+	inline RuntimeObject ** get_address_of__syncRoot_3() { return &____syncRoot_3; }
+	inline void set__syncRoot_3(RuntimeObject * value)
+	{
+		____syncRoot_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____syncRoot_3), (void*)value);
+	}
+};
+
+
+// System.Collections.Generic.Stack`1<System.Object>
+struct  Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8  : public RuntimeObject
+{
+public:
+	// T[] System.Collections.Generic.Stack`1::_array
+	ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A* ____array_0;
+	// System.Int32 System.Collections.Generic.Stack`1::_size
+	int32_t ____size_1;
+	// System.Int32 System.Collections.Generic.Stack`1::_version
+	int32_t ____version_2;
+	// System.Object System.Collections.Generic.Stack`1::_syncRoot
+	RuntimeObject * ____syncRoot_3;
+
+public:
+	inline static int32_t get_offset_of__array_0() { return static_cast<int32_t>(offsetof(Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8, ____array_0)); }
+	inline ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A* get__array_0() const { return ____array_0; }
+	inline ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A** get_address_of__array_0() { return &____array_0; }
+	inline void set__array_0(ObjectU5BU5D_t3C9242B5C88A48B2A5BD9FDA6CD0024E792AF08A* value)
+	{
+		____array_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____array_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__size_1() { return static_cast<int32_t>(offsetof(Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8, ____size_1)); }
+	inline int32_t get__size_1() const { return ____size_1; }
+	inline int32_t* get_address_of__size_1() { return &____size_1; }
+	inline void set__size_1(int32_t value)
+	{
+		____size_1 = value;
+	}
+
+	inline static int32_t get_offset_of__version_2() { return static_cast<int32_t>(offsetof(Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8, ____version_2)); }
+	inline int32_t get__version_2() const { return ____version_2; }
+	inline int32_t* get_address_of__version_2() { return &____version_2; }
+	inline void set__version_2(int32_t value)
+	{
+		____version_2 = value;
+	}
+
+	inline static int32_t get_offset_of__syncRoot_3() { return static_cast<int32_t>(offsetof(Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8, ____syncRoot_3)); }
+	inline RuntimeObject * get__syncRoot_3() const { return ____syncRoot_3; }
+	inline RuntimeObject ** get_address_of__syncRoot_3() { return &____syncRoot_3; }
+	inline void set__syncRoot_3(RuntimeObject * value)
+	{
+		____syncRoot_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____syncRoot_3), (void*)value);
+	}
+};
+
+
+// System.Globalization.CultureInfo
+struct  CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F  : public RuntimeObject
+{
+public:
+	// System.Boolean System.Globalization.CultureInfo::m_isReadOnly
+	bool ___m_isReadOnly_3;
+	// System.Int32 System.Globalization.CultureInfo::cultureID
+	int32_t ___cultureID_4;
+	// System.Int32 System.Globalization.CultureInfo::parent_lcid
+	int32_t ___parent_lcid_5;
+	// System.Int32 System.Globalization.CultureInfo::datetime_index
+	int32_t ___datetime_index_6;
+	// System.Int32 System.Globalization.CultureInfo::number_index
+	int32_t ___number_index_7;
+	// System.Int32 System.Globalization.CultureInfo::default_calendar_type
+	int32_t ___default_calendar_type_8;
+	// System.Boolean System.Globalization.CultureInfo::m_useUserOverride
+	bool ___m_useUserOverride_9;
+	// System.Globalization.NumberFormatInfo modreq(System.Runtime.CompilerServices.IsVolatile) System.Globalization.CultureInfo::numInfo
+	NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * ___numInfo_10;
+	// System.Globalization.DateTimeFormatInfo modreq(System.Runtime.CompilerServices.IsVolatile) System.Globalization.CultureInfo::dateTimeInfo
+	DateTimeFormatInfo_tF4BB3AA482C2F772D2A9022F78BF8727830FAF5F * ___dateTimeInfo_11;
+	// System.Globalization.TextInfo modreq(System.Runtime.CompilerServices.IsVolatile) System.Globalization.CultureInfo::textInfo
+	TextInfo_t5F1E697CB6A7E5EC80F0DC3A968B9B4A70C291D8 * ___textInfo_12;
+	// System.String System.Globalization.CultureInfo::m_name
+	String_t* ___m_name_13;
+	// System.String System.Globalization.CultureInfo::englishname
+	String_t* ___englishname_14;
+	// System.String System.Globalization.CultureInfo::nativename
+	String_t* ___nativename_15;
+	// System.String System.Globalization.CultureInfo::iso3lang
+	String_t* ___iso3lang_16;
+	// System.String System.Globalization.CultureInfo::iso2lang
+	String_t* ___iso2lang_17;
+	// System.String System.Globalization.CultureInfo::win3lang
+	String_t* ___win3lang_18;
+	// System.String System.Globalization.CultureInfo::territory
+	String_t* ___territory_19;
+	// System.String[] System.Globalization.CultureInfo::native_calendar_names
+	StringU5BU5D_t933FB07893230EA91C40FF900D5400665E87B14E* ___native_calendar_names_20;
+	// System.Globalization.CompareInfo modreq(System.Runtime.CompilerServices.IsVolatile) System.Globalization.CultureInfo::compareInfo
+	CompareInfo_tB9A071DBC11AC00AF2EA2066D0C2AE1DCB1865D1 * ___compareInfo_21;
+	// System.Void* System.Globalization.CultureInfo::textinfo_data
+	void* ___textinfo_data_22;
+	// System.Int32 System.Globalization.CultureInfo::m_dataItem
+	int32_t ___m_dataItem_23;
+	// System.Globalization.Calendar System.Globalization.CultureInfo::calendar
+	Calendar_tF55A785ACD277504CF0D2F2C6AD56F76C6E91BD5 * ___calendar_24;
+	// System.Globalization.CultureInfo System.Globalization.CultureInfo::parent_culture
+	CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * ___parent_culture_25;
+	// System.Boolean System.Globalization.CultureInfo::constructed
+	bool ___constructed_26;
+	// System.Byte[] System.Globalization.CultureInfo::cached_serialized_form
+	ByteU5BU5D_tD06FDBE8142446525DF1C40351D523A228373821* ___cached_serialized_form_27;
+	// System.Globalization.CultureData System.Globalization.CultureInfo::m_cultureData
+	CultureData_tF43B080FFA6EB278F4F289BCDA3FB74B6C208ECD * ___m_cultureData_28;
+	// System.Boolean System.Globalization.CultureInfo::m_isInherited
+	bool ___m_isInherited_29;
+
+public:
+	inline static int32_t get_offset_of_m_isReadOnly_3() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___m_isReadOnly_3)); }
+	inline bool get_m_isReadOnly_3() const { return ___m_isReadOnly_3; }
+	inline bool* get_address_of_m_isReadOnly_3() { return &___m_isReadOnly_3; }
+	inline void set_m_isReadOnly_3(bool value)
+	{
+		___m_isReadOnly_3 = value;
+	}
+
+	inline static int32_t get_offset_of_cultureID_4() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___cultureID_4)); }
+	inline int32_t get_cultureID_4() const { return ___cultureID_4; }
+	inline int32_t* get_address_of_cultureID_4() { return &___cultureID_4; }
+	inline void set_cultureID_4(int32_t value)
+	{
+		___cultureID_4 = value;
+	}
+
+	inline static int32_t get_offset_of_parent_lcid_5() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___parent_lcid_5)); }
+	inline int32_t get_parent_lcid_5() const { return ___parent_lcid_5; }
+	inline int32_t* get_address_of_parent_lcid_5() { return &___parent_lcid_5; }
+	inline void set_parent_lcid_5(int32_t value)
+	{
+		___parent_lcid_5 = value;
+	}
+
+	inline static int32_t get_offset_of_datetime_index_6() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___datetime_index_6)); }
+	inline int32_t get_datetime_index_6() const { return ___datetime_index_6; }
+	inline int32_t* get_address_of_datetime_index_6() { return &___datetime_index_6; }
+	inline void set_datetime_index_6(int32_t value)
+	{
+		___datetime_index_6 = value;
+	}
+
+	inline static int32_t get_offset_of_number_index_7() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___number_index_7)); }
+	inline int32_t get_number_index_7() const { return ___number_index_7; }
+	inline int32_t* get_address_of_number_index_7() { return &___number_index_7; }
+	inline void set_number_index_7(int32_t value)
+	{
+		___number_index_7 = value;
+	}
+
+	inline static int32_t get_offset_of_default_calendar_type_8() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___default_calendar_type_8)); }
+	inline int32_t get_default_calendar_type_8() const { return ___default_calendar_type_8; }
+	inline int32_t* get_address_of_default_calendar_type_8() { return &___default_calendar_type_8; }
+	inline void set_default_calendar_type_8(int32_t value)
+	{
+		___default_calendar_type_8 = value;
+	}
+
+	inline static int32_t get_offset_of_m_useUserOverride_9() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___m_useUserOverride_9)); }
+	inline bool get_m_useUserOverride_9() const { return ___m_useUserOverride_9; }
+	inline bool* get_address_of_m_useUserOverride_9() { return &___m_useUserOverride_9; }
+	inline void set_m_useUserOverride_9(bool value)
+	{
+		___m_useUserOverride_9 = value;
+	}
+
+	inline static int32_t get_offset_of_numInfo_10() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___numInfo_10)); }
+	inline NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * get_numInfo_10() const { return ___numInfo_10; }
+	inline NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 ** get_address_of_numInfo_10() { return &___numInfo_10; }
+	inline void set_numInfo_10(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * value)
+	{
+		___numInfo_10 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___numInfo_10), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_dateTimeInfo_11() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___dateTimeInfo_11)); }
+	inline DateTimeFormatInfo_tF4BB3AA482C2F772D2A9022F78BF8727830FAF5F * get_dateTimeInfo_11() const { return ___dateTimeInfo_11; }
+	inline DateTimeFormatInfo_tF4BB3AA482C2F772D2A9022F78BF8727830FAF5F ** get_address_of_dateTimeInfo_11() { return &___dateTimeInfo_11; }
+	inline void set_dateTimeInfo_11(DateTimeFormatInfo_tF4BB3AA482C2F772D2A9022F78BF8727830FAF5F * value)
+	{
+		___dateTimeInfo_11 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___dateTimeInfo_11), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_textInfo_12() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___textInfo_12)); }
+	inline TextInfo_t5F1E697CB6A7E5EC80F0DC3A968B9B4A70C291D8 * get_textInfo_12() const { return ___textInfo_12; }
+	inline TextInfo_t5F1E697CB6A7E5EC80F0DC3A968B9B4A70C291D8 ** get_address_of_textInfo_12() { return &___textInfo_12; }
+	inline void set_textInfo_12(TextInfo_t5F1E697CB6A7E5EC80F0DC3A968B9B4A70C291D8 * value)
+	{
+		___textInfo_12 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___textInfo_12), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_name_13() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___m_name_13)); }
+	inline String_t* get_m_name_13() const { return ___m_name_13; }
+	inline String_t** get_address_of_m_name_13() { return &___m_name_13; }
+	inline void set_m_name_13(String_t* value)
+	{
+		___m_name_13 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_name_13), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_englishname_14() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___englishname_14)); }
+	inline String_t* get_englishname_14() const { return ___englishname_14; }
+	inline String_t** get_address_of_englishname_14() { return &___englishname_14; }
+	inline void set_englishname_14(String_t* value)
+	{
+		___englishname_14 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___englishname_14), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_nativename_15() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___nativename_15)); }
+	inline String_t* get_nativename_15() const { return ___nativename_15; }
+	inline String_t** get_address_of_nativename_15() { return &___nativename_15; }
+	inline void set_nativename_15(String_t* value)
+	{
+		___nativename_15 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___nativename_15), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_iso3lang_16() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___iso3lang_16)); }
+	inline String_t* get_iso3lang_16() const { return ___iso3lang_16; }
+	inline String_t** get_address_of_iso3lang_16() { return &___iso3lang_16; }
+	inline void set_iso3lang_16(String_t* value)
+	{
+		___iso3lang_16 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___iso3lang_16), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_iso2lang_17() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___iso2lang_17)); }
+	inline String_t* get_iso2lang_17() const { return ___iso2lang_17; }
+	inline String_t** get_address_of_iso2lang_17() { return &___iso2lang_17; }
+	inline void set_iso2lang_17(String_t* value)
+	{
+		___iso2lang_17 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___iso2lang_17), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_win3lang_18() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___win3lang_18)); }
+	inline String_t* get_win3lang_18() const { return ___win3lang_18; }
+	inline String_t** get_address_of_win3lang_18() { return &___win3lang_18; }
+	inline void set_win3lang_18(String_t* value)
+	{
+		___win3lang_18 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___win3lang_18), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_territory_19() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___territory_19)); }
+	inline String_t* get_territory_19() const { return ___territory_19; }
+	inline String_t** get_address_of_territory_19() { return &___territory_19; }
+	inline void set_territory_19(String_t* value)
+	{
+		___territory_19 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___territory_19), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_native_calendar_names_20() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___native_calendar_names_20)); }
+	inline StringU5BU5D_t933FB07893230EA91C40FF900D5400665E87B14E* get_native_calendar_names_20() const { return ___native_calendar_names_20; }
+	inline StringU5BU5D_t933FB07893230EA91C40FF900D5400665E87B14E** get_address_of_native_calendar_names_20() { return &___native_calendar_names_20; }
+	inline void set_native_calendar_names_20(StringU5BU5D_t933FB07893230EA91C40FF900D5400665E87B14E* value)
+	{
+		___native_calendar_names_20 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___native_calendar_names_20), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_compareInfo_21() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___compareInfo_21)); }
+	inline CompareInfo_tB9A071DBC11AC00AF2EA2066D0C2AE1DCB1865D1 * get_compareInfo_21() const { return ___compareInfo_21; }
+	inline CompareInfo_tB9A071DBC11AC00AF2EA2066D0C2AE1DCB1865D1 ** get_address_of_compareInfo_21() { return &___compareInfo_21; }
+	inline void set_compareInfo_21(CompareInfo_tB9A071DBC11AC00AF2EA2066D0C2AE1DCB1865D1 * value)
+	{
+		___compareInfo_21 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___compareInfo_21), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_textinfo_data_22() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___textinfo_data_22)); }
+	inline void* get_textinfo_data_22() const { return ___textinfo_data_22; }
+	inline void** get_address_of_textinfo_data_22() { return &___textinfo_data_22; }
+	inline void set_textinfo_data_22(void* value)
+	{
+		___textinfo_data_22 = value;
+	}
+
+	inline static int32_t get_offset_of_m_dataItem_23() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___m_dataItem_23)); }
+	inline int32_t get_m_dataItem_23() const { return ___m_dataItem_23; }
+	inline int32_t* get_address_of_m_dataItem_23() { return &___m_dataItem_23; }
+	inline void set_m_dataItem_23(int32_t value)
+	{
+		___m_dataItem_23 = value;
+	}
+
+	inline static int32_t get_offset_of_calendar_24() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___calendar_24)); }
+	inline Calendar_tF55A785ACD277504CF0D2F2C6AD56F76C6E91BD5 * get_calendar_24() const { return ___calendar_24; }
+	inline Calendar_tF55A785ACD277504CF0D2F2C6AD56F76C6E91BD5 ** get_address_of_calendar_24() { return &___calendar_24; }
+	inline void set_calendar_24(Calendar_tF55A785ACD277504CF0D2F2C6AD56F76C6E91BD5 * value)
+	{
+		___calendar_24 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___calendar_24), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_parent_culture_25() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___parent_culture_25)); }
+	inline CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * get_parent_culture_25() const { return ___parent_culture_25; }
+	inline CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F ** get_address_of_parent_culture_25() { return &___parent_culture_25; }
+	inline void set_parent_culture_25(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * value)
+	{
+		___parent_culture_25 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___parent_culture_25), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_constructed_26() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___constructed_26)); }
+	inline bool get_constructed_26() const { return ___constructed_26; }
+	inline bool* get_address_of_constructed_26() { return &___constructed_26; }
+	inline void set_constructed_26(bool value)
+	{
+		___constructed_26 = value;
+	}
+
+	inline static int32_t get_offset_of_cached_serialized_form_27() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___cached_serialized_form_27)); }
+	inline ByteU5BU5D_tD06FDBE8142446525DF1C40351D523A228373821* get_cached_serialized_form_27() const { return ___cached_serialized_form_27; }
+	inline ByteU5BU5D_tD06FDBE8142446525DF1C40351D523A228373821** get_address_of_cached_serialized_form_27() { return &___cached_serialized_form_27; }
+	inline void set_cached_serialized_form_27(ByteU5BU5D_tD06FDBE8142446525DF1C40351D523A228373821* value)
+	{
+		___cached_serialized_form_27 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___cached_serialized_form_27), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_cultureData_28() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___m_cultureData_28)); }
+	inline CultureData_tF43B080FFA6EB278F4F289BCDA3FB74B6C208ECD * get_m_cultureData_28() const { return ___m_cultureData_28; }
+	inline CultureData_tF43B080FFA6EB278F4F289BCDA3FB74B6C208ECD ** get_address_of_m_cultureData_28() { return &___m_cultureData_28; }
+	inline void set_m_cultureData_28(CultureData_tF43B080FFA6EB278F4F289BCDA3FB74B6C208ECD * value)
+	{
+		___m_cultureData_28 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_cultureData_28), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_isInherited_29() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F, ___m_isInherited_29)); }
+	inline bool get_m_isInherited_29() const { return ___m_isInherited_29; }
+	inline bool* get_address_of_m_isInherited_29() { return &___m_isInherited_29; }
+	inline void set_m_isInherited_29(bool value)
+	{
+		___m_isInherited_29 = value;
+	}
+};
+
+struct CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_StaticFields
+{
+public:
+	// System.Globalization.CultureInfo modreq(System.Runtime.CompilerServices.IsVolatile) System.Globalization.CultureInfo::invariant_culture_info
+	CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * ___invariant_culture_info_0;
+	// System.Object System.Globalization.CultureInfo::shared_table_lock
+	RuntimeObject * ___shared_table_lock_1;
+	// System.Globalization.CultureInfo System.Globalization.CultureInfo::default_current_culture
+	CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * ___default_current_culture_2;
+	// System.Globalization.CultureInfo modreq(System.Runtime.CompilerServices.IsVolatile) System.Globalization.CultureInfo::s_DefaultThreadCurrentUICulture
+	CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * ___s_DefaultThreadCurrentUICulture_33;
+	// System.Globalization.CultureInfo modreq(System.Runtime.CompilerServices.IsVolatile) System.Globalization.CultureInfo::s_DefaultThreadCurrentCulture
+	CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * ___s_DefaultThreadCurrentCulture_34;
+	// System.Collections.Generic.Dictionary`2<System.Int32,System.Globalization.CultureInfo> System.Globalization.CultureInfo::shared_by_number
+	Dictionary_2_tC88A56872F7C79DBB9582D4F3FC22ED5D8E0B98B * ___shared_by_number_35;
+	// System.Collections.Generic.Dictionary`2<System.String,System.Globalization.CultureInfo> System.Globalization.CultureInfo::shared_by_name
+	Dictionary_2_tBA5388DBB42BF620266F9A48E8B859BBBB224E25 * ___shared_by_name_36;
+	// System.Boolean System.Globalization.CultureInfo::IsTaiwanSku
+	bool ___IsTaiwanSku_37;
+
+public:
+	inline static int32_t get_offset_of_invariant_culture_info_0() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_StaticFields, ___invariant_culture_info_0)); }
+	inline CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * get_invariant_culture_info_0() const { return ___invariant_culture_info_0; }
+	inline CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F ** get_address_of_invariant_culture_info_0() { return &___invariant_culture_info_0; }
+	inline void set_invariant_culture_info_0(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * value)
+	{
+		___invariant_culture_info_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___invariant_culture_info_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_shared_table_lock_1() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_StaticFields, ___shared_table_lock_1)); }
+	inline RuntimeObject * get_shared_table_lock_1() const { return ___shared_table_lock_1; }
+	inline RuntimeObject ** get_address_of_shared_table_lock_1() { return &___shared_table_lock_1; }
+	inline void set_shared_table_lock_1(RuntimeObject * value)
+	{
+		___shared_table_lock_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___shared_table_lock_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_default_current_culture_2() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_StaticFields, ___default_current_culture_2)); }
+	inline CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * get_default_current_culture_2() const { return ___default_current_culture_2; }
+	inline CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F ** get_address_of_default_current_culture_2() { return &___default_current_culture_2; }
+	inline void set_default_current_culture_2(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * value)
+	{
+		___default_current_culture_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___default_current_culture_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_s_DefaultThreadCurrentUICulture_33() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_StaticFields, ___s_DefaultThreadCurrentUICulture_33)); }
+	inline CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * get_s_DefaultThreadCurrentUICulture_33() const { return ___s_DefaultThreadCurrentUICulture_33; }
+	inline CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F ** get_address_of_s_DefaultThreadCurrentUICulture_33() { return &___s_DefaultThreadCurrentUICulture_33; }
+	inline void set_s_DefaultThreadCurrentUICulture_33(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * value)
+	{
+		___s_DefaultThreadCurrentUICulture_33 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___s_DefaultThreadCurrentUICulture_33), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_s_DefaultThreadCurrentCulture_34() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_StaticFields, ___s_DefaultThreadCurrentCulture_34)); }
+	inline CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * get_s_DefaultThreadCurrentCulture_34() const { return ___s_DefaultThreadCurrentCulture_34; }
+	inline CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F ** get_address_of_s_DefaultThreadCurrentCulture_34() { return &___s_DefaultThreadCurrentCulture_34; }
+	inline void set_s_DefaultThreadCurrentCulture_34(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * value)
+	{
+		___s_DefaultThreadCurrentCulture_34 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___s_DefaultThreadCurrentCulture_34), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_shared_by_number_35() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_StaticFields, ___shared_by_number_35)); }
+	inline Dictionary_2_tC88A56872F7C79DBB9582D4F3FC22ED5D8E0B98B * get_shared_by_number_35() const { return ___shared_by_number_35; }
+	inline Dictionary_2_tC88A56872F7C79DBB9582D4F3FC22ED5D8E0B98B ** get_address_of_shared_by_number_35() { return &___shared_by_number_35; }
+	inline void set_shared_by_number_35(Dictionary_2_tC88A56872F7C79DBB9582D4F3FC22ED5D8E0B98B * value)
+	{
+		___shared_by_number_35 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___shared_by_number_35), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_shared_by_name_36() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_StaticFields, ___shared_by_name_36)); }
+	inline Dictionary_2_tBA5388DBB42BF620266F9A48E8B859BBBB224E25 * get_shared_by_name_36() const { return ___shared_by_name_36; }
+	inline Dictionary_2_tBA5388DBB42BF620266F9A48E8B859BBBB224E25 ** get_address_of_shared_by_name_36() { return &___shared_by_name_36; }
+	inline void set_shared_by_name_36(Dictionary_2_tBA5388DBB42BF620266F9A48E8B859BBBB224E25 * value)
+	{
+		___shared_by_name_36 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___shared_by_name_36), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_IsTaiwanSku_37() { return static_cast<int32_t>(offsetof(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_StaticFields, ___IsTaiwanSku_37)); }
+	inline bool get_IsTaiwanSku_37() const { return ___IsTaiwanSku_37; }
+	inline bool* get_address_of_IsTaiwanSku_37() { return &___IsTaiwanSku_37; }
+	inline void set_IsTaiwanSku_37(bool value)
+	{
+		___IsTaiwanSku_37 = value;
+	}
+};
+
+// Native definition for P/Invoke marshalling of System.Globalization.CultureInfo
+struct CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_marshaled_pinvoke
+{
+	int32_t ___m_isReadOnly_3;
+	int32_t ___cultureID_4;
+	int32_t ___parent_lcid_5;
+	int32_t ___datetime_index_6;
+	int32_t ___number_index_7;
+	int32_t ___default_calendar_type_8;
+	int32_t ___m_useUserOverride_9;
+	NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * ___numInfo_10;
+	DateTimeFormatInfo_tF4BB3AA482C2F772D2A9022F78BF8727830FAF5F * ___dateTimeInfo_11;
+	TextInfo_t5F1E697CB6A7E5EC80F0DC3A968B9B4A70C291D8 * ___textInfo_12;
+	char* ___m_name_13;
+	char* ___englishname_14;
+	char* ___nativename_15;
+	char* ___iso3lang_16;
+	char* ___iso2lang_17;
+	char* ___win3lang_18;
+	char* ___territory_19;
+	char** ___native_calendar_names_20;
+	CompareInfo_tB9A071DBC11AC00AF2EA2066D0C2AE1DCB1865D1 * ___compareInfo_21;
+	void* ___textinfo_data_22;
+	int32_t ___m_dataItem_23;
+	Calendar_tF55A785ACD277504CF0D2F2C6AD56F76C6E91BD5 * ___calendar_24;
+	CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_marshaled_pinvoke* ___parent_culture_25;
+	int32_t ___constructed_26;
+	Il2CppSafeArray/*NONE*/* ___cached_serialized_form_27;
+	CultureData_tF43B080FFA6EB278F4F289BCDA3FB74B6C208ECD_marshaled_pinvoke* ___m_cultureData_28;
+	int32_t ___m_isInherited_29;
+};
+// Native definition for COM marshalling of System.Globalization.CultureInfo
+struct CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_marshaled_com
+{
+	int32_t ___m_isReadOnly_3;
+	int32_t ___cultureID_4;
+	int32_t ___parent_lcid_5;
+	int32_t ___datetime_index_6;
+	int32_t ___number_index_7;
+	int32_t ___default_calendar_type_8;
+	int32_t ___m_useUserOverride_9;
+	NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * ___numInfo_10;
+	DateTimeFormatInfo_tF4BB3AA482C2F772D2A9022F78BF8727830FAF5F * ___dateTimeInfo_11;
+	TextInfo_t5F1E697CB6A7E5EC80F0DC3A968B9B4A70C291D8 * ___textInfo_12;
+	Il2CppChar* ___m_name_13;
+	Il2CppChar* ___englishname_14;
+	Il2CppChar* ___nativename_15;
+	Il2CppChar* ___iso3lang_16;
+	Il2CppChar* ___iso2lang_17;
+	Il2CppChar* ___win3lang_18;
+	Il2CppChar* ___territory_19;
+	Il2CppChar** ___native_calendar_names_20;
+	CompareInfo_tB9A071DBC11AC00AF2EA2066D0C2AE1DCB1865D1 * ___compareInfo_21;
+	void* ___textinfo_data_22;
+	int32_t ___m_dataItem_23;
+	Calendar_tF55A785ACD277504CF0D2F2C6AD56F76C6E91BD5 * ___calendar_24;
+	CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_marshaled_com* ___parent_culture_25;
+	int32_t ___constructed_26;
+	Il2CppSafeArray/*NONE*/* ___cached_serialized_form_27;
+	CultureData_tF43B080FFA6EB278F4F289BCDA3FB74B6C208ECD_marshaled_com* ___m_cultureData_28;
+	int32_t ___m_isInherited_29;
+};
+
+// System.MarshalByRefObject
+struct  MarshalByRefObject_tC4577953D0A44D0AB8597CFA868E01C858B1C9AF  : public RuntimeObject
+{
+public:
+	// System.Object System.MarshalByRefObject::_identity
+	RuntimeObject * ____identity_0;
+
+public:
+	inline static int32_t get_offset_of__identity_0() { return static_cast<int32_t>(offsetof(MarshalByRefObject_tC4577953D0A44D0AB8597CFA868E01C858B1C9AF, ____identity_0)); }
+	inline RuntimeObject * get__identity_0() const { return ____identity_0; }
+	inline RuntimeObject ** get_address_of__identity_0() { return &____identity_0; }
+	inline void set__identity_0(RuntimeObject * value)
+	{
+		____identity_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____identity_0), (void*)value);
+	}
+};
+
+// Native definition for P/Invoke marshalling of System.MarshalByRefObject
+struct MarshalByRefObject_tC4577953D0A44D0AB8597CFA868E01C858B1C9AF_marshaled_pinvoke
+{
+	Il2CppIUnknown* ____identity_0;
+};
+// Native definition for COM marshalling of System.MarshalByRefObject
+struct MarshalByRefObject_tC4577953D0A44D0AB8597CFA868E01C858B1C9AF_marshaled_com
+{
+	Il2CppIUnknown* ____identity_0;
+};
+
+// System.Reflection.MemberInfo
+struct  MemberInfo_t  : public RuntimeObject
+{
+public:
+
+public:
+};
+
+
+// System.String
+struct  String_t  : public RuntimeObject
+{
+public:
+	// System.Int32 System.String::m_stringLength
+	int32_t ___m_stringLength_0;
+	// System.Char System.String::m_firstChar
+	Il2CppChar ___m_firstChar_1;
+
+public:
+	inline static int32_t get_offset_of_m_stringLength_0() { return static_cast<int32_t>(offsetof(String_t, ___m_stringLength_0)); }
+	inline int32_t get_m_stringLength_0() const { return ___m_stringLength_0; }
+	inline int32_t* get_address_of_m_stringLength_0() { return &___m_stringLength_0; }
+	inline void set_m_stringLength_0(int32_t value)
+	{
+		___m_stringLength_0 = value;
+	}
+
+	inline static int32_t get_offset_of_m_firstChar_1() { return static_cast<int32_t>(offsetof(String_t, ___m_firstChar_1)); }
+	inline Il2CppChar get_m_firstChar_1() const { return ___m_firstChar_1; }
+	inline Il2CppChar* get_address_of_m_firstChar_1() { return &___m_firstChar_1; }
+	inline void set_m_firstChar_1(Il2CppChar value)
+	{
+		___m_firstChar_1 = value;
+	}
+};
+
+struct String_t_StaticFields
+{
+public:
+	// System.String System.String::Empty
+	String_t* ___Empty_5;
+
+public:
+	inline static int32_t get_offset_of_Empty_5() { return static_cast<int32_t>(offsetof(String_t_StaticFields, ___Empty_5)); }
+	inline String_t* get_Empty_5() const { return ___Empty_5; }
+	inline String_t** get_address_of_Empty_5() { return &___Empty_5; }
+	inline void set_Empty_5(String_t* value)
+	{
+		___Empty_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___Empty_5), (void*)value);
+	}
+};
+
+
+// System.Text.StringBuilder
+struct  StringBuilder_t  : public RuntimeObject
+{
+public:
+	// System.Char[] System.Text.StringBuilder::m_ChunkChars
+	CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* ___m_ChunkChars_0;
+	// System.Text.StringBuilder System.Text.StringBuilder::m_ChunkPrevious
+	StringBuilder_t * ___m_ChunkPrevious_1;
+	// System.Int32 System.Text.StringBuilder::m_ChunkLength
+	int32_t ___m_ChunkLength_2;
+	// System.Int32 System.Text.StringBuilder::m_ChunkOffset
+	int32_t ___m_ChunkOffset_3;
+	// System.Int32 System.Text.StringBuilder::m_MaxCapacity
+	int32_t ___m_MaxCapacity_4;
+
+public:
+	inline static int32_t get_offset_of_m_ChunkChars_0() { return static_cast<int32_t>(offsetof(StringBuilder_t, ___m_ChunkChars_0)); }
+	inline CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* get_m_ChunkChars_0() const { return ___m_ChunkChars_0; }
+	inline CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2** get_address_of_m_ChunkChars_0() { return &___m_ChunkChars_0; }
+	inline void set_m_ChunkChars_0(CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* value)
+	{
+		___m_ChunkChars_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_ChunkChars_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_ChunkPrevious_1() { return static_cast<int32_t>(offsetof(StringBuilder_t, ___m_ChunkPrevious_1)); }
+	inline StringBuilder_t * get_m_ChunkPrevious_1() const { return ___m_ChunkPrevious_1; }
+	inline StringBuilder_t ** get_address_of_m_ChunkPrevious_1() { return &___m_ChunkPrevious_1; }
+	inline void set_m_ChunkPrevious_1(StringBuilder_t * value)
+	{
+		___m_ChunkPrevious_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_ChunkPrevious_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_ChunkLength_2() { return static_cast<int32_t>(offsetof(StringBuilder_t, ___m_ChunkLength_2)); }
+	inline int32_t get_m_ChunkLength_2() const { return ___m_ChunkLength_2; }
+	inline int32_t* get_address_of_m_ChunkLength_2() { return &___m_ChunkLength_2; }
+	inline void set_m_ChunkLength_2(int32_t value)
+	{
+		___m_ChunkLength_2 = value;
+	}
+
+	inline static int32_t get_offset_of_m_ChunkOffset_3() { return static_cast<int32_t>(offsetof(StringBuilder_t, ___m_ChunkOffset_3)); }
+	inline int32_t get_m_ChunkOffset_3() const { return ___m_ChunkOffset_3; }
+	inline int32_t* get_address_of_m_ChunkOffset_3() { return &___m_ChunkOffset_3; }
+	inline void set_m_ChunkOffset_3(int32_t value)
+	{
+		___m_ChunkOffset_3 = value;
+	}
+
+	inline static int32_t get_offset_of_m_MaxCapacity_4() { return static_cast<int32_t>(offsetof(StringBuilder_t, ___m_MaxCapacity_4)); }
+	inline int32_t get_m_MaxCapacity_4() const { return ___m_MaxCapacity_4; }
+	inline int32_t* get_address_of_m_MaxCapacity_4() { return &___m_MaxCapacity_4; }
+	inline void set_m_MaxCapacity_4(int32_t value)
+	{
+		___m_MaxCapacity_4 = value;
+	}
+};
+
+
+// System.ValueType
+struct  ValueType_t4D0C27076F7C36E76190FB3328E232BCB1CD1FFF  : public RuntimeObject
+{
+public:
+
+public:
+};
+
+// Native definition for P/Invoke marshalling of System.ValueType
+struct ValueType_t4D0C27076F7C36E76190FB3328E232BCB1CD1FFF_marshaled_pinvoke
+{
+};
+// Native definition for COM marshalling of System.ValueType
+struct ValueType_t4D0C27076F7C36E76190FB3328E232BCB1CD1FFF_marshaled_com
+{
+};
+
+// Timer_TimerManager_<>c
+struct  U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A  : public RuntimeObject
+{
+public:
+
+public:
+};
+
+struct U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_StaticFields
+{
+public:
+	// Timer_TimerManager_<>c Timer_TimerManager_<>c::<>9
+	U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A * ___U3CU3E9_0;
+	// System.Predicate`1<Timer> Timer_TimerManager_<>c::<>9__5_0
+	Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 * ___U3CU3E9__5_0_1;
+
+public:
+	inline static int32_t get_offset_of_U3CU3E9_0() { return static_cast<int32_t>(offsetof(U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_StaticFields, ___U3CU3E9_0)); }
+	inline U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A * get_U3CU3E9_0() const { return ___U3CU3E9_0; }
+	inline U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A ** get_address_of_U3CU3E9_0() { return &___U3CU3E9_0; }
+	inline void set_U3CU3E9_0(U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A * value)
+	{
+		___U3CU3E9_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CU3E9__5_0_1() { return static_cast<int32_t>(offsetof(U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_StaticFields, ___U3CU3E9__5_0_1)); }
+	inline Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 * get_U3CU3E9__5_0_1() const { return ___U3CU3E9__5_0_1; }
+	inline Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 ** get_address_of_U3CU3E9__5_0_1() { return &___U3CU3E9__5_0_1; }
+	inline void set_U3CU3E9__5_0_1(Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 * value)
+	{
+		___U3CU3E9__5_0_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___U3CU3E9__5_0_1), (void*)value);
+	}
+};
+
+
+// TimerExtensions
+struct  TimerExtensions_t38396C5276EC4C0FE2A662DFB0349BC0F8AC2951  : public RuntimeObject
+{
+public:
+
+public:
+};
+
+
+// <PrivateImplementationDetails>___StaticArrayInitTypeSizeU3D112
+struct  __StaticArrayInitTypeSizeU3D112_tD110C56FD6A9E6156CB627A4208F5B59FA551DE2 
+{
+public:
+	union
+	{
+		struct
+		{
+			union
+			{
+			};
+		};
+		uint8_t __StaticArrayInitTypeSizeU3D112_tD110C56FD6A9E6156CB627A4208F5B59FA551DE2__padding[112];
+	};
+
+public:
+};
+
+
+// <PrivateImplementationDetails>___StaticArrayInitTypeSizeU3D12
+struct  __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF 
+{
+public:
+	union
+	{
+		struct
+		{
+			union
+			{
+			};
+		};
+		uint8_t __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF__padding[12];
+	};
+
+public:
+};
+
+
+// LitJson.ObjectMetadata
+struct  ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB 
+{
+public:
+	// System.Type LitJson.ObjectMetadata::element_type
+	Type_t * ___element_type_0;
+	// System.Boolean LitJson.ObjectMetadata::is_dictionary
+	bool ___is_dictionary_1;
+	// System.Collections.Generic.IDictionary`2<System.String,LitJson.PropertyMetadata> LitJson.ObjectMetadata::properties
+	RuntimeObject* ___properties_2;
+
+public:
+	inline static int32_t get_offset_of_element_type_0() { return static_cast<int32_t>(offsetof(ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB, ___element_type_0)); }
+	inline Type_t * get_element_type_0() const { return ___element_type_0; }
+	inline Type_t ** get_address_of_element_type_0() { return &___element_type_0; }
+	inline void set_element_type_0(Type_t * value)
+	{
+		___element_type_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___element_type_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_is_dictionary_1() { return static_cast<int32_t>(offsetof(ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB, ___is_dictionary_1)); }
+	inline bool get_is_dictionary_1() const { return ___is_dictionary_1; }
+	inline bool* get_address_of_is_dictionary_1() { return &___is_dictionary_1; }
+	inline void set_is_dictionary_1(bool value)
+	{
+		___is_dictionary_1 = value;
+	}
+
+	inline static int32_t get_offset_of_properties_2() { return static_cast<int32_t>(offsetof(ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB, ___properties_2)); }
+	inline RuntimeObject* get_properties_2() const { return ___properties_2; }
+	inline RuntimeObject** get_address_of_properties_2() { return &___properties_2; }
+	inline void set_properties_2(RuntimeObject* value)
+	{
+		___properties_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___properties_2), (void*)value);
+	}
+};
+
+// Native definition for P/Invoke marshalling of LitJson.ObjectMetadata
+struct ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshaled_pinvoke
+{
+	Type_t * ___element_type_0;
+	int32_t ___is_dictionary_1;
+	RuntimeObject* ___properties_2;
+};
+// Native definition for COM marshalling of LitJson.ObjectMetadata
+struct ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshaled_com
+{
+	Type_t * ___element_type_0;
+	int32_t ___is_dictionary_1;
+	RuntimeObject* ___properties_2;
+};
+
+// LitJson.PropertyMetadata
+struct  PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2 
+{
+public:
+	// System.Reflection.MemberInfo LitJson.PropertyMetadata::Info
+	MemberInfo_t * ___Info_0;
+	// System.Boolean LitJson.PropertyMetadata::IsField
+	bool ___IsField_1;
+	// System.Type LitJson.PropertyMetadata::Type
+	Type_t * ___Type_2;
+
+public:
+	inline static int32_t get_offset_of_Info_0() { return static_cast<int32_t>(offsetof(PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2, ___Info_0)); }
+	inline MemberInfo_t * get_Info_0() const { return ___Info_0; }
+	inline MemberInfo_t ** get_address_of_Info_0() { return &___Info_0; }
+	inline void set_Info_0(MemberInfo_t * value)
+	{
+		___Info_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___Info_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_IsField_1() { return static_cast<int32_t>(offsetof(PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2, ___IsField_1)); }
+	inline bool get_IsField_1() const { return ___IsField_1; }
+	inline bool* get_address_of_IsField_1() { return &___IsField_1; }
+	inline void set_IsField_1(bool value)
+	{
+		___IsField_1 = value;
+	}
+
+	inline static int32_t get_offset_of_Type_2() { return static_cast<int32_t>(offsetof(PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2, ___Type_2)); }
+	inline Type_t * get_Type_2() const { return ___Type_2; }
+	inline Type_t ** get_address_of_Type_2() { return &___Type_2; }
+	inline void set_Type_2(Type_t * value)
+	{
+		___Type_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___Type_2), (void*)value);
+	}
+};
+
+// Native definition for P/Invoke marshalling of LitJson.PropertyMetadata
+struct PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshaled_pinvoke
+{
+	MemberInfo_t * ___Info_0;
+	int32_t ___IsField_1;
+	Type_t * ___Type_2;
+};
+// Native definition for COM marshalling of LitJson.PropertyMetadata
+struct PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshaled_com
+{
+	MemberInfo_t * ___Info_0;
+	int32_t ___IsField_1;
+	Type_t * ___Type_2;
+};
+
+// System.Boolean
+struct  Boolean_tB53F6830F670160873277339AA58F15CAED4399C 
+{
+public:
+	// System.Boolean System.Boolean::m_value
+	bool ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(Boolean_tB53F6830F670160873277339AA58F15CAED4399C, ___m_value_0)); }
+	inline bool get_m_value_0() const { return ___m_value_0; }
+	inline bool* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(bool value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+struct Boolean_tB53F6830F670160873277339AA58F15CAED4399C_StaticFields
+{
+public:
+	// System.String System.Boolean::TrueString
+	String_t* ___TrueString_5;
+	// System.String System.Boolean::FalseString
+	String_t* ___FalseString_6;
+
+public:
+	inline static int32_t get_offset_of_TrueString_5() { return static_cast<int32_t>(offsetof(Boolean_tB53F6830F670160873277339AA58F15CAED4399C_StaticFields, ___TrueString_5)); }
+	inline String_t* get_TrueString_5() const { return ___TrueString_5; }
+	inline String_t** get_address_of_TrueString_5() { return &___TrueString_5; }
+	inline void set_TrueString_5(String_t* value)
+	{
+		___TrueString_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___TrueString_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_FalseString_6() { return static_cast<int32_t>(offsetof(Boolean_tB53F6830F670160873277339AA58F15CAED4399C_StaticFields, ___FalseString_6)); }
+	inline String_t* get_FalseString_6() const { return ___FalseString_6; }
+	inline String_t** get_address_of_FalseString_6() { return &___FalseString_6; }
+	inline void set_FalseString_6(String_t* value)
+	{
+		___FalseString_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___FalseString_6), (void*)value);
+	}
+};
+
+
+// System.Byte
+struct  Byte_tF87C579059BD4633E6840EBBBEEF899C6E33EF07 
+{
+public:
+	// System.Byte System.Byte::m_value
+	uint8_t ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(Byte_tF87C579059BD4633E6840EBBBEEF899C6E33EF07, ___m_value_0)); }
+	inline uint8_t get_m_value_0() const { return ___m_value_0; }
+	inline uint8_t* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(uint8_t value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+
+// System.Char
+struct  Char_tBF22D9FC341BE970735250BB6FF1A4A92BBA58B9 
+{
+public:
+	// System.Char System.Char::m_value
+	Il2CppChar ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(Char_tBF22D9FC341BE970735250BB6FF1A4A92BBA58B9, ___m_value_0)); }
+	inline Il2CppChar get_m_value_0() const { return ___m_value_0; }
+	inline Il2CppChar* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(Il2CppChar value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+struct Char_tBF22D9FC341BE970735250BB6FF1A4A92BBA58B9_StaticFields
+{
+public:
+	// System.Byte[] System.Char::categoryForLatin1
+	ByteU5BU5D_tD06FDBE8142446525DF1C40351D523A228373821* ___categoryForLatin1_3;
+
+public:
+	inline static int32_t get_offset_of_categoryForLatin1_3() { return static_cast<int32_t>(offsetof(Char_tBF22D9FC341BE970735250BB6FF1A4A92BBA58B9_StaticFields, ___categoryForLatin1_3)); }
+	inline ByteU5BU5D_tD06FDBE8142446525DF1C40351D523A228373821* get_categoryForLatin1_3() const { return ___categoryForLatin1_3; }
+	inline ByteU5BU5D_tD06FDBE8142446525DF1C40351D523A228373821** get_address_of_categoryForLatin1_3() { return &___categoryForLatin1_3; }
+	inline void set_categoryForLatin1_3(ByteU5BU5D_tD06FDBE8142446525DF1C40351D523A228373821* value)
+	{
+		___categoryForLatin1_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___categoryForLatin1_3), (void*)value);
+	}
+};
+
+
+// System.Collections.DictionaryEntry
+struct  DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4 
+{
+public:
+	// System.Object System.Collections.DictionaryEntry::_key
+	RuntimeObject * ____key_0;
+	// System.Object System.Collections.DictionaryEntry::_value
+	RuntimeObject * ____value_1;
+
+public:
+	inline static int32_t get_offset_of__key_0() { return static_cast<int32_t>(offsetof(DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4, ____key_0)); }
+	inline RuntimeObject * get__key_0() const { return ____key_0; }
+	inline RuntimeObject ** get_address_of__key_0() { return &____key_0; }
+	inline void set__key_0(RuntimeObject * value)
+	{
+		____key_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____key_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__value_1() { return static_cast<int32_t>(offsetof(DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4, ____value_1)); }
+	inline RuntimeObject * get__value_1() const { return ____value_1; }
+	inline RuntimeObject ** get_address_of__value_1() { return &____value_1; }
+	inline void set__value_1(RuntimeObject * value)
+	{
+		____value_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____value_1), (void*)value);
+	}
+};
+
+// Native definition for P/Invoke marshalling of System.Collections.DictionaryEntry
+struct DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4_marshaled_pinvoke
+{
+	Il2CppIUnknown* ____key_0;
+	Il2CppIUnknown* ____value_1;
+};
+// Native definition for COM marshalling of System.Collections.DictionaryEntry
+struct DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4_marshaled_com
+{
+	Il2CppIUnknown* ____key_0;
+	Il2CppIUnknown* ____value_1;
+};
+
+// System.Collections.Generic.KeyValuePair`2<System.Object,System.Object>
+struct  KeyValuePair_2_t23481547E419E16E3B96A303578C1EB685C99EEE 
+{
+public:
+	// TKey System.Collections.Generic.KeyValuePair`2::key
+	RuntimeObject * ___key_0;
+	// TValue System.Collections.Generic.KeyValuePair`2::value
+	RuntimeObject * ___value_1;
+
+public:
+	inline static int32_t get_offset_of_key_0() { return static_cast<int32_t>(offsetof(KeyValuePair_2_t23481547E419E16E3B96A303578C1EB685C99EEE, ___key_0)); }
+	inline RuntimeObject * get_key_0() const { return ___key_0; }
+	inline RuntimeObject ** get_address_of_key_0() { return &___key_0; }
+	inline void set_key_0(RuntimeObject * value)
+	{
+		___key_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___key_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_value_1() { return static_cast<int32_t>(offsetof(KeyValuePair_2_t23481547E419E16E3B96A303578C1EB685C99EEE, ___value_1)); }
+	inline RuntimeObject * get_value_1() const { return ___value_1; }
+	inline RuntimeObject ** get_address_of_value_1() { return &___value_1; }
+	inline void set_value_1(RuntimeObject * value)
+	{
+		___value_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___value_1), (void*)value);
+	}
+};
+
+
+// System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>
+struct  KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A 
+{
+public:
+	// TKey System.Collections.Generic.KeyValuePair`2::key
+	String_t* ___key_0;
+	// TValue System.Collections.Generic.KeyValuePair`2::value
+	JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 * ___value_1;
+
+public:
+	inline static int32_t get_offset_of_key_0() { return static_cast<int32_t>(offsetof(KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A, ___key_0)); }
+	inline String_t* get_key_0() const { return ___key_0; }
+	inline String_t** get_address_of_key_0() { return &___key_0; }
+	inline void set_key_0(String_t* value)
+	{
+		___key_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___key_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_value_1() { return static_cast<int32_t>(offsetof(KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A, ___value_1)); }
+	inline JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 * get_value_1() const { return ___value_1; }
+	inline JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 ** get_address_of_value_1() { return &___value_1; }
+	inline void set_value_1(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 * value)
+	{
+		___value_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___value_1), (void*)value);
+	}
+};
+
+
+// System.Collections.Generic.List`1_Enumerator<System.Object>
+struct  Enumerator_tE0C99528D3DCE5863566CE37BD94162A4C0431CD 
+{
+public:
+	// System.Collections.Generic.List`1<T> System.Collections.Generic.List`1_Enumerator::list
+	List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D * ___list_0;
+	// System.Int32 System.Collections.Generic.List`1_Enumerator::index
+	int32_t ___index_1;
+	// System.Int32 System.Collections.Generic.List`1_Enumerator::version
+	int32_t ___version_2;
+	// T System.Collections.Generic.List`1_Enumerator::current
+	RuntimeObject * ___current_3;
+
+public:
+	inline static int32_t get_offset_of_list_0() { return static_cast<int32_t>(offsetof(Enumerator_tE0C99528D3DCE5863566CE37BD94162A4C0431CD, ___list_0)); }
+	inline List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D * get_list_0() const { return ___list_0; }
+	inline List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D ** get_address_of_list_0() { return &___list_0; }
+	inline void set_list_0(List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D * value)
+	{
+		___list_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___list_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_index_1() { return static_cast<int32_t>(offsetof(Enumerator_tE0C99528D3DCE5863566CE37BD94162A4C0431CD, ___index_1)); }
+	inline int32_t get_index_1() const { return ___index_1; }
+	inline int32_t* get_address_of_index_1() { return &___index_1; }
+	inline void set_index_1(int32_t value)
+	{
+		___index_1 = value;
+	}
+
+	inline static int32_t get_offset_of_version_2() { return static_cast<int32_t>(offsetof(Enumerator_tE0C99528D3DCE5863566CE37BD94162A4C0431CD, ___version_2)); }
+	inline int32_t get_version_2() const { return ___version_2; }
+	inline int32_t* get_address_of_version_2() { return &___version_2; }
+	inline void set_version_2(int32_t value)
+	{
+		___version_2 = value;
+	}
+
+	inline static int32_t get_offset_of_current_3() { return static_cast<int32_t>(offsetof(Enumerator_tE0C99528D3DCE5863566CE37BD94162A4C0431CD, ___current_3)); }
+	inline RuntimeObject * get_current_3() const { return ___current_3; }
+	inline RuntimeObject ** get_address_of_current_3() { return &___current_3; }
+	inline void set_current_3(RuntimeObject * value)
+	{
+		___current_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___current_3), (void*)value);
+	}
+};
+
+
+// System.Collections.Generic.List`1_Enumerator<Timer>
+struct  Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 
+{
+public:
+	// System.Collections.Generic.List`1<T> System.Collections.Generic.List`1_Enumerator::list
+	List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * ___list_0;
+	// System.Int32 System.Collections.Generic.List`1_Enumerator::index
+	int32_t ___index_1;
+	// System.Int32 System.Collections.Generic.List`1_Enumerator::version
+	int32_t ___version_2;
+	// T System.Collections.Generic.List`1_Enumerator::current
+	Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ___current_3;
+
+public:
+	inline static int32_t get_offset_of_list_0() { return static_cast<int32_t>(offsetof(Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637, ___list_0)); }
+	inline List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * get_list_0() const { return ___list_0; }
+	inline List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 ** get_address_of_list_0() { return &___list_0; }
+	inline void set_list_0(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * value)
+	{
+		___list_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___list_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_index_1() { return static_cast<int32_t>(offsetof(Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637, ___index_1)); }
+	inline int32_t get_index_1() const { return ___index_1; }
+	inline int32_t* get_address_of_index_1() { return &___index_1; }
+	inline void set_index_1(int32_t value)
+	{
+		___index_1 = value;
+	}
+
+	inline static int32_t get_offset_of_version_2() { return static_cast<int32_t>(offsetof(Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637, ___version_2)); }
+	inline int32_t get_version_2() const { return ___version_2; }
+	inline int32_t* get_address_of_version_2() { return &___version_2; }
+	inline void set_version_2(int32_t value)
+	{
+		___version_2 = value;
+	}
+
+	inline static int32_t get_offset_of_current_3() { return static_cast<int32_t>(offsetof(Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637, ___current_3)); }
+	inline Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * get_current_3() const { return ___current_3; }
+	inline Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D ** get_address_of_current_3() { return &___current_3; }
+	inline void set_current_3(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * value)
+	{
+		___current_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___current_3), (void*)value);
+	}
+};
+
+
+// System.DateTime
+struct  DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132 
+{
+public:
+	// System.UInt64 System.DateTime::dateData
+	uint64_t ___dateData_44;
+
+public:
+	inline static int32_t get_offset_of_dateData_44() { return static_cast<int32_t>(offsetof(DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132, ___dateData_44)); }
+	inline uint64_t get_dateData_44() const { return ___dateData_44; }
+	inline uint64_t* get_address_of_dateData_44() { return &___dateData_44; }
+	inline void set_dateData_44(uint64_t value)
+	{
+		___dateData_44 = value;
+	}
+};
+
+struct DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132_StaticFields
+{
+public:
+	// System.Int32[] System.DateTime::DaysToMonth365
+	Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* ___DaysToMonth365_29;
+	// System.Int32[] System.DateTime::DaysToMonth366
+	Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* ___DaysToMonth366_30;
+	// System.DateTime System.DateTime::MinValue
+	DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  ___MinValue_31;
+	// System.DateTime System.DateTime::MaxValue
+	DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  ___MaxValue_32;
+
+public:
+	inline static int32_t get_offset_of_DaysToMonth365_29() { return static_cast<int32_t>(offsetof(DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132_StaticFields, ___DaysToMonth365_29)); }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* get_DaysToMonth365_29() const { return ___DaysToMonth365_29; }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** get_address_of_DaysToMonth365_29() { return &___DaysToMonth365_29; }
+	inline void set_DaysToMonth365_29(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* value)
+	{
+		___DaysToMonth365_29 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___DaysToMonth365_29), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_DaysToMonth366_30() { return static_cast<int32_t>(offsetof(DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132_StaticFields, ___DaysToMonth366_30)); }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* get_DaysToMonth366_30() const { return ___DaysToMonth366_30; }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** get_address_of_DaysToMonth366_30() { return &___DaysToMonth366_30; }
+	inline void set_DaysToMonth366_30(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* value)
+	{
+		___DaysToMonth366_30 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___DaysToMonth366_30), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_MinValue_31() { return static_cast<int32_t>(offsetof(DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132_StaticFields, ___MinValue_31)); }
+	inline DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  get_MinValue_31() const { return ___MinValue_31; }
+	inline DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132 * get_address_of_MinValue_31() { return &___MinValue_31; }
+	inline void set_MinValue_31(DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  value)
+	{
+		___MinValue_31 = value;
+	}
+
+	inline static int32_t get_offset_of_MaxValue_32() { return static_cast<int32_t>(offsetof(DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132_StaticFields, ___MaxValue_32)); }
+	inline DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  get_MaxValue_32() const { return ___MaxValue_32; }
+	inline DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132 * get_address_of_MaxValue_32() { return &___MaxValue_32; }
+	inline void set_MaxValue_32(DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  value)
+	{
+		___MaxValue_32 = value;
+	}
+};
+
+
+// System.Decimal
+struct  Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8 
+{
+public:
+	// System.Int32 System.Decimal::flags
+	int32_t ___flags_14;
+	// System.Int32 System.Decimal::hi
+	int32_t ___hi_15;
+	// System.Int32 System.Decimal::lo
+	int32_t ___lo_16;
+	// System.Int32 System.Decimal::mid
+	int32_t ___mid_17;
+
+public:
+	inline static int32_t get_offset_of_flags_14() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8, ___flags_14)); }
+	inline int32_t get_flags_14() const { return ___flags_14; }
+	inline int32_t* get_address_of_flags_14() { return &___flags_14; }
+	inline void set_flags_14(int32_t value)
+	{
+		___flags_14 = value;
+	}
+
+	inline static int32_t get_offset_of_hi_15() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8, ___hi_15)); }
+	inline int32_t get_hi_15() const { return ___hi_15; }
+	inline int32_t* get_address_of_hi_15() { return &___hi_15; }
+	inline void set_hi_15(int32_t value)
+	{
+		___hi_15 = value;
+	}
+
+	inline static int32_t get_offset_of_lo_16() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8, ___lo_16)); }
+	inline int32_t get_lo_16() const { return ___lo_16; }
+	inline int32_t* get_address_of_lo_16() { return &___lo_16; }
+	inline void set_lo_16(int32_t value)
+	{
+		___lo_16 = value;
+	}
+
+	inline static int32_t get_offset_of_mid_17() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8, ___mid_17)); }
+	inline int32_t get_mid_17() const { return ___mid_17; }
+	inline int32_t* get_address_of_mid_17() { return &___mid_17; }
+	inline void set_mid_17(int32_t value)
+	{
+		___mid_17 = value;
+	}
+};
+
+struct Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_StaticFields
+{
+public:
+	// System.UInt32[] System.Decimal::Powers10
+	UInt32U5BU5D_t9AA834AF2940E75BBF8E3F08FF0D20D266DB71CB* ___Powers10_6;
+	// System.Decimal System.Decimal::Zero
+	Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  ___Zero_7;
+	// System.Decimal System.Decimal::One
+	Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  ___One_8;
+	// System.Decimal System.Decimal::MinusOne
+	Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  ___MinusOne_9;
+	// System.Decimal System.Decimal::MaxValue
+	Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  ___MaxValue_10;
+	// System.Decimal System.Decimal::MinValue
+	Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  ___MinValue_11;
+	// System.Decimal System.Decimal::NearNegativeZero
+	Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  ___NearNegativeZero_12;
+	// System.Decimal System.Decimal::NearPositiveZero
+	Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  ___NearPositiveZero_13;
+
+public:
+	inline static int32_t get_offset_of_Powers10_6() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_StaticFields, ___Powers10_6)); }
+	inline UInt32U5BU5D_t9AA834AF2940E75BBF8E3F08FF0D20D266DB71CB* get_Powers10_6() const { return ___Powers10_6; }
+	inline UInt32U5BU5D_t9AA834AF2940E75BBF8E3F08FF0D20D266DB71CB** get_address_of_Powers10_6() { return &___Powers10_6; }
+	inline void set_Powers10_6(UInt32U5BU5D_t9AA834AF2940E75BBF8E3F08FF0D20D266DB71CB* value)
+	{
+		___Powers10_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___Powers10_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_Zero_7() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_StaticFields, ___Zero_7)); }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  get_Zero_7() const { return ___Zero_7; }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8 * get_address_of_Zero_7() { return &___Zero_7; }
+	inline void set_Zero_7(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  value)
+	{
+		___Zero_7 = value;
+	}
+
+	inline static int32_t get_offset_of_One_8() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_StaticFields, ___One_8)); }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  get_One_8() const { return ___One_8; }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8 * get_address_of_One_8() { return &___One_8; }
+	inline void set_One_8(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  value)
+	{
+		___One_8 = value;
+	}
+
+	inline static int32_t get_offset_of_MinusOne_9() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_StaticFields, ___MinusOne_9)); }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  get_MinusOne_9() const { return ___MinusOne_9; }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8 * get_address_of_MinusOne_9() { return &___MinusOne_9; }
+	inline void set_MinusOne_9(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  value)
+	{
+		___MinusOne_9 = value;
+	}
+
+	inline static int32_t get_offset_of_MaxValue_10() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_StaticFields, ___MaxValue_10)); }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  get_MaxValue_10() const { return ___MaxValue_10; }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8 * get_address_of_MaxValue_10() { return &___MaxValue_10; }
+	inline void set_MaxValue_10(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  value)
+	{
+		___MaxValue_10 = value;
+	}
+
+	inline static int32_t get_offset_of_MinValue_11() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_StaticFields, ___MinValue_11)); }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  get_MinValue_11() const { return ___MinValue_11; }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8 * get_address_of_MinValue_11() { return &___MinValue_11; }
+	inline void set_MinValue_11(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  value)
+	{
+		___MinValue_11 = value;
+	}
+
+	inline static int32_t get_offset_of_NearNegativeZero_12() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_StaticFields, ___NearNegativeZero_12)); }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  get_NearNegativeZero_12() const { return ___NearNegativeZero_12; }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8 * get_address_of_NearNegativeZero_12() { return &___NearNegativeZero_12; }
+	inline void set_NearNegativeZero_12(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  value)
+	{
+		___NearNegativeZero_12 = value;
+	}
+
+	inline static int32_t get_offset_of_NearPositiveZero_13() { return static_cast<int32_t>(offsetof(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_StaticFields, ___NearPositiveZero_13)); }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  get_NearPositiveZero_13() const { return ___NearPositiveZero_13; }
+	inline Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8 * get_address_of_NearPositiveZero_13() { return &___NearPositiveZero_13; }
+	inline void set_NearPositiveZero_13(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  value)
+	{
+		___NearPositiveZero_13 = value;
+	}
+};
+
+
+// System.Double
+struct  Double_t358B8F23BDC52A5DD700E727E204F9F7CDE12409 
+{
+public:
+	// System.Double System.Double::m_value
+	double ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(Double_t358B8F23BDC52A5DD700E727E204F9F7CDE12409, ___m_value_0)); }
+	inline double get_m_value_0() const { return ___m_value_0; }
+	inline double* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(double value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+struct Double_t358B8F23BDC52A5DD700E727E204F9F7CDE12409_StaticFields
+{
+public:
+	// System.Double System.Double::NegativeZero
+	double ___NegativeZero_7;
+
+public:
+	inline static int32_t get_offset_of_NegativeZero_7() { return static_cast<int32_t>(offsetof(Double_t358B8F23BDC52A5DD700E727E204F9F7CDE12409_StaticFields, ___NegativeZero_7)); }
+	inline double get_NegativeZero_7() const { return ___NegativeZero_7; }
+	inline double* get_address_of_NegativeZero_7() { return &___NegativeZero_7; }
+	inline void set_NegativeZero_7(double value)
+	{
+		___NegativeZero_7 = value;
+	}
+};
+
+
+// System.Enum
+struct  Enum_t2AF27C02B8653AE29442467390005ABC74D8F521  : public ValueType_t4D0C27076F7C36E76190FB3328E232BCB1CD1FFF
+{
+public:
+
+public:
+};
+
+struct Enum_t2AF27C02B8653AE29442467390005ABC74D8F521_StaticFields
+{
+public:
+	// System.Char[] System.Enum::enumSeperatorCharArray
+	CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* ___enumSeperatorCharArray_0;
+
+public:
+	inline static int32_t get_offset_of_enumSeperatorCharArray_0() { return static_cast<int32_t>(offsetof(Enum_t2AF27C02B8653AE29442467390005ABC74D8F521_StaticFields, ___enumSeperatorCharArray_0)); }
+	inline CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* get_enumSeperatorCharArray_0() const { return ___enumSeperatorCharArray_0; }
+	inline CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2** get_address_of_enumSeperatorCharArray_0() { return &___enumSeperatorCharArray_0; }
+	inline void set_enumSeperatorCharArray_0(CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* value)
+	{
+		___enumSeperatorCharArray_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___enumSeperatorCharArray_0), (void*)value);
+	}
+};
+
+// Native definition for P/Invoke marshalling of System.Enum
+struct Enum_t2AF27C02B8653AE29442467390005ABC74D8F521_marshaled_pinvoke
+{
+};
+// Native definition for COM marshalling of System.Enum
+struct Enum_t2AF27C02B8653AE29442467390005ABC74D8F521_marshaled_com
+{
+};
+
+// System.IO.TextReader
+struct  TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A  : public MarshalByRefObject_tC4577953D0A44D0AB8597CFA868E01C858B1C9AF
+{
+public:
+
+public:
+};
+
+struct TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A_StaticFields
+{
+public:
+	// System.Func`2<System.Object,System.String> System.IO.TextReader::_ReadLineDelegate
+	Func_2_t44B347E67E515867D995E8BD5EFD67FA88CE53CF * ____ReadLineDelegate_1;
+	// System.Func`2<System.Object,System.Int32> System.IO.TextReader::_ReadDelegate
+	Func_2_t8B2DA3FB30280CE3D92F50E9CCAACEE4828789A6 * ____ReadDelegate_2;
+	// System.IO.TextReader System.IO.TextReader::Null
+	TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * ___Null_3;
+
+public:
+	inline static int32_t get_offset_of__ReadLineDelegate_1() { return static_cast<int32_t>(offsetof(TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A_StaticFields, ____ReadLineDelegate_1)); }
+	inline Func_2_t44B347E67E515867D995E8BD5EFD67FA88CE53CF * get__ReadLineDelegate_1() const { return ____ReadLineDelegate_1; }
+	inline Func_2_t44B347E67E515867D995E8BD5EFD67FA88CE53CF ** get_address_of__ReadLineDelegate_1() { return &____ReadLineDelegate_1; }
+	inline void set__ReadLineDelegate_1(Func_2_t44B347E67E515867D995E8BD5EFD67FA88CE53CF * value)
+	{
+		____ReadLineDelegate_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____ReadLineDelegate_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__ReadDelegate_2() { return static_cast<int32_t>(offsetof(TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A_StaticFields, ____ReadDelegate_2)); }
+	inline Func_2_t8B2DA3FB30280CE3D92F50E9CCAACEE4828789A6 * get__ReadDelegate_2() const { return ____ReadDelegate_2; }
+	inline Func_2_t8B2DA3FB30280CE3D92F50E9CCAACEE4828789A6 ** get_address_of__ReadDelegate_2() { return &____ReadDelegate_2; }
+	inline void set__ReadDelegate_2(Func_2_t8B2DA3FB30280CE3D92F50E9CCAACEE4828789A6 * value)
+	{
+		____ReadDelegate_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____ReadDelegate_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_Null_3() { return static_cast<int32_t>(offsetof(TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A_StaticFields, ___Null_3)); }
+	inline TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * get_Null_3() const { return ___Null_3; }
+	inline TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A ** get_address_of_Null_3() { return &___Null_3; }
+	inline void set_Null_3(TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * value)
+	{
+		___Null_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___Null_3), (void*)value);
+	}
+};
+
+
+// System.IO.TextWriter
+struct  TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0  : public MarshalByRefObject_tC4577953D0A44D0AB8597CFA868E01C858B1C9AF
+{
+public:
+	// System.Char[] System.IO.TextWriter::CoreNewLine
+	CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* ___CoreNewLine_9;
+	// System.IFormatProvider System.IO.TextWriter::InternalFormatProvider
+	RuntimeObject* ___InternalFormatProvider_10;
+
+public:
+	inline static int32_t get_offset_of_CoreNewLine_9() { return static_cast<int32_t>(offsetof(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0, ___CoreNewLine_9)); }
+	inline CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* get_CoreNewLine_9() const { return ___CoreNewLine_9; }
+	inline CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2** get_address_of_CoreNewLine_9() { return &___CoreNewLine_9; }
+	inline void set_CoreNewLine_9(CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* value)
+	{
+		___CoreNewLine_9 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___CoreNewLine_9), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_InternalFormatProvider_10() { return static_cast<int32_t>(offsetof(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0, ___InternalFormatProvider_10)); }
+	inline RuntimeObject* get_InternalFormatProvider_10() const { return ___InternalFormatProvider_10; }
+	inline RuntimeObject** get_address_of_InternalFormatProvider_10() { return &___InternalFormatProvider_10; }
+	inline void set_InternalFormatProvider_10(RuntimeObject* value)
+	{
+		___InternalFormatProvider_10 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___InternalFormatProvider_10), (void*)value);
+	}
+};
+
+struct TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0_StaticFields
+{
+public:
+	// System.IO.TextWriter System.IO.TextWriter::Null
+	TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * ___Null_1;
+	// System.Action`1<System.Object> System.IO.TextWriter::_WriteCharDelegate
+	Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * ____WriteCharDelegate_2;
+	// System.Action`1<System.Object> System.IO.TextWriter::_WriteStringDelegate
+	Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * ____WriteStringDelegate_3;
+	// System.Action`1<System.Object> System.IO.TextWriter::_WriteCharArrayRangeDelegate
+	Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * ____WriteCharArrayRangeDelegate_4;
+	// System.Action`1<System.Object> System.IO.TextWriter::_WriteLineCharDelegate
+	Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * ____WriteLineCharDelegate_5;
+	// System.Action`1<System.Object> System.IO.TextWriter::_WriteLineStringDelegate
+	Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * ____WriteLineStringDelegate_6;
+	// System.Action`1<System.Object> System.IO.TextWriter::_WriteLineCharArrayRangeDelegate
+	Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * ____WriteLineCharArrayRangeDelegate_7;
+	// System.Action`1<System.Object> System.IO.TextWriter::_FlushDelegate
+	Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * ____FlushDelegate_8;
+
+public:
+	inline static int32_t get_offset_of_Null_1() { return static_cast<int32_t>(offsetof(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0_StaticFields, ___Null_1)); }
+	inline TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * get_Null_1() const { return ___Null_1; }
+	inline TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 ** get_address_of_Null_1() { return &___Null_1; }
+	inline void set_Null_1(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * value)
+	{
+		___Null_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___Null_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__WriteCharDelegate_2() { return static_cast<int32_t>(offsetof(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0_StaticFields, ____WriteCharDelegate_2)); }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * get__WriteCharDelegate_2() const { return ____WriteCharDelegate_2; }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 ** get_address_of__WriteCharDelegate_2() { return &____WriteCharDelegate_2; }
+	inline void set__WriteCharDelegate_2(Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * value)
+	{
+		____WriteCharDelegate_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____WriteCharDelegate_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__WriteStringDelegate_3() { return static_cast<int32_t>(offsetof(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0_StaticFields, ____WriteStringDelegate_3)); }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * get__WriteStringDelegate_3() const { return ____WriteStringDelegate_3; }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 ** get_address_of__WriteStringDelegate_3() { return &____WriteStringDelegate_3; }
+	inline void set__WriteStringDelegate_3(Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * value)
+	{
+		____WriteStringDelegate_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____WriteStringDelegate_3), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__WriteCharArrayRangeDelegate_4() { return static_cast<int32_t>(offsetof(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0_StaticFields, ____WriteCharArrayRangeDelegate_4)); }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * get__WriteCharArrayRangeDelegate_4() const { return ____WriteCharArrayRangeDelegate_4; }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 ** get_address_of__WriteCharArrayRangeDelegate_4() { return &____WriteCharArrayRangeDelegate_4; }
+	inline void set__WriteCharArrayRangeDelegate_4(Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * value)
+	{
+		____WriteCharArrayRangeDelegate_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____WriteCharArrayRangeDelegate_4), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__WriteLineCharDelegate_5() { return static_cast<int32_t>(offsetof(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0_StaticFields, ____WriteLineCharDelegate_5)); }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * get__WriteLineCharDelegate_5() const { return ____WriteLineCharDelegate_5; }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 ** get_address_of__WriteLineCharDelegate_5() { return &____WriteLineCharDelegate_5; }
+	inline void set__WriteLineCharDelegate_5(Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * value)
+	{
+		____WriteLineCharDelegate_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____WriteLineCharDelegate_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__WriteLineStringDelegate_6() { return static_cast<int32_t>(offsetof(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0_StaticFields, ____WriteLineStringDelegate_6)); }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * get__WriteLineStringDelegate_6() const { return ____WriteLineStringDelegate_6; }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 ** get_address_of__WriteLineStringDelegate_6() { return &____WriteLineStringDelegate_6; }
+	inline void set__WriteLineStringDelegate_6(Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * value)
+	{
+		____WriteLineStringDelegate_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____WriteLineStringDelegate_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__WriteLineCharArrayRangeDelegate_7() { return static_cast<int32_t>(offsetof(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0_StaticFields, ____WriteLineCharArrayRangeDelegate_7)); }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * get__WriteLineCharArrayRangeDelegate_7() const { return ____WriteLineCharArrayRangeDelegate_7; }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 ** get_address_of__WriteLineCharArrayRangeDelegate_7() { return &____WriteLineCharArrayRangeDelegate_7; }
+	inline void set__WriteLineCharArrayRangeDelegate_7(Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * value)
+	{
+		____WriteLineCharArrayRangeDelegate_7 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____WriteLineCharArrayRangeDelegate_7), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__FlushDelegate_8() { return static_cast<int32_t>(offsetof(TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0_StaticFields, ____FlushDelegate_8)); }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * get__FlushDelegate_8() const { return ____FlushDelegate_8; }
+	inline Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 ** get_address_of__FlushDelegate_8() { return &____FlushDelegate_8; }
+	inline void set__FlushDelegate_8(Action_1_t551A279CEADCF6EEAE8FA2B1E1E757D0D15290D0 * value)
+	{
+		____FlushDelegate_8 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____FlushDelegate_8), (void*)value);
+	}
+};
+
+
+// System.Int16
+struct  Int16_t823A20635DAF5A3D93A1E01CFBF3CBA27CF00B4D 
+{
+public:
+	// System.Int16 System.Int16::m_value
+	int16_t ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(Int16_t823A20635DAF5A3D93A1E01CFBF3CBA27CF00B4D, ___m_value_0)); }
+	inline int16_t get_m_value_0() const { return ___m_value_0; }
+	inline int16_t* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(int16_t value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+
+// System.Int32
+struct  Int32_t585191389E07734F19F3156FF88FB3EF4800D102 
+{
+public:
+	// System.Int32 System.Int32::m_value
+	int32_t ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(Int32_t585191389E07734F19F3156FF88FB3EF4800D102, ___m_value_0)); }
+	inline int32_t get_m_value_0() const { return ___m_value_0; }
+	inline int32_t* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(int32_t value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+
+// System.Int64
+struct  Int64_t7A386C2FF7B0280A0F516992401DDFCF0FF7B436 
+{
+public:
+	// System.Int64 System.Int64::m_value
+	int64_t ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(Int64_t7A386C2FF7B0280A0F516992401DDFCF0FF7B436, ___m_value_0)); }
+	inline int64_t get_m_value_0() const { return ___m_value_0; }
+	inline int64_t* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(int64_t value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+
+// System.IntPtr
+struct  IntPtr_t 
+{
+public:
+	// System.Void* System.IntPtr::m_value
+	void* ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(IntPtr_t, ___m_value_0)); }
+	inline void* get_m_value_0() const { return ___m_value_0; }
+	inline void** get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(void* value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+struct IntPtr_t_StaticFields
+{
+public:
+	// System.IntPtr System.IntPtr::Zero
+	intptr_t ___Zero_1;
+
+public:
+	inline static int32_t get_offset_of_Zero_1() { return static_cast<int32_t>(offsetof(IntPtr_t_StaticFields, ___Zero_1)); }
+	inline intptr_t get_Zero_1() const { return ___Zero_1; }
+	inline intptr_t* get_address_of_Zero_1() { return &___Zero_1; }
+	inline void set_Zero_1(intptr_t value)
+	{
+		___Zero_1 = value;
+	}
+};
+
+
+// System.Nullable`1<System.Single>
+struct  Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 
+{
+public:
+	// T System.Nullable`1::value
+	float ___value_0;
+	// System.Boolean System.Nullable`1::has_value
+	bool ___has_value_1;
+
+public:
+	inline static int32_t get_offset_of_value_0() { return static_cast<int32_t>(offsetof(Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0, ___value_0)); }
+	inline float get_value_0() const { return ___value_0; }
+	inline float* get_address_of_value_0() { return &___value_0; }
+	inline void set_value_0(float value)
+	{
+		___value_0 = value;
+	}
+
+	inline static int32_t get_offset_of_has_value_1() { return static_cast<int32_t>(offsetof(Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0, ___has_value_1)); }
+	inline bool get_has_value_1() const { return ___has_value_1; }
+	inline bool* get_address_of_has_value_1() { return &___has_value_1; }
+	inline void set_has_value_1(bool value)
+	{
+		___has_value_1 = value;
+	}
+};
+
+
+// System.SByte
+struct  SByte_t9070AEA2966184235653CB9B4D33B149CDA831DF 
+{
+public:
+	// System.SByte System.SByte::m_value
+	int8_t ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(SByte_t9070AEA2966184235653CB9B4D33B149CDA831DF, ___m_value_0)); }
+	inline int8_t get_m_value_0() const { return ___m_value_0; }
+	inline int8_t* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(int8_t value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+
+// System.Single
+struct  Single_tDDDA9169C4E4E308AC6D7A824F9B28DC82204AE1 
+{
+public:
+	// System.Single System.Single::m_value
+	float ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(Single_tDDDA9169C4E4E308AC6D7A824F9B28DC82204AE1, ___m_value_0)); }
+	inline float get_m_value_0() const { return ___m_value_0; }
+	inline float* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(float value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+
+// System.UInt16
+struct  UInt16_tAE45CEF73BF720100519F6867F32145D075F928E 
+{
+public:
+	// System.UInt16 System.UInt16::m_value
+	uint16_t ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(UInt16_tAE45CEF73BF720100519F6867F32145D075F928E, ___m_value_0)); }
+	inline uint16_t get_m_value_0() const { return ___m_value_0; }
+	inline uint16_t* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(uint16_t value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+
+// System.UInt32
+struct  UInt32_t4980FA09003AFAAB5A6E361BA2748EA9A005709B 
+{
+public:
+	// System.UInt32 System.UInt32::m_value
+	uint32_t ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(UInt32_t4980FA09003AFAAB5A6E361BA2748EA9A005709B, ___m_value_0)); }
+	inline uint32_t get_m_value_0() const { return ___m_value_0; }
+	inline uint32_t* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(uint32_t value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+
+// System.UInt64
+struct  UInt64_tA02DF3B59C8FC4A849BD207DA11038CC64E4CB4E 
+{
+public:
+	// System.UInt64 System.UInt64::m_value
+	uint64_t ___m_value_0;
+
+public:
+	inline static int32_t get_offset_of_m_value_0() { return static_cast<int32_t>(offsetof(UInt64_tA02DF3B59C8FC4A849BD207DA11038CC64E4CB4E, ___m_value_0)); }
+	inline uint64_t get_m_value_0() const { return ___m_value_0; }
+	inline uint64_t* get_address_of_m_value_0() { return &___m_value_0; }
+	inline void set_m_value_0(uint64_t value)
+	{
+		___m_value_0 = value;
+	}
+};
+
+
+// System.Void
+struct  Void_t22962CB4C05B1D89B55A6E1139F0E87A90987017 
+{
+public:
+	union
+	{
+		struct
+		{
+		};
+		uint8_t Void_t22962CB4C05B1D89B55A6E1139F0E87A90987017__padding[1];
+	};
+
+public:
+};
+
+
+// UnityEngine.Color
+struct  Color_t119BCA590009762C7223FDD3AF9706653AC84ED2 
+{
+public:
+	// System.Single UnityEngine.Color::r
+	float ___r_0;
+	// System.Single UnityEngine.Color::g
+	float ___g_1;
+	// System.Single UnityEngine.Color::b
+	float ___b_2;
+	// System.Single UnityEngine.Color::a
+	float ___a_3;
+
+public:
+	inline static int32_t get_offset_of_r_0() { return static_cast<int32_t>(offsetof(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2, ___r_0)); }
+	inline float get_r_0() const { return ___r_0; }
+	inline float* get_address_of_r_0() { return &___r_0; }
+	inline void set_r_0(float value)
+	{
+		___r_0 = value;
+	}
+
+	inline static int32_t get_offset_of_g_1() { return static_cast<int32_t>(offsetof(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2, ___g_1)); }
+	inline float get_g_1() const { return ___g_1; }
+	inline float* get_address_of_g_1() { return &___g_1; }
+	inline void set_g_1(float value)
+	{
+		___g_1 = value;
+	}
+
+	inline static int32_t get_offset_of_b_2() { return static_cast<int32_t>(offsetof(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2, ___b_2)); }
+	inline float get_b_2() const { return ___b_2; }
+	inline float* get_address_of_b_2() { return &___b_2; }
+	inline void set_b_2(float value)
+	{
+		___b_2 = value;
+	}
+
+	inline static int32_t get_offset_of_a_3() { return static_cast<int32_t>(offsetof(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2, ___a_3)); }
+	inline float get_a_3() const { return ___a_3; }
+	inline float* get_address_of_a_3() { return &___a_3; }
+	inline void set_a_3(float value)
+	{
+		___a_3 = value;
+	}
+};
+
+
+// UnityEngine.DrivenRectTransformTracker
+struct  DrivenRectTransformTracker_tB8FBBE24EEE9618CA32E4B3CF52F4AD7FDDEBE03 
+{
+public:
+	union
+	{
+		struct
+		{
+		};
+		uint8_t DrivenRectTransformTracker_tB8FBBE24EEE9618CA32E4B3CF52F4AD7FDDEBE03__padding[1];
+	};
+
+public:
+};
+
+
+// UnityEngine.Mathf
+struct  Mathf_tFBDE6467D269BFE410605C7D806FD9991D4A89CB 
+{
+public:
+	union
+	{
+		struct
+		{
+		};
+		uint8_t Mathf_tFBDE6467D269BFE410605C7D806FD9991D4A89CB__padding[1];
+	};
+
+public:
+};
+
+struct Mathf_tFBDE6467D269BFE410605C7D806FD9991D4A89CB_StaticFields
+{
+public:
+	// System.Single UnityEngine.Mathf::Epsilon
+	float ___Epsilon_0;
+
+public:
+	inline static int32_t get_offset_of_Epsilon_0() { return static_cast<int32_t>(offsetof(Mathf_tFBDE6467D269BFE410605C7D806FD9991D4A89CB_StaticFields, ___Epsilon_0)); }
+	inline float get_Epsilon_0() const { return ___Epsilon_0; }
+	inline float* get_address_of_Epsilon_0() { return &___Epsilon_0; }
+	inline void set_Epsilon_0(float value)
+	{
+		___Epsilon_0 = value;
+	}
+};
+
+
+// UnityEngine.UI.SpriteState
+struct  SpriteState_t58B9DD66A79CD69AB4CFC3AD0C41E45DC2192C0A 
+{
+public:
+	// UnityEngine.Sprite UnityEngine.UI.SpriteState::m_HighlightedSprite
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_HighlightedSprite_0;
+	// UnityEngine.Sprite UnityEngine.UI.SpriteState::m_PressedSprite
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_PressedSprite_1;
+	// UnityEngine.Sprite UnityEngine.UI.SpriteState::m_SelectedSprite
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_SelectedSprite_2;
+	// UnityEngine.Sprite UnityEngine.UI.SpriteState::m_DisabledSprite
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_DisabledSprite_3;
+
+public:
+	inline static int32_t get_offset_of_m_HighlightedSprite_0() { return static_cast<int32_t>(offsetof(SpriteState_t58B9DD66A79CD69AB4CFC3AD0C41E45DC2192C0A, ___m_HighlightedSprite_0)); }
+	inline Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * get_m_HighlightedSprite_0() const { return ___m_HighlightedSprite_0; }
+	inline Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 ** get_address_of_m_HighlightedSprite_0() { return &___m_HighlightedSprite_0; }
+	inline void set_m_HighlightedSprite_0(Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * value)
+	{
+		___m_HighlightedSprite_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_HighlightedSprite_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_PressedSprite_1() { return static_cast<int32_t>(offsetof(SpriteState_t58B9DD66A79CD69AB4CFC3AD0C41E45DC2192C0A, ___m_PressedSprite_1)); }
+	inline Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * get_m_PressedSprite_1() const { return ___m_PressedSprite_1; }
+	inline Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 ** get_address_of_m_PressedSprite_1() { return &___m_PressedSprite_1; }
+	inline void set_m_PressedSprite_1(Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * value)
+	{
+		___m_PressedSprite_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_PressedSprite_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_SelectedSprite_2() { return static_cast<int32_t>(offsetof(SpriteState_t58B9DD66A79CD69AB4CFC3AD0C41E45DC2192C0A, ___m_SelectedSprite_2)); }
+	inline Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * get_m_SelectedSprite_2() const { return ___m_SelectedSprite_2; }
+	inline Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 ** get_address_of_m_SelectedSprite_2() { return &___m_SelectedSprite_2; }
+	inline void set_m_SelectedSprite_2(Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * value)
+	{
+		___m_SelectedSprite_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_SelectedSprite_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_DisabledSprite_3() { return static_cast<int32_t>(offsetof(SpriteState_t58B9DD66A79CD69AB4CFC3AD0C41E45DC2192C0A, ___m_DisabledSprite_3)); }
+	inline Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * get_m_DisabledSprite_3() const { return ___m_DisabledSprite_3; }
+	inline Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 ** get_address_of_m_DisabledSprite_3() { return &___m_DisabledSprite_3; }
+	inline void set_m_DisabledSprite_3(Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * value)
+	{
+		___m_DisabledSprite_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_DisabledSprite_3), (void*)value);
+	}
+};
+
+// Native definition for P/Invoke marshalling of UnityEngine.UI.SpriteState
+struct SpriteState_t58B9DD66A79CD69AB4CFC3AD0C41E45DC2192C0A_marshaled_pinvoke
+{
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_HighlightedSprite_0;
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_PressedSprite_1;
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_SelectedSprite_2;
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_DisabledSprite_3;
+};
+// Native definition for COM marshalling of UnityEngine.UI.SpriteState
+struct SpriteState_t58B9DD66A79CD69AB4CFC3AD0C41E45DC2192C0A_marshaled_com
+{
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_HighlightedSprite_0;
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_PressedSprite_1;
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_SelectedSprite_2;
+	Sprite_tCA09498D612D08DE668653AF1E9C12BF53434198 * ___m_DisabledSprite_3;
+};
+
+// UnityEngine.Vector2
+struct  Vector2_tA85D2DD88578276CA8A8796756458277E72D073D 
+{
+public:
+	// System.Single UnityEngine.Vector2::x
+	float ___x_0;
+	// System.Single UnityEngine.Vector2::y
+	float ___y_1;
+
+public:
+	inline static int32_t get_offset_of_x_0() { return static_cast<int32_t>(offsetof(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D, ___x_0)); }
+	inline float get_x_0() const { return ___x_0; }
+	inline float* get_address_of_x_0() { return &___x_0; }
+	inline void set_x_0(float value)
+	{
+		___x_0 = value;
+	}
+
+	inline static int32_t get_offset_of_y_1() { return static_cast<int32_t>(offsetof(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D, ___y_1)); }
+	inline float get_y_1() const { return ___y_1; }
+	inline float* get_address_of_y_1() { return &___y_1; }
+	inline void set_y_1(float value)
+	{
+		___y_1 = value;
+	}
+};
+
+struct Vector2_tA85D2DD88578276CA8A8796756458277E72D073D_StaticFields
+{
+public:
+	// UnityEngine.Vector2 UnityEngine.Vector2::zeroVector
+	Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  ___zeroVector_2;
+	// UnityEngine.Vector2 UnityEngine.Vector2::oneVector
+	Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  ___oneVector_3;
+	// UnityEngine.Vector2 UnityEngine.Vector2::upVector
+	Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  ___upVector_4;
+	// UnityEngine.Vector2 UnityEngine.Vector2::downVector
+	Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  ___downVector_5;
+	// UnityEngine.Vector2 UnityEngine.Vector2::leftVector
+	Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  ___leftVector_6;
+	// UnityEngine.Vector2 UnityEngine.Vector2::rightVector
+	Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  ___rightVector_7;
+	// UnityEngine.Vector2 UnityEngine.Vector2::positiveInfinityVector
+	Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  ___positiveInfinityVector_8;
+	// UnityEngine.Vector2 UnityEngine.Vector2::negativeInfinityVector
+	Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  ___negativeInfinityVector_9;
+
+public:
+	inline static int32_t get_offset_of_zeroVector_2() { return static_cast<int32_t>(offsetof(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D_StaticFields, ___zeroVector_2)); }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  get_zeroVector_2() const { return ___zeroVector_2; }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D * get_address_of_zeroVector_2() { return &___zeroVector_2; }
+	inline void set_zeroVector_2(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  value)
+	{
+		___zeroVector_2 = value;
+	}
+
+	inline static int32_t get_offset_of_oneVector_3() { return static_cast<int32_t>(offsetof(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D_StaticFields, ___oneVector_3)); }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  get_oneVector_3() const { return ___oneVector_3; }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D * get_address_of_oneVector_3() { return &___oneVector_3; }
+	inline void set_oneVector_3(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  value)
+	{
+		___oneVector_3 = value;
+	}
+
+	inline static int32_t get_offset_of_upVector_4() { return static_cast<int32_t>(offsetof(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D_StaticFields, ___upVector_4)); }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  get_upVector_4() const { return ___upVector_4; }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D * get_address_of_upVector_4() { return &___upVector_4; }
+	inline void set_upVector_4(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  value)
+	{
+		___upVector_4 = value;
+	}
+
+	inline static int32_t get_offset_of_downVector_5() { return static_cast<int32_t>(offsetof(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D_StaticFields, ___downVector_5)); }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  get_downVector_5() const { return ___downVector_5; }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D * get_address_of_downVector_5() { return &___downVector_5; }
+	inline void set_downVector_5(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  value)
+	{
+		___downVector_5 = value;
+	}
+
+	inline static int32_t get_offset_of_leftVector_6() { return static_cast<int32_t>(offsetof(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D_StaticFields, ___leftVector_6)); }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  get_leftVector_6() const { return ___leftVector_6; }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D * get_address_of_leftVector_6() { return &___leftVector_6; }
+	inline void set_leftVector_6(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  value)
+	{
+		___leftVector_6 = value;
+	}
+
+	inline static int32_t get_offset_of_rightVector_7() { return static_cast<int32_t>(offsetof(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D_StaticFields, ___rightVector_7)); }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  get_rightVector_7() const { return ___rightVector_7; }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D * get_address_of_rightVector_7() { return &___rightVector_7; }
+	inline void set_rightVector_7(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  value)
+	{
+		___rightVector_7 = value;
+	}
+
+	inline static int32_t get_offset_of_positiveInfinityVector_8() { return static_cast<int32_t>(offsetof(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D_StaticFields, ___positiveInfinityVector_8)); }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  get_positiveInfinityVector_8() const { return ___positiveInfinityVector_8; }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D * get_address_of_positiveInfinityVector_8() { return &___positiveInfinityVector_8; }
+	inline void set_positiveInfinityVector_8(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  value)
+	{
+		___positiveInfinityVector_8 = value;
+	}
+
+	inline static int32_t get_offset_of_negativeInfinityVector_9() { return static_cast<int32_t>(offsetof(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D_StaticFields, ___negativeInfinityVector_9)); }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  get_negativeInfinityVector_9() const { return ___negativeInfinityVector_9; }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D * get_address_of_negativeInfinityVector_9() { return &___negativeInfinityVector_9; }
+	inline void set_negativeInfinityVector_9(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  value)
+	{
+		___negativeInfinityVector_9 = value;
+	}
+};
+
+
+// <PrivateImplementationDetails>
+struct  U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F  : public RuntimeObject
+{
+public:
+
+public:
+};
+
+struct U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F_StaticFields
+{
+public:
+	// <PrivateImplementationDetails>___StaticArrayInitTypeSizeU3D12 <PrivateImplementationDetails>::148E9E3E864CD628C70D3DC1D8309483BD8C0E89
+	__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  ___148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0;
+	// <PrivateImplementationDetails>___StaticArrayInitTypeSizeU3D112 <PrivateImplementationDetails>::50B1635D1FB2907A171B71751E1A3FA79423CA17
+	__StaticArrayInitTypeSizeU3D112_tD110C56FD6A9E6156CB627A4208F5B59FA551DE2  ___50B1635D1FB2907A171B71751E1A3FA79423CA17_1;
+	// <PrivateImplementationDetails>___StaticArrayInitTypeSizeU3D12 <PrivateImplementationDetails>::5CF7299F6558A8AC3F821B4F2F65F23798D319D3
+	__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  ___5CF7299F6558A8AC3F821B4F2F65F23798D319D3_2;
+	// <PrivateImplementationDetails>___StaticArrayInitTypeSizeU3D12 <PrivateImplementationDetails>::AAF72C1002FDBCAE040DAE16A10D82184CE83679
+	__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  ___AAF72C1002FDBCAE040DAE16A10D82184CE83679_3;
+	// <PrivateImplementationDetails>___StaticArrayInitTypeSizeU3D12 <PrivateImplementationDetails>::B67A7FB4648C62F6A1337CA473436D0E787E8633
+	__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  ___B67A7FB4648C62F6A1337CA473436D0E787E8633_4;
+	// <PrivateImplementationDetails>___StaticArrayInitTypeSizeU3D12 <PrivateImplementationDetails>::C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F
+	__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  ___C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F_5;
+	// <PrivateImplementationDetails>___StaticArrayInitTypeSizeU3D12 <PrivateImplementationDetails>::FAD52931F5B79811D31566BB18B6E0B5D2E2A164
+	__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  ___FAD52931F5B79811D31566BB18B6E0B5D2E2A164_6;
+
+public:
+	inline static int32_t get_offset_of_U3148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0() { return static_cast<int32_t>(offsetof(U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F_StaticFields, ___148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0)); }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  get_U3148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0() const { return ___148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0; }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF * get_address_of_U3148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0() { return &___148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0; }
+	inline void set_U3148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0(__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  value)
+	{
+		___148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0 = value;
+	}
+
+	inline static int32_t get_offset_of_U350B1635D1FB2907A171B71751E1A3FA79423CA17_1() { return static_cast<int32_t>(offsetof(U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F_StaticFields, ___50B1635D1FB2907A171B71751E1A3FA79423CA17_1)); }
+	inline __StaticArrayInitTypeSizeU3D112_tD110C56FD6A9E6156CB627A4208F5B59FA551DE2  get_U350B1635D1FB2907A171B71751E1A3FA79423CA17_1() const { return ___50B1635D1FB2907A171B71751E1A3FA79423CA17_1; }
+	inline __StaticArrayInitTypeSizeU3D112_tD110C56FD6A9E6156CB627A4208F5B59FA551DE2 * get_address_of_U350B1635D1FB2907A171B71751E1A3FA79423CA17_1() { return &___50B1635D1FB2907A171B71751E1A3FA79423CA17_1; }
+	inline void set_U350B1635D1FB2907A171B71751E1A3FA79423CA17_1(__StaticArrayInitTypeSizeU3D112_tD110C56FD6A9E6156CB627A4208F5B59FA551DE2  value)
+	{
+		___50B1635D1FB2907A171B71751E1A3FA79423CA17_1 = value;
+	}
+
+	inline static int32_t get_offset_of_U35CF7299F6558A8AC3F821B4F2F65F23798D319D3_2() { return static_cast<int32_t>(offsetof(U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F_StaticFields, ___5CF7299F6558A8AC3F821B4F2F65F23798D319D3_2)); }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  get_U35CF7299F6558A8AC3F821B4F2F65F23798D319D3_2() const { return ___5CF7299F6558A8AC3F821B4F2F65F23798D319D3_2; }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF * get_address_of_U35CF7299F6558A8AC3F821B4F2F65F23798D319D3_2() { return &___5CF7299F6558A8AC3F821B4F2F65F23798D319D3_2; }
+	inline void set_U35CF7299F6558A8AC3F821B4F2F65F23798D319D3_2(__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  value)
+	{
+		___5CF7299F6558A8AC3F821B4F2F65F23798D319D3_2 = value;
+	}
+
+	inline static int32_t get_offset_of_AAF72C1002FDBCAE040DAE16A10D82184CE83679_3() { return static_cast<int32_t>(offsetof(U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F_StaticFields, ___AAF72C1002FDBCAE040DAE16A10D82184CE83679_3)); }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  get_AAF72C1002FDBCAE040DAE16A10D82184CE83679_3() const { return ___AAF72C1002FDBCAE040DAE16A10D82184CE83679_3; }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF * get_address_of_AAF72C1002FDBCAE040DAE16A10D82184CE83679_3() { return &___AAF72C1002FDBCAE040DAE16A10D82184CE83679_3; }
+	inline void set_AAF72C1002FDBCAE040DAE16A10D82184CE83679_3(__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  value)
+	{
+		___AAF72C1002FDBCAE040DAE16A10D82184CE83679_3 = value;
+	}
+
+	inline static int32_t get_offset_of_B67A7FB4648C62F6A1337CA473436D0E787E8633_4() { return static_cast<int32_t>(offsetof(U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F_StaticFields, ___B67A7FB4648C62F6A1337CA473436D0E787E8633_4)); }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  get_B67A7FB4648C62F6A1337CA473436D0E787E8633_4() const { return ___B67A7FB4648C62F6A1337CA473436D0E787E8633_4; }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF * get_address_of_B67A7FB4648C62F6A1337CA473436D0E787E8633_4() { return &___B67A7FB4648C62F6A1337CA473436D0E787E8633_4; }
+	inline void set_B67A7FB4648C62F6A1337CA473436D0E787E8633_4(__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  value)
+	{
+		___B67A7FB4648C62F6A1337CA473436D0E787E8633_4 = value;
+	}
+
+	inline static int32_t get_offset_of_C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F_5() { return static_cast<int32_t>(offsetof(U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F_StaticFields, ___C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F_5)); }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  get_C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F_5() const { return ___C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F_5; }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF * get_address_of_C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F_5() { return &___C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F_5; }
+	inline void set_C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F_5(__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  value)
+	{
+		___C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F_5 = value;
+	}
+
+	inline static int32_t get_offset_of_FAD52931F5B79811D31566BB18B6E0B5D2E2A164_6() { return static_cast<int32_t>(offsetof(U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F_StaticFields, ___FAD52931F5B79811D31566BB18B6E0B5D2E2A164_6)); }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  get_FAD52931F5B79811D31566BB18B6E0B5D2E2A164_6() const { return ___FAD52931F5B79811D31566BB18B6E0B5D2E2A164_6; }
+	inline __StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF * get_address_of_FAD52931F5B79811D31566BB18B6E0B5D2E2A164_6() { return &___FAD52931F5B79811D31566BB18B6E0B5D2E2A164_6; }
+	inline void set_FAD52931F5B79811D31566BB18B6E0B5D2E2A164_6(__StaticArrayInitTypeSizeU3D12_t1E7DFD71D8081D71C7BA08D70FDCF69441CE02BF  value)
+	{
+		___FAD52931F5B79811D31566BB18B6E0B5D2E2A164_6 = value;
+	}
+};
+
+
+// LitJson.Condition
+struct  Condition_t6BEB80B5A3664011FEB221FB852D4FC929C3A6C3 
+{
+public:
+	// System.Int32 LitJson.Condition::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(Condition_t6BEB80B5A3664011FEB221FB852D4FC929C3A6C3, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// LitJson.JsonToken
+struct  JsonToken_t8F49B2F8ECD6D8CF0BCB94FD64AC806BA266ACE2 
+{
+public:
+	// System.Int32 LitJson.JsonToken::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(JsonToken_t8F49B2F8ECD6D8CF0BCB94FD64AC806BA266ACE2, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// LitJson.JsonType
+struct  JsonType_tF282A524AB55B67CF7C8490105E9FE52EF0A97CD 
+{
+public:
+	// System.Int32 LitJson.JsonType::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(JsonType_tF282A524AB55B67CF7C8490105E9FE52EF0A97CD, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// LitJson.ParserToken
+struct  ParserToken_t53CD8877F6D30BE64679DFB555C2AEFB1B06AD44 
+{
+public:
+	// System.Int32 LitJson.ParserToken::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(ParserToken_t53CD8877F6D30BE64679DFB555C2AEFB1B06AD44, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// System.DateTimeOffset
+struct  DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85 
+{
+public:
+	// System.DateTime System.DateTimeOffset::m_dateTime
+	DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  ___m_dateTime_2;
+	// System.Int16 System.DateTimeOffset::m_offsetMinutes
+	int16_t ___m_offsetMinutes_3;
+
+public:
+	inline static int32_t get_offset_of_m_dateTime_2() { return static_cast<int32_t>(offsetof(DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85, ___m_dateTime_2)); }
+	inline DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  get_m_dateTime_2() const { return ___m_dateTime_2; }
+	inline DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132 * get_address_of_m_dateTime_2() { return &___m_dateTime_2; }
+	inline void set_m_dateTime_2(DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  value)
+	{
+		___m_dateTime_2 = value;
+	}
+
+	inline static int32_t get_offset_of_m_offsetMinutes_3() { return static_cast<int32_t>(offsetof(DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85, ___m_offsetMinutes_3)); }
+	inline int16_t get_m_offsetMinutes_3() const { return ___m_offsetMinutes_3; }
+	inline int16_t* get_address_of_m_offsetMinutes_3() { return &___m_offsetMinutes_3; }
+	inline void set_m_offsetMinutes_3(int16_t value)
+	{
+		___m_offsetMinutes_3 = value;
+	}
+};
+
+struct DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85_StaticFields
+{
+public:
+	// System.DateTimeOffset System.DateTimeOffset::MinValue
+	DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85  ___MinValue_0;
+	// System.DateTimeOffset System.DateTimeOffset::MaxValue
+	DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85  ___MaxValue_1;
+
+public:
+	inline static int32_t get_offset_of_MinValue_0() { return static_cast<int32_t>(offsetof(DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85_StaticFields, ___MinValue_0)); }
+	inline DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85  get_MinValue_0() const { return ___MinValue_0; }
+	inline DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85 * get_address_of_MinValue_0() { return &___MinValue_0; }
+	inline void set_MinValue_0(DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85  value)
+	{
+		___MinValue_0 = value;
+	}
+
+	inline static int32_t get_offset_of_MaxValue_1() { return static_cast<int32_t>(offsetof(DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85_StaticFields, ___MaxValue_1)); }
+	inline DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85  get_MaxValue_1() const { return ___MaxValue_1; }
+	inline DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85 * get_address_of_MaxValue_1() { return &___MaxValue_1; }
+	inline void set_MaxValue_1(DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85  value)
+	{
+		___MaxValue_1 = value;
+	}
+};
+
+
+// System.Delegate
+struct  Delegate_t  : public RuntimeObject
+{
+public:
+	// System.IntPtr System.Delegate::method_ptr
+	Il2CppMethodPointer ___method_ptr_0;
+	// System.IntPtr System.Delegate::invoke_impl
+	intptr_t ___invoke_impl_1;
+	// System.Object System.Delegate::m_target
+	RuntimeObject * ___m_target_2;
+	// System.IntPtr System.Delegate::method
+	intptr_t ___method_3;
+	// System.IntPtr System.Delegate::delegate_trampoline
+	intptr_t ___delegate_trampoline_4;
+	// System.IntPtr System.Delegate::extra_arg
+	intptr_t ___extra_arg_5;
+	// System.IntPtr System.Delegate::method_code
+	intptr_t ___method_code_6;
+	// System.Reflection.MethodInfo System.Delegate::method_info
+	MethodInfo_t * ___method_info_7;
+	// System.Reflection.MethodInfo System.Delegate::original_method_info
+	MethodInfo_t * ___original_method_info_8;
+	// System.DelegateData System.Delegate::data
+	DelegateData_t1BF9F691B56DAE5F8C28C5E084FDE94F15F27BBE * ___data_9;
+	// System.Boolean System.Delegate::method_is_virtual
+	bool ___method_is_virtual_10;
+
+public:
+	inline static int32_t get_offset_of_method_ptr_0() { return static_cast<int32_t>(offsetof(Delegate_t, ___method_ptr_0)); }
+	inline Il2CppMethodPointer get_method_ptr_0() const { return ___method_ptr_0; }
+	inline Il2CppMethodPointer* get_address_of_method_ptr_0() { return &___method_ptr_0; }
+	inline void set_method_ptr_0(Il2CppMethodPointer value)
+	{
+		___method_ptr_0 = value;
+	}
+
+	inline static int32_t get_offset_of_invoke_impl_1() { return static_cast<int32_t>(offsetof(Delegate_t, ___invoke_impl_1)); }
+	inline intptr_t get_invoke_impl_1() const { return ___invoke_impl_1; }
+	inline intptr_t* get_address_of_invoke_impl_1() { return &___invoke_impl_1; }
+	inline void set_invoke_impl_1(intptr_t value)
+	{
+		___invoke_impl_1 = value;
+	}
+
+	inline static int32_t get_offset_of_m_target_2() { return static_cast<int32_t>(offsetof(Delegate_t, ___m_target_2)); }
+	inline RuntimeObject * get_m_target_2() const { return ___m_target_2; }
+	inline RuntimeObject ** get_address_of_m_target_2() { return &___m_target_2; }
+	inline void set_m_target_2(RuntimeObject * value)
+	{
+		___m_target_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_target_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_method_3() { return static_cast<int32_t>(offsetof(Delegate_t, ___method_3)); }
+	inline intptr_t get_method_3() const { return ___method_3; }
+	inline intptr_t* get_address_of_method_3() { return &___method_3; }
+	inline void set_method_3(intptr_t value)
+	{
+		___method_3 = value;
+	}
+
+	inline static int32_t get_offset_of_delegate_trampoline_4() { return static_cast<int32_t>(offsetof(Delegate_t, ___delegate_trampoline_4)); }
+	inline intptr_t get_delegate_trampoline_4() const { return ___delegate_trampoline_4; }
+	inline intptr_t* get_address_of_delegate_trampoline_4() { return &___delegate_trampoline_4; }
+	inline void set_delegate_trampoline_4(intptr_t value)
+	{
+		___delegate_trampoline_4 = value;
+	}
+
+	inline static int32_t get_offset_of_extra_arg_5() { return static_cast<int32_t>(offsetof(Delegate_t, ___extra_arg_5)); }
+	inline intptr_t get_extra_arg_5() const { return ___extra_arg_5; }
+	inline intptr_t* get_address_of_extra_arg_5() { return &___extra_arg_5; }
+	inline void set_extra_arg_5(intptr_t value)
+	{
+		___extra_arg_5 = value;
+	}
+
+	inline static int32_t get_offset_of_method_code_6() { return static_cast<int32_t>(offsetof(Delegate_t, ___method_code_6)); }
+	inline intptr_t get_method_code_6() const { return ___method_code_6; }
+	inline intptr_t* get_address_of_method_code_6() { return &___method_code_6; }
+	inline void set_method_code_6(intptr_t value)
+	{
+		___method_code_6 = value;
+	}
+
+	inline static int32_t get_offset_of_method_info_7() { return static_cast<int32_t>(offsetof(Delegate_t, ___method_info_7)); }
+	inline MethodInfo_t * get_method_info_7() const { return ___method_info_7; }
+	inline MethodInfo_t ** get_address_of_method_info_7() { return &___method_info_7; }
+	inline void set_method_info_7(MethodInfo_t * value)
+	{
+		___method_info_7 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___method_info_7), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_original_method_info_8() { return static_cast<int32_t>(offsetof(Delegate_t, ___original_method_info_8)); }
+	inline MethodInfo_t * get_original_method_info_8() const { return ___original_method_info_8; }
+	inline MethodInfo_t ** get_address_of_original_method_info_8() { return &___original_method_info_8; }
+	inline void set_original_method_info_8(MethodInfo_t * value)
+	{
+		___original_method_info_8 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___original_method_info_8), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_data_9() { return static_cast<int32_t>(offsetof(Delegate_t, ___data_9)); }
+	inline DelegateData_t1BF9F691B56DAE5F8C28C5E084FDE94F15F27BBE * get_data_9() const { return ___data_9; }
+	inline DelegateData_t1BF9F691B56DAE5F8C28C5E084FDE94F15F27BBE ** get_address_of_data_9() { return &___data_9; }
+	inline void set_data_9(DelegateData_t1BF9F691B56DAE5F8C28C5E084FDE94F15F27BBE * value)
+	{
+		___data_9 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___data_9), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_method_is_virtual_10() { return static_cast<int32_t>(offsetof(Delegate_t, ___method_is_virtual_10)); }
+	inline bool get_method_is_virtual_10() const { return ___method_is_virtual_10; }
+	inline bool* get_address_of_method_is_virtual_10() { return &___method_is_virtual_10; }
+	inline void set_method_is_virtual_10(bool value)
+	{
+		___method_is_virtual_10 = value;
+	}
+};
+
+// Native definition for P/Invoke marshalling of System.Delegate
+struct Delegate_t_marshaled_pinvoke
+{
+	intptr_t ___method_ptr_0;
+	intptr_t ___invoke_impl_1;
+	Il2CppIUnknown* ___m_target_2;
+	intptr_t ___method_3;
+	intptr_t ___delegate_trampoline_4;
+	intptr_t ___extra_arg_5;
+	intptr_t ___method_code_6;
+	MethodInfo_t * ___method_info_7;
+	MethodInfo_t * ___original_method_info_8;
+	DelegateData_t1BF9F691B56DAE5F8C28C5E084FDE94F15F27BBE * ___data_9;
+	int32_t ___method_is_virtual_10;
+};
+// Native definition for COM marshalling of System.Delegate
+struct Delegate_t_marshaled_com
+{
+	intptr_t ___method_ptr_0;
+	intptr_t ___invoke_impl_1;
+	Il2CppIUnknown* ___m_target_2;
+	intptr_t ___method_3;
+	intptr_t ___delegate_trampoline_4;
+	intptr_t ___extra_arg_5;
+	intptr_t ___method_code_6;
+	MethodInfo_t * ___method_info_7;
+	MethodInfo_t * ___original_method_info_8;
+	DelegateData_t1BF9F691B56DAE5F8C28C5E084FDE94F15F27BBE * ___data_9;
+	int32_t ___method_is_virtual_10;
+};
+
+// System.Exception
+struct  Exception_t  : public RuntimeObject
+{
+public:
+	// System.String System.Exception::_className
+	String_t* ____className_1;
+	// System.String System.Exception::_message
+	String_t* ____message_2;
+	// System.Collections.IDictionary System.Exception::_data
+	RuntimeObject* ____data_3;
+	// System.Exception System.Exception::_innerException
+	Exception_t * ____innerException_4;
+	// System.String System.Exception::_helpURL
+	String_t* ____helpURL_5;
+	// System.Object System.Exception::_stackTrace
+	RuntimeObject * ____stackTrace_6;
+	// System.String System.Exception::_stackTraceString
+	String_t* ____stackTraceString_7;
+	// System.String System.Exception::_remoteStackTraceString
+	String_t* ____remoteStackTraceString_8;
+	// System.Int32 System.Exception::_remoteStackIndex
+	int32_t ____remoteStackIndex_9;
+	// System.Object System.Exception::_dynamicMethods
+	RuntimeObject * ____dynamicMethods_10;
+	// System.Int32 System.Exception::_HResult
+	int32_t ____HResult_11;
+	// System.String System.Exception::_source
+	String_t* ____source_12;
+	// System.Runtime.Serialization.SafeSerializationManager System.Exception::_safeSerializationManager
+	SafeSerializationManager_t4A754D86B0F784B18CBC36C073BA564BED109770 * ____safeSerializationManager_13;
+	// System.Diagnostics.StackTrace[] System.Exception::captured_traces
+	StackTraceU5BU5D_t855F09649EA34DEE7C1B6F088E0538E3CCC3F196* ___captured_traces_14;
+	// System.IntPtr[] System.Exception::native_trace_ips
+	IntPtrU5BU5D_t4DC01DCB9A6DF6C9792A6513595D7A11E637DCDD* ___native_trace_ips_15;
+
+public:
+	inline static int32_t get_offset_of__className_1() { return static_cast<int32_t>(offsetof(Exception_t, ____className_1)); }
+	inline String_t* get__className_1() const { return ____className_1; }
+	inline String_t** get_address_of__className_1() { return &____className_1; }
+	inline void set__className_1(String_t* value)
+	{
+		____className_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____className_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__message_2() { return static_cast<int32_t>(offsetof(Exception_t, ____message_2)); }
+	inline String_t* get__message_2() const { return ____message_2; }
+	inline String_t** get_address_of__message_2() { return &____message_2; }
+	inline void set__message_2(String_t* value)
+	{
+		____message_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____message_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__data_3() { return static_cast<int32_t>(offsetof(Exception_t, ____data_3)); }
+	inline RuntimeObject* get__data_3() const { return ____data_3; }
+	inline RuntimeObject** get_address_of__data_3() { return &____data_3; }
+	inline void set__data_3(RuntimeObject* value)
+	{
+		____data_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____data_3), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__innerException_4() { return static_cast<int32_t>(offsetof(Exception_t, ____innerException_4)); }
+	inline Exception_t * get__innerException_4() const { return ____innerException_4; }
+	inline Exception_t ** get_address_of__innerException_4() { return &____innerException_4; }
+	inline void set__innerException_4(Exception_t * value)
+	{
+		____innerException_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____innerException_4), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__helpURL_5() { return static_cast<int32_t>(offsetof(Exception_t, ____helpURL_5)); }
+	inline String_t* get__helpURL_5() const { return ____helpURL_5; }
+	inline String_t** get_address_of__helpURL_5() { return &____helpURL_5; }
+	inline void set__helpURL_5(String_t* value)
+	{
+		____helpURL_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____helpURL_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__stackTrace_6() { return static_cast<int32_t>(offsetof(Exception_t, ____stackTrace_6)); }
+	inline RuntimeObject * get__stackTrace_6() const { return ____stackTrace_6; }
+	inline RuntimeObject ** get_address_of__stackTrace_6() { return &____stackTrace_6; }
+	inline void set__stackTrace_6(RuntimeObject * value)
+	{
+		____stackTrace_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____stackTrace_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__stackTraceString_7() { return static_cast<int32_t>(offsetof(Exception_t, ____stackTraceString_7)); }
+	inline String_t* get__stackTraceString_7() const { return ____stackTraceString_7; }
+	inline String_t** get_address_of__stackTraceString_7() { return &____stackTraceString_7; }
+	inline void set__stackTraceString_7(String_t* value)
+	{
+		____stackTraceString_7 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____stackTraceString_7), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__remoteStackTraceString_8() { return static_cast<int32_t>(offsetof(Exception_t, ____remoteStackTraceString_8)); }
+	inline String_t* get__remoteStackTraceString_8() const { return ____remoteStackTraceString_8; }
+	inline String_t** get_address_of__remoteStackTraceString_8() { return &____remoteStackTraceString_8; }
+	inline void set__remoteStackTraceString_8(String_t* value)
+	{
+		____remoteStackTraceString_8 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____remoteStackTraceString_8), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__remoteStackIndex_9() { return static_cast<int32_t>(offsetof(Exception_t, ____remoteStackIndex_9)); }
+	inline int32_t get__remoteStackIndex_9() const { return ____remoteStackIndex_9; }
+	inline int32_t* get_address_of__remoteStackIndex_9() { return &____remoteStackIndex_9; }
+	inline void set__remoteStackIndex_9(int32_t value)
+	{
+		____remoteStackIndex_9 = value;
+	}
+
+	inline static int32_t get_offset_of__dynamicMethods_10() { return static_cast<int32_t>(offsetof(Exception_t, ____dynamicMethods_10)); }
+	inline RuntimeObject * get__dynamicMethods_10() const { return ____dynamicMethods_10; }
+	inline RuntimeObject ** get_address_of__dynamicMethods_10() { return &____dynamicMethods_10; }
+	inline void set__dynamicMethods_10(RuntimeObject * value)
+	{
+		____dynamicMethods_10 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____dynamicMethods_10), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__HResult_11() { return static_cast<int32_t>(offsetof(Exception_t, ____HResult_11)); }
+	inline int32_t get__HResult_11() const { return ____HResult_11; }
+	inline int32_t* get_address_of__HResult_11() { return &____HResult_11; }
+	inline void set__HResult_11(int32_t value)
+	{
+		____HResult_11 = value;
+	}
+
+	inline static int32_t get_offset_of__source_12() { return static_cast<int32_t>(offsetof(Exception_t, ____source_12)); }
+	inline String_t* get__source_12() const { return ____source_12; }
+	inline String_t** get_address_of__source_12() { return &____source_12; }
+	inline void set__source_12(String_t* value)
+	{
+		____source_12 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____source_12), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__safeSerializationManager_13() { return static_cast<int32_t>(offsetof(Exception_t, ____safeSerializationManager_13)); }
+	inline SafeSerializationManager_t4A754D86B0F784B18CBC36C073BA564BED109770 * get__safeSerializationManager_13() const { return ____safeSerializationManager_13; }
+	inline SafeSerializationManager_t4A754D86B0F784B18CBC36C073BA564BED109770 ** get_address_of__safeSerializationManager_13() { return &____safeSerializationManager_13; }
+	inline void set__safeSerializationManager_13(SafeSerializationManager_t4A754D86B0F784B18CBC36C073BA564BED109770 * value)
+	{
+		____safeSerializationManager_13 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____safeSerializationManager_13), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_captured_traces_14() { return static_cast<int32_t>(offsetof(Exception_t, ___captured_traces_14)); }
+	inline StackTraceU5BU5D_t855F09649EA34DEE7C1B6F088E0538E3CCC3F196* get_captured_traces_14() const { return ___captured_traces_14; }
+	inline StackTraceU5BU5D_t855F09649EA34DEE7C1B6F088E0538E3CCC3F196** get_address_of_captured_traces_14() { return &___captured_traces_14; }
+	inline void set_captured_traces_14(StackTraceU5BU5D_t855F09649EA34DEE7C1B6F088E0538E3CCC3F196* value)
+	{
+		___captured_traces_14 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___captured_traces_14), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_native_trace_ips_15() { return static_cast<int32_t>(offsetof(Exception_t, ___native_trace_ips_15)); }
+	inline IntPtrU5BU5D_t4DC01DCB9A6DF6C9792A6513595D7A11E637DCDD* get_native_trace_ips_15() const { return ___native_trace_ips_15; }
+	inline IntPtrU5BU5D_t4DC01DCB9A6DF6C9792A6513595D7A11E637DCDD** get_address_of_native_trace_ips_15() { return &___native_trace_ips_15; }
+	inline void set_native_trace_ips_15(IntPtrU5BU5D_t4DC01DCB9A6DF6C9792A6513595D7A11E637DCDD* value)
+	{
+		___native_trace_ips_15 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___native_trace_ips_15), (void*)value);
+	}
+};
+
+struct Exception_t_StaticFields
+{
+public:
+	// System.Object System.Exception::s_EDILock
+	RuntimeObject * ___s_EDILock_0;
+
+public:
+	inline static int32_t get_offset_of_s_EDILock_0() { return static_cast<int32_t>(offsetof(Exception_t_StaticFields, ___s_EDILock_0)); }
+	inline RuntimeObject * get_s_EDILock_0() const { return ___s_EDILock_0; }
+	inline RuntimeObject ** get_address_of_s_EDILock_0() { return &___s_EDILock_0; }
+	inline void set_s_EDILock_0(RuntimeObject * value)
+	{
+		___s_EDILock_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___s_EDILock_0), (void*)value);
+	}
+};
+
+// Native definition for P/Invoke marshalling of System.Exception
+struct Exception_t_marshaled_pinvoke
+{
+	char* ____className_1;
+	char* ____message_2;
+	RuntimeObject* ____data_3;
+	Exception_t_marshaled_pinvoke* ____innerException_4;
+	char* ____helpURL_5;
+	Il2CppIUnknown* ____stackTrace_6;
+	char* ____stackTraceString_7;
+	char* ____remoteStackTraceString_8;
+	int32_t ____remoteStackIndex_9;
+	Il2CppIUnknown* ____dynamicMethods_10;
+	int32_t ____HResult_11;
+	char* ____source_12;
+	SafeSerializationManager_t4A754D86B0F784B18CBC36C073BA564BED109770 * ____safeSerializationManager_13;
+	StackTraceU5BU5D_t855F09649EA34DEE7C1B6F088E0538E3CCC3F196* ___captured_traces_14;
+	Il2CppSafeArray/*NONE*/* ___native_trace_ips_15;
+};
+// Native definition for COM marshalling of System.Exception
+struct Exception_t_marshaled_com
+{
+	Il2CppChar* ____className_1;
+	Il2CppChar* ____message_2;
+	RuntimeObject* ____data_3;
+	Exception_t_marshaled_com* ____innerException_4;
+	Il2CppChar* ____helpURL_5;
+	Il2CppIUnknown* ____stackTrace_6;
+	Il2CppChar* ____stackTraceString_7;
+	Il2CppChar* ____remoteStackTraceString_8;
+	int32_t ____remoteStackIndex_9;
+	Il2CppIUnknown* ____dynamicMethods_10;
+	int32_t ____HResult_11;
+	Il2CppChar* ____source_12;
+	SafeSerializationManager_t4A754D86B0F784B18CBC36C073BA564BED109770 * ____safeSerializationManager_13;
+	StackTraceU5BU5D_t855F09649EA34DEE7C1B6F088E0538E3CCC3F196* ___captured_traces_14;
+	Il2CppSafeArray/*NONE*/* ___native_trace_ips_15;
+};
+
+// System.Globalization.NumberStyles
+struct  NumberStyles_tB0ADA2D9CCAA236331AED14C42BE5832B2351592 
+{
+public:
+	// System.Int32 System.Globalization.NumberStyles::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(NumberStyles_tB0ADA2D9CCAA236331AED14C42BE5832B2351592, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// System.IO.StringReader
+struct  StringReader_t3095DEB3D26F40D1A7F9B76835D80AFE70E47E12  : public TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A
+{
+public:
+	// System.String System.IO.StringReader::_s
+	String_t* ____s_4;
+	// System.Int32 System.IO.StringReader::_pos
+	int32_t ____pos_5;
+	// System.Int32 System.IO.StringReader::_length
+	int32_t ____length_6;
+
+public:
+	inline static int32_t get_offset_of__s_4() { return static_cast<int32_t>(offsetof(StringReader_t3095DEB3D26F40D1A7F9B76835D80AFE70E47E12, ____s_4)); }
+	inline String_t* get__s_4() const { return ____s_4; }
+	inline String_t** get_address_of__s_4() { return &____s_4; }
+	inline void set__s_4(String_t* value)
+	{
+		____s_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____s_4), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__pos_5() { return static_cast<int32_t>(offsetof(StringReader_t3095DEB3D26F40D1A7F9B76835D80AFE70E47E12, ____pos_5)); }
+	inline int32_t get__pos_5() const { return ____pos_5; }
+	inline int32_t* get_address_of__pos_5() { return &____pos_5; }
+	inline void set__pos_5(int32_t value)
+	{
+		____pos_5 = value;
+	}
+
+	inline static int32_t get_offset_of__length_6() { return static_cast<int32_t>(offsetof(StringReader_t3095DEB3D26F40D1A7F9B76835D80AFE70E47E12, ____length_6)); }
+	inline int32_t get__length_6() const { return ____length_6; }
+	inline int32_t* get_address_of__length_6() { return &____length_6; }
+	inline void set__length_6(int32_t value)
+	{
+		____length_6 = value;
+	}
+};
+
+
+// System.IO.StringWriter
+struct  StringWriter_t194EF1526E072B93984370042AA80926C2EB6139  : public TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0
+{
+public:
+	// System.Text.StringBuilder System.IO.StringWriter::_sb
+	StringBuilder_t * ____sb_11;
+	// System.Boolean System.IO.StringWriter::_isOpen
+	bool ____isOpen_12;
+
+public:
+	inline static int32_t get_offset_of__sb_11() { return static_cast<int32_t>(offsetof(StringWriter_t194EF1526E072B93984370042AA80926C2EB6139, ____sb_11)); }
+	inline StringBuilder_t * get__sb_11() const { return ____sb_11; }
+	inline StringBuilder_t ** get_address_of__sb_11() { return &____sb_11; }
+	inline void set__sb_11(StringBuilder_t * value)
+	{
+		____sb_11 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____sb_11), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__isOpen_12() { return static_cast<int32_t>(offsetof(StringWriter_t194EF1526E072B93984370042AA80926C2EB6139, ____isOpen_12)); }
+	inline bool get__isOpen_12() const { return ____isOpen_12; }
+	inline bool* get_address_of__isOpen_12() { return &____isOpen_12; }
+	inline void set__isOpen_12(bool value)
+	{
+		____isOpen_12 = value;
+	}
+};
+
+
+// System.Reflection.BindingFlags
+struct  BindingFlags_tE35C91D046E63A1B92BB9AB909FCF9DA84379ED0 
+{
+public:
+	// System.Int32 System.Reflection.BindingFlags::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(BindingFlags_tE35C91D046E63A1B92BB9AB909FCF9DA84379ED0, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// System.RuntimeFieldHandle
+struct  RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF 
+{
+public:
+	// System.IntPtr System.RuntimeFieldHandle::value
+	intptr_t ___value_0;
+
+public:
+	inline static int32_t get_offset_of_value_0() { return static_cast<int32_t>(offsetof(RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF, ___value_0)); }
+	inline intptr_t get_value_0() const { return ___value_0; }
+	inline intptr_t* get_address_of_value_0() { return &___value_0; }
+	inline void set_value_0(intptr_t value)
+	{
+		___value_0 = value;
+	}
+};
+
+
+// System.RuntimeTypeHandle
+struct  RuntimeTypeHandle_t7B542280A22F0EC4EAC2061C29178845847A8B2D 
+{
+public:
+	// System.IntPtr System.RuntimeTypeHandle::value
+	intptr_t ___value_0;
+
+public:
+	inline static int32_t get_offset_of_value_0() { return static_cast<int32_t>(offsetof(RuntimeTypeHandle_t7B542280A22F0EC4EAC2061C29178845847A8B2D, ___value_0)); }
+	inline intptr_t get_value_0() const { return ___value_0; }
+	inline intptr_t* get_address_of_value_0() { return &___value_0; }
+	inline void set_value_0(intptr_t value)
+	{
+		___value_0 = value;
+	}
+};
+
+
+// Timer
+struct  Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D  : public RuntimeObject
+{
+public:
+	// System.Single Timer::<duration>k__BackingField
+	float ___U3CdurationU3Ek__BackingField_0;
+	// System.Boolean Timer::<isLooped>k__BackingField
+	bool ___U3CisLoopedU3Ek__BackingField_1;
+	// System.Boolean Timer::<isCompleted>k__BackingField
+	bool ___U3CisCompletedU3Ek__BackingField_2;
+	// System.Boolean Timer::<usesRealTime>k__BackingField
+	bool ___U3CusesRealTimeU3Ek__BackingField_3;
+	// System.Action Timer::_onComplete
+	Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * ____onComplete_5;
+	// System.Action`1<System.Single> Timer::_onUpdate
+	Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * ____onUpdate_6;
+	// System.Single Timer::_startTime
+	float ____startTime_7;
+	// System.Single Timer::_lastUpdateTime
+	float ____lastUpdateTime_8;
+	// System.Nullable`1<System.Single> Timer::_timeElapsedBeforeCancel
+	Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  ____timeElapsedBeforeCancel_9;
+	// System.Nullable`1<System.Single> Timer::_timeElapsedBeforePause
+	Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  ____timeElapsedBeforePause_10;
+	// UnityEngine.MonoBehaviour Timer::_autoDestroyOwner
+	MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * ____autoDestroyOwner_11;
+	// System.Boolean Timer::_hasAutoDestroyOwner
+	bool ____hasAutoDestroyOwner_12;
+
+public:
+	inline static int32_t get_offset_of_U3CdurationU3Ek__BackingField_0() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ___U3CdurationU3Ek__BackingField_0)); }
+	inline float get_U3CdurationU3Ek__BackingField_0() const { return ___U3CdurationU3Ek__BackingField_0; }
+	inline float* get_address_of_U3CdurationU3Ek__BackingField_0() { return &___U3CdurationU3Ek__BackingField_0; }
+	inline void set_U3CdurationU3Ek__BackingField_0(float value)
+	{
+		___U3CdurationU3Ek__BackingField_0 = value;
+	}
+
+	inline static int32_t get_offset_of_U3CisLoopedU3Ek__BackingField_1() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ___U3CisLoopedU3Ek__BackingField_1)); }
+	inline bool get_U3CisLoopedU3Ek__BackingField_1() const { return ___U3CisLoopedU3Ek__BackingField_1; }
+	inline bool* get_address_of_U3CisLoopedU3Ek__BackingField_1() { return &___U3CisLoopedU3Ek__BackingField_1; }
+	inline void set_U3CisLoopedU3Ek__BackingField_1(bool value)
+	{
+		___U3CisLoopedU3Ek__BackingField_1 = value;
+	}
+
+	inline static int32_t get_offset_of_U3CisCompletedU3Ek__BackingField_2() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ___U3CisCompletedU3Ek__BackingField_2)); }
+	inline bool get_U3CisCompletedU3Ek__BackingField_2() const { return ___U3CisCompletedU3Ek__BackingField_2; }
+	inline bool* get_address_of_U3CisCompletedU3Ek__BackingField_2() { return &___U3CisCompletedU3Ek__BackingField_2; }
+	inline void set_U3CisCompletedU3Ek__BackingField_2(bool value)
+	{
+		___U3CisCompletedU3Ek__BackingField_2 = value;
+	}
+
+	inline static int32_t get_offset_of_U3CusesRealTimeU3Ek__BackingField_3() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ___U3CusesRealTimeU3Ek__BackingField_3)); }
+	inline bool get_U3CusesRealTimeU3Ek__BackingField_3() const { return ___U3CusesRealTimeU3Ek__BackingField_3; }
+	inline bool* get_address_of_U3CusesRealTimeU3Ek__BackingField_3() { return &___U3CusesRealTimeU3Ek__BackingField_3; }
+	inline void set_U3CusesRealTimeU3Ek__BackingField_3(bool value)
+	{
+		___U3CusesRealTimeU3Ek__BackingField_3 = value;
+	}
+
+	inline static int32_t get_offset_of__onComplete_5() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ____onComplete_5)); }
+	inline Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * get__onComplete_5() const { return ____onComplete_5; }
+	inline Action_t591D2A86165F896B4B800BB5C25CE18672A55579 ** get_address_of__onComplete_5() { return &____onComplete_5; }
+	inline void set__onComplete_5(Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * value)
+	{
+		____onComplete_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____onComplete_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__onUpdate_6() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ____onUpdate_6)); }
+	inline Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * get__onUpdate_6() const { return ____onUpdate_6; }
+	inline Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB ** get_address_of__onUpdate_6() { return &____onUpdate_6; }
+	inline void set__onUpdate_6(Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * value)
+	{
+		____onUpdate_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____onUpdate_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__startTime_7() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ____startTime_7)); }
+	inline float get__startTime_7() const { return ____startTime_7; }
+	inline float* get_address_of__startTime_7() { return &____startTime_7; }
+	inline void set__startTime_7(float value)
+	{
+		____startTime_7 = value;
+	}
+
+	inline static int32_t get_offset_of__lastUpdateTime_8() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ____lastUpdateTime_8)); }
+	inline float get__lastUpdateTime_8() const { return ____lastUpdateTime_8; }
+	inline float* get_address_of__lastUpdateTime_8() { return &____lastUpdateTime_8; }
+	inline void set__lastUpdateTime_8(float value)
+	{
+		____lastUpdateTime_8 = value;
+	}
+
+	inline static int32_t get_offset_of__timeElapsedBeforeCancel_9() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ____timeElapsedBeforeCancel_9)); }
+	inline Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  get__timeElapsedBeforeCancel_9() const { return ____timeElapsedBeforeCancel_9; }
+	inline Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * get_address_of__timeElapsedBeforeCancel_9() { return &____timeElapsedBeforeCancel_9; }
+	inline void set__timeElapsedBeforeCancel_9(Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  value)
+	{
+		____timeElapsedBeforeCancel_9 = value;
+	}
+
+	inline static int32_t get_offset_of__timeElapsedBeforePause_10() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ____timeElapsedBeforePause_10)); }
+	inline Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  get__timeElapsedBeforePause_10() const { return ____timeElapsedBeforePause_10; }
+	inline Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * get_address_of__timeElapsedBeforePause_10() { return &____timeElapsedBeforePause_10; }
+	inline void set__timeElapsedBeforePause_10(Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  value)
+	{
+		____timeElapsedBeforePause_10 = value;
+	}
+
+	inline static int32_t get_offset_of__autoDestroyOwner_11() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ____autoDestroyOwner_11)); }
+	inline MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * get__autoDestroyOwner_11() const { return ____autoDestroyOwner_11; }
+	inline MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 ** get_address_of__autoDestroyOwner_11() { return &____autoDestroyOwner_11; }
+	inline void set__autoDestroyOwner_11(MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * value)
+	{
+		____autoDestroyOwner_11 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____autoDestroyOwner_11), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__hasAutoDestroyOwner_12() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D, ____hasAutoDestroyOwner_12)); }
+	inline bool get__hasAutoDestroyOwner_12() const { return ____hasAutoDestroyOwner_12; }
+	inline bool* get_address_of__hasAutoDestroyOwner_12() { return &____hasAutoDestroyOwner_12; }
+	inline void set__hasAutoDestroyOwner_12(bool value)
+	{
+		____hasAutoDestroyOwner_12 = value;
+	}
+};
+
+struct Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_StaticFields
+{
+public:
+	// Timer_TimerManager Timer::_manager
+	TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * ____manager_4;
+
+public:
+	inline static int32_t get_offset_of__manager_4() { return static_cast<int32_t>(offsetof(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_StaticFields, ____manager_4)); }
+	inline TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * get__manager_4() const { return ____manager_4; }
+	inline TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F ** get_address_of__manager_4() { return &____manager_4; }
+	inline void set__manager_4(TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * value)
+	{
+		____manager_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____manager_4), (void*)value);
+	}
+};
+
+
+// UnityEngine.Object
+struct  Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0  : public RuntimeObject
+{
+public:
+	// System.IntPtr UnityEngine.Object::m_CachedPtr
+	intptr_t ___m_CachedPtr_0;
+
+public:
+	inline static int32_t get_offset_of_m_CachedPtr_0() { return static_cast<int32_t>(offsetof(Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0, ___m_CachedPtr_0)); }
+	inline intptr_t get_m_CachedPtr_0() const { return ___m_CachedPtr_0; }
+	inline intptr_t* get_address_of_m_CachedPtr_0() { return &___m_CachedPtr_0; }
+	inline void set_m_CachedPtr_0(intptr_t value)
+	{
+		___m_CachedPtr_0 = value;
+	}
+};
+
+struct Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0_StaticFields
+{
+public:
+	// System.Int32 UnityEngine.Object::OffsetOfInstanceIDInCPlusPlusObject
+	int32_t ___OffsetOfInstanceIDInCPlusPlusObject_1;
+
+public:
+	inline static int32_t get_offset_of_OffsetOfInstanceIDInCPlusPlusObject_1() { return static_cast<int32_t>(offsetof(Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0_StaticFields, ___OffsetOfInstanceIDInCPlusPlusObject_1)); }
+	inline int32_t get_OffsetOfInstanceIDInCPlusPlusObject_1() const { return ___OffsetOfInstanceIDInCPlusPlusObject_1; }
+	inline int32_t* get_address_of_OffsetOfInstanceIDInCPlusPlusObject_1() { return &___OffsetOfInstanceIDInCPlusPlusObject_1; }
+	inline void set_OffsetOfInstanceIDInCPlusPlusObject_1(int32_t value)
+	{
+		___OffsetOfInstanceIDInCPlusPlusObject_1 = value;
+	}
+};
+
+// Native definition for P/Invoke marshalling of UnityEngine.Object
+struct Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0_marshaled_pinvoke
+{
+	intptr_t ___m_CachedPtr_0;
+};
+// Native definition for COM marshalling of UnityEngine.Object
+struct Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0_marshaled_com
+{
+	intptr_t ___m_CachedPtr_0;
+};
+
+// UnityEngine.TouchScreenKeyboardType
+struct  TouchScreenKeyboardType_tDD21D45735F3021BF4C6C7C1A660ABF03EBCE602 
+{
+public:
+	// System.Int32 UnityEngine.TouchScreenKeyboardType::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(TouchScreenKeyboardType_tDD21D45735F3021BF4C6C7C1A660ABF03EBCE602, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// UnityEngine.UI.ColorBlock
+struct  ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA 
+{
+public:
+	// UnityEngine.Color UnityEngine.UI.ColorBlock::m_NormalColor
+	Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  ___m_NormalColor_0;
+	// UnityEngine.Color UnityEngine.UI.ColorBlock::m_HighlightedColor
+	Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  ___m_HighlightedColor_1;
+	// UnityEngine.Color UnityEngine.UI.ColorBlock::m_PressedColor
+	Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  ___m_PressedColor_2;
+	// UnityEngine.Color UnityEngine.UI.ColorBlock::m_SelectedColor
+	Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  ___m_SelectedColor_3;
+	// UnityEngine.Color UnityEngine.UI.ColorBlock::m_DisabledColor
+	Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  ___m_DisabledColor_4;
+	// System.Single UnityEngine.UI.ColorBlock::m_ColorMultiplier
+	float ___m_ColorMultiplier_5;
+	// System.Single UnityEngine.UI.ColorBlock::m_FadeDuration
+	float ___m_FadeDuration_6;
+
+public:
+	inline static int32_t get_offset_of_m_NormalColor_0() { return static_cast<int32_t>(offsetof(ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA, ___m_NormalColor_0)); }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  get_m_NormalColor_0() const { return ___m_NormalColor_0; }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2 * get_address_of_m_NormalColor_0() { return &___m_NormalColor_0; }
+	inline void set_m_NormalColor_0(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  value)
+	{
+		___m_NormalColor_0 = value;
+	}
+
+	inline static int32_t get_offset_of_m_HighlightedColor_1() { return static_cast<int32_t>(offsetof(ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA, ___m_HighlightedColor_1)); }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  get_m_HighlightedColor_1() const { return ___m_HighlightedColor_1; }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2 * get_address_of_m_HighlightedColor_1() { return &___m_HighlightedColor_1; }
+	inline void set_m_HighlightedColor_1(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  value)
+	{
+		___m_HighlightedColor_1 = value;
+	}
+
+	inline static int32_t get_offset_of_m_PressedColor_2() { return static_cast<int32_t>(offsetof(ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA, ___m_PressedColor_2)); }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  get_m_PressedColor_2() const { return ___m_PressedColor_2; }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2 * get_address_of_m_PressedColor_2() { return &___m_PressedColor_2; }
+	inline void set_m_PressedColor_2(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  value)
+	{
+		___m_PressedColor_2 = value;
+	}
+
+	inline static int32_t get_offset_of_m_SelectedColor_3() { return static_cast<int32_t>(offsetof(ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA, ___m_SelectedColor_3)); }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  get_m_SelectedColor_3() const { return ___m_SelectedColor_3; }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2 * get_address_of_m_SelectedColor_3() { return &___m_SelectedColor_3; }
+	inline void set_m_SelectedColor_3(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  value)
+	{
+		___m_SelectedColor_3 = value;
+	}
+
+	inline static int32_t get_offset_of_m_DisabledColor_4() { return static_cast<int32_t>(offsetof(ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA, ___m_DisabledColor_4)); }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  get_m_DisabledColor_4() const { return ___m_DisabledColor_4; }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2 * get_address_of_m_DisabledColor_4() { return &___m_DisabledColor_4; }
+	inline void set_m_DisabledColor_4(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  value)
+	{
+		___m_DisabledColor_4 = value;
+	}
+
+	inline static int32_t get_offset_of_m_ColorMultiplier_5() { return static_cast<int32_t>(offsetof(ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA, ___m_ColorMultiplier_5)); }
+	inline float get_m_ColorMultiplier_5() const { return ___m_ColorMultiplier_5; }
+	inline float* get_address_of_m_ColorMultiplier_5() { return &___m_ColorMultiplier_5; }
+	inline void set_m_ColorMultiplier_5(float value)
+	{
+		___m_ColorMultiplier_5 = value;
+	}
+
+	inline static int32_t get_offset_of_m_FadeDuration_6() { return static_cast<int32_t>(offsetof(ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA, ___m_FadeDuration_6)); }
+	inline float get_m_FadeDuration_6() const { return ___m_FadeDuration_6; }
+	inline float* get_address_of_m_FadeDuration_6() { return &___m_FadeDuration_6; }
+	inline void set_m_FadeDuration_6(float value)
+	{
+		___m_FadeDuration_6 = value;
+	}
+};
+
+
+// UnityEngine.UI.InputField_CharacterValidation
+struct  CharacterValidation_t2661E1767E01D63D4C8CE8F95C53C617118F206E 
+{
+public:
+	// System.Int32 UnityEngine.UI.InputField_CharacterValidation::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(CharacterValidation_t2661E1767E01D63D4C8CE8F95C53C617118F206E, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// UnityEngine.UI.InputField_ContentType
+struct  ContentType_t8F7DB5382A51BC2D99814DEB6BCD904D5E5B2048 
+{
+public:
+	// System.Int32 UnityEngine.UI.InputField_ContentType::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(ContentType_t8F7DB5382A51BC2D99814DEB6BCD904D5E5B2048, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// UnityEngine.UI.InputField_InputType
+struct  InputType_t1726189312457C509B0693B5ACDB9DA7387EB54A 
+{
+public:
+	// System.Int32 UnityEngine.UI.InputField_InputType::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(InputType_t1726189312457C509B0693B5ACDB9DA7387EB54A, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// UnityEngine.UI.InputField_LineType
+struct  LineType_t9C34D02DDDA75D3E914ADD9E417258B40D56DED6 
+{
+public:
+	// System.Int32 UnityEngine.UI.InputField_LineType::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(LineType_t9C34D02DDDA75D3E914ADD9E417258B40D56DED6, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// UnityEngine.UI.Navigation_Mode
+struct  Mode_t93F92BD50B147AE38D82BA33FA77FD247A59FE26 
+{
+public:
+	// System.Int32 UnityEngine.UI.Navigation_Mode::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(Mode_t93F92BD50B147AE38D82BA33FA77FD247A59FE26, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// UnityEngine.UI.Selectable_Transition
+struct  Transition_tA9261C608B54C52324084A0B080E7A3E0548A181 
+{
+public:
+	// System.Int32 UnityEngine.UI.Selectable_Transition::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(Transition_tA9261C608B54C52324084A0B080E7A3E0548A181, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// UnityEngine.UI.Slider_Direction
+struct  Direction_tAAEBCB52D43F1B8F5DBB1A6F1025F9D02852B67E 
+{
+public:
+	// System.Int32 UnityEngine.UI.Slider_Direction::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(Direction_tAAEBCB52D43F1B8F5DBB1A6F1025F9D02852B67E, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// UnityEngine.UI.Toggle_ToggleTransition
+struct  ToggleTransition_t45980EB1352FF47B2D8D8EBC90385AB68939046D 
+{
+public:
+	// System.Int32 UnityEngine.UI.Toggle_ToggleTransition::value__
+	int32_t ___value___2;
+
+public:
+	inline static int32_t get_offset_of_value___2() { return static_cast<int32_t>(offsetof(ToggleTransition_t45980EB1352FF47B2D8D8EBC90385AB68939046D, ___value___2)); }
+	inline int32_t get_value___2() const { return ___value___2; }
+	inline int32_t* get_address_of_value___2() { return &___value___2; }
+	inline void set_value___2(int32_t value)
+	{
+		___value___2 = value;
+	}
+};
+
+
+// LitJson.JsonData
+struct  JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676  : public RuntimeObject
+{
+public:
+	// System.Collections.Generic.IList`1<LitJson.JsonData> LitJson.JsonData::inst_array
+	RuntimeObject* ___inst_array_0;
+	// System.Boolean LitJson.JsonData::inst_boolean
+	bool ___inst_boolean_1;
+	// System.Double LitJson.JsonData::inst_double
+	double ___inst_double_2;
+	// System.Int32 LitJson.JsonData::inst_int
+	int32_t ___inst_int_3;
+	// System.Int64 LitJson.JsonData::inst_long
+	int64_t ___inst_long_4;
+	// System.Collections.Generic.IDictionary`2<System.String,LitJson.JsonData> LitJson.JsonData::inst_object
+	RuntimeObject* ___inst_object_5;
+	// System.String LitJson.JsonData::inst_string
+	String_t* ___inst_string_6;
+	// System.String LitJson.JsonData::json
+	String_t* ___json_7;
+	// LitJson.JsonType LitJson.JsonData::type
+	int32_t ___type_8;
+	// System.Collections.Generic.IList`1<System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>> LitJson.JsonData::object_list
+	RuntimeObject* ___object_list_9;
+
+public:
+	inline static int32_t get_offset_of_inst_array_0() { return static_cast<int32_t>(offsetof(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676, ___inst_array_0)); }
+	inline RuntimeObject* get_inst_array_0() const { return ___inst_array_0; }
+	inline RuntimeObject** get_address_of_inst_array_0() { return &___inst_array_0; }
+	inline void set_inst_array_0(RuntimeObject* value)
+	{
+		___inst_array_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___inst_array_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_inst_boolean_1() { return static_cast<int32_t>(offsetof(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676, ___inst_boolean_1)); }
+	inline bool get_inst_boolean_1() const { return ___inst_boolean_1; }
+	inline bool* get_address_of_inst_boolean_1() { return &___inst_boolean_1; }
+	inline void set_inst_boolean_1(bool value)
+	{
+		___inst_boolean_1 = value;
+	}
+
+	inline static int32_t get_offset_of_inst_double_2() { return static_cast<int32_t>(offsetof(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676, ___inst_double_2)); }
+	inline double get_inst_double_2() const { return ___inst_double_2; }
+	inline double* get_address_of_inst_double_2() { return &___inst_double_2; }
+	inline void set_inst_double_2(double value)
+	{
+		___inst_double_2 = value;
+	}
+
+	inline static int32_t get_offset_of_inst_int_3() { return static_cast<int32_t>(offsetof(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676, ___inst_int_3)); }
+	inline int32_t get_inst_int_3() const { return ___inst_int_3; }
+	inline int32_t* get_address_of_inst_int_3() { return &___inst_int_3; }
+	inline void set_inst_int_3(int32_t value)
+	{
+		___inst_int_3 = value;
+	}
+
+	inline static int32_t get_offset_of_inst_long_4() { return static_cast<int32_t>(offsetof(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676, ___inst_long_4)); }
+	inline int64_t get_inst_long_4() const { return ___inst_long_4; }
+	inline int64_t* get_address_of_inst_long_4() { return &___inst_long_4; }
+	inline void set_inst_long_4(int64_t value)
+	{
+		___inst_long_4 = value;
+	}
+
+	inline static int32_t get_offset_of_inst_object_5() { return static_cast<int32_t>(offsetof(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676, ___inst_object_5)); }
+	inline RuntimeObject* get_inst_object_5() const { return ___inst_object_5; }
+	inline RuntimeObject** get_address_of_inst_object_5() { return &___inst_object_5; }
+	inline void set_inst_object_5(RuntimeObject* value)
+	{
+		___inst_object_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___inst_object_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_inst_string_6() { return static_cast<int32_t>(offsetof(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676, ___inst_string_6)); }
+	inline String_t* get_inst_string_6() const { return ___inst_string_6; }
+	inline String_t** get_address_of_inst_string_6() { return &___inst_string_6; }
+	inline void set_inst_string_6(String_t* value)
+	{
+		___inst_string_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___inst_string_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_json_7() { return static_cast<int32_t>(offsetof(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676, ___json_7)); }
+	inline String_t* get_json_7() const { return ___json_7; }
+	inline String_t** get_address_of_json_7() { return &___json_7; }
+	inline void set_json_7(String_t* value)
+	{
+		___json_7 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___json_7), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_type_8() { return static_cast<int32_t>(offsetof(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676, ___type_8)); }
+	inline int32_t get_type_8() const { return ___type_8; }
+	inline int32_t* get_address_of_type_8() { return &___type_8; }
+	inline void set_type_8(int32_t value)
+	{
+		___type_8 = value;
+	}
+
+	inline static int32_t get_offset_of_object_list_9() { return static_cast<int32_t>(offsetof(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676, ___object_list_9)); }
+	inline RuntimeObject* get_object_list_9() const { return ___object_list_9; }
+	inline RuntimeObject** get_address_of_object_list_9() { return &___object_list_9; }
+	inline void set_object_list_9(RuntimeObject* value)
+	{
+		___object_list_9 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___object_list_9), (void*)value);
+	}
+};
+
+
+// LitJson.JsonReader
+struct  JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69  : public RuntimeObject
+{
+public:
+	// System.Collections.Generic.Stack`1<System.Int32> LitJson.JsonReader::automaton_stack
+	Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * ___automaton_stack_1;
+	// System.Int32 LitJson.JsonReader::current_input
+	int32_t ___current_input_2;
+	// System.Int32 LitJson.JsonReader::current_symbol
+	int32_t ___current_symbol_3;
+	// System.Boolean LitJson.JsonReader::end_of_json
+	bool ___end_of_json_4;
+	// System.Boolean LitJson.JsonReader::end_of_input
+	bool ___end_of_input_5;
+	// LitJson.Lexer LitJson.JsonReader::lexer
+	Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * ___lexer_6;
+	// System.Boolean LitJson.JsonReader::parser_in_string
+	bool ___parser_in_string_7;
+	// System.Boolean LitJson.JsonReader::parser_return
+	bool ___parser_return_8;
+	// System.Boolean LitJson.JsonReader::read_started
+	bool ___read_started_9;
+	// System.IO.TextReader LitJson.JsonReader::reader
+	TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * ___reader_10;
+	// System.Boolean LitJson.JsonReader::reader_is_owned
+	bool ___reader_is_owned_11;
+	// System.Boolean LitJson.JsonReader::skip_non_members
+	bool ___skip_non_members_12;
+	// System.Object LitJson.JsonReader::token_value
+	RuntimeObject * ___token_value_13;
+	// LitJson.JsonToken LitJson.JsonReader::token
+	int32_t ___token_14;
+
+public:
+	inline static int32_t get_offset_of_automaton_stack_1() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___automaton_stack_1)); }
+	inline Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * get_automaton_stack_1() const { return ___automaton_stack_1; }
+	inline Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 ** get_address_of_automaton_stack_1() { return &___automaton_stack_1; }
+	inline void set_automaton_stack_1(Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * value)
+	{
+		___automaton_stack_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___automaton_stack_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_current_input_2() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___current_input_2)); }
+	inline int32_t get_current_input_2() const { return ___current_input_2; }
+	inline int32_t* get_address_of_current_input_2() { return &___current_input_2; }
+	inline void set_current_input_2(int32_t value)
+	{
+		___current_input_2 = value;
+	}
+
+	inline static int32_t get_offset_of_current_symbol_3() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___current_symbol_3)); }
+	inline int32_t get_current_symbol_3() const { return ___current_symbol_3; }
+	inline int32_t* get_address_of_current_symbol_3() { return &___current_symbol_3; }
+	inline void set_current_symbol_3(int32_t value)
+	{
+		___current_symbol_3 = value;
+	}
+
+	inline static int32_t get_offset_of_end_of_json_4() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___end_of_json_4)); }
+	inline bool get_end_of_json_4() const { return ___end_of_json_4; }
+	inline bool* get_address_of_end_of_json_4() { return &___end_of_json_4; }
+	inline void set_end_of_json_4(bool value)
+	{
+		___end_of_json_4 = value;
+	}
+
+	inline static int32_t get_offset_of_end_of_input_5() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___end_of_input_5)); }
+	inline bool get_end_of_input_5() const { return ___end_of_input_5; }
+	inline bool* get_address_of_end_of_input_5() { return &___end_of_input_5; }
+	inline void set_end_of_input_5(bool value)
+	{
+		___end_of_input_5 = value;
+	}
+
+	inline static int32_t get_offset_of_lexer_6() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___lexer_6)); }
+	inline Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * get_lexer_6() const { return ___lexer_6; }
+	inline Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C ** get_address_of_lexer_6() { return &___lexer_6; }
+	inline void set_lexer_6(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * value)
+	{
+		___lexer_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___lexer_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_parser_in_string_7() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___parser_in_string_7)); }
+	inline bool get_parser_in_string_7() const { return ___parser_in_string_7; }
+	inline bool* get_address_of_parser_in_string_7() { return &___parser_in_string_7; }
+	inline void set_parser_in_string_7(bool value)
+	{
+		___parser_in_string_7 = value;
+	}
+
+	inline static int32_t get_offset_of_parser_return_8() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___parser_return_8)); }
+	inline bool get_parser_return_8() const { return ___parser_return_8; }
+	inline bool* get_address_of_parser_return_8() { return &___parser_return_8; }
+	inline void set_parser_return_8(bool value)
+	{
+		___parser_return_8 = value;
+	}
+
+	inline static int32_t get_offset_of_read_started_9() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___read_started_9)); }
+	inline bool get_read_started_9() const { return ___read_started_9; }
+	inline bool* get_address_of_read_started_9() { return &___read_started_9; }
+	inline void set_read_started_9(bool value)
+	{
+		___read_started_9 = value;
+	}
+
+	inline static int32_t get_offset_of_reader_10() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___reader_10)); }
+	inline TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * get_reader_10() const { return ___reader_10; }
+	inline TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A ** get_address_of_reader_10() { return &___reader_10; }
+	inline void set_reader_10(TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * value)
+	{
+		___reader_10 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___reader_10), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_reader_is_owned_11() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___reader_is_owned_11)); }
+	inline bool get_reader_is_owned_11() const { return ___reader_is_owned_11; }
+	inline bool* get_address_of_reader_is_owned_11() { return &___reader_is_owned_11; }
+	inline void set_reader_is_owned_11(bool value)
+	{
+		___reader_is_owned_11 = value;
+	}
+
+	inline static int32_t get_offset_of_skip_non_members_12() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___skip_non_members_12)); }
+	inline bool get_skip_non_members_12() const { return ___skip_non_members_12; }
+	inline bool* get_address_of_skip_non_members_12() { return &___skip_non_members_12; }
+	inline void set_skip_non_members_12(bool value)
+	{
+		___skip_non_members_12 = value;
+	}
+
+	inline static int32_t get_offset_of_token_value_13() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___token_value_13)); }
+	inline RuntimeObject * get_token_value_13() const { return ___token_value_13; }
+	inline RuntimeObject ** get_address_of_token_value_13() { return &___token_value_13; }
+	inline void set_token_value_13(RuntimeObject * value)
+	{
+		___token_value_13 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___token_value_13), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_token_14() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69, ___token_14)); }
+	inline int32_t get_token_14() const { return ___token_14; }
+	inline int32_t* get_address_of_token_14() { return &___token_14; }
+	inline void set_token_14(int32_t value)
+	{
+		___token_14 = value;
+	}
+};
+
+struct JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69_StaticFields
+{
+public:
+	// System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>> LitJson.JsonReader::parse_table
+	RuntimeObject* ___parse_table_0;
+
+public:
+	inline static int32_t get_offset_of_parse_table_0() { return static_cast<int32_t>(offsetof(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69_StaticFields, ___parse_table_0)); }
+	inline RuntimeObject* get_parse_table_0() const { return ___parse_table_0; }
+	inline RuntimeObject** get_address_of_parse_table_0() { return &___parse_table_0; }
+	inline void set_parse_table_0(RuntimeObject* value)
+	{
+		___parse_table_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___parse_table_0), (void*)value);
+	}
+};
+
+
+// System.ApplicationException
+struct  ApplicationException_t664823C3E0D3E1E7C7FA1C0DB4E19E98E9811C74  : public Exception_t
+{
+public:
+
+public:
+};
+
+
+// System.Globalization.NumberFormatInfo
+struct  NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8  : public RuntimeObject
+{
+public:
+	// System.Int32[] System.Globalization.NumberFormatInfo::numberGroupSizes
+	Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* ___numberGroupSizes_1;
+	// System.Int32[] System.Globalization.NumberFormatInfo::currencyGroupSizes
+	Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* ___currencyGroupSizes_2;
+	// System.Int32[] System.Globalization.NumberFormatInfo::percentGroupSizes
+	Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* ___percentGroupSizes_3;
+	// System.String System.Globalization.NumberFormatInfo::positiveSign
+	String_t* ___positiveSign_4;
+	// System.String System.Globalization.NumberFormatInfo::negativeSign
+	String_t* ___negativeSign_5;
+	// System.String System.Globalization.NumberFormatInfo::numberDecimalSeparator
+	String_t* ___numberDecimalSeparator_6;
+	// System.String System.Globalization.NumberFormatInfo::numberGroupSeparator
+	String_t* ___numberGroupSeparator_7;
+	// System.String System.Globalization.NumberFormatInfo::currencyGroupSeparator
+	String_t* ___currencyGroupSeparator_8;
+	// System.String System.Globalization.NumberFormatInfo::currencyDecimalSeparator
+	String_t* ___currencyDecimalSeparator_9;
+	// System.String System.Globalization.NumberFormatInfo::currencySymbol
+	String_t* ___currencySymbol_10;
+	// System.String System.Globalization.NumberFormatInfo::ansiCurrencySymbol
+	String_t* ___ansiCurrencySymbol_11;
+	// System.String System.Globalization.NumberFormatInfo::nanSymbol
+	String_t* ___nanSymbol_12;
+	// System.String System.Globalization.NumberFormatInfo::positiveInfinitySymbol
+	String_t* ___positiveInfinitySymbol_13;
+	// System.String System.Globalization.NumberFormatInfo::negativeInfinitySymbol
+	String_t* ___negativeInfinitySymbol_14;
+	// System.String System.Globalization.NumberFormatInfo::percentDecimalSeparator
+	String_t* ___percentDecimalSeparator_15;
+	// System.String System.Globalization.NumberFormatInfo::percentGroupSeparator
+	String_t* ___percentGroupSeparator_16;
+	// System.String System.Globalization.NumberFormatInfo::percentSymbol
+	String_t* ___percentSymbol_17;
+	// System.String System.Globalization.NumberFormatInfo::perMilleSymbol
+	String_t* ___perMilleSymbol_18;
+	// System.String[] System.Globalization.NumberFormatInfo::nativeDigits
+	StringU5BU5D_t933FB07893230EA91C40FF900D5400665E87B14E* ___nativeDigits_19;
+	// System.Int32 System.Globalization.NumberFormatInfo::m_dataItem
+	int32_t ___m_dataItem_20;
+	// System.Int32 System.Globalization.NumberFormatInfo::numberDecimalDigits
+	int32_t ___numberDecimalDigits_21;
+	// System.Int32 System.Globalization.NumberFormatInfo::currencyDecimalDigits
+	int32_t ___currencyDecimalDigits_22;
+	// System.Int32 System.Globalization.NumberFormatInfo::currencyPositivePattern
+	int32_t ___currencyPositivePattern_23;
+	// System.Int32 System.Globalization.NumberFormatInfo::currencyNegativePattern
+	int32_t ___currencyNegativePattern_24;
+	// System.Int32 System.Globalization.NumberFormatInfo::numberNegativePattern
+	int32_t ___numberNegativePattern_25;
+	// System.Int32 System.Globalization.NumberFormatInfo::percentPositivePattern
+	int32_t ___percentPositivePattern_26;
+	// System.Int32 System.Globalization.NumberFormatInfo::percentNegativePattern
+	int32_t ___percentNegativePattern_27;
+	// System.Int32 System.Globalization.NumberFormatInfo::percentDecimalDigits
+	int32_t ___percentDecimalDigits_28;
+	// System.Int32 System.Globalization.NumberFormatInfo::digitSubstitution
+	int32_t ___digitSubstitution_29;
+	// System.Boolean System.Globalization.NumberFormatInfo::isReadOnly
+	bool ___isReadOnly_30;
+	// System.Boolean System.Globalization.NumberFormatInfo::m_useUserOverride
+	bool ___m_useUserOverride_31;
+	// System.Boolean System.Globalization.NumberFormatInfo::m_isInvariant
+	bool ___m_isInvariant_32;
+	// System.Boolean System.Globalization.NumberFormatInfo::validForParseAsNumber
+	bool ___validForParseAsNumber_33;
+	// System.Boolean System.Globalization.NumberFormatInfo::validForParseAsCurrency
+	bool ___validForParseAsCurrency_34;
+
+public:
+	inline static int32_t get_offset_of_numberGroupSizes_1() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___numberGroupSizes_1)); }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* get_numberGroupSizes_1() const { return ___numberGroupSizes_1; }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** get_address_of_numberGroupSizes_1() { return &___numberGroupSizes_1; }
+	inline void set_numberGroupSizes_1(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* value)
+	{
+		___numberGroupSizes_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___numberGroupSizes_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_currencyGroupSizes_2() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___currencyGroupSizes_2)); }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* get_currencyGroupSizes_2() const { return ___currencyGroupSizes_2; }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** get_address_of_currencyGroupSizes_2() { return &___currencyGroupSizes_2; }
+	inline void set_currencyGroupSizes_2(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* value)
+	{
+		___currencyGroupSizes_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___currencyGroupSizes_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_percentGroupSizes_3() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___percentGroupSizes_3)); }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* get_percentGroupSizes_3() const { return ___percentGroupSizes_3; }
+	inline Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** get_address_of_percentGroupSizes_3() { return &___percentGroupSizes_3; }
+	inline void set_percentGroupSizes_3(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* value)
+	{
+		___percentGroupSizes_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___percentGroupSizes_3), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_positiveSign_4() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___positiveSign_4)); }
+	inline String_t* get_positiveSign_4() const { return ___positiveSign_4; }
+	inline String_t** get_address_of_positiveSign_4() { return &___positiveSign_4; }
+	inline void set_positiveSign_4(String_t* value)
+	{
+		___positiveSign_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___positiveSign_4), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_negativeSign_5() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___negativeSign_5)); }
+	inline String_t* get_negativeSign_5() const { return ___negativeSign_5; }
+	inline String_t** get_address_of_negativeSign_5() { return &___negativeSign_5; }
+	inline void set_negativeSign_5(String_t* value)
+	{
+		___negativeSign_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___negativeSign_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_numberDecimalSeparator_6() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___numberDecimalSeparator_6)); }
+	inline String_t* get_numberDecimalSeparator_6() const { return ___numberDecimalSeparator_6; }
+	inline String_t** get_address_of_numberDecimalSeparator_6() { return &___numberDecimalSeparator_6; }
+	inline void set_numberDecimalSeparator_6(String_t* value)
+	{
+		___numberDecimalSeparator_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___numberDecimalSeparator_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_numberGroupSeparator_7() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___numberGroupSeparator_7)); }
+	inline String_t* get_numberGroupSeparator_7() const { return ___numberGroupSeparator_7; }
+	inline String_t** get_address_of_numberGroupSeparator_7() { return &___numberGroupSeparator_7; }
+	inline void set_numberGroupSeparator_7(String_t* value)
+	{
+		___numberGroupSeparator_7 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___numberGroupSeparator_7), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_currencyGroupSeparator_8() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___currencyGroupSeparator_8)); }
+	inline String_t* get_currencyGroupSeparator_8() const { return ___currencyGroupSeparator_8; }
+	inline String_t** get_address_of_currencyGroupSeparator_8() { return &___currencyGroupSeparator_8; }
+	inline void set_currencyGroupSeparator_8(String_t* value)
+	{
+		___currencyGroupSeparator_8 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___currencyGroupSeparator_8), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_currencyDecimalSeparator_9() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___currencyDecimalSeparator_9)); }
+	inline String_t* get_currencyDecimalSeparator_9() const { return ___currencyDecimalSeparator_9; }
+	inline String_t** get_address_of_currencyDecimalSeparator_9() { return &___currencyDecimalSeparator_9; }
+	inline void set_currencyDecimalSeparator_9(String_t* value)
+	{
+		___currencyDecimalSeparator_9 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___currencyDecimalSeparator_9), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_currencySymbol_10() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___currencySymbol_10)); }
+	inline String_t* get_currencySymbol_10() const { return ___currencySymbol_10; }
+	inline String_t** get_address_of_currencySymbol_10() { return &___currencySymbol_10; }
+	inline void set_currencySymbol_10(String_t* value)
+	{
+		___currencySymbol_10 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___currencySymbol_10), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_ansiCurrencySymbol_11() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___ansiCurrencySymbol_11)); }
+	inline String_t* get_ansiCurrencySymbol_11() const { return ___ansiCurrencySymbol_11; }
+	inline String_t** get_address_of_ansiCurrencySymbol_11() { return &___ansiCurrencySymbol_11; }
+	inline void set_ansiCurrencySymbol_11(String_t* value)
+	{
+		___ansiCurrencySymbol_11 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___ansiCurrencySymbol_11), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_nanSymbol_12() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___nanSymbol_12)); }
+	inline String_t* get_nanSymbol_12() const { return ___nanSymbol_12; }
+	inline String_t** get_address_of_nanSymbol_12() { return &___nanSymbol_12; }
+	inline void set_nanSymbol_12(String_t* value)
+	{
+		___nanSymbol_12 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___nanSymbol_12), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_positiveInfinitySymbol_13() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___positiveInfinitySymbol_13)); }
+	inline String_t* get_positiveInfinitySymbol_13() const { return ___positiveInfinitySymbol_13; }
+	inline String_t** get_address_of_positiveInfinitySymbol_13() { return &___positiveInfinitySymbol_13; }
+	inline void set_positiveInfinitySymbol_13(String_t* value)
+	{
+		___positiveInfinitySymbol_13 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___positiveInfinitySymbol_13), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_negativeInfinitySymbol_14() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___negativeInfinitySymbol_14)); }
+	inline String_t* get_negativeInfinitySymbol_14() const { return ___negativeInfinitySymbol_14; }
+	inline String_t** get_address_of_negativeInfinitySymbol_14() { return &___negativeInfinitySymbol_14; }
+	inline void set_negativeInfinitySymbol_14(String_t* value)
+	{
+		___negativeInfinitySymbol_14 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___negativeInfinitySymbol_14), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_percentDecimalSeparator_15() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___percentDecimalSeparator_15)); }
+	inline String_t* get_percentDecimalSeparator_15() const { return ___percentDecimalSeparator_15; }
+	inline String_t** get_address_of_percentDecimalSeparator_15() { return &___percentDecimalSeparator_15; }
+	inline void set_percentDecimalSeparator_15(String_t* value)
+	{
+		___percentDecimalSeparator_15 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___percentDecimalSeparator_15), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_percentGroupSeparator_16() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___percentGroupSeparator_16)); }
+	inline String_t* get_percentGroupSeparator_16() const { return ___percentGroupSeparator_16; }
+	inline String_t** get_address_of_percentGroupSeparator_16() { return &___percentGroupSeparator_16; }
+	inline void set_percentGroupSeparator_16(String_t* value)
+	{
+		___percentGroupSeparator_16 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___percentGroupSeparator_16), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_percentSymbol_17() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___percentSymbol_17)); }
+	inline String_t* get_percentSymbol_17() const { return ___percentSymbol_17; }
+	inline String_t** get_address_of_percentSymbol_17() { return &___percentSymbol_17; }
+	inline void set_percentSymbol_17(String_t* value)
+	{
+		___percentSymbol_17 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___percentSymbol_17), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_perMilleSymbol_18() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___perMilleSymbol_18)); }
+	inline String_t* get_perMilleSymbol_18() const { return ___perMilleSymbol_18; }
+	inline String_t** get_address_of_perMilleSymbol_18() { return &___perMilleSymbol_18; }
+	inline void set_perMilleSymbol_18(String_t* value)
+	{
+		___perMilleSymbol_18 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___perMilleSymbol_18), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_nativeDigits_19() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___nativeDigits_19)); }
+	inline StringU5BU5D_t933FB07893230EA91C40FF900D5400665E87B14E* get_nativeDigits_19() const { return ___nativeDigits_19; }
+	inline StringU5BU5D_t933FB07893230EA91C40FF900D5400665E87B14E** get_address_of_nativeDigits_19() { return &___nativeDigits_19; }
+	inline void set_nativeDigits_19(StringU5BU5D_t933FB07893230EA91C40FF900D5400665E87B14E* value)
+	{
+		___nativeDigits_19 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___nativeDigits_19), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_dataItem_20() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___m_dataItem_20)); }
+	inline int32_t get_m_dataItem_20() const { return ___m_dataItem_20; }
+	inline int32_t* get_address_of_m_dataItem_20() { return &___m_dataItem_20; }
+	inline void set_m_dataItem_20(int32_t value)
+	{
+		___m_dataItem_20 = value;
+	}
+
+	inline static int32_t get_offset_of_numberDecimalDigits_21() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___numberDecimalDigits_21)); }
+	inline int32_t get_numberDecimalDigits_21() const { return ___numberDecimalDigits_21; }
+	inline int32_t* get_address_of_numberDecimalDigits_21() { return &___numberDecimalDigits_21; }
+	inline void set_numberDecimalDigits_21(int32_t value)
+	{
+		___numberDecimalDigits_21 = value;
+	}
+
+	inline static int32_t get_offset_of_currencyDecimalDigits_22() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___currencyDecimalDigits_22)); }
+	inline int32_t get_currencyDecimalDigits_22() const { return ___currencyDecimalDigits_22; }
+	inline int32_t* get_address_of_currencyDecimalDigits_22() { return &___currencyDecimalDigits_22; }
+	inline void set_currencyDecimalDigits_22(int32_t value)
+	{
+		___currencyDecimalDigits_22 = value;
+	}
+
+	inline static int32_t get_offset_of_currencyPositivePattern_23() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___currencyPositivePattern_23)); }
+	inline int32_t get_currencyPositivePattern_23() const { return ___currencyPositivePattern_23; }
+	inline int32_t* get_address_of_currencyPositivePattern_23() { return &___currencyPositivePattern_23; }
+	inline void set_currencyPositivePattern_23(int32_t value)
+	{
+		___currencyPositivePattern_23 = value;
+	}
+
+	inline static int32_t get_offset_of_currencyNegativePattern_24() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___currencyNegativePattern_24)); }
+	inline int32_t get_currencyNegativePattern_24() const { return ___currencyNegativePattern_24; }
+	inline int32_t* get_address_of_currencyNegativePattern_24() { return &___currencyNegativePattern_24; }
+	inline void set_currencyNegativePattern_24(int32_t value)
+	{
+		___currencyNegativePattern_24 = value;
+	}
+
+	inline static int32_t get_offset_of_numberNegativePattern_25() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___numberNegativePattern_25)); }
+	inline int32_t get_numberNegativePattern_25() const { return ___numberNegativePattern_25; }
+	inline int32_t* get_address_of_numberNegativePattern_25() { return &___numberNegativePattern_25; }
+	inline void set_numberNegativePattern_25(int32_t value)
+	{
+		___numberNegativePattern_25 = value;
+	}
+
+	inline static int32_t get_offset_of_percentPositivePattern_26() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___percentPositivePattern_26)); }
+	inline int32_t get_percentPositivePattern_26() const { return ___percentPositivePattern_26; }
+	inline int32_t* get_address_of_percentPositivePattern_26() { return &___percentPositivePattern_26; }
+	inline void set_percentPositivePattern_26(int32_t value)
+	{
+		___percentPositivePattern_26 = value;
+	}
+
+	inline static int32_t get_offset_of_percentNegativePattern_27() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___percentNegativePattern_27)); }
+	inline int32_t get_percentNegativePattern_27() const { return ___percentNegativePattern_27; }
+	inline int32_t* get_address_of_percentNegativePattern_27() { return &___percentNegativePattern_27; }
+	inline void set_percentNegativePattern_27(int32_t value)
+	{
+		___percentNegativePattern_27 = value;
+	}
+
+	inline static int32_t get_offset_of_percentDecimalDigits_28() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___percentDecimalDigits_28)); }
+	inline int32_t get_percentDecimalDigits_28() const { return ___percentDecimalDigits_28; }
+	inline int32_t* get_address_of_percentDecimalDigits_28() { return &___percentDecimalDigits_28; }
+	inline void set_percentDecimalDigits_28(int32_t value)
+	{
+		___percentDecimalDigits_28 = value;
+	}
+
+	inline static int32_t get_offset_of_digitSubstitution_29() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___digitSubstitution_29)); }
+	inline int32_t get_digitSubstitution_29() const { return ___digitSubstitution_29; }
+	inline int32_t* get_address_of_digitSubstitution_29() { return &___digitSubstitution_29; }
+	inline void set_digitSubstitution_29(int32_t value)
+	{
+		___digitSubstitution_29 = value;
+	}
+
+	inline static int32_t get_offset_of_isReadOnly_30() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___isReadOnly_30)); }
+	inline bool get_isReadOnly_30() const { return ___isReadOnly_30; }
+	inline bool* get_address_of_isReadOnly_30() { return &___isReadOnly_30; }
+	inline void set_isReadOnly_30(bool value)
+	{
+		___isReadOnly_30 = value;
+	}
+
+	inline static int32_t get_offset_of_m_useUserOverride_31() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___m_useUserOverride_31)); }
+	inline bool get_m_useUserOverride_31() const { return ___m_useUserOverride_31; }
+	inline bool* get_address_of_m_useUserOverride_31() { return &___m_useUserOverride_31; }
+	inline void set_m_useUserOverride_31(bool value)
+	{
+		___m_useUserOverride_31 = value;
+	}
+
+	inline static int32_t get_offset_of_m_isInvariant_32() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___m_isInvariant_32)); }
+	inline bool get_m_isInvariant_32() const { return ___m_isInvariant_32; }
+	inline bool* get_address_of_m_isInvariant_32() { return &___m_isInvariant_32; }
+	inline void set_m_isInvariant_32(bool value)
+	{
+		___m_isInvariant_32 = value;
+	}
+
+	inline static int32_t get_offset_of_validForParseAsNumber_33() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___validForParseAsNumber_33)); }
+	inline bool get_validForParseAsNumber_33() const { return ___validForParseAsNumber_33; }
+	inline bool* get_address_of_validForParseAsNumber_33() { return &___validForParseAsNumber_33; }
+	inline void set_validForParseAsNumber_33(bool value)
+	{
+		___validForParseAsNumber_33 = value;
+	}
+
+	inline static int32_t get_offset_of_validForParseAsCurrency_34() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8, ___validForParseAsCurrency_34)); }
+	inline bool get_validForParseAsCurrency_34() const { return ___validForParseAsCurrency_34; }
+	inline bool* get_address_of_validForParseAsCurrency_34() { return &___validForParseAsCurrency_34; }
+	inline void set_validForParseAsCurrency_34(bool value)
+	{
+		___validForParseAsCurrency_34 = value;
+	}
+};
+
+struct NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8_StaticFields
+{
+public:
+	// System.Globalization.NumberFormatInfo modreq(System.Runtime.CompilerServices.IsVolatile) System.Globalization.NumberFormatInfo::invariantInfo
+	NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * ___invariantInfo_0;
+
+public:
+	inline static int32_t get_offset_of_invariantInfo_0() { return static_cast<int32_t>(offsetof(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8_StaticFields, ___invariantInfo_0)); }
+	inline NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * get_invariantInfo_0() const { return ___invariantInfo_0; }
+	inline NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 ** get_address_of_invariantInfo_0() { return &___invariantInfo_0; }
+	inline void set_invariantInfo_0(NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * value)
+	{
+		___invariantInfo_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___invariantInfo_0), (void*)value);
+	}
+};
+
+
+// System.MulticastDelegate
+struct  MulticastDelegate_t  : public Delegate_t
+{
+public:
+	// System.Delegate[] System.MulticastDelegate::delegates
+	DelegateU5BU5D_tDFCDEE2A6322F96C0FE49AF47E9ADB8C4B294E86* ___delegates_11;
+
+public:
+	inline static int32_t get_offset_of_delegates_11() { return static_cast<int32_t>(offsetof(MulticastDelegate_t, ___delegates_11)); }
+	inline DelegateU5BU5D_tDFCDEE2A6322F96C0FE49AF47E9ADB8C4B294E86* get_delegates_11() const { return ___delegates_11; }
+	inline DelegateU5BU5D_tDFCDEE2A6322F96C0FE49AF47E9ADB8C4B294E86** get_address_of_delegates_11() { return &___delegates_11; }
+	inline void set_delegates_11(DelegateU5BU5D_tDFCDEE2A6322F96C0FE49AF47E9ADB8C4B294E86* value)
+	{
+		___delegates_11 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___delegates_11), (void*)value);
+	}
+};
+
+// Native definition for P/Invoke marshalling of System.MulticastDelegate
+struct MulticastDelegate_t_marshaled_pinvoke : public Delegate_t_marshaled_pinvoke
+{
+	Delegate_t_marshaled_pinvoke** ___delegates_11;
+};
+// Native definition for COM marshalling of System.MulticastDelegate
+struct MulticastDelegate_t_marshaled_com : public Delegate_t_marshaled_com
+{
+	Delegate_t_marshaled_com** ___delegates_11;
+};
+
+// System.SystemException
+struct  SystemException_t5380468142AA850BE4A341D7AF3EAB9C78746782  : public Exception_t
+{
+public:
+
+public:
+};
+
+
+// System.Type
+struct  Type_t  : public MemberInfo_t
+{
+public:
+	// System.RuntimeTypeHandle System.Type::_impl
+	RuntimeTypeHandle_t7B542280A22F0EC4EAC2061C29178845847A8B2D  ____impl_9;
+
+public:
+	inline static int32_t get_offset_of__impl_9() { return static_cast<int32_t>(offsetof(Type_t, ____impl_9)); }
+	inline RuntimeTypeHandle_t7B542280A22F0EC4EAC2061C29178845847A8B2D  get__impl_9() const { return ____impl_9; }
+	inline RuntimeTypeHandle_t7B542280A22F0EC4EAC2061C29178845847A8B2D * get_address_of__impl_9() { return &____impl_9; }
+	inline void set__impl_9(RuntimeTypeHandle_t7B542280A22F0EC4EAC2061C29178845847A8B2D  value)
+	{
+		____impl_9 = value;
+	}
+};
+
+struct Type_t_StaticFields
+{
+public:
+	// System.Reflection.MemberFilter System.Type::FilterAttribute
+	MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 * ___FilterAttribute_0;
+	// System.Reflection.MemberFilter System.Type::FilterName
+	MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 * ___FilterName_1;
+	// System.Reflection.MemberFilter System.Type::FilterNameIgnoreCase
+	MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 * ___FilterNameIgnoreCase_2;
+	// System.Object System.Type::Missing
+	RuntimeObject * ___Missing_3;
+	// System.Char System.Type::Delimiter
+	Il2CppChar ___Delimiter_4;
+	// System.Type[] System.Type::EmptyTypes
+	TypeU5BU5D_t7FE623A666B49176DE123306221193E888A12F5F* ___EmptyTypes_5;
+	// System.Reflection.Binder System.Type::defaultBinder
+	Binder_t4D5CB06963501D32847C057B57157D6DC49CA759 * ___defaultBinder_6;
+
+public:
+	inline static int32_t get_offset_of_FilterAttribute_0() { return static_cast<int32_t>(offsetof(Type_t_StaticFields, ___FilterAttribute_0)); }
+	inline MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 * get_FilterAttribute_0() const { return ___FilterAttribute_0; }
+	inline MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 ** get_address_of_FilterAttribute_0() { return &___FilterAttribute_0; }
+	inline void set_FilterAttribute_0(MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 * value)
+	{
+		___FilterAttribute_0 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___FilterAttribute_0), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_FilterName_1() { return static_cast<int32_t>(offsetof(Type_t_StaticFields, ___FilterName_1)); }
+	inline MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 * get_FilterName_1() const { return ___FilterName_1; }
+	inline MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 ** get_address_of_FilterName_1() { return &___FilterName_1; }
+	inline void set_FilterName_1(MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 * value)
+	{
+		___FilterName_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___FilterName_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_FilterNameIgnoreCase_2() { return static_cast<int32_t>(offsetof(Type_t_StaticFields, ___FilterNameIgnoreCase_2)); }
+	inline MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 * get_FilterNameIgnoreCase_2() const { return ___FilterNameIgnoreCase_2; }
+	inline MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 ** get_address_of_FilterNameIgnoreCase_2() { return &___FilterNameIgnoreCase_2; }
+	inline void set_FilterNameIgnoreCase_2(MemberFilter_t25C1BD92C42BE94426E300787C13C452CB89B381 * value)
+	{
+		___FilterNameIgnoreCase_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___FilterNameIgnoreCase_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_Missing_3() { return static_cast<int32_t>(offsetof(Type_t_StaticFields, ___Missing_3)); }
+	inline RuntimeObject * get_Missing_3() const { return ___Missing_3; }
+	inline RuntimeObject ** get_address_of_Missing_3() { return &___Missing_3; }
+	inline void set_Missing_3(RuntimeObject * value)
+	{
+		___Missing_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___Missing_3), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_Delimiter_4() { return static_cast<int32_t>(offsetof(Type_t_StaticFields, ___Delimiter_4)); }
+	inline Il2CppChar get_Delimiter_4() const { return ___Delimiter_4; }
+	inline Il2CppChar* get_address_of_Delimiter_4() { return &___Delimiter_4; }
+	inline void set_Delimiter_4(Il2CppChar value)
+	{
+		___Delimiter_4 = value;
+	}
+
+	inline static int32_t get_offset_of_EmptyTypes_5() { return static_cast<int32_t>(offsetof(Type_t_StaticFields, ___EmptyTypes_5)); }
+	inline TypeU5BU5D_t7FE623A666B49176DE123306221193E888A12F5F* get_EmptyTypes_5() const { return ___EmptyTypes_5; }
+	inline TypeU5BU5D_t7FE623A666B49176DE123306221193E888A12F5F** get_address_of_EmptyTypes_5() { return &___EmptyTypes_5; }
+	inline void set_EmptyTypes_5(TypeU5BU5D_t7FE623A666B49176DE123306221193E888A12F5F* value)
+	{
+		___EmptyTypes_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___EmptyTypes_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_defaultBinder_6() { return static_cast<int32_t>(offsetof(Type_t_StaticFields, ___defaultBinder_6)); }
+	inline Binder_t4D5CB06963501D32847C057B57157D6DC49CA759 * get_defaultBinder_6() const { return ___defaultBinder_6; }
+	inline Binder_t4D5CB06963501D32847C057B57157D6DC49CA759 ** get_address_of_defaultBinder_6() { return &___defaultBinder_6; }
+	inline void set_defaultBinder_6(Binder_t4D5CB06963501D32847C057B57157D6DC49CA759 * value)
+	{
+		___defaultBinder_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___defaultBinder_6), (void*)value);
+	}
+};
+
+
+// UnityEngine.Component
+struct  Component_t05064EF382ABCAF4B8C94F8A350EA85184C26621  : public Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0
+{
+public:
+
+public:
+};
+
+
+// UnityEngine.GameObject
+struct  GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F  : public Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0
+{
+public:
+
+public:
+};
+
+
+// UnityEngine.UI.Navigation
+struct  Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07 
+{
+public:
+	// UnityEngine.UI.Navigation_Mode UnityEngine.UI.Navigation::m_Mode
+	int32_t ___m_Mode_0;
+	// UnityEngine.UI.Selectable UnityEngine.UI.Navigation::m_SelectOnUp
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnUp_1;
+	// UnityEngine.UI.Selectable UnityEngine.UI.Navigation::m_SelectOnDown
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnDown_2;
+	// UnityEngine.UI.Selectable UnityEngine.UI.Navigation::m_SelectOnLeft
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnLeft_3;
+	// UnityEngine.UI.Selectable UnityEngine.UI.Navigation::m_SelectOnRight
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnRight_4;
+
+public:
+	inline static int32_t get_offset_of_m_Mode_0() { return static_cast<int32_t>(offsetof(Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07, ___m_Mode_0)); }
+	inline int32_t get_m_Mode_0() const { return ___m_Mode_0; }
+	inline int32_t* get_address_of_m_Mode_0() { return &___m_Mode_0; }
+	inline void set_m_Mode_0(int32_t value)
+	{
+		___m_Mode_0 = value;
+	}
+
+	inline static int32_t get_offset_of_m_SelectOnUp_1() { return static_cast<int32_t>(offsetof(Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07, ___m_SelectOnUp_1)); }
+	inline Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * get_m_SelectOnUp_1() const { return ___m_SelectOnUp_1; }
+	inline Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A ** get_address_of_m_SelectOnUp_1() { return &___m_SelectOnUp_1; }
+	inline void set_m_SelectOnUp_1(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * value)
+	{
+		___m_SelectOnUp_1 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_SelectOnUp_1), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_SelectOnDown_2() { return static_cast<int32_t>(offsetof(Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07, ___m_SelectOnDown_2)); }
+	inline Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * get_m_SelectOnDown_2() const { return ___m_SelectOnDown_2; }
+	inline Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A ** get_address_of_m_SelectOnDown_2() { return &___m_SelectOnDown_2; }
+	inline void set_m_SelectOnDown_2(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * value)
+	{
+		___m_SelectOnDown_2 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_SelectOnDown_2), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_SelectOnLeft_3() { return static_cast<int32_t>(offsetof(Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07, ___m_SelectOnLeft_3)); }
+	inline Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * get_m_SelectOnLeft_3() const { return ___m_SelectOnLeft_3; }
+	inline Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A ** get_address_of_m_SelectOnLeft_3() { return &___m_SelectOnLeft_3; }
+	inline void set_m_SelectOnLeft_3(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * value)
+	{
+		___m_SelectOnLeft_3 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_SelectOnLeft_3), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_SelectOnRight_4() { return static_cast<int32_t>(offsetof(Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07, ___m_SelectOnRight_4)); }
+	inline Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * get_m_SelectOnRight_4() const { return ___m_SelectOnRight_4; }
+	inline Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A ** get_address_of_m_SelectOnRight_4() { return &___m_SelectOnRight_4; }
+	inline void set_m_SelectOnRight_4(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * value)
+	{
+		___m_SelectOnRight_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_SelectOnRight_4), (void*)value);
+	}
+};
+
+// Native definition for P/Invoke marshalling of UnityEngine.UI.Navigation
+struct Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07_marshaled_pinvoke
+{
+	int32_t ___m_Mode_0;
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnUp_1;
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnDown_2;
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnLeft_3;
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnRight_4;
+};
+// Native definition for COM marshalling of UnityEngine.UI.Navigation
+struct Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07_marshaled_com
+{
+	int32_t ___m_Mode_0;
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnUp_1;
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnDown_2;
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnLeft_3;
+	Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * ___m_SelectOnRight_4;
+};
+
+// LitJson.JsonException
+struct  JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5  : public ApplicationException_t664823C3E0D3E1E7C7FA1C0DB4E19E98E9811C74
+{
+public:
+
+public:
+};
+
+
+// LitJson.Lexer_StateHandler
+struct  StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F  : public MulticastDelegate_t
+{
+public:
+
+public:
+};
+
+
+// LitJson.WrapperFactory
+struct  WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494  : public MulticastDelegate_t
+{
+public:
+
+public:
+};
+
+
+// System.Action
+struct  Action_t591D2A86165F896B4B800BB5C25CE18672A55579  : public MulticastDelegate_t
+{
+public:
+
+public:
+};
+
+
+// System.Action`1<System.Single>
+struct  Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB  : public MulticastDelegate_t
+{
+public:
+
+public:
+};
+
+
+// System.ArgumentException
+struct  ArgumentException_tEDCD16F20A09ECE461C3DA766C16EDA8864057D1  : public SystemException_t5380468142AA850BE4A341D7AF3EAB9C78746782
+{
+public:
+	// System.String System.ArgumentException::m_paramName
+	String_t* ___m_paramName_17;
+
+public:
+	inline static int32_t get_offset_of_m_paramName_17() { return static_cast<int32_t>(offsetof(ArgumentException_tEDCD16F20A09ECE461C3DA766C16EDA8864057D1, ___m_paramName_17)); }
+	inline String_t* get_m_paramName_17() const { return ___m_paramName_17; }
+	inline String_t** get_address_of_m_paramName_17() { return &___m_paramName_17; }
+	inline void set_m_paramName_17(String_t* value)
+	{
+		___m_paramName_17 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_paramName_17), (void*)value);
+	}
+};
+
+
+// System.AsyncCallback
+struct  AsyncCallback_t3F3DA3BEDAEE81DD1D24125DF8EB30E85EE14DA4  : public MulticastDelegate_t
+{
+public:
+
+public:
+};
+
+
+// System.Collections.Generic.KeyNotFoundException
+struct  KeyNotFoundException_tC28F8B9E114291001A5D135723673C6F292438E2  : public SystemException_t5380468142AA850BE4A341D7AF3EAB9C78746782
+{
+public:
+
+public:
+};
+
+
+// System.Predicate`1<Timer>
+struct  Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955  : public MulticastDelegate_t
+{
+public:
+
+public:
+};
+
+
+// UnityEngine.Behaviour
+struct  Behaviour_tBDC7E9C3C898AD8348891B82D3E345801D920CA8  : public Component_t05064EF382ABCAF4B8C94F8A350EA85184C26621
+{
+public:
+
+public:
+};
+
+
+// System.ArgumentNullException
+struct  ArgumentNullException_t581DF992B1F3E0EC6EFB30CC5DC43519A79B27AD  : public ArgumentException_tEDCD16F20A09ECE461C3DA766C16EDA8864057D1
+{
+public:
+
+public:
+};
+
+
+// UnityEngine.MonoBehaviour
+struct  MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429  : public Behaviour_tBDC7E9C3C898AD8348891B82D3E345801D920CA8
+{
+public:
+
+public:
+};
+
+
+// Timer_TimerManager
+struct  TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F  : public MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429
+{
+public:
+	// System.Collections.Generic.List`1<Timer> Timer_TimerManager::_timers
+	List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * ____timers_4;
+	// System.Collections.Generic.List`1<Timer> Timer_TimerManager::_timersToAdd
+	List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * ____timersToAdd_5;
+
+public:
+	inline static int32_t get_offset_of__timers_4() { return static_cast<int32_t>(offsetof(TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F, ____timers_4)); }
+	inline List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * get__timers_4() const { return ____timers_4; }
+	inline List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 ** get_address_of__timers_4() { return &____timers_4; }
+	inline void set__timers_4(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * value)
+	{
+		____timers_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____timers_4), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__timersToAdd_5() { return static_cast<int32_t>(offsetof(TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F, ____timersToAdd_5)); }
+	inline List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * get__timersToAdd_5() const { return ____timersToAdd_5; }
+	inline List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 ** get_address_of__timersToAdd_5() { return &____timersToAdd_5; }
+	inline void set__timersToAdd_5(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * value)
+	{
+		____timersToAdd_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____timersToAdd_5), (void*)value);
+	}
+};
+
+
+// UnityEngine.EventSystems.UIBehaviour
+struct  UIBehaviour_t3C3C339CD5677BA7FC27C352FED8B78052A3FE70  : public MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429
+{
+public:
+
+public:
+};
+
+
+// UnityTimer.Examples.TestTimerBehaviour
+struct  TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23  : public MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429
+{
+public:
+	// UnityEngine.UI.InputField UnityTimer.Examples.TestTimerBehaviour::DurationField
+	InputField_t533609195B110760BCFF00B746C87D81969CB005 * ___DurationField_4;
+	// UnityEngine.UI.Button UnityTimer.Examples.TestTimerBehaviour::StartTimerButton
+	Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * ___StartTimerButton_5;
+	// UnityEngine.UI.Button UnityTimer.Examples.TestTimerBehaviour::CancelTimerButton
+	Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * ___CancelTimerButton_6;
+	// UnityEngine.UI.Button UnityTimer.Examples.TestTimerBehaviour::PauseTimerButton
+	Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * ___PauseTimerButton_7;
+	// UnityEngine.UI.Button UnityTimer.Examples.TestTimerBehaviour::ResumeTimerButton
+	Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * ___ResumeTimerButton_8;
+	// UnityEngine.UI.Toggle UnityTimer.Examples.TestTimerBehaviour::IsLoopedToggle
+	Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * ___IsLoopedToggle_9;
+	// UnityEngine.UI.Toggle UnityTimer.Examples.TestTimerBehaviour::UseGameTimeToggle
+	Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * ___UseGameTimeToggle_10;
+	// UnityEngine.UI.Slider UnityTimer.Examples.TestTimerBehaviour::TimescaleSlider
+	Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09 * ___TimescaleSlider_11;
+	// UnityEngine.UI.Text UnityTimer.Examples.TestTimerBehaviour::NeedsRestartText
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___NeedsRestartText_12;
+	// UnityEngine.UI.Text UnityTimer.Examples.TestTimerBehaviour::TimeElapsedText
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___TimeElapsedText_13;
+	// UnityEngine.UI.Text UnityTimer.Examples.TestTimerBehaviour::TimeRemainingText
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___TimeRemainingText_14;
+	// UnityEngine.UI.Text UnityTimer.Examples.TestTimerBehaviour::PercentageCompletedText
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___PercentageCompletedText_15;
+	// UnityEngine.UI.Text UnityTimer.Examples.TestTimerBehaviour::PercentageRemainingText
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___PercentageRemainingText_16;
+	// UnityEngine.UI.Text UnityTimer.Examples.TestTimerBehaviour::NumberOfLoopsText
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___NumberOfLoopsText_17;
+	// UnityEngine.UI.Text UnityTimer.Examples.TestTimerBehaviour::IsCancelledText
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___IsCancelledText_18;
+	// UnityEngine.UI.Text UnityTimer.Examples.TestTimerBehaviour::IsCompletedText
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___IsCompletedText_19;
+	// UnityEngine.UI.Text UnityTimer.Examples.TestTimerBehaviour::IsPausedText
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___IsPausedText_20;
+	// UnityEngine.UI.Text UnityTimer.Examples.TestTimerBehaviour::IsDoneText
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___IsDoneText_21;
+	// UnityEngine.UI.Text UnityTimer.Examples.TestTimerBehaviour::UpdateText
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___UpdateText_22;
+	// System.Int32 UnityTimer.Examples.TestTimerBehaviour::_numLoops
+	int32_t ____numLoops_23;
+	// Timer UnityTimer.Examples.TestTimerBehaviour::_testTimer
+	Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ____testTimer_24;
+
+public:
+	inline static int32_t get_offset_of_DurationField_4() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___DurationField_4)); }
+	inline InputField_t533609195B110760BCFF00B746C87D81969CB005 * get_DurationField_4() const { return ___DurationField_4; }
+	inline InputField_t533609195B110760BCFF00B746C87D81969CB005 ** get_address_of_DurationField_4() { return &___DurationField_4; }
+	inline void set_DurationField_4(InputField_t533609195B110760BCFF00B746C87D81969CB005 * value)
+	{
+		___DurationField_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___DurationField_4), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_StartTimerButton_5() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___StartTimerButton_5)); }
+	inline Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * get_StartTimerButton_5() const { return ___StartTimerButton_5; }
+	inline Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B ** get_address_of_StartTimerButton_5() { return &___StartTimerButton_5; }
+	inline void set_StartTimerButton_5(Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * value)
+	{
+		___StartTimerButton_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___StartTimerButton_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_CancelTimerButton_6() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___CancelTimerButton_6)); }
+	inline Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * get_CancelTimerButton_6() const { return ___CancelTimerButton_6; }
+	inline Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B ** get_address_of_CancelTimerButton_6() { return &___CancelTimerButton_6; }
+	inline void set_CancelTimerButton_6(Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * value)
+	{
+		___CancelTimerButton_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___CancelTimerButton_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_PauseTimerButton_7() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___PauseTimerButton_7)); }
+	inline Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * get_PauseTimerButton_7() const { return ___PauseTimerButton_7; }
+	inline Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B ** get_address_of_PauseTimerButton_7() { return &___PauseTimerButton_7; }
+	inline void set_PauseTimerButton_7(Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * value)
+	{
+		___PauseTimerButton_7 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___PauseTimerButton_7), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_ResumeTimerButton_8() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___ResumeTimerButton_8)); }
+	inline Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * get_ResumeTimerButton_8() const { return ___ResumeTimerButton_8; }
+	inline Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B ** get_address_of_ResumeTimerButton_8() { return &___ResumeTimerButton_8; }
+	inline void set_ResumeTimerButton_8(Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * value)
+	{
+		___ResumeTimerButton_8 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___ResumeTimerButton_8), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_IsLoopedToggle_9() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___IsLoopedToggle_9)); }
+	inline Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * get_IsLoopedToggle_9() const { return ___IsLoopedToggle_9; }
+	inline Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 ** get_address_of_IsLoopedToggle_9() { return &___IsLoopedToggle_9; }
+	inline void set_IsLoopedToggle_9(Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * value)
+	{
+		___IsLoopedToggle_9 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___IsLoopedToggle_9), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_UseGameTimeToggle_10() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___UseGameTimeToggle_10)); }
+	inline Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * get_UseGameTimeToggle_10() const { return ___UseGameTimeToggle_10; }
+	inline Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 ** get_address_of_UseGameTimeToggle_10() { return &___UseGameTimeToggle_10; }
+	inline void set_UseGameTimeToggle_10(Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * value)
+	{
+		___UseGameTimeToggle_10 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___UseGameTimeToggle_10), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_TimescaleSlider_11() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___TimescaleSlider_11)); }
+	inline Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09 * get_TimescaleSlider_11() const { return ___TimescaleSlider_11; }
+	inline Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09 ** get_address_of_TimescaleSlider_11() { return &___TimescaleSlider_11; }
+	inline void set_TimescaleSlider_11(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09 * value)
+	{
+		___TimescaleSlider_11 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___TimescaleSlider_11), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_NeedsRestartText_12() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___NeedsRestartText_12)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_NeedsRestartText_12() const { return ___NeedsRestartText_12; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_NeedsRestartText_12() { return &___NeedsRestartText_12; }
+	inline void set_NeedsRestartText_12(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___NeedsRestartText_12 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___NeedsRestartText_12), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_TimeElapsedText_13() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___TimeElapsedText_13)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_TimeElapsedText_13() const { return ___TimeElapsedText_13; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_TimeElapsedText_13() { return &___TimeElapsedText_13; }
+	inline void set_TimeElapsedText_13(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___TimeElapsedText_13 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___TimeElapsedText_13), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_TimeRemainingText_14() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___TimeRemainingText_14)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_TimeRemainingText_14() const { return ___TimeRemainingText_14; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_TimeRemainingText_14() { return &___TimeRemainingText_14; }
+	inline void set_TimeRemainingText_14(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___TimeRemainingText_14 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___TimeRemainingText_14), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_PercentageCompletedText_15() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___PercentageCompletedText_15)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_PercentageCompletedText_15() const { return ___PercentageCompletedText_15; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_PercentageCompletedText_15() { return &___PercentageCompletedText_15; }
+	inline void set_PercentageCompletedText_15(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___PercentageCompletedText_15 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___PercentageCompletedText_15), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_PercentageRemainingText_16() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___PercentageRemainingText_16)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_PercentageRemainingText_16() const { return ___PercentageRemainingText_16; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_PercentageRemainingText_16() { return &___PercentageRemainingText_16; }
+	inline void set_PercentageRemainingText_16(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___PercentageRemainingText_16 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___PercentageRemainingText_16), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_NumberOfLoopsText_17() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___NumberOfLoopsText_17)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_NumberOfLoopsText_17() const { return ___NumberOfLoopsText_17; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_NumberOfLoopsText_17() { return &___NumberOfLoopsText_17; }
+	inline void set_NumberOfLoopsText_17(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___NumberOfLoopsText_17 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___NumberOfLoopsText_17), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_IsCancelledText_18() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___IsCancelledText_18)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_IsCancelledText_18() const { return ___IsCancelledText_18; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_IsCancelledText_18() { return &___IsCancelledText_18; }
+	inline void set_IsCancelledText_18(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___IsCancelledText_18 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___IsCancelledText_18), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_IsCompletedText_19() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___IsCompletedText_19)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_IsCompletedText_19() const { return ___IsCompletedText_19; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_IsCompletedText_19() { return &___IsCompletedText_19; }
+	inline void set_IsCompletedText_19(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___IsCompletedText_19 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___IsCompletedText_19), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_IsPausedText_20() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___IsPausedText_20)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_IsPausedText_20() const { return ___IsPausedText_20; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_IsPausedText_20() { return &___IsPausedText_20; }
+	inline void set_IsPausedText_20(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___IsPausedText_20 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___IsPausedText_20), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_IsDoneText_21() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___IsDoneText_21)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_IsDoneText_21() const { return ___IsDoneText_21; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_IsDoneText_21() { return &___IsDoneText_21; }
+	inline void set_IsDoneText_21(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___IsDoneText_21 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___IsDoneText_21), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_UpdateText_22() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ___UpdateText_22)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_UpdateText_22() const { return ___UpdateText_22; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_UpdateText_22() { return &___UpdateText_22; }
+	inline void set_UpdateText_22(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___UpdateText_22 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___UpdateText_22), (void*)value);
+	}
+
+	inline static int32_t get_offset_of__numLoops_23() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ____numLoops_23)); }
+	inline int32_t get__numLoops_23() const { return ____numLoops_23; }
+	inline int32_t* get_address_of__numLoops_23() { return &____numLoops_23; }
+	inline void set__numLoops_23(int32_t value)
+	{
+		____numLoops_23 = value;
+	}
+
+	inline static int32_t get_offset_of__testTimer_24() { return static_cast<int32_t>(offsetof(TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23, ____testTimer_24)); }
+	inline Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * get__testTimer_24() const { return ____testTimer_24; }
+	inline Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D ** get_address_of__testTimer_24() { return &____testTimer_24; }
+	inline void set__testTimer_24(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * value)
+	{
+		____testTimer_24 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&____testTimer_24), (void*)value);
+	}
+};
+
+
+// UnityEngine.UI.Graphic
+struct  Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8  : public UIBehaviour_t3C3C339CD5677BA7FC27C352FED8B78052A3FE70
+{
+public:
+	// UnityEngine.Material UnityEngine.UI.Graphic::m_Material
+	Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * ___m_Material_6;
+	// UnityEngine.Color UnityEngine.UI.Graphic::m_Color
+	Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  ___m_Color_7;
+	// System.Boolean UnityEngine.UI.Graphic::m_SkipLayoutUpdate
+	bool ___m_SkipLayoutUpdate_8;
+	// System.Boolean UnityEngine.UI.Graphic::m_SkipMaterialUpdate
+	bool ___m_SkipMaterialUpdate_9;
+	// System.Boolean UnityEngine.UI.Graphic::m_RaycastTarget
+	bool ___m_RaycastTarget_10;
+	// UnityEngine.RectTransform UnityEngine.UI.Graphic::m_RectTransform
+	RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * ___m_RectTransform_11;
+	// UnityEngine.CanvasRenderer UnityEngine.UI.Graphic::m_CanvasRenderer
+	CanvasRenderer_tB4D9C9FE77FD5C9C4546FC022D6E956960BC2B72 * ___m_CanvasRenderer_12;
+	// UnityEngine.Canvas UnityEngine.UI.Graphic::m_Canvas
+	Canvas_tBC28BF1DD8D8499A89B5781505833D3728CF8591 * ___m_Canvas_13;
+	// System.Boolean UnityEngine.UI.Graphic::m_VertsDirty
+	bool ___m_VertsDirty_14;
+	// System.Boolean UnityEngine.UI.Graphic::m_MaterialDirty
+	bool ___m_MaterialDirty_15;
+	// UnityEngine.Events.UnityAction UnityEngine.UI.Graphic::m_OnDirtyLayoutCallback
+	UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 * ___m_OnDirtyLayoutCallback_16;
+	// UnityEngine.Events.UnityAction UnityEngine.UI.Graphic::m_OnDirtyVertsCallback
+	UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 * ___m_OnDirtyVertsCallback_17;
+	// UnityEngine.Events.UnityAction UnityEngine.UI.Graphic::m_OnDirtyMaterialCallback
+	UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 * ___m_OnDirtyMaterialCallback_18;
+	// UnityEngine.Mesh UnityEngine.UI.Graphic::m_CachedMesh
+	Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C * ___m_CachedMesh_21;
+	// UnityEngine.Vector2[] UnityEngine.UI.Graphic::m_CachedUvs
+	Vector2U5BU5D_tA065A07DFC060C1B8786BBAA5F3A6577CCEB27D6* ___m_CachedUvs_22;
+	// UnityEngine.UI.CoroutineTween.TweenRunner`1<UnityEngine.UI.CoroutineTween.ColorTween> UnityEngine.UI.Graphic::m_ColorTweenRunner
+	TweenRunner_1_t56CEB168ADE3739A1BDDBF258FDC759DF8927172 * ___m_ColorTweenRunner_23;
+	// System.Boolean UnityEngine.UI.Graphic::<useLegacyMeshGeneration>k__BackingField
+	bool ___U3CuseLegacyMeshGenerationU3Ek__BackingField_24;
+
+public:
+	inline static int32_t get_offset_of_m_Material_6() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_Material_6)); }
+	inline Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * get_m_Material_6() const { return ___m_Material_6; }
+	inline Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 ** get_address_of_m_Material_6() { return &___m_Material_6; }
+	inline void set_m_Material_6(Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * value)
+	{
+		___m_Material_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_Material_6), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_Color_7() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_Color_7)); }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  get_m_Color_7() const { return ___m_Color_7; }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2 * get_address_of_m_Color_7() { return &___m_Color_7; }
+	inline void set_m_Color_7(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  value)
+	{
+		___m_Color_7 = value;
+	}
+
+	inline static int32_t get_offset_of_m_SkipLayoutUpdate_8() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_SkipLayoutUpdate_8)); }
+	inline bool get_m_SkipLayoutUpdate_8() const { return ___m_SkipLayoutUpdate_8; }
+	inline bool* get_address_of_m_SkipLayoutUpdate_8() { return &___m_SkipLayoutUpdate_8; }
+	inline void set_m_SkipLayoutUpdate_8(bool value)
+	{
+		___m_SkipLayoutUpdate_8 = value;
+	}
+
+	inline static int32_t get_offset_of_m_SkipMaterialUpdate_9() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_SkipMaterialUpdate_9)); }
+	inline bool get_m_SkipMaterialUpdate_9() const { return ___m_SkipMaterialUpdate_9; }
+	inline bool* get_address_of_m_SkipMaterialUpdate_9() { return &___m_SkipMaterialUpdate_9; }
+	inline void set_m_SkipMaterialUpdate_9(bool value)
+	{
+		___m_SkipMaterialUpdate_9 = value;
+	}
+
+	inline static int32_t get_offset_of_m_RaycastTarget_10() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_RaycastTarget_10)); }
+	inline bool get_m_RaycastTarget_10() const { return ___m_RaycastTarget_10; }
+	inline bool* get_address_of_m_RaycastTarget_10() { return &___m_RaycastTarget_10; }
+	inline void set_m_RaycastTarget_10(bool value)
+	{
+		___m_RaycastTarget_10 = value;
+	}
+
+	inline static int32_t get_offset_of_m_RectTransform_11() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_RectTransform_11)); }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * get_m_RectTransform_11() const { return ___m_RectTransform_11; }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 ** get_address_of_m_RectTransform_11() { return &___m_RectTransform_11; }
+	inline void set_m_RectTransform_11(RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * value)
+	{
+		___m_RectTransform_11 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_RectTransform_11), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_CanvasRenderer_12() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_CanvasRenderer_12)); }
+	inline CanvasRenderer_tB4D9C9FE77FD5C9C4546FC022D6E956960BC2B72 * get_m_CanvasRenderer_12() const { return ___m_CanvasRenderer_12; }
+	inline CanvasRenderer_tB4D9C9FE77FD5C9C4546FC022D6E956960BC2B72 ** get_address_of_m_CanvasRenderer_12() { return &___m_CanvasRenderer_12; }
+	inline void set_m_CanvasRenderer_12(CanvasRenderer_tB4D9C9FE77FD5C9C4546FC022D6E956960BC2B72 * value)
+	{
+		___m_CanvasRenderer_12 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_CanvasRenderer_12), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_Canvas_13() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_Canvas_13)); }
+	inline Canvas_tBC28BF1DD8D8499A89B5781505833D3728CF8591 * get_m_Canvas_13() const { return ___m_Canvas_13; }
+	inline Canvas_tBC28BF1DD8D8499A89B5781505833D3728CF8591 ** get_address_of_m_Canvas_13() { return &___m_Canvas_13; }
+	inline void set_m_Canvas_13(Canvas_tBC28BF1DD8D8499A89B5781505833D3728CF8591 * value)
+	{
+		___m_Canvas_13 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_Canvas_13), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_VertsDirty_14() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_VertsDirty_14)); }
+	inline bool get_m_VertsDirty_14() const { return ___m_VertsDirty_14; }
+	inline bool* get_address_of_m_VertsDirty_14() { return &___m_VertsDirty_14; }
+	inline void set_m_VertsDirty_14(bool value)
+	{
+		___m_VertsDirty_14 = value;
+	}
+
+	inline static int32_t get_offset_of_m_MaterialDirty_15() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_MaterialDirty_15)); }
+	inline bool get_m_MaterialDirty_15() const { return ___m_MaterialDirty_15; }
+	inline bool* get_address_of_m_MaterialDirty_15() { return &___m_MaterialDirty_15; }
+	inline void set_m_MaterialDirty_15(bool value)
+	{
+		___m_MaterialDirty_15 = value;
+	}
+
+	inline static int32_t get_offset_of_m_OnDirtyLayoutCallback_16() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_OnDirtyLayoutCallback_16)); }
+	inline UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 * get_m_OnDirtyLayoutCallback_16() const { return ___m_OnDirtyLayoutCallback_16; }
+	inline UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 ** get_address_of_m_OnDirtyLayoutCallback_16() { return &___m_OnDirtyLayoutCallback_16; }
+	inline void set_m_OnDirtyLayoutCallback_16(UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 * value)
+	{
+		___m_OnDirtyLayoutCallback_16 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_OnDirtyLayoutCallback_16), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_OnDirtyVertsCallback_17() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_OnDirtyVertsCallback_17)); }
+	inline UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 * get_m_OnDirtyVertsCallback_17() const { return ___m_OnDirtyVertsCallback_17; }
+	inline UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 ** get_address_of_m_OnDirtyVertsCallback_17() { return &___m_OnDirtyVertsCallback_17; }
+	inline void set_m_OnDirtyVertsCallback_17(UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 * value)
+	{
+		___m_OnDirtyVertsCallback_17 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_OnDirtyVertsCallback_17), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_OnDirtyMaterialCallback_18() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_OnDirtyMaterialCallback_18)); }
+	inline UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 * get_m_OnDirtyMaterialCallback_18() const { return ___m_OnDirtyMaterialCallback_18; }
+	inline UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 ** get_address_of_m_OnDirtyMaterialCallback_18() { return &___m_OnDirtyMaterialCallback_18; }
+	inline void set_m_OnDirtyMaterialCallback_18(UnityAction_tD19B26F1B2C048E38FD5801A33573BE01064CAF4 * value)
+	{
+		___m_OnDirtyMaterialCallback_18 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_OnDirtyMaterialCallback_18), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_CachedMesh_21() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_CachedMesh_21)); }
+	inline Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C * get_m_CachedMesh_21() const { return ___m_CachedMesh_21; }
+	inline Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C ** get_address_of_m_CachedMesh_21() { return &___m_CachedMesh_21; }
+	inline void set_m_CachedMesh_21(Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C * value)
+	{
+		___m_CachedMesh_21 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_CachedMesh_21), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_CachedUvs_22() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_CachedUvs_22)); }
+	inline Vector2U5BU5D_tA065A07DFC060C1B8786BBAA5F3A6577CCEB27D6* get_m_CachedUvs_22() const { return ___m_CachedUvs_22; }
+	inline Vector2U5BU5D_tA065A07DFC060C1B8786BBAA5F3A6577CCEB27D6** get_address_of_m_CachedUvs_22() { return &___m_CachedUvs_22; }
+	inline void set_m_CachedUvs_22(Vector2U5BU5D_tA065A07DFC060C1B8786BBAA5F3A6577CCEB27D6* value)
+	{
+		___m_CachedUvs_22 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_CachedUvs_22), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_ColorTweenRunner_23() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___m_ColorTweenRunner_23)); }
+	inline TweenRunner_1_t56CEB168ADE3739A1BDDBF258FDC759DF8927172 * get_m_ColorTweenRunner_23() const { return ___m_ColorTweenRunner_23; }
+	inline TweenRunner_1_t56CEB168ADE3739A1BDDBF258FDC759DF8927172 ** get_address_of_m_ColorTweenRunner_23() { return &___m_ColorTweenRunner_23; }
+	inline void set_m_ColorTweenRunner_23(TweenRunner_1_t56CEB168ADE3739A1BDDBF258FDC759DF8927172 * value)
+	{
+		___m_ColorTweenRunner_23 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_ColorTweenRunner_23), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_U3CuseLegacyMeshGenerationU3Ek__BackingField_24() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8, ___U3CuseLegacyMeshGenerationU3Ek__BackingField_24)); }
+	inline bool get_U3CuseLegacyMeshGenerationU3Ek__BackingField_24() const { return ___U3CuseLegacyMeshGenerationU3Ek__BackingField_24; }
+	inline bool* get_address_of_U3CuseLegacyMeshGenerationU3Ek__BackingField_24() { return &___U3CuseLegacyMeshGenerationU3Ek__BackingField_24; }
+	inline void set_U3CuseLegacyMeshGenerationU3Ek__BackingField_24(bool value)
+	{
+		___U3CuseLegacyMeshGenerationU3Ek__BackingField_24 = value;
+	}
+};
+
+struct Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8_StaticFields
+{
+public:
+	// UnityEngine.Material UnityEngine.UI.Graphic::s_DefaultUI
+	Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * ___s_DefaultUI_4;
+	// UnityEngine.Texture2D UnityEngine.UI.Graphic::s_WhiteTexture
+	Texture2D_tBBF96AC337723E2EF156DF17E09D4379FD05DE1C * ___s_WhiteTexture_5;
+	// UnityEngine.Mesh UnityEngine.UI.Graphic::s_Mesh
+	Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C * ___s_Mesh_19;
+	// UnityEngine.UI.VertexHelper UnityEngine.UI.Graphic::s_VertexHelper
+	VertexHelper_t27373EA2CF0F5810EC8CF873D0A6D6C0B23DAC3F * ___s_VertexHelper_20;
+
+public:
+	inline static int32_t get_offset_of_s_DefaultUI_4() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8_StaticFields, ___s_DefaultUI_4)); }
+	inline Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * get_s_DefaultUI_4() const { return ___s_DefaultUI_4; }
+	inline Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 ** get_address_of_s_DefaultUI_4() { return &___s_DefaultUI_4; }
+	inline void set_s_DefaultUI_4(Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * value)
+	{
+		___s_DefaultUI_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___s_DefaultUI_4), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_s_WhiteTexture_5() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8_StaticFields, ___s_WhiteTexture_5)); }
+	inline Texture2D_tBBF96AC337723E2EF156DF17E09D4379FD05DE1C * get_s_WhiteTexture_5() const { return ___s_WhiteTexture_5; }
+	inline Texture2D_tBBF96AC337723E2EF156DF17E09D4379FD05DE1C ** get_address_of_s_WhiteTexture_5() { return &___s_WhiteTexture_5; }
+	inline void set_s_WhiteTexture_5(Texture2D_tBBF96AC337723E2EF156DF17E09D4379FD05DE1C * value)
+	{
+		___s_WhiteTexture_5 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___s_WhiteTexture_5), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_s_Mesh_19() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8_StaticFields, ___s_Mesh_19)); }
+	inline Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C * get_s_Mesh_19() const { return ___s_Mesh_19; }
+	inline Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C ** get_address_of_s_Mesh_19() { return &___s_Mesh_19; }
+	inline void set_s_Mesh_19(Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C * value)
+	{
+		___s_Mesh_19 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___s_Mesh_19), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_s_VertexHelper_20() { return static_cast<int32_t>(offsetof(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8_StaticFields, ___s_VertexHelper_20)); }
+	inline VertexHelper_t27373EA2CF0F5810EC8CF873D0A6D6C0B23DAC3F * get_s_VertexHelper_20() const { return ___s_VertexHelper_20; }
+	inline VertexHelper_t27373EA2CF0F5810EC8CF873D0A6D6C0B23DAC3F ** get_address_of_s_VertexHelper_20() { return &___s_VertexHelper_20; }
+	inline void set_s_VertexHelper_20(VertexHelper_t27373EA2CF0F5810EC8CF873D0A6D6C0B23DAC3F * value)
+	{
+		___s_VertexHelper_20 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___s_VertexHelper_20), (void*)value);
+	}
+};
+
+
+// UnityEngine.UI.Selectable
+struct  Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A  : public UIBehaviour_t3C3C339CD5677BA7FC27C352FED8B78052A3FE70
+{
+public:
+	// UnityEngine.UI.Navigation UnityEngine.UI.Selectable::m_Navigation
+	Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07  ___m_Navigation_6;
+	// UnityEngine.UI.Selectable_Transition UnityEngine.UI.Selectable::m_Transition
+	int32_t ___m_Transition_7;
+	// UnityEngine.UI.ColorBlock UnityEngine.UI.Selectable::m_Colors
+	ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA  ___m_Colors_8;
+	// UnityEngine.UI.SpriteState UnityEngine.UI.Selectable::m_SpriteState
+	SpriteState_t58B9DD66A79CD69AB4CFC3AD0C41E45DC2192C0A  ___m_SpriteState_9;
+	// UnityEngine.UI.AnimationTriggers UnityEngine.UI.Selectable::m_AnimationTriggers
+	AnimationTriggers_t164EF8B310E294B7D0F6BF1A87376731EBD06DC5 * ___m_AnimationTriggers_10;
+	// System.Boolean UnityEngine.UI.Selectable::m_Interactable
+	bool ___m_Interactable_11;
+	// UnityEngine.UI.Graphic UnityEngine.UI.Selectable::m_TargetGraphic
+	Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 * ___m_TargetGraphic_12;
+	// System.Boolean UnityEngine.UI.Selectable::m_GroupsAllowInteraction
+	bool ___m_GroupsAllowInteraction_13;
+	// System.Int32 UnityEngine.UI.Selectable::m_CurrentIndex
+	int32_t ___m_CurrentIndex_14;
+	// System.Boolean UnityEngine.UI.Selectable::<isPointerInside>k__BackingField
+	bool ___U3CisPointerInsideU3Ek__BackingField_15;
+	// System.Boolean UnityEngine.UI.Selectable::<isPointerDown>k__BackingField
+	bool ___U3CisPointerDownU3Ek__BackingField_16;
+	// System.Boolean UnityEngine.UI.Selectable::<hasSelection>k__BackingField
+	bool ___U3ChasSelectionU3Ek__BackingField_17;
+	// System.Collections.Generic.List`1<UnityEngine.CanvasGroup> UnityEngine.UI.Selectable::m_CanvasGroupCache
+	List_1_t053DAB6E2110E276A0339D73497193F464BC1F82 * ___m_CanvasGroupCache_18;
+
+public:
+	inline static int32_t get_offset_of_m_Navigation_6() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___m_Navigation_6)); }
+	inline Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07  get_m_Navigation_6() const { return ___m_Navigation_6; }
+	inline Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07 * get_address_of_m_Navigation_6() { return &___m_Navigation_6; }
+	inline void set_m_Navigation_6(Navigation_t761250C05C09773B75F5E0D52DDCBBFE60288A07  value)
+	{
+		___m_Navigation_6 = value;
+		Il2CppCodeGenWriteBarrier((void**)&(((&___m_Navigation_6))->___m_SelectOnUp_1), (void*)NULL);
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((&___m_Navigation_6))->___m_SelectOnDown_2), (void*)NULL);
+		#endif
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((&___m_Navigation_6))->___m_SelectOnLeft_3), (void*)NULL);
+		#endif
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((&___m_Navigation_6))->___m_SelectOnRight_4), (void*)NULL);
+		#endif
+	}
+
+	inline static int32_t get_offset_of_m_Transition_7() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___m_Transition_7)); }
+	inline int32_t get_m_Transition_7() const { return ___m_Transition_7; }
+	inline int32_t* get_address_of_m_Transition_7() { return &___m_Transition_7; }
+	inline void set_m_Transition_7(int32_t value)
+	{
+		___m_Transition_7 = value;
+	}
+
+	inline static int32_t get_offset_of_m_Colors_8() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___m_Colors_8)); }
+	inline ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA  get_m_Colors_8() const { return ___m_Colors_8; }
+	inline ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA * get_address_of_m_Colors_8() { return &___m_Colors_8; }
+	inline void set_m_Colors_8(ColorBlock_t93B54DF6E8D65D24CEA9726CA745E48C53E3B1EA  value)
+	{
+		___m_Colors_8 = value;
+	}
+
+	inline static int32_t get_offset_of_m_SpriteState_9() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___m_SpriteState_9)); }
+	inline SpriteState_t58B9DD66A79CD69AB4CFC3AD0C41E45DC2192C0A  get_m_SpriteState_9() const { return ___m_SpriteState_9; }
+	inline SpriteState_t58B9DD66A79CD69AB4CFC3AD0C41E45DC2192C0A * get_address_of_m_SpriteState_9() { return &___m_SpriteState_9; }
+	inline void set_m_SpriteState_9(SpriteState_t58B9DD66A79CD69AB4CFC3AD0C41E45DC2192C0A  value)
+	{
+		___m_SpriteState_9 = value;
+		Il2CppCodeGenWriteBarrier((void**)&(((&___m_SpriteState_9))->___m_HighlightedSprite_0), (void*)NULL);
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((&___m_SpriteState_9))->___m_PressedSprite_1), (void*)NULL);
+		#endif
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((&___m_SpriteState_9))->___m_SelectedSprite_2), (void*)NULL);
+		#endif
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((&___m_SpriteState_9))->___m_DisabledSprite_3), (void*)NULL);
+		#endif
+	}
+
+	inline static int32_t get_offset_of_m_AnimationTriggers_10() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___m_AnimationTriggers_10)); }
+	inline AnimationTriggers_t164EF8B310E294B7D0F6BF1A87376731EBD06DC5 * get_m_AnimationTriggers_10() const { return ___m_AnimationTriggers_10; }
+	inline AnimationTriggers_t164EF8B310E294B7D0F6BF1A87376731EBD06DC5 ** get_address_of_m_AnimationTriggers_10() { return &___m_AnimationTriggers_10; }
+	inline void set_m_AnimationTriggers_10(AnimationTriggers_t164EF8B310E294B7D0F6BF1A87376731EBD06DC5 * value)
+	{
+		___m_AnimationTriggers_10 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_AnimationTriggers_10), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_Interactable_11() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___m_Interactable_11)); }
+	inline bool get_m_Interactable_11() const { return ___m_Interactable_11; }
+	inline bool* get_address_of_m_Interactable_11() { return &___m_Interactable_11; }
+	inline void set_m_Interactable_11(bool value)
+	{
+		___m_Interactable_11 = value;
+	}
+
+	inline static int32_t get_offset_of_m_TargetGraphic_12() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___m_TargetGraphic_12)); }
+	inline Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 * get_m_TargetGraphic_12() const { return ___m_TargetGraphic_12; }
+	inline Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 ** get_address_of_m_TargetGraphic_12() { return &___m_TargetGraphic_12; }
+	inline void set_m_TargetGraphic_12(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 * value)
+	{
+		___m_TargetGraphic_12 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_TargetGraphic_12), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_GroupsAllowInteraction_13() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___m_GroupsAllowInteraction_13)); }
+	inline bool get_m_GroupsAllowInteraction_13() const { return ___m_GroupsAllowInteraction_13; }
+	inline bool* get_address_of_m_GroupsAllowInteraction_13() { return &___m_GroupsAllowInteraction_13; }
+	inline void set_m_GroupsAllowInteraction_13(bool value)
+	{
+		___m_GroupsAllowInteraction_13 = value;
+	}
+
+	inline static int32_t get_offset_of_m_CurrentIndex_14() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___m_CurrentIndex_14)); }
+	inline int32_t get_m_CurrentIndex_14() const { return ___m_CurrentIndex_14; }
+	inline int32_t* get_address_of_m_CurrentIndex_14() { return &___m_CurrentIndex_14; }
+	inline void set_m_CurrentIndex_14(int32_t value)
+	{
+		___m_CurrentIndex_14 = value;
+	}
+
+	inline static int32_t get_offset_of_U3CisPointerInsideU3Ek__BackingField_15() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___U3CisPointerInsideU3Ek__BackingField_15)); }
+	inline bool get_U3CisPointerInsideU3Ek__BackingField_15() const { return ___U3CisPointerInsideU3Ek__BackingField_15; }
+	inline bool* get_address_of_U3CisPointerInsideU3Ek__BackingField_15() { return &___U3CisPointerInsideU3Ek__BackingField_15; }
+	inline void set_U3CisPointerInsideU3Ek__BackingField_15(bool value)
+	{
+		___U3CisPointerInsideU3Ek__BackingField_15 = value;
+	}
+
+	inline static int32_t get_offset_of_U3CisPointerDownU3Ek__BackingField_16() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___U3CisPointerDownU3Ek__BackingField_16)); }
+	inline bool get_U3CisPointerDownU3Ek__BackingField_16() const { return ___U3CisPointerDownU3Ek__BackingField_16; }
+	inline bool* get_address_of_U3CisPointerDownU3Ek__BackingField_16() { return &___U3CisPointerDownU3Ek__BackingField_16; }
+	inline void set_U3CisPointerDownU3Ek__BackingField_16(bool value)
+	{
+		___U3CisPointerDownU3Ek__BackingField_16 = value;
+	}
+
+	inline static int32_t get_offset_of_U3ChasSelectionU3Ek__BackingField_17() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___U3ChasSelectionU3Ek__BackingField_17)); }
+	inline bool get_U3ChasSelectionU3Ek__BackingField_17() const { return ___U3ChasSelectionU3Ek__BackingField_17; }
+	inline bool* get_address_of_U3ChasSelectionU3Ek__BackingField_17() { return &___U3ChasSelectionU3Ek__BackingField_17; }
+	inline void set_U3ChasSelectionU3Ek__BackingField_17(bool value)
+	{
+		___U3ChasSelectionU3Ek__BackingField_17 = value;
+	}
+
+	inline static int32_t get_offset_of_m_CanvasGroupCache_18() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A, ___m_CanvasGroupCache_18)); }
+	inline List_1_t053DAB6E2110E276A0339D73497193F464BC1F82 * get_m_CanvasGroupCache_18() const { return ___m_CanvasGroupCache_18; }
+	inline List_1_t053DAB6E2110E276A0339D73497193F464BC1F82 ** get_address_of_m_CanvasGroupCache_18() { return &___m_CanvasGroupCache_18; }
+	inline void set_m_CanvasGroupCache_18(List_1_t053DAB6E2110E276A0339D73497193F464BC1F82 * value)
+	{
+		___m_CanvasGroupCache_18 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_CanvasGroupCache_18), (void*)value);
+	}
+};
+
+struct Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A_StaticFields
+{
+public:
+	// UnityEngine.UI.Selectable[] UnityEngine.UI.Selectable::s_Selectables
+	SelectableU5BU5D_t98F7C5A863B20CD5DBE49CE288038BA954C83F02* ___s_Selectables_4;
+	// System.Int32 UnityEngine.UI.Selectable::s_SelectableCount
+	int32_t ___s_SelectableCount_5;
+
+public:
+	inline static int32_t get_offset_of_s_Selectables_4() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A_StaticFields, ___s_Selectables_4)); }
+	inline SelectableU5BU5D_t98F7C5A863B20CD5DBE49CE288038BA954C83F02* get_s_Selectables_4() const { return ___s_Selectables_4; }
+	inline SelectableU5BU5D_t98F7C5A863B20CD5DBE49CE288038BA954C83F02** get_address_of_s_Selectables_4() { return &___s_Selectables_4; }
+	inline void set_s_Selectables_4(SelectableU5BU5D_t98F7C5A863B20CD5DBE49CE288038BA954C83F02* value)
+	{
+		___s_Selectables_4 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___s_Selectables_4), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_s_SelectableCount_5() { return static_cast<int32_t>(offsetof(Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A_StaticFields, ___s_SelectableCount_5)); }
+	inline int32_t get_s_SelectableCount_5() const { return ___s_SelectableCount_5; }
+	inline int32_t* get_address_of_s_SelectableCount_5() { return &___s_SelectableCount_5; }
+	inline void set_s_SelectableCount_5(int32_t value)
+	{
+		___s_SelectableCount_5 = value;
+	}
+};
+
+
+// UnityEngine.UI.Button
+struct  Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B  : public Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A
+{
+public:
+	// UnityEngine.UI.Button_ButtonClickedEvent UnityEngine.UI.Button::m_OnClick
+	ButtonClickedEvent_t975D9C903BC4880557ADD7D3ACFB01CB2B3D6DDB * ___m_OnClick_19;
+
+public:
+	inline static int32_t get_offset_of_m_OnClick_19() { return static_cast<int32_t>(offsetof(Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B, ___m_OnClick_19)); }
+	inline ButtonClickedEvent_t975D9C903BC4880557ADD7D3ACFB01CB2B3D6DDB * get_m_OnClick_19() const { return ___m_OnClick_19; }
+	inline ButtonClickedEvent_t975D9C903BC4880557ADD7D3ACFB01CB2B3D6DDB ** get_address_of_m_OnClick_19() { return &___m_OnClick_19; }
+	inline void set_m_OnClick_19(ButtonClickedEvent_t975D9C903BC4880557ADD7D3ACFB01CB2B3D6DDB * value)
+	{
+		___m_OnClick_19 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_OnClick_19), (void*)value);
+	}
+};
+
+
+// UnityEngine.UI.InputField
+struct  InputField_t533609195B110760BCFF00B746C87D81969CB005  : public Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A
+{
+public:
+	// UnityEngine.TouchScreenKeyboard UnityEngine.UI.InputField::m_Keyboard
+	TouchScreenKeyboard_t2A69F85698E9780470181532D3F2BC903623FD90 * ___m_Keyboard_19;
+	// UnityEngine.UI.Text UnityEngine.UI.InputField::m_TextComponent
+	Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * ___m_TextComponent_21;
+	// UnityEngine.UI.Graphic UnityEngine.UI.InputField::m_Placeholder
+	Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 * ___m_Placeholder_22;
+	// UnityEngine.UI.InputField_ContentType UnityEngine.UI.InputField::m_ContentType
+	int32_t ___m_ContentType_23;
+	// UnityEngine.UI.InputField_InputType UnityEngine.UI.InputField::m_InputType
+	int32_t ___m_InputType_24;
+	// System.Char UnityEngine.UI.InputField::m_AsteriskChar
+	Il2CppChar ___m_AsteriskChar_25;
+	// UnityEngine.TouchScreenKeyboardType UnityEngine.UI.InputField::m_KeyboardType
+	int32_t ___m_KeyboardType_26;
+	// UnityEngine.UI.InputField_LineType UnityEngine.UI.InputField::m_LineType
+	int32_t ___m_LineType_27;
+	// System.Boolean UnityEngine.UI.InputField::m_HideMobileInput
+	bool ___m_HideMobileInput_28;
+	// UnityEngine.UI.InputField_CharacterValidation UnityEngine.UI.InputField::m_CharacterValidation
+	int32_t ___m_CharacterValidation_29;
+	// System.Int32 UnityEngine.UI.InputField::m_CharacterLimit
+	int32_t ___m_CharacterLimit_30;
+	// UnityEngine.UI.InputField_SubmitEvent UnityEngine.UI.InputField::m_OnEndEdit
+	SubmitEvent_tE1EC12ACD7DE7D57B9ECBBACA05493E226E53E4A * ___m_OnEndEdit_31;
+	// UnityEngine.UI.InputField_OnChangeEvent UnityEngine.UI.InputField::m_OnValueChanged
+	OnChangeEvent_t6C3C7DD6AEA262BB97AD53B0E669EC7EC19BCC1A * ___m_OnValueChanged_32;
+	// UnityEngine.UI.InputField_OnValidateInput UnityEngine.UI.InputField::m_OnValidateInput
+	OnValidateInput_t3E857B491A319A5B22F6AD3D02CFD22C1BBFD8D0 * ___m_OnValidateInput_33;
+	// UnityEngine.Color UnityEngine.UI.InputField::m_CaretColor
+	Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  ___m_CaretColor_34;
+	// System.Boolean UnityEngine.UI.InputField::m_CustomCaretColor
+	bool ___m_CustomCaretColor_35;
+	// UnityEngine.Color UnityEngine.UI.InputField::m_SelectionColor
+	Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  ___m_SelectionColor_36;
+	// System.String UnityEngine.UI.InputField::m_Text
+	String_t* ___m_Text_37;
+	// System.Single UnityEngine.UI.InputField::m_CaretBlinkRate
+	float ___m_CaretBlinkRate_38;
+	// System.Int32 UnityEngine.UI.InputField::m_CaretWidth
+	int32_t ___m_CaretWidth_39;
+	// System.Boolean UnityEngine.UI.InputField::m_ReadOnly
+	bool ___m_ReadOnly_40;
+	// System.Int32 UnityEngine.UI.InputField::m_CaretPosition
+	int32_t ___m_CaretPosition_41;
+	// System.Int32 UnityEngine.UI.InputField::m_CaretSelectPosition
+	int32_t ___m_CaretSelectPosition_42;
+	// UnityEngine.RectTransform UnityEngine.UI.InputField::caretRectTrans
+	RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * ___caretRectTrans_43;
+	// UnityEngine.UIVertex[] UnityEngine.UI.InputField::m_CursorVerts
+	UIVertexU5BU5D_tB560F9F9269864891FCE1677971F603A08AA857A* ___m_CursorVerts_44;
+	// UnityEngine.TextGenerator UnityEngine.UI.InputField::m_InputTextCache
+	TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 * ___m_InputTextCache_45;
+	// UnityEngine.CanvasRenderer UnityEngine.UI.InputField::m_CachedInputRenderer
+	CanvasRenderer_tB4D9C9FE77FD5C9C4546FC022D6E956960BC2B72 * ___m_CachedInputRenderer_46;
+	// System.Boolean UnityEngine.UI.InputField::m_PreventFontCallback
+	bool ___m_PreventFontCallback_47;
+	// UnityEngine.Mesh UnityEngine.UI.InputField::m_Mesh
+	Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C * ___m_Mesh_48;
+	// System.Boolean UnityEngine.UI.InputField::m_AllowInput
+	bool ___m_AllowInput_49;
+	// System.Boolean UnityEngine.UI.InputField::m_ShouldActivateNextUpdate
+	bool ___m_ShouldActivateNextUpdate_50;
+	// System.Boolean UnityEngine.UI.InputField::m_UpdateDrag
+	bool ___m_UpdateDrag_51;
+	// System.Boolean UnityEngine.UI.InputField::m_DragPositionOutOfBounds
+	bool ___m_DragPositionOutOfBounds_52;
+	// System.Boolean UnityEngine.UI.InputField::m_CaretVisible
+	bool ___m_CaretVisible_55;
+	// UnityEngine.Coroutine UnityEngine.UI.InputField::m_BlinkCoroutine
+	Coroutine_tAE7DB2FC70A0AE6477F896F852057CB0754F06EC * ___m_BlinkCoroutine_56;
+	// System.Single UnityEngine.UI.InputField::m_BlinkStartTime
+	float ___m_BlinkStartTime_57;
+	// System.Int32 UnityEngine.UI.InputField::m_DrawStart
+	int32_t ___m_DrawStart_58;
+	// System.Int32 UnityEngine.UI.InputField::m_DrawEnd
+	int32_t ___m_DrawEnd_59;
+	// UnityEngine.Coroutine UnityEngine.UI.InputField::m_DragCoroutine
+	Coroutine_tAE7DB2FC70A0AE6477F896F852057CB0754F06EC * ___m_DragCoroutine_60;
+	// System.String UnityEngine.UI.InputField::m_OriginalText
+	String_t* ___m_OriginalText_61;
+	// System.Boolean UnityEngine.UI.InputField::m_WasCanceled
+	bool ___m_WasCanceled_62;
+	// System.Boolean UnityEngine.UI.InputField::m_HasDoneFocusTransition
+	bool ___m_HasDoneFocusTransition_63;
+	// UnityEngine.WaitForSecondsRealtime UnityEngine.UI.InputField::m_WaitForSecondsRealtime
+	WaitForSecondsRealtime_t0CF361107C4A9E25E0D4CF2F37732CE785235739 * ___m_WaitForSecondsRealtime_64;
+	// System.Boolean UnityEngine.UI.InputField::m_TouchKeyboardAllowsInPlaceEditing
+	bool ___m_TouchKeyboardAllowsInPlaceEditing_65;
+	// UnityEngine.Event UnityEngine.UI.InputField::m_ProcessingEvent
+	Event_t187FF6A6B357447B83EC2064823EE0AEC5263210 * ___m_ProcessingEvent_67;
+
+public:
+	inline static int32_t get_offset_of_m_Keyboard_19() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_Keyboard_19)); }
+	inline TouchScreenKeyboard_t2A69F85698E9780470181532D3F2BC903623FD90 * get_m_Keyboard_19() const { return ___m_Keyboard_19; }
+	inline TouchScreenKeyboard_t2A69F85698E9780470181532D3F2BC903623FD90 ** get_address_of_m_Keyboard_19() { return &___m_Keyboard_19; }
+	inline void set_m_Keyboard_19(TouchScreenKeyboard_t2A69F85698E9780470181532D3F2BC903623FD90 * value)
+	{
+		___m_Keyboard_19 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_Keyboard_19), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_TextComponent_21() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_TextComponent_21)); }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * get_m_TextComponent_21() const { return ___m_TextComponent_21; }
+	inline Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 ** get_address_of_m_TextComponent_21() { return &___m_TextComponent_21; }
+	inline void set_m_TextComponent_21(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * value)
+	{
+		___m_TextComponent_21 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_TextComponent_21), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_Placeholder_22() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_Placeholder_22)); }
+	inline Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 * get_m_Placeholder_22() const { return ___m_Placeholder_22; }
+	inline Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 ** get_address_of_m_Placeholder_22() { return &___m_Placeholder_22; }
+	inline void set_m_Placeholder_22(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 * value)
+	{
+		___m_Placeholder_22 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_Placeholder_22), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_ContentType_23() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_ContentType_23)); }
+	inline int32_t get_m_ContentType_23() const { return ___m_ContentType_23; }
+	inline int32_t* get_address_of_m_ContentType_23() { return &___m_ContentType_23; }
+	inline void set_m_ContentType_23(int32_t value)
+	{
+		___m_ContentType_23 = value;
+	}
+
+	inline static int32_t get_offset_of_m_InputType_24() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_InputType_24)); }
+	inline int32_t get_m_InputType_24() const { return ___m_InputType_24; }
+	inline int32_t* get_address_of_m_InputType_24() { return &___m_InputType_24; }
+	inline void set_m_InputType_24(int32_t value)
+	{
+		___m_InputType_24 = value;
+	}
+
+	inline static int32_t get_offset_of_m_AsteriskChar_25() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_AsteriskChar_25)); }
+	inline Il2CppChar get_m_AsteriskChar_25() const { return ___m_AsteriskChar_25; }
+	inline Il2CppChar* get_address_of_m_AsteriskChar_25() { return &___m_AsteriskChar_25; }
+	inline void set_m_AsteriskChar_25(Il2CppChar value)
+	{
+		___m_AsteriskChar_25 = value;
+	}
+
+	inline static int32_t get_offset_of_m_KeyboardType_26() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_KeyboardType_26)); }
+	inline int32_t get_m_KeyboardType_26() const { return ___m_KeyboardType_26; }
+	inline int32_t* get_address_of_m_KeyboardType_26() { return &___m_KeyboardType_26; }
+	inline void set_m_KeyboardType_26(int32_t value)
+	{
+		___m_KeyboardType_26 = value;
+	}
+
+	inline static int32_t get_offset_of_m_LineType_27() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_LineType_27)); }
+	inline int32_t get_m_LineType_27() const { return ___m_LineType_27; }
+	inline int32_t* get_address_of_m_LineType_27() { return &___m_LineType_27; }
+	inline void set_m_LineType_27(int32_t value)
+	{
+		___m_LineType_27 = value;
+	}
+
+	inline static int32_t get_offset_of_m_HideMobileInput_28() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_HideMobileInput_28)); }
+	inline bool get_m_HideMobileInput_28() const { return ___m_HideMobileInput_28; }
+	inline bool* get_address_of_m_HideMobileInput_28() { return &___m_HideMobileInput_28; }
+	inline void set_m_HideMobileInput_28(bool value)
+	{
+		___m_HideMobileInput_28 = value;
+	}
+
+	inline static int32_t get_offset_of_m_CharacterValidation_29() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_CharacterValidation_29)); }
+	inline int32_t get_m_CharacterValidation_29() const { return ___m_CharacterValidation_29; }
+	inline int32_t* get_address_of_m_CharacterValidation_29() { return &___m_CharacterValidation_29; }
+	inline void set_m_CharacterValidation_29(int32_t value)
+	{
+		___m_CharacterValidation_29 = value;
+	}
+
+	inline static int32_t get_offset_of_m_CharacterLimit_30() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_CharacterLimit_30)); }
+	inline int32_t get_m_CharacterLimit_30() const { return ___m_CharacterLimit_30; }
+	inline int32_t* get_address_of_m_CharacterLimit_30() { return &___m_CharacterLimit_30; }
+	inline void set_m_CharacterLimit_30(int32_t value)
+	{
+		___m_CharacterLimit_30 = value;
+	}
+
+	inline static int32_t get_offset_of_m_OnEndEdit_31() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_OnEndEdit_31)); }
+	inline SubmitEvent_tE1EC12ACD7DE7D57B9ECBBACA05493E226E53E4A * get_m_OnEndEdit_31() const { return ___m_OnEndEdit_31; }
+	inline SubmitEvent_tE1EC12ACD7DE7D57B9ECBBACA05493E226E53E4A ** get_address_of_m_OnEndEdit_31() { return &___m_OnEndEdit_31; }
+	inline void set_m_OnEndEdit_31(SubmitEvent_tE1EC12ACD7DE7D57B9ECBBACA05493E226E53E4A * value)
+	{
+		___m_OnEndEdit_31 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_OnEndEdit_31), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_OnValueChanged_32() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_OnValueChanged_32)); }
+	inline OnChangeEvent_t6C3C7DD6AEA262BB97AD53B0E669EC7EC19BCC1A * get_m_OnValueChanged_32() const { return ___m_OnValueChanged_32; }
+	inline OnChangeEvent_t6C3C7DD6AEA262BB97AD53B0E669EC7EC19BCC1A ** get_address_of_m_OnValueChanged_32() { return &___m_OnValueChanged_32; }
+	inline void set_m_OnValueChanged_32(OnChangeEvent_t6C3C7DD6AEA262BB97AD53B0E669EC7EC19BCC1A * value)
+	{
+		___m_OnValueChanged_32 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_OnValueChanged_32), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_OnValidateInput_33() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_OnValidateInput_33)); }
+	inline OnValidateInput_t3E857B491A319A5B22F6AD3D02CFD22C1BBFD8D0 * get_m_OnValidateInput_33() const { return ___m_OnValidateInput_33; }
+	inline OnValidateInput_t3E857B491A319A5B22F6AD3D02CFD22C1BBFD8D0 ** get_address_of_m_OnValidateInput_33() { return &___m_OnValidateInput_33; }
+	inline void set_m_OnValidateInput_33(OnValidateInput_t3E857B491A319A5B22F6AD3D02CFD22C1BBFD8D0 * value)
+	{
+		___m_OnValidateInput_33 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_OnValidateInput_33), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_CaretColor_34() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_CaretColor_34)); }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  get_m_CaretColor_34() const { return ___m_CaretColor_34; }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2 * get_address_of_m_CaretColor_34() { return &___m_CaretColor_34; }
+	inline void set_m_CaretColor_34(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  value)
+	{
+		___m_CaretColor_34 = value;
+	}
+
+	inline static int32_t get_offset_of_m_CustomCaretColor_35() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_CustomCaretColor_35)); }
+	inline bool get_m_CustomCaretColor_35() const { return ___m_CustomCaretColor_35; }
+	inline bool* get_address_of_m_CustomCaretColor_35() { return &___m_CustomCaretColor_35; }
+	inline void set_m_CustomCaretColor_35(bool value)
+	{
+		___m_CustomCaretColor_35 = value;
+	}
+
+	inline static int32_t get_offset_of_m_SelectionColor_36() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_SelectionColor_36)); }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  get_m_SelectionColor_36() const { return ___m_SelectionColor_36; }
+	inline Color_t119BCA590009762C7223FDD3AF9706653AC84ED2 * get_address_of_m_SelectionColor_36() { return &___m_SelectionColor_36; }
+	inline void set_m_SelectionColor_36(Color_t119BCA590009762C7223FDD3AF9706653AC84ED2  value)
+	{
+		___m_SelectionColor_36 = value;
+	}
+
+	inline static int32_t get_offset_of_m_Text_37() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_Text_37)); }
+	inline String_t* get_m_Text_37() const { return ___m_Text_37; }
+	inline String_t** get_address_of_m_Text_37() { return &___m_Text_37; }
+	inline void set_m_Text_37(String_t* value)
+	{
+		___m_Text_37 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_Text_37), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_CaretBlinkRate_38() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_CaretBlinkRate_38)); }
+	inline float get_m_CaretBlinkRate_38() const { return ___m_CaretBlinkRate_38; }
+	inline float* get_address_of_m_CaretBlinkRate_38() { return &___m_CaretBlinkRate_38; }
+	inline void set_m_CaretBlinkRate_38(float value)
+	{
+		___m_CaretBlinkRate_38 = value;
+	}
+
+	inline static int32_t get_offset_of_m_CaretWidth_39() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_CaretWidth_39)); }
+	inline int32_t get_m_CaretWidth_39() const { return ___m_CaretWidth_39; }
+	inline int32_t* get_address_of_m_CaretWidth_39() { return &___m_CaretWidth_39; }
+	inline void set_m_CaretWidth_39(int32_t value)
+	{
+		___m_CaretWidth_39 = value;
+	}
+
+	inline static int32_t get_offset_of_m_ReadOnly_40() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_ReadOnly_40)); }
+	inline bool get_m_ReadOnly_40() const { return ___m_ReadOnly_40; }
+	inline bool* get_address_of_m_ReadOnly_40() { return &___m_ReadOnly_40; }
+	inline void set_m_ReadOnly_40(bool value)
+	{
+		___m_ReadOnly_40 = value;
+	}
+
+	inline static int32_t get_offset_of_m_CaretPosition_41() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_CaretPosition_41)); }
+	inline int32_t get_m_CaretPosition_41() const { return ___m_CaretPosition_41; }
+	inline int32_t* get_address_of_m_CaretPosition_41() { return &___m_CaretPosition_41; }
+	inline void set_m_CaretPosition_41(int32_t value)
+	{
+		___m_CaretPosition_41 = value;
+	}
+
+	inline static int32_t get_offset_of_m_CaretSelectPosition_42() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_CaretSelectPosition_42)); }
+	inline int32_t get_m_CaretSelectPosition_42() const { return ___m_CaretSelectPosition_42; }
+	inline int32_t* get_address_of_m_CaretSelectPosition_42() { return &___m_CaretSelectPosition_42; }
+	inline void set_m_CaretSelectPosition_42(int32_t value)
+	{
+		___m_CaretSelectPosition_42 = value;
+	}
+
+	inline static int32_t get_offset_of_caretRectTrans_43() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___caretRectTrans_43)); }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * get_caretRectTrans_43() const { return ___caretRectTrans_43; }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 ** get_address_of_caretRectTrans_43() { return &___caretRectTrans_43; }
+	inline void set_caretRectTrans_43(RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * value)
+	{
+		___caretRectTrans_43 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___caretRectTrans_43), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_CursorVerts_44() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_CursorVerts_44)); }
+	inline UIVertexU5BU5D_tB560F9F9269864891FCE1677971F603A08AA857A* get_m_CursorVerts_44() const { return ___m_CursorVerts_44; }
+	inline UIVertexU5BU5D_tB560F9F9269864891FCE1677971F603A08AA857A** get_address_of_m_CursorVerts_44() { return &___m_CursorVerts_44; }
+	inline void set_m_CursorVerts_44(UIVertexU5BU5D_tB560F9F9269864891FCE1677971F603A08AA857A* value)
+	{
+		___m_CursorVerts_44 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_CursorVerts_44), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_InputTextCache_45() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_InputTextCache_45)); }
+	inline TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 * get_m_InputTextCache_45() const { return ___m_InputTextCache_45; }
+	inline TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 ** get_address_of_m_InputTextCache_45() { return &___m_InputTextCache_45; }
+	inline void set_m_InputTextCache_45(TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 * value)
+	{
+		___m_InputTextCache_45 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_InputTextCache_45), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_CachedInputRenderer_46() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_CachedInputRenderer_46)); }
+	inline CanvasRenderer_tB4D9C9FE77FD5C9C4546FC022D6E956960BC2B72 * get_m_CachedInputRenderer_46() const { return ___m_CachedInputRenderer_46; }
+	inline CanvasRenderer_tB4D9C9FE77FD5C9C4546FC022D6E956960BC2B72 ** get_address_of_m_CachedInputRenderer_46() { return &___m_CachedInputRenderer_46; }
+	inline void set_m_CachedInputRenderer_46(CanvasRenderer_tB4D9C9FE77FD5C9C4546FC022D6E956960BC2B72 * value)
+	{
+		___m_CachedInputRenderer_46 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_CachedInputRenderer_46), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_PreventFontCallback_47() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_PreventFontCallback_47)); }
+	inline bool get_m_PreventFontCallback_47() const { return ___m_PreventFontCallback_47; }
+	inline bool* get_address_of_m_PreventFontCallback_47() { return &___m_PreventFontCallback_47; }
+	inline void set_m_PreventFontCallback_47(bool value)
+	{
+		___m_PreventFontCallback_47 = value;
+	}
+
+	inline static int32_t get_offset_of_m_Mesh_48() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_Mesh_48)); }
+	inline Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C * get_m_Mesh_48() const { return ___m_Mesh_48; }
+	inline Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C ** get_address_of_m_Mesh_48() { return &___m_Mesh_48; }
+	inline void set_m_Mesh_48(Mesh_t6106B8D8E4C691321581AB0445552EC78B947B8C * value)
+	{
+		___m_Mesh_48 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_Mesh_48), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_AllowInput_49() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_AllowInput_49)); }
+	inline bool get_m_AllowInput_49() const { return ___m_AllowInput_49; }
+	inline bool* get_address_of_m_AllowInput_49() { return &___m_AllowInput_49; }
+	inline void set_m_AllowInput_49(bool value)
+	{
+		___m_AllowInput_49 = value;
+	}
+
+	inline static int32_t get_offset_of_m_ShouldActivateNextUpdate_50() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_ShouldActivateNextUpdate_50)); }
+	inline bool get_m_ShouldActivateNextUpdate_50() const { return ___m_ShouldActivateNextUpdate_50; }
+	inline bool* get_address_of_m_ShouldActivateNextUpdate_50() { return &___m_ShouldActivateNextUpdate_50; }
+	inline void set_m_ShouldActivateNextUpdate_50(bool value)
+	{
+		___m_ShouldActivateNextUpdate_50 = value;
+	}
+
+	inline static int32_t get_offset_of_m_UpdateDrag_51() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_UpdateDrag_51)); }
+	inline bool get_m_UpdateDrag_51() const { return ___m_UpdateDrag_51; }
+	inline bool* get_address_of_m_UpdateDrag_51() { return &___m_UpdateDrag_51; }
+	inline void set_m_UpdateDrag_51(bool value)
+	{
+		___m_UpdateDrag_51 = value;
+	}
+
+	inline static int32_t get_offset_of_m_DragPositionOutOfBounds_52() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_DragPositionOutOfBounds_52)); }
+	inline bool get_m_DragPositionOutOfBounds_52() const { return ___m_DragPositionOutOfBounds_52; }
+	inline bool* get_address_of_m_DragPositionOutOfBounds_52() { return &___m_DragPositionOutOfBounds_52; }
+	inline void set_m_DragPositionOutOfBounds_52(bool value)
+	{
+		___m_DragPositionOutOfBounds_52 = value;
+	}
+
+	inline static int32_t get_offset_of_m_CaretVisible_55() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_CaretVisible_55)); }
+	inline bool get_m_CaretVisible_55() const { return ___m_CaretVisible_55; }
+	inline bool* get_address_of_m_CaretVisible_55() { return &___m_CaretVisible_55; }
+	inline void set_m_CaretVisible_55(bool value)
+	{
+		___m_CaretVisible_55 = value;
+	}
+
+	inline static int32_t get_offset_of_m_BlinkCoroutine_56() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_BlinkCoroutine_56)); }
+	inline Coroutine_tAE7DB2FC70A0AE6477F896F852057CB0754F06EC * get_m_BlinkCoroutine_56() const { return ___m_BlinkCoroutine_56; }
+	inline Coroutine_tAE7DB2FC70A0AE6477F896F852057CB0754F06EC ** get_address_of_m_BlinkCoroutine_56() { return &___m_BlinkCoroutine_56; }
+	inline void set_m_BlinkCoroutine_56(Coroutine_tAE7DB2FC70A0AE6477F896F852057CB0754F06EC * value)
+	{
+		___m_BlinkCoroutine_56 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_BlinkCoroutine_56), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_BlinkStartTime_57() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_BlinkStartTime_57)); }
+	inline float get_m_BlinkStartTime_57() const { return ___m_BlinkStartTime_57; }
+	inline float* get_address_of_m_BlinkStartTime_57() { return &___m_BlinkStartTime_57; }
+	inline void set_m_BlinkStartTime_57(float value)
+	{
+		___m_BlinkStartTime_57 = value;
+	}
+
+	inline static int32_t get_offset_of_m_DrawStart_58() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_DrawStart_58)); }
+	inline int32_t get_m_DrawStart_58() const { return ___m_DrawStart_58; }
+	inline int32_t* get_address_of_m_DrawStart_58() { return &___m_DrawStart_58; }
+	inline void set_m_DrawStart_58(int32_t value)
+	{
+		___m_DrawStart_58 = value;
+	}
+
+	inline static int32_t get_offset_of_m_DrawEnd_59() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_DrawEnd_59)); }
+	inline int32_t get_m_DrawEnd_59() const { return ___m_DrawEnd_59; }
+	inline int32_t* get_address_of_m_DrawEnd_59() { return &___m_DrawEnd_59; }
+	inline void set_m_DrawEnd_59(int32_t value)
+	{
+		___m_DrawEnd_59 = value;
+	}
+
+	inline static int32_t get_offset_of_m_DragCoroutine_60() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_DragCoroutine_60)); }
+	inline Coroutine_tAE7DB2FC70A0AE6477F896F852057CB0754F06EC * get_m_DragCoroutine_60() const { return ___m_DragCoroutine_60; }
+	inline Coroutine_tAE7DB2FC70A0AE6477F896F852057CB0754F06EC ** get_address_of_m_DragCoroutine_60() { return &___m_DragCoroutine_60; }
+	inline void set_m_DragCoroutine_60(Coroutine_tAE7DB2FC70A0AE6477F896F852057CB0754F06EC * value)
+	{
+		___m_DragCoroutine_60 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_DragCoroutine_60), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_OriginalText_61() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_OriginalText_61)); }
+	inline String_t* get_m_OriginalText_61() const { return ___m_OriginalText_61; }
+	inline String_t** get_address_of_m_OriginalText_61() { return &___m_OriginalText_61; }
+	inline void set_m_OriginalText_61(String_t* value)
+	{
+		___m_OriginalText_61 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_OriginalText_61), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_WasCanceled_62() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_WasCanceled_62)); }
+	inline bool get_m_WasCanceled_62() const { return ___m_WasCanceled_62; }
+	inline bool* get_address_of_m_WasCanceled_62() { return &___m_WasCanceled_62; }
+	inline void set_m_WasCanceled_62(bool value)
+	{
+		___m_WasCanceled_62 = value;
+	}
+
+	inline static int32_t get_offset_of_m_HasDoneFocusTransition_63() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_HasDoneFocusTransition_63)); }
+	inline bool get_m_HasDoneFocusTransition_63() const { return ___m_HasDoneFocusTransition_63; }
+	inline bool* get_address_of_m_HasDoneFocusTransition_63() { return &___m_HasDoneFocusTransition_63; }
+	inline void set_m_HasDoneFocusTransition_63(bool value)
+	{
+		___m_HasDoneFocusTransition_63 = value;
+	}
+
+	inline static int32_t get_offset_of_m_WaitForSecondsRealtime_64() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_WaitForSecondsRealtime_64)); }
+	inline WaitForSecondsRealtime_t0CF361107C4A9E25E0D4CF2F37732CE785235739 * get_m_WaitForSecondsRealtime_64() const { return ___m_WaitForSecondsRealtime_64; }
+	inline WaitForSecondsRealtime_t0CF361107C4A9E25E0D4CF2F37732CE785235739 ** get_address_of_m_WaitForSecondsRealtime_64() { return &___m_WaitForSecondsRealtime_64; }
+	inline void set_m_WaitForSecondsRealtime_64(WaitForSecondsRealtime_t0CF361107C4A9E25E0D4CF2F37732CE785235739 * value)
+	{
+		___m_WaitForSecondsRealtime_64 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_WaitForSecondsRealtime_64), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_TouchKeyboardAllowsInPlaceEditing_65() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_TouchKeyboardAllowsInPlaceEditing_65)); }
+	inline bool get_m_TouchKeyboardAllowsInPlaceEditing_65() const { return ___m_TouchKeyboardAllowsInPlaceEditing_65; }
+	inline bool* get_address_of_m_TouchKeyboardAllowsInPlaceEditing_65() { return &___m_TouchKeyboardAllowsInPlaceEditing_65; }
+	inline void set_m_TouchKeyboardAllowsInPlaceEditing_65(bool value)
+	{
+		___m_TouchKeyboardAllowsInPlaceEditing_65 = value;
+	}
+
+	inline static int32_t get_offset_of_m_ProcessingEvent_67() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005, ___m_ProcessingEvent_67)); }
+	inline Event_t187FF6A6B357447B83EC2064823EE0AEC5263210 * get_m_ProcessingEvent_67() const { return ___m_ProcessingEvent_67; }
+	inline Event_t187FF6A6B357447B83EC2064823EE0AEC5263210 ** get_address_of_m_ProcessingEvent_67() { return &___m_ProcessingEvent_67; }
+	inline void set_m_ProcessingEvent_67(Event_t187FF6A6B357447B83EC2064823EE0AEC5263210 * value)
+	{
+		___m_ProcessingEvent_67 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_ProcessingEvent_67), (void*)value);
+	}
+};
+
+struct InputField_t533609195B110760BCFF00B746C87D81969CB005_StaticFields
+{
+public:
+	// System.Char[] UnityEngine.UI.InputField::kSeparators
+	CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* ___kSeparators_20;
+
+public:
+	inline static int32_t get_offset_of_kSeparators_20() { return static_cast<int32_t>(offsetof(InputField_t533609195B110760BCFF00B746C87D81969CB005_StaticFields, ___kSeparators_20)); }
+	inline CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* get_kSeparators_20() const { return ___kSeparators_20; }
+	inline CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2** get_address_of_kSeparators_20() { return &___kSeparators_20; }
+	inline void set_kSeparators_20(CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* value)
+	{
+		___kSeparators_20 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___kSeparators_20), (void*)value);
+	}
+};
+
+
+// UnityEngine.UI.MaskableGraphic
+struct  MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F  : public Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8
+{
+public:
+	// System.Boolean UnityEngine.UI.MaskableGraphic::m_ShouldRecalculateStencil
+	bool ___m_ShouldRecalculateStencil_25;
+	// UnityEngine.Material UnityEngine.UI.MaskableGraphic::m_MaskMaterial
+	Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * ___m_MaskMaterial_26;
+	// UnityEngine.UI.RectMask2D UnityEngine.UI.MaskableGraphic::m_ParentMask
+	RectMask2D_tF2CF19F2A4FE2D2FFC7E6F7809374757CA2F377B * ___m_ParentMask_27;
+	// System.Boolean UnityEngine.UI.MaskableGraphic::m_Maskable
+	bool ___m_Maskable_28;
+	// System.Boolean UnityEngine.UI.MaskableGraphic::m_IsMaskingGraphic
+	bool ___m_IsMaskingGraphic_29;
+	// System.Boolean UnityEngine.UI.MaskableGraphic::m_IncludeForMasking
+	bool ___m_IncludeForMasking_30;
+	// UnityEngine.UI.MaskableGraphic_CullStateChangedEvent UnityEngine.UI.MaskableGraphic::m_OnCullStateChanged
+	CullStateChangedEvent_t6BC3E87DBC04B585798460D55F56B86C23B62FE4 * ___m_OnCullStateChanged_31;
+	// System.Boolean UnityEngine.UI.MaskableGraphic::m_ShouldRecalculate
+	bool ___m_ShouldRecalculate_32;
+	// System.Int32 UnityEngine.UI.MaskableGraphic::m_StencilValue
+	int32_t ___m_StencilValue_33;
+	// UnityEngine.Vector3[] UnityEngine.UI.MaskableGraphic::m_Corners
+	Vector3U5BU5D_tB9EC3346CC4A0EA5447D968E84A9AC1F6F372C28* ___m_Corners_34;
+
+public:
+	inline static int32_t get_offset_of_m_ShouldRecalculateStencil_25() { return static_cast<int32_t>(offsetof(MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F, ___m_ShouldRecalculateStencil_25)); }
+	inline bool get_m_ShouldRecalculateStencil_25() const { return ___m_ShouldRecalculateStencil_25; }
+	inline bool* get_address_of_m_ShouldRecalculateStencil_25() { return &___m_ShouldRecalculateStencil_25; }
+	inline void set_m_ShouldRecalculateStencil_25(bool value)
+	{
+		___m_ShouldRecalculateStencil_25 = value;
+	}
+
+	inline static int32_t get_offset_of_m_MaskMaterial_26() { return static_cast<int32_t>(offsetof(MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F, ___m_MaskMaterial_26)); }
+	inline Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * get_m_MaskMaterial_26() const { return ___m_MaskMaterial_26; }
+	inline Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 ** get_address_of_m_MaskMaterial_26() { return &___m_MaskMaterial_26; }
+	inline void set_m_MaskMaterial_26(Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * value)
+	{
+		___m_MaskMaterial_26 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_MaskMaterial_26), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_ParentMask_27() { return static_cast<int32_t>(offsetof(MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F, ___m_ParentMask_27)); }
+	inline RectMask2D_tF2CF19F2A4FE2D2FFC7E6F7809374757CA2F377B * get_m_ParentMask_27() const { return ___m_ParentMask_27; }
+	inline RectMask2D_tF2CF19F2A4FE2D2FFC7E6F7809374757CA2F377B ** get_address_of_m_ParentMask_27() { return &___m_ParentMask_27; }
+	inline void set_m_ParentMask_27(RectMask2D_tF2CF19F2A4FE2D2FFC7E6F7809374757CA2F377B * value)
+	{
+		___m_ParentMask_27 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_ParentMask_27), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_Maskable_28() { return static_cast<int32_t>(offsetof(MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F, ___m_Maskable_28)); }
+	inline bool get_m_Maskable_28() const { return ___m_Maskable_28; }
+	inline bool* get_address_of_m_Maskable_28() { return &___m_Maskable_28; }
+	inline void set_m_Maskable_28(bool value)
+	{
+		___m_Maskable_28 = value;
+	}
+
+	inline static int32_t get_offset_of_m_IsMaskingGraphic_29() { return static_cast<int32_t>(offsetof(MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F, ___m_IsMaskingGraphic_29)); }
+	inline bool get_m_IsMaskingGraphic_29() const { return ___m_IsMaskingGraphic_29; }
+	inline bool* get_address_of_m_IsMaskingGraphic_29() { return &___m_IsMaskingGraphic_29; }
+	inline void set_m_IsMaskingGraphic_29(bool value)
+	{
+		___m_IsMaskingGraphic_29 = value;
+	}
+
+	inline static int32_t get_offset_of_m_IncludeForMasking_30() { return static_cast<int32_t>(offsetof(MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F, ___m_IncludeForMasking_30)); }
+	inline bool get_m_IncludeForMasking_30() const { return ___m_IncludeForMasking_30; }
+	inline bool* get_address_of_m_IncludeForMasking_30() { return &___m_IncludeForMasking_30; }
+	inline void set_m_IncludeForMasking_30(bool value)
+	{
+		___m_IncludeForMasking_30 = value;
+	}
+
+	inline static int32_t get_offset_of_m_OnCullStateChanged_31() { return static_cast<int32_t>(offsetof(MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F, ___m_OnCullStateChanged_31)); }
+	inline CullStateChangedEvent_t6BC3E87DBC04B585798460D55F56B86C23B62FE4 * get_m_OnCullStateChanged_31() const { return ___m_OnCullStateChanged_31; }
+	inline CullStateChangedEvent_t6BC3E87DBC04B585798460D55F56B86C23B62FE4 ** get_address_of_m_OnCullStateChanged_31() { return &___m_OnCullStateChanged_31; }
+	inline void set_m_OnCullStateChanged_31(CullStateChangedEvent_t6BC3E87DBC04B585798460D55F56B86C23B62FE4 * value)
+	{
+		___m_OnCullStateChanged_31 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_OnCullStateChanged_31), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_ShouldRecalculate_32() { return static_cast<int32_t>(offsetof(MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F, ___m_ShouldRecalculate_32)); }
+	inline bool get_m_ShouldRecalculate_32() const { return ___m_ShouldRecalculate_32; }
+	inline bool* get_address_of_m_ShouldRecalculate_32() { return &___m_ShouldRecalculate_32; }
+	inline void set_m_ShouldRecalculate_32(bool value)
+	{
+		___m_ShouldRecalculate_32 = value;
+	}
+
+	inline static int32_t get_offset_of_m_StencilValue_33() { return static_cast<int32_t>(offsetof(MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F, ___m_StencilValue_33)); }
+	inline int32_t get_m_StencilValue_33() const { return ___m_StencilValue_33; }
+	inline int32_t* get_address_of_m_StencilValue_33() { return &___m_StencilValue_33; }
+	inline void set_m_StencilValue_33(int32_t value)
+	{
+		___m_StencilValue_33 = value;
+	}
+
+	inline static int32_t get_offset_of_m_Corners_34() { return static_cast<int32_t>(offsetof(MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F, ___m_Corners_34)); }
+	inline Vector3U5BU5D_tB9EC3346CC4A0EA5447D968E84A9AC1F6F372C28* get_m_Corners_34() const { return ___m_Corners_34; }
+	inline Vector3U5BU5D_tB9EC3346CC4A0EA5447D968E84A9AC1F6F372C28** get_address_of_m_Corners_34() { return &___m_Corners_34; }
+	inline void set_m_Corners_34(Vector3U5BU5D_tB9EC3346CC4A0EA5447D968E84A9AC1F6F372C28* value)
+	{
+		___m_Corners_34 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_Corners_34), (void*)value);
+	}
+};
+
+
+// UnityEngine.UI.Slider
+struct  Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09  : public Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A
+{
+public:
+	// UnityEngine.RectTransform UnityEngine.UI.Slider::m_FillRect
+	RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * ___m_FillRect_19;
+	// UnityEngine.RectTransform UnityEngine.UI.Slider::m_HandleRect
+	RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * ___m_HandleRect_20;
+	// UnityEngine.UI.Slider_Direction UnityEngine.UI.Slider::m_Direction
+	int32_t ___m_Direction_21;
+	// System.Single UnityEngine.UI.Slider::m_MinValue
+	float ___m_MinValue_22;
+	// System.Single UnityEngine.UI.Slider::m_MaxValue
+	float ___m_MaxValue_23;
+	// System.Boolean UnityEngine.UI.Slider::m_WholeNumbers
+	bool ___m_WholeNumbers_24;
+	// System.Single UnityEngine.UI.Slider::m_Value
+	float ___m_Value_25;
+	// UnityEngine.UI.Slider_SliderEvent UnityEngine.UI.Slider::m_OnValueChanged
+	SliderEvent_t64A824F56F80FC8E2F233F0A0FB0821702DF416C * ___m_OnValueChanged_26;
+	// UnityEngine.UI.Image UnityEngine.UI.Slider::m_FillImage
+	Image_t18FED07D8646917E1C563745518CF3DD57FF0B3E * ___m_FillImage_27;
+	// UnityEngine.Transform UnityEngine.UI.Slider::m_FillTransform
+	Transform_tBB9E78A2766C3C83599A8F66EDE7D1FCAFC66EDA * ___m_FillTransform_28;
+	// UnityEngine.RectTransform UnityEngine.UI.Slider::m_FillContainerRect
+	RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * ___m_FillContainerRect_29;
+	// UnityEngine.Transform UnityEngine.UI.Slider::m_HandleTransform
+	Transform_tBB9E78A2766C3C83599A8F66EDE7D1FCAFC66EDA * ___m_HandleTransform_30;
+	// UnityEngine.RectTransform UnityEngine.UI.Slider::m_HandleContainerRect
+	RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * ___m_HandleContainerRect_31;
+	// UnityEngine.Vector2 UnityEngine.UI.Slider::m_Offset
+	Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  ___m_Offset_32;
+	// UnityEngine.DrivenRectTransformTracker UnityEngine.UI.Slider::m_Tracker
+	DrivenRectTransformTracker_tB8FBBE24EEE9618CA32E4B3CF52F4AD7FDDEBE03  ___m_Tracker_33;
+	// System.Boolean UnityEngine.UI.Slider::m_DelayedUpdateVisuals
+	bool ___m_DelayedUpdateVisuals_34;
+
+public:
+	inline static int32_t get_offset_of_m_FillRect_19() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_FillRect_19)); }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * get_m_FillRect_19() const { return ___m_FillRect_19; }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 ** get_address_of_m_FillRect_19() { return &___m_FillRect_19; }
+	inline void set_m_FillRect_19(RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * value)
+	{
+		___m_FillRect_19 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_FillRect_19), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_HandleRect_20() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_HandleRect_20)); }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * get_m_HandleRect_20() const { return ___m_HandleRect_20; }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 ** get_address_of_m_HandleRect_20() { return &___m_HandleRect_20; }
+	inline void set_m_HandleRect_20(RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * value)
+	{
+		___m_HandleRect_20 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_HandleRect_20), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_Direction_21() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_Direction_21)); }
+	inline int32_t get_m_Direction_21() const { return ___m_Direction_21; }
+	inline int32_t* get_address_of_m_Direction_21() { return &___m_Direction_21; }
+	inline void set_m_Direction_21(int32_t value)
+	{
+		___m_Direction_21 = value;
+	}
+
+	inline static int32_t get_offset_of_m_MinValue_22() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_MinValue_22)); }
+	inline float get_m_MinValue_22() const { return ___m_MinValue_22; }
+	inline float* get_address_of_m_MinValue_22() { return &___m_MinValue_22; }
+	inline void set_m_MinValue_22(float value)
+	{
+		___m_MinValue_22 = value;
+	}
+
+	inline static int32_t get_offset_of_m_MaxValue_23() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_MaxValue_23)); }
+	inline float get_m_MaxValue_23() const { return ___m_MaxValue_23; }
+	inline float* get_address_of_m_MaxValue_23() { return &___m_MaxValue_23; }
+	inline void set_m_MaxValue_23(float value)
+	{
+		___m_MaxValue_23 = value;
+	}
+
+	inline static int32_t get_offset_of_m_WholeNumbers_24() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_WholeNumbers_24)); }
+	inline bool get_m_WholeNumbers_24() const { return ___m_WholeNumbers_24; }
+	inline bool* get_address_of_m_WholeNumbers_24() { return &___m_WholeNumbers_24; }
+	inline void set_m_WholeNumbers_24(bool value)
+	{
+		___m_WholeNumbers_24 = value;
+	}
+
+	inline static int32_t get_offset_of_m_Value_25() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_Value_25)); }
+	inline float get_m_Value_25() const { return ___m_Value_25; }
+	inline float* get_address_of_m_Value_25() { return &___m_Value_25; }
+	inline void set_m_Value_25(float value)
+	{
+		___m_Value_25 = value;
+	}
+
+	inline static int32_t get_offset_of_m_OnValueChanged_26() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_OnValueChanged_26)); }
+	inline SliderEvent_t64A824F56F80FC8E2F233F0A0FB0821702DF416C * get_m_OnValueChanged_26() const { return ___m_OnValueChanged_26; }
+	inline SliderEvent_t64A824F56F80FC8E2F233F0A0FB0821702DF416C ** get_address_of_m_OnValueChanged_26() { return &___m_OnValueChanged_26; }
+	inline void set_m_OnValueChanged_26(SliderEvent_t64A824F56F80FC8E2F233F0A0FB0821702DF416C * value)
+	{
+		___m_OnValueChanged_26 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_OnValueChanged_26), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_FillImage_27() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_FillImage_27)); }
+	inline Image_t18FED07D8646917E1C563745518CF3DD57FF0B3E * get_m_FillImage_27() const { return ___m_FillImage_27; }
+	inline Image_t18FED07D8646917E1C563745518CF3DD57FF0B3E ** get_address_of_m_FillImage_27() { return &___m_FillImage_27; }
+	inline void set_m_FillImage_27(Image_t18FED07D8646917E1C563745518CF3DD57FF0B3E * value)
+	{
+		___m_FillImage_27 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_FillImage_27), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_FillTransform_28() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_FillTransform_28)); }
+	inline Transform_tBB9E78A2766C3C83599A8F66EDE7D1FCAFC66EDA * get_m_FillTransform_28() const { return ___m_FillTransform_28; }
+	inline Transform_tBB9E78A2766C3C83599A8F66EDE7D1FCAFC66EDA ** get_address_of_m_FillTransform_28() { return &___m_FillTransform_28; }
+	inline void set_m_FillTransform_28(Transform_tBB9E78A2766C3C83599A8F66EDE7D1FCAFC66EDA * value)
+	{
+		___m_FillTransform_28 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_FillTransform_28), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_FillContainerRect_29() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_FillContainerRect_29)); }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * get_m_FillContainerRect_29() const { return ___m_FillContainerRect_29; }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 ** get_address_of_m_FillContainerRect_29() { return &___m_FillContainerRect_29; }
+	inline void set_m_FillContainerRect_29(RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * value)
+	{
+		___m_FillContainerRect_29 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_FillContainerRect_29), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_HandleTransform_30() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_HandleTransform_30)); }
+	inline Transform_tBB9E78A2766C3C83599A8F66EDE7D1FCAFC66EDA * get_m_HandleTransform_30() const { return ___m_HandleTransform_30; }
+	inline Transform_tBB9E78A2766C3C83599A8F66EDE7D1FCAFC66EDA ** get_address_of_m_HandleTransform_30() { return &___m_HandleTransform_30; }
+	inline void set_m_HandleTransform_30(Transform_tBB9E78A2766C3C83599A8F66EDE7D1FCAFC66EDA * value)
+	{
+		___m_HandleTransform_30 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_HandleTransform_30), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_HandleContainerRect_31() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_HandleContainerRect_31)); }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * get_m_HandleContainerRect_31() const { return ___m_HandleContainerRect_31; }
+	inline RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 ** get_address_of_m_HandleContainerRect_31() { return &___m_HandleContainerRect_31; }
+	inline void set_m_HandleContainerRect_31(RectTransform_t285CBD8775B25174B75164F10618F8B9728E1B20 * value)
+	{
+		___m_HandleContainerRect_31 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_HandleContainerRect_31), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_Offset_32() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_Offset_32)); }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  get_m_Offset_32() const { return ___m_Offset_32; }
+	inline Vector2_tA85D2DD88578276CA8A8796756458277E72D073D * get_address_of_m_Offset_32() { return &___m_Offset_32; }
+	inline void set_m_Offset_32(Vector2_tA85D2DD88578276CA8A8796756458277E72D073D  value)
+	{
+		___m_Offset_32 = value;
+	}
+
+	inline static int32_t get_offset_of_m_Tracker_33() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_Tracker_33)); }
+	inline DrivenRectTransformTracker_tB8FBBE24EEE9618CA32E4B3CF52F4AD7FDDEBE03  get_m_Tracker_33() const { return ___m_Tracker_33; }
+	inline DrivenRectTransformTracker_tB8FBBE24EEE9618CA32E4B3CF52F4AD7FDDEBE03 * get_address_of_m_Tracker_33() { return &___m_Tracker_33; }
+	inline void set_m_Tracker_33(DrivenRectTransformTracker_tB8FBBE24EEE9618CA32E4B3CF52F4AD7FDDEBE03  value)
+	{
+		___m_Tracker_33 = value;
+	}
+
+	inline static int32_t get_offset_of_m_DelayedUpdateVisuals_34() { return static_cast<int32_t>(offsetof(Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09, ___m_DelayedUpdateVisuals_34)); }
+	inline bool get_m_DelayedUpdateVisuals_34() const { return ___m_DelayedUpdateVisuals_34; }
+	inline bool* get_address_of_m_DelayedUpdateVisuals_34() { return &___m_DelayedUpdateVisuals_34; }
+	inline void set_m_DelayedUpdateVisuals_34(bool value)
+	{
+		___m_DelayedUpdateVisuals_34 = value;
+	}
+};
+
+
+// UnityEngine.UI.Toggle
+struct  Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106  : public Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A
+{
+public:
+	// UnityEngine.UI.Toggle_ToggleTransition UnityEngine.UI.Toggle::toggleTransition
+	int32_t ___toggleTransition_19;
+	// UnityEngine.UI.Graphic UnityEngine.UI.Toggle::graphic
+	Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 * ___graphic_20;
+	// UnityEngine.UI.ToggleGroup UnityEngine.UI.Toggle::m_Group
+	ToggleGroup_t11E2B254D3C968C7D0DA11C606CC06D7D7F0D786 * ___m_Group_21;
+	// UnityEngine.UI.Toggle_ToggleEvent UnityEngine.UI.Toggle::onValueChanged
+	ToggleEvent_t50D925F8E220FB47DA738411CEF9C57FF7E1DC43 * ___onValueChanged_22;
+	// System.Boolean UnityEngine.UI.Toggle::m_IsOn
+	bool ___m_IsOn_23;
+
+public:
+	inline static int32_t get_offset_of_toggleTransition_19() { return static_cast<int32_t>(offsetof(Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106, ___toggleTransition_19)); }
+	inline int32_t get_toggleTransition_19() const { return ___toggleTransition_19; }
+	inline int32_t* get_address_of_toggleTransition_19() { return &___toggleTransition_19; }
+	inline void set_toggleTransition_19(int32_t value)
+	{
+		___toggleTransition_19 = value;
+	}
+
+	inline static int32_t get_offset_of_graphic_20() { return static_cast<int32_t>(offsetof(Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106, ___graphic_20)); }
+	inline Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 * get_graphic_20() const { return ___graphic_20; }
+	inline Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 ** get_address_of_graphic_20() { return &___graphic_20; }
+	inline void set_graphic_20(Graphic_tBA2C3EF11D3DAEBB57F6879AB0BB4F8BD40D00D8 * value)
+	{
+		___graphic_20 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___graphic_20), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_Group_21() { return static_cast<int32_t>(offsetof(Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106, ___m_Group_21)); }
+	inline ToggleGroup_t11E2B254D3C968C7D0DA11C606CC06D7D7F0D786 * get_m_Group_21() const { return ___m_Group_21; }
+	inline ToggleGroup_t11E2B254D3C968C7D0DA11C606CC06D7D7F0D786 ** get_address_of_m_Group_21() { return &___m_Group_21; }
+	inline void set_m_Group_21(ToggleGroup_t11E2B254D3C968C7D0DA11C606CC06D7D7F0D786 * value)
+	{
+		___m_Group_21 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_Group_21), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_onValueChanged_22() { return static_cast<int32_t>(offsetof(Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106, ___onValueChanged_22)); }
+	inline ToggleEvent_t50D925F8E220FB47DA738411CEF9C57FF7E1DC43 * get_onValueChanged_22() const { return ___onValueChanged_22; }
+	inline ToggleEvent_t50D925F8E220FB47DA738411CEF9C57FF7E1DC43 ** get_address_of_onValueChanged_22() { return &___onValueChanged_22; }
+	inline void set_onValueChanged_22(ToggleEvent_t50D925F8E220FB47DA738411CEF9C57FF7E1DC43 * value)
+	{
+		___onValueChanged_22 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___onValueChanged_22), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_IsOn_23() { return static_cast<int32_t>(offsetof(Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106, ___m_IsOn_23)); }
+	inline bool get_m_IsOn_23() const { return ___m_IsOn_23; }
+	inline bool* get_address_of_m_IsOn_23() { return &___m_IsOn_23; }
+	inline void set_m_IsOn_23(bool value)
+	{
+		___m_IsOn_23 = value;
+	}
+};
+
+
+// UnityEngine.UI.Text
+struct  Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030  : public MaskableGraphic_tDA46A5925C6A2101217C9F52C855B5C1A36A7A0F
+{
+public:
+	// UnityEngine.UI.FontData UnityEngine.UI.Text::m_FontData
+	FontData_t29F4568F4FB8C463AAFE6DD21FA7A812B4FF1494 * ___m_FontData_35;
+	// System.String UnityEngine.UI.Text::m_Text
+	String_t* ___m_Text_36;
+	// UnityEngine.TextGenerator UnityEngine.UI.Text::m_TextCache
+	TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 * ___m_TextCache_37;
+	// UnityEngine.TextGenerator UnityEngine.UI.Text::m_TextCacheForLayout
+	TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 * ___m_TextCacheForLayout_38;
+	// System.Boolean UnityEngine.UI.Text::m_DisableFontTextureRebuiltCallback
+	bool ___m_DisableFontTextureRebuiltCallback_40;
+	// UnityEngine.UIVertex[] UnityEngine.UI.Text::m_TempVerts
+	UIVertexU5BU5D_tB560F9F9269864891FCE1677971F603A08AA857A* ___m_TempVerts_41;
+
+public:
+	inline static int32_t get_offset_of_m_FontData_35() { return static_cast<int32_t>(offsetof(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030, ___m_FontData_35)); }
+	inline FontData_t29F4568F4FB8C463AAFE6DD21FA7A812B4FF1494 * get_m_FontData_35() const { return ___m_FontData_35; }
+	inline FontData_t29F4568F4FB8C463AAFE6DD21FA7A812B4FF1494 ** get_address_of_m_FontData_35() { return &___m_FontData_35; }
+	inline void set_m_FontData_35(FontData_t29F4568F4FB8C463AAFE6DD21FA7A812B4FF1494 * value)
+	{
+		___m_FontData_35 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_FontData_35), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_Text_36() { return static_cast<int32_t>(offsetof(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030, ___m_Text_36)); }
+	inline String_t* get_m_Text_36() const { return ___m_Text_36; }
+	inline String_t** get_address_of_m_Text_36() { return &___m_Text_36; }
+	inline void set_m_Text_36(String_t* value)
+	{
+		___m_Text_36 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_Text_36), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_TextCache_37() { return static_cast<int32_t>(offsetof(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030, ___m_TextCache_37)); }
+	inline TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 * get_m_TextCache_37() const { return ___m_TextCache_37; }
+	inline TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 ** get_address_of_m_TextCache_37() { return &___m_TextCache_37; }
+	inline void set_m_TextCache_37(TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 * value)
+	{
+		___m_TextCache_37 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_TextCache_37), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_TextCacheForLayout_38() { return static_cast<int32_t>(offsetof(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030, ___m_TextCacheForLayout_38)); }
+	inline TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 * get_m_TextCacheForLayout_38() const { return ___m_TextCacheForLayout_38; }
+	inline TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 ** get_address_of_m_TextCacheForLayout_38() { return &___m_TextCacheForLayout_38; }
+	inline void set_m_TextCacheForLayout_38(TextGenerator_tD455BE18A64C7DDF854F6DB3CCEBF705121C58A8 * value)
+	{
+		___m_TextCacheForLayout_38 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_TextCacheForLayout_38), (void*)value);
+	}
+
+	inline static int32_t get_offset_of_m_DisableFontTextureRebuiltCallback_40() { return static_cast<int32_t>(offsetof(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030, ___m_DisableFontTextureRebuiltCallback_40)); }
+	inline bool get_m_DisableFontTextureRebuiltCallback_40() const { return ___m_DisableFontTextureRebuiltCallback_40; }
+	inline bool* get_address_of_m_DisableFontTextureRebuiltCallback_40() { return &___m_DisableFontTextureRebuiltCallback_40; }
+	inline void set_m_DisableFontTextureRebuiltCallback_40(bool value)
+	{
+		___m_DisableFontTextureRebuiltCallback_40 = value;
+	}
+
+	inline static int32_t get_offset_of_m_TempVerts_41() { return static_cast<int32_t>(offsetof(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030, ___m_TempVerts_41)); }
+	inline UIVertexU5BU5D_tB560F9F9269864891FCE1677971F603A08AA857A* get_m_TempVerts_41() const { return ___m_TempVerts_41; }
+	inline UIVertexU5BU5D_tB560F9F9269864891FCE1677971F603A08AA857A** get_address_of_m_TempVerts_41() { return &___m_TempVerts_41; }
+	inline void set_m_TempVerts_41(UIVertexU5BU5D_tB560F9F9269864891FCE1677971F603A08AA857A* value)
+	{
+		___m_TempVerts_41 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___m_TempVerts_41), (void*)value);
+	}
+};
+
+struct Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030_StaticFields
+{
+public:
+	// UnityEngine.Material UnityEngine.UI.Text::s_DefaultText
+	Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * ___s_DefaultText_39;
+
+public:
+	inline static int32_t get_offset_of_s_DefaultText_39() { return static_cast<int32_t>(offsetof(Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030_StaticFields, ___s_DefaultText_39)); }
+	inline Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * get_s_DefaultText_39() const { return ___s_DefaultText_39; }
+	inline Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 ** get_address_of_s_DefaultText_39() { return &___s_DefaultText_39; }
+	inline void set_s_DefaultText_39(Material_tF7DB3BF0C24DEC2FE0CB51E5DF5053D5223C8598 * value)
+	{
+		___s_DefaultText_39 = value;
+		Il2CppCodeGenWriteBarrier((void**)(&___s_DefaultText_39), (void*)value);
+	}
+};
+
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+// System.Int32[]
+struct Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83  : public RuntimeArray
+{
+public:
+	ALIGN_FIELD (8) int32_t m_Items[1];
+
+public:
+	inline int32_t GetAt(il2cpp_array_size_t index) const
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items[index];
+	}
+	inline int32_t* GetAddressAt(il2cpp_array_size_t index)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items + index;
+	}
+	inline void SetAt(il2cpp_array_size_t index, int32_t value)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		m_Items[index] = value;
+	}
+	inline int32_t GetAtUnchecked(il2cpp_array_size_t index) const
+	{
+		return m_Items[index];
+	}
+	inline int32_t* GetAddressAtUnchecked(il2cpp_array_size_t index)
+	{
+		return m_Items + index;
+	}
+	inline void SetAtUnchecked(il2cpp_array_size_t index, int32_t value)
+	{
+		m_Items[index] = value;
+	}
+};
+// System.Char[]
+struct CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2  : public RuntimeArray
+{
+public:
+	ALIGN_FIELD (8) Il2CppChar m_Items[1];
+
+public:
+	inline Il2CppChar GetAt(il2cpp_array_size_t index) const
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items[index];
+	}
+	inline Il2CppChar* GetAddressAt(il2cpp_array_size_t index)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items + index;
+	}
+	inline void SetAt(il2cpp_array_size_t index, Il2CppChar value)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		m_Items[index] = value;
+	}
+	inline Il2CppChar GetAtUnchecked(il2cpp_array_size_t index) const
+	{
+		return m_Items[index];
+	}
+	inline Il2CppChar* GetAddressAtUnchecked(il2cpp_array_size_t index)
+	{
+		return m_Items + index;
+	}
+	inline void SetAtUnchecked(il2cpp_array_size_t index, Il2CppChar value)
+	{
+		m_Items[index] = value;
+	}
+};
+// LitJson.Lexer_StateHandler[]
+struct StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A  : public RuntimeArray
+{
+public:
+	ALIGN_FIELD (8) StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * m_Items[1];
+
+public:
+	inline StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * GetAt(il2cpp_array_size_t index) const
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items[index];
+	}
+	inline StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F ** GetAddressAt(il2cpp_array_size_t index)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items + index;
+	}
+	inline void SetAt(il2cpp_array_size_t index, StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * value)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		m_Items[index] = value;
+		Il2CppCodeGenWriteBarrier((void**)m_Items + index, (void*)value);
+	}
+	inline StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * GetAtUnchecked(il2cpp_array_size_t index) const
+	{
+		return m_Items[index];
+	}
+	inline StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F ** GetAddressAtUnchecked(il2cpp_array_size_t index)
+	{
+		return m_Items + index;
+	}
+	inline void SetAtUnchecked(il2cpp_array_size_t index, StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * value)
+	{
+		m_Items[index] = value;
+		Il2CppCodeGenWriteBarrier((void**)m_Items + index, (void*)value);
+	}
+};
+// System.Delegate[]
+struct DelegateU5BU5D_tDFCDEE2A6322F96C0FE49AF47E9ADB8C4B294E86  : public RuntimeArray
+{
+public:
+	ALIGN_FIELD (8) Delegate_t * m_Items[1];
+
+public:
+	inline Delegate_t * GetAt(il2cpp_array_size_t index) const
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items[index];
+	}
+	inline Delegate_t ** GetAddressAt(il2cpp_array_size_t index)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items + index;
+	}
+	inline void SetAt(il2cpp_array_size_t index, Delegate_t * value)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		m_Items[index] = value;
+		Il2CppCodeGenWriteBarrier((void**)m_Items + index, (void*)value);
+	}
+	inline Delegate_t * GetAtUnchecked(il2cpp_array_size_t index) const
+	{
+		return m_Items[index];
+	}
+	inline Delegate_t ** GetAddressAtUnchecked(il2cpp_array_size_t index)
+	{
+		return m_Items + index;
+	}
+	inline void SetAtUnchecked(il2cpp_array_size_t index, Delegate_t * value)
+	{
+		m_Items[index] = value;
+		Il2CppCodeGenWriteBarrier((void**)m_Items + index, (void*)value);
+	}
+};
+
+
+// System.Void System.Collections.Generic.Stack`1<System.Int32>::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Stack_1__ctor_m7EC9FD60C45C2BA0B590D6D92D5DFD1F5CB3A984_gshared (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * __this, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Stack`1<System.Int32>::Push(!0)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F_gshared (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * __this, int32_t ___item0, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Object>::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Dictionary_2__ctor_m7D745ADE56151C2895459668F4A4242985E526D8_gshared (Dictionary_2_t03608389BB57475AA3F4B2B79D176A27807BC884 * __this, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Stack`1<System.Int32>::Clear()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Stack_1_Clear_m20D5235810C872B305048822B54FAA6CF0608D3B_gshared (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * __this, const RuntimeMethod* method);
+// !0 System.Collections.Generic.Stack`1<System.Int32>::Peek()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Stack_1_Peek_mE0AC81FB6510FAA86D96CCDFECBEBE1DD62CDD4F_gshared (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * __this, const RuntimeMethod* method);
+// !0 System.Collections.Generic.Stack`1<System.Int32>::Pop()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Stack_1_Pop_m0D141C9A169AA2C5FB2BED5ADA6059F5734B7D75_gshared (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * __this, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Stack`1<System.Object>::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Stack_1__ctor_m9EA0E43EFB22CCD482720CE21296BDF1B86F44D8_gshared (Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8 * __this, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Stack`1<System.Object>::Push(!0)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Stack_1_Push_mEAE34C8EACBF792D1CCC0B69009BD7C521F27865_gshared (Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8 * __this, RuntimeObject * ___item0, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Stack`1<System.Object>::Clear()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Stack_1_Clear_m4115814BCF6246BD6492360CDB54F118541E786B_gshared (Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8 * __this, const RuntimeMethod* method);
+// !0 System.Collections.Generic.Stack`1<System.Object>::Pop()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * Stack_1_Pop_m9886C5EBA07CB356DE616B11958360B7FC67F6DC_gshared (Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8 * __this, const RuntimeMethod* method);
+// System.Int32 System.Collections.Generic.Stack`1<System.Object>::get_Count()
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR int32_t Stack_1_get_Count_m692E28BB74B2613597E407DDCCBA926306D8086A_gshared_inline (Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8 * __this, const RuntimeMethod* method);
+// !0 System.Collections.Generic.Stack`1<System.Object>::Peek()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * Stack_1_Peek_mB9219454F8E0EBECDE247EFEC633FF2623EEABDA_gshared (Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8 * __this, const RuntimeMethod* method);
+// !0 System.Collections.Generic.KeyValuePair`2<System.Object,System.Object>::get_Key()
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR RuntimeObject * KeyValuePair_2_get_Key_mB5C85B76D9B447D5CB269D980BCD7B256611EDED_gshared_inline (KeyValuePair_2_t23481547E419E16E3B96A303578C1EB685C99EEE * __this, const RuntimeMethod* method);
+// !1 System.Collections.Generic.KeyValuePair`2<System.Object,System.Object>::get_Value()
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR RuntimeObject * KeyValuePair_2_get_Value_m8C7B882C4D425535288FAAD08EAF11D289A43AEC_gshared_inline (KeyValuePair_2_t23481547E419E16E3B96A303578C1EB685C99EEE * __this, const RuntimeMethod* method);
+// System.Boolean System.Nullable`1<System.Single>::get_HasValue()
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR bool Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_gshared_inline (Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * __this, const RuntimeMethod* method);
+// !!0 UnityEngine.Object::FindObjectOfType<System.Object>()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * Object_FindObjectOfType_TisRuntimeObject_mE3957366B74863C807E6E8A23D239A0CB079BB9C_gshared (const RuntimeMethod* method);
+// !!0 UnityEngine.GameObject::AddComponent<System.Object>()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * GameObject_AddComponent_TisRuntimeObject_mCB8164FB05F8DCF99E098ADC5E13E96FEF6FC4E9_gshared (GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F * __this, const RuntimeMethod* method);
+// System.Void System.Nullable`1<System.Single>::.ctor(!0)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Nullable_1__ctor_m8E40FBAD670E5EBFA67A5AC355FC03A0D67F77C7_gshared (Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * __this, float ___value0, const RuntimeMethod* method);
+// !0 System.Nullable`1<System.Single>::GetValueOrDefault()
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR float Nullable_1_GetValueOrDefault_m7BAB8742251485D832E41061D91A8747D836E29C_gshared_inline (Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * __this, const RuntimeMethod* method);
+// System.Void System.Action`1<System.Single>::Invoke(!0)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1_Invoke_m55B40D28F52C723538E0931710217972D6386F55_gshared (Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * __this, float ___obj0, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.List`1<System.Object>::Add(!0)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void List_1_Add_m6930161974C7504C80F52EC379EF012387D43138_gshared (List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D * __this, RuntimeObject * ___item0, const RuntimeMethod* method);
+// System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<System.Object>::GetEnumerator()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Enumerator_tE0C99528D3DCE5863566CE37BD94162A4C0431CD  List_1_GetEnumerator_m52CC760E475D226A2B75048D70C4E22692F9F68D_gshared (List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D * __this, const RuntimeMethod* method);
+// !0 System.Collections.Generic.List`1/Enumerator<System.Object>::get_Current()
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR RuntimeObject * Enumerator_get_Current_mD7829C7E8CFBEDD463B15A951CDE9B90A12CC55C_gshared_inline (Enumerator_tE0C99528D3DCE5863566CE37BD94162A4C0431CD * __this, const RuntimeMethod* method);
+// System.Boolean System.Collections.Generic.List`1/Enumerator<System.Object>::MoveNext()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Enumerator_MoveNext_m38B1099DDAD7EEDE2F4CDAB11C095AC784AC2E34_gshared (Enumerator_tE0C99528D3DCE5863566CE37BD94162A4C0431CD * __this, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.List`1/Enumerator<System.Object>::Dispose()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Enumerator_Dispose_m94D0DAE031619503CDA6E53C5C3CC78AF3139472_gshared (Enumerator_tE0C99528D3DCE5863566CE37BD94162A4C0431CD * __this, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.List`1<System.Object>::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void List_1__ctor_mC832F1AC0F814BAEB19175F5D7972A7507508BC3_gshared (List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D * __this, const RuntimeMethod* method);
+// System.Int32 System.Collections.Generic.List`1<System.Object>::get_Count()
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR int32_t List_1_get_Count_m507C9149FF7F83AAC72C29091E745D557DA47D22_gshared_inline (List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D * __this, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.List`1<System.Object>::AddRange(System.Collections.Generic.IEnumerable`1<!0>)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void List_1_AddRange_m629B40CD4286736C328FA496AAFC388F697CF984_gshared (List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D * __this, RuntimeObject* ___collection0, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.List`1<System.Object>::Clear()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void List_1_Clear_mC5CFC6C9F3007FC24FE020198265D4B5B0659FFC_gshared (List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D * __this, const RuntimeMethod* method);
+// System.Void System.Predicate`1<System.Object>::.ctor(System.Object,System.IntPtr)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Predicate_1__ctor_mBC07C59B061E1B719FFE2B6E5541E9011D906C3C_gshared (Predicate_1_t4AA10EFD4C5497CA1CD0FE35A6AF5990FF5D0979 * __this, RuntimeObject * ___object0, intptr_t ___method1, const RuntimeMethod* method);
+// System.Int32 System.Collections.Generic.List`1<System.Object>::RemoveAll(System.Predicate`1<!0>)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t List_1_RemoveAll_m568E7007C316A2B83B0D08A324AA8A9C8D2796DF_gshared (List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D * __this, Predicate_1_t4AA10EFD4C5497CA1CD0FE35A6AF5990FF5D0979 * ___match0, const RuntimeMethod* method);
+// System.Void System.Action`1<System.Single>::.ctor(System.Object,System.IntPtr)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_m31BC390E2E0368C57885B41C5A9D480DE46FD72D_gshared (Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * __this, RuntimeObject * ___object0, intptr_t ___method1, const RuntimeMethod* method);
+
+// System.Void LitJson.JsonMapper/<>c::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__ctor_m99C1F726844AE4BC98F2DCFF0443672A24404B98 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, const RuntimeMethod* method);
+// System.Void System.Object::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Object__ctor_m925ECA5E85CA100E3FB86A4F9E15C120E9A184C0 (RuntimeObject * __this, const RuntimeMethod* method);
+// System.Void LitJson.JsonMockWrapper::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper__ctor_m31B9EFEBE0BCA9D781EC568EF768A4D975EBAD20 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method);
+// System.Int32 System.Convert::ToInt32(System.Byte)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Convert_ToInt32_m322C82C3EB50E7389A4A38C4601FD08705CA56CF (uint8_t ___value0, const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::Write(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_mCD046ECD800F1F71683C1825BB8BCD5637E0BC23 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, int32_t ___number0, const RuntimeMethod* method);
+// System.String System.Convert::ToString(System.Char)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Convert_ToString_m1D5180AFF3E80B04E8FD3E98F59174D881CB85B3 (Il2CppChar ___value0, const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::Write(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_m26656ED2CA92476016C77F65C85F904A1F261DCB (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, String_t* ___str0, const RuntimeMethod* method);
+// System.String System.Convert::ToString(System.DateTime,System.IFormatProvider)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Convert_ToString_m20E97C7A44B4E97B0391CA7810EF35FE25657425 (DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  ___value0, RuntimeObject* ___provider1, const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::Write(System.Decimal)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_mD755A579D9A6E395B97A07158B421150165A2D02 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  ___number0, const RuntimeMethod* method);
+// System.Int32 System.Convert::ToInt32(System.SByte)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Convert_ToInt32_m484F8DB9BD6090856385FF8A4C0113DD51D5CC1D (int8_t ___value0, const RuntimeMethod* method);
+// System.Int32 System.Convert::ToInt32(System.Int16)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Convert_ToInt32_mB0AA47EFAB81D1DBA0C2153ECBD0E19DE230BE2C (int16_t ___value0, const RuntimeMethod* method);
+// System.Int32 System.Convert::ToInt32(System.UInt16)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Convert_ToInt32_m8A95C977AFB27DA577E58CAE3255F8B24EE79517 (uint16_t ___value0, const RuntimeMethod* method);
+// System.UInt64 System.Convert::ToUInt64(System.UInt32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uint64_t Convert_ToUInt64_mC8F7AEA2A46B8BEB45B65312F49EEE2540B596EC (uint32_t ___value0, const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::Write(System.UInt64)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_mB3D17E5CFE1FD972303F4E5CBA13E02EC071A3E8 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, uint64_t ___number0, const RuntimeMethod* method);
+// System.String System.DateTimeOffset::ToString(System.String,System.IFormatProvider)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* DateTimeOffset_ToString_mC198692CA58E6E6FF80009C33264F01E4E4B947A (DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85 * __this, String_t* ___format0, RuntimeObject* ___formatProvider1, const RuntimeMethod* method);
+// System.Byte System.Convert::ToByte(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uint8_t Convert_ToByte_mC952E2B42FF6008EF2123228A0BFB9054531EB64 (int32_t ___value0, const RuntimeMethod* method);
+// System.UInt64 System.Convert::ToUInt64(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uint64_t Convert_ToUInt64_m3D60F8111B12E0D8BB538E433065340CF45EB772 (int32_t ___value0, const RuntimeMethod* method);
+// System.Int64 System.Convert::ToInt64(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int64_t Convert_ToInt64_m61697621C2BC4FDADFE1742507EBA7B3C1D76475 (int32_t ___value0, const RuntimeMethod* method);
+// System.SByte System.Convert::ToSByte(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int8_t Convert_ToSByte_m65A58DC38CC3A2E7B1D2546EC2FE0803AAB03F34 (int32_t ___value0, const RuntimeMethod* method);
+// System.Int16 System.Convert::ToInt16(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int16_t Convert_ToInt16_m0D8DD7C5E5F85BE27D38E0FBD17411B8682618B3 (int32_t ___value0, const RuntimeMethod* method);
+// System.UInt16 System.Convert::ToUInt16(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uint16_t Convert_ToUInt16_m926B887258078B9BB42574AA2B3F95DC50460EA7 (int32_t ___value0, const RuntimeMethod* method);
+// System.UInt32 System.Convert::ToUInt32(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uint32_t Convert_ToUInt32_mA22ABF80925CA54B6B4869939964184C7F344B41 (int32_t ___value0, const RuntimeMethod* method);
+// System.Single System.Convert::ToSingle(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Convert_ToSingle_m4D6202BB2F75526A5E01DA49A35D26007C76A21C (int32_t ___value0, const RuntimeMethod* method);
+// System.Double System.Convert::ToDouble(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR double Convert_ToDouble_mAE52754212671CD42E2C67BD9ABCE18DAEE443CC (int32_t ___value0, const RuntimeMethod* method);
+// System.Decimal System.Convert::ToDecimal(System.Double)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  Convert_ToDecimal_mF93A2E5C1006C59187BA8F1F17E66CEC2D8F7FCE (double ___value0, const RuntimeMethod* method);
+// System.Single System.Convert::ToSingle(System.Double)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Convert_ToSingle_mDADB8C1C52121EE8B0040D4E5FC7CFD2CFAD8B80 (double ___value0, const RuntimeMethod* method);
+// System.UInt32 System.Convert::ToUInt32(System.Int64)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uint32_t Convert_ToUInt32_mD1B91075B4D330E0D2D4600A6D5283C2FA1586E4 (int64_t ___value0, const RuntimeMethod* method);
+// System.Char System.Convert::ToChar(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Il2CppChar Convert_ToChar_mE2AE0A8A2085470EA17FC28F7D17BE676A135C45 (String_t* ___value0, const RuntimeMethod* method);
+// System.DateTime System.Convert::ToDateTime(System.String,System.IFormatProvider)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  Convert_ToDateTime_m57803D920D7F8261F00652A19DD01E530A530795 (String_t* ___value0, RuntimeObject* ___provider1, const RuntimeMethod* method);
+// System.DateTimeOffset System.DateTimeOffset::Parse(System.String,System.IFormatProvider)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85  DateTimeOffset_Parse_m219FE48FD7B6B4936B3BD5257F5D87CFA1545ED7 (String_t* ___input0, RuntimeObject* ___formatProvider1, const RuntimeMethod* method);
+// System.Void LitJson.JsonData::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonData__ctor_m7E491FD569CD5FF3F3AF2E070513DBF0557D0FCB (JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 * __this, const RuntimeMethod* method);
+// System.Boolean LitJson.Lexer::get_AllowComments()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Lexer_get_AllowComments_m5D925EE95D82619BB6A83DD17A8B684DB8C9DC61_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method);
+// System.Void LitJson.Lexer::set_AllowComments(System.Boolean)
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Lexer_set_AllowComments_m7D691446DB98BDEA735AFFAC3BB501BC2A012709_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, bool ___value0, const RuntimeMethod* method);
+// System.Boolean LitJson.Lexer::get_AllowSingleQuotedStrings()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Lexer_get_AllowSingleQuotedStrings_mEF4B6F38341C3AF38FEA6CB608EAFBA114B51980_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method);
+// System.Void LitJson.Lexer::set_AllowSingleQuotedStrings(System.Boolean)
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Lexer_set_AllowSingleQuotedStrings_m4AC64052EEB6196552E9DD6C00D8F54139D999A2_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, bool ___value0, const RuntimeMethod* method);
+// System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>> LitJson.JsonReader::PopulateParseTable()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* JsonReader_PopulateParseTable_mEAC0D8283630DD2A05829B70168C74F2C57632F6 (const RuntimeMethod* method);
+// System.Void System.IO.StringReader::.ctor(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StringReader__ctor_mA55383C19EFBC075E762145D88F15A2B8B0CDA17 (StringReader_t3095DEB3D26F40D1A7F9B76835D80AFE70E47E12 * __this, String_t* ___s0, const RuntimeMethod* method);
+// System.Void LitJson.JsonReader::.ctor(System.IO.TextReader,System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader__ctor_m0BAEACCF0DDA89A9DC6E1EE401D392AA21B660FA (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * ___reader0, bool ___owned1, const RuntimeMethod* method);
+// System.Void System.ArgumentNullException::.ctor(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArgumentNullException__ctor_mEE0C0D6FCB2D08CD7967DBB1329A0854BBED49ED (ArgumentNullException_t581DF992B1F3E0EC6EFB30CC5DC43519A79B27AD * __this, String_t* ___paramName0, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Stack`1<System.Int32>::.ctor()
+inline void Stack_1__ctor_m7EC9FD60C45C2BA0B590D6D92D5DFD1F5CB3A984 (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * __this, const RuntimeMethod* method)
+{
+	((  void (*) (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 *, const RuntimeMethod*))Stack_1__ctor_m7EC9FD60C45C2BA0B590D6D92D5DFD1F5CB3A984_gshared)(__this, method);
+}
+// System.Void System.Collections.Generic.Stack`1<System.Int32>::Push(!0)
+inline void Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * __this, int32_t ___item0, const RuntimeMethod* method)
+{
+	((  void (*) (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 *, int32_t, const RuntimeMethod*))Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F_gshared)(__this, ___item0, method);
+}
+// System.Void LitJson.Lexer::.ctor(System.IO.TextReader)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Lexer__ctor_m4E541D0BF4D639119357D0FD02B0FAA2E6CD377D (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * ___reader0, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>::.ctor()
+inline void Dictionary_2__ctor_m9BA4AFA62C3CA8C600DE5CCA67378FB7AF64A6A8 (Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D * __this, const RuntimeMethod* method)
+{
+	((  void (*) (Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D *, const RuntimeMethod*))Dictionary_2__ctor_m7D745ADE56151C2895459668F4A4242985E526D8_gshared)(__this, method);
+}
+// System.Void LitJson.JsonReader::TableAddRow(System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>,LitJson.ParserToken)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0 (RuntimeObject* ___parse_table0, int32_t ___rule1, const RuntimeMethod* method);
+// System.Void LitJson.JsonReader::TableAddCol(System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>,LitJson.ParserToken,System.Int32,System.Int32[])
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB (RuntimeObject* ___parse_table0, int32_t ___row1, int32_t ___col2, Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* ___symbols3, const RuntimeMethod* method);
+// System.Void System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray(System.Array,System.RuntimeFieldHandle)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A (RuntimeArray * ___array0, RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  ___fldHandle1, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Int32[]>::.ctor()
+inline void Dictionary_2__ctor_m512B03DE0AD6C70B18257A12631630A43B5E7BB6 (Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095 * __this, const RuntimeMethod* method)
+{
+	((  void (*) (Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095 *, const RuntimeMethod*))Dictionary_2__ctor_m7D745ADE56151C2895459668F4A4242985E526D8_gshared)(__this, method);
+}
+// System.Int32 System.String::IndexOf(System.Char)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t String_IndexOf_m2909B8CF585E1BD0C81E11ACA2F48012156FD5BD (String_t* __this, Il2CppChar ___value0, const RuntimeMethod* method);
+// System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * CultureInfo_get_InvariantCulture_mF13B47F8A763CE6A9C8A8BB2EED33FF8F7A63A72 (const RuntimeMethod* method);
+// System.Boolean System.Double::TryParse(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Double&)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Double_TryParse_m1A7BCBA90DE896E448E3CA09AAD1CA43846567D7 (String_t* ___s0, int32_t ___style1, RuntimeObject* ___provider2, double* ___result3, const RuntimeMethod* method);
+// System.Boolean System.Int32::TryParse(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Int32&)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Int32_TryParse_m6ADA5D03EE325554346538B991A4C3566BD2A011 (String_t* ___s0, int32_t ___style1, RuntimeObject* ___provider2, int32_t* ___result3, const RuntimeMethod* method);
+// System.Boolean System.Int64::TryParse(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Int64&)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Int64_TryParse_m8CE5F89833C03A091273A4EF48C69E86E1F81ACC (String_t* ___s0, int32_t ___style1, RuntimeObject* ___provider2, int64_t* ___result3, const RuntimeMethod* method);
+// System.Boolean System.UInt64::TryParse(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.UInt64&)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool UInt64_TryParse_m5119C451C7052149BC0994D3C7AB5D0AE289E8F3 (String_t* ___s0, int32_t ___style1, RuntimeObject* ___provider2, uint64_t* ___result3, const RuntimeMethod* method);
+// System.String LitJson.Lexer::get_StringValue()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR String_t* Lexer_get_StringValue_mB1F35FC016F6E87A0481901903AC726FAECD06F7_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method);
+// System.Void LitJson.JsonReader::ProcessNumber(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_ProcessNumber_m75B9B55C5883FF2A2723CFF89BC75D2F448A54AB (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, String_t* ___number0, const RuntimeMethod* method);
+// System.Boolean LitJson.Lexer::NextToken()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_NextToken_m97D43E98AB1F5CE061A048C02C73E5E17AC375EB (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method);
+// System.Boolean LitJson.Lexer::get_EndOfInput()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Lexer_get_EndOfInput_mCEE3ADEB5655A55BD75D0D0EA7281B5B662E04DE_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method);
+// System.Void LitJson.JsonReader::Close()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_Close_m37A23819AD2604F87A75F3C4FAE349B0C53D872E (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method);
+// System.Int32 LitJson.Lexer::get_Token()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR int32_t Lexer_get_Token_m7E48E89BF8DCB37B2E6F3B0A7E8A2B33E7BD21D2_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Stack`1<System.Int32>::Clear()
+inline void Stack_1_Clear_m20D5235810C872B305048822B54FAA6CF0608D3B (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * __this, const RuntimeMethod* method)
+{
+	((  void (*) (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 *, const RuntimeMethod*))Stack_1_Clear_m20D5235810C872B305048822B54FAA6CF0608D3B_gshared)(__this, method);
+}
+// System.Boolean LitJson.JsonReader::ReadToken()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonReader_ReadToken_m69919EB475C89B0D3750B5A5037A537F2EB7409E (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method);
+// !0 System.Collections.Generic.Stack`1<System.Int32>::Peek()
+inline int32_t Stack_1_Peek_mE0AC81FB6510FAA86D96CCDFECBEBE1DD62CDD4F (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * __this, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 *, const RuntimeMethod*))Stack_1_Peek_mE0AC81FB6510FAA86D96CCDFECBEBE1DD62CDD4F_gshared)(__this, method);
+}
+// !0 System.Collections.Generic.Stack`1<System.Int32>::Pop()
+inline int32_t Stack_1_Pop_m0D141C9A169AA2C5FB2BED5ADA6059F5734B7D75 (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * __this, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 *, const RuntimeMethod*))Stack_1_Pop_m0D141C9A169AA2C5FB2BED5ADA6059F5734B7D75_gshared)(__this, method);
+}
+// System.Void LitJson.JsonReader::ProcessSymbol()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_ProcessSymbol_mFD140E5C74D436A89E9D6480A37BB1F3778FCE91 (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method);
+// System.Void LitJson.JsonException::.ctor(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonException__ctor_m5425969D8F31B0A3D3E190D87F4757474CE2B330 (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * __this, String_t* ___message0, const RuntimeMethod* method);
+// System.Void LitJson.JsonException::.ctor(LitJson.ParserToken,System.Exception)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonException__ctor_mC593E430F6126C6F4BCCA01D5C8CE00D4F60E70C (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * __this, int32_t ___token0, Exception_t * ___inner_exception1, const RuntimeMethod* method);
+// System.Globalization.NumberFormatInfo System.Globalization.NumberFormatInfo::get_InvariantInfo()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * NumberFormatInfo_get_InvariantInfo_m55FDCA552CC3CD15E01E10DBFDD5756AB1DCC54D (const RuntimeMethod* method);
+// System.Void System.Text.StringBuilder::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StringBuilder__ctor_mF928376F82E8C8FF3C11842C562DB8CF28B2735E (StringBuilder_t * __this, const RuntimeMethod* method);
+// System.Void System.IO.StringWriter::.ctor(System.Text.StringBuilder)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StringWriter__ctor_m95CECB2AA32BDD586F89DE2DA0EEEFABACB19A28 (StringWriter_t194EF1526E072B93984370042AA80926C2EB6139 * __this, StringBuilder_t * ___sb0, const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::Init()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Init_mA6DB30ECED5EF7D50D29A2EC3EB0E3D4248E9FDC (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::.ctor(System.IO.TextWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter__ctor_m0DB999544FB20AD2E956BAB1371BDB0F4314AC8A (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * ___writer0, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Stack`1<LitJson.WriterContext>::.ctor()
+inline void Stack_1__ctor_m88E0B8D402B748F195BFFF0CEDA131A141616BBB (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * __this, const RuntimeMethod* method)
+{
+	((  void (*) (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 *, const RuntimeMethod*))Stack_1__ctor_m9EA0E43EFB22CCD482720CE21296BDF1B86F44D8_gshared)(__this, method);
+}
+// System.Void LitJson.WriterContext::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void WriterContext__ctor_m6286185D6E32533FFE45933B819AEB590230E021 (WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * __this, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Stack`1<LitJson.WriterContext>::Push(!0)
+inline void Stack_1_Push_mA7BBCE456A0940F6E2EB98CD8B09ED6FEFA13DB9 (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * __this, WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * ___item0, const RuntimeMethod* method)
+{
+	((  void (*) (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 *, WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA *, const RuntimeMethod*))Stack_1_Push_mEAE34C8EACBF792D1CCC0B69009BD7C521F27865_gshared)(__this, ___item0, method);
+}
+// System.Void LitJson.JsonWriter::PutNewline(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_PutNewline_m4BB58ADD3D45DAE43F71194C9033B69C58F57EBF (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, bool ___add_comma0, const RuntimeMethod* method);
+// System.String System.Environment::get_NewLine()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Environment_get_NewLine_m5D4F4667FA5D1E2DBDD4DF9696D0CE76C83EF318 (const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::Put(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, String_t* ___str0, const RuntimeMethod* method);
+// System.Int32 System.String::get_Length()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR int32_t String_get_Length_mD48C8A16A5CF1914F330DCE82D9BE15C3BEDD018_inline (String_t* __this, const RuntimeMethod* method);
+// System.Char System.String::get_Chars(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Il2CppChar String_get_Chars_m14308AC3B95F8C1D9F1D1055B116B37D595F1D96 (String_t* __this, int32_t ___index0, const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::IntToHex(System.Int32,System.Char[])
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_IntToHex_m15C30F64B17161B238486A3973EF34C77D4D1378 (int32_t ___n0, CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* ___hex1, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.Stack`1<LitJson.WriterContext>::Clear()
+inline void Stack_1_Clear_m9BA9EE69451E294B7609CB0DB6F0C036767FF67F (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * __this, const RuntimeMethod* method)
+{
+	((  void (*) (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 *, const RuntimeMethod*))Stack_1_Clear_m4115814BCF6246BD6492360CDB54F118541E786B_gshared)(__this, method);
+}
+// System.Int32 System.Text.StringBuilder::get_Length()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t StringBuilder_get_Length_m44BCD2BF32D45E9376761FF33AA429BFBD902F07 (StringBuilder_t * __this, const RuntimeMethod* method);
+// System.Text.StringBuilder System.Text.StringBuilder::Remove(System.Int32,System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR StringBuilder_t * StringBuilder_Remove_m5DA9C1C4D056FA61B8923BE85E6BFF44B14A24F9 (StringBuilder_t * __this, int32_t ___startIndex0, int32_t ___length1, const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::DoValidation(LitJson.Condition)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, int32_t ___cond0, const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::PutNewline()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method);
+// System.String System.Convert::ToString(System.Decimal,System.IFormatProvider)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Convert_ToString_mC3AC6F8BB681D0987C450396DCE22BAFAF5CB18D (Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  ___value0, RuntimeObject* ___provider1, const RuntimeMethod* method);
+// System.String System.Convert::ToString(System.Double,System.IFormatProvider)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Convert_ToString_m00914ED6FF7164725BD316B99F7FDDCC60E0EF20 (double ___value0, RuntimeObject* ___provider1, const RuntimeMethod* method);
+// System.String System.Convert::ToString(System.Single,System.IFormatProvider)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Convert_ToString_mA50FD1B50CEB0841ABBFF5683C41118C38EB9548 (float ___value0, RuntimeObject* ___provider1, const RuntimeMethod* method);
+// System.String System.Convert::ToString(System.Int32,System.IFormatProvider)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Convert_ToString_m013DD2590D9DCBA00A8A4FEEBE7FC2DBD4DDBC70 (int32_t ___value0, RuntimeObject* ___provider1, const RuntimeMethod* method);
+// System.String System.Convert::ToString(System.Int64,System.IFormatProvider)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Convert_ToString_mD065F1EAE4037A681AF59A3414D4030617F376DA (int64_t ___value0, RuntimeObject* ___provider1, const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::PutString(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_PutString_mD766823C2D032D2DA562F034D4870100F4071C44 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, String_t* ___str0, const RuntimeMethod* method);
+// System.String System.Convert::ToString(System.UInt64,System.IFormatProvider)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Convert_ToString_m700ABBAAF525328BB3A050D41B983F59E447C2D5 (uint64_t ___value0, RuntimeObject* ___provider1, const RuntimeMethod* method);
+// !0 System.Collections.Generic.Stack`1<LitJson.WriterContext>::Pop()
+inline WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * Stack_1_Pop_mF8C5E33243886A98506D401E4FCF0216640FD69A (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * __this, const RuntimeMethod* method)
+{
+	return ((  WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * (*) (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 *, const RuntimeMethod*))Stack_1_Pop_m9886C5EBA07CB356DE616B11958360B7FC67F6DC_gshared)(__this, method);
+}
+// System.Int32 System.Collections.Generic.Stack`1<LitJson.WriterContext>::get_Count()
+inline int32_t Stack_1_get_Count_mC658D5A9FCAAAE95E2DC7AE7CA627E1D0FAE715B_inline (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * __this, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 *, const RuntimeMethod*))Stack_1_get_Count_m692E28BB74B2613597E407DDCCBA926306D8086A_gshared_inline)(__this, method);
+}
+// !0 System.Collections.Generic.Stack`1<LitJson.WriterContext>::Peek()
+inline WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * Stack_1_Peek_m4AEF28F140350F8866D8D3D19B00393ACA64B91A (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * __this, const RuntimeMethod* method)
+{
+	return ((  WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * (*) (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 *, const RuntimeMethod*))Stack_1_Peek_mB9219454F8E0EBECDE247EFEC633FF2623EEABDA_gshared)(__this, method);
+}
+// System.Void LitJson.JsonWriter::Unindent()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Unindent_m89BF83C6C305A06076735895FF4B3BFAC700741A (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method);
+// System.Void LitJson.JsonWriter::Indent()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Indent_m347787B591F891DCC3179013C2DFE78A326D9551 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method);
+// System.String System.String::ToLowerInvariant()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_ToLowerInvariant_m197BD65B6582DC546FF1BC398161EEFA708F799E (String_t* __this, const RuntimeMethod* method);
+// System.Void LitJson.Lexer::PopulateFsmTables(LitJson.Lexer/StateHandler[]&,System.Int32[]&)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Lexer_PopulateFsmTables_m4C60C83FA3E8E0FEBA9F89E9A1B786C9E32A17B9 (StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A** ___fsm_handler_table0, Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** ___fsm_return_table1, const RuntimeMethod* method);
+// System.Void System.Text.StringBuilder::.ctor(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StringBuilder__ctor_m1C0F2D97B838537A2D0F64033AE4EF02D150A956 (StringBuilder_t * __this, int32_t ___capacity0, const RuntimeMethod* method);
+// System.Void LitJson.FsmContext::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void FsmContext__ctor_mBB924748A7ED33E3004C7AE69150622B7DB261C6 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * __this, const RuntimeMethod* method);
+// System.Void LitJson.Lexer/StateHandler::.ctor(System.Object,System.IntPtr)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95 (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * __this, RuntimeObject * ___object0, intptr_t ___method1, const RuntimeMethod* method);
+// System.Char System.Convert::ToChar(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Il2CppChar Convert_ToChar_m5BD134B72978B879B81A824DFAC8FF29F5300245 (int32_t ___value0, const RuntimeMethod* method);
+// System.Text.StringBuilder System.Text.StringBuilder::Append(System.Char)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR StringBuilder_t * StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A (StringBuilder_t * __this, Il2CppChar ___value0, const RuntimeMethod* method);
+// System.Boolean LitJson.Lexer::GetChar()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method);
+// System.Void LitJson.Lexer::UngetChar()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Lexer_UngetChar_m95445D04009EF33638A00FC0975AAF95FC33A530 (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method);
+// System.Char LitJson.Lexer::ProcessEscChar(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Il2CppChar Lexer_ProcessEscChar_m1E41C09CA18AB0BA287C623F7875DE7395FA11AF (int32_t ___esc_char0, const RuntimeMethod* method);
+// System.Int32 LitJson.Lexer::HexValue(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Lexer_HexValue_m3BD1D6597EA422CEB4A920D1508AFCFB2EBFB38C (int32_t ___digit0, const RuntimeMethod* method);
+// System.Int32 LitJson.Lexer::NextChar()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Lexer_NextChar_m5485D6896370DC6686B178208CC1ED463A9BDE1E (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method);
+// System.Boolean LitJson.Lexer/StateHandler::Invoke(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool StateHandler_Invoke_mAE0F5751A88510B8803EB6BE237E1604391BB955 (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * __this, FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method);
+// System.Void LitJson.JsonException::.ctor(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonException__ctor_m85AD32DD7C4A3D93EA0E5F2DFBEC3465E0D5E85D (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * __this, int32_t ___c0, const RuntimeMethod* method);
+// System.Boolean System.Type::op_Equality(System.Type,System.Type)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Type_op_Equality_m7040622C9E1037EFC73E1F0EDB1DD241282BE3D8 (Type_t * ___left0, Type_t * ___right1, const RuntimeMethod* method);
+// System.Type System.Type::GetTypeFromHandle(System.RuntimeTypeHandle)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Type_t * Type_GetTypeFromHandle_m9DC58ADF0512987012A8A016FB64B068F3B1AFF6 (RuntimeTypeHandle_t7B542280A22F0EC4EAC2061C29178845847A8B2D  ___handle0, const RuntimeMethod* method);
+// System.Type LitJson.ObjectMetadata::get_ElementType()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Type_t * ObjectMetadata_get_ElementType_m9CC92252460FDBF4BA0C1ABF3E6B796E6ED22F87 (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, const RuntimeMethod* method);
+// System.Void LitJson.ObjectMetadata::set_ElementType(System.Type)
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void ObjectMetadata_set_ElementType_m0439B75DC82CF10BC8F149D9CD5A1976D6385AD9_inline (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, Type_t * ___value0, const RuntimeMethod* method);
+// System.Boolean LitJson.ObjectMetadata::get_IsDictionary()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool ObjectMetadata_get_IsDictionary_m79CA72951F5CADE1D4719D184774DFCA158069FA_inline (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, const RuntimeMethod* method);
+// System.Void LitJson.ObjectMetadata::set_IsDictionary(System.Boolean)
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void ObjectMetadata_set_IsDictionary_m83720D2372732C2E7B518606E4D3D7F9A87926BA_inline (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, bool ___value0, const RuntimeMethod* method);
+// System.Collections.Generic.IDictionary`2<System.String,LitJson.PropertyMetadata> LitJson.ObjectMetadata::get_Properties()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR RuntimeObject* ObjectMetadata_get_Properties_m79E6985B67AD4F498F6D7BF5496099D35488A125_inline (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, const RuntimeMethod* method);
+// System.Void LitJson.ObjectMetadata::set_Properties(System.Collections.Generic.IDictionary`2<System.String,LitJson.PropertyMetadata>)
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void ObjectMetadata_set_Properties_m7DA76B66A4C06FA0422D59C7451CB50D27C1EFE3_inline (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, RuntimeObject* ___value0, const RuntimeMethod* method);
+// System.Collections.DictionaryEntry LitJson.OrderedDictionaryEnumerator::get_Entry()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4  OrderedDictionaryEnumerator_get_Entry_m7896C43C25A028664A0CF5D63D03BC8F21DB2A48 (OrderedDictionaryEnumerator_tAFD5660C73FD57D7C9104A83CDD12E4218421674 * __this, const RuntimeMethod* method);
+// !0 System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>::get_Key()
+inline String_t* KeyValuePair_2_get_Key_m206F5750F93B1CC87068FE3960F360FE56A3AF96_inline (KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A * __this, const RuntimeMethod* method)
+{
+	return ((  String_t* (*) (KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A *, const RuntimeMethod*))KeyValuePair_2_get_Key_mB5C85B76D9B447D5CB269D980BCD7B256611EDED_gshared_inline)(__this, method);
+}
+// !1 System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>::get_Value()
+inline JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 * KeyValuePair_2_get_Value_m5A004BCEEE953B7F90CE53A91A83111D4F76DC2C_inline (KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A * __this, const RuntimeMethod* method)
+{
+	return ((  JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 * (*) (KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A *, const RuntimeMethod*))KeyValuePair_2_get_Value_m8C7B882C4D425535288FAAD08EAF11D289A43AEC_gshared_inline)(__this, method);
+}
+// System.Void System.Collections.DictionaryEntry::.ctor(System.Object,System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DictionaryEntry__ctor_m67BC38CD2B85F134F3EB2473270CDD3933F7CD9B (DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4 * __this, RuntimeObject * ___key0, RuntimeObject * ___value1, const RuntimeMethod* method);
+// System.Boolean System.Nullable`1<System.Single>::get_HasValue()
+inline bool Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_inline (Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * __this, const RuntimeMethod* method)
+{
+	return ((  bool (*) (Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 *, const RuntimeMethod*))Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_gshared_inline)(__this, method);
+}
+// System.Boolean Timer::get_isCompleted()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Timer_get_isCompleted_m435D4CB3F0624A1FC5479BDA44443E25F3738EB1_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Boolean Timer::get_isCancelled()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Timer_get_isCancelled_mFFE78B63C926D7D161389DC3D49441D2ADC76678 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Boolean Timer::get_isOwnerDestroyed()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Timer_get_isOwnerDestroyed_mC31BC22D12E8D19C56C6D041A2A5FD7FB018767D (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Object_op_Equality_mBC2401774F3BE33E8CF6F0A8148E66C95D6CFF1C (Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0 * ___x0, Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0 * ___y1, const RuntimeMethod* method);
+// !!0 UnityEngine.Object::FindObjectOfType<Timer/TimerManager>()
+inline TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * Object_FindObjectOfType_TisTimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F_m5F1648196DC46AFB4790323D956C0FBB871496E5 (const RuntimeMethod* method)
+{
+	return ((  TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * (*) (const RuntimeMethod*))Object_FindObjectOfType_TisRuntimeObject_mE3957366B74863C807E6E8A23D239A0CB079BB9C_gshared)(method);
+}
+// System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Object_op_Inequality_m31EF58E217E8F4BDD3E409DEF79E1AEE95874FC1 (Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0 * ___x0, Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0 * ___y1, const RuntimeMethod* method);
+// System.Void UnityEngine.GameObject::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GameObject__ctor_mA4DFA8F4471418C248E95B55070665EF344B4B2D (GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F * __this, const RuntimeMethod* method);
+// System.Void UnityEngine.Object::set_name(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Object_set_name_m538711B144CDE30F929376BCF72D0DC8F85D0826 (Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0 * __this, String_t* ___value0, const RuntimeMethod* method);
+// !!0 UnityEngine.GameObject::AddComponent<Timer/TimerManager>()
+inline TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * GameObject_AddComponent_TisTimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F_mF37891190FCD343F8B709D8F0B61D6C60AB41D3D (GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F * __this, const RuntimeMethod* method)
+{
+	return ((  TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * (*) (GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F *, const RuntimeMethod*))GameObject_AddComponent_TisRuntimeObject_mCB8164FB05F8DCF99E098ADC5E13E96FEF6FC4E9_gshared)(__this, method);
+}
+// System.Void Timer::.ctor(System.Single,System.Action,System.Action`1<System.Single>,System.Boolean,System.Boolean,UnityEngine.MonoBehaviour)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer__ctor_mE83B378559922949B05E8ECA0124B265A048D5CD (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, float ___duration0, Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * ___onComplete1, Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * ___onUpdate2, bool ___isLooped3, bool ___usesRealTime4, MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * ___autoDestroyOwner5, const RuntimeMethod* method);
+// System.Void Timer/TimerManager::RegisterTimer(Timer)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TimerManager_RegisterTimer_mCC1AFE04BD0AFB329689FEE56942694E48229F5F (TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * __this, Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ___timer0, const RuntimeMethod* method);
+// System.Void Timer::Cancel()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Cancel_mB479F60AEB0C943CA898276534159863859F66FC (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Void Timer::Pause()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Pause_m7CA3A06E3D6AF5EC1764D2E8E17DAF0F72A42686 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Void Timer::Resume()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Resume_mDFDDE51F108D2FA2E94EF9B3DF9E72E05A4AF3EF (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Void Timer/TimerManager::CancelAllTimers()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TimerManager_CancelAllTimers_mA098C21CB60DA53E13A7605C6703D1715ADBE8F6 (TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * __this, const RuntimeMethod* method);
+// System.Boolean Timer::get_isDone()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Timer_get_isDone_m078A65F5858E38B2089AEA8E7AAFFF7B67B8127A (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Single Timer::GetTimeElapsed()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Void System.Nullable`1<System.Single>::.ctor(!0)
+inline void Nullable_1__ctor_m8E40FBAD670E5EBFA67A5AC355FC03A0D67F77C7 (Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * __this, float ___value0, const RuntimeMethod* method)
+{
+	((  void (*) (Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 *, float, const RuntimeMethod*))Nullable_1__ctor_m8E40FBAD670E5EBFA67A5AC355FC03A0D67F77C7_gshared)(__this, ___value0, method);
+}
+// System.Boolean Timer::get_isPaused()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Single Timer::GetWorldTime()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Single Timer::GetFireTime()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetFireTime_m8896E843300699D47249F05B3E7314DC81A0CC74 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Single Timer::get_duration()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR float Timer_get_duration_m5D8B661B704BFCBE49DFC9FAC1EE03482F82003E_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// !0 System.Nullable`1<System.Single>::GetValueOrDefault()
+inline float Nullable_1_GetValueOrDefault_m7BAB8742251485D832E41061D91A8747D836E29C_inline (Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * __this, const RuntimeMethod* method)
+{
+	return ((  float (*) (Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 *, const RuntimeMethod*))Nullable_1_GetValueOrDefault_m7BAB8742251485D832E41061D91A8747D836E29C_gshared_inline)(__this, method);
+}
+// System.Single Timer::GetTimeRemaining()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetTimeRemaining_mD2D59B170AC00CAC03E645BD7C561B7BF5ACD5D7 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Void Timer::set_duration(System.Single)
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Timer_set_duration_m8CA3C09EBFE8505E8A1A2661B0FEB7E7A703E114_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, float ___value0, const RuntimeMethod* method);
+// System.Void Timer::set_isLooped(System.Boolean)
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Timer_set_isLooped_m0C381401495D65DCB0EF6DA46428370F2410B042_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, bool ___value0, const RuntimeMethod* method);
+// System.Void Timer::set_usesRealTime(System.Boolean)
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Timer_set_usesRealTime_mA84C4B031EC34738B0E005B1E37995A616BE3B66_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, bool ___value0, const RuntimeMethod* method);
+// System.Boolean Timer::get_usesRealTime()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Timer_get_usesRealTime_m151157DA75AA61BB07BB4836912ED35483C2A58A_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Single UnityEngine.Time::get_time()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Time_get_time_m7863349C8845BBA36629A2B3F8EF1C3BEA350FD8 (const RuntimeMethod* method);
+// System.Single UnityEngine.Time::get_realtimeSinceStartup()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Time_get_realtimeSinceStartup_mCA1086EC9DFCF135F77BC46D3B7127711EA3DE03 (const RuntimeMethod* method);
+// System.Single Timer::GetTimeDelta()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetTimeDelta_mD332F9820D4CEC560971DAF49857A9DC8352DD9F (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Void System.Action`1<System.Single>::Invoke(!0)
+inline void Action_1_Invoke_m55B40D28F52C723538E0931710217972D6386F55 (Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * __this, float ___obj0, const RuntimeMethod* method)
+{
+	((  void (*) (Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB *, float, const RuntimeMethod*))Action_1_Invoke_m55B40D28F52C723538E0931710217972D6386F55_gshared)(__this, ___obj0, method);
+}
+// System.Void System.Action::Invoke()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_Invoke_mC8D676E5DDF967EC5D23DD0E96FB52AA499817FD (Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * __this, const RuntimeMethod* method);
+// System.Boolean Timer::get_isLooped()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Timer_get_isLooped_mE4BC22B805310AE543A32399940D21BED346432E_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Void Timer::set_isCompleted(System.Boolean)
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Timer_set_isCompleted_mD79676C8C7007F0AD41E8361B00BE09F9012C8B0_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, bool ___value0, const RuntimeMethod* method);
+// System.Void System.Collections.Generic.List`1<Timer>::Add(!0)
+inline void List_1_Add_m5A5830BF76C5EE5EF997D53BEED5F7CE6312F965 (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * __this, Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ___item0, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 *, Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D *, const RuntimeMethod*))List_1_Add_m6930161974C7504C80F52EC379EF012387D43138_gshared)(__this, ___item0, method);
+}
+// System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Timer>::GetEnumerator()
+inline Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637  List_1_GetEnumerator_m6F1EDD6F3BE4E712F96069139A49FE74B3A43375 (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * __this, const RuntimeMethod* method)
+{
+	return ((  Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637  (*) (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 *, const RuntimeMethod*))List_1_GetEnumerator_m52CC760E475D226A2B75048D70C4E22692F9F68D_gshared)(__this, method);
+}
+// !0 System.Collections.Generic.List`1/Enumerator<Timer>::get_Current()
+inline Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * Enumerator_get_Current_m70C51962C83F3E12E533C87BCAF3377B1706F24B_inline (Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 * __this, const RuntimeMethod* method)
+{
+	return ((  Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * (*) (Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 *, const RuntimeMethod*))Enumerator_get_Current_mD7829C7E8CFBEDD463B15A951CDE9B90A12CC55C_gshared_inline)(__this, method);
+}
+// System.Boolean System.Collections.Generic.List`1/Enumerator<Timer>::MoveNext()
+inline bool Enumerator_MoveNext_m9B44E9DAD9D6A1D3ECBF2B3CC8509E12E17AFDA8 (Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 * __this, const RuntimeMethod* method)
+{
+	return ((  bool (*) (Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 *, const RuntimeMethod*))Enumerator_MoveNext_m38B1099DDAD7EEDE2F4CDAB11C095AC784AC2E34_gshared)(__this, method);
+}
+// System.Void System.Collections.Generic.List`1/Enumerator<Timer>::Dispose()
+inline void Enumerator_Dispose_mCE4B6179D4C9BEF9C22D62CF286B413AA4368DDC (Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 * __this, const RuntimeMethod* method)
+{
+	((  void (*) (Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 *, const RuntimeMethod*))Enumerator_Dispose_m94D0DAE031619503CDA6E53C5C3CC78AF3139472_gshared)(__this, method);
+}
+// System.Void System.Collections.Generic.List`1<Timer>::.ctor()
+inline void List_1__ctor_mB0CDBE1BED59DCEAD0160F54D28B49B2543E07C7 (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * __this, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 *, const RuntimeMethod*))List_1__ctor_mC832F1AC0F814BAEB19175F5D7972A7507508BC3_gshared)(__this, method);
+}
+// System.Void Timer/TimerManager::UpdateAllTimers()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TimerManager_UpdateAllTimers_m4AAE0217FE77E4799F94F02A2D5FEA8131CC6C20 (TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * __this, const RuntimeMethod* method);
+// System.Int32 System.Collections.Generic.List`1<Timer>::get_Count()
+inline int32_t List_1_get_Count_m0A5D1E1D3F6C96EE7E570771A1F92CDADF6F9CDA_inline (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * __this, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 *, const RuntimeMethod*))List_1_get_Count_m507C9149FF7F83AAC72C29091E745D557DA47D22_gshared_inline)(__this, method);
+}
+// System.Void System.Collections.Generic.List`1<Timer>::AddRange(System.Collections.Generic.IEnumerable`1<!0>)
+inline void List_1_AddRange_m884EDC8F461A5033912DDC8E9034A573D2FAEFBA (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * __this, RuntimeObject* ___collection0, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 *, RuntimeObject*, const RuntimeMethod*))List_1_AddRange_m629B40CD4286736C328FA496AAFC388F697CF984_gshared)(__this, ___collection0, method);
+}
+// System.Void System.Collections.Generic.List`1<Timer>::Clear()
+inline void List_1_Clear_m73DC3F3FCE1A274FBA48423E72DC1CAF1CCE2984 (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * __this, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 *, const RuntimeMethod*))List_1_Clear_mC5CFC6C9F3007FC24FE020198265D4B5B0659FFC_gshared)(__this, method);
+}
+// System.Void Timer::Update()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Update_m83E66858365EFABE416BB61FD85B62EE15EEE7DB (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Void System.Predicate`1<Timer>::.ctor(System.Object,System.IntPtr)
+inline void Predicate_1__ctor_mA4B790284724BC37EB5E10C1CFF2283D0CAB5E63 (Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 * __this, RuntimeObject * ___object0, intptr_t ___method1, const RuntimeMethod* method)
+{
+	((  void (*) (Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 *, RuntimeObject *, intptr_t, const RuntimeMethod*))Predicate_1__ctor_mBC07C59B061E1B719FFE2B6E5541E9011D906C3C_gshared)(__this, ___object0, ___method1, method);
+}
+// System.Int32 System.Collections.Generic.List`1<Timer>::RemoveAll(System.Predicate`1<!0>)
+inline int32_t List_1_RemoveAll_mE9011C0443E0A91BEE24ED3965D30E39C699FD37 (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * __this, Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 * ___match0, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 *, Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 *, const RuntimeMethod*))List_1_RemoveAll_m568E7007C316A2B83B0D08A324AA8A9C8D2796DF_gshared)(__this, ___match0, method);
+}
+// System.Void UnityEngine.MonoBehaviour::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MonoBehaviour__ctor_mEAEC84B222C60319D593E456D769B3311DFCEF97 (MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * __this, const RuntimeMethod* method);
+// System.Void Timer/TimerManager/<>c::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__ctor_m178083A41CEE3934EA11C2B257ADF1296BE5A1F0 (U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A * __this, const RuntimeMethod* method);
+// Timer Timer::Register(System.Single,System.Action,System.Action`1<System.Single>,System.Boolean,System.Boolean,UnityEngine.MonoBehaviour)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * Timer_Register_m9C013DBB00A71879C95C5786FE51E64400991B32 (float ___duration0, Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * ___onComplete1, Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * ___onUpdate2, bool ___isLooped3, bool ___useRealTime4, MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * ___autoDestroyOwner5, const RuntimeMethod* method);
+// System.Void UnityTimer.Examples.TestTimerBehaviour::ResetState()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour_ResetState_m41081251FBF21D6E0D90E33D45508544C1CB503C (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method);
+// System.Void UnityTimer.Examples.TestTimerBehaviour::CancelTestTimer()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour_CancelTestTimer_m60A8537B83D8A8BEE3783EEE5C6CD63879E26652 (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method);
+// System.Single UnityTimer.Examples.TestTimerBehaviour::GetDurationValue()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float TestTimerBehaviour_GetDurationValue_mF16B06D295DC161683B5C9F865AA159E709A755D (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method);
+// System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action__ctor_m570E96B2A0C48BC1DC6788460316191F24572760 (Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * __this, RuntimeObject * ___object0, intptr_t ___method1, const RuntimeMethod* method);
+// System.Void System.Action`1<System.Single>::.ctor(System.Object,System.IntPtr)
+inline void Action_1__ctor_m31BC390E2E0368C57885B41C5A9D480DE46FD72D (Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * __this, RuntimeObject * ___object0, intptr_t ___method1, const RuntimeMethod* method)
+{
+	((  void (*) (Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB *, RuntimeObject *, intptr_t, const RuntimeMethod*))Action_1__ctor_m31BC390E2E0368C57885B41C5A9D480DE46FD72D_gshared)(__this, ___object0, ___method1, method);
+}
+// System.Boolean UnityEngine.UI.Toggle::get_isOn()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Toggle_get_isOn_mA34B03BED48C7189F0AB8498F986485B4CD6B44A_inline (Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * __this, const RuntimeMethod* method);
+// System.Void UnityEngine.UI.Selectable::set_interactable(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Selectable_set_interactable_mF0897CD627B603DE1F3714FFD8B121AB694E0B6B (Selectable_tAA9065030FE0468018DEC880302F95FEA9C0133A * __this, bool ___value0, const RuntimeMethod* method);
+// System.Void Timer::Cancel(Timer)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Cancel_m6E747EF3F8108797C64819F93F733F44A82499E1 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ___timer0, const RuntimeMethod* method);
+// UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F * Component_get_gameObject_m0B0570BA8DDD3CD78A9DB568EA18D7317686603C (Component_t05064EF382ABCAF4B8C94F8A350EA85184C26621 * __this, const RuntimeMethod* method);
+// System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GameObject_SetActive_m25A39F6D9FB68C51F13313F9804E85ACC937BC04 (GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F * __this, bool ___value0, const RuntimeMethod* method);
+// System.Void Timer::Pause(Timer)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Pause_mD50CEA3CA34B5641B0501F91B2439EEBE4F8102C (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ___timer0, const RuntimeMethod* method);
+// System.Void Timer::Resume(Timer)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Resume_m307618620193E50A35A9BE6942DA455642F01C1F (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ___timer0, const RuntimeMethod* method);
+// System.Void UnityEngine.Time::set_timeScale(System.Single)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Time_set_timeScale_mAB89C3BB5DEE81934159C23F103397A77AC3F4AF (float ___value0, const RuntimeMethod* method);
+// System.String System.String::Format(System.String,System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_Format_m0ACDD8B34764E4040AED0B3EEB753567E4576BFA (String_t* ___format0, RuntimeObject * ___arg01, const RuntimeMethod* method);
+// System.Single Timer::GetRatioComplete()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetRatioComplete_mFDB09D288C78F2E64E321459973500B106C32D4C (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Single Timer::GetRatioRemaining()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetRatioRemaining_m676E11F21E7390772A8B5BDDE4A85BC002013C91 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method);
+// System.Boolean UnityTimer.Examples.TestTimerBehaviour::ShouldShowRestartText()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool TestTimerBehaviour_ShouldShowRestartText_mB239DA0236F4FD100F87A93F509EB3CDB8811643 (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method);
+// System.String UnityEngine.UI.InputField::get_text()
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR String_t* InputField_get_text_m5FA1E757563597DE4B57559A9E68D645FF2CC461_inline (InputField_t533609195B110760BCFF00B746C87D81969CB005 * __this, const RuntimeMethod* method);
+// System.Boolean System.Single::TryParse(System.String,System.Single&)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Single_TryParse_m548E9EC17193999C07717FECFAD0A907980D566C (String_t* ___s0, float* ___result1, const RuntimeMethod* method);
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Void LitJson.JsonMapper_<>c::.cctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__cctor_mD121749916CFE928F7A5467797E8DF01FC516A7E (const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec__cctor_mD121749916CFE928F7A5467797E8DF01FC516A7E_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * L_0 = (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA *)il2cpp_codegen_object_new(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_il2cpp_TypeInfo_var);
+		U3CU3Ec__ctor_m99C1F726844AE4BC98F2DCFF0443672A24404B98(L_0, /*hidden argument*/NULL);
+		((U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA_il2cpp_TypeInfo_var))->set_U3CU3E9_0(L_0);
+		return;
+	}
+}
+// System.Void LitJson.JsonMapper_<>c::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__ctor_m99C1F726844AE4BC98F2DCFF0443672A24404B98 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, const RuntimeMethod* method)
+{
+	{
+		Object__ctor_m925ECA5E85CA100E3FB86A4F9E15C120E9A184C0(__this, /*hidden argument*/NULL);
+		return;
+	}
+}
+// LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ReadSkip>b__23_0()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CU3Ec_U3CReadSkipU3Eb__23_0_m7D56A8E8DD12463B9A28B650683F584F5CE52F28 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CReadSkipU3Eb__23_0_m7D56A8E8DD12463B9A28B650683F584F5CE52F28_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// delegate { return new JsonMockWrapper (); }, reader);
+		JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * L_0 = (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 *)il2cpp_codegen_object_new(JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3_il2cpp_TypeInfo_var);
+		JsonMockWrapper__ctor_m31B9EFEBE0BCA9D781EC568EF768A4D975EBAD20(L_0, /*hidden argument*/NULL);
+		return L_0;
+	}
+}
+// System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_0(System.Object,LitJson.JsonWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_0_m75031B07DB39D48CB5DECF544E1D0C971017F0BB (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___obj0, JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___writer1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_0_m75031B07DB39D48CB5DECF544E1D0C971017F0BB_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// writer.Write (Convert.ToInt32 ((byte) obj));
+		JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * L_0 = ___writer1;
+		RuntimeObject * L_1 = ___obj0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		int32_t L_2 = Convert_ToInt32_m322C82C3EB50E7389A4A38C4601FD08705CA56CF(((*(uint8_t*)((uint8_t*)UnBox(L_1, Byte_tF87C579059BD4633E6840EBBBEEF899C6E33EF07_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		NullCheck(L_0);
+		JsonWriter_Write_mCD046ECD800F1F71683C1825BB8BCD5637E0BC23(L_0, L_2, /*hidden argument*/NULL);
+		// };
+		return;
+	}
+}
+// System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_1(System.Object,LitJson.JsonWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_1_m1A560EBAD4F2F934D9FA157C04DC9EC8C0F953D4 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___obj0, JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___writer1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_1_m1A560EBAD4F2F934D9FA157C04DC9EC8C0F953D4_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// writer.Write (Convert.ToString ((char) obj));
+		JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * L_0 = ___writer1;
+		RuntimeObject * L_1 = ___obj0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		String_t* L_2 = Convert_ToString_m1D5180AFF3E80B04E8FD3E98F59174D881CB85B3(((*(Il2CppChar*)((Il2CppChar*)UnBox(L_1, Char_tBF22D9FC341BE970735250BB6FF1A4A92BBA58B9_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		NullCheck(L_0);
+		JsonWriter_Write_m26656ED2CA92476016C77F65C85F904A1F261DCB(L_0, L_2, /*hidden argument*/NULL);
+		// };
+		return;
+	}
+}
+// System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_2(System.Object,LitJson.JsonWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_2_m06008C052E65A8FA9F58F39A4F7147632AD44E91 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___obj0, JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___writer1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_2_m06008C052E65A8FA9F58F39A4F7147632AD44E91_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// writer.Write (Convert.ToString ((DateTime) obj,
+		//                                 datetime_format));
+		JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * L_0 = ___writer1;
+		RuntimeObject * L_1 = ___obj0;
+		IL2CPP_RUNTIME_CLASS_INIT(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_il2cpp_TypeInfo_var);
+		RuntimeObject* L_2 = ((JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields*)il2cpp_codegen_static_fields_for(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_il2cpp_TypeInfo_var))->get_datetime_format_1();
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		String_t* L_3 = Convert_ToString_m20E97C7A44B4E97B0391CA7810EF35FE25657425(((*(DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132 *)((DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132 *)UnBox(L_1, DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132_il2cpp_TypeInfo_var)))), L_2, /*hidden argument*/NULL);
+		NullCheck(L_0);
+		JsonWriter_Write_m26656ED2CA92476016C77F65C85F904A1F261DCB(L_0, L_3, /*hidden argument*/NULL);
+		// };
+		return;
+	}
+}
+// System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_3(System.Object,LitJson.JsonWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_3_m3149E9652C871B4626B487FB09CD4249E02E0807 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___obj0, JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___writer1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_3_m3149E9652C871B4626B487FB09CD4249E02E0807_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// writer.Write ((decimal) obj);
+		JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * L_0 = ___writer1;
+		RuntimeObject * L_1 = ___obj0;
+		NullCheck(L_0);
+		JsonWriter_Write_mD755A579D9A6E395B97A07158B421150165A2D02(L_0, ((*(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8 *)((Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8 *)UnBox(L_1, Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		// };
+		return;
+	}
+}
+// System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_4(System.Object,LitJson.JsonWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_4_mAB59C626803A616B1DCB9BDE3136921076BB8317 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___obj0, JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___writer1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_4_mAB59C626803A616B1DCB9BDE3136921076BB8317_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// writer.Write (Convert.ToInt32 ((sbyte) obj));
+		JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * L_0 = ___writer1;
+		RuntimeObject * L_1 = ___obj0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		int32_t L_2 = Convert_ToInt32_m484F8DB9BD6090856385FF8A4C0113DD51D5CC1D(((*(int8_t*)((int8_t*)UnBox(L_1, SByte_t9070AEA2966184235653CB9B4D33B149CDA831DF_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		NullCheck(L_0);
+		JsonWriter_Write_mCD046ECD800F1F71683C1825BB8BCD5637E0BC23(L_0, L_2, /*hidden argument*/NULL);
+		// };
+		return;
+	}
+}
+// System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_5(System.Object,LitJson.JsonWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_5_m2A535E56A0833A7ABD8E0EAF416CE920D9E87221 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___obj0, JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___writer1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_5_m2A535E56A0833A7ABD8E0EAF416CE920D9E87221_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// writer.Write (Convert.ToInt32 ((short) obj));
+		JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * L_0 = ___writer1;
+		RuntimeObject * L_1 = ___obj0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		int32_t L_2 = Convert_ToInt32_mB0AA47EFAB81D1DBA0C2153ECBD0E19DE230BE2C(((*(int16_t*)((int16_t*)UnBox(L_1, Int16_t823A20635DAF5A3D93A1E01CFBF3CBA27CF00B4D_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		NullCheck(L_0);
+		JsonWriter_Write_mCD046ECD800F1F71683C1825BB8BCD5637E0BC23(L_0, L_2, /*hidden argument*/NULL);
+		// };
+		return;
+	}
+}
+// System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_6(System.Object,LitJson.JsonWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_6_m28D05211D2F30485CFD8598EFF64D31A75A89CC1 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___obj0, JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___writer1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_6_m28D05211D2F30485CFD8598EFF64D31A75A89CC1_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// writer.Write (Convert.ToInt32 ((ushort) obj));
+		JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * L_0 = ___writer1;
+		RuntimeObject * L_1 = ___obj0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		int32_t L_2 = Convert_ToInt32_m8A95C977AFB27DA577E58CAE3255F8B24EE79517(((*(uint16_t*)((uint16_t*)UnBox(L_1, UInt16_tAE45CEF73BF720100519F6867F32145D075F928E_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		NullCheck(L_0);
+		JsonWriter_Write_mCD046ECD800F1F71683C1825BB8BCD5637E0BC23(L_0, L_2, /*hidden argument*/NULL);
+		// };
+		return;
+	}
+}
+// System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_7(System.Object,LitJson.JsonWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_7_mB3C797EAE6C85A8423B1BFA50F4834D99145E9CF (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___obj0, JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___writer1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_7_mB3C797EAE6C85A8423B1BFA50F4834D99145E9CF_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// writer.Write (Convert.ToUInt64 ((uint) obj));
+		JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * L_0 = ___writer1;
+		RuntimeObject * L_1 = ___obj0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		uint64_t L_2 = Convert_ToUInt64_mC8F7AEA2A46B8BEB45B65312F49EEE2540B596EC(((*(uint32_t*)((uint32_t*)UnBox(L_1, UInt32_t4980FA09003AFAAB5A6E361BA2748EA9A005709B_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		NullCheck(L_0);
+		JsonWriter_Write_mB3D17E5CFE1FD972303F4E5CBA13E02EC071A3E8(L_0, L_2, /*hidden argument*/NULL);
+		// };
+		return;
+	}
+}
+// System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_8(System.Object,LitJson.JsonWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_8_m9EE27E45B4B89E4AB270B3548E553BF395BF82EB (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___obj0, JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___writer1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_8_m9EE27E45B4B89E4AB270B3548E553BF395BF82EB_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// writer.Write ((ulong) obj);
+		JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * L_0 = ___writer1;
+		RuntimeObject * L_1 = ___obj0;
+		NullCheck(L_0);
+		JsonWriter_Write_mB3D17E5CFE1FD972303F4E5CBA13E02EC071A3E8(L_0, ((*(uint64_t*)((uint64_t*)UnBox(L_1, UInt64_tA02DF3B59C8FC4A849BD207DA11038CC64E4CB4E_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		// };
+		return;
+	}
+}
+// System.Void LitJson.JsonMapper_<>c::<RegisterBaseExporters>b__24_9(System.Object,LitJson.JsonWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_9_mBFB0BDBA71CC6EEC24DE11D70A1A25E6BBD7C115 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___obj0, JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___writer1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseExportersU3Eb__24_9_mBFB0BDBA71CC6EEC24DE11D70A1A25E6BBD7C115_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85  V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		// writer.Write(((DateTimeOffset)obj).ToString("yyyy-MM-ddTHH:mm:ss.fffffffzzz", datetime_format));
+		JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * L_0 = ___writer1;
+		RuntimeObject * L_1 = ___obj0;
+		V_0 = ((*(DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85 *)((DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85 *)UnBox(L_1, DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85_il2cpp_TypeInfo_var))));
+		IL2CPP_RUNTIME_CLASS_INIT(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_il2cpp_TypeInfo_var);
+		RuntimeObject* L_2 = ((JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields*)il2cpp_codegen_static_fields_for(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_il2cpp_TypeInfo_var))->get_datetime_format_1();
+		String_t* L_3 = DateTimeOffset_ToString_mC198692CA58E6E6FF80009C33264F01E4E4B947A((DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85 *)(&V_0), _stringLiteralBE101362718475DAD19D92CBB08995C773D5CB3A, L_2, /*hidden argument*/NULL);
+		NullCheck(L_0);
+		JsonWriter_Write_m26656ED2CA92476016C77F65C85F904A1F261DCB(L_0, L_3, /*hidden argument*/NULL);
+		// };
+		return;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_0(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_0_mECFA0CC9A07DF410AFCF1925CE5CB17A2EFDA13B (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_0_mECFA0CC9A07DF410AFCF1925CE5CB17A2EFDA13B_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToByte ((int) input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		uint8_t L_1 = Convert_ToByte_mC952E2B42FF6008EF2123228A0BFB9054531EB64(((*(int32_t*)((int32_t*)UnBox(L_0, Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		uint8_t L_2 = L_1;
+		RuntimeObject * L_3 = Box(Byte_tF87C579059BD4633E6840EBBBEEF899C6E33EF07_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_1(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_1_mE9685817A624B566A4C9D5891C35C0764E768101 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_1_mE9685817A624B566A4C9D5891C35C0764E768101_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToUInt64 ((int) input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		uint64_t L_1 = Convert_ToUInt64_m3D60F8111B12E0D8BB538E433065340CF45EB772(((*(int32_t*)((int32_t*)UnBox(L_0, Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		uint64_t L_2 = L_1;
+		RuntimeObject * L_3 = Box(UInt64_tA02DF3B59C8FC4A849BD207DA11038CC64E4CB4E_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_2(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_2_m295394AA75DCDEADCDAD3FC308EE997D5D4930E8 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_2_m295394AA75DCDEADCDAD3FC308EE997D5D4930E8_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToInt64((int)input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		int64_t L_1 = Convert_ToInt64_m61697621C2BC4FDADFE1742507EBA7B3C1D76475(((*(int32_t*)((int32_t*)UnBox(L_0, Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		int64_t L_2 = L_1;
+		RuntimeObject * L_3 = Box(Int64_t7A386C2FF7B0280A0F516992401DDFCF0FF7B436_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_3(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_3_mD71478AED72F14566D7BB8A6746B01497AE6FBE6 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_3_mD71478AED72F14566D7BB8A6746B01497AE6FBE6_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToSByte ((int) input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		int8_t L_1 = Convert_ToSByte_m65A58DC38CC3A2E7B1D2546EC2FE0803AAB03F34(((*(int32_t*)((int32_t*)UnBox(L_0, Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		int8_t L_2 = L_1;
+		RuntimeObject * L_3 = Box(SByte_t9070AEA2966184235653CB9B4D33B149CDA831DF_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_4(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_4_m87018ACC4E0B816E429A9D6967CC9327D5D3D401 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_4_m87018ACC4E0B816E429A9D6967CC9327D5D3D401_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToInt16 ((int) input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		int16_t L_1 = Convert_ToInt16_m0D8DD7C5E5F85BE27D38E0FBD17411B8682618B3(((*(int32_t*)((int32_t*)UnBox(L_0, Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		int16_t L_2 = L_1;
+		RuntimeObject * L_3 = Box(Int16_t823A20635DAF5A3D93A1E01CFBF3CBA27CF00B4D_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_5(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_5_m01F92E1679BE4D3F4F47272882FB1262DB2361F0 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_5_m01F92E1679BE4D3F4F47272882FB1262DB2361F0_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToUInt16 ((int) input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		uint16_t L_1 = Convert_ToUInt16_m926B887258078B9BB42574AA2B3F95DC50460EA7(((*(int32_t*)((int32_t*)UnBox(L_0, Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		uint16_t L_2 = L_1;
+		RuntimeObject * L_3 = Box(UInt16_tAE45CEF73BF720100519F6867F32145D075F928E_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_6(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_6_m8E72D917426DCC2E8232BC32B512896F73E3185A (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_6_m8E72D917426DCC2E8232BC32B512896F73E3185A_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToUInt32 ((int) input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		uint32_t L_1 = Convert_ToUInt32_mA22ABF80925CA54B6B4869939964184C7F344B41(((*(int32_t*)((int32_t*)UnBox(L_0, Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		uint32_t L_2 = L_1;
+		RuntimeObject * L_3 = Box(UInt32_t4980FA09003AFAAB5A6E361BA2748EA9A005709B_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_7(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_7_m6D45F40CCE1A04C4E9C5B3F34B7595B3604E2F52 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_7_m6D45F40CCE1A04C4E9C5B3F34B7595B3604E2F52_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToSingle ((int) input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		float L_1 = Convert_ToSingle_m4D6202BB2F75526A5E01DA49A35D26007C76A21C(((*(int32_t*)((int32_t*)UnBox(L_0, Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		float L_2 = L_1;
+		RuntimeObject * L_3 = Box(Single_tDDDA9169C4E4E308AC6D7A824F9B28DC82204AE1_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_8(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_8_mE29F19DADDE7E8B8B7E554B54F5C59BF5A5B9B1B (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_8_mE29F19DADDE7E8B8B7E554B54F5C59BF5A5B9B1B_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToDouble ((int) input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		double L_1 = Convert_ToDouble_mAE52754212671CD42E2C67BD9ABCE18DAEE443CC(((*(int32_t*)((int32_t*)UnBox(L_0, Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		double L_2 = L_1;
+		RuntimeObject * L_3 = Box(Double_t358B8F23BDC52A5DD700E727E204F9F7CDE12409_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_9(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_9_m00996B15471D25A8D6AC1F2836736FF0EC80C702 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_9_m00996B15471D25A8D6AC1F2836736FF0EC80C702_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToDecimal ((double) input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  L_1 = Convert_ToDecimal_mF93A2E5C1006C59187BA8F1F17E66CEC2D8F7FCE(((*(double*)((double*)UnBox(L_0, Double_t358B8F23BDC52A5DD700E727E204F9F7CDE12409_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  L_2 = L_1;
+		RuntimeObject * L_3 = Box(Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_10(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_10_m1DFA3CF3C3C27739306C9AB1F48553BFD57B8A6B (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_10_m1DFA3CF3C3C27739306C9AB1F48553BFD57B8A6B_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToSingle((double)input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		float L_1 = Convert_ToSingle_mDADB8C1C52121EE8B0040D4E5FC7CFD2CFAD8B80(((*(double*)((double*)UnBox(L_0, Double_t358B8F23BDC52A5DD700E727E204F9F7CDE12409_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		float L_2 = L_1;
+		RuntimeObject * L_3 = Box(Single_tDDDA9169C4E4E308AC6D7A824F9B28DC82204AE1_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_11(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_11_m0419DDC2EE47D6B5005D3085BDA949D3F60B54BB (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_11_m0419DDC2EE47D6B5005D3085BDA949D3F60B54BB_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToUInt32 ((long) input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		uint32_t L_1 = Convert_ToUInt32_mD1B91075B4D330E0D2D4600A6D5283C2FA1586E4(((*(int64_t*)((int64_t*)UnBox(L_0, Int64_t7A386C2FF7B0280A0F516992401DDFCF0FF7B436_il2cpp_TypeInfo_var)))), /*hidden argument*/NULL);
+		uint32_t L_2 = L_1;
+		RuntimeObject * L_3 = Box(UInt32_t4980FA09003AFAAB5A6E361BA2748EA9A005709B_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_12(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_12_mC39B53876FC090BE825E29CD59722B3361086CE7 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_12_mC39B53876FC090BE825E29CD59722B3361086CE7_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToChar ((string) input);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		Il2CppChar L_1 = Convert_ToChar_mE2AE0A8A2085470EA17FC28F7D17BE676A135C45(((String_t*)CastclassSealed((RuntimeObject*)L_0, String_t_il2cpp_TypeInfo_var)), /*hidden argument*/NULL);
+		Il2CppChar L_2 = L_1;
+		RuntimeObject * L_3 = Box(Char_tBF22D9FC341BE970735250BB6FF1A4A92BBA58B9_il2cpp_TypeInfo_var, &L_2);
+		return L_3;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_13(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_13_m7C5FA7D5A2A46292041E6723A79A0E92928175C2 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_13_m7C5FA7D5A2A46292041E6723A79A0E92928175C2_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return Convert.ToDateTime ((string) input, datetime_format);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_il2cpp_TypeInfo_var);
+		RuntimeObject* L_1 = ((JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields*)il2cpp_codegen_static_fields_for(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_il2cpp_TypeInfo_var))->get_datetime_format_1();
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  L_2 = Convert_ToDateTime_m57803D920D7F8261F00652A19DD01E530A530795(((String_t*)CastclassSealed((RuntimeObject*)L_0, String_t_il2cpp_TypeInfo_var)), L_1, /*hidden argument*/NULL);
+		DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132  L_3 = L_2;
+		RuntimeObject * L_4 = Box(DateTime_t349B7449FBAAFF4192636E2B7A07694DA9236132_il2cpp_TypeInfo_var, &L_3);
+		return L_4;
+	}
+}
+// System.Object LitJson.JsonMapper_<>c::<RegisterBaseImporters>b__25_14(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_14_mDFDB2EDCEEF40B67B5943A1712011DDAD8B72178 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, RuntimeObject * ___input0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CRegisterBaseImportersU3Eb__25_14_mDFDB2EDCEEF40B67B5943A1712011DDAD8B72178_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return DateTimeOffset.Parse((string)input, datetime_format);
+		RuntimeObject * L_0 = ___input0;
+		IL2CPP_RUNTIME_CLASS_INIT(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_il2cpp_TypeInfo_var);
+		RuntimeObject* L_1 = ((JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_StaticFields*)il2cpp_codegen_static_fields_for(JsonMapper_tFD6F2A2BD7CD887B3D5B55443BCD2846BAD97F4A_il2cpp_TypeInfo_var))->get_datetime_format_1();
+		IL2CPP_RUNTIME_CLASS_INIT(DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85_il2cpp_TypeInfo_var);
+		DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85  L_2 = DateTimeOffset_Parse_m219FE48FD7B6B4936B3BD5257F5D87CFA1545ED7(((String_t*)CastclassSealed((RuntimeObject*)L_0, String_t_il2cpp_TypeInfo_var)), L_1, /*hidden argument*/NULL);
+		DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85  L_3 = L_2;
+		RuntimeObject * L_4 = Box(DateTimeOffset_t6C333873402CAD576160B4F8E159EB6834F06B85_il2cpp_TypeInfo_var, &L_3);
+		return L_4;
+	}
+}
+// LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ToObject>b__30_0()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CU3Ec_U3CToObjectU3Eb__30_0_mDFA79E59CD0F9B66E912E04DDECCDAB0ED03B3BE (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CToObjectU3Eb__30_0_mDFA79E59CD0F9B66E912E04DDECCDAB0ED03B3BE_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// delegate { return new JsonData (); }, reader);
+		JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 * L_0 = (JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 *)il2cpp_codegen_object_new(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676_il2cpp_TypeInfo_var);
+		JsonData__ctor_m7E491FD569CD5FF3F3AF2E070513DBF0557D0FCB(L_0, /*hidden argument*/NULL);
+		return L_0;
+	}
+}
+// LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ToObject>b__31_0()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CU3Ec_U3CToObjectU3Eb__31_0_m9368AC60E766A1879B6643A10385538887C3F033 (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CToObjectU3Eb__31_0_m9368AC60E766A1879B6643A10385538887C3F033_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// delegate { return new JsonData (); }, json_reader);
+		JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 * L_0 = (JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 *)il2cpp_codegen_object_new(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676_il2cpp_TypeInfo_var);
+		JsonData__ctor_m7E491FD569CD5FF3F3AF2E070513DBF0557D0FCB(L_0, /*hidden argument*/NULL);
+		return L_0;
+	}
+}
+// LitJson.IJsonWrapper LitJson.JsonMapper_<>c::<ToObject>b__32_0()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CU3Ec_U3CToObjectU3Eb__32_0_mDDC1F96AFD8A925E5D0650D6600BB5940AD7BCCA (U3CU3Ec_t10D583CCBDCCD462AA46A164FEF125578DD9F8CA * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec_U3CToObjectU3Eb__32_0_mDDC1F96AFD8A925E5D0650D6600BB5940AD7BCCA_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// delegate { return new JsonData (); }, json);
+		JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 * L_0 = (JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 *)il2cpp_codegen_object_new(JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676_il2cpp_TypeInfo_var);
+		JsonData__ctor_m7E491FD569CD5FF3F3AF2E070513DBF0557D0FCB(L_0, /*hidden argument*/NULL);
+		return L_0;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Boolean LitJson.JsonMockWrapper::get_IsArray()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_get_IsArray_mB2B2F8289419CBF6533A19FAA9CD2743D027CF5E (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool IsArray   { get { return false; } }
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::get_IsBoolean()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_get_IsBoolean_m066C67D485E31A92ED400AB05D1CE52BAC8DE608 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool IsBoolean { get { return false; } }
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::get_IsDouble()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_get_IsDouble_m07FF7C8CE59C08FD4241F21B76806FDF2EB39C3D (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool IsDouble  { get { return false; } }
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::get_IsInt()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_get_IsInt_mDD309431DCA02CE4BEAB69BA97CAC912029AB479 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool IsInt     { get { return false; } }
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::get_IsLong()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_get_IsLong_mBC82B5E6E96580AB3F932811E9E971222634ADF8 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool IsLong    { get { return false; } }
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::get_IsObject()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_get_IsObject_m658F901D461303C5A1BD3FB0128FDF8DCFAFB770 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool IsObject  { get { return false; } }
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::get_IsString()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_get_IsString_mBA8C1E1E01BAEF331408C81AAABFDC0D17EB4B8B (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool IsString  { get { return false; } }
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::GetBoolean()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_GetBoolean_mBEF075C1260F6892CC0E21114083B4272B793738 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool     GetBoolean ()  { return false; }
+		return (bool)0;
+	}
+}
+// System.Double LitJson.JsonMockWrapper::GetDouble()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR double JsonMockWrapper_GetDouble_mD206D6F94ABA679965D2AA995985858C144B381A (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public double   GetDouble ()   { return 0.0; }
+		return (0.0);
+	}
+}
+// System.Int32 LitJson.JsonMockWrapper::GetInt()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t JsonMockWrapper_GetInt_mC7479AFF54411CE98DDCE4AE922DDE24B3F6C190 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public int      GetInt ()      { return 0; }
+		return 0;
+	}
+}
+// LitJson.JsonType LitJson.JsonMockWrapper::GetJsonType()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t JsonMockWrapper_GetJsonType_m7EA0DBC82ADC430D0B1FCB310C76875594DA4958 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public JsonType GetJsonType () { return JsonType.None; }
+		return (int32_t)(0);
+	}
+}
+// System.Int64 LitJson.JsonMockWrapper::GetLong()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int64_t JsonMockWrapper_GetLong_m3D9DE4DC922A0F56D98E345DD89E649DABEDE143 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// public long     GetLong ()     { return 0L; }
+		return (((int64_t)((int64_t)0)));
+	}
+}
+// System.String LitJson.JsonMockWrapper::GetString()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* JsonMockWrapper_GetString_m48D1F28CCC4F79728C51871F6C4A534EFABC2F75 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonMockWrapper_GetString_m48D1F28CCC4F79728C51871F6C4A534EFABC2F75_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// public string   GetString ()   { return ""; }
+		return _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::SetBoolean(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_SetBoolean_mA7CB2AC1574D03C388B0951D4E2E2577AEB7E1FA (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, bool ___val0, const RuntimeMethod* method)
+{
+	{
+		// public void SetBoolean  (bool val)      {}
+		return;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::SetDouble(System.Double)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_SetDouble_m37FF079213A286A161385BD96BB748C9948CB09A (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, double ___val0, const RuntimeMethod* method)
+{
+	{
+		// public void SetDouble   (double val)    {}
+		return;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::SetInt(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_SetInt_m8B1CE2AFB91943549625987F85B5F51CC3ED5E14 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, int32_t ___val0, const RuntimeMethod* method)
+{
+	{
+		// public void SetInt      (int val)       {}
+		return;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::SetJsonType(LitJson.JsonType)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_SetJsonType_mFCA44DA3F2FCEE8B76214BD9E931BD2982474842 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, int32_t ___type0, const RuntimeMethod* method)
+{
+	{
+		// public void SetJsonType (JsonType type) {}
+		return;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::SetLong(System.Int64)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_SetLong_mF8A443F0510F798A8EF6FB40553574FAC70444B5 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, int64_t ___val0, const RuntimeMethod* method)
+{
+	{
+		// public void SetLong     (long val)      {}
+		return;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::SetString(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_SetString_m6C9080EB109D387B0C8526C73932A727CF5CDC90 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, String_t* ___val0, const RuntimeMethod* method)
+{
+	{
+		// public void SetString   (string val)    {}
+		return;
+	}
+}
+// System.String LitJson.JsonMockWrapper::ToJson()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* JsonMockWrapper_ToJson_m352370595CA8473B433A2609A51E5AA99DE5F73B (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonMockWrapper_ToJson_m352370595CA8473B433A2609A51E5AA99DE5F73B_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// public string ToJson ()                  { return ""; }
+		return _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::ToJson(LitJson.JsonWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_ToJson_m26B88BDA1E416C5C93C331F0514010AFBC2AF31D (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * ___writer0, const RuntimeMethod* method)
+{
+	{
+		// public void   ToJson (JsonWriter writer) {}
+		return;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::System.Collections.IList.get_IsFixedSize()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_System_Collections_IList_get_IsFixedSize_m8FD6B70F3BB69AEA7C2C789847F4E5054243CF95 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// bool IList.IsFixedSize { get { return true; } }
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::System.Collections.IList.get_IsReadOnly()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_System_Collections_IList_get_IsReadOnly_mFA5D6AF22C8FED67F604666FBDBB891FA9DED9A3 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// bool IList.IsReadOnly  { get { return true; } }
+		return (bool)1;
+	}
+}
+// System.Object LitJson.JsonMockWrapper::System.Collections.IList.get_Item(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * JsonMockWrapper_System_Collections_IList_get_Item_m760924F34F2172204E7ED357093617A1690155ED (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, int32_t ___index0, const RuntimeMethod* method)
+{
+	{
+		// get { return null; }
+		return NULL;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.IList.set_Item(System.Int32,System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_IList_set_Item_mED4631F673C9A4095B950C482535A1621C636DB4 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, int32_t ___index0, RuntimeObject * ___value1, const RuntimeMethod* method)
+{
+	{
+		// set {}
+		return;
+	}
+}
+// System.Int32 LitJson.JsonMockWrapper::System.Collections.IList.Add(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t JsonMockWrapper_System_Collections_IList_Add_m5CE1B21AF235A896E40079CDAE036CFB1774DF9B (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, RuntimeObject * ___value0, const RuntimeMethod* method)
+{
+	{
+		// int  IList.Add (object value)       { return 0; }
+		return 0;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.IList.Clear()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_IList_Clear_mDB6D962484CE7941DF03BB3A0E795B02BA1A6271 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// void IList.Clear ()                 {}
+		return;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::System.Collections.IList.Contains(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_System_Collections_IList_Contains_m1A51DB93E5109DECA86C85392925B1D0817B117B (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, RuntimeObject * ___value0, const RuntimeMethod* method)
+{
+	{
+		// bool IList.Contains (object value)  { return false; }
+		return (bool)0;
+	}
+}
+// System.Int32 LitJson.JsonMockWrapper::System.Collections.IList.IndexOf(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t JsonMockWrapper_System_Collections_IList_IndexOf_mE4ED82873D1AAF89D3FB27AD8E2AA877676671ED (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, RuntimeObject * ___value0, const RuntimeMethod* method)
+{
+	{
+		// int  IList.IndexOf (object value)   { return -1; }
+		return (-1);
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.IList.Insert(System.Int32,System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_IList_Insert_m0351E54812E4CCDDC6A65E5FAD4C47AB4FE1F897 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, int32_t ___i0, RuntimeObject * ___v1, const RuntimeMethod* method)
+{
+	{
+		// void IList.Insert (int i, object v) {}
+		return;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.IList.Remove(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_IList_Remove_m1EBA5D3AAD81F341E0946F5F6EFE86B0BC6FBB65 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, RuntimeObject * ___value0, const RuntimeMethod* method)
+{
+	{
+		// void IList.Remove (object value)    {}
+		return;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.IList.RemoveAt(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_IList_RemoveAt_m705F7F933908EF20DC28CC15ED1D6844919CE29A (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, int32_t ___index0, const RuntimeMethod* method)
+{
+	{
+		// void IList.RemoveAt (int index)     {}
+		return;
+	}
+}
+// System.Int32 LitJson.JsonMockWrapper::System.Collections.ICollection.get_Count()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t JsonMockWrapper_System_Collections_ICollection_get_Count_mEEC08FE48D7EA99CC8BAC0BCF3FCAF78AFFB4BDD (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// int    ICollection.Count          { get { return 0; } }
+		return 0;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::System.Collections.ICollection.get_IsSynchronized()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_System_Collections_ICollection_get_IsSynchronized_mE27496D110A15B63E853250A263BF400CC8F6F51 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// bool   ICollection.IsSynchronized { get { return false; } }
+		return (bool)0;
+	}
+}
+// System.Object LitJson.JsonMockWrapper::System.Collections.ICollection.get_SyncRoot()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * JsonMockWrapper_System_Collections_ICollection_get_SyncRoot_m5A341E46AA6D9B903D9FFF7301779CDFDA26F1BC (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// object ICollection.SyncRoot       { get { return null; } }
+		return NULL;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.ICollection.CopyTo(System.Array,System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_ICollection_CopyTo_mD238FC7A3CB574B78A1C21C9CC50ABEFE638ECF8 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, RuntimeArray * ___array0, int32_t ___index1, const RuntimeMethod* method)
+{
+	{
+		// void ICollection.CopyTo (Array array, int index) {}
+		return;
+	}
+}
+// System.Collections.IEnumerator LitJson.JsonMockWrapper::System.Collections.IEnumerable.GetEnumerator()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* JsonMockWrapper_System_Collections_IEnumerable_GetEnumerator_m900BBF331D89BD05EE73998582DFB62845B4BC72 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// IEnumerator IEnumerable.GetEnumerator () { return null; }
+		return (RuntimeObject*)NULL;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::System.Collections.IDictionary.get_IsFixedSize()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_System_Collections_IDictionary_get_IsFixedSize_mAA983AAF5A10F0EDD1FB59DD3B15442E58D9EE6F (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// bool IDictionary.IsFixedSize { get { return true; } }
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::System.Collections.IDictionary.get_IsReadOnly()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_System_Collections_IDictionary_get_IsReadOnly_mB27B825AB090DC814AFBD025E909BE20AFC400B7 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// bool IDictionary.IsReadOnly  { get { return true; } }
+		return (bool)1;
+	}
+}
+// System.Collections.ICollection LitJson.JsonMockWrapper::System.Collections.IDictionary.get_Keys()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* JsonMockWrapper_System_Collections_IDictionary_get_Keys_m3EE338673F3BCD02F1455B94B67925937DF7597D (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// ICollection IDictionary.Keys   { get { return null; } }
+		return (RuntimeObject*)NULL;
+	}
+}
+// System.Collections.ICollection LitJson.JsonMockWrapper::System.Collections.IDictionary.get_Values()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* JsonMockWrapper_System_Collections_IDictionary_get_Values_m64CF07B2DBDD5EB464B764A15D1FB0445BB3732B (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// ICollection IDictionary.Values { get { return null; } }
+		return (RuntimeObject*)NULL;
+	}
+}
+// System.Object LitJson.JsonMockWrapper::System.Collections.IDictionary.get_Item(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * JsonMockWrapper_System_Collections_IDictionary_get_Item_m343236711A261EE104A33DD2E26A6510085CA75E (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, RuntimeObject * ___key0, const RuntimeMethod* method)
+{
+	{
+		// get { return null; }
+		return NULL;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.set_Item(System.Object,System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_IDictionary_set_Item_m2C8CAD873D1830AF34438C5E50C34DD0175F4A81 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, RuntimeObject * ___key0, RuntimeObject * ___value1, const RuntimeMethod* method)
+{
+	{
+		// set {}
+		return;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.Add(System.Object,System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_IDictionary_Add_m79D8ADC704569A1C8734E64ABAE8D4A853C31480 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, RuntimeObject * ___k0, RuntimeObject * ___v1, const RuntimeMethod* method)
+{
+	{
+		// void IDictionary.Add (object k, object v) {}
+		return;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.Clear()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_IDictionary_Clear_mBDCC32E6ACD1F57F7778E9C6041C85704D47C554 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// void IDictionary.Clear ()                 {}
+		return;
+	}
+}
+// System.Boolean LitJson.JsonMockWrapper::System.Collections.IDictionary.Contains(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonMockWrapper_System_Collections_IDictionary_Contains_mEA88C5D96B0288A25E3EFB034B7541A35EDF4723 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, RuntimeObject * ___key0, const RuntimeMethod* method)
+{
+	{
+		// bool IDictionary.Contains (object key)    { return false; }
+		return (bool)0;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.IDictionary.Remove(System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_IDictionary_Remove_mC3B93C8706F0B60CCFFB638A4444F14BCD588FEB (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, RuntimeObject * ___key0, const RuntimeMethod* method)
+{
+	{
+		// void IDictionary.Remove (object key)      {}
+		return;
+	}
+}
+// System.Collections.IDictionaryEnumerator LitJson.JsonMockWrapper::System.Collections.IDictionary.GetEnumerator()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* JsonMockWrapper_System_Collections_IDictionary_GetEnumerator_m03740CAB6B3BF8C2DE0CBB3452604BF93A20EB4B (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// IDictionaryEnumerator IDictionary.GetEnumerator () { return null; }
+		return (RuntimeObject*)NULL;
+	}
+}
+// System.Object LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.get_Item(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_get_Item_mE60976B52B77F0B88A890B0E32D403F02EA6DDF8 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, int32_t ___idx0, const RuntimeMethod* method)
+{
+	{
+		// get { return null; }
+		return NULL;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.set_Item(System.Int32,System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_set_Item_mBC8B9D10EA01ADF2DDC6AC1DED9FE8F7EBEF7370 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, int32_t ___idx0, RuntimeObject * ___value1, const RuntimeMethod* method)
+{
+	{
+		// set {}
+		return;
+	}
+}
+// System.Collections.IDictionaryEnumerator LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.GetEnumerator()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_GetEnumerator_mE36465C2D6E40B9453C73D483E926B861B0EC926 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		// return null;
+		return (RuntimeObject*)NULL;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.Insert(System.Int32,System.Object,System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_Insert_m9DAC03318F2CC5519C8D63834C6737BC799CBA0E (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, int32_t ___i0, RuntimeObject * ___k1, RuntimeObject * ___v2, const RuntimeMethod* method)
+{
+	{
+		// void IOrderedDictionary.Insert   (int i, object k, object v) {}
+		return;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::System.Collections.Specialized.IOrderedDictionary.RemoveAt(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper_System_Collections_Specialized_IOrderedDictionary_RemoveAt_mF96E841C282D02DB86556661F966817E21163E7D (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, int32_t ___i0, const RuntimeMethod* method)
+{
+	{
+		// void IOrderedDictionary.RemoveAt (int i) {}
+		return;
+	}
+}
+// System.Void LitJson.JsonMockWrapper::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonMockWrapper__ctor_m31B9EFEBE0BCA9D781EC568EF768A4D975EBAD20 (JsonMockWrapper_tA46B98FD925DF86D088BF431603B0FB4EF0FBFC3 * __this, const RuntimeMethod* method)
+{
+	{
+		Object__ctor_m925ECA5E85CA100E3FB86A4F9E15C120E9A184C0(__this, /*hidden argument*/NULL);
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Boolean LitJson.JsonReader::get_AllowComments()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonReader_get_AllowComments_mB8CB3F09ED1F540564A229177D2D51268A5DD7DE (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return lexer.AllowComments; }
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_0 = __this->get_lexer_6();
+		NullCheck(L_0);
+		bool L_1 = Lexer_get_AllowComments_m5D925EE95D82619BB6A83DD17A8B684DB8C9DC61_inline(L_0, /*hidden argument*/NULL);
+		return L_1;
+	}
+}
+// System.Void LitJson.JsonReader::set_AllowComments(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_set_AllowComments_m12664950F7615EA6746D5C66CB08000B166DD67F (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { lexer.AllowComments = value; }
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_0 = __this->get_lexer_6();
+		bool L_1 = ___value0;
+		NullCheck(L_0);
+		Lexer_set_AllowComments_m7D691446DB98BDEA735AFFAC3BB501BC2A012709_inline(L_0, L_1, /*hidden argument*/NULL);
+		// set { lexer.AllowComments = value; }
+		return;
+	}
+}
+// System.Boolean LitJson.JsonReader::get_AllowSingleQuotedStrings()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonReader_get_AllowSingleQuotedStrings_m4D91D611377BDF458736B1DB1DFFB80077D0A307 (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return lexer.AllowSingleQuotedStrings; }
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_0 = __this->get_lexer_6();
+		NullCheck(L_0);
+		bool L_1 = Lexer_get_AllowSingleQuotedStrings_mEF4B6F38341C3AF38FEA6CB608EAFBA114B51980_inline(L_0, /*hidden argument*/NULL);
+		return L_1;
+	}
+}
+// System.Void LitJson.JsonReader::set_AllowSingleQuotedStrings(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_set_AllowSingleQuotedStrings_mE7247730A72B28C4259DC4ABE102603421CC2824 (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { lexer.AllowSingleQuotedStrings = value; }
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_0 = __this->get_lexer_6();
+		bool L_1 = ___value0;
+		NullCheck(L_0);
+		Lexer_set_AllowSingleQuotedStrings_m4AC64052EEB6196552E9DD6C00D8F54139D999A2_inline(L_0, L_1, /*hidden argument*/NULL);
+		// set { lexer.AllowSingleQuotedStrings = value; }
+		return;
+	}
+}
+// System.Boolean LitJson.JsonReader::get_SkipNonMembers()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonReader_get_SkipNonMembers_m90B71F4CFA12930B271BDD72C6D653FD9C6744C5 (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return skip_non_members; }
+		bool L_0 = __this->get_skip_non_members_12();
+		return L_0;
+	}
+}
+// System.Void LitJson.JsonReader::set_SkipNonMembers(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_set_SkipNonMembers_m4D98A81A9B1A345F5D164A1D96FBE1BD136F6D88 (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { skip_non_members = value; }
+		bool L_0 = ___value0;
+		__this->set_skip_non_members_12(L_0);
+		// set { skip_non_members = value; }
+		return;
+	}
+}
+// System.Boolean LitJson.JsonReader::get_EndOfInput()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonReader_get_EndOfInput_mD75E67AA9BA18D96C32C79867DF7E0EB55E0CA2C (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return end_of_input; }
+		bool L_0 = __this->get_end_of_input_5();
+		return L_0;
+	}
+}
+// System.Boolean LitJson.JsonReader::get_EndOfJson()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonReader_get_EndOfJson_mBB94BDEF44D929799A3F1B47A69B82ECB505E5DB (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return end_of_json; }
+		bool L_0 = __this->get_end_of_json_4();
+		return L_0;
+	}
+}
+// LitJson.JsonToken LitJson.JsonReader::get_Token()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t JsonReader_get_Token_m552C25B52F101611BCE1DD670C4FA8B9315D01A2 (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return token; }
+		int32_t L_0 = __this->get_token_14();
+		return L_0;
+	}
+}
+// System.Object LitJson.JsonReader::get_Value()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * JsonReader_get_Value_mFF7B13700E73F227AA37A26E511BD12384A37B0C (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return token_value; }
+		RuntimeObject * L_0 = __this->get_token_value_13();
+		return L_0;
+	}
+}
+// System.Void LitJson.JsonReader::.cctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader__cctor_m2EB9D99CAEE17127FB4CF8D05D441ECF8366B01C (const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonReader__cctor_m2EB9D99CAEE17127FB4CF8D05D441ECF8366B01C_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// parse_table = PopulateParseTable ();
+		RuntimeObject* L_0 = JsonReader_PopulateParseTable_mEAC0D8283630DD2A05829B70168C74F2C57632F6(/*hidden argument*/NULL);
+		((JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69_StaticFields*)il2cpp_codegen_static_fields_for(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69_il2cpp_TypeInfo_var))->set_parse_table_0(L_0);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonReader::.ctor(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader__ctor_m7ECAD072F5BA5DDEFD23E26C13AA745FC3B75AB8 (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, String_t* ___json_text0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonReader__ctor_m7ECAD072F5BA5DDEFD23E26C13AA745FC3B75AB8_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// this (new StringReader (json_text), true)
+		String_t* L_0 = ___json_text0;
+		StringReader_t3095DEB3D26F40D1A7F9B76835D80AFE70E47E12 * L_1 = (StringReader_t3095DEB3D26F40D1A7F9B76835D80AFE70E47E12 *)il2cpp_codegen_object_new(StringReader_t3095DEB3D26F40D1A7F9B76835D80AFE70E47E12_il2cpp_TypeInfo_var);
+		StringReader__ctor_mA55383C19EFBC075E762145D88F15A2B8B0CDA17(L_1, L_0, /*hidden argument*/NULL);
+		JsonReader__ctor_m0BAEACCF0DDA89A9DC6E1EE401D392AA21B660FA(__this, L_1, (bool)1, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonReader::.ctor(System.IO.TextReader)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader__ctor_m6F0BB28FA719D42D19B89F493720663A297E7F3F (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * ___reader0, const RuntimeMethod* method)
+{
+	{
+		// this (reader, false)
+		TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * L_0 = ___reader0;
+		JsonReader__ctor_m0BAEACCF0DDA89A9DC6E1EE401D392AA21B660FA(__this, L_0, (bool)0, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonReader::.ctor(System.IO.TextReader,System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader__ctor_m0BAEACCF0DDA89A9DC6E1EE401D392AA21B660FA (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * ___reader0, bool ___owned1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonReader__ctor_m0BAEACCF0DDA89A9DC6E1EE401D392AA21B660FA_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// private JsonReader (TextReader reader, bool owned)
+		Object__ctor_m925ECA5E85CA100E3FB86A4F9E15C120E9A184C0(__this, /*hidden argument*/NULL);
+		// if (reader == null)
+		TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * L_0 = ___reader0;
+		if (L_0)
+		{
+			goto IL_0014;
+		}
+	}
+	{
+		// throw new ArgumentNullException ("reader");
+		ArgumentNullException_t581DF992B1F3E0EC6EFB30CC5DC43519A79B27AD * L_1 = (ArgumentNullException_t581DF992B1F3E0EC6EFB30CC5DC43519A79B27AD *)il2cpp_codegen_object_new(ArgumentNullException_t581DF992B1F3E0EC6EFB30CC5DC43519A79B27AD_il2cpp_TypeInfo_var);
+		ArgumentNullException__ctor_mEE0C0D6FCB2D08CD7967DBB1329A0854BBED49ED(L_1, _stringLiteral24B55FE81E9E7B11798D3A4E4677DD48FFC81559, /*hidden argument*/NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_1, JsonReader__ctor_m0BAEACCF0DDA89A9DC6E1EE401D392AA21B660FA_RuntimeMethod_var);
+	}
+
+IL_0014:
+	{
+		// parser_in_string = false;
+		__this->set_parser_in_string_7((bool)0);
+		// parser_return    = false;
+		__this->set_parser_return_8((bool)0);
+		// read_started = false;
+		__this->set_read_started_9((bool)0);
+		// automaton_stack = new Stack<int> ();
+		Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * L_2 = (Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 *)il2cpp_codegen_object_new(Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819_il2cpp_TypeInfo_var);
+		Stack_1__ctor_m7EC9FD60C45C2BA0B590D6D92D5DFD1F5CB3A984(L_2, /*hidden argument*/Stack_1__ctor_m7EC9FD60C45C2BA0B590D6D92D5DFD1F5CB3A984_RuntimeMethod_var);
+		__this->set_automaton_stack_1(L_2);
+		// automaton_stack.Push ((int) ParserToken.End);
+		Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * L_3 = __this->get_automaton_stack_1();
+		NullCheck(L_3);
+		Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F(L_3, ((int32_t)65553), /*hidden argument*/Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F_RuntimeMethod_var);
+		// automaton_stack.Push ((int) ParserToken.Text);
+		Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * L_4 = __this->get_automaton_stack_1();
+		NullCheck(L_4);
+		Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F(L_4, ((int32_t)65543), /*hidden argument*/Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F_RuntimeMethod_var);
+		// lexer = new Lexer (reader);
+		TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * L_5 = ___reader0;
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_6 = (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C *)il2cpp_codegen_object_new(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_il2cpp_TypeInfo_var);
+		Lexer__ctor_m4E541D0BF4D639119357D0FD02B0FAA2E6CD377D(L_6, L_5, /*hidden argument*/NULL);
+		__this->set_lexer_6(L_6);
+		// end_of_input = false;
+		__this->set_end_of_input_5((bool)0);
+		// end_of_json  = false;
+		__this->set_end_of_json_4((bool)0);
+		// skip_non_members = true;
+		__this->set_skip_non_members_12((bool)1);
+		// this.reader = reader;
+		TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * L_7 = ___reader0;
+		__this->set_reader_10(L_7);
+		// reader_is_owned = owned;
+		bool L_8 = ___owned1;
+		__this->set_reader_is_owned_11(L_8);
+		// }
+		return;
+	}
+}
+// System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>> LitJson.JsonReader::PopulateParseTable()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* JsonReader_PopulateParseTable_mEAC0D8283630DD2A05829B70168C74F2C57632F6 (const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonReader_PopulateParseTable_mEAC0D8283630DD2A05829B70168C74F2C57632F6_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	RuntimeObject* V_0 = NULL;
+	{
+		// IDictionary<int, IDictionary<int, int[]>> parse_table = new Dictionary<int, IDictionary<int, int[]>> ();
+		Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D * L_0 = (Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D *)il2cpp_codegen_object_new(Dictionary_2_tFA55A61CB9513F0A2A5DCFAB71959492AA99D47D_il2cpp_TypeInfo_var);
+		Dictionary_2__ctor_m9BA4AFA62C3CA8C600DE5CCA67378FB7AF64A6A8(L_0, /*hidden argument*/Dictionary_2__ctor_m9BA4AFA62C3CA8C600DE5CCA67378FB7AF64A6A8_RuntimeMethod_var);
+		V_0 = (RuntimeObject*)L_0;
+		// TableAddRow (parse_table, ParserToken.Array);
+		RuntimeObject* L_1 = V_0;
+		IL2CPP_RUNTIME_CLASS_INIT(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69_il2cpp_TypeInfo_var);
+		JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0(L_1, ((int32_t)65548), /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Array, '[',
+		//                 '[',
+		//                 (int) ParserToken.ArrayPrime);
+		RuntimeObject* L_2 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_3 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)2);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_4 = L_3;
+		NullCheck(L_4);
+		(L_4)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)91));
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_5 = L_4;
+		NullCheck(L_5);
+		(L_5)->SetAt(static_cast<il2cpp_array_size_t>(1), (int32_t)((int32_t)65549));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_2, ((int32_t)65548), ((int32_t)91), L_5, /*hidden argument*/NULL);
+		// TableAddRow (parse_table, ParserToken.ArrayPrime);
+		RuntimeObject* L_6 = V_0;
+		JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0(L_6, ((int32_t)65549), /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ArrayPrime, '"',
+		//                 (int) ParserToken.Value,
+		// 
+		//                 (int) ParserToken.ValueRest,
+		//                 ']');
+		RuntimeObject* L_7 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_8 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_9 = L_8;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_10 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_9, L_10, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_7, ((int32_t)65549), ((int32_t)34), L_9, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ArrayPrime, '[',
+		//                 (int) ParserToken.Value,
+		//                 (int) ParserToken.ValueRest,
+		//                 ']');
+		RuntimeObject* L_11 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_12 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_13 = L_12;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_14 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_13, L_14, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_11, ((int32_t)65549), ((int32_t)91), L_13, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ArrayPrime, ']',
+		//                 ']');
+		RuntimeObject* L_15 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_16 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_17 = L_16;
+		NullCheck(L_17);
+		(L_17)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)93));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_15, ((int32_t)65549), ((int32_t)93), L_17, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ArrayPrime, '{',
+		//                 (int) ParserToken.Value,
+		//                 (int) ParserToken.ValueRest,
+		//                 ']');
+		RuntimeObject* L_18 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_19 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_20 = L_19;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_21 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_20, L_21, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_18, ((int32_t)65549), ((int32_t)123), L_20, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ArrayPrime, (int) ParserToken.Number,
+		//                 (int) ParserToken.Value,
+		//                 (int) ParserToken.ValueRest,
+		//                 ']');
+		RuntimeObject* L_22 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_23 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_24 = L_23;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_25 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_24, L_25, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_22, ((int32_t)65549), ((int32_t)65537), L_24, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ArrayPrime, (int) ParserToken.True,
+		//                 (int) ParserToken.Value,
+		//                 (int) ParserToken.ValueRest,
+		//                 ']');
+		RuntimeObject* L_26 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_27 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_28 = L_27;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_29 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_28, L_29, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_26, ((int32_t)65549), ((int32_t)65538), L_28, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ArrayPrime, (int) ParserToken.False,
+		//                 (int) ParserToken.Value,
+		//                 (int) ParserToken.ValueRest,
+		//                 ']');
+		RuntimeObject* L_30 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_31 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_32 = L_31;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_33 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_32, L_33, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_30, ((int32_t)65549), ((int32_t)65539), L_32, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ArrayPrime, (int) ParserToken.Null,
+		//                 (int) ParserToken.Value,
+		//                 (int) ParserToken.ValueRest,
+		//                 ']');
+		RuntimeObject* L_34 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_35 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_36 = L_35;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_37 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____148E9E3E864CD628C70D3DC1D8309483BD8C0E89_0_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_36, L_37, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_34, ((int32_t)65549), ((int32_t)65540), L_36, /*hidden argument*/NULL);
+		// TableAddRow (parse_table, ParserToken.Object);
+		RuntimeObject* L_38 = V_0;
+		JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0(L_38, ((int32_t)65544), /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Object, '{',
+		//                 '{',
+		//                 (int) ParserToken.ObjectPrime);
+		RuntimeObject* L_39 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_40 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)2);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_41 = L_40;
+		NullCheck(L_41);
+		(L_41)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)123));
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_42 = L_41;
+		NullCheck(L_42);
+		(L_42)->SetAt(static_cast<il2cpp_array_size_t>(1), (int32_t)((int32_t)65545));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_39, ((int32_t)65544), ((int32_t)123), L_42, /*hidden argument*/NULL);
+		// TableAddRow (parse_table, ParserToken.ObjectPrime);
+		RuntimeObject* L_43 = V_0;
+		JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0(L_43, ((int32_t)65545), /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ObjectPrime, '"',
+		//                 (int) ParserToken.Pair,
+		//                 (int) ParserToken.PairRest,
+		//                 '}');
+		RuntimeObject* L_44 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_45 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_46 = L_45;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_47 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____AAF72C1002FDBCAE040DAE16A10D82184CE83679_3_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_46, L_47, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_44, ((int32_t)65545), ((int32_t)34), L_46, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ObjectPrime, '}',
+		//                 '}');
+		RuntimeObject* L_48 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_49 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_50 = L_49;
+		NullCheck(L_50);
+		(L_50)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)125));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_48, ((int32_t)65545), ((int32_t)125), L_50, /*hidden argument*/NULL);
+		// TableAddRow (parse_table, ParserToken.Pair);
+		RuntimeObject* L_51 = V_0;
+		JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0(L_51, ((int32_t)65546), /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Pair, '"',
+		//                 (int) ParserToken.String,
+		//                 ':',
+		//                 (int) ParserToken.Value);
+		RuntimeObject* L_52 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_53 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_54 = L_53;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_55 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____5CF7299F6558A8AC3F821B4F2F65F23798D319D3_2_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_54, L_55, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_52, ((int32_t)65546), ((int32_t)34), L_54, /*hidden argument*/NULL);
+		// TableAddRow (parse_table, ParserToken.PairRest);
+		RuntimeObject* L_56 = V_0;
+		JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0(L_56, ((int32_t)65547), /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.PairRest, ',',
+		//                 ',',
+		//                 (int) ParserToken.Pair,
+		//                 (int) ParserToken.PairRest);
+		RuntimeObject* L_57 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_58 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_59 = L_58;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_60 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____B67A7FB4648C62F6A1337CA473436D0E787E8633_4_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_59, L_60, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_57, ((int32_t)65547), ((int32_t)44), L_59, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.PairRest, '}',
+		//                 (int) ParserToken.Epsilon);
+		RuntimeObject* L_61 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_62 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_63 = L_62;
+		NullCheck(L_63);
+		(L_63)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)65554));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_61, ((int32_t)65547), ((int32_t)125), L_63, /*hidden argument*/NULL);
+		// TableAddRow (parse_table, ParserToken.String);
+		RuntimeObject* L_64 = V_0;
+		JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0(L_64, ((int32_t)65552), /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.String, '"',
+		//                 '"',
+		//                 (int) ParserToken.CharSeq,
+		//                 '"');
+		RuntimeObject* L_65 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_66 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_67 = L_66;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_68 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____C69BF4F300AD2C2E49A8072C2FE6B712FA73EA8F_5_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_67, L_68, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_65, ((int32_t)65552), ((int32_t)34), L_67, /*hidden argument*/NULL);
+		// TableAddRow (parse_table, ParserToken.Text);
+		RuntimeObject* L_69 = V_0;
+		JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0(L_69, ((int32_t)65543), /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Text, '[',
+		//                 (int) ParserToken.Array);
+		RuntimeObject* L_70 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_71 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_72 = L_71;
+		NullCheck(L_72);
+		(L_72)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)65548));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_70, ((int32_t)65543), ((int32_t)91), L_72, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Text, '{',
+		//                 (int) ParserToken.Object);
+		RuntimeObject* L_73 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_74 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_75 = L_74;
+		NullCheck(L_75);
+		(L_75)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)65544));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_73, ((int32_t)65543), ((int32_t)123), L_75, /*hidden argument*/NULL);
+		// TableAddRow (parse_table, ParserToken.Value);
+		RuntimeObject* L_76 = V_0;
+		JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0(L_76, ((int32_t)65550), /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Value, '"',
+		//                 (int) ParserToken.String);
+		RuntimeObject* L_77 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_78 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_79 = L_78;
+		NullCheck(L_79);
+		(L_79)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)65552));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_77, ((int32_t)65550), ((int32_t)34), L_79, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Value, '[',
+		//                 (int) ParserToken.Array);
+		RuntimeObject* L_80 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_81 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_82 = L_81;
+		NullCheck(L_82);
+		(L_82)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)65548));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_80, ((int32_t)65550), ((int32_t)91), L_82, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Value, '{',
+		//                 (int) ParserToken.Object);
+		RuntimeObject* L_83 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_84 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_85 = L_84;
+		NullCheck(L_85);
+		(L_85)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)65544));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_83, ((int32_t)65550), ((int32_t)123), L_85, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Value, (int) ParserToken.Number,
+		//                 (int) ParserToken.Number);
+		RuntimeObject* L_86 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_87 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_88 = L_87;
+		NullCheck(L_88);
+		(L_88)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)65537));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_86, ((int32_t)65550), ((int32_t)65537), L_88, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Value, (int) ParserToken.True,
+		//                 (int) ParserToken.True);
+		RuntimeObject* L_89 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_90 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_91 = L_90;
+		NullCheck(L_91);
+		(L_91)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)65538));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_89, ((int32_t)65550), ((int32_t)65538), L_91, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Value, (int) ParserToken.False,
+		//                 (int) ParserToken.False);
+		RuntimeObject* L_92 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_93 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_94 = L_93;
+		NullCheck(L_94);
+		(L_94)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)65539));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_92, ((int32_t)65550), ((int32_t)65539), L_94, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.Value, (int) ParserToken.Null,
+		//                 (int) ParserToken.Null);
+		RuntimeObject* L_95 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_96 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_97 = L_96;
+		NullCheck(L_97);
+		(L_97)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)65540));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_95, ((int32_t)65550), ((int32_t)65540), L_97, /*hidden argument*/NULL);
+		// TableAddRow (parse_table, ParserToken.ValueRest);
+		RuntimeObject* L_98 = V_0;
+		JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0(L_98, ((int32_t)65551), /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ValueRest, ',',
+		//                 ',',
+		//                 (int) ParserToken.Value,
+		//                 (int) ParserToken.ValueRest);
+		RuntimeObject* L_99 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_100 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_101 = L_100;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_102 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____FAD52931F5B79811D31566BB18B6E0B5D2E2A164_6_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_101, L_102, /*hidden argument*/NULL);
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_99, ((int32_t)65551), ((int32_t)44), L_101, /*hidden argument*/NULL);
+		// TableAddCol (parse_table, ParserToken.ValueRest, ']',
+		//                 (int) ParserToken.Epsilon);
+		RuntimeObject* L_103 = V_0;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_104 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)1);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_105 = L_104;
+		NullCheck(L_105);
+		(L_105)->SetAt(static_cast<il2cpp_array_size_t>(0), (int32_t)((int32_t)65554));
+		JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB(L_103, ((int32_t)65551), ((int32_t)93), L_105, /*hidden argument*/NULL);
+		// return parse_table;
+		RuntimeObject* L_106 = V_0;
+		return L_106;
+	}
+}
+// System.Void LitJson.JsonReader::TableAddCol(System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>,LitJson.ParserToken,System.Int32,System.Int32[])
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB (RuntimeObject* ___parse_table0, int32_t ___row1, int32_t ___col2, Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* ___symbols3, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonReader_TableAddCol_m23AEAA36C7CC1591379AAA151ADD5707DD5B5ECB_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// parse_table[(int) row].Add (col, symbols);
+		RuntimeObject* L_0 = ___parse_table0;
+		int32_t L_1 = ___row1;
+		NullCheck(L_0);
+		RuntimeObject* L_2 = InterfaceFuncInvoker1< RuntimeObject*, int32_t >::Invoke(0 /* !1 System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>::get_Item(!0) */, IDictionary_2_t7B23E29157468C53BB7F16C63AD5D7B5E3AC9159_il2cpp_TypeInfo_var, L_0, L_1);
+		int32_t L_3 = ___col2;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_4 = ___symbols3;
+		NullCheck(L_2);
+		InterfaceActionInvoker2< int32_t, Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* >::Invoke(4 /* System.Void System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>::Add(!0,!1) */, IDictionary_2_t328C9031233F2EBB425EFE05B8AF2EEC59BE7E69_il2cpp_TypeInfo_var, L_2, L_3, L_4);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonReader::TableAddRow(System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>,LitJson.ParserToken)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0 (RuntimeObject* ___parse_table0, int32_t ___rule1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonReader_TableAddRow_m34E814978A8948A8897606FBA14FC2BABA5DF8B0_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// parse_table.Add ((int) rule, new Dictionary<int, int[]> ());
+		RuntimeObject* L_0 = ___parse_table0;
+		int32_t L_1 = ___rule1;
+		Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095 * L_2 = (Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095 *)il2cpp_codegen_object_new(Dictionary_2_tDCD567891A2F05BF129951848AEC34508AF85095_il2cpp_TypeInfo_var);
+		Dictionary_2__ctor_m512B03DE0AD6C70B18257A12631630A43B5E7BB6(L_2, /*hidden argument*/Dictionary_2__ctor_m512B03DE0AD6C70B18257A12631630A43B5E7BB6_RuntimeMethod_var);
+		NullCheck(L_0);
+		InterfaceActionInvoker2< int32_t, RuntimeObject* >::Invoke(4 /* System.Void System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>::Add(!0,!1) */, IDictionary_2_t7B23E29157468C53BB7F16C63AD5D7B5E3AC9159_il2cpp_TypeInfo_var, L_0, L_1, L_2);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonReader::ProcessNumber(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_ProcessNumber_m75B9B55C5883FF2A2723CFF89BC75D2F448A54AB (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, String_t* ___number0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonReader_ProcessNumber_m75B9B55C5883FF2A2723CFF89BC75D2F448A54AB_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	int32_t V_0 = 0;
+	int64_t V_1 = 0;
+	uint64_t V_2 = 0;
+	double V_3 = 0.0;
+	{
+		// if (number.IndexOf ('.') != -1 ||
+		//     number.IndexOf ('e') != -1 ||
+		//     number.IndexOf ('E') != -1) {
+		String_t* L_0 = ___number0;
+		NullCheck(L_0);
+		int32_t L_1 = String_IndexOf_m2909B8CF585E1BD0C81E11ACA2F48012156FD5BD(L_0, ((int32_t)46), /*hidden argument*/NULL);
+		if ((!(((uint32_t)L_1) == ((uint32_t)(-1)))))
+		{
+			goto IL_0021;
+		}
+	}
+	{
+		String_t* L_2 = ___number0;
+		NullCheck(L_2);
+		int32_t L_3 = String_IndexOf_m2909B8CF585E1BD0C81E11ACA2F48012156FD5BD(L_2, ((int32_t)101), /*hidden argument*/NULL);
+		if ((!(((uint32_t)L_3) == ((uint32_t)(-1)))))
+		{
+			goto IL_0021;
+		}
+	}
+	{
+		String_t* L_4 = ___number0;
+		NullCheck(L_4);
+		int32_t L_5 = String_IndexOf_m2909B8CF585E1BD0C81E11ACA2F48012156FD5BD(L_4, ((int32_t)69), /*hidden argument*/NULL);
+		if ((((int32_t)L_5) == ((int32_t)(-1))))
+		{
+			goto IL_0049;
+		}
+	}
+
+IL_0021:
+	{
+		// if (double.TryParse (number, NumberStyles.Any, CultureInfo.InvariantCulture, out n_double)) {
+		String_t* L_6 = ___number0;
+		IL2CPP_RUNTIME_CLASS_INIT(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_il2cpp_TypeInfo_var);
+		CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * L_7 = CultureInfo_get_InvariantCulture_mF13B47F8A763CE6A9C8A8BB2EED33FF8F7A63A72(/*hidden argument*/NULL);
+		IL2CPP_RUNTIME_CLASS_INIT(Double_t358B8F23BDC52A5DD700E727E204F9F7CDE12409_il2cpp_TypeInfo_var);
+		bool L_8 = Double_TryParse_m1A7BCBA90DE896E448E3CA09AAD1CA43846567D7(L_6, ((int32_t)511), L_7, (double*)(&V_3), /*hidden argument*/NULL);
+		if (!L_8)
+		{
+			goto IL_0049;
+		}
+	}
+	{
+		// token = JsonToken.Double;
+		__this->set_token_14(8);
+		// token_value = n_double;
+		double L_9 = V_3;
+		double L_10 = L_9;
+		RuntimeObject * L_11 = Box(Double_t358B8F23BDC52A5DD700E727E204F9F7CDE12409_il2cpp_TypeInfo_var, &L_10);
+		__this->set_token_value_13(L_11);
+		// return;
+		return;
+	}
+
+IL_0049:
+	{
+		// if (int.TryParse (number, NumberStyles.Integer, CultureInfo.InvariantCulture, out n_int32)) {
+		String_t* L_12 = ___number0;
+		IL2CPP_RUNTIME_CLASS_INIT(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_il2cpp_TypeInfo_var);
+		CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * L_13 = CultureInfo_get_InvariantCulture_mF13B47F8A763CE6A9C8A8BB2EED33FF8F7A63A72(/*hidden argument*/NULL);
+		bool L_14 = Int32_TryParse_m6ADA5D03EE325554346538B991A4C3566BD2A011(L_12, 7, L_13, (int32_t*)(&V_0), /*hidden argument*/NULL);
+		if (!L_14)
+		{
+			goto IL_006d;
+		}
+	}
+	{
+		// token = JsonToken.Int;
+		__this->set_token_14(6);
+		// token_value = n_int32;
+		int32_t L_15 = V_0;
+		int32_t L_16 = L_15;
+		RuntimeObject * L_17 = Box(Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var, &L_16);
+		__this->set_token_value_13(L_17);
+		// return;
+		return;
+	}
+
+IL_006d:
+	{
+		// if (long.TryParse (number, NumberStyles.Integer, CultureInfo.InvariantCulture, out n_int64)) {
+		String_t* L_18 = ___number0;
+		IL2CPP_RUNTIME_CLASS_INIT(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_il2cpp_TypeInfo_var);
+		CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * L_19 = CultureInfo_get_InvariantCulture_mF13B47F8A763CE6A9C8A8BB2EED33FF8F7A63A72(/*hidden argument*/NULL);
+		bool L_20 = Int64_TryParse_m8CE5F89833C03A091273A4EF48C69E86E1F81ACC(L_18, 7, L_19, (int64_t*)(&V_1), /*hidden argument*/NULL);
+		if (!L_20)
+		{
+			goto IL_0091;
+		}
+	}
+	{
+		// token = JsonToken.Long;
+		__this->set_token_14(7);
+		// token_value = n_int64;
+		int64_t L_21 = V_1;
+		int64_t L_22 = L_21;
+		RuntimeObject * L_23 = Box(Int64_t7A386C2FF7B0280A0F516992401DDFCF0FF7B436_il2cpp_TypeInfo_var, &L_22);
+		__this->set_token_value_13(L_23);
+		// return;
+		return;
+	}
+
+IL_0091:
+	{
+		// if (ulong.TryParse(number, NumberStyles.Integer, CultureInfo.InvariantCulture, out n_uint64))
+		String_t* L_24 = ___number0;
+		IL2CPP_RUNTIME_CLASS_INIT(CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F_il2cpp_TypeInfo_var);
+		CultureInfo_t345AC6924134F039ED9A11F3E03F8E91B6A3225F * L_25 = CultureInfo_get_InvariantCulture_mF13B47F8A763CE6A9C8A8BB2EED33FF8F7A63A72(/*hidden argument*/NULL);
+		bool L_26 = UInt64_TryParse_m5119C451C7052149BC0994D3C7AB5D0AE289E8F3(L_24, 7, L_25, (uint64_t*)(&V_2), /*hidden argument*/NULL);
+		if (!L_26)
+		{
+			goto IL_00b5;
+		}
+	}
+	{
+		// token = JsonToken.Long;
+		__this->set_token_14(7);
+		// token_value = n_uint64;
+		uint64_t L_27 = V_2;
+		uint64_t L_28 = L_27;
+		RuntimeObject * L_29 = Box(UInt64_tA02DF3B59C8FC4A849BD207DA11038CC64E4CB4E_il2cpp_TypeInfo_var, &L_28);
+		__this->set_token_value_13(L_29);
+		// return;
+		return;
+	}
+
+IL_00b5:
+	{
+		// token = JsonToken.Int;
+		__this->set_token_14(6);
+		// token_value = 0;
+		int32_t L_30 = 0;
+		RuntimeObject * L_31 = Box(Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var, &L_30);
+		__this->set_token_value_13(L_31);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonReader::ProcessSymbol()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_ProcessSymbol_mFD140E5C74D436A89E9D6480A37BB1F3778FCE91 (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonReader_ProcessSymbol_mFD140E5C74D436A89E9D6480A37BB1F3778FCE91_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// if (current_symbol == '[')  {
+		int32_t L_0 = __this->get_current_symbol_3();
+		if ((!(((uint32_t)L_0) == ((uint32_t)((int32_t)91)))))
+		{
+			goto IL_0019;
+		}
+	}
+	{
+		// token = JsonToken.ArrayStart;
+		__this->set_token_14(4);
+		// parser_return = true;
+		__this->set_parser_return_8((bool)1);
+		// } else if (current_symbol == ']')  {
+		return;
+	}
+
+IL_0019:
+	{
+		// } else if (current_symbol == ']')  {
+		int32_t L_1 = __this->get_current_symbol_3();
+		if ((!(((uint32_t)L_1) == ((uint32_t)((int32_t)93)))))
+		{
+			goto IL_0032;
+		}
+	}
+	{
+		// token = JsonToken.ArrayEnd;
+		__this->set_token_14(5);
+		// parser_return = true;
+		__this->set_parser_return_8((bool)1);
+		// } else if (current_symbol == '{')  {
+		return;
+	}
+
+IL_0032:
+	{
+		// } else if (current_symbol == '{')  {
+		int32_t L_2 = __this->get_current_symbol_3();
+		if ((!(((uint32_t)L_2) == ((uint32_t)((int32_t)123)))))
+		{
+			goto IL_004b;
+		}
+	}
+	{
+		// token = JsonToken.ObjectStart;
+		__this->set_token_14(1);
+		// parser_return = true;
+		__this->set_parser_return_8((bool)1);
+		// } else if (current_symbol == '}')  {
+		return;
+	}
+
+IL_004b:
+	{
+		// } else if (current_symbol == '}')  {
+		int32_t L_3 = __this->get_current_symbol_3();
+		if ((!(((uint32_t)L_3) == ((uint32_t)((int32_t)125)))))
+		{
+			goto IL_0064;
+		}
+	}
+	{
+		// token = JsonToken.ObjectEnd;
+		__this->set_token_14(3);
+		// parser_return = true;
+		__this->set_parser_return_8((bool)1);
+		// } else if (current_symbol == '"')  {
+		return;
+	}
+
+IL_0064:
+	{
+		// } else if (current_symbol == '"')  {
+		int32_t L_4 = __this->get_current_symbol_3();
+		if ((!(((uint32_t)L_4) == ((uint32_t)((int32_t)34)))))
+		{
+			goto IL_009d;
+		}
+	}
+	{
+		// if (parser_in_string) {
+		bool L_5 = __this->get_parser_in_string_7();
+		if (!L_5)
+		{
+			goto IL_0085;
+		}
+	}
+	{
+		// parser_in_string = false;
+		__this->set_parser_in_string_7((bool)0);
+		// parser_return = true;
+		__this->set_parser_return_8((bool)1);
+		// } else {
+		return;
+	}
+
+IL_0085:
+	{
+		// if (token == JsonToken.None)
+		int32_t L_6 = __this->get_token_14();
+		if (L_6)
+		{
+			goto IL_0095;
+		}
+	}
+	{
+		// token = JsonToken.String;
+		__this->set_token_14(((int32_t)9));
+	}
+
+IL_0095:
+	{
+		// parser_in_string = true;
+		__this->set_parser_in_string_7((bool)1);
+		// } else if (current_symbol == (int) ParserToken.CharSeq) {
+		return;
+	}
+
+IL_009d:
+	{
+		// } else if (current_symbol == (int) ParserToken.CharSeq) {
+		int32_t L_7 = __this->get_current_symbol_3();
+		if ((!(((uint32_t)L_7) == ((uint32_t)((int32_t)65541)))))
+		{
+			goto IL_00bc;
+		}
+	}
+	{
+		// token_value = lexer.StringValue;
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_8 = __this->get_lexer_6();
+		NullCheck(L_8);
+		String_t* L_9 = Lexer_get_StringValue_mB1F35FC016F6E87A0481901903AC726FAECD06F7_inline(L_8, /*hidden argument*/NULL);
+		__this->set_token_value_13(L_9);
+		// } else if (current_symbol == (int) ParserToken.False)  {
+		return;
+	}
+
+IL_00bc:
+	{
+		// } else if (current_symbol == (int) ParserToken.False)  {
+		int32_t L_10 = __this->get_current_symbol_3();
+		if ((!(((uint32_t)L_10) == ((uint32_t)((int32_t)65539)))))
+		{
+			goto IL_00e5;
+		}
+	}
+	{
+		// token = JsonToken.Boolean;
+		__this->set_token_14(((int32_t)10));
+		// token_value = false;
+		bool L_11 = ((bool)0);
+		RuntimeObject * L_12 = Box(Boolean_tB53F6830F670160873277339AA58F15CAED4399C_il2cpp_TypeInfo_var, &L_11);
+		__this->set_token_value_13(L_12);
+		// parser_return = true;
+		__this->set_parser_return_8((bool)1);
+		// } else if (current_symbol == (int) ParserToken.Null)  {
+		return;
+	}
+
+IL_00e5:
+	{
+		// } else if (current_symbol == (int) ParserToken.Null)  {
+		int32_t L_13 = __this->get_current_symbol_3();
+		if ((!(((uint32_t)L_13) == ((uint32_t)((int32_t)65540)))))
+		{
+			goto IL_0102;
+		}
+	}
+	{
+		// token = JsonToken.Null;
+		__this->set_token_14(((int32_t)11));
+		// parser_return = true;
+		__this->set_parser_return_8((bool)1);
+		// } else if (current_symbol == (int) ParserToken.Number)  {
+		return;
+	}
+
+IL_0102:
+	{
+		// } else if (current_symbol == (int) ParserToken.Number)  {
+		int32_t L_14 = __this->get_current_symbol_3();
+		if ((!(((uint32_t)L_14) == ((uint32_t)((int32_t)65537)))))
+		{
+			goto IL_0128;
+		}
+	}
+	{
+		// ProcessNumber (lexer.StringValue);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_15 = __this->get_lexer_6();
+		NullCheck(L_15);
+		String_t* L_16 = Lexer_get_StringValue_mB1F35FC016F6E87A0481901903AC726FAECD06F7_inline(L_15, /*hidden argument*/NULL);
+		JsonReader_ProcessNumber_m75B9B55C5883FF2A2723CFF89BC75D2F448A54AB(__this, L_16, /*hidden argument*/NULL);
+		// parser_return = true;
+		__this->set_parser_return_8((bool)1);
+		// } else if (current_symbol == (int) ParserToken.Pair)  {
+		return;
+	}
+
+IL_0128:
+	{
+		// } else if (current_symbol == (int) ParserToken.Pair)  {
+		int32_t L_17 = __this->get_current_symbol_3();
+		if ((!(((uint32_t)L_17) == ((uint32_t)((int32_t)65546)))))
+		{
+			goto IL_013d;
+		}
+	}
+	{
+		// token = JsonToken.PropertyName;
+		__this->set_token_14(2);
+		// } else if (current_symbol == (int) ParserToken.True)  {
+		return;
+	}
+
+IL_013d:
+	{
+		// } else if (current_symbol == (int) ParserToken.True)  {
+		int32_t L_18 = __this->get_current_symbol_3();
+		if ((!(((uint32_t)L_18) == ((uint32_t)((int32_t)65538)))))
+		{
+			goto IL_0165;
+		}
+	}
+	{
+		// token = JsonToken.Boolean;
+		__this->set_token_14(((int32_t)10));
+		// token_value = true;
+		bool L_19 = ((bool)1);
+		RuntimeObject * L_20 = Box(Boolean_tB53F6830F670160873277339AA58F15CAED4399C_il2cpp_TypeInfo_var, &L_19);
+		__this->set_token_value_13(L_20);
+		// parser_return = true;
+		__this->set_parser_return_8((bool)1);
+	}
+
+IL_0165:
+	{
+		// }
+		return;
+	}
+}
+// System.Boolean LitJson.JsonReader::ReadToken()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonReader_ReadToken_m69919EB475C89B0D3750B5A5037A537F2EB7409E (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method)
+{
+	{
+		// if (end_of_input)
+		bool L_0 = __this->get_end_of_input_5();
+		if (!L_0)
+		{
+			goto IL_000a;
+		}
+	}
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_000a:
+	{
+		// lexer.NextToken ();
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = __this->get_lexer_6();
+		NullCheck(L_1);
+		Lexer_NextToken_m97D43E98AB1F5CE061A048C02C73E5E17AC375EB(L_1, /*hidden argument*/NULL);
+		// if (lexer.EndOfInput) {
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_2 = __this->get_lexer_6();
+		NullCheck(L_2);
+		bool L_3 = Lexer_get_EndOfInput_mCEE3ADEB5655A55BD75D0D0EA7281B5B662E04DE_inline(L_2, /*hidden argument*/NULL);
+		if (!L_3)
+		{
+			goto IL_002b;
+		}
+	}
+	{
+		// Close ();
+		JsonReader_Close_m37A23819AD2604F87A75F3C4FAE349B0C53D872E(__this, /*hidden argument*/NULL);
+		// return false;
+		return (bool)0;
+	}
+
+IL_002b:
+	{
+		// current_input = lexer.Token;
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_4 = __this->get_lexer_6();
+		NullCheck(L_4);
+		int32_t L_5 = Lexer_get_Token_m7E48E89BF8DCB37B2E6F3B0A7E8A2B33E7BD21D2_inline(L_4, /*hidden argument*/NULL);
+		__this->set_current_input_2(L_5);
+		// return true;
+		return (bool)1;
+	}
+}
+// System.Void LitJson.JsonReader::Close()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonReader_Close_m37A23819AD2604F87A75F3C4FAE349B0C53D872E (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonReader_Close_m37A23819AD2604F87A75F3C4FAE349B0C53D872E_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * V_0 = NULL;
+	Exception_t * __last_unhandled_exception = 0;
+	NO_UNUSED_WARNING (__last_unhandled_exception);
+	Exception_t * __exception_local = 0;
+	NO_UNUSED_WARNING (__exception_local);
+	void* __leave_targets_storage = alloca(sizeof(int32_t) * 1);
+	il2cpp::utils::LeaveTargetStack __leave_targets(__leave_targets_storage);
+	NO_UNUSED_WARNING (__leave_targets);
+	{
+		// if (end_of_input)
+		bool L_0 = __this->get_end_of_input_5();
+		if (!L_0)
+		{
+			goto IL_0009;
+		}
+	}
+	{
+		// return;
+		return;
+	}
+
+IL_0009:
+	{
+		// end_of_input = true;
+		__this->set_end_of_input_5((bool)1);
+		// end_of_json  = true;
+		__this->set_end_of_json_4((bool)1);
+		// if (reader_is_owned)
+		bool L_1 = __this->get_reader_is_owned_11();
+		if (!L_1)
+		{
+			goto IL_0032;
+		}
+	}
+	{
+		// using(reader){}
+		TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * L_2 = __this->get_reader_10();
+		V_0 = L_2;
+	}
+
+IL_0026:
+	try
+	{ // begin try (depth: 1)
+		// using(reader){}
+		IL2CPP_LEAVE(0x32, FINALLY_0028);
+	} // end try (depth: 1)
+	catch(Il2CppExceptionWrapper& e)
+	{
+		__last_unhandled_exception = (Exception_t *)e.ex;
+		goto FINALLY_0028;
+	}
+
+FINALLY_0028:
+	{ // begin finally (depth: 1)
+		{
+			TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * L_3 = V_0;
+			if (!L_3)
+			{
+				goto IL_0031;
+			}
+		}
+
+IL_002b:
+		{
+			TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * L_4 = V_0;
+			NullCheck(L_4);
+			InterfaceActionInvoker0::Invoke(0 /* System.Void System.IDisposable::Dispose() */, IDisposable_t7218B22548186B208D65EA5B7870503810A2D15A_il2cpp_TypeInfo_var, L_4);
+		}
+
+IL_0031:
+		{
+			IL2CPP_END_FINALLY(40)
+		}
+	} // end finally (depth: 1)
+	IL2CPP_CLEANUP(40)
+	{
+		IL2CPP_JUMP_TBL(0x32, IL_0032)
+		IL2CPP_RETHROW_IF_UNHANDLED(Exception_t *)
+	}
+
+IL_0032:
+	{
+		// reader = null;
+		__this->set_reader_10((TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A *)NULL);
+		// }
+		return;
+	}
+}
+// System.Boolean LitJson.JsonReader::Read()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonReader_Read_m580F2A4865265FE9F9860CD8FA17F746375D9544 (JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonReader_Read_m580F2A4865265FE9F9860CD8FA17F746375D9544_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* V_0 = NULL;
+	KeyNotFoundException_tC28F8B9E114291001A5D135723673C6F292438E2 * V_1 = NULL;
+	int32_t V_2 = 0;
+	Exception_t * __last_unhandled_exception = 0;
+	NO_UNUSED_WARNING (__last_unhandled_exception);
+	Exception_t * __exception_local = 0;
+	NO_UNUSED_WARNING (__exception_local);
+	void* __leave_targets_storage = alloca(sizeof(int32_t) * 1);
+	il2cpp::utils::LeaveTargetStack __leave_targets(__leave_targets_storage);
+	NO_UNUSED_WARNING (__leave_targets);
+	{
+		// if (end_of_input)
+		bool L_0 = __this->get_end_of_input_5();
+		if (!L_0)
+		{
+			goto IL_000a;
+		}
+	}
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_000a:
+	{
+		// if (end_of_json) {
+		bool L_1 = __this->get_end_of_json_4();
+		if (!L_1)
+		{
+			goto IL_0044;
+		}
+	}
+	{
+		// end_of_json = false;
+		__this->set_end_of_json_4((bool)0);
+		// automaton_stack.Clear ();
+		Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * L_2 = __this->get_automaton_stack_1();
+		NullCheck(L_2);
+		Stack_1_Clear_m20D5235810C872B305048822B54FAA6CF0608D3B(L_2, /*hidden argument*/Stack_1_Clear_m20D5235810C872B305048822B54FAA6CF0608D3B_RuntimeMethod_var);
+		// automaton_stack.Push ((int) ParserToken.End);
+		Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * L_3 = __this->get_automaton_stack_1();
+		NullCheck(L_3);
+		Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F(L_3, ((int32_t)65553), /*hidden argument*/Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F_RuntimeMethod_var);
+		// automaton_stack.Push ((int) ParserToken.Text);
+		Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * L_4 = __this->get_automaton_stack_1();
+		NullCheck(L_4);
+		Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F(L_4, ((int32_t)65543), /*hidden argument*/Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F_RuntimeMethod_var);
+	}
+
+IL_0044:
+	{
+		// parser_in_string = false;
+		__this->set_parser_in_string_7((bool)0);
+		// parser_return    = false;
+		__this->set_parser_return_8((bool)0);
+		// token       = JsonToken.None;
+		__this->set_token_14(0);
+		// token_value = null;
+		__this->set_token_value_13(NULL);
+		// if (! read_started) {
+		bool L_5 = __this->get_read_started_9();
+		if (L_5)
+		{
+			goto IL_0079;
+		}
+	}
+	{
+		// read_started = true;
+		__this->set_read_started_9((bool)1);
+		// if (! ReadToken ())
+		bool L_6 = JsonReader_ReadToken_m69919EB475C89B0D3750B5A5037A537F2EB7409E(__this, /*hidden argument*/NULL);
+		if (L_6)
+		{
+			goto IL_0079;
+		}
+	}
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_0079:
+	{
+		// if (parser_return) {
+		bool L_7 = __this->get_parser_return_8();
+		if (!L_7)
+		{
+			goto IL_009c;
+		}
+	}
+	{
+		// if (automaton_stack.Peek () == (int) ParserToken.End)
+		Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * L_8 = __this->get_automaton_stack_1();
+		NullCheck(L_8);
+		int32_t L_9 = Stack_1_Peek_mE0AC81FB6510FAA86D96CCDFECBEBE1DD62CDD4F(L_8, /*hidden argument*/Stack_1_Peek_mE0AC81FB6510FAA86D96CCDFECBEBE1DD62CDD4F_RuntimeMethod_var);
+		if ((!(((uint32_t)L_9) == ((uint32_t)((int32_t)65553)))))
+		{
+			goto IL_009a;
+		}
+	}
+	{
+		// end_of_json = true;
+		__this->set_end_of_json_4((bool)1);
+	}
+
+IL_009a:
+	{
+		// return true;
+		return (bool)1;
+	}
+
+IL_009c:
+	{
+		// current_symbol = automaton_stack.Pop ();
+		Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * L_10 = __this->get_automaton_stack_1();
+		NullCheck(L_10);
+		int32_t L_11 = Stack_1_Pop_m0D141C9A169AA2C5FB2BED5ADA6059F5734B7D75(L_10, /*hidden argument*/Stack_1_Pop_m0D141C9A169AA2C5FB2BED5ADA6059F5734B7D75_RuntimeMethod_var);
+		__this->set_current_symbol_3(L_11);
+		// ProcessSymbol ();
+		JsonReader_ProcessSymbol_mFD140E5C74D436A89E9D6480A37BB1F3778FCE91(__this, /*hidden argument*/NULL);
+		// if (current_symbol == current_input) {
+		int32_t L_12 = __this->get_current_symbol_3();
+		int32_t L_13 = __this->get_current_input_2();
+		if ((!(((uint32_t)L_12) == ((uint32_t)L_13))))
+		{
+			goto IL_00f2;
+		}
+	}
+	{
+		// if (! ReadToken ()) {
+		bool L_14 = JsonReader_ReadToken_m69919EB475C89B0D3750B5A5037A537F2EB7409E(__this, /*hidden argument*/NULL);
+		if (L_14)
+		{
+			goto IL_0079;
+		}
+	}
+	{
+		// if (automaton_stack.Peek () != (int) ParserToken.End)
+		Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * L_15 = __this->get_automaton_stack_1();
+		NullCheck(L_15);
+		int32_t L_16 = Stack_1_Peek_mE0AC81FB6510FAA86D96CCDFECBEBE1DD62CDD4F(L_15, /*hidden argument*/Stack_1_Peek_mE0AC81FB6510FAA86D96CCDFECBEBE1DD62CDD4F_RuntimeMethod_var);
+		if ((((int32_t)L_16) == ((int32_t)((int32_t)65553))))
+		{
+			goto IL_00e6;
+		}
+	}
+	{
+		// throw new JsonException (
+		//     "Input doesn't evaluate to proper JSON text");
+		JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * L_17 = (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 *)il2cpp_codegen_object_new(JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5_il2cpp_TypeInfo_var);
+		JsonException__ctor_m5425969D8F31B0A3D3E190D87F4757474CE2B330(L_17, _stringLiteral53C44B2B93C7F97C5385D97F275C54FC27BE59DC, /*hidden argument*/NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_17, JsonReader_Read_m580F2A4865265FE9F9860CD8FA17F746375D9544_RuntimeMethod_var);
+	}
+
+IL_00e6:
+	{
+		// if (parser_return)
+		bool L_18 = __this->get_parser_return_8();
+		if (!L_18)
+		{
+			goto IL_00f0;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+
+IL_00f0:
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_00f2:
+	{
+	}
+
+IL_00f3:
+	try
+	{ // begin try (depth: 1)
+		// entry_symbols =
+		//     parse_table[current_symbol][current_input];
+		IL2CPP_RUNTIME_CLASS_INIT(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69_il2cpp_TypeInfo_var);
+		RuntimeObject* L_19 = ((JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69_StaticFields*)il2cpp_codegen_static_fields_for(JsonReader_t10A5BB8A329F67D02B9A282EF3F1090DF82E3C69_il2cpp_TypeInfo_var))->get_parse_table_0();
+		int32_t L_20 = __this->get_current_symbol_3();
+		NullCheck(L_19);
+		RuntimeObject* L_21 = InterfaceFuncInvoker1< RuntimeObject*, int32_t >::Invoke(0 /* !1 System.Collections.Generic.IDictionary`2<System.Int32,System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>>::get_Item(!0) */, IDictionary_2_t7B23E29157468C53BB7F16C63AD5D7B5E3AC9159_il2cpp_TypeInfo_var, L_19, L_20);
+		int32_t L_22 = __this->get_current_input_2();
+		NullCheck(L_21);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_23 = InterfaceFuncInvoker1< Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*, int32_t >::Invoke(0 /* !1 System.Collections.Generic.IDictionary`2<System.Int32,System.Int32[]>::get_Item(!0) */, IDictionary_2_t328C9031233F2EBB425EFE05B8AF2EEC59BE7E69_il2cpp_TypeInfo_var, L_21, L_22);
+		V_0 = L_23;
+		// } catch (KeyNotFoundException e) {
+		goto IL_011f;
+	} // end try (depth: 1)
+	catch(Il2CppExceptionWrapper& e)
+	{
+		__exception_local = (Exception_t *)e.ex;
+		if(il2cpp_codegen_class_is_assignable_from (KeyNotFoundException_tC28F8B9E114291001A5D135723673C6F292438E2_il2cpp_TypeInfo_var, il2cpp_codegen_object_class(e.ex)))
+			goto CATCH_0111;
+		throw e;
+	}
+
+CATCH_0111:
+	{ // begin catch(System.Collections.Generic.KeyNotFoundException)
+		// } catch (KeyNotFoundException e) {
+		V_1 = ((KeyNotFoundException_tC28F8B9E114291001A5D135723673C6F292438E2 *)__exception_local);
+		// throw new JsonException ((ParserToken) current_input, e);
+		int32_t L_24 = __this->get_current_input_2();
+		KeyNotFoundException_tC28F8B9E114291001A5D135723673C6F292438E2 * L_25 = V_1;
+		JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * L_26 = (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 *)il2cpp_codegen_object_new(JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5_il2cpp_TypeInfo_var);
+		JsonException__ctor_mC593E430F6126C6F4BCCA01D5C8CE00D4F60E70C(L_26, L_24, L_25, /*hidden argument*/NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_26, JsonReader_Read_m580F2A4865265FE9F9860CD8FA17F746375D9544_RuntimeMethod_var);
+	} // end catch (depth: 1)
+
+IL_011f:
+	{
+		// if (entry_symbols[0] == (int) ParserToken.Epsilon)
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_27 = V_0;
+		NullCheck(L_27);
+		int32_t L_28 = 0;
+		int32_t L_29 = (L_27)->GetAt(static_cast<il2cpp_array_size_t>(L_28));
+		if ((((int32_t)L_29) == ((int32_t)((int32_t)65554))))
+		{
+			goto IL_0079;
+		}
+	}
+	{
+		// for (int i = entry_symbols.Length - 1; i >= 0; i--)
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_30 = V_0;
+		NullCheck(L_30);
+		V_2 = ((int32_t)il2cpp_codegen_subtract((int32_t)(((int32_t)((int32_t)(((RuntimeArray*)L_30)->max_length)))), (int32_t)1));
+		goto IL_0146;
+	}
+
+IL_0134:
+	{
+		// automaton_stack.Push (entry_symbols[i]);
+		Stack_1_t7C4BBD98911741434BD5D2CC3B1FA31A32EF1819 * L_31 = __this->get_automaton_stack_1();
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_32 = V_0;
+		int32_t L_33 = V_2;
+		NullCheck(L_32);
+		int32_t L_34 = L_33;
+		int32_t L_35 = (L_32)->GetAt(static_cast<il2cpp_array_size_t>(L_34));
+		NullCheck(L_31);
+		Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F(L_31, L_35, /*hidden argument*/Stack_1_Push_m9A5C3137E7EA80865C23B6973C6589555142B44F_RuntimeMethod_var);
+		// for (int i = entry_symbols.Length - 1; i >= 0; i--)
+		int32_t L_36 = V_2;
+		V_2 = ((int32_t)il2cpp_codegen_subtract((int32_t)L_36, (int32_t)1));
+	}
+
+IL_0146:
+	{
+		// for (int i = entry_symbols.Length - 1; i >= 0; i--)
+		int32_t L_37 = V_2;
+		if ((((int32_t)L_37) >= ((int32_t)0)))
+		{
+			goto IL_0134;
+		}
+	}
+	{
+		// while (true) {
+		goto IL_0079;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Int32 LitJson.JsonWriter::get_IndentValue()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t JsonWriter_get_IndentValue_mEC7058A4F4355A297A0C655DC80D424EC86AD339 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return indent_value; }
+		int32_t L_0 = __this->get_indent_value_6();
+		return L_0;
+	}
+}
+// System.Void LitJson.JsonWriter::set_IndentValue(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_set_IndentValue_mDB89925B32DD7745DDD36BCC242EE8AFAB7926CF (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, int32_t ___value0, const RuntimeMethod* method)
+{
+	{
+		// indentation = (indentation / indent_value) * value;
+		int32_t L_0 = __this->get_indentation_5();
+		int32_t L_1 = __this->get_indent_value_6();
+		int32_t L_2 = ___value0;
+		__this->set_indentation_5(((int32_t)il2cpp_codegen_multiply((int32_t)((int32_t)((int32_t)L_0/(int32_t)L_1)), (int32_t)L_2)));
+		// indent_value = value;
+		int32_t L_3 = ___value0;
+		__this->set_indent_value_6(L_3);
+		// }
+		return;
+	}
+}
+// System.Boolean LitJson.JsonWriter::get_PrettyPrint()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonWriter_get_PrettyPrint_m3DADEFE982D8290391DE6C1A74E1B8F99B5DC6AC (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return pretty_print; }
+		bool L_0 = __this->get_pretty_print_8();
+		return L_0;
+	}
+}
+// System.Void LitJson.JsonWriter::set_PrettyPrint(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_set_PrettyPrint_m5D50A5A0E022A3A932B58648837F8A2D1089E5A9 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { pretty_print = value; }
+		bool L_0 = ___value0;
+		__this->set_pretty_print_8(L_0);
+		// set { pretty_print = value; }
+		return;
+	}
+}
+// System.IO.TextWriter LitJson.JsonWriter::get_TextWriter()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * JsonWriter_get_TextWriter_mBE22E1416DEB201AD4A5B7ABBD8CB83A6AFF0B7E (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return writer; }
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_0 = __this->get_writer_11();
+		return L_0;
+	}
+}
+// System.Boolean LitJson.JsonWriter::get_Validate()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonWriter_get_Validate_mE1E7C0401A2B5AC2E76005DA36AD0DADBEF157B1 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return validate; }
+		bool L_0 = __this->get_validate_9();
+		return L_0;
+	}
+}
+// System.Void LitJson.JsonWriter::set_Validate(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_set_Validate_m60D859072B418C9F746FDC6DBDA2127772B7689B (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { validate = value; }
+		bool L_0 = ___value0;
+		__this->set_validate_9(L_0);
+		// set { validate = value; }
+		return;
+	}
+}
+// System.Boolean LitJson.JsonWriter::get_LowerCaseProperties()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool JsonWriter_get_LowerCaseProperties_m15517C198501C08740FE746F9DA7985DCB231F6F (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return lower_case_properties; }
+		bool L_0 = __this->get_lower_case_properties_10();
+		return L_0;
+	}
+}
+// System.Void LitJson.JsonWriter::set_LowerCaseProperties(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_set_LowerCaseProperties_m6EBB1B5377DF31E99DDAA04CF5BA478A3801C789 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { lower_case_properties = value; }
+		bool L_0 = ___value0;
+		__this->set_lower_case_properties_10(L_0);
+		// set { lower_case_properties = value; }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::.cctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter__cctor_mC5818408CD8F0D341F5B25BB9356B6783B6710BB (const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter__cctor_mC5818408CD8F0D341F5B25BB9356B6783B6710BB_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// number_format = NumberFormatInfo.InvariantInfo;
+		NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * L_0 = NumberFormatInfo_get_InvariantInfo_m55FDCA552CC3CD15E01E10DBFDD5756AB1DCC54D(/*hidden argument*/NULL);
+		((JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_StaticFields*)il2cpp_codegen_static_fields_for(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var))->set_number_format_0(L_0);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter__ctor_m10785A103B602FF17A965CFF68AB9AB91E85D1B7 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter__ctor_m10785A103B602FF17A965CFF68AB9AB91E85D1B7_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// public JsonWriter ()
+		Object__ctor_m925ECA5E85CA100E3FB86A4F9E15C120E9A184C0(__this, /*hidden argument*/NULL);
+		// inst_string_builder = new StringBuilder ();
+		StringBuilder_t * L_0 = (StringBuilder_t *)il2cpp_codegen_object_new(StringBuilder_t_il2cpp_TypeInfo_var);
+		StringBuilder__ctor_mF928376F82E8C8FF3C11842C562DB8CF28B2735E(L_0, /*hidden argument*/NULL);
+		__this->set_inst_string_builder_7(L_0);
+		// writer = new StringWriter (inst_string_builder);
+		StringBuilder_t * L_1 = __this->get_inst_string_builder_7();
+		StringWriter_t194EF1526E072B93984370042AA80926C2EB6139 * L_2 = (StringWriter_t194EF1526E072B93984370042AA80926C2EB6139 *)il2cpp_codegen_object_new(StringWriter_t194EF1526E072B93984370042AA80926C2EB6139_il2cpp_TypeInfo_var);
+		StringWriter__ctor_m95CECB2AA32BDD586F89DE2DA0EEEFABACB19A28(L_2, L_1, /*hidden argument*/NULL);
+		__this->set_writer_11(L_2);
+		// Init ();
+		JsonWriter_Init_mA6DB30ECED5EF7D50D29A2EC3EB0E3D4248E9FDC(__this, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::.ctor(System.Text.StringBuilder)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter__ctor_m36B37B4893FFB6EED634E4C8DBFF8C90AA2542D4 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, StringBuilder_t * ___sb0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter__ctor_m36B37B4893FFB6EED634E4C8DBFF8C90AA2542D4_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// this (new StringWriter (sb))
+		StringBuilder_t * L_0 = ___sb0;
+		StringWriter_t194EF1526E072B93984370042AA80926C2EB6139 * L_1 = (StringWriter_t194EF1526E072B93984370042AA80926C2EB6139 *)il2cpp_codegen_object_new(StringWriter_t194EF1526E072B93984370042AA80926C2EB6139_il2cpp_TypeInfo_var);
+		StringWriter__ctor_m95CECB2AA32BDD586F89DE2DA0EEEFABACB19A28(L_1, L_0, /*hidden argument*/NULL);
+		JsonWriter__ctor_m0DB999544FB20AD2E956BAB1371BDB0F4314AC8A(__this, L_1, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::.ctor(System.IO.TextWriter)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter__ctor_m0DB999544FB20AD2E956BAB1371BDB0F4314AC8A (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * ___writer0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter__ctor_m0DB999544FB20AD2E956BAB1371BDB0F4314AC8A_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// public JsonWriter (TextWriter writer)
+		Object__ctor_m925ECA5E85CA100E3FB86A4F9E15C120E9A184C0(__this, /*hidden argument*/NULL);
+		// if (writer == null)
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_0 = ___writer0;
+		if (L_0)
+		{
+			goto IL_0014;
+		}
+	}
+	{
+		// throw new ArgumentNullException ("writer");
+		ArgumentNullException_t581DF992B1F3E0EC6EFB30CC5DC43519A79B27AD * L_1 = (ArgumentNullException_t581DF992B1F3E0EC6EFB30CC5DC43519A79B27AD *)il2cpp_codegen_object_new(ArgumentNullException_t581DF992B1F3E0EC6EFB30CC5DC43519A79B27AD_il2cpp_TypeInfo_var);
+		ArgumentNullException__ctor_mEE0C0D6FCB2D08CD7967DBB1329A0854BBED49ED(L_1, _stringLiteralFE28F10D2C6DAB4E315F2659ADAA6A4F16B5E4B8, /*hidden argument*/NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_1, JsonWriter__ctor_m0DB999544FB20AD2E956BAB1371BDB0F4314AC8A_RuntimeMethod_var);
+	}
+
+IL_0014:
+	{
+		// this.writer = writer;
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_2 = ___writer0;
+		__this->set_writer_11(L_2);
+		// Init ();
+		JsonWriter_Init_mA6DB30ECED5EF7D50D29A2EC3EB0E3D4248E9FDC(__this, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::DoValidation(LitJson.Condition)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, int32_t ___cond0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// if (! context.ExpectingValue)
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_0 = __this->get_context_1();
+		NullCheck(L_0);
+		bool L_1 = L_0->get_ExpectingValue_3();
+		if (L_1)
+		{
+			goto IL_0020;
+		}
+	}
+	{
+		// context.Count++;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_2 = __this->get_context_1();
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_3 = L_2;
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_Count_0();
+		NullCheck(L_3);
+		L_3->set_Count_0(((int32_t)il2cpp_codegen_add((int32_t)L_4, (int32_t)1)));
+	}
+
+IL_0020:
+	{
+		// if (! validate)
+		bool L_5 = __this->get_validate_9();
+		if (L_5)
+		{
+			goto IL_0029;
+		}
+	}
+	{
+		// return;
+		return;
+	}
+
+IL_0029:
+	{
+		// if (has_reached_end)
+		bool L_6 = __this->get_has_reached_end_3();
+		if (!L_6)
+		{
+			goto IL_003c;
+		}
+	}
+	{
+		// throw new JsonException (
+		//     "A complete JSON symbol has already been written");
+		JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * L_7 = (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 *)il2cpp_codegen_object_new(JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5_il2cpp_TypeInfo_var);
+		JsonException__ctor_m5425969D8F31B0A3D3E190D87F4757474CE2B330(L_7, _stringLiteral99335FE5A851B8D6DE6C4F3960B91381442A9C4B, /*hidden argument*/NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_7, JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606_RuntimeMethod_var);
+	}
+
+IL_003c:
+	{
+		// switch (cond) {
+		int32_t L_8 = ___cond0;
+		switch (L_8)
+		{
+			case 0:
+			{
+				goto IL_0057;
+			}
+			case 1:
+			{
+				goto IL_0072;
+			}
+			case 2:
+			{
+				goto IL_009a;
+			}
+			case 3:
+			{
+				goto IL_00bf;
+			}
+			case 4:
+			{
+				goto IL_00e4;
+			}
+		}
+	}
+	{
+		return;
+	}
+
+IL_0057:
+	{
+		// if (! context.InArray)
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_9 = __this->get_context_1();
+		NullCheck(L_9);
+		bool L_10 = L_9->get_InArray_1();
+		if (L_10)
+		{
+			goto IL_0116;
+		}
+	}
+	{
+		// throw new JsonException (
+		//     "Can't close an array here");
+		JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * L_11 = (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 *)il2cpp_codegen_object_new(JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5_il2cpp_TypeInfo_var);
+		JsonException__ctor_m5425969D8F31B0A3D3E190D87F4757474CE2B330(L_11, _stringLiteral9291AA1658502FAC86A8371BE70913BB2D603283, /*hidden argument*/NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_11, JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606_RuntimeMethod_var);
+	}
+
+IL_0072:
+	{
+		// if (! context.InObject || context.ExpectingValue)
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_12 = __this->get_context_1();
+		NullCheck(L_12);
+		bool L_13 = L_12->get_InObject_2();
+		if (!L_13)
+		{
+			goto IL_008f;
+		}
+	}
+	{
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_14 = __this->get_context_1();
+		NullCheck(L_14);
+		bool L_15 = L_14->get_ExpectingValue_3();
+		if (!L_15)
+		{
+			goto IL_0116;
+		}
+	}
+
+IL_008f:
+	{
+		// throw new JsonException (
+		//     "Can't close an object here");
+		JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * L_16 = (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 *)il2cpp_codegen_object_new(JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5_il2cpp_TypeInfo_var);
+		JsonException__ctor_m5425969D8F31B0A3D3E190D87F4757474CE2B330(L_16, _stringLiteral97629CE304162C43F08FCEFEB814CC3CB6724728, /*hidden argument*/NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_16, JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606_RuntimeMethod_var);
+	}
+
+IL_009a:
+	{
+		// if (context.InObject && ! context.ExpectingValue)
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_17 = __this->get_context_1();
+		NullCheck(L_17);
+		bool L_18 = L_17->get_InObject_2();
+		if (!L_18)
+		{
+			goto IL_0116;
+		}
+	}
+	{
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_19 = __this->get_context_1();
+		NullCheck(L_19);
+		bool L_20 = L_19->get_ExpectingValue_3();
+		if (L_20)
+		{
+			goto IL_0116;
+		}
+	}
+	{
+		// throw new JsonException (
+		//     "Expected a property");
+		JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * L_21 = (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 *)il2cpp_codegen_object_new(JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5_il2cpp_TypeInfo_var);
+		JsonException__ctor_m5425969D8F31B0A3D3E190D87F4757474CE2B330(L_21, _stringLiteralE6816349A8502B93DEEF3110B026078572F9A015, /*hidden argument*/NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_21, JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606_RuntimeMethod_var);
+	}
+
+IL_00bf:
+	{
+		// if (! context.InObject || context.ExpectingValue)
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_22 = __this->get_context_1();
+		NullCheck(L_22);
+		bool L_23 = L_22->get_InObject_2();
+		if (!L_23)
+		{
+			goto IL_00d9;
+		}
+	}
+	{
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_24 = __this->get_context_1();
+		NullCheck(L_24);
+		bool L_25 = L_24->get_ExpectingValue_3();
+		if (!L_25)
+		{
+			goto IL_0116;
+		}
+	}
+
+IL_00d9:
+	{
+		// throw new JsonException (
+		//     "Can't add a property here");
+		JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * L_26 = (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 *)il2cpp_codegen_object_new(JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5_il2cpp_TypeInfo_var);
+		JsonException__ctor_m5425969D8F31B0A3D3E190D87F4757474CE2B330(L_26, _stringLiteralC08ECE7D87BEA19F5BEB3929F2645FAA2A46714C, /*hidden argument*/NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_26, JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606_RuntimeMethod_var);
+	}
+
+IL_00e4:
+	{
+		// if (! context.InArray &&
+		//     (! context.InObject || ! context.ExpectingValue))
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_27 = __this->get_context_1();
+		NullCheck(L_27);
+		bool L_28 = L_27->get_InArray_1();
+		if (L_28)
+		{
+			goto IL_0116;
+		}
+	}
+	{
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_29 = __this->get_context_1();
+		NullCheck(L_29);
+		bool L_30 = L_29->get_InObject_2();
+		if (!L_30)
+		{
+			goto IL_010b;
+		}
+	}
+	{
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_31 = __this->get_context_1();
+		NullCheck(L_31);
+		bool L_32 = L_31->get_ExpectingValue_3();
+		if (L_32)
+		{
+			goto IL_0116;
+		}
+	}
+
+IL_010b:
+	{
+		// throw new JsonException (
+		//     "Can't add a value here");
+		JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * L_33 = (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 *)il2cpp_codegen_object_new(JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5_il2cpp_TypeInfo_var);
+		JsonException__ctor_m5425969D8F31B0A3D3E190D87F4757474CE2B330(L_33, _stringLiteralFAE13CA253363E593621DD7CCF4DF1DCA39E2817, /*hidden argument*/NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_33, JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606_RuntimeMethod_var);
+	}
+
+IL_0116:
+	{
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Init()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Init_mA6DB30ECED5EF7D50D29A2EC3EB0E3D4248E9FDC (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_Init_mA6DB30ECED5EF7D50D29A2EC3EB0E3D4248E9FDC_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// has_reached_end = false;
+		__this->set_has_reached_end_3((bool)0);
+		// hex_seq = new char[4];
+		CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* L_0 = (CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2*)(CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2*)SZArrayNew(CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2_il2cpp_TypeInfo_var, (uint32_t)4);
+		__this->set_hex_seq_4(L_0);
+		// indentation = 0;
+		__this->set_indentation_5(0);
+		// indent_value = 4;
+		__this->set_indent_value_6(4);
+		// pretty_print = false;
+		__this->set_pretty_print_8((bool)0);
+		// validate = true;
+		__this->set_validate_9((bool)1);
+		// lower_case_properties = false;
+		__this->set_lower_case_properties_10((bool)0);
+		// ctx_stack = new Stack<WriterContext> ();
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_1 = (Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 *)il2cpp_codegen_object_new(Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5_il2cpp_TypeInfo_var);
+		Stack_1__ctor_m88E0B8D402B748F195BFFF0CEDA131A141616BBB(L_1, /*hidden argument*/Stack_1__ctor_m88E0B8D402B748F195BFFF0CEDA131A141616BBB_RuntimeMethod_var);
+		__this->set_ctx_stack_2(L_1);
+		// context = new WriterContext ();
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_2 = (WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA *)il2cpp_codegen_object_new(WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA_il2cpp_TypeInfo_var);
+		WriterContext__ctor_m6286185D6E32533FFE45933B819AEB590230E021(L_2, /*hidden argument*/NULL);
+		__this->set_context_1(L_2);
+		// ctx_stack.Push (context);
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_3 = __this->get_ctx_stack_2();
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_4 = __this->get_context_1();
+		NullCheck(L_3);
+		Stack_1_Push_mA7BBCE456A0940F6E2EB98CD8B09ED6FEFA13DB9(L_3, L_4, /*hidden argument*/Stack_1_Push_mA7BBCE456A0940F6E2EB98CD8B09ED6FEFA13DB9_RuntimeMethod_var);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::IntToHex(System.Int32,System.Char[])
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_IntToHex_m15C30F64B17161B238486A3973EF34C77D4D1378 (int32_t ___n0, CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* ___hex1, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	int32_t V_1 = 0;
+	{
+		// for (int i = 0; i < 4; i++) {
+		V_1 = 0;
+		goto IL_0030;
+	}
+
+IL_0004:
+	{
+		// num = n % 16;
+		int32_t L_0 = ___n0;
+		V_0 = ((int32_t)((int32_t)L_0%(int32_t)((int32_t)16)));
+		// if (num < 10)
+		int32_t L_1 = V_0;
+		if ((((int32_t)L_1) >= ((int32_t)((int32_t)10))))
+		{
+			goto IL_001a;
+		}
+	}
+	{
+		// hex[3 - i] = (char) ('0' + num);
+		CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* L_2 = ___hex1;
+		int32_t L_3 = V_1;
+		int32_t L_4 = V_0;
+		NullCheck(L_2);
+		(L_2)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)il2cpp_codegen_subtract((int32_t)3, (int32_t)L_3))), (Il2CppChar)(((int32_t)((uint16_t)((int32_t)il2cpp_codegen_add((int32_t)((int32_t)48), (int32_t)L_4))))));
+		goto IL_0027;
+	}
+
+IL_001a:
+	{
+		// hex[3 - i] = (char) ('A' + (num - 10));
+		CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* L_5 = ___hex1;
+		int32_t L_6 = V_1;
+		int32_t L_7 = V_0;
+		NullCheck(L_5);
+		(L_5)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)il2cpp_codegen_subtract((int32_t)3, (int32_t)L_6))), (Il2CppChar)(((int32_t)((uint16_t)((int32_t)il2cpp_codegen_add((int32_t)((int32_t)65), (int32_t)((int32_t)il2cpp_codegen_subtract((int32_t)L_7, (int32_t)((int32_t)10)))))))));
+	}
+
+IL_0027:
+	{
+		// n >>= 4;
+		int32_t L_8 = ___n0;
+		___n0 = ((int32_t)((int32_t)L_8>>(int32_t)4));
+		// for (int i = 0; i < 4; i++) {
+		int32_t L_9 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add((int32_t)L_9, (int32_t)1));
+	}
+
+IL_0030:
+	{
+		// for (int i = 0; i < 4; i++) {
+		int32_t L_10 = V_1;
+		if ((((int32_t)L_10) < ((int32_t)4)))
+		{
+			goto IL_0004;
+		}
+	}
+	{
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Indent()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Indent_m347787B591F891DCC3179013C2DFE78A326D9551 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	{
+		// if (pretty_print)
+		bool L_0 = __this->get_pretty_print_8();
+		if (!L_0)
+		{
+			goto IL_001b;
+		}
+	}
+	{
+		// indentation += indent_value;
+		int32_t L_1 = __this->get_indentation_5();
+		int32_t L_2 = __this->get_indent_value_6();
+		__this->set_indentation_5(((int32_t)il2cpp_codegen_add((int32_t)L_1, (int32_t)L_2)));
+	}
+
+IL_001b:
+	{
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Put(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, String_t* ___str0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// if (pretty_print && ! context.ExpectingValue)
+		bool L_0 = __this->get_pretty_print_8();
+		if (!L_0)
+		{
+			goto IL_0033;
+		}
+	}
+	{
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_1 = __this->get_context_1();
+		NullCheck(L_1);
+		bool L_2 = L_1->get_ExpectingValue_3();
+		if (L_2)
+		{
+			goto IL_0033;
+		}
+	}
+	{
+		// for (int i = 0; i < indentation; i++)
+		V_0 = 0;
+		goto IL_002a;
+	}
+
+IL_0019:
+	{
+		// writer.Write (' ');
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_3 = __this->get_writer_11();
+		NullCheck(L_3);
+		VirtActionInvoker1< Il2CppChar >::Invoke(10 /* System.Void System.IO.TextWriter::Write(System.Char) */, L_3, ((int32_t)32));
+		// for (int i = 0; i < indentation; i++)
+		int32_t L_4 = V_0;
+		V_0 = ((int32_t)il2cpp_codegen_add((int32_t)L_4, (int32_t)1));
+	}
+
+IL_002a:
+	{
+		// for (int i = 0; i < indentation; i++)
+		int32_t L_5 = V_0;
+		int32_t L_6 = __this->get_indentation_5();
+		if ((((int32_t)L_5) < ((int32_t)L_6)))
+		{
+			goto IL_0019;
+		}
+	}
+
+IL_0033:
+	{
+		// writer.Write (str);
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_7 = __this->get_writer_11();
+		String_t* L_8 = ___str0;
+		NullCheck(L_7);
+		VirtActionInvoker1< String_t* >::Invoke(13 /* System.Void System.IO.TextWriter::Write(System.String) */, L_7, L_8);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::PutNewline()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	{
+		// PutNewline (true);
+		JsonWriter_PutNewline_m4BB58ADD3D45DAE43F71194C9033B69C58F57EBF(__this, (bool)1, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::PutNewline(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_PutNewline_m4BB58ADD3D45DAE43F71194C9033B69C58F57EBF (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, bool ___add_comma0, const RuntimeMethod* method)
+{
+	{
+		// if (add_comma && ! context.ExpectingValue &&
+		//     context.Count > 1)
+		bool L_0 = ___add_comma0;
+		if (!L_0)
+		{
+			goto IL_002b;
+		}
+	}
+	{
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_1 = __this->get_context_1();
+		NullCheck(L_1);
+		bool L_2 = L_1->get_ExpectingValue_3();
+		if (L_2)
+		{
+			goto IL_002b;
+		}
+	}
+	{
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_3 = __this->get_context_1();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_Count_0();
+		if ((((int32_t)L_4) <= ((int32_t)1)))
+		{
+			goto IL_002b;
+		}
+	}
+	{
+		// writer.Write (',');
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_5 = __this->get_writer_11();
+		NullCheck(L_5);
+		VirtActionInvoker1< Il2CppChar >::Invoke(10 /* System.Void System.IO.TextWriter::Write(System.Char) */, L_5, ((int32_t)44));
+	}
+
+IL_002b:
+	{
+		// if (pretty_print && ! context.ExpectingValue)
+		bool L_6 = __this->get_pretty_print_8();
+		if (!L_6)
+		{
+			goto IL_0050;
+		}
+	}
+	{
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_7 = __this->get_context_1();
+		NullCheck(L_7);
+		bool L_8 = L_7->get_ExpectingValue_3();
+		if (L_8)
+		{
+			goto IL_0050;
+		}
+	}
+	{
+		// writer.Write (Environment.NewLine);
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_9 = __this->get_writer_11();
+		String_t* L_10 = Environment_get_NewLine_m5D4F4667FA5D1E2DBDD4DF9696D0CE76C83EF318(/*hidden argument*/NULL);
+		NullCheck(L_9);
+		VirtActionInvoker1< String_t* >::Invoke(13 /* System.Void System.IO.TextWriter::Write(System.String) */, L_9, L_10);
+	}
+
+IL_0050:
+	{
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::PutString(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_PutString_mD766823C2D032D2DA562F034D4870100F4071C44 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, String_t* ___str0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_PutString_mD766823C2D032D2DA562F034D4870100F4071C44_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	int32_t V_0 = 0;
+	int32_t V_1 = 0;
+	Il2CppChar V_2 = 0x0;
+	{
+		// Put (String.Empty);
+		String_t* L_0 = ((String_t_StaticFields*)il2cpp_codegen_static_fields_for(String_t_il2cpp_TypeInfo_var))->get_Empty_5();
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, L_0, /*hidden argument*/NULL);
+		// writer.Write ('"');
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_1 = __this->get_writer_11();
+		NullCheck(L_1);
+		VirtActionInvoker1< Il2CppChar >::Invoke(10 /* System.Void System.IO.TextWriter::Write(System.Char) */, L_1, ((int32_t)34));
+		// int n = str.Length;
+		String_t* L_2 = ___str0;
+		NullCheck(L_2);
+		int32_t L_3 = String_get_Length_mD48C8A16A5CF1914F330DCE82D9BE15C3BEDD018_inline(L_2, /*hidden argument*/NULL);
+		V_0 = L_3;
+		// for (int i = 0; i < n; i++) {
+		V_1 = 0;
+		goto IL_0145;
+	}
+
+IL_0026:
+	{
+		// switch (str[i]) {
+		String_t* L_4 = ___str0;
+		int32_t L_5 = V_1;
+		NullCheck(L_4);
+		Il2CppChar L_6 = String_get_Chars_m14308AC3B95F8C1D9F1D1055B116B37D595F1D96(L_4, L_5, /*hidden argument*/NULL);
+		V_2 = L_6;
+		Il2CppChar L_7 = V_2;
+		switch (((int32_t)il2cpp_codegen_subtract((int32_t)L_7, (int32_t)8)))
+		{
+			case 0:
+			{
+				goto IL_00d2;
+			}
+			case 1:
+			{
+				goto IL_0087;
+			}
+			case 2:
+			{
+				goto IL_005d;
+			}
+			case 3:
+			{
+				goto IL_00e4;
+			}
+			case 4:
+			{
+				goto IL_00c0;
+			}
+			case 5:
+			{
+				goto IL_0072;
+			}
+		}
+	}
+	{
+		Il2CppChar L_8 = V_2;
+		if ((((int32_t)L_8) == ((int32_t)((int32_t)34))))
+		{
+			goto IL_009c;
+		}
+	}
+	{
+		Il2CppChar L_9 = V_2;
+		if ((((int32_t)L_9) == ((int32_t)((int32_t)92))))
+		{
+			goto IL_009c;
+		}
+	}
+	{
+		goto IL_00e4;
+	}
+
+IL_005d:
+	{
+		// writer.Write ("\\n");
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_10 = __this->get_writer_11();
+		NullCheck(L_10);
+		VirtActionInvoker1< String_t* >::Invoke(13 /* System.Void System.IO.TextWriter::Write(System.String) */, L_10, _stringLiteralEF7E6794CA9C6A06B54B66F279237FB8DAAAEEA8);
+		// continue;
+		goto IL_0141;
+	}
+
+IL_0072:
+	{
+		// writer.Write ("\\r");
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_11 = __this->get_writer_11();
+		NullCheck(L_11);
+		VirtActionInvoker1< String_t* >::Invoke(13 /* System.Void System.IO.TextWriter::Write(System.String) */, L_11, _stringLiteralF12C84902108895980702C88DB900CEEA2D2EC01);
+		// continue;
+		goto IL_0141;
+	}
+
+IL_0087:
+	{
+		// writer.Write ("\\t");
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_12 = __this->get_writer_11();
+		NullCheck(L_12);
+		VirtActionInvoker1< String_t* >::Invoke(13 /* System.Void System.IO.TextWriter::Write(System.String) */, L_12, _stringLiteral8BF81043E29DFC96A6FE1F30F7116F552DE6E7D7);
+		// continue;
+		goto IL_0141;
+	}
+
+IL_009c:
+	{
+		// writer.Write ('\\');
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_13 = __this->get_writer_11();
+		NullCheck(L_13);
+		VirtActionInvoker1< Il2CppChar >::Invoke(10 /* System.Void System.IO.TextWriter::Write(System.Char) */, L_13, ((int32_t)92));
+		// writer.Write (str[i]);
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_14 = __this->get_writer_11();
+		String_t* L_15 = ___str0;
+		int32_t L_16 = V_1;
+		NullCheck(L_15);
+		Il2CppChar L_17 = String_get_Chars_m14308AC3B95F8C1D9F1D1055B116B37D595F1D96(L_15, L_16, /*hidden argument*/NULL);
+		NullCheck(L_14);
+		VirtActionInvoker1< Il2CppChar >::Invoke(10 /* System.Void System.IO.TextWriter::Write(System.Char) */, L_14, L_17);
+		// continue;
+		goto IL_0141;
+	}
+
+IL_00c0:
+	{
+		// writer.Write ("\\f");
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_18 = __this->get_writer_11();
+		NullCheck(L_18);
+		VirtActionInvoker1< String_t* >::Invoke(13 /* System.Void System.IO.TextWriter::Write(System.String) */, L_18, _stringLiteral794A729D2E4FFBB094FEC03AE9B3ACD219371385);
+		// continue;
+		goto IL_0141;
+	}
+
+IL_00d2:
+	{
+		// writer.Write ("\\b");
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_19 = __this->get_writer_11();
+		NullCheck(L_19);
+		VirtActionInvoker1< String_t* >::Invoke(13 /* System.Void System.IO.TextWriter::Write(System.String) */, L_19, _stringLiteral4629CA1B60E263BDC4326334B23323E0434717A5);
+		// continue;
+		goto IL_0141;
+	}
+
+IL_00e4:
+	{
+		// if ((int) str[i] >= 32 && (int) str[i] <= 126) {
+		String_t* L_20 = ___str0;
+		int32_t L_21 = V_1;
+		NullCheck(L_20);
+		Il2CppChar L_22 = String_get_Chars_m14308AC3B95F8C1D9F1D1055B116B37D595F1D96(L_20, L_21, /*hidden argument*/NULL);
+		if ((((int32_t)L_22) < ((int32_t)((int32_t)32))))
+		{
+			goto IL_010e;
+		}
+	}
+	{
+		String_t* L_23 = ___str0;
+		int32_t L_24 = V_1;
+		NullCheck(L_23);
+		Il2CppChar L_25 = String_get_Chars_m14308AC3B95F8C1D9F1D1055B116B37D595F1D96(L_23, L_24, /*hidden argument*/NULL);
+		if ((((int32_t)L_25) > ((int32_t)((int32_t)126))))
+		{
+			goto IL_010e;
+		}
+	}
+	{
+		// writer.Write (str[i]);
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_26 = __this->get_writer_11();
+		String_t* L_27 = ___str0;
+		int32_t L_28 = V_1;
+		NullCheck(L_27);
+		Il2CppChar L_29 = String_get_Chars_m14308AC3B95F8C1D9F1D1055B116B37D595F1D96(L_27, L_28, /*hidden argument*/NULL);
+		NullCheck(L_26);
+		VirtActionInvoker1< Il2CppChar >::Invoke(10 /* System.Void System.IO.TextWriter::Write(System.Char) */, L_26, L_29);
+		// continue;
+		goto IL_0141;
+	}
+
+IL_010e:
+	{
+		// IntToHex ((int) str[i], hex_seq);
+		String_t* L_30 = ___str0;
+		int32_t L_31 = V_1;
+		NullCheck(L_30);
+		Il2CppChar L_32 = String_get_Chars_m14308AC3B95F8C1D9F1D1055B116B37D595F1D96(L_30, L_31, /*hidden argument*/NULL);
+		CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* L_33 = __this->get_hex_seq_4();
+		IL2CPP_RUNTIME_CLASS_INIT(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var);
+		JsonWriter_IntToHex_m15C30F64B17161B238486A3973EF34C77D4D1378(L_32, L_33, /*hidden argument*/NULL);
+		// writer.Write ("\\u");
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_34 = __this->get_writer_11();
+		NullCheck(L_34);
+		VirtActionInvoker1< String_t* >::Invoke(13 /* System.Void System.IO.TextWriter::Write(System.String) */, L_34, _stringLiteral153809851B33CE0CDCE06E5A572C675E18D0C3B5);
+		// writer.Write (hex_seq);
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_35 = __this->get_writer_11();
+		CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* L_36 = __this->get_hex_seq_4();
+		NullCheck(L_35);
+		VirtActionInvoker1< CharU5BU5D_t4CC6ABF0AD71BEC97E3C2F1E9C5677E46D3A75C2* >::Invoke(11 /* System.Void System.IO.TextWriter::Write(System.Char[]) */, L_35, L_36);
+	}
+
+IL_0141:
+	{
+		// for (int i = 0; i < n; i++) {
+		int32_t L_37 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add((int32_t)L_37, (int32_t)1));
+	}
+
+IL_0145:
+	{
+		// for (int i = 0; i < n; i++) {
+		int32_t L_38 = V_1;
+		int32_t L_39 = V_0;
+		if ((((int32_t)L_38) < ((int32_t)L_39)))
+		{
+			goto IL_0026;
+		}
+	}
+	{
+		// writer.Write ('"');
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_40 = __this->get_writer_11();
+		NullCheck(L_40);
+		VirtActionInvoker1< Il2CppChar >::Invoke(10 /* System.Void System.IO.TextWriter::Write(System.Char) */, L_40, ((int32_t)34));
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Unindent()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Unindent_m89BF83C6C305A06076735895FF4B3BFAC700741A (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	{
+		// if (pretty_print)
+		bool L_0 = __this->get_pretty_print_8();
+		if (!L_0)
+		{
+			goto IL_001b;
+		}
+	}
+	{
+		// indentation -= indent_value;
+		int32_t L_1 = __this->get_indentation_5();
+		int32_t L_2 = __this->get_indent_value_6();
+		__this->set_indentation_5(((int32_t)il2cpp_codegen_subtract((int32_t)L_1, (int32_t)L_2)));
+	}
+
+IL_001b:
+	{
+		// }
+		return;
+	}
+}
+// System.String LitJson.JsonWriter::ToString()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* JsonWriter_ToString_m8C4D4F7AB4ECD35DA58F32E9544AD9D4A476AE3B (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_ToString_m8C4D4F7AB4ECD35DA58F32E9544AD9D4A476AE3B_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// if (inst_string_builder == null)
+		StringBuilder_t * L_0 = __this->get_inst_string_builder_7();
+		if (L_0)
+		{
+			goto IL_000e;
+		}
+	}
+	{
+		// return String.Empty;
+		String_t* L_1 = ((String_t_StaticFields*)il2cpp_codegen_static_fields_for(String_t_il2cpp_TypeInfo_var))->get_Empty_5();
+		return L_1;
+	}
+
+IL_000e:
+	{
+		// return inst_string_builder.ToString ();
+		StringBuilder_t * L_2 = __this->get_inst_string_builder_7();
+		NullCheck(L_2);
+		String_t* L_3 = VirtFuncInvoker0< String_t* >::Invoke(3 /* System.String System.Object::ToString() */, L_2);
+		return L_3;
+	}
+}
+// System.Void LitJson.JsonWriter::Reset()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Reset_mA17ABA9DB02E686C71CED0223F190940FA8A61DF (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_Reset_mA17ABA9DB02E686C71CED0223F190940FA8A61DF_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// has_reached_end = false;
+		__this->set_has_reached_end_3((bool)0);
+		// ctx_stack.Clear ();
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_0 = __this->get_ctx_stack_2();
+		NullCheck(L_0);
+		Stack_1_Clear_m9BA9EE69451E294B7609CB0DB6F0C036767FF67F(L_0, /*hidden argument*/Stack_1_Clear_m9BA9EE69451E294B7609CB0DB6F0C036767FF67F_RuntimeMethod_var);
+		// context = new WriterContext ();
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_1 = (WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA *)il2cpp_codegen_object_new(WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA_il2cpp_TypeInfo_var);
+		WriterContext__ctor_m6286185D6E32533FFE45933B819AEB590230E021(L_1, /*hidden argument*/NULL);
+		__this->set_context_1(L_1);
+		// ctx_stack.Push (context);
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_2 = __this->get_ctx_stack_2();
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_3 = __this->get_context_1();
+		NullCheck(L_2);
+		Stack_1_Push_mA7BBCE456A0940F6E2EB98CD8B09ED6FEFA13DB9(L_2, L_3, /*hidden argument*/Stack_1_Push_mA7BBCE456A0940F6E2EB98CD8B09ED6FEFA13DB9_RuntimeMethod_var);
+		// if (inst_string_builder != null)
+		StringBuilder_t * L_4 = __this->get_inst_string_builder_7();
+		if (!L_4)
+		{
+			goto IL_004e;
+		}
+	}
+	{
+		// inst_string_builder.Remove (0, inst_string_builder.Length);
+		StringBuilder_t * L_5 = __this->get_inst_string_builder_7();
+		StringBuilder_t * L_6 = __this->get_inst_string_builder_7();
+		NullCheck(L_6);
+		int32_t L_7 = StringBuilder_get_Length_m44BCD2BF32D45E9376761FF33AA429BFBD902F07(L_6, /*hidden argument*/NULL);
+		NullCheck(L_5);
+		StringBuilder_Remove_m5DA9C1C4D056FA61B8923BE85E6BFF44B14A24F9(L_5, 0, L_7, /*hidden argument*/NULL);
+	}
+
+IL_004e:
+	{
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Write(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_m646E9B2E0362F703D65CEB476B3EBC34728767B3 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, bool ___boolean0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_Write_m646E9B2E0362F703D65CEB476B3EBC34728767B3_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * G_B2_0 = NULL;
+	JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * G_B1_0 = NULL;
+	String_t* G_B3_0 = NULL;
+	JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * G_B3_1 = NULL;
+	{
+		// DoValidation (Condition.Value);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 4, /*hidden argument*/NULL);
+		// PutNewline ();
+		JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D(__this, /*hidden argument*/NULL);
+		// Put (boolean ? "true" : "false");
+		bool L_0 = ___boolean0;
+		G_B1_0 = __this;
+		if (L_0)
+		{
+			G_B2_0 = __this;
+			goto IL_0018;
+		}
+	}
+	{
+		G_B3_0 = _stringLiteral7CB6EFB98BA5972A9B5090DC2E517FE14D12CB04;
+		G_B3_1 = G_B1_0;
+		goto IL_001d;
+	}
+
+IL_0018:
+	{
+		G_B3_0 = _stringLiteral5FFE533B830F08A0326348A9160AFAFC8ADA44DB;
+		G_B3_1 = G_B2_0;
+	}
+
+IL_001d:
+	{
+		NullCheck(G_B3_1);
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(G_B3_1, G_B3_0, /*hidden argument*/NULL);
+		// context.ExpectingValue = false;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_1 = __this->get_context_1();
+		NullCheck(L_1);
+		L_1->set_ExpectingValue_3((bool)0);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Write(System.Decimal)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_mD755A579D9A6E395B97A07158B421150165A2D02 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  ___number0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_Write_mD755A579D9A6E395B97A07158B421150165A2D02_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// DoValidation (Condition.Value);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 4, /*hidden argument*/NULL);
+		// PutNewline ();
+		JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D(__this, /*hidden argument*/NULL);
+		// Put (Convert.ToString (number, number_format));
+		Decimal_t44EE9DA309A1BF848308DE4DDFC070CAE6D95EE8  L_0 = ___number0;
+		IL2CPP_RUNTIME_CLASS_INIT(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var);
+		NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * L_1 = ((JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_StaticFields*)il2cpp_codegen_static_fields_for(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var))->get_number_format_0();
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		String_t* L_2 = Convert_ToString_mC3AC6F8BB681D0987C450396DCE22BAFAF5CB18D(L_0, L_1, /*hidden argument*/NULL);
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, L_2, /*hidden argument*/NULL);
+		// context.ExpectingValue = false;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_3 = __this->get_context_1();
+		NullCheck(L_3);
+		L_3->set_ExpectingValue_3((bool)0);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Write(System.Double)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_m61DB24F5D754DE4FC8B54E7C219DC9093796F8AD (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, double ___number0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_Write_m61DB24F5D754DE4FC8B54E7C219DC9093796F8AD_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	String_t* V_0 = NULL;
+	{
+		// DoValidation (Condition.Value);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 4, /*hidden argument*/NULL);
+		// PutNewline ();
+		JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D(__this, /*hidden argument*/NULL);
+		// string str = Convert.ToString (number, number_format);
+		double L_0 = ___number0;
+		IL2CPP_RUNTIME_CLASS_INIT(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var);
+		NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * L_1 = ((JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_StaticFields*)il2cpp_codegen_static_fields_for(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var))->get_number_format_0();
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		String_t* L_2 = Convert_ToString_m00914ED6FF7164725BD316B99F7FDDCC60E0EF20(L_0, L_1, /*hidden argument*/NULL);
+		V_0 = L_2;
+		// Put (str);
+		String_t* L_3 = V_0;
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, L_3, /*hidden argument*/NULL);
+		// if (str.IndexOf ('.') == -1 &&
+		//     str.IndexOf ('E') == -1)
+		String_t* L_4 = V_0;
+		NullCheck(L_4);
+		int32_t L_5 = String_IndexOf_m2909B8CF585E1BD0C81E11ACA2F48012156FD5BD(L_4, ((int32_t)46), /*hidden argument*/NULL);
+		if ((!(((uint32_t)L_5) == ((uint32_t)(-1)))))
+		{
+			goto IL_0046;
+		}
+	}
+	{
+		String_t* L_6 = V_0;
+		NullCheck(L_6);
+		int32_t L_7 = String_IndexOf_m2909B8CF585E1BD0C81E11ACA2F48012156FD5BD(L_6, ((int32_t)69), /*hidden argument*/NULL);
+		if ((!(((uint32_t)L_7) == ((uint32_t)(-1)))))
+		{
+			goto IL_0046;
+		}
+	}
+	{
+		// writer.Write (".0");
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_8 = __this->get_writer_11();
+		NullCheck(L_8);
+		VirtActionInvoker1< String_t* >::Invoke(13 /* System.Void System.IO.TextWriter::Write(System.String) */, L_8, _stringLiteralA39F7616B9BB60D3C3FD2BCDCC6E09F4CE6A8CB1);
+	}
+
+IL_0046:
+	{
+		// context.ExpectingValue = false;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_9 = __this->get_context_1();
+		NullCheck(L_9);
+		L_9->set_ExpectingValue_3((bool)0);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Write(System.Single)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_mED8881C24336C84EC20DE0A81DF4F028C26014B0 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, float ___number0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_Write_mED8881C24336C84EC20DE0A81DF4F028C26014B0_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	String_t* V_0 = NULL;
+	{
+		// DoValidation(Condition.Value);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 4, /*hidden argument*/NULL);
+		// PutNewline();
+		JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D(__this, /*hidden argument*/NULL);
+		// string str = Convert.ToString(number, number_format);
+		float L_0 = ___number0;
+		IL2CPP_RUNTIME_CLASS_INIT(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var);
+		NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * L_1 = ((JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_StaticFields*)il2cpp_codegen_static_fields_for(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var))->get_number_format_0();
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		String_t* L_2 = Convert_ToString_mA50FD1B50CEB0841ABBFF5683C41118C38EB9548(L_0, L_1, /*hidden argument*/NULL);
+		V_0 = L_2;
+		// Put(str);
+		String_t* L_3 = V_0;
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, L_3, /*hidden argument*/NULL);
+		// context.ExpectingValue = false;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_4 = __this->get_context_1();
+		NullCheck(L_4);
+		L_4->set_ExpectingValue_3((bool)0);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Write(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_mCD046ECD800F1F71683C1825BB8BCD5637E0BC23 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, int32_t ___number0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_Write_mCD046ECD800F1F71683C1825BB8BCD5637E0BC23_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// DoValidation (Condition.Value);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 4, /*hidden argument*/NULL);
+		// PutNewline ();
+		JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D(__this, /*hidden argument*/NULL);
+		// Put (Convert.ToString (number, number_format));
+		int32_t L_0 = ___number0;
+		IL2CPP_RUNTIME_CLASS_INIT(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var);
+		NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * L_1 = ((JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_StaticFields*)il2cpp_codegen_static_fields_for(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var))->get_number_format_0();
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		String_t* L_2 = Convert_ToString_m013DD2590D9DCBA00A8A4FEEBE7FC2DBD4DDBC70(L_0, L_1, /*hidden argument*/NULL);
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, L_2, /*hidden argument*/NULL);
+		// context.ExpectingValue = false;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_3 = __this->get_context_1();
+		NullCheck(L_3);
+		L_3->set_ExpectingValue_3((bool)0);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Write(System.Int64)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_m83C43280EBBBD1114A74E5E4B958D4EF5584F60C (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, int64_t ___number0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_Write_m83C43280EBBBD1114A74E5E4B958D4EF5584F60C_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// DoValidation (Condition.Value);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 4, /*hidden argument*/NULL);
+		// PutNewline ();
+		JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D(__this, /*hidden argument*/NULL);
+		// Put (Convert.ToString (number, number_format));
+		int64_t L_0 = ___number0;
+		IL2CPP_RUNTIME_CLASS_INIT(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var);
+		NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * L_1 = ((JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_StaticFields*)il2cpp_codegen_static_fields_for(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var))->get_number_format_0();
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		String_t* L_2 = Convert_ToString_mD065F1EAE4037A681AF59A3414D4030617F376DA(L_0, L_1, /*hidden argument*/NULL);
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, L_2, /*hidden argument*/NULL);
+		// context.ExpectingValue = false;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_3 = __this->get_context_1();
+		NullCheck(L_3);
+		L_3->set_ExpectingValue_3((bool)0);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Write(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_m26656ED2CA92476016C77F65C85F904A1F261DCB (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, String_t* ___str0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_Write_m26656ED2CA92476016C77F65C85F904A1F261DCB_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// DoValidation (Condition.Value);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 4, /*hidden argument*/NULL);
+		// PutNewline ();
+		JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D(__this, /*hidden argument*/NULL);
+		// if (str == null)
+		String_t* L_0 = ___str0;
+		if (L_0)
+		{
+			goto IL_001d;
+		}
+	}
+	{
+		// Put ("null");
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, _stringLiteral2BE88CA4242C76E8253AC62474851065032D6833, /*hidden argument*/NULL);
+		goto IL_0024;
+	}
+
+IL_001d:
+	{
+		// PutString (str);
+		String_t* L_1 = ___str0;
+		JsonWriter_PutString_mD766823C2D032D2DA562F034D4870100F4071C44(__this, L_1, /*hidden argument*/NULL);
+	}
+
+IL_0024:
+	{
+		// context.ExpectingValue = false;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_2 = __this->get_context_1();
+		NullCheck(L_2);
+		L_2->set_ExpectingValue_3((bool)0);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::Write(System.UInt64)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_Write_mB3D17E5CFE1FD972303F4E5CBA13E02EC071A3E8 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, uint64_t ___number0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_Write_mB3D17E5CFE1FD972303F4E5CBA13E02EC071A3E8_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// DoValidation (Condition.Value);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 4, /*hidden argument*/NULL);
+		// PutNewline ();
+		JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D(__this, /*hidden argument*/NULL);
+		// Put (Convert.ToString (number, number_format));
+		uint64_t L_0 = ___number0;
+		IL2CPP_RUNTIME_CLASS_INIT(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var);
+		NumberFormatInfo_tFDF57037EBC5BC833D0A53EF0327B805994860A8 * L_1 = ((JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_StaticFields*)il2cpp_codegen_static_fields_for(JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2_il2cpp_TypeInfo_var))->get_number_format_0();
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		String_t* L_2 = Convert_ToString_m700ABBAAF525328BB3A050D41B983F59E447C2D5(L_0, L_1, /*hidden argument*/NULL);
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, L_2, /*hidden argument*/NULL);
+		// context.ExpectingValue = false;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_3 = __this->get_context_1();
+		NullCheck(L_3);
+		L_3->set_ExpectingValue_3((bool)0);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::WriteArrayEnd()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_WriteArrayEnd_m6DD88463D2F02E942427F0D70BA1647247ED9F43 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_WriteArrayEnd_m6DD88463D2F02E942427F0D70BA1647247ED9F43_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// DoValidation (Condition.InArray);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 0, /*hidden argument*/NULL);
+		// PutNewline (false);
+		JsonWriter_PutNewline_m4BB58ADD3D45DAE43F71194C9033B69C58F57EBF(__this, (bool)0, /*hidden argument*/NULL);
+		// ctx_stack.Pop ();
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_0 = __this->get_ctx_stack_2();
+		NullCheck(L_0);
+		Stack_1_Pop_mF8C5E33243886A98506D401E4FCF0216640FD69A(L_0, /*hidden argument*/Stack_1_Pop_mF8C5E33243886A98506D401E4FCF0216640FD69A_RuntimeMethod_var);
+		// if (ctx_stack.Count == 1)
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_1 = __this->get_ctx_stack_2();
+		NullCheck(L_1);
+		int32_t L_2 = Stack_1_get_Count_mC658D5A9FCAAAE95E2DC7AE7CA627E1D0FAE715B_inline(L_1, /*hidden argument*/Stack_1_get_Count_mC658D5A9FCAAAE95E2DC7AE7CA627E1D0FAE715B_RuntimeMethod_var);
+		if ((!(((uint32_t)L_2) == ((uint32_t)1))))
+		{
+			goto IL_0031;
+		}
+	}
+	{
+		// has_reached_end = true;
+		__this->set_has_reached_end_3((bool)1);
+		goto IL_004e;
+	}
+
+IL_0031:
+	{
+		// context = ctx_stack.Peek ();
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_3 = __this->get_ctx_stack_2();
+		NullCheck(L_3);
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_4 = Stack_1_Peek_m4AEF28F140350F8866D8D3D19B00393ACA64B91A(L_3, /*hidden argument*/Stack_1_Peek_m4AEF28F140350F8866D8D3D19B00393ACA64B91A_RuntimeMethod_var);
+		__this->set_context_1(L_4);
+		// context.ExpectingValue = false;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_5 = __this->get_context_1();
+		NullCheck(L_5);
+		L_5->set_ExpectingValue_3((bool)0);
+	}
+
+IL_004e:
+	{
+		// Unindent ();
+		JsonWriter_Unindent_m89BF83C6C305A06076735895FF4B3BFAC700741A(__this, /*hidden argument*/NULL);
+		// Put ("]");
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, _stringLiteral4FF447B8EF42CA51FA6FB287BED8D40F49BE58F1, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::WriteArrayStart()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_WriteArrayStart_m0B1E929ECE189EC75644486F21F12AE2190871F6 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_WriteArrayStart_m0B1E929ECE189EC75644486F21F12AE2190871F6_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// DoValidation (Condition.NotAProperty);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 2, /*hidden argument*/NULL);
+		// PutNewline ();
+		JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D(__this, /*hidden argument*/NULL);
+		// Put ("[");
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, _stringLiteral1E5C2F367F02E47A8C160CDA1CD9D91DECBAC441, /*hidden argument*/NULL);
+		// context = new WriterContext ();
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_0 = (WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA *)il2cpp_codegen_object_new(WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA_il2cpp_TypeInfo_var);
+		WriterContext__ctor_m6286185D6E32533FFE45933B819AEB590230E021(L_0, /*hidden argument*/NULL);
+		__this->set_context_1(L_0);
+		// context.InArray = true;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_1 = __this->get_context_1();
+		NullCheck(L_1);
+		L_1->set_InArray_1((bool)1);
+		// ctx_stack.Push (context);
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_2 = __this->get_ctx_stack_2();
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_3 = __this->get_context_1();
+		NullCheck(L_2);
+		Stack_1_Push_mA7BBCE456A0940F6E2EB98CD8B09ED6FEFA13DB9(L_2, L_3, /*hidden argument*/Stack_1_Push_mA7BBCE456A0940F6E2EB98CD8B09ED6FEFA13DB9_RuntimeMethod_var);
+		// Indent ();
+		JsonWriter_Indent_m347787B591F891DCC3179013C2DFE78A326D9551(__this, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::WriteObjectEnd()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_WriteObjectEnd_m94ACE480406DADBF293B0E3378163849A862F824 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_WriteObjectEnd_m94ACE480406DADBF293B0E3378163849A862F824_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// DoValidation (Condition.InObject);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 1, /*hidden argument*/NULL);
+		// PutNewline (false);
+		JsonWriter_PutNewline_m4BB58ADD3D45DAE43F71194C9033B69C58F57EBF(__this, (bool)0, /*hidden argument*/NULL);
+		// ctx_stack.Pop ();
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_0 = __this->get_ctx_stack_2();
+		NullCheck(L_0);
+		Stack_1_Pop_mF8C5E33243886A98506D401E4FCF0216640FD69A(L_0, /*hidden argument*/Stack_1_Pop_mF8C5E33243886A98506D401E4FCF0216640FD69A_RuntimeMethod_var);
+		// if (ctx_stack.Count == 1)
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_1 = __this->get_ctx_stack_2();
+		NullCheck(L_1);
+		int32_t L_2 = Stack_1_get_Count_mC658D5A9FCAAAE95E2DC7AE7CA627E1D0FAE715B_inline(L_1, /*hidden argument*/Stack_1_get_Count_mC658D5A9FCAAAE95E2DC7AE7CA627E1D0FAE715B_RuntimeMethod_var);
+		if ((!(((uint32_t)L_2) == ((uint32_t)1))))
+		{
+			goto IL_0031;
+		}
+	}
+	{
+		// has_reached_end = true;
+		__this->set_has_reached_end_3((bool)1);
+		goto IL_004e;
+	}
+
+IL_0031:
+	{
+		// context = ctx_stack.Peek ();
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_3 = __this->get_ctx_stack_2();
+		NullCheck(L_3);
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_4 = Stack_1_Peek_m4AEF28F140350F8866D8D3D19B00393ACA64B91A(L_3, /*hidden argument*/Stack_1_Peek_m4AEF28F140350F8866D8D3D19B00393ACA64B91A_RuntimeMethod_var);
+		__this->set_context_1(L_4);
+		// context.ExpectingValue = false;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_5 = __this->get_context_1();
+		NullCheck(L_5);
+		L_5->set_ExpectingValue_3((bool)0);
+	}
+
+IL_004e:
+	{
+		// Unindent ();
+		JsonWriter_Unindent_m89BF83C6C305A06076735895FF4B3BFAC700741A(__this, /*hidden argument*/NULL);
+		// Put ("}");
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, _stringLiteralC2B7DF6201FDD3362399091F0A29550DF3505B6A, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::WriteObjectStart()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_WriteObjectStart_mF7237B570A320AE06ADBB45A8DD6EB6E354C0627 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_WriteObjectStart_mF7237B570A320AE06ADBB45A8DD6EB6E354C0627_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// DoValidation (Condition.NotAProperty);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 2, /*hidden argument*/NULL);
+		// PutNewline ();
+		JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D(__this, /*hidden argument*/NULL);
+		// Put ("{");
+		JsonWriter_Put_mDC7280A5615FBA21A882D0553FA1543F1C2AE6DE(__this, _stringLiteral60BA4B2DAA4ED4D070FEC06687E249E0E6F9EE45, /*hidden argument*/NULL);
+		// context = new WriterContext ();
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_0 = (WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA *)il2cpp_codegen_object_new(WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA_il2cpp_TypeInfo_var);
+		WriterContext__ctor_m6286185D6E32533FFE45933B819AEB590230E021(L_0, /*hidden argument*/NULL);
+		__this->set_context_1(L_0);
+		// context.InObject = true;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_1 = __this->get_context_1();
+		NullCheck(L_1);
+		L_1->set_InObject_2((bool)1);
+		// ctx_stack.Push (context);
+		Stack_1_t981A41A19AAC2589E5BB169B7AE66F490F800FC5 * L_2 = __this->get_ctx_stack_2();
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_3 = __this->get_context_1();
+		NullCheck(L_2);
+		Stack_1_Push_mA7BBCE456A0940F6E2EB98CD8B09ED6FEFA13DB9(L_2, L_3, /*hidden argument*/Stack_1_Push_mA7BBCE456A0940F6E2EB98CD8B09ED6FEFA13DB9_RuntimeMethod_var);
+		// Indent ();
+		JsonWriter_Indent_m347787B591F891DCC3179013C2DFE78A326D9551(__this, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.JsonWriter::WritePropertyName(System.String)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void JsonWriter_WritePropertyName_m9F176FCB90730E06DBB1F03437B1B0F5A6475FC0 (JsonWriter_t348834D9A96497870D3A0278BAD25B1478B75AA2 * __this, String_t* ___property_name0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (JsonWriter_WritePropertyName_m9F176FCB90730E06DBB1F03437B1B0F5A6475FC0_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	String_t* V_0 = NULL;
+	int32_t V_1 = 0;
+	String_t* G_B4_0 = NULL;
+	{
+		// DoValidation (Condition.Property);
+		JsonWriter_DoValidation_m6EE5849D0C45A51D357CA99F9D5E6E526F421606(__this, 3, /*hidden argument*/NULL);
+		// PutNewline ();
+		JsonWriter_PutNewline_m89FC8B8B6B9339E282632B51035E5FEFD12EF95D(__this, /*hidden argument*/NULL);
+		// string propertyName = (property_name == null || !lower_case_properties)
+		//     ? property_name
+		//     : property_name.ToLowerInvariant();
+		String_t* L_0 = ___property_name0;
+		if (!L_0)
+		{
+			goto IL_0020;
+		}
+	}
+	{
+		bool L_1 = __this->get_lower_case_properties_10();
+		if (!L_1)
+		{
+			goto IL_0020;
+		}
+	}
+	{
+		String_t* L_2 = ___property_name0;
+		NullCheck(L_2);
+		String_t* L_3 = String_ToLowerInvariant_m197BD65B6582DC546FF1BC398161EEFA708F799E(L_2, /*hidden argument*/NULL);
+		G_B4_0 = L_3;
+		goto IL_0021;
+	}
+
+IL_0020:
+	{
+		String_t* L_4 = ___property_name0;
+		G_B4_0 = L_4;
+	}
+
+IL_0021:
+	{
+		V_0 = G_B4_0;
+		// PutString (propertyName);
+		String_t* L_5 = V_0;
+		JsonWriter_PutString_mD766823C2D032D2DA562F034D4870100F4071C44(__this, L_5, /*hidden argument*/NULL);
+		// if (pretty_print) {
+		bool L_6 = __this->get_pretty_print_8();
+		if (!L_6)
+		{
+			goto IL_0091;
+		}
+	}
+	{
+		// if (propertyName.Length > context.Padding)
+		String_t* L_7 = V_0;
+		NullCheck(L_7);
+		int32_t L_8 = String_get_Length_mD48C8A16A5CF1914F330DCE82D9BE15C3BEDD018_inline(L_7, /*hidden argument*/NULL);
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_9 = __this->get_context_1();
+		NullCheck(L_9);
+		int32_t L_10 = L_9->get_Padding_4();
+		if ((((int32_t)L_8) <= ((int32_t)L_10)))
+		{
+			goto IL_0055;
+		}
+	}
+	{
+		// context.Padding = propertyName.Length;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_11 = __this->get_context_1();
+		String_t* L_12 = V_0;
+		NullCheck(L_12);
+		int32_t L_13 = String_get_Length_mD48C8A16A5CF1914F330DCE82D9BE15C3BEDD018_inline(L_12, /*hidden argument*/NULL);
+		NullCheck(L_11);
+		L_11->set_Padding_4(L_13);
+	}
+
+IL_0055:
+	{
+		// for (int i = context.Padding - propertyName.Length;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_14 = __this->get_context_1();
+		NullCheck(L_14);
+		int32_t L_15 = L_14->get_Padding_4();
+		String_t* L_16 = V_0;
+		NullCheck(L_16);
+		int32_t L_17 = String_get_Length_mD48C8A16A5CF1914F330DCE82D9BE15C3BEDD018_inline(L_16, /*hidden argument*/NULL);
+		V_1 = ((int32_t)il2cpp_codegen_subtract((int32_t)L_15, (int32_t)L_17));
+		goto IL_007b;
+	}
+
+IL_006a:
+	{
+		// writer.Write (' ');
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_18 = __this->get_writer_11();
+		NullCheck(L_18);
+		VirtActionInvoker1< Il2CppChar >::Invoke(10 /* System.Void System.IO.TextWriter::Write(System.Char) */, L_18, ((int32_t)32));
+		// i >= 0; i--)
+		int32_t L_19 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_subtract((int32_t)L_19, (int32_t)1));
+	}
+
+IL_007b:
+	{
+		// i >= 0; i--)
+		int32_t L_20 = V_1;
+		if ((((int32_t)L_20) >= ((int32_t)0)))
+		{
+			goto IL_006a;
+		}
+	}
+	{
+		// writer.Write (": ");
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_21 = __this->get_writer_11();
+		NullCheck(L_21);
+		VirtActionInvoker1< String_t* >::Invoke(13 /* System.Void System.IO.TextWriter::Write(System.String) */, L_21, _stringLiteralCECA32E904728D1645727CB2B9CDEAA153807D77);
+		// } else
+		goto IL_009e;
+	}
+
+IL_0091:
+	{
+		// writer.Write (':');
+		TextWriter_t92451D929322093838C41489883D5B2D7ABAF3F0 * L_22 = __this->get_writer_11();
+		NullCheck(L_22);
+		VirtActionInvoker1< Il2CppChar >::Invoke(10 /* System.Void System.IO.TextWriter::Write(System.Char) */, L_22, ((int32_t)58));
+	}
+
+IL_009e:
+	{
+		// context.ExpectingValue = true;
+		WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * L_23 = __this->get_context_1();
+		NullCheck(L_23);
+		L_23->set_ExpectingValue_3((bool)1);
+		// }
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Boolean LitJson.Lexer::get_AllowComments()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_get_AllowComments_m5D925EE95D82619BB6A83DD17A8B684DB8C9DC61 (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return allow_comments; }
+		bool L_0 = __this->get_allow_comments_2();
+		return L_0;
+	}
+}
+// System.Void LitJson.Lexer::set_AllowComments(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Lexer_set_AllowComments_m7D691446DB98BDEA735AFFAC3BB501BC2A012709 (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { allow_comments = value; }
+		bool L_0 = ___value0;
+		__this->set_allow_comments_2(L_0);
+		// set { allow_comments = value; }
+		return;
+	}
+}
+// System.Boolean LitJson.Lexer::get_AllowSingleQuotedStrings()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_get_AllowSingleQuotedStrings_mEF4B6F38341C3AF38FEA6CB608EAFBA114B51980 (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return allow_single_quoted_strings; }
+		bool L_0 = __this->get_allow_single_quoted_strings_3();
+		return L_0;
+	}
+}
+// System.Void LitJson.Lexer::set_AllowSingleQuotedStrings(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Lexer_set_AllowSingleQuotedStrings_m4AC64052EEB6196552E9DD6C00D8F54139D999A2 (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { allow_single_quoted_strings = value; }
+		bool L_0 = ___value0;
+		__this->set_allow_single_quoted_strings_3(L_0);
+		// set { allow_single_quoted_strings = value; }
+		return;
+	}
+}
+// System.Boolean LitJson.Lexer::get_EndOfInput()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_get_EndOfInput_mCEE3ADEB5655A55BD75D0D0EA7281B5B662E04DE (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return end_of_input; }
+		bool L_0 = __this->get_end_of_input_4();
+		return L_0;
+	}
+}
+// System.Int32 LitJson.Lexer::get_Token()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Lexer_get_Token_m7E48E89BF8DCB37B2E6F3B0A7E8A2B33E7BD21D2 (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return token; }
+		int32_t L_0 = __this->get_token_12();
+		return L_0;
+	}
+}
+// System.String LitJson.Lexer::get_StringValue()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Lexer_get_StringValue_mB1F35FC016F6E87A0481901903AC726FAECD06F7 (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return string_value; }
+		String_t* L_0 = __this->get_string_value_11();
+		return L_0;
+	}
+}
+// System.Void LitJson.Lexer::.cctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Lexer__cctor_mAF811868170D34FAB3A087BED260B866F9228137 (const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Lexer__cctor_mAF811868170D34FAB3A087BED260B866F9228137_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// PopulateFsmTables (out fsm_handler_table, out fsm_return_table);
+		Lexer_PopulateFsmTables_m4C60C83FA3E8E0FEBA9F89E9A1B786C9E32A17B9((StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A**)(((Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_StaticFields*)il2cpp_codegen_static_fields_for(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_il2cpp_TypeInfo_var))->get_address_of_fsm_handler_table_1()), (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83**)(((Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_StaticFields*)il2cpp_codegen_static_fields_for(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_il2cpp_TypeInfo_var))->get_address_of_fsm_return_table_0()), /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void LitJson.Lexer::.ctor(System.IO.TextReader)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Lexer__ctor_m4E541D0BF4D639119357D0FD02B0FAA2E6CD377D (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * ___reader0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Lexer__ctor_m4E541D0BF4D639119357D0FD02B0FAA2E6CD377D_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// public Lexer (TextReader reader)
+		Object__ctor_m925ECA5E85CA100E3FB86A4F9E15C120E9A184C0(__this, /*hidden argument*/NULL);
+		// allow_comments = true;
+		__this->set_allow_comments_2((bool)1);
+		// allow_single_quoted_strings = true;
+		__this->set_allow_single_quoted_strings_3((bool)1);
+		// input_buffer = 0;
+		__this->set_input_buffer_6(0);
+		// string_buffer = new StringBuilder (128);
+		StringBuilder_t * L_0 = (StringBuilder_t *)il2cpp_codegen_object_new(StringBuilder_t_il2cpp_TypeInfo_var);
+		StringBuilder__ctor_m1C0F2D97B838537A2D0F64033AE4EF02D150A956(L_0, ((int32_t)128), /*hidden argument*/NULL);
+		__this->set_string_buffer_10(L_0);
+		// state = 1;
+		__this->set_state_9(1);
+		// end_of_input = false;
+		__this->set_end_of_input_4((bool)0);
+		// this.reader = reader;
+		TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * L_1 = ___reader0;
+		__this->set_reader_8(L_1);
+		// fsm_context = new FsmContext ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E *)il2cpp_codegen_object_new(FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E_il2cpp_TypeInfo_var);
+		FsmContext__ctor_mBB924748A7ED33E3004C7AE69150622B7DB261C6(L_2, /*hidden argument*/NULL);
+		__this->set_fsm_context_5(L_2);
+		// fsm_context.L = this;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_3 = __this->get_fsm_context_5();
+		NullCheck(L_3);
+		L_3->set_L_2(__this);
+		// }
+		return;
+	}
+}
+// System.Int32 LitJson.Lexer::HexValue(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Lexer_HexValue_m3BD1D6597EA422CEB4A920D1508AFCFB2EBFB38C (int32_t ___digit0, const RuntimeMethod* method)
+{
+	{
+		// switch (digit) {
+		int32_t L_0 = ___digit0;
+		switch (((int32_t)il2cpp_codegen_subtract((int32_t)L_0, (int32_t)((int32_t)65))))
+		{
+			case 0:
+			{
+				goto IL_0044;
+			}
+			case 1:
+			{
+				goto IL_0047;
+			}
+			case 2:
+			{
+				goto IL_004a;
+			}
+			case 3:
+			{
+				goto IL_004d;
+			}
+			case 4:
+			{
+				goto IL_0050;
+			}
+			case 5:
+			{
+				goto IL_0053;
+			}
+		}
+	}
+	{
+		int32_t L_1 = ___digit0;
+		switch (((int32_t)il2cpp_codegen_subtract((int32_t)L_1, (int32_t)((int32_t)97))))
+		{
+			case 0:
+			{
+				goto IL_0044;
+			}
+			case 1:
+			{
+				goto IL_0047;
+			}
+			case 2:
+			{
+				goto IL_004a;
+			}
+			case 3:
+			{
+				goto IL_004d;
+			}
+			case 4:
+			{
+				goto IL_0050;
+			}
+			case 5:
+			{
+				goto IL_0053;
+			}
+		}
+	}
+	{
+		goto IL_0056;
+	}
+
+IL_0044:
+	{
+		// return 10;
+		return ((int32_t)10);
+	}
+
+IL_0047:
+	{
+		// return 11;
+		return ((int32_t)11);
+	}
+
+IL_004a:
+	{
+		// return 12;
+		return ((int32_t)12);
+	}
+
+IL_004d:
+	{
+		// return 13;
+		return ((int32_t)13);
+	}
+
+IL_0050:
+	{
+		// return 14;
+		return ((int32_t)14);
+	}
+
+IL_0053:
+	{
+		// return 15;
+		return ((int32_t)15);
+	}
+
+IL_0056:
+	{
+		// return digit - '0';
+		int32_t L_2 = ___digit0;
+		return ((int32_t)il2cpp_codegen_subtract((int32_t)L_2, (int32_t)((int32_t)48)));
+	}
+}
+// System.Void LitJson.Lexer::PopulateFsmTables(LitJson.Lexer_StateHandler[]&,System.Int32[]&)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Lexer_PopulateFsmTables_m4C60C83FA3E8E0FEBA9F89E9A1B786C9E32A17B9 (StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A** ___fsm_handler_table0, Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** ___fsm_return_table1, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Lexer_PopulateFsmTables_m4C60C83FA3E8E0FEBA9F89E9A1B786C9E32A17B9_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// fsm_handler_table = new StateHandler[28] {
+		//     State1,
+		//     State2,
+		//     State3,
+		//     State4,
+		//     State5,
+		//     State6,
+		//     State7,
+		//     State8,
+		//     State9,
+		//     State10,
+		//     State11,
+		//     State12,
+		//     State13,
+		//     State14,
+		//     State15,
+		//     State16,
+		//     State17,
+		//     State18,
+		//     State19,
+		//     State20,
+		//     State21,
+		//     State22,
+		//     State23,
+		//     State24,
+		//     State25,
+		//     State26,
+		//     State27,
+		//     State28
+		// };
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A** L_0 = ___fsm_handler_table0;
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_1 = (StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A*)(StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A*)SZArrayNew(StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A_il2cpp_TypeInfo_var, (uint32_t)((int32_t)28));
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_2 = L_1;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_3 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_3, NULL, (intptr_t)((intptr_t)Lexer_State1_m515737C29220E0F2FA3A908BA3C1D651E63EC348_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_2);
+		ArrayElementTypeCheck (L_2, L_3);
+		(L_2)->SetAt(static_cast<il2cpp_array_size_t>(0), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_3);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_4 = L_2;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_5 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_5, NULL, (intptr_t)((intptr_t)Lexer_State2_m43C756443F02DCAD0066800647D9C255447AC8EA_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_4);
+		ArrayElementTypeCheck (L_4, L_5);
+		(L_4)->SetAt(static_cast<il2cpp_array_size_t>(1), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_5);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_6 = L_4;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_7 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_7, NULL, (intptr_t)((intptr_t)Lexer_State3_m75DE4663F7A7E552908245B5ED31BE3B0B5B7998_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_6);
+		ArrayElementTypeCheck (L_6, L_7);
+		(L_6)->SetAt(static_cast<il2cpp_array_size_t>(2), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_7);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_8 = L_6;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_9 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_9, NULL, (intptr_t)((intptr_t)Lexer_State4_m4C319EB53F3FC786CEF55AB12F235F0B9AB28EFE_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_8);
+		ArrayElementTypeCheck (L_8, L_9);
+		(L_8)->SetAt(static_cast<il2cpp_array_size_t>(3), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_9);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_10 = L_8;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_11 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_11, NULL, (intptr_t)((intptr_t)Lexer_State5_m635DEE35E2129B1926EB4794B8CFDC11C609B1DF_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_10);
+		ArrayElementTypeCheck (L_10, L_11);
+		(L_10)->SetAt(static_cast<il2cpp_array_size_t>(4), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_11);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_12 = L_10;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_13 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_13, NULL, (intptr_t)((intptr_t)Lexer_State6_m54A7CDC90ED3B545F51C8C5EF49ED1C8A8BA5C56_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_12);
+		ArrayElementTypeCheck (L_12, L_13);
+		(L_12)->SetAt(static_cast<il2cpp_array_size_t>(5), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_13);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_14 = L_12;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_15 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_15, NULL, (intptr_t)((intptr_t)Lexer_State7_mAAABD1BC0248FBBA4540CE80731837248F5596EB_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_14);
+		ArrayElementTypeCheck (L_14, L_15);
+		(L_14)->SetAt(static_cast<il2cpp_array_size_t>(6), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_15);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_16 = L_14;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_17 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_17, NULL, (intptr_t)((intptr_t)Lexer_State8_mF75478B1A14406EFCBB983F1234F322BA5454D17_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_16);
+		ArrayElementTypeCheck (L_16, L_17);
+		(L_16)->SetAt(static_cast<il2cpp_array_size_t>(7), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_17);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_18 = L_16;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_19 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_19, NULL, (intptr_t)((intptr_t)Lexer_State9_m9C5EE9AFA2E3FC95886CC0A689E899C2F824E56E_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_18);
+		ArrayElementTypeCheck (L_18, L_19);
+		(L_18)->SetAt(static_cast<il2cpp_array_size_t>(8), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_19);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_20 = L_18;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_21 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_21, NULL, (intptr_t)((intptr_t)Lexer_State10_m87D37C725796795538A2FB35CA69DA647F124ED0_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_20);
+		ArrayElementTypeCheck (L_20, L_21);
+		(L_20)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)9)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_21);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_22 = L_20;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_23 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_23, NULL, (intptr_t)((intptr_t)Lexer_State11_mA51DA8E5146A19E09EF837ACE8C42FF9E83DC79F_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_22);
+		ArrayElementTypeCheck (L_22, L_23);
+		(L_22)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)10)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_23);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_24 = L_22;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_25 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_25, NULL, (intptr_t)((intptr_t)Lexer_State12_mAC7481CD302E7E7D9767F942A8783D79F8491E3A_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_24);
+		ArrayElementTypeCheck (L_24, L_25);
+		(L_24)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)11)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_25);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_26 = L_24;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_27 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_27, NULL, (intptr_t)((intptr_t)Lexer_State13_m9446D3C54BB5A1BCAE717150E43F40E29BE89A5C_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_26);
+		ArrayElementTypeCheck (L_26, L_27);
+		(L_26)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)12)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_27);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_28 = L_26;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_29 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_29, NULL, (intptr_t)((intptr_t)Lexer_State14_m0F18345A4689AA0F1B8C4ACC3200F086814F71BE_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_28);
+		ArrayElementTypeCheck (L_28, L_29);
+		(L_28)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)13)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_29);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_30 = L_28;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_31 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_31, NULL, (intptr_t)((intptr_t)Lexer_State15_m0A0632130712CAA1C8547F9A0BADF0F54940FC1E_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_30);
+		ArrayElementTypeCheck (L_30, L_31);
+		(L_30)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)14)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_31);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_32 = L_30;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_33 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_33, NULL, (intptr_t)((intptr_t)Lexer_State16_m33105992A4E837A4F9ED27839056E4C71CB0E91E_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_32);
+		ArrayElementTypeCheck (L_32, L_33);
+		(L_32)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)15)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_33);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_34 = L_32;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_35 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_35, NULL, (intptr_t)((intptr_t)Lexer_State17_mDA342C7135C39613548F10B353C56E9E5F985510_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_34);
+		ArrayElementTypeCheck (L_34, L_35);
+		(L_34)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)16)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_35);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_36 = L_34;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_37 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_37, NULL, (intptr_t)((intptr_t)Lexer_State18_m4EF88FEC390B274B5E2146756C6160493EF012A6_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_36);
+		ArrayElementTypeCheck (L_36, L_37);
+		(L_36)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)17)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_37);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_38 = L_36;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_39 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_39, NULL, (intptr_t)((intptr_t)Lexer_State19_m9C7A38FF166ED09DA5FCF363211F43E8E70130B7_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_38);
+		ArrayElementTypeCheck (L_38, L_39);
+		(L_38)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)18)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_39);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_40 = L_38;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_41 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_41, NULL, (intptr_t)((intptr_t)Lexer_State20_mD5E5ACDEA2413A3FA202E45DD1834F7021745AA5_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_40);
+		ArrayElementTypeCheck (L_40, L_41);
+		(L_40)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)19)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_41);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_42 = L_40;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_43 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_43, NULL, (intptr_t)((intptr_t)Lexer_State21_mD2EED0253EC5A106BF0C67013EF8AF0CC24CB178_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_42);
+		ArrayElementTypeCheck (L_42, L_43);
+		(L_42)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)20)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_43);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_44 = L_42;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_45 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_45, NULL, (intptr_t)((intptr_t)Lexer_State22_mFE04D5383369692EDED79FF2102508953AD558F3_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_44);
+		ArrayElementTypeCheck (L_44, L_45);
+		(L_44)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)21)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_45);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_46 = L_44;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_47 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_47, NULL, (intptr_t)((intptr_t)Lexer_State23_m59C5B6A6B00C7CAECDE8D2D3511BBBCE5943D572_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_46);
+		ArrayElementTypeCheck (L_46, L_47);
+		(L_46)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)22)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_47);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_48 = L_46;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_49 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_49, NULL, (intptr_t)((intptr_t)Lexer_State24_m3F1D3E414D20D160D91257A140F623E23A0700C3_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_48);
+		ArrayElementTypeCheck (L_48, L_49);
+		(L_48)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)23)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_49);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_50 = L_48;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_51 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_51, NULL, (intptr_t)((intptr_t)Lexer_State25_m7F3118190C5EEB6FF89788D1E5BE57D740D73D72_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_50);
+		ArrayElementTypeCheck (L_50, L_51);
+		(L_50)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)24)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_51);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_52 = L_50;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_53 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_53, NULL, (intptr_t)((intptr_t)Lexer_State26_mE2806B1C4C804E38E8E00DEE0E654ABBB556EFB0_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_52);
+		ArrayElementTypeCheck (L_52, L_53);
+		(L_52)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)25)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_53);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_54 = L_52;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_55 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_55, NULL, (intptr_t)((intptr_t)Lexer_State27_m665133737690BD67AE9E5B682A6A104F2F5D3B0A_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_54);
+		ArrayElementTypeCheck (L_54, L_55);
+		(L_54)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)26)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_55);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_56 = L_54;
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_57 = (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)il2cpp_codegen_object_new(StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F_il2cpp_TypeInfo_var);
+		StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95(L_57, NULL, (intptr_t)((intptr_t)Lexer_State28_m148240B8596AD1BAF48D2F7434C8697AC27001FE_RuntimeMethod_var), /*hidden argument*/NULL);
+		NullCheck(L_56);
+		ArrayElementTypeCheck (L_56, L_57);
+		(L_56)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)27)), (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F *)L_57);
+		*((RuntimeObject **)L_0) = (RuntimeObject *)L_56;
+		Il2CppCodeGenWriteBarrier((void**)(RuntimeObject **)L_0, (void*)(RuntimeObject *)L_56);
+		// fsm_return_table = new int[28] {
+		//     (int) ParserToken.Char,
+		//     0,
+		//     (int) ParserToken.Number,
+		//     (int) ParserToken.Number,
+		//     0,
+		//     (int) ParserToken.Number,
+		//     0,
+		//     (int) ParserToken.Number,
+		//     0,
+		//     0,
+		//     (int) ParserToken.True,
+		//     0,
+		//     0,
+		//     0,
+		//     (int) ParserToken.False,
+		//     0,
+		//     0,
+		//     (int) ParserToken.Null,
+		//     (int) ParserToken.CharSeq,
+		//     (int) ParserToken.Char,
+		//     0,
+		//     0,
+		//     (int) ParserToken.CharSeq,
+		//     (int) ParserToken.Char,
+		//     0,
+		//     0,
+		//     0,
+		//     0
+		// };
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83** L_58 = ___fsm_return_table1;
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_59 = (Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83*)SZArrayNew(Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83_il2cpp_TypeInfo_var, (uint32_t)((int32_t)28));
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_60 = L_59;
+		RuntimeFieldHandle_t844BDF00E8E6FE69D9AEAA7657F09018B864F4EF  L_61 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t1462DEA80E3C0F6D30E594F33C4F5283DF75F28F____50B1635D1FB2907A171B71751E1A3FA79423CA17_1_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m29F50CDFEEE0AB868200291366253DD4737BC76A((RuntimeArray *)(RuntimeArray *)L_60, L_61, /*hidden argument*/NULL);
+		*((RuntimeObject **)L_58) = (RuntimeObject *)L_60;
+		Il2CppCodeGenWriteBarrier((void**)(RuntimeObject **)L_58, (void*)(RuntimeObject *)L_60);
+		// }
+		return;
+	}
+}
+// System.Char LitJson.Lexer::ProcessEscChar(System.Int32)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Il2CppChar Lexer_ProcessEscChar_m1E41C09CA18AB0BA287C623F7875DE7395FA11AF (int32_t ___esc_char0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Lexer_ProcessEscChar_m1E41C09CA18AB0BA287C623F7875DE7395FA11AF_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// switch (esc_char) {
+		int32_t L_0 = ___esc_char0;
+		if ((((int32_t)L_0) > ((int32_t)((int32_t)92))))
+		{
+			goto IL_0022;
+		}
+	}
+	{
+		int32_t L_1 = ___esc_char0;
+		if ((((int32_t)L_1) > ((int32_t)((int32_t)39))))
+		{
+			goto IL_0016;
+		}
+	}
+	{
+		int32_t L_2 = ___esc_char0;
+		if ((((int32_t)L_2) == ((int32_t)((int32_t)34))))
+		{
+			goto IL_0044;
+		}
+	}
+	{
+		int32_t L_3 = ___esc_char0;
+		if ((((int32_t)L_3) == ((int32_t)((int32_t)39))))
+		{
+			goto IL_0044;
+		}
+	}
+	{
+		goto IL_0059;
+	}
+
+IL_0016:
+	{
+		int32_t L_4 = ___esc_char0;
+		if ((((int32_t)L_4) == ((int32_t)((int32_t)47))))
+		{
+			goto IL_0044;
+		}
+	}
+	{
+		int32_t L_5 = ___esc_char0;
+		if ((((int32_t)L_5) == ((int32_t)((int32_t)92))))
+		{
+			goto IL_0044;
+		}
+	}
+	{
+		goto IL_0059;
+	}
+
+IL_0022:
+	{
+		int32_t L_6 = ___esc_char0;
+		if ((((int32_t)L_6) > ((int32_t)((int32_t)102))))
+		{
+			goto IL_0033;
+		}
+	}
+	{
+		int32_t L_7 = ___esc_char0;
+		if ((((int32_t)L_7) == ((int32_t)((int32_t)98))))
+		{
+			goto IL_0054;
+		}
+	}
+	{
+		int32_t L_8 = ___esc_char0;
+		if ((((int32_t)L_8) == ((int32_t)((int32_t)102))))
+		{
+			goto IL_0056;
+		}
+	}
+	{
+		goto IL_0059;
+	}
+
+IL_0033:
+	{
+		int32_t L_9 = ___esc_char0;
+		if ((((int32_t)L_9) == ((int32_t)((int32_t)110))))
+		{
+			goto IL_004b;
+		}
+	}
+	{
+		int32_t L_10 = ___esc_char0;
+		if ((((int32_t)L_10) == ((int32_t)((int32_t)114))))
+		{
+			goto IL_0051;
+		}
+	}
+	{
+		int32_t L_11 = ___esc_char0;
+		if ((((int32_t)L_11) == ((int32_t)((int32_t)116))))
+		{
+			goto IL_004e;
+		}
+	}
+	{
+		goto IL_0059;
+	}
+
+IL_0044:
+	{
+		// return Convert.ToChar (esc_char);
+		int32_t L_12 = ___esc_char0;
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		Il2CppChar L_13 = Convert_ToChar_m5BD134B72978B879B81A824DFAC8FF29F5300245(L_12, /*hidden argument*/NULL);
+		return L_13;
+	}
+
+IL_004b:
+	{
+		// return '\n';
+		return ((int32_t)10);
+	}
+
+IL_004e:
+	{
+		// return '\t';
+		return ((int32_t)9);
+	}
+
+IL_0051:
+	{
+		// return '\r';
+		return ((int32_t)13);
+	}
+
+IL_0054:
+	{
+		// return '\b';
+		return 8;
+	}
+
+IL_0056:
+	{
+		// return '\f';
+		return ((int32_t)12);
+	}
+
+IL_0059:
+	{
+		// return '?';
+		return ((int32_t)63);
+	}
+}
+// System.Boolean LitJson.Lexer::State1(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State1_m515737C29220E0F2FA3A908BA3C1D651E63EC348 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		goto IL_01d9;
+	}
+
+IL_0005:
+	{
+		// if (ctx.L.input_char == ' ' ||
+		//     ctx.L.input_char >= '\t' && ctx.L.input_char <= '\r')
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		int32_t L_2 = L_1->get_input_char_7();
+		if ((((int32_t)L_2) == ((int32_t)((int32_t)32))))
+		{
+			goto IL_01d9;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_3 = ___ctx0;
+		NullCheck(L_3);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_4 = L_3->get_L_2();
+		NullCheck(L_4);
+		int32_t L_5 = L_4->get_input_char_7();
+		if ((((int32_t)L_5) < ((int32_t)((int32_t)9))))
+		{
+			goto IL_0038;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_7 = L_6->get_L_2();
+		NullCheck(L_7);
+		int32_t L_8 = L_7->get_input_char_7();
+		if ((((int32_t)L_8) <= ((int32_t)((int32_t)13))))
+		{
+			goto IL_01d9;
+		}
+	}
+
+IL_0038:
+	{
+		// if (ctx.L.input_char >= '1' && ctx.L.input_char <= '9') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_9 = ___ctx0;
+		NullCheck(L_9);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_10 = L_9->get_L_2();
+		NullCheck(L_10);
+		int32_t L_11 = L_10->get_input_char_7();
+		if ((((int32_t)L_11) < ((int32_t)((int32_t)49))))
+		{
+			goto IL_007c;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_12 = ___ctx0;
+		NullCheck(L_12);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_13 = L_12->get_L_2();
+		NullCheck(L_13);
+		int32_t L_14 = L_13->get_input_char_7();
+		if ((((int32_t)L_14) > ((int32_t)((int32_t)57))))
+		{
+			goto IL_007c;
+		}
+	}
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_15 = ___ctx0;
+		NullCheck(L_15);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_16 = L_15->get_L_2();
+		NullCheck(L_16);
+		StringBuilder_t * L_17 = L_16->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_18 = ___ctx0;
+		NullCheck(L_18);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_19 = L_18->get_L_2();
+		NullCheck(L_19);
+		int32_t L_20 = L_19->get_input_char_7();
+		NullCheck(L_17);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_17, (((int32_t)((uint16_t)L_20))), /*hidden argument*/NULL);
+		// ctx.NextState = 3;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_21 = ___ctx0;
+		NullCheck(L_21);
+		L_21->set_NextState_1(3);
+		// return true;
+		return (bool)1;
+	}
+
+IL_007c:
+	{
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_22 = ___ctx0;
+		NullCheck(L_22);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_23 = L_22->get_L_2();
+		NullCheck(L_23);
+		int32_t L_24 = L_23->get_input_char_7();
+		V_0 = L_24;
+		int32_t L_25 = V_0;
+		if ((((int32_t)L_25) > ((int32_t)((int32_t)91))))
+		{
+			goto IL_00d0;
+		}
+	}
+	{
+		int32_t L_26 = V_0;
+		if ((((int32_t)L_26) > ((int32_t)((int32_t)39))))
+		{
+			goto IL_00a4;
+		}
+	}
+	{
+		int32_t L_27 = V_0;
+		if ((((int32_t)L_27) == ((int32_t)((int32_t)34))))
+		{
+			goto IL_0106;
+		}
+	}
+	{
+		int32_t L_28 = V_0;
+		if ((((int32_t)L_28) == ((int32_t)((int32_t)39))))
+		{
+			goto IL_0191;
+		}
+	}
+	{
+		goto IL_01d7;
+	}
+
+IL_00a4:
+	{
+		int32_t L_29 = V_0;
+		switch (((int32_t)il2cpp_codegen_subtract((int32_t)L_29, (int32_t)((int32_t)44))))
+		{
+			case 0:
+			{
+				goto IL_0117;
+			}
+			case 1:
+			{
+				goto IL_0127;
+			}
+			case 2:
+			{
+				goto IL_01d7;
+			}
+			case 3:
+			{
+				goto IL_01be;
+			}
+			case 4:
+			{
+				goto IL_014d;
+			}
+		}
+	}
+	{
+		int32_t L_30 = V_0;
+		if ((((int32_t)L_30) == ((int32_t)((int32_t)58))))
+		{
+			goto IL_0117;
+		}
+	}
+	{
+		int32_t L_31 = V_0;
+		if ((((int32_t)L_31) == ((int32_t)((int32_t)91))))
+		{
+			goto IL_0117;
+		}
+	}
+	{
+		goto IL_01d7;
+	}
+
+IL_00d0:
+	{
+		int32_t L_32 = V_0;
+		if ((((int32_t)L_32) > ((int32_t)((int32_t)110))))
+		{
+			goto IL_00ef;
+		}
+	}
+	{
+		int32_t L_33 = V_0;
+		if ((((int32_t)L_33) == ((int32_t)((int32_t)93))))
+		{
+			goto IL_0117;
+		}
+	}
+	{
+		int32_t L_34 = V_0;
+		if ((((int32_t)L_34) == ((int32_t)((int32_t)102))))
+		{
+			goto IL_0173;
+		}
+	}
+	{
+		int32_t L_35 = V_0;
+		if ((((int32_t)L_35) == ((int32_t)((int32_t)110))))
+		{
+			goto IL_017d;
+		}
+	}
+	{
+		goto IL_01d7;
+	}
+
+IL_00ef:
+	{
+		int32_t L_36 = V_0;
+		if ((((int32_t)L_36) == ((int32_t)((int32_t)116))))
+		{
+			goto IL_0187;
+		}
+	}
+	{
+		int32_t L_37 = V_0;
+		if ((((int32_t)L_37) == ((int32_t)((int32_t)123))))
+		{
+			goto IL_0117;
+		}
+	}
+	{
+		int32_t L_38 = V_0;
+		if ((((int32_t)L_38) == ((int32_t)((int32_t)125))))
+		{
+			goto IL_0117;
+		}
+	}
+	{
+		goto IL_01d7;
+	}
+
+IL_0106:
+	{
+		// ctx.NextState = 19;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_39 = ___ctx0;
+		NullCheck(L_39);
+		L_39->set_NextState_1(((int32_t)19));
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_40 = ___ctx0;
+		NullCheck(L_40);
+		L_40->set_Return_0((bool)1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0117:
+	{
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_41 = ___ctx0;
+		NullCheck(L_41);
+		L_41->set_NextState_1(1);
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_42 = ___ctx0;
+		NullCheck(L_42);
+		L_42->set_Return_0((bool)1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0127:
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_43 = ___ctx0;
+		NullCheck(L_43);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_44 = L_43->get_L_2();
+		NullCheck(L_44);
+		StringBuilder_t * L_45 = L_44->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_46 = ___ctx0;
+		NullCheck(L_46);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_47 = L_46->get_L_2();
+		NullCheck(L_47);
+		int32_t L_48 = L_47->get_input_char_7();
+		NullCheck(L_45);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_45, (((int32_t)((uint16_t)L_48))), /*hidden argument*/NULL);
+		// ctx.NextState = 2;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_49 = ___ctx0;
+		NullCheck(L_49);
+		L_49->set_NextState_1(2);
+		// return true;
+		return (bool)1;
+	}
+
+IL_014d:
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_50 = ___ctx0;
+		NullCheck(L_50);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_51 = L_50->get_L_2();
+		NullCheck(L_51);
+		StringBuilder_t * L_52 = L_51->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_53 = ___ctx0;
+		NullCheck(L_53);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_54 = L_53->get_L_2();
+		NullCheck(L_54);
+		int32_t L_55 = L_54->get_input_char_7();
+		NullCheck(L_52);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_52, (((int32_t)((uint16_t)L_55))), /*hidden argument*/NULL);
+		// ctx.NextState = 4;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_56 = ___ctx0;
+		NullCheck(L_56);
+		L_56->set_NextState_1(4);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0173:
+	{
+		// ctx.NextState = 12;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_57 = ___ctx0;
+		NullCheck(L_57);
+		L_57->set_NextState_1(((int32_t)12));
+		// return true;
+		return (bool)1;
+	}
+
+IL_017d:
+	{
+		// ctx.NextState = 16;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_58 = ___ctx0;
+		NullCheck(L_58);
+		L_58->set_NextState_1(((int32_t)16));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0187:
+	{
+		// ctx.NextState = 9;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_59 = ___ctx0;
+		NullCheck(L_59);
+		L_59->set_NextState_1(((int32_t)9));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0191:
+	{
+		// if (! ctx.L.allow_single_quoted_strings)
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_60 = ___ctx0;
+		NullCheck(L_60);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_61 = L_60->get_L_2();
+		NullCheck(L_61);
+		bool L_62 = L_61->get_allow_single_quoted_strings_3();
+		if (L_62)
+		{
+			goto IL_01a0;
+		}
+	}
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_01a0:
+	{
+		// ctx.L.input_char = '"';
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_63 = ___ctx0;
+		NullCheck(L_63);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_64 = L_63->get_L_2();
+		NullCheck(L_64);
+		L_64->set_input_char_7(((int32_t)34));
+		// ctx.NextState = 23;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_65 = ___ctx0;
+		NullCheck(L_65);
+		L_65->set_NextState_1(((int32_t)23));
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_66 = ___ctx0;
+		NullCheck(L_66);
+		L_66->set_Return_0((bool)1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_01be:
+	{
+		// if (! ctx.L.allow_comments)
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_67 = ___ctx0;
+		NullCheck(L_67);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_68 = L_67->get_L_2();
+		NullCheck(L_68);
+		bool L_69 = L_68->get_allow_comments_2();
+		if (L_69)
+		{
+			goto IL_01cd;
+		}
+	}
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_01cd:
+	{
+		// ctx.NextState = 25;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_70 = ___ctx0;
+		NullCheck(L_70);
+		L_70->set_NextState_1(((int32_t)25));
+		// return true;
+		return (bool)1;
+	}
+
+IL_01d7:
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_01d9:
+	{
+		// while (ctx.L.GetChar ()) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_71 = ___ctx0;
+		NullCheck(L_71);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_72 = L_71->get_L_2();
+		NullCheck(L_72);
+		bool L_73 = Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_72, /*hidden argument*/NULL);
+		if (L_73)
+		{
+			goto IL_0005;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.Lexer::State2(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State2_m43C756443F02DCAD0066800647D9C255447AC8EA (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// if (ctx.L.input_char >= '1' && ctx.L.input_char<= '9') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		if ((((int32_t)L_4) < ((int32_t)((int32_t)49))))
+		{
+			goto IL_0050;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_5 = ___ctx0;
+		NullCheck(L_5);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_6 = L_5->get_L_2();
+		NullCheck(L_6);
+		int32_t L_7 = L_6->get_input_char_7();
+		if ((((int32_t)L_7) > ((int32_t)((int32_t)57))))
+		{
+			goto IL_0050;
+		}
+	}
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_8 = ___ctx0;
+		NullCheck(L_8);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_9 = L_8->get_L_2();
+		NullCheck(L_9);
+		StringBuilder_t * L_10 = L_9->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_11 = ___ctx0;
+		NullCheck(L_11);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_12 = L_11->get_L_2();
+		NullCheck(L_12);
+		int32_t L_13 = L_12->get_input_char_7();
+		NullCheck(L_10);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_10, (((int32_t)((uint16_t)L_13))), /*hidden argument*/NULL);
+		// ctx.NextState = 3;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_14 = ___ctx0;
+		NullCheck(L_14);
+		L_14->set_NextState_1(3);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0050:
+	{
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_15 = ___ctx0;
+		NullCheck(L_15);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_16 = L_15->get_L_2();
+		NullCheck(L_16);
+		int32_t L_17 = L_16->get_input_char_7();
+		V_0 = L_17;
+		int32_t L_18 = V_0;
+		if ((!(((uint32_t)L_18) == ((uint32_t)((int32_t)48)))))
+		{
+			goto IL_0087;
+		}
+	}
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_19 = ___ctx0;
+		NullCheck(L_19);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_20 = L_19->get_L_2();
+		NullCheck(L_20);
+		StringBuilder_t * L_21 = L_20->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_22 = ___ctx0;
+		NullCheck(L_22);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_23 = L_22->get_L_2();
+		NullCheck(L_23);
+		int32_t L_24 = L_23->get_input_char_7();
+		NullCheck(L_21);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_21, (((int32_t)((uint16_t)L_24))), /*hidden argument*/NULL);
+		// ctx.NextState = 4;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_25 = ___ctx0;
+		NullCheck(L_25);
+		L_25->set_NextState_1(4);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0087:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State3(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State3_m75DE4663F7A7E552908245B5ED31BE3B0B5B7998 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		goto IL_011c;
+	}
+
+IL_0005:
+	{
+		// if (ctx.L.input_char >= '0' && ctx.L.input_char <= '9') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		int32_t L_2 = L_1->get_input_char_7();
+		if ((((int32_t)L_2) < ((int32_t)((int32_t)48))))
+		{
+			goto IL_0045;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_3 = ___ctx0;
+		NullCheck(L_3);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_4 = L_3->get_L_2();
+		NullCheck(L_4);
+		int32_t L_5 = L_4->get_input_char_7();
+		if ((((int32_t)L_5) > ((int32_t)((int32_t)57))))
+		{
+			goto IL_0045;
+		}
+	}
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_7 = L_6->get_L_2();
+		NullCheck(L_7);
+		StringBuilder_t * L_8 = L_7->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_9 = ___ctx0;
+		NullCheck(L_9);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_10 = L_9->get_L_2();
+		NullCheck(L_10);
+		int32_t L_11 = L_10->get_input_char_7();
+		NullCheck(L_8);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_8, (((int32_t)((uint16_t)L_11))), /*hidden argument*/NULL);
+		// continue;
+		goto IL_011c;
+	}
+
+IL_0045:
+	{
+		// if (ctx.L.input_char == ' ' ||
+		//     ctx.L.input_char >= '\t' && ctx.L.input_char <= '\r') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_12 = ___ctx0;
+		NullCheck(L_12);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_13 = L_12->get_L_2();
+		NullCheck(L_13);
+		int32_t L_14 = L_13->get_input_char_7();
+		if ((((int32_t)L_14) == ((int32_t)((int32_t)32))))
+		{
+			goto IL_0072;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_15 = ___ctx0;
+		NullCheck(L_15);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_16 = L_15->get_L_2();
+		NullCheck(L_16);
+		int32_t L_17 = L_16->get_input_char_7();
+		if ((((int32_t)L_17) < ((int32_t)((int32_t)9))))
+		{
+			goto IL_0082;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_18 = ___ctx0;
+		NullCheck(L_18);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_19 = L_18->get_L_2();
+		NullCheck(L_19);
+		int32_t L_20 = L_19->get_input_char_7();
+		if ((((int32_t)L_20) > ((int32_t)((int32_t)13))))
+		{
+			goto IL_0082;
+		}
+	}
+
+IL_0072:
+	{
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_21 = ___ctx0;
+		NullCheck(L_21);
+		L_21->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_22 = ___ctx0;
+		NullCheck(L_22);
+		L_22->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0082:
+	{
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_23 = ___ctx0;
+		NullCheck(L_23);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_24 = L_23->get_L_2();
+		NullCheck(L_24);
+		int32_t L_25 = L_24->get_input_char_7();
+		V_0 = L_25;
+		int32_t L_26 = V_0;
+		if ((((int32_t)L_26) > ((int32_t)((int32_t)69))))
+		{
+			goto IL_00a4;
+		}
+	}
+	{
+		int32_t L_27 = V_0;
+		if ((((int32_t)L_27) == ((int32_t)((int32_t)44))))
+		{
+			goto IL_00b3;
+		}
+	}
+	{
+		int32_t L_28 = V_0;
+		if ((((int32_t)L_28) == ((int32_t)((int32_t)46))))
+		{
+			goto IL_00ce;
+		}
+	}
+	{
+		int32_t L_29 = V_0;
+		if ((((int32_t)L_29) == ((int32_t)((int32_t)69))))
+		{
+			goto IL_00f4;
+		}
+	}
+	{
+		goto IL_011a;
+	}
+
+IL_00a4:
+	{
+		int32_t L_30 = V_0;
+		if ((((int32_t)L_30) == ((int32_t)((int32_t)93))))
+		{
+			goto IL_00b3;
+		}
+	}
+	{
+		int32_t L_31 = V_0;
+		if ((((int32_t)L_31) == ((int32_t)((int32_t)101))))
+		{
+			goto IL_00f4;
+		}
+	}
+	{
+		int32_t L_32 = V_0;
+		if ((!(((uint32_t)L_32) == ((uint32_t)((int32_t)125)))))
+		{
+			goto IL_011a;
+		}
+	}
+
+IL_00b3:
+	{
+		// ctx.L.UngetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_33 = ___ctx0;
+		NullCheck(L_33);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_34 = L_33->get_L_2();
+		NullCheck(L_34);
+		Lexer_UngetChar_m95445D04009EF33638A00FC0975AAF95FC33A530(L_34, /*hidden argument*/NULL);
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_35 = ___ctx0;
+		NullCheck(L_35);
+		L_35->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_36 = ___ctx0;
+		NullCheck(L_36);
+		L_36->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_00ce:
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_37 = ___ctx0;
+		NullCheck(L_37);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_38 = L_37->get_L_2();
+		NullCheck(L_38);
+		StringBuilder_t * L_39 = L_38->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_40 = ___ctx0;
+		NullCheck(L_40);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_41 = L_40->get_L_2();
+		NullCheck(L_41);
+		int32_t L_42 = L_41->get_input_char_7();
+		NullCheck(L_39);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_39, (((int32_t)((uint16_t)L_42))), /*hidden argument*/NULL);
+		// ctx.NextState = 5;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_43 = ___ctx0;
+		NullCheck(L_43);
+		L_43->set_NextState_1(5);
+		// return true;
+		return (bool)1;
+	}
+
+IL_00f4:
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_44 = ___ctx0;
+		NullCheck(L_44);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_45 = L_44->get_L_2();
+		NullCheck(L_45);
+		StringBuilder_t * L_46 = L_45->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_47 = ___ctx0;
+		NullCheck(L_47);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_48 = L_47->get_L_2();
+		NullCheck(L_48);
+		int32_t L_49 = L_48->get_input_char_7();
+		NullCheck(L_46);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_46, (((int32_t)((uint16_t)L_49))), /*hidden argument*/NULL);
+		// ctx.NextState = 7;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_50 = ___ctx0;
+		NullCheck(L_50);
+		L_50->set_NextState_1(7);
+		// return true;
+		return (bool)1;
+	}
+
+IL_011a:
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_011c:
+	{
+		// while (ctx.L.GetChar ()) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_51 = ___ctx0;
+		NullCheck(L_51);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_52 = L_51->get_L_2();
+		NullCheck(L_52);
+		bool L_53 = Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_52, /*hidden argument*/NULL);
+		if (L_53)
+		{
+			goto IL_0005;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.Lexer::State4(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State4_m4C319EB53F3FC786CEF55AB12F235F0B9AB28EFE (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// if (ctx.L.input_char == ' ' ||
+		//     ctx.L.input_char >= '\t' && ctx.L.input_char <= '\r') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		if ((((int32_t)L_4) == ((int32_t)((int32_t)32))))
+		{
+			goto IL_0039;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_5 = ___ctx0;
+		NullCheck(L_5);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_6 = L_5->get_L_2();
+		NullCheck(L_6);
+		int32_t L_7 = L_6->get_input_char_7();
+		if ((((int32_t)L_7) < ((int32_t)((int32_t)9))))
+		{
+			goto IL_0049;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_8 = ___ctx0;
+		NullCheck(L_8);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_9 = L_8->get_L_2();
+		NullCheck(L_9);
+		int32_t L_10 = L_9->get_input_char_7();
+		if ((((int32_t)L_10) > ((int32_t)((int32_t)13))))
+		{
+			goto IL_0049;
+		}
+	}
+
+IL_0039:
+	{
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_11 = ___ctx0;
+		NullCheck(L_11);
+		L_11->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_12 = ___ctx0;
+		NullCheck(L_12);
+		L_12->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0049:
+	{
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_13 = ___ctx0;
+		NullCheck(L_13);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_14 = L_13->get_L_2();
+		NullCheck(L_14);
+		int32_t L_15 = L_14->get_input_char_7();
+		V_0 = L_15;
+		int32_t L_16 = V_0;
+		if ((((int32_t)L_16) > ((int32_t)((int32_t)69))))
+		{
+			goto IL_006b;
+		}
+	}
+	{
+		int32_t L_17 = V_0;
+		if ((((int32_t)L_17) == ((int32_t)((int32_t)44))))
+		{
+			goto IL_007a;
+		}
+	}
+	{
+		int32_t L_18 = V_0;
+		if ((((int32_t)L_18) == ((int32_t)((int32_t)46))))
+		{
+			goto IL_0095;
+		}
+	}
+	{
+		int32_t L_19 = V_0;
+		if ((((int32_t)L_19) == ((int32_t)((int32_t)69))))
+		{
+			goto IL_00bb;
+		}
+	}
+	{
+		goto IL_00e1;
+	}
+
+IL_006b:
+	{
+		int32_t L_20 = V_0;
+		if ((((int32_t)L_20) == ((int32_t)((int32_t)93))))
+		{
+			goto IL_007a;
+		}
+	}
+	{
+		int32_t L_21 = V_0;
+		if ((((int32_t)L_21) == ((int32_t)((int32_t)101))))
+		{
+			goto IL_00bb;
+		}
+	}
+	{
+		int32_t L_22 = V_0;
+		if ((!(((uint32_t)L_22) == ((uint32_t)((int32_t)125)))))
+		{
+			goto IL_00e1;
+		}
+	}
+
+IL_007a:
+	{
+		// ctx.L.UngetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_23 = ___ctx0;
+		NullCheck(L_23);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_24 = L_23->get_L_2();
+		NullCheck(L_24);
+		Lexer_UngetChar_m95445D04009EF33638A00FC0975AAF95FC33A530(L_24, /*hidden argument*/NULL);
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_25 = ___ctx0;
+		NullCheck(L_25);
+		L_25->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_26 = ___ctx0;
+		NullCheck(L_26);
+		L_26->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0095:
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_27 = ___ctx0;
+		NullCheck(L_27);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_28 = L_27->get_L_2();
+		NullCheck(L_28);
+		StringBuilder_t * L_29 = L_28->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_30 = ___ctx0;
+		NullCheck(L_30);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_31 = L_30->get_L_2();
+		NullCheck(L_31);
+		int32_t L_32 = L_31->get_input_char_7();
+		NullCheck(L_29);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_29, (((int32_t)((uint16_t)L_32))), /*hidden argument*/NULL);
+		// ctx.NextState = 5;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_33 = ___ctx0;
+		NullCheck(L_33);
+		L_33->set_NextState_1(5);
+		// return true;
+		return (bool)1;
+	}
+
+IL_00bb:
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_34 = ___ctx0;
+		NullCheck(L_34);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_35 = L_34->get_L_2();
+		NullCheck(L_35);
+		StringBuilder_t * L_36 = L_35->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_37 = ___ctx0;
+		NullCheck(L_37);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_38 = L_37->get_L_2();
+		NullCheck(L_38);
+		int32_t L_39 = L_38->get_input_char_7();
+		NullCheck(L_36);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_36, (((int32_t)((uint16_t)L_39))), /*hidden argument*/NULL);
+		// ctx.NextState = 7;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_40 = ___ctx0;
+		NullCheck(L_40);
+		L_40->set_NextState_1(7);
+		// return true;
+		return (bool)1;
+	}
+
+IL_00e1:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State5(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State5_m635DEE35E2129B1926EB4794B8CFDC11C609B1DF (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// if (ctx.L.input_char >= '0' && ctx.L.input_char <= '9') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		if ((((int32_t)L_4) < ((int32_t)((int32_t)48))))
+		{
+			goto IL_0050;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_5 = ___ctx0;
+		NullCheck(L_5);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_6 = L_5->get_L_2();
+		NullCheck(L_6);
+		int32_t L_7 = L_6->get_input_char_7();
+		if ((((int32_t)L_7) > ((int32_t)((int32_t)57))))
+		{
+			goto IL_0050;
+		}
+	}
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_8 = ___ctx0;
+		NullCheck(L_8);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_9 = L_8->get_L_2();
+		NullCheck(L_9);
+		StringBuilder_t * L_10 = L_9->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_11 = ___ctx0;
+		NullCheck(L_11);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_12 = L_11->get_L_2();
+		NullCheck(L_12);
+		int32_t L_13 = L_12->get_input_char_7();
+		NullCheck(L_10);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_10, (((int32_t)((uint16_t)L_13))), /*hidden argument*/NULL);
+		// ctx.NextState = 6;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_14 = ___ctx0;
+		NullCheck(L_14);
+		L_14->set_NextState_1(6);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0050:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State6(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State6_m54A7CDC90ED3B545F51C8C5EF49ED1C8A8BA5C56 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		goto IL_00f1;
+	}
+
+IL_0005:
+	{
+		// if (ctx.L.input_char >= '0' && ctx.L.input_char <= '9') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		int32_t L_2 = L_1->get_input_char_7();
+		if ((((int32_t)L_2) < ((int32_t)((int32_t)48))))
+		{
+			goto IL_0045;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_3 = ___ctx0;
+		NullCheck(L_3);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_4 = L_3->get_L_2();
+		NullCheck(L_4);
+		int32_t L_5 = L_4->get_input_char_7();
+		if ((((int32_t)L_5) > ((int32_t)((int32_t)57))))
+		{
+			goto IL_0045;
+		}
+	}
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_7 = L_6->get_L_2();
+		NullCheck(L_7);
+		StringBuilder_t * L_8 = L_7->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_9 = ___ctx0;
+		NullCheck(L_9);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_10 = L_9->get_L_2();
+		NullCheck(L_10);
+		int32_t L_11 = L_10->get_input_char_7();
+		NullCheck(L_8);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_8, (((int32_t)((uint16_t)L_11))), /*hidden argument*/NULL);
+		// continue;
+		goto IL_00f1;
+	}
+
+IL_0045:
+	{
+		// if (ctx.L.input_char == ' ' ||
+		//     ctx.L.input_char >= '\t' && ctx.L.input_char <= '\r') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_12 = ___ctx0;
+		NullCheck(L_12);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_13 = L_12->get_L_2();
+		NullCheck(L_13);
+		int32_t L_14 = L_13->get_input_char_7();
+		if ((((int32_t)L_14) == ((int32_t)((int32_t)32))))
+		{
+			goto IL_0072;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_15 = ___ctx0;
+		NullCheck(L_15);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_16 = L_15->get_L_2();
+		NullCheck(L_16);
+		int32_t L_17 = L_16->get_input_char_7();
+		if ((((int32_t)L_17) < ((int32_t)((int32_t)9))))
+		{
+			goto IL_0082;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_18 = ___ctx0;
+		NullCheck(L_18);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_19 = L_18->get_L_2();
+		NullCheck(L_19);
+		int32_t L_20 = L_19->get_input_char_7();
+		if ((((int32_t)L_20) > ((int32_t)((int32_t)13))))
+		{
+			goto IL_0082;
+		}
+	}
+
+IL_0072:
+	{
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_21 = ___ctx0;
+		NullCheck(L_21);
+		L_21->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_22 = ___ctx0;
+		NullCheck(L_22);
+		L_22->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0082:
+	{
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_23 = ___ctx0;
+		NullCheck(L_23);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_24 = L_23->get_L_2();
+		NullCheck(L_24);
+		int32_t L_25 = L_24->get_input_char_7();
+		V_0 = L_25;
+		int32_t L_26 = V_0;
+		if ((((int32_t)L_26) > ((int32_t)((int32_t)69))))
+		{
+			goto IL_009f;
+		}
+	}
+	{
+		int32_t L_27 = V_0;
+		if ((((int32_t)L_27) == ((int32_t)((int32_t)44))))
+		{
+			goto IL_00ae;
+		}
+	}
+	{
+		int32_t L_28 = V_0;
+		if ((((int32_t)L_28) == ((int32_t)((int32_t)69))))
+		{
+			goto IL_00c9;
+		}
+	}
+	{
+		goto IL_00ef;
+	}
+
+IL_009f:
+	{
+		int32_t L_29 = V_0;
+		if ((((int32_t)L_29) == ((int32_t)((int32_t)93))))
+		{
+			goto IL_00ae;
+		}
+	}
+	{
+		int32_t L_30 = V_0;
+		if ((((int32_t)L_30) == ((int32_t)((int32_t)101))))
+		{
+			goto IL_00c9;
+		}
+	}
+	{
+		int32_t L_31 = V_0;
+		if ((!(((uint32_t)L_31) == ((uint32_t)((int32_t)125)))))
+		{
+			goto IL_00ef;
+		}
+	}
+
+IL_00ae:
+	{
+		// ctx.L.UngetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_32 = ___ctx0;
+		NullCheck(L_32);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_33 = L_32->get_L_2();
+		NullCheck(L_33);
+		Lexer_UngetChar_m95445D04009EF33638A00FC0975AAF95FC33A530(L_33, /*hidden argument*/NULL);
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_34 = ___ctx0;
+		NullCheck(L_34);
+		L_34->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_35 = ___ctx0;
+		NullCheck(L_35);
+		L_35->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_00c9:
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_36 = ___ctx0;
+		NullCheck(L_36);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_37 = L_36->get_L_2();
+		NullCheck(L_37);
+		StringBuilder_t * L_38 = L_37->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_39 = ___ctx0;
+		NullCheck(L_39);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_40 = L_39->get_L_2();
+		NullCheck(L_40);
+		int32_t L_41 = L_40->get_input_char_7();
+		NullCheck(L_38);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_38, (((int32_t)((uint16_t)L_41))), /*hidden argument*/NULL);
+		// ctx.NextState = 7;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_42 = ___ctx0;
+		NullCheck(L_42);
+		L_42->set_NextState_1(7);
+		// return true;
+		return (bool)1;
+	}
+
+IL_00ef:
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_00f1:
+	{
+		// while (ctx.L.GetChar ()) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_43 = ___ctx0;
+		NullCheck(L_43);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_44 = L_43->get_L_2();
+		NullCheck(L_44);
+		bool L_45 = Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_44, /*hidden argument*/NULL);
+		if (L_45)
+		{
+			goto IL_0005;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.Lexer::State7(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State7_mAAABD1BC0248FBBA4540CE80731837248F5596EB (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// if (ctx.L.input_char >= '0' && ctx.L.input_char<= '9') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		if ((((int32_t)L_4) < ((int32_t)((int32_t)48))))
+		{
+			goto IL_0050;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_5 = ___ctx0;
+		NullCheck(L_5);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_6 = L_5->get_L_2();
+		NullCheck(L_6);
+		int32_t L_7 = L_6->get_input_char_7();
+		if ((((int32_t)L_7) > ((int32_t)((int32_t)57))))
+		{
+			goto IL_0050;
+		}
+	}
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_8 = ___ctx0;
+		NullCheck(L_8);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_9 = L_8->get_L_2();
+		NullCheck(L_9);
+		StringBuilder_t * L_10 = L_9->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_11 = ___ctx0;
+		NullCheck(L_11);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_12 = L_11->get_L_2();
+		NullCheck(L_12);
+		int32_t L_13 = L_12->get_input_char_7();
+		NullCheck(L_10);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_10, (((int32_t)((uint16_t)L_13))), /*hidden argument*/NULL);
+		// ctx.NextState = 8;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_14 = ___ctx0;
+		NullCheck(L_14);
+		L_14->set_NextState_1(8);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0050:
+	{
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_15 = ___ctx0;
+		NullCheck(L_15);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_16 = L_15->get_L_2();
+		NullCheck(L_16);
+		int32_t L_17 = L_16->get_input_char_7();
+		V_0 = L_17;
+		int32_t L_18 = V_0;
+		if ((((int32_t)L_18) == ((int32_t)((int32_t)43))))
+		{
+			goto IL_0066;
+		}
+	}
+	{
+		int32_t L_19 = V_0;
+		if ((!(((uint32_t)L_19) == ((uint32_t)((int32_t)45)))))
+		{
+			goto IL_008c;
+		}
+	}
+
+IL_0066:
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_20 = ___ctx0;
+		NullCheck(L_20);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_21 = L_20->get_L_2();
+		NullCheck(L_21);
+		StringBuilder_t * L_22 = L_21->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_23 = ___ctx0;
+		NullCheck(L_23);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_24 = L_23->get_L_2();
+		NullCheck(L_24);
+		int32_t L_25 = L_24->get_input_char_7();
+		NullCheck(L_22);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_22, (((int32_t)((uint16_t)L_25))), /*hidden argument*/NULL);
+		// ctx.NextState = 8;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_26 = ___ctx0;
+		NullCheck(L_26);
+		L_26->set_NextState_1(8);
+		// return true;
+		return (bool)1;
+	}
+
+IL_008c:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State8(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State8_mF75478B1A14406EFCBB983F1234F322BA5454D17 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		goto IL_00b7;
+	}
+
+IL_0005:
+	{
+		// if (ctx.L.input_char >= '0' && ctx.L.input_char<= '9') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		int32_t L_2 = L_1->get_input_char_7();
+		if ((((int32_t)L_2) < ((int32_t)((int32_t)48))))
+		{
+			goto IL_0042;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_3 = ___ctx0;
+		NullCheck(L_3);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_4 = L_3->get_L_2();
+		NullCheck(L_4);
+		int32_t L_5 = L_4->get_input_char_7();
+		if ((((int32_t)L_5) > ((int32_t)((int32_t)57))))
+		{
+			goto IL_0042;
+		}
+	}
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_7 = L_6->get_L_2();
+		NullCheck(L_7);
+		StringBuilder_t * L_8 = L_7->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_9 = ___ctx0;
+		NullCheck(L_9);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_10 = L_9->get_L_2();
+		NullCheck(L_10);
+		int32_t L_11 = L_10->get_input_char_7();
+		NullCheck(L_8);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_8, (((int32_t)((uint16_t)L_11))), /*hidden argument*/NULL);
+		// continue;
+		goto IL_00b7;
+	}
+
+IL_0042:
+	{
+		// if (ctx.L.input_char == ' ' ||
+		//     ctx.L.input_char >= '\t' && ctx.L.input_char<= '\r') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_12 = ___ctx0;
+		NullCheck(L_12);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_13 = L_12->get_L_2();
+		NullCheck(L_13);
+		int32_t L_14 = L_13->get_input_char_7();
+		if ((((int32_t)L_14) == ((int32_t)((int32_t)32))))
+		{
+			goto IL_006f;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_15 = ___ctx0;
+		NullCheck(L_15);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_16 = L_15->get_L_2();
+		NullCheck(L_16);
+		int32_t L_17 = L_16->get_input_char_7();
+		if ((((int32_t)L_17) < ((int32_t)((int32_t)9))))
+		{
+			goto IL_007f;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_18 = ___ctx0;
+		NullCheck(L_18);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_19 = L_18->get_L_2();
+		NullCheck(L_19);
+		int32_t L_20 = L_19->get_input_char_7();
+		if ((((int32_t)L_20) > ((int32_t)((int32_t)13))))
+		{
+			goto IL_007f;
+		}
+	}
+
+IL_006f:
+	{
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_21 = ___ctx0;
+		NullCheck(L_21);
+		L_21->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_22 = ___ctx0;
+		NullCheck(L_22);
+		L_22->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_007f:
+	{
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_23 = ___ctx0;
+		NullCheck(L_23);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_24 = L_23->get_L_2();
+		NullCheck(L_24);
+		int32_t L_25 = L_24->get_input_char_7();
+		V_0 = L_25;
+		int32_t L_26 = V_0;
+		if ((((int32_t)L_26) == ((int32_t)((int32_t)44))))
+		{
+			goto IL_009a;
+		}
+	}
+	{
+		int32_t L_27 = V_0;
+		if ((((int32_t)L_27) == ((int32_t)((int32_t)93))))
+		{
+			goto IL_009a;
+		}
+	}
+	{
+		int32_t L_28 = V_0;
+		if ((!(((uint32_t)L_28) == ((uint32_t)((int32_t)125)))))
+		{
+			goto IL_00b5;
+		}
+	}
+
+IL_009a:
+	{
+		// ctx.L.UngetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_29 = ___ctx0;
+		NullCheck(L_29);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_30 = L_29->get_L_2();
+		NullCheck(L_30);
+		Lexer_UngetChar_m95445D04009EF33638A00FC0975AAF95FC33A530(L_30, /*hidden argument*/NULL);
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_31 = ___ctx0;
+		NullCheck(L_31);
+		L_31->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_32 = ___ctx0;
+		NullCheck(L_32);
+		L_32->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_00b5:
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_00b7:
+	{
+		// while (ctx.L.GetChar ()) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_33 = ___ctx0;
+		NullCheck(L_33);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_34 = L_33->get_L_2();
+		NullCheck(L_34);
+		bool L_35 = Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_34, /*hidden argument*/NULL);
+		if (L_35)
+		{
+			goto IL_0005;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.Lexer::State9(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State9_m9C5EE9AFA2E3FC95886CC0A689E899C2F824E56E (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)114)))))
+		{
+			goto IL_0027;
+		}
+	}
+	{
+		// ctx.NextState = 10;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_NextState_1(((int32_t)10));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0027:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State10(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State10_m87D37C725796795538A2FB35CA69DA647F124ED0 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)117)))))
+		{
+			goto IL_0027;
+		}
+	}
+	{
+		// ctx.NextState = 11;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_NextState_1(((int32_t)11));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0027:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State11(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State11_mA51DA8E5146A19E09EF837ACE8C42FF9E83DC79F (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)101)))))
+		{
+			goto IL_002d;
+		}
+	}
+	{
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_7 = ___ctx0;
+		NullCheck(L_7);
+		L_7->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_002d:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State12(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State12_mAC7481CD302E7E7D9767F942A8783D79F8491E3A (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)97)))))
+		{
+			goto IL_0027;
+		}
+	}
+	{
+		// ctx.NextState = 13;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_NextState_1(((int32_t)13));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0027:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State13(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State13_m9446D3C54BB5A1BCAE717150E43F40E29BE89A5C (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)108)))))
+		{
+			goto IL_0027;
+		}
+	}
+	{
+		// ctx.NextState = 14;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_NextState_1(((int32_t)14));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0027:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State14(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State14_m0F18345A4689AA0F1B8C4ACC3200F086814F71BE (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)115)))))
+		{
+			goto IL_0027;
+		}
+	}
+	{
+		// ctx.NextState = 15;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_NextState_1(((int32_t)15));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0027:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State15(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State15_m0A0632130712CAA1C8547F9A0BADF0F54940FC1E (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)101)))))
+		{
+			goto IL_002d;
+		}
+	}
+	{
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_7 = ___ctx0;
+		NullCheck(L_7);
+		L_7->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_002d:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State16(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State16_m33105992A4E837A4F9ED27839056E4C71CB0E91E (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)117)))))
+		{
+			goto IL_0027;
+		}
+	}
+	{
+		// ctx.NextState = 17;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_NextState_1(((int32_t)17));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0027:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State17(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State17_mDA342C7135C39613548F10B353C56E9E5F985510 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)108)))))
+		{
+			goto IL_0027;
+		}
+	}
+	{
+		// ctx.NextState = 18;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_NextState_1(((int32_t)18));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0027:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State18(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State18_m4EF88FEC390B274B5E2146756C6160493EF012A6 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)108)))))
+		{
+			goto IL_002d;
+		}
+	}
+	{
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_7 = ___ctx0;
+		NullCheck(L_7);
+		L_7->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_002d:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State19(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State19_m9C7A38FF166ED09DA5FCF363211F43E8E70130B7 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		goto IL_0065;
+	}
+
+IL_0002:
+	{
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		int32_t L_2 = L_1->get_input_char_7();
+		V_0 = L_2;
+		int32_t L_3 = V_0;
+		if ((((int32_t)L_3) == ((int32_t)((int32_t)34))))
+		{
+			goto IL_001a;
+		}
+	}
+	{
+		int32_t L_4 = V_0;
+		if ((((int32_t)L_4) == ((int32_t)((int32_t)92))))
+		{
+			goto IL_0036;
+		}
+	}
+	{
+		goto IL_0048;
+	}
+
+IL_001a:
+	{
+		// ctx.L.UngetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_5 = ___ctx0;
+		NullCheck(L_5);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_6 = L_5->get_L_2();
+		NullCheck(L_6);
+		Lexer_UngetChar_m95445D04009EF33638A00FC0975AAF95FC33A530(L_6, /*hidden argument*/NULL);
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_7 = ___ctx0;
+		NullCheck(L_7);
+		L_7->set_Return_0((bool)1);
+		// ctx.NextState = 20;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_8 = ___ctx0;
+		NullCheck(L_8);
+		L_8->set_NextState_1(((int32_t)20));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0036:
+	{
+		// ctx.StateStack = 19;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_9 = ___ctx0;
+		NullCheck(L_9);
+		L_9->set_StateStack_3(((int32_t)19));
+		// ctx.NextState = 21;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_10 = ___ctx0;
+		NullCheck(L_10);
+		L_10->set_NextState_1(((int32_t)21));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0048:
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_11 = ___ctx0;
+		NullCheck(L_11);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_12 = L_11->get_L_2();
+		NullCheck(L_12);
+		StringBuilder_t * L_13 = L_12->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_14 = ___ctx0;
+		NullCheck(L_14);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_15 = L_14->get_L_2();
+		NullCheck(L_15);
+		int32_t L_16 = L_15->get_input_char_7();
+		NullCheck(L_13);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_13, (((int32_t)((uint16_t)L_16))), /*hidden argument*/NULL);
+	}
+
+IL_0065:
+	{
+		// while (ctx.L.GetChar ()) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_17 = ___ctx0;
+		NullCheck(L_17);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_18 = L_17->get_L_2();
+		NullCheck(L_18);
+		bool L_19 = Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_18, /*hidden argument*/NULL);
+		if (L_19)
+		{
+			goto IL_0002;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.Lexer::State20(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State20_mD5E5ACDEA2413A3FA202E45DD1834F7021745AA5 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)34)))))
+		{
+			goto IL_002d;
+		}
+	}
+	{
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_7 = ___ctx0;
+		NullCheck(L_7);
+		L_7->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_002d:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State21(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State21_mD2EED0253EC5A106BF0C67013EF8AF0CC24CB178 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Lexer_State21_mD2EED0253EC5A106BF0C67013EF8AF0CC24CB178_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((((int32_t)L_5) > ((int32_t)((int32_t)92))))
+		{
+			goto IL_003a;
+		}
+	}
+	{
+		int32_t L_6 = V_0;
+		if ((((int32_t)L_6) > ((int32_t)((int32_t)39))))
+		{
+			goto IL_002e;
+		}
+	}
+	{
+		int32_t L_7 = V_0;
+		if ((((int32_t)L_7) == ((int32_t)((int32_t)34))))
+		{
+			goto IL_0075;
+		}
+	}
+	{
+		int32_t L_8 = V_0;
+		if ((((int32_t)L_8) == ((int32_t)((int32_t)39))))
+		{
+			goto IL_0075;
+		}
+	}
+	{
+		goto IL_00a4;
+	}
+
+IL_002e:
+	{
+		int32_t L_9 = V_0;
+		if ((((int32_t)L_9) == ((int32_t)((int32_t)47))))
+		{
+			goto IL_0075;
+		}
+	}
+	{
+		int32_t L_10 = V_0;
+		if ((((int32_t)L_10) == ((int32_t)((int32_t)92))))
+		{
+			goto IL_0075;
+		}
+	}
+	{
+		goto IL_00a4;
+	}
+
+IL_003a:
+	{
+		int32_t L_11 = V_0;
+		if ((((int32_t)L_11) > ((int32_t)((int32_t)102))))
+		{
+			goto IL_004b;
+		}
+	}
+	{
+		int32_t L_12 = V_0;
+		if ((((int32_t)L_12) == ((int32_t)((int32_t)98))))
+		{
+			goto IL_0075;
+		}
+	}
+	{
+		int32_t L_13 = V_0;
+		if ((((int32_t)L_13) == ((int32_t)((int32_t)102))))
+		{
+			goto IL_0075;
+		}
+	}
+	{
+		goto IL_00a4;
+	}
+
+IL_004b:
+	{
+		int32_t L_14 = V_0;
+		if ((((int32_t)L_14) == ((int32_t)((int32_t)110))))
+		{
+			goto IL_0075;
+		}
+	}
+	{
+		int32_t L_15 = V_0;
+		switch (((int32_t)il2cpp_codegen_subtract((int32_t)L_15, (int32_t)((int32_t)114))))
+		{
+			case 0:
+			{
+				goto IL_0075;
+			}
+			case 1:
+			{
+				goto IL_00a4;
+			}
+			case 2:
+			{
+				goto IL_0075;
+			}
+			case 3:
+			{
+				goto IL_006b;
+			}
+		}
+	}
+	{
+		goto IL_00a4;
+	}
+
+IL_006b:
+	{
+		// ctx.NextState = 22;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_16 = ___ctx0;
+		NullCheck(L_16);
+		L_16->set_NextState_1(((int32_t)22));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0075:
+	{
+		// ctx.L.string_buffer.Append (
+		//     ProcessEscChar (ctx.L.input_char));
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_17 = ___ctx0;
+		NullCheck(L_17);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_18 = L_17->get_L_2();
+		NullCheck(L_18);
+		StringBuilder_t * L_19 = L_18->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_20 = ___ctx0;
+		NullCheck(L_20);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_21 = L_20->get_L_2();
+		NullCheck(L_21);
+		int32_t L_22 = L_21->get_input_char_7();
+		IL2CPP_RUNTIME_CLASS_INIT(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_il2cpp_TypeInfo_var);
+		Il2CppChar L_23 = Lexer_ProcessEscChar_m1E41C09CA18AB0BA287C623F7875DE7395FA11AF(L_22, /*hidden argument*/NULL);
+		NullCheck(L_19);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_19, L_23, /*hidden argument*/NULL);
+		// ctx.NextState = ctx.StateStack;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_24 = ___ctx0;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_25 = ___ctx0;
+		NullCheck(L_25);
+		int32_t L_26 = L_25->get_StateStack_3();
+		NullCheck(L_24);
+		L_24->set_NextState_1(L_26);
+		// return true;
+		return (bool)1;
+	}
+
+IL_00a4:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State22(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State22_mFE04D5383369692EDED79FF2102508953AD558F3 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Lexer_State22_mFE04D5383369692EDED79FF2102508953AD558F3_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	int32_t V_0 = 0;
+	int32_t V_1 = 0;
+	{
+		// int counter = 0;
+		V_0 = 0;
+		// int mult    = 4096;
+		V_1 = ((int32_t)4096);
+		// ctx.L.unichar = 0;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		L_1->set_unichar_13(0);
+		goto IL_00d5;
+	}
+
+IL_0019:
+	{
+		// if (ctx.L.input_char >= '0' && ctx.L.input_char <= '9' ||
+		//     ctx.L.input_char >= 'A' && ctx.L.input_char <= 'F' ||
+		//     ctx.L.input_char >= 'a' && ctx.L.input_char <= 'f') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		if ((((int32_t)L_4) < ((int32_t)((int32_t)48))))
+		{
+			goto IL_0037;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_5 = ___ctx0;
+		NullCheck(L_5);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_6 = L_5->get_L_2();
+		NullCheck(L_6);
+		int32_t L_7 = L_6->get_input_char_7();
+		if ((((int32_t)L_7) <= ((int32_t)((int32_t)57))))
+		{
+			goto IL_0073;
+		}
+	}
+
+IL_0037:
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_8 = ___ctx0;
+		NullCheck(L_8);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_9 = L_8->get_L_2();
+		NullCheck(L_9);
+		int32_t L_10 = L_9->get_input_char_7();
+		if ((((int32_t)L_10) < ((int32_t)((int32_t)65))))
+		{
+			goto IL_0055;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_11 = ___ctx0;
+		NullCheck(L_11);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_12 = L_11->get_L_2();
+		NullCheck(L_12);
+		int32_t L_13 = L_12->get_input_char_7();
+		if ((((int32_t)L_13) <= ((int32_t)((int32_t)70))))
+		{
+			goto IL_0073;
+		}
+	}
+
+IL_0055:
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_14 = ___ctx0;
+		NullCheck(L_14);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_15 = L_14->get_L_2();
+		NullCheck(L_15);
+		int32_t L_16 = L_15->get_input_char_7();
+		if ((((int32_t)L_16) < ((int32_t)((int32_t)97))))
+		{
+			goto IL_00d3;
+		}
+	}
+	{
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_17 = ___ctx0;
+		NullCheck(L_17);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_18 = L_17->get_L_2();
+		NullCheck(L_18);
+		int32_t L_19 = L_18->get_input_char_7();
+		if ((((int32_t)L_19) > ((int32_t)((int32_t)102))))
+		{
+			goto IL_00d3;
+		}
+	}
+
+IL_0073:
+	{
+		// ctx.L.unichar += HexValue (ctx.L.input_char) * mult;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_20 = ___ctx0;
+		NullCheck(L_20);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_21 = L_20->get_L_2();
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_22 = L_21;
+		NullCheck(L_22);
+		int32_t L_23 = L_22->get_unichar_13();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_24 = ___ctx0;
+		NullCheck(L_24);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_25 = L_24->get_L_2();
+		NullCheck(L_25);
+		int32_t L_26 = L_25->get_input_char_7();
+		IL2CPP_RUNTIME_CLASS_INIT(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_il2cpp_TypeInfo_var);
+		int32_t L_27 = Lexer_HexValue_m3BD1D6597EA422CEB4A920D1508AFCFB2EBFB38C(L_26, /*hidden argument*/NULL);
+		int32_t L_28 = V_1;
+		NullCheck(L_22);
+		L_22->set_unichar_13(((int32_t)il2cpp_codegen_add((int32_t)L_23, (int32_t)((int32_t)il2cpp_codegen_multiply((int32_t)L_27, (int32_t)L_28)))));
+		// counter++;
+		int32_t L_29 = V_0;
+		V_0 = ((int32_t)il2cpp_codegen_add((int32_t)L_29, (int32_t)1));
+		// mult /= 16;
+		int32_t L_30 = V_1;
+		V_1 = ((int32_t)((int32_t)L_30/(int32_t)((int32_t)16)));
+		// if (counter == 4) {
+		int32_t L_31 = V_0;
+		if ((!(((uint32_t)L_31) == ((uint32_t)4))))
+		{
+			goto IL_00d5;
+		}
+	}
+	{
+		// ctx.L.string_buffer.Append (
+		//     Convert.ToChar (ctx.L.unichar));
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_32 = ___ctx0;
+		NullCheck(L_32);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_33 = L_32->get_L_2();
+		NullCheck(L_33);
+		StringBuilder_t * L_34 = L_33->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_35 = ___ctx0;
+		NullCheck(L_35);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_36 = L_35->get_L_2();
+		NullCheck(L_36);
+		int32_t L_37 = L_36->get_unichar_13();
+		IL2CPP_RUNTIME_CLASS_INIT(Convert_t1C7A851BFB2F0782FD7F72F6AA1DCBB7B53A9C7E_il2cpp_TypeInfo_var);
+		Il2CppChar L_38 = Convert_ToChar_m5BD134B72978B879B81A824DFAC8FF29F5300245(L_37, /*hidden argument*/NULL);
+		NullCheck(L_34);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_34, L_38, /*hidden argument*/NULL);
+		// ctx.NextState = ctx.StateStack;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_39 = ___ctx0;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_40 = ___ctx0;
+		NullCheck(L_40);
+		int32_t L_41 = L_40->get_StateStack_3();
+		NullCheck(L_39);
+		L_39->set_NextState_1(L_41);
+		// return true;
+		return (bool)1;
+	}
+
+IL_00d3:
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_00d5:
+	{
+		// while (ctx.L.GetChar ()) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_42 = ___ctx0;
+		NullCheck(L_42);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_43 = L_42->get_L_2();
+		NullCheck(L_43);
+		bool L_44 = Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_43, /*hidden argument*/NULL);
+		if (L_44)
+		{
+			goto IL_0019;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.Lexer::State23(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State23_m59C5B6A6B00C7CAECDE8D2D3511BBBCE5943D572 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		goto IL_0065;
+	}
+
+IL_0002:
+	{
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		int32_t L_2 = L_1->get_input_char_7();
+		V_0 = L_2;
+		int32_t L_3 = V_0;
+		if ((((int32_t)L_3) == ((int32_t)((int32_t)39))))
+		{
+			goto IL_001a;
+		}
+	}
+	{
+		int32_t L_4 = V_0;
+		if ((((int32_t)L_4) == ((int32_t)((int32_t)92))))
+		{
+			goto IL_0036;
+		}
+	}
+	{
+		goto IL_0048;
+	}
+
+IL_001a:
+	{
+		// ctx.L.UngetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_5 = ___ctx0;
+		NullCheck(L_5);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_6 = L_5->get_L_2();
+		NullCheck(L_6);
+		Lexer_UngetChar_m95445D04009EF33638A00FC0975AAF95FC33A530(L_6, /*hidden argument*/NULL);
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_7 = ___ctx0;
+		NullCheck(L_7);
+		L_7->set_Return_0((bool)1);
+		// ctx.NextState = 24;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_8 = ___ctx0;
+		NullCheck(L_8);
+		L_8->set_NextState_1(((int32_t)24));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0036:
+	{
+		// ctx.StateStack = 23;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_9 = ___ctx0;
+		NullCheck(L_9);
+		L_9->set_StateStack_3(((int32_t)23));
+		// ctx.NextState = 21;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_10 = ___ctx0;
+		NullCheck(L_10);
+		L_10->set_NextState_1(((int32_t)21));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0048:
+	{
+		// ctx.L.string_buffer.Append ((char) ctx.L.input_char);
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_11 = ___ctx0;
+		NullCheck(L_11);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_12 = L_11->get_L_2();
+		NullCheck(L_12);
+		StringBuilder_t * L_13 = L_12->get_string_buffer_10();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_14 = ___ctx0;
+		NullCheck(L_14);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_15 = L_14->get_L_2();
+		NullCheck(L_15);
+		int32_t L_16 = L_15->get_input_char_7();
+		NullCheck(L_13);
+		StringBuilder_Append_m05C12F58ADC2D807613A9301DF438CB3CD09B75A(L_13, (((int32_t)((uint16_t)L_16))), /*hidden argument*/NULL);
+	}
+
+IL_0065:
+	{
+		// while (ctx.L.GetChar ()) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_17 = ___ctx0;
+		NullCheck(L_17);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_18 = L_17->get_L_2();
+		NullCheck(L_18);
+		bool L_19 = Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_18, /*hidden argument*/NULL);
+		if (L_19)
+		{
+			goto IL_0002;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.Lexer::State24(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State24_m3F1D3E414D20D160D91257A140F623E23A0700C3 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)39)))))
+		{
+			goto IL_003a;
+		}
+	}
+	{
+		// ctx.L.input_char = '"';
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_7 = L_6->get_L_2();
+		NullCheck(L_7);
+		L_7->set_input_char_7(((int32_t)34));
+		// ctx.Return = true;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_8 = ___ctx0;
+		NullCheck(L_8);
+		L_8->set_Return_0((bool)1);
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_9 = ___ctx0;
+		NullCheck(L_9);
+		L_9->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_003a:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State25(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State25_m7F3118190C5EEB6FF89788D1E5BE57D740D73D72 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// ctx.L.GetChar ();
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_1, /*hidden argument*/NULL);
+		// switch (ctx.L.input_char) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_2 = ___ctx0;
+		NullCheck(L_2);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_3 = L_2->get_L_2();
+		NullCheck(L_3);
+		int32_t L_4 = L_3->get_input_char_7();
+		V_0 = L_4;
+		int32_t L_5 = V_0;
+		if ((((int32_t)L_5) == ((int32_t)((int32_t)42))))
+		{
+			goto IL_0024;
+		}
+	}
+	{
+		int32_t L_6 = V_0;
+		if ((((int32_t)L_6) == ((int32_t)((int32_t)47))))
+		{
+			goto IL_002e;
+		}
+	}
+	{
+		goto IL_0038;
+	}
+
+IL_0024:
+	{
+		// ctx.NextState = 27;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_7 = ___ctx0;
+		NullCheck(L_7);
+		L_7->set_NextState_1(((int32_t)27));
+		// return true;
+		return (bool)1;
+	}
+
+IL_002e:
+	{
+		// ctx.NextState = 26;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_8 = ___ctx0;
+		NullCheck(L_8);
+		L_8->set_NextState_1(((int32_t)26));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0038:
+	{
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Boolean LitJson.Lexer::State26(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State26_mE2806B1C4C804E38E8E00DEE0E654ABBB556EFB0 (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	{
+		goto IL_001a;
+	}
+
+IL_0002:
+	{
+		// if (ctx.L.input_char == '\n') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		int32_t L_2 = L_1->get_input_char_7();
+		if ((!(((uint32_t)L_2) == ((uint32_t)((int32_t)10)))))
+		{
+			goto IL_001a;
+		}
+	}
+	{
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_3 = ___ctx0;
+		NullCheck(L_3);
+		L_3->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_001a:
+	{
+		// while (ctx.L.GetChar ()) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_4 = ___ctx0;
+		NullCheck(L_4);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_5 = L_4->get_L_2();
+		NullCheck(L_5);
+		bool L_6 = Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_5, /*hidden argument*/NULL);
+		if (L_6)
+		{
+			goto IL_0002;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.Lexer::State27(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State27_m665133737690BD67AE9E5B682A6A104F2F5D3B0A (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	{
+		goto IL_001b;
+	}
+
+IL_0002:
+	{
+		// if (ctx.L.input_char == '*') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		int32_t L_2 = L_1->get_input_char_7();
+		if ((!(((uint32_t)L_2) == ((uint32_t)((int32_t)42)))))
+		{
+			goto IL_001b;
+		}
+	}
+	{
+		// ctx.NextState = 28;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_3 = ___ctx0;
+		NullCheck(L_3);
+		L_3->set_NextState_1(((int32_t)28));
+		// return true;
+		return (bool)1;
+	}
+
+IL_001b:
+	{
+		// while (ctx.L.GetChar ()) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_4 = ___ctx0;
+		NullCheck(L_4);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_5 = L_4->get_L_2();
+		NullCheck(L_5);
+		bool L_6 = Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_5, /*hidden argument*/NULL);
+		if (L_6)
+		{
+			goto IL_0002;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.Lexer::State28(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_State28_m148240B8596AD1BAF48D2F7434C8697AC27001FE (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	{
+		goto IL_0033;
+	}
+
+IL_0002:
+	{
+		// if (ctx.L.input_char == '*')
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = ___ctx0;
+		NullCheck(L_0);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_1 = L_0->get_L_2();
+		NullCheck(L_1);
+		int32_t L_2 = L_1->get_input_char_7();
+		if ((((int32_t)L_2) == ((int32_t)((int32_t)42))))
+		{
+			goto IL_0033;
+		}
+	}
+	{
+		// if (ctx.L.input_char == '/') {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_3 = ___ctx0;
+		NullCheck(L_3);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_4 = L_3->get_L_2();
+		NullCheck(L_4);
+		int32_t L_5 = L_4->get_input_char_7();
+		if ((!(((uint32_t)L_5) == ((uint32_t)((int32_t)47)))))
+		{
+			goto IL_0029;
+		}
+	}
+	{
+		// ctx.NextState = 1;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_6 = ___ctx0;
+		NullCheck(L_6);
+		L_6->set_NextState_1(1);
+		// return true;
+		return (bool)1;
+	}
+
+IL_0029:
+	{
+		// ctx.NextState = 27;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_7 = ___ctx0;
+		NullCheck(L_7);
+		L_7->set_NextState_1(((int32_t)27));
+		// return true;
+		return (bool)1;
+	}
+
+IL_0033:
+	{
+		// while (ctx.L.GetChar ()) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_8 = ___ctx0;
+		NullCheck(L_8);
+		Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * L_9 = L_8->get_L_2();
+		NullCheck(L_9);
+		bool L_10 = Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C(L_9, /*hidden argument*/NULL);
+		if (L_10)
+		{
+			goto IL_0002;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+}
+// System.Boolean LitJson.Lexer::GetChar()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_GetChar_m452E77A4F0CFA3BD4798CA97D772BF306F0B227C (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	int32_t V_0 = 0;
+	{
+		// if ((input_char = NextChar ()) != -1)
+		int32_t L_0 = Lexer_NextChar_m5485D6896370DC6686B178208CC1ED463A9BDE1E(__this, /*hidden argument*/NULL);
+		int32_t L_1 = L_0;
+		V_0 = L_1;
+		__this->set_input_char_7(L_1);
+		int32_t L_2 = V_0;
+		if ((((int32_t)L_2) == ((int32_t)(-1))))
+		{
+			goto IL_0014;
+		}
+	}
+	{
+		// return true;
+		return (bool)1;
+	}
+
+IL_0014:
+	{
+		// end_of_input = true;
+		__this->set_end_of_input_4((bool)1);
+		// return false;
+		return (bool)0;
+	}
+}
+// System.Int32 LitJson.Lexer::NextChar()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Lexer_NextChar_m5485D6896370DC6686B178208CC1ED463A9BDE1E (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// if (input_buffer != 0) {
+		int32_t L_0 = __this->get_input_buffer_6();
+		if (!L_0)
+		{
+			goto IL_0016;
+		}
+	}
+	{
+		// int tmp = input_buffer;
+		int32_t L_1 = __this->get_input_buffer_6();
+		// input_buffer = 0;
+		__this->set_input_buffer_6(0);
+		// return tmp;
+		return L_1;
+	}
+
+IL_0016:
+	{
+		// return reader.Read ();
+		TextReader_t7DF8314B601D202ECFEDF623093A87BFDAB58D0A * L_2 = __this->get_reader_8();
+		NullCheck(L_2);
+		int32_t L_3 = VirtFuncInvoker0< int32_t >::Invoke(9 /* System.Int32 System.IO.TextReader::Read() */, L_2);
+		return L_3;
+	}
+}
+// System.Boolean LitJson.Lexer::NextToken()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Lexer_NextToken_m97D43E98AB1F5CE061A048C02C73E5E17AC375EB (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Lexer_NextToken_m97D43E98AB1F5CE061A048C02C73E5E17AC375EB_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// fsm_context.Return = false;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_0 = __this->get_fsm_context_5();
+		NullCheck(L_0);
+		L_0->set_Return_0((bool)0);
+	}
+
+IL_000c:
+	{
+		// handler = fsm_handler_table[state - 1];
+		IL2CPP_RUNTIME_CLASS_INIT(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_il2cpp_TypeInfo_var);
+		StateHandlerU5BU5D_tA51EBF27E5710BFF78FEDD90D73B5054A710290A* L_1 = ((Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_StaticFields*)il2cpp_codegen_static_fields_for(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_il2cpp_TypeInfo_var))->get_fsm_handler_table_1();
+		int32_t L_2 = __this->get_state_9();
+		NullCheck(L_1);
+		int32_t L_3 = ((int32_t)il2cpp_codegen_subtract((int32_t)L_2, (int32_t)1));
+		StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * L_4 = (L_1)->GetAt(static_cast<il2cpp_array_size_t>(L_3));
+		// if (! handler (fsm_context))
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_5 = __this->get_fsm_context_5();
+		NullCheck(L_4);
+		bool L_6 = StateHandler_Invoke_mAE0F5751A88510B8803EB6BE237E1604391BB955(L_4, L_5, /*hidden argument*/NULL);
+		if (L_6)
+		{
+			goto IL_0033;
+		}
+	}
+	{
+		// throw new JsonException (input_char);
+		int32_t L_7 = __this->get_input_char_7();
+		JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 * L_8 = (JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5 *)il2cpp_codegen_object_new(JsonException_t87A9685E7B517F6E946D1749E85A26340B5C90A5_il2cpp_TypeInfo_var);
+		JsonException__ctor_m85AD32DD7C4A3D93EA0E5F2DFBEC3465E0D5E85D(L_8, L_7, /*hidden argument*/NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_8, Lexer_NextToken_m97D43E98AB1F5CE061A048C02C73E5E17AC375EB_RuntimeMethod_var);
+	}
+
+IL_0033:
+	{
+		// if (end_of_input)
+		bool L_9 = __this->get_end_of_input_4();
+		if (!L_9)
+		{
+			goto IL_003d;
+		}
+	}
+	{
+		// return false;
+		return (bool)0;
+	}
+
+IL_003d:
+	{
+		// if (fsm_context.Return) {
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_10 = __this->get_fsm_context_5();
+		NullCheck(L_10);
+		bool L_11 = L_10->get_Return_0();
+		if (!L_11)
+		{
+			goto IL_00b3;
+		}
+	}
+	{
+		// string_value = string_buffer.ToString ();
+		StringBuilder_t * L_12 = __this->get_string_buffer_10();
+		NullCheck(L_12);
+		String_t* L_13 = VirtFuncInvoker0< String_t* >::Invoke(3 /* System.String System.Object::ToString() */, L_12);
+		__this->set_string_value_11(L_13);
+		// string_buffer.Remove (0, string_buffer.Length);
+		StringBuilder_t * L_14 = __this->get_string_buffer_10();
+		StringBuilder_t * L_15 = __this->get_string_buffer_10();
+		NullCheck(L_15);
+		int32_t L_16 = StringBuilder_get_Length_m44BCD2BF32D45E9376761FF33AA429BFBD902F07(L_15, /*hidden argument*/NULL);
+		NullCheck(L_14);
+		StringBuilder_Remove_m5DA9C1C4D056FA61B8923BE85E6BFF44B14A24F9(L_14, 0, L_16, /*hidden argument*/NULL);
+		// token = fsm_return_table[state - 1];
+		IL2CPP_RUNTIME_CLASS_INIT(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_il2cpp_TypeInfo_var);
+		Int32U5BU5D_t2B9E4FDDDB9F0A00EC0AC631BA2DA915EB1ECF83* L_17 = ((Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_StaticFields*)il2cpp_codegen_static_fields_for(Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C_il2cpp_TypeInfo_var))->get_fsm_return_table_0();
+		int32_t L_18 = __this->get_state_9();
+		NullCheck(L_17);
+		int32_t L_19 = ((int32_t)il2cpp_codegen_subtract((int32_t)L_18, (int32_t)1));
+		int32_t L_20 = (L_17)->GetAt(static_cast<il2cpp_array_size_t>(L_19));
+		__this->set_token_12(L_20);
+		// if (token == (int) ParserToken.Char)
+		int32_t L_21 = __this->get_token_12();
+		if ((!(((uint32_t)L_21) == ((uint32_t)((int32_t)65542)))))
+		{
+			goto IL_00a0;
+		}
+	}
+	{
+		// token = input_char;
+		int32_t L_22 = __this->get_input_char_7();
+		__this->set_token_12(L_22);
+	}
+
+IL_00a0:
+	{
+		// state = fsm_context.NextState;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_23 = __this->get_fsm_context_5();
+		NullCheck(L_23);
+		int32_t L_24 = L_23->get_NextState_1();
+		__this->set_state_9(L_24);
+		// return true;
+		return (bool)1;
+	}
+
+IL_00b3:
+	{
+		// state = fsm_context.NextState;
+		FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * L_25 = __this->get_fsm_context_5();
+		NullCheck(L_25);
+		int32_t L_26 = L_25->get_NextState_1();
+		__this->set_state_9(L_26);
+		// while (true) {
+		goto IL_000c;
+	}
+}
+// System.Void LitJson.Lexer::UngetChar()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Lexer_UngetChar_m95445D04009EF33638A00FC0975AAF95FC33A530 (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// input_buffer = input_char;
+		int32_t L_0 = __this->get_input_char_7();
+		__this->set_input_buffer_6(L_0);
+		// }
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Void LitJson.Lexer_StateHandler::.ctor(System.Object,System.IntPtr)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StateHandler__ctor_m69E845AE784FA76D9B385D288423A52FC9A46F95 (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * __this, RuntimeObject * ___object0, intptr_t ___method1, const RuntimeMethod* method)
+{
+	__this->set_method_ptr_0(il2cpp_codegen_get_method_pointer((RuntimeMethod*)___method1));
+	__this->set_method_3(___method1);
+	__this->set_m_target_2(___object0);
+}
+// System.Boolean LitJson.Lexer_StateHandler::Invoke(LitJson.FsmContext)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool StateHandler_Invoke_mAE0F5751A88510B8803EB6BE237E1604391BB955 (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * __this, FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, const RuntimeMethod* method)
+{
+	bool result = false;
+	DelegateU5BU5D_tDFCDEE2A6322F96C0FE49AF47E9ADB8C4B294E86* delegateArrayToInvoke = __this->get_delegates_11();
+	Delegate_t** delegatesToInvoke;
+	il2cpp_array_size_t length;
+	if (delegateArrayToInvoke != NULL)
+	{
+		length = delegateArrayToInvoke->max_length;
+		delegatesToInvoke = reinterpret_cast<Delegate_t**>(delegateArrayToInvoke->GetAddressAtUnchecked(0));
+	}
+	else
+	{
+		length = 1;
+		delegatesToInvoke = reinterpret_cast<Delegate_t**>(&__this);
+	}
+
+	for (il2cpp_array_size_t i = 0; i < length; i++)
+	{
+		Delegate_t* currentDelegate = delegatesToInvoke[i];
+		Il2CppMethodPointer targetMethodPointer = currentDelegate->get_method_ptr_0();
+		RuntimeObject* targetThis = currentDelegate->get_m_target_2();
+		RuntimeMethod* targetMethod = (RuntimeMethod*)(currentDelegate->get_method_3());
+		if (!il2cpp_codegen_method_is_virtual(targetMethod))
+		{
+			il2cpp_codegen_raise_execution_engine_exception_if_method_is_not_found(targetMethod);
+		}
+		bool ___methodIsStatic = MethodIsStatic(targetMethod);
+		int ___parameterCount = il2cpp_codegen_method_parameter_count(targetMethod);
+		if (___methodIsStatic)
+		{
+			if (___parameterCount == 1)
+			{
+				// open
+				typedef bool (*FunctionPointerType) (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E *, const RuntimeMethod*);
+				result = ((FunctionPointerType)targetMethodPointer)(___ctx0, targetMethod);
+			}
+			else
+			{
+				// closed
+				typedef bool (*FunctionPointerType) (void*, FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E *, const RuntimeMethod*);
+				result = ((FunctionPointerType)targetMethodPointer)(targetThis, ___ctx0, targetMethod);
+			}
+		}
+		else if (___parameterCount != 1)
+		{
+			// open
+			if (il2cpp_codegen_method_is_virtual(targetMethod) && il2cpp_codegen_delegate_has_invoker((Il2CppDelegate*)__this))
+			{
+				if (il2cpp_codegen_method_is_generic_instance(targetMethod))
+				{
+					if (il2cpp_codegen_method_is_interface_method(targetMethod))
+						result = GenericInterfaceFuncInvoker0< bool >::Invoke(targetMethod, ___ctx0);
+					else
+						result = GenericVirtFuncInvoker0< bool >::Invoke(targetMethod, ___ctx0);
+				}
+				else
+				{
+					if (il2cpp_codegen_method_is_interface_method(targetMethod))
+						result = InterfaceFuncInvoker0< bool >::Invoke(il2cpp_codegen_method_get_slot(targetMethod), il2cpp_codegen_method_get_declaring_type(targetMethod), ___ctx0);
+					else
+						result = VirtFuncInvoker0< bool >::Invoke(il2cpp_codegen_method_get_slot(targetMethod), ___ctx0);
+				}
+			}
+			else
+			{
+				typedef bool (*FunctionPointerType) (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E *, const RuntimeMethod*);
+				result = ((FunctionPointerType)targetMethodPointer)(___ctx0, targetMethod);
+			}
+		}
+		else
+		{
+			// closed
+			if (targetThis != NULL && il2cpp_codegen_method_is_virtual(targetMethod) && !il2cpp_codegen_object_is_of_sealed_type(targetThis) && il2cpp_codegen_delegate_has_invoker((Il2CppDelegate*)__this))
+			{
+				if (il2cpp_codegen_method_is_generic_instance(targetMethod))
+				{
+					if (il2cpp_codegen_method_is_interface_method(targetMethod))
+						result = GenericInterfaceFuncInvoker1< bool, FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * >::Invoke(targetMethod, targetThis, ___ctx0);
+					else
+						result = GenericVirtFuncInvoker1< bool, FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * >::Invoke(targetMethod, targetThis, ___ctx0);
+				}
+				else
+				{
+					if (il2cpp_codegen_method_is_interface_method(targetMethod))
+						result = InterfaceFuncInvoker1< bool, FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * >::Invoke(il2cpp_codegen_method_get_slot(targetMethod), il2cpp_codegen_method_get_declaring_type(targetMethod), targetThis, ___ctx0);
+					else
+						result = VirtFuncInvoker1< bool, FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * >::Invoke(il2cpp_codegen_method_get_slot(targetMethod), targetThis, ___ctx0);
+				}
+			}
+			else
+			{
+				if (targetThis == NULL && il2cpp_codegen_class_is_value_type(il2cpp_codegen_method_get_declaring_type(targetMethod)))
+				{
+					typedef bool (*FunctionPointerType) (RuntimeObject*, const RuntimeMethod*);
+					result = ((FunctionPointerType)targetMethodPointer)((reinterpret_cast<RuntimeObject*>(___ctx0) - 1), targetMethod);
+				}
+				if (targetThis == NULL)
+				{
+					typedef bool (*FunctionPointerType) (FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E *, const RuntimeMethod*);
+					result = ((FunctionPointerType)targetMethodPointer)(___ctx0, targetMethod);
+				}
+				else
+				{
+					typedef bool (*FunctionPointerType) (void*, FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E *, const RuntimeMethod*);
+					result = ((FunctionPointerType)targetMethodPointer)(targetThis, ___ctx0, targetMethod);
+				}
+			}
+		}
+	}
+	return result;
+}
+// System.IAsyncResult LitJson.Lexer_StateHandler::BeginInvoke(LitJson.FsmContext,System.AsyncCallback,System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* StateHandler_BeginInvoke_mD55EF25635829D39EA6CDF7696F51A02F3400266 (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * __this, FsmContext_t98AFE366C50A432012F0F10A1AECB058D222DB9E * ___ctx0, AsyncCallback_t3F3DA3BEDAEE81DD1D24125DF8EB30E85EE14DA4 * ___callback1, RuntimeObject * ___object2, const RuntimeMethod* method)
+{
+	void *__d_args[2] = {0};
+	__d_args[0] = ___ctx0;
+	return (RuntimeObject*)il2cpp_codegen_delegate_begin_invoke((RuntimeDelegate*)__this, __d_args, (RuntimeDelegate*)___callback1, (RuntimeObject*)___object2);
+}
+// System.Boolean LitJson.Lexer_StateHandler::EndInvoke(System.IAsyncResult)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool StateHandler_EndInvoke_mB3A15783D2E00161156DB0396E0F256E49FF7DB4 (StateHandler_t31B2C651889A9EBF7B72D4E34E4FC34B6D9D5D8F * __this, RuntimeObject* ___result0, const RuntimeMethod* method)
+{
+	RuntimeObject *__result = il2cpp_codegen_delegate_end_invoke((Il2CppAsyncResult*) ___result0, 0);
+	return *(bool*)UnBox ((RuntimeObject*)__result);
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Conversion methods for marshalling of: LitJson.ObjectMetadata
+IL2CPP_EXTERN_C void ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshal_pinvoke(const ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB& unmarshaled, ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshaled_pinvoke& marshaled)
+{
+	Exception_t* ___element_type_0Exception = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field 'element_type' of type 'ObjectMetadata': Reference type field marshaling is not supported.");
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___element_type_0Exception, NULL);
+}
+IL2CPP_EXTERN_C void ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshal_pinvoke_back(const ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshaled_pinvoke& marshaled, ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB& unmarshaled)
+{
+	Exception_t* ___element_type_0Exception = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field 'element_type' of type 'ObjectMetadata': Reference type field marshaling is not supported.");
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___element_type_0Exception, NULL);
+}
+// Conversion method for clean up from marshalling of: LitJson.ObjectMetadata
+IL2CPP_EXTERN_C void ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshal_pinvoke_cleanup(ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshaled_pinvoke& marshaled)
+{
+}
+// Conversion methods for marshalling of: LitJson.ObjectMetadata
+IL2CPP_EXTERN_C void ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshal_com(const ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB& unmarshaled, ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshaled_com& marshaled)
+{
+	Exception_t* ___element_type_0Exception = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field 'element_type' of type 'ObjectMetadata': Reference type field marshaling is not supported.");
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___element_type_0Exception, NULL);
+}
+IL2CPP_EXTERN_C void ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshal_com_back(const ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshaled_com& marshaled, ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB& unmarshaled)
+{
+	Exception_t* ___element_type_0Exception = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field 'element_type' of type 'ObjectMetadata': Reference type field marshaling is not supported.");
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___element_type_0Exception, NULL);
+}
+// Conversion method for clean up from marshalling of: LitJson.ObjectMetadata
+IL2CPP_EXTERN_C void ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshal_com_cleanup(ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB_marshaled_com& marshaled)
+{
+}
+// System.Type LitJson.ObjectMetadata::get_ElementType()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Type_t * ObjectMetadata_get_ElementType_m9CC92252460FDBF4BA0C1ABF3E6B796E6ED22F87 (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (ObjectMetadata_get_ElementType_m9CC92252460FDBF4BA0C1ABF3E6B796E6ED22F87_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// if (element_type == null)
+		Type_t * L_0 = __this->get_element_type_0();
+		IL2CPP_RUNTIME_CLASS_INIT(Type_t_il2cpp_TypeInfo_var);
+		bool L_1 = Type_op_Equality_m7040622C9E1037EFC73E1F0EDB1DD241282BE3D8(L_0, (Type_t *)NULL, /*hidden argument*/NULL);
+		if (!L_1)
+		{
+			goto IL_0019;
+		}
+	}
+	{
+		// return typeof (JsonData);
+		RuntimeTypeHandle_t7B542280A22F0EC4EAC2061C29178845847A8B2D  L_2 = { reinterpret_cast<intptr_t> (JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676_0_0_0_var) };
+		IL2CPP_RUNTIME_CLASS_INIT(Type_t_il2cpp_TypeInfo_var);
+		Type_t * L_3 = Type_GetTypeFromHandle_m9DC58ADF0512987012A8A016FB64B068F3B1AFF6(L_2, /*hidden argument*/NULL);
+		return L_3;
+	}
+
+IL_0019:
+	{
+		// return element_type;
+		Type_t * L_4 = __this->get_element_type_0();
+		return L_4;
+	}
+}
+IL2CPP_EXTERN_C  Type_t * ObjectMetadata_get_ElementType_m9CC92252460FDBF4BA0C1ABF3E6B796E6ED22F87_AdjustorThunk (RuntimeObject * __this, const RuntimeMethod* method)
+{
+	int32_t _offset = 1;
+	ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * _thisAdjusted = reinterpret_cast<ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB *>(__this + _offset);
+	return ObjectMetadata_get_ElementType_m9CC92252460FDBF4BA0C1ABF3E6B796E6ED22F87(_thisAdjusted, method);
+}
+// System.Void LitJson.ObjectMetadata::set_ElementType(System.Type)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ObjectMetadata_set_ElementType_m0439B75DC82CF10BC8F149D9CD5A1976D6385AD9 (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, Type_t * ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { element_type = value; }
+		Type_t * L_0 = ___value0;
+		__this->set_element_type_0(L_0);
+		// set { element_type = value; }
+		return;
+	}
+}
+IL2CPP_EXTERN_C  void ObjectMetadata_set_ElementType_m0439B75DC82CF10BC8F149D9CD5A1976D6385AD9_AdjustorThunk (RuntimeObject * __this, Type_t * ___value0, const RuntimeMethod* method)
+{
+	int32_t _offset = 1;
+	ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * _thisAdjusted = reinterpret_cast<ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB *>(__this + _offset);
+	ObjectMetadata_set_ElementType_m0439B75DC82CF10BC8F149D9CD5A1976D6385AD9_inline(_thisAdjusted, ___value0, method);
+}
+// System.Boolean LitJson.ObjectMetadata::get_IsDictionary()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool ObjectMetadata_get_IsDictionary_m79CA72951F5CADE1D4719D184774DFCA158069FA (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return is_dictionary; }
+		bool L_0 = __this->get_is_dictionary_1();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C  bool ObjectMetadata_get_IsDictionary_m79CA72951F5CADE1D4719D184774DFCA158069FA_AdjustorThunk (RuntimeObject * __this, const RuntimeMethod* method)
+{
+	int32_t _offset = 1;
+	ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * _thisAdjusted = reinterpret_cast<ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB *>(__this + _offset);
+	return ObjectMetadata_get_IsDictionary_m79CA72951F5CADE1D4719D184774DFCA158069FA_inline(_thisAdjusted, method);
+}
+// System.Void LitJson.ObjectMetadata::set_IsDictionary(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ObjectMetadata_set_IsDictionary_m83720D2372732C2E7B518606E4D3D7F9A87926BA (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { is_dictionary = value; }
+		bool L_0 = ___value0;
+		__this->set_is_dictionary_1(L_0);
+		// set { is_dictionary = value; }
+		return;
+	}
+}
+IL2CPP_EXTERN_C  void ObjectMetadata_set_IsDictionary_m83720D2372732C2E7B518606E4D3D7F9A87926BA_AdjustorThunk (RuntimeObject * __this, bool ___value0, const RuntimeMethod* method)
+{
+	int32_t _offset = 1;
+	ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * _thisAdjusted = reinterpret_cast<ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB *>(__this + _offset);
+	ObjectMetadata_set_IsDictionary_m83720D2372732C2E7B518606E4D3D7F9A87926BA_inline(_thisAdjusted, ___value0, method);
+}
+// System.Collections.Generic.IDictionary`2<System.String,LitJson.PropertyMetadata> LitJson.ObjectMetadata::get_Properties()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ObjectMetadata_get_Properties_m79E6985B67AD4F498F6D7BF5496099D35488A125 (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return properties; }
+		RuntimeObject* L_0 = __this->get_properties_2();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C  RuntimeObject* ObjectMetadata_get_Properties_m79E6985B67AD4F498F6D7BF5496099D35488A125_AdjustorThunk (RuntimeObject * __this, const RuntimeMethod* method)
+{
+	int32_t _offset = 1;
+	ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * _thisAdjusted = reinterpret_cast<ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB *>(__this + _offset);
+	return ObjectMetadata_get_Properties_m79E6985B67AD4F498F6D7BF5496099D35488A125_inline(_thisAdjusted, method);
+}
+// System.Void LitJson.ObjectMetadata::set_Properties(System.Collections.Generic.IDictionary`2<System.String,LitJson.PropertyMetadata>)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ObjectMetadata_set_Properties_m7DA76B66A4C06FA0422D59C7451CB50D27C1EFE3 (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, RuntimeObject* ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { properties = value; }
+		RuntimeObject* L_0 = ___value0;
+		__this->set_properties_2(L_0);
+		// set { properties = value; }
+		return;
+	}
+}
+IL2CPP_EXTERN_C  void ObjectMetadata_set_Properties_m7DA76B66A4C06FA0422D59C7451CB50D27C1EFE3_AdjustorThunk (RuntimeObject * __this, RuntimeObject* ___value0, const RuntimeMethod* method)
+{
+	int32_t _offset = 1;
+	ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * _thisAdjusted = reinterpret_cast<ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB *>(__this + _offset);
+	ObjectMetadata_set_Properties_m7DA76B66A4C06FA0422D59C7451CB50D27C1EFE3_inline(_thisAdjusted, ___value0, method);
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Object LitJson.OrderedDictionaryEnumerator::get_Current()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * OrderedDictionaryEnumerator_get_Current_m8797BCF8C282BDCCA7C692BC5655DD3259BA0407 (OrderedDictionaryEnumerator_tAFD5660C73FD57D7C9104A83CDD12E4218421674 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (OrderedDictionaryEnumerator_get_Current_m8797BCF8C282BDCCA7C692BC5655DD3259BA0407_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// get { return Entry; }
+		DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4  L_0 = OrderedDictionaryEnumerator_get_Entry_m7896C43C25A028664A0CF5D63D03BC8F21DB2A48(__this, /*hidden argument*/NULL);
+		DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4  L_1 = L_0;
+		RuntimeObject * L_2 = Box(DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4_il2cpp_TypeInfo_var, &L_1);
+		return L_2;
+	}
+}
+// System.Collections.DictionaryEntry LitJson.OrderedDictionaryEnumerator::get_Entry()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4  OrderedDictionaryEnumerator_get_Entry_m7896C43C25A028664A0CF5D63D03BC8F21DB2A48 (OrderedDictionaryEnumerator_tAFD5660C73FD57D7C9104A83CDD12E4218421674 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (OrderedDictionaryEnumerator_get_Entry_m7896C43C25A028664A0CF5D63D03BC8F21DB2A48_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A  V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		// KeyValuePair<string, JsonData> curr = list_enumerator.Current;
+		RuntimeObject* L_0 = __this->get_list_enumerator_0();
+		NullCheck(L_0);
+		KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A  L_1 = InterfaceFuncInvoker0< KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A  >::Invoke(0 /* !0 System.Collections.Generic.IEnumerator`1<System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>>::get_Current() */, IEnumerator_1_t7EFDC1638E9F560D763CC3B394441A2D6E43D864_il2cpp_TypeInfo_var, L_0);
+		V_0 = L_1;
+		// return new DictionaryEntry (curr.Key, curr.Value);
+		String_t* L_2 = KeyValuePair_2_get_Key_m206F5750F93B1CC87068FE3960F360FE56A3AF96_inline((KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A *)(&V_0), /*hidden argument*/KeyValuePair_2_get_Key_m206F5750F93B1CC87068FE3960F360FE56A3AF96_RuntimeMethod_var);
+		JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 * L_3 = KeyValuePair_2_get_Value_m5A004BCEEE953B7F90CE53A91A83111D4F76DC2C_inline((KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A *)(&V_0), /*hidden argument*/KeyValuePair_2_get_Value_m5A004BCEEE953B7F90CE53A91A83111D4F76DC2C_RuntimeMethod_var);
+		DictionaryEntry_tB5348A26B94274FCC1DD77185BD5946E283B11A4  L_4;
+		memset((&L_4), 0, sizeof(L_4));
+		DictionaryEntry__ctor_m67BC38CD2B85F134F3EB2473270CDD3933F7CD9B((&L_4), L_2, L_3, /*hidden argument*/NULL);
+		return L_4;
+	}
+}
+// System.Object LitJson.OrderedDictionaryEnumerator::get_Key()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * OrderedDictionaryEnumerator_get_Key_mF6164D9D04D697AFB4B523AD2779C9DBB702C400 (OrderedDictionaryEnumerator_tAFD5660C73FD57D7C9104A83CDD12E4218421674 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (OrderedDictionaryEnumerator_get_Key_mF6164D9D04D697AFB4B523AD2779C9DBB702C400_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A  V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		// get { return list_enumerator.Current.Key; }
+		RuntimeObject* L_0 = __this->get_list_enumerator_0();
+		NullCheck(L_0);
+		KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A  L_1 = InterfaceFuncInvoker0< KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A  >::Invoke(0 /* !0 System.Collections.Generic.IEnumerator`1<System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>>::get_Current() */, IEnumerator_1_t7EFDC1638E9F560D763CC3B394441A2D6E43D864_il2cpp_TypeInfo_var, L_0);
+		V_0 = L_1;
+		String_t* L_2 = KeyValuePair_2_get_Key_m206F5750F93B1CC87068FE3960F360FE56A3AF96_inline((KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A *)(&V_0), /*hidden argument*/KeyValuePair_2_get_Key_m206F5750F93B1CC87068FE3960F360FE56A3AF96_RuntimeMethod_var);
+		return L_2;
+	}
+}
+// System.Object LitJson.OrderedDictionaryEnumerator::get_Value()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject * OrderedDictionaryEnumerator_get_Value_mC5D72591A50B4C5E7D2209F4331AFA7FB49510D6 (OrderedDictionaryEnumerator_tAFD5660C73FD57D7C9104A83CDD12E4218421674 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (OrderedDictionaryEnumerator_get_Value_mC5D72591A50B4C5E7D2209F4331AFA7FB49510D6_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A  V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		// get { return list_enumerator.Current.Value; }
+		RuntimeObject* L_0 = __this->get_list_enumerator_0();
+		NullCheck(L_0);
+		KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A  L_1 = InterfaceFuncInvoker0< KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A  >::Invoke(0 /* !0 System.Collections.Generic.IEnumerator`1<System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>>::get_Current() */, IEnumerator_1_t7EFDC1638E9F560D763CC3B394441A2D6E43D864_il2cpp_TypeInfo_var, L_0);
+		V_0 = L_1;
+		JsonData_tBFB0DBDAC23D952FC9991878823194F6B5724676 * L_2 = KeyValuePair_2_get_Value_m5A004BCEEE953B7F90CE53A91A83111D4F76DC2C_inline((KeyValuePair_2_tEAC0BFA21B4DEEF154ED3EB916ECE367080F3B2A *)(&V_0), /*hidden argument*/KeyValuePair_2_get_Value_m5A004BCEEE953B7F90CE53A91A83111D4F76DC2C_RuntimeMethod_var);
+		return L_2;
+	}
+}
+// System.Void LitJson.OrderedDictionaryEnumerator::.ctor(System.Collections.Generic.IEnumerator`1<System.Collections.Generic.KeyValuePair`2<System.String,LitJson.JsonData>>)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void OrderedDictionaryEnumerator__ctor_mC8CC94B2C687B7C0D9171B266326BF0394AE0EC0 (OrderedDictionaryEnumerator_tAFD5660C73FD57D7C9104A83CDD12E4218421674 * __this, RuntimeObject* ___enumerator0, const RuntimeMethod* method)
+{
+	{
+		// public OrderedDictionaryEnumerator (
+		//     IEnumerator<KeyValuePair<string, JsonData>> enumerator)
+		Object__ctor_m925ECA5E85CA100E3FB86A4F9E15C120E9A184C0(__this, /*hidden argument*/NULL);
+		// list_enumerator = enumerator;
+		RuntimeObject* L_0 = ___enumerator0;
+		__this->set_list_enumerator_0(L_0);
+		// }
+		return;
+	}
+}
+// System.Boolean LitJson.OrderedDictionaryEnumerator::MoveNext()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool OrderedDictionaryEnumerator_MoveNext_mCEEE53951E10858EEE330FAFB28D270128F9004F (OrderedDictionaryEnumerator_tAFD5660C73FD57D7C9104A83CDD12E4218421674 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (OrderedDictionaryEnumerator_MoveNext_mCEEE53951E10858EEE330FAFB28D270128F9004F_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return list_enumerator.MoveNext ();
+		RuntimeObject* L_0 = __this->get_list_enumerator_0();
+		NullCheck(L_0);
+		bool L_1 = InterfaceFuncInvoker0< bool >::Invoke(0 /* System.Boolean System.Collections.IEnumerator::MoveNext() */, IEnumerator_t8789118187258CC88B77AFAC6315B5AF87D3E18A_il2cpp_TypeInfo_var, L_0);
+		return L_1;
+	}
+}
+// System.Void LitJson.OrderedDictionaryEnumerator::Reset()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void OrderedDictionaryEnumerator_Reset_m9F3A3C623704A02D1D5921147008B2F0C4A0C63B (OrderedDictionaryEnumerator_tAFD5660C73FD57D7C9104A83CDD12E4218421674 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (OrderedDictionaryEnumerator_Reset_m9F3A3C623704A02D1D5921147008B2F0C4A0C63B_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// list_enumerator.Reset ();
+		RuntimeObject* L_0 = __this->get_list_enumerator_0();
+		NullCheck(L_0);
+		InterfaceActionInvoker0::Invoke(2 /* System.Void System.Collections.IEnumerator::Reset() */, IEnumerator_t8789118187258CC88B77AFAC6315B5AF87D3E18A_il2cpp_TypeInfo_var, L_0);
+		// }
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Conversion methods for marshalling of: LitJson.PropertyMetadata
+IL2CPP_EXTERN_C void PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshal_pinvoke(const PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2& unmarshaled, PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshaled_pinvoke& marshaled)
+{
+	Exception_t* ___Info_0Exception = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field 'Info' of type 'PropertyMetadata': Reference type field marshaling is not supported.");
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___Info_0Exception, NULL);
+}
+IL2CPP_EXTERN_C void PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshal_pinvoke_back(const PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshaled_pinvoke& marshaled, PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2& unmarshaled)
+{
+	Exception_t* ___Info_0Exception = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field 'Info' of type 'PropertyMetadata': Reference type field marshaling is not supported.");
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___Info_0Exception, NULL);
+}
+// Conversion method for clean up from marshalling of: LitJson.PropertyMetadata
+IL2CPP_EXTERN_C void PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshal_pinvoke_cleanup(PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshaled_pinvoke& marshaled)
+{
+}
+// Conversion methods for marshalling of: LitJson.PropertyMetadata
+IL2CPP_EXTERN_C void PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshal_com(const PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2& unmarshaled, PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshaled_com& marshaled)
+{
+	Exception_t* ___Info_0Exception = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field 'Info' of type 'PropertyMetadata': Reference type field marshaling is not supported.");
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___Info_0Exception, NULL);
+}
+IL2CPP_EXTERN_C void PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshal_com_back(const PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshaled_com& marshaled, PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2& unmarshaled)
+{
+	Exception_t* ___Info_0Exception = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field 'Info' of type 'PropertyMetadata': Reference type field marshaling is not supported.");
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___Info_0Exception, NULL);
+}
+// Conversion method for clean up from marshalling of: LitJson.PropertyMetadata
+IL2CPP_EXTERN_C void PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshal_com_cleanup(PropertyMetadata_t13ED947EDB95228F724D23F96F65152AAD51EEA2_marshaled_com& marshaled)
+{
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Void LitJson.WrapperFactory::.ctor(System.Object,System.IntPtr)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void WrapperFactory__ctor_m27BA8FFCDE25566F872F792FA01A6D6402483218 (WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * __this, RuntimeObject * ___object0, intptr_t ___method1, const RuntimeMethod* method)
+{
+	__this->set_method_ptr_0(il2cpp_codegen_get_method_pointer((RuntimeMethod*)___method1));
+	__this->set_method_3(___method1);
+	__this->set_m_target_2(___object0);
+}
+// LitJson.IJsonWrapper LitJson.WrapperFactory::Invoke()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* WrapperFactory_Invoke_mC79B3B1C971C0CB877144C05D90E37D8C5B26B44 (WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * __this, const RuntimeMethod* method)
+{
+	RuntimeObject* result = NULL;
+	DelegateU5BU5D_tDFCDEE2A6322F96C0FE49AF47E9ADB8C4B294E86* delegateArrayToInvoke = __this->get_delegates_11();
+	Delegate_t** delegatesToInvoke;
+	il2cpp_array_size_t length;
+	if (delegateArrayToInvoke != NULL)
+	{
+		length = delegateArrayToInvoke->max_length;
+		delegatesToInvoke = reinterpret_cast<Delegate_t**>(delegateArrayToInvoke->GetAddressAtUnchecked(0));
+	}
+	else
+	{
+		length = 1;
+		delegatesToInvoke = reinterpret_cast<Delegate_t**>(&__this);
+	}
+
+	for (il2cpp_array_size_t i = 0; i < length; i++)
+	{
+		Delegate_t* currentDelegate = delegatesToInvoke[i];
+		Il2CppMethodPointer targetMethodPointer = currentDelegate->get_method_ptr_0();
+		RuntimeObject* targetThis = currentDelegate->get_m_target_2();
+		RuntimeMethod* targetMethod = (RuntimeMethod*)(currentDelegate->get_method_3());
+		if (!il2cpp_codegen_method_is_virtual(targetMethod))
+		{
+			il2cpp_codegen_raise_execution_engine_exception_if_method_is_not_found(targetMethod);
+		}
+		bool ___methodIsStatic = MethodIsStatic(targetMethod);
+		int ___parameterCount = il2cpp_codegen_method_parameter_count(targetMethod);
+		if (___methodIsStatic)
+		{
+			if (___parameterCount == 0)
+			{
+				// open
+				typedef RuntimeObject* (*FunctionPointerType) (const RuntimeMethod*);
+				result = ((FunctionPointerType)targetMethodPointer)(targetMethod);
+			}
+			else
+			{
+				// closed
+				typedef RuntimeObject* (*FunctionPointerType) (void*, const RuntimeMethod*);
+				result = ((FunctionPointerType)targetMethodPointer)(targetThis, targetMethod);
+			}
+		}
+		else
+		{
+			// closed
+			if (targetThis != NULL && il2cpp_codegen_method_is_virtual(targetMethod) && !il2cpp_codegen_object_is_of_sealed_type(targetThis) && il2cpp_codegen_delegate_has_invoker((Il2CppDelegate*)__this))
+			{
+				if (il2cpp_codegen_method_is_generic_instance(targetMethod))
+				{
+					if (il2cpp_codegen_method_is_interface_method(targetMethod))
+						result = GenericInterfaceFuncInvoker0< RuntimeObject* >::Invoke(targetMethod, targetThis);
+					else
+						result = GenericVirtFuncInvoker0< RuntimeObject* >::Invoke(targetMethod, targetThis);
+				}
+				else
+				{
+					if (il2cpp_codegen_method_is_interface_method(targetMethod))
+						result = InterfaceFuncInvoker0< RuntimeObject* >::Invoke(il2cpp_codegen_method_get_slot(targetMethod), il2cpp_codegen_method_get_declaring_type(targetMethod), targetThis);
+					else
+						result = VirtFuncInvoker0< RuntimeObject* >::Invoke(il2cpp_codegen_method_get_slot(targetMethod), targetThis);
+				}
+			}
+			else
+			{
+				typedef RuntimeObject* (*FunctionPointerType) (void*, const RuntimeMethod*);
+				result = ((FunctionPointerType)targetMethodPointer)(targetThis, targetMethod);
+			}
+		}
+	}
+	return result;
+}
+// System.IAsyncResult LitJson.WrapperFactory::BeginInvoke(System.AsyncCallback,System.Object)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* WrapperFactory_BeginInvoke_m5DA7F85F6991C700ABB7EF615D88DFB54642CD18 (WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * __this, AsyncCallback_t3F3DA3BEDAEE81DD1D24125DF8EB30E85EE14DA4 * ___callback0, RuntimeObject * ___object1, const RuntimeMethod* method)
+{
+	void *__d_args[1] = {0};
+	return (RuntimeObject*)il2cpp_codegen_delegate_begin_invoke((RuntimeDelegate*)__this, __d_args, (RuntimeDelegate*)___callback0, (RuntimeObject*)___object1);
+}
+// LitJson.IJsonWrapper LitJson.WrapperFactory::EndInvoke(System.IAsyncResult)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* WrapperFactory_EndInvoke_m62FFC7D5B2CB1102E2D0BFA3D439D4A817E65376 (WrapperFactory_tCD4C42E931CABBC0C1593DC99C78D41B93F5B494 * __this, RuntimeObject* ___result0, const RuntimeMethod* method)
+{
+	RuntimeObject *__result = il2cpp_codegen_delegate_end_invoke((Il2CppAsyncResult*) ___result0, 0);
+	return (RuntimeObject*)__result;
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Void LitJson.WriterContext::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void WriterContext__ctor_m6286185D6E32533FFE45933B819AEB590230E021 (WriterContext_tBC1101A332808BD1B584B3A7A34D12A2C26497AA * __this, const RuntimeMethod* method)
+{
+	{
+		Object__ctor_m925ECA5E85CA100E3FB86A4F9E15C120E9A184C0(__this, /*hidden argument*/NULL);
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Single Timer::get_duration()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_get_duration_m5D8B661B704BFCBE49DFC9FAC1EE03482F82003E (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// public float duration { get; private set; }
+		float L_0 = __this->get_U3CdurationU3Ek__BackingField_0();
+		return L_0;
+	}
+}
+// System.Void Timer::set_duration(System.Single)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_set_duration_m8CA3C09EBFE8505E8A1A2661B0FEB7E7A703E114 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, float ___value0, const RuntimeMethod* method)
+{
+	{
+		// public float duration { get; private set; }
+		float L_0 = ___value0;
+		__this->set_U3CdurationU3Ek__BackingField_0(L_0);
+		return;
+	}
+}
+// System.Boolean Timer::get_isLooped()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Timer_get_isLooped_mE4BC22B805310AE543A32399940D21BED346432E (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool isLooped { get; set; }
+		bool L_0 = __this->get_U3CisLoopedU3Ek__BackingField_1();
+		return L_0;
+	}
+}
+// System.Void Timer::set_isLooped(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_set_isLooped_m0C381401495D65DCB0EF6DA46428370F2410B042 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// public bool isLooped { get; set; }
+		bool L_0 = ___value0;
+		__this->set_U3CisLoopedU3Ek__BackingField_1(L_0);
+		return;
+	}
+}
+// System.Boolean Timer::get_isCompleted()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Timer_get_isCompleted_m435D4CB3F0624A1FC5479BDA44443E25F3738EB1 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool isCompleted { get; private set; }
+		bool L_0 = __this->get_U3CisCompletedU3Ek__BackingField_2();
+		return L_0;
+	}
+}
+// System.Void Timer::set_isCompleted(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_set_isCompleted_mD79676C8C7007F0AD41E8361B00BE09F9012C8B0 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// public bool isCompleted { get; private set; }
+		bool L_0 = ___value0;
+		__this->set_U3CisCompletedU3Ek__BackingField_2(L_0);
+		return;
+	}
+}
+// System.Boolean Timer::get_usesRealTime()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Timer_get_usesRealTime_m151157DA75AA61BB07BB4836912ED35483C2A58A (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool usesRealTime { get; private set; }
+		bool L_0 = __this->get_U3CusesRealTimeU3Ek__BackingField_3();
+		return L_0;
+	}
+}
+// System.Void Timer::set_usesRealTime(System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_set_usesRealTime_mA84C4B031EC34738B0E005B1E37995A616BE3B66 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// public bool usesRealTime { get; private set; }
+		bool L_0 = ___value0;
+		__this->set_U3CusesRealTimeU3Ek__BackingField_3(L_0);
+		return;
+	}
+}
+// System.Boolean Timer::get_isPaused()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// get { return this._timeElapsedBeforePause.HasValue; }
+		Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * L_0 = __this->get_address_of__timeElapsedBeforePause_10();
+		bool L_1 = Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_inline((Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 *)L_0, /*hidden argument*/Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_RuntimeMethod_var);
+		return L_1;
+	}
+}
+// System.Boolean Timer::get_isCancelled()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Timer_get_isCancelled_mFFE78B63C926D7D161389DC3D49441D2ADC76678 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Timer_get_isCancelled_mFFE78B63C926D7D161389DC3D49441D2ADC76678_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// get { return this._timeElapsedBeforeCancel.HasValue; }
+		Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * L_0 = __this->get_address_of__timeElapsedBeforeCancel_9();
+		bool L_1 = Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_inline((Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 *)L_0, /*hidden argument*/Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_RuntimeMethod_var);
+		return L_1;
+	}
+}
+// System.Boolean Timer::get_isDone()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Timer_get_isDone_m078A65F5858E38B2089AEA8E7AAFFF7B67B8127A (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return this.isCompleted || this.isCancelled || this.isOwnerDestroyed; }
+		bool L_0 = Timer_get_isCompleted_m435D4CB3F0624A1FC5479BDA44443E25F3738EB1_inline(__this, /*hidden argument*/NULL);
+		if (L_0)
+		{
+			goto IL_0017;
+		}
+	}
+	{
+		bool L_1 = Timer_get_isCancelled_mFFE78B63C926D7D161389DC3D49441D2ADC76678(__this, /*hidden argument*/NULL);
+		if (L_1)
+		{
+			goto IL_0017;
+		}
+	}
+	{
+		bool L_2 = Timer_get_isOwnerDestroyed_mC31BC22D12E8D19C56C6D041A2A5FD7FB018767D(__this, /*hidden argument*/NULL);
+		return L_2;
+	}
+
+IL_0017:
+	{
+		return (bool)1;
+	}
+}
+// Timer Timer::Register(System.Single,System.Action,System.Action`1<System.Single>,System.Boolean,System.Boolean,UnityEngine.MonoBehaviour)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * Timer_Register_m9C013DBB00A71879C95C5786FE51E64400991B32 (float ___duration0, Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * ___onComplete1, Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * ___onUpdate2, bool ___isLooped3, bool ___useRealTime4, MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * ___autoDestroyOwner5, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Timer_Register_m9C013DBB00A71879C95C5786FE51E64400991B32_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * V_0 = NULL;
+	TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * V_1 = NULL;
+	{
+		// if (Timer._manager == null)
+		TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * L_0 = ((Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_StaticFields*)il2cpp_codegen_static_fields_for(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_il2cpp_TypeInfo_var))->get__manager_4();
+		IL2CPP_RUNTIME_CLASS_INIT(Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0_il2cpp_TypeInfo_var);
+		bool L_1 = Object_op_Equality_mBC2401774F3BE33E8CF6F0A8148E66C95D6CFF1C(L_0, (Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0 *)NULL, /*hidden argument*/NULL);
+		if (!L_1)
+		{
+			goto IL_003e;
+		}
+	}
+	{
+		// TimerManager managerInScene = Object.FindObjectOfType<TimerManager>();
+		IL2CPP_RUNTIME_CLASS_INIT(Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0_il2cpp_TypeInfo_var);
+		TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * L_2 = Object_FindObjectOfType_TisTimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F_m5F1648196DC46AFB4790323D956C0FBB871496E5(/*hidden argument*/Object_FindObjectOfType_TisTimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F_m5F1648196DC46AFB4790323D956C0FBB871496E5_RuntimeMethod_var);
+		V_1 = L_2;
+		// if (managerInScene != null)
+		TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * L_3 = V_1;
+		bool L_4 = Object_op_Inequality_m31EF58E217E8F4BDD3E409DEF79E1AEE95874FC1(L_3, (Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0 *)NULL, /*hidden argument*/NULL);
+		if (!L_4)
+		{
+			goto IL_0024;
+		}
+	}
+	{
+		// Timer._manager = managerInScene;
+		TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * L_5 = V_1;
+		((Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_StaticFields*)il2cpp_codegen_static_fields_for(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_il2cpp_TypeInfo_var))->set__manager_4(L_5);
+		// }
+		goto IL_003e;
+	}
+
+IL_0024:
+	{
+		// GameObject managerObject = new GameObject { name = "TimerManager" };
+		GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F * L_6 = (GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F *)il2cpp_codegen_object_new(GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F_il2cpp_TypeInfo_var);
+		GameObject__ctor_mA4DFA8F4471418C248E95B55070665EF344B4B2D(L_6, /*hidden argument*/NULL);
+		GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F * L_7 = L_6;
+		NullCheck(L_7);
+		Object_set_name_m538711B144CDE30F929376BCF72D0DC8F85D0826(L_7, _stringLiteral554C6DBE0800FB90CE862EE9B17611F1BE40E742, /*hidden argument*/NULL);
+		// Timer._manager = managerObject.AddComponent<TimerManager>();
+		NullCheck(L_7);
+		TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * L_8 = GameObject_AddComponent_TisTimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F_mF37891190FCD343F8B709D8F0B61D6C60AB41D3D(L_7, /*hidden argument*/GameObject_AddComponent_TisTimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F_mF37891190FCD343F8B709D8F0B61D6C60AB41D3D_RuntimeMethod_var);
+		((Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_StaticFields*)il2cpp_codegen_static_fields_for(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_il2cpp_TypeInfo_var))->set__manager_4(L_8);
+	}
+
+IL_003e:
+	{
+		// Timer timer = new Timer(duration, onComplete, onUpdate, isLooped, useRealTime, autoDestroyOwner);
+		float L_9 = ___duration0;
+		Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * L_10 = ___onComplete1;
+		Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * L_11 = ___onUpdate2;
+		bool L_12 = ___isLooped3;
+		bool L_13 = ___useRealTime4;
+		MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * L_14 = ___autoDestroyOwner5;
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_15 = (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D *)il2cpp_codegen_object_new(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_il2cpp_TypeInfo_var);
+		Timer__ctor_mE83B378559922949B05E8ECA0124B265A048D5CD(L_15, L_9, L_10, L_11, L_12, L_13, L_14, /*hidden argument*/NULL);
+		V_0 = L_15;
+		// Timer._manager.RegisterTimer(timer);
+		TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * L_16 = ((Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_StaticFields*)il2cpp_codegen_static_fields_for(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_il2cpp_TypeInfo_var))->get__manager_4();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_17 = V_0;
+		NullCheck(L_16);
+		TimerManager_RegisterTimer_mCC1AFE04BD0AFB329689FEE56942694E48229F5F(L_16, L_17, /*hidden argument*/NULL);
+		// return timer;
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_18 = V_0;
+		return L_18;
+	}
+}
+// System.Void Timer::Cancel(Timer)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Cancel_m6E747EF3F8108797C64819F93F733F44A82499E1 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ___timer0, const RuntimeMethod* method)
+{
+	{
+		// if (timer != null)
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_0 = ___timer0;
+		if (!L_0)
+		{
+			goto IL_0009;
+		}
+	}
+	{
+		// timer.Cancel();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_1 = ___timer0;
+		NullCheck(L_1);
+		Timer_Cancel_mB479F60AEB0C943CA898276534159863859F66FC(L_1, /*hidden argument*/NULL);
+	}
+
+IL_0009:
+	{
+		// }
+		return;
+	}
+}
+// System.Void Timer::Pause(Timer)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Pause_mD50CEA3CA34B5641B0501F91B2439EEBE4F8102C (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ___timer0, const RuntimeMethod* method)
+{
+	{
+		// if (timer != null)
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_0 = ___timer0;
+		if (!L_0)
+		{
+			goto IL_0009;
+		}
+	}
+	{
+		// timer.Pause();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_1 = ___timer0;
+		NullCheck(L_1);
+		Timer_Pause_m7CA3A06E3D6AF5EC1764D2E8E17DAF0F72A42686(L_1, /*hidden argument*/NULL);
+	}
+
+IL_0009:
+	{
+		// }
+		return;
+	}
+}
+// System.Void Timer::Resume(Timer)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Resume_m307618620193E50A35A9BE6942DA455642F01C1F (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ___timer0, const RuntimeMethod* method)
+{
+	{
+		// if (timer != null)
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_0 = ___timer0;
+		if (!L_0)
+		{
+			goto IL_0009;
+		}
+	}
+	{
+		// timer.Resume();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_1 = ___timer0;
+		NullCheck(L_1);
+		Timer_Resume_mDFDDE51F108D2FA2E94EF9B3DF9E72E05A4AF3EF(L_1, /*hidden argument*/NULL);
+	}
+
+IL_0009:
+	{
+		// }
+		return;
+	}
+}
+// System.Void Timer::CancelAllRegisteredTimers()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_CancelAllRegisteredTimers_mF92B193252BE2D0BC453724E5FDFEE47682F47EB (const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Timer_CancelAllRegisteredTimers_mF92B193252BE2D0BC453724E5FDFEE47682F47EB_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// if (Timer._manager != null)
+		TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * L_0 = ((Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_StaticFields*)il2cpp_codegen_static_fields_for(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_il2cpp_TypeInfo_var))->get__manager_4();
+		IL2CPP_RUNTIME_CLASS_INIT(Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0_il2cpp_TypeInfo_var);
+		bool L_1 = Object_op_Inequality_m31EF58E217E8F4BDD3E409DEF79E1AEE95874FC1(L_0, (Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0 *)NULL, /*hidden argument*/NULL);
+		if (!L_1)
+		{
+			goto IL_0017;
+		}
+	}
+	{
+		// Timer._manager.CancelAllTimers();
+		TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * L_2 = ((Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_StaticFields*)il2cpp_codegen_static_fields_for(Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D_il2cpp_TypeInfo_var))->get__manager_4();
+		NullCheck(L_2);
+		TimerManager_CancelAllTimers_mA098C21CB60DA53E13A7605C6703D1715ADBE8F6(L_2, /*hidden argument*/NULL);
+	}
+
+IL_0017:
+	{
+		// }
+		return;
+	}
+}
+// System.Void Timer::Cancel()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Cancel_mB479F60AEB0C943CA898276534159863859F66FC (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Timer_Cancel_mB479F60AEB0C943CA898276534159863859F66FC_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// if (this.isDone)
+		bool L_0 = Timer_get_isDone_m078A65F5858E38B2089AEA8E7AAFFF7B67B8127A(__this, /*hidden argument*/NULL);
+		if (!L_0)
+		{
+			goto IL_0009;
+		}
+	}
+	{
+		// return;
+		return;
+	}
+
+IL_0009:
+	{
+		// this._timeElapsedBeforeCancel = this.GetTimeElapsed();
+		float L_1 = Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E(__this, /*hidden argument*/NULL);
+		Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  L_2;
+		memset((&L_2), 0, sizeof(L_2));
+		Nullable_1__ctor_m8E40FBAD670E5EBFA67A5AC355FC03A0D67F77C7((&L_2), L_1, /*hidden argument*/Nullable_1__ctor_m8E40FBAD670E5EBFA67A5AC355FC03A0D67F77C7_RuntimeMethod_var);
+		__this->set__timeElapsedBeforeCancel_9(L_2);
+		// this._timeElapsedBeforePause = null;
+		Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * L_3 = __this->get_address_of__timeElapsedBeforePause_10();
+		il2cpp_codegen_initobj(L_3, sizeof(Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 ));
+		// }
+		return;
+	}
+}
+// System.Void Timer::Pause()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Pause_m7CA3A06E3D6AF5EC1764D2E8E17DAF0F72A42686 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Timer_Pause_m7CA3A06E3D6AF5EC1764D2E8E17DAF0F72A42686_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// if (this.isPaused || this.isDone)
+		bool L_0 = Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4(__this, /*hidden argument*/NULL);
+		if (L_0)
+		{
+			goto IL_0010;
+		}
+	}
+	{
+		bool L_1 = Timer_get_isDone_m078A65F5858E38B2089AEA8E7AAFFF7B67B8127A(__this, /*hidden argument*/NULL);
+		if (!L_1)
+		{
+			goto IL_0011;
+		}
+	}
+
+IL_0010:
+	{
+		// return;
+		return;
+	}
+
+IL_0011:
+	{
+		// this._timeElapsedBeforePause = this.GetTimeElapsed();
+		float L_2 = Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E(__this, /*hidden argument*/NULL);
+		Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  L_3;
+		memset((&L_3), 0, sizeof(L_3));
+		Nullable_1__ctor_m8E40FBAD670E5EBFA67A5AC355FC03A0D67F77C7((&L_3), L_2, /*hidden argument*/Nullable_1__ctor_m8E40FBAD670E5EBFA67A5AC355FC03A0D67F77C7_RuntimeMethod_var);
+		__this->set__timeElapsedBeforePause_10(L_3);
+		// }
+		return;
+	}
+}
+// System.Void Timer::Resume()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Resume_mDFDDE51F108D2FA2E94EF9B3DF9E72E05A4AF3EF (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// if (!this.isPaused || this.isDone)
+		bool L_0 = Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4(__this, /*hidden argument*/NULL);
+		if (!L_0)
+		{
+			goto IL_0010;
+		}
+	}
+	{
+		bool L_1 = Timer_get_isDone_m078A65F5858E38B2089AEA8E7AAFFF7B67B8127A(__this, /*hidden argument*/NULL);
+		if (!L_1)
+		{
+			goto IL_0011;
+		}
+	}
+
+IL_0010:
+	{
+		// return;
+		return;
+	}
+
+IL_0011:
+	{
+		// this._timeElapsedBeforePause = null;
+		Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * L_2 = __this->get_address_of__timeElapsedBeforePause_10();
+		il2cpp_codegen_initobj(L_2, sizeof(Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 ));
+		// }
+		return;
+	}
+}
+// System.Single Timer::GetTimeElapsed()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  V_1;
+	memset((&V_1), 0, sizeof(V_1));
+	{
+		// if (this.isCompleted || this.GetWorldTime() >= this.GetFireTime())
+		bool L_0 = Timer_get_isCompleted_m435D4CB3F0624A1FC5479BDA44443E25F3738EB1_inline(__this, /*hidden argument*/NULL);
+		if (L_0)
+		{
+			goto IL_0016;
+		}
+	}
+	{
+		float L_1 = Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770(__this, /*hidden argument*/NULL);
+		float L_2 = Timer_GetFireTime_m8896E843300699D47249F05B3E7314DC81A0CC74(__this, /*hidden argument*/NULL);
+		if ((!(((float)L_1) >= ((float)L_2))))
+		{
+			goto IL_001d;
+		}
+	}
+
+IL_0016:
+	{
+		// return this.duration;
+		float L_3 = Timer_get_duration_m5D8B661B704BFCBE49DFC9FAC1EE03482F82003E_inline(__this, /*hidden argument*/NULL);
+		return L_3;
+	}
+
+IL_001d:
+	{
+		// return this._timeElapsedBeforeCancel ??
+		//        this._timeElapsedBeforePause ??
+		//        this.GetWorldTime() - this._startTime;
+		Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  L_4 = __this->get__timeElapsedBeforeCancel_9();
+		V_0 = L_4;
+		bool L_5 = Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_inline((Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 *)(&V_0), /*hidden argument*/Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_RuntimeMethod_var);
+		if (L_5)
+		{
+			goto IL_0053;
+		}
+	}
+	{
+		Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0  L_6 = __this->get__timeElapsedBeforePause_10();
+		V_1 = L_6;
+		bool L_7 = Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_inline((Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 *)(&V_1), /*hidden argument*/Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_RuntimeMethod_var);
+		if (L_7)
+		{
+			goto IL_004b;
+		}
+	}
+	{
+		float L_8 = Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770(__this, /*hidden argument*/NULL);
+		float L_9 = __this->get__startTime_7();
+		return ((float)il2cpp_codegen_subtract((float)L_8, (float)L_9));
+	}
+
+IL_004b:
+	{
+		float L_10 = Nullable_1_GetValueOrDefault_m7BAB8742251485D832E41061D91A8747D836E29C_inline((Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 *)(&V_1), /*hidden argument*/Nullable_1_GetValueOrDefault_m7BAB8742251485D832E41061D91A8747D836E29C_RuntimeMethod_var);
+		return L_10;
+	}
+
+IL_0053:
+	{
+		float L_11 = Nullable_1_GetValueOrDefault_m7BAB8742251485D832E41061D91A8747D836E29C_inline((Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 *)(&V_0), /*hidden argument*/Nullable_1_GetValueOrDefault_m7BAB8742251485D832E41061D91A8747D836E29C_RuntimeMethod_var);
+		return L_11;
+	}
+}
+// System.Single Timer::GetTimeRemaining()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetTimeRemaining_mD2D59B170AC00CAC03E645BD7C561B7BF5ACD5D7 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// return this.duration - this.GetTimeElapsed();
+		float L_0 = Timer_get_duration_m5D8B661B704BFCBE49DFC9FAC1EE03482F82003E_inline(__this, /*hidden argument*/NULL);
+		float L_1 = Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E(__this, /*hidden argument*/NULL);
+		return ((float)il2cpp_codegen_subtract((float)L_0, (float)L_1));
+	}
+}
+// System.Single Timer::GetRatioComplete()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetRatioComplete_mFDB09D288C78F2E64E321459973500B106C32D4C (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// return this.GetTimeElapsed() / this.duration;
+		float L_0 = Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E(__this, /*hidden argument*/NULL);
+		float L_1 = Timer_get_duration_m5D8B661B704BFCBE49DFC9FAC1EE03482F82003E_inline(__this, /*hidden argument*/NULL);
+		return ((float)((float)L_0/(float)L_1));
+	}
+}
+// System.Single Timer::GetRatioRemaining()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetRatioRemaining_m676E11F21E7390772A8B5BDDE4A85BC002013C91 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// return this.GetTimeRemaining() / this.duration;
+		float L_0 = Timer_GetTimeRemaining_mD2D59B170AC00CAC03E645BD7C561B7BF5ACD5D7(__this, /*hidden argument*/NULL);
+		float L_1 = Timer_get_duration_m5D8B661B704BFCBE49DFC9FAC1EE03482F82003E_inline(__this, /*hidden argument*/NULL);
+		return ((float)((float)L_0/(float)L_1));
+	}
+}
+// System.Boolean Timer::get_isOwnerDestroyed()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Timer_get_isOwnerDestroyed_mC31BC22D12E8D19C56C6D041A2A5FD7FB018767D (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Timer_get_isOwnerDestroyed_mC31BC22D12E8D19C56C6D041A2A5FD7FB018767D_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// get { return this._hasAutoDestroyOwner && this._autoDestroyOwner == null; }
+		bool L_0 = __this->get__hasAutoDestroyOwner_12();
+		if (!L_0)
+		{
+			goto IL_0015;
+		}
+	}
+	{
+		MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * L_1 = __this->get__autoDestroyOwner_11();
+		IL2CPP_RUNTIME_CLASS_INIT(Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0_il2cpp_TypeInfo_var);
+		bool L_2 = Object_op_Equality_mBC2401774F3BE33E8CF6F0A8148E66C95D6CFF1C(L_1, (Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0 *)NULL, /*hidden argument*/NULL);
+		return L_2;
+	}
+
+IL_0015:
+	{
+		return (bool)0;
+	}
+}
+// System.Void Timer::.ctor(System.Single,System.Action,System.Action`1<System.Single>,System.Boolean,System.Boolean,UnityEngine.MonoBehaviour)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer__ctor_mE83B378559922949B05E8ECA0124B265A048D5CD (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, float ___duration0, Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * ___onComplete1, Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * ___onUpdate2, bool ___isLooped3, bool ___usesRealTime4, MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * ___autoDestroyOwner5, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Timer__ctor_mE83B378559922949B05E8ECA0124B265A048D5CD_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// private Timer(float duration, Action onComplete, Action<float> onUpdate,
+		//     bool isLooped, bool usesRealTime, MonoBehaviour autoDestroyOwner)
+		Object__ctor_m925ECA5E85CA100E3FB86A4F9E15C120E9A184C0(__this, /*hidden argument*/NULL);
+		// this.duration = duration;
+		float L_0 = ___duration0;
+		Timer_set_duration_m8CA3C09EBFE8505E8A1A2661B0FEB7E7A703E114_inline(__this, L_0, /*hidden argument*/NULL);
+		// this._onComplete = onComplete;
+		Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * L_1 = ___onComplete1;
+		__this->set__onComplete_5(L_1);
+		// this._onUpdate = onUpdate;
+		Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * L_2 = ___onUpdate2;
+		__this->set__onUpdate_6(L_2);
+		// this.isLooped = isLooped;
+		bool L_3 = ___isLooped3;
+		Timer_set_isLooped_m0C381401495D65DCB0EF6DA46428370F2410B042_inline(__this, L_3, /*hidden argument*/NULL);
+		// this.usesRealTime = usesRealTime;
+		bool L_4 = ___usesRealTime4;
+		Timer_set_usesRealTime_mA84C4B031EC34738B0E005B1E37995A616BE3B66_inline(__this, L_4, /*hidden argument*/NULL);
+		// this._autoDestroyOwner = autoDestroyOwner;
+		MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * L_5 = ___autoDestroyOwner5;
+		__this->set__autoDestroyOwner_11(L_5);
+		// this._hasAutoDestroyOwner = autoDestroyOwner != null;
+		MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * L_6 = ___autoDestroyOwner5;
+		IL2CPP_RUNTIME_CLASS_INIT(Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0_il2cpp_TypeInfo_var);
+		bool L_7 = Object_op_Inequality_m31EF58E217E8F4BDD3E409DEF79E1AEE95874FC1(L_6, (Object_tAE11E5E46CD5C37C9F3E8950C00CD8B45666A2D0 *)NULL, /*hidden argument*/NULL);
+		__this->set__hasAutoDestroyOwner_12(L_7);
+		// this._startTime = this.GetWorldTime();
+		float L_8 = Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770(__this, /*hidden argument*/NULL);
+		__this->set__startTime_7(L_8);
+		// this._lastUpdateTime = this._startTime;
+		float L_9 = __this->get__startTime_7();
+		__this->set__lastUpdateTime_8(L_9);
+		// }
+		return;
+	}
+}
+// System.Single Timer::GetWorldTime()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// return this.usesRealTime ? Time.realtimeSinceStartup : Time.time;
+		bool L_0 = Timer_get_usesRealTime_m151157DA75AA61BB07BB4836912ED35483C2A58A_inline(__this, /*hidden argument*/NULL);
+		if (L_0)
+		{
+			goto IL_000e;
+		}
+	}
+	{
+		float L_1 = Time_get_time_m7863349C8845BBA36629A2B3F8EF1C3BEA350FD8(/*hidden argument*/NULL);
+		return L_1;
+	}
+
+IL_000e:
+	{
+		float L_2 = Time_get_realtimeSinceStartup_mCA1086EC9DFCF135F77BC46D3B7127711EA3DE03(/*hidden argument*/NULL);
+		return L_2;
+	}
+}
+// System.Single Timer::GetFireTime()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetFireTime_m8896E843300699D47249F05B3E7314DC81A0CC74 (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// return this._startTime + this.duration;
+		float L_0 = __this->get__startTime_7();
+		float L_1 = Timer_get_duration_m5D8B661B704BFCBE49DFC9FAC1EE03482F82003E_inline(__this, /*hidden argument*/NULL);
+		return ((float)il2cpp_codegen_add((float)L_0, (float)L_1));
+	}
+}
+// System.Single Timer::GetTimeDelta()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Timer_GetTimeDelta_mD332F9820D4CEC560971DAF49857A9DC8352DD9F (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// return this.GetWorldTime() - this._lastUpdateTime;
+		float L_0 = Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770(__this, /*hidden argument*/NULL);
+		float L_1 = __this->get__lastUpdateTime_8();
+		return ((float)il2cpp_codegen_subtract((float)L_0, (float)L_1));
+	}
+}
+// System.Void Timer::Update()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Timer_Update_m83E66858365EFABE416BB61FD85B62EE15EEE7DB (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (Timer_Update_m83E66858365EFABE416BB61FD85B62EE15EEE7DB_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// if (this.isDone)
+		bool L_0 = Timer_get_isDone_m078A65F5858E38B2089AEA8E7AAFFF7B67B8127A(__this, /*hidden argument*/NULL);
+		if (!L_0)
+		{
+			goto IL_0009;
+		}
+	}
+	{
+		// return;
+		return;
+	}
+
+IL_0009:
+	{
+		// if (this.isPaused)
+		bool L_1 = Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4(__this, /*hidden argument*/NULL);
+		if (!L_1)
+		{
+			goto IL_0031;
+		}
+	}
+	{
+		// this._startTime += this.GetTimeDelta();
+		float L_2 = __this->get__startTime_7();
+		float L_3 = Timer_GetTimeDelta_mD332F9820D4CEC560971DAF49857A9DC8352DD9F(__this, /*hidden argument*/NULL);
+		__this->set__startTime_7(((float)il2cpp_codegen_add((float)L_2, (float)L_3)));
+		// this._lastUpdateTime = this.GetWorldTime();
+		float L_4 = Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770(__this, /*hidden argument*/NULL);
+		__this->set__lastUpdateTime_8(L_4);
+		// return;
+		return;
+	}
+
+IL_0031:
+	{
+		// this._lastUpdateTime = this.GetWorldTime();
+		float L_5 = Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770(__this, /*hidden argument*/NULL);
+		__this->set__lastUpdateTime_8(L_5);
+		// if (this._onUpdate != null)
+		Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * L_6 = __this->get__onUpdate_6();
+		if (!L_6)
+		{
+			goto IL_0056;
+		}
+	}
+	{
+		// this._onUpdate(this.GetTimeElapsed());
+		Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * L_7 = __this->get__onUpdate_6();
+		float L_8 = Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E(__this, /*hidden argument*/NULL);
+		NullCheck(L_7);
+		Action_1_Invoke_m55B40D28F52C723538E0931710217972D6386F55(L_7, L_8, /*hidden argument*/Action_1_Invoke_m55B40D28F52C723538E0931710217972D6386F55_RuntimeMethod_var);
+	}
+
+IL_0056:
+	{
+		// if (this.GetWorldTime() >= this.GetFireTime())
+		float L_9 = Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770(__this, /*hidden argument*/NULL);
+		float L_10 = Timer_GetFireTime_m8896E843300699D47249F05B3E7314DC81A0CC74(__this, /*hidden argument*/NULL);
+		if ((!(((float)L_9) >= ((float)L_10))))
+		{
+			goto IL_0093;
+		}
+	}
+	{
+		// if (this._onComplete != null)
+		Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * L_11 = __this->get__onComplete_5();
+		if (!L_11)
+		{
+			goto IL_0077;
+		}
+	}
+	{
+		// this._onComplete();
+		Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * L_12 = __this->get__onComplete_5();
+		NullCheck(L_12);
+		Action_Invoke_mC8D676E5DDF967EC5D23DD0E96FB52AA499817FD(L_12, /*hidden argument*/NULL);
+	}
+
+IL_0077:
+	{
+		// if (this.isLooped)
+		bool L_13 = Timer_get_isLooped_mE4BC22B805310AE543A32399940D21BED346432E_inline(__this, /*hidden argument*/NULL);
+		if (!L_13)
+		{
+			goto IL_008c;
+		}
+	}
+	{
+		// this._startTime = this.GetWorldTime();
+		float L_14 = Timer_GetWorldTime_m72334324E06842E93676697427DEB6FC5EE0A770(__this, /*hidden argument*/NULL);
+		__this->set__startTime_7(L_14);
+		// }
+		return;
+	}
+
+IL_008c:
+	{
+		// this.isCompleted = true;
+		Timer_set_isCompleted_mD79676C8C7007F0AD41E8361B00BE09F9012C8B0_inline(__this, (bool)1, /*hidden argument*/NULL);
+	}
+
+IL_0093:
+	{
+		// }
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Void Timer_TimerManager::RegisterTimer(Timer)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TimerManager_RegisterTimer_mCC1AFE04BD0AFB329689FEE56942694E48229F5F (TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * __this, Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ___timer0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (TimerManager_RegisterTimer_mCC1AFE04BD0AFB329689FEE56942694E48229F5F_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// this._timersToAdd.Add(timer);
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_0 = __this->get__timersToAdd_5();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_1 = ___timer0;
+		NullCheck(L_0);
+		List_1_Add_m5A5830BF76C5EE5EF997D53BEED5F7CE6312F965(L_0, L_1, /*hidden argument*/List_1_Add_m5A5830BF76C5EE5EF997D53BEED5F7CE6312F965_RuntimeMethod_var);
+		// }
+		return;
+	}
+}
+// System.Void Timer_TimerManager::CancelAllTimers()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TimerManager_CancelAllTimers_mA098C21CB60DA53E13A7605C6703D1715ADBE8F6 (TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (TimerManager_CancelAllTimers_mA098C21CB60DA53E13A7605C6703D1715ADBE8F6_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637  V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	Exception_t * __last_unhandled_exception = 0;
+	NO_UNUSED_WARNING (__last_unhandled_exception);
+	Exception_t * __exception_local = 0;
+	NO_UNUSED_WARNING (__exception_local);
+	void* __leave_targets_storage = alloca(sizeof(int32_t) * 1);
+	il2cpp::utils::LeaveTargetStack __leave_targets(__leave_targets_storage);
+	NO_UNUSED_WARNING (__leave_targets);
+	{
+		// foreach (Timer timer in this._timers)
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_0 = __this->get__timers_4();
+		NullCheck(L_0);
+		Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637  L_1 = List_1_GetEnumerator_m6F1EDD6F3BE4E712F96069139A49FE74B3A43375(L_0, /*hidden argument*/List_1_GetEnumerator_m6F1EDD6F3BE4E712F96069139A49FE74B3A43375_RuntimeMethod_var);
+		V_0 = L_1;
+	}
+
+IL_000c:
+	try
+	{ // begin try (depth: 1)
+		{
+			goto IL_001a;
+		}
+
+IL_000e:
+		{
+			// foreach (Timer timer in this._timers)
+			Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_2 = Enumerator_get_Current_m70C51962C83F3E12E533C87BCAF3377B1706F24B_inline((Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 *)(&V_0), /*hidden argument*/Enumerator_get_Current_m70C51962C83F3E12E533C87BCAF3377B1706F24B_RuntimeMethod_var);
+			// timer.Cancel();
+			NullCheck(L_2);
+			Timer_Cancel_mB479F60AEB0C943CA898276534159863859F66FC(L_2, /*hidden argument*/NULL);
+		}
+
+IL_001a:
+		{
+			// foreach (Timer timer in this._timers)
+			bool L_3 = Enumerator_MoveNext_m9B44E9DAD9D6A1D3ECBF2B3CC8509E12E17AFDA8((Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 *)(&V_0), /*hidden argument*/Enumerator_MoveNext_m9B44E9DAD9D6A1D3ECBF2B3CC8509E12E17AFDA8_RuntimeMethod_var);
+			if (L_3)
+			{
+				goto IL_000e;
+			}
+		}
+
+IL_0023:
+		{
+			IL2CPP_LEAVE(0x33, FINALLY_0025);
+		}
+	} // end try (depth: 1)
+	catch(Il2CppExceptionWrapper& e)
+	{
+		__last_unhandled_exception = (Exception_t *)e.ex;
+		goto FINALLY_0025;
+	}
+
+FINALLY_0025:
+	{ // begin finally (depth: 1)
+		Enumerator_Dispose_mCE4B6179D4C9BEF9C22D62CF286B413AA4368DDC((Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 *)(&V_0), /*hidden argument*/Enumerator_Dispose_mCE4B6179D4C9BEF9C22D62CF286B413AA4368DDC_RuntimeMethod_var);
+		IL2CPP_END_FINALLY(37)
+	} // end finally (depth: 1)
+	IL2CPP_CLEANUP(37)
+	{
+		IL2CPP_JUMP_TBL(0x33, IL_0033)
+		IL2CPP_RETHROW_IF_UNHANDLED(Exception_t *)
+	}
+
+IL_0033:
+	{
+		// this._timers = new List<Timer>();
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_4 = (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 *)il2cpp_codegen_object_new(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098_il2cpp_TypeInfo_var);
+		List_1__ctor_mB0CDBE1BED59DCEAD0160F54D28B49B2543E07C7(L_4, /*hidden argument*/List_1__ctor_mB0CDBE1BED59DCEAD0160F54D28B49B2543E07C7_RuntimeMethod_var);
+		__this->set__timers_4(L_4);
+		// this._timersToAdd = new List<Timer>();
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_5 = (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 *)il2cpp_codegen_object_new(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098_il2cpp_TypeInfo_var);
+		List_1__ctor_mB0CDBE1BED59DCEAD0160F54D28B49B2543E07C7(L_5, /*hidden argument*/List_1__ctor_mB0CDBE1BED59DCEAD0160F54D28B49B2543E07C7_RuntimeMethod_var);
+		__this->set__timersToAdd_5(L_5);
+		// }
+		return;
+	}
+}
+// System.Void Timer_TimerManager::Update()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TimerManager_Update_m466A89F11BFB7BFCF88FB727D99A10C0332F879E (TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * __this, const RuntimeMethod* method)
+{
+	{
+		// this.UpdateAllTimers();
+		TimerManager_UpdateAllTimers_m4AAE0217FE77E4799F94F02A2D5FEA8131CC6C20(__this, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void Timer_TimerManager::UpdateAllTimers()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TimerManager_UpdateAllTimers_m4AAE0217FE77E4799F94F02A2D5FEA8131CC6C20 (TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (TimerManager_UpdateAllTimers_m4AAE0217FE77E4799F94F02A2D5FEA8131CC6C20_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637  V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	Exception_t * __last_unhandled_exception = 0;
+	NO_UNUSED_WARNING (__last_unhandled_exception);
+	Exception_t * __exception_local = 0;
+	NO_UNUSED_WARNING (__exception_local);
+	void* __leave_targets_storage = alloca(sizeof(int32_t) * 1);
+	il2cpp::utils::LeaveTargetStack __leave_targets(__leave_targets_storage);
+	NO_UNUSED_WARNING (__leave_targets);
+	Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 * G_B10_0 = NULL;
+	List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * G_B10_1 = NULL;
+	Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 * G_B9_0 = NULL;
+	List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * G_B9_1 = NULL;
+	{
+		// if (this._timersToAdd.Count > 0)
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_0 = __this->get__timersToAdd_5();
+		NullCheck(L_0);
+		int32_t L_1 = List_1_get_Count_m0A5D1E1D3F6C96EE7E570771A1F92CDADF6F9CDA_inline(L_0, /*hidden argument*/List_1_get_Count_m0A5D1E1D3F6C96EE7E570771A1F92CDADF6F9CDA_RuntimeMethod_var);
+		if ((((int32_t)L_1) <= ((int32_t)0)))
+		{
+			goto IL_002a;
+		}
+	}
+	{
+		// this._timers.AddRange(this._timersToAdd);
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_2 = __this->get__timers_4();
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_3 = __this->get__timersToAdd_5();
+		NullCheck(L_2);
+		List_1_AddRange_m884EDC8F461A5033912DDC8E9034A573D2FAEFBA(L_2, L_3, /*hidden argument*/List_1_AddRange_m884EDC8F461A5033912DDC8E9034A573D2FAEFBA_RuntimeMethod_var);
+		// this._timersToAdd.Clear();
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_4 = __this->get__timersToAdd_5();
+		NullCheck(L_4);
+		List_1_Clear_m73DC3F3FCE1A274FBA48423E72DC1CAF1CCE2984(L_4, /*hidden argument*/List_1_Clear_m73DC3F3FCE1A274FBA48423E72DC1CAF1CCE2984_RuntimeMethod_var);
+	}
+
+IL_002a:
+	{
+		// foreach (Timer timer in this._timers)
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_5 = __this->get__timers_4();
+		NullCheck(L_5);
+		Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637  L_6 = List_1_GetEnumerator_m6F1EDD6F3BE4E712F96069139A49FE74B3A43375(L_5, /*hidden argument*/List_1_GetEnumerator_m6F1EDD6F3BE4E712F96069139A49FE74B3A43375_RuntimeMethod_var);
+		V_0 = L_6;
+	}
+
+IL_0036:
+	try
+	{ // begin try (depth: 1)
+		{
+			goto IL_0044;
+		}
+
+IL_0038:
+		{
+			// foreach (Timer timer in this._timers)
+			Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_7 = Enumerator_get_Current_m70C51962C83F3E12E533C87BCAF3377B1706F24B_inline((Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 *)(&V_0), /*hidden argument*/Enumerator_get_Current_m70C51962C83F3E12E533C87BCAF3377B1706F24B_RuntimeMethod_var);
+			// timer.Update();
+			NullCheck(L_7);
+			Timer_Update_m83E66858365EFABE416BB61FD85B62EE15EEE7DB(L_7, /*hidden argument*/NULL);
+		}
+
+IL_0044:
+		{
+			// foreach (Timer timer in this._timers)
+			bool L_8 = Enumerator_MoveNext_m9B44E9DAD9D6A1D3ECBF2B3CC8509E12E17AFDA8((Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 *)(&V_0), /*hidden argument*/Enumerator_MoveNext_m9B44E9DAD9D6A1D3ECBF2B3CC8509E12E17AFDA8_RuntimeMethod_var);
+			if (L_8)
+			{
+				goto IL_0038;
+			}
+		}
+
+IL_004d:
+		{
+			IL2CPP_LEAVE(0x5D, FINALLY_004f);
+		}
+	} // end try (depth: 1)
+	catch(Il2CppExceptionWrapper& e)
+	{
+		__last_unhandled_exception = (Exception_t *)e.ex;
+		goto FINALLY_004f;
+	}
+
+FINALLY_004f:
+	{ // begin finally (depth: 1)
+		Enumerator_Dispose_mCE4B6179D4C9BEF9C22D62CF286B413AA4368DDC((Enumerator_t2A6331F4E3E06745394C6ADA83553CB31DF5F637 *)(&V_0), /*hidden argument*/Enumerator_Dispose_mCE4B6179D4C9BEF9C22D62CF286B413AA4368DDC_RuntimeMethod_var);
+		IL2CPP_END_FINALLY(79)
+	} // end finally (depth: 1)
+	IL2CPP_CLEANUP(79)
+	{
+		IL2CPP_JUMP_TBL(0x5D, IL_005d)
+		IL2CPP_RETHROW_IF_UNHANDLED(Exception_t *)
+	}
+
+IL_005d:
+	{
+		// this._timers.RemoveAll(t => t.isDone);
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_9 = __this->get__timers_4();
+		IL2CPP_RUNTIME_CLASS_INIT(U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_il2cpp_TypeInfo_var);
+		Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 * L_10 = ((U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_il2cpp_TypeInfo_var))->get_U3CU3E9__5_0_1();
+		Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 * L_11 = L_10;
+		G_B9_0 = L_11;
+		G_B9_1 = L_9;
+		if (L_11)
+		{
+			G_B10_0 = L_11;
+			G_B10_1 = L_9;
+			goto IL_0082;
+		}
+	}
+	{
+		IL2CPP_RUNTIME_CLASS_INIT(U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_il2cpp_TypeInfo_var);
+		U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A * L_12 = ((U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_il2cpp_TypeInfo_var))->get_U3CU3E9_0();
+		Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 * L_13 = (Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 *)il2cpp_codegen_object_new(Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955_il2cpp_TypeInfo_var);
+		Predicate_1__ctor_mA4B790284724BC37EB5E10C1CFF2283D0CAB5E63(L_13, L_12, (intptr_t)((intptr_t)U3CU3Ec_U3CUpdateAllTimersU3Eb__5_0_m26CA5544B3C6FD03D89F07D2B5846EF835D5CA95_RuntimeMethod_var), /*hidden argument*/Predicate_1__ctor_mA4B790284724BC37EB5E10C1CFF2283D0CAB5E63_RuntimeMethod_var);
+		Predicate_1_t84F9DA94F6CC8B23784E33D82BF2AC13640F9955 * L_14 = L_13;
+		((U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_il2cpp_TypeInfo_var))->set_U3CU3E9__5_0_1(L_14);
+		G_B10_0 = L_14;
+		G_B10_1 = G_B9_1;
+	}
+
+IL_0082:
+	{
+		NullCheck(G_B10_1);
+		List_1_RemoveAll_mE9011C0443E0A91BEE24ED3965D30E39C699FD37(G_B10_1, G_B10_0, /*hidden argument*/List_1_RemoveAll_mE9011C0443E0A91BEE24ED3965D30E39C699FD37_RuntimeMethod_var);
+		// }
+		return;
+	}
+}
+// System.Void Timer_TimerManager::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TimerManager__ctor_mAB071C50DBBDC605F5B97057CF5091C4EEFA17DA (TimerManager_t5D0D0EE90715B03FB92848D5582AE7FC18AF6E3F * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (TimerManager__ctor_mAB071C50DBBDC605F5B97057CF5091C4EEFA17DA_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// private List<Timer> _timers = new List<Timer>();
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_0 = (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 *)il2cpp_codegen_object_new(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098_il2cpp_TypeInfo_var);
+		List_1__ctor_mB0CDBE1BED59DCEAD0160F54D28B49B2543E07C7(L_0, /*hidden argument*/List_1__ctor_mB0CDBE1BED59DCEAD0160F54D28B49B2543E07C7_RuntimeMethod_var);
+		__this->set__timers_4(L_0);
+		// private List<Timer> _timersToAdd = new List<Timer>();
+		List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 * L_1 = (List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098 *)il2cpp_codegen_object_new(List_1_tFE4A06505BBAC39E7801A190B6342EF18569B098_il2cpp_TypeInfo_var);
+		List_1__ctor_mB0CDBE1BED59DCEAD0160F54D28B49B2543E07C7(L_1, /*hidden argument*/List_1__ctor_mB0CDBE1BED59DCEAD0160F54D28B49B2543E07C7_RuntimeMethod_var);
+		__this->set__timersToAdd_5(L_1);
+		MonoBehaviour__ctor_mEAEC84B222C60319D593E456D769B3311DFCEF97(__this, /*hidden argument*/NULL);
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Void Timer_TimerManager_<>c::.cctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__cctor_m3D49513D10863F524579FBCE32F768C1F20A06A9 (const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (U3CU3Ec__cctor_m3D49513D10863F524579FBCE32F768C1F20A06A9_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A * L_0 = (U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A *)il2cpp_codegen_object_new(U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_il2cpp_TypeInfo_var);
+		U3CU3Ec__ctor_m178083A41CEE3934EA11C2B257ADF1296BE5A1F0(L_0, /*hidden argument*/NULL);
+		((U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A_il2cpp_TypeInfo_var))->set_U3CU3E9_0(L_0);
+		return;
+	}
+}
+// System.Void Timer_TimerManager_<>c::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__ctor_m178083A41CEE3934EA11C2B257ADF1296BE5A1F0 (U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A * __this, const RuntimeMethod* method)
+{
+	{
+		Object__ctor_m925ECA5E85CA100E3FB86A4F9E15C120E9A184C0(__this, /*hidden argument*/NULL);
+		return;
+	}
+}
+// System.Boolean Timer_TimerManager_<>c::<UpdateAllTimers>b__5_0(Timer)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec_U3CUpdateAllTimersU3Eb__5_0_m26CA5544B3C6FD03D89F07D2B5846EF835D5CA95 (U3CU3Ec_tB3660B81A398C3C2906860095E88882E20D3B05A * __this, Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * ___t0, const RuntimeMethod* method)
+{
+	{
+		// this._timers.RemoveAll(t => t.isDone);
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_0 = ___t0;
+		NullCheck(L_0);
+		bool L_1 = Timer_get_isDone_m078A65F5858E38B2089AEA8E7AAFFF7B67B8127A(L_0, /*hidden argument*/NULL);
+		return L_1;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Void TimerExtensions::AttachTimer(UnityEngine.MonoBehaviour,System.Single,System.Action,System.Action`1<System.Single>,System.Boolean,System.Boolean)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TimerExtensions_AttachTimer_m60F7AC8087622148BA4F9AA974D32FD7F9EA6234 (MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * ___behaviour0, float ___duration1, Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * ___onComplete2, Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * ___onUpdate3, bool ___isLooped4, bool ___useRealTime5, const RuntimeMethod* method)
+{
+	{
+		// Timer.Register(duration, onComplete, onUpdate, isLooped, useRealTime, behaviour);
+		float L_0 = ___duration1;
+		Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * L_1 = ___onComplete2;
+		Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * L_2 = ___onUpdate3;
+		bool L_3 = ___isLooped4;
+		bool L_4 = ___useRealTime5;
+		MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 * L_5 = ___behaviour0;
+		Timer_Register_m9C013DBB00A71879C95C5786FE51E64400991B32(L_0, L_1, L_2, L_3, L_4, L_5, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// System.Void UnityTimer.Examples.TestTimerBehaviour::Awake()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour_Awake_m4065C7B30E3278C750DCAC6B13E88256C3255788 (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method)
+{
+	{
+		// ResetState();
+		TestTimerBehaviour_ResetState_m41081251FBF21D6E0D90E33D45508544C1CB503C(__this, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void UnityTimer.Examples.TestTimerBehaviour::ResetState()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour_ResetState_m41081251FBF21D6E0D90E33D45508544C1CB503C (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method)
+{
+	{
+		// _numLoops = 0;
+		__this->set__numLoops_23(0);
+		// CancelTestTimer();
+		TestTimerBehaviour_CancelTestTimer_m60A8537B83D8A8BEE3783EEE5C6CD63879E26652(__this, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void UnityTimer.Examples.TestTimerBehaviour::StartTestTimer()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour_StartTestTimer_m73F425B0F344FBEE90126DD1EC068C8AFBA2EA96 (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (TestTimerBehaviour_StartTestTimer_m73F425B0F344FBEE90126DD1EC068C8AFBA2EA96_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// ResetState();
+		TestTimerBehaviour_ResetState_m41081251FBF21D6E0D90E33D45508544C1CB503C(__this, /*hidden argument*/NULL);
+		// _testTimer = Timer.Register(
+		//     duration: GetDurationValue(),
+		//     onComplete: () => _numLoops++,
+		//     onUpdate: secondsElapsed =>
+		//     {
+		//         UpdateText.text = string.Format("Timer ran update callback: {0:F2} seconds", secondsElapsed);
+		//     },
+		//     isLooped: IsLoopedToggle.isOn,
+		//     useRealTime: !UseGameTimeToggle.isOn);
+		float L_0 = TestTimerBehaviour_GetDurationValue_mF16B06D295DC161683B5C9F865AA159E709A755D(__this, /*hidden argument*/NULL);
+		Action_t591D2A86165F896B4B800BB5C25CE18672A55579 * L_1 = (Action_t591D2A86165F896B4B800BB5C25CE18672A55579 *)il2cpp_codegen_object_new(Action_t591D2A86165F896B4B800BB5C25CE18672A55579_il2cpp_TypeInfo_var);
+		Action__ctor_m570E96B2A0C48BC1DC6788460316191F24572760(L_1, __this, (intptr_t)((intptr_t)TestTimerBehaviour_U3CStartTestTimerU3Eb__23_0_m83D6D0192054B06E9057D24C51064D4567289E12_RuntimeMethod_var), /*hidden argument*/NULL);
+		Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB * L_2 = (Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB *)il2cpp_codegen_object_new(Action_1_t298B565CF49E0C72E4377AA3B30170F58D9F64FB_il2cpp_TypeInfo_var);
+		Action_1__ctor_m31BC390E2E0368C57885B41C5A9D480DE46FD72D(L_2, __this, (intptr_t)((intptr_t)TestTimerBehaviour_U3CStartTestTimerU3Eb__23_1_m864BEAD3F443D46F963F5BCEB521E3C29957A48B_RuntimeMethod_var), /*hidden argument*/Action_1__ctor_m31BC390E2E0368C57885B41C5A9D480DE46FD72D_RuntimeMethod_var);
+		Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * L_3 = __this->get_IsLoopedToggle_9();
+		NullCheck(L_3);
+		bool L_4 = Toggle_get_isOn_mA34B03BED48C7189F0AB8498F986485B4CD6B44A_inline(L_3, /*hidden argument*/NULL);
+		Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * L_5 = __this->get_UseGameTimeToggle_10();
+		NullCheck(L_5);
+		bool L_6 = Toggle_get_isOn_mA34B03BED48C7189F0AB8498F986485B4CD6B44A_inline(L_5, /*hidden argument*/NULL);
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_7 = Timer_Register_m9C013DBB00A71879C95C5786FE51E64400991B32(L_0, L_1, L_2, L_4, (bool)((((int32_t)L_6) == ((int32_t)0))? 1 : 0), (MonoBehaviour_t4A60845CF505405AF8BE8C61CC07F75CADEF6429 *)NULL, /*hidden argument*/NULL);
+		__this->set__testTimer_24(L_7);
+		// CancelTimerButton.interactable = true;
+		Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * L_8 = __this->get_CancelTimerButton_6();
+		NullCheck(L_8);
+		Selectable_set_interactable_mF0897CD627B603DE1F3714FFD8B121AB694E0B6B(L_8, (bool)1, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void UnityTimer.Examples.TestTimerBehaviour::CancelTestTimer()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour_CancelTestTimer_m60A8537B83D8A8BEE3783EEE5C6CD63879E26652 (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method)
+{
+	{
+		// Timer.Cancel(_testTimer);
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_0 = __this->get__testTimer_24();
+		Timer_Cancel_m6E747EF3F8108797C64819F93F733F44A82499E1(L_0, /*hidden argument*/NULL);
+		// CancelTimerButton.interactable = false;
+		Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * L_1 = __this->get_CancelTimerButton_6();
+		NullCheck(L_1);
+		Selectable_set_interactable_mF0897CD627B603DE1F3714FFD8B121AB694E0B6B(L_1, (bool)0, /*hidden argument*/NULL);
+		// NeedsRestartText.gameObject.SetActive(false);
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_2 = __this->get_NeedsRestartText_12();
+		NullCheck(L_2);
+		GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F * L_3 = Component_get_gameObject_m0B0570BA8DDD3CD78A9DB568EA18D7317686603C(L_2, /*hidden argument*/NULL);
+		NullCheck(L_3);
+		GameObject_SetActive_m25A39F6D9FB68C51F13313F9804E85ACC937BC04(L_3, (bool)0, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void UnityTimer.Examples.TestTimerBehaviour::PauseTestTimer()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour_PauseTestTimer_m0AA29F645BAABF2962CF52B1422FAFCB516BBC6C (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method)
+{
+	{
+		// Timer.Pause(_testTimer);
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_0 = __this->get__testTimer_24();
+		Timer_Pause_mD50CEA3CA34B5641B0501F91B2439EEBE4F8102C(L_0, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void UnityTimer.Examples.TestTimerBehaviour::ResumeTestTimer()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour_ResumeTestTimer_m46C52AB9DB9B69AD486545B1E4DC825C725C3C71 (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method)
+{
+	{
+		// Timer.Resume(_testTimer);
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_0 = __this->get__testTimer_24();
+		Timer_Resume_m307618620193E50A35A9BE6942DA455642F01C1F(L_0, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Void UnityTimer.Examples.TestTimerBehaviour::Update()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour_Update_mA224475A323D0AD411A63BFB3CE675044C4518B7 (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (TestTimerBehaviour_Update_mA224475A323D0AD411A63BFB3CE675044C4518B7_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// if (_testTimer == null)
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_0 = __this->get__testTimer_24();
+		if (L_0)
+		{
+			goto IL_0009;
+		}
+	}
+	{
+		// return;
+		return;
+	}
+
+IL_0009:
+	{
+		// Time.timeScale = TimescaleSlider.value;
+		Slider_t0654A41304B5CE7074CA86F4E66CB681D0D52C09 * L_1 = __this->get_TimescaleSlider_11();
+		NullCheck(L_1);
+		float L_2 = VirtFuncInvoker0< float >::Invoke(46 /* System.Single UnityEngine.UI.Slider::get_value() */, L_1);
+		Time_set_timeScale_mAB89C3BB5DEE81934159C23F103397A77AC3F4AF(L_2, /*hidden argument*/NULL);
+		// _testTimer.isLooped = IsLoopedToggle.isOn;
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_3 = __this->get__testTimer_24();
+		Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * L_4 = __this->get_IsLoopedToggle_9();
+		NullCheck(L_4);
+		bool L_5 = Toggle_get_isOn_mA34B03BED48C7189F0AB8498F986485B4CD6B44A_inline(L_4, /*hidden argument*/NULL);
+		NullCheck(L_3);
+		Timer_set_isLooped_m0C381401495D65DCB0EF6DA46428370F2410B042_inline(L_3, L_5, /*hidden argument*/NULL);
+		// TimeElapsedText.text = string.Format("Time elapsed: {0:F2} seconds", _testTimer.GetTimeElapsed());
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_6 = __this->get_TimeElapsedText_13();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_7 = __this->get__testTimer_24();
+		NullCheck(L_7);
+		float L_8 = Timer_GetTimeElapsed_mEC89EF61667F10F1630664EA3273F6DE6472AD6E(L_7, /*hidden argument*/NULL);
+		float L_9 = L_8;
+		RuntimeObject * L_10 = Box(Single_tDDDA9169C4E4E308AC6D7A824F9B28DC82204AE1_il2cpp_TypeInfo_var, &L_9);
+		String_t* L_11 = String_Format_m0ACDD8B34764E4040AED0B3EEB753567E4576BFA(_stringLiteral6484E66670FCDF870DC21D9C20E40CD6F0056B67, L_10, /*hidden argument*/NULL);
+		NullCheck(L_6);
+		VirtActionInvoker1< String_t* >::Invoke(73 /* System.Void UnityEngine.UI.Text::set_text(System.String) */, L_6, L_11);
+		// TimeRemainingText.text = string.Format("Time remaining: {0:F2} seconds", _testTimer.GetTimeRemaining());
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_12 = __this->get_TimeRemainingText_14();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_13 = __this->get__testTimer_24();
+		NullCheck(L_13);
+		float L_14 = Timer_GetTimeRemaining_mD2D59B170AC00CAC03E645BD7C561B7BF5ACD5D7(L_13, /*hidden argument*/NULL);
+		float L_15 = L_14;
+		RuntimeObject * L_16 = Box(Single_tDDDA9169C4E4E308AC6D7A824F9B28DC82204AE1_il2cpp_TypeInfo_var, &L_15);
+		String_t* L_17 = String_Format_m0ACDD8B34764E4040AED0B3EEB753567E4576BFA(_stringLiteralD7F14D48EDF39BCB94C2A2F219FB39B9CE5CEF69, L_16, /*hidden argument*/NULL);
+		NullCheck(L_12);
+		VirtActionInvoker1< String_t* >::Invoke(73 /* System.Void UnityEngine.UI.Text::set_text(System.String) */, L_12, L_17);
+		// PercentageCompletedText.text = string.Format("Percentage completed: {0:F4}%",
+		//     _testTimer.GetRatioComplete()*100);
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_18 = __this->get_PercentageCompletedText_15();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_19 = __this->get__testTimer_24();
+		NullCheck(L_19);
+		float L_20 = Timer_GetRatioComplete_mFDB09D288C78F2E64E321459973500B106C32D4C(L_19, /*hidden argument*/NULL);
+		float L_21 = ((float)il2cpp_codegen_multiply((float)L_20, (float)(100.0f)));
+		RuntimeObject * L_22 = Box(Single_tDDDA9169C4E4E308AC6D7A824F9B28DC82204AE1_il2cpp_TypeInfo_var, &L_21);
+		String_t* L_23 = String_Format_m0ACDD8B34764E4040AED0B3EEB753567E4576BFA(_stringLiteral6F1D431A12A53DFDA3744ACCC856B7F0694B5C46, L_22, /*hidden argument*/NULL);
+		NullCheck(L_18);
+		VirtActionInvoker1< String_t* >::Invoke(73 /* System.Void UnityEngine.UI.Text::set_text(System.String) */, L_18, L_23);
+		// PercentageRemainingText.text = String.Format("Percentage remaining: {0:F4}%",
+		//     _testTimer.GetRatioRemaining()*100);
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_24 = __this->get_PercentageRemainingText_16();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_25 = __this->get__testTimer_24();
+		NullCheck(L_25);
+		float L_26 = Timer_GetRatioRemaining_m676E11F21E7390772A8B5BDDE4A85BC002013C91(L_25, /*hidden argument*/NULL);
+		float L_27 = ((float)il2cpp_codegen_multiply((float)L_26, (float)(100.0f)));
+		RuntimeObject * L_28 = Box(Single_tDDDA9169C4E4E308AC6D7A824F9B28DC82204AE1_il2cpp_TypeInfo_var, &L_27);
+		String_t* L_29 = String_Format_m0ACDD8B34764E4040AED0B3EEB753567E4576BFA(_stringLiteral2415F851B5F332880B529DAB00A36E4D6EB0200D, L_28, /*hidden argument*/NULL);
+		NullCheck(L_24);
+		VirtActionInvoker1< String_t* >::Invoke(73 /* System.Void UnityEngine.UI.Text::set_text(System.String) */, L_24, L_29);
+		// NumberOfLoopsText.text = string.Format("# Loops: {0}", _numLoops);
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_30 = __this->get_NumberOfLoopsText_17();
+		int32_t L_31 = __this->get__numLoops_23();
+		int32_t L_32 = L_31;
+		RuntimeObject * L_33 = Box(Int32_t585191389E07734F19F3156FF88FB3EF4800D102_il2cpp_TypeInfo_var, &L_32);
+		String_t* L_34 = String_Format_m0ACDD8B34764E4040AED0B3EEB753567E4576BFA(_stringLiteralC096E36FA356DFE4E722800B885321CF36399A4A, L_33, /*hidden argument*/NULL);
+		NullCheck(L_30);
+		VirtActionInvoker1< String_t* >::Invoke(73 /* System.Void UnityEngine.UI.Text::set_text(System.String) */, L_30, L_34);
+		// IsCancelledText.text = string.Format("Is Cancelled: {0}", _testTimer.isCancelled);
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_35 = __this->get_IsCancelledText_18();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_36 = __this->get__testTimer_24();
+		NullCheck(L_36);
+		bool L_37 = Timer_get_isCancelled_mFFE78B63C926D7D161389DC3D49441D2ADC76678(L_36, /*hidden argument*/NULL);
+		bool L_38 = L_37;
+		RuntimeObject * L_39 = Box(Boolean_tB53F6830F670160873277339AA58F15CAED4399C_il2cpp_TypeInfo_var, &L_38);
+		String_t* L_40 = String_Format_m0ACDD8B34764E4040AED0B3EEB753567E4576BFA(_stringLiteral604466FB729B49BD31A57573A077D2DDDF6780BD, L_39, /*hidden argument*/NULL);
+		NullCheck(L_35);
+		VirtActionInvoker1< String_t* >::Invoke(73 /* System.Void UnityEngine.UI.Text::set_text(System.String) */, L_35, L_40);
+		// IsCompletedText.text = string.Format("Is Completed: {0}", _testTimer.isCompleted);
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_41 = __this->get_IsCompletedText_19();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_42 = __this->get__testTimer_24();
+		NullCheck(L_42);
+		bool L_43 = Timer_get_isCompleted_m435D4CB3F0624A1FC5479BDA44443E25F3738EB1_inline(L_42, /*hidden argument*/NULL);
+		bool L_44 = L_43;
+		RuntimeObject * L_45 = Box(Boolean_tB53F6830F670160873277339AA58F15CAED4399C_il2cpp_TypeInfo_var, &L_44);
+		String_t* L_46 = String_Format_m0ACDD8B34764E4040AED0B3EEB753567E4576BFA(_stringLiteralA32913E473695E4D73AE916AB2033D9F42042B83, L_45, /*hidden argument*/NULL);
+		NullCheck(L_41);
+		VirtActionInvoker1< String_t* >::Invoke(73 /* System.Void UnityEngine.UI.Text::set_text(System.String) */, L_41, L_46);
+		// IsPausedText.text = String.Format("Is Paused: {0}", _testTimer.isPaused);
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_47 = __this->get_IsPausedText_20();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_48 = __this->get__testTimer_24();
+		NullCheck(L_48);
+		bool L_49 = Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4(L_48, /*hidden argument*/NULL);
+		bool L_50 = L_49;
+		RuntimeObject * L_51 = Box(Boolean_tB53F6830F670160873277339AA58F15CAED4399C_il2cpp_TypeInfo_var, &L_50);
+		String_t* L_52 = String_Format_m0ACDD8B34764E4040AED0B3EEB753567E4576BFA(_stringLiteral6703B0239861ABBE4F1F76F63EF8AD3EBC394E40, L_51, /*hidden argument*/NULL);
+		NullCheck(L_47);
+		VirtActionInvoker1< String_t* >::Invoke(73 /* System.Void UnityEngine.UI.Text::set_text(System.String) */, L_47, L_52);
+		// IsDoneText.text = string.Format("Is Done: {0}", _testTimer.isDone);
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_53 = __this->get_IsDoneText_21();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_54 = __this->get__testTimer_24();
+		NullCheck(L_54);
+		bool L_55 = Timer_get_isDone_m078A65F5858E38B2089AEA8E7AAFFF7B67B8127A(L_54, /*hidden argument*/NULL);
+		bool L_56 = L_55;
+		RuntimeObject * L_57 = Box(Boolean_tB53F6830F670160873277339AA58F15CAED4399C_il2cpp_TypeInfo_var, &L_56);
+		String_t* L_58 = String_Format_m0ACDD8B34764E4040AED0B3EEB753567E4576BFA(_stringLiteralCB25FCDC451014C4732C68718918824E6679FE84, L_57, /*hidden argument*/NULL);
+		NullCheck(L_53);
+		VirtActionInvoker1< String_t* >::Invoke(73 /* System.Void UnityEngine.UI.Text::set_text(System.String) */, L_53, L_58);
+		// PauseTimerButton.interactable = !_testTimer.isPaused;
+		Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * L_59 = __this->get_PauseTimerButton_7();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_60 = __this->get__testTimer_24();
+		NullCheck(L_60);
+		bool L_61 = Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4(L_60, /*hidden argument*/NULL);
+		NullCheck(L_59);
+		Selectable_set_interactable_mF0897CD627B603DE1F3714FFD8B121AB694E0B6B(L_59, (bool)((((int32_t)L_61) == ((int32_t)0))? 1 : 0), /*hidden argument*/NULL);
+		// ResumeTimerButton.interactable = _testTimer.isPaused;
+		Button_t1203820000D5513FDCCE3D4BFF9C1C9CC755CC2B * L_62 = __this->get_ResumeTimerButton_8();
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_63 = __this->get__testTimer_24();
+		NullCheck(L_63);
+		bool L_64 = Timer_get_isPaused_mC93152862482E6929BE1AFF9CF1383C02D6F76D4(L_63, /*hidden argument*/NULL);
+		NullCheck(L_62);
+		Selectable_set_interactable_mF0897CD627B603DE1F3714FFD8B121AB694E0B6B(L_62, L_64, /*hidden argument*/NULL);
+		// NeedsRestartText.gameObject.SetActive(ShouldShowRestartText());
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_65 = __this->get_NeedsRestartText_12();
+		NullCheck(L_65);
+		GameObject_tBD1244AD56B4E59AAD76E5E7C9282EC5CE434F0F * L_66 = Component_get_gameObject_m0B0570BA8DDD3CD78A9DB568EA18D7317686603C(L_65, /*hidden argument*/NULL);
+		bool L_67 = TestTimerBehaviour_ShouldShowRestartText_mB239DA0236F4FD100F87A93F509EB3CDB8811643(__this, /*hidden argument*/NULL);
+		NullCheck(L_66);
+		GameObject_SetActive_m25A39F6D9FB68C51F13313F9804E85ACC937BC04(L_66, L_67, /*hidden argument*/NULL);
+		// }
+		return;
+	}
+}
+// System.Boolean UnityTimer.Examples.TestTimerBehaviour::ShouldShowRestartText()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool TestTimerBehaviour_ShouldShowRestartText_mB239DA0236F4FD100F87A93F509EB3CDB8811643 (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (TestTimerBehaviour_ShouldShowRestartText_mB239DA0236F4FD100F87A93F509EB3CDB8811643_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// return !_testTimer.isDone && // the timer is in progress and...
+		//        ((UseGameTimeToggle.isOn && _testTimer.usesRealTime) || // we switched to real-time or
+		//         (!UseGameTimeToggle.isOn && !_testTimer.usesRealTime) || // we switched to game-time or
+		//         Mathf.Abs(GetDurationValue() - _testTimer.duration) >= Mathf.Epsilon); // our duration changed
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_0 = __this->get__testTimer_24();
+		NullCheck(L_0);
+		bool L_1 = Timer_get_isDone_m078A65F5858E38B2089AEA8E7AAFFF7B67B8127A(L_0, /*hidden argument*/NULL);
+		if (L_1)
+		{
+			goto IL_0065;
+		}
+	}
+	{
+		Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * L_2 = __this->get_UseGameTimeToggle_10();
+		NullCheck(L_2);
+		bool L_3 = Toggle_get_isOn_mA34B03BED48C7189F0AB8498F986485B4CD6B44A_inline(L_2, /*hidden argument*/NULL);
+		if (!L_3)
+		{
+			goto IL_0027;
+		}
+	}
+	{
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_4 = __this->get__testTimer_24();
+		NullCheck(L_4);
+		bool L_5 = Timer_get_usesRealTime_m151157DA75AA61BB07BB4836912ED35483C2A58A_inline(L_4, /*hidden argument*/NULL);
+		if (L_5)
+		{
+			goto IL_0063;
+		}
+	}
+
+IL_0027:
+	{
+		Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * L_6 = __this->get_UseGameTimeToggle_10();
+		NullCheck(L_6);
+		bool L_7 = Toggle_get_isOn_mA34B03BED48C7189F0AB8498F986485B4CD6B44A_inline(L_6, /*hidden argument*/NULL);
+		if (L_7)
+		{
+			goto IL_0041;
+		}
+	}
+	{
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_8 = __this->get__testTimer_24();
+		NullCheck(L_8);
+		bool L_9 = Timer_get_usesRealTime_m151157DA75AA61BB07BB4836912ED35483C2A58A_inline(L_8, /*hidden argument*/NULL);
+		if (!L_9)
+		{
+			goto IL_0063;
+		}
+	}
+
+IL_0041:
+	{
+		float L_10 = TestTimerBehaviour_GetDurationValue_mF16B06D295DC161683B5C9F865AA159E709A755D(__this, /*hidden argument*/NULL);
+		Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * L_11 = __this->get__testTimer_24();
+		NullCheck(L_11);
+		float L_12 = Timer_get_duration_m5D8B661B704BFCBE49DFC9FAC1EE03482F82003E_inline(L_11, /*hidden argument*/NULL);
+		IL2CPP_RUNTIME_CLASS_INIT(Mathf_tFBDE6467D269BFE410605C7D806FD9991D4A89CB_il2cpp_TypeInfo_var);
+		float L_13 = fabsf(((float)il2cpp_codegen_subtract((float)L_10, (float)L_12)));
+		float L_14 = ((Mathf_tFBDE6467D269BFE410605C7D806FD9991D4A89CB_StaticFields*)il2cpp_codegen_static_fields_for(Mathf_tFBDE6467D269BFE410605C7D806FD9991D4A89CB_il2cpp_TypeInfo_var))->get_Epsilon_0();
+		return (bool)((((int32_t)((!(((float)L_13) >= ((float)L_14)))? 1 : 0)) == ((int32_t)0))? 1 : 0);
+	}
+
+IL_0063:
+	{
+		return (bool)1;
+	}
+
+IL_0065:
+	{
+		return (bool)0;
+	}
+}
+// System.Single UnityTimer.Examples.TestTimerBehaviour::GetDurationValue()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float TestTimerBehaviour_GetDurationValue_mF16B06D295DC161683B5C9F865AA159E709A755D (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method)
+{
+	float V_0 = 0.0f;
+	{
+		// return float.TryParse(DurationField.text, out duration) ? duration : 0;
+		InputField_t533609195B110760BCFF00B746C87D81969CB005 * L_0 = __this->get_DurationField_4();
+		NullCheck(L_0);
+		String_t* L_1 = InputField_get_text_m5FA1E757563597DE4B57559A9E68D645FF2CC461_inline(L_0, /*hidden argument*/NULL);
+		bool L_2 = Single_TryParse_m548E9EC17193999C07717FECFAD0A907980D566C(L_1, (float*)(&V_0), /*hidden argument*/NULL);
+		if (L_2)
+		{
+			goto IL_001a;
+		}
+	}
+	{
+		return (0.0f);
+	}
+
+IL_001a:
+	{
+		float L_3 = V_0;
+		return L_3;
+	}
+}
+// System.Void UnityTimer.Examples.TestTimerBehaviour::.ctor()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour__ctor_m1689D24455DAD85196BF148E6F58564EF550D02A (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method)
+{
+	{
+		MonoBehaviour__ctor_mEAEC84B222C60319D593E456D769B3311DFCEF97(__this, /*hidden argument*/NULL);
+		return;
+	}
+}
+// System.Void UnityTimer.Examples.TestTimerBehaviour::<StartTestTimer>b__23_0()
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour_U3CStartTestTimerU3Eb__23_0_m83D6D0192054B06E9057D24C51064D4567289E12 (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, const RuntimeMethod* method)
+{
+	{
+		// onComplete: () => _numLoops++,
+		int32_t L_0 = __this->get__numLoops_23();
+		__this->set__numLoops_23(((int32_t)il2cpp_codegen_add((int32_t)L_0, (int32_t)1)));
+		return;
+	}
+}
+// System.Void UnityTimer.Examples.TestTimerBehaviour::<StartTestTimer>b__23_1(System.Single)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TestTimerBehaviour_U3CStartTestTimerU3Eb__23_1_m864BEAD3F443D46F963F5BCEB521E3C29957A48B (TestTimerBehaviour_t1D8E98BBBAB048A0ECDA8ECCEDD5BD4753D2AA23 * __this, float ___secondsElapsed0, const RuntimeMethod* method)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_method (TestTimerBehaviour_U3CStartTestTimerU3Eb__23_1_m864BEAD3F443D46F963F5BCEB521E3C29957A48B_MetadataUsageId);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		// UpdateText.text = string.Format("Timer ran update callback: {0:F2} seconds", secondsElapsed);
+		Text_tE9317B57477F4B50AA4C16F460DE6F82DAD6D030 * L_0 = __this->get_UpdateText_22();
+		float L_1 = ___secondsElapsed0;
+		float L_2 = L_1;
+		RuntimeObject * L_3 = Box(Single_tDDDA9169C4E4E308AC6D7A824F9B28DC82204AE1_il2cpp_TypeInfo_var, &L_2);
+		String_t* L_4 = String_Format_m0ACDD8B34764E4040AED0B3EEB753567E4576BFA(_stringLiteral5F58FEB810BB0D43FC02DE9260BAF565FE2C6879, L_3, /*hidden argument*/NULL);
+		NullCheck(L_0);
+		VirtActionInvoker1< String_t* >::Invoke(73 /* System.Void UnityEngine.UI.Text::set_text(System.String) */, L_0, L_4);
+		// },
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Lexer_get_AllowComments_m5D925EE95D82619BB6A83DD17A8B684DB8C9DC61_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return allow_comments; }
+		bool L_0 = __this->get_allow_comments_2();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Lexer_set_AllowComments_m7D691446DB98BDEA735AFFAC3BB501BC2A012709_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { allow_comments = value; }
+		bool L_0 = ___value0;
+		__this->set_allow_comments_2(L_0);
+		// set { allow_comments = value; }
+		return;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Lexer_get_AllowSingleQuotedStrings_mEF4B6F38341C3AF38FEA6CB608EAFBA114B51980_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return allow_single_quoted_strings; }
+		bool L_0 = __this->get_allow_single_quoted_strings_3();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Lexer_set_AllowSingleQuotedStrings_m4AC64052EEB6196552E9DD6C00D8F54139D999A2_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { allow_single_quoted_strings = value; }
+		bool L_0 = ___value0;
+		__this->set_allow_single_quoted_strings_3(L_0);
+		// set { allow_single_quoted_strings = value; }
+		return;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR String_t* Lexer_get_StringValue_mB1F35FC016F6E87A0481901903AC726FAECD06F7_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return string_value; }
+		String_t* L_0 = __this->get_string_value_11();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Lexer_get_EndOfInput_mCEE3ADEB5655A55BD75D0D0EA7281B5B662E04DE_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return end_of_input; }
+		bool L_0 = __this->get_end_of_input_4();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR int32_t Lexer_get_Token_m7E48E89BF8DCB37B2E6F3B0A7E8A2B33E7BD21D2_inline (Lexer_tA717AEB0812B0D3D619ACC75C7DE7F7664E5AD8C * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return token; }
+		int32_t L_0 = __this->get_token_12();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR int32_t String_get_Length_mD48C8A16A5CF1914F330DCE82D9BE15C3BEDD018_inline (String_t* __this, const RuntimeMethod* method)
+{
+	{
+		int32_t L_0 = __this->get_m_stringLength_0();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void ObjectMetadata_set_ElementType_m0439B75DC82CF10BC8F149D9CD5A1976D6385AD9_inline (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, Type_t * ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { element_type = value; }
+		Type_t * L_0 = ___value0;
+		__this->set_element_type_0(L_0);
+		// set { element_type = value; }
+		return;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool ObjectMetadata_get_IsDictionary_m79CA72951F5CADE1D4719D184774DFCA158069FA_inline (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return is_dictionary; }
+		bool L_0 = __this->get_is_dictionary_1();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void ObjectMetadata_set_IsDictionary_m83720D2372732C2E7B518606E4D3D7F9A87926BA_inline (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { is_dictionary = value; }
+		bool L_0 = ___value0;
+		__this->set_is_dictionary_1(L_0);
+		// set { is_dictionary = value; }
+		return;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR RuntimeObject* ObjectMetadata_get_Properties_m79E6985B67AD4F498F6D7BF5496099D35488A125_inline (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return properties; }
+		RuntimeObject* L_0 = __this->get_properties_2();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void ObjectMetadata_set_Properties_m7DA76B66A4C06FA0422D59C7451CB50D27C1EFE3_inline (ObjectMetadata_t8191B2EEDB68E7ED08A2697969B38292A1B174AB * __this, RuntimeObject* ___value0, const RuntimeMethod* method)
+{
+	{
+		// set { properties = value; }
+		RuntimeObject* L_0 = ___value0;
+		__this->set_properties_2(L_0);
+		// set { properties = value; }
+		return;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Timer_get_isCompleted_m435D4CB3F0624A1FC5479BDA44443E25F3738EB1_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool isCompleted { get; private set; }
+		bool L_0 = __this->get_U3CisCompletedU3Ek__BackingField_2();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR float Timer_get_duration_m5D8B661B704BFCBE49DFC9FAC1EE03482F82003E_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// public float duration { get; private set; }
+		float L_0 = __this->get_U3CdurationU3Ek__BackingField_0();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Timer_set_duration_m8CA3C09EBFE8505E8A1A2661B0FEB7E7A703E114_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, float ___value0, const RuntimeMethod* method)
+{
+	{
+		// public float duration { get; private set; }
+		float L_0 = ___value0;
+		__this->set_U3CdurationU3Ek__BackingField_0(L_0);
+		return;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Timer_set_isLooped_m0C381401495D65DCB0EF6DA46428370F2410B042_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// public bool isLooped { get; set; }
+		bool L_0 = ___value0;
+		__this->set_U3CisLoopedU3Ek__BackingField_1(L_0);
+		return;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Timer_set_usesRealTime_mA84C4B031EC34738B0E005B1E37995A616BE3B66_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// public bool usesRealTime { get; private set; }
+		bool L_0 = ___value0;
+		__this->set_U3CusesRealTimeU3Ek__BackingField_3(L_0);
+		return;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Timer_get_usesRealTime_m151157DA75AA61BB07BB4836912ED35483C2A58A_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool usesRealTime { get; private set; }
+		bool L_0 = __this->get_U3CusesRealTimeU3Ek__BackingField_3();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Timer_get_isLooped_mE4BC22B805310AE543A32399940D21BED346432E_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, const RuntimeMethod* method)
+{
+	{
+		// public bool isLooped { get; set; }
+		bool L_0 = __this->get_U3CisLoopedU3Ek__BackingField_1();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR void Timer_set_isCompleted_mD79676C8C7007F0AD41E8361B00BE09F9012C8B0_inline (Timer_tB25DC6C0D994E54458412C8617430B3EB407B49D * __this, bool ___value0, const RuntimeMethod* method)
+{
+	{
+		// public bool isCompleted { get; private set; }
+		bool L_0 = ___value0;
+		__this->set_U3CisCompletedU3Ek__BackingField_2(L_0);
+		return;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR bool Toggle_get_isOn_mA34B03BED48C7189F0AB8498F986485B4CD6B44A_inline (Toggle_t9ADD572046F831945ED0E48A01B50FEA1CA52106 * __this, const RuntimeMethod* method)
+{
+	{
+		// get { return m_IsOn; }
+		bool L_0 = __this->get_m_IsOn_23();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline  IL2CPP_METHOD_ATTR String_t* InputField_get_text_m5FA1E757563597DE4B57559A9E68D645FF2CC461_inline (InputField_t533609195B110760BCFF00B746C87D81969CB005 * __this, const RuntimeMethod* method)
+{
+	{
+		// return m_Text;
+		String_t* L_0 = __this->get_m_Text_37();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR int32_t Stack_1_get_Count_m692E28BB74B2613597E407DDCCBA926306D8086A_gshared_inline (Stack_1_t576E16A8DBBF0430E26B9525C7A047671F793CA8 * __this, const RuntimeMethod* method)
+{
+	{
+		int32_t L_0 = (int32_t)__this->get__size_1();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR RuntimeObject * KeyValuePair_2_get_Key_mB5C85B76D9B447D5CB269D980BCD7B256611EDED_gshared_inline (KeyValuePair_2_t23481547E419E16E3B96A303578C1EB685C99EEE * __this, const RuntimeMethod* method)
+{
+	{
+		RuntimeObject * L_0 = (RuntimeObject *)__this->get_key_0();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR RuntimeObject * KeyValuePair_2_get_Value_m8C7B882C4D425535288FAAD08EAF11D289A43AEC_gshared_inline (KeyValuePair_2_t23481547E419E16E3B96A303578C1EB685C99EEE * __this, const RuntimeMethod* method)
+{
+	{
+		RuntimeObject * L_0 = (RuntimeObject *)__this->get_value_1();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR bool Nullable_1_get_HasValue_m6C7E30F1E2D85F0A4AB37F0F6685E37607F26231_gshared_inline (Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * __this, const RuntimeMethod* method)
+{
+	{
+		bool L_0 = (bool)__this->get_has_value_1();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR float Nullable_1_GetValueOrDefault_m7BAB8742251485D832E41061D91A8747D836E29C_gshared_inline (Nullable_1_tE4EDC8D5ED2772A911F67696644E6C77FA716DC0 * __this, const RuntimeMethod* method)
+{
+	{
+		float L_0 = (float)__this->get_value_0();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR RuntimeObject * Enumerator_get_Current_mD7829C7E8CFBEDD463B15A951CDE9B90A12CC55C_gshared_inline (Enumerator_tE0C99528D3DCE5863566CE37BD94162A4C0431CD * __this, const RuntimeMethod* method)
+{
+	{
+		RuntimeObject * L_0 = (RuntimeObject *)__this->get_current_3();
+		return L_0;
+	}
+}
+IL2CPP_EXTERN_C inline IL2CPP_METHOD_ATTR int32_t List_1_get_Count_m507C9149FF7F83AAC72C29091E745D557DA47D22_gshared_inline (List_1_t05CC3C859AB5E6024394EF9A42E3E696628CA02D * __this, const RuntimeMethod* method)
+{
+	{
+		int32_t L_0 = (int32_t)__this->get__size_2();
+		return L_0;
+	}
+}

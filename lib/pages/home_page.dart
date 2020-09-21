@@ -18,6 +18,10 @@ import 'package:provider/provider.dart';
 import 'home_page/home_detective_pageview.dart';
 
 class HomePage extends StatefulWidget {
+  final int initPage;
+
+  HomePage({this.initPage});
+
   @override
   _HomePageState createState() => _HomePageState();
 }
@@ -36,6 +40,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
+    Provider.of<HomeModel>(context, listen: false).initPage = widget.initPage;
 
     return DoubleBackToCloseApp(
       child: Scaffold(resizeToAvoidBottomPadding: false, backgroundColor: Color(0xffffffff), body: _HomePage()),
@@ -60,7 +65,7 @@ class __HomePageState extends State<_HomePage> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Column(children: [HomeTopBar(),Expanded(child: _HomeCenterView())]),
+                  Column(children: [HomeTopBar(), Expanded(child: _HomeCenterView())]),
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: HomeBottomBar(),
@@ -89,6 +94,13 @@ class __HomePageState extends State<_HomePage> {
               ),
             ),
             TmpAdMobBanner(),
+            Selector<AdMobModel, bool>(
+              builder: (_, isBanner, child) => Container(
+                height: MediaQuery.of(context).padding.bottom,
+                color: isBanner ? Colors.black : Colors.white,
+              ),
+              selector: (_, model) => model.isBanner,
+            ),
           ],
         ),
       ],
@@ -105,7 +117,7 @@ class __HomeCenterViewState extends State<_HomeCenterView> {
   @override
   Widget build(BuildContext context) {
     return Selector<HomeModel, int>(
-      builder: (_, currentTab, child)=>IndexedStack(
+      builder: (_, currentTab, child) => IndexedStack(
         index: currentTab,
         children: [
           HomeBrainDrawPageView(),

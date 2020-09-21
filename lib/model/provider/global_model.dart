@@ -11,8 +11,6 @@ class GlobalModel with ChangeNotifier {
 
   int tipCount;
 
-  String tipChangeStr = "";
-
   bool _isVibration = false;
 
   bool get isVibration => _isVibration;

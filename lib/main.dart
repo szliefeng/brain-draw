@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:adjust_sdk/adjust.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -28,10 +30,15 @@ void main() {
   if (Platform.isIOS) {
     SystemChrome.setEnabledSystemUIOverlays([]);
   }
+  Crashlytics.instance.enableInDevMode = !isRelease;
+  FlutterError.onError = Crashlytics.instance.recordFlutterError;
+
   initUmeng();
-  runApp(ProviderConfig.instance.getGlobal(
-    child: MyApp(),
-  ));
+  runZoned(() {
+    runApp(ProviderConfig.instance.getGlobal(
+      child: MyApp(),
+    ));
+  }, onError: Crashlytics.instance.recordError);
 }
 
 class MyApp extends StatefulWidget {
@@ -82,26 +89,25 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
   @override
   Widget build(BuildContext context) {
     Provider.of<GlobalModel>(context, listen: false)..setContext(context);
-    Provider.of<RemoteConfigModel>(context,listen: false)..setupRemoteConfig();
+    Provider.of<RemoteConfigModel>(context, listen: false)..setupRemoteConfig();
 
     return MediaQuery(
       data: MediaQueryData.fromWindow(WidgetsBinding.instance.window).copyWith(textScaleFactor: 1),
       child: OKToast(
-          textStyle: TextStyle(fontSize: 16.0, color: Colors.white),
-          textPadding: EdgeInsets.all(10),
-          position: ToastPosition.bottom,
-          child: Consumer<GlobalModel>(
-            builder: (context, model, child) => MaterialApp(
-              debugShowCheckedModeBanner: false,
+        textStyle: TextStyle(fontSize: 16.0, color: Colors.white),
+        textPadding: EdgeInsets.all(10),
+        position: ToastPosition.bottom,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
 //            showPerformanceOverlay: inProduction ? false : true,
-              title: "Brain Draw",
-              localizationsDelegates: const [
-                S.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-              ],
-              supportedLocales: S.delegate.supportedLocales,
+          title: "Brain Draw",
+          localizationsDelegates: const [
+            S.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+          ],
+          supportedLocales: S.delegate.supportedLocales,
 //              supportedLocales: [
 //                const Locale("en"),
 //                const Locale("de"),
@@ -116,14 +122,14 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
 //                const Locale("zh", "TW"),
 //                const Locale("vi"),
 //              ],
-              locale: model.currentLocale,
-              onGenerateRoute: Application.router.generator,
-              navigatorObservers: [
-                RouteObserverProvider.of(context),
-                Analytics.observer,
-              ],
-            ),
-          )),
+          locale: Provider.of<GlobalModel>(context,listen: false).currentLocale,
+          onGenerateRoute: Application.router.generator,
+          navigatorObservers: [
+            RouteObserverProvider.of(context),
+            Analytics.observer,
+          ],
+        ),
+      ),
     );
   }
 }

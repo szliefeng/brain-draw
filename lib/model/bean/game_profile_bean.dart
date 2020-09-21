@@ -69,7 +69,9 @@ class GameStoryBean{
 
   final String endTitle;
 
-  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle});
+  bool isStoryOver;
+
+  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver});
 }
 
 ///球球模式
@@ -108,28 +110,34 @@ final UnmodifiableListView<GameBallsBean> gameBallList = UnmodifiableListView<Ga
 ]);
 
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
-  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end",
+  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end",isStoryOver: false,
       profileList: [
     GameProfileBean(["sword",],"princess_sword","assets/story/princess_sword_normal.png",RectScope(0, 132, 254, 254),"assets/story/princess_sword.png",Color(0xffDAF9FF),rangeTextColor: Colors.black),
     GameProfileBean(["bridge",],"princess_bridge","assets/story/princess_bridge_normal.png",RectScope(104, 115, 254, 254),"assets/story/princess_bridge.png",Color(0xffA17F55)),
     GameProfileBean(["cannon",],"princess_cannon","assets/story/princess_cannon_normal.png",RectScope(66, 215, 176, 176),"assets/story/princess_cannon.png",Color(0xff4E5061)),
     GameProfileBean(["ladder",],"princess_ladder","assets/story/princess_ladder_normal.png",RectScope(104, 151, 254, 254),"assets/story/princess_ladder.png",Color(0xffCC9C62)),
 
-    GameProfileBean(["bow", 'harp', 'triangle'],"princess_bow","assets/story/princess_bow_normal.png",RectScope(134, 142, 176, 176),"assets/story/princess_bow.png",Color(0xff976B56),tfResultCount: 10),
+    GameProfileBean(["bow", 'harp', 'triangle',"leaf"],"princess_bow","assets/story/princess_bow_normal.png",RectScope(134, 142, 176, 176),"assets/story/princess_bow.png",Color(0xff976B56),tfResultCount: 15,tfThreshold: 0.001),
     GameProfileBean(["horse",],"princess_horse","assets/story/princess_horse_normal.png",RectScope(71, 136, 254, 254),"assets/story/princess_horse.png",Color(0xffA1654C)),
     GameProfileBean(["rabbit",],"princess_rabbit","assets/story/princess_rabbit_normal.png",RectScope(44, 224, 176, 176),"assets/story/princess_rabbit.png",Color(0xffFFFEEC),rangeTextColor: Colors.black),
     GameProfileBean(['campfire',"bonfire"],"princess_bonfire","assets/story/princess_bonfire_normal.png",RectScope(25, 229, 180, 180),"assets/story/princess_bonfire.png",Color(0xffFF963B)),
+    GameProfileBean(['canoe'],"princess_canoe","assets/story/princess_canoe_normal.png",RectScope(59, 63, 255, 255),"assets/story/princess_canoe.png",Color(0xffBA9577)),
+    GameProfileBean(['shark'],"princess_shark","assets/story/princess_shark_normal.png",RectScope(0, 95, 255, 255),"assets/story/princess_shark.png",Color(0xff4D618A)),
+    GameProfileBean(['meat','bread','potato','steak'],"princess_meat","assets/story/princess_meat_normal.png",RectScope(57, 128, 176, 176),"assets/story/princess_meat.png",Color(0xffE07070)),
   ]),
 
-  GameStoryBean(title: "person_life",startTitle: "life_start",endTitle: "life_end",
+  GameStoryBean(title: "person_life",startTitle: "life_start",endTitle: "life_end", isStoryOver: true,
   profileList: [
     GameProfileBean(["bottle", 'candle','marker','square'],"life_bottle","assets/story/life_bottle_normal.png",RectScope(53, 78, 254, 254),"assets/story/life_bottle.png",Color(0xffF8EDD9),rangeTextColor: Colors.black),
     GameProfileBean(["circle",],"life_circle","assets/story/life_circle_normal.png",RectScope(136, 200, 176, 176),"assets/story/life_circle.png",Color(0xffF0504D)),
     GameProfileBean(["book",],"life_book","assets/story/life_book_normal.png",RectScope(180, 137, 176, 176),"assets/story/life_book.png",Color(0xffE0EFFF),rangeTextColor: Colors.black),
     GameProfileBean(["eyeglasses",],"life_eyeglasses","assets/story/life_eyeglasses_normal.png",RectScope(185, 28, 176, 176),"assets/story/life_eyeglasses.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
     GameProfileBean(["pants",],"life_pants","assets/story/life_pants_normal.png",RectScope(185, 193, 176, 176),"assets/story/life_pants.png",Color(0xff826844)),
-    GameProfileBean(["diamond","apple"],"life_ring","assets/story/life_ring_normal.png",RectScope(93, 128, 176, 176),"assets/story/life_ring.png",Color(0xffBFEFFF),rangeTextColor: Colors.black,tfResultCount: 10),
-//    GameProfileBean(["hair","grass"],"life_hair","assets/story/life_hair_normal.png",RectScope(100, 53, 176, 176),"assets/story/life_hair.png",Color(0xff615439)),
+    GameProfileBean(["diamond","apple","snowman"],"life_ring","assets/story/life_ring_normal.png",RectScope(93, 128, 176, 176),"assets/story/life_ring.png",Color(0xffBFEFFF),rangeTextColor: Colors.black,tfResultCount: 10),
+    GameProfileBean(["hair","grass","helmet"],"life_hair","assets/story/life_hair_normal.png",RectScope(100, 53, 176, 176),"assets/story/life_hair.png",Color(0xff615439)),
+    GameProfileBean(["family","yoga"],"life_family","assets/story/life_family_normal.png",RectScope(53,114, 255, 255),"assets/story/life_family.png",Color(0xffFFE4E0),rangeTextColor: Colors.black,tfResultCount: 10),
+    GameProfileBean(["wheelchair","tractor","toilet"],"life_wheelchair","assets/story/life_wheelchair_normal.png",RectScope(145, 210, 176, 176),"assets/story/life_wheelchair.png",Color(0xffCCE4EC),rangeTextColor: Colors.black),
+    GameProfileBean(["alarm clock"],"life_alarm_clock","assets/story/life_alarm_clock_normal.png",RectScope(173, 96, 176, 176),"assets/story/life_alarm_clock.png",Color(0xffF0504D)),
   ]),
 ]);
 

@@ -36,7 +36,7 @@ class GameHelper {
 
   static RectScope globalKeyOffsetRect(GlobalKey gameEffectKey, GlobalKey paintKey, RectScope rectScope) {
     var offsetXY = getOffset(gameEffectKey, paintKey);
-    debugPrint("offsetXy --> ${offsetXY}");
+    debugPrint("offsetXy --> $offsetXY");
     return RectScope(rectScope.left + offsetXY.dx, rectScope.top + offsetXY.dy, rectScope.width, rectScope.height);
   }
 
@@ -126,7 +126,6 @@ class GameHelper {
         child: RewardLightAnimGroup(
           count: count,
           onUpdate: () {
-            Provider.of<GlobalModel>(context, listen: false).tipChangeStr = "";
             Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false);
           },
           onComplete: () {
@@ -277,7 +276,7 @@ class GameHelper {
             errorText = S.of(context).almostRight;
           }
         }
-        debugPrint("index --> $index minIndex --> ${minIndex}  model index --> ${levelTitleModel.minErrorIndex}");
+        debugPrint("index --> $index minIndex --> $minIndex  model index --> ${levelTitleModel.minErrorIndex}");
       }
       levelTitleModel.minErrorIndex = minIndex;
     } else {

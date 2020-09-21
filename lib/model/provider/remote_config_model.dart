@@ -95,7 +95,7 @@ class RemoteConfigModel extends ChangeNotifier {
 
           isShowLabel = true;
           _rewardCount = _getRewardCount(count);
-          debugPrint("show label --> ${_rewardCount}");
+          debugPrint("show label --> $_rewardCount");
           notifyListeners();
 
           //10秒后消失

@@ -106,15 +106,15 @@ class _BallGridList extends StatelessWidget {
           onTap: () {
             Provider.of<BallListModel>(context,listen: false).clickBallsItem(index + page * 9);
           },
-          child: _ballItem(index + page * 9)),
+          child: _BallItem(index + page * 9)),
     ));
   }
 }
 
-class _ballItem extends StatelessWidget {
+class _BallItem extends StatelessWidget {
   final int index;
 
-  const _ballItem(this.index);
+  const _BallItem(this.index);
 
   @override
   Widget build(BuildContext context) {

@@ -26,6 +26,9 @@ class HomeModel extends ChangeNotifier{
     // notifyListeners();
   }
 
+  ///主线模式的初始化页数
+  int initPage = 0;
+
   Future startPlay(BuildContext context) async {
     umengEvent(name: "click_play");
     MusicPlayUtil.playButtonMusic(context);

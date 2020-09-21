@@ -1,19 +1,9 @@
-import 'dart:math';
-
-import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/level_list_model.dart';
-import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/pages/home_page/home_level_list.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/common_top_bar.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:route_observer_mixin/route_observer_mixin.dart';
-import 'package:simple_animations/simple_animations.dart';
 
 class LevelListPage extends StatelessWidget {
   @override
