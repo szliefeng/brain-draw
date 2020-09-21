@@ -178,7 +178,7 @@ class AdMobLogic {
         debugPrint("xushiwei --> onClosed --> type= $type name= $name");
 
         if (type == FlutterQxplayPlugin.TYPE_BANNER) {
-          _isShowBanner = false;
+          // _isShowBanner = false;
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           if (_interstitialCallback?.onNext != null) _interstitialCallback.onNext();
           _interstitialCallback = null;

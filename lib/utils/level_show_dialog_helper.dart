@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
@@ -127,10 +128,10 @@ class LevelShowDialogHelper {
     }
   }
 
-  static Future level5showTutorialDialog(bool openStory, BuildContext context) async {
+  static Future level5showTutorialDialog(bool openStory, String isStartHome,BuildContext context) async {
     if (openStory && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog)) {
       umengEvent(name: "show_tutorial_story_dialog");
-      await showTutorialStoryDialog(context);
+      await showTutorialStoryDialog(context,isStartHome: isStartHome);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog);
     }
   }

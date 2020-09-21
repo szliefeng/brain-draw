@@ -58,6 +58,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///关卡
   int _customsPass = 0;
 
+  String isStartHome = "";
+
   ///提示次数。
   int hintCount;
 

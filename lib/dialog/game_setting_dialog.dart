@@ -141,7 +141,7 @@ class _ExitGame extends StatelessWidget {
         alignment: Alignment(0.0, -0.2),
         decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoryEndSelectBg))),
         child: StrokeTextWidget(
-          text: S.of(context).exitGame,
+          text: S.of(context).backHome,
           fontSize: 22,
           fontFamily: getFamilyName(context),
           fontWeight: getFontWeight(context),
