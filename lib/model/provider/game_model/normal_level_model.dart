@@ -35,7 +35,7 @@ class NormalLevelModel {
 
     if ((_model.customsPass + 1) == int.tryParse(_model.remoteConfigModel.tutorialStory[0])) {
       LevelShowDialogHelper.level5showTutorialDialog(
-          _model.remoteConfigModel.tutorialStory[1] == "true", _model.context);
+          _model.remoteConfigModel.tutorialStory[1] == "true", _model.isStartHome, _model.context);
     }
 
     //当在第6关的时候弹出一个统计用户选择模式的弹窗。
