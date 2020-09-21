@@ -83,7 +83,10 @@ class HomeBottomBar extends StatelessWidget {
                   ),
                 ),
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    MusicPlayUtil.playButtonMusic(context);
+                    Provider.of<HomeModel>(context, listen: false).setCurrentTab(2);
+                  },
                   highlightColor: Colors.transparent,
                   splashColor: Colors.transparent,
                   child: Container(
