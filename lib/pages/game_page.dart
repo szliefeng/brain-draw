@@ -3,36 +3,31 @@ import 'dart:typed_data';
 
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/balls_page/balls_main_widget.dart';
+import 'package:bestBrain/pages/balls_page/unity_container.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:bestBrain/pages/game_page/game_level_title_widget.dart';
-import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/pages/game_page/game_more_than_people_widget.dart';
+import 'package:bestBrain/pages/game_page/game_paint_board.dart';
 import 'package:bestBrain/pages/game_page/game_pen_animation_widget.dart';
 import 'package:bestBrain/pages/game_page/game_reward_label_widget.dart';
 import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
-import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
-import 'package:bestBrain/widgets/delay_show_box.dart';
-import 'package:bestBrain/widgets/hand_tip_widget.dart';
+import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
-
-import 'package:bestBrain/pages/game_page/game_paint_board.dart';
-import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:tuple/tuple.dart';
 
 import '../model/provider/game_model/game_model.dart';
+import 'game_page/child/game_normal_container.dart';
 import 'game_page/game_draw_tip_widget.dart';
 import 'game_page/game_hint_change_widget.dart';
 import 'game_page/game_level_title_widget.dart';
@@ -64,7 +59,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
-    Provider.of<GameModel>(context,listen: false).isStartHome = widget.isBackHome;
+    Provider.of<GameModel>(context, listen: false).isStartHome = widget.isBackHome;
 
     debugPrint("GamePage build");
 
@@ -75,11 +70,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
       child: Scaffold(
         resizeToAvoidBottomPadding: false,
         backgroundColor: Color(0xffF1F1F1),
-        body: Selector<GameModel, bool>(
-            selector: (context, model) => model.isBrainDrawMode,
-            builder: (context, isBrainDrawMode, child) => isBrainDrawMode
-                ? _BrainDrawMainWidget(isBackHome: widget.isBackHome)
-                : BallsMainWidget(isBackHome: widget.isBackHome)),
+        body: _BrainDrawMainWidget(isBackHome: widget.isBackHome),
       ),
     );
   }
@@ -128,11 +119,7 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
             child: GameTopBarCartoon(),
           ),
         ),
-        Positioned(
-            left: 45,
-            right: MediaQuery.of(context).size.width / 4,
-            top: 65,
-            child: SafeArea(child: GameCartoonWidget())),
+        Positioned(left: 45, right: MediaQuery.of(context).size.width / 4, top: 65, child: SafeArea(child: GameCartoonWidget())),
         Align(
           alignment: Alignment.topCenter,
           child: Padding(
@@ -142,65 +129,48 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
         )
       ],
     );
-    return Selector<GameModel, bool>(
-        selector: (context, model) => model.normalLevelModel.isShowTutorial,
-        builder: (context, isShow, child) => Stack(
+    return Selector<GameModel, Tuple2>(
+      selector: (context, model) => Tuple2(model.normalLevelModel.isShowTutorial, model.gameMode == normalMode),
+      builder: (context, tuple, child) {
+        bool isShowTutorial = tuple.item1;
+        bool normalMode = tuple.item2;
+
+        return Stack(
           fit: StackFit.expand,
           children: [
             SafeArea(
               child: Container(
                 alignment: Alignment.center,
-                margin: EdgeInsets.only(
-                    top: 90,
-                    bottom: min(100.0, MediaQuery.of(context).size.height / 7) +
-                        10.0 +
-                        (Device.get().isTablet ? 100 : 50)),
-                child: AspectRatio(
-                    aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: GameMaterialViewWidget(),
-                        ),
-                        Align(
-                          alignment: Alignment(0.8, 0.0),
-                          child: Selector<GameModel, bool>(
-                              selector: (context, model) =>
-                                  model.customsPass == 0 &&
-                                  model.gameMode == normalMode &&
-                                  !model.isGameStatusCorrect,
-                              builder: (context, isShow, child) => isShow
-                                  ? DelayShowBox(
-                                      child: HandTipWidget(),
-                                      delay: Duration(milliseconds: 500),
-                                    )
-                                  : SizedBox.shrink()),
-                        ),
-                      ],
-                    )),
+                margin: EdgeInsets.only(top: 90, bottom: min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50)),
+                child: AnimatedSwitcher(
+                  transitionBuilder: (child, transitions) {
+                    return MySlideTransition(
+                      child: child,
+                      direction: AxisDirection.left,
+                      position: transitions,
+                    );
+                  },
+                  duration: Duration(milliseconds: 250),
+                  child: normalMode ? GameNormalContainer() : UnityContainer(),
+                ),
               ),
             ),
             GameCongratulationsWidget(),
-            if (isShow) operateWidget,
-            if (isShow) Overlay(key: LevelShowDialogHelper.overlayKey),
-            PaintBoard(),
-            if (!isShow) operateWidget,
+            if (isShowTutorial) operateWidget,
+            if (isShowTutorial) Overlay(key: LevelShowDialogHelper.overlayKey),
+            if (normalMode) PaintBoard(),
+            if (!isShowTutorial) operateWidget,
             Positioned(
               bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
               left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
               child: GameDrawTipWidget(),
             ),
-            Positioned(
-                bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
-                right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
-                child: GameHintChangeWidget()),
+            Positioned(bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(), right: (MediaQuery.of(context).size.width - 79 * 2) / 4, child: GameHintChangeWidget()),
             GamePenAnimationWidget(),
             Positioned(
               right: 0,
               top: 64.0 + 35,
-              child: Selector<RemoteConfigModel, bool>(
-                  selector: (context, model) => model.isShowLabel,
-                  builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
+              child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel, builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
             ),
             if (TEST_DETECT)
               Align(
@@ -208,8 +178,9 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
                 child: _Test(),
               ),
           ],
-        ),
-      );
+        );
+      },
+    );
   }
 }
 

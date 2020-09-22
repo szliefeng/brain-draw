@@ -429,12 +429,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     if (_startGameMode == normalMode) {
       //当前关卡是球球  判断下一关是否是球球
-      if (_gameMode == ballsMode && customsPass < gameNormalList.length - 1) {
-        var nextLevelData = gameNormalList[customsPass + 1];
-        if (nextLevelData is GameBallsBean) {
-          //下一关是球球
-          ballsLevelModel.nextLevel();
-          return;
+      if (_gameMode == ballsMode) {
+        var sp = await SpUtil.instance;
+        var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+        if(custom < gameNormalList.length - 1){
+          var nextLevelData = gameNormalList[custom];
+          if (nextLevelData is GameBallsBean) {
+            //下一关是球球
+            ballsLevelModel.nextLevel();
+            return;
+          }
         }
       }
 
@@ -475,8 +479,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     this._gameStatus = status;
     notifyListeners();
   }
-
-  bool get isBrainDrawMode => _gameMode != ballsMode;
 
   String get lightAnimationName => GameHelper.lightAnimationName(hintCount,_gameMode);
 
