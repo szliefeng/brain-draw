@@ -87,7 +87,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   BallsLevelModel ballsLevelModel;
 
-  GameModel(this.context, {int selectLevel, int gameMode}) {
+  GameModel(this.context, {int selectLevel, int gameMode, int startGameMode}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     this.gameDrawAnswerModel = Provider.of<GameDrawAnswerModel>(context, listen: false);
@@ -102,7 +102,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     ballsLevelModel = BallsLevelModel(this);
 
     _gameMode = gameMode;
-    _startGameMode = gameMode;
+    _startGameMode = startGameMode;
 
     loadGameProfile(level: selectLevel);
   }

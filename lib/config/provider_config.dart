@@ -67,7 +67,7 @@ class ProviderConfig {
     );
   }
 
-  getGame({Widget child,int level,int gameMode}) {
+  getGame({Widget child,int level,int gameMode, int startGameMode}) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => GameDrawTipModel()),
@@ -75,7 +75,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => GameTestModeModel()),
         ChangeNotifierProvider(create: (_) => PaintBoardModel()),
         ChangeNotifierProvider(create: (context) => GameLevelTitleModel(context)),
-        ChangeNotifierProvider(create: (context) => GameModel(context,selectLevel: level,gameMode: gameMode)),
+        ChangeNotifierProvider(create: (context) => GameModel(context,selectLevel: level,gameMode: gameMode, startGameMode: startGameMode)),
       ],
       child: child,
     );
