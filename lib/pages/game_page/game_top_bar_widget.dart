@@ -81,6 +81,17 @@ class _GameTopBarProgress extends StatefulWidget {
 }
 
 class __GameTopBarProgressState extends State<_GameTopBarProgress> {
+  _getProgressImage(int customsPass) {
+    if (customsPass == 0) {
+      return R.assetsImagesGameTopBarPrincessProgress;
+    } else if (customsPass == 1) {
+      return R.assetsImagesGameTopBarLifeProgress;
+    } else if (customsPass == 2) {
+      return R.assetsImagesGameTopBarSisterProgress;
+    }
+    return R.assetsImagesGameTopBarPrincessProgress;
+  }
+
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
@@ -123,12 +134,7 @@ class __GameTopBarProgressState extends State<_GameTopBarProgress> {
                     left: value - 18 < 0 ? 0 : value - 18,
                     top: 6,
                     duration: Duration(milliseconds: 1500),
-                    child: Image.asset(
-                        model.customsPass == 0
-                            ? R.assetsImagesGameTopBarPrincessProgress
-                            : R.assetsImagesGameTopBarLifeProgress,
-                        width: 24,
-                        height: 40)),
+                    child: Image.asset(_getProgressImage(model.customsPass), width: 24, height: 40)),
               ],
             ),
           );
@@ -141,14 +147,14 @@ class __GameTopBarProgressState extends State<_GameTopBarProgress> {
 class _GameTopBarEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return SizedBox(width: 76,height: 60);
+    return SizedBox(width: 76, height: 60);
   }
 }
 
 class GameTopBarCartoon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<GlobalModel,bool>(
+    return Selector<GlobalModel, bool>(
       selector: (context, model) => model.isShowCartoon,
       builder: (context, isShowCartoon, child) => Visibility(
         visible: isShowCartoon,
@@ -170,12 +176,12 @@ class _GameTopBarSetting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<GameModel>(context,listen: false);
+    var model = Provider.of<GameModel>(context, listen: false);
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () {
-        showGameSettingDialog(context,isBackHome: isBackHome, exitGameCall: () {
+        showGameSettingDialog(context, isBackHome: isBackHome, exitGameCall: () {
           model.onTopBack();
         });
       },
@@ -201,49 +207,49 @@ class StoreNumWidget extends StatelessWidget {
     return Selector<GlobalModel, int>(
         selector: (context, model) => model.tipCount,
         builder: (context, count, child) => GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () {
-            if (isClick) {
-              umengEvent(name: "game_click_store");
-              MusicPlayUtil.playButtonMusic(context);
-              if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
-                return;
-              }
-              Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
-              PageConfig.instance.startStorePage(context);
-            }
-          },
-          child: Padding(
-            padding: EdgeInsets.only(right: 14),
-            child: Container(
-              width: 45,
-              height: 44,
-              child: Stack(
-                children: [
-                  Align(
-                    alignment: Alignment.bottomLeft,
-                    child: Image.asset(R.assetsImagesGameLightNumPic, width: 34, height: 37),
-                  ),
-                  Align(
-                    alignment: Alignment.topRight,
-                    child: Container(
-                      width: 29,
-                      height: 15,
-                      alignment: Alignment.center,
-                      decoration:
-                      BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
-                      child: Text(
-                        "$count",
-                        textAlign: TextAlign.center,
-                        softWrap: true,
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                if (isClick) {
+                  umengEvent(name: "game_click_store");
+                  MusicPlayUtil.playButtonMusic(context);
+                  if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
+                    return;
+                  }
+                  Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
+                  PageConfig.instance.startStorePage(context);
+                }
+              },
+              child: Padding(
+                padding: EdgeInsets.only(right: 14),
+                child: Container(
+                  width: 45,
+                  height: 44,
+                  child: Stack(
+                    children: [
+                      Align(
+                        alignment: Alignment.bottomLeft,
+                        child: Image.asset(R.assetsImagesGameLightNumPic, width: 34, height: 37),
                       ),
-                    ),
-                  )
-                ],
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: Container(
+                          width: 29,
+                          height: 15,
+                          alignment: Alignment.center,
+                          decoration:
+                              BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
+                          child: Text(
+                            "$count",
+                            textAlign: TextAlign.center,
+                            softWrap: true,
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
-        ));
+            ));
   }
 }

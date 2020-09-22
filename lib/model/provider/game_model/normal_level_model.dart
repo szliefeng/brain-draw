@@ -23,9 +23,7 @@ class NormalLevelModel {
     LevelShowDialogHelper.level1TrackEvent(_model.customsPass);
 
     //第三关
-    _model.timer = Timer(Duration(milliseconds: 1000), () {
-      LevelShowDialogHelper.showDefaultRewardDialog(_model.context, _model.customsPass);
-    });
+      LevelShowDialogHelper.showDefaultRewardDialog(_model, _model.customsPass);
 
     //第9关，自动打开答案区域的弹框
     LevelShowDialogHelper.autoShowAnswerAreaTipDialog(_model.context, _model.customsPass);
@@ -57,7 +55,7 @@ class NormalLevelModel {
 
     //奖励关卡送道具
     _model.timer = Timer(Duration(milliseconds: 1000), () {
-      LevelShowDialogHelper.showRewardLevelListDialog(_model.context, _model.customsPass,_model.remoteConfigModel.rewardLevelList);
+      LevelShowDialogHelper.showRewardLevelListDialog(_model, _model.customsPass,_model.remoteConfigModel.rewardLevelList);
     });
   }
 
