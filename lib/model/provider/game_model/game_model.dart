@@ -76,7 +76,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   BuildContext context;
 
   ///当前游戏模式
-  int _gameMode = normalMode;
+  int _gameMode = normalMode; //现在在玩的游戏模式
+  int _startGameMode = normalMode; //开始游戏时的模式
 
   NormalLevelModel normalLevelModel;
 
@@ -101,6 +102,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     ballsLevelModel = BallsLevelModel(this);
 
     _gameMode = gameMode;
+    _startGameMode = gameMode;
 
     loadGameProfile(level: selectLevel);
   }
@@ -111,7 +113,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///加载当前关卡配置文件
   Future loadGameProfile({int level}) async {
-    if (_gameMode == normalMode) {
+    if (_startGameMode == normalMode) {
       var sp = await SpUtil.instance;
       var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
 
@@ -127,6 +129,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
         hintCount = await GameHelper.getLightBulbCount();
       }
+      var data = gameNormalList[_customsPass];
+
+      if(data is GameBallsBean){
+        //球球
+        _gameMode = ballsMode;
+        _gameProfile = null;
+        return _loadBalls(data);
+      }
+
+      _gameMode = normalMode;
       _gameProfile = gameNormalList[_customsPass];
       umentTag = _gameProfile.umentTag;
 
@@ -134,7 +146,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         _commonLevelModel.loadGameProfile();
         normalLevelModel.loadGameProfile();
       });
-    } else if (_gameMode == storyMode) {
+    } else if (_startGameMode == storyMode) {
       ///游戏模式
       if (level != null) {
         ///表示刚进入
@@ -160,7 +172,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         _commonLevelModel.loadGameProfile();
         storyLevelModel.loadGameProfile();
       });
-    } else if (_gameMode == ballsMode) {
+    } else if (_startGameMode == ballsMode) {
       var sp = await SpUtil.instance;
       ///普通模式
       if (level != null) {
@@ -169,18 +181,20 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         _customsPass = sp.getInt(SharedPreferencesKeys.ballCustomsPass) ?? 0;
       }
 
-      debugPrint("ball -> $_customsPass");
-
-      ballsLevelModel.gameBallsBean = gameBallList[_customsPass];
-      umentTag = ballsLevelModel.gameBallsBean.levelId;
-
-      hintCount = ballsCountConfig;
-      notifyListeners();
-
-      Future.delayed(Duration.zero, () {
-        ballsLevelModel.loadGameProfile();
-      });
+      _loadBalls(gameBallList[_customsPass]);
     }
+  }
+
+  void _loadBalls(GameBallsBean data){
+    ballsLevelModel.gameBallsBean = data;
+    umentTag = ballsLevelModel.gameBallsBean.levelId;
+
+    hintCount = ballsCountConfig;
+    notifyListeners();
+
+    Future.delayed(Duration.zero, () {
+      ballsLevelModel.loadGameProfile();
+    });
   }
 
   ///检测图片
@@ -399,17 +413,35 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///下一个关卡
-  void nextLevel() async {
-    if (_gameMode == normalMode) {
-      if(_customsPass >2){
+  void nextLevel({bool ad = false}) async {
+    //只有点击下一关按钮的时候 才考虑插屏
+    if(ad){
+      if (_startGameMode == normalMode) {
+        if(_customsPass >2){
+          await showInterstitialFuture(context);
+        }
+      } else if (_startGameMode == storyMode) {
+        await showInterstitialFuture(context);
+      } else if (_startGameMode == ballsMode) {
         await showInterstitialFuture(context);
       }
+    }
+
+    if (_startGameMode == normalMode) {
+      //当前关卡是球球  判断下一关是否是球球
+      if (_gameMode == ballsMode && customsPass < gameNormalList.length - 1) {
+        var nextLevelData = gameNormalList[customsPass + 1];
+        if (nextLevelData is GameBallsBean) {
+          //下一关是球球
+          ballsLevelModel.nextLevel();
+          return;
+        }
+      }
+
       normalLevelModel.nextLevel();
-    } else if (_gameMode == storyMode) {
-      await showInterstitialFuture(context);
+    } else if (_startGameMode == storyMode) {
       storyLevelModel.nextLevel();
-    } else if (_gameMode == ballsMode) {
-      await showInterstitialFuture(context);
+    } else if (_startGameMode == ballsMode) {
       ballsLevelModel.nextLevel();
     }
   }
@@ -449,4 +481,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   String get lightAnimationName => GameHelper.lightAnimationName(hintCount,_gameMode);
 
   int get gameMode => _gameMode;
+
+  int get startGameMode => _startGameMode;
 }

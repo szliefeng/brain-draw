@@ -68,13 +68,18 @@ class BallsLevelModel {
 
   ///跳过成功
   void skipSuccess() {
-    GameHelper.saveBallCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
-    nextLevel();
+    if(_model.startGameMode == normalMode){
+      GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
+    }else{
+      GameHelper.saveBallCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
+    }
+
+    _model.nextLevel();
   }
 
   ///下一关
   void nextLevel()async {
-    if (_model.customsPass >= gameBallList.length - 1) {
+    if (_model.startGameMode == ballsMode && _model.customsPass >= gameBallList.length - 1) {
       PageConfig.instance.startGameCompletePage(_model.context, replace: true, gameModel: ballsMode);
       return;
     }
@@ -92,7 +97,11 @@ class BallsLevelModel {
     _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
 
-    GameHelper.saveBallCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
+    if(_model.startGameMode == normalMode){
+      GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
+    }else{
+      GameHelper.saveBallCustomsPass(key: SharedPreferencesKeys.ballCustomsPass, pass: _model.customsPass);
+    }
   }
 
   void dispose() {

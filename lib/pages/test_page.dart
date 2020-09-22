@@ -163,11 +163,23 @@ class _LevelListState extends State<LevelList> {
               child: Container(
                 height: 50,
                 alignment: Alignment.center,
-                child: Text(
-                  "level ${index + 1}  ${gameNormalList[index].answer.toString()}",
-                  style: TextStyle(fontSize: 20, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
-                ),
+                child: buildText(index),
               ),
             ));
+  }
+
+  Widget buildText(int index){
+    var str;
+    var data = gameNormalList[index];
+    if(data is GameProfileBean){
+      str = data.answer.toString();
+    }else if(data is GameBallsBean){
+      str = '球球 ${data.levelId}';
+    }
+
+    return Text(
+      "level ${index + 1}  $str",
+      style: TextStyle(fontSize: 20, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+    );
   }
 }

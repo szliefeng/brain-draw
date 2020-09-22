@@ -80,7 +80,7 @@ class NormalLevelModel {
         label: "${_model.customsPass + 1}_${_model.gameProfile.umentTag}_${3 - _model.hintCount}");
 
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
-    nextLevel();
+    _model.nextLevel();
   }
 
   void nextLevel() {
