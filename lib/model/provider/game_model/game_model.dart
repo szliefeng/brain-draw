@@ -430,10 +430,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if (_startGameMode == normalMode) {
       //当前关卡是球球  判断下一关是否是球球
       if (_gameMode == ballsMode) {
-        var sp = await SpUtil.instance;
-        var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-        if(custom < gameNormalList.length - 1){
-          var nextLevelData = gameNormalList[custom];
+        if(_customsPass + 1 <= gameNormalList.length - 1){
+          var nextLevelData = gameNormalList[_customsPass + 1];
           if (nextLevelData is GameBallsBean) {
             //下一关是球球
             ballsLevelModel.nextLevel();

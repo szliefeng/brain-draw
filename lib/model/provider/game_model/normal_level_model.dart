@@ -92,7 +92,8 @@ class NormalLevelModel {
     //恢复默认配置，并且加载下一关的数据
     _model.hintCount = hintCountConfig;
     _model.gameStatus = GameStatus.normal;
-    _model.loadGameProfile();
+    // _model.loadGameProfile();
+    _model.loadGameProfile(level: _model.customsPass + 1);
 
     _model.clearPaintBoard();
     _model.paintBoardModel.lock = false;
