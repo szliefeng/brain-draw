@@ -58,10 +58,9 @@ class _SplashPageState extends State<SplashPage> {
           ///表示已通关
           PageConfig.instance.startGameCompletePage(context);
         } else {
-          PageConfig.instance.startGamePage(context,isStartHome: "true");
+          PageConfig.instance.startGamePage(context,isStartHome: "true",selectLevel: 0);
         }
       }
-
     });
   }
 
