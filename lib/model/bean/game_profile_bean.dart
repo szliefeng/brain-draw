@@ -94,7 +94,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 
   GameStoryBean(title: "person_life",startTitle: "life_start",endTitle: "life_end", isStoryOver: true,
   profileList: [
-    GameProfileBean(["bottle", 'candle','marker','square'],"life_bottle","assets/story/life_bottle_normal.png",RectScope(53, 78, 254, 254),"assets/story/life_bottle.png",Color(0xffF8EDD9),rangeTextColor: Colors.black),
+    GameProfileBean(["bottle", 'candle','marker',"birthday cake","cake"],"life_bottle","assets/story/life_bottle_normal.png",RectScope(53, 78, 254, 254),"assets/story/life_bottle.png",Color(0xffF8EDD9),rangeTextColor: Colors.black,tfResultCount : 10 ,tfThreshold: 0.001),
     GameProfileBean(["circle",],"life_circle","assets/story/life_circle_normal.png",RectScope(136, 200, 176, 176),"assets/story/life_circle.png",Color(0xffF0504D)),
     GameProfileBean(["book",],"life_book","assets/story/life_book_normal.png",RectScope(180, 137, 176, 176),"assets/story/life_book.png",Color(0xffE0EFFF),rangeTextColor: Colors.black),
     GameProfileBean(["eyeglasses",],"life_eyeglasses","assets/story/life_eyeglasses_normal.png",RectScope(185, 28, 176, 176),"assets/story/life_eyeglasses.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
