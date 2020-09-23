@@ -15,7 +15,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Future showGameSettingDialog(BuildContext context, {String isBackHome, VoidCallback exitGameCall,bool bgBlur = true}) {
+Future showGameSettingDialog(BuildContext context, {String isBackHome, VoidCallback exitGameCall,int level,bool bgBlur = true}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_game_setting",
@@ -25,6 +25,7 @@ Future showGameSettingDialog(BuildContext context, {String isBackHome, VoidCallb
         exitGameCall: exitGameCall,
         isBackHome: isBackHome,
         bgBlur: bgBlur,
+        level: level,
       ),
       onWillPop: () async => false,
     ),
@@ -38,7 +39,9 @@ class _GameSettingDialog extends StatefulWidget {
 
   final bool bgBlur;
 
-  const _GameSettingDialog({this.exitGameCall, this.isBackHome, this.bgBlur = true});
+  final int level;
+
+  const _GameSettingDialog({this.exitGameCall, this.isBackHome, this.level,this.bgBlur = true});
 
   @override
   __GameSettingDialogState createState() => __GameSettingDialogState();
@@ -117,15 +120,17 @@ class _ExitGame extends StatelessWidget {
 
   final String isBackHome;
 
-  const _ExitGame({this.exitGameCall, this.isBackHome});
+  final int level;
+
+  const _ExitGame({this.exitGameCall, this.isBackHome, this.level});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: ()async {
-        await showInterstitialFuture(context);
+      onTap: () async {
+        await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context, level: level);
 
         Navigator.of(context).pop();
         exitGameCall();

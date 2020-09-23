@@ -102,7 +102,7 @@ class AdMobLogic {
     _adMob = AdMob.fromJson(snapshot.data);
 
     //测试用
-//    _adMob = AdMob(true, true, true, 0, 0, ['1.000'], 1);
+   // _adMob = AdMob(true, true, true, 0, 0, ['1.000'], 1);
 
 
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
@@ -140,8 +140,8 @@ class AdMobLogic {
  FlutterQxplayPlugin.setAdmobTestId('E070B8C94BE8BBA70E89AB62A1DB6D74'); //mi 9
        FlutterQxplayPlugin.setFacebookTestId('8cd1f076-a4d5-4f4b-9c80-e9d8b93e4ba6'); //mi 9
 
-//      FlutterQxplayPlugin.setAdmobTestId('D38166120DF2219B22CC1082D4BC8E62'); //mi 8
-//      FlutterQxplayPlugin.setFacebookTestId('eba95116-d405-4f79-91f9-64b8e05a0bb9'); //mi 8
+     // FlutterQxplayPlugin.setAdmobTestId('D38166120DF2219B22CC1082D4BC8E62'); //mi 8
+     // FlutterQxplayPlugin.setFacebookTestId('c8d41d44-da29-4ad9-ba6a-8103200a9a9d'); //mi 8
     }
 
     FlutterQxplayPlugin.init(iosAppKey: _iosAppKey);
@@ -259,14 +259,15 @@ class AdMobLogic {
       _interstitialCallback = callback;
       FlutterQxplayPlugin.showInterstitial();
 
-      if(Platform.isAndroid){
-        _cancelShowInterstitialTimer?.cancel();
-        _cancelShowInterstitialTimer = Timer(Duration(milliseconds: 50),(){
-          _interstitialCallback?.onNoAd();
-          _interstitialCallback = null;
-          FlutterQxplayPlugin.hideInterstitial();
-        });
-      }
+      // if(Platform.isAndroid){
+      //   _cancelShowInterstitialTimer?.cancel();
+      //   _cancelShowInterstitialTimer = Timer(Duration(milliseconds: 50),(){
+      //     debugPrint("ShowInterstitialModel -->onNoAd");
+      //     _interstitialCallback?.onNoAd();
+      //     _interstitialCallback = null;
+      //     FlutterQxplayPlugin.hideInterstitial();
+      //   });
+      // }
     } else {
       if (callback?.onNoAd != null) {
         umengEventLocale(name: "showInterstitial_fail");

@@ -64,7 +64,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   int hintCount;
 
   GameProfileBean _gameProfile;
-  
+
   String umentTag = "";
 
   GameStatus _gameStatus = GameStatus.normal;
@@ -197,7 +197,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     gameTestModeModel.testDetectImage(image);
 
     var recognitions =
-        await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+    await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
     recognitions = await GameHelper.specialLevel(recognitions, _gameProfile, paintIndex, image, _tfliteUtils);
 
     image.dispose();
