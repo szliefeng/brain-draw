@@ -6,6 +6,7 @@ import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -15,7 +16,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Future showGameSettingDialog(BuildContext context, {String isBackHome, VoidCallback exitGameCall}) {
+Future showGameSettingDialog(BuildContext context, {String isBackHome, int level, VoidCallback exitGameCall}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_game_setting",
@@ -24,6 +25,7 @@ Future showGameSettingDialog(BuildContext context, {String isBackHome, VoidCallb
       child: _GameSettingDialog(
         exitGameCall: exitGameCall,
         isBackHome: isBackHome,
+        level: level,
       ),
       onWillPop: () async => false,
     ),
@@ -35,7 +37,9 @@ class _GameSettingDialog extends StatefulWidget {
 
   final String isBackHome;
 
-  const _GameSettingDialog({ this.exitGameCall, this.isBackHome});
+  final int level;
+
+  const _GameSettingDialog({this.exitGameCall, this.isBackHome, this.level});
 
   @override
   __GameSettingDialogState createState() => __GameSettingDialogState();
@@ -83,9 +87,9 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                           flex: 3,
                           child: Center(
                               child: _ExitGame(
-                            exitGameCall: widget.exitGameCall,
-                            isBackHome: widget.isBackHome,
-                          )),
+                                  exitGameCall: widget.exitGameCall,
+                                  isBackHome: widget.isBackHome,
+                                  level: widget.level)),
                         ),
                         SizedBox(height: 16),
                       ],
@@ -104,15 +108,17 @@ class _ExitGame extends StatelessWidget {
 
   final String isBackHome;
 
-  const _ExitGame({this.exitGameCall, this.isBackHome});
+  final int level;
+
+  const _ExitGame({this.exitGameCall, this.isBackHome, this.level});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: ()async {
-        await showInterstitialFuture(context);
+      onTap: () async {
+        await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context, level: level);
 
         Navigator.of(context).pop();
         exitGameCall();
@@ -165,7 +171,6 @@ class _ContinuePlay extends StatelessWidget {
 }
 
 class _SettingMusic extends StatefulWidget {
-
   @override
   __SettingMusicState createState() => __SettingMusicState();
 }
@@ -181,7 +186,7 @@ class __SettingMusicState extends State<_SettingMusic> {
                 Provider.of<GlobalModel>(context, listen: false).isPlayMusic = !isPlay;
                 if (!isPlay) {
                   MusicPlayUtil.playButtonMusic2(context);
-                 MusicPlayUtil.onResumeBackgroundMusic(context);
+                  MusicPlayUtil.onResumeBackgroundMusic(context);
                 } else {
                   MusicPlayUtil.audioPlayer?.pause();
                 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:bestBrain/config/build_config.dart';
+import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
@@ -40,11 +41,15 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int get titleTipMode => _remoteConfig.getInt("title_tip_mode");
 
+  int get showInterstitialAfterLevel => _remoteConfig.getInt("show_interstitial_after_level");
+
+  int get showInterstitialTime => _remoteConfig.getInt("show_interstitial_time");
+
   Timer _timer;
 
   Random _random;
 
-  Future setupRemoteConfig() async {
+  Future setupRemoteConfig(BuildContext context) async {
     if (_remoteConfig != null) {
       debugPrint("setupRemoteConfig");
       return null;
@@ -66,6 +71,8 @@ class RemoteConfigModel extends ChangeNotifier {
       "tutorial_story": "5_false",
       "reward_level_list": "30,60,90",
       "level_rewarded_num": 1,
+      "show_interstitial_after_level" : 8,
+      "show_interstitial_time" : 45
     });
     try {
       await _remoteConfig.fetch();
@@ -77,6 +84,8 @@ class RemoteConfigModel extends ChangeNotifier {
     }
 
     _random = Random();
+
+    Provider.of<ShowInterstitialModel>(context,listen: false).startTiming(context);
   }
 
   ///是否是在配置的关卡中
