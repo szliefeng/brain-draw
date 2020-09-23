@@ -265,6 +265,8 @@ class R {
   static final String assetsImagesGameLightNumPic = 'assets/images/game_light_num_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_more_than_bg.png)
   static final String assetsImagesGameMoreThanBg = 'assets/images/game_more_than_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_top_bar_sister_progress.png)
+  static final String assetsImagesGameTopBarSisterProgress = 'assets/images/game_top_bar_sister_progress.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_ad_free.png)
   static final String assetsImagesStoreAdFree = 'assets/images/store_ad_free.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_close.png)

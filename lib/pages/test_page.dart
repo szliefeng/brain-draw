@@ -158,7 +158,7 @@ class _LevelListState extends State<LevelList> {
               onTap: () async {
                 var spUtil = await SpUtil.instance;
                 spUtil.putInt(SharedPreferencesKeys.customsPass, index);
-                PageConfig.instance.startGamePage(context);
+                PageConfig.instance.startGamePage(context,selectLevel: index);
               },
               child: Container(
                 height: 50,

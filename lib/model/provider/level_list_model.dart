@@ -70,7 +70,7 @@ class LevelListModel extends ChangeNotifier {
     }
   }
 
-  void clickLevelItem(int index) {
+  void clickLevelItem(int index) async{
     if (index <= _customPass) {
       MusicPlayUtil.playButtonMusic(_context);
 

@@ -16,7 +16,7 @@ class _CommonTopBarState extends State<CommonTopBar> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 64,
+      height: 66,
       child: Stack(
         children: [
           Align(
@@ -29,7 +29,7 @@ class _CommonTopBarState extends State<CommonTopBar> {
             ),
           ),
           Align(
-            alignment: Alignment(1.0,-0.1),
+            alignment: Alignment(1.0,-0.55),
             child: StoreNumWidget(),
           ),
         ],

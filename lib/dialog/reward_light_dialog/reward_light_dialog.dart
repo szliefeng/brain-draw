@@ -8,19 +8,21 @@ import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Future showRewardLightDialog(BuildContext context, {int count = 2}) {
+Future showRewardLightDialog(BuildContext context, {int count = 2, VoidCallback onNext}) {
   return showAnimDialog(
     context: context,
     routeName: 'dialog_reward_light',
     barrierColor: Colors.black.withOpacity(0.76),
-    builder: (_) => _RewardLightDialog(count),
+    builder: (_) => _RewardLightDialog(count, onNext),
   );
 }
 
 class _RewardLightDialog extends StatefulWidget {
   final int count;
 
-  _RewardLightDialog(this.count);
+  final VoidCallback onNext;
+
+  _RewardLightDialog(this.count, this.onNext);
 
   @override
   __RewardLightDialogState createState() => __RewardLightDialogState();
@@ -92,7 +94,13 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
       child: RewardLightAnimGroup(
         count: widget.count,
         onUpdate: () => Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false),
-        onComplete: () => Navigator.pop(context),
+        onComplete: () {
+          if(widget.onNext != null){
+            widget.onNext();
+            return;
+          }
+          Navigator.pop(context);
+        },
       ),
     );
   }

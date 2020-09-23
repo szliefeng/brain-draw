@@ -126,7 +126,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           hintCount = hintCountConfig;
         }
       } else {
-        _customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+        _customsPass ++;
         hintCount = await GameHelper.getLightBulbCount();
       }
       var data = gameNormalList[_customsPass];

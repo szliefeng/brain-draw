@@ -80,36 +80,38 @@ class LevelShowDialogHelper {
   }
 
   ///在第一关的时候去显示引导弹窗
-  static Future firstShowTutorialDialog(BuildContext context, int customsPass, Timer timer,VoidCallback onNext) async {
+  static Future firstShowTutorialDialog(BuildContext context, int customsPass, Timer timer, VoidCallback onNext) async {
     var spUtil = await SpUtil.instance;
     if (!(spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false)) {
       if (customsPass == 0) {
         timer = Timer(Duration(milliseconds: 1000), () async {
           umengEvent(name: "show_tutorial_dialog");
           await showTutorialDialog(context);
-          timer = Timer(Duration(milliseconds: 500),(){
+          timer = Timer(Duration(milliseconds: 500), () {
             onNext();
           });
         });
       }
-    }else{
+    } else {
       onNext();
     }
   }
 
   ///第三关显示
-  static void showDefaultRewardDialog(BuildContext context, int customsPass) async {
+  static void showDefaultRewardDialog(GameModel model, int customsPass) async {
     if (customsPass == 2 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
-      showRewardLightDialog(context, count: Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum);
+      showRewardLightDialog(model.context,
+          count: Provider.of<RemoteConfigModel>(model.context, listen: false).defaultsRewardedNum);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
     }
   }
 
   ///有奖励的关卡
-  static void showRewardLevelListDialog(BuildContext context, int customsPass,List<String> levelList) async {
-    if (levelList.contains("${customsPass+1}") && !await AdjustHelper.onlyOnceSp("reward_level_${customsPass+1}")) {
-      showRewardLightDialog(context, count: Provider.of<RemoteConfigModel>(context, listen: false).levelRewardedNum);
-      AdjustHelper.setOnlyOnceSp("reward_level_${customsPass+1}");
+  static void showRewardLevelListDialog(GameModel model, int customsPass, List<String> levelList) async {
+    if (levelList.contains("${customsPass + 1}") && !await AdjustHelper.onlyOnceSp("reward_level_${customsPass + 1}")) {
+      showRewardLightDialog(model.context,
+          count: Provider.of<RemoteConfigModel>(model.context, listen: false).levelRewardedNum);
+      AdjustHelper.setOnlyOnceSp("reward_level_${customsPass + 1}");
     }
   }
 
@@ -128,10 +130,10 @@ class LevelShowDialogHelper {
     }
   }
 
-  static Future level5showTutorialDialog(bool openStory, String isStartHome,BuildContext context) async {
+  static Future level5showTutorialDialog(bool openStory, String isStartHome, BuildContext context) async {
     if (openStory && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog)) {
       umengEvent(name: "show_tutorial_story_dialog");
-      await showTutorialStoryDialog(context,isStartHome: isStartHome);
+      await showTutorialStoryDialog(context, isStartHome: isStartHome);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog);
     }
   }
@@ -151,6 +153,4 @@ class LevelShowDialogHelper {
       AdjustHelper.setOnlyOnceSp(AdjustHelper.open_level_1);
     }
   }
-
-
 }

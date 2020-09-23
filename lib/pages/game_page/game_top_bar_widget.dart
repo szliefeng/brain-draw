@@ -83,6 +83,17 @@ class _GameTopBarProgress extends StatefulWidget {
 }
 
 class __GameTopBarProgressState extends State<_GameTopBarProgress> {
+  _getProgressImage(int customsPass) {
+    if (customsPass == 0) {
+      return R.assetsImagesGameTopBarPrincessProgress;
+    } else if (customsPass == 1) {
+      return R.assetsImagesGameTopBarLifeProgress;
+    } else if (customsPass == 2) {
+      return R.assetsImagesGameTopBarSisterProgress;
+    }
+    return R.assetsImagesGameTopBarPrincessProgress;
+  }
+
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
@@ -125,12 +136,7 @@ class __GameTopBarProgressState extends State<_GameTopBarProgress> {
                     left: value - 18 < 0 ? 0 : value - 18,
                     top: 6,
                     duration: Duration(milliseconds: 1500),
-                    child: Image.asset(
-                        model.customsPass == 0
-                            ? R.assetsImagesGameTopBarPrincessProgress
-                            : R.assetsImagesGameTopBarLifeProgress,
-                        width: 24,
-                        height: 40)),
+                    child: Image.asset(_getProgressImage(model.customsPass), width: 24, height: 40)),
               ],
             ),
           );
@@ -143,14 +149,14 @@ class __GameTopBarProgressState extends State<_GameTopBarProgress> {
 class _GameTopBarEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return SizedBox(width: 76,height: 60);
+    return SizedBox(width: 76, height: 60);
   }
 }
 
 class GameTopBarCartoon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<GlobalModel,bool>(
+    return Selector<GlobalModel, bool>(
       selector: (context, model) => model.isShowCartoon,
       builder: (context, isShowCartoon, child) => Visibility(
         visible: isShowCartoon,
@@ -172,7 +178,7 @@ class _GameTopBarSetting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<GameModel>(context,listen: false);
+    var model = Provider.of<GameModel>(context, listen: false);
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
