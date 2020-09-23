@@ -18,7 +18,7 @@ class PeopleListContainer extends StatelessWidget {
         itemBuilder: (_, index) => PeopleItem(index, tuple3.item1[index]),
         itemCount: tuple3.item2,
         scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: (MediaQueryData.fromWindow(window).size.width - 174) / 2),
+        padding: EdgeInsets.symmetric(horizontal: (MediaQueryData.fromWindow(window).size.width - 179) / 2),
       ),
       selector: (_, model) => Tuple3(model.peopleList, model.peopleList?.length ?? 0, model.isScrolled),
     );
