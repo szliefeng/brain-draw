@@ -99,7 +99,7 @@ final UnmodifiableListView<GameBallsBean> gameBallList = UnmodifiableListView<Ga
   /// 10
   GameBallsBean('Level_11'),
   GameBallsBean('Level_12'),
-  // GameBallsBean('Level_13'),
+  // GameBallsBean('Level_13'), // 这关有问题，过不了，先删掉
   GameBallsBean('Level_14'),
   GameBallsBean('Level_15'),
   GameBallsBean('Level_16'),
@@ -107,7 +107,7 @@ final UnmodifiableListView<GameBallsBean> gameBallList = UnmodifiableListView<Ga
   GameBallsBean('Level_18'),
   GameBallsBean('Level_19'),
   GameBallsBean('Level_20'),
-  // GameBallsBean('Level_21'),
+  // GameBallsBean('Level_21'), // 这关有问题，过不了，先删掉
   GameBallsBean('Level_22'),
   /// 20
 ]);

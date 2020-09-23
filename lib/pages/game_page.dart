@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:bestBrain/model/provider/admob_model.dart';
@@ -8,7 +7,7 @@ import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/balls_page/unity_container.dart';
+import 'package:bestBrain/pages/game_page/child/game_hand_tip.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
@@ -19,7 +18,6 @@ import 'package:bestBrain/pages/game_page/game_pen_animation_widget.dart';
 import 'package:bestBrain/pages/game_page/game_reward_label_widget.dart';
 import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
-import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
@@ -27,7 +25,7 @@ import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
 import '../model/provider/game_model/game_model.dart';
-import 'game_page/child/game_normal_container.dart';
+import 'game_page/child/game_container.dart';
 import 'game_page/game_draw_tip_widget.dart';
 import 'game_page/game_hint_change_widget.dart';
 import 'game_page/game_level_title_widget.dart';
@@ -133,32 +131,17 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
       selector: (context, model) => Tuple2(model.normalLevelModel.isShowTutorial, model.gameMode == normalMode),
       builder: (context, tuple, child) {
         bool isShowTutorial = tuple.item1;
-        bool normalMode = tuple.item2;
+        bool isNormalMode = tuple.item2;
 
         return Stack(
           fit: StackFit.expand,
           children: [
-            SafeArea(
-              child: Container(
-                alignment: Alignment.center,
-                margin: EdgeInsets.only(top: 90, bottom: min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50)),
-                child: AnimatedSwitcher(
-                  transitionBuilder: (child, transitions) {
-                    return MySlideTransition(
-                      child: child,
-                      direction: AxisDirection.left,
-                      position: transitions,
-                    );
-                  },
-                  duration: Duration(milliseconds: 250),
-                  child: normalMode ? GameNormalContainer() : UnityContainer(),
-                ),
-              ),
-            ),
+            GameContainer(),
+            GameHandTip(),
             GameCongratulationsWidget(),
             if (isShowTutorial) operateWidget,
             if (isShowTutorial) Overlay(key: LevelShowDialogHelper.overlayKey),
-            if (normalMode) PaintBoard(),
+            if (isNormalMode) PaintBoard(),
             if (!isShowTutorial) operateWidget,
             Positioned(
               bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
