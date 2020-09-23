@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/model/bean/sign_in_bean.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -56,7 +57,7 @@ class SignInModel extends ChangeNotifier {
     var spUtil = await SpUtil.instance;
     if (signList[index].state == SignInState.stay) {
       MusicPlayUtil.playButtonMusic(context);
-      umengEvent(name: "sign_in_day",label: "${index + 1}");
+      umengEvent(name: "sign_in_day", label: "${index + 1}");
 
       ///此时可以点击
       signList[index].state = SignInState.signIn;
@@ -64,13 +65,13 @@ class SignInModel extends ChangeNotifier {
       spUtil.putInt(SharedPreferencesKeys.signInTime, nowTime);
       notifyListeners();
 
-      GameHelper.showAddLight(context, () {
-        if(isBackHome == "true"){
+      showRewardLightDialog(context, count: signList[index].awardNum, onNext: () {
+        if (isBackHome == "true") {
           PageConfig.instance.startHomePage(context);
-        }else{
+        } else {
           Navigator.of(context).pop();
         }
-      }, count: signList[index].awardNum);
+      });
     }
   }
 }
