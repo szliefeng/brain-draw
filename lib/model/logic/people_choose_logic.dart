@@ -40,7 +40,7 @@ class PeopleChooseLogic {
     if (_model.chooseIndex == null) return;
     if (_scrollerTimer?.isActive ?? false) return;
 
-    var status = _model.chooseIndex == _model.answerIndex;
+    var status = _model.chooseIndex == _model.answerIndex - 1;
 
     _model.showArrest = false;
     _model.isScrolled = false;

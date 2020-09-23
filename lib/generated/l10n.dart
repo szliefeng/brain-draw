@@ -1393,61 +1393,381 @@ class S {
     );
   }
 
-  /// `拼图捣乱分子 en`
+  /// `教程`
   String get detective_title_1 {
     return Intl.message(
-      '拼图捣乱分子 en',
+      '教程',
       name: 'detective_title_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `她穿着一条橙色裙子 en`
+  /// `他穿着一件条纹T恤（下面画一件条纹T恤）`
   String get detective_desc_1_1 {
     return Intl.message(
-      '她穿着一条橙色裙子 en',
+      '他穿着一件条纹T恤（下面画一件条纹T恤）',
       name: 'detective_desc_1_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `并且一头金发 en`
+  /// `他还戴着蓝色眼镜！（下面画眼镜）`
   String get detective_desc_1_2 {
     return Intl.message(
-      '并且一头金发 en',
+      '他还戴着蓝色眼镜！（下面画眼镜）',
       name: 'detective_desc_1_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `晕头转向的闯入者 en`
+  /// `拼图捣乱分子`
   String get detective_title_2 {
     return Intl.message(
-      '晕头转向的闯入者 en',
+      '拼图捣乱分子',
       name: 'detective_title_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `闯入者晕头转向 en`
+  /// `他看起来很高`
   String get detective_desc_2_1 {
     return Intl.message(
-      '闯入者晕头转向 en',
+      '他看起来很高',
       name: 'detective_desc_2_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `那人还戴着棕色帽子 en`
+  /// `并且一头莫西干金发`
   String get detective_desc_2_2 {
     return Intl.message(
-      '那人还戴着棕色帽子 en',
+      '并且一头莫西干金发',
       name: 'detective_desc_2_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `穿着黑色夹克`
+  String get detective_desc_2_3 {
+    return Intl.message(
+      '穿着黑色夹克',
+      name: 'detective_desc_2_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `奇怪的闯入者`
+  String get detective_title_3 {
+    return Intl.message(
+      '奇怪的闯入者',
+      name: 'detective_title_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `闯入者皮肤很黑`
+  String get detective_desc_3_1 {
+    return Intl.message(
+      '闯入者皮肤很黑',
+      name: 'detective_desc_3_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `那人还戴着棕色帽子`
+  String get detective_desc_3_2 {
+    return Intl.message(
+      '那人还戴着棕色帽子',
+      name: 'detective_desc_3_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `凶狠的伪装者`
+  String get detective_title_4 {
+    return Intl.message(
+      '凶狠的伪装者',
+      name: 'detective_title_4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `伪装者打了领结`
+  String get detective_desc_4_1 {
+    return Intl.message(
+      '伪装者打了领结',
+      name: 'detective_desc_4_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `穿着棕色的皮鞋`
+  String get detective_desc_4_2 {
+    return Intl.message(
+      '穿着棕色的皮鞋',
+      name: 'detective_desc_4_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `白色的衬衫`
+  String get detective_desc_4_3 {
+    return Intl.message(
+      '白色的衬衫',
+      name: 'detective_desc_4_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `性感的诈骗犯`
+  String get detective_title_5 {
+    return Intl.message(
+      '性感的诈骗犯',
+      name: 'detective_title_5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `她的头发是浅棕色`
+  String get detective_desc_5_1 {
+    return Intl.message(
+      '她的头发是浅棕色',
+      name: 'detective_desc_5_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `她还带着黄色的眼镜`
+  String get detective_desc_5_2 {
+    return Intl.message(
+      '她还带着黄色的眼镜',
+      name: 'detective_desc_5_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `穿着黑色小短裙`
+  String get detective_desc_5_3 {
+    return Intl.message(
+      '穿着黑色小短裙',
+      name: 'detective_desc_5_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `史上最小劫案`
+  String get detective_title_6 {
+    return Intl.message(
+      '史上最小劫案',
+      name: 'detective_title_6',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `劫匪穿着条纹衣服`
+  String get detective_desc_6_1 {
+    return Intl.message(
+      '劫匪穿着条纹衣服',
+      name: 'detective_desc_6_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `劫匪围着围巾`
+  String get detective_desc_6_2 {
+    return Intl.message(
+      '劫匪围着围巾',
+      name: 'detective_desc_6_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `个子比较矮`
+  String get detective_desc_6_3 {
+    return Intl.message(
+      '个子比较矮',
+      name: 'detective_desc_6_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `湿身强盗`
+  String get detective_title_7 {
+    return Intl.message(
+      '湿身强盗',
+      name: 'detective_title_7',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `那天一直在下雨`
+  String get detective_desc_7_1 {
+    return Intl.message(
+      '那天一直在下雨',
+      name: 'detective_desc_7_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `强盗穿着一件棕色大衣`
+  String get detective_desc_7_2 {
+    return Intl.message(
+      '强盗穿着一件棕色大衣',
+      name: 'detective_desc_7_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `以及长着八字胡`
+  String get detective_desc_7_3 {
+    return Intl.message(
+      '以及长着八字胡',
+      name: 'detective_desc_7_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `小店匪徒`
+  String get detective_title_8 {
+    return Intl.message(
+      '小店匪徒',
+      name: 'detective_title_8',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `我想那人可能穿着蓝色或绿色的上衣`
+  String get detective_desc_8_1 {
+    return Intl.message(
+      '我想那人可能穿着蓝色或绿色的上衣',
+      name: 'detective_desc_8_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `脸上长着雀斑`
+  String get detective_desc_8_2 {
+    return Intl.message(
+      '脸上长着雀斑',
+      name: 'detective_desc_8_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `戴着一副眼镜`
+  String get detective_desc_8_3 {
+    return Intl.message(
+      '戴着一副眼镜',
+      name: 'detective_desc_8_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `缺德恶徒`
+  String get detective_title_9 {
+    return Intl.message(
+      '缺德恶徒',
+      name: 'detective_title_9',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `恶徒遮住了脖子`
+  String get detective_desc_9_1 {
+    return Intl.message(
+      '恶徒遮住了脖子',
+      name: 'detective_desc_9_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `头发是金色的`
+  String get detective_desc_9_2 {
+    return Intl.message(
+      '头发是金色的',
+      name: 'detective_desc_9_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `并且那人在听音乐`
+  String get detective_desc_9_3 {
+    return Intl.message(
+      '并且那人在听音乐',
+      name: 'detective_desc_9_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `消失的血`
+  String get detective_title_10 {
+    return Intl.message(
+      '消失的血',
+      name: 'detective_title_10',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `袭击者很可怕！那人穿着黑色服饰`
+  String get detective_desc_10_1 {
+    return Intl.message(
+      '袭击者很可怕！那人穿着黑色服饰',
+      name: 'detective_desc_10_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `一头短发`
+  String get detective_desc_10_2 {
+    return Intl.message(
+      '一头短发',
+      name: 'detective_desc_10_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `仔细想来，那人看上去就像吸血鬼！`
+  String get detective_desc_10_3 {
+    return Intl.message(
+      '仔细想来，那人看上去就像吸血鬼！',
+      name: 'detective_desc_10_3',
       desc: '',
       args: [],
     );

@@ -18,6 +18,7 @@ class JailPage extends StatelessWidget {
     return WillPopScope(
       child: Scaffold(
         backgroundColor: HexColor('#CECECE'),
+        resizeToAvoidBottomPadding: false,
         body: Container(
           decoration: BoxDecoration(
             image: DecorationImage(image: AssetImage(R.assetsImagesImgJailBg), fit: BoxFit.cover, alignment: Alignment.bottomCenter),

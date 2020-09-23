@@ -23,7 +23,6 @@ class HomeDetectiveLogic {
   }
 
   void _completeAll() {
-    _model.gameDetectiveBean = null;
   }
 
   //判断是否改变
@@ -48,7 +47,7 @@ class HomeDetectiveLogic {
       return;
     }
 
-    _model.gameDetectiveBean = gameDetectiveList[_model.customsPass];
+    _model.gameDetectiveBean = gameDetectiveList[customsPass];
   }
 
   void startDetective() {

@@ -117,8 +117,8 @@ class DetectiveAnimLogic {
   //画板全屏移到下方
   void startMoveDownAnim() {
     RenderBox renderBox = _model.paintBoardKey.currentContext.findRenderObject();
-    //去掉底部安全距离 banner高度 一半 再往上移15
-    var targetY = (renderBox.size.height - MediaQueryData.fromWindow(window).padding.bottom - (Device.get().isTablet ? 100 : 50)) / 2 - 15;
+    //去掉底部安全距离 banner高度 一半 再往上移5
+    var targetY = (renderBox.size.height - MediaQueryData.fromWindow(window).padding.bottom - (Device.get().isTablet ? 100 : 50)) / 2 - 5;
 
     var duration = const Duration(seconds: 1);
 

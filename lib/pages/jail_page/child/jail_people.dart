@@ -15,17 +15,18 @@ class JailPeople extends StatelessWidget {
       children: <Widget>[
         Expanded(
           child: Transform.translate(
-            offset: Offset(0, (data.size.height - data.padding.top - data.padding.bottom - (Device.get().isTablet ? 100 : 50)) / 8) ,
+            offset: Offset(0, (data.size.height - data.padding.top - data.padding.bottom - (Device.get().isTablet ? 100 : 50)) / 8),
             child: Transform.scale(
               scale: 1.2,
               child: Column(
                 children: <Widget>[
                   Expanded(
                     child: Container(
-                      width: 174,
+                      width: 179,
                       alignment: Alignment.bottomCenter,
                       child: Transform.scale(
                         scale: 1.5,
+                        alignment: Alignment.topCenter,
                         child: _People(),
                       ),
                     ),
@@ -50,9 +51,17 @@ class _People extends StatelessWidget {
   Widget build(BuildContext context) {
     var model = Provider.of<JailModel>(context, listen: false);
 
-    return Hero(
-      tag: model.tag,
-      child: SvgPicture.asset(model.peopleSvgPath, width: 121),
+    return Transform.translate(
+      offset: Offset(-6, 0),
+      child: Hero(
+        tag: model.tag,
+        child: SvgPicture.asset(
+          model.peopleSvgPath,
+          width: 125,
+          alignment: Alignment.bottomCenter,
+          fit: BoxFit.fitWidth,
+        ),
+      ),
     );
   }
 }

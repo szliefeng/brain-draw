@@ -110,7 +110,7 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
             child: Container(
-              width: 174,
+              width: 179,
               alignment: Alignment.bottomCenter,
               child: AnimatedBuilder(
                 animation: _controller,
@@ -118,6 +118,7 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
                   offset: offsetAnim?.value ?? Offset.zero,
                   child: Transform.scale(
                     scale: scaleAnim?.value ?? 1.0,
+                    alignment: Alignment.topCenter,
                     child: child,
                   ),
                 ),
@@ -132,9 +133,17 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
   }
 
   Widget _peopleImage() {
-    return Hero(
-      tag: 'tag_${widget.index}',
-      child: SvgPicture.asset(widget.peopleSvgPath, width: 121),
+    return Transform.translate(
+      offset: Offset(-6, 0),
+      child: Hero(
+        tag: 'tag_${widget.index}',
+        child: SvgPicture.asset(
+          widget.peopleSvgPath,
+          width: 125,
+          alignment: Alignment.bottomCenter,
+          fit: BoxFit.fitWidth,
+        ),
+      ),
     );
   }
 }
