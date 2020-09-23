@@ -81,7 +81,7 @@ class BallsLevelModel {
 
     _model.hintCount = ballsCountConfig;
     _model.gameStatus = GameStatus.normal;
-    await _model.loadGameProfile();
+    await _model.loadGameProfile(level: _model.customsPass + 1);
 
     unityHelper.nextLevel(gameBallsBean.levelId);
   }
