@@ -234,6 +234,7 @@ flutter:
     - assets/images/level_list_lock.png
     - assets/images/game_light_num_pic.png
     - assets/images/game_more_than_bg.png
+    - assets/images/game_top_bar_sister_progress.png
     - assets/images/store_ad_free.png
     - assets/images/remove_ad_close.png
     - assets/images/store_ad_not_loading_bg.png

@@ -128,7 +128,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 
   GameStoryBean(title: "person_life",startTitle: "life_start",endTitle: "life_end", isStoryOver: true,
   profileList: [
-    GameProfileBean(["bottle", 'candle','marker','square'],"life_bottle","assets/story/life_bottle_normal.png",RectScope(53, 78, 254, 254),"assets/story/life_bottle.png",Color(0xffF8EDD9),rangeTextColor: Colors.black),
+    GameProfileBean(["bottle", 'candle','marker',"birthday cake","cake"],"life_bottle","assets/story/life_bottle_normal.png",RectScope(53, 78, 254, 254),"assets/story/life_bottle.png",Color(0xffF8EDD9),rangeTextColor: Colors.black,tfResultCount : 10 ,tfThreshold: 0.001),
     GameProfileBean(["circle",],"life_circle","assets/story/life_circle_normal.png",RectScope(136, 200, 176, 176),"assets/story/life_circle.png",Color(0xffF0504D)),
     GameProfileBean(["book",],"life_book","assets/story/life_book_normal.png",RectScope(180, 137, 176, 176),"assets/story/life_book.png",Color(0xffE0EFFF),rangeTextColor: Colors.black),
     GameProfileBean(["eyeglasses",],"life_eyeglasses","assets/story/life_eyeglasses_normal.png",RectScope(185, 28, 176, 176),"assets/story/life_eyeglasses.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
@@ -140,15 +140,15 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
     GameProfileBean(["alarm clock"],"life_alarm_clock","assets/story/life_alarm_clock_normal.png",RectScope(173, 96, 176, 176),"assets/story/life_alarm_clock.png",Color(0xffF0504D)),
   ]),
 
-  // GameStoryBean(title: "help_little_sister",startTitle: "sister_start",endTitle: "sister_end", isStoryOver: false,
-  //     profileList: [
-  //       GameProfileBean(["scissors"],"sister_scissors","assets/story/sister_scissors_normal.png",RectScope(68, 203, 180, 180),"assets/story/sister_scissors.png",Color(0xffF0504D)),
-  //       GameProfileBean(["axe"],"sister_axe","assets/story/sister_axe_normal.png",RectScope(173, 173, 176, 176),"assets/story/sister_axe.png",Color(0xffD6AC82)),
-  //       GameProfileBean(["light bulb"],"sister_light_bulb","assets/story/sister_light_bulb_normal.png",RectScope(45, 108, 180, 180),"assets/story/sister_light_bulb.png",Color(0xffFFEB00),rangeTextColor: Colors.black,tfResultCount: 10),
-  //       GameProfileBean(["ladder"],"sister_ladder","assets/story/sister_ladder_normal.png",RectScope(102, 97, 254, 254),"assets/story/sister_ladder.png",Color(0xff946441)),
-  //       GameProfileBean(["wooden stick","baseball bat","marker"],"sister_wooden_stick","assets/story/sister_wooden_stick_normal.png",RectScope(59, 142, 176, 176),"assets/story/sister_wooden_stick.png",Color(0xff916B52)),
-  //       GameProfileBean(["bone","dumbbell","pillow","whale","crocodile"],"sister_bone","assets/story/sister_bone_normal.png",RectScope(122, 188, 176, 176),"assets/story/sister_bone.png",Color(0xffFFF395),rangeTextColor: Colors.black),
-  //     ]),
+  GameStoryBean(title: "help_little_sister",startTitle: "sister_start",endTitle: "sister_end", isStoryOver: false,
+      profileList: [
+        GameProfileBean(["scissors"],"sister_scissors","assets/story/sister_scissors_normal.png",RectScope(68, 203, 180, 180),"assets/story/sister_scissors.png",Color(0xffF0504D)),
+        GameProfileBean(["axe"],"sister_axe","assets/story/sister_axe_normal.png",RectScope(173, 173, 176, 176),"assets/story/sister_axe.png",Color(0xffD6AC82)),
+        GameProfileBean(["light bulb"],"sister_light_bulb","assets/story/sister_light_bulb_normal.png",RectScope(45, 108, 180, 180),"assets/story/sister_light_bulb.png",Color(0xffFFEB00),rangeTextColor: Colors.black,tfResultCount: 10),
+        GameProfileBean(["ladder"],"sister_ladder","assets/story/sister_ladder_normal.png",RectScope(102, 97, 254, 254),"assets/story/sister_ladder.png",Color(0xff946441)),
+        GameProfileBean(["wooden stick","baseball bat","marker"],"sister_wooden_stick","assets/story/sister_wooden_stick_normal.png",RectScope(59, 142, 176, 176),"assets/story/sister_wooden_stick.png",Color(0xff916B52)),
+        GameProfileBean(["bone","dumbbell","pillow","whale","crocodile"],"sister_bone","assets/story/sister_bone_normal.png",RectScope(122, 188, 176, 176),"assets/story/sister_bone.png",Color(0xffFFF395),rangeTextColor: Colors.black),
+      ]),
 
 ]);
 
