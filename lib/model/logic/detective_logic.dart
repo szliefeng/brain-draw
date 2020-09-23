@@ -1,11 +1,8 @@
 import 'dart:async';
 
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
-import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:oktoast/oktoast.dart';
 
@@ -23,6 +20,8 @@ class DetectiveLogic {
 
   Future getGameDetectiveBean() async {
     _model.gameDetectiveBean = gameDetectiveList[_model.level % gameDetectiveList.length];
+
+    _model.peopleChooseModel.logic.init(_model.gameDetectiveBean.peopleSvgPathList, _model.gameDetectiveBean.answerIndex);
 
     _showDescTipFirst();
   }
@@ -49,8 +48,6 @@ class DetectiveLogic {
 
   void onChoosePeople() {
     _delayChangeTipText('是谁干的  ${_model.gameDetectiveBean.answerIndex}', const Duration(milliseconds: 800));
-
-    _model.peopleChooseModel.logic.init(_model.gameDetectiveBean.peopleSvgPathList, _model.gameDetectiveBean.answerIndex);
 
     _model.detectiveAnimModel.logic.startMoveDownAnim();
   }
