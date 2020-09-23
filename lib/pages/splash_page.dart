@@ -37,10 +37,10 @@ class _SplashPageState extends State<SplashPage> {
     AdjustHelper.initAdJust();
     DataDbManager().init();
     UserDbManager().init();
+    MusicPlayUtil.init(context);
 
     Future.delayed(Duration(milliseconds: 2500), () async {
       await _recordUserSplash();
-      MusicPlayUtil.init(context);
 
       var spUtil = await SpUtil.instance;
       var isFirstApp = spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false;
@@ -48,7 +48,7 @@ class _SplashPageState extends State<SplashPage> {
       if (isFirstApp) {
         var bool = await checkToday();
         if (bool) {
-          PageConfig.instance.startSignInPage(context,isBackHome: "true");
+          PageConfig.instance.startSignInPage(context, isBackHome: "true");
         } else {
           PageConfig.instance.startHomePage(context);
         }
@@ -58,7 +58,7 @@ class _SplashPageState extends State<SplashPage> {
           ///表示已通关
           PageConfig.instance.startGameCompletePage(context);
         } else {
-          PageConfig.instance.startGamePage(context,isStartHome: "true",selectLevel: 0);
+          PageConfig.instance.startGamePage(context, isStartHome: "true", selectLevel: 0);
         }
       }
     });
@@ -68,38 +68,43 @@ class _SplashPageState extends State<SplashPage> {
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).setContext(context);
 
-    return Scaffold(
-      resizeToAvoidBottomPadding: false,
-      backgroundColor: Color(0xfff1f1f1),
-      body: Stack(
-        children: [
-          Align(
-            alignment: Alignment(0.0, -0.4),
-            child: Image.asset(R.assetsImagesHomeBrainDraw, width: 300, height: 190),
-          ),
-          Align(
-            alignment: Alignment(0.0, 0.8),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  S.of(context).app_name,
-                  style: TextStyle(
-                      fontSize: 20,
-                      color: Colors.black,
-                      fontWeight: getFontWeight(context),
-                      fontFamily: getFamilyName(context)),
-                ),
-                SizedBox(height: 5),
-                Text(
-                  S.of(context).splash_bottom_text,
-                  style: TextStyle(fontSize: 14, color: Colors.grey),
-                )
-              ],
+    return WillPopScope(
+      onWillPop: () async {
+        return false;
+      },
+      child: Scaffold(
+        resizeToAvoidBottomPadding: false,
+        backgroundColor: Color(0xfff1f1f1),
+        body: Stack(
+          children: [
+            Align(
+              alignment: Alignment(0.0, -0.4),
+              child: Image.asset(R.assetsImagesHomeBrainDraw, width: 300, height: 190),
             ),
-          ),
-        ],
+            Align(
+              alignment: Alignment(0.0, 0.8),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    S.of(context).app_name,
+                    style: TextStyle(
+                        fontSize: 20,
+                        color: Colors.black,
+                        fontWeight: getFontWeight(context),
+                        fontFamily: getFamilyName(context)),
+                  ),
+                  SizedBox(height: 5),
+                  Text(
+                    S.of(context).splash_bottom_text,
+                    style: TextStyle(fontSize: 14, color: Colors.grey),
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

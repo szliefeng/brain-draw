@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/provider_config.dart';
+import 'package:bestBrain/pages/brush_list_page.dart';
 import 'package:bestBrain/pages/game_complete_page.dart';
 import 'package:bestBrain/pages/game_page.dart';
 import 'package:bestBrain/pages/game_story_end_page.dart';
@@ -38,3 +39,5 @@ var levelListHandler = Handler(
 var testHandle = Handler(handlerFunc: (context, params) => TestPage());
 
 var storyEndHandle = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getGameStoryEnd(child: GameStoryEndPage(int.tryParse(params['index']?.first))));
+
+var brushListHandle = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getBrushListModel(child: BrushListPage()));

@@ -100,7 +100,7 @@ flutter:
   assets:
     # assets-generator-begin
     # assets/images/*
-    - assets/images/game_pencil.png
+    - assets/images/brush_1.png
     - assets/images/tutorial_story_yes_bg.png
     - assets/images/game_complete_start_again.png
     - assets/images/level_list_ban_bg.png
@@ -108,25 +108,31 @@ flutter:
     - assets/images/game_setting_cartoon_on.png
     - assets/images/sign_in_7_day_ban_bg.png
     - assets/images/home_center_top_bar_pen.png
+    - assets/images/brush_2.png
     - assets/images/game_back.png
     - assets/images/game_top_bar_life_progress.png
+    - assets/images/brush_3.png
     - assets/images/sign_in_7_day_signin_bg.png
     - assets/images/level_list_mark.png
     - assets/images/game_setting_cartoon_off.png
     - assets/images/mode_select_dialog_bg.png
     - assets/images/sign_in_obtain_tick.png
     - assets/images/share_share_bg.png
+    - assets/images/brush_7.png
     - assets/images/store_back.png
     - assets/images/home_hand.png
     - assets/images/sign_in_white_light.png
     - assets/images/story_item_lock_bg.png
+    - assets/images/brush_6.png
     - assets/images/ic_area_limit.png
     - assets/images/sign_in_obtain_bg.png
     - assets/images/next_level.png
     - assets/images/answer_area_tip_dialog_bg.png
+    - assets/images/brush_4.png
     - assets/images/home_bottom_bar_main_line_off.png
     - assets/images/ic_close.png
     - assets/images/ic_area_not_limit.png
+    - assets/images/brush_5.png
     - assets/images/home_brain_draw.png
     - assets/images/sign_in_stay_bg.png
     - assets/images/img_area_not_limit.png
@@ -201,9 +207,11 @@ flutter:
     - assets/images/rating_dialog_bg.png
     - assets/images/no_more_tips.png
     - assets/images/sign_in_bg.png
+    - assets/images/brush_8.png
     - assets/images/home_top_bar_signin.png
     - assets/images/setting_language_back.png
     - assets/images/setting_vibration_off.png
+    - assets/images/brush_9.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
     - assets/images/home_ad_tag.png

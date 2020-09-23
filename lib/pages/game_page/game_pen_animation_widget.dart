@@ -38,7 +38,7 @@ class _GamePenAnimationWidgetState extends State<GamePenAnimationWidget> with Si
                 child: RotationTransition(
                     alignment: Alignment.bottomCenter,
                     turns: _animation,
-                    child: Image.asset(R.assetsImagesGamePencil, width: 46, height: 224)),
+                    child: Image.asset(R.assetsImagesBrush1, width: 46, height: 224)),
               ),
             ));
   }
