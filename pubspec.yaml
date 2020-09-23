@@ -30,7 +30,7 @@ dependencies:
   image: ^2.1.12
   oktoast: ^2.3.2
   tflite: ^1.0.6
-  route_observer_mixin: ^1.2.0
+  route_observer_mixin: ^1.4.2+1
   shared_preferences: ^0.5.7+3
   fluro:  # ^1.5.1 增加透明路由   修改获取的路由名称，截取?之前的
     path: plugins/fluro

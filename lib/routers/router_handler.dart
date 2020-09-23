@@ -61,6 +61,7 @@ var testBallsHandle = Handler(handlerFunc: (context, params) => TestBallsPage())
 var detectiveHandler = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getDetectiveModel(
     child: DetectivePage(),
+    level: int.tryParse(params['level']?.first),
   ),
 );
 

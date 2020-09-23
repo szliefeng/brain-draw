@@ -52,4 +52,6 @@ class SharedPreferencesKeys {
   static String showAnswerAreaTipDialog = "showAnswerAreaTipDialog";
 
   static String lightBulbCount = "lightBulbCount";
+
+  static String detectiveCustomsPass = 'detectiveCustomsPass';
 }

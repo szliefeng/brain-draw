@@ -11,6 +11,7 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_story_end_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/home_detective_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
@@ -60,7 +61,8 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => HomeModel()),
         ChangeNotifierProvider(create: (context) => LevelListModel(context)),
         ChangeNotifierProvider(create: (context) => StoryListModel(context)),
-        ChangeNotifierProvider(create: (context) => BallListModel(context))
+        ChangeNotifierProvider(create: (context) => BallListModel(context)),
+        ChangeNotifierProvider(create: (_) => HomeDetectiveModel()),
       ],
       child: child,
     );
@@ -101,10 +103,10 @@ class ProviderConfig {
     );
   }
 
-  getDetectiveModel({Widget child}) {
+  getDetectiveModel({Widget child, int level}) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => DetectiveModel()),
+        ChangeNotifierProvider(create: (_) => DetectiveModel(level: level)),
         ChangeNotifierProvider(create: (_) => PeopleChooseModel()),
         ChangeNotifierProvider(create: (_) => DetectiveAnimModel()),
         ChangeNotifierProvider(create: (_) => DetectivePaintBoardModel()),

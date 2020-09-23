@@ -3,8 +3,8 @@ import 'dart:ui';
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
-import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/build_text.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/material.dart';
 
@@ -65,7 +65,10 @@ class PeopleChooseLogic {
     _model.scrollController?.jumpTo(0);
   }
 
-  void onStartJail(){
+  void onStartJail()async{
+    var sp = await SpUtil.instance;
+    sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, _model.detectiveModel.level + 1);
+
     PageConfig.instance.startJailPage(_model.context, people: _model.peopleList[_model.chooseIndex], tag: 'tag_${_model.chooseIndex}');
   }
 

@@ -22,16 +22,12 @@ class DetectiveLogic {
   DetectiveLogic(this._model);
 
   Future getGameDetectiveBean() async {
-    var sp = await SpUtil.instance;
-    //获取当前玩到第几关
-    int index = 0;
-
-    _model.gameDetectiveBean = gameDetectiveList[index];
+    _model.gameDetectiveBean = gameDetectiveList[_model.level % gameDetectiveList.length];
 
     _showDescTipFirst();
   }
 
-  void _showDescTipFirst({Duration duration = const Duration(milliseconds: 300)}) {
+  void _showDescTipFirst({Duration duration = const Duration(milliseconds: 350)}) {
     var text = _model.gameDetectiveBean.descList[_model.index].value;
     _delayChangeTipText(text, duration);
   }
@@ -86,7 +82,7 @@ class DetectiveLogic {
 
   //重新挑人
   void _onReChoose(AnimationController controller) async {
-    _delayChangeTipText('是谁干的  4', const Duration(milliseconds: 800));
+    _delayChangeTipText('是谁干的  ${_model.gameDetectiveBean.answerIndex}', const Duration(milliseconds: 800));
 
     _reverseAnimController(controller).then((value) {
       _model.completeStatus = CompleteStatus.NONE;
@@ -149,8 +145,10 @@ class DetectiveLogic {
       return;
     }
 
-    _model.tipText = null;
-    _model.refresh();
+    if (_model.tipText != null) {
+      _model.tipText = null;
+      _model.refresh();
+    }
 
     _tipTimer?.cancel();
     _tipTimer = Timer(duration, () {

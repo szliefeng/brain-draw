@@ -68,8 +68,8 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.testBalls}');
   }
 
-  Future startDetectivePage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.detective}');
+  Future startDetectivePage(BuildContext context, {@required int level}) {
+    return Application.router.navigateTo(context, '${Routes.detective}?level=$level');
   }
 
   Future startJailPage(BuildContext context, {@required String people, @required String tag, bool replace = true}){

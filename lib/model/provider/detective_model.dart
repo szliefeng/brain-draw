@@ -32,7 +32,10 @@ class DetectiveModel with ChangeNotifier {
 
   CompleteStatus completeStatus = CompleteStatus.NONE;
 
-  DetectiveModel() {
+  //从0开始
+  int level;
+
+  DetectiveModel({this.level}) {
     logic = DetectiveLogic(this);
   }
 
@@ -43,9 +46,7 @@ class DetectiveModel with ChangeNotifier {
       detectiveAnimModel = Provider.of<DetectiveAnimModel>(context, listen: false);
       detectivePaintBoardModel = Provider.of<DetectivePaintBoardModel>(context, listen: false);
 
-      await logic.getGameDetectiveBean();
-
-      refresh();
+      logic.getGameDetectiveBean();
     }
   }
 
