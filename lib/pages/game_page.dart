@@ -128,10 +128,12 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
       ],
     );
     return Selector<GameModel, Tuple2>(
-      selector: (context, model) => Tuple2(model.normalLevelModel.isShowTutorial, model.gameMode == normalMode),
+      selector: (context, model) => Tuple2(model.normalLevelModel.isShowTutorial, model.gameMode),
       builder: (context, tuple, child) {
         bool isShowTutorial = tuple.item1;
-        bool isNormalMode = tuple.item2;
+        int gameMode = tuple.item2;
+
+        bool isShowPaintBoard =  gameMode != ballsMode;
 
         return Stack(
           fit: StackFit.expand,
@@ -141,7 +143,7 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
             GameCongratulationsWidget(),
             if (isShowTutorial) operateWidget,
             if (isShowTutorial) Overlay(key: LevelShowDialogHelper.overlayKey),
-            if (isNormalMode) PaintBoard(),
+            if (isShowPaintBoard) PaintBoard(),
             if (!isShowTutorial) operateWidget,
             Positioned(
               bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
