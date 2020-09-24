@@ -355,6 +355,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///关卡成功时进行关卡统计
   void successLevelDotEvent() {
     FlutterUmplus.finishLevel(umentTag);
+    remoteConfigModel.cancel();
   }
 
   ///引导时改变当前状态
