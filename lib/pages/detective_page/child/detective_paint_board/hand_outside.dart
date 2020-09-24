@@ -25,7 +25,7 @@ class HandOutside extends StatelessWidget {
     return Align(
       alignment: Alignment(-1, 0.5),
       child: Padding(
-        padding: EdgeInsets.only(top: 0 / scale, bottom: 191 / scale),
+        padding: EdgeInsets.only(top: 0 / scale, bottom: 80 / scale),
         child: Transform.translate(
           offset: Offset(-55 / scale, 0),
           child: Image.asset(

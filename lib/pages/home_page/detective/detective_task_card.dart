@@ -34,7 +34,7 @@ class DetectiveTaskCard extends StatelessWidget {
                 image: image,
               ),
               selector: (_, model) {
-                if (model.passCustomsPass != customsPass) return null;
+                if (model.passCustomsPass != customsPass || gameDetectiveBean == null) return null;
 
                 return gameDetectiveBean.peopleSvgPathList[gameDetectiveBean.answerIndex];
               },
@@ -46,7 +46,7 @@ class DetectiveTaskCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   _Task(),
-                  _Desc(taskTitle: gameDetectiveBean?.title?.value),
+                  _Desc(taskTitle: gameDetectiveBean?.title?.value ?? ''),
                 ],
               ),
             ),
