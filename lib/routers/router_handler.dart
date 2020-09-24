@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/provider_config.dart';
+import 'package:bestBrain/pages/detective_change_task_page/detective_change_task_page.dart';
 import 'package:bestBrain/pages/detective_page/detective_page.dart';
 import 'package:bestBrain/pages/game_complete_page.dart';
 import 'package:bestBrain/pages/game_page.dart';
@@ -70,5 +71,16 @@ var jailHandler = Handler(
     child: JailPage(),
     people: params['people']?.first,
     tag: params['tag']?.first,
+  ),
+);
+
+var detectiveChangeTaskHandler = Handler(
+  handlerFunc: (context, params) => DetectiveChangeTaskPage(
+    currentTaskTitle: params['currentTaskTitle']?.first,
+    currentTaskDesc: params['currentTaskDesc']?.first,
+    currentPhotoImage: params['currentPhotoImage']?.first,
+    nextTaskTitle: params['nextTaskTitle']?.first,
+    nextTaskDesc: params['nextTaskDesc']?.first,
+    nextPhotoImage: params['nextPhotoImage']?.first,
   ),
 );

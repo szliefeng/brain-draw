@@ -25,7 +25,7 @@ class DetectiveCardPhoto extends StatelessWidget {
                   width: 72,
                   height: 80,
                   color: HexColor('#D5D5D5'),
-                  child: image == null
+                  child: image == null || image.isEmpty
                       ? SizedBox.shrink()
                       : SvgPicture.asset(
                           image,
@@ -37,7 +37,7 @@ class DetectiveCardPhoto extends StatelessWidget {
             ),
           ),
         ),
-        if (image == null)
+        if (image == null || image.isEmpty)
           Positioned(
             top: 34.5,
             left: 31.5,

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:flutter/cupertino.dart';
@@ -47,7 +49,7 @@ class DetectiveLogic {
   }
 
   void onChoosePeople() {
-    _delayChangeTipText('是谁干的  ${_model.gameDetectiveBean.answerIndex}', const Duration(milliseconds: 800));
+    _delayChangeTipText(S.of(_model.context).who_did_it, const Duration(milliseconds: 800));
 
     _model.detectiveAnimModel.logic.startMoveDownAnim();
   }
@@ -68,18 +70,15 @@ class DetectiveLogic {
   }
 
   void onTryAgain(AnimationController controller) async {
-    // var result = await showRewarded(_model.context);
-    // if(result){
-    //   _onReChoose(controller);
-    // }
-
-    showToast('看广告');
-    _onReChoose(controller);
+    var result = await showRewarded(_model.context);
+    if (result) {
+      _onReChoose(controller);
+    }
   }
 
   //重新挑人
   void _onReChoose(AnimationController controller) async {
-    _delayChangeTipText('是谁干的  ${_model.gameDetectiveBean.answerIndex}', const Duration(milliseconds: 800));
+    _delayChangeTipText(S.of(_model.context).who_did_it, const Duration(milliseconds: 800));
 
     _reverseAnimController(controller).then((value) {
       _model.completeStatus = CompleteStatus.NONE;

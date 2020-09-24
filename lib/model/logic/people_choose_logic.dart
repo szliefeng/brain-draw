@@ -67,7 +67,7 @@ class PeopleChooseLogic {
 
   void onStartJail()async{
     var sp = await SpUtil.instance;
-    sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, _model.detectiveModel.level + 1);
+    await sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, _model.detectiveModel.level + 1);
 
     PageConfig.instance.startJailPage(_model.context, people: _model.peopleList[_model.chooseIndex], tag: 'tag_${_model.chooseIndex}');
   }

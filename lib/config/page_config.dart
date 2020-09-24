@@ -21,13 +21,14 @@ class PageConfig {
 
   PageConfig._internal();
 
-  Future startHomePage(BuildContext context,{int initPage = 0}) {
+  Future startHomePage(BuildContext context, {int initPage = 0}) {
     return Application.router.navigateTo(context, '${Routes.home}?initPage=${Uri.encodeComponent("$initPage")}', clearStack: true);
   }
 
-  Future startGamePage(BuildContext context, {String isStartHome = "false",int selectLevel,int gameMode = normalMode,bool replace = false}) {
-    return Application.router.navigateTo(context,
-      '${Routes.game}?isBackHome=${Uri.encodeComponent(isStartHome)}&&level=${Uri.encodeComponent('$selectLevel')}&&gameMode=${Uri.encodeComponent('$gameMode')}',replace: replace);
+  Future startGamePage(BuildContext context, {String isStartHome = "false", int selectLevel, int gameMode = normalMode, bool replace = false}) {
+    return Application.router.navigateTo(
+        context, '${Routes.game}?isBackHome=${Uri.encodeComponent(isStartHome)}&&level=${Uri.encodeComponent('$selectLevel')}&&gameMode=${Uri.encodeComponent('$gameMode')}',
+        replace: replace);
   }
 
   Future startGameCompletePage(BuildContext context, {bool replace = false, int gameModel = normalMode}) {
@@ -38,30 +39,28 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.store}');
   }
 
-  Future startSignInPage(BuildContext context,{String isBackHome = "false"}) {
+  Future startSignInPage(BuildContext context, {String isBackHome = "false"}) {
     return Application.router.navigateTo(context, '${Routes.signIn}?isBackHome=${Uri.encodeComponent(isBackHome)}');
   }
 
-  Future startLevelListPage(BuildContext context){
+  Future startLevelListPage(BuildContext context) {
     return Application.router.navigateTo(context, '${Routes.levelList}');
   }
 
   Future startPrivacyPage(BuildContext context) {
-    return Application.router.navigateTo(context,
-        '${Routes.html}?title=${Uri.encodeComponent(S.of(context).privacy)}&&path=${Uri.encodeComponent('assets/html/privacy.html')}');
+    return Application.router.navigateTo(context, '${Routes.html}?title=${Uri.encodeComponent(S.of(context).privacy)}&&path=${Uri.encodeComponent('assets/html/privacy.html')}');
   }
 
   Future startTermsPage(BuildContext context) {
-    return Application.router.navigateTo(context,
-        '${Routes.html}?title=${Uri.encodeComponent(S.of(context).terms)}&&path=${Uri.encodeComponent('assets/html/terms.html')}');
+    return Application.router.navigateTo(context, '${Routes.html}?title=${Uri.encodeComponent(S.of(context).terms)}&&path=${Uri.encodeComponent('assets/html/terms.html')}');
   }
 
   Future startTestPage(BuildContext context) {
     return Application.router.navigateTo(context, '${Routes.test}');
   }
 
-  Future startStoryEndPage(BuildContext context,int index,{bool replace = true}) {
-    return Application.router.navigateTo(context, '${Routes.storyEnd}?index=${Uri.encodeComponent('$index')}',replace: replace);
+  Future startStoryEndPage(BuildContext context, int index, {bool replace = true}) {
+    return Application.router.navigateTo(context, '${Routes.storyEnd}?index=${Uri.encodeComponent('$index')}', replace: replace);
   }
 
   Future startTestBallsPage(BuildContext context) {
@@ -72,7 +71,23 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.detective}?level=$level');
   }
 
-  Future startJailPage(BuildContext context, {@required String people, @required String tag, bool replace = true}){
+  Future startJailPage(BuildContext context, {@required String people, @required String tag, bool replace = true}) {
     return Application.router.navigateTo(context, '${Routes.jail}?people=${Uri.encodeComponent(people)}&&tag=$tag', replace: replace);
+  }
+
+  Future startDetectiveChangeTaskPage(
+    BuildContext context, {
+    @required String currentTaskTitle,
+    @required String currentTaskDesc,
+    @required String currentPhotoImage,
+    @required String nextTaskTitle,
+    @required String nextTaskDesc,
+    String nextPhotoImage = '',
+  }) {
+    return Application.router.navigateTo(
+      context,
+      '${Routes.detectiveChangeTask}?currentTaskTitle=${Uri.encodeComponent(currentTaskTitle)}&&currentTaskDesc=${Uri.encodeComponent(currentTaskDesc)}&&currentPhotoImage=${Uri.encodeComponent(currentPhotoImage)}&&nextTaskTitle=${Uri.encodeComponent(nextTaskTitle)}&&nextTaskDesc=${Uri.encodeComponent(nextTaskDesc)}&&nextPhotoImage=${Uri.encodeComponent(nextPhotoImage)}',
+      transitionDuration: const Duration(milliseconds: 500),
+    );
   }
 }

@@ -7,11 +7,10 @@ class HomeDetectiveModel with ChangeNotifier {
 
   HomeDetectiveLogic logic;
 
-  int customsPass;
-
-  GameDetectiveBean gameDetectiveBean;
-
-  int passCustomsPass;
+  String taskTitle;
+  String taskDesc;
+  String photoImage;
+  bool isApproved;
 
   bool showGo = true;
 

@@ -1,0 +1,99 @@
+import 'dart:async';
+
+import 'package:bestBrain/widgets/detective_task_card.dart';
+import 'package:bestBrain/widgets/my_slide_transition.dart';
+import 'package:flutter/material.dart';
+
+class DetectiveChangeTaskPage extends StatefulWidget {
+  final String currentTaskTitle;
+  final String currentTaskDesc;
+  final String currentPhotoImage;
+  final String nextTaskTitle;
+  final String nextTaskDesc;
+  final String nextPhotoImage;
+
+  DetectiveChangeTaskPage({
+    @required this.currentTaskTitle,
+    @required this.currentTaskDesc,
+    @required this.currentPhotoImage,
+    @required this.nextTaskTitle,
+    @required this.nextTaskDesc,
+    @required this.nextPhotoImage,
+  });
+
+  @override
+  _DetectiveChangeTaskPageState createState() => _DetectiveChangeTaskPageState();
+}
+
+class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
+  String taskTitle;
+
+  String taskDesc;
+
+  String photoImage;
+
+  bool isApproved;
+
+  Timer _timer;
+
+  @override
+  void initState() {
+    super.initState();
+
+    taskTitle = widget.currentTaskTitle;
+    taskDesc = widget.currentTaskDesc;
+    photoImage = widget.currentPhotoImage;
+    isApproved = true;
+
+    _timer = Timer(const Duration(milliseconds: 1000), () {
+      setState(() {
+        taskTitle = widget.nextTaskTitle;
+        taskDesc = widget.nextTaskDesc;
+        photoImage = widget.nextPhotoImage;
+        isApproved = false;
+      });
+
+      _timer?.cancel();
+      _timer = Timer(const Duration(milliseconds: 1500), () {
+        Navigator.pop(context);
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return WillPopScope(
+      child: Scaffold(
+        resizeToAvoidBottomPadding: false,
+        backgroundColor: Colors.black.withOpacity(0.76),
+        body: Center(
+          child: Hero(
+            tag: 'detective_card',
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 500),
+              transitionBuilder: (child, animation) => MySlideTransition(
+                child: child,
+                position: animation,
+                direction: AxisDirection.left,
+              ),
+              child: DetectiveTaskCard(
+                key: ValueKey('$taskTitle\_$taskDesc\_$photoImage\_$isApproved'),
+                taskTitle: taskTitle,
+                taskDesc: taskDesc,
+                photoImage: photoImage,
+                isApproved: isApproved,
+              ),
+            ),
+          ),
+        ),
+      ),
+      onWillPop: () => Future.value(false),
+    );
+  }
+}
