@@ -135,6 +135,8 @@
   "restart": "Restart",
   "next_case": "Next case",
   "clear": "Clear",
+  "detective": "Detective",
+  "task": "TASK",
   "detective_title_1": "教程",
   "detective_desc_1_1": "他穿着一件条纹T恤（下面画一件条纹T恤）",
   "detective_desc_1_2": "他还戴着蓝色眼镜！（下面画眼镜）",

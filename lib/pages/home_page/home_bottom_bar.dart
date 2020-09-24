@@ -93,10 +93,12 @@ class HomeBottomBar extends StatelessWidget {
                     width: tuple2.item1 == 2 ? 88 : 72,
                     height: tuple2.item1 == 2 ? 84 : 69,
                     decoration: BoxDecoration(
-                        image: DecorationImage(image: AssetImage(R.assetsImagesHomeBottomBarDeveloping))),
+                        image: DecorationImage(image: AssetImage(tuple2.item1 == 2
+                            ? R.assetsImagesHomeBottomBarDetectiveOn
+                            : R.assetsImagesHomeBottomBarDetectiveOff))),
                     alignment: Alignment(0.0, tuple2.item1 == 2 ? 0.74 : 0.80),
                     child: Text(
-                      S.of(context).developing,
+                      S.of(context).detective,
                       style: TextStyle(fontSize: 11, color: Colors.black),
                     ),
                   ),

@@ -6,6 +6,8 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'home_top_bar.dart';
+
 class HomeBrainDrawPageView extends StatefulWidget {
   @override
   _HomeBrainDrawPageViewState createState() => _HomeBrainDrawPageViewState();
@@ -33,6 +35,7 @@ class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
   @override
   Widget build(BuildContext context) {
     return Column(children: [
+      HomeTopBar(),
       SizedBox(height: 76, child: HomeCenterBarView(controller: _controller)),
       Expanded(
           flex: 1,

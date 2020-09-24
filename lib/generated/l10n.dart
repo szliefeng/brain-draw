@@ -1393,6 +1393,26 @@ class S {
     );
   }
 
+  /// `Detective`
+  String get detective {
+    return Intl.message(
+      'Detective',
+      name: 'detective',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `TASK`
+  String get task {
+    return Intl.message(
+      'TASK',
+      name: 'task',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `教程`
   String get detective_title_1 {
     return Intl.message(

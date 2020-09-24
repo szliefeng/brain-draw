@@ -17,7 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
-import 'home_page/home_detective_pageview.dart';
+import 'home_page/detective/home_detective_pageview.dart';
 
 class HomePage extends StatefulWidget {
   final int initPage;
@@ -67,12 +67,11 @@ class __HomePageState extends State<_HomePage> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Column(children: [HomeTopBar(), Expanded(child: _HomeCenterView())]),
+                  _HomeCenterView(),
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: Selector2<HomeModel, GlobalModel, Tuple2<int, Locale>>(
-                        selector: (context, model, globalModel) => Tuple2(model.currentTab, globalModel.currentLocale),
-                        builder: (context, tuple2, child) =>HomeBottomBar(tuple2)),
+                        selector: (context, model, globalModel) => Tuple2(model.currentTab, globalModel.currentLocale), builder: (context, tuple2, child) => HomeBottomBar(tuple2)),
                   ),
                   if (!isRelease)
                     Align(

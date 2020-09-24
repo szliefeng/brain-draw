@@ -123,6 +123,7 @@ flutter:
     - assets/images/share_share_bg.png
     - assets/images/store_back.png
     - assets/images/home_hand.png
+    - assets/images/task_card.png
     - assets/images/sign_in_white_light.png
     - assets/images/story_item_lock_bg.png
     - assets/images/ic_area_limit.png
@@ -175,6 +176,7 @@ flutter:
     - assets/images/setting_rating.png
     - assets/images/ball_item_unlock_bg.png
     - assets/images/store_bottom_bg.png
+    - assets/images/home_detective_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
     - assets/images/img_area_limit.png
@@ -188,24 +190,29 @@ flutter:
     - assets/images/reawrd_label_tv.png
     - assets/images/tutorial_light.png
     - assets/images/setting_music_off.png
+    - assets/images/ic_question_mark.png
     - assets/images/setting_vibration_on.png
     - assets/images/tutorial_hand.png
     - assets/images/game_complete_under_development_bg.png
     - assets/images/sign_in_success_bg.png
+    - assets/images/ic_paper_clip.png
     - assets/images/rating_dialog_go_now.png
     - assets/images/skip_dialog_close.png
     - assets/images/store_remove_ad.png
     - assets/images/sign_in_lock.png
+    - assets/images/home_bottom_bar_detective_off.png
     - assets/images/setting_language_select_bg.png
     - assets/images/sign_in_7_day_stay_bg.png
     - assets/images/home_bottom_bar_bg.png
     - assets/images/home_store.png
+    - assets/images/home_bottom_bar_detective_on.png
     - assets/images/game_top_bar_setting.png
     - assets/images/prompt_dialog_no_ad_bg.png
     - assets/images/home_bottom_bar_balls_off.png
     - assets/images/setting_language_unselect_bg.png
     - assets/images/sign_in_7_stay_gift.png
     - assets/images/game_setting_vibration_on.png
+    - assets/images/ic_approved.png
     - assets/images/story_end_select_bg.png
     - assets/images/sign_in_ban_bg.png
     - assets/images/setting_language_pic.png
