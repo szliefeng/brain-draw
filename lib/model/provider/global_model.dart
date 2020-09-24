@@ -1,6 +1,8 @@
 import 'package:bestBrain/model/logic/global_logic.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class GlobalModel with ChangeNotifier {
   BuildContext context;
@@ -33,7 +35,7 @@ class GlobalModel with ChangeNotifier {
 
   bool _isShowCartoon = true;
 
-  bool get isShowCartoon => _isShowCartoon;
+  bool get isShowCartoon => _isShowCartoon && Provider.of<RemoteConfigModel>(context,listen: false).showCartoon;
 
   set isShowCartoon(bool b) {
     this._isShowCartoon = b;

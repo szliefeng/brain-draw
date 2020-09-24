@@ -45,6 +45,8 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int get showInterstitialTime => _remoteConfig.getInt("show_interstitial_time");
 
+  bool get showCartoon => _remoteConfig.getBool("show_cartoon");
+
   Timer _timer;
 
   Random _random;
@@ -71,8 +73,9 @@ class RemoteConfigModel extends ChangeNotifier {
       "tutorial_story": "5_false",
       "reward_level_list": "30,60,90",
       "level_rewarded_num": 1,
-      "show_interstitial_after_level" : 8,
-      "show_interstitial_time" : 45
+      "show_interstitial_after_level": 8,
+      "show_interstitial_time": 45,
+      "show_cartoon": true,
     });
     try {
       await _remoteConfig.fetch();
@@ -85,7 +88,7 @@ class RemoteConfigModel extends ChangeNotifier {
 
     _random = Random();
 
-    Provider.of<ShowInterstitialModel>(context,listen: false).startTiming(context);
+    Provider.of<ShowInterstitialModel>(context, listen: false).startTiming(context);
   }
 
   ///是否是在配置的关卡中

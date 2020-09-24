@@ -6,6 +6,7 @@ import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
@@ -66,16 +67,19 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                       children: [
                         Expanded(
                           flex: 5,
-                          child: Center(
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                _SettingMusic(),
-                                SizedBox(width: 30),
-                                _SettingVibration(),
-                                SizedBox(width: 30),
-                                _SettingCartoon(),
-                              ],
+                          child: Selector<RemoteConfigModel, bool>(
+                            selector: (context, model) => model.showCartoon,
+                            builder: (context, showCartoon, child) => Center(
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  _SettingMusic(),
+                                  SizedBox(width: 30),
+                                  _SettingVibration(),
+                                  if (showCartoon) SizedBox(width: 30),
+                                  if (showCartoon) _SettingCartoon(),
+                                ],
+                              ),
                             ),
                           ),
                         ),
