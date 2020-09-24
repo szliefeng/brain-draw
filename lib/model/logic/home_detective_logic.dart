@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/provider/home_detective_model.dart';
@@ -7,6 +9,8 @@ import 'package:bestBrain/utils/music_play_util.dart';
 
 class HomeDetectiveLogic {
   HomeDetectiveModel _model;
+
+  Timer _timer;
 
   HomeDetectiveLogic(this._model);
 
@@ -22,8 +26,7 @@ class HomeDetectiveLogic {
     _model.gameDetectiveBean = gameDetectiveList[_model.customsPass];
   }
 
-  void _completeAll() {
-  }
+  void _completeAll() {}
 
   //判断是否改变
   void checkChange() async {
@@ -34,9 +37,23 @@ class HomeDetectiveLogic {
 
     if (_model.customsPass != customsPass) {
       //发生了改变
-      _change(customsPass);
-      _model.customsPass = customsPass;
+
+      //显示头像 显示APPROVED 隐藏GO按钮 禁止点击
+      _model.passCustomsPass = _model.customsPass;
       _model.refresh();
+
+      //切换下一个card
+      _timer?.cancel();
+      _timer = Timer(const Duration(milliseconds: 500), () {
+        _model.customsPass = customsPass;
+        _model.gameDetectiveBean = gameDetectiveList[customsPass];
+        _model.refresh();
+      });
+
+      //显示GO按钮 允许点击
+
+      // _change(customsPass);
+      // _model.customsPass = customsPass;
     }
   }
 
@@ -55,5 +72,10 @@ class HomeDetectiveLogic {
 
     MusicPlayUtil.playButtonMusic(_model.context);
     PageConfig.instance.startDetectivePage(_model.context, level: _model.customsPass);
+  }
+
+  void dispose(){
+    _timer?.cancel();
+    _timer = null;
   }
 }

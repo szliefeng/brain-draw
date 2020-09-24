@@ -1,4 +1,5 @@
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/provider/home_detective_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/cupertino.dart';
@@ -9,6 +10,11 @@ import 'package:provider/provider.dart';
 import 'detective_card_photo.dart';
 
 class DetectiveTaskCard extends StatelessWidget {
+  final int customsPass;
+  final GameDetectiveBean gameDetectiveBean;
+
+  DetectiveTaskCard({@required this.customsPass, @required this.gameDetectiveBean, Key key}): super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -22,21 +28,39 @@ class DetectiveTaskCard extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: <Widget>[
-            DetectiveCardPhoto(image: 'assets/people/1_1.svg'),
+            // Photo
+            Selector<HomeDetectiveModel, String>(
+              builder: (_, image, child) => DetectiveCardPhoto(
+                image: image,
+              ),
+              selector: (_, model) {
+                if (model.passCustomsPass != customsPass) return null;
+
+                return gameDetectiveBean.peopleSvgPathList[gameDetectiveBean.answerIndex];
+              },
+            ),
+            // Title
             Positioned(
               bottom: 69,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   _Task(),
-                  _Desc(),
+                  _Desc(taskTitle: gameDetectiveBean?.title?.value),
                 ],
               ),
             ),
+            // APPROVED
             Positioned(
               right: 36,
               bottom: 19.5,
-              child: _Approved(),
+              child: Selector<HomeDetectiveModel, bool>(
+                builder: (_, visible, child) => Visibility(
+                  visible: visible,
+                  child: _Approved(),
+                ),
+                selector: (_, model) => model.passCustomsPass == customsPass,
+              ),
             ),
           ],
         ),
@@ -46,6 +70,10 @@ class DetectiveTaskCard extends StatelessWidget {
 }
 
 class _Desc extends StatelessWidget {
+  final String taskTitle;
+
+  _Desc({this.taskTitle});
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -57,12 +85,9 @@ class _Desc extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
       ),
       alignment: Alignment.center,
-      child: Selector<HomeDetectiveModel, String>(
-        builder: (_, title, child) => Text(
-          title,
-          style: TextStyle(color: HexColor('#DBA779'), fontSize: 16, fontWeight: FontWeight.bold),
-        ),
-        selector: (_, model) => model.gameDetectiveBean?.title?.value ?? '',
+      child: Text(
+        taskTitle,
+        style: TextStyle(color: HexColor('#DBA779'), fontSize: 16, fontWeight: FontWeight.bold),
       ),
     );
   }

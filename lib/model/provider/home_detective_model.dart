@@ -11,6 +11,8 @@ class HomeDetectiveModel with ChangeNotifier {
 
   GameDetectiveBean gameDetectiveBean;
 
+  int passCustomsPass;
+
   HomeDetectiveModel() {
     logic = HomeDetectiveLogic(this);
   }
@@ -27,5 +29,11 @@ class HomeDetectiveModel with ChangeNotifier {
 
   void refresh() {
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    logic.dispose();
+    super.dispose();
   }
 }

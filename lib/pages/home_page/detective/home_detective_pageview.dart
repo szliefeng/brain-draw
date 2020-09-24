@@ -1,4 +1,7 @@
+import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/provider/home_detective_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/pages/home_page/detective/home_detective_bg.dart';
 import 'package:bestBrain/pages/home_page/detective/home_detective_content.dart';
 import 'package:bestBrain/pages/home_page/home_top_bar.dart';
@@ -32,6 +35,18 @@ class _HomeDetectivePageViewState extends State<HomeDetectivePageView> with Rout
               child: HomeDetectiveContent(),
             ),
             HomeTopBar(),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: RaisedButton(onPressed: () async{
+                var sp = await SpUtil.instance;
+                var customsPass = sp.getInt(SharedPreferencesKeys.detectiveCustomsPass) ?? 0;
+
+                await sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, (customsPass +1) % gameDetectiveList.length);
+
+                Provider.of<HomeDetectiveModel>(context, listen: false).logic.checkChange();
+
+              }),
+            ),
           ],
         ),
       ),
