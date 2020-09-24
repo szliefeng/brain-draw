@@ -39,7 +39,17 @@ class HomeDetectiveContent extends StatelessWidget {
         ),
         Align(
           alignment: Alignment(0, 0.8),
-          child: HomeDetectiveGo(),
+          child: Selector<HomeDetectiveModel, bool>(
+            builder: (_, showGo, child) => AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              child: Visibility(
+                key: ValueKey(showGo),
+                visible: showGo,
+                child: HomeDetectiveGo(),
+              ),
+            ),
+            selector: (_, model) => model.showGo,
+          ),
         ),
       ],
     );

@@ -13,6 +13,8 @@ class HomeDetectiveModel with ChangeNotifier {
 
   int passCustomsPass;
 
+  bool showGo = true;
+
   HomeDetectiveModel() {
     logic = HomeDetectiveLogic(this);
   }

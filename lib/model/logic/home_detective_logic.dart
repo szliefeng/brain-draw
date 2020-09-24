@@ -40,6 +40,7 @@ class HomeDetectiveLogic {
 
       //显示头像 显示APPROVED 隐藏GO按钮 禁止点击
       _model.passCustomsPass = _model.customsPass;
+      _model.showGo = false;
       _model.refresh();
 
       //切换下一个card
@@ -48,27 +49,18 @@ class HomeDetectiveLogic {
         _model.customsPass = customsPass;
         _model.gameDetectiveBean = gameDetectiveList[customsPass];
         _model.refresh();
+
+        _timer?.cancel();
+        _timer = Timer(const Duration(milliseconds: 500), (){
+          _model.showGo = true;
+          _model.refresh();
+        });
       });
-
-      //显示GO按钮 允许点击
-
-      // _change(customsPass);
-      // _model.customsPass = customsPass;
     }
-  }
-
-  void _change(int customsPass) {
-    if (_model.customsPass >= gameDetectiveList.length) {
-      //通关
-      _completeAll();
-      return;
-    }
-
-    _model.gameDetectiveBean = gameDetectiveList[customsPass];
   }
 
   void startDetective() {
-    if (_model.customsPass == null) return;
+    if (_model.customsPass == null || !_model.showGo) return;
 
     MusicPlayUtil.playButtonMusic(_model.context);
     PageConfig.instance.startDetectivePage(_model.context, level: _model.customsPass);

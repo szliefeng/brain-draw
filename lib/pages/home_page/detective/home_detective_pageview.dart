@@ -8,7 +8,6 @@ import 'package:bestBrain/pages/home_page/home_top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
-import 'package:tuple/tuple.dart';
 
 class HomeDetectivePageView extends StatefulWidget {
   @override
@@ -36,7 +35,7 @@ class _HomeDetectivePageViewState extends State<HomeDetectivePageView> with Rout
             ),
             HomeTopBar(),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: Alignment.centerRight,
               child: RaisedButton(onPressed: () async{
                 var sp = await SpUtil.instance;
                 var customsPass = sp.getInt(SharedPreferencesKeys.detectiveCustomsPass) ?? 0;
