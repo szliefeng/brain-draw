@@ -7,6 +7,7 @@ import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
+import 'detective_bg.dart';
 import 'detective_paint_board/detective_paint_board.dart';
 import 'people_list_container.dart';
 
@@ -51,6 +52,7 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
 
         return Stack(
           children: <Widget>[
+            DetectiveBg(),
             //选人
             Column(
               children: <Widget>[

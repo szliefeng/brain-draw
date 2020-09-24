@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/provider/color_paint_board.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
+import 'package:bestBrain/pages/detective_page/child/detective_paint_board/artboard_clip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:native_color/native_color.dart';
@@ -11,8 +12,7 @@ import 'tool_hide.dart';
 import 'top_tool.dart';
 
 class DetectivePaintBoard extends StatelessWidget {
-
-  DetectivePaintBoard({Key key}): super(key: key);
+  DetectivePaintBoard({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -32,8 +32,7 @@ class _DetectivePaintBoard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: HexColor('#E3C5A9'),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+        color: HexColor('#92A0C0'),
         border: Border.all(width: 2),
       ),
       child: Column(
@@ -45,6 +44,13 @@ class _DetectivePaintBoard extends StatelessWidget {
                 children: <Widget>[
                   CenterPaintBoard(),
                   TopTool(),
+                  Align(
+                    alignment: Alignment.topCenter,
+                    child: Transform.translate(
+                      offset: Offset(0, -(15 + 20.0 + 2 + 2)),
+                      child: ArtboardClip(),
+                    ),
+                  ),
                 ],
               ),
             ),

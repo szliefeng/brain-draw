@@ -1,0 +1,44 @@
+import 'package:bestBrain/r.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:native_color/native_color.dart';
+
+class DetectiveBg extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        Column(
+          children: <Widget>[
+            Expanded(
+              child: Container(color: HexColor('#EDEDED')),
+            ),
+            Expanded(
+              child: Container(color: HexColor('#929FBF')),
+            ),
+          ],
+        ),
+        Column(
+          children: <Widget>[
+            Expanded(
+              child: Center(
+                child: Transform.translate(
+                  offset: Offset(0, -22),
+                  child: Image.asset(
+                    R.assetsImagesSceneChoosePeople,
+                    fit: BoxFit.fill,
+                    height: 553.5,
+                    width: double.infinity,
+                  ),
+                ),
+              ),
+            ),
+            Container(height: Device.get().isTablet ? 100 : 50),
+            Container(height: MediaQuery.of(context).padding.bottom),
+          ],
+        ),
+      ],
+    );
+  }
+}

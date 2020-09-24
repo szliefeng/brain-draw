@@ -16,7 +16,7 @@ class DetectivePage extends StatelessWidget {
 
     return WillPopScope(
         child: Scaffold(
-          backgroundColor: HexColor('#F1F1F1'),
+          backgroundColor: HexColor('#EDEDED'),
           resizeToAvoidBottomPadding: false,
           body: SafeArea(
             bottom: false,

@@ -126,9 +126,9 @@ flutter:
     - assets/images/sign_in_white_light.png
     - assets/images/story_item_lock_bg.png
     - assets/images/ic_area_limit.png
-    - assets/images/hand_right.png
     - assets/images/sign_in_obtain_bg.png
     - assets/images/next_level.png
+    - assets/images/ic_clip.png
     - assets/images/img_detective_bg.png
     - assets/images/answer_area_tip_dialog_bg.png
     - assets/images/home_bottom_bar_main_line_off.png
@@ -165,6 +165,7 @@ flutter:
     - assets/images/setting_right_arrow.png
     - assets/images/img_detective_success_bg.png
     - assets/images/game_top_bar_princess_progress.png
+    - assets/images/scene_choose_people.png
     - assets/images/mode_select_robot.png
     - assets/images/reward_label_bg.png
     - assets/images/home_bottom_bar_main_line_on.png

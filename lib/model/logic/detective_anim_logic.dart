@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 
-const double DownScale = 0.66;
+const double DownScale = 0.76;
 const double PeopleScale = 1.2;
 
 class DetectiveAnimLogic {
@@ -74,7 +74,8 @@ class DetectiveAnimLogic {
   void startMoveOutAnim() {
     RenderBox renderBox = _model.paintBoardKey.currentContext.findRenderObject();
 
-    var targetY = renderBox.size.height;
+    //加上夹子超出的20
+    var targetY = renderBox.size.height + 20;
 
     var data = MediaQueryData.fromWindow(window);
     var peopleTargetY = (data.size.height - data.padding.top - data.padding.bottom - (Device.get().isTablet ? 100 : 50)) / 8;

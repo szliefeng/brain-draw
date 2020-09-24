@@ -45,12 +45,12 @@ class R {
   static final String assetsImagesStoryItemLockBg = 'assets/images/story_item_lock_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_area_limit.png)
   static final String assetsImagesIcAreaLimit = 'assets/images/ic_area_limit.png';
-  /// ![](http://127.0.0.1:1080/assets/images/hand_right.png)
-  static final String assetsImagesHandRight = 'assets/images/hand_right.png';
   /// ![](http://127.0.0.1:1080/assets/images/sign_in_obtain_bg.png)
   static final String assetsImagesSignInObtainBg = 'assets/images/sign_in_obtain_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/next_level.png)
   static final String assetsImagesNextLevel = 'assets/images/next_level.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_clip.png)
+  static final String assetsImagesIcClip = 'assets/images/ic_clip.png';
   /// ![](http://127.0.0.1:1080/assets/images/img_detective_bg.png)
   static final String assetsImagesImgDetectiveBg = 'assets/images/img_detective_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/answer_area_tip_dialog_bg.png)
@@ -123,6 +123,8 @@ class R {
   static final String assetsImagesImgDetectiveSuccessBg = 'assets/images/img_detective_success_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_top_bar_princess_progress.png)
   static final String assetsImagesGameTopBarPrincessProgress = 'assets/images/game_top_bar_princess_progress.png';
+  /// ![](http://127.0.0.1:1080/assets/images/scene_choose_people.png)
+  static final String assetsImagesSceneChoosePeople = 'assets/images/scene_choose_people.png';
   /// ![](http://127.0.0.1:1080/assets/images/mode_select_robot.png)
   static final String assetsImagesModeSelectRobot = 'assets/images/mode_select_robot.png';
   /// ![](http://127.0.0.1:1080/assets/images/reward_label_bg.png)

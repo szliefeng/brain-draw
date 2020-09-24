@@ -18,7 +18,7 @@ class PeopleChooseLogic {
   void init(List<String> peopleSvgList, int answerIndex) async {
     _model.peopleList = peopleSvgList;
     _model.answerIndex = answerIndex;
-    _model.refresh();
+    // _model.refresh();
   }
 
   void initScrollList() {
