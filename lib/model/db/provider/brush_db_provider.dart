@@ -7,11 +7,15 @@ class BrushDbProvider extends BaseDbProvider {
 
   final String columnId = "id";
   final String columnBrushName = "brushName";
+  final String columnVideoCount = "videoCount";
 
   int id;
 
   ///笔刷名字
   String brushName;
+
+  ///激励视频观看次数
+  int videoCount;
 
   BrushDbProvider();
 
@@ -29,7 +33,8 @@ class BrushDbProvider extends BaseDbProvider {
   tableSqlString() {
     return tableBaseString(myTableName, columnId) +
         '''
-    $columnBrushName TEXT not null)
+    $columnBrushName TEXT not null,
+    $columnVideoCount INTEGER)
     ''';
   }
 
@@ -38,8 +43,8 @@ class BrushDbProvider extends BaseDbProvider {
     return 'BrushDbProvider{id: $id, brushName: $brushName}';
   }
 
-  Map<String, dynamic> toMap(String brushName) {
-    Map<String, dynamic> map = {columnBrushName: brushName};
+  Map<String, dynamic> toMap(String brushName, int videoCount) {
+    Map<String, dynamic> map = {columnBrushName: brushName, columnVideoCount: videoCount};
     if (id != null) {
       map[columnId] = id;
     }
@@ -49,6 +54,7 @@ class BrushDbProvider extends BaseDbProvider {
   BrushDbProvider.fromMap(Map map) {
     id = map[columnId];
     brushName = map[columnBrushName];
+    videoCount = map[columnVideoCount];
   }
 
   Future<BrushDbProvider> queryBrush(String brushName) async {
@@ -72,14 +78,14 @@ class BrushDbProvider extends BaseDbProvider {
   }
 
   ///添加记录,当该条记录已经有的时候变为更新。
-  Future<int> addBrush(String brushName) async {
+  Future<int> addBrush(String brushName, int videoCount) async {
     var db = await getDataBase();
     var provider = await queryBrush(brushName);
     if (provider != null) {
-      return await db.update(myTableName, provider.toMap(brushName),
+      return await db.update(myTableName, provider.toMap(brushName, videoCount),
           where: "$columnBrushName = ?", whereArgs: [brushName]);
     } else {
-      return await db.insert(myTableName, toMap(brushName));
+      return await db.insert(myTableName, toMap(brushName, videoCount));
     }
   }
 }

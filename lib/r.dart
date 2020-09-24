@@ -1,6 +1,8 @@
 class R {
   /// ![](http://127.0.0.1:1060/assets/images/brush_1.png)
   static final String assetsImagesBrush1 = 'assets/images/brush_1.png';
+  /// ![](http://127.0.0.1:1060/assets/images/brush_equipment_pic.png)
+  static final String assetsImagesBrushEquipmentPic = 'assets/images/brush_equipment_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/tutorial_story_yes_bg.png)
   static final String assetsImagesTutorialStoryYesBg = 'assets/images/tutorial_story_yes_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_complete_start_again.png)
@@ -135,6 +137,8 @@ class R {
   static final String assetsImagesModeSelectAlpaca = 'assets/images/mode_select_alpaca.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_setting_bg.png)
   static final String assetsImagesGameSettingBg = 'assets/images/game_setting_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/brush_unlock_bg.png)
+  static final String assetsImagesBrushUnlockBg = 'assets/images/brush_unlock_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_rating.png)
   static final String assetsImagesSettingRating = 'assets/images/setting_rating.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_bottom_bg.png)
@@ -155,6 +159,8 @@ class R {
   static final String assetsImagesRewardLabelLight = 'assets/images/reward_label_light.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_vibration.png)
   static final String assetsImagesSettingVibration = 'assets/images/setting_vibration.png';
+  /// ![](http://127.0.0.1:1060/assets/images/brush_equipment_bg.png)
+  static final String assetsImagesBrushEquipmentBg = 'assets/images/brush_equipment_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/reawrd_label_tv.png)
   static final String assetsImagesReawrdLabelTv = 'assets/images/reawrd_label_tv.png';
   /// ![](http://127.0.0.1:1060/assets/images/tutorial_light.png)
@@ -185,6 +191,8 @@ class R {
   static final String assetsImagesHomeBottomBarBg = 'assets/images/home_bottom_bar_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_store.png)
   static final String assetsImagesHomeStore = 'assets/images/home_store.png';
+  /// ![](http://127.0.0.1:1060/assets/images/brush_has_equipment_bg.png)
+  static final String assetsImagesBrushHasEquipmentBg = 'assets/images/brush_has_equipment_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_top_bar_setting.png)
   static final String assetsImagesGameTopBarSetting = 'assets/images/game_top_bar_setting.png';
   /// ![](http://127.0.0.1:1060/assets/images/prompt_dialog_no_ad_bg.png)
@@ -211,6 +219,8 @@ class R {
   static final String assetsImagesRatingDialogBg = 'assets/images/rating_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/no_more_tips.png)
   static final String assetsImagesNoMoreTips = 'assets/images/no_more_tips.png';
+  /// ![](http://127.0.0.1:1060/assets/images/brush_video_bg.png)
+  static final String assetsImagesBrushVideoBg = 'assets/images/brush_video_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_bg.png)
   static final String assetsImagesSignInBg = 'assets/images/sign_in_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_8.png)
@@ -255,6 +265,8 @@ class R {
   static final String assetsImagesRewardLight = 'assets/images/reward_light.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_setting_music_on.png)
   static final String assetsImagesGameSettingMusicOn = 'assets/images/game_setting_music_on.png';
+  /// ![](http://127.0.0.1:1060/assets/images/brush_video_pic.png)
+  static final String assetsImagesBrushVideoPic = 'assets/images/brush_video_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_dialog_bg.png)
   static final String assetsImagesStoreDialogBg = 'assets/images/store_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_feedback.png)
@@ -285,4 +297,6 @@ class R {
   static final String assetsImagesSkipButton = 'assets/images/skip_button.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_viewport_bg.png)
   static final String assetsImagesGameViewportBg = 'assets/images/game_viewport_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/brush_unlock_pic.png)
+  static final String assetsImagesBrushUnlockPic = 'assets/images/brush_unlock_pic.png';
 }

@@ -40,6 +40,4 @@ const Map<int,String> levelPlayerData = {
   70 : "75",
   77 : "83",
   84 : "90",
-  91 : "96",
-  98 : "100",
 };
