@@ -38,9 +38,9 @@ class DetectivePage extends StatelessWidget {
                   child: TopHome(),
                 ),
                 Positioned(
-                  left: 45,
-                  right: MediaQuery.of(context).size.width / 4,
-                  top: 65,
+                  left: 60,
+                  right: 60,
+                  top: 13,
                   child: TopCartoonMessageBox(),
                 ),
                 CompleteContainer(),
