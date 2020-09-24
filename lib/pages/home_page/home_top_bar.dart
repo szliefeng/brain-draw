@@ -3,6 +3,7 @@ import 'package:bestBrain/dialog/setting_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -11,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class HomeTopBar extends StatefulWidget {
-
   @override
   _HomeTopBarState createState() => _HomeTopBarState();
 }
@@ -20,9 +20,9 @@ class _HomeTopBarState extends State<HomeTopBar> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector<HomeModel,bool>(
-        selector: (context,model) => model.isShrinkageTopBar,
-        builder: (context,isShrinkageTopBar,child) => AnimatedContainer(
+      child: Selector<HomeModel, bool>(
+        selector: (context, model) => model.isShrinkageTopBar,
+        builder: (context, isShrinkageTopBar, child) => AnimatedContainer(
           duration: Duration(milliseconds: 250),
           height: isShrinkageTopBar ? 0 : 60,
           alignment: Alignment.center,
@@ -33,7 +33,7 @@ class _HomeTopBarState extends State<HomeTopBar> {
                   onTap: () async {
                     umengEvent(name: "click_setting");
                     MusicPlayUtil.playButtonMusic(context);
-                    await showInterstitialFuture(context);
+                    await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context);
                     showSettingDialog(context);
                   },
                   scale: 0.9,

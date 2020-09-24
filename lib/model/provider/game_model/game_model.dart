@@ -17,6 +17,7 @@ import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/normal_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/story_level_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
+import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/time_util.dart';
@@ -63,7 +64,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   int hintCount;
 
   GameProfileBean _gameProfile;
-  
+
   String umentTag = "";
 
   GameStatus _gameStatus = GameStatus.normal;
@@ -82,7 +83,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   CommonLevelModel _commonLevelModel;
 
   StoryLevelModel storyLevelModel;
-
 
   GameModel(this.context, {int selectLevel, int gameMode}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
@@ -121,7 +121,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           hintCount = hintCountConfig;
         }
       } else {
-        _customsPass ++;
+        _customsPass++;
         hintCount = await GameHelper.getLightBulbCount();
       }
       _gameProfile = gameNormalList[_customsPass];
@@ -157,9 +157,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         _commonLevelModel.loadGameProfile();
         storyLevelModel.loadGameProfile();
       });
-    } else if (_gameMode == ballsMode) {
-
-    }
+    } else if (_gameMode == ballsMode) {}
   }
 
   ///检测图片
@@ -238,8 +236,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     MusicPlayUtil.playButtonMusic(context);
     if (_gameMode == normalMode || _gameMode == storyMode) {
       _commonLevelModel.bottomClear(context, controls);
-    } else if (_gameMode == ballsMode) {
-    }
+    } else if (_gameMode == ballsMode) {}
   }
 
   void onShare(BuildContext context) {
@@ -313,10 +310,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //表示可以使用tip提示
       return hintSuccess();
     } else {
-      var bool = await checkToday();
-      if (bool) {
-        PageConfig.instance.startSignInPage(context);
-      } else {
         //是否成功看完激励广告。
         var isReward = await showPromptDialog(context);
         if (isReward) {
@@ -327,7 +320,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           }
           return hintSuccess();
         }
-      }
     }
 
     return false;
@@ -339,8 +331,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     if (_gameMode == normalMode || _gameMode == storyMode) {
       _commonLevelModel.hintSuccess();
-    } else if (_gameMode == ballsMode){
-    }
+    } else if (_gameMode == ballsMode) {}
 
     if (hintCount == 0) {
       if (_gameMode == storyMode) {
@@ -348,8 +339,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         storyLevelModel.skipSuccess();
       } else if (_gameMode == normalMode) {
         normalLevelModel.skipSuccess();
-      } else if (_gameMode == ballsMode) {
-      }
+      } else if (_gameMode == ballsMode) {}
     }
     return true;
   }
@@ -376,16 +366,15 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///下一个关卡
   void nextLevel() async {
+
     if (_gameMode == normalMode) {
-      if(_customsPass >2){
-        await showInterstitialFuture(context);
-      }
+      await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context,level: _customsPass);
       normalLevelModel.nextLevel();
     } else if (_gameMode == storyMode) {
-      await showInterstitialFuture(context);
+      await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context);
       storyLevelModel.nextLevel();
     } else if (_gameMode == ballsMode) {
-      await showInterstitialFuture(context);
+      await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context);
     }
   }
 
@@ -420,7 +409,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   bool get isBrainDrawMode => _gameMode != ballsMode;
 
-  String get lightAnimationName => GameHelper.lightAnimationName(hintCount,_gameMode);
+  String get lightAnimationName => GameHelper.lightAnimationName(hintCount, _gameMode);
 
   int get gameMode => _gameMode;
 }
