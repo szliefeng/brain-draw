@@ -34,7 +34,7 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
 
     var sequenceAnimation = SequenceAnimationBuilder()
         .addAnimatable(
-          animatable: Tween<double>(begin: 1.0, end: 1.5),
+          animatable: Tween<double>(begin: 1.0, end: 1.4),
           from: Duration.zero,
           to: const Duration(milliseconds: 500),
           tag: 'scale',
@@ -112,17 +112,20 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
             child: Container(
               width: 179,
               alignment: Alignment.bottomCenter,
-              child: AnimatedBuilder(
-                animation: _controller,
-                builder: (_, child) => Transform.translate(
-                  offset: offsetAnim?.value ?? Offset.zero,
-                  child: Transform.scale(
-                    scale: scaleAnim?.value ?? 1.0,
-                    alignment: Alignment.topCenter,
-                    child: child,
+              padding: EdgeInsets.symmetric(horizontal: 27),
+              child: AspectRatio(
+                aspectRatio: 125 / 326,
+                child: AnimatedBuilder(
+                  animation: _controller,
+                  builder: (_, child) => Transform.translate(
+                    offset: offsetAnim?.value ?? Offset.zero,
+                    child: Transform.scale(
+                      scale: scaleAnim?.value ?? 1.0,
+                      child: child,
+                    ),
                   ),
+                  child: _peopleImage(),
                 ),
-                child: _peopleImage(),
               ),
             ),
           ),

@@ -15,7 +15,6 @@ class DetectiveAnimModel with ChangeNotifier {
   Animation<Offset> offsetAnim;
   Animation scaleAnim;
   Animation<Offset> offsetPeopleAnim;
-  Animation scalePeopleAnim;
   Animation opacityHandAnim;
 
   DetectiveAnimModel() {

@@ -9,33 +9,29 @@ import 'package:provider/provider.dart';
 class JailPeople extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    var data = MediaQueryData.fromWindow(window);
-
     return Column(
       children: <Widget>[
         Expanded(
-          child: Transform.translate(
-            offset: Offset(0, (data.size.height - data.padding.top - data.padding.bottom - (Device.get().isTablet ? 100 : 50)) / 8),
-            child: Transform.scale(
-              scale: 1.2,
-              child: Column(
-                children: <Widget>[
-                  Expanded(
-                    child: Container(
-                      width: 179,
-                      alignment: Alignment.bottomCenter,
+          child: OverflowBox(
+            maxHeight: MediaQueryData.fromWindow(window).size.height,
+            child: Column(
+              children: <Widget>[
+                Expanded(
+                  child: Container(
+                    width: 179,
+                    alignment: Alignment.bottomCenter,
+                    padding: EdgeInsets.symmetric(horizontal: 27),
+                    child: AspectRatio(
+                      aspectRatio: 125 / 326,
                       child: Transform.scale(
-                        scale: 1.5,
-                        alignment: Alignment.topCenter,
+                        scale: 1.4,
                         child: _People(),
                       ),
                     ),
                   ),
-                  Expanded(
-                    child: Container(),
-                  ),
-                ],
-              ),
+                ),
+                Expanded(child: Container()),
+              ],
             ),
           ),
         ),

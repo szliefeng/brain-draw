@@ -6,7 +6,6 @@ import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 
 const double DownScale = 0.76;
-const double PeopleScale = 1.2;
 
 class DetectiveAnimLogic {
   DetectiveAnimModel _model;
@@ -40,13 +39,6 @@ class DetectiveAnimLogic {
           curve: Curves.ease,
         )
         .addAnimatable(
-          animatable: Tween(begin: _model.scalePeopleAnim.value, end: 1.0),
-          from: Duration.zero,
-          to: duration,
-          tag: 'scale_people',
-          curve: Curves.ease,
-        )
-        .addAnimatable(
           animatable: Tween(begin: 0.0, end: 0.0),
           from: duration - const Duration(milliseconds: 150),
           to: duration,
@@ -58,7 +50,6 @@ class DetectiveAnimLogic {
     _model.offsetAnim = sequenceAnimation['offset'];
     _model.scaleAnim = sequenceAnimation['scale'];
     _model.offsetPeopleAnim = sequenceAnimation['offset_people'];
-    _model.scalePeopleAnim = sequenceAnimation['scale_people'];
     _model.opacityHandAnim = sequenceAnimation['opacity_hand'];
 
     _model.refresh();
@@ -77,9 +68,6 @@ class DetectiveAnimLogic {
     //加上夹子超出的20
     var targetY = renderBox.size.height + 20;
 
-    var data = MediaQueryData.fromWindow(window);
-    var peopleTargetY = (data.size.height - data.padding.top - data.padding.bottom - (Device.get().isTablet ? 100 : 50)) / 8;
-
     var duration = const Duration(seconds: 1);
 
     var sequenceAnimation = SequenceAnimationBuilder()
@@ -90,25 +78,9 @@ class DetectiveAnimLogic {
           tag: 'offset',
           curve: Curves.ease,
         )
-        .addAnimatable(
-          animatable: Tween<Offset>(begin: _model.offsetPeopleAnim.value, end: Offset(0, peopleTargetY)),
-          from: Duration.zero,
-          to: duration,
-          tag: 'offset_people',
-          curve: Curves.ease,
-        )
-        .addAnimatable(
-          animatable: Tween(begin: 1.0, end: PeopleScale),
-          from: Duration.zero,
-          to: duration,
-          tag: 'scale_people',
-          curve: Curves.ease,
-        )
         .animate(_model.moveOutController);
 
     _model.offsetAnim = sequenceAnimation['offset'];
-    _model.offsetPeopleAnim = sequenceAnimation['offset_people'];
-    _model.scalePeopleAnim = sequenceAnimation['scale_people'];
 
     _model.refresh();
 

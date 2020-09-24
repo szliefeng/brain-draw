@@ -42,13 +42,12 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
     Provider.of<DetectiveModel>(context, listen: false);
     var animModel = Provider.of<DetectiveAnimModel>(context, listen: false)..setAnimController(_moveDownController, _moveOutController, _moveInController);
 
-    return Selector<DetectiveAnimModel, Tuple5>(
+    return Selector<DetectiveAnimModel, Tuple4>(
       builder: (_, tuple, child) {
         var offsetAnim = tuple.item1;
         var scaleAnim = tuple.item2;
         var offsetPeopleAnim = tuple.item3;
         var opacityHandAnim = tuple.item4;
-        var scalePeopleAnim = tuple.item5;
 
         return Stack(
           children: <Widget>[
@@ -61,10 +60,7 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
                     animation: offsetPeopleAnim ?? _moveDownController,
                     builder: (_, child) => Transform.translate(
                       offset: offsetPeopleAnim?.value ?? Offset.zero,
-                      child: Transform.scale(
-                        scale: scalePeopleAnim?.value ?? 1.0,
-                        child: child,
-                      ),
+                      child: child,
                     ),
                     child: PeopleListContainer(),
                   ),
@@ -94,10 +90,7 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
               children: <Widget>[
                 Expanded(
                   child: Center(
-                    child: Transform.translate(
-                      offset: Offset(0, -15),
-                      child: PeopleArrest(),
-                    ),
+                    child: PeopleArrest(),
                   ),
                 ),
                 Container(height: Device.get().isTablet ? 100 : 50),
@@ -107,7 +100,7 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
           ],
         );
       },
-      selector: (_, model) => Tuple5(model.offsetAnim, model.scaleAnim, model.offsetPeopleAnim, model.opacityHandAnim, model.scalePeopleAnim),
+      selector: (_, model) => Tuple4(model.offsetAnim, model.scaleAnim, model.offsetPeopleAnim, model.opacityHandAnim),
       child: DetectivePaintBoard(
         key: animModel.paintBoardKey,
       ),
