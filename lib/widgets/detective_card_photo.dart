@@ -12,6 +12,22 @@ class DetectiveCardPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Widget svgPhotoWidget;
+    Widget imagePhotoWidget;
+
+    if (image == null || image.isEmpty) {
+      svgPhotoWidget = SizedBox.shrink();
+    } else if (image.endsWith('.svg')) {
+      svgPhotoWidget = SvgPicture.asset(
+        image,
+        fit: BoxFit.fitWidth,
+        alignment: Alignment(0, -0.8),
+      );
+    } else {
+      svgPhotoWidget = SizedBox.shrink();
+      imagePhotoWidget = Image.asset(image, width: 86);
+    }
+
     return Stack(
       children: <Widget>[
         Positioned(
@@ -25,18 +41,18 @@ class DetectiveCardPhoto extends StatelessWidget {
                   width: 72,
                   height: 80,
                   color: HexColor('#D5D5D5'),
-                  child: image == null || image.isEmpty
-                      ? SizedBox.shrink()
-                      : SvgPicture.asset(
-                          image,
-                          fit: BoxFit.fitWidth,
-                          alignment: Alignment(0, -0.8),
-                        ),
+                  child: svgPhotoWidget,
                 ),
               ],
             ),
           ),
         ),
+        if (imagePhotoWidget != null)
+          Positioned(
+            top: 35,
+            left: 15,
+            child: imagePhotoWidget,
+          ),
         if (image == null || image.isEmpty)
           Positioned(
             top: 34.5,

@@ -81,6 +81,8 @@ class R {
   static final String assetsImagesGameSettingMusicOff = 'assets/images/game_setting_music_off.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_add_hint.png)
   static final String assetsImagesGameAddHint = 'assets/images/game_add_hint.png';
+  /// ![](http://127.0.0.1:1080/assets/images/pass_all_dialog_bg.png)
+  static final String assetsImagesPassAllDialogBg = 'assets/images/pass_all_dialog_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/remove_ad_bg.png)
   static final String assetsImagesRemoveAdBg = 'assets/images/remove_ad_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/draw_error_tips.png)
@@ -93,6 +95,8 @@ class R {
   static final String assetsImagesSignInSuccessGoPlay = 'assets/images/sign_in_success_go_play.png';
   /// ![](http://127.0.0.1:1080/assets/images/prompt_dialog_bg.png)
   static final String assetsImagesPromptDialogBg = 'assets/images/prompt_dialog_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_pass_all.png)
+  static final String assetsImagesIcPassAll = 'assets/images/ic_pass_all.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_language_bg_pic.png)
   static final String assetsImagesSettingLanguageBgPic = 'assets/images/setting_language_bg_pic.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_share.png)
@@ -165,6 +169,8 @@ class R {
   static final String assetsImagesHomeBottomBarDeveloping = 'assets/images/home_bottom_bar_developing.png';
   /// ![](http://127.0.0.1:1080/assets/images/reward_label_light.png)
   static final String assetsImagesRewardLabelLight = 'assets/images/reward_label_light.png';
+  /// ![](http://127.0.0.1:1080/assets/images/pass_all_ok.png)
+  static final String assetsImagesPassAllOk = 'assets/images/pass_all_ok.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_vibration.png)
   static final String assetsImagesSettingVibration = 'assets/images/setting_vibration.png';
   /// ![](http://127.0.0.1:1080/assets/images/reawrd_label_tv.png)

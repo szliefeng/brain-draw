@@ -144,12 +144,14 @@ flutter:
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
     - assets/images/game_add_hint.png
+    - assets/images/pass_all_dialog_bg.png
     - assets/images/remove_ad_bg.png
     - assets/images/draw_error_tips.png
     - assets/images/setting_music.png
     - assets/images/prompt_dialog_have_ad_bg.png
     - assets/images/sign_in_success_go_play.png
     - assets/images/prompt_dialog_bg.png
+    - assets/images/ic_pass_all.png
     - assets/images/setting_language_bg_pic.png
     - assets/images/game_share.png
     - assets/images/store_buy.png
@@ -186,6 +188,7 @@ flutter:
     - assets/images/detective_restart.png
     - assets/images/home_bottom_bar_developing.png
     - assets/images/reward_label_light.png
+    - assets/images/pass_all_ok.png
     - assets/images/setting_vibration.png
     - assets/images/reawrd_label_tv.png
     - assets/images/tutorial_light.png
