@@ -87,7 +87,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_desc_3_2" : MessageLookupByLibrary.simpleMessage("あの男はまだ茶色の帽子をかぶっています"),
     "detective_desc_4_1" : MessageLookupByLibrary.simpleMessage("ふりをした人は蝶ネクタイを着ていた"),
     "detective_desc_4_2" : MessageLookupByLibrary.simpleMessage("茶色の革の靴を履く"),
-    "detective_desc_4_3" : MessageLookupByLibrary.simpleMessage("白いシャツ"),
+    "detective_desc_4_3" : MessageLookupByLibrary.simpleMessage("黄色いシャツ"),
     "detective_desc_5_1" : MessageLookupByLibrary.simpleMessage("彼女の髪は薄茶色です"),
     "detective_desc_5_2" : MessageLookupByLibrary.simpleMessage("彼女はまだ黄色い眼鏡をかけています"),
     "detective_desc_5_3" : MessageLookupByLibrary.simpleMessage("短い黒いスカートをはいています"),

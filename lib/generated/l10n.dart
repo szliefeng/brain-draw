@@ -1573,10 +1573,10 @@ class S {
     );
   }
 
-  /// `White shirt`
+  /// `Yellow shirt`
   String get detective_desc_4_3 {
     return Intl.message(
-      'White shirt',
+      'Yellow shirt',
       name: 'detective_desc_4_3',
       desc: '',
       args: [],

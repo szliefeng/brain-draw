@@ -87,7 +87,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_desc_3_2" : MessageLookupByLibrary.simpleMessage("Cet homme porte toujours un chapeau marron"),
     "detective_desc_4_1" : MessageLookupByLibrary.simpleMessage("Le prétendant portait un nœud papillon"),
     "detective_desc_4_2" : MessageLookupByLibrary.simpleMessage("Porter des chaussures en cuir marron"),
-    "detective_desc_4_3" : MessageLookupByLibrary.simpleMessage("Chemise blanche"),
+    "detective_desc_4_3" : MessageLookupByLibrary.simpleMessage("Chemise jaune"),
     "detective_desc_5_1" : MessageLookupByLibrary.simpleMessage("Ses cheveux sont châtain clair"),
     "detective_desc_5_2" : MessageLookupByLibrary.simpleMessage("Elle porte toujours des lunettes jaunes"),
     "detective_desc_5_3" : MessageLookupByLibrary.simpleMessage("Porter une jupe courte noire"),

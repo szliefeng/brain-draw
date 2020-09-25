@@ -87,7 +87,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_desc_3_2" : MessageLookupByLibrary.simpleMessage("That man is still wearing a brown hat"),
     "detective_desc_4_1" : MessageLookupByLibrary.simpleMessage("The pretender wore a bow tie"),
     "detective_desc_4_2" : MessageLookupByLibrary.simpleMessage("Wearing brown leather shoes"),
-    "detective_desc_4_3" : MessageLookupByLibrary.simpleMessage("White shirt"),
+    "detective_desc_4_3" : MessageLookupByLibrary.simpleMessage("Yellow shirt"),
     "detective_desc_5_1" : MessageLookupByLibrary.simpleMessage("Her hair is light brown"),
     "detective_desc_5_2" : MessageLookupByLibrary.simpleMessage("She still wears yellow glasses"),
     "detective_desc_5_3" : MessageLookupByLibrary.simpleMessage("Wearing a short black skirt"),

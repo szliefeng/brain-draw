@@ -87,7 +87,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_desc_3_2" : MessageLookupByLibrary.simpleMessage("저 남자는 아직 갈색 모자를 쓰고 있습니다"),
     "detective_desc_4_1" : MessageLookupByLibrary.simpleMessage("가짜가 나비 넥타이를 썼습니다."),
     "detective_desc_4_2" : MessageLookupByLibrary.simpleMessage("갈색 가죽 신발 착용"),
-    "detective_desc_4_3" : MessageLookupByLibrary.simpleMessage("흰 셔츠"),
+    "detective_desc_4_3" : MessageLookupByLibrary.simpleMessage("노란색 셔츠"),
     "detective_desc_5_1" : MessageLookupByLibrary.simpleMessage("그녀의 머리카락은 연한 갈색입니다."),
     "detective_desc_5_2" : MessageLookupByLibrary.simpleMessage("아직도 노란색 안경을 쓰고있어"),
     "detective_desc_5_3" : MessageLookupByLibrary.simpleMessage("짧은 검정 치마 입기"),
