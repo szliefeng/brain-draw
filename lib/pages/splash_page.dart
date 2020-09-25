@@ -6,6 +6,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
 import 'package:bestBrain/model/db/user_db_manager.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -38,10 +39,10 @@ class _SplashPageState extends State<SplashPage> {
     AdjustHelper.initAdJust();
     DataDbManager().init();
     UserDbManager().init();
+    MusicPlayUtil.init(context);
 
     Future.delayed(Duration(milliseconds: 2500), () async {
       await _recordUserSplash();
-      MusicPlayUtil.init(context);
 
       var spUtil = await SpUtil.instance;
       var isFirstApp = spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false;

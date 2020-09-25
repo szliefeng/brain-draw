@@ -14,7 +14,8 @@ class AdMob{
     this._show_banner = json['show_banner'];
     this._show_insert_ad = json['show_insert_ad'];
     this._show_rewarded_ad = json['show_rewarded_ad'] ?? true;
-    this._insert_ad_offset_time = json['insert_ad_offset_time'] ?? json['ad_offset_time'];
+    // this._insert_ad_offset_time = json['insert_ad_offset_time'] ?? json['ad_offset_time'];
+    this._insert_ad_offset_time = 0;
     this._rewarded_ad_offset_time = json['rewarded_ad_offset_time'] ?? 0;
     List list = json['block_ad_version_name'];
     this._block_ad_version_name = list.map((val)=>val.toString()).toList().cast();

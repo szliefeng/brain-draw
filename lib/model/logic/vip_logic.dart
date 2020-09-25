@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/logic/pay_logic.dart';
+import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/provider/vip_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
 
 class VipLogic {
   VipModel _model;
@@ -45,7 +47,7 @@ class VipLogic {
   }
 
   void onClose() async {
-    await showInterstitialFuture(_model.context);
+    await Provider.of<ShowInterstitialModel>(_model.context,listen: false).showInterstitial(_model.context);
 
     umengEvent(name: 'vip_close');
 
@@ -65,7 +67,7 @@ class VipLogic {
   }
 
   void onServices() async {
-    await showInterstitialFuture(_model.context);
+    await Provider.of<ShowInterstitialModel>(_model.context,listen: false).showInterstitial(_model.context);
 
     umengEvent(name: 'vip_services');
 
@@ -73,7 +75,7 @@ class VipLogic {
   }
 
   void onTerms() async {
-    await showInterstitialFuture(_model.context);
+    await Provider.of<ShowInterstitialModel>(_model.context,listen: false).showInterstitial(_model.context);
 
     umengEvent(name: 'vip_terms');
 

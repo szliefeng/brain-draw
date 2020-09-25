@@ -18,6 +18,7 @@ import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/normal_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/story_level_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
+import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/time_util.dart';
@@ -64,7 +65,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   int hintCount;
 
   GameProfileBean _gameProfile;
-  
+
   String umentTag = "";
 
   GameStatus _gameStatus = GameStatus.normal;
@@ -211,7 +212,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     gameTestModeModel.testDetectImage(image);
 
     var recognitions =
-        await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+    await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
     recognitions = await GameHelper.specialLevel(recognitions, _gameProfile, paintIndex, image, _tfliteUtils);
 
     image.dispose();
@@ -349,10 +350,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //表示可以使用tip提示
       return hintSuccess();
     } else {
-      var bool = await checkToday();
-      if (bool) {
-        PageConfig.instance.startSignInPage(context);
-      } else {
         //是否成功看完激励广告。
         var isReward = await showPromptDialog(context);
         if (isReward) {
@@ -363,7 +360,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           }
           return hintSuccess();
         }
-      }
     }
 
     return false;
@@ -403,6 +399,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///关卡成功时进行关卡统计
   void successLevelDotEvent() {
     FlutterUmplus.finishLevel(umentTag);
+    remoteConfigModel.cancel();
   }
 
   ///引导时改变当前状态
@@ -417,13 +414,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     //只有点击下一关按钮的时候 才考虑插屏
     if(ad){
       if (_startGameMode == normalMode) {
-        if(_customsPass >2){
-          await showInterstitialFuture(context);
-        }
+        await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context,level: _customsPass);
       } else if (_startGameMode == storyMode) {
-        await showInterstitialFuture(context);
+        await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context);
       } else if (_startGameMode == ballsMode) {
-        await showInterstitialFuture(context);
+        await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context);
       }
     }
 
