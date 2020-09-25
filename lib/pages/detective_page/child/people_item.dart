@@ -113,19 +113,16 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
               width: 179,
               alignment: Alignment.bottomCenter,
               padding: EdgeInsets.symmetric(horizontal: 27),
-              child: AspectRatio(
-                aspectRatio: 125 / 326,
-                child: AnimatedBuilder(
-                  animation: _controller,
-                  builder: (_, child) => Transform.translate(
-                    offset: offsetAnim?.value ?? Offset.zero,
-                    child: Transform.scale(
-                      scale: scaleAnim?.value ?? 1.0,
-                      child: child,
-                    ),
+              child: AnimatedBuilder(
+                animation: _controller,
+                builder: (_, child) => Transform.translate(
+                  offset: offsetAnim?.value ?? Offset.zero,
+                  child: Transform.scale(
+                    scale: scaleAnim?.value ?? 1.0,
+                    child: child,
                   ),
-                  child: _peopleImage(),
                 ),
+                child: _peopleImage(),
               ),
             ),
           ),

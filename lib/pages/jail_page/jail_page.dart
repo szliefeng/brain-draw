@@ -24,10 +24,7 @@ class JailPage extends StatelessWidget {
                 bottom: false,
                 child: Stack(
                   children: <Widget>[
-                    Padding(
-                      padding: EdgeInsets.only(top: 86),
-                      child: JailPeople(),
-                    ),
+                    JailPeople(),
                     Positioned(
                       left: -38,
                       top: 5,
