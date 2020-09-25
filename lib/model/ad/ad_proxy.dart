@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/logic/admob_logic.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:flutter/material.dart';
@@ -33,6 +34,7 @@ Future<bool> showRewarded(BuildContext context) {
         callback: RewardedCallback(
           onNext: () {
             completer.complete(true);
+            Provider.of<ShowInterstitialModel>(context,listen: false).startTiming(context);
           },
           onCancel: () {
             completer.complete(false);

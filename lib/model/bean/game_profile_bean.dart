@@ -3,8 +3,12 @@ import 'dart:collection';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+abstract class BaseGameNormal{
+
+}
+
 ///游戏配置文件
-class GameProfileBean {
+class GameProfileBean with BaseGameNormal{
   ///该题的答案
   final List<String> answer;
 
@@ -75,11 +79,10 @@ class GameStoryBean{
 }
 
 ///球球模式
-class GameBallsBean{
+class GameBallsBean with BaseGameNormal{
   final String levelId;
-  final String umengTag;
 
-  GameBallsBean(this.levelId, {this.umengTag});
+  GameBallsBean(this.levelId);
 }
 
 final UnmodifiableListView<GameBallsBean> gameBallList = UnmodifiableListView<GameBallsBean>([
@@ -96,7 +99,7 @@ final UnmodifiableListView<GameBallsBean> gameBallList = UnmodifiableListView<Ga
   /// 10
   GameBallsBean('Level_11'),
   GameBallsBean('Level_12'),
-  // GameBallsBean('Level_13'),
+  // GameBallsBean('Level_13'), // 这关有问题，过不了，先删掉
   GameBallsBean('Level_14'),
   GameBallsBean('Level_15'),
   GameBallsBean('Level_16'),
@@ -104,7 +107,7 @@ final UnmodifiableListView<GameBallsBean> gameBallList = UnmodifiableListView<Ga
   GameBallsBean('Level_18'),
   GameBallsBean('Level_19'),
   GameBallsBean('Level_20'),
-  // GameBallsBean('Level_21'),
+  // GameBallsBean('Level_21'), // 这关有问题，过不了，先删掉
   GameBallsBean('Level_22'),
   /// 20
 ]);
@@ -152,11 +155,12 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 
 ]);
 
-final UnmodifiableListView<GameProfileBean> gameNormalList = UnmodifiableListView<GameProfileBean>([
+final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView<BaseGameNormal>([
   GameProfileBean(["apple"], "apple", "assets/animations/apple.flr", RectScope(133, 32, 200, 200), "assets/answers/apple.png", Color(0xffFF0000),isScopeDetection: true),
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true),
   GameProfileBean(["shower curtain","square","jail"],"shower_curtain","assets/animations/shower_curtain_normal.png",RectScope(53, 63, 255, 255),"assets/answers/shower_curtain.png",Color(0xffD98755),isScopeDetection: true),
+  GameBallsBean('Level_1'),
   GameProfileBean(["rain"], "rain", "assets/animations/rain.flr", RectScope(53, 30, 255, 255), "assets/answers/rain.png", Color(0xff0089FF),isDrawPointDown: false),
   GameProfileBean(["spoon", "peanut"], "spoon", "assets/animations/spoon_normal.png", RectScope(59, 143, 176, 176), "assets/answers/spoon.png", Color(0xffffb208),isScopeDetection: true),
   GameProfileBean(["soccer ball", 'wheel'], "soccer_ball", "assets/animations/soccer_ball_normal.png", RectScope(126, 246, 176, 176), "assets/answers/soccer_ball.png", Color(0xff7B8890),isScopeDetection: true),

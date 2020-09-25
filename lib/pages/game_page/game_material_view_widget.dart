@@ -1,46 +1,6 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:tuple/tuple.dart';
-
-class GameMaterialViewWidget extends StatefulWidget {
-  GameMaterialViewWidget({Key key}) : super(key: key);
-
-  @override
-  _GameMaterialViewWidgetState createState() => _GameMaterialViewWidgetState();
-}
-
-class _GameMaterialViewWidgetState extends State<GameMaterialViewWidget> {
-  @override
-  Widget build(BuildContext context) {
-    var model = Provider.of<GameModel>(context, listen: false);
-
-    return Selector<GameModel, Tuple2<String, bool>>(
-        selector: (context, model) => Tuple2(model.gameProfile?.animationEffect, model.isGameStatusCorrect),
-        builder: (context, tuple2, child) {
-          return tuple2.item1 == null
-              ? Container()
-              : AnimatedSwitcher(
-                  key: model.gameEffectKey,
-                  transitionBuilder: (child, transitions) {
-                    return MySlideTransition(
-                      child: child,
-                      direction: AxisDirection.left,
-                      position: transitions,
-                    );
-                  },
-                  duration: Duration(milliseconds: 250),
-                  child: Container(
-                      alignment: Alignment.center,
-                      key: ValueKey("${model.customsPass}_${model.gameProfile.umentTag}"),
-                      child: MaterialView(model.gameProfile, model.isGameStatusCorrect)),
-                );
-        });
-  }
-}
 
 class MaterialView extends StatefulWidget {
   final GameProfileBean _gameProfileBean;

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_unity/flutter_unity.dart';
 import 'package:provider/provider.dart';
 
-class UnityContainer extends StatelessWidget {
+class GameUnityContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false).ballsLevelModel;

@@ -98,7 +98,7 @@ class _NextLevelWidget extends StatelessWidget {
                       highlightColor: Colors.transparent,
                       onTap: () {
                         MusicPlayUtil.playButtonMusic(context);
-                        Provider.of<GameModel>(context, listen: false).nextLevel();
+                        Provider.of<GameModel>(context, listen: false).nextLevel(ad: true);
                       },
                       child: Image.asset(R.assetsImagesNextLevel)),
                 ],

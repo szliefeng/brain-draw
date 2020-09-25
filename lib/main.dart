@@ -94,7 +94,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
   @override
   Widget build(BuildContext context) {
     Provider.of<GlobalModel>(context, listen: false)..setContext(context);
-    Provider.of<RemoteConfigModel>(context, listen: false)..setupRemoteConfig();
+    Provider.of<RemoteConfigModel>(context, listen: false)..setupRemoteConfig(context);
 
     return Selector<GlobalModel, Locale>(
       selector: (context, model) => model.currentLocale,

@@ -1,6 +1,8 @@
 import 'dart:math';
 
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -71,7 +73,13 @@ class LevelListModel extends ChangeNotifier {
   void clickLevelItem(int index) async{
     if (index <= _customPass) {
       MusicPlayUtil.playButtonMusic(_context);
-      PageConfig.instance.startGamePage(_context, selectLevel: index);
+
+      int gameMode = normalMode;
+      if(gameNormalList[index] is GameBallsBean){
+        gameMode = ballsMode;
+      }
+
+      PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: gameMode, startGameMode: normalMode);
     }
   }
 }
