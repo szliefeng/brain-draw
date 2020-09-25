@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/brush_bean.dart';
 import 'package:bestBrain/model/provider/brush_list_model.dart';
 import 'package:bestBrain/r.dart';
@@ -241,16 +242,16 @@ class _BottomBg extends StatelessWidget {
     }
   }
 
-  String _getText(BrushStatus status) {
+  String _getText(BuildContext context, BrushStatus status) {
     switch (status) {
       case BrushStatus.unLock:
-        return "Equipment";
+        return S.of(context).equipment;
       case BrushStatus.equipment:
-        return "Equipped";
+        return S.of(context).equipped;
       case BrushStatus.lock:
-        return "Unlock";
+        return S.of(context).unlock;
       default:
-        return "Unlock";
+        return S.of(context).unlock;
     }
   }
 
@@ -271,7 +272,7 @@ class _BottomBg extends StatelessWidget {
             )),
             alignment: Alignment(0.0, 0.1),
             child: StrokeTextWidget(
-              text: _getText(data.data),
+              text: _getText(context, data.data),
               fontSize: 24,
               strokeWidth: 4,
               fontFamily: getFamilyName(context),

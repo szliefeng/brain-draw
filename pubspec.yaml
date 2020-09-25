@@ -123,6 +123,7 @@ flutter:
     - assets/images/brush_7.png
     - assets/images/store_back.png
     - assets/images/home_hand.png
+    - assets/images/brush_lock_dialog_ok.png
     - assets/images/sign_in_white_light.png
     - assets/images/story_item_lock_bg.png
     - assets/images/brush_6.png

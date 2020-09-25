@@ -43,6 +43,8 @@ class R {
   static final String assetsImagesStoreBack = 'assets/images/store_back.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_hand.png)
   static final String assetsImagesHomeHand = 'assets/images/home_hand.png';
+  /// ![](http://127.0.0.1:1060/assets/images/brush_lock_dialog_ok.png)
+  static final String assetsImagesBrushLockDialogOk = 'assets/images/brush_lock_dialog_ok.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_white_light.png)
   static final String assetsImagesSignInWhiteLight = 'assets/images/sign_in_white_light.png';
   /// ![](http://127.0.0.1:1060/assets/images/story_item_lock_bg.png)

@@ -125,5 +125,9 @@
   "exitGame": "Выйти из игры",
   "cartoon": "картина",
   "sometimesImRightAndSometimesImWrong": "Иногда я прав, а иногда ошибаюсь",
-  "ball": "Мяч"
+  "ball": "Мяч",
+  "pleaseUnlockThePreviousItemFirst": "Пожалуйста, сначала разблокируйте последний элемент",
+  "equipment": "оборудование",
+  "equipped": "Оборудован",
+  "unlock": "Разблокировать"
 }

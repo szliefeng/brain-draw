@@ -125,5 +125,9 @@
   "exitGame": "Salir del juego",
   "cartoon": "Dibujos",
   "sometimesImRightAndSometimesImWrong": "A veces tengo razón y a veces me equivoco",
-  "ball": "Pelota"
+  "ball": "Pelota",
+  "pleaseUnlockThePreviousItemFirst": "Primero desbloquea el último elemento",
+  "equipment": "equipo",
+  "equipped": "Equipado",
+  "unlock": "desbloquear"
 }
