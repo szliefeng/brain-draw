@@ -63,7 +63,8 @@ class LevelGridList extends StatelessWidget {
         itemCount: gameNormalList.length,
         physics: ClampingScrollPhysics(),
         controller: Provider.of<LevelListModel>(context, listen: false).controller,
-        padding: EdgeInsets.only(left: 27, right: 16, bottom: min(95, MediaQuery.of(context).size.height / 6) + 60.0),
+        padding: EdgeInsets.only(
+            left: 27, right: 16, top: 10, bottom: min(95, MediaQuery.of(context).size.height / 6) + 60.0),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 13, childAspectRatio: 100 / 86),
         itemBuilder: (context, index) => InkWell(
@@ -120,8 +121,6 @@ class LevelItem extends StatelessWidget {
   }
 }
 
-enum MarkTween { angle }
-
 class LevelItemMark extends StatefulWidget {
   final double width;
 
@@ -132,33 +131,8 @@ class LevelItemMark extends StatefulWidget {
 }
 
 class _LevelItemMarkState extends State<LevelItemMark> {
-  final _tween = MultiTween<MarkTween>();
-
-  CustomAnimationControl control = CustomAnimationControl.STOP;
-
-  @override
-  void initState() {
-    super.initState();
-
-    var offsetAngle = pi / 12;
-    var offsetDuration = const Duration(milliseconds: 100);
-
-    _tween.add(MarkTween.angle, Tween(begin: 0.0, end: offsetAngle), offsetDuration);
-    _tween.add(MarkTween.angle, Tween(begin: offsetAngle, end: 0.0), offsetDuration);
-    _tween.add(MarkTween.angle, Tween(begin: 0.0, end: offsetAngle), offsetDuration);
-    _tween.add(MarkTween.angle, Tween(begin: offsetAngle, end: 0.0), offsetDuration);
-
-    _tween.add(MarkTween.angle, Tween(begin: 0.0, end: 0.0), Duration(milliseconds: 1500));
-  }
-
   @override
   Widget build(BuildContext context) {
-    return LoopAnimation<MultiTweenValues<MarkTween>>(
-        duration: _tween.duration,
-        tween: _tween,
-        builder: (context, child, value) => Transform.rotate(
-            angle: value.get(MarkTween.angle),
-            alignment: Alignment(0.0, 0.7),
-            child: Image.asset(R.assetsImagesLevelListMark, width: widget.width, height: widget.width)));
+    return Image.asset(R.assetsImagesLevelListMark, width: widget.width, height: widget.width);
   }
 }

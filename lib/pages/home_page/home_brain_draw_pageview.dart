@@ -36,7 +36,7 @@ class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
   Widget build(BuildContext context) {
     return Column(children: [
       HomeTopBar(),
-      SizedBox(height: 76, child: HomeCenterBarView(controller: _controller)),
+      SizedBox(height: 60, child: HomeCenterBarView(controller: _controller)),
       Expanded(
           flex: 1,
           child: HomePageView(
@@ -57,9 +57,7 @@ class HomePageView extends StatelessWidget {
         controller: controller,
         itemCount: 2,
         physics: BouncingScrollPhysics(),
-        itemBuilder: (context, index) => Stack(
-            alignment: Alignment.center,
-            children: [
+        itemBuilder: (context, index) => Stack(alignment: Alignment.center, children: [
               index == 0 ? LevelListWidget() : HomeStoryList(),
             ]));
   }
