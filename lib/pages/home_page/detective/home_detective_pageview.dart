@@ -33,7 +33,7 @@ class _HomeDetectivePageViewState extends State<HomeDetectivePageView> with Rout
               child: HomeDetectiveContent(),
             ),
             HomeTopBar(),
-            // _Test(),
+            _Test(),
           ],
         ),
       ),

@@ -78,29 +78,25 @@ class _CompleteSuccessState extends State<CompleteSuccess> with SingleTickerProv
   }
 
   Widget _contentBox() {
-    return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Container(
-            height: MediaQueryData.fromWindow(window).size.height / 3,
-            width: double.infinity,
-            child: AspectRatio(
-              aspectRatio: 1168 / 829,
-              child: Transform.scale(
-                scale: _scale,
-                child: Container(
-                  decoration: BoxDecoration(
-                    image: DecorationImage(image: AssetImage(R.assetsImagesImgDetectiveSuccessBg)),
-                  ),
-                  child: _content(),
-                ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Container(
+          height: MediaQueryData.fromWindow(window).size.height / 3,
+          width: double.infinity,
+          alignment: Alignment.bottomCenter,
+          child: AspectRatio(
+            aspectRatio: 1080 / 647,
+            child: Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(image: AssetImage(R.assetsImagesImgDetectiveSuccessBg)),
               ),
+              child: _content(),
             ),
           ),
-          TmpAdMobBanner(),
-        ],
-      ),
+        ),
+        TmpAdMobBanner(),
+      ],
     );
   }
 
