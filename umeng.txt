@@ -69,3 +69,4 @@ ball_pass_level,球球通过关卡,0
 home_play_balls,首页点击去玩球球按钮,0
 home_click_balls_item,首页球球列表点击某个关卡,0
 enter_home_story_list,进入首页故事列表事件,0
+setting_showCartoon,游戏设置里控制卡通形象显示,0
