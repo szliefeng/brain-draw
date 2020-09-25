@@ -197,7 +197,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "signIn" : MessageLookupByLibrary.simpleMessage("签到"),
     "signInIndexDay" : m5,
     "skip" : MessageLookupByLibrary.simpleMessage("跳过"),
-    "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("有时候我是对的,有时候我是错的"),
+    "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("有时候我是对的，有时候我是错的"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("你将用脑洞打开世界."),
     "startAgain" : MessageLookupByLibrary.simpleMessage("重新开始"),
     "store" : MessageLookupByLibrary.simpleMessage("商店"),
