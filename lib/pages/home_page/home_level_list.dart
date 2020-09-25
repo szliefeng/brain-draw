@@ -28,7 +28,7 @@ class _LevelListWidgetState extends State<LevelListWidget>
   Widget build(BuildContext context) {
     return Consumer<LevelListModel>(
       builder: (context, model, child) => Container(
-        constraints: BoxConstraints(maxWidth: 300 * 1.2),
+        constraints: BoxConstraints(maxWidth: 320 * 1.2),
         child: NotificationListener<ScrollNotification>(
             onNotification: (scrollNotification) {
               if (scrollNotification.runtimeType == ScrollUpdateNotification) {
