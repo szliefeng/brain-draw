@@ -33,21 +33,48 @@ class _HomeDetectivePageViewState extends State<HomeDetectivePageView> with Rout
               child: HomeDetectiveContent(),
             ),
             HomeTopBar(),
-            // Align(
-            //   alignment: Alignment.centerRight,
-            //   child: RaisedButton(onPressed: () async{
-            //     var sp = await SpUtil.instance;
-            //     var customsPass = sp.getInt(SharedPreferencesKeys.detectiveCustomsPass) ?? 0;
-            //
-            //     await sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, (customsPass +1));
-            //
-            //     Provider.of<HomeDetectiveModel>(context, listen: false).logic.checkChange();
-            //
-            //   }),
-            // ),
+            _Test(),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _Test extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: <Widget>[
+        Positioned(
+          top: 50,
+          left: 0,
+          child: RaisedButton(
+            onPressed: () async {
+              var sp = await SpUtil.instance;
+              await sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, 0);
+
+              Provider.of<HomeDetectiveModel>(context, listen: false).logic.checkChange();
+            },
+            child: Text('reset'),
+          ),
+        ),
+        Positioned(
+          top: 50,
+          right: 0,
+          child: RaisedButton(
+            onPressed: () async {
+              var sp = await SpUtil.instance;
+              var customsPass = sp.getInt(SharedPreferencesKeys.detectiveCustomsPass) ?? 0;
+
+              await sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, (customsPass + 1));
+
+              Provider.of<HomeDetectiveModel>(context, listen: false).logic.checkChange();
+            },
+            child: Text('next'),
+          ),
+        ),
+      ],
     );
   }
 }

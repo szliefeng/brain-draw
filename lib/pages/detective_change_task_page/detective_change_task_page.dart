@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/widgets/detective_task_card.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_device_type/flutter_device_type.dart';
 
 class DetectiveChangeTaskPage extends StatefulWidget {
   final String currentTaskTitle;
@@ -72,24 +73,33 @@ class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
       child: Scaffold(
         resizeToAvoidBottomPadding: false,
         backgroundColor: Colors.black.withOpacity(0.76),
-        body: Center(
-          child: Hero(
-            tag: 'detective_card',
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 500),
-              transitionBuilder: (child, animation) => MySlideTransition(
-                child: child,
-                position: animation,
-                direction: AxisDirection.left,
+        body: SafeArea(
+          child: Column(
+            children: <Widget>[
+              Expanded(
+                child: Center(
+                  child: Hero(
+                    tag: 'detective_card',
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 250),
+                      transitionBuilder: (child, animation) => MySlideTransition(
+                        child: child,
+                        position: animation,
+                        direction: AxisDirection.left,
+                      ),
+                      child: DetectiveTaskCard(
+                        key: ValueKey('$taskTitle\_$taskDesc\_$photoImage\_$isApproved'),
+                        taskTitle: taskTitle,
+                        taskDesc: taskDesc,
+                        photoImage: photoImage,
+                        isApproved: isApproved,
+                      ),
+                    ),
+                  ),
+                ),
               ),
-              child: DetectiveTaskCard(
-                key: ValueKey('$taskTitle\_$taskDesc\_$photoImage\_$isApproved'),
-                taskTitle: taskTitle,
-                taskDesc: taskDesc,
-                photoImage: photoImage,
-                isApproved: isApproved,
-              ),
-            ),
+              Container(height: Device.get().isTablet ? 100 : 50),
+            ],
           ),
         ),
       ),
