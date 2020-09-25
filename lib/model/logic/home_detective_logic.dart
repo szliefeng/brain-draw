@@ -110,6 +110,7 @@ class HomeDetectiveLogic {
 
   void startDetective() {
     if (_customsPass == null || !_model.showGo) return;
+    MusicPlayUtil.playButtonMusic(_model.context);
     if (_customsPass > gameDetectiveList.length - 1) {
       showPassAllDialog(_model.context);
       return;
@@ -117,7 +118,6 @@ class HomeDetectiveLogic {
 
     umengEvent(name: "home_play_detective");
 
-    MusicPlayUtil.playButtonMusic(_model.context);
     PageConfig.instance.startDetectivePage(_model.context, level: _customsPass);
   }
 

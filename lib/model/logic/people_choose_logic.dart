@@ -7,6 +7,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
+import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/material.dart';
 
@@ -31,6 +32,7 @@ class PeopleChooseLogic {
 
   void choosePeople(GlobalKey key, int index, AnimationController controller) {
     if (!_model.isScrolled) return;
+    MusicPlayUtil.playButtonMusic(_model.context);
 
     _model.isScrolled = false;
     _model.refresh();
@@ -41,6 +43,7 @@ class PeopleChooseLogic {
   void arrest() {
     if (_model.chooseIndex == null) return;
     if (_scrollerTimer?.isActive ?? false) return;
+    MusicPlayUtil.playButtonMusic(_model.context);
 
     var status = _model.chooseIndex == _model.answerIndex - 1;
 
