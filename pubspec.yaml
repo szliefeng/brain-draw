@@ -81,6 +81,7 @@ dependencies:
   flutter_unity: ^0.2.1+5
   firebase_crashlytics: ^0.1.4+1
   firebase_performance: ^0.3.2
+  carousel_slider: ^2.2.1
 
 dev_dependencies:
   flutter_test:
@@ -147,7 +148,6 @@ flutter:
     - assets/images/game_share.png
     - assets/images/store_buy.png
     - assets/images/sign_in_7_ban_gift.png
-    - assets/images/home_ball_list_bg.png
     - assets/images/share_image_bg.png
     - assets/images/setting_language_close.png
     - assets/images/game_setting_vibration_off.png
@@ -165,13 +165,11 @@ flutter:
     - assets/images/mode_select_alpaca.png
     - assets/images/game_setting_bg.png
     - assets/images/setting_rating.png
-    - assets/images/ball_item_unlock_bg.png
     - assets/images/store_bottom_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
     - assets/images/img_area_limit.png
     - assets/images/game_level_title_bg.png
-    - assets/images/ball_item_lock_bg.png
     - assets/images/tutorial_story_dialog_bg.png
     - assets/images/home_bottom_bar_developing.png
     - assets/images/reward_label_light.png
@@ -224,7 +222,6 @@ flutter:
     - assets/images/correct_wrong_location.png
     - assets/images/reward_light.png
     - assets/images/game_setting_music_on.png
-    - assets/images/home_ball_list_go_bg.png
     - assets/images/store_dialog_bg.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png

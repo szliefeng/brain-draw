@@ -125,5 +125,9 @@
   "exitGame": "게임 종료",
   "cartoon": "만화",
   "sometimesImRightAndSometimesImWrong": "때로는 내가 옳고 때로는 내가 틀렸어",
-  "ball": "공"
+  "ball": "공",
+  "pleaseUnlockThePreviousItemFirst": "먼저 마지막 항목을 잠금 해제하십시오",
+  "equipment": "장비",
+  "equipped": "갖추어 준",
+  "unlock": "터놓다"
 }

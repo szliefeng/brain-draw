@@ -50,7 +50,7 @@ class _SplashPageState extends State<SplashPage> {
       if (isFirstApp) {
         var bool = await checkToday();
         if (bool) {
-          PageConfig.instance.startSignInPage(context,isBackHome: "true");
+          PageConfig.instance.startSignInPage(context, isBackHome: "true");
         } else {
           PageConfig.instance.startHomePage(context);
         }
@@ -60,7 +60,7 @@ class _SplashPageState extends State<SplashPage> {
           ///表示已通关
           PageConfig.instance.startGameCompletePage(context);
         } else {
-          PageConfig.instance.startGamePage(context,isStartHome: "true",selectLevel: 0);
+          PageConfig.instance.startGamePage(context, isStartHome: "true", selectLevel: 0);
         }
       }
     });
@@ -70,7 +70,11 @@ class _SplashPageState extends State<SplashPage> {
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).setContext(context);
 
-    return Scaffold(
+    return WillPopScope(
+        onWillPop: () async {
+      return false;
+    },
+    child: Scaffold(
       resizeToAvoidBottomPadding: false,
       backgroundColor: Color(0xfff1f1f1),
       body: Stack(

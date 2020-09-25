@@ -125,5 +125,9 @@
   "exitGame": "Quitter le jeu",
   "cartoon": "animés",
   "sometimesImRightAndSometimesImWrong": "Parfois j'ai raison et parfois j'ai tort",
-  "ball": "Balle"
+  "ball": "Balle",
+  "pleaseUnlockThePreviousItemFirst": "Veuillez d'abord déverrouiller le dernier élément",
+  "equipment": "équipement",
+  "equipped": "Équipé",
+  "unlock": "Ouvrir"
 }

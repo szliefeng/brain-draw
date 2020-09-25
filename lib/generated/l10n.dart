@@ -1302,6 +1302,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Please unlock the last item first`
+  String get pleaseUnlockThePreviousItemFirst {
+    return Intl.message(
+      'Please unlock the last item first',
+      name: 'pleaseUnlockThePreviousItemFirst',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Equipment`
+  String get equipment {
+    return Intl.message(
+      'Equipment',
+      name: 'equipment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Equipped`
+  String get equipped {
+    return Intl.message(
+      'Equipped',
+      name: 'equipped',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlock`
+  String get unlock {
+    return Intl.message(
+      'Unlock',
+      name: 'unlock',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

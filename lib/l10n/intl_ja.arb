@@ -125,5 +125,9 @@
   "exitGame": "ゲームを終了",
   "cartoon": "画像",
   "sometimesImRightAndSometimesImWrong": "時々私は正しく、時々私は間違っています",
-  "ball": "玉"
+  "ball": "玉",
+  "pleaseUnlockThePreviousItemFirst": "最初に最後のアイテムのロックを解除してください",
+  "equipment": "装置",
+  "equipped": "装備",
+  "unlock": "ロックを解除"
 }
