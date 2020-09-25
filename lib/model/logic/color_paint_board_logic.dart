@@ -84,6 +84,8 @@ class ColorPaintBoardLogic {
 
     _lastOffset = offset;
 
+    _model.gamePenModel.logic.updateOffset(event.position);
+
     _path.reset();
     _path.moveTo(offset.dx, offset.dy);
     _path.lineTo(offset.dx, offset.dy);
@@ -105,6 +107,7 @@ class ColorPaintBoardLogic {
     _path.quadraticBezierTo(_lastOffset.dx, _lastOffset.dy, (offset.dx + _lastOffset.dx) / 2, (offset.dy + _lastOffset.dy) / 2);
 
     _lastOffset = offset;
+    _model.gamePenModel.logic.updateOffset(event.position);
 
     _model.refresh();
   }
@@ -148,6 +151,7 @@ class ColorPaintBoardLogic {
     _model.refresh();
 
     device = null;
+    _model.gamePenModel.logic.hide();
   }
 
   ui.Picture _copyPicture(ui.Picture picture) {

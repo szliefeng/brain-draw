@@ -1,11 +1,16 @@
 import 'package:bestBrain/model/logic/color_paint_board_logic.dart';
+import 'package:bestBrain/model/provider/game_pen_model.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui' as ui;
+
+import 'package:provider/provider.dart';
 
 class ColorPaintBoardModel with ChangeNotifier{
 
   BuildContext context;
   ColorPaintBoardLogic logic;
+
+  GamePenModel gamePenModel;
 
   bool lock = false;
 
@@ -15,6 +20,7 @@ class ColorPaintBoardModel with ChangeNotifier{
 
   final bool delayDetect;
 
+
   ColorPaintBoardModel({this.delayDetect = true}){
     logic = ColorPaintBoardLogic(this);
   }
@@ -22,6 +28,7 @@ class ColorPaintBoardModel with ChangeNotifier{
   void setContext(BuildContext context){
     if(this.context == null){
       this.context = context;
+      gamePenModel = Provider.of<GamePenModel>(context, listen: false);
 
       logic.init();
     }

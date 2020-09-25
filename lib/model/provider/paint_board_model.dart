@@ -3,9 +3,11 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/game_pen_model.dart';
 import 'package:flutter/material.dart';
 
 import 'package:bestBrain/model/bean/paint_board_bean.dart';
+import 'package:provider/provider.dart';
 
 abstract class PaintBoardListener {
   void onDetectImage(int paintIndex);
@@ -42,8 +44,17 @@ class PaintBoardModel with ChangeNotifier {
 
   bool _lock = true;
 
+  BuildContext context;
+
+  GamePenModel gamePenModel;
+
   PaintBoardModel() {
     _init();
+  }
+
+  void setContext(BuildContext context){
+    this.context = context;
+    gamePenModel = Provider.of<GamePenModel>(context, listen: false);
   }
 
   void _init() async {
@@ -95,6 +106,7 @@ class PaintBoardModel with ChangeNotifier {
     _downTime = DateTime.now().millisecondsSinceEpoch;
 
     _lastOffset = offset;
+    gamePenModel.logic..updateOffset(event.position);
 
     _path.reset();
     _path.moveTo(offset.dx, offset.dy);
@@ -123,6 +135,7 @@ class PaintBoardModel with ChangeNotifier {
         _lastOffset.dx, _lastOffset.dy, (offset.dx + _lastOffset.dx) / 2, (offset.dy + _lastOffset.dy) / 2);
 
     _lastOffset = offset;
+    gamePenModel.logic..updateOffset(event.position);
 
     _pointList.add(PointData(offset, _getOffsetTime()));
 
@@ -169,6 +182,7 @@ class PaintBoardModel with ChangeNotifier {
     notifyListeners();
 
     _device = null;
+    gamePenModel.logic.hide();
 
     //没有移动不猜
     if (_pointList.length == 1) return;
@@ -349,8 +363,6 @@ class PaintBoardModel with ChangeNotifier {
     _color = color;
     _paint..color = _color;
   }
-
-  Offset get lastOffset => _lastOffset;
 
   ///表示当前画画的中心点
   Offset get centerOffset => Offset((_maxX - _minX) / 2 + _minX, (_maxY - _minY) / 2 + _minY);

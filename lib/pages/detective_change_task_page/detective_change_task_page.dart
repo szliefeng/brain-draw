@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/widgets/detective_task_card.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:provider/provider.dart';
 
 class DetectiveChangeTaskPage extends StatefulWidget {
   final String currentTaskTitle;
@@ -69,6 +71,8 @@ class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
 
   @override
   Widget build(BuildContext context) {
+    Provider.of<AdMobModel>(context, listen: false).setContext(context);
+
     return WillPopScope(
       child: Scaffold(
         resizeToAvoidBottomPadding: false,

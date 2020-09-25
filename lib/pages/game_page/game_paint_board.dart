@@ -10,6 +10,7 @@ import 'package:bestBrain/model/provider/paint_board_model.dart';
 class PaintBoard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    Provider.of<PaintBoardModel>(context, listen: false).setContext(context);
     var gameModel = Provider.of<GameModel>(context, listen: false);
     return Selector<PaintBoardModel, bool>(
       builder: (_, lock, child) => IgnorePointer(

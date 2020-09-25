@@ -14,10 +14,10 @@ import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:bestBrain/pages/game_page/game_level_title_widget.dart';
 import 'package:bestBrain/pages/game_page/game_more_than_people_widget.dart';
 import 'package:bestBrain/pages/game_page/game_paint_board.dart';
-import 'package:bestBrain/pages/game_page/game_pen_animation_widget.dart';
 import 'package:bestBrain/pages/game_page/game_reward_label_widget.dart';
 import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
+import 'package:bestBrain/widgets/game_pen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
@@ -133,36 +133,37 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
         bool isShowTutorial = tuple.item1;
         int gameMode = tuple.item2;
 
-        bool isShowPaintBoard =  gameMode != ballsMode;
+        bool isShowPaintBoard = gameMode != ballsMode;
 
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            GameContainer(),
-            GameHandTip(),
-            GameCongratulationsWidget(),
-            if (isShowTutorial) operateWidget,
-            if (isShowTutorial) Overlay(key: LevelShowDialogHelper.overlayKey),
-            if (isShowPaintBoard) PaintBoard(),
-            if (!isShowTutorial) operateWidget,
-            Positioned(
-              bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
-              left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
-              child: GameDrawTipWidget(),
-            ),
-            Positioned(bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(), right: (MediaQuery.of(context).size.width - 79 * 2) / 4, child: GameHintChangeWidget()),
-            GamePenAnimationWidget(),
-            Positioned(
-              right: 0,
-              top: 64.0 + 35,
-              child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel, builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
-            ),
-            if (TEST_DETECT)
-              Align(
-                alignment: Alignment.topCenter,
-                child: _Test(),
+        return GamePen(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              GameContainer(),
+              GameHandTip(),
+              GameCongratulationsWidget(),
+              if (isShowTutorial) operateWidget,
+              if (isShowTutorial) Overlay(key: LevelShowDialogHelper.overlayKey),
+              if (isShowPaintBoard) PaintBoard(),
+              if (!isShowTutorial) operateWidget,
+              Positioned(
+                bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
+                left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
+                child: GameDrawTipWidget(),
               ),
-          ],
+              Positioned(bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(), right: (MediaQuery.of(context).size.width - 79 * 2) / 4, child: GameHintChangeWidget()),
+              Positioned(
+                right: 0,
+                top: 64.0 + 35,
+                child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel, builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
+              ),
+              if (TEST_DETECT)
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: _Test(),
+                ),
+            ],
+          ),
         );
       },
     );
