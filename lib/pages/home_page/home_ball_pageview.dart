@@ -144,7 +144,7 @@ class _BallItem extends StatelessWidget {
             right: 0,
             bottom: 0,
             child: Transform.translate(
-              offset: Offset(3, 0),
+              offset: Offset(3, 2),
               child: index == model.customPass
                   ? LevelItemMark(
                       width: 41,
