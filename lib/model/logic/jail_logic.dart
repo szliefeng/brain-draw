@@ -11,7 +11,7 @@ class JailLogic {
     showGameSettingDialog(_model.context, exitGameCall: () {});
   }
 
-  void onNextCase(){
+  void onNextCase() {
     Navigator.pop(_model.context);
   }
 }

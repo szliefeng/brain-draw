@@ -7,6 +7,7 @@ import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/provider/home_detective_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 
@@ -41,7 +42,7 @@ class HomeDetectiveLogic {
     _model.isApproved = false;
     _gameDetectiveBean = null;
 
-    if(refresh) _model.refresh();
+    if (refresh) _model.refresh();
   }
 
   //判断是否改变
@@ -60,7 +61,6 @@ class HomeDetectiveLogic {
       _model.photoImage = _gameDetectiveBean?.answerImage ?? R.assetsImagesIcPassAll;
       _model.showGo = false;
       _model.refresh();
-
 
       //获取下一个案件的信息
       String nextTaskTitle;
@@ -115,10 +115,11 @@ class HomeDetectiveLogic {
       return;
     }
 
+    umengEvent(name: "home_play_detective");
+
     MusicPlayUtil.playButtonMusic(_model.context);
     PageConfig.instance.startDetectivePage(_model.context, level: _customsPass);
   }
 
-  void dispose() {
-  }
+  void dispose() {}
 }

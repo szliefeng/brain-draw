@@ -5,6 +5,8 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/material.dart';
 
@@ -46,6 +48,8 @@ class PeopleChooseLogic {
     _model.isScrolled = false;
     _model.refresh();
 
+    umengEvent(name: 'detective_arrest', map: {'level': '${_model.detectiveModel.level + 1}', 'status': status.toString()});
+
     _model.detectiveModel.logic.onComplete(status);
 
     //抓对了 就把其他人移出去
@@ -53,7 +57,7 @@ class PeopleChooseLogic {
   }
 
   //重新选人
-  void onReChoose(){
+  void onReChoose() {
     _reverseItemAnim();
     _model.isScrolled = true;
     _model.chooseIndex = null;
@@ -61,11 +65,16 @@ class PeopleChooseLogic {
     _model.refresh();
   }
 
-  void resetScroller(){
+  void resetScroller() {
     _model.scrollController?.jumpTo(0);
   }
 
-  void onStartJail()async{
+  void onStartJail() async {
+    if (!await AdjustHelper.onlyOnceSp("detective_level:${_model.detectiveModel.level + 1}")) {
+      umengEvent(name: "detective_pass_level", label: "${_model.detectiveModel.level + 1}");
+      AdjustHelper.setOnlyOnceSp("detective_level:${_model.detectiveModel.level + 1}");
+    }
+
     var sp = await SpUtil.instance;
     await sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, _model.detectiveModel.level + 1);
 
