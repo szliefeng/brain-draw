@@ -54,7 +54,11 @@ class HomePageView extends StatelessWidget {
         controller: controller,
         itemCount: 2,
         physics: BouncingScrollPhysics(),
-        itemBuilder: (context, index) => index == 0 ? LevelListWidget() : HomeStoryList());
+        itemBuilder: (context, index) => Stack(
+            alignment: Alignment.center,
+            children: [
+              index == 0 ? LevelListWidget() : HomeStoryList(),
+            ]));
   }
 }
 
