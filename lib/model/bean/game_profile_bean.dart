@@ -160,7 +160,7 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true),
   GameProfileBean(["shower curtain","square","jail"],"shower_curtain","assets/animations/shower_curtain_normal.png",RectScope(53, 63, 255, 255),"assets/answers/shower_curtain.png",Color(0xffD98755),isScopeDetection: true),
-  GameBallsBean('Level_1'),
+  // GameBallsBean('Level_1'),
   GameProfileBean(["rain"], "rain", "assets/animations/rain.flr", RectScope(53, 30, 255, 255), "assets/answers/rain.png", Color(0xff0089FF),isDrawPointDown: false),
   GameProfileBean(["spoon", "peanut"], "spoon", "assets/animations/spoon_normal.png", RectScope(59, 143, 176, 176), "assets/answers/spoon.png", Color(0xffffb208),isScopeDetection: true),
   GameProfileBean(["soccer ball", 'wheel'], "soccer_ball", "assets/animations/soccer_ball_normal.png", RectScope(126, 246, 176, 176), "assets/answers/soccer_ball.png", Color(0xff7B8890),isScopeDetection: true),
