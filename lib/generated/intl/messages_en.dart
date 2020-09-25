@@ -160,7 +160,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_ad_tip" : MessageLookupByLibrary.simpleMessage("Ad is not available, please try again after checking the network"),
     "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("You are not currently eligible to unlock"),
     "no_task" : MessageLookupByLibrary.simpleMessage("NO TASK"),
-    "no_task_desc" : MessageLookupByLibrary.simpleMessage("“More exciting is being developed, so stay tuned”"),
+    "no_task_desc" : MessageLookupByLibrary.simpleMessage("More exciting is being developed, so stay tuned"),
     "open" : MessageLookupByLibrary.simpleMessage("open"),
     "others" : MessageLookupByLibrary.simpleMessage("Others"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Pass All"),

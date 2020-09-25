@@ -1423,10 +1423,10 @@ class S {
     );
   }
 
-  /// `“More exciting is being developed, so stay tuned”`
+  /// `More exciting is being developed, so stay tuned`
   String get no_task_desc {
     return Intl.message(
-      '“More exciting is being developed, so stay tuned”',
+      'More exciting is being developed, so stay tuned',
       name: 'no_task_desc',
       desc: '',
       args: [],
