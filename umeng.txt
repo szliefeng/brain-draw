@@ -70,3 +70,8 @@ home_play_balls,首页点击去玩球球按钮,0
 home_click_balls_item,首页球球列表点击某个关卡,0
 enter_home_story_list,进入首页故事列表事件,0
 setting_showCartoon,游戏设置里控制卡通形象显示,0
+level_end,通过关卡,0
+level_end_detail,通过关卡详情,0
+ad_incentive,游戏界面看完激励获得奖励,0
+ad_incentive_all,总的激励点击包含成功或失败,0
+ad_incentive_fail,激励视频失败用户取消,0
