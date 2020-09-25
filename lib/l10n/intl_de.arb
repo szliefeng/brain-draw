@@ -178,5 +178,9 @@
   "detective_title_10": "Verschwindendes Blut",
   "detective_desc_10_1": "Der Angreifer ist schrecklich! Der Mann trägt schwarze Kleidung",
   "detective_desc_10_2": "Ein kurzes Haar",
-  "detective_desc_10_3": "Überleg es dir gut, dieser Mann sieht aus wie ein Vampir!"
+  "detective_desc_10_3": "Überleg es dir gut, dieser Mann sieht aus wie ein Vampir!",
+  "pleaseUnlockThePreviousItemFirst": "Bitte entsperren Sie zuerst den letzten Gegenstand",
+  "equipment": "Ausrüstung",
+  "equipped": "Ausgestattet",
+  "unlock": "Freischalten"
 }

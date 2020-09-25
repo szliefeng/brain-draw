@@ -177,5 +177,9 @@
   "detective_title_10": "Sangre que desaparece",
   "detective_desc_10_1": "¡El atacante es terrible! El hombre lleva ropa negra",
   "detective_desc_10_2": "Un pelo corto",
-  "detective_desc_10_3": "¡Piénsalo bien, ese hombre parece un vampiro!"
+  "detective_desc_10_3": "¡Piénsalo bien, ese hombre parece un vampiro!",
+  "pleaseUnlockThePreviousItemFirst": "Primero desbloquea el último elemento",
+  "equipment": "equipo",
+  "equipped": "Equipado",
+  "unlock": "desbloquear"
 }

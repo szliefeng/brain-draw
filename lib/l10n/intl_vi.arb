@@ -177,5 +177,9 @@
   "Detective_title_10": "Máu biến mất",
   "Detective_desc_10_1": "Kẻ tấn công thật khủng khiếp! Người đàn ông mặc đồ đen",
   "Detective_desc_10_2": "Tóc ngắn",
-  "Detective_desc_10_3": "Hãy suy nghĩ kỹ lại, người đàn ông đó trông giống như một ma cà rồng!"
+  "Detective_desc_10_3": "Hãy suy nghĩ kỹ lại, người đàn ông đó trông giống như một ma cà rồng!",
+  "pleaseUnlockThePreviousItemFirst": "Vui lòng mở khóa vật phẩm cuối cùng trước",
+  "equipment": "Trang thiết bị",
+  "equipped": "Đã trang bị",
+  "unlock": "Mở khóa"
 }

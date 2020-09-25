@@ -177,5 +177,9 @@
   "detective_title_10": "Sang en voie de disparition",
   "detective_desc_10_1": "L'attaquant est terrible! L'homme porte des vêtements noirs",
   "detective_desc_10_2": "Un poil court",
-  "detective_desc_10_3": "Pensez-y bien, cet homme ressemble à un vampire!"
+  "detective_desc_10_3": "Pensez-y bien, cet homme ressemble à un vampire!",
+  "pleaseUnlockThePreviousItemFirst": "Veuillez d'abord déverrouiller le dernier élément",
+  "equipment": "équipement",
+  "equipped": "Équipé",
+  "unlock": "Ouvrir"
 }

@@ -124,7 +124,7 @@
   "continueToPlay": "继续游戏",
   "exitGame": "退出游戏",
   "cartoon": "卡通",
-  "sometimesImRightAndSometimesImWrong": "有时候我是对的,有时候我是错的",
+  "sometimesImRightAndSometimesImWrong": "有时候我是对的，有时候我是错的",
   "ball": "球",
   "next_2": "下一个",
   "done": "完成",
@@ -177,5 +177,9 @@
   "detective_title_10": "消失的血",
   "detective_desc_10_1": "袭击者很可怕！那人穿着黑色服饰",
   "detective_desc_10_2": "一头短发",
-  "detective_desc_10_3": "仔细想来，那人看上去就像吸血鬼！"
+  "detective_desc_10_3": "仔细想来，那人看上去就像吸血鬼！",
+  "pleaseUnlockThePreviousItemFirst": "请先解锁上一个道具",
+  "equipment": "装备",
+  "equipped": "已装备",
+  "unlock": "解锁"
 }

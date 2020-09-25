@@ -177,5 +177,9 @@
   "detective_title_10": "血が消える",
   "detective_desc_10_1": "攻撃者はひどいです！男性は黒い服を着ています",
   "detective_desc_10_2": "短い髪",
-  "detective_desc_10_3": "その人は吸血鬼のように見えるので,よく考えてください。"
+  "detective_desc_10_3": "その人は吸血鬼のように見えるので,よく考えてください。",
+  "pleaseUnlockThePreviousItemFirst": "最初に最後のアイテムのロックを解除してください",
+  "equipment": "装置",
+  "equipped": "装備",
+  "unlock": "ロックを解除"
 }

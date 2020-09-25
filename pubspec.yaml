@@ -83,6 +83,7 @@ dependencies:
   firebase_performance: ^0.3.2
   native_color: ^1.0.0
   flutter_svg: ^0.17.4
+  carousel_slider: ^2.2.1
 
 dev_dependencies:
   flutter_test:
@@ -103,7 +104,8 @@ flutter:
   assets:
     # assets-generator-begin
     # assets/images/*
-    - assets/images/game_pencil.png
+    - assets/images/brush_1.png
+    - assets/images/brush_equipment_pic.png
     - assets/images/tutorial_story_yes_bg.png
     - assets/images/game_complete_start_again.png
     - assets/images/level_list_ban_bg.png
@@ -112,8 +114,10 @@ flutter:
     - assets/images/sign_in_7_day_ban_bg.png
     - assets/images/detective_try_again.png
     - assets/images/home_center_top_bar_pen.png
+    - assets/images/brush_2.png
     - assets/images/game_back.png
     - assets/images/game_top_bar_life_progress.png
+    - assets/images/brush_3.png
     - assets/images/sign_in_7_day_signin_bg.png
     - assets/images/level_list_mark.png
     - assets/images/game_setting_cartoon_off.png
@@ -121,20 +125,25 @@ flutter:
     - assets/images/sign_in_obtain_tick.png
     - assets/images/ic_erase.png
     - assets/images/share_share_bg.png
+    - assets/images/brush_7.png
     - assets/images/store_back.png
     - assets/images/home_hand.png
     - assets/images/task_card.png
+    - assets/images/brush_lock_dialog_ok.png
     - assets/images/sign_in_white_light.png
     - assets/images/story_item_lock_bg.png
+    - assets/images/brush_6.png
     - assets/images/ic_area_limit.png
     - assets/images/sign_in_obtain_bg.png
     - assets/images/next_level.png
     - assets/images/ic_clip.png
     - assets/images/img_detective_bg.png
     - assets/images/answer_area_tip_dialog_bg.png
+    - assets/images/brush_4.png
     - assets/images/home_bottom_bar_main_line_off.png
     - assets/images/ic_close.png
     - assets/images/ic_area_not_limit.png
+    - assets/images/brush_5.png
     - assets/images/home_brain_draw.png
     - assets/images/sign_in_stay_bg.png
     - assets/images/img_area_not_limit.png
@@ -175,6 +184,7 @@ flutter:
     - assets/images/game_complete_under_development.png
     - assets/images/mode_select_alpaca.png
     - assets/images/game_setting_bg.png
+    - assets/images/brush_unlock_bg.png
     - assets/images/setting_rating.png
     - assets/images/ball_item_unlock_bg.png
     - assets/images/store_bottom_bg.png
@@ -190,6 +200,7 @@ flutter:
     - assets/images/reward_label_light.png
     - assets/images/pass_all_ok.png
     - assets/images/setting_vibration.png
+    - assets/images/brush_equipment_bg.png
     - assets/images/reawrd_label_tv.png
     - assets/images/tutorial_light.png
     - assets/images/setting_music_off.png
@@ -209,6 +220,7 @@ flutter:
     - assets/images/home_bottom_bar_bg.png
     - assets/images/home_store.png
     - assets/images/home_bottom_bar_detective_on.png
+    - assets/images/brush_has_equipment_bg.png
     - assets/images/game_top_bar_setting.png
     - assets/images/prompt_dialog_no_ad_bg.png
     - assets/images/home_bottom_bar_balls_off.png
@@ -224,11 +236,14 @@ flutter:
     - assets/images/img_jail_bg.png
     - assets/images/rating_dialog_bg.png
     - assets/images/no_more_tips.png
+    - assets/images/brush_video_bg.png
     - assets/images/sign_in_bg.png
+    - assets/images/brush_8.png
     - assets/images/home_top_bar_signin.png
     - assets/images/setting_language_back.png
     - assets/images/setting_vibration_off.png
     - assets/images/ic_arrest.png
+    - assets/images/brush_9.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
     - assets/images/home_ad_tag.png
@@ -246,6 +261,7 @@ flutter:
     - assets/images/reward_light.png
     - assets/images/game_setting_music_on.png
     - assets/images/hand_left.png
+    - assets/images/brush_video_pic.png
     - assets/images/home_ball_list_go_bg.png
     - assets/images/store_dialog_bg.png
     - assets/images/people_mask.png
@@ -263,6 +279,7 @@ flutter:
     - assets/images/store_ad_not_loading_bg.png
     - assets/images/skip_button.png
     - assets/images/game_viewport_bg.png
+    - assets/images/brush_unlock_pic.png
     # assets-generator-end
     - assets/happy.tflite
     - assets/labels.txt

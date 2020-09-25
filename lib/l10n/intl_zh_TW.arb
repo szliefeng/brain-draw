@@ -177,5 +177,9 @@
   "detective_title_10": "消失的血",
   "detective_desc_10_1": "襲擊者很可怕！那人穿著黑色服飾",
   "detective_desc_10_2": "一頭短髮",
-  "detective_desc_10_3": "仔細想來,那人看起來就像吸血鬼！"
+  "detective_desc_10_3": "仔細想來,那人看起來就像吸血鬼！",
+  "pleaseUnlockThePreviousItemFirst": "請先解鎖上一個道具",
+  "equipment": "裝備",
+  "equipped": "已裝備",
+  "unlock": "解鎖"
 }

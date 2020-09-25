@@ -177,5 +177,9 @@
   "detective_title_10": "Disappearing Blood",
   "detective_desc_10_1": "The attacker is terrible! The man is wearing black clothes",
   "detective_desc_10_2": "A short hair",
-  "detective_desc_10_3": "Think about it carefully, that man looks like a vampire!"
+  "detective_desc_10_3": "Think about it carefully, that man looks like a vampire!",
+  "pleaseUnlockThePreviousItemFirst": "Please unlock the last item first",
+  "equipment": "Equipment",
+  "equipped": "Equipped",
+  "unlock": "Unlock"
 }

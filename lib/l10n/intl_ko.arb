@@ -177,5 +177,9 @@
   "detective_title_10": "사라지는 피",
   "detective_desc_10_1": "공격자가 끔찍합니다! 남자는 검은 옷을 입고 있습니다",
   "detective_desc_10_2": "짧은 머리",
-  "detective_desc_10_3": "잘 생각 해봐, 그 남자는 뱀파이어 같아!"
+  "detective_desc_10_3": "잘 생각 해봐, 그 남자는 뱀파이어 같아!",
+  "pleaseUnlockThePreviousItemFirst": "먼저 마지막 항목을 잠금 해제하십시오",
+  "equipment": "장비",
+  "equipped": "갖추어 준",
+  "unlock": "터놓다"
 }

@@ -4,6 +4,7 @@ import 'package:bestBrain/model/provider/ball_list_model.dart';
 import 'package:bestBrain/model/provider/detective_anim_model.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
+import 'package:bestBrain/model/provider/brush_list_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
@@ -94,6 +95,13 @@ class ProviderConfig {
   getGameStoryEnd({Widget child}) {
     return ChangeNotifierProvider(
       create: (_) => GameStoryEndModel(),
+      child: child,
+    );
+  }
+
+  getBrushListModel({Widget child}) {
+    return ChangeNotifierProvider(
+      create: (_) => BrushListModel(),
       child: child,
     );
   }

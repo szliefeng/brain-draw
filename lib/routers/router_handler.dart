@@ -89,3 +89,6 @@ var detectiveChangeTaskHandler = Handler(
     nextPhotoImage: params['nextPhotoImage']?.first,
   ),
 );
+
+
+var brushListHandle = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getBrushListModel(child: BrushListPage()));

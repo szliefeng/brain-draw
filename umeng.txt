@@ -77,3 +77,10 @@ detective_pass_level,大侦探通过关卡,0
 detective_arrest,大侦探点击逮捕,0
 detective_try_again,大侦探点击TryAgain,0
 detective_restart,大侦探点击ReStart,0
+
+
+level_end,通过关卡,0
+level_end_detail,通过关卡详情,0
+ad_incentive,游戏界面看完激励获得奖励,0
+ad_incentive_all,总的激励点击包含成功或失败,0
+ad_incentive_fail,激励视频失败用户取消,0
