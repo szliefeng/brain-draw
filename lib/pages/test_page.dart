@@ -117,9 +117,9 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                showAnswerAreaTipDialog(context);
+                PageConfig.instance.startBrushListPage(context);
               },
-              child: Text("Answer Area Tip"),
+              child: Text("start BrushList"),
             ),
             RaisedButton(
               onPressed: () async {

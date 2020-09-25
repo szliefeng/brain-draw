@@ -125,5 +125,9 @@
   "exitGame": "退出遊戲",
   "cartoon": "卡通",
   "sometimesImRightAndSometimesImWrong": "有時候我是對的，有時候我是錯的",
-  "ball": "球"
+  "ball": "球",
+  "pleaseUnlockThePreviousItemFirst": "請先解鎖上一個道具",
+  "equipment": "裝備",
+  "equipped": "已裝備",
+  "unlock": "解鎖"
 }

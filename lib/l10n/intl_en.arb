@@ -125,5 +125,9 @@
   "exitGame": "Exit game",
   "cartoon": "Cartoons",
   "sometimesImRightAndSometimesImWrong": "Sometimes I'm right and sometimes I'm wrong",
-  "ball": "Ball"
+  "ball": "Ball",
+  "pleaseUnlockThePreviousItemFirst": "Please unlock the last item first",
+  "equipment": "Equipment",
+  "equipped": "Equipped",
+  "unlock": "Unlock"
 }

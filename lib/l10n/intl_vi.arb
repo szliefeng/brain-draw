@@ -125,5 +125,9 @@
   "exitGame": "Thoát trò chơi",
   "cartoon": "hình ảnh",
   "sometimesImRightAndSometimesImWrong": "Đôi khi tôi đúng và đôi khi tôi sai",
-  "ball": "Trái bóng"
+  "ball": "Trái bóng",
+  "pleaseUnlockThePreviousItemFirst": "Vui lòng mở khóa vật phẩm cuối cùng trước",
+  "equipment": "Trang thiết bị",
+  "equipped": "Đã trang bị",
+  "unlock": "Mở khóa"
 }
