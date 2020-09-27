@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -82,6 +83,12 @@ class _CompleteFailureState extends State<CompleteFailure> with SingleTickerProv
           ),
         ),
         TmpAdMobBanner(),
+        Selector<AdMobModel, bool>(
+          builder: (_, isBanner, child) => SizedBox(
+            height: isBanner ? MediaQuery.of(context).padding.bottom : 0,
+          ),
+          selector: (_, model) => model.isBanner,
+        ),
       ],
     );
   }
@@ -99,7 +106,7 @@ class _CompleteFailureState extends State<CompleteFailure> with SingleTickerProv
           ),
         ),
         InkWell(
-          onTap: ()=> Provider.of<DetectiveModel>(context, listen: false).logic.onTryAgain(_controller),
+          onTap: () => Provider.of<DetectiveModel>(context, listen: false).logic.onTryAgain(_controller),
           child: Container(
             width: 177.7,
             height: 71,
@@ -114,7 +121,7 @@ class _CompleteFailureState extends State<CompleteFailure> with SingleTickerProv
           ),
         ),
         InkWell(
-          onTap: ()=> Provider.of<DetectiveModel>(context, listen: false).logic.onRestart(_controller),
+          onTap: () => Provider.of<DetectiveModel>(context, listen: false).logic.onRestart(_controller),
           child: Container(
             width: 175,
             height: 68,

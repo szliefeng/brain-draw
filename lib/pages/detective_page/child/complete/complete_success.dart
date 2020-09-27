@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
@@ -96,6 +97,12 @@ class _CompleteSuccessState extends State<CompleteSuccess> with SingleTickerProv
           ),
         ),
         TmpAdMobBanner(),
+        Selector<AdMobModel, bool>(
+          builder: (_, isBanner, child) => SizedBox(
+            height: isBanner ? MediaQuery.of(context).padding.bottom : 0,
+          ),
+          selector: (_, model) => model.isBanner,
+        )
       ],
     );
   }
