@@ -32,7 +32,7 @@ class GameTopBarWidget extends StatelessWidget {
                   if (isShowCartoon) _GameTopBarEmpty(),
                   if (!isShowCartoon)
                     Align(
-                      alignment: Alignment(0.0, -0.25),
+                      alignment: Alignment(0.0, -0.20),
                       child: _GameTopBarSetting(
                         isBackHome: isBackHome,
                       ),
@@ -43,7 +43,7 @@ class GameTopBarWidget extends StatelessWidget {
                   Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : Container()),
                   if (isShowCartoon)
                     Align(
-                      alignment: Alignment(0.0, -0.25),
+                      alignment: Alignment(0.0, -0.20),
                       child: _GameTopBarSetting(
                         isBackHome: isBackHome,
                       ),
@@ -190,8 +190,8 @@ class _GameTopBarSetting extends StatelessWidget {
         padding: EdgeInsets.only(left: 16),
         child: Image.asset(
           R.assetsImagesGameTopBarSetting,
-          width: 35,
-          height: 40,
+          width: 42,
+          height: 42,
         ),
       ),
     );
