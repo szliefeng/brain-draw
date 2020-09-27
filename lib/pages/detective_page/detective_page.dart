@@ -1,6 +1,5 @@
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
-import 'package:bestBrain/pages/detective_page/child/top_cartoon_message_box.dart';
 import 'package:bestBrain/widgets/game_pen.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
@@ -8,8 +7,7 @@ import 'package:provider/provider.dart';
 
 import 'child/complete/complete_container.dart';
 import 'child/detective_content.dart';
-import 'child/top_cartoon.dart';
-import 'child/top_home.dart';
+import 'child/detective_top.dart';
 
 class DetectivePage extends StatelessWidget {
   @override
@@ -31,22 +29,7 @@ class DetectivePage extends StatelessWidget {
                     padding: EdgeInsets.only(top: 86),
                     child: DetectiveContent(),
                   ),
-                  Positioned(
-                    left: -38,
-                    top: 5,
-                    child: TopCartoon(),
-                  ),
-                  Positioned(
-                    right: 16,
-                    top: 5,
-                    child: TopHome(),
-                  ),
-                  Positioned(
-                    left: 60,
-                    right: 60,
-                    top: 13,
-                    child: TopCartoonMessageBox(),
-                  ),
+                  DetectiveTop(),
                   CompleteContainer(),
                 ],
               ),

@@ -8,10 +8,9 @@ class TopCartoonMessageBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector<DetectiveModel, String>(
       builder: (_, text, child) => AnimatedSwitcher(
-        duration: Duration(milliseconds: 800),
+        duration: Duration(milliseconds: 225),
         reverseDuration: Duration(milliseconds: 150),
-        switchInCurve: ElasticOutCurve(0.8),
-        switchOutCurve: Curves.ease,
+        switchInCurve: Curves.ease,
         transitionBuilder: (child, animation) => ScaleTransition(
           scale: animation,
           child: child,
