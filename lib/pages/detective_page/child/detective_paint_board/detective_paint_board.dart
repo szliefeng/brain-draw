@@ -47,7 +47,7 @@ class _DetectivePaintBoard extends StatelessWidget {
                   Align(
                     alignment: Alignment.topCenter,
                     child: Transform.translate(
-                      offset: Offset(0, -(15 + 20.0 + 2 + 2)),
+                      offset: Offset(0, -(15 + 20.0 + 2)),
                       child: ArtboardClip(),
                     ),
                   ),

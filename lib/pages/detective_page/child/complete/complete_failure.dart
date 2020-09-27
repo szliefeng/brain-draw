@@ -102,7 +102,7 @@ class _CompleteFailureState extends State<CompleteFailure> with SingleTickerProv
           alignment: Alignment.center,
           child: Text(
             S.of(context).got_the_wrong_man,
-            style: TextStyle(fontSize: 20, fontFamily: 'baloob'),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
         ),
         InkWell(
