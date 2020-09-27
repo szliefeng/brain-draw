@@ -213,6 +213,8 @@ class PaintBoardModel with ChangeNotifier {
 
     _timer?.cancel();
 
+    gamePenModel.logic.hide();
+
     notifyListeners();
   }
 
