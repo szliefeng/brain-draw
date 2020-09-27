@@ -9,6 +9,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/build_text.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 
 class HomeDetectiveLogic {
@@ -30,14 +31,14 @@ class HomeDetectiveLogic {
 
     _gameDetectiveBean = gameDetectiveList[_customsPass];
 
-    _model.taskTitle = S.of(_model.context).task;
-    _model.taskDesc = _gameDetectiveBean.title.value;
+    _model.buildTaskTitle = BuildText(() => S.current.task);
+    _model.buildTaskDesc = _gameDetectiveBean.title;
     _model.isApproved = false;
   }
 
   void _completeAll({bool refresh = true}) {
-    _model.taskTitle = S.of(_model.context).no_task;
-    _model.taskDesc = S.of(_model.context).no_task_desc;
+    _model.buildTaskTitle = BuildText(() => S.current.no_task);
+    _model.buildTaskDesc = BuildText(() => S.current.no_task_desc);
     _model.photoImage = R.assetsImagesIcPassAll;
     _model.isApproved = false;
     _gameDetectiveBean = null;
@@ -80,8 +81,8 @@ class HomeDetectiveLogic {
 
       await PageConfig.instance.startDetectiveChangeTaskPage(
         _model.context,
-        currentTaskTitle: _model.taskTitle,
-        currentTaskDesc: _model.taskDesc,
+        currentTaskTitle: _model.buildTaskTitle.value,
+        currentTaskDesc: _model.buildTaskDesc.value,
         currentPhotoImage: _model.photoImage,
         nextTaskTitle: nextTaskTitle,
         nextTaskDesc: nextTaskDesc,
@@ -100,12 +101,13 @@ class HomeDetectiveLogic {
 
       //显示下一个案件的信息
       _gameDetectiveBean = gameDetectiveList[customsPass];
-      _model.taskTitle = S.of(_model.context).task;
-      _model.taskDesc = _gameDetectiveBean.title.value;
+      _model.buildTaskTitle = BuildText(() => S.current.task);
+      _model.buildTaskDesc = _gameDetectiveBean.title;
       _model.photoImage = null;
-
-      _model.refresh();
     }
+
+    //切换语言需要刷新一次
+    _model.refresh();
   }
 
   void startDetective() {

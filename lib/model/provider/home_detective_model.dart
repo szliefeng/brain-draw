@@ -1,5 +1,5 @@
-import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/logic/home_detective_logic.dart';
+import 'package:bestBrain/utils/build_text.dart';
 import 'package:flutter/material.dart';
 
 class HomeDetectiveModel with ChangeNotifier {
@@ -7,8 +7,8 @@ class HomeDetectiveModel with ChangeNotifier {
 
   HomeDetectiveLogic logic;
 
-  String taskTitle;
-  String taskDesc;
+  BuildText buildTaskTitle;
+  BuildText buildTaskDesc;
   String photoImage;
   bool isApproved;
 

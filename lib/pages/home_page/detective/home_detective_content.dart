@@ -24,7 +24,7 @@ class HomeDetectiveContent extends StatelessWidget {
                 isApproved: tuple4.item4,
               ),
             ),
-            selector: (_, model) => Tuple4(model.taskTitle, model.taskDesc, model.photoImage, model.isApproved ?? false),
+            selector: (_, model) => Tuple4(model.buildTaskTitle?.value, model.buildTaskDesc?.value, model.photoImage, model.isApproved ?? false),
           ),
         ),
         Align(
