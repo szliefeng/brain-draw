@@ -40,11 +40,11 @@ class ProviderConfig {
     return MultiProvider(
       providers: [
         RouteObserverProvider(),
+        ChangeNotifierProvider(create: (_) => RemoteConfigModel()),
         ChangeNotifierProvider(create: (_) => GlobalModel()),
         ChangeNotifierProvider(create: (_) => AdMobModel()),
         ChangeNotifierProvider(create: (_) => AdModel()),
         ChangeNotifierProvider(create: (context) => PayModel()),
-        ChangeNotifierProvider(create: (_) => RemoteConfigModel()),
         ChangeNotifierProvider(create: (_) => ShowInterstitialModel()),
       ],
       child: child,
