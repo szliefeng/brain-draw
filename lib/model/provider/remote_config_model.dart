@@ -82,7 +82,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "show_interstitial_after_level": 8,
       "show_interstitial_time": 45,
       "show_cartoon": true,
-      "show_cartoon_2": 1,
+      "show_cartoon_2": 2,
       "tip_to_signin_page": true,
     });
     try {
