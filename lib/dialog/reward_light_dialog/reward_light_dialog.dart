@@ -95,10 +95,11 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
         count: widget.count,
         onUpdate: () => Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false),
         onComplete: () {
+          Navigator.pop(context);
+
           if(widget.onNext != null){
             widget.onNext();
           }
-          Navigator.pop(context);
         },
       ),
     );
