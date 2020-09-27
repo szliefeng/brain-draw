@@ -36,14 +36,13 @@ class GlobalModel with ChangeNotifier {
   bool _isShowCartoon = true;
 
   bool get isShowCartoon {
-    int config = Provider
-        .of<RemoteConfigModel>(context, listen: false)
-        .showCartoon2;
-    if(config == 0){
+    int config = Provider.of<RemoteConfigModel>(context, listen: false).showCartoon2;
+    if (config == 0) {
       _isShowCartoon = true;
-    }else if(config == 1){
+    } else if (config == 1) {
       _isShowCartoon = false;
     }
+    debugPrint("isShowCartoon --> $_isShowCartoon");
     return _isShowCartoon;
   }
 
@@ -67,7 +66,6 @@ class GlobalModel with ChangeNotifier {
       await logic.getLanguage();
       await logic.getIsPlayMusic();
       await logic.getIsVibration();
-      await logic.getIsShowCartoon();
       await logic.initTipCount();
       refresh();
     }

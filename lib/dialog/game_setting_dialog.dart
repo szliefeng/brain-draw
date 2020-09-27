@@ -82,7 +82,7 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                   Expanded(
                     flex: 5,
                     child: Selector<RemoteConfigModel, bool>(
-                      selector: (context, model) => model.showCartoon2 == 2,
+                      selector: (context, model) => model.showCartoon2 == 2 || model.showCartoon2 == 3,
                       builder: (context, showCartoon, child) => Center(
                         child: Row(
                           mainAxisSize: MainAxisSize.min,

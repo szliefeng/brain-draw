@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:bestBrain/config/build_config.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -96,6 +97,7 @@ class RemoteConfigModel extends ChangeNotifier {
     _random = Random();
 
     Provider.of<ShowInterstitialModel>(context, listen: false).startTiming(context);
+    Provider.of<GlobalModel>(context,listen: false).logic.getIsShowCartoon();
   }
 
   ///是否是在配置的关卡中
