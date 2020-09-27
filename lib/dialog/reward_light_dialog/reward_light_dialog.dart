@@ -97,6 +97,7 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
         onComplete: () {
           if(widget.onNext != null){
             widget.onNext();
+            return;
           }
           Navigator.pop(context);
         },
