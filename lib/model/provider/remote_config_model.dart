@@ -47,6 +47,8 @@ class RemoteConfigModel extends ChangeNotifier {
 
   bool get showCartoon => _remoteConfig.getBool("show_cartoon");
 
+  bool get tipToSignInPage => _remoteConfig.getBool("tip_to_signin_page");
+
   Timer _timer;
 
   Random _random;
@@ -76,6 +78,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "show_interstitial_after_level": 8,
       "show_interstitial_time": 45,
       "show_cartoon": true,
+      "tip_to_signin_page":true
     });
     try {
       await _remoteConfig.fetch();

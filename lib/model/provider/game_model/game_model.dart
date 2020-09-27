@@ -310,6 +310,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //表示可以使用tip提示
       return hintSuccess();
     } else {
+      var bool = await checkToday();
+      if (bool && remoteConfigModel.tipToSignInPage) {
+        PageConfig.instance.startSignInPage(context);
+      } else {
         //是否成功看完激励广告。
         var isReward = await showPromptDialog(context);
         if (isReward) {
@@ -320,6 +324,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           }
           return hintSuccess();
         }
+      }
     }
 
     return false;
@@ -367,9 +372,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///下一个关卡
   void nextLevel() async {
-
     if (_gameMode == normalMode) {
-      await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context,level: _customsPass);
+      await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context, level: _customsPass);
       normalLevelModel.nextLevel();
     } else if (_gameMode == storyMode) {
       await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context);
