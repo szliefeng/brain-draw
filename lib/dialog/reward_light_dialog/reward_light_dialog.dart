@@ -99,6 +99,7 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
 
           if(widget.onNext != null){
             widget.onNext();
+            return;
           }
         },
       ),
