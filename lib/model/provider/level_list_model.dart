@@ -59,7 +59,7 @@ class LevelListModel extends ChangeNotifier {
       if (_specialLevels != null && _specialLevels.contains("${index + 1}")) {
         //该关卡是一个特殊关卡
         return FractionallySizedBox(
-            widthFactor: 45 / 100, heightFactor: 54 / 86, child: Image.asset(R.assetsImagesLevelListReward));
+            widthFactor: 55 / 100, heightFactor: 50 / 86, child: Image.asset(R.assetsImagesLevelListReward));
       } else {
         //未解锁
         return FractionallySizedBox(
