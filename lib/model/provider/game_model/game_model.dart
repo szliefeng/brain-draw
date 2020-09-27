@@ -350,6 +350,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //表示可以使用tip提示
       return hintSuccess();
     } else {
+      var bool = await checkToday();
+      if (bool && remoteConfigModel.tipToSignInPage) {
+        PageConfig.instance.startSignInPage(context);
+      } else {
         //是否成功看完激励广告。
         var isReward = await showPromptDialog(context);
         if (isReward) {
@@ -360,6 +364,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           }
           return hintSuccess();
         }
+      }
     }
 
     return false;
