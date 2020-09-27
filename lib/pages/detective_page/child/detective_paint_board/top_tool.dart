@@ -45,8 +45,8 @@ class TopTool extends StatelessWidget {
           ),
         ),
         Positioned(
-          right: 13,
-          top: 53,
+          right: 3,
+          top: 43,
           child: ToolHide(
             child: Selector<DetectivePaintBoardModel, bool>(
               builder: (_, isPainted, child) => isPainted ? _NextButton() : SizedBox.shrink(),
@@ -136,6 +136,7 @@ class _NextButton extends StatelessWidget {
             onTap: onTap,
             child: Container(
               constraints: BoxConstraints(minWidth: 73, minHeight: 34),
+              margin: EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: HexColor('#8AD850'),
                 borderRadius: BorderRadius.all(Radius.circular(45)),
@@ -159,7 +160,7 @@ class _Clear extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: ()=> Provider.of<DetectivePaintBoardModel>(context, listen: false).logic.onClear(),
+      onTap: () => Provider.of<DetectivePaintBoardModel>(context, listen: false).logic.onClear(),
       child: Container(
         constraints: BoxConstraints(minWidth: 73, minHeight: 34),
         decoration: BoxDecoration(
