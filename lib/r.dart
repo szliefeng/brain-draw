@@ -339,6 +339,8 @@ class R {
   static final String assetsImagesGameMoreThanBg = 'assets/images/game_more_than_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_top_bar_sister_progress.png)
   static final String assetsImagesGameTopBarSisterProgress = 'assets/images/game_top_bar_sister_progress.png';
+  /// ![](http://127.0.0.1:1080/assets/images/brush_erase.png)
+  static final String assetsImagesBrushErase = 'assets/images/brush_erase.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_ad_free.png)
   static final String assetsImagesStoreAdFree = 'assets/images/store_ad_free.png';
   /// ![](http://127.0.0.1:1080/assets/images/remove_ad_close.png)

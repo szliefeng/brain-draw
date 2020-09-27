@@ -13,6 +13,8 @@ class GamePenModel with ChangeNotifier {
 
   bool show = false;
 
+  bool eraseMode = false;
+
   GamePenModel() {
     logic = GamePenLogic(this);
   }

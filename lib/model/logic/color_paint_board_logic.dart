@@ -195,11 +195,15 @@ class ColorPaintBoardLogic {
     _model.erase = false;
 
     _model.refresh();
+
+    _model.gamePenModel.logic.brushMode();
   }
 
   void erase() {
     _model.erase = true;
     _model.refresh();
+
+    _model.gamePenModel.logic.eraseMode();
   }
 
   void undo() {

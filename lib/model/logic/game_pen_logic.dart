@@ -2,6 +2,7 @@ import 'package:bestBrain/model/bean/brush_bean.dart';
 import 'package:bestBrain/model/provider/game_pen_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 
 class GamePenLogic {
@@ -23,6 +24,22 @@ class GamePenLogic {
 
   void hide() {
     _model.show = false;
+    _model.refresh();
+  }
+
+  void eraseMode() {
+    if (_model.eraseMode) return;
+
+    _model.eraseMode = true;
+    _model.brushBean = BrushBean(brushName: "brush_erase", brushPic: R.assetsImagesBrushErase, width: 76, height: 116);
+    _model.refresh();
+  }
+
+  void brushMode() async {
+    if (!_model.eraseMode) return;
+
+    _model.eraseMode = false;
+    await getBrush();
     _model.refresh();
   }
 }
