@@ -35,7 +35,17 @@ class GlobalModel with ChangeNotifier {
 
   bool _isShowCartoon = true;
 
-  bool get isShowCartoon => _isShowCartoon && Provider.of<RemoteConfigModel>(context,listen: false).showCartoon;
+  bool get isShowCartoon {
+    int config = Provider
+        .of<RemoteConfigModel>(context, listen: false)
+        .showCartoon2;
+    if(config == 0){
+      _isShowCartoon = true;
+    }else if(config == 1){
+      _isShowCartoon = false;
+    }
+    return _isShowCartoon;
+  }
 
   set isShowCartoon(bool b) {
     this._isShowCartoon = b;

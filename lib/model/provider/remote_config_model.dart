@@ -47,6 +47,9 @@ class RemoteConfigModel extends ChangeNotifier {
 
   bool get showCartoon => _remoteConfig.getBool("show_cartoon");
 
+  ///0表示显示，1表示不显示，2表示用户自己配置
+  int get showCartoon2 => _remoteConfig.getInt("show_cartoon_2");
+
   bool get tipToSignInPage => _remoteConfig.getBool("tip_to_signin_page");
 
   Timer _timer;
@@ -78,7 +81,8 @@ class RemoteConfigModel extends ChangeNotifier {
       "show_interstitial_after_level": 8,
       "show_interstitial_time": 45,
       "show_cartoon": true,
-      "tip_to_signin_page":true
+      "show_cartoon_2": 2,
+      "tip_to_signin_page": true,
     });
     try {
       await _remoteConfig.fetch();
@@ -97,7 +101,7 @@ class RemoteConfigModel extends ChangeNotifier {
   ///是否是在配置的关卡中
   void configLevel(BuildContext context, int level) {
     debugPrint(
-        "configLevels --> ${configLevels.toString()} noTipTime--> $noTipTime countdownTime --> $countdownTime default_rewarded_num --> $defaultsRewardedNum open_mode_statistics--> $openModeStatistics");
+        "configLevels --> ${configLevels.toString()} noTipTime--> $noTipTime countdownTime --> $countdownTime default_rewarded_num --> $defaultsRewardedNum show_cartoon_2--> $showCartoon2");
 
     if (_remoteConfig == null) {
       debugPrint("remoteConfig is null");
