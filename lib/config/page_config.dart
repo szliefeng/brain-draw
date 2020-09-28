@@ -95,4 +95,8 @@ class PageConfig {
       transitionDuration: const Duration(milliseconds: 500),
     );
   }
+
+  Future startTestDetectivePage(BuildContext context) {
+    return Application.router.navigateTo(context, '${Routes.testDetective}');
+  }
 }

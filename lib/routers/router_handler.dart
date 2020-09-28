@@ -13,6 +13,7 @@ import 'package:bestBrain/pages/sign_in_page.dart';
 import 'package:bestBrain/pages/splash_page.dart';
 import 'package:bestBrain/pages/store_page.dart';
 import 'package:bestBrain/pages/test_balls_page.dart';
+import 'package:bestBrain/pages/test_detective_page.dart';
 import 'package:bestBrain/pages/test_page.dart';
 import 'package:fluro/fluro.dart';
 
@@ -93,3 +94,5 @@ var detectiveChangeTaskHandler = Handler(
 
 
 var brushListHandle = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getBrushListModel(child: BrushListPage()));
+
+var testDetectiveHandle = Handler(handlerFunc: (context, params) => TestDetectivePage());

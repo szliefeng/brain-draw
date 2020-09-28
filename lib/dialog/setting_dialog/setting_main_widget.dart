@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_feedback_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_language_widget.dart';
@@ -35,70 +36,74 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
     return Container(
       alignment: Alignment(0.0, -0.1),
       padding: EdgeInsets.symmetric(horizontal: 14),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 507 * 1.1),
-            child: AspectRatio(
-              aspectRatio: 346 / 507,
-              child: Stack(
-                children: [
-                  Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
-                  Align(
-                    alignment: Alignment(0, -0.90),
-                    child: Container(
-                      height: 45,
-                      alignment: Alignment.center,
-                      child: Text(
-                        S.of(context).setting_set_up,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            fontSize: 24,
-                            color: Colors.black,
-                            fontWeight: getFontWeight(context),
-                            fontFamily: getFamilyName(context)),
+      child: Stack(
+        children: <Widget>[
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 507 * 1.1),
+                child: AspectRatio(
+                  aspectRatio: 346 / 507,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
+                      Align(
+                        alignment: Alignment(0, -0.90),
+                        child: Container(
+                          height: 45,
+                          alignment: Alignment.center,
+                          child: Text(
+                            S.of(context).setting_set_up,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontSize: 24, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+                          ),
+                        ),
                       ),
-                    ),
+                      Padding(
+                        padding: EdgeInsets.only(left: min(MediaQuery.of(context).size.width / 10, 45), right: min(MediaQuery.of(context).size.width / 9, 36), top: 80, bottom: 20),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Expanded(flex: 3, child: SettingMusicWidget()),
+                            Expanded(flex: 3, child: SettingVibratorWidget()),
+                            Expanded(flex: 3, child: SettingRatingWidget()),
+                            Expanded(flex: 3, child: SettingFeedBackWidget()),
+                            Expanded(flex: 3, child: SettingLanguageWidget()),
+                            Expanded(
+                              flex: 2,
+                              child: _PrivacyAndService(),
+                            )
+                          ],
+                        ),
+                      )
+                    ],
                   ),
-                  Padding(
-                    padding: EdgeInsets.only(
-                        left: min(MediaQuery.of(context).size.width / 10, 45),
-                        right: min(MediaQuery.of(context).size.width / 9, 36),
-                        top: 80,
-                        bottom: 20),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Expanded(flex: 3, child: SettingMusicWidget()),
-                        Expanded(flex: 3, child: SettingVibratorWidget()),
-                        Expanded(flex: 3, child: SettingRatingWidget()),
-                        Expanded(flex: 3, child: SettingFeedBackWidget()),
-                        Expanded(flex: 3, child: SettingLanguageWidget()),
-                        Expanded(
-                          flex: 2,
-                          child: _PrivacyAndService(),
-                        )
-                      ],
-                    ),
-                  )
-                ],
+                ),
+              ),
+              SizedBox(height: 18),
+              ClickScaleWidget(
+                  onTap: () {
+                    umengEvent(name: "setting_close");
+                    MusicPlayUtil.playButtonMusic(context);
+                    Navigator.of(context).pop();
+                  },
+                  width: 44,
+                  height: 44,
+                  scale: 0.9,
+                  child: Image.asset(R.assetsImagesSettingClose, width: 44, height: 44))
+            ],
+          ),
+          if (detectiveTest)
+            Positioned(
+              top: 10,
+              child: RaisedButton(
+                onPressed: () => PageConfig.instance.startTestDetectivePage(context),
+                child: Text('大侦探测试'),
               ),
             ),
-          ),
-          SizedBox(height: 18),
-          ClickScaleWidget(
-              onTap: () {
-                umengEvent(name: "setting_close");
-                MusicPlayUtil.playButtonMusic(context);
-                Navigator.of(context).pop();
-              },
-              width: 44,
-              height: 44,
-              scale: 0.9,
-              child: Image.asset(R.assetsImagesSettingClose, width: 44, height: 44))
         ],
       ),
     );
