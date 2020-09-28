@@ -196,7 +196,7 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
             GamePenAnimationWidget(),
             Positioned(
               right: 0,
-              top: 64.0 + 35,
+              top: 66.0 + 95,
               child: Selector<RemoteConfigModel, bool>(
                   selector: (context, model) => model.isShowLabel,
                   builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
