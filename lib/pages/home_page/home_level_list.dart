@@ -25,9 +25,18 @@ class _LevelListWidgetState extends State<LevelListWidget>
   }
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      Provider.of<LevelListModel>(context, listen: false).jumpPosition();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Consumer<LevelListModel>(
       builder: (context, model, child) => Container(
+        key: model.globalKey,
         constraints: BoxConstraints(maxWidth: 320 * 1.2),
         child: NotificationListener<ScrollNotification>(
             onNotification: (scrollNotification) {

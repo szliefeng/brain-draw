@@ -24,12 +24,16 @@ class LevelListModel extends ChangeNotifier {
 
   bool isGoJump = false;
 
+  GlobalKey globalKey = GlobalKey();
+
   LevelListModel(this._context) {
     controller = ScrollController();
     initData(true);
   }
 
   void initData(bool isJump) async {
+    debugPrint("2222");
+
     var sp = await SpUtil.instance;
     _customPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
 
@@ -37,14 +41,15 @@ class LevelListModel extends ChangeNotifier {
     _specialLevels = remoteConfigModel.rewardLevelList;
 
     notifyListeners();
-    if (isJump) {
-      jumpPosition();
-    }
   }
 
-  void jumpPosition() {
+  void jumpPosition()async {
+    var sp = await SpUtil.instance;
+    var customPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+
+    var width = globalKey.currentContext.size.width;
     controller.jumpTo(max(
-        (((_customPass) / 3).floor().toDouble() - 1) * ((MediaQuery.of(_context).size.width - 27 - 16 - 20) / 3 + 13),
+        (((customPass) / 3).floor().toDouble()) * ((width - 27 - 16 - 20) / 300 * 86 + 13),
         0));
     isGoJump = true;
   }

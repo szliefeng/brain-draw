@@ -77,7 +77,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "open_mode_statistics": false,
       "title_tip_mode": 2,
       "tutorial_story": "5_false",
-      "reward_level_list": "30,60,90",
+      "reward_level_list": "",
       "level_rewarded_num": 1,
       "show_interstitial_after_level": 8,
       "show_interstitial_time": 45,
@@ -115,7 +115,7 @@ class RemoteConfigModel extends ChangeNotifier {
       //当前是已经配置的关卡，此时开启20秒的倒计时,倒计时结束后显示该标签
       _timer = Timer(Duration(seconds: noTipTime), () async {
         ///只有在有激励广告的时候才可以显示
-        if (Provider.of<AdMobModel>(context, listen: false).isRewarded) {
+        // if (Provider.of<AdMobModel>(context, listen: false).isRewarded) {
           //记录一下当前显示的次数，第一次显示一个，第二次显示2个，此后随机显示
           var spUtil = await SpUtil.instance;
           var count = spUtil.getInt(SharedPreferencesKeys.noTipLabelCount) ?? 0;
@@ -132,7 +132,7 @@ class RemoteConfigModel extends ChangeNotifier {
             debugPrint("not show label");
             notifyListeners();
           });
-        }
+        // }
       });
     }
   }
