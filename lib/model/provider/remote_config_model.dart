@@ -48,7 +48,7 @@ class RemoteConfigModel extends ChangeNotifier {
 
   bool get showCartoon => _remoteConfig.getBool("show_cartoon");
 
-  ///0表示显示，1表示不显示，2表示用户自己配置
+  ///0表示显示，1表示不显示，2表示显示并且可以自由配置 3表示关闭并且可以自由配置。
   int get showCartoon2 => _remoteConfig.getInt("show_cartoon_2");
 
   bool get tipToSignInPage => _remoteConfig.getBool("tip_to_signin_page");
