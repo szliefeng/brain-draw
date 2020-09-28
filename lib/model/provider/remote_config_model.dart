@@ -55,7 +55,7 @@ class RemoteConfigModel extends ChangeNotifier {
 
   Timer _timer;
 
-  Random _random;
+  Random _random = Random();
 
   Future setupRemoteConfig(BuildContext context) async {
     if (_remoteConfig != null) {
