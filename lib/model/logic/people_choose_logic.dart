@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/bean/game_detective_bean.dart';
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -18,7 +20,7 @@ class PeopleChooseLogic {
 
   PeopleChooseLogic(this._model);
 
-  void init(List<String> peopleSvgList, int answerIndex) async {
+  void init(List<PeopleSvgPath> peopleSvgList, int answerIndex) async {
     _model.peopleList = peopleSvgList;
     _model.answerIndex = answerIndex;
     // _model.refresh();
@@ -49,6 +51,7 @@ class PeopleChooseLogic {
 
     _model.showArrest = false;
     _model.isScrolled = false;
+    _model.changeFace = true;
     _model.refresh();
 
     umengEvent(name: 'detective_arrest', map: {'level': '${_model.detectiveModel.level + 1}', 'status': status.toString()});
@@ -65,6 +68,7 @@ class PeopleChooseLogic {
     _model.isScrolled = true;
     _model.chooseIndex = null;
     _model.showArrest = false;
+    _model.changeFace = false;
     _model.refresh();
   }
 
@@ -81,7 +85,7 @@ class PeopleChooseLogic {
     var sp = await SpUtil.instance;
     await sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, _model.detectiveModel.level + 1);
 
-    PageConfig.instance.startJailPage(_model.context, people: _model.peopleList[_model.chooseIndex], tag: 'tag_${_model.chooseIndex}');
+    PageConfig.instance.startJailPage(_model.context, peopleSvgPath: _model.peopleList[_model.chooseIndex], tag: 'tag_${_model.chooseIndex}');
   }
 
   void _startMoveOutAnim() {

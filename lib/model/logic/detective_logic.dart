@@ -74,11 +74,11 @@ class DetectiveLogic {
   void onTryAgain(AnimationController controller) async {
     MusicPlayUtil.playButtonMusic(_model.context);
 
-    var result = await showRewarded(_model.context);
-    umengEvent(name: 'detective_try_again', map: {'level': '${_model.level + 1}'});
-    if (result) {
+    // var result = await showRewarded(_model.context);
+    // umengEvent(name: 'detective_try_again', map: {'level': '${_model.level + 1}'});
+    // if (result) {
       _onReChoose(controller);
-    }
+    // }
   }
 
   //重新挑人

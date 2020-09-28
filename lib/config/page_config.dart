@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_detective_bean.dart';
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -76,22 +80,23 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.detective}?level=$level');
   }
 
-  Future startJailPage(BuildContext context, {@required String people, @required String tag, bool replace = true}) {
-    return Application.router.navigateTo(context, '${Routes.jail}?people=${Uri.encodeComponent(people)}&&tag=$tag', replace: replace);
+  Future startJailPage(BuildContext context, {@required PeopleSvgPath peopleSvgPath, @required String tag, bool replace = true}) {
+    return Application.router.navigateTo(context, '${Routes.jail}?peopleSvgPath=${Uri.encodeComponent(json.encode(peopleSvgPath.toJson()))}&&tag=$tag', replace: replace);
   }
 
   Future startDetectiveChangeTaskPage(
     BuildContext context, {
     @required String currentTaskTitle,
     @required String currentTaskDesc,
-    @required String currentPhotoImage,
+    @required PeopleSvgPath currentPeopleSvgPath,
+    String currentPhotoImage,
     @required String nextTaskTitle,
     @required String nextTaskDesc,
-    String nextPhotoImage = '',
+    String nextPhotoImage,
   }) {
     return Application.router.navigateTo(
       context,
-      '${Routes.detectiveChangeTask}?currentTaskTitle=${Uri.encodeComponent(currentTaskTitle)}&&currentTaskDesc=${Uri.encodeComponent(currentTaskDesc)}&&currentPhotoImage=${Uri.encodeComponent(currentPhotoImage)}&&nextTaskTitle=${Uri.encodeComponent(nextTaskTitle)}&&nextTaskDesc=${Uri.encodeComponent(nextTaskDesc)}&&nextPhotoImage=${Uri.encodeComponent(nextPhotoImage)}',
+      '${Routes.detectiveChangeTask}?currentTaskTitle=${Uri.encodeComponent(currentTaskTitle)}&&currentTaskDesc=${Uri.encodeComponent(currentTaskDesc)}&&currentPeopleSvgPath=${Uri.encodeComponent(json.encode(currentPeopleSvgPath.toJson()))}&&currentPhotoImage=${Uri.encodeComponent(currentPhotoImage ?? '')}&&nextTaskTitle=${Uri.encodeComponent(nextTaskTitle)}&&nextTaskDesc=${Uri.encodeComponent(nextTaskDesc)}&&nextPhotoImage=${Uri.encodeComponent(nextPhotoImage ?? '')}',
       transitionDuration: const Duration(milliseconds: 500),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/logic/home_detective_logic.dart';
 import 'package:bestBrain/utils/build_text.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ class HomeDetectiveModel with ChangeNotifier {
   BuildText buildTaskTitle;
   BuildText buildTaskDesc;
   String photoImage;
+  PeopleSvgPath peopleSvgPath;
   bool isApproved;
 
   bool showGo = true;

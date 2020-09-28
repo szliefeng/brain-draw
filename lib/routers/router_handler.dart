@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:bestBrain/config/provider_config.dart';
+import 'package:bestBrain/model/bean/game_detective_bean.dart';
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/pages/brush_list_page.dart';
 import 'package:bestBrain/pages/detective_change_task_page/detective_change_task_page.dart';
 import 'package:bestBrain/pages/detective_page/detective_page.dart';
@@ -76,7 +80,7 @@ var detectiveHandler = Handler(
 var jailHandler = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getJailModel(
     child: JailPage(),
-    people: params['people']?.first,
+    peopleSvgPath: PeopleSvgPath.fromJson(json.decode(params['peopleSvgPath']?.first)),
     tag: params['tag']?.first,
   ),
 );
@@ -85,6 +89,7 @@ var detectiveChangeTaskHandler = Handler(
   handlerFunc: (context, params) => DetectiveChangeTaskPage(
     currentTaskTitle: params['currentTaskTitle']?.first,
     currentTaskDesc: params['currentTaskDesc']?.first,
+    currentPeopleSvgPath: PeopleSvgPath.fromJson(json.decode(params['currentPeopleSvgPath']?.first)),
     currentPhotoImage: params['currentPhotoImage']?.first,
     nextTaskTitle: params['nextTaskTitle']?.first,
     nextTaskDesc: params['nextTaskDesc']?.first,

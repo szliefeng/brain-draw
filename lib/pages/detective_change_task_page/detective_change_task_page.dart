@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:bestBrain/model/bean/game_detective_bean.dart';
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/widgets/detective_task_card.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
@@ -10,6 +12,7 @@ import 'package:provider/provider.dart';
 class DetectiveChangeTaskPage extends StatefulWidget {
   final String currentTaskTitle;
   final String currentTaskDesc;
+  final PeopleSvgPath currentPeopleSvgPath;
   final String currentPhotoImage;
   final String nextTaskTitle;
   final String nextTaskDesc;
@@ -18,6 +21,7 @@ class DetectiveChangeTaskPage extends StatefulWidget {
   DetectiveChangeTaskPage({
     @required this.currentTaskTitle,
     @required this.currentTaskDesc,
+    @required this.currentPeopleSvgPath,
     @required this.currentPhotoImage,
     @required this.nextTaskTitle,
     @required this.nextTaskDesc,
@@ -33,6 +37,8 @@ class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
 
   String taskDesc;
 
+  PeopleSvgPath peopleSvgPath;
+
   String photoImage;
 
   bool isApproved;
@@ -45,6 +51,7 @@ class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
 
     taskTitle = widget.currentTaskTitle;
     taskDesc = widget.currentTaskDesc;
+    peopleSvgPath = widget.currentPeopleSvgPath;
     photoImage = widget.currentPhotoImage;
     isApproved = true;
 
@@ -52,6 +59,7 @@ class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
       setState(() {
         taskTitle = widget.nextTaskTitle;
         taskDesc = widget.nextTaskDesc;
+        peopleSvgPath = null;
         photoImage = widget.nextPhotoImage;
         isApproved = false;
       });
@@ -92,9 +100,10 @@ class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
                         direction: AxisDirection.left,
                       ),
                       child: DetectiveTaskCard(
-                        key: ValueKey('$taskTitle\_$taskDesc\_$photoImage\_$isApproved'),
+                        key: ValueKey('$taskTitle\_$taskDesc\_$isApproved'),
                         taskTitle: taskTitle,
                         taskDesc: taskDesc,
+                        peopleSvgPath: peopleSvgPath,
                         photoImage: photoImage,
                         isApproved: isApproved,
                       ),

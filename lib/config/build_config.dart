@@ -5,4 +5,4 @@ const bool inProduction = const bool.fromEnvironment("dart.vm.product");
 const bool isRelease = true;
 
 //大侦探测试页面    设置弹框中显示入口   打开大侦探选关页面
-const bool detectiveTest = false;
+const bool detectiveTest = true;

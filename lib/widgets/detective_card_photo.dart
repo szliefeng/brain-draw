@@ -1,30 +1,38 @@
 import 'dart:math';
 
+import 'package:bestBrain/model/bean/game_detective_bean.dart';
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/svg_people_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:native_color/native_color.dart';
 
 class DetectiveCardPhoto extends StatelessWidget {
+  final PeopleSvgPath peopleSvgPath;
   final String image;
 
-  DetectiveCardPhoto({this.image});
+  DetectiveCardPhoto({this.peopleSvgPath, this.image});
 
   @override
   Widget build(BuildContext context) {
     Widget svgPhotoWidget;
     Widget imagePhotoWidget;
+    bool showQuestionMark = true;
 
-    if (image == null || image.isEmpty) {
-      svgPhotoWidget = SizedBox.shrink();
-    } else if (image.endsWith('.svg')) {
-      svgPhotoWidget = SvgPicture.asset(
-        image,
+    if (peopleSvgPath != null) {
+      showQuestionMark = false;
+      svgPhotoWidget = SvgPeopleImage(
+        peopleSvgPath.getNormalSvg(),
         fit: BoxFit.fitWidth,
         alignment: Alignment(0, -0.8),
       );
     } else {
       svgPhotoWidget = SizedBox.shrink();
+    }
+
+    if (image != null && image.isNotEmpty) {
+      showQuestionMark = false;
       imagePhotoWidget = Image.asset(image, width: 86);
     }
 
@@ -53,7 +61,7 @@ class DetectiveCardPhoto extends StatelessWidget {
             left: 15,
             child: imagePhotoWidget,
           ),
-        if (image == null || image.isEmpty)
+        if (showQuestionMark)
           Positioned(
             top: 34.5,
             left: 31.5,

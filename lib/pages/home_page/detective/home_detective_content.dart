@@ -14,17 +14,18 @@ class HomeDetectiveContent extends StatelessWidget {
       children: <Widget>[
         Align(
           alignment: Alignment(0, -0.5),
-          child: Selector<HomeDetectiveModel, Tuple4>(
-            builder: (_, tuple4, child) => Hero(
+          child: Selector<HomeDetectiveModel, Tuple5>(
+            builder: (_, tuple, child) => Hero(
               tag: 'detective_card',
               child: DetectiveTaskCard(
-                taskTitle: tuple4.item1,
-                taskDesc: tuple4.item2,
-                photoImage: tuple4.item3,
-                isApproved: tuple4.item4,
+                taskTitle: tuple.item1,
+                taskDesc: tuple.item2,
+                peopleSvgPath: tuple.item3,
+                photoImage: tuple.item4,
+                isApproved: tuple.item5,
               ),
             ),
-            selector: (_, model) => Tuple4(model.buildTaskTitle?.value, model.buildTaskDesc?.value, model.photoImage, model.isApproved ?? false),
+            selector: (_, model) => Tuple5(model.buildTaskTitle?.value, model.buildTaskDesc?.value, model.peopleSvgPath, model.photoImage, model.isApproved ?? false),
           ),
         ),
         Align(

@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/routers/routers.dart';
 import 'package:flutter/material.dart';
 
 class TestDetectivePage extends StatelessWidget {
@@ -17,7 +18,7 @@ class TestDetectivePage extends StatelessWidget {
           onTap: () async {
             var sp = await SpUtil.instance;
             await sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, index);
-            Navigator.pop(context);
+            Navigator.popUntil(context, ModalRoute.withName(Routes.home));
           },
         ),
         itemCount: gameDetectiveList.length,

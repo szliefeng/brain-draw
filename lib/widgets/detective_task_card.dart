@@ -1,3 +1,4 @@
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'detective_card_photo.dart';
 class DetectiveTaskCard extends StatelessWidget {
   final String taskTitle;
   final String taskDesc;
+  final PeopleSvgPath peopleSvgPath;
   final String photoImage;
   final bool isApproved;
 
@@ -15,6 +17,7 @@ class DetectiveTaskCard extends StatelessWidget {
     Key key,
     @required this.taskTitle,
     @required this.taskDesc,
+    this.peopleSvgPath,
     this.photoImage,
     this.isApproved = false,
   }) : super(key: key);
@@ -35,7 +38,10 @@ class DetectiveTaskCard extends StatelessWidget {
             alignment: Alignment.center,
             children: <Widget>[
               // Photo
-              DetectiveCardPhoto(image: photoImage),
+              DetectiveCardPhoto(
+                peopleSvgPath: peopleSvgPath,
+                image: photoImage,
+              ),
               // Title
               Positioned(
                 bottom: 69,

@@ -1,3 +1,4 @@
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/logic/people_choose_logic.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,7 @@ class PeopleChooseModel with ChangeNotifier {
 
   DetectiveModel detectiveModel;
 
-  List<String> peopleList;
+  List<PeopleSvgPath> peopleList;
 
   //正确答案
   int answerIndex;
@@ -30,6 +31,8 @@ class PeopleChooseModel with ChangeNotifier {
   bool isScrolled = true; //控制能否滑动
 
   bool showArrest = false;
+
+  bool changeFace = false;
 
   PeopleChooseModel() {
     logic = PeopleChooseLogic(this);

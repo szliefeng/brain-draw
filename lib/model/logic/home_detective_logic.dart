@@ -40,6 +40,7 @@ class HomeDetectiveLogic {
     _model.buildTaskTitle = BuildText(() => S.current.no_task);
     _model.buildTaskDesc = BuildText(() => S.current.no_task_desc);
     _model.photoImage = R.assetsImagesIcPassAll;
+    _model.peopleSvgPath = null;
     _model.isApproved = false;
     _gameDetectiveBean = null;
 
@@ -59,7 +60,8 @@ class HomeDetectiveLogic {
       //当前案件已批准
       _customsPass = customsPass;
       _model.isApproved = true;
-      _model.photoImage = _gameDetectiveBean?.answerImage ?? R.assetsImagesIcPassAll;
+      _model.photoImage = null;
+      _model.peopleSvgPath = _gameDetectiveBean.answerImage;
       _model.showGo = false;
       _model.refresh();
 
@@ -83,6 +85,7 @@ class HomeDetectiveLogic {
         _model.context,
         currentTaskTitle: _model.buildTaskTitle.value,
         currentTaskDesc: _model.buildTaskDesc.value,
+        currentPeopleSvgPath: _model.peopleSvgPath,
         currentPhotoImage: _model.photoImage,
         nextTaskTitle: nextTaskTitle,
         nextTaskDesc: nextTaskDesc,
@@ -104,6 +107,7 @@ class HomeDetectiveLogic {
       _model.buildTaskTitle = BuildText(() => S.current.task);
       _model.buildTaskDesc = _gameDetectiveBean.title;
       _model.photoImage = null;
+      _model.peopleSvgPath = null;
     }
 
     //切换语言需要刷新一次

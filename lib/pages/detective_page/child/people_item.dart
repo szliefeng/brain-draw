@@ -1,14 +1,16 @@
 import 'dart:ui';
 
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
+import 'package:bestBrain/widgets/svg_people_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
 
 class PeopleItem extends StatefulWidget {
   final int index;
-  final String peopleSvgPath;
+  final PeopleSvgPath peopleSvgPath;
 
   PeopleItem(this.index, this.peopleSvgPath, {Key key}) : super(key: key);
 
@@ -135,14 +137,32 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
   Widget _peopleImage() {
     return Transform.translate(
       offset: Offset(-6, 0),
-      child: Hero(
-        tag: 'tag_${widget.index}',
-        child: SvgPicture.asset(
-          widget.peopleSvgPath,
-          width: 125,
-          alignment: Alignment.bottomCenter,
-          fit: BoxFit.fitWidth,
-        ),
+      child: Selector<PeopleChooseModel, Tuple3>(
+        builder: (_, tuple, child) {
+          var chooseIndex = tuple.item1;
+          var changeFace = tuple.item2;
+          var answerIndex = tuple.item3;
+
+          Future<String> svgFuture;
+          if (!changeFace || widget.index != chooseIndex) {
+            svgFuture = widget.peopleSvgPath.getNormalSvg();
+          } else if (chooseIndex == answerIndex - 1) {
+            svgFuture = widget.peopleSvgPath.getArrestSvg();
+          } else {
+            svgFuture = widget.peopleSvgPath.getWrongedSvg();
+          }
+
+          return Hero(
+            tag: 'tag_${widget.index}',
+            child: SvgPeopleImage(
+              svgFuture,
+              width: 125,
+              alignment: Alignment.bottomCenter,
+              fit: BoxFit.fitWidth,
+            ),
+          );
+        },
+        selector: (_, model) => Tuple3(model.chooseIndex, model.changeFace, model.answerIndex),
       ),
     );
   }

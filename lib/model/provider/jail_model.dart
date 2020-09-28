@@ -1,3 +1,4 @@
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/logic/jail_logic.dart';
 import 'package:flutter/material.dart';
 
@@ -6,7 +7,7 @@ class JailModel with ChangeNotifier {
 
   JailLogic logic;
 
-  final String peopleSvgPath;
+  final PeopleSvgPath peopleSvgPath;
 
   final String tag;
 

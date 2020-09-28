@@ -1,9 +1,8 @@
 import 'dart:ui';
 
 import 'package:bestBrain/model/provider/jail_model.dart';
+import 'package:bestBrain/widgets/svg_people_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 class JailPeople extends StatelessWidget {
@@ -34,8 +33,8 @@ class _People extends StatelessWidget {
       offset: Offset(-6, 0),
       child: Hero(
         tag: model.tag,
-        child: SvgPicture.asset(
-          model.peopleSvgPath,
+        child: SvgPeopleImage(
+          model.peopleSvgPath.getArrestSvg(),
           width: 125,
           alignment: Alignment.bottomCenter,
           fit: BoxFit.fitWidth,

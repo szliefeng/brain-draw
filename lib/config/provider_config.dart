@@ -1,3 +1,5 @@
+import 'package:bestBrain/model/bean/game_detective_bean.dart';
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/ball_list_model.dart';
@@ -125,10 +127,10 @@ class ProviderConfig {
     );
   }
 
-  getJailModel({Widget child, String people, String tag}) {
+  getJailModel({Widget child, PeopleSvgPath peopleSvgPath, String tag}) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => JailModel(people, tag)),
+        ChangeNotifierProvider(create: (_) => JailModel(peopleSvgPath, tag)),
       ],
       child: child,
     );
