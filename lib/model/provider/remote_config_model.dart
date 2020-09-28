@@ -63,6 +63,8 @@ class RemoteConfigModel extends ChangeNotifier {
       return null;
     }
 
+    _random = Random();
+
     _remoteConfig = await RemoteConfig.instance;
 
     _remoteConfig.setConfigSettings(RemoteConfigSettings(debugMode: inProduction ? false : true));
@@ -94,10 +96,8 @@ class RemoteConfigModel extends ChangeNotifier {
       debugPrint('Unable to fetch remote config. Cached or default values will be used');
     }
 
-    _random = Random();
-
     Provider.of<ShowInterstitialModel>(context, listen: false).startTiming(context);
-    Provider.of<GlobalModel>(context,listen: false).logic.getIsShowCartoon();
+    Provider.of<GlobalModel>(context, listen: false).logic.getIsShowCartoon();
   }
 
   ///是否是在配置的关卡中
@@ -115,7 +115,7 @@ class RemoteConfigModel extends ChangeNotifier {
       //当前是已经配置的关卡，此时开启20秒的倒计时,倒计时结束后显示该标签
       _timer = Timer(Duration(seconds: noTipTime), () async {
         ///只有在有激励广告的时候才可以显示
-        // if (Provider.of<AdMobModel>(context, listen: false).isRewarded) {
+        if (Provider.of<AdMobModel>(context, listen: false).isRewarded) {
           //记录一下当前显示的次数，第一次显示一个，第二次显示2个，此后随机显示
           var spUtil = await SpUtil.instance;
           var count = spUtil.getInt(SharedPreferencesKeys.noTipLabelCount) ?? 0;
@@ -132,7 +132,7 @@ class RemoteConfigModel extends ChangeNotifier {
             debugPrint("not show label");
             notifyListeners();
           });
-        // }
+        }
       });
     }
   }
