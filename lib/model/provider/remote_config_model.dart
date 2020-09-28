@@ -63,8 +63,6 @@ class RemoteConfigModel extends ChangeNotifier {
       return null;
     }
 
-    _random = Random();
-
     _remoteConfig = await RemoteConfig.instance;
 
     _remoteConfig.setConfigSettings(RemoteConfigSettings(debugMode: inProduction ? false : true));
