@@ -94,9 +94,13 @@ class PageConfig {
     @required String nextTaskDesc,
     String nextPhotoImage,
   }) {
+    var params = 'currentTaskTitle=${Uri.encodeComponent(currentTaskTitle)}&&currentTaskDesc=${Uri.encodeComponent(currentTaskDesc)}&&currentPhotoImage=${Uri.encodeComponent(currentPhotoImage ?? '')}&&nextTaskTitle=${Uri.encodeComponent(nextTaskTitle)}&&nextTaskDesc=${Uri.encodeComponent(nextTaskDesc)}&&nextPhotoImage=${Uri.encodeComponent(nextPhotoImage ?? '')}';
+
+    if(currentPeopleSvgPath != null) params += '&&currentPeopleSvgPath=${Uri.encodeComponent(json.encode(currentPeopleSvgPath.toJson()))}';
+
     return Application.router.navigateTo(
       context,
-      '${Routes.detectiveChangeTask}?currentTaskTitle=${Uri.encodeComponent(currentTaskTitle)}&&currentTaskDesc=${Uri.encodeComponent(currentTaskDesc)}&&currentPeopleSvgPath=${Uri.encodeComponent(json.encode(currentPeopleSvgPath.toJson()))}&&currentPhotoImage=${Uri.encodeComponent(currentPhotoImage ?? '')}&&nextTaskTitle=${Uri.encodeComponent(nextTaskTitle)}&&nextTaskDesc=${Uri.encodeComponent(nextTaskDesc)}&&nextPhotoImage=${Uri.encodeComponent(nextPhotoImage ?? '')}',
+      '${Routes.detectiveChangeTask}?$params',
       transitionDuration: const Duration(milliseconds: 500),
     );
   }

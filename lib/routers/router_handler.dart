@@ -89,14 +89,13 @@ var detectiveChangeTaskHandler = Handler(
   handlerFunc: (context, params) => DetectiveChangeTaskPage(
     currentTaskTitle: params['currentTaskTitle']?.first,
     currentTaskDesc: params['currentTaskDesc']?.first,
-    currentPeopleSvgPath: PeopleSvgPath.fromJson(json.decode(params['currentPeopleSvgPath']?.first)),
+    currentPeopleSvgPath: params['currentPeopleSvgPath']?.first == null ? null : PeopleSvgPath.fromJson(json.decode(params['currentPeopleSvgPath']?.first)),
     currentPhotoImage: params['currentPhotoImage']?.first,
     nextTaskTitle: params['nextTaskTitle']?.first,
     nextTaskDesc: params['nextTaskDesc']?.first,
     nextPhotoImage: params['nextPhotoImage']?.first,
   ),
 );
-
 
 var brushListHandle = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getBrushListModel(child: BrushListPage()));
 

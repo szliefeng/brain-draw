@@ -61,7 +61,7 @@ class HomeDetectiveLogic {
       _customsPass = customsPass;
       _model.isApproved = true;
       _model.photoImage = null;
-      _model.peopleSvgPath = _gameDetectiveBean.answerImage;
+      _model.peopleSvgPath = _gameDetectiveBean?.answerImage;
       _model.showGo = false;
       _model.refresh();
 
