@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/bean/admob_bean.dart';
@@ -10,6 +11,7 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_qxplay_plugin/flutter_qxplay_plugin.dart';
 import 'package:package_info/package_info.dart';
+import 'package:provider/provider.dart';
 
 class AdMobLogic {
   AdMobModel _model;
@@ -53,7 +55,7 @@ class AdMobLogic {
 
   //是否已经初始化
   bool _isInit = false;
-  
+
   Timer _cancelShowInterstitialTimer;
 
   AdMobLogic(this._model);
@@ -102,8 +104,7 @@ class AdMobLogic {
     _adMob = AdMob.fromJson(snapshot.data);
 
     //测试用
-   // _adMob = AdMob(true, true, true, 0, 0, ['1.000'], 1);
-
+    // _adMob = AdMob(true, true, true, 0, 0, ['1.000'], 1);
 
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     String versionName = packageInfo.version;
@@ -137,11 +138,11 @@ class AdMobLogic {
   void _init() {
     if (!inProduction) {
       FlutterQxplayPlugin.setDebug(false);
- FlutterQxplayPlugin.setAdmobTestId('E070B8C94BE8BBA70E89AB62A1DB6D74'); //mi 9
-       FlutterQxplayPlugin.setFacebookTestId('8cd1f076-a4d5-4f4b-9c80-e9d8b93e4ba6'); //mi 9
+      FlutterQxplayPlugin.setAdmobTestId('E070B8C94BE8BBA70E89AB62A1DB6D74'); //mi 9
+      FlutterQxplayPlugin.setFacebookTestId('8cd1f076-a4d5-4f4b-9c80-e9d8b93e4ba6'); //mi 9
 
-     // FlutterQxplayPlugin.setAdmobTestId('D38166120DF2219B22CC1082D4BC8E62'); //mi 8
-     // FlutterQxplayPlugin.setFacebookTestId('c8d41d44-da29-4ad9-ba6a-8103200a9a9d'); //mi 8
+      // FlutterQxplayPlugin.setAdmobTestId('D38166120DF2219B22CC1082D4BC8E62'); //mi 8
+      // FlutterQxplayPlugin.setFacebookTestId('c8d41d44-da29-4ad9-ba6a-8103200a9a9d'); //mi 8
     }
 
     FlutterQxplayPlugin.init(iosAppKey: _iosAppKey);
@@ -155,7 +156,7 @@ class AdMobLogic {
         }
         _updateState();
       },
-      onError: (type,name,id,msg){
+      onError: (type, name, id, msg) {
         debugPrint("xushiwei --> onError --> type= $type name= $name msg=$msg");
       },
       onShow: (type, name, id) {
@@ -169,6 +170,8 @@ class AdMobLogic {
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           _cancelShowInterstitialTimer?.cancel();
           _cancelShowInterstitialTimer = null;
+          //表示已经显示，此时应该重置计时
+          Provider.of<ShowInterstitialModel>(_model.context, listen: false).startTiming(_model.context);
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_interstitial_id);
         }
         AdjustHelper.adShowTrackEvent(type, name, id);
@@ -234,7 +237,7 @@ class AdMobLogic {
     _isShowInterstitialAd = false;
 
     _interstitialTimer?.cancel();
-    _interstitialTimer = Timer(Duration(seconds: _adMob.insert_ad_offset_time), (){
+    _interstitialTimer = Timer(Duration(seconds: _adMob.insert_ad_offset_time), () {
       _isShowInterstitialAd = true;
 
       _updateInterstitialState();
@@ -246,7 +249,7 @@ class AdMobLogic {
     _isShowRewardedAd = false;
 
     _rewardedTimer?.cancel();
-    _rewardedTimer = Timer(Duration(seconds: _adMob.rewarded_ad_offset_time), (){
+    _rewardedTimer = Timer(Duration(seconds: _adMob.rewarded_ad_offset_time), () {
       _isShowRewardedAd = true;
 
       _updateRewardedState();
@@ -259,15 +262,15 @@ class AdMobLogic {
       _interstitialCallback = callback;
       FlutterQxplayPlugin.showInterstitial();
 
-      // if(Platform.isAndroid){
-      //   _cancelShowInterstitialTimer?.cancel();
-      //   _cancelShowInterstitialTimer = Timer(Duration(milliseconds: 50),(){
-      //     debugPrint("ShowInterstitialModel -->onNoAd");
-      //     _interstitialCallback?.onNoAd();
-      //     _interstitialCallback = null;
-      //     FlutterQxplayPlugin.hideInterstitial();
-      //   });
-      // }
+      if (Platform.isAndroid) {
+        _cancelShowInterstitialTimer?.cancel();
+        _cancelShowInterstitialTimer = Timer(Duration(milliseconds: 100), () {
+          debugPrint("ShowInterstitialModel -->onNoAd");
+          _interstitialCallback?.onNoAd();
+          _interstitialCallback = null;
+          FlutterQxplayPlugin.hideInterstitial();
+        });
+      }
     } else {
       if (callback?.onNoAd != null) {
         umengEventLocale(name: "showInterstitial_fail");

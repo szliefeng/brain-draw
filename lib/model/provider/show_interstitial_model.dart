@@ -15,7 +15,7 @@ class ShowInterstitialModel extends ChangeNotifier {
   bool _isShow = true;
 
   ///显示插屏
-  Future<bool> showInterstitial(BuildContext context, {int level}) async {
+  Future showInterstitial(BuildContext context, {int level}) async {
     var isValid = await _validLevel(context, level: level);
 
     debugPrint("ShowInterstitialModel --> showInterstitial: $isValid");
@@ -24,16 +24,9 @@ class ShowInterstitialModel extends ChangeNotifier {
     if (isValid && _isShow) {
       debugPrint("ShowInterstitialModel --> isShow111");
 
-      bool b = await showInterstitialFuture(context);
-      debugPrint("ShowInterstitialModel --> isShow222: $b");
-      if (b) {
-        //表示已经显示，此时应该重置计时
-        startTiming(context,level: level);
-      }
-      return b;
+      await showInterstitialFuture(context);
     }
     debugPrint("ShowInterstitialModel --> isShow333");
-    return false;
   }
 
   ///重置开始计时
@@ -58,7 +51,6 @@ class ShowInterstitialModel extends ChangeNotifier {
 
   ///验证是否满足关卡条件
   Future<bool> _validLevel(BuildContext context, {int level}) async {
-
     if (level == null) {
       var sp = await SpUtil.instance;
       level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
