@@ -154,7 +154,7 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
               Positioned(bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(), right: (MediaQuery.of(context).size.width - 79 * 2) / 4, child: GameHintChangeWidget()),
               Positioned(
                 right: 0,
-                top: 64.0 + 35,
+                top: 64.0 + 95,
                 child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel, builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
               ),
               if (TEST_DETECT)
@@ -210,9 +210,9 @@ class _Test extends StatelessWidget {
                     Selector<GameTestModeModel, bool>(
                       builder: (_, isContains, child) => isContains != null
                           ? Text(
-                              'isContains: $isContains',
-                              style: TextStyle(color: isContains ? Colors.green : Colors.red),
-                            )
+                        'isContains: $isContains',
+                        style: TextStyle(color: isContains ? Colors.green : Colors.red),
+                      )
                           : Container(),
                       selector: (_, model) => model.isContains,
                     ),

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/bean/admob_bean.dart';
@@ -10,6 +11,7 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_qxplay_plugin/flutter_qxplay_plugin.dart';
 import 'package:package_info/package_info.dart';
+import 'package:provider/provider.dart';
 
 class AdMobLogic {
   AdMobModel _model;
@@ -169,6 +171,8 @@ class AdMobLogic {
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           _cancelShowInterstitialTimer?.cancel();
           _cancelShowInterstitialTimer = null;
+          //表示已经显示，此时应该重置计时
+          Provider.of<ShowInterstitialModel>(_model.context,listen: false).startTiming(_model.context);
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_interstitial_id);
         }
         AdjustHelper.adShowTrackEvent(type, name, id);
@@ -259,15 +263,15 @@ class AdMobLogic {
       _interstitialCallback = callback;
       FlutterQxplayPlugin.showInterstitial();
 
-      // if(Platform.isAndroid){
-      //   _cancelShowInterstitialTimer?.cancel();
-      //   _cancelShowInterstitialTimer = Timer(Duration(milliseconds: 50),(){
-      //     debugPrint("ShowInterstitialModel -->onNoAd");
-      //     _interstitialCallback?.onNoAd();
-      //     _interstitialCallback = null;
-      //     FlutterQxplayPlugin.hideInterstitial();
-      //   });
-      // }
+      if(Platform.isAndroid){
+        _cancelShowInterstitialTimer?.cancel();
+        _cancelShowInterstitialTimer = Timer(Duration(milliseconds: 50),(){
+          debugPrint("ShowInterstitialModel -->onNoAd");
+          FlutterQxplayPlugin.hideInterstitial();
+          _interstitialCallback?.onNoAd();
+          _interstitialCallback = null;
+        });
+      }
     } else {
       if (callback?.onNoAd != null) {
         umengEventLocale(name: "showInterstitial_fail");

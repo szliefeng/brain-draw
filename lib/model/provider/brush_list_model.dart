@@ -4,6 +4,7 @@ import 'package:bestBrain/model/bean/brush_bean.dart';
 import 'package:bestBrain/model/db/provider/brush_db_provider.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
@@ -114,6 +115,7 @@ class BrushListModel extends ChangeNotifier {
       return;
     }
     if (status == BrushStatus.unLock) {
+      umengEvent(name: "brush_equipment",label:brushBean.brushName);
       await setEquipmentBrushName(brushBean.brushName);
       notifyListeners();
     } else if (status == BrushStatus.lock && brushBean is VideoBrushBean) {
@@ -123,6 +125,7 @@ class BrushListModel extends ChangeNotifier {
       if (pos == _currentIndex - 1) {
         var bool = await showRewarded(context);
         if (bool) {
+          umengEvent(name: "unlock_brush",map: {"brush_name" : _list[_currentIndex].brushName , "count": (_list[_currentIndex] as VideoBrushBean).videoCount.toString()})
           (_list[_currentIndex] as VideoBrushBean).videoCount--;
           _brushDbProvider.addBrush(brushBean.brushName, (_list[_currentIndex] as VideoBrushBean).videoCount);
           notifyListeners();

@@ -27,10 +27,13 @@ class HomeBallPageView extends StatelessWidget {
         HomeTopBar(),
         Expanded(
           child: Container(
-            alignment: Alignment(0.0, -0.4),
+            alignment: Alignment.center,
             child: _BallView(),
           ),
         ),
+        SizedBox(
+          height: min(95, MediaQuery.of(context).size.height / 6),
+        )
       ],
     );
   }

@@ -55,7 +55,7 @@ class RemoteConfigModel extends ChangeNotifier {
 
   Timer _timer;
 
-  Random _random;
+  Random _random = Random();
 
   Future setupRemoteConfig(BuildContext context) async {
     if (_remoteConfig != null) {
@@ -77,7 +77,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "open_mode_statistics": false,
       "title_tip_mode": 2,
       "tutorial_story": "5_false",
-      "reward_level_list": "30,60,90",
+      "reward_level_list": "",
       "level_rewarded_num": 1,
       "show_interstitial_after_level": 8,
       "show_interstitial_time": 45,
@@ -94,10 +94,8 @@ class RemoteConfigModel extends ChangeNotifier {
       debugPrint('Unable to fetch remote config. Cached or default values will be used');
     }
 
-    _random = Random();
-
     Provider.of<ShowInterstitialModel>(context, listen: false).startTiming(context);
-    Provider.of<GlobalModel>(context,listen: false).logic.getIsShowCartoon();
+    Provider.of<GlobalModel>(context, listen: false).logic.getIsShowCartoon();
   }
 
   ///是否是在配置的关卡中
