@@ -42,6 +42,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<HomeModel>(context, listen: false).initPage = widget.initPage;
+    Provider.of<AdMobModel>(context,listen: false)..setContext(context);
 
     return DoubleBackToCloseApp(
       child: Scaffold(resizeToAvoidBottomPadding: false, backgroundColor: Color(0xffffffff), body: _HomePage()),

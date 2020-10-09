@@ -57,6 +57,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<GameModel>(context, listen: false).isStartHome = widget.isBackHome;
+    Provider.of<AdMobModel>(context,listen: false)..setContext(context);
 
     debugPrint("GamePage build");
 

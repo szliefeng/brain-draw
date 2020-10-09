@@ -13,6 +13,7 @@ class DetectivePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<DetectiveModel>(context, listen: false)..setContext(context);
+    Provider.of<AdMobModel>(context, listen: false).setContext(context);
 
     return WillPopScope(
         child: GamePen(
