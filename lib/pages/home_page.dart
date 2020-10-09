@@ -15,6 +15,7 @@ import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:tuple/tuple.dart';
 
 import 'home_page/detective/home_detective_pageview.dart';
@@ -28,7 +29,13 @@ class HomePage extends StatefulWidget {
   _HomePageState createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage> with RouteAware, RouteObserverMixin {
+  @override
+  void didPopNext() {
+    //从下一个路由回来
+    Provider.of<AdMobModel>(context,listen: false)..setContext(context);
+  }
+
   @override
   void initState() {
     super.initState();
