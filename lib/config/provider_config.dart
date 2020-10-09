@@ -42,7 +42,7 @@ class ProviderConfig {
         RouteObserverProvider(),
         ChangeNotifierProvider(create: (_) => RemoteConfigModel()),
         ChangeNotifierProvider(create: (_) => GlobalModel()),
-        ChangeNotifierProvider(create: (_) => AdMobModel()),
+        ChangeNotifierProvider(create: (context) => AdMobModel(context)),
         ChangeNotifierProvider(create: (_) => AdModel()),
         ChangeNotifierProvider(create: (context) => PayModel()),
         ChangeNotifierProvider(create: (_) => ShowInterstitialModel()),

@@ -40,12 +40,8 @@ class AdMobModel with ChangeNotifier {
     }
   }
 
-  AdMobModel() {
+  AdMobModel(this.context) {
     logic = AdMobLogic(this);
-  }
-
-  void setContext(BuildContext context) async {
-    this.context = context;
   }
 
   Future init(bool isVip, bool isPayRemoveAd) async {

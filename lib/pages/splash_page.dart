@@ -13,6 +13,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
@@ -42,12 +43,13 @@ class _SplashPageState extends State<SplashPage> {
 
     Future.delayed(Duration(milliseconds: 2500), () async {
       await _recordUserSplash();
+      await StatisticalOneDayUtils.instance.enterApp();
 
       var spUtil = await SpUtil.instance;
       var isFirstApp = spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false;
 
       if (isFirstApp) {
-        var bool = await checkToday();
+        var bool = await checkSignInToday();
         if (bool) {
           PageConfig.instance.startSignInPage(context, isBackHome: "true");
         } else {

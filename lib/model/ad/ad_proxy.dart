@@ -6,6 +6,7 @@ import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
+import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
@@ -34,6 +35,7 @@ Future<bool> showRewarded(BuildContext context) {
         callback: RewardedCallback(
           onNext: () {
             completer.complete(true);
+            StatisticalOneDayUtils.instance.addRewardCount();
             Provider.of<ShowInterstitialModel>(context,listen: false).startTiming(context);
           },
           onCancel: () {

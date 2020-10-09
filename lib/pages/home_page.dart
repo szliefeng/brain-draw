@@ -38,7 +38,6 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
-    Provider.of<AdMobModel>(context, listen: false).setContext(context);
     Provider.of<HomeModel>(context, listen: false).initPage = widget.initPage;
 
     return DoubleBackToCloseApp(

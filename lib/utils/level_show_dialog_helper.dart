@@ -101,7 +101,7 @@ class LevelShowDialogHelper {
   static void showDefaultRewardDialog(GameModel model, int customsPass) async {
     if (customsPass == 2 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
       showRewardLightDialog(model.context,
-          count: Provider.of<RemoteConfigModel>(model.context, listen: false).defaultsRewardedNum);
+          count: Provider.of<RemoteConfigModel>(model.context, listen: false).defaultsRewardedNum,isHideBag: true);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
     }
   }

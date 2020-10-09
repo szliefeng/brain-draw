@@ -313,8 +313,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "1.1.2"
-      resolved-ref: "25cb145731f0d7cdfbbfeba788bd54680e89204c"
+      ref: "overseas_0.0.1"
+      resolved-ref: "4a7acc81b0cb00c157a13ac95211ac01a99fec25"
       url: "https://bitbucket.org/pengkr/flutter_umplus.git"
     source: git
     version: "0.0.1"

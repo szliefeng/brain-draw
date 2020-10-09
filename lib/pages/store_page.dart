@@ -24,7 +24,6 @@ class _StorePageState extends State<StorePage> {
   @override
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
-    Provider.of<AdMobModel>(context, listen: false).setContext(context);
 
     return Scaffold(
         backgroundColor: Color(0xfff1f1f1),

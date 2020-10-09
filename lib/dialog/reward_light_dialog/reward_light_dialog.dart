@@ -8,12 +8,12 @@ import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Future showRewardLightDialog(BuildContext context, {int count = 2, VoidCallback onNext}) {
+Future showRewardLightDialog(BuildContext context, {int count = 2, VoidCallback onNext,bool isHideBag = false}) {
   return showAnimDialog(
     context: context,
     routeName: 'dialog_reward_light',
     barrierColor: Colors.black.withOpacity(0.76),
-    builder: (_) => _RewardLightDialog(count, onNext),
+    builder: (_) => _RewardLightDialog(count, onNext,isHideBag),
   );
 }
 
@@ -22,7 +22,9 @@ class _RewardLightDialog extends StatefulWidget {
 
   final VoidCallback onNext;
 
-  _RewardLightDialog(this.count, this.onNext);
+  final bool isHideBag;
+
+  _RewardLightDialog(this.count, this.onNext,this.isHideBag);
 
   @override
   __RewardLightDialogState createState() => __RewardLightDialogState();
@@ -30,6 +32,12 @@ class _RewardLightDialog extends StatefulWidget {
 
 class __RewardLightDialogState extends State<_RewardLightDialog> {
   bool _status = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _status = widget.isHideBag;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -102,6 +110,7 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
             return;
           }
         },
+        isHideBag: widget.isHideBag,
       ),
     );
   }

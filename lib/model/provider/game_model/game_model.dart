@@ -20,6 +20,7 @@ import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
@@ -310,7 +311,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       //表示可以使用tip提示
       return hintSuccess();
     } else {
-      var bool = await checkToday();
+      var bool = await checkSignInToday();
       if (bool && remoteConfigModel.tipToSignInPage) {
         PageConfig.instance.startSignInPage(context);
       } else {
@@ -360,6 +361,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///关卡成功时进行关卡统计
   void successLevelDotEvent() {
     FlutterUmplus.finishLevel(umentTag);
+    StatisticalOneDayUtils.instance.addPassLevelCount();
     remoteConfigModel.cancel();
   }
 

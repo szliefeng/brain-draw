@@ -54,4 +54,16 @@ class SharedPreferencesKeys {
   static String lightBulbCount = "lightBulbCount";
 
   static String brushName = "brushName";
+
+  ///第几天上传
+  static String pushDay = "pushDay";
+
+  ///上传的时间
+  static String pushTime = "pushTime";
+
+  ///记录一天的激励次数
+  static String oneDayRewardCount = "oneDayRewardCount";
+
+  ///记录一天的通过关卡次数
+  static String oneDayPassLevel = "oneDayPassLevel";
 }

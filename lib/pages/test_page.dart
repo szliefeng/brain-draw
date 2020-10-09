@@ -1,6 +1,7 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
+import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/show_tutorial_story_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
@@ -105,9 +106,9 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                showTutorialStoryDialog(context);
+                showRewardLightDialog(context,isHideBag: true);
               },
-              child: Text("Tutorial Story"),
+              child: Text("show Reward Light"),
             ),
             RaisedButton(
               onPressed: () async {
