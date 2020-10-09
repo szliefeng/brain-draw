@@ -80,9 +80,9 @@ class AdMobLogic {
   void _initData() async {
     _updateRemoveAdState();
 
-    var snapshot = await Firestore.instance
+    var snapshot = await FirebaseFirestore.instance
         .collection('ad')
-        .document(Platform.isIOS ? 'admob_ios' : 'admob')
+        .doc(Platform.isIOS ? 'admob_ios' : 'admob')
         .get()
         .catchError((e) => debugPrint('admob error:$e'));
 
@@ -99,9 +99,9 @@ class AdMobLogic {
       return;
     }
 
-    debugPrint('admob data: ${snapshot.data}');
+    debugPrint('admob data: ${snapshot.data()}');
 
-    _adMob = AdMob.fromJson(snapshot.data);
+    _adMob = AdMob.fromJson(snapshot.data());
 
     //测试用
    // _adMob = AdMob(true, true, true, 0, 0, ['1.000'], 1);

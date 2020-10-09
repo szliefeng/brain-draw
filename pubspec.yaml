@@ -36,17 +36,19 @@ dependencies:
     path: plugins/fluro
   firebase_analytics: # ^5.0.6  去掉pageRoute限制，把dialog也统计
     path: plugins/firebase_analytics-5.0.6
-  firebase_core: ^0.4.3+3
-  cloud_firestore: ^0.12.9+4
-  firebase_storage: ^3.1.1
-  firebase_remote_config: ^0.3.1
-  firebase_messaging: ^6.0.16
+  firebase_core: ^0.5.0+1
+  cloud_firestore: ^0.14.1+3
+  firebase_storage: ^4.0.1
+  firebase_remote_config: ^0.4.0+2
+  firebase_messaging: ^7.0.3
   flutter_qxplay_plugin:
     git:
       url: https://bitbucket.org/liefeng/flutter_qxplay_plugin.git
-      ref: eyewind_android_5026_ios_5010_3
+      ref: eyewind_android_5028_ios_5011
   flutter_ad_manager_plugin:
-      git: https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git
+    git:
+      url: https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git
+      ref: 1.1.0
   flutter_umplus:
     git:
       url: https://bitbucket.org/pengkr/flutter_umplus.git
@@ -79,8 +81,8 @@ dependencies:
       url: https://github.com/aeyrium/esys-flutter-share
   animated_text_kit: ^2.2.0
   flutter_unity: ^0.2.1+5
-  firebase_crashlytics: ^0.1.4+1
-  firebase_performance: ^0.3.2
+  firebase_crashlytics: ^0.2.1+1
+  firebase_performance: ^0.4.0+2
   native_color: ^1.0.0
   flutter_svg: ^0.17.4
   carousel_slider: ^2.2.1

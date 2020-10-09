@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:adjust_sdk/adjust.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -25,21 +26,23 @@ import 'package:bestBrain/utils/analytics_helper.dart' as Analytics;
 
 import 'generated/l10n.dart';
 
-void main() {
+void main() async{
   if (inProduction) debugPrint = (String message, {int wrapWidth}) {};
   WidgetsFlutterBinding.ensureInitialized();
   if (Platform.isIOS) {
     SystemChrome.setEnabledSystemUIOverlays([]);
   }
-  Crashlytics.instance.enableInDevMode = !isRelease;
-  FlutterError.onError = Crashlytics.instance.recordFlutterError;
+
+  await Firebase.initializeApp();
+  FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(!isRelease);
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
 
   initUmeng();
   runZoned(() {
     runApp(ProviderConfig.instance.getGlobal(
       child: MyApp(),
     ));
-  }, onError: Crashlytics.instance.recordError);
+  }, onError: FirebaseCrashlytics.instance.recordError);
 }
 
 class MyApp extends StatefulWidget {
