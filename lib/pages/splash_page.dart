@@ -72,7 +72,6 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).setContext(context);
-    Provider.of<AdMobModel>(context, listen: false).setContext(context);
 
     return WillPopScope(
         onWillPop: () async {

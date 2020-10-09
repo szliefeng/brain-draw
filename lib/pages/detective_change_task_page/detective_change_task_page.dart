@@ -79,7 +79,6 @@ class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
 
   @override
   Widget build(BuildContext context) {
-    Provider.of<AdMobModel>(context, listen: false).setContext(context);
 
     return WillPopScope(
       child: Scaffold(
