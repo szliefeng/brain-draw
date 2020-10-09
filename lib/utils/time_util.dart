@@ -25,7 +25,7 @@ Future<bool> validTimeInterval() async {
 }
 
 ///0点一过
-Future checkToday() async {
+Future<bool> checkSignInToday() async {
   SpUtil sp = await SpUtil.instance;
 
   var curIndex = sp.getInt(SharedPreferencesKeys.signInDay) ?? 0;
@@ -33,8 +33,12 @@ Future checkToday() async {
   if (curIndex == 7) {
     return false;
   }
+  return await checkToday(SharedPreferencesKeys.signInTime, 0);
+}
 
-  int lastDayDate = sp.getInt(SharedPreferencesKeys.signInTime) ?? 0;
+Future<bool> checkToday(String key, int defaultValue) async {
+  SpUtil sp = await SpUtil.instance;
+  int lastDayDate = sp.getInt(key) ?? defaultValue;
   int currentTime = DateTime.now().millisecondsSinceEpoch;
 
   //当地时区offset
@@ -49,7 +53,7 @@ Future checkToday() async {
   if (differenceDays > 0) {
     ///已过0点
     return true;
-  }else{
+  } else {
     return false;
   }
 }

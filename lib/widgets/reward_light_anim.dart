@@ -8,12 +8,14 @@ class RewardLightAnimGroup extends StatelessWidget {
   final Duration duration;
   final VoidCallback onComplete;
   final VoidCallback onUpdate;
+  final bool isHideBag;
 
   RewardLightAnimGroup({
     this.count = 2,
     this.duration = const Duration(milliseconds: 250),
     this.onComplete,
     this.onUpdate,
+    this.isHideBag = false,
   });
 
   @override
@@ -28,6 +30,7 @@ class RewardLightAnimGroup extends StatelessWidget {
             if (onUpdate != null) onUpdate();
             if (index == count - 1 && onComplete != null) onComplete();
           },
+          isHideBag: isHideBag,
         ),
       ).reversed.toList(),
     );
@@ -39,12 +42,14 @@ class _RewardLightAnim extends StatefulWidget {
   final Duration translateDuration;
   final VoidCallback onComplete;
   final Duration delayDuration;
+  final bool isHideBag;
 
   _RewardLightAnim({
     this.scaleDuration = const Duration(milliseconds: 1000),
     this.delayDuration = Duration.zero,
     this.translateDuration = const Duration(milliseconds: 400),
     this.onComplete,
+    this.isHideBag,
     Key key,
   }) : super(key: key);
 
@@ -69,7 +74,7 @@ class __RewardLightAnimState extends State<_RewardLightAnim> with SingleTickerPr
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       RenderBox renderBox = context.findRenderObject();
       var point = renderBox.localToGlobal(Offset.zero);
-      var beginCenter = Offset(point.dx + context.size.width / 2, point.dy + context.size.height / 2);
+      var beginCenter = Offset(point.dx + (widget.isHideBag ? 235 / 2.0 : 0), point.dy + (widget.isHideBag ? 235 / 2.0 : 0));
       var targetCenter = Offset(MediaQuery.of(context).size.width - 14 - 9 - 34 / 2, MediaQueryData.fromWindow(window).padding.top + 18 + 37 / 2);
 
       debugPrint('target: $targetCenter');

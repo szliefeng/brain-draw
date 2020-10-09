@@ -51,7 +51,6 @@ class ShowInterstitialModel extends ChangeNotifier {
 
   ///验证是否满足关卡条件
   Future<bool> _validLevel(BuildContext context, {int level}) async {
-
     if (level == null) {
       var sp = await SpUtil.instance;
       level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;

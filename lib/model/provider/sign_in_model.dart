@@ -37,7 +37,7 @@ class SignInModel extends ChangeNotifier {
       } else if (i > _curSignInIndex) {
         signList[i].state = SignInState.ban;
       } else {
-        var bool = await checkToday();
+        var bool = await checkSignInToday();
         debugPrint("bool --> $bool");
         if (bool) {
           signList[i].state = SignInState.stay;
