@@ -5,6 +5,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
 import 'package:bestBrain/model/db/user_db_manager.dart';
+import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
@@ -70,6 +71,7 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).setContext(context);
+    Provider.of<AdMobModel>(context,listen: false)..setContext(context);
 
     return WillPopScope(
       onWillPop: () async {
