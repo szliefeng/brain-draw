@@ -76,45 +76,45 @@ class _SplashPageState extends State<SplashPage> {
 
     return WillPopScope(
         onWillPop: () async {
-      return false;
-    },
-    child: Scaffold(
-      resizeToAvoidBottomPadding: false,
-      backgroundColor: Color(0xfff1f1f1),
-      body: Stack(
-        children: [
-          Align(
-            alignment: Alignment(0.0, -0.4),
-            child: Image.asset(R.assetsImagesHomeBrainDraw, width: 300, height: 190),
-          ),
-          Align(
-            alignment: Alignment(0.0, 0.8),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  S.of(context).app_name,
-                  style: TextStyle(
-                      fontSize: 20,
-                      color: Colors.black,
-                      fontWeight: getFontWeight(context),
-                      fontFamily: getFamilyName(context)),
+          return false;
+        },
+        child: Scaffold(
+          resizeToAvoidBottomPadding: false,
+          backgroundColor: Color(0xfff1f1f1),
+          body: Stack(
+            children: [
+              Align(
+                alignment: Alignment(0.0, -0.4),
+                child: Image.asset(R.assetsImagesHomeBrainDraw, width: 300, height: 190),
+              ),
+              Align(
+                alignment: Alignment(0.0, 0.8),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      S.of(context).app_name,
+                      style: TextStyle(
+                          fontSize: 20,
+                          color: Colors.black,
+                          fontWeight: getFontWeight(context),
+                          fontFamily: getFamilyName(context)),
+                    ),
+                    SizedBox(height: 5),
+                    Text(
+                      S.of(context).splash_bottom_text,
+                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                    )
+                  ],
                 ),
-                SizedBox(height: 5),
-                Text(
-                  S.of(context).splash_bottom_text,
-                  style: TextStyle(fontSize: 14, color: Colors.grey),
-                )
-              ],
-            ),
+              ),
+              Opacity(
+                opacity: 0,
+                child: UnityView(),
+              ),
+            ],
           ),
-         Opacity(
-           opacity: 0,
-           child: UnityView(),
-         ),
-        ],
-      ),
-    ));
+        ));
   }
 }
