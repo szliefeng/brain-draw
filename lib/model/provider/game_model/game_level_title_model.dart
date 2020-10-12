@@ -23,6 +23,10 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   String moreThanLabel = "";
 
+  bool hideLevelTitle = false;
+
+  Timer _hideLevelTitleTimer;
+
   GameLevelTitleModel(this.context);
 
   void showCartoonsDefaultDiscourse(GameModel model) async {
@@ -100,10 +104,26 @@ class GameLevelTitleModel extends ChangeNotifier {
     _moreThanTimer?.cancel();
   }
 
+  void cancelHideLevelTitleTimer(){
+    _hideLevelTitleTimer?.cancel();
+  }
+
+  ///重置[hideLevelTitle] 为false
+  void resetHideLevelTitle(){
+    hideLevelTitle = false;
+    _hideLevelTitleTimer?.cancel();
+    //8s后隐藏
+    _hideLevelTitleTimer = Timer(Duration(seconds: 8), (){
+      hideLevelTitle = true;
+      notifyListeners();
+    });
+  }
+
   @override
   void dispose() {
     super.dispose();
     cancelErrorAnswerTimer();
     cancelMoreThanTimer();
+    cancelHideLevelTitleTimer();
   }
 }

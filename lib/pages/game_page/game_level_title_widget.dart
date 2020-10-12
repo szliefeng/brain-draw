@@ -17,14 +17,15 @@ class GameLevelTitleWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector4<GameDrawAnswerModel, GameLevelTitleModel, GameDrawTipModel, GlobalModel,
-            Tuple6<String, String, String, dynamic, int, bool>>(
-        selector: (context, answerModel, levelTitleModel, gameDrawTipModel, globalModel) => Tuple6(
+            Tuple7<String, String, String, dynamic, int, bool, bool>>(
+        selector: (context, answerModel, levelTitleModel, gameDrawTipModel, globalModel) => Tuple7(
             answerModel.titleExplain,
             levelTitleModel.currentTipText,
             levelTitleModel.currentDetectAnswer,
             levelTitleModel.minErrorIndex,
             gameDrawTipModel.drawStrokeNum,
-            globalModel.isShowCartoon),
+            globalModel.isShowCartoon,
+            levelTitleModel.hideLevelTitle),
         builder: (context, tuple, child) => tuple.item1.isEmpty
             ? SizedBox.shrink()
             : AnimatedSwitcher(
@@ -36,7 +37,7 @@ class GameLevelTitleWidget extends StatelessWidget {
                       scale: animation,
                       child: child,
                     ),
-                child: (tuple.item2.isEmpty && tuple.item3.isEmpty) || !tuple.item6
+                child: ((tuple.item2.isEmpty && tuple.item3.isEmpty) || !tuple.item6) && !tuple.item7
                     ? Container(
                         alignment: Alignment.center,
                         child: _LevelTitle(
