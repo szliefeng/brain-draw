@@ -8,13 +8,12 @@ import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
 
 class CommonLevelModel {
-  
   GameModel _model;
-  
+
   CommonLevelModel(this._model);
 
-  void loadGameProfile(){
-    _model.gameLevelTitleModel.resetHideLevelTitle();
+  void loadGameProfile() {
+    _model.gameLevelTitleModel.resetHideLevelTitle(_model.remoteConfigModel.timeLaterHideLevelTitle);
     _model.gameLevelTitleModel.initTitleData();
     _model.gameDrawTipModel.initStrokeNum();
 
@@ -28,31 +27,31 @@ class CommonLevelModel {
     //加载范围框
     _model.gameDrawAnswerModel.loadRangeBoxImage(_model.gameProfile, _model.context);
 
-    _model.gameDrawTipModel.noOperationShake(onNext: (){
+    _model.gameDrawTipModel.noOperationShake(onNext: () {
       _model.gameStatus = GameStatus.error;
       _model.refresh();
     });
   }
 
-  void answerCorrectLocationError(){
+  void answerCorrectLocationError() {
     _model.gameLevelTitleModel.answerCorrectRangeError();
-    if(!Provider.of<GlobalModel>(_model.context,listen: false).isShowCartoon){
+    if (!Provider.of<GlobalModel>(_model.context, listen: false).isShowCartoon) {
       _model.gameDrawTipModel.showDrawTip(DrawTipStatus.correctButLocationWrong);
     }
     _model.gameStatus = GameStatus.error;
     _model.refresh();
   }
-  
-  void answerError(List result, List allResult){
+
+  void answerError(List result, List allResult) {
     _model.gameLevelTitleModel.answerError(result, allResult, _model);
-    if(!Provider.of<GlobalModel>(_model.context,listen: false).isShowCartoon){
+    if (!Provider.of<GlobalModel>(_model.context, listen: false).isShowCartoon) {
       _model.gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
     }
     _model.gameStatus = GameStatus.error;
     _model.refresh();
   }
 
-  void hintSuccess(){
+  void hintSuccess() {
     ///去掉奖励label的显示
     _model.remoteConfigModel.cancel();
     _model.gameDrawAnswerModel.refresh();
@@ -71,7 +70,7 @@ class CommonLevelModel {
     }
   }
 
-  void bottomClear(BuildContext context, FlareControls controls){
+  void bottomClear(BuildContext context, FlareControls controls) {
     if (_model.normalLevelModel.isShowTutorial) {
       return;
     }
@@ -83,5 +82,4 @@ class CommonLevelModel {
     _model.refresh();
     controls.play("xiangpica", mixSeconds: 0.0);
   }
-
 }

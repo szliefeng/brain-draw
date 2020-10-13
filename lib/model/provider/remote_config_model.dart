@@ -53,6 +53,8 @@ class RemoteConfigModel extends ChangeNotifier {
 
   bool get tipToSignInPage => _remoteConfig.getBool("tip_to_signin_page");
 
+  int get timeLaterHideLevelTitle => _remoteConfig.getInt("time_later_hide_level_title");
+
   Timer _timer;
 
   Random _random = Random();
@@ -84,6 +86,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "show_cartoon": true,
       "show_cartoon_2": 2,
       "tip_to_signin_page": true,
+      "time_later_hide_level_title": 8,
     });
     try {
       await _remoteConfig.fetch();

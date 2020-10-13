@@ -44,8 +44,8 @@ android {
         applicationId "com.game.brain.draw"
         minSdkVersion 19
         targetSdkVersion 29
-        versionCode 41
-        versionName '0.11.1'
+        versionCode 42
+        versionName '0.11.2'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         ndk {
@@ -130,11 +130,11 @@ dependencies {
             force 'com.google.firebase:firebase-config:19.2.0'
             exclude group: 'com.umeng.umsdk', module: 'analytics'
             exclude group: 'com.fineboost.ads', module: 'sdk'
-            // 海外版友盟  移除聚合里面依赖的友盟
-            exclude group: 'com.umeng.umsdk', module: 'common'
-            exclude group: 'com.umeng.umsdk', module: 'game'
-            exclude group: 'com.umeng.umsdk', module: 'crash-armeabi'
-            exclude group: 'com.umeng.umsdk', module: 'asms-armeabi'
+//            // 海外版友盟  移除聚合里面依赖的友盟
+//            exclude group: 'com.umeng.umsdk', module: 'common'
+//            exclude group: 'com.umeng.umsdk', module: 'game'
+//            exclude group: 'com.umeng.umsdk', module: 'crash-armeabi'
+//            exclude group: 'com.umeng.umsdk', module: 'asms-armeabi'
         }
     }
 }
