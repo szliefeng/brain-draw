@@ -47,6 +47,12 @@ class StatisticalOneDayUtils {
 
   ///进入App
   Future enterApp() async {
+    var sp = await SpUtil.instance;
+    var pushTime = sp.getInt(SharedPreferencesKeys.pushTime);
+    if (pushTime == null) {
+      sp.putInt(SharedPreferencesKeys.pushTime, timeUtil.nowTime);
+    }
+
     var check = await _checkToday();
     if (check) {
       await _pushData();
@@ -71,7 +77,7 @@ class StatisticalOneDayUtils {
 
   ///检查时间
   Future<bool> _checkToday() async {
-    var check = await timeUtil.checkToday(SharedPreferencesKeys.pushTime, timeUtil.nowTime);
+    var check = await timeUtil.checkToday(SharedPreferencesKeys.pushTime, 0);
     debugPrint("check: $check");
     return check;
   }

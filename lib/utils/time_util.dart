@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:flutter/cupertino.dart';
 
 const int oneDay = 24 * 60 * 60;
 
@@ -41,6 +42,8 @@ Future<bool> checkToday(String key, int defaultValue) async {
   int lastDayDate = sp.getInt(key) ?? defaultValue;
   int currentTime = DateTime.now().millisecondsSinceEpoch;
 
+  debugPrint("lastDayDate --> $lastDayDate");
+
   //当地时区offset
   int timeZoneOffsetMilliseconds = DateTime.now().timeZoneOffset.inMilliseconds;
 
@@ -49,6 +52,8 @@ Future<bool> checkToday(String key, int defaultValue) async {
   int currentDay = (currentTime + timeZoneOffsetMilliseconds) ~/ (1000 * 60 * 60 * 24);
 
   int differenceDays = currentDay - lastDay;
+
+  debugPrint("differenceDays --> $differenceDays");
 
   if (differenceDays > 0) {
     ///已过0点
