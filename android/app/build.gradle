@@ -134,6 +134,8 @@ dependencies {
 
     api 'com.umeng.umsdk:common:9.1.6' // (必选)版本号
     api 'com.umeng.umsdk:game:9.1.0+G' // 游戏统计SDK依赖(可选)
+
+    implementation 'com.baidu.mobstat:mtj-sdk:4.0.3.5'
 }
 
 apply plugin: 'com.google.gms.google-services'
