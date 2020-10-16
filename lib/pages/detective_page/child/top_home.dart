@@ -14,12 +14,9 @@ class TopHome extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () => Provider.of<DetectiveModel>(context, listen: false).logic.onHome(),
-      child: Padding(
-        padding: EdgeInsets.only(left: 16),
-        child: Image.asset(
-          R.assetsImagesGameTopBarSetting,
-          width: 35,
-        ),
+      child: Image.asset(
+        R.assetsImagesGameTopBarSetting,
+        width: 35,
       ),
     );
   }
