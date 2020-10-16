@@ -34,8 +34,8 @@ dependencies:
   shared_preferences: ^0.5.7+3
   fluro:  # ^1.5.1 增加透明路由   修改获取的路由名称，截取?之前的
     path: plugins/fluro
-  firebase_analytics: # ^5.0.6  去掉pageRoute限制，把dialog也统计
-    path: plugins/firebase_analytics-5.0.6
+  firebase_analytics:  #^6.0.2  #去掉pageRoute限制，把dialog也统计
+    path: plugins/firebase_analytics-6.0.2
   firebase_core: ^0.5.0+1
   cloud_firestore: ^0.14.1+3
   firebase_storage: ^4.0.1
