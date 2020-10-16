@@ -35,7 +35,8 @@ void main() async{
   }
 
   await Firebase.initializeApp();
-  FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(!isRelease);
+  //true才会上传
+  FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(isRelease);
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
 
   initUmeng();
