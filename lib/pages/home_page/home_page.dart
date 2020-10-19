@@ -3,13 +3,16 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/home_page/child/home_bottom_pet.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 
 import 'child/home_bottom.dart';
+import 'child/home_bottom_pet_edit.dart';
 import 'child/home_top.dart';
 
 class HomePage extends StatefulWidget {
@@ -39,6 +42,7 @@ class _HomePageState extends State<HomePage> with RouteAware, RouteObserverMixin
     Provider.of<HomeModel>(context, listen: false).setContext(context);
     Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
+    Provider.of<PetModel>(context, listen: false).setContext(context);
 
     return DoubleBackToCloseApp(
       child: Scaffold(
@@ -56,14 +60,21 @@ class _HomePageState extends State<HomePage> with RouteAware, RouteObserverMixin
               alignment: Alignment(0, 0.8),
               child: HomeBottom(),
             ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: HomeBottomPet(),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: HomeBottomPetEdit(),
+            ),
+
             /// test
             if (!isRelease)
               Align(
                 alignment: Alignment.centerLeft,
                 child: RaisedButton(
-                  onPressed: () {
-                    PageConfig.instance.startTestPage(context);
-                  },
+                  onPressed: () => PageConfig.instance.startTestPage(context),
                   child: Text("Test"),
                 ),
               ),
@@ -71,9 +82,7 @@ class _HomePageState extends State<HomePage> with RouteAware, RouteObserverMixin
               Align(
                 alignment: Alignment.centerRight,
                 child: RaisedButton(
-                  onPressed: () {
-                    PageConfig.instance.startTestBallsPage(context);
-                  },
+                  onPressed: () => PageConfig.instance.startTestBallsPage(context),
                   child: Text("Test Balls"),
                 ),
               ),
