@@ -14,7 +14,7 @@ class CommonLevelModel {
   CommonLevelModel(this._model);
 
   void loadGameProfile(){
-    _model.gameLevelTitleModel.resetHideLevelTitle();
+    _model.gameLevelTitleModel.resetHideLevelTitle(_model.customsPass);
     _model.gameLevelTitleModel.initTitleData();
     _model.gameDrawTipModel.initStrokeNum();
 

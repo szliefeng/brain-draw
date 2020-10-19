@@ -241,6 +241,8 @@ class R {
   static final String assetsImagesSignIn7SigninGift = 'assets/images/sign_in_7_signin_gift.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_ad_tag.png)
   static final String assetsImagesHomeAdTag = 'assets/images/home_ad_tag.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_area_on_pic.png)
+  static final String assetsImagesGameAreaOnPic = 'assets/images/game_area_on_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_trash.png)
   static final String assetsImagesRemoveAdTrash = 'assets/images/remove_ad_trash.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_bottom_bar_balls_on.png)
@@ -277,6 +279,8 @@ class R {
   static final String assetsImagesSettingClose = 'assets/images/setting_close.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_light_bulb.png)
   static final String assetsImagesStoreLightBulb = 'assets/images/store_light_bulb.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_level_count_down_bg.png)
+  static final String assetsImagesGameLevelCountDownBg = 'assets/images/game_level_count_down_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_story_list_unlock_bg.png)
   static final String assetsImagesHomeStoryListUnlockBg = 'assets/images/home_story_list_unlock_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_setting.png)
@@ -295,6 +299,8 @@ class R {
   static final String assetsImagesRemoveAdClose = 'assets/images/remove_ad_close.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_ad_not_loading_bg.png)
   static final String assetsImagesStoreAdNotLoadingBg = 'assets/images/store_ad_not_loading_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_area_off_pic.png)
+  static final String assetsImagesGameAreaOffPic = 'assets/images/game_area_off_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/skip_button.png)
   static final String assetsImagesSkipButton = 'assets/images/skip_button.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_viewport_bg.png)

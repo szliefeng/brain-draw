@@ -62,8 +62,8 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
-    Provider.of<GameModel>(context,listen: false).isStartHome = widget.isBackHome;
-    Provider.of<AdMobModel>(context,listen: false)..setContext(context);
+    Provider.of<GameModel>(context, listen: false).isStartHome = widget.isBackHome;
+    Provider.of<AdMobModel>(context, listen: false)..setContext(context);
 
     debugPrint("GamePage build");
 
@@ -76,9 +76,8 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
         backgroundColor: Color(0xffF1F1F1),
         body: Selector<GameModel, bool>(
             selector: (context, model) => model.isBrainDrawMode,
-            builder: (context, isBrainDrawMode, child) => isBrainDrawMode
-                ? _BrainDrawMainWidget(isBackHome: widget.isBackHome)
-                : Container()),
+            builder: (context, isBrainDrawMode, child) =>
+                isBrainDrawMode ? _BrainDrawMainWidget(isBackHome: widget.isBackHome) : Container()),
       ),
     );
   }
@@ -138,77 +137,82 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
             padding: EdgeInsets.only(top: 49),
             child: GameMoreThanPeopleWidget(),
           ),
-        )
+        ),
       ],
     );
     return Selector<GameModel, bool>(
-        selector: (context, model) => model.normalLevelModel.isShowTutorial,
-        builder: (context, isShow, child) => Stack(
-          fit: StackFit.expand,
-          children: [
-            SafeArea(
-              child: Container(
-                alignment: Alignment.center,
-                margin: EdgeInsets.only(
-                    top: 90,
-                    bottom: min(100.0, MediaQuery.of(context).size.height / 7) +
-                        10.0 +
-                        (Device.get().isTablet ? 100 : 50)),
-                child: AspectRatio(
-                    aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: GameMaterialViewWidget(),
-                        ),
-                        Align(
-                          alignment: Alignment(0.8, 0.0),
-                          child: Selector<GameModel, bool>(
-                              selector: (context, model) =>
-                                  model.customsPass == 0 &&
-                                  model.gameMode == normalMode &&
-                                  !model.isGameStatusCorrect,
-                              builder: (context, isShow, child) => isShow
-                                  ? DelayShowBox(
-                                      child: HandTipWidget(),
-                                      delay: Duration(milliseconds: 500),
-                                    )
-                                  : SizedBox.shrink()),
-                        ),
-                      ],
-                    )),
-              ),
+      selector: (context, model) => model.normalLevelModel.isShowTutorial,
+      builder: (context, isShow, child) => Stack(
+        fit: StackFit.expand,
+        children: [
+          SafeArea(
+            child: Container(
+              alignment: Alignment.center,
+              margin: EdgeInsets.only(
+                  top: 90,
+                  bottom:
+                      min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50)),
+              child: AspectRatio(
+                  aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: GameMaterialViewWidget(),
+                      ),
+                      Align(
+                        alignment: Alignment(0.8, 0.0),
+                        child: Selector<GameModel, bool>(
+                            selector: (context, model) =>
+                                model.customsPass == 0 && model.gameMode == normalMode && !model.isGameStatusCorrect,
+                            builder: (context, isShow, child) => isShow
+                                ? DelayShowBox(
+                                    child: HandTipWidget(),
+                                    delay: Duration(milliseconds: 500),
+                                  )
+                                : SizedBox.shrink()),
+                      ),
+                    ],
+                  )),
             ),
-            GameCongratulationsWidget(),
-            if (isShow) operateWidget,
-            if (isShow) Overlay(key: LevelShowDialogHelper.overlayKey),
-            PaintBoard(),
-            if (!isShow) operateWidget,
-            Positioned(
-              bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
-              left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
-              child: GameDrawTipWidget(),
+          ),
+          GameCongratulationsWidget(),
+          if (isShow) operateWidget,
+          if (isShow) Overlay(key: LevelShowDialogHelper.overlayKey),
+          PaintBoard(),
+          if (!isShow) operateWidget,
+          Positioned(
+            bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
+            left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
+            child: GameDrawTipWidget(),
+          ),
+          Positioned(
+              bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
+              right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
+              child: GameHintChangeWidget()),
+          GamePenAnimationWidget(),
+          Positioned(
+            right: 23,
+            top: 56,
+            child: Selector<GlobalModel, bool>(
+              selector: (context, model) => model.isShowCartoon,
+              builder: (context, isShowCartoon, child) => isShowCartoon ? AreaIcon() : SizedBox.shrink(),
             ),
-            Positioned(
-                bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
-                right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
-                child: GameHintChangeWidget()),
-            GamePenAnimationWidget(),
-            Positioned(
-              right: 0,
-              top: 66.0 + 95,
-              child: Selector<RemoteConfigModel, bool>(
-                  selector: (context, model) => model.isShowLabel,
-                  builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
+          ),
+          Positioned(
+            right: 0,
+            top: 66.0 + 95,
+            child: Selector<RemoteConfigModel, bool>(
+                selector: (context, model) => model.isShowLabel,
+                builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
+          ),
+          if (TEST_DETECT)
+            Align(
+              alignment: Alignment.topCenter,
+              child: _Test(),
             ),
-            if (TEST_DETECT)
-              Align(
-                alignment: Alignment.topCenter,
-                child: _Test(),
-              ),
-          ],
-        ),
-      );
+        ],
+      ),
+    );
   }
 }
 

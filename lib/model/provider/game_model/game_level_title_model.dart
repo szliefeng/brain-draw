@@ -7,6 +7,7 @@ import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:quiver/async.dart';
 
 class GameLevelTitleModel extends ChangeNotifier {
   BuildContext context;
@@ -23,16 +24,24 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   String moreThanLabel = "";
 
+  ///是否隐藏标题
   bool hideLevelTitle = false;
 
-  Timer _hideLevelTitleTimer;
+  ///特定的关卡需要隐藏
+  List<int> hideList = [24, 25, 26, 27, 28];
+
+  int countTimer;
+
+  CountdownTimer _hideLevelTitleTimer;
 
   GameLevelTitleModel(this.context);
 
   void showCartoonsDefaultDiscourse(GameModel model) async {
     if ((model.customsPass == 0 || model.customsPass == 14) &&
         !await AdjustHelper.onlyOnceSp("DefaultDiscourse_${model.customsPass}")) {
-      currentTipText = S.of(context).sometimesImRightAndSometimesImWrong;
+      currentTipText = S
+          .of(context)
+          .sometimesImRightAndSometimesImWrong;
       notifyListeners();
 
       AdjustHelper.setOnlyOnceSp("DefaultDiscourse_${model.customsPass}");
@@ -50,7 +59,9 @@ class GameLevelTitleModel extends ChangeNotifier {
   ///答案正确范围错误
   void answerCorrectRangeError() {
     ///表示答案正确范围错误
-    currentTipText = S.of(context).correctButWrongLocation;
+    currentTipText = S
+        .of(context)
+        .correctButWrongLocation;
     notifyListeners();
 
     _delayHideLevelTip();
@@ -59,7 +70,9 @@ class GameLevelTitleModel extends ChangeNotifier {
   ///答案错误
   void answerError(List result, List allResult, GameModel gameModel) async {
     if (result.isEmpty) {
-      currentTipText = S.of(context).HowIsThatPossible;
+      currentTipText = S
+          .of(context)
+          .HowIsThatPossible;
     } else {
       if (gameModel.remoteConfigModel.titleTipMode == 1) {
         //0.9.0版本
@@ -104,19 +117,29 @@ class GameLevelTitleModel extends ChangeNotifier {
     _moreThanTimer?.cancel();
   }
 
-  void cancelHideLevelTitleTimer(){
+  void cancelHideLevelTitleTimer() {
     _hideLevelTitleTimer?.cancel();
   }
 
   ///重置[hideLevelTitle] 为false
-  void resetHideLevelTitle(){
+  void resetHideLevelTitle(int level) {
     hideLevelTitle = false;
     _hideLevelTitleTimer?.cancel();
-    //8s后隐藏
-    _hideLevelTitleTimer = Timer(Duration(seconds: 8), (){
-      hideLevelTitle = true;
-      notifyListeners();
-    });
+
+    if (hideList.contains(level + 1)) {
+      countTimer = delayHideLevelTime;
+
+      //3s后隐藏
+      _hideLevelTitleTimer = CountdownTimer(Duration(seconds: delayHideLevelTime), Duration(seconds: 1));
+      _hideLevelTitleTimer.listen((event) {
+        countTimer -= 1;
+        notifyListeners();
+      }, onDone: () {
+        hideLevelTitle = true;
+        countTimer = null;
+        notifyListeners();
+      });
+    }
   }
 
   @override

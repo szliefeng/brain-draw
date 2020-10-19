@@ -5,6 +5,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/game_page/game_level_title_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -47,6 +48,11 @@ class GameTopBarWidget extends StatelessWidget {
                       child: _GameTopBarSetting(
                         isBackHome: isBackHome,
                       ),
+                    ),
+                  if(!isShowCartoon)
+                    Align(
+                      alignment: Alignment(0.0,-0.10),
+                      child: AreaIcon(),
                     ),
                   SizedBox(width: 16),
                   Align(alignment: Alignment(0.0, -0.55), child: StoreNumWidget(isClick: true)),
