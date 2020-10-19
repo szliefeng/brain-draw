@@ -58,7 +58,7 @@ class TranslationHelper {
       return provider.de;
     } else if (locale.toString().contains('es')) {
       return provider.es;
-    } else if (locale.toString().contains('TW')) {
+    } else if (isTraditional(locale.toString())) {
       return provider.zh;
     } else if (locale.toString().contains('zh')) {
       return provider.zhcn;
@@ -94,7 +94,7 @@ class TranslationHelper {
       return provider.de;
     } else if (locale.toString().contains('es')) {
       return provider.es;
-    } else if (locale.toString().contains('TW')) {
+    } else if (isTraditional(locale.toString())) {
       return provider.zh;
     } else if (locale.toString().contains('zh')) {
       return provider.zhcn;
@@ -112,6 +112,8 @@ class TranslationHelper {
   static Locale getLocalLanguage(BuildContext context) {
     Locale locale = Localizations.localeOf(context);
 
+    debugPrint("locale --> ${locale.toString()}");
+
     if (locale.toString().contains('en')) {
       return Locale("en");
     } else if (locale.toString().contains('ja')) {
@@ -128,7 +130,7 @@ class TranslationHelper {
       return Locale("de");
     } else if (locale.toString().contains('es')) {
       return Locale("es");
-    } else if (locale.toString().contains('TW')) {
+    } else if (isTraditional(locale.toString())) {
       return Locale("zh", "TW");
     } else if (locale.toString().contains('zh')) {
       return Locale("zh");
@@ -148,7 +150,7 @@ String getFamilyName(BuildContext context) {
   Locale locale = getLocale(context);
   var language = locale.toString();
 
-  if (language.contains("ja") || language.contains("TW")) {
+  if (language.contains("ja") || isTraditional(language)) {
     return "yuanTW";
   } else if (language.contains("zh")) {
     return "yuan";
@@ -172,7 +174,7 @@ String getTitleFamilyName(BuildContext context) {
   Locale locale = getLocale(context);
   var language = locale.toString();
 
-  if (language.contains("ja") || language.contains("TW")) {
+  if (language.contains("ja") || isTraditional(language)) {
     return "yuanTW";
   } else if (language.contains("ru") || language.contains("ko") || language.contains("vi")) {
     return "";
@@ -201,7 +203,7 @@ FontWeight getTitleFontWeight(BuildContext context) {
 double getTextLength(BuildContext context) {
   Locale locale = getLocale(context);
   var language = locale.toString();
-  if (language.contains("zh") || language.contains("TW") || language.contains("ko")) {
+  if (language.contains("zh") || isTraditional(language) || language.contains("ko")) {
     return 22.0;
   } else if (language.contains("ja")) {
     return 20.0;
@@ -212,4 +214,9 @@ double getTextLength(BuildContext context) {
   } else {
     return 13.0;
   }
+}
+
+///是否是繁体字
+bool isTraditional(String language){
+  return language.contains("TW") || language.contains('HK') || language.contains('MO');
 }

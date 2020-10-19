@@ -1359,6 +1359,8 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
       Locale.fromSubtags(languageCode: 'ru'),
       Locale.fromSubtags(languageCode: 'vi'),
       Locale.fromSubtags(languageCode: 'zh'),
+      Locale.fromSubtags(languageCode: 'zh', countryCode: 'HK'),
+      Locale.fromSubtags(languageCode: 'zh', countryCode: 'MO'),
       Locale.fromSubtags(languageCode: 'zh', countryCode: 'TW'),
     ];
   }
