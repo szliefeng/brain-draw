@@ -1,12 +1,9 @@
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/provider/home_model.dart';
-import 'package:bestBrain/pages/home_page/home_level_list.dart';
-import 'package:bestBrain/pages/home_page/home_story_list.dart';
+import 'package:bestBrain/pages/home_page/main_line/home_story_list.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import 'home_top_bar.dart';
+import 'home_level_list.dart';
 
 class HomeBrainDrawPageView extends StatefulWidget {
   @override
@@ -20,10 +17,10 @@ class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
   void initState() {
     super.initState();
     _controller = PageController();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      _controller.animateToPage(Provider.of<HomeModel>(context, listen: false).initPage,
-          duration: Duration(milliseconds: 10), curve: Curves.ease);
-    });
+    // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+    //   _controller.animateToPage(Provider.of<HomeModel>(context, listen: false).initPage,
+    //       duration: Duration(milliseconds: 10), curve: Curves.ease);
+    // });
   }
 
   @override
@@ -35,7 +32,6 @@ class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
   @override
   Widget build(BuildContext context) {
     return Column(children: [
-      HomeTopBar(),
       SizedBox(height: 60, child: HomeCenterBarView(controller: _controller)),
       Expanded(
           flex: 1,

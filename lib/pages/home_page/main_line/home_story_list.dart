@@ -45,14 +45,14 @@ class _HomeStoryListState extends State<HomeStoryList>
                   if (scrollNotification.runtimeType == ScrollUpdateNotification) {
                     var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
                     if (delta < 0 && delta.abs() > 1) {
-                      Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
+                      // Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
                     } else if (delta > 0 && delta.abs() > 1) {
-                      Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(true);
+                      // Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(true);
                     }
                   } else if (scrollNotification.runtimeType == OverscrollNotification) {
                     var overscroll = (scrollNotification as OverscrollNotification).overscroll;
                     if (overscroll < 0 && overscroll.abs() > 1) {
-                      Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
+                      // Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
                     }
                   }
                   return true;

@@ -145,6 +145,7 @@ flutter:
     - assets/images/brush_4.png
     - assets/images/home_bottom_bar_main_line_off.png
     - assets/images/ic_close.png
+    - assets/images/home_detective.png
     - assets/images/ic_area_not_limit.png
     - assets/images/brush_5.png
     - assets/images/home_brain_draw.png
@@ -186,6 +187,7 @@ flutter:
     - assets/images/home_bottom_bar_main_line_on.png
     - assets/images/game_complete_under_development.png
     - assets/images/mode_select_alpaca.png
+    - assets/images/ic_coin_bg.png
     - assets/images/game_setting_bg.png
     - assets/images/brush_unlock_bg.png
     - assets/images/setting_rating.png
@@ -194,12 +196,15 @@ flutter:
     - assets/images/home_detective_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
+    - assets/images/home_ball.png
     - assets/images/img_area_limit.png
     - assets/images/game_level_title_bg.png
     - assets/images/ball_item_lock_bg.png
     - assets/images/tutorial_story_dialog_bg.png
     - assets/images/detective_restart.png
+    - assets/images/home_play_list.png
     - assets/images/home_bottom_bar_developing.png
+    - assets/images/ic_light_bg.png
     - assets/images/reward_label_light.png
     - assets/images/pass_all_ok.png
     - assets/images/setting_vibration.png

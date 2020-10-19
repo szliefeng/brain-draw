@@ -1,7 +1,6 @@
 import 'package:bestBrain/model/provider/home_detective_model.dart';
 import 'package:bestBrain/pages/home_page/detective/home_detective_bg.dart';
 import 'package:bestBrain/pages/home_page/detective/home_detective_content.dart';
-import 'package:bestBrain/pages/home_page/home_top_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
@@ -30,7 +29,6 @@ class _HomeDetectivePageViewState extends State<HomeDetectivePageView> with Rout
               padding: EdgeInsets.only(top: 60, bottom: 40),
               child: HomeDetectiveContent(),
             ),
-            HomeTopBar(),
           ],
         ),
       ),

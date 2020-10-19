@@ -1,0 +1,102 @@
+import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/r.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class HomeBottom extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Container(
+        height: 158,
+        child: Stack(
+          children: <Widget>[
+            Align(
+              alignment: Alignment.center,
+              child: _PlayList(),
+            ),
+            Align(
+              alignment: Alignment(-0.8, 0.9),
+              child: _Ball(),
+            ),
+            Align(
+              alignment: Alignment(0.8, 0.9),
+              child: _Detective(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PlayList extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 158,
+      height: 158,
+      margin: EdgeInsets.only(right: 25),
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage(R.assetsImagesHomePlayList)),
+      ),
+      child: Stack(
+        children: <Widget>[
+          Align(
+            alignment: Alignment.bottomRight,
+            child: InkWell(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onPlay(),
+              child: SizedBox(
+                width: 130,
+                height: 140,
+              ),
+            ),
+          ),
+          Positioned(
+            child: InkWell(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onList(),
+              child: SizedBox(
+                width: 60,
+                height: 60,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Ball extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onBall(),
+      child: Image.asset(
+        R.assetsImagesHomeBall,
+        width: 75,
+      ),
+    );
+  }
+}
+
+class _Detective extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onDetective(),
+      child: Image.asset(
+        R.assetsImagesHomeDetective,
+        width: 75,
+      ),
+    );
+  }
+}

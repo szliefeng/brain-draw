@@ -1,9 +1,10 @@
-import 'package:bestBrain/pages/home_page/home_level_list.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/widgets/common_top_bar.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
+
+import 'home_page/main_line/home_level_list.dart';
 
 class LevelListPage extends StatelessWidget {
   @override

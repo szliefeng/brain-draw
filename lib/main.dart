@@ -110,8 +110,6 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
           textPadding: EdgeInsets.all(10),
           position: ToastPosition.bottom,
           child: MaterialApp(
-            debugShowCheckedModeBanner: false,
-//            showPerformanceOverlay: inProduction ? false : true,
             title: "Brain Draw",
             localizationsDelegates: const [
               S.delegate,
@@ -120,20 +118,6 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
               GlobalWidgetsLocalizations.delegate,
             ],
             supportedLocales: S.delegate.supportedLocales,
-//              supportedLocales: [
-//                const Locale("en"),
-//                const Locale("de"),
-//                const Locale("es"),
-//                const Locale("fr"),
-////              const Locale("it"),
-//                const Locale("ja"),
-//                const Locale("ko"),
-//                const Locale("pt"),
-//                const Locale("ru"),
-//                const Locale("zh"),
-//                const Locale("zh", "TW"),
-//                const Locale("vi"),
-//              ],
             locale: local,
             onGenerateRoute: Application.router.generator,
             navigatorObservers: [
