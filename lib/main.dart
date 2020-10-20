@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:adjust_sdk/adjust.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -100,6 +101,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
   Widget build(BuildContext context) {
     Provider.of<GlobalModel>(context, listen: false)..setContext(context);
     Provider.of<RemoteConfigModel>(context, listen: false)..setupRemoteConfig(context);
+    Provider.of<PlayerModel>(context, listen: false).setContext(context);
 
     return Selector<GlobalModel, Locale>(
       selector: (context, model) => model.currentLocale,

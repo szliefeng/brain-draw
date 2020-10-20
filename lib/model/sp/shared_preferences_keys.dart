@@ -68,4 +68,6 @@ class SharedPreferencesKeys {
 
   ///记录一天的通过关卡次数
   static String oneDayPassLevel = "oneDayPassLevel";
+
+  static String coin = 'coin';
 }

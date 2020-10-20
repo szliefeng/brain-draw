@@ -6,6 +6,7 @@ import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/show_tutorial_story_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -63,11 +64,24 @@ class TestPage extends StatefulWidget {
 
 class _TestPageState extends State<TestPage> {
   TextEditingController _controller;
+  TextEditingController _coinController;
 
   @override
   void initState() {
     super.initState();
     _controller = TextEditingController();
+
+    _coinController = TextEditingController.fromValue(
+      TextEditingValue(
+        text: '${Provider.of<PlayerModel>(context, listen: false).coin}',
+        selection: TextSelection.fromPosition(
+          TextPosition(
+            affinity: TextAffinity.downstream,
+            offset: '${Provider.of<PlayerModel>(context, listen: false).coin}'.length,
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -98,42 +112,61 @@ class _TestPageState extends State<TestPage> {
               },
               child: Text("退出当前页面"),
             ),
-            RaisedButton(
-              onPressed: () async {
-                showGameSettingDialog(context);
-              },
-              child: Text("game Setting dialog"),
+            TextField(
+              controller: _coinController,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(labelText: '金币'),
             ),
             RaisedButton(
               onPressed: () async {
-                showRewardLightDialog(context,isHideBag: true);
+                var coin = int.parse(_coinController.text);
+                Provider.of<PlayerModel>(context, listen: false)
+                  ..coin = coin
+                  ..refresh();
+
+                var spUtil = await SpUtil.instance;
+                spUtil.putInt(SharedPreferencesKeys.coin, coin);
+
+                Navigator.pop(context);
               },
-              child: Text("show Reward Light"),
+              child: Text("确定"),
             ),
-            RaisedButton(
-              onPressed: () async {
-                PageConfig.instance.startGameCompletePage(context);
-              },
-              child: Text("game complete"),
-            ),
-            RaisedButton(
-              onPressed: () async {
-                PageConfig.instance.startBrushListPage(context);
-              },
-              child: Text("start BrushList"),
-            ),
-            RaisedButton(
-              onPressed: () async {
-                PageConfig.instance.startStoryEndPage(context, 0,replace: false);
-              },
-              child: Text("game story end"),
-            ),
-            RaisedButton(
-              onPressed: () async {
-                PageConfig.instance.startLevelListPage(context);
-              },
-              child: Text("level List"),
-            ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     showGameSettingDialog(context);
+            //   },
+            //   child: Text("game Setting dialog"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     showRewardLightDialog(context,isHideBag: true);
+            //   },
+            //   child: Text("show Reward Light"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     PageConfig.instance.startGameCompletePage(context);
+            //   },
+            //   child: Text("game complete"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     PageConfig.instance.startBrushListPage(context);
+            //   },
+            //   child: Text("start BrushList"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     PageConfig.instance.startStoryEndPage(context, 0,replace: false);
+            //   },
+            //   child: Text("game story end"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     PageConfig.instance.startLevelListPage(context);
+            //   },
+            //   child: Text("level List"),
+            // ),
             Expanded(flex: 1, child: LevelList())
           ],
         )),
@@ -148,7 +181,6 @@ class LevelList extends StatefulWidget {
 }
 
 class _LevelListState extends State<LevelList> {
-
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
@@ -159,7 +191,7 @@ class _LevelListState extends State<LevelList> {
               onTap: () async {
                 var spUtil = await SpUtil.instance;
                 spUtil.putInt(SharedPreferencesKeys.customsPass, index);
-                PageConfig.instance.startGamePage(context,selectLevel: index);
+                PageConfig.instance.startGamePage(context, selectLevel: index);
               },
               child: Container(
                 height: 50,
@@ -169,18 +201,18 @@ class _LevelListState extends State<LevelList> {
             ));
   }
 
-  Widget buildText(int index){
+  Widget buildText(int index) {
     var str;
     var data = gameNormalList[index];
-    if(data is GameProfileBean){
+    if (data is GameProfileBean) {
       str = data.answer.toString();
-    }else if(data is GameBallsBean){
+    } else if (data is GameBallsBean) {
       str = '球球 ${data.levelId}';
     }
 
     return Text(
       "level ${index + 1}  $str",
-      style: TextStyle(fontSize: 20, color: Colors.black,fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+      style: TextStyle(fontSize: 20, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
     );
   }
 }

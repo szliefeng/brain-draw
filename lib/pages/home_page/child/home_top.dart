@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
@@ -135,7 +136,7 @@ class _Light extends StatelessWidget {
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcLightBg)),
         ),
-        alignment: Alignment.center,
+        alignment: Alignment(0, 0.1),
         child: Selector<GlobalModel, int>(
           builder: (_, count, child) => Text(
             '$count',
@@ -163,11 +164,14 @@ class _Coin extends StatelessWidget {
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcCoinBg)),
         ),
-        alignment: Alignment.center,
-        child: Text(
-          '999',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
+        alignment: Alignment(0, 0.1),
+        child: Selector<PlayerModel, int>(
+          builder: (_, coin, child) => Text(
+            '$coin',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
+          ),
+          selector: (_, model) => model.coin,
         ),
       ),
     );

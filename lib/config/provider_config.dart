@@ -22,6 +22,7 @@ import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';
@@ -57,6 +58,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => PayModel()),
         ChangeNotifierProvider(create: (_) => ShowInterstitialModel()),
         ChangeNotifierProvider(create: (_) => PetModel()),
+        ChangeNotifierProvider(create: (_) => PlayerModel()),
       ],
       child: child,
     );
