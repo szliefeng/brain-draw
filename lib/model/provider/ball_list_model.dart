@@ -3,7 +3,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/material.dart';
 
 import 'game_model/game_config.dart';
@@ -34,7 +34,7 @@ class BallListModel extends ChangeNotifier {
   void clickBallsItem(int index) {
     if (index <= _customPass) {
       umengEvent(name: "home_click_balls_item",label: "${gameBallList[index].levelId}");
-      MusicPlayUtil.playButtonMusic(_context);
+      FeedbackUtil.click();
       PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: ballsMode);
     }
   }

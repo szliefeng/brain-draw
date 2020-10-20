@@ -10,7 +10,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/build_text.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 
 class HomeDetectiveLogic {
   HomeDetectiveModel _model;
@@ -116,7 +116,7 @@ class HomeDetectiveLogic {
 
   void startDetective() {
     if (_customsPass == null || !_model.showGo) return;
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
     if (_customsPass > gameDetectiveList.length - 1) {
       showPassAllDialog(_model.context);
       return;

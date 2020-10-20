@@ -4,7 +4,7 @@ import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
@@ -48,7 +48,7 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
       builder: (context, child) => Transform.translate(offset: _animation.value, child: child),
       child: GestureDetector(
         onTap: () async {
-          MusicPlayUtil.playButtonMusic(context);
+          FeedbackUtil.click();
           var bool = await showRewarded(context);
           if (bool) {
             umengEvent(name: "get_reward_label");

@@ -6,7 +6,7 @@ import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/common_top_bar.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -107,7 +107,7 @@ class _StorePageState extends State<StorePage> {
               ),
               CommonTopBar(onBack: (){
                 umengEvent(name: "store_page_close");
-                MusicPlayUtil.playButtonMusic(context);
+                FeedbackUtil.click();
                 Navigator.of(context).pop();
               }),
             ],
@@ -144,7 +144,7 @@ class StoreWidget extends StatelessWidget {
                     buyImage: isReward ? R.assetsImagesStoreAdFree : R.assetsImagesStoreAdNotLoadingBg,
                     isReward: isReward,
                     click: () async {
-                      MusicPlayUtil.playButtonMusic(context);
+                      FeedbackUtil.click();
                       var bool = await showRewarded(context);
                       if (bool) {
                         umengEvent(name: "click_store_tip_1");
@@ -167,7 +167,7 @@ class StoreWidget extends StatelessWidget {
                   buyText: model.priceTip10.isEmpty ? S.of(context).buy : model.priceTip10,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
-                    MusicPlayUtil.playButtonMusic(context);
+                    FeedbackUtil.click();
                     model.logic.paySku(PayLogic.TIP_10);
                   },
                 ),
@@ -183,7 +183,7 @@ class StoreWidget extends StatelessWidget {
                   buyText: model.priceTip20.isEmpty ? S.of(context).buy : model.priceTip20,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
-                    MusicPlayUtil.playButtonMusic(context);
+                    FeedbackUtil.click();
                     model.logic.paySku(PayLogic.TIP_20);
                   },
                 ),
@@ -199,7 +199,7 @@ class StoreWidget extends StatelessWidget {
                   buyText: model.priceTip40.isEmpty ? S.of(context).buy : model.priceTip40,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
-                    MusicPlayUtil.playButtonMusic(context);
+                    FeedbackUtil.click();
                     model.logic.paySku(PayLogic.TIP_40);
                   },
                 ),
@@ -220,7 +220,7 @@ class StoreWidget extends StatelessWidget {
                       buyImage: R.assetsImagesStoreBuy,
                       click: () {
                         umengEvent(name: "click_store_remove_ad");
-                        MusicPlayUtil.playButtonMusic(context);
+                        FeedbackUtil.click();
                         model.logic.paySku(PayLogic.SKU_REMOVE_AD);
                       },
                     ),

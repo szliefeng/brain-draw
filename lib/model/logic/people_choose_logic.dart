@@ -2,14 +2,13 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/material.dart';
 
@@ -34,7 +33,7 @@ class PeopleChooseLogic {
 
   void choosePeople(GlobalKey key, int index, AnimationController controller) {
     if (!_model.isScrolled) return;
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     _model.isScrolled = false;
     _model.refresh();
@@ -45,7 +44,7 @@ class PeopleChooseLogic {
   void arrest() {
     if (_model.chooseIndex == null) return;
     if (_scrollerTimer?.isActive ?? false) return;
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     var status = _model.chooseIndex == _model.answerIndex - 1;
 

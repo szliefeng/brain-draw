@@ -6,7 +6,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -93,7 +93,7 @@ class _TutorialStoryDialogState extends State<_TutorialStoryDialog> {
                 children: <Widget>[
                   GestureDetector(
                     onTap: () async {
-                      MusicPlayUtil.playButtonMusic(context);
+                      FeedbackUtil.click();
                       umengEvent(name: "story_tutorial_go_play");
                       ///打开故事页面 这里需要修改
                       Navigator.pop(context);
@@ -118,7 +118,7 @@ class _TutorialStoryDialogState extends State<_TutorialStoryDialog> {
                   SizedBox(width: 7),
                   GestureDetector(
                     onTap: () {
-                      MusicPlayUtil.playButtonMusic(context);
+                      FeedbackUtil.click();
                       umengEvent(name: "story_tutorial_close");
                       Navigator.of(context).pop();
                     },

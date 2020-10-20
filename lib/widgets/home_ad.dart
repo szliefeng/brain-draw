@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ad_manager_plugin/model/bean/ad_detail_local.dart';
@@ -67,10 +66,7 @@ class _HomeAdState extends State<HomeAd> with WidgetsBindingObserver, RouteAware
                 child: InkWell(
                   splashColor: Colors.transparent,
                   highlightColor: Colors.transparent,
-                  onTap: () {
-                    MusicPlayUtil.playButtonMusic(context);
-                    Provider.of<AdModel>(context, listen: false).logic.onHomeClickAd(homeAd);
-                  },
+                  onTap: () => Provider.of<AdModel>(context, listen: false).logic.onHomeClickAd(homeAd),
                   child: Container(
                     width: 98,
                     height: 153,
@@ -100,11 +96,7 @@ class _HomeAdState extends State<HomeAd> with WidgetsBindingObserver, RouteAware
                           child: Text(
                             homeAd.name,
                             textAlign: TextAlign.center,
-                            style: TextStyle(
-                                fontSize: 14,
-                                color: Color(0xff23272D),
-                                fontWeight: getFontWeight(context),
-                                fontFamily: getFamilyName(context)),
+                            style: TextStyle(fontSize: 14, color: Color(0xff23272D), fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                           ),
                         )
                       ],

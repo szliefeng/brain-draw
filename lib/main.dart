@@ -2,33 +2,30 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:adjust_sdk/adjust.dart';
-import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/config/build_config.dart';
+import 'package:bestBrain/config/provider_config.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/model/provider/settings_tool_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/routers/application.dart';
+import 'package:bestBrain/routers/routers.dart';
+import 'package:bestBrain/utils/analytics_helper.dart' as Analytics;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:fluro/fluro.dart' as fluro;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
-import 'package:fluro/fluro.dart' as fluro;
 import 'package:route_observer_mixin/route_observer_mixin.dart';
-
-import 'package:bestBrain/config/provider_config.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/routers/application.dart';
-import 'package:bestBrain/routers/routers.dart';
-import 'package:bestBrain/config/build_config.dart';
-import 'package:bestBrain/model/provider/pay_model.dart';
-import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/analytics_helper.dart' as Analytics;
 
 import 'generated/l10n.dart';
 
-void main() async{
+void main() async {
   if (inProduction) debugPrint = (String message, {int wrapWidth}) {};
   WidgetsFlutterBinding.ensureInitialized();
   if (Platform.isIOS) {
@@ -69,7 +66,6 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    MusicPlayUtil.audioPlayer?.release();
     super.dispose();
   }
 
@@ -78,11 +74,9 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
     super.didChangeAppLifecycleState(state);
     switch (state) {
       case AppLifecycleState.inactive:
-        MusicPlayUtil.audioPlayer?.pause();
         break;
       case AppLifecycleState.resumed:
         Adjust.onResume();
-        MusicPlayUtil.onResumeBackgroundMusic(context);
         //从后台切到前台
         try {
           Provider.of<PayModel>(context, listen: false).logic.updateState();
@@ -90,7 +84,6 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
         break;
       case AppLifecycleState.paused:
         Adjust.onPause();
-        MusicPlayUtil.audioPlayer?.pause();
         break;
       case AppLifecycleState.detached:
         break;
@@ -102,6 +95,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
     Provider.of<GlobalModel>(context, listen: false)..setContext(context);
     Provider.of<RemoteConfigModel>(context, listen: false)..setupRemoteConfig(context);
     Provider.of<PlayerModel>(context, listen: false).setContext(context);
+    Provider.of<SettingsToolModel>(context, listen: false).setContext(context);
 
     return Selector<GlobalModel, Locale>(
       selector: (context, model) => model.currentLocale,

@@ -6,7 +6,7 @@ import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/cupertino.dart';
 
 class DetectiveLogic {
@@ -36,7 +36,7 @@ class DetectiveLogic {
 
   void onHome() {
     if (_isComplete) return;
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     showGameSettingDialog(_model.context);
   }
@@ -72,7 +72,7 @@ class DetectiveLogic {
   }
 
   void onTryAgain(AnimationController controller) async {
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     var result = await showRewarded(_model.context);
     umengEvent(name: 'detective_try_again', map: {'level': '${_model.level + 1}'});
@@ -102,7 +102,7 @@ class DetectiveLogic {
   void onRestart(AnimationController controller) async {
     umengEvent(name: 'detective_restart', map: {'level': '${_model.level + 1}'});
 
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     _reverseAnimController(controller).then((value) {
       _model.completeStatus = CompleteStatus.NONE;

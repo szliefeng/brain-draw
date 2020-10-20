@@ -1,16 +1,14 @@
 import 'dart:ui';
 
-import 'package:audioplayers/audioplayers.dart';
-import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
+import 'package:bestBrain/model/provider/settings_tool_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
@@ -155,7 +153,7 @@ class _ContinuePlay extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () {
-        MusicPlayUtil.playButtonMusic(context);
+        FeedbackUtil.click();
         Navigator.of(context).pop();
       },
       child: Container(
@@ -182,67 +180,54 @@ class _SettingMusic extends StatefulWidget {
 class __SettingMusicState extends State<_SettingMusic> {
   @override
   Widget build(BuildContext context) {
-    return Selector<GlobalModel, bool>(
-        selector: (context, model) => model.isPlayMusic,
-        builder: (_, isPlay, child) => GestureDetector(
-              onTap: () {
-                umengEvent(name: "setting_play_music", label: "${!isPlay}");
-                Provider.of<GlobalModel>(context, listen: false).isPlayMusic = !isPlay;
-                if (!isPlay) {
-                  MusicPlayUtil.playButtonMusic2(context);
-                  MusicPlayUtil.onResumeBackgroundMusic(context);
-                } else {
-                  MusicPlayUtil.audioPlayer?.pause();
-                }
-              },
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset(
-                    isPlay ? R.assetsImagesGameSettingMusicOn : R.assetsImagesGameSettingMusicOff,
-                    width: 55,
-                    height: 55,
-                  ),
-                  SizedBox(height: 9),
-                  Text(
-                    S.of(context).setting_music,
-                    style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
-                  )
-                ],
-              ),
-            ));
+    return Selector<SettingsToolModel, bool>(
+      selector: (context, model) => model.music,
+      builder: (_, isPlay, child) => GestureDetector(
+        onTap: () => Provider.of<SettingsToolModel>(context, listen: false).logic.onMusic(),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              isPlay ? R.assetsImagesGameSettingMusicOn : R.assetsImagesGameSettingMusicOff,
+              width: 55,
+              height: 55,
+            ),
+            SizedBox(height: 9),
+            Text(
+              S.of(context).setting_music,
+              style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+            )
+          ],
+        ),
+      ),
+    );
   }
 }
 
 class _SettingVibration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<GlobalModel, bool>(
-        selector: (context, model) => model.isVibration,
-        builder: (context, isPlay, child) => GestureDetector(
-              onTap: () {
-                umengEvent(name: "setting_vibration", label: "${!isPlay}");
-                if (!isPlay) {
-                  MusicPlayUtil.onceVibration2(context);
-                }
-                Provider.of<GlobalModel>(context, listen: false).isVibration = !isPlay;
-              },
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset(
-                    isPlay ? R.assetsImagesGameSettingVibrationOn : R.assetsImagesGameSettingVibrationOff,
-                    width: 55,
-                    height: 55,
-                  ),
-                  SizedBox(height: 9),
-                  Text(
-                    S.of(context).setting_vibration,
-                    style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
-                  )
-                ],
-              ),
-            ));
+    return Selector<SettingsToolModel, bool>(
+      selector: (context, model) => model.vibrate,
+      builder: (context, isPlay, child) => GestureDetector(
+        onTap: () => Provider.of<SettingsToolModel>(context, listen: false).logic.onVibrate(),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              isPlay ? R.assetsImagesGameSettingVibrationOn : R.assetsImagesGameSettingVibrationOff,
+              width: 55,
+              height: 55,
+            ),
+            SizedBox(height: 9),
+            Text(
+              S.of(context).setting_vibration,
+              style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
@@ -254,7 +239,7 @@ class _SettingCartoon extends StatelessWidget {
         builder: (context, isPlay, child) => GestureDetector(
               onTap: () {
                 umengEvent(name: "setting_showCartoon", label: "${!isPlay}");
-                MusicPlayUtil.playButtonMusic(context);
+                FeedbackUtil.click();
                 Provider.of<GlobalModel>(context, listen: false).isShowCartoon = !isPlay;
               },
               child: Column(

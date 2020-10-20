@@ -3,7 +3,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/sign_in_bean.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/common_top_bar.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -25,7 +25,7 @@ class SignInPage extends StatelessWidget {
                 alignment: Alignment.topCenter,
                 child: CommonTopBar(
                   onBack: () {
-                    MusicPlayUtil.playButtonMusic(context);
+                    FeedbackUtil.click();
                     Navigator.pop(context);
                   },
                 )),

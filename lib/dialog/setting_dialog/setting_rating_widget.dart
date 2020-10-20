@@ -2,7 +2,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:launch_review/launch_review.dart';
@@ -15,7 +15,7 @@ class SettingRatingWidget extends StatelessWidget {
       highlightColor: Colors.transparent,
       onTap: () async {
         umengEvent(name: "setting_rating");
-        MusicPlayUtil.playButtonMusic(context);
+        FeedbackUtil.click();
         LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1519040487");
         if (!await AdjustHelper.onlyOnceSp(AdjustHelper.rating_statistical)) {
           AdjustHelper.adjustTrackEvent(AdjustHelper.rating_statistical);

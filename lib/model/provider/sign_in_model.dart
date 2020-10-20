@@ -5,7 +5,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/game_helper.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:flutter/material.dart';
 
@@ -54,7 +54,7 @@ class SignInModel extends ChangeNotifier {
   void signIn(int index, BuildContext context) async {
     var spUtil = await SpUtil.instance;
     if (signList[index].state == SignInState.stay) {
-      MusicPlayUtil.playButtonMusic(context);
+      FeedbackUtil.click();
       umengEvent(name: "sign_in_day", label: "${index + 1}");
 
       ///此时可以点击

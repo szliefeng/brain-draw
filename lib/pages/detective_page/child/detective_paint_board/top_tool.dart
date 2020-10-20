@@ -3,7 +3,7 @@ import 'package:bestBrain/model/provider/color_paint_board.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/pages/detective_page/child/detective_paint_board/tool_hide.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
@@ -64,7 +64,7 @@ class _Undo extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        MusicPlayUtil.playButtonMusic(context);
+        FeedbackUtil.click();
         Provider.of<ColorPaintBoardModel>(context, listen: false).logic.undo();
       },
       child: Padding(

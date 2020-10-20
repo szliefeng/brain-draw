@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -96,7 +96,7 @@ class _BrushLockDialogState extends State<_BrushLockDialog> {
               SizedBox(height: 24),
               GestureDetector(
                 onTap: () async {
-                  MusicPlayUtil.playButtonMusic(context);
+                  FeedbackUtil.click();
                   Navigator.of(context).pop();
                 },
                 child: Container(

@@ -4,7 +4,7 @@ import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -56,7 +56,7 @@ class _SkipDialog extends StatelessWidget {
                         child: InkWell(
                           onTap: () {
                             umengEvent(name: "click_skip_dialog_close");
-                            MusicPlayUtil.playButtonMusic(context);
+                            FeedbackUtil.click();
                             Navigator.of(context).pop();
                           },
                           child: Padding(
@@ -92,7 +92,7 @@ class _SkipDialog extends StatelessWidget {
                             ClickScaleWidget(
                               onTap: () async {
                                 umengEvent(name: "click_skip_dialog_skip");
-                                MusicPlayUtil.playButtonMusic(context);
+                                FeedbackUtil.click();
                                 skipClick();
                                 Navigator.of(context).pop();
                               },

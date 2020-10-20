@@ -2,7 +2,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/cupertino.dart';
 
 class GameStoryEndModel extends ChangeNotifier {
@@ -11,7 +11,7 @@ class GameStoryEndModel extends ChangeNotifier {
   int storyIndex;
 
   void haveEvaluation(BuildContext context, String evaluation) {
-    MusicPlayUtil.playButtonMusic(context);
+    FeedbackUtil.click();
     umengEvent(
         name: "story_evaluation",
         map: {"storyEvaluation": "${gameStoryList[storyIndex].title}/$evaluation"});
@@ -20,13 +20,13 @@ class GameStoryEndModel extends ChangeNotifier {
   }
 
   void playAgain(BuildContext context) {
-    MusicPlayUtil.playButtonMusic(context);
+    FeedbackUtil.click();
     umengEvent(name: "story_end_play_again", label: gameStoryList[storyIndex].title);
     PageConfig.instance.startGamePage(context, selectLevel: storyIndex, gameMode: storyMode, replace: true);
   }
 
   void popHome(BuildContext context) {
-    MusicPlayUtil.playButtonMusic(context);
+    FeedbackUtil.click();
     umengEvent(name: "story_end_return", label: gameStoryList[storyIndex].title);
     Navigator.of(context).pop();
   }

@@ -9,7 +9,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -197,7 +197,7 @@ class StoreNumWidget extends StatelessWidget {
       onTap: () {
         if (isClick) {
           umengEvent(name: "game_click_store");
-          MusicPlayUtil.playButtonMusic(context);
+          FeedbackUtil.click();
           if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
             return;
           }

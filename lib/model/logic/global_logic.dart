@@ -36,26 +36,6 @@ class GlobalLogic {
     _model.refresh();
   }
 
-  Future getIsPlayMusic() async {
-    var sp = await SpUtil.instance;
-    _model.isPlayMusic = sp.getBool(SharedPreferencesKeys.isPlayMusic) ?? true;
-  }
-
-  Future changePlayMusic(bool b) async {
-    var sp = await SpUtil.instance;
-    sp.putBool(SharedPreferencesKeys.isPlayMusic, b);
-  }
-
-  Future getIsVibration() async {
-    var sp = await SpUtil.instance;
-    _model.isVibration = sp.getBool(SharedPreferencesKeys.isVibration) ?? false;
-  }
-
-  Future changeVibration(bool b) async {
-    var sp = await SpUtil.instance;
-    sp.putBool(SharedPreferencesKeys.isVibration, b);
-  }
-
   Future getIsShowCartoon() async {
     var sp = await SpUtil.instance;
     var cartoon = sp.getBool(SharedPreferencesKeys.isShowCartoon);

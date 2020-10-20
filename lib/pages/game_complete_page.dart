@@ -6,7 +6,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_story_end_page.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -103,7 +103,7 @@ class GameCompletePage extends StatelessWidget {
                                   text: S.of(context).storyMode,
                                   imageBg: R.assetsImagesStoryEndSelectGreenBg,
                                   onNext: () {
-                                    MusicPlayUtil.playButtonMusic(context);
+                                    FeedbackUtil.click();
                                     umengEvent(name: "game_complete_go_story");
                                     PageConfig.instance.startGamePage(context, selectLevel: 0, gameMode: storyMode, replace: true);
                                   },

@@ -8,7 +8,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
@@ -108,7 +108,7 @@ class _RewardSuccessDialogState extends State<_RewardSuccessDialog> {
                 builder: (context, isGameToStore, child) => isGameToStore
                     ? GestureDetector(
                         onTap: () {
-                          MusicPlayUtil.playButtonMusic(context);
+                          FeedbackUtil.click();
                           Navigator.of(context).pop();
                         },
                         child: Container(
@@ -133,7 +133,7 @@ class _RewardSuccessDialogState extends State<_RewardSuccessDialog> {
                         children: <Widget>[
                           GestureDetector(
                             onTap: () async {
-                              MusicPlayUtil.playButtonMusic(context);
+                              FeedbackUtil.click();
                               var sp = await SpUtil.instance;
                               int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
                               PageConfig.instance.popToHome(context);
@@ -165,7 +165,7 @@ class _RewardSuccessDialogState extends State<_RewardSuccessDialog> {
                           SizedBox(width: 7),
                           GestureDetector(
                             onTap: () {
-                              MusicPlayUtil.playButtonMusic(context);
+                              FeedbackUtil.click();
                               Navigator.of(context).pop();
                             },
                             child: Container(

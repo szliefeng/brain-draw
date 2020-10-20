@@ -6,7 +6,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -80,7 +80,7 @@ class _TutorialDialog extends StatelessWidget {
           ClickScaleWidget(
               onTap: () async {
                 umengEvent(name: "click_tutorial_close");
-                MusicPlayUtil.playButtonMusic(context);
+                FeedbackUtil.click();
                 var spUtil = await SpUtil.instance;
                 spUtil.putBool(SharedPreferencesKeys.isFirstApp, false);
                 Navigator.of(context).pop();

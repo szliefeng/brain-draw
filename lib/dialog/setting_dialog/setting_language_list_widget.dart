@@ -2,7 +2,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/setting_dialog_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -69,7 +69,7 @@ class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
                           },
                           child: GestureDetector(
                             onTap: () {
-                              MusicPlayUtil.playButtonMusic(context);
+                              FeedbackUtil.click();
                               umengEvent(name: "select_brush", label: model.languageList[index].languageName);
                               model.changeLanguage(context, index);
                             },
@@ -97,7 +97,7 @@ class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
             ClickScaleWidget(
                 onTap: () {
                   umengEvent(name: "setting_language_back");
-                  MusicPlayUtil.playButtonMusic(context);
+                  FeedbackUtil.click();
                   model.changeShowStatus();
                 },
                 width: 44,

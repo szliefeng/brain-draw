@@ -6,7 +6,7 @@ import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
 
@@ -17,7 +17,7 @@ class HomeLogic {
 
   void onPlay() async {
     umengEvent(name: "click_play");
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     var sp = await SpUtil.instance;
     int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
@@ -45,7 +45,7 @@ class HomeLogic {
 
   void onSettings() async {
     umengEvent(name: "click_setting");
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     await _model.showInterstitialModel.showInterstitial(_model.context);
     showSettingDialog(_model.context);
@@ -53,20 +53,20 @@ class HomeLogic {
 
   void onPen() {
     umengEvent(name: "click_pen_list");
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     PageConfig.instance.startBrushListPage(_model.context);
   }
 
   void onSignIn() {
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     PageConfig.instance.startSignInPage(_model.context);
   }
 
   void onStore() {
     umengEvent(name: "home_click_store_page");
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     _model.globalModel.isGameToStore = false;
     PageConfig.instance.startStorePage(_model.context);
@@ -102,7 +102,7 @@ class HomeLogic {
   }
 
   void _startBallsPlay(BuildContext context) async {
-    MusicPlayUtil.playButtonMusic(context);
+    FeedbackUtil.click();
     PageConfig.instance.startGamePage(context, selectLevel: 0, gameMode: ballsMode);
   }
 }

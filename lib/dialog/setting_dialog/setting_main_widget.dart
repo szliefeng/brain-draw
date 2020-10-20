@@ -11,7 +11,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/setting_dialog_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
@@ -87,7 +87,7 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
               ClickScaleWidget(
                   onTap: () {
                     umengEvent(name: "setting_close");
-                    MusicPlayUtil.playButtonMusic(context);
+                    FeedbackUtil.click();
                     Navigator.of(context).pop();
                   },
                   width: 44,

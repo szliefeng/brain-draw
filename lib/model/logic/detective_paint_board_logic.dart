@@ -1,5 +1,5 @@
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 
 class DetectivePaintBoardLogic {
   DetectivePaintBoardModel _model;
@@ -7,7 +7,7 @@ class DetectivePaintBoardLogic {
   DetectivePaintBoardLogic(this._model);
 
   void onNext() {
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     _model.detectiveModel.logic.onNext();
     _model.colorPaintBoardModel.logic
@@ -17,7 +17,7 @@ class DetectivePaintBoardLogic {
   }
 
   void onDone() {
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     _model.detectiveModel.logic.onChoosePeople();
     _model.colorPaintBoardModel.logic
@@ -40,7 +40,7 @@ class DetectivePaintBoardLogic {
   }
 
   void onClear(){
-    MusicPlayUtil.playButtonMusic(_model.context);
+    FeedbackUtil.click();
 
     _model.isShowClear = false;
     _model.isPainted = false;

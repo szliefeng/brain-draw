@@ -4,12 +4,12 @@ import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/sound/bgm_mixin.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/pet_edit_back.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:route_observer_mixin/route_observer_mixin.dart';
 
 import 'child/home_bottom.dart';
 import 'child/home_bottom_pet.dart';
@@ -20,7 +20,7 @@ class HomePage extends StatefulWidget {
   _HomePageState createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> with RouteAware, RouteObserverMixin, SingleTickerProviderStateMixin {
+class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin, WidgetsBindingObserver, BgmMixin {
   AnimationController _controller;
 
   @override
@@ -30,12 +30,6 @@ class _HomePageState extends State<HomePage> with RouteAware, RouteObserverMixin
     _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
 
     Provider.of<HomeModel>(context, listen: false).setPetEditController(_controller);
-  }
-
-  @override
-  void didPopNext() {
-    //从下一个路由回来
-    Provider.of<AdMobModel>(context, listen: false)..setContext(context);
   }
 
   @override

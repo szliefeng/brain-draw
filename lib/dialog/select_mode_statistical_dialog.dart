@@ -4,7 +4,7 @@ import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -78,7 +78,7 @@ class _SelectModeDialog extends StatelessWidget {
                       splashColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () {
-                        MusicPlayUtil.playButtonMusic(context);
+                        FeedbackUtil.click();
                         umengEvent(name: "mode_select_statistical_close");
                         Navigator.of(context).pop();
                       },
@@ -115,7 +115,7 @@ class _ModeItem extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () {
-        MusicPlayUtil.playButtonMusic(context);
+        FeedbackUtil.click();
         umengEvent(name: "mode_select_statistical", label: umentTag);
         showToast(S.of(context).thanksAdvice);
         Navigator.of(context).pop();

@@ -8,7 +8,7 @@ import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -85,7 +85,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                           children: <Widget>[
                             InkWell(
                               onTap: () async {
-                                MusicPlayUtil.playButtonMusic(context);
+                                FeedbackUtil.click();
                                 var bool = await showRewarded(context);
                                 if (bool) {
                                   umengEvent(name: "click_prompt_reward");
@@ -137,7 +137,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                             InkWell(
                               onTap: () {
                                 umengEvent(name: "prompt_start_store");
-                                MusicPlayUtil.playButtonMusic(context);
+                                FeedbackUtil.click();
                                 Provider.of<GlobalModel>(context,listen: false).isGameToStore = true;
                                 Navigator.of(context).pop(false);
                                 PageConfig.instance.startStorePage(context);
@@ -175,7 +175,7 @@ class __PromptDialogState extends State<_PromptDialog> {
               ClickScaleWidget(
                   onTap: () {
                     umengEvent(name: "prompt_close");
-                    MusicPlayUtil.playButtonMusic(context);
+                    FeedbackUtil.click();
                     Navigator.of(context).pop(false);
                   },
                   width: 44,

@@ -5,7 +5,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
@@ -55,19 +55,19 @@ class StoryListModel extends ChangeNotifier {
   }
 
   void clickStoryItem(int index) async {
-    MusicPlayUtil.playButtonMusic(_context);
+    FeedbackUtil.click();
 
-    umengEvent(name: "story_list_click_index",label: "${gameStoryList[index].title}");
+    umengEvent(name: "story_list_click_index", label: "${gameStoryList[index].title}");
 
-    var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title,orElse: () => null);
+    var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title, orElse: () => null);
     if (firstWhere == null || firstWhere.schedule == 0) {
       var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle);
 
-      showTransitionAnim(_context, [gameStart], (){
-        PageConfig.instance.startGamePage(_context,selectLevel: index, gameMode: storyMode);
+      showTransitionAnim(_context, [gameStart], () {
+        PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
       });
     } else {
-      PageConfig.instance.startGamePage(_context,selectLevel: index, gameMode: storyMode);
+      PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
     }
   }
 }

@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
 import 'package:flutter_ad_manager_plugin/model/bean/ad_detail_local.dart';
 
@@ -30,6 +31,7 @@ class AdLogic {
 
   void onHomeClickAd(AdDetailLocal ad) {
     umengEvent(name: 'home_ad', label: ad.packageName);
+    FeedbackUtil.click();
     AdjustHelper.adjustTrackEvent(AdjustHelper.click_native_ad);
     AdManager.instance.clickAd(ad: ad);
   }

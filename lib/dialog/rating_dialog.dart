@@ -5,7 +5,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -68,7 +68,7 @@ class _RatingDialog extends StatelessWidget {
                                   ClickScaleWidget(
                                     onTap: () async {
                                       umengEvent(name: "rating_go_now");
-                                      MusicPlayUtil.playButtonMusic(context);
+                                      FeedbackUtil.click();
                                       if (!await AdjustHelper.onlyOnceSp(AdjustHelper.rating_statistical)) {
                                         AdjustHelper.adjustTrackEvent(AdjustHelper.rating_statistical);
                                         AdjustHelper.setOnlyOnceSp(AdjustHelper.rating_statistical);
@@ -100,7 +100,7 @@ class _RatingDialog extends StatelessWidget {
                   ClickScaleWidget(
                       onTap: () {
                         umengEvent(name: "rating_close");
-                        MusicPlayUtil.playButtonMusic(context);
+                        FeedbackUtil.click();
                         Navigator.of(context).pop();
                       },
                       width: 44,

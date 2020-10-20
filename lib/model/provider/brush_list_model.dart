@@ -5,7 +5,7 @@ import 'package:bestBrain/model/db/provider/brush_db_provider.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
@@ -106,7 +106,7 @@ class BrushListModel extends ChangeNotifier {
 
   ///点击事件
   Future clickItem(BuildContext context) async {
-    MusicPlayUtil.playButtonMusic(context);
+    FeedbackUtil.click();
     var brushBean = _list[_currentIndex];
     var status = await _getBrushStatus(brushBean);
 

@@ -7,7 +7,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/image_util.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
@@ -118,7 +118,7 @@ class _ShareDialog extends StatelessWidget {
                                 splashColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 onTap: () {
-                                  MusicPlayUtil.playButtonMusic(context);
+                                  FeedbackUtil.click();
                                   Navigator.of(context).pop();
                                 },
                                 child: Image.asset(R.assetsImagesGameBack, width: 27, height: 27)),
@@ -133,7 +133,7 @@ class _ShareDialog extends StatelessWidget {
                       width: 200,
                       height: 77,
                       onTap: () async {
-                        MusicPlayUtil.playButtonMusic(context);
+                        FeedbackUtil.click();
                         umengEvent(name: "share_image",label: umentTag);
                         await ImageUtils.shareImage(context, _paintKey);
                         Navigator.of(context).pop();

@@ -8,7 +8,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
 import 'package:bestBrain/widgets/rebound_scale_anim.dart';
@@ -98,7 +98,7 @@ class _NextLevelWidget extends StatelessWidget {
                       splashColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () {
-                        MusicPlayUtil.playButtonMusic(context);
+                        FeedbackUtil.click();
                         Provider.of<GameModel>(context, listen: false).nextLevel(ad: true);
                       },
                       child: Image.asset(R.assetsImagesNextLevel)),
@@ -209,7 +209,7 @@ class _HintWidgetState extends State<_HintWidget> {
     }
     return GestureDetector(
       onTap: () async {
-        MusicPlayUtil.playButtonMusic(context);
+        FeedbackUtil.click();
         await model.usingTips(context);
       },
       child: Selector<GameModel, Tuple3<int, int, String>>(

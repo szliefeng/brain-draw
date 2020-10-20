@@ -19,7 +19,7 @@ import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/music_play_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:flare_flutter/flare_controls.dart';
@@ -269,7 +269,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///底部清除按钮
   void onBottomClear(BuildContext context, FlareControls controls) {
-    MusicPlayUtil.playButtonMusic(context);
+    FeedbackUtil.click();
     if (_gameMode == normalMode || _gameMode == storyMode) {
       _commonLevelModel.bottomClear(context, controls);
     } else if (_gameMode == ballsMode) {
@@ -278,7 +278,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   void onShare(BuildContext context) {
-    MusicPlayUtil.playButtonMusic(context);
+    FeedbackUtil.click();
     gameDrawTipModel.cancelNoOperationTimer();
     showShareDialog(context, gameProfileBean: _gameProfile, umentTag: umentTag);
   }
@@ -286,7 +286,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///返回按钮
   void onTopBack() {
     umengEvent(name: "game_back");
-    MusicPlayUtil.playButtonMusic(context);
+    FeedbackUtil.click();
 
     if (_gameMode == normalMode || _gameMode == storyMode) {
       if (normalLevelModel.isShowTutorial) {
