@@ -10,7 +10,7 @@ class PetDecorationStyle {
 
   List<PetDecoration> decorationList;
 
-  PetDecorationStyle._({id, this.image, this.icon, this.decorationList});
+  PetDecorationStyle._({this.id, this.image, this.icon, this.decorationList});
 
   factory PetDecorationStyle.pot({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
         id: 'pot',

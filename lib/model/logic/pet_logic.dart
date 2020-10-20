@@ -50,8 +50,8 @@ class PetLogic {
     var sp = await SpUtil.instance;
 
     _model.list.forEach((style) {
-      _model.unlockIdMap[style.id] = sp.getStringList(style.id)?.map((e) => int.tryParse(e) ?? -1)?.toList() ?? [];
-      _model.selectIdMap[style.id] = sp.getInt(style.id) ?? -1;
+      _model.unlockIdMap[style.id] = sp.getStringList('unlock_${style.id}')?.map((e) => int.tryParse(e) ?? -1)?.toList() ?? [];
+      _model.selectIdMap[style.id] = sp.getInt('select_${style.id}') ?? -1;
 
       if (!_verifyValid(style.id)) _model.selectIdMap[style.id] = -1;
     });
