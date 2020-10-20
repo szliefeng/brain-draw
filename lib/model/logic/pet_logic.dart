@@ -81,13 +81,6 @@ class PetLogic {
     _unlockUse(styleId, decoration.id);
   }
 
-  void onTab(int index) {
-    if (_model.tabIndex == index) return;
-
-    _model.tabIndex = index;
-    _model.refresh();
-  }
-
   //解锁并使用
   void _unlockUse(String styleId, int decorationId) {
     if (!_model.unlockIdMap.containsKey(decorationId)) _model.unlockIdMap[styleId].add(decorationId);

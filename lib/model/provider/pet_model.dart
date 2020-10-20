@@ -13,8 +13,6 @@ class PetModel with ChangeNotifier {
 
   Map<String, int> selectIdMap;
 
-  int tabIndex = 0;
-
   PetModel() {
     logic = PetLogic(this);
   }

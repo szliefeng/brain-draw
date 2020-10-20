@@ -80,7 +80,28 @@ class HomeLogic {
     showToast('onCoin');
   }
 
-  void startBallsPlay(BuildContext context) async {
+  void onEnterPet() {
+    if(_model.isPetEditPage) return;
+
+    _model.isPetEditPage = true;
+    _model.petEditController.forward();
+  }
+
+  void onExitPet() {
+    _model.isPetEditPage = false;
+    _model.petEditController.reverse();
+  }
+
+  Future<bool> onWillPop() async {
+    if (_model.isPetEditPage) {
+      onExitPet();
+      return false;
+    }
+
+    return true;
+  }
+
+  void _startBallsPlay(BuildContext context) async {
     MusicPlayUtil.playButtonMusic(context);
     PageConfig.instance.startGamePage(context, selectLevel: 0, gameMode: ballsMode);
   }

@@ -247,6 +247,7 @@ flutter:
     - assets/images/story_end_select_bg.png
     - assets/images/sign_in_ban_bg.png
     - assets/images/setting_language_pic.png
+    - assets/images/ic_back.png
     - assets/images/setting_language_bg.png
     - assets/images/store_bg.png
     - assets/images/img_jail_bg.png

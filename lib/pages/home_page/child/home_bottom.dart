@@ -1,4 +1,7 @@
+import 'dart:math';
+
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -6,24 +9,28 @@ import 'package:provider/provider.dart';
 class HomeBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Container(
-        height: 158,
-        child: Stack(
-          children: <Widget>[
-            Align(
-              alignment: Alignment.center,
-              child: _PlayList(),
-            ),
-            Align(
-              alignment: Alignment(-0.8, 0.9),
-              child: _Ball(),
-            ),
-            Align(
-              alignment: Alignment(0.8, 0.9),
-              child: _Detective(),
-            ),
-          ],
+    return HomePetChangeAnim(
+      tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, 1)),
+      child: SafeArea(
+        child: Container(
+          height: 158,
+          margin: EdgeInsets.only(bottom: max(MediaQuery.of(context).size.height * 0.05, 26)),
+          child: Stack(
+            children: <Widget>[
+              Align(
+                alignment: Alignment.center,
+                child: _PlayList(),
+              ),
+              Align(
+                alignment: Alignment(-0.8, 0.9),
+                child: _Ball(),
+              ),
+              Align(
+                alignment: Alignment(0.8, 0.9),
+                child: _Detective(),
+              ),
+            ],
+          ),
         ),
       ),
     );

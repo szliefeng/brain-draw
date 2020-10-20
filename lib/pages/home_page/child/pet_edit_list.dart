@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
+import 'package:bestBrain/model/provider/pet_edit_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ class PetEditList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 120,
-      child: Selector<PetModel, PetDecorationStyle>(
+      child: Selector<PetEditModel, PetDecorationStyle>(
         builder: (_, petDecorationStyle, child) => ListView.builder(
           key: ObjectKey(petDecorationStyle),
           physics: BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
@@ -20,7 +21,7 @@ class PetEditList extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           itemExtent: 102.5,
         ),
-        selector: (_, model) => model.list[model.tabIndex],
+        selector: (_, model) => model.petDecorationStyle,
       ),
     );
   }

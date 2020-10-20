@@ -279,6 +279,8 @@ class R {
   static final String assetsImagesSignInBanBg = 'assets/images/sign_in_ban_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_language_pic.png)
   static final String assetsImagesSettingLanguagePic = 'assets/images/setting_language_pic.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_back.png)
+  static final String assetsImagesIcBack = 'assets/images/ic_back.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_language_bg.png)
   static final String assetsImagesSettingLanguageBg = 'assets/images/setting_language_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_bg.png)

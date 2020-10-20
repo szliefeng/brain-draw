@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
@@ -8,45 +9,59 @@ import 'package:provider/provider.dart';
 class HomeTop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
+    return Container(
+      height: 100 + MediaQuery.of(context).padding.top,
+      child: Stack(
         children: <Widget>[
-          Container(
-            height: 44,
-            margin: EdgeInsets.only(left: 11.5, right: 10, top: 6.5),
-            child: Stack(
+          Positioned(
+            top: 0,
+            left: 10.5,
+            child: HomePetChangeAnim(
+              tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, -1)),
+              child: Container(
+                margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6.5),
+                child: _Settings(),
+              ),
+            ),
+          ),
+          Positioned(
+            top: 0,
+            right: 10,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: _Settings(),
-                ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      _Light(),
-                      SizedBox(width: 10.5),
-                      _Coin(),
-                    ],
+                HomePetChangeAnim(
+                  tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, -1)),
+                  child: Container(
+                    margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 10.5),
+                    child: _Light(),
                   ),
-                )
+                ),
+                SizedBox(width: 10.5),
+                Container(
+                  margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 10.5),
+                  child: _Coin(),
+                ),
               ],
             ),
           ),
-          SizedBox(height: 7),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              _Pen(),
-              SizedBox(width: 11.5),
-              _SignIn(),
-              SizedBox(width: 11.5),
-              _Store(),
-              SizedBox(width: 13.5),
-            ],
+          Positioned(
+            right: 0,
+            top: 57 + MediaQuery.of(context).padding.top,
+            child: HomePetChangeAnim(
+              tween: Tween<Offset>(begin: Offset.zero, end: Offset(1, 0)),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  _Pen(),
+                  SizedBox(width: 11.5),
+                  _SignIn(),
+                  SizedBox(width: 11.5),
+                  _Store(),
+                  SizedBox(width: 13.5),
+                ],
+              ),
+            ),
           ),
         ],
       ),

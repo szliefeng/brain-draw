@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
+import 'package:bestBrain/model/provider/pet_edit_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
@@ -38,8 +39,8 @@ class _Item extends StatelessWidget {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: () => Provider.of<PetModel>(context, listen: false).logic.onTab(index),
-      child: Selector<PetModel, bool>(
+      onTap: () => Provider.of<PetEditModel>(context, listen: false).logic.onChangeTab(index),
+      child: Selector<PetEditModel, bool>(
         builder: (_, isSelected, child) => _TabItemContainer(
           child: Image.asset(
             petDecorationStyle.icon,
@@ -92,7 +93,10 @@ class _TabItemContainer extends StatelessWidget {
                   bottom: 0,
                   left: 2,
                   right: 2,
-                  child: Container(height: 4, color: Colors.white),
+                  child: Transform.translate(
+                    offset: Offset(0, 2),
+                    child: Container(height: 6, color: Colors.white),
+                  ),
                 ),
             ],
           ),

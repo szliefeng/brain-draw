@@ -20,6 +20,10 @@ class HomeModel extends ChangeNotifier {
 
   GlobalModel globalModel;
 
+  bool isPetEditPage = false;
+
+  AnimationController petEditController;
+
   HomeModel() {
     logic = HomeLogic(this);
   }
@@ -30,6 +34,10 @@ class HomeModel extends ChangeNotifier {
       this.showInterstitialModel = Provider.of<ShowInterstitialModel>(context, listen: false);
       this.globalModel = Provider.of<GlobalModel>(context, listen: false);
     }
+  }
+
+  void setPetEditController(AnimationController animationController){
+    this.petEditController = animationController;
   }
 
   void refresh() {
