@@ -1,6 +1,7 @@
 import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/rebound_scale_anim.dart';
@@ -101,7 +102,7 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
       height: 235,
       child: RewardLightAnimGroup(
         count: widget.count,
-        onUpdate: () => Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false),
+        onUpdate: () => Provider.of<PlayerModel>(context, listen: false).logic.addLight(1),
         onComplete: () {
           Navigator.pop(context);
 

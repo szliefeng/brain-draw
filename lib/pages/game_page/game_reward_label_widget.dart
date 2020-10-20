@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
@@ -51,7 +52,7 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
           var bool = await showRewarded(context);
           if (bool) {
             umengEvent(name: "get_reward_label");
-            Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(model.rewardCount);
+            Provider.of<PlayerModel>(context, listen: false).logic.addLight(model.rewardCount);
             model.cancel();
           }
         },

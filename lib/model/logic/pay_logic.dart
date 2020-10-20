@@ -6,6 +6,7 @@ import 'package:bestBrain/dialog/reward_success_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -134,13 +135,13 @@ class PayLogic {
 
   void _rewardConsumableState(PurchasedItem details) {
     if (details.productId == TIP_10) {
-      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(10);
+      Provider.of<PlayerModel>(_model.context, listen: false).logic.addLight(10);
       showRewardSuccessDialog(_model.context, award: 10);
     } else if (details.productId == TIP_20) {
-      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(20);
+      Provider.of<PlayerModel>(_model.context, listen: false).logic.addLight(20);
       showRewardSuccessDialog(_model.context, award: 20);
     } else if (details.productId == TIP_40) {
-      Provider.of<GlobalModel>(_model.context, listen: false).logic.increaseTipCount(40);
+      Provider.of<PlayerModel>(_model.context, listen: false).logic.addLight(40);
       showRewardSuccessDialog(_model.context, award: 40);
     }
   }

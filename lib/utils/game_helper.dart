@@ -8,6 +8,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -125,9 +126,7 @@ class GameHelper {
       builder: (_) => Center(
         child: RewardLightAnimGroup(
           count: count,
-          onUpdate: () {
-            Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1, isUpdate: false);
-          },
+          onUpdate: () => Provider.of<PlayerModel>(context, listen: false).logic.addLight(1),
           onComplete: () {
             debugPrint("onComplete");
             addLightOverlayEntry?.remove();

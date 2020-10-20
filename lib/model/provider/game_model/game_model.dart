@@ -1,12 +1,10 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/share_dialog.dart';
-import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/balls_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/common_level_model.dart';
@@ -17,6 +15,7 @@ import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart'
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/normal_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/story_level_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -324,7 +323,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       isSkip = true;
       FlutterUmplus.use(UmengFlag.skipItem, 1, 0);
     } else {
-      isSkip = await Provider.of<GlobalModel>(context, listen: false).logic.reduceTipCount(1);
+      isSkip = Provider.of<PlayerModel>(context, listen: false).logic.useLight(1);
 
       if (isSkip && hintCount == 3) {
         FlutterUmplus.use(UmengFlag.showRangeItem, 1, 1);

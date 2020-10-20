@@ -6,6 +6,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -62,11 +63,7 @@ class GameTopBarWidget extends StatelessWidget {
                   selector: (context, model) => model.customsPass,
                   builder: (context, customsPass, child) => Text(
                     S.of(context).game_level(customsPass + 1),
-                    style: TextStyle(
-                        fontSize: 23,
-                        color: Color(0xff2b2b2b),
-                        fontWeight: getFontWeight(context),
-                        fontFamily: getFamilyName(context)),
+                    style: TextStyle(fontSize: 23, color: Color(0xff2b2b2b), fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                   ),
                 ),
               ),
@@ -133,10 +130,7 @@ class __GameTopBarProgressState extends State<_GameTopBarProgress> {
                   ),
                 ),
                 AnimatedPositioned(
-                    left: value - 18 < 0 ? 0 : value - 18,
-                    top: 6,
-                    duration: Duration(milliseconds: 1500),
-                    child: Image.asset(_getProgressImage(model.customsPass), width: 24, height: 40)),
+                    left: value - 18 < 0 ? 0 : value - 18, top: 6, duration: Duration(milliseconds: 1500), child: Image.asset(_getProgressImage(model.customsPass), width: 24, height: 40)),
               ],
             ),
           );
@@ -185,9 +179,9 @@ class _GameTopBarSetting extends StatelessWidget {
       onTap: () {
         var bgBlur = true;
 
-        if(Platform.isIOS) bgBlur = model.gameMode != ballsMode;
+        if (Platform.isIOS) bgBlur = model.gameMode != ballsMode;
 
-        showGameSettingDialog(context,isBackHome: isBackHome,level: model.gameMode == normalMode ? model.customsPass : null, exitGameCall: () {
+        showGameSettingDialog(context, isBackHome: isBackHome, level: model.gameMode == normalMode ? model.customsPass : null, exitGameCall: () {
           model.onTopBack();
         }, bgBlur: bgBlur);
       },
@@ -210,52 +204,52 @@ class StoreNumWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Selector<GlobalModel, int>(
-        selector: (context, model) => model.tipCount,
-        builder: (context, count, child) => GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                if (isClick) {
-                  umengEvent(name: "game_click_store");
-                  MusicPlayUtil.playButtonMusic(context);
-                  if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
-                    return;
-                  }
-                  Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
-                  PageConfig.instance.startStorePage(context);
-                }
-              },
-              child: Padding(
-                padding: EdgeInsets.only(right: 14),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        if (isClick) {
+          umengEvent(name: "game_click_store");
+          MusicPlayUtil.playButtonMusic(context);
+          if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
+            return;
+          }
+          Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
+          PageConfig.instance.startStorePage(context);
+        }
+      },
+      child: Padding(
+        padding: EdgeInsets.only(right: 14),
+        child: Container(
+          width: 45,
+          height: 44,
+          child: Stack(
+            children: [
+              Align(
+                alignment: Alignment.bottomLeft,
+                child: Image.asset(R.assetsImagesGameLightNumPic, width: 34, height: 37),
+              ),
+              Align(
+                alignment: Alignment.topRight,
                 child: Container(
-                  width: 45,
-                  height: 44,
-                  child: Stack(
-                    children: [
-                      Align(
-                        alignment: Alignment.bottomLeft,
-                        child: Image.asset(R.assetsImagesGameLightNumPic, width: 34, height: 37),
-                      ),
-                      Align(
-                        alignment: Alignment.topRight,
-                        child: Container(
-                          width: 29,
-                          height: 15,
-                          alignment: Alignment.center,
-                          decoration:
-                              BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
-                          child: Text(
-                            "$count",
-                            textAlign: TextAlign.center,
-                            softWrap: true,
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
-                          ),
-                        ),
-                      )
-                    ],
+                  width: 29,
+                  height: 15,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
+                  child: Selector<PlayerModel, int>(
+                    builder: (_, light, child) => Text(
+                      "$light",
+                      textAlign: TextAlign.center,
+                      softWrap: true,
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
+                    ),
+                    selector: (_, model) => model.light,
                   ),
                 ),
-              ),
-            ));
+              )
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

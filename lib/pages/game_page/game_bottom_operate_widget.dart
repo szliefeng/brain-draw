@@ -5,6 +5,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -284,9 +285,9 @@ class _GameBottomAddHint extends StatelessWidget {
       child: FractionallySizedBox(
         widthFactor: 0.35,
         heightFactor: 0.35,
-        child: Selector2<GlobalModel, GameModel, bool>(
+        child: Selector2<PlayerModel, GameModel, bool>(
           selector: (context, model1, model2) =>
-              model1.tipCount == 0 &&
+              model1.light == 0 &&
               (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) &&
               model2.hintCount != 1 &&
               !model2.normalLevelModel.isShowTutorial,

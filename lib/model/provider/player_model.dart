@@ -6,6 +6,8 @@ class PlayerModel with ChangeNotifier {
 
   PlayerLogic logic;
 
+  int light = 0;
+
   int coin = 0;
 
   PlayerModel() {
@@ -16,6 +18,7 @@ class PlayerModel with ChangeNotifier {
     if (this.context == null) {
       this.context = context;
 
+      await logic.getLight();
       await logic.getCoin();
 
       refresh();

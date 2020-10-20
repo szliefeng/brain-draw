@@ -11,8 +11,6 @@ class GlobalModel with ChangeNotifier {
 
   Locale currentLocale;
 
-  int tipCount;
-
   bool _isVibration = false;
 
   bool get isVibration => _isVibration;
@@ -66,7 +64,6 @@ class GlobalModel with ChangeNotifier {
       await logic.getLanguage();
       await logic.getIsPlayMusic();
       await logic.getIsVibration();
-      await logic.initTipCount();
       refresh();
     }
   }

@@ -4,6 +4,7 @@ import 'package:bestBrain/model/logic/pay_logic.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/music_play_util.dart';
@@ -151,7 +152,7 @@ class StoreWidget extends StatelessWidget {
                       if (bool) {
                         umengEvent(name: "click_store_tip_1");
                         FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
-                        Provider.of<GlobalModel>(context, listen: false).logic.increaseTipCount(1);
+                        Provider.of<PlayerModel>(context, listen: false).logic.addLight(1);
                         Navigator.of(context).pop();
                       }
                     },

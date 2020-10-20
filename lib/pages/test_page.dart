@@ -63,13 +63,23 @@ class TestPage extends StatefulWidget {
 }
 
 class _TestPageState extends State<TestPage> {
-  TextEditingController _controller;
+  TextEditingController _lightController;
   TextEditingController _coinController;
 
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController();
+    _lightController = TextEditingController.fromValue(
+      TextEditingValue(
+        text: '${Provider.of<PlayerModel>(context, listen: false).light}',
+        selection: TextSelection.fromPosition(
+          TextPosition(
+            affinity: TextAffinity.downstream,
+            offset: '${Provider.of<PlayerModel>(context, listen: false).light}'.length,
+          ),
+        ),
+      ),
+    );
 
     _coinController = TextEditingController.fromValue(
       TextEditingValue(
@@ -93,15 +103,21 @@ class _TestPageState extends State<TestPage> {
           mainAxisSize: MainAxisSize.max,
           children: <Widget>[
             TextField(
-              controller: _controller,
+              controller: _lightController,
               keyboardType: TextInputType.number,
+              decoration: InputDecoration(labelText: '灯泡'),
             ),
             RaisedButton(
               onPressed: () async {
-                var parse = int.parse(_controller.text);
-                Provider.of<GlobalModel>(context, listen: false).tipCount = parse;
+                var light = int.parse(_lightController.text);
+                Provider.of<PlayerModel>(context, listen: false)
+                  ..light = light
+                  ..refresh();
+
                 var spUtil = await SpUtil.instance;
-                spUtil.putInt(SharedPreferencesKeys.tipCount, parse);
+                spUtil.putInt(SharedPreferencesKeys.tipCount, light);
+
+                Navigator.pop(context);
               },
               child: Text("确定"),
             ),

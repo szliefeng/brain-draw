@@ -137,13 +137,13 @@ class _Light extends StatelessWidget {
           image: DecorationImage(image: AssetImage(R.assetsImagesIcLightBg)),
         ),
         alignment: Alignment(0, 0.1),
-        child: Selector<GlobalModel, int>(
-          builder: (_, count, child) => Text(
-            '$count',
+        child: Selector<PlayerModel, int>(
+          builder: (_, light, child) => Text(
+            '$light',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
           ),
-          selector: (_, model) => model.tipCount,
+          selector: (_, model) => model.light,
         ),
       ),
     );
