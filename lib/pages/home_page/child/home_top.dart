@@ -26,20 +26,20 @@ class HomeTop extends StatelessWidget {
           ),
           Positioned(
             top: 0,
-            right: 10,
+            right: 9.5,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 HomePetChangeAnim(
                   tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, -1)),
                   child: Container(
-                    margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 10.5),
+                    margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 9.5),
                     child: _Light(),
                   ),
                 ),
-                SizedBox(width: 10.5),
+                SizedBox(width: 7.5),
                 Container(
-                  margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 10.5),
+                  margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 9.5),
                   child: _Coin(),
                 ),
               ],
@@ -124,20 +124,26 @@ class _Store extends StatelessWidget {
 class _Light extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 96,
-      height: 38,
-      padding: EdgeInsets.only(left: 30, right: 20),
-      decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(R.assetsImagesIcLightBg)),
-      ),
-      alignment: Alignment.center,
-      child: Selector<GlobalModel, int>(
-        builder: (_, count, child) => Text(
-          '$count',
-          style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onLight(),
+      child: Container(
+        width: 94,
+        height: 40,
+        padding: EdgeInsets.only(left: 28, right: 22, top: 1),
+        decoration: BoxDecoration(
+          image: DecorationImage(image: AssetImage(R.assetsImagesIcLightBg)),
         ),
-        selector: (_, model) => model.tipCount,
+        alignment: Alignment.center,
+        child: Selector<GlobalModel, int>(
+          builder: (_, count, child) => Text(
+            '$count',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
+          ),
+          selector: (_, model) => model.tipCount,
+        ),
       ),
     );
   }
@@ -146,17 +152,23 @@ class _Light extends StatelessWidget {
 class _Coin extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 92,
-      height: 32,
-      padding: EdgeInsets.only(left: 32, right: 20),
-      decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(R.assetsImagesIcCoinBg)),
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        '999',
-        style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onCoin(),
+      child: Container(
+        width: 94,
+        height: 40,
+        padding: EdgeInsets.only(left: 30, right: 20, top: 1),
+        decoration: BoxDecoration(
+          image: DecorationImage(image: AssetImage(R.assetsImagesIcCoinBg)),
+        ),
+        alignment: Alignment.center,
+        child: Text(
+          '999',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
+        ),
       ),
     );
   }

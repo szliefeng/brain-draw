@@ -1,9 +1,9 @@
 import 'package:bestBrain/model/provider/pet_edit_model.dart';
 import 'package:bestBrain/pages/home_page/child/pet_edit_list.dart';
 import 'package:bestBrain/pages/home_page/child/pet_edit_tab.dart';
+import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
 
 class PetBottomEdit extends StatelessWidget {
@@ -16,6 +16,7 @@ class PetBottomEdit extends StatelessWidget {
           alignment: Alignment.centerRight,
           child: _Close(),
         ),
+        SizedBox(height: 2),
         PetEditTab(),
         Container(
           color: Colors.white,
@@ -40,19 +41,13 @@ class _Close extends StatelessWidget {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: ()=> Provider.of<PetEditModel>(context, listen: false).logic.onCloseEdit(),
-      child: Container(
-        width: 30,
-        height: 30,
-        margin: EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-          border: Border.all(width: 2),
-          color: HexColor('#F0504D'),
-        ),
-        child: Icon(
-          Icons.close,
-          color: Colors.white,
+      onTap: () => Provider.of<PetEditModel>(context, listen: false).logic.onCloseEdit(),
+      child: Padding(
+        padding: EdgeInsets.all(6.5),
+
+        child: Image.asset(
+          R.assetsImagesIcPetEditClose,
+          width: 31,
         ),
       ),
     );

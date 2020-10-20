@@ -12,6 +12,23 @@ class HomePetChangeAnim extends StatelessWidget {
   Widget build(BuildContext context) {
     var controller = Provider.of<HomeModel>(context, listen: false).petEditController;
 
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (_, child) {
+        if(tween.begin == Offset.zero && controller.isCompleted){
+          return SizedBox.shrink();
+        }else if(tween.end == Offset.zero && controller.isDismissed){
+          return SizedBox.shrink();
+        }
+
+        return SlideTransition(
+          position: CurvedAnimation(parent: controller, curve: Curves.ease).drive(tween),
+          child: child,
+        );
+      },
+      child: child,
+    );
+
     return SlideTransition(
       position: CurvedAnimation(parent: controller, curve: Curves.ease).drive(tween),
       child: child,

@@ -119,6 +119,7 @@ flutter:
     - assets/images/detective_try_again.png
     - assets/images/ic_body.png
     - assets/images/home_center_top_bar_pen.png
+    - assets/images/ic_pet_edit_close.png
     - assets/images/brush_2.png
     - assets/images/game_back.png
     - assets/images/game_top_bar_life_progress.png
