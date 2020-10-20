@@ -28,6 +28,8 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
+  Timer _timer;
+
   Future _recordUserSplash() async {
     if (!await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.userSplash)) {
       umengEvent(name: "user_splash");
@@ -43,40 +45,36 @@ class _SplashPageState extends State<SplashPage> {
     DataDbManager().init();
     UserDbManager().init();
     MusicPlayUtil.init(context);
+
     ///初始化firebase通知
     FirebaseMessageHelper.instance;
 
-    Future.delayed(Duration(milliseconds: 2500), () async {
+    _timer = Timer(const Duration(milliseconds: 2500), () async {
       await _recordUserSplash();
       await StatisticalOneDayUtils.instance.enterApp();
 
       var spUtil = await SpUtil.instance;
-      var isFirstApp = spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false;
+      var isFirstApp = spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true;
+      var isSignInToday = await checkSignInToday();
+
+      PageConfig.instance.startHomePage(context, replace: true);
 
       if (isFirstApp) {
-        var bool = await checkSignInToday();
-        if (bool) {
-          PageConfig.instance.startSignInPage(context, isBackHome: "true");
-        } else {
-          PageConfig.instance.startHomePage(context);
-        }
-      } else {
-        int customsPass = spUtil.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-        if (customsPass >= gameNormalList.length) {
-          ///表示已通关
-          PageConfig.instance.startGameCompletePage(context);
-        } else {
-          PageConfig.instance.startGamePage(context, isStartHome: "true", selectLevel: 0);
-        }
+        PageConfig.instance.startGamePage(context, selectLevel: 0);
+      } else if (isSignInToday) {
+        PageConfig.instance.startSignInPage(context);
       }
     });
   }
 
   @override
-  Widget build(BuildContext context) {
-    Provider.of<PayModel>(context, listen: false).setContext(context);
-    Provider.of<AdMobModel>(context, listen: false).setContext(context);
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
+  @override
+  Widget build(BuildContext context) {
     return WillPopScope(
         onWillPop: () async {
           return false;
@@ -98,11 +96,7 @@ class _SplashPageState extends State<SplashPage> {
                   children: [
                     Text(
                       S.of(context).app_name,
-                      style: TextStyle(
-                          fontSize: 20,
-                          color: Colors.black,
-                          fontWeight: getFontWeight(context),
-                          fontFamily: getFamilyName(context)),
+                      style: TextStyle(fontSize: 20, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                     ),
                     SizedBox(height: 5),
                     Text(

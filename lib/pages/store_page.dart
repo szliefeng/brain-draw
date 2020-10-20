@@ -2,7 +2,6 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/logic/pay_logic.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -24,8 +23,6 @@ class _StorePageState extends State<StorePage> {
 
   @override
   Widget build(BuildContext context) {
-    Provider.of<PayModel>(context, listen: false).bindContext(context);
-
     return Scaffold(
         backgroundColor: Color(0xfff1f1f1),
         body: SafeArea(

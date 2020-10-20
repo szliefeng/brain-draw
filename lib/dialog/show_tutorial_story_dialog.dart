@@ -13,13 +13,13 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-Future showTutorialStoryDialog(BuildContext context, {String isStartHome, int storyIndex = 0}) {
+Future showTutorialStoryDialog(BuildContext context, {int storyIndex = 0}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_tutorial_story",
     context: context,
     builder: (context) => WillPopScope(
-      child: _TutorialStoryDialog(storyIndex,isStartHome),
+      child: _TutorialStoryDialog(storyIndex),
       onWillPop: () async => false,
     ),
   );
@@ -31,9 +31,7 @@ const String _clipPathBg =
 class _TutorialStoryDialog extends StatefulWidget {
   final int storyIndex;
 
-  final String isStartHome;
-
-  _TutorialStoryDialog(this.storyIndex,this.isStartHome);
+  _TutorialStoryDialog(this.storyIndex);
 
   @override
   _TutorialStoryDialogState createState() => _TutorialStoryDialogState();
@@ -97,8 +95,8 @@ class _TutorialStoryDialogState extends State<_TutorialStoryDialog> {
                     onTap: () async {
                       MusicPlayUtil.playButtonMusic(context);
                       umengEvent(name: "story_tutorial_go_play");
-                      Navigator.of(context).pop();
-                      PageConfig.instance.startHomePage(context, initPage: 1);
+                      ///打开故事页面 这里需要修改
+                      Navigator.pop(context);
                     },
                     child: Container(
                       width: 140,

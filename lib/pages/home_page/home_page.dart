@@ -16,10 +16,6 @@ import 'child/home_bottom_pet.dart';
 import 'child/home_top.dart';
 
 class HomePage extends StatefulWidget {
-  final int initPage;
-
-  HomePage({this.initPage});
-
   @override
   _HomePageState createState() => _HomePageState();
 }
@@ -50,9 +46,9 @@ class _HomePageState extends State<HomePage> with RouteAware, RouteObserverMixin
 
   @override
   Widget build(BuildContext context) {
-    Provider.of<HomeModel>(context, listen: false).setContext(context);
-    Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
+    Provider.of<PayModel>(context, listen: false).setContext(context);
+    Provider.of<HomeModel>(context, listen: false).setContext(context);
     Provider.of<PetModel>(context, listen: false).setContext(context);
 
     return WillPopScope(

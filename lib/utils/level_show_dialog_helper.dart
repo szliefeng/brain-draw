@@ -82,7 +82,7 @@ class LevelShowDialogHelper {
   ///在第一关的时候去显示引导弹窗
   static Future firstShowTutorialDialog(BuildContext context, int customsPass, Timer timer, VoidCallback onNext) async {
     var spUtil = await SpUtil.instance;
-    if (!(spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? false)) {
+    if (spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true) {
       if (customsPass == 0) {
         timer = Timer(Duration(milliseconds: 1000), () async {
           umengEvent(name: "show_tutorial_dialog");
@@ -130,10 +130,10 @@ class LevelShowDialogHelper {
     }
   }
 
-  static Future level5showTutorialDialog(bool openStory, String isStartHome, BuildContext context) async {
+  static Future level5showTutorialDialog(bool openStory, BuildContext context) async {
     if (openStory && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog)) {
       umengEvent(name: "show_tutorial_story_dialog");
-      await showTutorialStoryDialog(context, isStartHome: isStartHome);
+      await showTutorialStoryDialog(context);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog);
     }
   }

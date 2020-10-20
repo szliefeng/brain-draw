@@ -136,12 +136,13 @@ class _RewardSuccessDialogState extends State<_RewardSuccessDialog> {
                               MusicPlayUtil.playButtonMusic(context);
                               var sp = await SpUtil.instance;
                               int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-                              Navigator.of(context).pop();
+                              PageConfig.instance.popToHome(context);
+
                               if (customsPass >= gameNormalList.length) {
                                 ///表示已通关
                                 PageConfig.instance.startGameCompletePage(context);
                               } else {
-                                PageConfig.instance.startGamePage(context,isStartHome: "true");
+                                PageConfig.instance.startGamePage(context);
                               }
                             },
                             child: Container(

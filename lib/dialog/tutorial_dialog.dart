@@ -82,7 +82,7 @@ class _TutorialDialog extends StatelessWidget {
                 umengEvent(name: "click_tutorial_close");
                 MusicPlayUtil.playButtonMusic(context);
                 var spUtil = await SpUtil.instance;
-                spUtil.putBool(SharedPreferencesKeys.isFirstApp, true);
+                spUtil.putBool(SharedPreferencesKeys.isFirstApp, false);
                 Navigator.of(context).pop();
               },
               scale: 0.9,

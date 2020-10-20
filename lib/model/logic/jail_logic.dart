@@ -11,7 +11,7 @@ class JailLogic {
   void onHome() {
     MusicPlayUtil.playButtonMusic(_model.context);
 
-    showGameSettingDialog(_model.context, exitGameCall: () {});
+    showGameSettingDialog(_model.context);
   }
 
   void onNextCase() {

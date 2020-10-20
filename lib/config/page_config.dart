@@ -25,15 +25,17 @@ class PageConfig {
 
   PageConfig._internal();
 
-  Future startHomePage(BuildContext context, {int initPage = 0}) {
-    return Application.router.navigateTo(context, '${Routes.home}?initPage=${Uri.encodeComponent("$initPage")}', clearStack: true);
+  Future startHomePage(BuildContext context, {bool replace = false}) {
+    return Application.router.navigateTo(context, '${Routes.home}', replace: replace);
   }
 
-  Future startGamePage(BuildContext context, {String isStartHome = "false", int selectLevel, int startGameMode, int gameMode = normalMode, bool replace = false}) {
+  Future startGamePage(BuildContext context, {int selectLevel, int startGameMode, int gameMode = normalMode, bool replace = false}) {
     startGameMode ??= gameMode;
-    return Application.router.navigateTo(context,
-        '${Routes.game}?isBackHome=${Uri.encodeComponent(isStartHome)}&&level=${Uri.encodeComponent('$selectLevel')}&&startGameMode=$startGameMode&&gameMode=${Uri.encodeComponent('$gameMode')}',
-        replace: replace);
+    return Application.router.navigateTo(
+      context,
+      '${Routes.game}?level=${Uri.encodeComponent('$selectLevel')}&&startGameMode=$startGameMode&&gameMode=${Uri.encodeComponent('$gameMode')}',
+      replace: replace,
+    );
   }
 
   Future startGameCompletePage(BuildContext context, {bool replace = false, int gameModel = normalMode}) {
@@ -44,8 +46,8 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.store}');
   }
 
-  Future startSignInPage(BuildContext context, {String isBackHome = "false"}) {
-    return Application.router.navigateTo(context, '${Routes.signIn}?isBackHome=${Uri.encodeComponent(isBackHome)}');
+  Future startSignInPage(BuildContext context) {
+    return Application.router.navigateTo(context, '${Routes.signIn}');
   }
 
   Future startLevelListPage(BuildContext context) {
@@ -94,9 +96,10 @@ class PageConfig {
     @required String nextTaskDesc,
     String nextPhotoImage,
   }) {
-    var params = 'currentTaskTitle=${Uri.encodeComponent(currentTaskTitle)}&&currentTaskDesc=${Uri.encodeComponent(currentTaskDesc)}&&currentPhotoImage=${Uri.encodeComponent(currentPhotoImage ?? '')}&&nextTaskTitle=${Uri.encodeComponent(nextTaskTitle)}&&nextTaskDesc=${Uri.encodeComponent(nextTaskDesc)}&&nextPhotoImage=${Uri.encodeComponent(nextPhotoImage ?? '')}';
+    var params =
+        'currentTaskTitle=${Uri.encodeComponent(currentTaskTitle)}&&currentTaskDesc=${Uri.encodeComponent(currentTaskDesc)}&&currentPhotoImage=${Uri.encodeComponent(currentPhotoImage ?? '')}&&nextTaskTitle=${Uri.encodeComponent(nextTaskTitle)}&&nextTaskDesc=${Uri.encodeComponent(nextTaskDesc)}&&nextPhotoImage=${Uri.encodeComponent(nextPhotoImage ?? '')}';
 
-    if(currentPeopleSvgPath != null) params += '&&currentPeopleSvgPath=${Uri.encodeComponent(json.encode(currentPeopleSvgPath.toJson()))}';
+    if (currentPeopleSvgPath != null) params += '&&currentPeopleSvgPath=${Uri.encodeComponent(json.encode(currentPeopleSvgPath.toJson()))}';
 
     return Application.router.navigateTo(
       context,
@@ -107,5 +110,9 @@ class PageConfig {
 
   Future startTestDetectivePage(BuildContext context) {
     return Application.router.navigateTo(context, '${Routes.testDetective}');
+  }
+
+  void popToHome(BuildContext context) {
+    Navigator.popUntil(context, ModalRoute.withName(Routes.home));
   }
 }

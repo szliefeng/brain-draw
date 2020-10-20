@@ -38,7 +38,7 @@ class DetectiveLogic {
     if (_isComplete) return;
     MusicPlayUtil.playButtonMusic(_model.context);
 
-    showGameSettingDialog(_model.context, exitGameCall: () {});
+    showGameSettingDialog(_model.context);
   }
 
   void onNext() {

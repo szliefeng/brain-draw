@@ -27,14 +27,14 @@ class Routes {
       return;
     });
     router.define(root, handler: splashHandle);
-    router.define(splash, handler: splashHandle, transitionType: fluro.TransitionType.material);
-    router.define(home, handler: homeHandler, transitionType: fluro.TransitionType.material);
+    router.define(splash, handler: splashHandle, transitionType: fluro.TransitionType.fadeIn);
+    router.define(home, handler: homeHandler, transitionType: fluro.TransitionType.fadeIn);
     router.define(game, handler: gameHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(store, handler: storeHandler, transitionType: fluro.TransitionType.cupertino);
-    router.define(signIn, handler: signInHandler, transitionType: fluro.TransitionType.material);
+    router.define(signIn, handler: signInHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(gameComplete, handler: gameCompleteHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(html, handler: htmlHandler, transitionType: fluro.TransitionType.cupertino);
-    router.define(levelList, handler: levelListHandler, transitionType: fluro.TransitionType.material);
+    router.define(levelList, handler: levelListHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(test, handler: testHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(storyEnd, handler:storyEndHandle,transitionType: fluro.TransitionType.cupertino);
     router.define(testBalls, handler: testBallsHandle, transitionType: fluro.TransitionType.cupertino);

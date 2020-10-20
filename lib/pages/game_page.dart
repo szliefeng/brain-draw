@@ -31,10 +31,6 @@ import 'game_page/game_hint_change_widget.dart';
 import 'game_page/game_level_title_widget.dart';
 
 class GamePage extends StatefulWidget {
-  final String isBackHome;
-
-  GamePage({this.isBackHome});
-
   @override
   _GamePageState createState() => _GamePageState();
 }
@@ -55,12 +51,6 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    Provider.of<PayModel>(context, listen: false).bindContext(context);
-    Provider.of<GameModel>(context, listen: false).isStartHome = widget.isBackHome;
-    Provider.of<AdMobModel>(context,listen: false)..setContext(context);
-
-    debugPrint("GamePage build");
-
     return WillPopScope(
       onWillPop: () async {
         return false;
@@ -68,17 +58,13 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
       child: Scaffold(
         resizeToAvoidBottomPadding: false,
         backgroundColor: Color(0xffF1F1F1),
-        body: _BrainDrawMainWidget(isBackHome: widget.isBackHome),
+        body: _BrainDrawMainWidget(),
       ),
     );
   }
 }
 
 class _BrainDrawMainWidget extends StatefulWidget {
-  final String isBackHome;
-
-  _BrainDrawMainWidget({this.isBackHome});
-
   @override
   __BrainDrawMainWidgetState createState() => __BrainDrawMainWidgetState();
 }
@@ -88,8 +74,6 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
 
   @override
   Widget build(BuildContext context) {
-    debugPrint("_BrainDrawMainWidget build");
-
     var operateWidget = Stack(
       key: _globalKey,
       children: <Widget>[
@@ -108,7 +92,7 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
             )),
         Align(
           alignment: Alignment.topCenter,
-          child: GameTopBarWidget(widget.isBackHome),
+          child: GameTopBarWidget(),
         ),
         Positioned(
           left: -38,

@@ -15,8 +15,6 @@ class SignInModel extends ChangeNotifier {
 
   int get curSignInIndex => _curSignInIndex;
 
-  String isBackHome;
-
   final List<SignInBean> signList = [
     SignInBean(awardNum: 1),
     SignInBean(),
@@ -65,13 +63,11 @@ class SignInModel extends ChangeNotifier {
       spUtil.putInt(SharedPreferencesKeys.signInTime, nowTime);
       notifyListeners();
 
-      showRewardLightDialog(context, count: signList[index].awardNum, onNext: () {
-        if (isBackHome == "true") {
-          PageConfig.instance.startHomePage(context);
-        } else {
-          Navigator.of(context).pop();
-        }
-      });
+      showRewardLightDialog(
+        context,
+        count: signList[index].awardNum,
+        onNext: () => Navigator.pop(context),
+      );
     }
   }
 }

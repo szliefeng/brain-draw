@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:bestBrain/config/provider_config.dart';
-import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/pages/brush_list_page.dart';
 import 'package:bestBrain/pages/detective_change_task_page/detective_change_task_page.dart';
@@ -25,15 +24,13 @@ var splashHandle = Handler(handlerFunc: (context, params) => SplashPage());
 
 var homeHandler = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getHome(
-    child: HomePage(
-      initPage: int.tryParse(params['initPage']?.first),
-    ),
+    child: HomePage(),
   ),
 );
 
 var gameHandler = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getGame(
-    child: GamePage(isBackHome: params['isBackHome']?.first),
+    child: GamePage(),
     level: int.tryParse(params['level']?.first),
     gameMode: int.tryParse(params['gameMode']?.first),
     startGameMode: int.tryParse(params['startGameMode']?.first),
@@ -48,7 +45,11 @@ var gameCompleteHandler = Handler(
 
 var storeHandler = Handler(handlerFunc: (context, params) => StorePage());
 
-var signInHandler = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getSignIn(child: SignInPage(isBackHome: params['isBackHome']?.first)));
+var signInHandler = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getSignIn(
+    child: SignInPage(),
+  ),
+);
 
 var htmlHandler = Handler(
   handlerFunc: (context, params) => HtmlPage(title: params['title']?.first, path: params['path']?.first),

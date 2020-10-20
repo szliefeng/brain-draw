@@ -2,6 +2,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
+import 'package:bestBrain/dialog/reward_success_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/show_tutorial_story_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
@@ -147,42 +148,50 @@ class _TestPageState extends State<TestPage> {
               },
               child: Text("确定"),
             ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     showGameSettingDialog(context);
-            //   },
-            //   child: Text("game Setting dialog"),
-            // ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     showRewardLightDialog(context,isHideBag: true);
-            //   },
-            //   child: Text("show Reward Light"),
-            // ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     PageConfig.instance.startGameCompletePage(context);
-            //   },
-            //   child: Text("game complete"),
-            // ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     PageConfig.instance.startBrushListPage(context);
-            //   },
-            //   child: Text("start BrushList"),
-            // ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     PageConfig.instance.startStoryEndPage(context, 0,replace: false);
-            //   },
-            //   child: Text("game story end"),
-            // ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     PageConfig.instance.startLevelListPage(context);
-            //   },
-            //   child: Text("level List"),
-            // ),
+
+            RaisedButton(
+              onPressed: () async {
+                showGameSettingDialog(context);
+              },
+              child: Text("game Setting dialog"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                showRewardLightDialog(context,isHideBag: true);
+              },
+              child: Text("show Reward Light"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                PageConfig.instance.startGameCompletePage(context, replace: true);
+              },
+              child: Text("game complete"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                PageConfig.instance.startBrushListPage(context);
+              },
+              child: Text("start BrushList"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                PageConfig.instance.startStoryEndPage(context, 0,replace: true);
+              },
+              child: Text("game story end"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                PageConfig.instance.startLevelListPage(context);
+              },
+              child: Text("level List"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                showRewardSuccessDialog(context);
+              },
+              child: Text("showRewardSuccessDialog"),
+            ),
+
             Expanded(flex: 1, child: LevelList())
           ],
         )),

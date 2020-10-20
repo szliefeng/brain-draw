@@ -16,10 +16,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class GameTopBarWidget extends StatelessWidget {
-  final String isBackHome;
-
-  GameTopBarWidget(this.isBackHome);
-
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
@@ -36,9 +32,7 @@ class GameTopBarWidget extends StatelessWidget {
                   if (!isShowCartoon)
                     Align(
                       alignment: Alignment(0.0, -0.20),
-                      child: _GameTopBarSetting(
-                        isBackHome: isBackHome,
-                      ),
+                      child: _GameTopBarSetting(),
                     ),
                   SizedBox(
                     width: 16,
@@ -47,9 +41,7 @@ class GameTopBarWidget extends StatelessWidget {
                   if (isShowCartoon)
                     Align(
                       alignment: Alignment(0.0, -0.20),
-                      child: _GameTopBarSetting(
-                        isBackHome: isBackHome,
-                      ),
+                      child: _GameTopBarSetting(),
                     ),
                   SizedBox(width: 16),
                   Align(alignment: Alignment(0.0, -0.55), child: StoreNumWidget(isClick: true)),
@@ -166,10 +158,6 @@ class GameTopBarCartoon extends StatelessWidget {
 }
 
 class _GameTopBarSetting extends StatelessWidget {
-  final String isBackHome;
-
-  const _GameTopBarSetting({this.isBackHome});
-
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
@@ -181,7 +169,7 @@ class _GameTopBarSetting extends StatelessWidget {
 
         if (Platform.isIOS) bgBlur = model.gameMode != ballsMode;
 
-        showGameSettingDialog(context, isBackHome: isBackHome, level: model.gameMode == normalMode ? model.customsPass : null, exitGameCall: () {
+        showGameSettingDialog(context, level: model.gameMode == normalMode ? model.customsPass : null, exitGameCall: () {
           model.onTopBack();
         }, bgBlur: bgBlur);
       },

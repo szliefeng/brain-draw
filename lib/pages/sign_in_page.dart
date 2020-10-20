@@ -11,23 +11,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class SignInPage extends StatelessWidget {
-
-  final String isBackHome;
-
-  SignInPage({this.isBackHome});
-
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<SignInModel>(context,listen: false);
-    model.isBackHome = isBackHome;
-
-    return WillPopScope(
-      onWillPop: () async {
-        return false;
-      },
-      child: Scaffold(
-        backgroundColor: Colors.white,
-          body: SafeArea(
+    return Scaffold(
+      backgroundColor: Colors.white,
+      resizeToAvoidBottomPadding: false,
+      body: SafeArea(
         child: Stack(
           fit: StackFit.expand,
           children: <Widget>[
@@ -37,17 +26,13 @@ class SignInPage extends StatelessWidget {
                 child: CommonTopBar(
                   onBack: () {
                     MusicPlayUtil.playButtonMusic(context);
-                    if(model.isBackHome == "true"){
-                      PageConfig.instance.startHomePage(context);
-                    }else{
-                      Navigator.of(context).pop();
-                    }
+                    Navigator.pop(context);
                   },
                 )),
             Align(alignment: Alignment.center, child: SignInWidget()),
           ],
         ),
-      )),
+      ),
     );
   }
 }
@@ -100,8 +85,7 @@ class SignInGridWidget extends StatelessWidget {
             shrinkWrap: true,
             itemCount: 6,
             physics: ClampingScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3, crossAxisSpacing: 8, mainAxisSpacing: 14, childAspectRatio: 100 / 126),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 8, mainAxisSpacing: 14, childAspectRatio: 100 / 126),
             itemBuilder: (context, index) => InkWell(
                 splashColor: Colors.transparent,
                 highlightColor: Colors.transparent,
@@ -209,10 +193,7 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
         ),
         Align(
           alignment: Alignment(0.0, 0.92),
-          child: Container(
-              height: signBean.state == SignInState.signIn ? 50 : 40,
-              alignment: Alignment.center,
-              child: _signInBottomWidget(signBean.state)),
+          child: Container(height: signBean.state == SignInState.signIn ? 50 : 40, alignment: Alignment.center, child: _signInBottomWidget(signBean.state)),
         )
       ],
     );
@@ -259,12 +240,7 @@ class SignInSevenDayWidget extends StatelessWidget {
         aspectRatio: 332 / 136,
         child: Stack(
           children: <Widget>[
-            Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 10,
-                child: Image.asset(_signInBg(signInBean.state), fit: BoxFit.contain)),
+            Positioned(top: 0, left: 0, right: 0, bottom: 10, child: Image.asset(_signInBg(signInBean.state), fit: BoxFit.contain)),
             Align(
               alignment: Alignment.topCenter,
               child: Container(
@@ -278,16 +254,11 @@ class SignInSevenDayWidget extends StatelessWidget {
             ),
             Align(
               alignment: Alignment(signInBean.state == SignInState.signIn ? 0.06 : 0.0, 0.3),
-              child: Image.asset(_signInGift(signInBean.state),
-                  width: signInBean.state == SignInState.signIn ? 78 : 59,
-                  height: signInBean.state == SignInState.signIn ? 73 : 71,
-                  fit: BoxFit.contain),
+              child: Image.asset(_signInGift(signInBean.state), width: signInBean.state == SignInState.signIn ? 78 : 59, height: signInBean.state == SignInState.signIn ? 73 : 71, fit: BoxFit.contain),
             ),
             Align(
               alignment: Alignment(0.55, 1.0),
-              child: Visibility(
-                  visible: signInBean.state == SignInState.signIn ? true : false,
-                  child: Image.asset(R.assetsImagesSignInObtainTick, width: 60, height: 46, fit: BoxFit.contain)),
+              child: Visibility(visible: signInBean.state == SignInState.signIn ? true : false, child: Image.asset(R.assetsImagesSignInObtainTick, width: 60, height: 46, fit: BoxFit.contain)),
             )
           ],
         ),
