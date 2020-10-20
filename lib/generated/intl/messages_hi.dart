@@ -1,0 +1,183 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a hi locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'hi';
+
+  static m0(count) => "इस स्तर को छोड़ने के लिए {गिनती} सहारा लेता है";
+
+  static m1(app_name, permission_name) => "फ़ोन सेटिंग में \"${app_name}\" ढूंढें और ${permission_name} खोलें";
+
+  static m2(permission_name) => "इस सुविधा के लिए ${permission_name} की आवश्यकता है";
+
+  static m3(level) => "स्तर ${level}";
+
+  static m4(price) => "3 दिन मुफ्त, फिर ${price} / 1 वर्ष, आप किसी भी समय सदस्यता रद्द कर सकते हैं";
+
+  static m5(index) => "${index} दिन";
+
+  static m6(price) => "1 महीने {मूल्य}";
+
+  static m7(price) => "3 दिन मुफ्त, 1 महीने के बाद ${price}";
+
+  static m8(price) => "${price}";
+
+  static m9(price) => "1 सप्ताह {मूल्य}";
+
+  static m10(price) => "3 दिन मुफ़्त, फिर ${price} हर हफ्ते";
+
+  static m11(price) => "1 वर्ष ${price}";
+
+  static m12(price) => "3 दिन मुफ्त, 1 साल के बाद ${price}";
+
+  static m13(label) => "आपने ${label} के उपयोगकर्ता को हराया!";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static _notInlinedMessages(_) => <String, Function> {
+    "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("यह गलत हो सकता है"),
+    "OK" : MessageLookupByLibrary.simpleMessage("ठीक"),
+    "PoorLittle" : MessageLookupByLibrary.simpleMessage("गरीब"),
+    "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("विज्ञापन निकालें"),
+    "Success" : MessageLookupByLibrary.simpleMessage("सफलता"),
+    "Takes1PropsToSkipLevel" : m0,
+    "ad_not_ready" : MessageLookupByLibrary.simpleMessage("विज्ञापन अभी तक तैयार नहीं है"),
+    "almostRight" : MessageLookupByLibrary.simpleMessage("यह करीब हो सकता है"),
+    "already_owned" : MessageLookupByLibrary.simpleMessage("पहले से ही स्वामित्व में"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("ब्रेन ड्रॉ"),
+    "area_limit" : MessageLookupByLibrary.simpleMessage("ड्राइंग क्षेत्र को सीमित करें"),
+    "area_not_limit" : MessageLookupByLibrary.simpleMessage("असीमित ड्राइंग क्षेत्र"),
+    "backHome" : MessageLookupByLibrary.simpleMessage("होम पेज पर वापस जाएं"),
+    "ball" : MessageLookupByLibrary.simpleMessage("गेंद"),
+    "bingo" : MessageLookupByLibrary.simpleMessage("यह सही है!"),
+    "buy" : MessageLookupByLibrary.simpleMessage("खरीदें"),
+    "canPassABarrier" : MessageLookupByLibrary.simpleMessage("कैन पासबैरियर"),
+    "cartoon" : MessageLookupByLibrary.simpleMessage("कार्टून"),
+    "connect_store_error_android" : MessageLookupByLibrary.simpleMessage("Google Play Store से कनेक्ट नहीं किया जा सकता"),
+    "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("iTunes स्टोर से कनेक्ट करने में असमर्थ"),
+    "continueToPlay" : MessageLookupByLibrary.simpleMessage("गेम जारी रखें"),
+    "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("सही है, लेकिन स्थान गलत है!"),
+    "deficiency" : MessageLookupByLibrary.simpleMessage("गुम"),
+    "developing" : MessageLookupByLibrary.simpleMessage("विकास"),
+    "dialog_permission_content" : m1,
+    "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("अभी नहीं"),
+    "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("सेटिंग खोलें"),
+    "dialog_permission_title" : m2,
+    "doYouLikeStoriesLikeThisWeNeedToDo" : MessageLookupByLibrary.simpleMessage("क्या हमें एक अगली कड़ी की आवश्यकता है?"),
+    "double_pop_tip" : MessageLookupByLibrary.simpleMessage("कृपया फिर से आवेदन से बाहर निकलें"),
+    "draw" : MessageLookupByLibrary.simpleMessage("ड्रा"),
+    "drawIt" : MessageLookupByLibrary.simpleMessage("ड्रा इट"),
+    "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("संदिग्ध को ड्रा करें"),
+    "equipment" : MessageLookupByLibrary.simpleMessage("उपकरण"),
+    "equipped" : MessageLookupByLibrary.simpleMessage("सुसज्जित"),
+    "exitGame" : MessageLookupByLibrary.simpleMessage("गेम से बाहर निकलें"),
+    "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("हो सकता है कि आप आगे और आगे उत्तर से दूर हो रहे हों"),
+    "game_clear" : MessageLookupByLibrary.simpleMessage("साफ़ करें"),
+    "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“अधिक रोमांचक सामग्री विकसित की जा रही है, \n बने रहें“"),
+    "game_hint" : MessageLookupByLibrary.simpleMessage("संकेत"),
+    "game_level" : m3,
+    "go" : MessageLookupByLibrary.simpleMessage("प्रारंभ"),
+    "goPlay" : MessageLookupByLibrary.simpleMessage("गो प्ले"),
+    "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("हेल्प पीपल टैटू"),
+    "iCan" : MessageLookupByLibrary.simpleMessage("मैं कर सकता हूँ!"),
+    "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("मैं बीत चुका हूं, क्या आप कर सकते हैं?"),
+    "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
+    "invitationLetter" : MessageLookupByLibrary.simpleMessage("निमंत्रण पत्र"),
+    "justDrawMissing" : MessageLookupByLibrary.simpleMessage("लापता (चिह्नित लाल) भाग को पास करने के लिए ड्रा करें!"),
+    "letThemTogether" : MessageLookupByLibrary.simpleMessage("उन्हें एक साथ रहने दें"),
+    "level" : MessageLookupByLibrary.simpleMessage("स्तर"),
+    "loading" : MessageLookupByLibrary.simpleMessage("लोड हो रहा है ..."),
+    "lock_tip" : m4,
+    "mainLine" : MessageLookupByLibrary.simpleMessage("मेन लाइन"),
+    "multiplayerMode" : MessageLookupByLibrary.simpleMessage("मल्टीप्लेयर मोड"),
+    "need" : MessageLookupByLibrary.simpleMessage("आवश्यकता"),
+    "needBoth" : MessageLookupByLibrary.simpleMessage("नीडबॉथ"),
+    "neither" : MessageLookupByLibrary.simpleMessage("कोई ज़रूरत नहीं"),
+    "network_error" : MessageLookupByLibrary.simpleMessage("नेटवर्क अनुपलब्ध"),
+    "next" : MessageLookupByLibrary.simpleMessage("अगला स्तर"),
+    "no" : MessageLookupByLibrary.simpleMessage("नहीं"),
+    "noAds" : MessageLookupByLibrary.simpleMessage("विज्ञापन निकालें"),
+    "noMoreTips" : MessageLookupByLibrary.simpleMessage("कोई और सुझाव नहीं!"),
+    "no_ad_tip" : MessageLookupByLibrary.simpleMessage("विज्ञापन उपलब्ध नहीं हैं, कृपया नेटवर्क देखें और पुनः प्रयास करें"),
+    "no_lock_eligible" : MessageLookupByLibrary.simpleMessage("आप अभी तक अनलॉक शर्तों तक नहीं पहुंचे हैं"),
+    "open" : MessageLookupByLibrary.simpleMessage("ओपन"),
+    "others" : MessageLookupByLibrary.simpleMessage("अन्य"),
+    "passAll" : MessageLookupByLibrary.simpleMessage("सभी पास करें"),
+    "permission_camera" : MessageLookupByLibrary.simpleMessage("कैमरा"),
+    "permission_photos" : MessageLookupByLibrary.simpleMessage("एल्बम"),
+    "permission_storage" : MessageLookupByLibrary.simpleMessage("संग्रहण"),
+    "playAgain" : MessageLookupByLibrary.simpleMessage("फिर से खेलें"),
+    "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("कृपया पिछले आइटम को पहले अनलॉक करें"),
+    "pleaseWait" : MessageLookupByLibrary.simpleMessage("लोड हो रहा है..."),
+    "privacy" : MessageLookupByLibrary.simpleMessage("गोपनीयता नीति"),
+    "prompt" : MessageLookupByLibrary.simpleMessage("प्रॉम्प्ट"),
+    "query_store_error_android" : MessageLookupByLibrary.simpleMessage("क्वेरी विफल, कृपया पहले Google Play Store पर लॉग इन करें।"),
+    "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("क्वेरी विफल, कृपया पहले iTunes स्टोर में लॉग इन करें।"),
+    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("रेटिंगहाउसनॉ"),
+    "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("यदि आप हमारे ऐप को पसंद करते हैं, तो \n कृपया इसे रेट करने के लिए एक क्षण लें।"),
+    "receive" : MessageLookupByLibrary.simpleMessage("प्राप्त करें"),
+    "remove_ads" : MessageLookupByLibrary.simpleMessage("विज्ञापन निकालें"),
+    "restore_error" : MessageLookupByLibrary.simpleMessage("कोई नई खरीद नहीं मिली"),
+    "restore_purchase" : MessageLookupByLibrary.simpleMessage("पुनर्स्थापना खरीद"),
+    "restore_success" : MessageLookupByLibrary.simpleMessage("पुनर्स्थापना खरीद सफलता"),
+    "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("वापसी"),
+    "setting_feedback" : MessageLookupByLibrary.simpleMessage("फ़ीडबैक"),
+    "setting_language" : MessageLookupByLibrary.simpleMessage("भाषा"),
+    "setting_music" : MessageLookupByLibrary.simpleMessage("संगीत"),
+    "setting_rating" : MessageLookupByLibrary.simpleMessage("रेटिंग"),
+    "setting_set_up" : MessageLookupByLibrary.simpleMessage("सेटिंग"),
+    "setting_vibration" : MessageLookupByLibrary.simpleMessage("कंपन"),
+    "share" : MessageLookupByLibrary.simpleMessage("शेयर"),
+    "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* सब्सक्राइबर्स के पास सेवा तक असीमित पहुंच होती है। \n * खरीदारी की पुष्टि के बाद भुगतान Google Play खाते में क्रेडिट किया जाएगा। \n * सदस्यता वर्तमान सदस्यता अवधि के अंत से 24 घंटे पहले स्वचालित रूप से नवीनीकृत हो जाएगी। \n * आप आप Google Play खाता सेटिंग में सदस्यताएँ प्रबंधित और रद्द कर सकते हैं \n * सदस्यता को प्रबंधित किया जा सकता है और स्वचालित रूप से नवीनीकृत किया जा सकता है उपयोगकर्ता की खाता सेटिंग्स दर्ज करके और फिर खरीद की जा सकती है। \n * यदि नि: शुल्क परीक्षण अवधि के दौरान कोई अप्रयुक्त भाग, उपयोगकर्ता को उपलब्ध होगा। इस प्रकाशन की सदस्यता तब खरीदी गई थी जब इसे खरीदा गया था। "),
+    "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* सब्सक्राइबर्स के पास सेवा तक असीमित पहुंच होती है। \n * खरीद की पुष्टि होने के बाद, भुगतान को iTunes खाते में जमा किया जाएगा। \n * वर्तमान सदस्यता अवधि समाप्त होने के 24 घंटे पहले सदस्यता स्वचालित रूप से नवीनीकृत हो जाएगी। \n * आप ऐप स्टोर खाता सेटिंग्स में सदस्यता को प्रबंधित और रद्द कर सकते हैं \n * सदस्यता प्रबंधित की जा सकती है और खरीद के बाद उपयोगकर्ता की खाता सेटिंग्स में प्रवेश करके ऑटो-नवीनीकरण बंद किया जा सकता है। नि: शुल्क परीक्षण अवधि के दौरान कोई अप्रयुक्त भाग, यदि प्रदान किया गया हो, तो। इस प्रकाशन के लिए उपयोगकर्ता की सदस्यता जब्त कर ली गई थी। "),
+    "signIn" : MessageLookupByLibrary.simpleMessage("साइन इन"),
+    "signInIndexDay" : m5,
+    "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("कभी-कभी मैं सही हूं, कभी-कभी मैं गलत हूं,"),
+    "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("आप अपने मस्तिष्क का उपयोग दुनिया को खोलने के लिए करेंगे।"),
+    "startAgain" : MessageLookupByLibrary.simpleMessage("पुनरारंभ करें"),
+    "store" : MessageLookupByLibrary.simpleMessage("स्टोर"),
+    "story" : MessageLookupByLibrary.simpleMessage("कहानी"),
+    "storyMode" : MessageLookupByLibrary.simpleMessage("स्टोरी मोड"),
+    "successfully" : MessageLookupByLibrary.simpleMessage("सफलतापूर्वक सहेजें"),
+    "terms" : MessageLookupByLibrary.simpleMessage("सेवा की शर्तें"),
+    "thanksAdvice" : MessageLookupByLibrary.simpleMessage("आपकी पसंद के लिए धन्यवाद, हमें आपका सुझाव मिला है"),
+    "titleGuessIs" : MessageLookupByLibrary.simpleMessage("उत्तर गलत है, मुझे लगता है कि यह है"),
+    "toBeContinued" : MessageLookupByLibrary.simpleMessage("निरंतर होना ..."),
+    "twitter" : MessageLookupByLibrary.simpleMessage("Twitter"),
+    "underDevelopment" : MessageLookupByLibrary.simpleMessage("विकास के तहत ..."),
+    "unlock" : MessageLookupByLibrary.simpleMessage("अनलॉक"),
+    "upgrade" : MessageLookupByLibrary.simpleMessage("अपग्रेड"),
+    "veryNecessary" : MessageLookupByLibrary.simpleMessage("बहुत जरूरी"),
+    "vip" : MessageLookupByLibrary.simpleMessage("वीआईपी"),
+    "vip_features" : MessageLookupByLibrary.simpleMessage("सभी सुविधाओं तक पहुँचें \n सभी विज्ञापनों को हटाएं"),
+    "vip_month" : m6,
+    "vip_month_desc" : m7,
+    "vip_remove_ad" : m8,
+    "vip_user_tip" : MessageLookupByLibrary.simpleMessage("आप एक वीआईपी उपयोगकर्ता बन गए हैं।"),
+    "vip_week" : m9,
+    "vip_week_desc" : m10,
+    "vip_year" : m11,
+    "vip_year_desc" : m12,
+    "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("क्या आप कहानी मोड खोलना चाहते हैं?"),
+    "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("आपको कौन सी छवि बेहतर लगी?"),
+    "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("आपको निम्नलिखित में से किस कार्य की आवश्यकता है?"),
+    "wrongAnswer" : MessageLookupByLibrary.simpleMessage("गलत उत्तर!"),
+    "yes" : MessageLookupByLibrary.simpleMessage("हाँ"),
+    "youBeatLabelOfPeople" : m13
+  };
+}

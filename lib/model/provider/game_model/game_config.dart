@@ -41,3 +41,6 @@ const Map<int,String> levelPlayerData = {
   77 : "83",
   84 : "90",
 };
+
+///设置3s后隐藏
+const int delayHideLevelTime = 3;

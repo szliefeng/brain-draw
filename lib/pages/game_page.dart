@@ -153,6 +153,14 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
               ),
               Positioned(bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(), right: (MediaQuery.of(context).size.width - 79 * 2) / 4, child: GameHintChangeWidget()),
               Positioned(
+                right: 23,
+                top: 56,
+                child: Selector<GlobalModel, bool>(
+                  selector: (context, model) => model.isShowCartoon,
+                  builder: (context, isShowCartoon, child) => isShowCartoon ? AreaIcon() : SizedBox.shrink(),
+                ),
+              ),
+              Positioned(
                 right: 0,
                 top: 64.0 + 95,
                 child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel, builder: (context, isShowLabel, child) => GameRewardLabelWidget()),

@@ -23,9 +23,15 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   String moreThanLabel = "";
 
+  ///是否隐藏标题
   bool hideLevelTitle = false;
 
-  Timer _hideLevelTitleTimer;
+  ///特定的关卡需要隐藏
+  List<int> hideList = [24, 25, 26, 27, 28];
+
+  int countTimer;
+
+  CountdownTimer _hideLevelTitleTimer;
 
   GameLevelTitleModel(this.context);
 
@@ -104,19 +110,29 @@ class GameLevelTitleModel extends ChangeNotifier {
     _moreThanTimer?.cancel();
   }
 
-  void cancelHideLevelTitleTimer(){
+  void cancelHideLevelTitleTimer() {
     _hideLevelTitleTimer?.cancel();
   }
 
   ///重置[hideLevelTitle] 为false
-  void resetHideLevelTitle(int time){
+  void resetHideLevelTitle(int level,int time){
     hideLevelTitle = false;
     _hideLevelTitleTimer?.cancel();
-    //8s后隐藏
-    _hideLevelTitleTimer = Timer(Duration(seconds: time ?? 8), (){
-      hideLevelTitle = true;
-      notifyListeners();
-    });
+
+    if (hideList.contains(level + 1)) {
+      countTimer = delayHideLevelTime;
+
+      //3s后隐藏
+      _hideLevelTitleTimer = CountdownTimer(Duration(seconds: delayHideLevelTime), Duration(seconds: 1));
+      _hideLevelTitleTimer.listen((event) {
+        countTimer -= 1;
+        notifyListeners();
+      }, onDone: () {
+        hideLevelTitle = true;
+        countTimer = null;
+        notifyListeners();
+      });
+    }
   }
 
   @override
