@@ -4,6 +4,7 @@ import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/provider/settings_tool_model.dart';
 import 'package:bestBrain/model/sound/bgm_mixin.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/pet_edit_back.dart';
@@ -44,6 +45,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     Provider.of<PayModel>(context, listen: false).setContext(context);
     Provider.of<HomeModel>(context, listen: false).setContext(context);
     Provider.of<PetModel>(context, listen: false).setContext(context);
+    Provider.of<SettingsToolModel>(context, listen: false).setContext(context);
 
     return WillPopScope(
       child: DoubleBackToCloseApp(

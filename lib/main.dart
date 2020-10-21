@@ -9,6 +9,7 @@ import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/routers/application.dart';
 import 'package:bestBrain/routers/routers.dart';
@@ -33,6 +34,8 @@ void main() async {
   }
 
   await Firebase.initializeApp();
+  await SpUtil.instance;
+
   //true才会上传
   FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(isRelease);
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
@@ -95,7 +98,6 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
     Provider.of<GlobalModel>(context, listen: false)..setContext(context);
     Provider.of<RemoteConfigModel>(context, listen: false)..setupRemoteConfig(context);
     Provider.of<PlayerModel>(context, listen: false).setContext(context);
-    Provider.of<SettingsToolModel>(context, listen: false).setContext(context);
 
     return Selector<GlobalModel, Locale>(
       selector: (context, model) => model.currentLocale,

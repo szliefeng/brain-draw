@@ -40,8 +40,9 @@ class GlobalModel with ChangeNotifier {
   void setContext(BuildContext context) async {
     if (this.context == null) {
       this.context = context;
-      await SpUtil.getInstance();
+
       await logic.getLanguage();
+
       refresh();
     }
   }
