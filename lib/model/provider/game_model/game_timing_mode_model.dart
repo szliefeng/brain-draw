@@ -1,3 +1,4 @@
+import 'package:bestBrain/dialog/timing_up_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:flutter/material.dart';
 import 'package:quiver/async.dart';
@@ -9,41 +10,59 @@ class GameTimingModeModel extends ChangeNotifier {
   ///是否显示计时器
   bool showTiming = false;
 
-  int countTimer;
+  int countTimer = 0;
+
+  ///时间结束
+  bool isTimeEnd = false;
 
   CountdownTimer _hideTimingTimer;
 
   void cancelHideLevelTitleTimer(bool isRefresh) {
+    _hideTimingTimer?.cancel();
+
     if (isRefresh) {
       showTiming = false;
-      countTimer = null;
+      countTimer = 0;
       notifyListeners();
     }
-    _hideTimingTimer?.cancel();
   }
 
   ///重置[showTiming] 为false
-  void resetTimingLevelTitle(int level) {
+  void resetTimingLevelTitle(BuildContext context, int level) {
     showTiming = false;
     _hideTimingTimer?.cancel();
 
     if (timingList.contains(level + 1)) {
-      showTiming = true;
-      countTimer = timingTime;
-
-      //3s后隐藏
-      _hideTimingTimer = CountdownTimer(Duration(seconds: timingTime), Duration(seconds: 1));
-      _hideTimingTimer.listen((event) {
-        countTimer -= 1;
-        notifyListeners();
-      }, onDone: () {
-        showTiming = false;
-        countTimer = null;
-        notifyListeners();
-        //TODO 这里需要跳转到失败界面。
-      });
+      _startTiming(context);
     }
     notifyListeners();
+  }
+
+  void _startTiming(BuildContext context) {
+    showTiming = true;
+    isTimeEnd = false;
+    countTimer = gameTimingTime;
+
+    //60s倒计时
+    _hideTimingTimer = CountdownTimer(Duration(seconds: gameTimingTime), Duration(seconds: 1));
+    _hideTimingTimer.listen((event) {
+      countTimer -= 1;
+      notifyListeners();
+    }, onDone: () {
+      debugPrint("onDone ${countTimer}");
+      if (countTimer == 0) {
+        isTimeEnd = true;
+        notifyListeners();
+        showTimingUpDialog(context, againClick: () {
+          _startTiming(context);
+          notifyListeners();
+        });
+      } else {
+        showTiming = false;
+        countTimer = 0;
+        notifyListeners();
+      }
+    });
   }
 
   @override

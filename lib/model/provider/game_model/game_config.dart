@@ -46,4 +46,4 @@ const Map<int,String> levelPlayerData = {
 const int delayHideLevelTime = 3;
 
 ///计时模式为60s
-const int timingTime = 60;
+const int gameTimingTime = 9;

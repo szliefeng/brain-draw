@@ -18,7 +18,7 @@ class GameFollowTopBarWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Align(
-              alignment: Alignment(0.0,0.6),
+              alignment: Alignment(0.0, 0.6),
               child: Selector<GlobalModel, bool>(
                 selector: (context, model) => model.isShowCartoon,
                 builder: (context, isShowCartoon, child) => isShowCartoon ? AreaIcon() : SizedBox.shrink(),
@@ -37,21 +37,22 @@ class _GameTimingTime extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Consumer<GameTimingModeModel>(
-      builder: (context,model,child) => Visibility(
+      builder: (context, model, child) => Visibility(
         visible: model.showTiming,
         child: Container(
           margin: EdgeInsets.only(left: 7, right: 5),
           width: 42,
           height: 45,
-          alignment: Alignment(0.0,0.2),
-          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameTimingModeBg))),
-          child: Text(
-            "${model.countTimer}",
-            style: TextStyle(
-              fontSize: 15,
-              color: Colors.black,
-              fontWeight: FontWeight.bold
+          alignment: Alignment(0.0, 0.2),
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage(
+                  (model.countTimer - 1) == 0 ? R.assetsImagesGameTimingModeEndBg : R.assetsImagesGameTimingModeBg),
             ),
+          ),
+          child: Text(
+            "${model.countTimer - 1}",
+            style: TextStyle(fontSize: 15, color: Colors.black, fontWeight: FontWeight.bold),
           ),
         ),
       ),

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
@@ -75,10 +76,11 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
       child: Scaffold(
         resizeToAvoidBottomPadding: false,
         backgroundColor: Color(0xffF1F1F1),
-        body: Selector<GameModel, bool>(
-            selector: (context, model) => model.isBrainDrawMode,
-            builder: (context, isBrainDrawMode, child) =>
-                isBrainDrawMode ? _BrainDrawMainWidget(isBackHome: widget.isBackHome) : Container()),
+        body: Selector2<GameModel, GameTimingModeModel, Tuple2<bool, bool>>(
+            selector: (context, model, timingModel) => Tuple2(model.isBrainDrawMode, timingModel.isTimeEnd),
+            builder: (context, tuple, child) => tuple.item1
+                ? tuple.item2 ? _TimingModeView() : _BrainDrawMainWidget(isBackHome: widget.isBackHome)
+                : Container()),
       ),
     );
   }
@@ -109,11 +111,7 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
           bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
           child: GameBottomOperateWidget(),
         ),
-        Positioned(
-            right: 14,
-            top: 56,
-            child: GameFollowTopBarWidget()
-        ),
+        Positioned(right: 14, top: 56, child: GameFollowTopBarWidget()),
         Positioned(
             left: 40,
             right: 40,
@@ -151,36 +149,7 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
       builder: (context, isShow, child) => Stack(
         fit: StackFit.expand,
         children: [
-          SafeArea(
-            child: Container(
-              alignment: Alignment.center,
-              margin: EdgeInsets.only(
-                  top: 90,
-                  bottom:
-                      min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50)),
-              child: AspectRatio(
-                  aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
-                  child: Stack(
-                    children: [
-                      Positioned.fill(
-                        child: GameMaterialViewWidget(),
-                      ),
-                      Align(
-                        alignment: Alignment(0.8, 0.0),
-                        child: Selector<GameModel, bool>(
-                            selector: (context, model) =>
-                                model.customsPass == 0 && model.gameMode == normalMode && !model.isGameStatusCorrect,
-                            builder: (context, isShow, child) => isShow
-                                ? DelayShowBox(
-                                    child: HandTipWidget(),
-                                    delay: Duration(milliseconds: 500),
-                                  )
-                                : SizedBox.shrink()),
-                      ),
-                    ],
-                  )),
-            ),
-          ),
+          _CenterView(),
           GameCongratulationsWidget(),
           if (isShow) operateWidget,
           if (isShow) Overlay(key: LevelShowDialogHelper.overlayKey),
@@ -210,6 +179,69 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
             ),
         ],
       ),
+    );
+  }
+}
+
+class _CenterView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Container(
+        alignment: Alignment.center,
+        margin: EdgeInsets.only(
+            top: 90,
+            bottom: min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50)),
+        child: AspectRatio(
+            aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: GameMaterialViewWidget(),
+                ),
+                Align(
+                  alignment: Alignment(0.8, 0.0),
+                  child: Selector<GameModel, bool>(
+                      selector: (context, model) =>
+                          model.customsPass == 0 && model.gameMode == normalMode && !model.isGameStatusCorrect,
+                      builder: (context, isShow, child) => isShow
+                          ? DelayShowBox(
+                              child: HandTipWidget(),
+                              delay: Duration(milliseconds: 500),
+                            )
+                          : SizedBox.shrink()),
+                ),
+              ],
+            )),
+      ),
+    );
+  }
+}
+
+class _TimingModeView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        _CenterView(),
+        Align(
+          alignment: Alignment.topCenter,
+          child: SafeArea(
+            child: Container(
+              height: 66,
+              child: Stack(
+                children: <Widget>[
+                  Align(
+                    alignment: Alignment(0.0, -0.1),
+                    child: GameLevelTitle(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

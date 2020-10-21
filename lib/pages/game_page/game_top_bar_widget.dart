@@ -49,9 +49,9 @@ class GameTopBarWidget extends StatelessWidget {
                         isBackHome: isBackHome,
                       ),
                     ),
-                  if(!isShowCartoon)
+                  if (!isShowCartoon)
                     Align(
-                      alignment: Alignment(0.0,-0.10),
+                      alignment: Alignment(0.0, -0.10),
                       child: AreaIcon(),
                     ),
                   SizedBox(width: 16),
@@ -62,20 +62,27 @@ class GameTopBarWidget extends StatelessWidget {
             if (model.gameMode != storyMode)
               Align(
                 alignment: Alignment(0.0, -0.1),
-                child: Selector<GameModel, int>(
-                  selector: (context, model) => model.customsPass,
-                  builder: (context, customsPass, child) => Text(
-                    S.of(context).game_level(customsPass + 1),
-                    style: TextStyle(
-                        fontSize: 23,
-                        color: Color(0xff2b2b2b),
-                        fontWeight: getFontWeight(context),
-                        fontFamily: getFamilyName(context)),
-                  ),
-                ),
+                child: GameLevelTitle(),
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class GameLevelTitle extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameModel, int>(
+      selector: (context, model) => model.customsPass,
+      builder: (context, customsPass, child) => Text(
+        S.of(context).game_level(customsPass + 1),
+        style: TextStyle(
+            fontSize: 23,
+            color: Color(0xff2b2b2b),
+            fontWeight: getFontWeight(context),
+            fontFamily: getFamilyName(context)),
       ),
     );
   }
