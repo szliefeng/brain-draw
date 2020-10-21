@@ -3,6 +3,7 @@ import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/r.dart';
+import 'package:flutter/cupertino.dart';
 
 class PetLogic {
   PetModel _model;
@@ -13,32 +14,41 @@ class PetLogic {
     _model.list = [
       PetDecorationStyle.pot(decorationList: [
         PetDecoration.def(id: 1000, icon: R.assetsImagesIcPetDef),
-        PetDecoration.coin(id: 1001, icon: R.assetsImagesIcPetDef, coin: 100),
+        PetDecoration.coin(id: 1001, icon: R.assetsImagesIcPetPot1, image: R.assetsImagesPetPot1, coin: 100),
+        PetDecoration.coin(id: 1002, icon: R.assetsImagesIcPetPot2, image: R.assetsImagesPetPot2, coin: 100),
+        PetDecoration.coin(id: 1003, icon: R.assetsImagesIcPetPot3, image: R.assetsImagesPetPot3, coin: 150),
+        PetDecoration.coin(id: 1004, icon: R.assetsImagesIcPetPot4, image: R.assetsImagesPetPot4, coin: 200),
       ]),
-      PetDecorationStyle.body(decorationList: [
-        PetDecoration.def(id: 2000, icon: R.assetsImagesIcPetDef),
-        PetDecoration.coin(id: 2001, icon: R.assetsImagesIcPetDef, coin: 200),
-        PetDecoration.coin(id: 2002, icon: R.assetsImagesIcPetDef, coin: 300),
+      PetDecorationStyle.arm(decorationList: [
+        PetDecoration.def(id: 2000, icon: R.assetsImagesIcPetDef, image: R.assetsImagesPetArmDef),
+        PetDecoration.coin(id: 2001, icon: R.assetsImagesIcPetArm1, image: R.assetsImagesPetArm1, coin: 100),
+        PetDecoration.coin(id: 2002, icon: R.assetsImagesIcPetArm2, image: R.assetsImagesPetArm2, coin: 100),
+        PetDecoration.coin(id: 2003, icon: R.assetsImagesIcPetArm3, image: R.assetsImagesPetArm3, coin: 150),
+        PetDecoration.coin(id: 2004, icon: R.assetsImagesIcPetArm4, image: R.assetsImagesPetArm4, coin: 200),
       ]),
       PetDecorationStyle.face(decorationList: [
-        PetDecoration.def(id: 3000, icon: R.assetsImagesIcPetDef),
-        PetDecoration.coin(id: 3001, icon: R.assetsImagesIcPetDef, coin: 400),
-        PetDecoration.coin(id: 3002, icon: R.assetsImagesIcPetDef, coin: 500),
-        PetDecoration.coin(id: 3003, icon: R.assetsImagesIcPetDef, coin: 600),
+        PetDecoration.def(id: 3000, icon: R.assetsImagesIcPetDef, image: R.assetsImagesPetFaceDef),
+        PetDecoration.coin(id: 3001, icon: R.assetsImagesIcPetFace1, image: R.assetsImagesPetFace1, coin: 100),
+        PetDecoration.coin(id: 3002, icon: R.assetsImagesIcPetFace2, image: R.assetsImagesPetFace2, coin: 100),
+        PetDecoration.coin(id: 3003, icon: R.assetsImagesIcPetFace3, image: R.assetsImagesPetFace3, coin: 150),
+        PetDecoration.coin(id: 3004, icon: R.assetsImagesIcPetFace4, image: R.assetsImagesPetFace4, coin: 200),
+        PetDecoration.coin(id: 3005, icon: R.assetsImagesIcPetFace5, image: R.assetsImagesPetFace5, coin: 200),
       ]),
       PetDecorationStyle.hat(decorationList: [
         PetDecoration.def(id: 4000, icon: R.assetsImagesIcPetDef),
-        PetDecoration.coin(id: 4001, icon: R.assetsImagesIcPetDef, coin: 700),
-        PetDecoration.coin(id: 4002, icon: R.assetsImagesIcPetDef, coin: 800),
-        PetDecoration.coin(id: 4003, icon: R.assetsImagesIcPetDef, coin: 900),
-        PetDecoration.coin(id: 4004, icon: R.assetsImagesIcPetDef, coin: 1000),
+        PetDecoration.coin(id: 4001, icon: R.assetsImagesIcPetHat1, image: R.assetsImagesPetHat1, coin: 100),
+        PetDecoration.coin(id: 4002, icon: R.assetsImagesIcPetHat2, image: R.assetsImagesPetHat2, coin: 100),
+        PetDecoration.coin(id: 4003, icon: R.assetsImagesIcPetHat3, image: R.assetsImagesPetHat3, coin: 150),
+        PetDecoration.coin(id: 4004, icon: R.assetsImagesIcPetHat4, image: R.assetsImagesPetHat4, coin: 200),
+        PetDecoration.coin(id: 4005, icon: R.assetsImagesIcPetHat5, image: R.assetsImagesPetHat5, coin: 200),
+        PetDecoration.coin(id: 4006, icon: R.assetsImagesIcPetHat6, image: R.assetsImagesPetHat6, coin: 200),
       ]),
     ];
   }
 
-  void initSelectIdMap() {
-    _model.selectIdMap = {};
-    _model.list.forEach((style) => _model.selectIdMap.putIfAbsent(style.id, () => -1));
+  void initSelectDecorationMap() {
+    _model.selectDecorationMap = {};
+    _model.list.forEach((style) => _model.selectDecorationMap.putIfAbsent(style.id, () => style.defDecoration));
   }
 
   void initUnlockIdMap() {
@@ -51,40 +61,42 @@ class PetLogic {
 
     _model.list.forEach((style) {
       _model.unlockIdMap[style.id] = sp.getStringList('unlock_${style.id}')?.map((e) => int.tryParse(e) ?? -1)?.toList() ?? [];
-      _model.selectIdMap[style.id] = sp.getInt('select_${style.id}') ?? -1;
+      _model.selectDecorationMap[style.id] = style.getPetDecoration(sp.getInt('select_${style.id}') ?? -1);
 
-      if (!_verifyValid(style.id)) _model.selectIdMap[style.id] = -1;
+      if (!_verifyValid(style.id)) _model.selectDecorationMap[style.id] = style.defDecoration;
     });
   }
 
-  void onUse(String styleId, PetDecoration decoration) async {
-    _model.selectIdMap[styleId] = decoration.id;
+  void onUse(PetDecorationStyle style, PetDecoration decoration) async {
+    _model.selectDecorationMap[style.id] = decoration;
+    if (!_verifyValid(style.id)) _model.selectDecorationMap[style.id] = style.defDecoration;
+    debugPrint('${style.id}   ${_model.selectDecorationMap[style.id].image}');
     _model.refresh();
 
-    _saveSelectId(styleId);
+    _saveSelectId(style.id);
   }
 
-  void onBuy(String styleId, PetDecoration decoration) async {
+  void onBuy(PetDecorationStyle style, PetDecoration decoration) async {
     //判断金币数量
 
     //不足，提示金币不足
 
     //足够，扣除相应金币，
 
-    _unlockUse(styleId, decoration.id);
+    _unlockUse(style.id, decoration);
   }
 
-  void onAd(String styleId, PetDecoration decoration) async {
+  void onAd(PetDecorationStyle style, PetDecoration decoration) async {
     var result = await showRewarded(_model.context);
     if (!result) return;
 
-    _unlockUse(styleId, decoration.id);
+    _unlockUse(style.id, decoration);
   }
 
   //解锁并使用
-  void _unlockUse(String styleId, int decorationId) {
-    if (!_model.unlockIdMap.containsKey(decorationId)) _model.unlockIdMap[styleId].add(decorationId);
-    _model.selectIdMap[styleId] = decorationId;
+  void _unlockUse(String styleId, PetDecoration decoration) {
+    if (!_model.unlockIdMap.containsKey(decoration.id)) _model.unlockIdMap[styleId].add(decoration.id);
+    _model.selectDecorationMap[styleId] = decoration;
     _model.refresh();
 
     _saveUnlockIdList(styleId);
@@ -93,12 +105,12 @@ class PetLogic {
 
   //验证当前使用的是否合法
   bool _verifyValid(String styleId) {
-    return _model.unlockIdMap[styleId].contains(_model.selectIdMap[styleId]) || _model.selectIdMap[styleId] == -1;
+    return _model.unlockIdMap[styleId].contains(_model.selectDecorationMap[styleId].id) || _model.selectDecorationMap[styleId].id == -1;
   }
 
   Future _saveSelectId(String styleId) async {
     var sp = await SpUtil.instance;
-    return sp.putInt('select_$styleId', _model.selectIdMap[styleId]);
+    return sp.putInt('select_$styleId', _model.selectDecorationMap[styleId].id);
   }
 
   Future _saveUnlockIdList(String styleId) async {

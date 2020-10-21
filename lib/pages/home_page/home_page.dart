@@ -7,8 +7,10 @@ import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
 import 'package:bestBrain/model/sound/bgm_mixin.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet.dart';
 import 'package:bestBrain/pages/home_page/child/pet_edit_back.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
+import 'package:bestBrain/widgets/pet_wdiget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -56,6 +58,11 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
             alignment: Alignment.center,
             fit: StackFit.expand,
             children: <Widget>[
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: HomePet(),
+              ),
+
               InkWell(
                 splashColor: Colors.transparent,
                 highlightColor: Colors.transparent,

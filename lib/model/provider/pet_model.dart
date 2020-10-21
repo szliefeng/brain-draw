@@ -11,7 +11,7 @@ class PetModel with ChangeNotifier {
 
   Map<String, List<int>> unlockIdMap;
 
-  Map<String, int> selectIdMap;
+  Map<String, PetDecoration> selectDecorationMap;
 
   PetModel() {
     logic = PetLogic(this);
@@ -24,7 +24,7 @@ class PetModel with ChangeNotifier {
       logic.getPetDecorationStyleList();
 
       logic.initUnlockIdMap();
-      logic.initSelectIdMap();
+      logic.initSelectDecorationMap();
 
       await logic.getData();
 

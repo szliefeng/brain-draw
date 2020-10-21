@@ -15,7 +15,7 @@ class PetEditList extends StatelessWidget {
         builder: (_, petDecorationStyle, child) => ListView.builder(
           key: ObjectKey(petDecorationStyle),
           physics: BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-          itemBuilder: (_, index) => _Item(petDecorationStyle.id, petDecorationStyle.decorationList[index]),
+          itemBuilder: (_, index) => _Item(petDecorationStyle, petDecorationStyle.decorationList[index]),
           itemCount: petDecorationStyle.decorationList.length,
           padding: EdgeInsets.symmetric(horizontal: 8),
           scrollDirection: Axis.horizontal,
@@ -28,10 +28,10 @@ class PetEditList extends StatelessWidget {
 }
 
 class _Item extends StatelessWidget {
-  final String styleId;
+  final PetDecorationStyle style;
   final PetDecoration petDecoration;
 
-  _Item(this.styleId, this.petDecoration);
+  _Item(this.style, this.petDecoration);
 
   Function onTap;
 
@@ -65,18 +65,18 @@ class _Item extends StatelessWidget {
                     return _Selected();
                   } else if (unlockIdList.contains(petDecoration.id) || petDecoration.type == PetDecorationType.DEFAULT) {
                     //已解锁 或 默认
-                    onTap = () => Provider.of<PetModel>(context, listen: false).logic.onUse(styleId, petDecoration);
+                    onTap = () => Provider.of<PetModel>(context, listen: false).logic.onUse(style, petDecoration);
                     return Container();
                   } else if (petDecoration.type == PetDecorationType.COIN) {
                     //未解锁 金币类型
-                    onTap = () => Provider.of<PetModel>(context, listen: false).logic.onBuy(styleId, petDecoration);
+                    onTap = () => Provider.of<PetModel>(context, listen: false).logic.onBuy(style, petDecoration);
                     return _CoinContainer(petDecoration.coin);
                   } else {
                     //无效
                     return Container();
                   }
                 },
-                selector: (_, model) => Tuple3(model.selectIdMap[styleId], model.unlockIdMap[styleId], model.unlockIdMap[styleId]?.length),
+                selector: (_, model) => Tuple3(model.selectDecorationMap[style.id]?.id, model.unlockIdMap[style.id], model.unlockIdMap[style.id]?.length),
               ),
             ),
           ],
@@ -93,14 +93,10 @@ class _ImageContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Image.asset(
+      icon,
       width: 90,
       height: 82,
-      decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(R.assetsImagesIcPetDecorationItemBg)),
-      ),
-      alignment: Alignment.center,
-      child: Image.asset(icon, width: 58),
     );
   }
 }
