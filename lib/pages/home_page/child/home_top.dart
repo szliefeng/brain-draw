@@ -14,13 +14,12 @@ class HomeTop extends StatelessWidget {
       height: 100 + MediaQuery.of(context).padding.top,
       child: Stack(
         children: <Widget>[
-          Positioned(
-            top: 0,
-            left: 10.5,
+          Align(
+            alignment: Alignment.topLeft,
             child: HomePetChangeAnim(
-              tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, -1)),
+              tween: Tween<Offset>(begin: Offset.zero, end: Offset(-1, 0)),
               child: Container(
-                margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6.5),
+                margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6.5, left: 10.5),
                 child: _Settings(),
               ),
             ),

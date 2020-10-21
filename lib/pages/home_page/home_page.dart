@@ -66,9 +66,8 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                 alignment: Alignment.topCenter,
                 child: HomeTop(),
               ),
-              Positioned(
-                top: 0,
-                left: 10.5,
+              Align(
+                alignment: Alignment.topLeft,
                 child: PetEditBack(),
               ),
 

@@ -8,9 +8,9 @@ class PetEditBack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HomePetChangeAnim(
-      tween: Tween<Offset>(begin: Offset(0, -1), end: Offset.zero),
+      tween: Tween<Offset>(begin: Offset(-1, 0), end: Offset.zero),
       child: Container(
-        margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6.5),
+        margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6.5, left: 10.5),
         child: InkWell(
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,

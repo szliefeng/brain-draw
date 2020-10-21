@@ -15,22 +15,17 @@ class HomePetChangeAnim extends StatelessWidget {
     return AnimatedBuilder(
       animation: controller,
       builder: (_, child) {
-        if(tween.begin == Offset.zero && controller.isCompleted){
+        if (tween.begin == Offset.zero && controller.isCompleted) {
           return SizedBox.shrink();
-        }else if(tween.end == Offset.zero && controller.isDismissed){
+        } else if (tween.end == Offset.zero && controller.isDismissed) {
           return SizedBox.shrink();
         }
 
         return SlideTransition(
-          position: CurvedAnimation(parent: controller, curve: Curves.ease).drive(tween),
+          position: CurvedAnimation(parent: controller, curve: Curves.ease, reverseCurve: Curves.easeInCubic).drive(tween),
           child: child,
         );
       },
-      child: child,
-    );
-
-    return SlideTransition(
-      position: CurvedAnimation(parent: controller, curve: Curves.ease).drive(tween),
       child: child,
     );
   }
