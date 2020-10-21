@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class DotIndicator extends StatelessWidget {
+class DotIndicator extends StatefulWidget {
   DotIndicator({
     this.controller,
     this.itemCount: 0,
@@ -11,6 +11,20 @@ class DotIndicator extends StatelessWidget {
 
   /// 指示器的个数
   final int itemCount;
+
+  @override
+  _DotIndicatorState createState() => _DotIndicatorState();
+}
+
+class _DotIndicatorState extends State<DotIndicator> {
+  @override
+  void initState() {
+    super.initState();
+
+    widget.controller.addListener(() {
+      if (mounted) setState(() {});
+    });
+  }
 
   /// 普通的颜色
   final Color normalColor = Color(0xffD6D6D6);
@@ -25,11 +39,9 @@ class DotIndicator extends StatelessWidget {
   final double spacing = 4.0;
 
   /// 点的Widget
-  Widget _buildIndicator(
-      int index, int pageCount, double dotSize, double spacing) {
+  Widget _buildIndicator(int index, int pageCount, double dotSize, double spacing) {
     // 是否是当前页面被选中
-    bool isCurrentPageSelected = index ==
-        (controller.page != null ? controller.page.round() % pageCount : 0);
+    bool isCurrentPageSelected = index == (widget.controller.page != null ? widget.controller.page.round() % pageCount : 0);
 
     return new Container(
       height: size,
@@ -55,8 +67,8 @@ class DotIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return new Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      children: new List<Widget>.generate(itemCount, (int index) {
-        return _buildIndicator(index, itemCount, size, spacing);
+      children: new List<Widget>.generate(widget.itemCount, (int index) {
+        return _buildIndicator(index, widget.itemCount, size, spacing);
       }),
     );
   }

@@ -22,6 +22,7 @@ class _HomeBallPageState extends State<HomeBallPage> with RouteAware, RouteObser
     Provider.of<HomeBallModel>(context, listen: false).setContext(context);
 
     return Scaffold(
+      resizeToAvoidBottomPadding: false,
       body: SafeArea(
         child: Column(
           children: <Widget>[

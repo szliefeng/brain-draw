@@ -71,7 +71,6 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => HomeModel()),
         ChangeNotifierProvider(create: (context) => LevelListModel(context)),
         ChangeNotifierProvider(create: (context) => StoryListModel(context)),
-        ChangeNotifierProvider(create: (_) => HomeDetectiveModel()),
       ],
       child: child,
     );
@@ -144,6 +143,15 @@ class ProviderConfig {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => HomeBallModel()),
+      ],
+      child: child,
+    );
+  }
+
+  getHomeDetectiveModel({Widget child}) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => HomeDetectiveModel()),
       ],
       child: child,
     );

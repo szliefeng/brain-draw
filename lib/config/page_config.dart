@@ -116,6 +116,10 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.homeBall}');
   }
 
+  Future startHomeDetectivePage(BuildContext context) {
+    return Application.router.navigateTo(context, '${Routes.homeDetective}');
+  }
+
   void popToHome(BuildContext context) {
     Navigator.popUntil(context, ModalRoute.withName(Routes.home));
   }

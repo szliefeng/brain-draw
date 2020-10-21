@@ -9,6 +9,23 @@ import 'package:provider/provider.dart';
 class HomeDetectiveGo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    return Selector<HomeDetectiveModel, bool>(
+      builder: (_, showGo, child) => AnimatedSwitcher(
+        duration: const Duration(milliseconds: 250),
+        child: Visibility(
+          key: ValueKey(showGo),
+          visible: showGo,
+          child: _HomeDetectiveGo(),
+        ),
+      ),
+      selector: (_, model) => model.showGo,
+    );
+  }
+}
+
+class _HomeDetectiveGo extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
     return InkWell(
       onTap: () => Provider.of<HomeDetectiveModel>(context, listen: false).logic.startDetective(),
       splashColor: Colors.transparent,

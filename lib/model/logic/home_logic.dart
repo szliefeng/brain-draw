@@ -42,7 +42,9 @@ class HomeLogic {
   }
 
   void onDetective() {
-    showToast('onDetective');
+    umengEvent(name: "home_click_detective");
+    FeedbackUtil.click();
+    PageConfig.instance.startHomeDetectivePage(_model.context);
   }
 
   void onSettings() async {

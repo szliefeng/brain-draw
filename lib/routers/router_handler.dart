@@ -9,6 +9,7 @@ import 'package:bestBrain/pages/game_complete_page.dart';
 import 'package:bestBrain/pages/game_page.dart';
 import 'package:bestBrain/pages/game_story_end_page.dart';
 import 'package:bestBrain/pages/home_ball_page/home_ball_page.dart';
+import 'package:bestBrain/pages/home_detective_page/home_detective_page.dart';
 import 'package:bestBrain/pages/home_page/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';
 import 'package:bestBrain/pages/jail_page/jail_page.dart';
@@ -106,5 +107,11 @@ var testDetectiveHandle = Handler(handlerFunc: (context, params) => TestDetectiv
 var homeBallHandler = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getHomeBallModel(
     child: HomeBallPage(),
+  ),
+);
+
+var homeDetectiveHandler = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getHomeDetectiveModel(
+    child: HomeDetectivePage(),
   ),
 );

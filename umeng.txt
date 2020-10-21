@@ -89,3 +89,4 @@ ad_incentive_fail,激励视频失败用户取消,0
 
 
 home_click_ball,首页打开球球首页,0
+home_click_detective,首页打开大侦探首页,0

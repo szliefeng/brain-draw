@@ -9,13 +9,10 @@ class HomeDetectiveBg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(bottom: 44),
-      child: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(R.assetsImagesHomeDetectiveBg), fit: BoxFit.cover),
-        ),
-        child: child,
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage(R.assetsImagesHomeDetectiveBg), fit: BoxFit.cover),
       ),
+      child: child,
     );
   }
 }
