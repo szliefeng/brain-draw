@@ -210,6 +210,7 @@ flutter:
     - assets/images/ic_question_mark.png
     - assets/images/setting_vibration_on.png
     - assets/images/tutorial_hand.png
+    - assets/images/game_timing_mode_end_bg.png
     - assets/images/game_complete_under_development_bg.png
     - assets/images/sign_in_success_bg.png
     - assets/images/ic_paper_clip.png
@@ -249,11 +250,14 @@ flutter:
     - assets/images/brush_9.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
+    - assets/images/game_timing_mode_bg.png
     - assets/images/home_ad_tag.png
     - assets/images/game_area_on_pic.png
     - assets/images/remove_ad_trash.png
+    - assets/images/again_play_bg.png
     - assets/images/home_bottom_bar_balls_on.png
     - assets/images/setting_bg.png
+    - assets/images/time_up_bg.png
     - assets/images/level_list_tick.png
     - assets/images/game_brush.png
     - assets/images/story_end_select_green_bg.png

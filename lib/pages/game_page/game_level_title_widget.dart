@@ -99,7 +99,7 @@ class _LevelTitle extends StatelessWidget {
       color: Colors.white,
       shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2),
       child: Container(
-        constraints: BoxConstraints(minWidth: min(240, MediaQuery.of(context).size.width / 2)),
+        constraints: BoxConstraints(minWidth: min(240, MediaQuery.of(context).size.width - 130)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
@@ -181,12 +181,12 @@ class AreaIcon extends StatelessWidget {
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
       child: SafeArea(
-        child: Selector<GameModel, bool>(
-          selector: (context, model) => model.gameProfile?.isScopeDetection,
-          builder: (context, isScopeDetection, child) => isScopeDetection == null
-              ? SizedBox(height: 37,width: 37)
+        child: Selector<GameModel, Tuple2<bool, GameStatus>>(
+          selector: (context, model) => Tuple2(model.gameProfile?.isScopeDetection, model.gameStatus),
+          builder: (context, tuple, child) => tuple.item1 == null || tuple.item2 == GameStatus.correct
+              ? SizedBox(height: 37, width: 37)
               : Image.asset(
-                  isScopeDetection ? R.assetsImagesGameAreaOffPic : R.assetsImagesGameAreaOnPic,
+                  tuple.item1 ? R.assetsImagesGameAreaOffPic : R.assetsImagesGameAreaOnPic,
                   width: 37,
                 ),
         ),

@@ -205,6 +205,8 @@ class R {
   static final String assetsImagesSettingVibrationOn = 'assets/images/setting_vibration_on.png';
   /// ![](http://127.0.0.1:1060/assets/images/tutorial_hand.png)
   static final String assetsImagesTutorialHand = 'assets/images/tutorial_hand.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_timing_mode_end_bg.png)
+  static final String assetsImagesGameTimingModeEndBg = 'assets/images/game_timing_mode_end_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_complete_under_development_bg.png)
   static final String assetsImagesGameCompleteUnderDevelopmentBg = 'assets/images/game_complete_under_development_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_success_bg.png)
@@ -283,16 +285,22 @@ class R {
   static final String assetsImagesGameCompleteBackHome = 'assets/images/game_complete_back_home.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_signin_gift.png)
   static final String assetsImagesSignIn7SigninGift = 'assets/images/sign_in_7_signin_gift.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_timing_mode_bg.png)
+  static final String assetsImagesGameTimingModeBg = 'assets/images/game_timing_mode_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_ad_tag.png)
   static final String assetsImagesHomeAdTag = 'assets/images/home_ad_tag.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_area_on_pic.png)
   static final String assetsImagesGameAreaOnPic = 'assets/images/game_area_on_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/remove_ad_trash.png)
   static final String assetsImagesRemoveAdTrash = 'assets/images/remove_ad_trash.png';
+  /// ![](http://127.0.0.1:1060/assets/images/again_play_bg.png)
+  static final String assetsImagesAgainPlayBg = 'assets/images/again_play_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_bottom_bar_balls_on.png)
   static final String assetsImagesHomeBottomBarBallsOn = 'assets/images/home_bottom_bar_balls_on.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_bg.png)
   static final String assetsImagesSettingBg = 'assets/images/setting_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/time_up_bg.png)
+  static final String assetsImagesTimeUpBg = 'assets/images/time_up_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_tick.png)
   static final String assetsImagesLevelListTick = 'assets/images/level_list_tick.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_brush.png)

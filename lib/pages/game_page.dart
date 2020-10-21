@@ -24,6 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
+import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 
 import '../model/provider/game_model/game_model.dart';
 import 'game_page/child/game_container.dart';
@@ -58,7 +59,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     Provider.of<PayModel>(context, listen: false).bindContext(context);
     Provider.of<GameModel>(context, listen: false).isStartHome = widget.isBackHome;
-    Provider.of<AdMobModel>(context,listen: false)..setContext(context);
+    Provider.of<AdMobModel>(context, listen: false)..setContext(context);
 
     debugPrint("GamePage build");
 
@@ -69,7 +70,11 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
       child: Scaffold(
         resizeToAvoidBottomPadding: false,
         backgroundColor: Color(0xffF1F1F1),
-        body: _BrainDrawMainWidget(isBackHome: widget.isBackHome),
+        body: Selector<GameTimingModeModel, bool>(
+          selector: (context, model) => model.isTimeEnd,
+          builder: (context, isTimeEnd, child) =>
+              isTimeEnd ? _TimingModeView() : _BrainDrawMainWidget(isBackHome: widget.isBackHome),
+        ),
       ),
     );
   }
@@ -118,7 +123,11 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
             child: GameTopBarCartoon(),
           ),
         ),
-        Positioned(left: 45, right: MediaQuery.of(context).size.width / 4, top: 65, child: SafeArea(child: GameCartoonWidget())),
+        Positioned(
+            left: 45,
+            right: MediaQuery.of(context).size.width / 4,
+            top: 65,
+            child: SafeArea(child: GameCartoonWidget())),
         Align(
           alignment: Alignment.topCenter,
           child: Padding(
@@ -152,7 +161,10 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
                 left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
                 child: GameDrawTipWidget(),
               ),
-              Positioned(bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(), right: (MediaQuery.of(context).size.width - 79 * 2) / 4, child: GameHintChangeWidget()),
+              Positioned(
+                  bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(),
+                  right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
+                  child: GameHintChangeWidget()),
               Positioned(
                 right: 23,
                 top: 56,
@@ -164,7 +176,9 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
               Positioned(
                 right: 0,
                 top: 64.0 + 95,
-                child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel, builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
+                child: Selector<RemoteConfigModel, bool>(
+                    selector: (context, model) => model.isShowLabel,
+                    builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
               ),
               if (TEST_DETECT)
                 Align(
@@ -175,6 +189,34 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
           ),
         );
       },
+    );
+  }
+}
+
+class _TimingModeView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        GameContainer(),
+        Align(
+          alignment: Alignment.topCenter,
+          child: SafeArea(
+            child: Container(
+              height: 66,
+              child: Stack(
+                children: <Widget>[
+                  Align(
+                    alignment: Alignment(0.0, -0.1),
+                    child: GameLevelTitle(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -219,9 +261,9 @@ class _Test extends StatelessWidget {
                     Selector<GameTestModeModel, bool>(
                       builder: (_, isContains, child) => isContains != null
                           ? Text(
-                        'isContains: $isContains',
-                        style: TextStyle(color: isContains ? Colors.green : Colors.red),
-                      )
+                              'isContains: $isContains',
+                              style: TextStyle(color: isContains ? Colors.green : Colors.red),
+                            )
                           : Container(),
                       selector: (_, model) => model.isContains,
                     ),
