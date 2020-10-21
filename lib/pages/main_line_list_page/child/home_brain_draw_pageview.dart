@@ -1,9 +1,9 @@
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/pages/home_page/main_line/home_story_list.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 
 import 'home_level_list.dart';
+import 'home_story_list.dart';
 
 class HomeBrainDrawPageView extends StatefulWidget {
   @override
@@ -124,18 +124,12 @@ class __HomeTopBarWidgetState extends State<_HomeTopBarWidget> {
               widget.text,
               maxLines: 1,
               overflow: TextOverflow.visible,
-              style: TextStyle(
-                  fontSize: 24,
-                  color: Colors.black.withOpacity(_value < 0.4 ? 0.4 : _value),
-                  fontWeight: FontWeight.w900),
+              style: TextStyle(fontSize: 24, color: Colors.black.withOpacity(_value < 0.4 ? 0.4 : _value), fontWeight: FontWeight.w900),
             ),
           ),
           SizedBox(height: 3),
           widget.index == 0
-              ? Transform(
-                  transform: Matrix4.translationValues(100 - _value * 100, 1.0, 1.0),
-                  alignment: Alignment.center,
-                  child: Image.asset(R.assetsImagesHomeCenterTopBarPen, width: 52, height: 16))
+              ? Transform(transform: Matrix4.translationValues(100 - _value * 100, 1.0, 1.0), alignment: Alignment.center, child: Image.asset(R.assetsImagesHomeCenterTopBarPen, width: 52, height: 16))
               : Container(
                   width: 52,
                   height: 16,

@@ -20,9 +20,7 @@ class HomeStoryList extends StatefulWidget {
   _HomeStoryListState createState() => _HomeStoryListState();
 }
 
-class _HomeStoryListState extends State<HomeStoryList>
-    with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
-
+class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
   @override
   void initState() {
     super.initState();
@@ -37,8 +35,7 @@ class _HomeStoryListState extends State<HomeStoryList>
   @override
   Widget build(BuildContext context) {
     return Consumer<StoryListModel>(
-        builder: (context, model, child) =>
-            Container(
+        builder: (context, model, child) => Container(
               constraints: BoxConstraints(maxWidth: 297 * 1.2),
               child: NotificationListener<ScrollNotification>(
                 onNotification: (scrollNotification) {
@@ -61,16 +58,14 @@ class _HomeStoryListState extends State<HomeStoryList>
                   child: ListView.builder(
                     itemCount: gameStoryList.length,
                     physics: ClampingScrollPhysics(),
-                    padding: EdgeInsets.only(
-                        left: 29, right: 29, bottom: min(95, MediaQuery.of(context).size.height / 6) + 60.0 - 50.0),
-                    itemBuilder: (context, index) =>
-                        InkWell(
-                            splashColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () {
-                              Provider.of<StoryListModel>(context, listen: false).clickStoryItem(index);
-                            },
-                            child: StoryItem(index)),
+                    padding: EdgeInsets.only(top: 10, left: 29, right: 29, bottom: 10),
+                    itemBuilder: (context, index) => InkWell(
+                        splashColor: Colors.transparent,
+                        highlightColor: Colors.transparent,
+                        onTap: () {
+                          Provider.of<StoryListModel>(context, listen: false).clickStoryItem(index);
+                        },
+                        child: StoryItem(index)),
                   ),
                 ),
               ),
@@ -114,8 +109,7 @@ class _StoryItemState extends State<StoryItem> {
                   color: Color(0xffefefef),
                   clipBehavior: Clip.antiAlias,
                   shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4),
-                  child: MaterialView(
-                      GameHelper.getGameProfileBean(model.getScheduleAnimation(widget.index)), false),
+                  child: MaterialView(GameHelper.getGameProfileBean(model.getScheduleAnimation(widget.index)), false),
                 ),
               ),
             ),
@@ -128,13 +122,12 @@ class _StoryItemState extends State<StoryItem> {
                 child: FutureBuilder(
                   future: TranslationHelper.translationTitle(context, gameStoryList[widget.index].title),
                   initialData: "",
-                  builder: (context, builder) =>
-                      StrokeTextWidget(
-                        text: builder.hasData ? builder.data : "",
-                        fontSize: 21,
-                        secondColor: Color(0xffFFCB20),
-                        strokeWidth: 3,
-                      ),
+                  builder: (context, builder) => StrokeTextWidget(
+                    text: builder.hasData ? builder.data : "",
+                    fontSize: 21,
+                    secondColor: Color(0xffFFCB20),
+                    strokeWidth: 3,
+                  ),
                 ),
               ),
             ),

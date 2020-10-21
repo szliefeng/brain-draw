@@ -4,7 +4,7 @@ import 'package:bestBrain/widgets/common_top_bar.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 
-import 'home_page/main_line/home_level_list.dart';
+import 'main_line_list_page/child/home_level_list.dart';
 
 class LevelListPage extends StatelessWidget {
   @override

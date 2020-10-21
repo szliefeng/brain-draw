@@ -88,5 +88,7 @@ ad_incentive_all,总的激励点击包含成功或失败,0
 ad_incentive_fail,激励视频失败用户取消,0
 
 
-home_click_ball,首页打开球球首页,0
-home_click_detective,首页打开大侦探首页,0
+home_click_ball,首页点击去球球首页,0
+home_click_detective,首页点击去大侦探首页,0
+home_click_main_line_list,首页点击去主线列表,0
+home_click_sign_in,首页点击去签到页面,0

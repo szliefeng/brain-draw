@@ -73,7 +73,7 @@ class LevelGridList extends StatelessWidget {
         physics: ClampingScrollPhysics(),
         controller: Provider.of<LevelListModel>(context, listen: false).controller,
         padding: EdgeInsets.only(
-            left: 27, right: 16, top: 10, bottom: min(95, MediaQuery.of(context).size.height / 6) + 60.0),
+            left: 27, right: 16, top: 10, bottom: 10),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 13, childAspectRatio: 100 / 86),
         itemBuilder: (context, index) => InkWell(

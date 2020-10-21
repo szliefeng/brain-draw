@@ -14,6 +14,7 @@ import 'package:bestBrain/pages/home_page/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';
 import 'package:bestBrain/pages/jail_page/jail_page.dart';
 import 'package:bestBrain/pages/level_list_page.dart';
+import 'package:bestBrain/pages/main_line_list_page/main_line_list_page.dart';
 import 'package:bestBrain/pages/sign_in_page.dart';
 import 'package:bestBrain/pages/splash_page.dart';
 import 'package:bestBrain/pages/store_page.dart';
@@ -113,5 +114,11 @@ var homeBallHandler = Handler(
 var homeDetectiveHandler = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getHomeDetectiveModel(
     child: HomeDetectivePage(),
+  ),
+);
+
+var mainLineListHandler = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getMainLineListModel(
+    child: MainLineListPage(),
   ),
 );

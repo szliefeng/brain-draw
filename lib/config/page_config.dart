@@ -120,6 +120,10 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.homeDetective}');
   }
 
+  Future startMainLineListPage(BuildContext context) {
+    return Application.router.navigateTo(context, '${Routes.mainLineList}');
+  }
+
   void popToHome(BuildContext context) {
     Navigator.popUntil(context, ModalRoute.withName(Routes.home));
   }

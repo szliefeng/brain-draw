@@ -16,19 +16,20 @@ class BallCenterContainer extends StatefulWidget {
 
 class _BallCenterContainerState extends State<BallCenterContainer> {
   PageController _controller;
+  HomeBallModel _homeBallModel;
 
   @override
   void initState() {
     super.initState();
     _controller = PageController();
 
-    Provider.of<HomeBallModel>(context, listen: false).setPageController(_controller);
+    _homeBallModel = Provider.of<HomeBallModel>(context, listen: false)..setPageController(_controller);
   }
 
   @override
   void dispose() {
     _controller?.dispose();
-    Provider.of<HomeBallModel>(context, listen: false).setPageController(null);
+    _homeBallModel.setPageController(null);
     super.dispose();
   }
 

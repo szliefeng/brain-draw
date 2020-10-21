@@ -32,7 +32,9 @@ class HomeLogic {
   }
 
   void onList() {
-    showToast('onList');
+    umengEvent(name: "home_click_main_line_list");
+    FeedbackUtil.click();
+    PageConfig.instance.startMainLineListPage(_model.context);
   }
 
   void onBall() {
@@ -63,6 +65,7 @@ class HomeLogic {
   }
 
   void onSignIn() {
+    umengEvent(name: "home_click_sign_in");
     FeedbackUtil.click();
 
     PageConfig.instance.startSignInPage(_model.context);
