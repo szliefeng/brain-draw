@@ -221,6 +221,7 @@ flutter:
     - assets/images/brush_9.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
+    - assets/images/game_timing_mode_bg.png
     - assets/images/home_ad_tag.png
     - assets/images/game_area_on_pic.png
     - assets/images/remove_ad_trash.png

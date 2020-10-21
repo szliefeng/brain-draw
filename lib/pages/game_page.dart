@@ -35,6 +35,7 @@ import '../model/provider/game_model/game_model.dart';
 import 'game_page/game_draw_tip_widget.dart';
 import 'game_page/game_hint_change_widget.dart';
 import 'game_page/game_level_title_widget.dart';
+import 'game_page/game_timing_time_widget.dart';
 
 class GamePage extends StatefulWidget {
   final String isBackHome;
@@ -109,9 +110,14 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
           child: GameBottomOperateWidget(),
         ),
         Positioned(
+            right: 14,
+            top: 56,
+            child: GameFollowTopBarWidget()
+        ),
+        Positioned(
             left: 40,
             right: 40,
-            top: 68,
+            top: 58,
             child: SafeArea(
               child: GameLevelTitleWidget(),
             )),
@@ -190,14 +196,6 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
               right: (MediaQuery.of(context).size.width - 79 * 2) / 4,
               child: GameHintChangeWidget()),
           GamePenAnimationWidget(),
-          Positioned(
-            right: 23,
-            top: 56,
-            child: Selector<GlobalModel, bool>(
-              selector: (context, model) => model.isShowCartoon,
-              builder: (context, isShowCartoon, child) => isShowCartoon ? AreaIcon() : SizedBox.shrink(),
-            ),
-          ),
           Positioned(
             right: 0,
             top: 66.0 + 95,
