@@ -86,3 +86,6 @@ level_end_detail,通过关卡详情,0
 ad_incentive,游戏界面看完激励获得奖励,0
 ad_incentive_all,总的激励点击包含成功或失败,0
 ad_incentive_fail,激励视频失败用户取消,0
+
+
+home_click_ball,首页打开球球首页,0

@@ -36,7 +36,9 @@ class HomeLogic {
   }
 
   void onBall() {
-    showToast('onBall');
+    umengEvent(name: "home_click_ball");
+    FeedbackUtil.click();
+    PageConfig.instance.startHomeBallPage(_model.context);
   }
 
   void onDetective() {

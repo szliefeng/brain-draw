@@ -1,7 +1,7 @@
 import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
-import 'package:bestBrain/model/provider/ball_list_model.dart';
+import 'package:bestBrain/model/provider/home_ball_model.dart';
 import 'package:bestBrain/model/provider/detective_anim_model.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
@@ -71,14 +71,13 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => HomeModel()),
         ChangeNotifierProvider(create: (context) => LevelListModel(context)),
         ChangeNotifierProvider(create: (context) => StoryListModel(context)),
-        ChangeNotifierProvider(create: (context) => BallListModel(context)),
         ChangeNotifierProvider(create: (_) => HomeDetectiveModel()),
       ],
       child: child,
     );
   }
 
-  getGame({Widget child,int level,int gameMode, int startGameMode}) {
+  getGame({Widget child, int level, int gameMode, int startGameMode}) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => GameDrawTipModel()),
@@ -86,7 +85,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => GameTestModeModel()),
         ChangeNotifierProvider(create: (_) => PaintBoardModel()),
         ChangeNotifierProvider(create: (context) => GameLevelTitleModel(context)),
-        ChangeNotifierProvider(create: (context) => GameModel(context,selectLevel: level,gameMode: gameMode, startGameMode: startGameMode)),
+        ChangeNotifierProvider(create: (context) => GameModel(context, selectLevel: level, gameMode: gameMode, startGameMode: startGameMode)),
       ],
       child: child,
     );
@@ -136,6 +135,15 @@ class ProviderConfig {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => JailModel(peopleSvgPath, tag)),
+      ],
+      child: child,
+    );
+  }
+
+  getHomeBallModel({Widget child}) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => HomeBallModel()),
       ],
       child: child,
     );

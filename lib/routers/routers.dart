@@ -20,6 +20,7 @@ class Routes {
   static String detectiveChangeTask = "page_detective_change_task";
   static String brushList = "page_brush_list";
   static String testDetective = "page_test_detective";
+  static String homeBall = 'page_home_ball';
 
   static void configureRoutes(fluro.Router router) {
     router.notFoundHandler = fluro.Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
@@ -36,12 +37,13 @@ class Routes {
     router.define(html, handler: htmlHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(levelList, handler: levelListHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(test, handler: testHandle, transitionType: fluro.TransitionType.cupertino);
-    router.define(storyEnd, handler:storyEndHandle,transitionType: fluro.TransitionType.cupertino);
+    router.define(storyEnd, handler: storyEndHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(testBalls, handler: testBallsHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(detective, handler: detectiveHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(jail, handler: jailHandler, transitionType: fluro.TransitionType.fadeIn);
     router.define(detectiveChangeTask, handler: detectiveChangeTaskHandler, transitionType: fluro.TransitionType.transparent);
-    router.define(brushList, handler: brushListHandle,transitionType: fluro.TransitionType.cupertino);
+    router.define(brushList, handler: brushListHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(testDetective, handler: testDetectiveHandle, transitionType: fluro.TransitionType.cupertino);
+    router.define(homeBall, handler: homeBallHandler, transitionType: fluro.TransitionType.cupertino);
   }
 }

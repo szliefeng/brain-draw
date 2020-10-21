@@ -8,6 +8,7 @@ import 'package:bestBrain/pages/detective_page/detective_page.dart';
 import 'package:bestBrain/pages/game_complete_page.dart';
 import 'package:bestBrain/pages/game_page.dart';
 import 'package:bestBrain/pages/game_story_end_page.dart';
+import 'package:bestBrain/pages/home_ball_page/home_ball_page.dart';
 import 'package:bestBrain/pages/home_page/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';
 import 'package:bestBrain/pages/jail_page/jail_page.dart';
@@ -101,3 +102,9 @@ var detectiveChangeTaskHandler = Handler(
 var brushListHandle = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getBrushListModel(child: BrushListPage()));
 
 var testDetectiveHandle = Handler(handlerFunc: (context, params) => TestDetectivePage());
+
+var homeBallHandler = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getHomeBallModel(
+    child: HomeBallPage(),
+  ),
+);
