@@ -13,7 +13,10 @@ class CommonLevelModel {
   CommonLevelModel(this._model);
 
   void loadGameProfile() {
-    _model.gameLevelTitleModel.resetHideLevelTitle(_model.remoteConfigModel.timeLaterHideLevelTitle);
+    if (_model.gameMode == normalMode) {
+      _model.gameTimingModeModel.resetTimingLevelTitle(_model.context, _model.customsPass);
+      _model.gameLevelTitleModel.resetHideLevelTitle(_model.customsPass,_model.remoteConfigModel.timeLaterHideLevelTitle);
+    }
     _model.gameLevelTitleModel.initTitleData();
     _model.gameDrawTipModel.initStrokeNum();
 

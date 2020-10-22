@@ -19,6 +19,7 @@ class TranslateDbProvider extends BaseDbProvider {
   final String columnZH = "ZH";
   final String columnZHCN = "ZH__CN";
   final String columnVI = "VI";
+  final String columnHI = "HI";
 
   int id;
   String de;
@@ -34,6 +35,7 @@ class TranslateDbProvider extends BaseDbProvider {
   String zh;
   String zhcn;
   String vi;
+  String hi;
 
   TranslateDbProvider();
 
@@ -63,13 +65,14 @@ class TranslateDbProvider extends BaseDbProvider {
     $columnTR TEXT not null,
     $columnZH TEXT not null,
     $columnZHCN TEXT not null,
-    $columnVI TEXT not null)
+    $columnVI TEXT not null,
+    $columnHI TEXT not null)
     ''';
   }
 
   @override
   String toString() {
-    return 'MaterialDbProvider{id: $id, de: $de, en: $en, es: $es, fr: $fr, it: $it, ja: $ja, ko: $ko, pt: $pt, ru: $ru, tr: $tr, zh: $zh, zhcn: $zhcn vi: $vi}';
+    return 'MaterialDbProvider{id: $id, de: $de, en: $en, es: $es, fr: $fr, it: $it, ja: $ja, ko: $ko, pt: $pt, ru: $ru, tr: $tr, zh: $zh, zhcn: $zhcn vi: $vi hi:$hi}';
   }
 
   TranslateDbProvider.fromMap(Map map) {
@@ -87,6 +90,7 @@ class TranslateDbProvider extends BaseDbProvider {
     zh = map[columnZH];
     zhcn = map[columnZHCN];
     vi = map[columnVI];
+    hi = map[columnHI];
   }
 
   Future<TranslateDbProvider> queryTranslate(String en) async {

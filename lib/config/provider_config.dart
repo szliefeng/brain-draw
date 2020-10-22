@@ -31,6 +31,7 @@ import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
+import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 
 class ProviderConfig {
   factory ProviderConfig() => _getInstance();
@@ -83,6 +84,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => GameTestModeModel()),
         ChangeNotifierProvider(create: (_) => PaintBoardModel()),
         ChangeNotifierProvider(create: (context) => GameLevelTitleModel(context)),
+        ChangeNotifierProvider(create: (_) => GameTimingModeModel()),
         ChangeNotifierProvider(create: (context) => GameModel(context, selectLevel: level, gameMode: gameMode, startGameMode: startGameMode)),
       ],
       child: child,

@@ -159,8 +159,6 @@ class R {
   static final String assetsImagesHomeBallListBg = 'assets/images/home_ball_list_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/share_image_bg.png)
   static final String assetsImagesShareImageBg = 'assets/images/share_image_bg.png';
-  /// ![](http://127.0.0.1:1080/assets/images/ic_home_ball_title.png)
-  static final String assetsImagesIcHomeBallTitle = 'assets/images/ic_home_ball_title.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_language_close.png)
   static final String assetsImagesSettingLanguageClose = 'assets/images/setting_language_close.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_pot_3.png)
@@ -469,8 +467,6 @@ class R {
   static final String assetsImagesStoreAdNotLoadingBg = 'assets/images/store_ad_not_loading_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_face_4.png)
   static final String assetsImagesPetFace4 = 'assets/images/pet_face_4.png';
-  /// ![](http://127.0.0.1:1080/assets/images/home_ball_bg.png)
-  static final String assetsImagesHomeBallBg = 'assets/images/home_ball_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/skip_button.png)
   static final String assetsImagesSkipButton = 'assets/images/skip_button.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_viewport_bg.png)

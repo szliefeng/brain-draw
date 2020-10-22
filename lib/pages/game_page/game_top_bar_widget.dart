@@ -8,6 +8,7 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/game_page/game_level_title_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -31,7 +32,7 @@ class GameTopBarWidget extends StatelessWidget {
                   if (isShowCartoon) _GameTopBarEmpty(),
                   if (!isShowCartoon)
                     Align(
-                      alignment: Alignment(0.0, -0.20),
+                      alignment: Alignment(0.0, -0.28),
                       child: _GameTopBarSetting(),
                     ),
                   SizedBox(
@@ -40,8 +41,13 @@ class GameTopBarWidget extends StatelessWidget {
                   Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : Container()),
                   if (isShowCartoon)
                     Align(
-                      alignment: Alignment(0.0, -0.20),
+                      alignment: Alignment(0.0, -0.28),
                       child: _GameTopBarSetting(),
+                    ),
+                  if (!isShowCartoon)
+                    Align(
+                      alignment: Alignment(0.0, -0.10),
+                      child: AreaIcon(),
                     ),
                   SizedBox(width: 16),
                   Align(alignment: Alignment(0.0, -0.55), child: StoreNumWidget(isClick: true)),
@@ -51,16 +57,27 @@ class GameTopBarWidget extends StatelessWidget {
             if (model.gameMode != storyMode)
               Align(
                 alignment: Alignment(0.0, -0.1),
-                child: Selector<GameModel, int>(
-                  selector: (context, model) => model.customsPass,
-                  builder: (context, customsPass, child) => Text(
-                    S.of(context).game_level(customsPass + 1),
-                    style: TextStyle(fontSize: 23, color: Color(0xff2b2b2b), fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
-                  ),
-                ),
+                child: GameLevelTitle(),
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class GameLevelTitle extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameModel, int>(
+      selector: (context, model) => model.customsPass,
+      builder: (context, customsPass, child) => Text(
+        S.of(context).game_level(customsPass + 1),
+        style: TextStyle(
+            fontSize: 23,
+            color: Color(0xff2b2b2b),
+            fontWeight: getFontWeight(context),
+            fontFamily: getFamilyName(context)),
       ),
     );
   }

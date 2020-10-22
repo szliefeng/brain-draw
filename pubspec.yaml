@@ -44,7 +44,7 @@ dependencies:
   flutter_qxplay_plugin:
     git:
       url: https://bitbucket.org/liefeng/flutter_qxplay_plugin.git
-      ref: eyewind_android_5029_ios_5011_2
+      ref: eyewind_android_5030_ios_5011_1
   flutter_ad_manager_plugin:
     git:
       url: https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git
@@ -242,6 +242,7 @@ flutter:
     - assets/images/ic_question_mark.png
     - assets/images/setting_vibration_on.png
     - assets/images/tutorial_hand.png
+    - assets/images/game_timing_mode_end_bg.png
     - assets/images/game_complete_under_development_bg.png
     - assets/images/sign_in_success_bg.png
     - assets/images/ic_paper_clip.png
@@ -294,11 +295,15 @@ flutter:
     - assets/images/brush_9.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
+    - assets/images/game_timing_mode_bg.png
     - assets/images/home_ad_tag.png
+    - assets/images/game_area_on_pic.png
     - assets/images/ic_pet_arm_2.png
     - assets/images/remove_ad_trash.png
+    - assets/images/again_play_bg.png
     - assets/images/home_bottom_bar_balls_on.png
     - assets/images/setting_bg.png
+    - assets/images/time_up_bg.png
     - assets/images/pet_face_3.png
     - assets/images/ic_pet_face_5.png
     - assets/images/img_pot.png
@@ -326,6 +331,7 @@ flutter:
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
     - assets/images/store_light_bulb.png
+    - assets/images/game_level_count_down_bg.png
     - assets/images/ic_pet_arm_4.png
     - assets/images/home_story_list_unlock_bg.png
     - assets/images/home_setting.png
@@ -344,6 +350,7 @@ flutter:
     - assets/images/store_ad_not_loading_bg.png
     - assets/images/pet_face_4.png
     - assets/images/home_ball_bg.png
+    - assets/images/game_area_off_pic.png
     - assets/images/skip_button.png
     - assets/images/game_viewport_bg.png
     - assets/images/brush_unlock_pic.png

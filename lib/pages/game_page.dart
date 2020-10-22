@@ -23,12 +23,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
+import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 
 import '../model/provider/game_model/game_model.dart';
 import 'game_page/child/game_container.dart';
 import 'game_page/game_draw_tip_widget.dart';
 import 'game_page/game_hint_change_widget.dart';
 import 'game_page/game_level_title_widget.dart';
+import 'game_page/game_timing_time_widget.dart';
+
 
 class GamePage extends StatefulWidget {
   @override
@@ -58,7 +61,11 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
       child: Scaffold(
         resizeToAvoidBottomPadding: false,
         backgroundColor: Color(0xffF1F1F1),
-        body: _BrainDrawMainWidget(),
+        body: Selector<GameTimingModeModel, bool>(
+          selector: (context, model) => model.isTimeEnd,
+          builder: (context, isTimeEnd, child) =>
+          isTimeEnd ? _TimingModeView() : _BrainDrawMainWidget(),
+        ),
       ),
     );
   }
@@ -83,10 +90,11 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
           bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
           child: GameBottomOperateWidget(),
         ),
+        Positioned(right: 14, top: 56, child: GameFollowTopBarWidget()),
         Positioned(
             left: 40,
             right: 40,
-            top: 68,
+            top: 58,
             child: SafeArea(
               child: GameLevelTitleWidget(),
             )),
@@ -150,6 +158,34 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
           ),
         );
       },
+    );
+  }
+}
+
+class _TimingModeView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        GameContainer(),
+        Align(
+          alignment: Alignment.topCenter,
+          child: SafeArea(
+            child: Container(
+              height: 66,
+              child: Stack(
+                children: <Widget>[
+                  Align(
+                    alignment: Alignment(0.0, -0.1),
+                    child: GameLevelTitle(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
