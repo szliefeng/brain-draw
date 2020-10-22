@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
-import 'home_detective_go.dart';
-
 class HomeDetectiveContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {

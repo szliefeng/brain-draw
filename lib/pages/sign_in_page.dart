@@ -1,4 +1,3 @@
-import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/sign_in_bean.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';

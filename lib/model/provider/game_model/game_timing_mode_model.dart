@@ -49,7 +49,7 @@ class GameTimingModeModel extends ChangeNotifier {
       countTimer -= 1;
       notifyListeners();
     }, onDone: () {
-      debugPrint("onDone ${countTimer}");
+      debugPrint("onDone $countTimer");
       if (countTimer == 0) {
         isTimeEnd = true;
         notifyListeners();

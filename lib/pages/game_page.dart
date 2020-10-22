@@ -1,10 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
-import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/child/game_hand_tip.dart';

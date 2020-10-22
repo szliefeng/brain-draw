@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:flutter/cupertino.dart';

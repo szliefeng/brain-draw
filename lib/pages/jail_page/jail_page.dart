@@ -1,4 +1,3 @@
-import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/pages/jail_page/child/bottom_container.dart';
 import 'package:bestBrain/pages/jail_page/child/jail_bg.dart';

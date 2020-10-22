@@ -2,25 +2,19 @@ import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
 import 'package:bestBrain/model/db/user_db_manager.dart';
-import 'package:bestBrain/model/provider/admob_model.dart';
-import 'package:bestBrain/model/provider/pay_model.dart';
-import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
-import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/firebase_message_helper.dart';
 import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_unity/flutter_unity.dart';
-import 'package:provider/provider.dart';
 
 class SplashPage extends StatefulWidget {
   @override

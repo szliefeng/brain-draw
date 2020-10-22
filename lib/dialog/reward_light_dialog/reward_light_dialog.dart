@@ -1,6 +1,5 @@
 import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/r.dart';

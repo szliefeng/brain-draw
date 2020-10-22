@@ -1,11 +1,9 @@
 import 'dart:math';
 
-import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/svg_people_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:native_color/native_color.dart';
 
 class DetectiveCardPhoto extends StatelessWidget {

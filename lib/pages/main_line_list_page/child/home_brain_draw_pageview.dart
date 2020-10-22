@@ -133,20 +133,22 @@ class __HomeTopBarWidgetState extends State<_HomeTopBarWidget> {
               widget.text,
               maxLines: 1,
               overflow: TextOverflow.visible,
-              style: TextStyle(fontSize: 24, color: Colors.black.withOpacity(_value < 0.4 ? 0.4 : _value), fontWeight: FontWeight.w900),
+              style: TextStyle(
+                  fontSize: 24,
+                  color: Colors.black.withOpacity(_value < 0.4 ? 0.4 : _value),
+                  fontWeight: FontWeight.w900),
             ),
           ),
           SizedBox(height: 3),
           widget.index == 0
-              ? Transform(transform: Matrix4.translationValues(100 - _value * 100, 1.0, 1.0), alignment: Alignment.center, child: Image.asset(R.assetsImagesHomeCenterTopBarPen, width: 52, height: 16))
+              ? Transform(
+                  transform: Matrix4.translationValues(100 - _value * 100, 1.0, 1.0),
+                  alignment: Alignment.center,
+                  child: Image.asset(R.assetsImagesHomeCenterTopBarPen, width: 52, height: 16))
               : Container(
                   width: 52,
                   height: 16,
                 ),
-//        Transform(
-//            transform: Matrix4.diagonal3Values(_value , 1.0, 1.0),
-//            alignment: widget.index == 0 ? Alignment.centerRight : Alignment.centerLeft,
-//            child: Image.asset(R.assetsImagesHomeCenterTopBarPen, width: 52, height: 16)),
         ],
       ),
     );

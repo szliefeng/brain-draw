@@ -3,7 +3,6 @@ import 'dart:ui';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';

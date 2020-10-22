@@ -8,7 +8,6 @@ import 'package:provider/provider.dart';
 
 import 'bottom_tool.dart';
 import 'center_paint_board.dart';
-import 'tool_hide.dart';
 import 'top_tool.dart';
 
 class DetectivePaintBoard extends StatelessWidget {

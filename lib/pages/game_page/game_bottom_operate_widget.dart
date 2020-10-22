@@ -4,7 +4,6 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';

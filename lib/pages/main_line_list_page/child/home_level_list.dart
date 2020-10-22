@@ -1,16 +1,11 @@
-import 'dart:math';
-
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
-import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
+import 'package:bestBrain/model/provider/main_line_list_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
-import 'package:simple_animations/simple_animations.dart';
 
 class LevelListWidget extends StatefulWidget {
   @override
@@ -43,14 +38,14 @@ class _LevelListWidgetState extends State<LevelListWidget>
               if (scrollNotification.runtimeType == ScrollUpdateNotification) {
                 var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
                 if (delta < 0 && delta.abs() > 1 && model.isGoJump) {
-                  // Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
+                  Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
                 } else if (delta > 0 && delta.abs() > 1 && model.isGoJump) {
-                  // Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(true);
+                  Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(true);
                 }
               } else if (scrollNotification.runtimeType == OverscrollNotification) {
                 var overscroll = (scrollNotification as OverscrollNotification).overscroll;
                 if (overscroll < 0 && overscroll.abs() > 1) {
-                  // Provider.of<HomeModel>(context, listen: false).setShrinkageTopBar(false);
+                  Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
                 }
               }
               return true;

@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:bestBrain/dialog/loading_dialog.dart';
 import 'package:bestBrain/dialog/reward_success_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';

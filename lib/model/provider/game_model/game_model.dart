@@ -40,8 +40,6 @@ import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:tuple/tuple.dart';
 
-import '../global_model.dart';
-
 class GameModel with ChangeNotifier implements PaintBoardListener {
   TfliteUtils _tfliteUtils;
 

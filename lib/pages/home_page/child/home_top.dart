@@ -1,4 +1,3 @@
-import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_change_anim.dart';

@@ -1,11 +1,8 @@
 import 'package:bestBrain/model/provider/home_detective_model.dart';
-import 'package:bestBrain/widgets/detective_task_card.dart';
-import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
-import 'package:tuple/tuple.dart';
 
 import 'child/home_detective_bg.dart';
 import 'child/home_detective_content.dart';

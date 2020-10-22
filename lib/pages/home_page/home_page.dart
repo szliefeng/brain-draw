@@ -10,7 +10,6 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet.dart';
 import 'package:bestBrain/pages/home_page/child/pet_edit_back.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
-import 'package:bestBrain/widgets/pet_wdiget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

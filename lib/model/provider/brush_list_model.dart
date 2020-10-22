@@ -1,4 +1,3 @@
-import 'package:bestBrain/dialog/show_brush_lock_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/brush_bean.dart';
 import 'package:bestBrain/model/db/provider/brush_db_provider.dart';
@@ -8,7 +7,6 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:oktoast/oktoast.dart';
 
 class BrushListModel extends ChangeNotifier {
   CarouselController _controller;

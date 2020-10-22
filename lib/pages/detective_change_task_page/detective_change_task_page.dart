@@ -1,13 +1,10 @@
 import 'dart:async';
 
-import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/bean/people_svg_path.dart';
-import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/widgets/detective_task_card.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
-import 'package:provider/provider.dart';
 
 class DetectiveChangeTaskPage extends StatefulWidget {
   final String currentTaskTitle;

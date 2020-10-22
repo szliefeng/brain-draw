@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/logic/pay_logic.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/provider/vip_model.dart';

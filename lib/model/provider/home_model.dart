@@ -1,13 +1,6 @@
-import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/logic/home_logic.dart';
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
-import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
-import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

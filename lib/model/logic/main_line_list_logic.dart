@@ -9,6 +9,11 @@ class MainLineListLogic{
 
   MainLineListLogic(this._model);
 
+  void setShrinkageTopBar(bool b){
+    _model.isShrinkageTopBar = b;
+    _model.refresh();
+  }
+
   void onPen() {
     umengEvent(name: "main_line_list_click_pen_list");
     FeedbackUtil.click();

@@ -12,6 +12,8 @@ class MainLineListModel with ChangeNotifier {
 
   final int initPage;
 
+  bool isShrinkageTopBar = false;
+
   MainLineListModel(this.initPage) {
     logic = MainLineListLogic(this);
   }

@@ -1,4 +1,3 @@
-import 'package:bestBrain/model/provider/home_ball_model.dart';
 import 'package:bestBrain/model/provider/main_line_list_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
@@ -8,8 +7,14 @@ import 'package:provider/provider.dart';
 class MainLineListTop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 43,
+    return Selector<MainLineListModel,bool>(
+      selector: (context,model) => model.isShrinkageTopBar,
+      builder: (context,isShrinkage,child) => AnimatedContainer(
+        duration: Duration(milliseconds: 250),
+        alignment: Alignment.center,
+        height: isShrinkage ? 0 : 43,
+        child: child,
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[

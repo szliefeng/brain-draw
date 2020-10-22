@@ -1,4 +1,3 @@
-import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/widgets/game_pen.dart';
 import 'package:flutter/material.dart';
