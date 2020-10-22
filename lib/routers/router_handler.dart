@@ -22,6 +22,7 @@ import 'package:bestBrain/pages/test_balls_page.dart';
 import 'package:bestBrain/pages/test_detective_page.dart';
 import 'package:bestBrain/pages/test_page.dart';
 import 'package:fluro/fluro.dart';
+import 'package:flutter/cupertino.dart';
 
 var splashHandle = Handler(handlerFunc: (context, params) => SplashPage());
 
@@ -118,7 +119,11 @@ var homeDetectiveHandler = Handler(
 );
 
 var mainLineListHandler = Handler(
-  handlerFunc: (context, params) => ProviderConfig.instance.getMainLineListModel(
-    child: MainLineListPage(),
-  ),
+  handlerFunc: (context, params) {
+    debugPrint('params: $params');
+    return ProviderConfig.instance.getMainLineListModel(
+      child: MainLineListPage(),
+      initPage: int.tryParse(params['initPage']?.first),
+    );
+  },
 );

@@ -191,6 +191,12 @@ class _TestPageState extends State<TestPage> {
               },
               child: Text("showRewardSuccessDialog"),
             ),
+            RaisedButton(
+              onPressed: () async {
+                showTutorialStoryDialog(context);
+              },
+              child: Text("showTutorialStoryDialog"),
+            ),
 
             Expanded(flex: 1, child: LevelList())
           ],

@@ -95,8 +95,9 @@ class _TutorialStoryDialogState extends State<_TutorialStoryDialog> {
                     onTap: () async {
                       FeedbackUtil.click();
                       umengEvent(name: "story_tutorial_go_play");
-                      ///打开故事页面 这里需要修改
-                      Navigator.pop(context);
+
+                      PageConfig.instance.popToHome(context);
+                      PageConfig.instance.startMainLineListPage(context, initPage: 1);
                     },
                     child: Container(
                       width: 140,

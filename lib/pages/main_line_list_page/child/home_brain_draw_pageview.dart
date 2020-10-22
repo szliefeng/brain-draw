@@ -1,6 +1,8 @@
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/main_line_list_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'home_level_list.dart';
 import 'home_story_list.dart';
@@ -16,7 +18,8 @@ class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
   @override
   void initState() {
     super.initState();
-    _controller = PageController();
+    _controller = PageController(initialPage: Provider.of<MainLineListModel>(context, listen: false).initPage);
+
     // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
     //   _controller.animateToPage(Provider.of<HomeModel>(context, listen: false).initPage,
     //       duration: Duration(milliseconds: 10), curve: Curves.ease);
@@ -25,20 +28,22 @@ class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    _controller?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      SizedBox(height: 60, child: HomeCenterBarView(controller: _controller)),
-      Expanded(
-          flex: 1,
+    return Column(
+      children: [
+        SizedBox(height: 60, child: HomeCenterBarView(controller: _controller)),
+        Expanded(
           child: HomePageView(
             controller: _controller,
-          ))
-    ]);
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -50,12 +55,16 @@ class HomePageView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageView.builder(
-        controller: controller,
-        itemCount: 2,
-        physics: BouncingScrollPhysics(),
-        itemBuilder: (context, index) => Stack(alignment: Alignment.center, children: [
-              index == 0 ? LevelListWidget() : HomeStoryList(),
-            ]));
+      controller: controller,
+      itemCount: 2,
+      physics: BouncingScrollPhysics(),
+      itemBuilder: (context, index) => Stack(
+        alignment: Alignment.center,
+        children: [
+          index == 0 ? LevelListWidget() : HomeStoryList(),
+        ],
+      ),
+    );
   }
 }
 
@@ -103,7 +112,7 @@ class __HomeTopBarWidgetState extends State<_HomeTopBarWidget> {
       });
     });
 
-    _value = widget.index == 0 ? 1.0 : 0.0;
+    _value = (1 - ((widget.controller.initialPage - widget.index).abs())).clamp(0, 1).toDouble();
   }
 
   @override

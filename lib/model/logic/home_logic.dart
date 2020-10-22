@@ -34,7 +34,7 @@ class HomeLogic {
   void onList() {
     umengEvent(name: "home_click_main_line_list");
     FeedbackUtil.click();
-    PageConfig.instance.startMainLineListPage(_model.context);
+    PageConfig.instance.startMainLineListPage(_model.context, initPage: 1);
   }
 
   void onBall() {
@@ -106,10 +106,5 @@ class HomeLogic {
     }
 
     return true;
-  }
-
-  void _startBallsPlay(BuildContext context) async {
-    FeedbackUtil.click();
-    PageConfig.instance.startGamePage(context, selectLevel: 0, gameMode: ballsMode);
   }
 }

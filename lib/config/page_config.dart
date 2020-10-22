@@ -120,8 +120,8 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.homeDetective}');
   }
 
-  Future startMainLineListPage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.mainLineList}');
+  Future startMainLineListPage(BuildContext context, {int initPage = 0}) {
+    return Application.router.navigateTo(context, '${Routes.mainLineList}?initPage=$initPage');
   }
 
   void popToHome(BuildContext context) {
