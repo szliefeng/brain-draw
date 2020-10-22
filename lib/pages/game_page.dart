@@ -1,10 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
-import 'package:bestBrain/model/provider/pay_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/child/game_hand_tip.dart';
@@ -18,12 +17,12 @@ import 'package:bestBrain/pages/game_page/game_reward_label_widget.dart';
 import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/widgets/game_pen.dart';
+import 'package:bestBrain/widgets/game_top_cartoon.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
-import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 
 import '../model/provider/game_model/game_model.dart';
 import 'game_page/child/game_container.dart';
@@ -31,7 +30,6 @@ import 'game_page/game_draw_tip_widget.dart';
 import 'game_page/game_hint_change_widget.dart';
 import 'game_page/game_level_title_widget.dart';
 import 'game_page/game_timing_time_widget.dart';
-
 
 class GamePage extends StatefulWidget {
   @override
@@ -102,12 +100,9 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
           alignment: Alignment.topCenter,
           child: GameTopBarWidget(),
         ),
-        Positioned(
-          left: -38,
-          top: 5,
-          child: SafeArea(
-            child: GameTopBarCartoon(),
-          ),
+        Align(
+          alignment: Alignment.topLeft,
+          child: GameTopCartoon(),
         ),
         Positioned(left: 45, right: MediaQuery.of(context).size.width / 4, top: 65, child: SafeArea(child: GameCartoonWidget())),
         Align(

@@ -429,8 +429,6 @@ class R {
   static final String assetsImagesSignInSuccessReturn = 'assets/images/sign_in_success_return.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_arm_1.png)
   static final String assetsImagesIcPetArm1 = 'assets/images/ic_pet_arm_1.png';
-  /// ![](http://127.0.0.1:1080/assets/images/game_top_bar_cartoon.png)
-  static final String assetsImagesGameTopBarCartoon = 'assets/images/game_top_bar_cartoon.png';
   /// ![](http://127.0.0.1:1080/assets/images/skip_dialog_skip_bg.png)
   static final String assetsImagesSkipDialogSkipBg = 'assets/images/skip_dialog_skip_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/correct_wrong_location.png)

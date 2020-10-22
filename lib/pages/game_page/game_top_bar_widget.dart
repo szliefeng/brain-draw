@@ -156,24 +156,6 @@ class _GameTopBarEmpty extends StatelessWidget {
   }
 }
 
-class GameTopBarCartoon extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Selector<GlobalModel, bool>(
-      selector: (context, model) => model.isShowCartoon,
-      builder: (context, isShowCartoon, child) => Visibility(
-        visible: isShowCartoon,
-        child: Image.asset(
-          R.assetsImagesGameTopBarCartoon,
-          width: 108,
-          height: 92,
-          fit: BoxFit.contain,
-        ),
-      ),
-    );
-  }
-}
-
 class _GameTopBarSetting extends StatelessWidget {
   @override
   Widget build(BuildContext context) {

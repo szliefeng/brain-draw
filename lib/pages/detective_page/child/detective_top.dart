@@ -1,7 +1,7 @@
 import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/pages/detective_page/child/top_cartoon.dart';
 import 'package:bestBrain/pages/detective_page/child/top_cartoon_message_box.dart';
 import 'package:bestBrain/pages/detective_page/child/top_home.dart';
+import 'package:bestBrain/widgets/game_top_cartoon.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -22,10 +22,9 @@ class _Top1 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: <Widget>[
-        Positioned(
-          left: -38,
-          top: 5,
-          child: TopCartoon(),
+        Align(
+          alignment: Alignment.topLeft,
+          child: GameTopCartoon(),
         ),
         Positioned(
           right: 16,
