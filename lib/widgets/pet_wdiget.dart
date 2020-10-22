@@ -14,7 +14,7 @@ class PetWidget extends StatelessWidget {
         alignment: Alignment.center,
         children: <Widget>[
           Positioned(
-            bottom: 30.5,
+            bottom: 8.5,
             child: _DecorationImage(
               styleId: PET_ARM,
               width: 233,
