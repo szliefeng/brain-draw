@@ -34,7 +34,7 @@ class HomeLogic {
   void onList() {
     umengEvent(name: "home_click_main_line_list");
     FeedbackUtil.click();
-    PageConfig.instance.startMainLineListPage(_model.context, initPage: 1);
+    PageConfig.instance.startMainLineListPage(_model.context);
   }
 
   void onBall() {
