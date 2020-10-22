@@ -507,6 +507,8 @@ class R {
   static final String assetsImagesSkipButton = 'assets/images/skip_button.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_viewport_bg.png)
   static final String assetsImagesGameViewportBg = 'assets/images/game_viewport_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_game_cartoon_def.png)
+  static final String assetsImagesIcGameCartoonDef = 'assets/images/ic_game_cartoon_def.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_unlock_pic.png)
   static final String assetsImagesBrushUnlockPic = 'assets/images/brush_unlock_pic.png';
 }
