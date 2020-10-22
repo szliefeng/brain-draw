@@ -79,11 +79,17 @@ class HomeLogic {
   }
 
   void onLight() {
-    showToast('onLight');
+    FeedbackUtil.click();
+
+    _model.globalModel.isGameToStore = false;
+    PageConfig.instance.startStorePage(_model.context);
   }
 
   void onCoin() {
-    showToast('onCoin');
+    FeedbackUtil.click();
+
+    _model.globalModel.isGameToStore = false;
+    PageConfig.instance.startStorePage(_model.context);
   }
 
   void onEnterPet() {
