@@ -38,6 +38,13 @@ class PetWidget extends StatelessWidget {
               width: 87,
             ),
           ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Transform.translate(
+              offset: Offset(0, 8.5),
+              child: _PotFore(),
+            ),
+          ),
         ],
       ),
     );
@@ -61,6 +68,24 @@ class PetPot extends StatelessWidget {
               ),
       ),
       selector: (_, model) => model.selectDecorationMap[PET_POT]?.image,
+    );
+  }
+}
+
+class _PotFore extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<PetModel, String>(
+      builder: (_, image, child) => _PetChangeDecorationAnim(
+        child: image == null
+            ? SizedBox.shrink()
+            : Image.asset(
+                image,
+                key: ValueKey(image),
+                width: 103,
+              ),
+      ),
+      selector: (_, model) => model.selectDecorationMap[PET_POT]?.image?.replaceFirst('pet_pot', 'pet_pot_fore'),
     );
   }
 }

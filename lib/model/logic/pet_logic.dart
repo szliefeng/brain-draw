@@ -11,9 +11,10 @@ class PetLogic {
   PetLogic(this._model);
 
   void getPetDecorationStyleList() {
+    //id不重复，id和素材对应
     _model.list = [
       PetDecorationStyle.pot(decorationList: [
-        PetDecoration.def(id: 1000, icon: R.assetsImagesIcPetDef),
+        PetDecoration.def(id: 1000, icon: R.assetsImagesIcPetDef, image: R.assetsImagesPetPotDef),
         PetDecoration.coin(id: 1001, icon: R.assetsImagesIcPetPot1, image: R.assetsImagesPetPot1, coin: 100),
         PetDecoration.coin(id: 1002, icon: R.assetsImagesIcPetPot2, image: R.assetsImagesPetPot2, coin: 100),
         PetDecoration.coin(id: 1003, icon: R.assetsImagesIcPetPot3, image: R.assetsImagesPetPot3, coin: 150),
