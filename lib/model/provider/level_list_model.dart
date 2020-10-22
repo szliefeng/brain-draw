@@ -28,29 +28,23 @@ class LevelListModel extends ChangeNotifier {
 
   LevelListModel(this._context) {
     controller = ScrollController();
-    initData(true);
   }
 
-  void initData(bool isJump) async {
-    debugPrint("2222");
-
+  Future initData() async {
     var sp = await SpUtil.instance;
     _customPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
 
     var remoteConfigModel = Provider.of<RemoteConfigModel>(_context, listen: false);
     _specialLevels = remoteConfigModel.rewardLevelList;
-
     notifyListeners();
   }
 
-  void jumpPosition()async {
+  Future jumpPosition() async {
     var sp = await SpUtil.instance;
     var customPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
 
     var width = globalKey.currentContext.size.width;
-    controller.jumpTo(max(
-        (((customPass) / 3).floor().toDouble()) * ((width - 27 - 16 - 20) / 300 * 86 + 13),
-        0));
+    controller.jumpTo(max((((customPass) / 3).floor().toDouble()) * ((width - 27 - 16 - 20) / 300 * 86 + 13), 0));
     isGoJump = true;
   }
 
@@ -66,21 +60,29 @@ class LevelListModel extends ChangeNotifier {
       if (_specialLevels != null && _specialLevels.contains("${index + 1}")) {
         //该关卡是一个特殊关卡
         return FractionallySizedBox(
-            widthFactor: 55 / 100, heightFactor: 50 / 86, child: Image.asset(R.assetsImagesLevelListReward));
+            widthFactor: 55 / 100,
+            heightFactor: 50 / 86,
+            child: Image.asset(
+              R.assetsImagesLevelListReward,
+            ));
       } else {
         //未解锁
         return FractionallySizedBox(
-            widthFactor: 30 / 100, heightFactor: 36 / 86, child: Image.asset(R.assetsImagesLevelListBanBg));
+            widthFactor: 30 / 100,
+            heightFactor: 36 / 86,
+            child: Image.asset(
+              R.assetsImagesLevelListBanBg,
+            ));
       }
     }
   }
 
-  void clickLevelItem(int index) async{
+  void clickLevelItem(int index) async {
     if (index <= _customPass) {
       FeedbackUtil.click();
 
       int gameMode = normalMode;
-      if(gameNormalList[index] is GameBallsBean){
+      if (gameNormalList[index] is GameBallsBean) {
         gameMode = ballsMode;
       }
 

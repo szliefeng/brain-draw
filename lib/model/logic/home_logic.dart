@@ -26,7 +26,7 @@ class HomeLogic {
       ///表示已通关
       PageConfig.instance.startGameCompletePage(_model.context);
     } else {
-      PageConfig.instance.startGamePage(_model.context);
+      PageConfig.instance.startGamePage(_model.context,selectLevel: customsPass);
     }
   }
 

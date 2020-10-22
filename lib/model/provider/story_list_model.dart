@@ -21,11 +21,10 @@ class StoryListModel extends ChangeNotifier {
 
   List<StoryDbProvider> _storyList;
 
-  StoryListModel(this._context) {
-    initData();
-  }
+  StoryListModel(this._context);
 
   void initData() async {
+    debugPrint("story --> initData");
     var sp = await SpUtil.instance;
     _customPass = sp.getInt(SharedPreferencesKeys.storyCustomsPass) ?? 0;
 

@@ -32,6 +32,8 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
 
   @override
   Widget build(BuildContext context) {
+    Provider.of<StoryListModel>(context, listen: false).initData();
+
     return Consumer<StoryListModel>(
         builder: (context, model, child) => Container(
               constraints: BoxConstraints(maxWidth: 297 * 1.2),
@@ -77,16 +79,11 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
 const String _storyPath =
     "M255.8499,402.3399 C222.2699,402.3399 172.1599,401.3399 114.7699,399.4199 C76.7099,398.1699 26.4899,396.1699 -0.0001,394.6599 C3.5599,367.7799 6.4699,339.9499 8.6299,311.9599 C11.5599,274.0799 13.0499,236.7799 13.0499,201.0999 C13.0499,165.6899 11.5899,128.6799 8.6999,91.0999 C6.5599,63.1699 3.6799,35.4599 0.1399,8.6199 C19.4099,7.4099 63.5499,5.2299 114.9399,3.3199 C155.6999,1.8099 213.2299,-0.0001 255.8499,-0.0001 C298.4709,-0.0001 356.0999,1.8099 396.8499,3.3199 C448.3399,5.2399 492.5299,7.4099 511.8499,8.6299 C508.3199,35.4499 505.4399,63.1999 503.2899,91.0899 C500.3999,128.6799 498.9399,165.6899 498.9399,201.0899 C498.9399,236.7699 500.4309,274.0899 503.3599,311.9499 C505.5199,339.9499 508.4309,367.7599 511.9899,394.6509 C492.9199,395.7699 449.9899,397.6509 397.0699,399.4099 C339.5899,401.2999 289.4899,402.3399 255.8499,402.3399 Z";
 
-class StoryItem extends StatefulWidget {
+class StoryItem extends StatelessWidget {
   final int index;
 
-  StoryItem(this.index);
+  const StoryItem(this.index);
 
-  @override
-  _StoryItemState createState() => _StoryItemState();
-}
-
-class _StoryItemState extends State<StoryItem> {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<StoryListModel>(context, listen: false);
@@ -107,7 +104,7 @@ class _StoryItemState extends State<StoryItem> {
                   color: Color(0xffefefef),
                   clipBehavior: Clip.antiAlias,
                   shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4),
-                  child: MaterialView(GameHelper.getGameProfileBean(model.getScheduleAnimation(widget.index)), false),
+                  child: MaterialView(GameHelper.getGameProfileBean(model.getScheduleAnimation(index)), false),
                 ),
               ),
             ),
@@ -118,7 +115,7 @@ class _StoryItemState extends State<StoryItem> {
                 height: 46,
                 alignment: Alignment.center,
                 child: FutureBuilder(
-                  future: TranslationHelper.translationTitle(context, gameStoryList[widget.index].title),
+                  future: TranslationHelper.translationTitle(context, gameStoryList[index].title),
                   initialData: "",
                   builder: (context, builder) => StrokeTextWidget(
                     text: builder.hasData ? builder.data : "",

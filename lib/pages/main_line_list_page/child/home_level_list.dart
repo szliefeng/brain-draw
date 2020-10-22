@@ -16,7 +16,7 @@ class _LevelListWidgetState extends State<LevelListWidget>
     with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
   @override
   void didPopNext() {
-    Provider.of<LevelListModel>(context, listen: false).initData(false);
+    Provider.of<LevelListModel>(context, listen: false).initData();
   }
 
   @override
@@ -29,29 +29,30 @@ class _LevelListWidgetState extends State<LevelListWidget>
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<LevelListModel>(
-      builder: (context, model, child) => Container(
-        key: model.globalKey,
-        constraints: BoxConstraints(maxWidth: 320 * 1.2),
-        child: NotificationListener<ScrollNotification>(
-            onNotification: (scrollNotification) {
-              if (scrollNotification.runtimeType == ScrollUpdateNotification) {
-                var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
-                if (delta < 0 && delta.abs() > 1 && model.isGoJump) {
-                  Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
-                } else if (delta > 0 && delta.abs() > 1 && model.isGoJump) {
-                  Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(true);
-                }
-              } else if (scrollNotification.runtimeType == OverscrollNotification) {
-                var overscroll = (scrollNotification as OverscrollNotification).overscroll;
-                if (overscroll < 0 && overscroll.abs() > 1) {
-                  Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
-                }
+    var model = Provider.of<LevelListModel>(context, listen: false);
+    model.initData();
+
+    return Container(
+      key: model.globalKey,
+      constraints: BoxConstraints(maxWidth: 320 * 1.2),
+      child: NotificationListener<ScrollNotification>(
+          onNotification: (scrollNotification) {
+            if (scrollNotification.runtimeType == ScrollUpdateNotification) {
+              var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
+              if (delta < 0 && delta.abs() > 1 && model.isGoJump) {
+                Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
+              } else if (delta > 0 && delta.abs() > 1 && model.isGoJump) {
+                Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(true);
               }
-              return true;
-            },
-            child: LevelGridList()),
-      ),
+            } else if (scrollNotification.runtimeType == OverscrollNotification) {
+              var overscroll = (scrollNotification as OverscrollNotification).overscroll;
+              if (overscroll < 0 && overscroll.abs() > 1) {
+                Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
+              }
+            }
+            return true;
+          },
+          child: OverScroll(child: LevelGridList())),
     );
   }
 
@@ -62,23 +63,14 @@ class _LevelListWidgetState extends State<LevelListWidget>
 class LevelGridList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return OverScroll(
-      child: GridView.builder(
-        itemCount: gameNormalList.length,
-        physics: ClampingScrollPhysics(),
-        controller: Provider.of<LevelListModel>(context, listen: false).controller,
-        padding: EdgeInsets.only(
-            left: 27, right: 16, top: 10, bottom: 10),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 13, childAspectRatio: 100 / 86),
-        itemBuilder: (context, index) => InkWell(
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            onTap: () {
-              Provider.of<LevelListModel>(context, listen: false).clickLevelItem(index);
-            },
-            child: LevelItem(index)),
-      ),
+    return GridView.builder(
+      itemCount: gameNormalList.length,
+      physics: ClampingScrollPhysics(),
+      controller: Provider.of<LevelListModel>(context, listen: false).controller,
+      padding: EdgeInsets.only(left: 27, right: 16, top: 10, bottom: 10),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 13, childAspectRatio: 100 / 86),
+      itemBuilder: (context, index) => LevelItem(index),
     );
   }
 }
@@ -90,53 +82,47 @@ class LevelItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<LevelListModel>(context, listen: false);
-    return Stack(
-      fit: StackFit.expand,
-      children: <Widget>[
-        Align(
-          alignment: Alignment.topLeft,
-          child: FractionallySizedBox(
-              widthFactor: 90 / 100,
-              heightFactor: 82 / 86,
-              child: Image.asset(
-                R.assetsImagesLevelListLock,
-                fit: BoxFit.contain,
-              )),
-        ),
-        if (index <= model.customPass)
-          Align(
-            alignment: Alignment.bottomRight,
-            child: FractionallySizedBox(
-              widthFactor: 39 / 100,
-              heightFactor: 39 / 86,
-              child: index == model.customPass
-                  ? LevelItemMark(width: 39)
-                  : Image.asset(
-                      R.assetsImagesLevelListTick,
+    return Consumer<LevelListModel>(
+      builder: (context, model, child) => Visibility(
+        visible: model.customPass != 0,
+        child: InkWell(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          onTap: () {
+            Provider.of<LevelListModel>(context, listen: false).clickLevelItem(index);
+          },
+          child: Stack(
+            fit: StackFit.expand,
+            children: <Widget>[
+              Align(
+                alignment: Alignment.topLeft,
+                child: FractionallySizedBox(
+                    widthFactor: 90 / 100,
+                    heightFactor: 82 / 86,
+                    child: Image.asset(
+                      R.assetsImagesLevelListLock,
+                      fit: BoxFit.contain,
+                    )),
+              ),
+              if (index <= model.customPass)
+                Align(
+                  alignment: Alignment.bottomRight,
+                  child: FractionallySizedBox(
+                    widthFactor: 39 / 100,
+                    heightFactor: 39 / 86,
+                    child: Image.asset(
+                      index == model.customPass ? R.assetsImagesLevelListMark : R.assetsImagesLevelListTick,
                       width: 39,
                       height: 39,
                     ),
-            ),
+                  ),
+                ),
+              Align(alignment: Alignment(-0.12, 0.0), child: model.getLevelItemBg(index)),
+            ],
           ),
-        Align(alignment: Alignment(-0.12, 0.0), child: model.getLevelItemBg(index)),
-      ],
+        ),
+      ),
     );
   }
 }
 
-class LevelItemMark extends StatefulWidget {
-  final double width;
-
-  const LevelItemMark({this.width}) : assert(width > 0);
-
-  @override
-  _LevelItemMarkState createState() => _LevelItemMarkState();
-}
-
-class _LevelItemMarkState extends State<LevelItemMark> {
-  @override
-  Widget build(BuildContext context) {
-    return Image.asset(R.assetsImagesLevelListMark, width: widget.width, height: widget.width);
-  }
-}
