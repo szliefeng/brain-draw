@@ -362,6 +362,7 @@ flutter:
     - assets/images/game_area_off_pic.png
     - assets/images/skip_button.png
     - assets/images/game_viewport_bg.png
+    - assets/images/ic_game_cartoon_def.png
     - assets/images/brush_unlock_pic.png
     # assets-generator-end
     - assets/happy.tflite
