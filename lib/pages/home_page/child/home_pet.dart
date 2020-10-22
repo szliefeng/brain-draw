@@ -1,3 +1,4 @@
+import 'package:bestBrain/pages/home_page/child/pet_level_progress.dart';
 import 'package:bestBrain/widgets/pet_wdiget.dart';
 import 'package:flutter/material.dart';
 
@@ -10,13 +11,19 @@ class HomePet extends StatelessWidget {
           alignment: Alignment.bottomCenter,
           child: FractionallySizedBox(
             widthFactor: 1,
-            heightFactor: 0.7,
+            heightFactor: 0.63,
             child: PetPot(),
           ),
         ),
         Align(
-          alignment: Alignment(0, 0),
-          child: PetWidget(),
+          alignment: Alignment.center,
+          child: PetWidget(
+            showPotFore: true,
+          ),
+        ),
+        Align(
+          alignment: Alignment(0, -0.2),
+          child: PetLevelProgress(),
         ),
       ],
     );

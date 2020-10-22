@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
+import 'package:bestBrain/widgets/game_top_cartoon.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 
 import '../model/provider/game_model/game_model.dart';
@@ -100,12 +101,9 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
           alignment: Alignment.topCenter,
           child: GameTopBarWidget(),
         ),
-        Positioned(
-          left: -38,
-          top: 5,
-          child: SafeArea(
-            child: GameTopBarCartoon(),
-          ),
+        Align(
+          alignment: Alignment.topLeft,
+          child: GameTopCartoon(),
         ),
         Positioned(left: 45, right: MediaQuery.of(context).size.width / 4, top: 65, child: SafeArea(child: GameCartoonWidget())),
         Align(

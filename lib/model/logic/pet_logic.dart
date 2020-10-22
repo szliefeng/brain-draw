@@ -2,8 +2,11 @@ import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:oktoast/oktoast.dart';
 
 class PetLogic {
   PetModel _model;
@@ -11,9 +14,10 @@ class PetLogic {
   PetLogic(this._model);
 
   void getPetDecorationStyleList() {
+    //id不重复，id和素材对应
     _model.list = [
       PetDecorationStyle.pot(decorationList: [
-        PetDecoration.def(id: 1000, icon: R.assetsImagesIcPetDef),
+        PetDecoration.def(id: 1000, icon: R.assetsImagesIcPetDef, image: R.assetsImagesPetPotDef),
         PetDecoration.coin(id: 1001, icon: R.assetsImagesIcPetPot1, image: R.assetsImagesPetPot1, coin: 100),
         PetDecoration.coin(id: 1002, icon: R.assetsImagesIcPetPot2, image: R.assetsImagesPetPot2, coin: 100),
         PetDecoration.coin(id: 1003, icon: R.assetsImagesIcPetPot3, image: R.assetsImagesPetPot3, coin: 150),
@@ -67,6 +71,12 @@ class PetLogic {
     });
   }
 
+  Future getLevel() async {
+    var sp = await SpUtil.instance;
+    _model.level = sp.getInt(SharedPreferencesKeys.petLevel) ?? 0;
+    _model.isComplete = _model.level >= petCompleteLevel;
+  }
+
   void onUse(PetDecorationStyle style, PetDecoration decoration) async {
     _model.selectDecorationMap[style.id] = decoration;
     if (!_verifyValid(style.id)) _model.selectDecorationMap[style.id] = style.defDecoration;
@@ -77,13 +87,11 @@ class PetLogic {
   }
 
   void onBuy(PetDecorationStyle style, PetDecoration decoration) async {
-    //判断金币数量
-
-    //不足，提示金币不足
-
-    //足够，扣除相应金币，
-
-    _unlockUse(style.id, decoration);
+    if(_model.playerModel.logic.useCoin(decoration.coin)){
+      _unlockUse(style.id, decoration);
+    }else{
+      showToast('金币不足');
+    }
   }
 
   void onAd(PetDecorationStyle style, PetDecoration decoration) async {
@@ -91,6 +99,17 @@ class PetLogic {
     if (!result) return;
 
     _unlockUse(style.id, decoration);
+  }
+
+  void addLevel() {
+    _model.level++;
+    if (_model.level >= petCompleteLevel && !_model.isComplete) {
+      umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
+      _model.isComplete = true;
+    }
+    _saveLevel();
+
+    _model.refresh();
   }
 
   //解锁并使用
@@ -116,5 +135,10 @@ class PetLogic {
   Future _saveUnlockIdList(String styleId) async {
     var sp = await SpUtil.instance;
     return sp.putStringList('unlock_$styleId', _model.unlockIdMap[styleId].map((e) => '$e').toList());
+  }
+
+  Future _saveLevel() async {
+    var sp = await SpUtil.instance;
+    return sp.putInt(SharedPreferencesKeys.petLevel, _model.level);
   }
 }

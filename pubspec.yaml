@@ -113,6 +113,7 @@ flutter:
     - assets/images/brush_equipment_pic.png
     - assets/images/tutorial_story_yes_bg.png
     - assets/images/game_complete_start_again.png
+    - assets/images/pet_pot_def.png
     - assets/images/level_list_ban_bg.png
     - assets/images/reward_bag.png
     - assets/images/game_setting_cartoon_on.png
@@ -132,6 +133,7 @@ flutter:
     - assets/images/game_setting_cartoon_off.png
     - assets/images/mode_select_dialog_bg.png
     - assets/images/ic_pet_hat_1.png
+    - assets/images/pet_pot_fore_4.png
     - assets/images/sign_in_obtain_tick.png
     - assets/images/ic_erase.png
     - assets/images/share_share_bg.png
@@ -148,6 +150,8 @@ flutter:
     - assets/images/ic_pet_hat_4.png
     - assets/images/sign_in_obtain_bg.png
     - assets/images/next_level.png
+    - assets/images/pet_pot_fore_1.png
+    - assets/images/pet_pot_fore_3.png
     - assets/images/ic_clip.png
     - assets/images/ic_pet_hat_6.png
     - assets/images/pet_body_def.png
@@ -166,10 +170,12 @@ flutter:
     - assets/images/setting_musice_on.png
     - assets/images/home_top_bar_store.png
     - assets/images/game_title_bg.png
+    - assets/images/pet_pot_fore_2.png
     - assets/images/pet_pot_1.png
     - assets/images/img_hat.png
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
+    - assets/images/ic_home_bg.png
     - assets/images/game_add_hint.png
     - assets/images/pass_all_dialog_bg.png
     - assets/images/remove_ad_bg.png
@@ -267,6 +273,7 @@ flutter:
     - assets/images/pet_hat_1.png
     - assets/images/sign_in_7_stay_gift.png
     - assets/images/game_setting_vibration_on.png
+    - assets/images/ic_pet_level_progress_bg.png
     - assets/images/ic_approved.png
     - assets/images/story_end_select_bg.png
     - assets/images/sign_in_ban_bg.png
@@ -277,6 +284,7 @@ flutter:
     - assets/images/img_jail_bg.png
     - assets/images/pet_hat_3.png
     - assets/images/rating_dialog_bg.png
+    - assets/images/pet_pot_fore_def.png
     - assets/images/ic_coin.png
     - assets/images/no_more_tips.png
     - assets/images/pet_hat_2.png
@@ -315,7 +323,6 @@ flutter:
     - assets/images/share_app_icon.png
     - assets/images/sign_in_success_return.png
     - assets/images/ic_pet_arm_1.png
-    - assets/images/game_top_bar_cartoon.png
     - assets/images/skip_dialog_skip_bg.png
     - assets/images/correct_wrong_location.png
     - assets/images/reward_light.png

@@ -1862,6 +1862,16 @@ class S {
       args: [],
     );
   }
+
+  /// `It can grow out after {level} levels!`
+  String pet_level_progress(Object level) {
+    return Intl.message(
+      'It can grow out after $level levels!',
+      name: 'pet_level_progress',
+      desc: '',
+      args: [level],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

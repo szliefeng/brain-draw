@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_edit_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -121,10 +122,13 @@ class _CoinContainer extends StatelessWidget {
           SizedBox(width: 4.5),
           Image.asset(R.assetsImagesIcCoin, width: 17),
           Expanded(
-            child: Text(
-              '$coin',
-              style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
-              textAlign: TextAlign.center,
+            child: Selector<PlayerModel, bool>(
+              builder: (_, available, child) => Text(
+                '$coin',
+                style: TextStyle(fontSize: 16, color: available ? Colors.black : Colors.red,fontFamily: 'baloob'),
+                textAlign: TextAlign.center,
+              ),
+              selector: (_, model) => model.coin >= coin,
             ),
           ),
           SizedBox(width: 8),
