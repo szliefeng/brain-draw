@@ -2,6 +2,8 @@ import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -68,6 +70,12 @@ class PetLogic {
     });
   }
 
+  Future getLevel() async {
+    var sp = await SpUtil.instance;
+    _model.level = sp.getInt(SharedPreferencesKeys.petLevel) ?? 0;
+    _model.isComplete = _model.level >= petCompleteLevel;
+  }
+
   void onUse(PetDecorationStyle style, PetDecoration decoration) async {
     _model.selectDecorationMap[style.id] = decoration;
     if (!_verifyValid(style.id)) _model.selectDecorationMap[style.id] = style.defDecoration;
@@ -94,6 +102,17 @@ class PetLogic {
     _unlockUse(style.id, decoration);
   }
 
+  void addLevel() {
+    _model.level++;
+    if (_model.level >= petCompleteLevel && !_model.isComplete) {
+      umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
+      _model.isComplete = true;
+    }
+    _saveLevel();
+
+    _model.refresh();
+  }
+
   //解锁并使用
   void _unlockUse(String styleId, PetDecoration decoration) {
     if (!_model.unlockIdMap.containsKey(decoration.id)) _model.unlockIdMap[styleId].add(decoration.id);
@@ -117,5 +136,10 @@ class PetLogic {
   Future _saveUnlockIdList(String styleId) async {
     var sp = await SpUtil.instance;
     return sp.putStringList('unlock_$styleId', _model.unlockIdMap[styleId].map((e) => '$e').toList());
+  }
+
+  Future _saveLevel() async {
+    var sp = await SpUtil.instance;
+    return sp.putInt(SharedPreferencesKeys.petLevel, _model.level);
   }
 }

@@ -70,4 +70,6 @@ class SharedPreferencesKeys {
   static String oneDayPassLevel = "oneDayPassLevel";
 
   static String coin = 'coin';
+
+  static String petLevel = 'petLevel';
 }

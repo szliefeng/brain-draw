@@ -2,6 +2,9 @@ import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/logic/pet_logic.dart';
 import 'package:flutter/material.dart';
 
+//10级才是完全体
+const int petCompleteLevel = 10;
+
 class PetModel with ChangeNotifier {
   BuildContext context;
 
@@ -12,6 +15,11 @@ class PetModel with ChangeNotifier {
   Map<String, List<int>> unlockIdMap;
 
   Map<String, PetDecoration> selectDecorationMap;
+
+  //完全体
+  bool isComplete;
+
+  int level = 0;
 
   PetModel() {
     logic = PetLogic(this);
@@ -27,6 +35,7 @@ class PetModel with ChangeNotifier {
       logic.initSelectDecorationMap();
 
       await logic.getData();
+      await logic.getLevel();
 
       refresh();
     }

@@ -16,6 +16,7 @@ import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/normal_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/story_level_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
@@ -59,6 +60,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   GameTimingModeModel gameTimingModeModel;
 
+  PetModel petModel;
+
   ///关卡
   int _customsPass = 0;
 
@@ -97,6 +100,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     this.gameTestModeModel = Provider.of<GameTestModeModel>(context, listen: false);
     this.gameLevelTitleModel = Provider.of<GameLevelTitleModel>(context, listen: false);
     this.gameTimingModeModel = Provider.of<GameTimingModeModel>(context, listen: false);
+    this.petModel = Provider.of<PetModel>(context, listen: false);
     _loadTflite();
 
     normalLevelModel = NormalLevelModel(this);

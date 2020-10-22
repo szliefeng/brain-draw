@@ -329,6 +329,8 @@ class R {
   static final String assetsImagesSignIn7StayGift = 'assets/images/sign_in_7_stay_gift.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_setting_vibration_on.png)
   static final String assetsImagesGameSettingVibrationOn = 'assets/images/game_setting_vibration_on.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_pet_level_progress_bg.png)
+  static final String assetsImagesIcPetLevelProgressBg = 'assets/images/ic_pet_level_progress_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_approved.png)
   static final String assetsImagesIcApproved = 'assets/images/ic_approved.png';
   /// ![](http://127.0.0.1:1080/assets/images/story_end_select_bg.png)
