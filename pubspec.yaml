@@ -292,6 +292,7 @@ flutter:
     - assets/images/sign_in_bg.png
     - assets/images/pet_arm_def.png
     - assets/images/ic_pet_arm_3.png
+    - assets/images/coins_not_enough_bg.png
     - assets/images/ic_pot.png
     - assets/images/ic_pet_pot_4.png
     - assets/images/brush_8.png
@@ -354,6 +355,7 @@ flutter:
     - assets/images/ic_selected.png
     - assets/images/ic_pet_face_2.png
     - assets/images/remove_ad_close.png
+    - assets/images/coins_not_enough_close.png
     - assets/images/store_ad_not_loading_bg.png
     - assets/images/pet_face_4.png
     - assets/images/home_ball_bg.png

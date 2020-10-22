@@ -50,7 +50,7 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
     var child = _body();
 
     if (widget.bgBlur) {
-      child = BackdropFilter(filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7), child: _body());
+      child = BackdropFilter(filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2), child: _body());
     }
 
     return Scaffold(

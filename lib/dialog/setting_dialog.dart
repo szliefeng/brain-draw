@@ -28,7 +28,7 @@ class _SettingDialog extends StatelessWidget {
       body: ChangeNotifierProvider(
         create: (context) => SettingDialogModel(),
         builder: (context, child) => BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+            filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
             child: Consumer<SettingDialogModel>(
               builder: (context, model, child) => AnimatedSwitcher(
                 duration: Duration(milliseconds: 250),

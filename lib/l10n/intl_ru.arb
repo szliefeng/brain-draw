@@ -181,5 +181,8 @@
   "pleaseUnlockThePreviousItemFirst": "Пожалуйста, сначала разблокируйте последний элемент",
   "equipment": "оборудование",
   "equipped": "Оборудован",
-  "unlock": "Разблокировать"
+  "unlock": "Разблокировать",
+  "notEnoughCoins": "Недостаточно монет",
+  "everyTimeYouPassALevelYouWillGet5": "Каждый раз, когда вы проходите уровень, вы получаете 5 золотых",
+  "close": "Закрыть"
 }

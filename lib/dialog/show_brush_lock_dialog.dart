@@ -41,7 +41,7 @@ class _BrushLockDialogState extends State<_BrushLockDialog> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
         child: Container(
           alignment: Alignment(0.0, -0.1),
           padding: EdgeInsets.only(left: 30, right: 25),

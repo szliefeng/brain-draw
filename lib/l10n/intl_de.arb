@@ -182,5 +182,8 @@
   "pleaseUnlockThePreviousItemFirst": "Bitte entsperren Sie zuerst den letzten Gegenstand",
   "equipment": "Ausrüstung",
   "equipped": "Ausgestattet",
-  "unlock": "Freischalten"
+  "unlock": "Freischalten",
+  "notEnoughCoins": "Nicht genug Münzen",
+  "everyTimeYouPassALevelYouWillGet5": "Jedes Mal, wenn Sie ein Level bestehen, erhalten Sie 5 Goldmedaillen",
+  "close": "schließen"
 }

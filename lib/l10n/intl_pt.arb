@@ -181,5 +181,8 @@
   "pleaseUnlockThePreviousItemFirst": "Por favor, desbloqueie o último item primeiro",
   "equipment": "equipamento",
   "equipped": "Equipado",
-  "unlock": "Desbloquear"
+  "unlock": "Desbloquear",
+  "notEnoughCoins": "Moedas insuficientes",
+  "everyTimeYouPassALevelYouWillGet5": "Cada vez que você passar de nível, receberá 5 ouros",
+  "close": "perto"
 }

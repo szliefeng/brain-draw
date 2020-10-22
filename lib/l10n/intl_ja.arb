@@ -181,5 +181,8 @@
   "pleaseUnlockThePreviousItemFirst": "最初に最後のアイテムのロックを解除してください",
   "equipment": "装置",
   "equipped": "装備",
-  "unlock": "ロックを解除"
+  "unlock": "ロックを解除",
+  "notEnoughCoins": "コインが足りない",
+  "everyTimeYouPassALevelYouWillGet5": "レベルを通過するたびに、5つのゴールドを獲得します",
+  "close": "閉じる"
 }

@@ -29,7 +29,7 @@ class _SelectModeDialog extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
         child: Center(
           child: Container(
             margin: EdgeInsets.symmetric(horizontal: 22),

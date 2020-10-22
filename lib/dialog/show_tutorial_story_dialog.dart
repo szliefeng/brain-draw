@@ -42,7 +42,7 @@ class _TutorialStoryDialogState extends State<_TutorialStoryDialog> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
         child: Container(
           alignment: Alignment(0.0, -0.1),
           padding: EdgeInsets.symmetric(horizontal: 27),

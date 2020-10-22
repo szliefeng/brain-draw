@@ -181,5 +181,8 @@
   "pleaseUnlockThePreviousItemFirst": "Vui lòng mở khóa vật phẩm cuối cùng trước",
   "equipment": "Trang thiết bị",
   "equipped": "Đã trang bị",
-  "unlock": "Mở khóa"
+  "unlock": "Mở khóa",
+  "notEnoughCoins": "Không đủ xu",
+  "everyTimeYouPassALevelYouWillGet5": "Mỗi khi bạn vượt qua một cấp độ, bạn sẽ nhận được 5 vàng",
+  "close": "đóng"
 }

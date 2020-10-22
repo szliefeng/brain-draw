@@ -19,7 +19,7 @@ class _AnswerAreaTipDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseDialog(
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
         child: Center(
           child: Container(
             margin: EdgeInsets.symmetric(horizontal: 28),

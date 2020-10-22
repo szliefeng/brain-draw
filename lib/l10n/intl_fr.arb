@@ -181,5 +181,8 @@
   "pleaseUnlockThePreviousItemFirst": "Veuillez d'abord déverrouiller le dernier élément",
   "equipment": "équipement",
   "equipped": "Équipé",
-  "unlock": "Ouvrir"
+  "unlock": "Ouvrir",
+  "notEnoughCoins": "Pas assez de pièces",
+  "everyTimeYouPassALevelYouWillGet5": "Chaque fois que vous passez un niveau, vous obtiendrez 5 médailles d'or",
+  "close": "Fermer"
 }

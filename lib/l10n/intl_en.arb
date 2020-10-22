@@ -182,5 +182,8 @@
   "equipment": "Equipment",
   "equipped": "Equipped",
   "unlock": "Unlock",
-  "pet_level_progress": "It can grow out after {level} levels!"
+  "pet_level_progress": "It can grow out after {level} levels!",
+  "notEnoughCoins": "Not enough coins",
+  "everyTimeYouPassALevelYouWillGet5": "Every time you pass a level, you will get 5 golds",
+  "close": "close"
 }

@@ -181,5 +181,8 @@
   "pleaseUnlockThePreviousItemFirst": "먼저 마지막 항목을 잠금 해제하십시오",
   "equipment": "장비",
   "equipped": "갖추어 준",
-  "unlock": "터놓다"
+  "unlock": "터놓다",
+  "notEnoughCoins": "동전 부족",
+  "everyTimeYouPassALevelYouWillGet5": "레벨을 통과 할 때마다 5 골드를받습니다.",
+  "close": "닫기"
 }

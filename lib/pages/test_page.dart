@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/reward_success_dialog.dart';
@@ -166,9 +167,9 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                PageConfig.instance.startBrushListPage(context);
+                showCoinsNotEnoughDialog(context);
               },
-              child: Text("start BrushList"),
+              child: Text("show Coins NotEnough"),
             ),
             RaisedButton(
               onPressed: () async {

@@ -181,5 +181,8 @@
   "pleaseUnlockThePreviousItemFirst": "请先解锁上一个道具",
   "equipment": "装备",
   "equipped": "已装备",
-  "unlock": "解锁"
+  "unlock": "解锁",
+  "notEnoughCoins": "金币不足",
+  "everyTimeYouPassALevelYouWillGet5": "每次通过一个关卡，您将获得5金币",
+  "close": "关闭"
 }

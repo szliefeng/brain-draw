@@ -1872,6 +1872,36 @@ class S {
       args: [level],
     );
   }
+
+  /// `Not enough coins`
+  String get notEnoughCoins {
+    return Intl.message(
+      'Not enough coins',
+      name: 'notEnoughCoins',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Every time you pass a level, you will get 5 golds`
+  String get everyTimeYouPassALevelYouWillGet5 {
+    return Intl.message(
+      'Every time you pass a level, you will get 5 golds',
+      name: 'everyTimeYouPassALevelYouWillGet5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `close`
+  String get close {
+    return Intl.message(
+      'close',
+      name: 'close',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
