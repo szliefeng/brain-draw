@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
@@ -9,6 +10,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
@@ -97,12 +99,15 @@ class _LevelTitle extends StatelessWidget {
       color: Colors.white,
       shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2),
       child: Container(
-        constraints: BoxConstraints(minWidth: min(240, MediaQuery.of(context).size.width / 2)),
+        constraints: BoxConstraints(minWidth: min(240, MediaQuery.of(context).size.width - 130)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            _Area(),
+            Padding(
+              padding: EdgeInsets.only(left: 10, right: 10, top: 14, bottom: 9),
+              child: SizedBox(height: 22),
+            ),
             Flexible(
               child: Text(
                 levelTitle,
@@ -115,7 +120,7 @@ class _LevelTitle extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(width: 30),
+            _CountdownHide(),
           ],
         ),
       ),
@@ -168,25 +173,48 @@ class _CartoonMessage extends StatelessWidget {
   }
 }
 
-class _Area extends StatelessWidget {
+class AreaIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () => Provider.of<GameModel>(context, listen: false).onAnswerTip(),
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
-      child: Padding(
-        padding: EdgeInsets.only(left: 12, top: 9, bottom: 9, right: 9),
-        child: Selector<GameModel, bool>(
-          selector: (context, model) => model.gameProfile?.isScopeDetection,
-          builder: (context, isScopeDetection, child) => isScopeDetection == null
-              ? SizedBox(height: 22)
+      child: SafeArea(
+        child: Selector<GameModel, Tuple2<bool, GameStatus>>(
+          selector: (context, model) => Tuple2(model.gameProfile?.isScopeDetection, model.gameStatus),
+          builder: (context, tuple, child) => tuple.item1 == null || tuple.item2 == GameStatus.correct
+              ? SizedBox(height: 37, width: 37)
               : Image.asset(
-                  isScopeDetection ? R.assetsImagesIcAreaLimit : R.assetsImagesIcAreaNotLimit,
-                  width: 22,
+                  tuple.item1 ? R.assetsImagesGameAreaOffPic : R.assetsImagesGameAreaOnPic,
+                  width: 37,
                 ),
         ),
       ),
+    );
+  }
+}
+
+class _CountdownHide extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameLevelTitleModel, Tuple2<bool, int>>(
+      selector: (context, model) => Tuple2(model.hideLevelTitle, model.countTimer),
+      builder: (context, tuple, child) => !tuple.item1 && tuple.item2 != null
+          ? Container(
+              margin: EdgeInsets.symmetric(horizontal: 10),
+              width: 57,
+              height: 29,
+              decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLevelCountDownBg))),
+              alignment: Alignment.center,
+              child: StrokeTextWidget(
+                text: "${tuple.item2}s",
+                fontSize: 12,
+              ),
+            )
+          : SizedBox(
+              width: 30,
+            ),
     );
   }
 }

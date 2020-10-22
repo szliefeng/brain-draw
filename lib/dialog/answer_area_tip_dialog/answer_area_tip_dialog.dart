@@ -11,7 +11,6 @@ Future showAnswerAreaTipDialog(BuildContext context) async {
     context: context,
     routeName: 'dialog_answer_area_tip',
     builder: (_) => _AnswerAreaTipDialog(),
-    alignment: Alignment(-0.4,-0.7)
   );
 }
 
@@ -21,22 +20,20 @@ class _AnswerAreaTipDialog extends StatelessWidget {
     return BaseDialog(
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
-        child: Container(
-          alignment: Alignment.topCenter,
-          padding: EdgeInsets.only(top: 94),
+        child: Center(
           child: Container(
-            margin: EdgeInsets.only(left: 30,right: 25),
-            constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 446 * 1.1),
+            margin: EdgeInsets.symmetric(horizontal: 28),
+            constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 430 * 1.1),
             decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogBg))),
             child: AspectRatio(
-              aspectRatio: 306 / 446,
+              aspectRatio: 306 / 430,
               child: Stack(
                 children: <Widget>[
                   Align(
                       alignment: Alignment.center,
                       child: _Content()),
                   Align(
-                    alignment: Alignment(1.0,-0.94),
+                    alignment: Alignment.topRight,
                     child: _Close(),
                   ),
                 ],

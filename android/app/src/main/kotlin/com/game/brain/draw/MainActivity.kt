@@ -11,7 +11,6 @@ import com.umeng.analytics.game.UMGameAgent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugins.GeneratedPluginRegistrant
-import com.baidu.mobstat.StatService
 
 class MainActivity : FlutterActivity() {
 
@@ -22,8 +21,6 @@ class MainActivity : FlutterActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setFullScreen()
         super.onCreate(savedInstanceState)
-        StatService.start(this)
-        StatService.setDebugOn(false)
     }
 
     private fun setFullScreen() {

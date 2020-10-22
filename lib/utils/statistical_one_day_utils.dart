@@ -93,6 +93,7 @@ class StatisticalOneDayUtils {
     var pushDay = spUtil.getInt(SharedPreferencesKeys.pushDay) ?? 1;
     umengEvent(name: "one_day_reward_count", label: "${pushDay}_$rewardCount");
     umengEvent(name: "one_day_pass_count", label: "${pushDay}_$passCount");
+    umengEvent(name: "one_day_reward_and_pass_count", label: "${pushDay}_${passCount}_$rewardCount");
 
     ///重置参数
     await _resetCount();
