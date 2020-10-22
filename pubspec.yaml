@@ -188,6 +188,7 @@ flutter:
     - assets/images/sign_in_7_ban_gift.png
     - assets/images/home_ball_list_bg.png
     - assets/images/share_image_bg.png
+    - assets/images/ic_home_ball_title.png
     - assets/images/setting_language_close.png
     - assets/images/pet_pot_3.png
     - assets/images/game_setting_vibration_off.png
@@ -342,6 +343,7 @@ flutter:
     - assets/images/remove_ad_close.png
     - assets/images/store_ad_not_loading_bg.png
     - assets/images/pet_face_4.png
+    - assets/images/home_ball_bg.png
     - assets/images/skip_button.png
     - assets/images/game_viewport_bg.png
     - assets/images/brush_unlock_pic.png

@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/home_ball_model.dart';
 import 'package:bestBrain/pages/home_ball_page/child/ball_page_view.dart';
+import 'package:bestBrain/pages/home_ball_page/child/ball_title.dart';
 import 'package:bestBrain/widgets/dot_indicator.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:flutter/material.dart';
@@ -37,32 +38,44 @@ class _BallCenterContainerState extends State<BallCenterContainer> {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 22),
-      constraints: BoxConstraints(maxWidth: 320 * 1.2, maxHeight: 350 * 1.2),
+      constraints: BoxConstraints(maxWidth: 316 * 1.5, maxHeight: 348 * 1.5),
+      margin: EdgeInsets.only(top: 74.5),
       child: AspectRatio(
-        aspectRatio: 320 / 350,
-        child: Material(
-          color: Colors.white,
-          shape: ClipperShapeBorder(_bgPath, Size(645, 706), borderWidth: 4),
-          clipBehavior: Clip.antiAlias,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              BallPageView(
-                controller: _controller,
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Container(
-                  height: 51.5,
-                  alignment: Alignment(0.0, -0.4),
-                  child: DotIndicator(
+        aspectRatio: 316 / 348,
+        child: Stack(
+          children: <Widget>[
+            Material(
+              color: Colors.white,
+              shape: ClipperShapeBorder(_bgPath, Size(645, 706), borderWidth: 4),
+              clipBehavior: Clip.antiAlias,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  BallPageView(
                     controller: _controller,
-                    itemCount: (gameBallList.length / 9).ceil(),
                   ),
-                ),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Container(
+                      height: 49.5,
+                      alignment: Alignment(0.0, -0.4),
+                      child: DotIndicator(
+                        controller: _controller,
+                        itemCount: (gameBallList.length / 9).ceil(),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            Align(
+              alignment: Alignment.topCenter,
+              child: Transform.translate(
+                offset: Offset(0, -74.5),
+                child: BallTitle(),
+              ),
+            ),
+          ],
         ),
       ),
     );

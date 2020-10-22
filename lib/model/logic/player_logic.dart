@@ -11,8 +11,6 @@ class PlayerLogic {
   Future getLight() async {
     var sp = await SpUtil.instance;
     _model.light = sp.getInt(SharedPreferencesKeys.tipCount) ?? 0;
-
-    debugPrint('light: ${_model.light}');
   }
 
   Future getCoin() async {

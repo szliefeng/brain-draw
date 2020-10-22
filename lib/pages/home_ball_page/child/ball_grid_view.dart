@@ -18,7 +18,7 @@ class BallGridView extends StatelessWidget {
       child: GridView.builder(
         itemCount: min(gameBallList.length - pageIndex * 9, 9),
         physics: ClampingScrollPhysics(),
-        padding: EdgeInsets.only(left: 18, top: 12, right: 18),
+        padding: EdgeInsets.only(left: 18, top: 22, right: 18),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 12, mainAxisSpacing: 14, childAspectRatio: 1),
         itemBuilder: (_, index) => Selector<HomeBallModel, bool>(
           builder: (_, isOpen, child) => isOpen ? _UnlockItem(index + pageIndex * 9) : _LockItem(index + pageIndex * 9),
@@ -42,7 +42,7 @@ class _UnlockItem extends StatelessWidget {
       onTap: () => Provider.of<HomeBallModel>(context, listen: false).logic.onItem(index),
       child: Container(
         decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(R.assetsImagesBallItemLockBg)),
+          image: DecorationImage(image: AssetImage(R.assetsImagesLevelListLock)),
         ),
         child: Stack(
           children: [

@@ -92,3 +92,6 @@ home_click_ball,首页点击去球球首页,0
 home_click_detective,首页点击去大侦探首页,0
 home_click_main_line_list,首页点击去主线列表,0
 home_click_sign_in,首页点击去签到页面,0
+home_ball_click_pen_list,,0
+home_ball_click_sign_in,,0
+home_ball_click_store_page,,0
