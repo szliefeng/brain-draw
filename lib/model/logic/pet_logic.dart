@@ -6,6 +6,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:oktoast/oktoast.dart';
 
 class PetLogic {
   PetModel _model;
@@ -86,13 +87,11 @@ class PetLogic {
   }
 
   void onBuy(PetDecorationStyle style, PetDecoration decoration) async {
-    //判断金币数量
-
-    //不足，提示金币不足
-
-    //足够，扣除相应金币，
-
-    _unlockUse(style.id, decoration);
+    if(_model.playerModel.logic.useCoin(decoration.coin)){
+      _unlockUse(style.id, decoration);
+    }else{
+      showToast('金币不足');
+    }
   }
 
   void onAd(PetDecorationStyle style, PetDecoration decoration) async {
