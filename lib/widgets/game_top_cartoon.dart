@@ -15,7 +15,11 @@ class GameTopCartoon extends StatelessWidget {
         selector: (context, model) => model.isShowCartoon,
         builder: (context, isShowCartoon, child) => isShowCartoon
             ? Selector<PetModel, bool>(
-                builder: (_, isComplete, child) => isComplete ? _Pet() : _DefCartoon(),
+                builder: (_, isComplete, child) {
+                  if(isComplete == null) return SizedBox.shrink();
+
+                  return isComplete ? _Pet() : _DefCartoon();
+                },
                 selector: (_, model) => model.isComplete,
               )
             : SizedBox.shrink(),
