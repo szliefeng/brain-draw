@@ -68,7 +68,7 @@
   "store": "स्टोर",
   "buy": "खरीदें",
   "noAds": "विज्ञापन निकालें",
-  "skip:": "छोड़ें",
+  "skip": "छोड़ें",
   "wrongAnswer": "गलत उत्तर!",
   "correctButWrongLocation": "सही है, लेकिन स्थान गलत है!",
   "Takes1PropsToSkipLevel": "इस स्तर को छोड़ने के लिए {गिनती} सहारा लेता है",

@@ -23,6 +23,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
+import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:tuple/tuple.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 
@@ -42,7 +43,7 @@ class GamePage extends StatefulWidget {
   _GamePageState createState() => _GamePageState();
 }
 
-class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
+class _GamePageState extends State<GamePage> with WidgetsBindingObserver,RouteAware,RouteObserverMixin {
   @override
   void initState() {
     super.initState();
@@ -54,6 +55,30 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  @override
+  void didPushNext() {
+    super.didPushNext();
+    debugPrint("didPushNext");
+    Provider.of<GameModel>(context, listen: false).gameTimingModeModel.pause();
+  }
+
+  @override
+  void didPopNext() {
+    super.didPopNext();
+    debugPrint("didPopNext");
+    Provider.of<GameModel>(context, listen: false).gameTimingModeModel.start(context);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    if(state == AppLifecycleState.inactive || state == AppLifecycleState.paused){
+      Provider.of<GameModel>(context, listen: false).gameTimingModeModel.pause();
+    }else if(state == AppLifecycleState.resumed){
+      Provider.of<GameModel>(context, listen: false).gameTimingModeModel.start(context);
+    }
   }
 
   @override

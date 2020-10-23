@@ -1,11 +1,12 @@
+import 'dart:async';
+
 import 'package:bestBrain/dialog/timing_up_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:flutter/material.dart';
-import 'package:quiver/async.dart';
 
 class GameTimingModeModel extends ChangeNotifier {
   ///计时模式的关卡
-  List<int> timingList = [20, 28, 33, 45, 60];
+  List<int> timingList = [];
 
   ///是否显示计时器
   bool showTiming = false;
@@ -15,10 +16,14 @@ class GameTimingModeModel extends ChangeNotifier {
   ///时间结束
   bool isTimeEnd = false;
 
-  CountdownTimer _hideTimingTimer;
+  Timer _hideTimingTimer;
+
+  ///是否是计时模式
+  bool _isTimingMode = false;
 
   void cancelHideLevelTitleTimer(bool isRefresh) {
     _hideTimingTimer?.cancel();
+    _hideTimingTimer = null;
 
     if (isRefresh) {
       showTiming = false;
@@ -33,36 +38,45 @@ class GameTimingModeModel extends ChangeNotifier {
     _hideTimingTimer?.cancel();
 
     if (timingList.contains(level + 1)) {
-      _startTiming(context);
+      _isTimingMode = true;
+      _startTiming(context, gameTimingTime);
+    } else {
+      _isTimingMode = false;
     }
     notifyListeners();
   }
 
-  void _startTiming(BuildContext context) {
+  void _startTiming(BuildContext context, int time) {
     showTiming = true;
     isTimeEnd = false;
-    countTimer = gameTimingTime;
+    countTimer = time;
 
-    //60s倒计时
-    _hideTimingTimer = CountdownTimer(Duration(seconds: gameTimingTime), Duration(seconds: 1));
-    _hideTimingTimer.listen((event) {
+    _hideTimingTimer = Timer.periodic(Duration(seconds: 1), (timer) {
       countTimer -= 1;
       notifyListeners();
-    }, onDone: () {
-      debugPrint("onDone ${countTimer}");
-      if (countTimer == 0) {
+
+      if (countTimer <= 0) {
         isTimeEnd = true;
+        cancelHideLevelTitleTimer(false);
         notifyListeners();
         showTimingUpDialog(context, againClick: () {
-          _startTiming(context);
+          _startTiming(context, gameTimingTime);
           notifyListeners();
         });
-      } else {
-        showTiming = false;
-        countTimer = 0;
-        notifyListeners();
       }
     });
+  }
+
+  void pause() {
+    if (_isTimingMode) {
+      cancelHideLevelTitleTimer(false);
+    }
+  }
+
+  void start(BuildContext context) {
+    if (_isTimingMode) {
+      _startTiming(context, countTimer);
+    }
   }
 
   @override

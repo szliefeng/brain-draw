@@ -123,6 +123,8 @@ class R {
   static final String assetsImagesSignIn7BanGift = 'assets/images/sign_in_7_ban_gift.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_ball_list_bg.png)
   static final String assetsImagesHomeBallListBg = 'assets/images/home_ball_list_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_top_bar_castle_progress.png)
+  static final String assetsImagesGameTopBarCastleProgress = 'assets/images/game_top_bar_castle_progress.png';
   /// ![](http://127.0.0.1:1060/assets/images/share_image_bg.png)
   static final String assetsImagesShareImageBg = 'assets/images/share_image_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_close.png)

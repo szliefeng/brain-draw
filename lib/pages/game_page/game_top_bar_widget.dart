@@ -103,6 +103,8 @@ class __GameTopBarProgressState extends State<_GameTopBarProgress> {
       return R.assetsImagesGameTopBarLifeProgress;
     } else if (customsPass == 2) {
       return R.assetsImagesGameTopBarSisterProgress;
+    }else if(customsPass == 3){
+      return R.assetsImagesGameTopBarCastleProgress;
     }
     return R.assetsImagesGameTopBarPrincessProgress;
   }
