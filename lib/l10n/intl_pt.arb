@@ -184,5 +184,7 @@
   "unlock": "Desbloquear",
   "notEnoughCoins": "Moedas insuficientes",
   "everyTimeYouPassALevelYouWillGet5": "Cada vez que você passar de nível, receberá 5 ouros",
-  "close": "perto"
+  "close": "perto",
+  "pet_level_progress": "Pode crescer após {level} níveis!",
+  "it_can_grow_out_after": "Ele pode crescer depois de {level} níveis! Deixe o animal crescer"
 }

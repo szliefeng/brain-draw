@@ -27,25 +27,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m3(level) => "स्तर ${level}";
 
-  static m4(price) => "3 दिन मुफ्त, फिर ${price} / 1 वर्ष, आप किसी भी समय सदस्यता रद्द कर सकते हैं";
+  static m4(level) => "यह ${level} स्तरों के बाद बाहर बढ़ सकता है! पालतू को ऊपर जाने दें";
 
-  static m5(index) => "${index} दिन";
+  static m5(price) => "3 दिन मुफ्त, फिर ${price} / 1 वर्ष, आप किसी भी समय सदस्यता रद्द कर सकते हैं";
 
-  static m6(price) => "1 महीने {मूल्य}";
+  static m6(level) => "यह ${level} स्तरों के बाद बढ़ सकता है!";
 
-  static m7(price) => "3 दिन मुफ्त, 1 महीने के बाद ${price}";
+  static m7(index) => "${index} दिन";
 
-  static m8(price) => "${price}";
+  static m8(price) => "1 महीने {मूल्य}";
 
-  static m9(price) => "1 सप्ताह {मूल्य}";
+  static m9(price) => "3 दिन मुफ्त, 1 महीने के बाद ${price}";
 
-  static m10(price) => "3 दिन मुफ़्त, फिर ${price} हर हफ्ते";
+  static m10(price) => "${price}";
 
-  static m11(price) => "1 वर्ष ${price}";
+  static m11(price) => "1 सप्ताह {मूल्य}";
 
-  static m12(price) => "3 दिन मुफ्त, 1 साल के बाद ${price}";
+  static m12(price) => "3 दिन मुफ़्त, फिर ${price} हर हफ्ते";
 
-  static m13(label) => "आपने ${label} के उपयोगकर्ता को हराया!";
+  static m13(price) => "1 वर्ष ${price}";
+
+  static m14(price) => "3 दिन मुफ्त, 1 साल के बाद ${price}";
+
+  static m15(label) => "आपने ${label} के उपयोगकर्ता को हराया!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -144,11 +148,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("मैं बीत चुका हूं, क्या आप कर सकते हैं?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("निमंत्रण पत्र"),
+    "it_can_grow_out_after" : m4,
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("लापता (चिह्नित लाल) भाग को पास करने के लिए ड्रा करें!"),
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("उन्हें एक साथ रहने दें"),
     "level" : MessageLookupByLibrary.simpleMessage("स्तर"),
     "loading" : MessageLookupByLibrary.simpleMessage("लोड हो रहा है ..."),
-    "lock_tip" : m4,
+    "lock_tip" : m5,
     "mainLine" : MessageLookupByLibrary.simpleMessage("मेन लाइन"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("मल्टीप्लेयर मोड"),
     "need" : MessageLookupByLibrary.simpleMessage("आवश्यकता"),
@@ -172,6 +177,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "permission_camera" : MessageLookupByLibrary.simpleMessage("कैमरा"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("एल्बम"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("संग्रहण"),
+    "pet_level_progress" : m6,
     "playAgain" : MessageLookupByLibrary.simpleMessage("फिर से खेलें"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("कृपया पिछले आइटम को पहले अनलॉक करें"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("लोड हो रहा है..."),
@@ -198,7 +204,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* सब्सक्राइबर्स के पास सेवा तक असीमित पहुंच होती है। \n * खरीदारी की पुष्टि के बाद भुगतान Google Play खाते में क्रेडिट किया जाएगा। \n * सदस्यता वर्तमान सदस्यता अवधि के अंत से 24 घंटे पहले स्वचालित रूप से नवीनीकृत हो जाएगी। \n * आप आप Google Play खाता सेटिंग में सदस्यताएँ प्रबंधित और रद्द कर सकते हैं \n * सदस्यता को प्रबंधित किया जा सकता है और स्वचालित रूप से नवीनीकृत किया जा सकता है उपयोगकर्ता की खाता सेटिंग्स दर्ज करके और फिर खरीद की जा सकती है। \n * यदि नि: शुल्क परीक्षण अवधि के दौरान कोई अप्रयुक्त भाग, उपयोगकर्ता को उपलब्ध होगा। इस प्रकाशन की सदस्यता तब खरीदी गई थी जब इसे खरीदा गया था। "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* सब्सक्राइबर्स के पास सेवा तक असीमित पहुंच होती है। \n * खरीद की पुष्टि होने के बाद, भुगतान को iTunes खाते में जमा किया जाएगा। \n * वर्तमान सदस्यता अवधि समाप्त होने के 24 घंटे पहले सदस्यता स्वचालित रूप से नवीनीकृत हो जाएगी। \n * आप ऐप स्टोर खाता सेटिंग्स में सदस्यता को प्रबंधित और रद्द कर सकते हैं \n * सदस्यता प्रबंधित की जा सकती है और खरीद के बाद उपयोगकर्ता की खाता सेटिंग्स में प्रवेश करके ऑटो-नवीनीकरण बंद किया जा सकता है। नि: शुल्क परीक्षण अवधि के दौरान कोई अप्रयुक्त भाग, यदि प्रदान किया गया हो, तो। इस प्रकाशन के लिए उपयोगकर्ता की सदस्यता जब्त कर ली गई थी। "),
     "signIn" : MessageLookupByLibrary.simpleMessage("साइन इन"),
-    "signInIndexDay" : m5,
+    "signInIndexDay" : m7,
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("कभी-कभी मैं सही हूं, कभी-कभी मैं गलत हूं,"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("आप अपने मस्तिष्क का उपयोग दुनिया को खोलने के लिए करेंगे।"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("पुनरारंभ करें"),
@@ -219,20 +225,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("बहुत जरूरी"),
     "vip" : MessageLookupByLibrary.simpleMessage("वीआईपी"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("सभी सुविधाओं तक पहुँचें \n सभी विज्ञापनों को हटाएं"),
-    "vip_month" : m6,
-    "vip_month_desc" : m7,
-    "vip_remove_ad" : m8,
+    "vip_month" : m8,
+    "vip_month_desc" : m9,
+    "vip_remove_ad" : m10,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("आप एक वीआईपी उपयोगकर्ता बन गए हैं।"),
-    "vip_week" : m9,
-    "vip_week_desc" : m10,
-    "vip_year" : m11,
-    "vip_year_desc" : m12,
+    "vip_week" : m11,
+    "vip_week_desc" : m12,
+    "vip_year" : m13,
+    "vip_year_desc" : m14,
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("क्या आप कहानी मोड खोलना चाहते हैं?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("आपको कौन सी छवि बेहतर लगी?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("आपको निम्नलिखित में से किस कार्य की आवश्यकता है?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("किसने किया?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("गलत उत्तर!"),
     "yes" : MessageLookupByLibrary.simpleMessage("हाँ"),
-    "youBeatLabelOfPeople" : m13
+    "youBeatLabelOfPeople" : m15
   };
 }

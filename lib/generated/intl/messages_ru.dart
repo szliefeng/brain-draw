@@ -27,25 +27,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m3(level) => "УРОВЕНЬ ${level}";
 
-  static m4(price) => "3 дня бесплатно, затем ${price}/год, вы можете \nunsubscribe в любое время.";
+  static m4(level) => "Он может вырасти после ${level} уровня! Пусть питомец вырастет";
 
-  static m5(index) => "${index} день";
+  static m5(price) => "3 дня бесплатно, затем ${price}/год, вы можете \nunsubscribe в любое время.";
 
-  static m6(price) => "1 МЕСЯЦ ${price}";
+  static m6(level) => "Он может вырасти после ${level} уровней!";
 
-  static m7(price) => "3 дня бесплатно, затем 1 месяц ${price}";
+  static m7(index) => "${index} день";
 
-  static m8(price) => "${price}";
+  static m8(price) => "1 МЕСЯЦ ${price}";
 
-  static m9(price) => "1 НЕДЕЛЯ ${price}";
+  static m9(price) => "3 дня бесплатно, затем 1 месяц ${price}";
 
-  static m10(price) => "3 дня бесплатно, затем ${price} в неделю";
+  static m10(price) => "${price}";
 
-  static m11(price) => "1 ГОДА ${price}";
+  static m11(price) => "1 НЕДЕЛЯ ${price}";
 
-  static m12(price) => "3 дня бесплатно, затем 1 год ${price}";
+  static m12(price) => "3 дня бесплатно, затем ${price} в неделю";
 
-  static m13(label) => "Вы обыграли ${label} пользователей!";
+  static m13(price) => "1 ГОДА ${price}";
+
+  static m14(price) => "3 дня бесплатно, затем 1 год ${price}";
+
+  static m15(label) => "Вы обыграли ${label} пользователей!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -104,11 +108,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iCan" : MessageLookupByLibrary.simpleMessage("Я МОГУ!"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("Я прошел, ты можешь пройти?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
+    "it_can_grow_out_after" : m4,
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Нарисуйте недостающую (отмеченную красным) часть, чтобы пройти!"),
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("Пусть вместе"),
     "level" : MessageLookupByLibrary.simpleMessage("оценка"),
     "loading" : MessageLookupByLibrary.simpleMessage("загрузка ..."),
-    "lock_tip" : m4,
+    "lock_tip" : m5,
     "mainLine" : MessageLookupByLibrary.simpleMessage("основной"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Многопользовательский режим"),
     "need" : MessageLookupByLibrary.simpleMessage("необходимость"),
@@ -129,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "open" : MessageLookupByLibrary.simpleMessage("открыто"),
     "others" : MessageLookupByLibrary.simpleMessage("другие"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Пройти все"),
+    "pet_level_progress" : m6,
     "playAgain" : MessageLookupByLibrary.simpleMessage("Играть снова"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("Пожалуйста, сначала разблокируйте последний элемент"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("загрузка..."),
@@ -155,7 +161,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Подписанный пользователь имеет неограниченный доступ к сервисам. \n* Оплата будет списана с аккаунта Google Play при подтверждении покупки. \n* Подписка автоматически продлевается в течение 24 часов до окончания текущего периода подписки. \n* вы можете управлять подписками и отменять их в настройках учетной записи Google Play \n* Подпиской можно управлять, а автоматическое продление можно отключить, перейдя в настройки учетной записи пользователя после покупки. \n* Любая неиспользованная часть бесплатного пробного периода, если предлагается, будет аннулирован, когда пользователь приобретает подписку на эту публикацию, где это применимо. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Подписанный пользователь имеет неограниченный доступ к услугам. \n* Оплата будет списана с учетной записи iTunes при подтверждении покупки. \n* Подписка автоматически продлевается в течение 24 часов до окончания текущего периода подписки. \n* вы можете управлять подписками и отменять их в настройках учетной записи магазина приложений \n* Подпиской можно управлять, а автоматическое продление можно отключить, перейдя в настройки учетной записи пользователя после покупки. \n* Любая неиспользованная часть бесплатного пробного периода, если предлагается , будет аннулирован, когда пользователь приобретает подписку на эту публикацию, где это применимо. "),
     "signIn" : MessageLookupByLibrary.simpleMessage("подписать"),
-    "signInIndexDay" : m5,
+    "signInIndexDay" : m7,
     "skip" : MessageLookupByLibrary.simpleMessage("Пропустить"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Иногда я прав, а иногда ошибаюсь"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Вы открываете мир с дырой в мозгу"),
@@ -176,20 +182,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "upgrade" : MessageLookupByLibrary.simpleMessage("ОБНОВИТЬ"),
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("Очень необходимо"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Доступ ко всем функциям\nУдалить все объявления"),
-    "vip_month" : m6,
-    "vip_month_desc" : m7,
-    "vip_remove_ad" : m8,
+    "vip_month" : m8,
+    "vip_month_desc" : m9,
+    "vip_remove_ad" : m10,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Вы стали VIP-пользователем."),
-    "vip_week" : m9,
-    "vip_week_desc" : m10,
-    "vip_year" : m11,
-    "vip_year_desc" : m12,
+    "vip_week" : m11,
+    "vip_week_desc" : m12,
+    "vip_year" : m13,
+    "vip_year_desc" : m14,
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Стоит ли открывать режим истории?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Какое изображение вам больше нравится?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Какие из следующих функций вам нужны?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("Кто это сделал?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Неправильный ответ!"),
     "yes" : MessageLookupByLibrary.simpleMessage("да"),
-    "youBeatLabelOfPeople" : m13
+    "youBeatLabelOfPeople" : m15
   };
 }

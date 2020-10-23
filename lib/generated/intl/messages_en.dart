@@ -27,29 +27,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m3(level) => "LEVEL ${level}";
 
-  static m14(level) => "It can grow out after ${level} levels! Let the pet grow up";
+  static m4(level) => "It can grow out after ${level} levels! Let the pet grow up";
 
-  static m4(price) => "3 days free, then ${price}/year,you may\nunsubscribe at anytime.";
+  static m5(price) => "3 days free, then ${price}/year,you may\nunsubscribe at anytime.";
 
-  static m15(level) => "It can grow out after ${level} levels!";
+  static m6(level) => "It can grow out after ${level} levels!";
 
-  static m5(index) => "${index} DAY";
+  static m7(index) => "${index} DAY";
 
-  static m6(price) => "1 MONTH ${price}";
+  static m8(price) => "1 MONTH ${price}";
 
-  static m7(price) => "3 days free, then 1 month ${price}";
+  static m9(price) => "3 days free, then 1 month ${price}";
 
-  static m8(price) => "${price}";
+  static m10(price) => "${price}";
 
-  static m9(price) => "1 WEEK ${price}";
+  static m11(price) => "1 WEEK ${price}";
 
-  static m10(price) => "3 days free, then ${price} per week";
+  static m12(price) => "3 days free, then ${price} per week";
 
-  static m11(price) => "1 YEARS ${price}";
+  static m13(price) => "1 YEARS ${price}";
 
-  static m12(price) => "3 days free, then 1 years ${price}";
+  static m14(price) => "3 days free, then 1 years ${price}";
 
-  static m13(label) => "You beat ${label} of users!";
+  static m15(label) => "You beat ${label} of users!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -149,12 +149,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("I have passed, can you pass?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("INVITATION LETTER"),
-    "it_can_grow_out_after" : m14,
+    "it_can_grow_out_after" : m4,
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Draw the missing (marked red) part to pass!"),
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("Let them together"),
     "level" : MessageLookupByLibrary.simpleMessage("level"),
     "loading" : MessageLookupByLibrary.simpleMessage("loading..."),
-    "lock_tip" : m4,
+    "lock_tip" : m5,
     "mainLine" : MessageLookupByLibrary.simpleMessage("Main line"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Multiplayer mode"),
     "need" : MessageLookupByLibrary.simpleMessage("Need"),
@@ -178,7 +178,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "permission_camera" : MessageLookupByLibrary.simpleMessage("camera"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("photos"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("storage"),
-    "pet_level_progress" : m15,
+    "pet_level_progress" : m6,
     "playAgain" : MessageLookupByLibrary.simpleMessage("Play again"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("Please unlock the last item first"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("Please wait..."),
@@ -205,7 +205,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Subscribed user has unlimited access to the services. \n* Payment will be charged to Google Play Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the Google Play account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable."),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Subscribed user has unlimited access to the services. \n* Payment will be charged to iTunes Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the app store account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable."),
     "signIn" : MessageLookupByLibrary.simpleMessage("Sign in"),
-    "signInIndexDay" : m5,
+    "signInIndexDay" : m7,
     "skip" : MessageLookupByLibrary.simpleMessage("Skip"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Sometimes I\'m right and sometimes I\'m wrong"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("You open world with brain-hole"),
@@ -227,20 +227,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("Very necessary"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Access all features\nRemove all ads"),
-    "vip_month" : m6,
-    "vip_month_desc" : m7,
-    "vip_remove_ad" : m8,
+    "vip_month" : m8,
+    "vip_month_desc" : m9,
+    "vip_remove_ad" : m10,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("You have become a VIP user."),
-    "vip_week" : m9,
-    "vip_week_desc" : m10,
-    "vip_year" : m11,
-    "vip_year_desc" : m12,
+    "vip_week" : m11,
+    "vip_week_desc" : m12,
+    "vip_year" : m13,
+    "vip_year_desc" : m14,
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Whether to open the story mode?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Which image do you like better?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Which of the following functions do you want?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("Who did it?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Wrong answer!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Yes"),
-    "youBeatLabelOfPeople" : m13
+    "youBeatLabelOfPeople" : m15
   };
 }

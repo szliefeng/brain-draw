@@ -1865,16 +1865,6 @@ class S {
     );
   }
 
-  /// `It can grow out after {level} levels!`
-  String pet_level_progress(Object level) {
-    return Intl.message(
-      'It can grow out after $level levels!',
-      name: 'pet_level_progress',
-      desc: '',
-      args: [level],
-    );
-  }
-
   /// `Not enough coins`
   String get notEnoughCoins {
     return Intl.message(
@@ -1912,6 +1902,16 @@ class S {
       name: 'cant_wear',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `It can grow out after {level} levels!`
+  String pet_level_progress(Object level) {
+    return Intl.message(
+      'It can grow out after $level levels!',
+      name: 'pet_level_progress',
+      desc: '',
+      args: [level],
     );
   }
 

@@ -27,25 +27,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m3(level) => "Niveau ${level}";
 
-  static m4(price) => "3 Tage frei, dann ${price}/Jahr können\nSie sich jederzeit anmelden.";
+  static m4(level) => "Es kann nach ${level} Levels herauswachsen! Lass das Haustier erwachsen werden";
 
-  static m5(index) => "${index} Tag";
+  static m5(price) => "3 Tage frei, dann ${price}/Jahr können\nSie sich jederzeit anmelden.";
 
-  static m6(price) => "1 MONAT ${price}";
+  static m6(level) => "Es kann nach ${level} Levels herauswachsen!";
 
-  static m7(price) => "3 Tage frei, dann 1 Monat ${price}";
+  static m7(index) => "${index} Tag";
 
-  static m8(price) => "${price}";
+  static m8(price) => "1 MONAT ${price}";
 
-  static m9(price) => "1 WOCHE ${price}";
+  static m9(price) => "3 Tage frei, dann 1 Monat ${price}";
 
-  static m10(price) => "3 Tage frei, dann ${price} pro Woche";
+  static m10(price) => "${price}";
 
-  static m11(price) => "1 JAHRE ${price}";
+  static m11(price) => "1 WOCHE ${price}";
 
-  static m12(price) => "3 Tage frei, dann 1 Jahre ${price}";
+  static m12(price) => "3 Tage frei, dann ${price} pro Woche";
 
-  static m13(label) => "Sie haben ${label} der Nutzer geschlagen!";
+  static m13(price) => "1 JAHRE ${price}";
+
+  static m14(price) => "3 Tage frei, dann 1 Jahre ${price}";
+
+  static m15(label) => "Sie haben ${label} der Nutzer geschlagen!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -132,11 +136,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("Ich habe bestanden, kannst du bestehen?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("EINLADUNGSBUCHSTABE"),
+    "it_can_grow_out_after" : m4,
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Zeichne den fehlenden (rot markierten) Teil zum Bestehen!"),
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("Lass sie zusammen"),
     "level" : MessageLookupByLibrary.simpleMessage("level"),
     "loading" : MessageLookupByLibrary.simpleMessage("Laden ..."),
-    "lock_tip" : m4,
+    "lock_tip" : m5,
     "mainLine" : MessageLookupByLibrary.simpleMessage("Mainline"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Mehrspielermodus"),
     "need" : MessageLookupByLibrary.simpleMessage("brauchen"),
@@ -160,6 +165,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "permission_camera" : MessageLookupByLibrary.simpleMessage("Kamera"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("fotos"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("Speicher"),
+    "pet_level_progress" : m6,
     "playAgain" : MessageLookupByLibrary.simpleMessage("Wieder spielen"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("Bitte entsperren Sie zuerst den letzten Gegenstand"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("Warten Sie mal..."),
@@ -186,7 +192,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Der abonnierte Benutzer hat uneingeschränkten Zugriff auf die Dienste. \n* Die Zahlung wird bei Kaufbestätigung dem Google Play-Konto belastet. \n* Das Abonnement verlängert sich automatisch innerhalb von 24 Stunden vor Ablauf des aktuellen Abonnementzeitraums. \n* Sie können Abonnements in den Google Play-Kontoeinstellungen verwalten und kündigen. \n* Das Abonnement kann verwaltet und die automatische Verlängerung deaktiviert werden, indem Sie nach dem Kauf zu den Kontoeinstellungen des Benutzers wechseln. \n* Jeder nicht verwendete Teil eines kostenlosen Testzeitraums, falls angeboten, verfällt, wenn der Benutzer gegebenenfalls ein Abonnement für diese Veröffentlichung erwirbt. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Der abonnierte Benutzer hat uneingeschränkten Zugriff auf die Dienste. \n* Die Zahlung wird dem iTunes-Konto bei der Bestätigung des Kaufs belastet. \n* Das Abonnement verlängert sich automatisch innerhalb von 24 Stunden vor Ablauf des aktuellen Abonnementzeitraums. \n* Sie können Abonnements in den App Store-Kontoeinstellungen verwalten und kündigen. \n* Das Abonnement kann verwaltet und die automatische Verlängerung deaktiviert werden, indem Sie nach dem Kauf zu den Kontoeinstellungen des Benutzers wechseln. \n* Jeder nicht verwendete Teil eines kostenlosen Testzeitraums, falls angeboten , verfällt, wenn der Benutzer gegebenenfalls ein Abonnement für diese Veröffentlichung erwirbt. "),
     "signIn" : MessageLookupByLibrary.simpleMessage("Einloggen"),
-    "signInIndexDay" : m5,
+    "signInIndexDay" : m7,
     "skip" : MessageLookupByLibrary.simpleMessage("Überspringen"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Manchmal habe ich recht und manchmal irre ich mich"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Du öffnest die Welt mit dem Hirnloch"),
@@ -208,20 +214,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("sehr notwendig"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Zugriff auf alle Funktionen \nEntfernen Sie alle Anzeigen"),
-    "vip_month" : m6,
-    "vip_month_desc" : m7,
-    "vip_remove_ad" : m8,
+    "vip_month" : m8,
+    "vip_month_desc" : m9,
+    "vip_remove_ad" : m10,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Sie sind VIP-Benutzer geworden."),
-    "vip_week" : m9,
-    "vip_week_desc" : m10,
-    "vip_year" : m11,
-    "vip_year_desc" : m12,
+    "vip_week" : m11,
+    "vip_week_desc" : m12,
+    "vip_year" : m13,
+    "vip_year_desc" : m14,
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Ob der Story-Modus geöffnet werden soll?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Welches Bild gefällt dir besser?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Welche der folgenden Funktionen möchten Sie?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("Wer hat es getan?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("ÜBERSPRINGEN"),
     "yes" : MessageLookupByLibrary.simpleMessage("Ja"),
-    "youBeatLabelOfPeople" : m13
+    "youBeatLabelOfPeople" : m15
   };
 }

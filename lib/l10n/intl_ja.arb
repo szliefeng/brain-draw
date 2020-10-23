@@ -184,5 +184,7 @@
   "unlock": "ロックを解除",
   "notEnoughCoins": "コインが足りない",
   "everyTimeYouPassALevelYouWillGet5": "レベルを通過するたびに、5つのゴールドを獲得します",
-  "close": "閉じる"
+  "close": "閉じる",
+  "pet_level_progress": "{level}レベルの後に成長する可能性があります！",
+  "it_can_grow_out_after": "{level}レベルの後に成長する可能性があります！ペットを成長させてください"
 }

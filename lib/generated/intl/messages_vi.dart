@@ -27,25 +27,27 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m3(level) => "tắt ${level}";
 
-  static m4(price) => "3 ngày miễn phí, sau đó ${price} / năm, bạn có thể đăng ký bất cứ lúc nào.";
+  static m5(price) => "3 ngày miễn phí, sau đó ${price} / năm, bạn có thể đăng ký bất cứ lúc nào.";
 
-  static m5(index) => "${index} ngày";
+  static m6(level) => "Nó có thể lớn dần lên sau ${level} cấp!";
 
-  static m6(price) => "1 THÁNG ${price}";
+  static m7(index) => "${index} ngày";
 
-  static m7(price) => "3 ngày miễn phí, sau đó 1 tháng ${price}";
+  static m8(price) => "1 THÁNG ${price}";
 
-  static m8(price) => "${price}";
+  static m9(price) => "3 ngày miễn phí, sau đó 1 tháng ${price}";
 
-  static m9(price) => "1 TUẦN ${price}";
+  static m10(price) => "${price}";
 
-  static m10(price) => "3 ngày miễn phí, sau đó ${price} mỗi tuần";
+  static m11(price) => "1 TUẦN ${price}";
 
-  static m11(price) => "1 NĂM ${price}";
+  static m12(price) => "3 ngày miễn phí, sau đó ${price} mỗi tuần";
 
-  static m12(price) => "3 ngày miễn phí, sau đó 1 năm ${price}";
+  static m13(price) => "1 NĂM ${price}";
 
-  static m13(label) => "Bạn đánh bại ${label} người dùng!";
+  static m14(price) => "3 ngày miễn phí, sau đó 1 năm ${price}";
+
+  static m15(label) => "Bạn đánh bại ${label} người dùng!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -110,7 +112,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("Hãy để họ cùng nhau"),
     "level" : MessageLookupByLibrary.simpleMessage("cấp"),
     "loading" : MessageLookupByLibrary.simpleMessage("đang tải ..."),
-    "lock_tip" : m4,
+    "lock_tip" : m5,
     "mainLine" : MessageLookupByLibrary.simpleMessage("chủ yếu"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Chế độ nhiều người chơi"),
     "need" : MessageLookupByLibrary.simpleMessage("nhu cầu"),
@@ -134,6 +136,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "permission_camera" : MessageLookupByLibrary.simpleMessage("máy ảnh"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("ảnh"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("lưu trữ"),
+    "pet_level_progress" : m6,
     "playAgain" : MessageLookupByLibrary.simpleMessage("Chơi lại"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("Vui lòng mở khóa vật phẩm cuối cùng trước"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("Đang tải..."),
@@ -160,7 +163,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Người dùng đã đăng ký có quyền truy cập không giới hạn vào các dịch vụ. \n* Thanh toán sẽ được tính vào Tài khoản Google Play khi mua hàng xác nhận. \n* Đăng ký tự động gia hạn trong vòng 24 giờ trước thời hạn đăng ký hiện tại. \n* bạn có thể quản lý và hủy đăng ký tại cài đặt tài khoản Google Play \n* Đăng ký có thể được quản lý và tự động gia hạn có thể được tắt bằng cách truy cập Cài đặt tài khoản của người dùng sau khi mua. \n* Bất kỳ phần nào không được sử dụng trong thời gian dùng thử miễn phí, nếu được cung cấp, sẽ bị mất khi người dùng mua đăng ký cho ấn phẩm đó, nếu có. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Người dùng đã đăng ký có quyền truy cập không giới hạn vào các dịch vụ. \n* Thanh toán sẽ được tính vào Tài khoản iTunes khi mua hàng xác nhận. \n* Đăng ký tự động gia hạn trong vòng 24 giờ trước thời hạn đăng ký hiện tại. \n* bạn có thể quản lý và hủy đăng ký tại cài đặt tài khoản của cửa hàng ứng dụng \n* Đăng ký có thể được quản lý và tự động gia hạn có thể được tắt bằng cách truy cập Cài đặt tài khoản của người dùng sau khi mua. \n* Bất kỳ phần nào chưa sử dụng trong thời gian dùng thử miễn phí, nếu được cung cấp , sẽ bị mất khi người dùng mua đăng ký cho ấn phẩm đó, nếu có. "),
     "signIn" : MessageLookupByLibrary.simpleMessage("ký tên"),
-    "signInIndexDay" : m5,
+    "signInIndexDay" : m7,
     "skip" : MessageLookupByLibrary.simpleMessage("NHẢY"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Đôi khi tôi đúng và đôi khi tôi sai"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Bạn mở thế giới với lỗ não"),
@@ -182,20 +185,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("Rất cần thiết"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Truy cập tất cả các tính năng \nXóa tất cả quảng cáo"),
-    "vip_month" : m6,
-    "vip_month_desc" : m7,
-    "vip_remove_ad" : m8,
+    "vip_month" : m8,
+    "vip_month_desc" : m9,
+    "vip_remove_ad" : m10,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Bạn đã trở thành người dùng VIP."),
-    "vip_week" : m9,
-    "vip_week_desc" : m10,
-    "vip_year" : m11,
-    "vip_year_desc" : m12,
+    "vip_week" : m11,
+    "vip_week_desc" : m12,
+    "vip_year" : m13,
+    "vip_year_desc" : m14,
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Có mở chế độ câu chuyện không?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Bạn thích hình ảnh nào hơn?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Bạn muốn chức năng nào sau đây?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("Ai đã làm điều đó?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Trả lời sai!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Đúng"),
-    "youBeatLabelOfPeople" : m13
+    "youBeatLabelOfPeople" : m15
   };
 }
