@@ -1,8 +1,11 @@
 import 'dart:convert';
 
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:flutter/cupertino.dart';
 
 import 'package:bestBrain/routers/application.dart';
@@ -35,6 +38,17 @@ class PageConfig {
       '${Routes.game}?level=${Uri.encodeComponent('$selectLevel')}&&startGameMode=$startGameMode&&gameMode=${Uri.encodeComponent('$gameMode')}',
       replace: replace,
     );
+  }
+
+  Future startNormalGamePage(BuildContext context, {bool replace = false}) async {
+    var sp = await SpUtil.instance;
+    int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+
+    if (customsPass >= gameNormalList.length) {
+      startGameCompletePage(context, gameModel: normalMode, replace: replace);
+    } else {
+      startGamePage(context, selectLevel: customsPass, gameMode: normalMode, replace: replace);
+    }
   }
 
   Future startGameCompletePage(BuildContext context, {bool replace = false, int gameModel = normalMode}) {

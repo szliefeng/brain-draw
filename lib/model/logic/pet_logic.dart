@@ -1,3 +1,4 @@
+import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -6,7 +7,6 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:oktoast/oktoast.dart';
 
 class PetLogic {
   PetModel _model;
@@ -90,7 +90,7 @@ class PetLogic {
     if(_model.playerModel.logic.useCoin(decoration.coin)){
       _unlockUse(style.id, decoration);
     }else{
-      showToast('金币不足');
+      showCoinsNotEnoughDialog(_model.context);
     }
   }
 

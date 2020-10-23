@@ -88,6 +88,8 @@ class _CoinsNotEnoughDialogState extends State<_CoinNotEnoughDialog> {
                     onTap: () async {
                       FeedbackUtil.click();
                       umengEvent(name: "dialog_coins_not_enough_go_play");
+                      
+                      PageConfig.instance.startNormalGamePage(context, replace: true);
                     },
                     child: Container(
                       width: 140,

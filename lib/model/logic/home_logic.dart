@@ -1,13 +1,8 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
-import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
-import 'package:flutter/material.dart';
-import 'package:oktoast/oktoast.dart';
 
 class HomeLogic {
   HomeModel _model;
@@ -18,16 +13,7 @@ class HomeLogic {
     umengEvent(name: "click_play");
     FeedbackUtil.click();
 
-    var sp = await SpUtil.instance;
-    int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-    debugPrint("customsPass --> $customsPass");
-
-    if (customsPass >= gameNormalList.length) {
-      ///表示已通关
-      PageConfig.instance.startGameCompletePage(_model.context);
-    } else {
-      PageConfig.instance.startGamePage(_model.context,selectLevel: customsPass);
-    }
+    PageConfig.instance.startNormalGamePage(_model.context);
   }
 
   void onList() {
@@ -93,7 +79,7 @@ class HomeLogic {
   }
 
   void onEnterPet() {
-    if(_model.isPetEditPage) return;
+    if (_model.isPetEditPage) return;
 
     _model.isPetEditPage = true;
     _model.petEditController.forward();
