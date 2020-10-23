@@ -72,4 +72,6 @@ class SharedPreferencesKeys {
   static String coin = 'coin';
 
   static String petLevel = 'petLevel';
+
+  static String nextLevelNoVideo = 'next_level_no_video';
 }

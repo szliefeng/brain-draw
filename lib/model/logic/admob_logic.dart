@@ -140,7 +140,7 @@ class AdMobLogic {
     if (!inProduction) {
       FlutterQxplayPlugin.setDebug(!inProduction);
       FlutterQxplayPlugin.setAdmobTestId('E070B8C94BE8BBA70E89AB62A1DB6D74'); //mi 9
-      FlutterQxplayPlugin.setFacebookTestId('46151a1f-6da3-4d85-832b-b0244614e55f'); //mi 9
+      FlutterQxplayPlugin.setFacebookTestId('823ab04f-b80a-4179-b947-ab83e927a3d9'); //mi 9
 
       // FlutterQxplayPlugin.setAdmobTestId('D38166120DF2219B22CC1082D4BC8E62'); //mi 8
       // FlutterQxplayPlugin.setFacebookTestId('c8d41d44-da29-4ad9-ba6a-8103200a9a9d'); //mi 8
