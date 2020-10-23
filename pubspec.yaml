@@ -110,6 +110,7 @@ flutter:
     # assets/images/*
     - assets/images/ic_pet_hat_3.png
     - assets/images/brush_1.png
+    - assets/images/pet_egg_split.png
     - assets/images/brush_equipment_pic.png
     - assets/images/tutorial_story_yes_bg.png
     - assets/images/game_complete_start_again.png
@@ -123,6 +124,7 @@ flutter:
     - assets/images/ic_pet_hat_2.png
     - assets/images/pet_face_def.png
     - assets/images/home_center_top_bar_pen.png
+    - assets/images/pet_pot_fore_5.png
     - assets/images/ic_pet_edit_close.png
     - assets/images/brush_2.png
     - assets/images/game_back.png
@@ -188,6 +190,7 @@ flutter:
     - assets/images/ic_pass_all.png
     - assets/images/setting_language_bg_pic.png
     - assets/images/ic_hat.png
+    - assets/images/game_pet_egg_split.png
     - assets/images/game_share.png
     - assets/images/store_buy.png
     - assets/images/pet_arm_4.png
@@ -228,6 +231,7 @@ flutter:
     - assets/images/home_top_bar_pen.png
     - assets/images/home_ball.png
     - assets/images/pet_arm_2.png
+    - assets/images/pet_pot_5.png
     - assets/images/img_area_limit.png
     - assets/images/game_level_title_bg.png
     - assets/images/ball_item_lock_bg.png
@@ -265,6 +269,7 @@ flutter:
     - assets/images/home_bottom_bar_bg.png
     - assets/images/ic_pet_decoration_item_bg.png
     - assets/images/home_store.png
+    - assets/images/game_pet_egg.png
     - assets/images/brush_has_equipment_bg.png
     - assets/images/ic_game_coin.png
     - assets/images/home_bottom_bar_detective_on.png
@@ -304,6 +309,7 @@ flutter:
     - assets/images/ic_arrest.png
     - assets/images/pet_face_1.png
     - assets/images/brush_9.png
+    - assets/images/ic_pet_pot_5.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
     - assets/images/game_timing_mode_bg.png
@@ -317,6 +323,7 @@ flutter:
     - assets/images/setting_bg.png
     - assets/images/time_up_bg.png
     - assets/images/pet_face_3.png
+    - assets/images/pet_egg.png
     - assets/images/ic_pet_face_5.png
     - assets/images/img_pot.png
     - assets/images/level_list_tick.png
@@ -365,7 +372,6 @@ flutter:
     - assets/images/game_area_off_pic.png
     - assets/images/skip_button.png
     - assets/images/game_viewport_bg.png
-    - assets/images/ic_game_cartoon_def.png
     - assets/images/brush_unlock_pic.png
     # assets-generator-end
     - assets/happy.tflite

@@ -6,6 +6,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/pet_wdiget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
 
 class GameTopCartoon extends StatelessWidget {
   @override
@@ -14,13 +15,29 @@ class GameTopCartoon extends StatelessWidget {
       child: Selector<GlobalModel, bool>(
         selector: (context, model) => model.isShowCartoon,
         builder: (context, isShowCartoon, child) => isShowCartoon
-            ? Selector<PetModel, bool>(
-                builder: (_, isComplete, child) {
-                  if(isComplete == null) return SizedBox.shrink();
+            ? Selector<PetModel, Tuple2>(
+                builder: (_, tuple, child) {
+                  var isComplete = tuple.item1;
+                  var level = tuple.item2;
 
-                  return isComplete ? _Pet() : _DefCartoon();
+                  if (isComplete == null) return SizedBox.shrink();
+
+                  Widget child;
+
+                  if (isComplete) {
+                    child = _Pet();
+                  } else if (level < 5) {
+                    child = _DefCartoon(R.assetsImagesGamePetEgg);
+                  } else {
+                    child = _DefCartoon(R.assetsImagesGamePetEggSplit);
+                  }
+
+                  return AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 250),
+                    child: child,
+                  );
                 },
-                selector: (_, model) => model.isComplete,
+                selector: (_, model) => Tuple2(model.isComplete, model.level),
               )
             : SizedBox.shrink(),
       ),
@@ -48,13 +65,22 @@ class _Pet extends StatelessWidget {
 }
 
 class _DefCartoon extends StatelessWidget {
+  final String image;
+
+  _DefCartoon(this.image) : super(key: ValueKey(image));
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(left: 6.5, top: 10),
-      child: Image.asset(
-        R.assetsImagesIcGameCartoonDef,
-        width: 82,
+    return Transform.translate(
+      offset: Offset(-30, 0),
+      child: Container(
+        width: 232,
+        height: 191,
+        alignment: Alignment.topLeft,
+        child: Image.asset(
+          image,
+          width: 93,
+        ),
       ),
     );
   }

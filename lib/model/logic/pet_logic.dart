@@ -22,6 +22,7 @@ class PetLogic {
         PetDecoration.coin(id: 1002, icon: R.assetsImagesIcPetPot2, image: R.assetsImagesPetPot2, coin: 100),
         PetDecoration.coin(id: 1003, icon: R.assetsImagesIcPetPot3, image: R.assetsImagesPetPot3, coin: 150),
         PetDecoration.coin(id: 1004, icon: R.assetsImagesIcPetPot4, image: R.assetsImagesPetPot4, coin: 200),
+        PetDecoration.coin(id: 1005, icon: R.assetsImagesIcPetPot5, image: R.assetsImagesPetPot5, coin: 200),
       ]),
       PetDecorationStyle.arm(decorationList: [
         PetDecoration.def(id: 2000, icon: R.assetsImagesIcPetDef, image: R.assetsImagesPetArmDef),

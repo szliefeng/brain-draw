@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
@@ -14,37 +16,25 @@ class PetWidget extends StatelessWidget {
     return Container(
       width: 233,
       height: 191,
-      child: Stack(
-        children: <Widget>[
-          Selector<PetModel, bool>(
-            builder: (_, isComplete, child) {
-              if (isComplete == null) return SizedBox.shrink();
+      child: Selector<PetModel, bool>(
+        builder: (_, isComplete, child) {
+          if (isComplete != true) return SizedBox.shrink();
 
-              return isComplete ? _Pet() : _BeforeUpgradePet();
-            },
-            selector: (_, model) => model.isComplete,
-          ),
-          if (showPotFore)
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Transform.translate(
-                offset: Offset(0, 8.5),
-                child: _PotFore(),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _BeforeUpgradePet extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return ClipRect(
-      child: Transform.translate(
-        offset: Offset(0, 110),
-        child: _Pet(),
+          return Stack(
+            children: <Widget>[
+              _Pet(),
+              if (showPotFore)
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Transform.translate(
+                    offset: Offset(0, 27.5),
+                    child: _PotFore(),
+                  ),
+                ),
+            ],
+          );
+        },
+        selector: (_, model) => model.isComplete,
       ),
     );
   }
@@ -89,22 +79,35 @@ class _Pet extends StatelessWidget {
 class PetPot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<PetModel, String>(
-      builder: (_, image, child) => image == null
-          ? SizedBox.shrink()
-          : Transform.scale(
-              scale: 555 / 360,
-              alignment: Alignment(0, -0.41),
-              child: Image.asset(
-                image,
-                width: 555,
-                height: 555,
-                // alignment: Alignment(0, -0.5),
-                // fit: BoxFit.cover,
-              ),
-            ),
-      selector: (_, model) => model.selectDecorationMap[PET_POT]?.image,
-    );
+    return LayoutBuilder(builder: (_, constraints) {
+      var size = min(constraints.maxWidth, constraints.maxHeight);
+
+      return Align(
+        alignment: Alignment.topCenter,
+        child: Selector<PetModel, String>(
+          builder: (_, image, child) => image == null
+              ? SizedBox.shrink()
+              : Transform.scale(
+                  scale: 555 / size,
+                  alignment: Alignment.topCenter,
+                  child: Image.asset(
+                    image,
+                    width: size,
+                    height: size,
+                  ),
+                ),
+          selector: (_, model) {
+            if (model.isComplete == null) return null;
+
+            if (!model.isComplete) {
+              return model.level < 5 ? R.assetsImagesPetEgg : R.assetsImagesPetEggSplit;
+            }
+
+            return model.selectDecorationMap[PET_POT]?.image;
+          },
+        ),
+      );
+    });
   }
 }
 
@@ -116,7 +119,7 @@ class _PotFore extends StatelessWidget {
           ? SizedBox.shrink()
           : Image.asset(
               image,
-              width: 103,
+              width: 117.5,
             ),
       selector: (_, model) => model.selectDecorationMap[PET_POT]?.image?.replaceFirst('pet_pot', 'pet_pot_fore'),
     );
