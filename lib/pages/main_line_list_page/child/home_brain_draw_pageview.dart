@@ -19,11 +19,6 @@ class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
   void initState() {
     super.initState();
     _controller = PageController(initialPage: Provider.of<MainLineListModel>(context, listen: false).initPage);
-
-    // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-    //   _controller.animateToPage(Provider.of<HomeModel>(context, listen: false).initPage,
-    //       duration: Duration(milliseconds: 10), curve: Curves.ease);
-    // });
   }
 
   @override

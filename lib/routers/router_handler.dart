@@ -59,12 +59,6 @@ var htmlHandler = Handler(
   handlerFunc: (context, params) => HtmlPage(title: params['title']?.first, path: params['path']?.first),
 );
 
-var levelListHandler = Handler(
-  handlerFunc: (context, params) => ProviderConfig.instance.getLevelListModel(
-    child: LevelListPage(),
-  ),
-);
-
 var testHandle = Handler(handlerFunc: (context, params) => TestPage());
 
 var storyEndHandle = Handler(

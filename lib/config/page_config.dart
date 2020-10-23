@@ -63,10 +63,6 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.signIn}');
   }
 
-  Future startLevelListPage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.levelList}');
-  }
-
   Future startPrivacyPage(BuildContext context) {
     return Application.router.navigateTo(context, '${Routes.html}?title=${Uri.encodeComponent(S.of(context).privacy)}&&path=${Uri.encodeComponent('assets/html/privacy.html')}');
   }

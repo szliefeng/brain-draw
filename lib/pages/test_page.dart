@@ -179,12 +179,6 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                PageConfig.instance.startLevelListPage(context);
-              },
-              child: Text("level List"),
-            ),
-            RaisedButton(
-              onPressed: () async {
                 showRewardSuccessDialog(context);
               },
               child: Text("showRewardSuccessDialog"),

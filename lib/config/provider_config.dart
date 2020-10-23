@@ -112,13 +112,6 @@ class ProviderConfig {
     );
   }
 
-  getLevelListModel({Widget child}) {
-    return ChangeNotifierProvider(
-      create: (context) => LevelListModel(context),
-      child: child,
-    );
-  }
-
   getDetectiveModel({Widget child, int level}) {
     return MultiProvider(
       providers: [
@@ -162,7 +155,7 @@ class ProviderConfig {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => MainLineListModel(initPage)),
-        ChangeNotifierProvider(create: (context) => LevelListModel(context)),
+        ChangeNotifierProvider(create: (context) => LevelListModel()),
         ChangeNotifierProvider(create: (context) => StoryListModel(context)),
       ],
       child: child,

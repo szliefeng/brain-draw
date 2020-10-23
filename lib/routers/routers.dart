@@ -11,7 +11,6 @@ class Routes {
   static String store = "page_store";
   static String signIn = "page_signIn";
   static String html = "page_html";
-  static String levelList = "page_level_list";
   static String test = "page_test";
   static String storyEnd = "page_story_end";
   static String testBalls = "page_test_balls";
@@ -37,7 +36,6 @@ class Routes {
     router.define(signIn, handler: signInHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(gameComplete, handler: gameCompleteHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(html, handler: htmlHandler, transitionType: fluro.TransitionType.cupertino);
-    router.define(levelList, handler: levelListHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(test, handler: testHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(storyEnd, handler: storyEndHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(testBalls, handler: testBallsHandle, transitionType: fluro.TransitionType.cupertino);
