@@ -185,5 +185,7 @@
   "pet_level_progress": "It can grow out after {level} levels!",
   "notEnoughCoins": "Not enough coins",
   "everyTimeYouPassALevelYouWillGet5": "Every time you pass a level, you will get 5 golds",
-  "close": "close"
+  "close": "close",
+  "cant_wear": "CAN'T WEAR",
+  "it_can_grow_out_after": "It can grow out after {level} levels! Let the pet grow up"
 }

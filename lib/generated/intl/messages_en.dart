@@ -27,9 +27,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m3(level) => "LEVEL ${level}";
 
+  static m14(level) => "It can grow out after ${level} levels! Let the pet grow up";
+
   static m4(price) => "3 days free, then ${price}/year,you may\nunsubscribe at anytime.";
 
-  static m14(level) => "It can grow out after ${level} levels!";
+  static m15(level) => "It can grow out after ${level} levels!";
 
   static m5(index) => "${index} DAY";
 
@@ -69,6 +71,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bingo" : MessageLookupByLibrary.simpleMessage("BINGO!"),
     "buy" : MessageLookupByLibrary.simpleMessage("BUY"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("Partial can pass"),
+    "cant_wear" : MessageLookupByLibrary.simpleMessage("CAN\'T WEAR"),
     "cartoon" : MessageLookupByLibrary.simpleMessage("Cartoons"),
     "clear" : MessageLookupByLibrary.simpleMessage("Clear"),
     "close" : MessageLookupByLibrary.simpleMessage("close"),
@@ -146,6 +149,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("I have passed, can you pass?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("INVITATION LETTER"),
+    "it_can_grow_out_after" : m14,
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Draw the missing (marked red) part to pass!"),
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("Let them together"),
     "level" : MessageLookupByLibrary.simpleMessage("level"),
@@ -174,7 +178,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "permission_camera" : MessageLookupByLibrary.simpleMessage("camera"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("photos"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("storage"),
-    "pet_level_progress" : m14,
+    "pet_level_progress" : m15,
     "playAgain" : MessageLookupByLibrary.simpleMessage("Play again"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("Please unlock the last item first"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("Please wait..."),

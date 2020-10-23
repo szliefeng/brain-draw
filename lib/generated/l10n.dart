@@ -1904,6 +1904,26 @@ class S {
       args: [],
     );
   }
+
+  /// `CAN'T WEAR`
+  String get cant_wear {
+    return Intl.message(
+      'CAN\'T WEAR',
+      name: 'cant_wear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It can grow out after {level} levels! Let the pet grow up`
+  String it_can_grow_out_after(Object level) {
+    return Intl.message(
+      'It can grow out after $level levels! Let the pet grow up',
+      name: 'it_can_grow_out_after',
+      desc: '',
+      args: [level],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

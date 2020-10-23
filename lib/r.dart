@@ -467,6 +467,8 @@ class R {
   static final String assetsImagesBrushVideoPic = 'assets/images/brush_video_pic.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_ball_list_go_bg.png)
   static final String assetsImagesHomeBallListGoBg = 'assets/images/home_ball_list_go_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/img_pet_not_upgrade.png)
+  static final String assetsImagesImgPetNotUpgrade = 'assets/images/img_pet_not_upgrade.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_face_1.png)
   static final String assetsImagesIcPetFace1 = 'assets/images/ic_pet_face_1.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_dialog_bg.png)

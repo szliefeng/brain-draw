@@ -1,4 +1,5 @@
 import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
+import 'package:bestBrain/dialog/pet_not_upgrade_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -6,6 +7,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/cupertino.dart';
 
 class PetLogic {
@@ -79,6 +81,13 @@ class PetLogic {
   }
 
   void onUse(PetDecorationStyle style, PetDecoration decoration) async {
+    FeedbackUtil.click();
+
+    if(!_model.isComplete){
+      showPetNotUpgradeDialog(_model.context);
+      return;
+    }
+
     _model.selectDecorationMap[style.id] = decoration;
     if (!_verifyValid(style.id)) _model.selectDecorationMap[style.id] = style.defDecoration;
     debugPrint('${style.id}   ${_model.selectDecorationMap[style.id].image}');
@@ -88,6 +97,13 @@ class PetLogic {
   }
 
   void onBuy(PetDecorationStyle style, PetDecoration decoration) async {
+    FeedbackUtil.click();
+
+    if(!_model.isComplete){
+      showPetNotUpgradeDialog(_model.context);
+      return;
+    }
+
     if(_model.playerModel.logic.useCoin(decoration.coin)){
       _unlockUse(style.id, decoration);
     }else{
@@ -96,6 +112,13 @@ class PetLogic {
   }
 
   void onAd(PetDecorationStyle style, PetDecoration decoration) async {
+    FeedbackUtil.click();
+
+    if(!_model.isComplete){
+      showPetNotUpgradeDialog(_model.context);
+      return;
+    }
+
     var result = await showRewarded(_model.context);
     if (!result) return;
 
