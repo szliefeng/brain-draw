@@ -73,51 +73,51 @@ class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with Single
         //开始
         .addAnimatable(
           animatable: Tween<double>(begin: 0, end: 1),
-          from: const Duration(milliseconds: 1200),
-          to: const Duration(milliseconds: 2000),
+          from: const Duration(milliseconds: 500),
+          to: const Duration(milliseconds: 1300),
           tag: 'bingo_scale',
           curve: ElasticOutCurve(0.8),
         )
         .addAnimatable(
           animatable: Tween<Offset>(begin: Offset(0, 50), end: Offset.zero),
-          from: const Duration(milliseconds: 1800),
-          to: const Duration(milliseconds: 2600),
+          from: const Duration(milliseconds: 1400),
+          to: const Duration(milliseconds: 2200),
           tag: 'coin_offset',
           curve: ElasticOutCurve(0.8),
         )
         .addAnimatable(
           animatable: Tween<double>(begin: 0, end: 1),
-          from: const Duration(milliseconds: 1800),
-          to: const Duration(milliseconds: 2600),
+          from: const Duration(milliseconds: 1400),
+          to: const Duration(milliseconds: 2200),
           tag: 'coin_opacity',
           curve: Curves.ease,
         )
         //3s 后
         .addAnimatable(
           animatable: Tween<double>(begin: 1, end: 0),
-          from: const Duration(milliseconds: 5600),
-          to: const Duration(milliseconds: 5850),
+          from: const Duration(milliseconds: 4800),
+          to: const Duration(milliseconds: 5050),
           tag: 'bingo_scale',
           curve: Curves.ease,
         )
         .addAnimatable(
           animatable: Tween<Offset>(begin: Offset.zero, end: Offset(0, -70)),
-          from: const Duration(milliseconds: 5600),
-          to: const Duration(milliseconds: 5850),
+          from: const Duration(milliseconds: 4800),
+          to: const Duration(milliseconds: 5050),
           tag: 'coin_offset',
           curve: Curves.ease,
         )
         .addAnimatable(
           animatable: Tween<Offset>(begin: Offset(0, 70), end: Offset.zero),
-          from: const Duration(milliseconds: 5600),
-          to: const Duration(milliseconds: 5850),
+          from: const Duration(milliseconds: 4800),
+          to: const Duration(milliseconds: 5050),
           tag: 'next_offset',
           curve: Curves.ease,
         )
         .addAnimatable(
           animatable: Tween<double>(begin: 0, end: 1),
-          from: const Duration(milliseconds: 5600),
-          to: const Duration(milliseconds: 5850),
+          from: const Duration(milliseconds: 4800),
+          to: const Duration(milliseconds: 5050),
           tag: 'next_opacity',
           curve: Curves.ease,
         )
