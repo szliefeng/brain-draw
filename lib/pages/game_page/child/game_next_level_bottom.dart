@@ -1,0 +1,327 @@
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/game_next_level_coin_model.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
+import 'package:native_color/native_color.dart';
+import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
+
+class GameNextLevelBottom extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => GameNextLevelCoinModel()),
+      ],
+      child: _GameNextLevelBottom(),
+    );
+  }
+}
+
+class _GameNextLevelBottom extends StatefulWidget {
+  @override
+  __GameNextLevelBottomState createState() => __GameNextLevelBottomState();
+}
+
+class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with SingleTickerProviderStateMixin {
+  AnimationController _controller;
+
+  SequenceAnimation _sequenceAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this);
+
+    _sequenceAnimation = SequenceAnimationBuilder()
+        //初始值
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: 0),
+          from: Duration.zero,
+          to: const Duration(milliseconds: 1),
+          tag: 'bingo_scale',
+        )
+        .addAnimatable(
+          animatable: Tween<Offset>(begin: Offset(0, 50), end: Offset(0, 50)),
+          from: Duration.zero,
+          to: const Duration(milliseconds: 1),
+          tag: 'coin_offset',
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: 0),
+          from: Duration.zero,
+          to: const Duration(milliseconds: 1),
+          tag: 'coin_opacity',
+        )
+        .addAnimatable(
+          animatable: Tween<Offset>(begin: Offset(0, 70), end: Offset(0, 70)),
+          from: Duration.zero,
+          to: const Duration(milliseconds: 1),
+          tag: 'next_offset',
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: 0),
+          from: Duration.zero,
+          to: const Duration(milliseconds: 1),
+          tag: 'next_opacity',
+        )
+        //开始
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: 1),
+          from: const Duration(milliseconds: 1200),
+          to: const Duration(milliseconds: 2000),
+          tag: 'bingo_scale',
+          curve: ElasticOutCurve(0.8),
+        )
+        .addAnimatable(
+          animatable: Tween<Offset>(begin: Offset(0, 50), end: Offset.zero),
+          from: const Duration(milliseconds: 1800),
+          to: const Duration(milliseconds: 2600),
+          tag: 'coin_offset',
+          curve: ElasticOutCurve(0.8),
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: 1),
+          from: const Duration(milliseconds: 1800),
+          to: const Duration(milliseconds: 2600),
+          tag: 'coin_opacity',
+          curve: Curves.ease,
+        )
+        //3s 后
+        .addAnimatable(
+          animatable: Tween<double>(begin: 1, end: 0),
+          from: const Duration(milliseconds: 5600),
+          to: const Duration(milliseconds: 5850),
+          tag: 'bingo_scale',
+          curve: Curves.ease,
+        )
+        .addAnimatable(
+          animatable: Tween<Offset>(begin: Offset.zero, end: Offset(0, -70)),
+          from: const Duration(milliseconds: 5600),
+          to: const Duration(milliseconds: 5850),
+          tag: 'coin_offset',
+          curve: Curves.ease,
+        )
+        .addAnimatable(
+          animatable: Tween<Offset>(begin: Offset(0, 70), end: Offset.zero),
+          from: const Duration(milliseconds: 5600),
+          to: const Duration(milliseconds: 5850),
+          tag: 'next_offset',
+          curve: Curves.ease,
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: 1),
+          from: const Duration(milliseconds: 5600),
+          to: const Duration(milliseconds: 5850),
+          tag: 'next_opacity',
+          curve: Curves.ease,
+        )
+        .animate(_controller);
+
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    Provider.of<GameNextLevelCoinModel>(context, listen: false).setContext(context);
+
+    return Container(
+      height: 250,
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          Positioned(
+            bottom: 135,
+            child: AnimatedBuilder(
+              animation: _sequenceAnimation['bingo_scale'],
+              builder: (_, child) => Transform.scale(
+                scale: _sequenceAnimation['bingo_scale']?.value,
+                child: child,
+              ),
+              child: _Bingo(),
+            ),
+          ),
+          AnimatedBuilder(
+            animation: _sequenceAnimation['next_offset'],
+            builder: (_, child) => Transform.translate(
+              offset: _sequenceAnimation['next_offset']?.value,
+              child: Opacity(
+                opacity: _sequenceAnimation['next_opacity']?.value,
+                child: child,
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _Share(),
+                SizedBox(width: 15),
+                _Next(),
+              ],
+            ),
+          ),
+          AnimatedBuilder(
+            animation: _sequenceAnimation['coin_offset'],
+            builder: (_, child) => Transform.translate(
+              offset: _sequenceAnimation['coin_offset']?.value,
+              child: Opacity(
+                opacity: _sequenceAnimation['coin_opacity']?.value,
+                child: child,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                _CoinText(),
+                _CoinAd(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Bingo extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 85,
+      width: 288,
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage(R.assetsImagesIcBingoBg)),
+      ),
+      alignment: Alignment.center,
+      child: StrokeTextWidget(
+        text: S.of(context).bingo,
+        fontWeight: FontWeight.bold,
+        fontSize: 28,
+      ),
+    );
+  }
+}
+
+class _Share extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameModel, bool>(
+      builder: (_, visible, child) => Visibility(
+        visible: visible,
+        child: InkWell(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          onTap: () => Provider.of<GameModel>(context, listen: false).onShare(context),
+          child: Image.asset(
+            R.assetsImagesGameShare,
+            width: 111,
+          ),
+        ),
+      ),
+      selector: (_, model) => model.gameMode != ballsMode,
+    );
+  }
+}
+
+class _Next extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () {
+        FeedbackUtil.click();
+        Provider.of<GameModel>(context, listen: false).nextLevel(ad: true);
+      },
+      child: Image.asset(
+        R.assetsImagesNextLevel,
+        width: 111,
+      ),
+    );
+  }
+}
+
+class _CoinText extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 157,
+      height: 51,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Colors.black.withOpacity(0),
+            Colors.black.withOpacity(0.15),
+            Colors.black.withOpacity(0.2),
+            Colors.black.withOpacity(0.15),
+            Colors.black.withOpacity(0),
+          ],
+        ),
+        color: Colors.white.withOpacity(0.5),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Image.asset(
+            R.assetsImagesIcGameCoin,
+            width: 34,
+          ),
+          SizedBox(width: 5),
+          Selector<GameNextLevelCoinModel, int>(
+            builder: (_, coin, child) => StrokeTextWidget(
+              text: '+$coin',
+              fontSize: 40,
+              secondColor: HexColor('#F7CC4D'),
+            ),
+            selector: (_, model) => model.coin,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CoinAd extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameNextLevelCoinModel, Tuple2>(
+      builder: (_, tuple, child) {
+        var scale = tuple.item1;
+        var showAdButton = tuple.item2;
+
+        if (!showAdButton) return SizedBox.shrink();
+
+        return InkWell(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          onTap: () => Provider.of<GameNextLevelCoinModel>(context, listen: false).logic.onAd(),
+          child: Container(
+            width: 236,
+            height: 62,
+            decoration: BoxDecoration(
+              image: DecorationImage(image: AssetImage(R.assetsImagesIcGameAdCoinBg)),
+            ),
+            padding: EdgeInsets.only(left: 145),
+            margin: EdgeInsets.only(top: 10),
+            alignment: Alignment.centerLeft,
+            child: Text(
+              'x$scale',
+              style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold, fontFamily: 'baloob'),
+            ),
+          ),
+        );
+      },
+      selector: (_, model) => Tuple2(model.scale, model.showAdButton),
+    );
+  }
+}

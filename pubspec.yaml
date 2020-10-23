@@ -253,6 +253,7 @@ flutter:
     - assets/images/sign_in_success_bg.png
     - assets/images/ic_paper_clip.png
     - assets/images/ic_pet_def.png
+    - assets/images/ic_game_ad_coin_bg.png
     - assets/images/rating_dialog_go_now.png
     - assets/images/skip_dialog_close.png
     - assets/images/pet_hat_4.png
@@ -265,6 +266,7 @@ flutter:
     - assets/images/ic_pet_decoration_item_bg.png
     - assets/images/home_store.png
     - assets/images/brush_has_equipment_bg.png
+    - assets/images/ic_game_coin.png
     - assets/images/home_bottom_bar_detective_on.png
     - assets/images/game_top_bar_setting.png
     - assets/images/prompt_dialog_no_ad_bg.png
@@ -305,6 +307,7 @@ flutter:
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
     - assets/images/game_timing_mode_bg.png
+    - assets/images/ic_bingo_bg.png
     - assets/images/home_ad_tag.png
     - assets/images/game_area_on_pic.png
     - assets/images/ic_pet_arm_2.png

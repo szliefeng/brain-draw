@@ -86,7 +86,7 @@ class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
         Positioned(
           left: 0,
           right: 0,
-          bottom: 10.0 + (Device.get().isTablet ? 100 : 50),
+          bottom: 15.0 + (Device.get().isTablet ? 100 : 50),
           child: GameBottomOperateWidget(),
         ),
         Positioned(right: 14, top: 56, child: GameFollowTopBarWidget()),
