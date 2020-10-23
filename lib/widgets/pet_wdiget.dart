@@ -90,18 +90,19 @@ class PetPot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<PetModel, String>(
-      builder: (_, image, child) => _PetChangeDecorationAnim(
-        child: image == null
-            ? SizedBox.shrink()
-            : Image.asset(
+      builder: (_, image, child) => image == null
+          ? SizedBox.shrink()
+          : Transform.scale(
+              scale: 555 / 360,
+              alignment: Alignment(0, -0.41),
+              child: Image.asset(
                 image,
-                key: ValueKey(image),
-                width: double.infinity,
-                height: double.infinity,
-                alignment: Alignment(0, -0.178),
-                fit: BoxFit.cover,
+                width: 555,
+                height: 555,
+                // alignment: Alignment(0, -0.5),
+                // fit: BoxFit.cover,
               ),
-      ),
+            ),
       selector: (_, model) => model.selectDecorationMap[PET_POT]?.image,
     );
   }
@@ -111,15 +112,12 @@ class _PotFore extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<PetModel, String>(
-      builder: (_, image, child) => _PetChangeDecorationAnim(
-        child: image == null
-            ? SizedBox.shrink()
-            : Image.asset(
-                image,
-                key: ValueKey(image),
-                width: 103,
-              ),
-      ),
+      builder: (_, image, child) => image == null
+          ? SizedBox.shrink()
+          : Image.asset(
+              image,
+              width: 103,
+            ),
       selector: (_, model) => model.selectDecorationMap[PET_POT]?.image?.replaceFirst('pet_pot', 'pet_pot_fore'),
     );
   }

@@ -11,7 +11,7 @@ class HomePet extends StatelessWidget {
           alignment: Alignment.bottomCenter,
           child: FractionallySizedBox(
             widthFactor: 1,
-            heightFactor: 0.63,
+            heightFactor: 0.578,
             child: PetPot(),
           ),
         ),
