@@ -28,9 +28,11 @@ class DetectiveTaskCard extends StatelessWidget {
     return Material(
       type: MaterialType.transparency,
       child: Container(
-        width: convertTableWidth(context, 265),
-        height: convertTableWidth(context, 348),
+        width: double.infinity,
+        alignment: Alignment.center,
         child: Container(
+          width: convertTableWidth(context, 265),
+          height: convertTableWidth(context, 348),
           decoration: BoxDecoration(
             image: DecorationImage(image: AssetImage(R.assetsImagesTaskCard)),
           ),

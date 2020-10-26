@@ -94,17 +94,13 @@ class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
                         position: animation,
                         direction: AxisDirection.left,
                       ),
-                      child: Container(
+                      child: DetectiveTaskCard(
                         key: ValueKey('$taskTitle\_$taskDesc\_$isApproved'),
-                        width: double.infinity,
-                        alignment: Alignment.center,
-                        child: DetectiveTaskCard(
-                          taskTitle: taskTitle,
-                          taskDesc: taskDesc,
-                          peopleSvgPath: peopleSvgPath,
-                          photoImage: photoImage,
-                          isApproved: isApproved,
-                        ),
+                        taskTitle: taskTitle,
+                        taskDesc: taskDesc,
+                        peopleSvgPath: peopleSvgPath,
+                        photoImage: photoImage,
+                        isApproved: isApproved,
                       ),
                     ),
                   ),
