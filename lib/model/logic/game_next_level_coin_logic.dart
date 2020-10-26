@@ -11,7 +11,13 @@ class GameNextLevelCoinLogic {
 
   GameNextLevelCoinLogic(this._model);
 
+  void getShowAdButton() {
+    _model.showAdButton = _model.adMobModel.isRewarded;
+  }
+
   Future getScale() async {
+    if (!_model.showAdButton) return;
+
     var sp = await SpUtil.instance;
     //根据没有看广告次数 给金币倍数， 然后记录次数
     var nextLevelNoVideo = sp.getInt(SharedPreferencesKeys.nextLevelNoVideo) ?? 0;
@@ -23,15 +29,15 @@ class GameNextLevelCoinLogic {
     debugPrint('nextLevelNoVideo:  $nextLevelNoVideo   number: $number');
 
     if (number >= 10) {
-      _model.scale = 9;
+      _model.scale = 8;
     } else if (number >= 8) {
-      _model.scale = 7;
+      _model.scale = 6;
     } else if (number >= 6) {
-      _model.scale = 5;
+      _model.scale = 4;
     } else if (number >= 4) {
-      _model.scale = 3;
-    } else {
       _model.scale = 2;
+    } else {
+      _model.showAdButton = false;
     }
   }
 
