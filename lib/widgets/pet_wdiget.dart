@@ -100,7 +100,7 @@ class PetPot extends StatelessWidget {
             if (model.isComplete == null) return null;
 
             if (!model.isComplete) {
-              return model.level < 5 ? R.assetsImagesPetEgg : R.assetsImagesPetEggSplit;
+              return model.level < petSplitLevel ? R.assetsImagesPetEgg : R.assetsImagesPetEggSplit;
             }
 
             return model.selectDecorationMap[PET_POT]?.image;

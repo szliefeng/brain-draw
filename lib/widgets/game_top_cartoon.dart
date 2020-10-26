@@ -26,7 +26,7 @@ class GameTopCartoon extends StatelessWidget {
 
                   if (isComplete) {
                     child = _Pet();
-                  } else if (level < 5) {
+                  } else if (level < petSplitLevel) {
                     child = _DefCartoon(R.assetsImagesGamePetEgg);
                   } else {
                     child = _DefCartoon(R.assetsImagesGamePetEggSplit);

@@ -70,7 +70,7 @@ class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with Single
           to: const Duration(milliseconds: 1),
           tag: 'next_opacity',
         )
-        //开始
+        //显示bingo和金币
         .addAnimatable(
           animatable: Tween<double>(begin: 0, end: 1),
           from: const Duration(milliseconds: 500),
@@ -92,32 +92,32 @@ class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with Single
           tag: 'coin_opacity',
           curve: Curves.ease,
         )
-        //3s 后
+        //显示下一关和分享按钮
         .addAnimatable(
           animatable: Tween<double>(begin: 1, end: 0),
-          from: const Duration(milliseconds: 4800),
-          to: const Duration(milliseconds: 5050),
+          from: const Duration(milliseconds: 2800),
+          to: const Duration(milliseconds: 3050),
           tag: 'bingo_scale',
           curve: Curves.ease,
         )
         .addAnimatable(
           animatable: Tween<Offset>(begin: Offset.zero, end: Offset(0, -70)),
-          from: const Duration(milliseconds: 4800),
-          to: const Duration(milliseconds: 5050),
+          from: const Duration(milliseconds: 2800),
+          to: const Duration(milliseconds: 3050),
           tag: 'coin_offset',
           curve: Curves.ease,
         )
         .addAnimatable(
           animatable: Tween<Offset>(begin: Offset(0, 70), end: Offset.zero),
-          from: const Duration(milliseconds: 4800),
-          to: const Duration(milliseconds: 5050),
+          from: const Duration(milliseconds: 2800),
+          to: const Duration(milliseconds: 3050),
           tag: 'next_offset',
           curve: Curves.ease,
         )
         .addAnimatable(
           animatable: Tween<double>(begin: 0, end: 1),
-          from: const Duration(milliseconds: 4800),
-          to: const Duration(milliseconds: 5050),
+          from: const Duration(milliseconds: 2800),
+          to: const Duration(milliseconds: 3050),
           tag: 'next_opacity',
           curve: Curves.ease,
         )
@@ -280,7 +280,7 @@ class _CoinText extends StatelessWidget {
           Selector<GameNextLevelCoinModel, int>(
             builder: (_, coin, child) => StrokeTextWidget(
               text: '+$coin',
-              fontSize: 40,
+              fontSize: 36,
               secondColor: HexColor('#F7CC4D'),
             ),
             selector: (_, model) => model.coin,

@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 //10级才是完全体
-const int petCompleteLevel = 10;
+const int petCompleteLevel = 20;
+const int petSplitLevel = 10;
 
 class PetModel with ChangeNotifier {
   BuildContext context;
