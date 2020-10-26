@@ -30,6 +30,7 @@ class PayLogic {
   static final String TIP_10 = Platform.isIOS ? 'tip_10_brain_draw' : 'tip_10';
   static final String TIP_20 = Platform.isIOS ? 'tip_20_brain_draw' : 'tip_20';
   static final String TIP_40 = Platform.isIOS ? 'tip_40_brain_draw' : 'tip_40';
+
   //所有订阅的商品id
   final List<String> _subscriptionIds = <String>[
     SKU_YEAR,
@@ -90,7 +91,8 @@ class PayLogic {
       }
 
       //确认
-      await FlutterInappPurchase.instance.finishTransaction(purchasedItem, isConsumable: _consumableIds.contains(purchasedItem.productId));
+      await FlutterInappPurchase.instance
+          .finishTransaction(purchasedItem, isConsumable: _consumableIds.contains(purchasedItem.productId));
 
       //关闭loading弹框
       if (_showLoading) _dismissLoadingDialog();
@@ -99,15 +101,15 @@ class PayLogic {
         //需要消耗的商品
         _checkConsumableState(purchasedItem);
         _rewardConsumableState(purchasedItem);
-      }else{
+      } else {
         if (purchasedItem.productId == SKU_REMOVE_AD) {
           AdjustHelper.adjustTrackEvent(AdjustHelper.remove_ad_id);
         }
       }
 
 //      if (_subscriptionIds.contains(purchasedItem.productId)) {
-        //购买vip成功 关闭vip弹框
-        if (Navigator.canPop(_model.context) && _model.inVipPage) Navigator.pop(_model.context, true);
+      //购买vip成功 关闭vip弹框
+      if (Navigator.canPop(_model.context) && _model.inVipPage) Navigator.pop(_model.context, true);
 //      }
     } else {
       _dismissLoadingDialog();
@@ -134,14 +136,14 @@ class PayLogic {
 
   void _rewardConsumableState(PurchasedItem details) {
     if (details.productId == TIP_10) {
-      Provider.of<PlayerModel>(_model.context, listen: false).logic.addLight(10);
-      showRewardSuccessDialog(_model.context, award: 10);
+      Provider.of<PlayerModel>(_model.context, listen: false).logic.add(light: 10, coin: 100);
+      showRewardSuccessDialog(_model.context, award: 10,coin: 100);
     } else if (details.productId == TIP_20) {
-      Provider.of<PlayerModel>(_model.context, listen: false).logic.addLight(20);
-      showRewardSuccessDialog(_model.context, award: 20);
+      Provider.of<PlayerModel>(_model.context, listen: false).logic.add(light: 20, coin: 200);
+      showRewardSuccessDialog(_model.context, award: 20,coin: 200);
     } else if (details.productId == TIP_40) {
-      Provider.of<PlayerModel>(_model.context, listen: false).logic.addLight(40);
-      showRewardSuccessDialog(_model.context, award: 40);
+      Provider.of<PlayerModel>(_model.context, listen: false).logic.add(light: 40, coin: 400);
+      showRewardSuccessDialog(_model.context, award: 40,coin: 400);
     }
   }
 
@@ -255,7 +257,8 @@ class PayLogic {
   Future<bool> _verifyPurchaseIOS(PurchasedItem purchasedItem, {bool isSandbox = false}) async {
     debugPrint('dio  _verifyPurchaseIOS');
     //先用正式网址验证 如果返回21007 再用沙盒网址验证
-    var url = isSandbox ? 'https://sandbox.itunes.apple.com/verifyReceipt' : 'https://buy.itunes.apple.com/verifyReceipt';
+    var url =
+        isSandbox ? 'https://sandbox.itunes.apple.com/verifyReceipt' : 'https://buy.itunes.apple.com/verifyReceipt';
 
     var completer = Completer<bool>();
 
@@ -498,7 +501,8 @@ class PayLogic {
 
     if (!state) {
       //查询失败，没有登录
-      showToast(Platform.isIOS ? S.of(_model.context).query_store_error_ios : S.of(_model.context).query_store_error_android);
+      showToast(
+          Platform.isIOS ? S.of(_model.context).query_store_error_ios : S.of(_model.context).query_store_error_android);
 
       debugPrint('查询失败，没有登录');
 

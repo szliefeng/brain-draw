@@ -205,6 +205,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* सब्सक्राइबर्स के पास सेवा तक असीमित पहुंच होती है। \n * खरीद की पुष्टि होने के बाद, भुगतान को iTunes खाते में जमा किया जाएगा। \n * वर्तमान सदस्यता अवधि समाप्त होने के 24 घंटे पहले सदस्यता स्वचालित रूप से नवीनीकृत हो जाएगी। \n * आप ऐप स्टोर खाता सेटिंग्स में सदस्यता को प्रबंधित और रद्द कर सकते हैं \n * सदस्यता प्रबंधित की जा सकती है और खरीद के बाद उपयोगकर्ता की खाता सेटिंग्स में प्रवेश करके ऑटो-नवीनीकरण बंद किया जा सकता है। नि: शुल्क परीक्षण अवधि के दौरान कोई अप्रयुक्त भाग, यदि प्रदान किया गया हो, तो। इस प्रकाशन के लिए उपयोगकर्ता की सदस्यता जब्त कर ली गई थी। "),
     "signIn" : MessageLookupByLibrary.simpleMessage("साइन इन"),
     "signInIndexDay" : m7,
+    "skip" : MessageLookupByLibrary.simpleMessage("छोड़ें"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("कभी-कभी मैं सही हूं, कभी-कभी मैं गलत हूं,"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("आप अपने मस्तिष्क का उपयोग दुनिया को खोलने के लिए करेंगे।"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("पुनरारंभ करें"),

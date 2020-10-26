@@ -52,8 +52,8 @@ dependencies:
   flutter_umplus:
     git:
       url: https://bitbucket.org/pengkr/flutter_umplus.git
-#      ref: overseas_0.0.1
-      ref: 1.2.0
+      ref: overseas_0.0.3
+#      ref: 1.2.0
   flutter_html: ^0.11.1
   url_launcher: ^5.4.10
   device_info: ^0.4.2+4
@@ -196,6 +196,7 @@ flutter:
     - assets/images/pet_arm_4.png
     - assets/images/sign_in_7_ban_gift.png
     - assets/images/home_ball_list_bg.png
+    - assets/images/game_top_bar_castle_progress.png
     - assets/images/share_image_bg.png
     - assets/images/ic_home_ball_title.png
     - assets/images/setting_language_close.png
@@ -280,6 +281,7 @@ flutter:
     - assets/images/pet_hat_1.png
     - assets/images/sign_in_7_stay_gift.png
     - assets/images/game_setting_vibration_on.png
+    - assets/images/store_light_pic.png
     - assets/images/ic_pet_level_progress_bg.png
     - assets/images/ic_approved.png
     - assets/images/story_end_select_bg.png
@@ -304,6 +306,7 @@ flutter:
     - assets/images/ic_pet_pot_4.png
     - assets/images/brush_8.png
     - assets/images/home_top_bar_signin.png
+    - assets/images/store_coin_pic.png
     - assets/images/setting_language_back.png
     - assets/images/setting_vibration_off.png
     - assets/images/ic_arrest.png

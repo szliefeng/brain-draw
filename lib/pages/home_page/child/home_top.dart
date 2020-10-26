@@ -33,13 +33,13 @@ class HomeTop extends StatelessWidget {
                   tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, -1)),
                   child: Container(
                     margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 9.5),
-                    child: _Light(),
+                    child: Light(),
                   ),
                 ),
                 SizedBox(width: 7.5),
                 Container(
                   margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 9.5),
-                  child: _Coin(),
+                  child: Coin(),
                 ),
               ],
             ),
@@ -120,7 +120,7 @@ class _Store extends StatelessWidget {
   }
 }
 
-class _Light extends StatelessWidget {
+class Light extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -148,7 +148,7 @@ class _Light extends StatelessWidget {
   }
 }
 
-class _Coin extends StatelessWidget {
+class Coin extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
