@@ -71,6 +71,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bingo" : MessageLookupByLibrary.simpleMessage("यह सही है!"),
     "buy" : MessageLookupByLibrary.simpleMessage("खरीदें"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("कैन पासबैरियर"),
+    "cant_wear" : MessageLookupByLibrary.simpleMessage("CAN WET WEAR"),
     "cartoon" : MessageLookupByLibrary.simpleMessage("कार्टून"),
     "clear" : MessageLookupByLibrary.simpleMessage("स्पष्ट"),
     "close" : MessageLookupByLibrary.simpleMessage("बंद करे"),

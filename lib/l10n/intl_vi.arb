@@ -185,6 +185,7 @@
   "notEnoughCoins": "Không đủ xu",
   "everyTimeYouPassALevelYouWillGet5": "Mỗi khi bạn vượt qua một cấp độ, bạn sẽ nhận được 5 vàng",
   "close": "đóng",
+  "cant_wear": "KHÔNG THỂ MẶC",
   "pet_level_progress": "Nó có thể lớn dần lên sau {level} cấp!",
   "it_can_grow_out_ after": "Nó có thể phát triển sau {level} cấp độ! Hãy để thú cưng lớn lên"
 }

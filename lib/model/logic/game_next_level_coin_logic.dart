@@ -37,8 +37,11 @@ class GameNextLevelCoinLogic {
     } else if (number >= 4) {
       _model.scale = 2;
     } else {
+      _model.scale = 1;
       _model.showAdButton = false;
     }
+
+    if(_model.showAdButton) umengEvent(name: 'game_next_level_coin_ad_show', map: {'scale': '${_model.scale}'});
   }
 
   void rewardCoin() {

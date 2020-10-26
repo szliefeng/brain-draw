@@ -71,6 +71,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bingo" : MessageLookupByLibrary.simpleMessage("BINGO!"),
     "buy" : MessageLookupByLibrary.simpleMessage("acheter"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("Partiel peut passer"),
+    "cant_wear" : MessageLookupByLibrary.simpleMessage("NE PEUT PAS PORTER"),
     "cartoon" : MessageLookupByLibrary.simpleMessage("animés"),
     "clear" : MessageLookupByLibrary.simpleMessage("Clear"),
     "close" : MessageLookupByLibrary.simpleMessage("Fermer"),

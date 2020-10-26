@@ -71,6 +71,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bingo" : MessageLookupByLibrary.simpleMessage("빙고!"),
     "buy" : MessageLookupByLibrary.simpleMessage("구매"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("부분 통과 가능"),
+    "cant_wear" : MessageLookupByLibrary.simpleMessage("착용 불가"),
     "cartoon" : MessageLookupByLibrary.simpleMessage("만화"),
     "clear" : MessageLookupByLibrary.simpleMessage("지우기"),
     "close" : MessageLookupByLibrary.simpleMessage("닫기"),

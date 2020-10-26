@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/widgets/pet_wdiget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -51,7 +52,7 @@ class _Pet extends StatelessWidget {
     return Transform.translate(
       offset: Offset(-35, -10),
       child: Transform.scale(
-        scale: 0.5,
+        scale: convertTabletScale(0.5, scale: 0.5),
         alignment: Alignment.topLeft,
         child: Transform.rotate(
           angle: pi / 8,

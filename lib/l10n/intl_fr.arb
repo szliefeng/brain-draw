@@ -185,6 +185,7 @@
   "notEnoughCoins": "Pas assez de pièces",
   "everyTimeYouPassALevelYouWillGet5": "Chaque fois que vous passez un niveau, vous obtiendrez 5 médailles d'or",
   "close": "Fermer",
+  "cant_wear": "NE PEUT PAS PORTER",
   "pet_level_progress": "Il peut pousser après {level} niveaux!",
   "it_can_grow_out_after": "Il peut pousser après {level} niveaux! Laissez le familier grandir"
 }

@@ -104,3 +104,5 @@ main_line_list_click_store_page,主线列表页面点击去商店页面,0
 pet_upgrade_complete,宠物升级到完全体,0
 dialog_pet_not_upgrade_go_play,宠物未升级弹框点击play,0
 dialog_pet_not_upgrade_close,宠物未升级弹框点击no,0
+game_next_level_coin_ad_show,过关页面显示金币广告按钮,0
+game_next_level_coin_ad_complete,过关页面金币广告按钮获得奖励,0

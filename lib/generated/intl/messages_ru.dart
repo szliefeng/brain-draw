@@ -70,6 +70,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bingo" : MessageLookupByLibrary.simpleMessage("BINGO!"),
     "buy" : MessageLookupByLibrary.simpleMessage("пока"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("Частично можно пройти"),
+    "cant_wear" : MessageLookupByLibrary.simpleMessage("НЕ МОЖЕТ НОСИТЬ"),
     "cartoon" : MessageLookupByLibrary.simpleMessage("картина"),
     "clear" : MessageLookupByLibrary.simpleMessage("Очистить"),
     "close" : MessageLookupByLibrary.simpleMessage("Закрыть"),

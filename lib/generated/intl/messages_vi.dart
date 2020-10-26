@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bingo" : MessageLookupByLibrary.simpleMessage("CHƠI LÔ TÔ!"),
     "buy" : MessageLookupByLibrary.simpleMessage("MUA"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("Một phần có thể vượt qua"),
+    "cant_wear" : MessageLookupByLibrary.simpleMessage("KHÔNG THỂ MẶC"),
     "cartoon" : MessageLookupByLibrary.simpleMessage("hình ảnh"),
     "clear" : MessageLookupByLibrary.simpleMessage("rõ ràng"),
     "close" : MessageLookupByLibrary.simpleMessage("đóng"),
