@@ -188,6 +188,7 @@ flutter:
     - assets/images/pet_pot_2.png
     - assets/images/prompt_dialog_bg.png
     - assets/images/ic_pass_all.png
+    - assets/images/ic_light_normal_bg.png
     - assets/images/setting_language_bg_pic.png
     - assets/images/ic_hat.png
     - assets/images/game_pet_egg_split.png
@@ -242,6 +243,7 @@ flutter:
     - assets/images/home_play_list.png
     - assets/images/home_bottom_bar_developing.png
     - assets/images/ic_light_bg.png
+    - assets/images/ic_coin_normal_bg.png
     - assets/images/reward_label_light.png
     - assets/images/pass_all_ok.png
     - assets/images/setting_vibration.png

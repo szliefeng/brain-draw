@@ -1,4 +1,3 @@
-import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/pages/home_page/child/home_top.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
@@ -32,9 +31,9 @@ class CommonTopBar extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Light(enableClick: enableClick),
+                enableClick ? Light() : LightNormal(),
                 SizedBox(width: 7.5),
-                Coin(enableClick: enableClick),
+                enableClick ? Coin() : CoinNormal(),
               ],
             ),
           ),

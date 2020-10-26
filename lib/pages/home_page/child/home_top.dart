@@ -122,20 +122,12 @@ class _Store extends StatelessWidget {
 }
 
 class Light extends StatelessWidget {
-  final bool enableClick;
-
-  const Light({this.enableClick = true});
-
   @override
   Widget build(BuildContext context) {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: () {
-        if (enableClick) {
-          Provider.of<GlobalModel>(context, listen: false).logic.onLight(context);
-        }
-      },
+      onTap: () => Provider.of<GlobalModel>(context, listen: false).logic.onLight(context),
       child: Container(
         width: 94,
         height: 40,
@@ -158,21 +150,37 @@ class Light extends StatelessWidget {
   }
 }
 
+class LightNormal extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 87.5,
+      height: 39,
+      padding: EdgeInsets.only(left: 28, right: 7, top: 1),
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage(R.assetsImagesIcLightNormalBg)),
+      ),
+      alignment: Alignment(0, 0.1),
+      child: Selector<PlayerModel, int>(
+        builder: (_, light, child) => Text(
+          '$light',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
+          maxLines: 1,
+        ),
+        selector: (_, model) => model.light,
+      ),
+    );
+  }
+}
+
 class Coin extends StatelessWidget {
-  final bool enableClick;
-
-  const Coin({this.enableClick = true});
-
   @override
   Widget build(BuildContext context) {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: () {
-        if(enableClick){
-          Provider.of<GlobalModel>(context, listen: false).logic.onCoin(context);
-        }
-      },
+      onTap: () => Provider.of<GlobalModel>(context, listen: false).logic.onCoin(context),
       child: Container(
         width: 94,
         height: 40,
@@ -190,6 +198,30 @@ class Coin extends StatelessWidget {
           ),
           selector: (_, model) => model.coin,
         ),
+      ),
+    );
+  }
+}
+
+class CoinNormal extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 87.5,
+      height: 39,
+      padding: EdgeInsets.only(left: 30, right: 5, top: 1),
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage(R.assetsImagesIcCoinNormalBg)),
+      ),
+      alignment: Alignment(0, 0.1),
+      child: Selector<PlayerModel, int>(
+        builder: (_, coin, child) => Text(
+          '$coin',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
+          maxLines: 1,
+        ),
+        selector: (_, model) => model.coin,
       ),
     );
   }
