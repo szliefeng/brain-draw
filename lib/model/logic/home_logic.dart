@@ -64,20 +64,6 @@ class HomeLogic {
     PageConfig.instance.startStorePage(_model.context);
   }
 
-  void onLight() {
-    FeedbackUtil.click();
-
-    _model.globalModel.isGameToStore = false;
-    PageConfig.instance.startStorePage(_model.context);
-  }
-
-  void onCoin() {
-    FeedbackUtil.click();
-
-    _model.globalModel.isGameToStore = false;
-    PageConfig.instance.startStorePage(_model.context);
-  }
-
   void onEnterPet() {
     if (_model.isPetEditPage) return;
 

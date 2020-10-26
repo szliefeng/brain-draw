@@ -1,7 +1,9 @@
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -55,5 +57,19 @@ class GlobalLogic {
   Future changeShowCartoon(bool b) async {
     var sp = await SpUtil.instance;
     sp.putBool(SharedPreferencesKeys.isShowCartoon, b);
+  }
+
+  void onLight(BuildContext context) {
+    FeedbackUtil.click();
+
+    _model.isGameToStore = false;
+    PageConfig.instance.startStorePage(context);
+  }
+
+  void onCoin(BuildContext context) {
+    FeedbackUtil.click();
+
+    _model.isGameToStore = false;
+    PageConfig.instance.startStorePage(context);
   }
 }

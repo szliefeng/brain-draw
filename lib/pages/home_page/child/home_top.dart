@@ -1,3 +1,4 @@
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_change_anim.dart';
@@ -121,12 +122,20 @@ class _Store extends StatelessWidget {
 }
 
 class Light extends StatelessWidget {
+  final bool enableClick;
+
+  const Light({this.enableClick = true});
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onLight(),
+      onTap: () {
+        if (enableClick) {
+          Provider.of<GlobalModel>(context, listen: false).logic.onLight(context);
+        }
+      },
       child: Container(
         width: 94,
         height: 40,
@@ -149,12 +158,20 @@ class Light extends StatelessWidget {
 }
 
 class Coin extends StatelessWidget {
+  final bool enableClick;
+
+  const Coin({this.enableClick = true});
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onCoin(),
+      onTap: () {
+        if(enableClick){
+          Provider.of<GlobalModel>(context, listen: false).logic.onCoin(context);
+        }
+      },
       child: Container(
         width: 94,
         height: 40,

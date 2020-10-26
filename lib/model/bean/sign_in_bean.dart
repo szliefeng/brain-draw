@@ -1,6 +1,8 @@
 class SignInBean {
   final int awardNum;
 
+  final int coin;
+
   SignInState _state;
 
   SignInState get state => _state;
@@ -9,7 +11,7 @@ class SignInBean {
     this._state = signInState;
   }
 
-  SignInBean({this.awardNum = 2, SignInState signInState = SignInState.ban}) {
+  SignInBean({this.awardNum = 2, this.coin, SignInState signInState = SignInState.ban}) {
     this._state = signInState;
   }
 }

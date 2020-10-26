@@ -15,13 +15,15 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Future showRewardSuccessDialog(BuildContext context, {int award = 2,int coin = 0}) {
+enum RewardStatus { store, signIn }
+
+Future showRewardSuccessDialog(BuildContext context, {int award = 2, int coin,RewardStatus rewardStatus = RewardStatus.store}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_reward_success",
     context: context,
     builder: (context) => WillPopScope(
-      child: _RewardSuccessDialog(award,coin),
+      child: _RewardSuccessDialog(award, coin,rewardStatus),
       onWillPop: () async => false,
     ),
   );
@@ -32,7 +34,9 @@ class _RewardSuccessDialog extends StatelessWidget {
 
   final int coin;
 
-  _RewardSuccessDialog(this.award,this.coin);
+  final RewardStatus rewardStatus;
+
+  _RewardSuccessDialog(this.award, this.coin,this.rewardStatus);
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +94,7 @@ class _RewardSuccessDialog extends StatelessWidget {
                                   fit: BoxFit.contain,
                                 ),
                                 StrokeTextWidget(
-                                  text: "x$award",
+                                  text: "+$award",
                                   fontWeight: FontWeight.w500,
                                   fontSize: 30,
                                   strokeWidth: 0,
@@ -99,6 +103,7 @@ class _RewardSuccessDialog extends StatelessWidget {
                               ],
                             ),
                             SizedBox(height: 19),
+                            if(coin != null)
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: <Widget>[
@@ -109,7 +114,7 @@ class _RewardSuccessDialog extends StatelessWidget {
                                   fit: BoxFit.contain,
                                 ),
                                 StrokeTextWidget(
-                                  text: "x$coin",
+                                  text: "+$coin",
                                   fontWeight: FontWeight.w500,
                                   fontSize: 30,
                                   strokeWidth: 0,
@@ -120,6 +125,10 @@ class _RewardSuccessDialog extends StatelessWidget {
                           ],
                         ),
                       ),
+                      Align(
+                        alignment: Alignment(1.0,-0.8),
+                        child: _Close(rewardStatus == RewardStatus.signIn),
+                      )
                     ],
                   ),
                 ),
@@ -188,7 +197,11 @@ class _RewardSuccessDialog extends StatelessWidget {
                           GestureDetector(
                             onTap: () {
                               FeedbackUtil.click();
-                              Navigator.of(context).pop();
+                              if(rewardStatus == RewardStatus.store){
+                                Navigator.of(context).pop();
+                              }else{
+                                PageConfig.instance.popToHome(context);
+                              }
                             },
                             child: Container(
                               width: 140,
@@ -199,7 +212,7 @@ class _RewardSuccessDialog extends StatelessWidget {
                                 image: AssetImage(R.assetsImagesSignInSuccessReturn),
                               )),
                               child: StrokeTextWidget(
-                                text: S.of(context).reward_dialog_return,
+                                text: rewardStatus == RewardStatus.store ? S.of(context).reward_dialog_return : S.of(context).backHome,
                                 fontWeight: getFontWeight(context),
                                 fontFamily: getFamilyName(context),
                                 strokeWidth: 4,
@@ -211,6 +224,30 @@ class _RewardSuccessDialog extends StatelessWidget {
                       ),
               )
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Close extends StatelessWidget {
+
+  final bool isVisible;
+
+  const _Close(this.isVisible);
+
+  @override
+  Widget build(BuildContext context) {
+    return Visibility(
+      visible: isVisible,
+      child: InkWell(
+        onTap: ()=> Navigator.pop(context),
+        child: Padding(
+          padding: EdgeInsets.all(20),
+          child: Image.asset(
+            R.assetsImagesIcClose,
+            width: 17,
           ),
         ),
       ),

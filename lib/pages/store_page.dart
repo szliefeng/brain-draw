@@ -109,7 +109,7 @@ class _StorePageState extends State<StorePage> {
                 umengEvent(name: "store_page_close");
                 FeedbackUtil.click();
                 Navigator.of(context).pop();
-              }),
+              },enableClick: false,),
             ],
           ),
         ));

@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 class CommonTopBar extends StatelessWidget {
   final VoidCallback onBack;
 
-  CommonTopBar({this.onBack});
+  final bool enableClick;
+
+  CommonTopBar({this.onBack, this.enableClick = true});
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +32,9 @@ class CommonTopBar extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Light(),
+                Light(enableClick: enableClick),
                 SizedBox(width: 7.5),
-                Coin(),
+                Coin(enableClick: enableClick),
               ],
             ),
           ),

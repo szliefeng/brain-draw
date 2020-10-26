@@ -55,9 +55,9 @@ class _SignInWidgetState extends State<SignInWidget> {
     return Consumer<SignInModel>(
       builder: (context, model, child) => Container(
         padding: EdgeInsets.symmetric(horizontal: 14),
-        constraints: BoxConstraints(maxWidth: 332 * 1.1, maxHeight: 432 * 1.1),
+        constraints: BoxConstraints(maxWidth: 332 * 1.1, maxHeight: 448 * 1.1),
         child: AspectRatio(
-          aspectRatio: 332 / 432,
+          aspectRatio: 332 / 448,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
@@ -77,22 +77,20 @@ class _SignInWidgetState extends State<SignInWidget> {
 class SignInGridWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 8),
-      child: OverScroll(
-        child: GridView.builder(
-            shrinkWrap: true,
-            itemCount: 6,
-            physics: ClampingScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 8, mainAxisSpacing: 14, childAspectRatio: 100 / 126),
-            itemBuilder: (context, index) => InkWell(
-                splashColor: Colors.transparent,
-                highlightColor: Colors.transparent,
-                onTap: () {
-                  Provider.of<SignInModel>(context, listen: false).signIn(index, context);
-                },
-                child: SignInGridItemWidget(index))),
-      ),
+    return OverScroll(
+      child: GridView.builder(
+          shrinkWrap: true,
+          itemCount: 6,
+          physics: ClampingScrollPhysics(),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 18, childAspectRatio: 104 / 139),
+          itemBuilder: (context, index) => InkWell(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              onTap: () {
+                Provider.of<SignInModel>(context, listen: false).signIn(index, context);
+              },
+              child: SignInGridItemWidget(index))),
     );
   }
 }
@@ -151,6 +149,7 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
   Widget build(BuildContext context) {
     var model = Provider.of<SignInModel>(context, listen: false);
     var signBean = model.signList[widget.index];
+    debugPrint("sss --> ${signBean.coin}");
     return Stack(
       children: <Widget>[
         Positioned.fill(
@@ -170,29 +169,60 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
           ),
         ),
         Align(
-          alignment: Alignment(0.0, -0.1),
-          child: Row(
+          alignment: Alignment(0.0, -0.15),
+          child: Column(
             mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Image.asset(
-                signBean.state == SignInState.ban ? R.assetsImagesSignInWhiteLight : R.assetsImagesStoreLightBulb,
-                width: 36,
-                height: 36,
-                fit: BoxFit.contain,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Image.asset(
+                    R.assetsImagesStoreLightPic,
+                    width: 31,
+                    height: 31,
+                    fit: BoxFit.contain,
+                  ),
+                  StrokeTextWidget(
+                    text: "+${signBean.awardNum}",
+                    fontWeight: FontWeight.w500,
+                    fontSize: 18,
+                    strokeWidth: 0,
+                    secondColor: Colors.black,
+                  )
+                ],
               ),
-              StrokeTextWidget(
-                text: "+${signBean.awardNum}",
-                fontWeight: FontWeight.w500,
-                fontSize: 26,
-                strokeWidth: signBean.state == SignInState.ban ? 0 : 4,
-                secondColor: signBean.state == SignInState.ban ? Colors.black : Color(0xffFFE200),
-              )
+              SizedBox(height: 2),
+              Visibility(
+                visible: signBean.coin != null,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Image.asset(
+                      R.assetsImagesStoreCoinPic,
+                      width: 31,
+                      height: 31,
+                      fit: BoxFit.contain,
+                    ),
+                    StrokeTextWidget(
+                      text: "+${signBean.coin}",
+                      fontWeight: FontWeight.w500,
+                      fontSize: 18,
+                      strokeWidth: 0,
+                      secondColor: Colors.black,
+                    )
+                  ],
+                ),
+              ),
             ],
           ),
         ),
         Align(
           alignment: Alignment(0.0, 0.92),
-          child: Container(height: signBean.state == SignInState.signIn ? 50 : 40, alignment: Alignment.center, child: _signInBottomWidget(signBean.state)),
+          child: Container(
+              height: signBean.state == SignInState.signIn ? 50 : 40,
+              alignment: Alignment.center,
+              child: _signInBottomWidget(signBean.state)),
         )
       ],
     );
@@ -239,7 +269,12 @@ class SignInSevenDayWidget extends StatelessWidget {
         aspectRatio: 332 / 136,
         child: Stack(
           children: <Widget>[
-            Positioned(top: 0, left: 0, right: 0, bottom: 10, child: Image.asset(_signInBg(signInBean.state), fit: BoxFit.contain)),
+            Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                bottom: 10,
+                child: Image.asset(_signInBg(signInBean.state), fit: BoxFit.contain)),
             Align(
               alignment: Alignment.topCenter,
               child: Container(
@@ -251,13 +286,56 @@ class SignInSevenDayWidget extends StatelessWidget {
                 ),
               ),
             ),
-            Align(
-              alignment: Alignment(signInBean.state == SignInState.signIn ? 0.06 : 0.0, 0.3),
-              child: Image.asset(_signInGift(signInBean.state), width: signInBean.state == SignInState.signIn ? 78 : 59, height: signInBean.state == SignInState.signIn ? 73 : 71, fit: BoxFit.contain),
-            ),
+            signInBean.state == SignInState.signIn
+                ? Align(
+                    alignment: Alignment.center,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Image.asset(
+                          R.assetsImagesStoreLightPic,
+                          width: 52,
+                          height: 52,
+                          fit: BoxFit.contain,
+                        ),
+                        StrokeTextWidget(
+                          text: "+${signInBean.awardNum}",
+                          fontWeight: FontWeight.w500,
+                          fontSize: 30,
+                          strokeWidth: 0,
+                          secondColor: Colors.black,
+                        ),
+                        SizedBox(width: 25),
+                        Image.asset(
+                          R.assetsImagesStoreCoinPic,
+                          width: 52,
+                          height: 52,
+                          fit: BoxFit.contain,
+                        ),
+                        StrokeTextWidget(
+                          text: "+${signInBean.coin}",
+                          fontWeight: FontWeight.w500,
+                          fontSize: 30,
+                          strokeWidth: 0,
+                          secondColor: Colors.black,
+                        ),
+                      ],
+                    ),
+                  )
+                : Align(
+                    alignment: Alignment(0.0, 0.3),
+                    child: Image.asset(
+                      R.assetsImagesSignIn7BanGift,
+                      width: 61,
+                      height: 71,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
             Align(
               alignment: Alignment(0.55, 1.0),
-              child: Visibility(visible: signInBean.state == SignInState.signIn ? true : false, child: Image.asset(R.assetsImagesSignInObtainTick, width: 60, height: 46, fit: BoxFit.contain)),
+              child: Visibility(
+                  visible: signInBean.state == SignInState.signIn ? true : false,
+                  child: Image.asset(R.assetsImagesSignInObtainTick, width: 60, height: 46, fit: BoxFit.contain)),
             )
           ],
         ),
