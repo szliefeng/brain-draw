@@ -165,16 +165,9 @@ class _RewardSuccessDialog extends StatelessWidget {
                           GestureDetector(
                             onTap: () async {
                               FeedbackUtil.click();
-                              var sp = await SpUtil.instance;
-                              int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
                               PageConfig.instance.popToHome(context);
 
-                              if (customsPass >= gameNormalList.length) {
-                                ///表示已通关
-                                PageConfig.instance.startGameCompletePage(context);
-                              } else {
-                                PageConfig.instance.startGamePage(context);
-                              }
+                              PageConfig.instance.startNormalGamePage(context);
                             },
                             child: Container(
                               width: 140,
