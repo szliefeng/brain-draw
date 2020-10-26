@@ -39,13 +39,13 @@ class _StorePageState extends State<StorePage> {
               Align(
                 alignment: Alignment.center,
                 child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 14),
+                    padding: EdgeInsets.symmetric(horizontal: 4),
                     constraints: BoxConstraints(
-                      maxWidth: 360,
-                      maxHeight: 582,
+                      maxWidth: 352 * 1.1,
+                      maxHeight: 582 * 1.1,
                     ),
                     child: AspectRatio(
-                      aspectRatio: 360 / 582,
+                      aspectRatio: 352 / 582,
                       child: Column(
                         children: [
                           Expanded(
@@ -137,9 +137,9 @@ class StoreWidget extends StatelessWidget {
                 alignment: Alignment.center,
                 child: Selector<AdMobModel, bool>(
                   selector: (context, model) => model.isRewarded,
-                  builder: (context, isReward, child) => StoreItem(
-                    leftImage: R.assetsImagesStoreLightBulb,
-                    text: "x1",
+                  builder: (context, isReward, child) => _StoreItem(
+                    bulbNum: "x1",
+                    coinNum: "x50",
                     buyText: "",
                     buyImage: isReward ? R.assetsImagesStoreAdFree : R.assetsImagesStoreAdNotLoadingBg,
                     isReward: isReward,
@@ -149,7 +149,7 @@ class StoreWidget extends StatelessWidget {
                       if (bool) {
                         umengEvent(name: "click_store_tip_1");
                         FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
-                        Provider.of<PlayerModel>(context, listen: false).logic.addLight(1);
+                        Provider.of<PlayerModel>(context, listen: false).logic.add(light: 1,coin: 50);
                         Navigator.of(context).pop();
                       }
                     },
@@ -161,9 +161,9 @@ class StoreWidget extends StatelessWidget {
               flex: 1,
               child: Container(
                 alignment: Alignment.center,
-                child: StoreItem(
-                  leftImage: R.assetsImagesStoreLightBulb,
-                  text: "x10",
+                child: _StoreItem(
+                  bulbNum: "x10",
+                  coinNum: "x100",
                   buyText: model.priceTip10.isEmpty ? S.of(context).buy : model.priceTip10,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
@@ -177,9 +177,9 @@ class StoreWidget extends StatelessWidget {
               flex: 1,
               child: Container(
                 alignment: Alignment.center,
-                child: StoreItem(
-                  leftImage: R.assetsImagesStoreLightBulb,
-                  text: "x20",
+                child: _StoreItem(
+                  bulbNum: "x20",
+                  coinNum: "x200",
                   buyText: model.priceTip20.isEmpty ? S.of(context).buy : model.priceTip20,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
@@ -193,9 +193,9 @@ class StoreWidget extends StatelessWidget {
               flex: 1,
               child: Container(
                 alignment: Alignment.center,
-                child: StoreItem(
-                  leftImage: R.assetsImagesStoreLightBulb,
-                  text: "x40",
+                child: _StoreItem(
+                  bulbNum: "x40",
+                  coinNum: "x400",
                   buyText: model.priceTip40.isEmpty ? S.of(context).buy : model.priceTip40,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
@@ -213,9 +213,7 @@ class StoreWidget extends StatelessWidget {
                   flex: 1,
                   child: Container(
                     alignment: Alignment.center,
-                    child: StoreItem(
-                      leftImage: R.assetsImagesStoreRemoveAd,
-                      text: S.of(context).noAds,
+                    child: _RemoveAdItem(
                       buyText: model.priceRemoveAd.isEmpty ? S.of(context).buy : model.priceRemoveAd,
                       buyImage: R.assetsImagesStoreBuy,
                       click: () {
@@ -238,10 +236,11 @@ class StoreWidget extends StatelessWidget {
   }
 }
 
-class StoreItem extends StatefulWidget {
-  final String leftImage;
+class _StoreItem extends StatelessWidget {
 
-  final String text;
+  final String bulbNum;
+
+  final String coinNum;
 
   final String buyText;
 
@@ -251,40 +250,42 @@ class StoreItem extends StatefulWidget {
 
   final bool isReward;
 
-  StoreItem({this.leftImage, this.text, this.buyText, this.buyImage, this.click, this.isReward = true});
+  const _StoreItem({this.bulbNum,this.coinNum, this.buyText, this.buyImage, this.click, this.isReward = true});
 
-  @override
-  _StoreItemState createState() => _StoreItemState();
-}
-
-class _StoreItemState extends State<StoreItem> {
   @override
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Image.asset(widget.leftImage, width: 45, height: 45, fit: BoxFit.contain),
-        SizedBox(width: 4),
-        Expanded(
-          flex: 1,
-          child: Text(
-            widget.text,
-            maxLines: 1,
-            textAlign: TextAlign.left,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
-          ),
+        Image.asset(R.assetsImagesStoreLightPic, width: 31, height: 31, fit: BoxFit.contain),
+        SizedBox(width: 2),
+        Text(
+          bulbNum,
+          maxLines: 1,
+          textAlign: TextAlign.left,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
         ),
-        SizedBox(width: 4),
+        SizedBox(width: 10),
+        Image.asset(R.assetsImagesStoreCoinPic, width: 31, height: 31, fit: BoxFit.contain),
+        SizedBox(width: 2),
+        Text(
+          coinNum,
+          maxLines: 1,
+          textAlign: TextAlign.left,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
+        ),
+        Spacer(),
         GestureDetector(
-          onTap: widget.click,
+          onTap: click,
           child: Container(
             width: 116,
-            height: widget.isReward ? 53 : 56,
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(widget.buyImage))),
-            alignment: widget.isReward ? Alignment.center : Alignment(0.0, 0.3),
-            child: widget.isReward
+            height: isReward ? 53 : 56,
+            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
+            alignment: isReward ? Alignment.center : Alignment(0.0, 0.3),
+            child: isReward
                 ? StrokeTextWidget(
-                    text: widget.buyText,
+                    text: buyText,
                     fontSize: 20,
                     fontWeight: getFontWeight(context),
                     fontFamily: getFamilyName(context),
@@ -298,6 +299,54 @@ class _StoreItemState extends State<StoreItem> {
                         fontWeight: getFontWeight(context),
                         fontFamily: getFamilyName(context)),
                   ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+
+class _RemoveAdItem extends StatelessWidget {
+  final String buyText;
+
+  final String buyImage;
+
+  final VoidCallback click;
+
+  const _RemoveAdItem({this.buyText, this.buyImage, this.click});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Image.asset(R.assetsImagesStoreRemoveAd, width: 45, height: 45, fit: BoxFit.contain),
+        SizedBox(width: 4),
+        Expanded(
+          flex: 1,
+          child: Text(
+            S.of(context).noAds,
+            maxLines: 1,
+            textAlign: TextAlign.left,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
+          ),
+        ),
+        SizedBox(width: 4),
+        GestureDetector(
+          onTap: click,
+          child: Container(
+            width: 116,
+            height: 53,
+            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
+            alignment: Alignment.center,
+            child: StrokeTextWidget(
+              text: buyText,
+              fontSize: 20,
+              fontWeight: getFontWeight(context),
+              fontFamily: getFamilyName(context),
+              strokeWidth: 4,
+            ),
           ),
         ),
       ],

@@ -345,6 +345,8 @@ class R {
   static final String assetsImagesSignIn7StayGift = 'assets/images/sign_in_7_stay_gift.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_setting_vibration_on.png)
   static final String assetsImagesGameSettingVibrationOn = 'assets/images/game_setting_vibration_on.png';
+  /// ![](http://127.0.0.1:1060/assets/images/store_light_pic.png)
+  static final String assetsImagesStoreLightPic = 'assets/images/store_light_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_level_progress_bg.png)
   static final String assetsImagesIcPetLevelProgressBg = 'assets/images/ic_pet_level_progress_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_approved.png)
@@ -393,6 +395,8 @@ class R {
   static final String assetsImagesBrush8 = 'assets/images/brush_8.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_top_bar_signin.png)
   static final String assetsImagesHomeTopBarSignin = 'assets/images/home_top_bar_signin.png';
+  /// ![](http://127.0.0.1:1060/assets/images/store_coin_pic.png)
+  static final String assetsImagesStoreCoinPic = 'assets/images/store_coin_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_language_back.png)
   static final String assetsImagesSettingLanguageBack = 'assets/images/setting_language_back.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_vibration_off.png)

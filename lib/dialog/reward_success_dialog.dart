@@ -15,28 +15,25 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Future showRewardSuccessDialog(BuildContext context, {int award = 2}) {
+Future showRewardSuccessDialog(BuildContext context, {int award = 2,int coin = 0}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_reward_success",
     context: context,
     builder: (context) => WillPopScope(
-      child: _RewardSuccessDialog(award),
+      child: _RewardSuccessDialog(award,coin),
       onWillPop: () async => false,
     ),
   );
 }
 
-class _RewardSuccessDialog extends StatefulWidget {
+class _RewardSuccessDialog extends StatelessWidget {
   final int award;
 
-  _RewardSuccessDialog(this.award);
+  final int coin;
 
-  @override
-  _RewardSuccessDialogState createState() => _RewardSuccessDialogState();
-}
+  _RewardSuccessDialog(this.award,this.coin);
 
-class _RewardSuccessDialogState extends State<_RewardSuccessDialog> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,9 +48,9 @@ class _RewardSuccessDialogState extends State<_RewardSuccessDialog> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                constraints: BoxConstraints(maxWidth: 302 * 1.1, maxHeight: 222 * 1.1),
+                constraints: BoxConstraints(maxWidth: 316 * 1.1, maxHeight: 222 * 1.1),
                 child: AspectRatio(
-                  aspectRatio: 302 / 222,
+                  aspectRatio: 316 / 222,
                   child: Stack(
                     children: <Widget>[
                       Positioned.fill(
@@ -79,22 +76,47 @@ class _RewardSuccessDialogState extends State<_RewardSuccessDialog> {
                       ),
                       Align(
                         alignment: Alignment(0.0, 0.2),
-                        child: Row(
+                        child: Column(
                           mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Image.asset(
-                              R.assetsImagesStoreLightBulb,
-                              width: 88,
-                              height: 88,
-                              fit: BoxFit.contain,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Image.asset(
+                                  R.assetsImagesStoreLightPic,
+                                  width: 52,
+                                  height: 52,
+                                  fit: BoxFit.contain,
+                                ),
+                                StrokeTextWidget(
+                                  text: "x$award",
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 30,
+                                  strokeWidth: 0,
+                                  secondColor: Colors.black,
+                                )
+                              ],
                             ),
-                            StrokeTextWidget(
-                              text: "+${widget.award}",
-                              fontWeight: FontWeight.w500,
-                              fontSize: 34,
-                              strokeWidth: 0,
-                              secondColor: Colors.black,
-                            )
+                            SizedBox(height: 19),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Image.asset(
+                                  R.assetsImagesStoreCoinPic,
+                                  width: 52,
+                                  height: 52,
+                                  fit: BoxFit.contain,
+                                ),
+                                StrokeTextWidget(
+                                  text: "x$coin",
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 30,
+                                  strokeWidth: 0,
+                                  secondColor: Colors.black,
+                                )
+                              ],
+                            ),
                           ],
                         ),
                       ),

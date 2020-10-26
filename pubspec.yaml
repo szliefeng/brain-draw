@@ -281,6 +281,7 @@ flutter:
     - assets/images/pet_hat_1.png
     - assets/images/sign_in_7_stay_gift.png
     - assets/images/game_setting_vibration_on.png
+    - assets/images/store_light_pic.png
     - assets/images/ic_pet_level_progress_bg.png
     - assets/images/ic_approved.png
     - assets/images/story_end_select_bg.png
@@ -305,6 +306,7 @@ flutter:
     - assets/images/ic_pet_pot_4.png
     - assets/images/brush_8.png
     - assets/images/home_top_bar_signin.png
+    - assets/images/store_coin_pic.png
     - assets/images/setting_language_back.png
     - assets/images/setting_vibration_off.png
     - assets/images/ic_arrest.png

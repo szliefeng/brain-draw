@@ -179,7 +179,7 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                showRewardSuccessDialog(context);
+                showRewardSuccessDialog(context,award: 1,coin: 50);
               },
               child: Text("showRewardSuccessDialog"),
             ),
