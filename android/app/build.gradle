@@ -44,8 +44,8 @@ android {
         applicationId "com.game.brain.draw"
         minSdkVersion 19
         targetSdkVersion 29
-        versionCode 44
-        versionName '0.11.4'
+        versionCode 45
+        versionName '0.11.5'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         ndk {
@@ -129,11 +129,11 @@ dependencies {
             force 'com.google.firebase:firebase-firestore:21.7.1'
             force 'com.google.firebase:firebase-config:19.2.0'
             exclude group: 'com.fineboost.ads', module: 'sdk'
+            exclude group: 'com.umeng.umsdk',module: 'common'
+            exclude group: 'com.umeng.umsdk',module: 'asms'
+            exclude group: 'com.umeng.umsdk',module: 'crash'
         }
     }
-
-    api 'com.umeng.umsdk:common:9.1.6' // (必选)版本号
-    api 'com.umeng.umsdk:game:9.1.0+G' // 游戏统计SDK依赖(可选)
 }
 
 apply plugin: 'com.google.gms.google-services'
