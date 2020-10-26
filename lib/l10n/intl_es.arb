@@ -185,6 +185,7 @@
   "notEnoughCoins": "No hay suficientes monedas",
   "everyTimeYouPassALevelYouWillGet5": "Cada vez que pases de nivel obtendrás 5 oros",
   "close": "cerca",
+  "cant_wear": "NO PUEDE USAR",
   "pet_level_progress": "¡Puede crecer después de {level} niveles!",
   "it_can_grow_out_after": "¡Puede crecer después de los niveles de {level}! Deja que la mascota crezca"
 }

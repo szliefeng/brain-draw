@@ -185,6 +185,7 @@
   "notEnoughCoins": "金幣不足",
   "everyTimeYouPassALevelYouWillGet5": "每次通過一個關卡，您將獲得5金幣",
   "close": "關閉",
+  "cant_wear": "不能穿",
   "pet_level_progress": "它可以在{level}個級別後長出來！",
   "it_can_grow_out_after": "它可以在{level}個級之後長出來！讓寵物長大"
 }

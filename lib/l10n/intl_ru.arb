@@ -185,6 +185,7 @@
   "notEnoughCoins": "Недостаточно монет",
   "everyTimeYouPassALevelYouWillGet5": "Каждый раз, когда вы проходите уровень, вы получаете 5 золотых",
   "close": "Закрыть",
+  "cant_wear": "НЕ МОЖЕТ НОСИТЬ",
   "pet_level_progress": "Он может вырасти после {level} уровней!",
   "it_can_grow_out_after": "Он может вырасти после {level} уровня! Пусть питомец вырастет"
 }
