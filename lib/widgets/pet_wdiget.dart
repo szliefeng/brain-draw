@@ -1,8 +1,7 @@
-import 'dart:math';
-
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -14,8 +13,8 @@ class PetWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 233,
-      height: 191,
+      width: convertTableWidth(context, 233),
+      height: convertTableWidth(context, 191),
       child: Selector<PetModel, bool>(
         builder: (_, isComplete, child) {
           if (isComplete != true) return SizedBox.shrink();
@@ -27,7 +26,7 @@ class PetWidget extends StatelessWidget {
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: Transform.translate(
-                    offset: Offset(0, 27.5),
+                    offset: Offset(0, convertTableWidth(context, 27.5)),
                     child: _PotFore(),
                   ),
                 ),
@@ -47,10 +46,10 @@ class _Pet extends StatelessWidget {
       alignment: Alignment.center,
       children: <Widget>[
         Positioned(
-          bottom: 8.5,
+          bottom: convertTableWidth(context, 8.5),
           child: _DecorationImage(
             styleId: PET_ARM,
-            width: 233,
+            width: convertTableWidth(context, 233),
           ),
         ),
         Align(
@@ -61,14 +60,14 @@ class _Pet extends StatelessWidget {
           alignment: Alignment.topCenter,
           child: _DecorationImage(
             styleId: PET_HAT,
-            width: 138,
+            width: convertTableWidth(context, 138),
           ),
         ),
         Positioned(
-          bottom: 33.5,
+          bottom: convertTableWidth(context, 33.5),
           child: _DecorationImage(
             styleId: PET_FACE,
-            width: 87,
+            width: convertTableWidth(context, 87),
           ),
         ),
       ],
@@ -79,35 +78,30 @@ class _Pet extends StatelessWidget {
 class PetPot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (_, constraints) {
-      var size = min(constraints.maxWidth, constraints.maxHeight);
-
-      return Align(
+    return Selector<PetModel, String>(
+      builder: (_, image, child) => image == null
+          ? SizedBox.shrink()
+          : Transform.scale(
+        scale: 1.54,
         alignment: Alignment.topCenter,
-        child: Selector<PetModel, String>(
-          builder: (_, image, child) => image == null
-              ? SizedBox.shrink()
-              : Transform.scale(
-                  scale: 555 / size,
-                  alignment: Alignment.topCenter,
-                  child: Image.asset(
-                    image,
-                    width: size,
-                    height: size,
-                  ),
-                ),
-          selector: (_, model) {
-            if (model.isComplete == null) return null;
-
-            if (!model.isComplete) {
-              return model.level < petSplitLevel ? R.assetsImagesPetEgg : R.assetsImagesPetEggSplit;
-            }
-
-            return model.selectDecorationMap[PET_POT]?.image;
-          },
+        child: Image.asset(
+          image,
+          width: convertTableWidth(context, 360),
+          height: convertTableWidth(context, 360),
+          fit: BoxFit.cover,
+          alignment: Alignment.topCenter,
         ),
-      );
-    });
+      ),
+      selector: (_, model) {
+        if (model.isComplete == null) return null;
+
+        if (!model.isComplete) {
+          return model.level < petSplitLevel ? R.assetsImagesPetEgg : R.assetsImagesPetEggSplit;
+        }
+
+        return model.selectDecorationMap[PET_POT]?.image;
+      },
+    );
   }
 }
 
@@ -119,7 +113,7 @@ class _PotFore extends StatelessWidget {
           ? SizedBox.shrink()
           : Image.asset(
               image,
-              width: 117.5,
+              width: convertTableWidth(context, 117.5),
             ),
       selector: (_, model) => model.selectDecorationMap[PET_POT]?.image?.replaceFirst('pet_pot', 'pet_pot_fore'),
     );
@@ -131,7 +125,7 @@ class _Body extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.asset(
       R.assetsImagesPetBodyDef,
-      width: 85,
+      width: convertTableWidth(context, 85),
     );
   }
 }

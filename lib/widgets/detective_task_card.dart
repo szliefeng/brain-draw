@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
@@ -27,9 +28,9 @@ class DetectiveTaskCard extends StatelessWidget {
     return Material(
       type: MaterialType.transparency,
       child: Container(
-        width: 265,
-        height: 348,
-        margin: EdgeInsets.symmetric(horizontal: 51),
+        width: convertTableWidth(context, 265),
+        height: convertTableWidth(context, 348),
+        margin: EdgeInsets.symmetric(horizontal: convertTableWidth(context, 51)),
         child: Container(
           decoration: BoxDecoration(
             image: DecorationImage(image: AssetImage(R.assetsImagesTaskCard)),
@@ -44,7 +45,7 @@ class DetectiveTaskCard extends StatelessWidget {
               ),
               // Title
               Positioned(
-                bottom: 69,
+                bottom: convertTableWidth(context, 69),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
@@ -56,8 +57,8 @@ class DetectiveTaskCard extends StatelessWidget {
               // APPROVED
               if (isApproved)
                 Positioned(
-                  right: 36,
-                  bottom: 19.5,
+                  right: convertTableWidth(context, 36),
+                  bottom: convertTableWidth(context, 19.5),
                   child: _Approved(),
                 ),
             ],
@@ -76,8 +77,8 @@ class _Desc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 183,
-      height: 83,
+      width: convertTableWidth(context, 183),
+      height: convertTableWidth(context, 83),
       decoration: BoxDecoration(
         color: HexColor('#886040'),
         border: Border.all(color: HexColor('#6A4B30'), width: 3),
@@ -101,7 +102,7 @@ class _Task extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 50,
+      height: convertTableWidth(context, 50),
       alignment: Alignment.center,
       child: Text(
         taskTitle ?? '',
@@ -116,7 +117,7 @@ class _Approved extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.asset(
       R.assetsImagesIcApproved,
-      width: 77,
+      width: convertTableWidth(context, 77),
     );
   }
 }
