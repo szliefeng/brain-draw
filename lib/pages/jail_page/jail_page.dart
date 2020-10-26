@@ -1,8 +1,8 @@
 import 'package:bestBrain/model/provider/jail_model.dart';
-import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/pages/jail_page/child/bottom_container.dart';
 import 'package:bestBrain/pages/jail_page/child/jail_bg.dart';
 import 'package:bestBrain/pages/jail_page/child/jail_people.dart';
+import 'package:bestBrain/widgets/game_top_cartoon.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -27,7 +27,7 @@ class JailPage extends StatelessWidget {
                     JailPeople(),
                     Align(
                       alignment: Alignment.topLeft,
-                      child: GameTopBarWidget(),
+                      child: GameTopCartoon(),
                     ),
                     Positioned(
                       right: 16,

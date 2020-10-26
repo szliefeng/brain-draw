@@ -30,7 +30,6 @@ class DetectiveTaskCard extends StatelessWidget {
       child: Container(
         width: convertTableWidth(context, 265),
         height: convertTableWidth(context, 348),
-        margin: EdgeInsets.symmetric(horizontal: convertTableWidth(context, 51)),
         child: Container(
           decoration: BoxDecoration(
             image: DecorationImage(image: AssetImage(R.assetsImagesTaskCard)),

@@ -32,7 +32,7 @@ class DetectiveCardPhoto extends StatelessWidget {
 
     if (image != null && image.isNotEmpty) {
       showQuestionMark = false;
-      imagePhotoWidget = Image.asset(image, width: 86);
+      imagePhotoWidget = Image.asset(image, width: convertTableWidth(context, 86));
     }
 
     return Stack(
