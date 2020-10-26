@@ -76,7 +76,6 @@ class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
 
   @override
   Widget build(BuildContext context) {
-
     return WillPopScope(
       child: Scaffold(
         resizeToAvoidBottomPadding: false,
@@ -95,13 +94,17 @@ class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
                         position: animation,
                         direction: AxisDirection.left,
                       ),
-                      child: DetectiveTaskCard(
+                      child: Container(
                         key: ValueKey('$taskTitle\_$taskDesc\_$isApproved'),
-                        taskTitle: taskTitle,
-                        taskDesc: taskDesc,
-                        peopleSvgPath: peopleSvgPath,
-                        photoImage: photoImage,
-                        isApproved: isApproved,
+                        width: double.infinity,
+                        alignment: Alignment.center,
+                        child: DetectiveTaskCard(
+                          taskTitle: taskTitle,
+                          taskDesc: taskDesc,
+                          peopleSvgPath: peopleSvgPath,
+                          photoImage: photoImage,
+                          isApproved: isApproved,
+                        ),
                       ),
                     ),
                   ),
