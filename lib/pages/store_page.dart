@@ -63,18 +63,16 @@ class _StorePageState extends State<StorePage> {
                                 ),
                                 Align(
                                   alignment: Alignment.topCenter,
-                                  child: SizedBox(
-                                    width: 100,
-                                    child: Text(
-                                      S.of(context).store,
-                                      maxLines: 1,
-                                      textAlign: TextAlign.center,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                          fontWeight: getFontWeight(context),
-                                          fontFamily: getFamilyName(context),
-                                          fontSize: 26,
-                                          color: Colors.black),
+                                  child: FractionallySizedBox(
+                                    heightFactor: 0.08,
+                                    child: Align(
+                                      alignment: Alignment(0, -0.2),
+                                      child: Text(
+                                        S.of(context).store,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 26, color: Colors.black),
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -94,9 +92,8 @@ class _StorePageState extends State<StorePage> {
                                 style: TextStyle(
                                   color: Colors.black,
                                   fontSize: 14,
-                                  fontWeight: getFontWeight(context),
+                                  fontWeight: FontWeight.bold,
                                   decorationColor: Colors.black,
-                                  fontFamily: getFamilyName(context),
                                 ),
                               ),
                             ),
@@ -138,8 +135,8 @@ class StoreWidget extends StatelessWidget {
                 child: Selector<AdMobModel, bool>(
                   selector: (context, model) => model.isRewarded,
                   builder: (context, isReward, child) => _StoreItem(
-                    bulbNum: "x1",
-                    coinNum: "x50",
+                    bulbNum: "+1",
+                    coinNum: "+50",
                     buyText: "",
                     buyImage: isReward ? R.assetsImagesStoreAdFree : R.assetsImagesStoreAdNotLoadingBg,
                     isReward: isReward,
@@ -162,8 +159,8 @@ class StoreWidget extends StatelessWidget {
               child: Container(
                 alignment: Alignment.center,
                 child: _StoreItem(
-                  bulbNum: "x10",
-                  coinNum: "x100",
+                  bulbNum: "+10",
+                  coinNum: "+100",
                   buyText: model.priceTip10.isEmpty ? S.of(context).buy : model.priceTip10,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
@@ -178,8 +175,8 @@ class StoreWidget extends StatelessWidget {
               child: Container(
                 alignment: Alignment.center,
                 child: _StoreItem(
-                  bulbNum: "x20",
-                  coinNum: "x200",
+                  bulbNum: "+20",
+                  coinNum: "+200",
                   buyText: model.priceTip20.isEmpty ? S.of(context).buy : model.priceTip20,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
@@ -194,8 +191,8 @@ class StoreWidget extends StatelessWidget {
               child: Container(
                 alignment: Alignment.center,
                 child: _StoreItem(
-                  bulbNum: "x40",
-                  coinNum: "x400",
+                  bulbNum: "+40",
+                  coinNum: "+400",
                   buyText: model.priceTip40.isEmpty ? S.of(context).buy : model.priceTip40,
                   buyImage: R.assetsImagesStoreBuy,
                   click: () {
@@ -263,7 +260,7 @@ class _StoreItem extends StatelessWidget {
           maxLines: 1,
           textAlign: TextAlign.left,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
+          style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: 'baloob'),
         ),
         SizedBox(width: 10),
         Image.asset(R.assetsImagesStoreCoinPic, width: 31, height: 31, fit: BoxFit.contain),
@@ -273,7 +270,7 @@ class _StoreItem extends StatelessWidget {
           maxLines: 1,
           textAlign: TextAlign.left,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
+          style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: 'baloob'),
         ),
         Spacer(),
         GestureDetector(
@@ -288,7 +285,7 @@ class _StoreItem extends StatelessWidget {
                     text: buyText,
                     fontSize: 20,
                     fontWeight: getFontWeight(context),
-                    fontFamily: getFamilyName(context),
+                    fontFamily: 'baloob',
                     strokeWidth: 4,
                   )
                 : Text(
@@ -297,7 +294,7 @@ class _StoreItem extends StatelessWidget {
                         color: Colors.black,
                         fontSize: 16,
                         fontWeight: getFontWeight(context),
-                        fontFamily: getFamilyName(context)),
+                        fontFamily: 'baloob'),
                   ),
           ),
         ),
@@ -329,7 +326,7 @@ class _RemoveAdItem extends StatelessWidget {
             maxLines: 1,
             textAlign: TextAlign.left,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: getFamilyName(context)),
+            style: TextStyle(fontSize: 24, color: Colors.black, fontWeight: FontWeight.bold),
           ),
         ),
         SizedBox(width: 4),
@@ -344,7 +341,7 @@ class _RemoveAdItem extends StatelessWidget {
               text: buyText,
               fontSize: 20,
               fontWeight: getFontWeight(context),
-              fontFamily: getFamilyName(context),
+              fontFamily: 'baloob',
               strokeWidth: 4,
             ),
           ),
