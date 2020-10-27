@@ -481,6 +481,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   set gameStatus(GameStatus status) {
     this._gameStatus = status;
+
+    if(status == GameStatus.correct) FeedbackUtil.onceVibration();
+
     notifyListeners();
   }
 
