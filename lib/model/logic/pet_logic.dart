@@ -1,5 +1,6 @@
 import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
 import 'package:bestBrain/dialog/pet_not_upgrade_dialog.dart';
+import 'package:bestBrain/dialog/see_pet_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -144,6 +145,11 @@ class PetLogic {
       _model.globalModel.refresh();
     }
     _saveLevel();
+
+    if(_model.level == petLevelSplit1) {
+      umengEvent(name: 'show_see_pet_dialog');
+      showSeePetDialog(_model.context);
+    }
 
     _model.refresh();
   }

@@ -309,6 +309,8 @@ class R {
   static final String assetsImagesPetHat4 = 'assets/images/pet_hat_4.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_remove_ad.png)
   static final String assetsImagesStoreRemoveAd = 'assets/images/store_remove_ad.png';
+  /// ![](http://127.0.0.1:1080/assets/images/img_see_pet.png)
+  static final String assetsImagesImgSeePet = 'assets/images/img_see_pet.png';
   /// ![](http://127.0.0.1:1080/assets/images/sign_in_lock.png)
   static final String assetsImagesSignInLock = 'assets/images/sign_in_lock.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_bottom_bar_detective_off.png)

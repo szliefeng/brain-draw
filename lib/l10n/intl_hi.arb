@@ -185,7 +185,9 @@
   "notEnoughCoins": "पर्याप्त सिक्के नहीं है",
   "everyTimeYouPassALevelYouWillGet5": "हर बार जब आप एक स्तर पास करते हैं, तो आपको 5 स्वर्ण मिलेंगे",
   "close": "बंद करे",
-  "cant_wear": "CAN WET WEAR",
+  "cant_wear": "पहन सकते हैं",
   "pet_level_progress": "यह {level} स्तरों के बाद बढ़ सकता है!",
-  "it_can_grow_out_after": "यह {level} स्तरों के बाद बाहर बढ़ सकता है! पालतू को ऊपर जाने दें"
+  "it_can_grow_out_after": "यह {level} स्तरों के बाद बाहर बढ़ सकता है! पालतू को ऊपर जाने दें",
+  "go_see": "जाओ देखो",
+  "see_pet_tip": "आपके अंडे हैच के बारे में हैं, आओ और देखो।"
 }
