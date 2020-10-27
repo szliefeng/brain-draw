@@ -276,14 +276,18 @@ class _CoinText extends StatelessWidget {
             R.assetsImagesIcGameCoin,
             width: 34,
           ),
-          SizedBox(width: 5),
-          Selector<GameNextLevelCoinModel, int>(
-            builder: (_, coin, child) => StrokeTextWidget(
-              text: '+$coin',
-              fontSize: 36,
-              secondColor: HexColor('#F7CC4D'),
+          SizedBox(width: 15),
+          Transform.scale(
+            scale: 1.8,
+            child: Selector<GameNextLevelCoinModel, int>(
+              builder: (_, coin, child) => StrokeTextWidget(
+                text: '+$coin',
+                fontSize: 24,
+                secondColor: HexColor('#F7CC4D'),
+                strokeWidth: 2 / 1.8,
+              ),
+              selector: (_, model) => model.coin,
             ),
-            selector: (_, model) => model.coin,
           ),
         ],
       ),
