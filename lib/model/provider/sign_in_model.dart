@@ -1,5 +1,4 @@
-import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
-import 'package:bestBrain/dialog/reward_success_dialog.dart';
+import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
 import 'package:bestBrain/model/bean/sign_in_bean.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
@@ -67,8 +66,7 @@ class SignInModel extends ChangeNotifier {
           .logic
           .add(light: signList[index].awardNum, coin: signList[index].coin ?? 0);
 
-      showRewardSuccessDialog(context,
-          award: signList[index].awardNum, coin: signList[index].coin, rewardStatus: RewardStatus.signIn);
+      showRewardSuccessDialog(context, light: signList[index].awardNum, coin: signList[index].coin, isStore: false);
     }
   }
 }

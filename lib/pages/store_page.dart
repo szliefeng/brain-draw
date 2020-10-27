@@ -1,3 +1,4 @@
+import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/logic/pay_logic.dart';
@@ -100,13 +101,12 @@ class _StorePageState extends State<StorePage> {
                       ),
                     )),
               ),
-              CommonTopBar(
+              StoreTopBar(
                 onBack: () {
                   umengEvent(name: "store_page_close");
                   FeedbackUtil.click();
                   Navigator.of(context).pop();
                 },
-                enableClick: false,
               ),
             ],
           ),
@@ -148,7 +148,7 @@ class StoreWidget extends StatelessWidget {
                         umengEvent(name: "click_store_tip_1");
                         FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
                         Provider.of<PlayerModel>(context, listen: false).logic.add(light: 1, coin: 50);
-                        Navigator.of(context).pop();
+                        showRewardSuccessDialog(context, light: 1, coin: 50);
                       }
                     },
                   ),

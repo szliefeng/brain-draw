@@ -303,6 +303,7 @@ flutter:
     - assets/images/sign_in_bg.png
     - assets/images/pet_arm_def.png
     - assets/images/ic_pet_arm_3.png
+    - assets/images/ic_coin_reward.png
     - assets/images/coins_not_enough_bg.png
     - assets/images/ic_pot.png
     - assets/images/ic_pet_pot_4.png
@@ -330,6 +331,7 @@ flutter:
     - assets/images/pet_face_3.png
     - assets/images/pet_egg.png
     - assets/images/ic_pet_face_5.png
+    - assets/images/ic_light_reward.png
     - assets/images/img_pot.png
     - assets/images/level_list_tick.png
     - assets/images/game_brush.png

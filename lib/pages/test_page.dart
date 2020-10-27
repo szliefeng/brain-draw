@@ -1,9 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
-import 'package:bestBrain/dialog/game_setting_dialog.dart';
-import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
-import 'package:bestBrain/dialog/reward_success_dialog.dart';
-import 'package:bestBrain/dialog/show_tutorial_story_dialog.dart';
+import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
@@ -147,47 +143,53 @@ class _TestPageState extends State<TestPage> {
               child: Text("确定"),
             ),
 
+            // RaisedButton(
+            //   onPressed: () async {
+            //     showGameSettingDialog(context);
+            //   },
+            //   child: Text("game Setting dialog"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     showRewardLightDialog(context,isHideBag: true);
+            //   },
+            //   child: Text("show Reward Light"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     PageConfig.instance.startGameCompletePage(context, replace: true);
+            //   },
+            //   child: Text("game complete"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     showCoinsNotEnoughDialog(context);
+            //   },
+            //   child: Text("show Coins NotEnough"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     PageConfig.instance.startStoryEndPage(context, 0,replace: true);
+            //   },
+            //   child: Text("game story end"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     showRewardSuccessDialog(context,award: 1,coin: 50);
+            //   },
+            //   child: Text("showRewardSuccessDialog"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () async {
+            //     showTutorialStoryDialog(context);
+            //   },
+            //   child: Text("showTutorialStoryDialog"),
+            // ),
             RaisedButton(
               onPressed: () async {
-                showGameSettingDialog(context);
-              },
-              child: Text("game Setting dialog"),
-            ),
-            RaisedButton(
-              onPressed: () async {
-                showRewardLightDialog(context,isHideBag: true);
-              },
-              child: Text("show Reward Light"),
-            ),
-            RaisedButton(
-              onPressed: () async {
-                PageConfig.instance.startGameCompletePage(context, replace: true);
-              },
-              child: Text("game complete"),
-            ),
-            RaisedButton(
-              onPressed: () async {
-                showCoinsNotEnoughDialog(context);
-              },
-              child: Text("show Coins NotEnough"),
-            ),
-            RaisedButton(
-              onPressed: () async {
-                PageConfig.instance.startStoryEndPage(context, 0,replace: true);
-              },
-              child: Text("game story end"),
-            ),
-            RaisedButton(
-              onPressed: () async {
-                showRewardSuccessDialog(context,award: 1,coin: 50);
+                showRewardSuccessDialog(context, light: 1, coin: 100, isStore: false);
               },
               child: Text("showRewardSuccessDialog"),
-            ),
-            RaisedButton(
-              onPressed: () async {
-                showTutorialStoryDialog(context);
-              },
-              child: Text("showTutorialStoryDialog"),
             ),
 
             Expanded(flex: 1, child: LevelList())

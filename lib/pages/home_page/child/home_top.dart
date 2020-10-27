@@ -122,12 +122,16 @@ class _Store extends StatelessWidget {
 }
 
 class Light extends StatelessWidget {
+  final bool enable;
+
+  Light({this.enable = true});
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: () => Provider.of<GlobalModel>(context, listen: false).logic.onLight(context),
+      onTap: !enable ? null : () => Provider.of<GlobalModel>(context, listen: false).logic.onLight(context),
       child: Container(
         width: 94,
         height: 40,
@@ -175,12 +179,16 @@ class LightNormal extends StatelessWidget {
 }
 
 class Coin extends StatelessWidget {
+  final bool enable;
+
+  Coin({this.enable = true});
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: () => Provider.of<GlobalModel>(context, listen: false).logic.onCoin(context),
+      onTap: !enable ? null : () => Provider.of<GlobalModel>(context, listen: false).logic.onCoin(context),
       child: Container(
         width: 94,
         height: 40,

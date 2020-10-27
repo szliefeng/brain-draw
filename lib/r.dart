@@ -389,6 +389,8 @@ class R {
   static final String assetsImagesPetArmDef = 'assets/images/pet_arm_def.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_arm_3.png)
   static final String assetsImagesIcPetArm3 = 'assets/images/ic_pet_arm_3.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_coin_reward.png)
+  static final String assetsImagesIcCoinReward = 'assets/images/ic_coin_reward.png';
   /// ![](http://127.0.0.1:1080/assets/images/coins_not_enough_bg.png)
   static final String assetsImagesCoinsNotEnoughBg = 'assets/images/coins_not_enough_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pot.png)
@@ -443,6 +445,8 @@ class R {
   static final String assetsImagesPetEgg = 'assets/images/pet_egg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_face_5.png)
   static final String assetsImagesIcPetFace5 = 'assets/images/ic_pet_face_5.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_light_reward.png)
+  static final String assetsImagesIcLightReward = 'assets/images/ic_light_reward.png';
   /// ![](http://127.0.0.1:1080/assets/images/img_pot.png)
   static final String assetsImagesImgPot = 'assets/images/img_pot.png';
   /// ![](http://127.0.0.1:1080/assets/images/level_list_tick.png)
