@@ -20,7 +20,6 @@ class StorePage extends StatefulWidget {
 }
 
 class _StorePageState extends State<StorePage> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -54,8 +53,7 @@ class _StorePageState extends State<StorePage> {
                               children: [
                                 Positioned.fill(
                                   child: Container(
-                                    decoration:
-                                        BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoreBg))),
+                                    decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoreBg))),
                                     child: StoreWidget(
                                       padding: EdgeInsets.only(left: 32, right: 26, top: 65, bottom: 70),
                                     ),
@@ -102,11 +100,14 @@ class _StorePageState extends State<StorePage> {
                       ),
                     )),
               ),
-              CommonTopBar(onBack: (){
-                umengEvent(name: "store_page_close");
-                FeedbackUtil.click();
-                Navigator.of(context).pop();
-              },enableClick: false,),
+              CommonTopBar(
+                onBack: () {
+                  umengEvent(name: "store_page_close");
+                  FeedbackUtil.click();
+                  Navigator.of(context).pop();
+                },
+                enableClick: false,
+              ),
             ],
           ),
         ));
@@ -146,7 +147,7 @@ class StoreWidget extends StatelessWidget {
                       if (bool) {
                         umengEvent(name: "click_store_tip_1");
                         FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
-                        Provider.of<PlayerModel>(context, listen: false).logic.add(light: 1,coin: 50);
+                        Provider.of<PlayerModel>(context, listen: false).logic.add(light: 1, coin: 50);
                         Navigator.of(context).pop();
                       }
                     },
@@ -234,7 +235,6 @@ class StoreWidget extends StatelessWidget {
 }
 
 class _StoreItem extends StatelessWidget {
-
   final String bulbNum;
 
   final String coinNum;
@@ -247,7 +247,7 @@ class _StoreItem extends StatelessWidget {
 
   final bool isReward;
 
-  const _StoreItem({this.bulbNum,this.coinNum, this.buyText, this.buyImage, this.click, this.isReward = true});
+  const _StoreItem({this.bulbNum, this.coinNum, this.buyText, this.buyImage, this.click, this.isReward = true});
 
   @override
   Widget build(BuildContext context) {
@@ -255,14 +255,16 @@ class _StoreItem extends StatelessWidget {
       children: <Widget>[
         Image.asset(R.assetsImagesStoreLightPic, width: 31, height: 31, fit: BoxFit.contain),
         SizedBox(width: 2),
-        Text(
-          bulbNum,
-          maxLines: 1,
-          textAlign: TextAlign.left,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: 'baloob'),
+        Container(
+          width: 50,
+          child: Text(
+            bulbNum,
+            maxLines: 1,
+            textAlign: TextAlign.left,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: 'baloob'),
+          ),
         ),
-        SizedBox(width: 10),
         Image.asset(R.assetsImagesStoreCoinPic, width: 31, height: 31, fit: BoxFit.contain),
         SizedBox(width: 2),
         Text(
@@ -290,11 +292,7 @@ class _StoreItem extends StatelessWidget {
                   )
                 : Text(
                     S.of(context).loading,
-                    style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 16,
-                        fontWeight: getFontWeight(context),
-                        fontFamily: 'baloob'),
+                    style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: getFontWeight(context), fontFamily: 'baloob'),
                   ),
           ),
         ),
@@ -302,7 +300,6 @@ class _StoreItem extends StatelessWidget {
     );
   }
 }
-
 
 class _RemoveAdItem extends StatelessWidget {
   final String buyText;
