@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/logic/global_logic.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -8,11 +9,15 @@ class GlobalModel with ChangeNotifier {
 
   GlobalLogic logic;
 
+  PetModel petModel;
+
   Locale currentLocale;
 
   bool _isShowCartoon = true;
 
   bool get isShowCartoon {
+    if (petModel?.isComplete != true) return false;
+
     int config = Provider.of<RemoteConfigModel>(context, listen: false).showCartoon2;
     if (config == 0) {
       _isShowCartoon = true;
@@ -44,6 +49,10 @@ class GlobalModel with ChangeNotifier {
 
       refresh();
     }
+  }
+
+  void setPetModel(PetModel petModel) {
+    this.petModel = petModel;
   }
 
   void refresh() {

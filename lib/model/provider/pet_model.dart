@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/logic/pet_logic.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -14,6 +15,8 @@ class PetModel with ChangeNotifier {
   PetLogic logic;
 
   PlayerModel playerModel;
+
+  GlobalModel globalModel;
 
   List<PetDecorationStyle> list;
 
@@ -34,6 +37,7 @@ class PetModel with ChangeNotifier {
     if (this.context == null) {
       this.context = context;
       this.playerModel = Provider.of<PlayerModel>(context, listen: false);
+      this.globalModel = Provider.of<GlobalModel>(context, listen: false)..setPetModel(this);
 
       logic.getPetDecorationStyleList();
 

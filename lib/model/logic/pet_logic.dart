@@ -130,6 +130,7 @@ class PetLogic {
     if (_model.level >= petCompleteLevel && !_model.isComplete) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
       _model.isComplete = true;
+      _model.globalModel.refresh();
     }
     _saveLevel();
 

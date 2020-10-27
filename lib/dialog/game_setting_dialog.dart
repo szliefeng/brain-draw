@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
 import 'package:bestBrain/model/provider/show_interstitial_model.dart';
@@ -74,8 +75,8 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                 children: [
                   Expanded(
                     flex: 5,
-                    child: Selector<RemoteConfigModel, bool>(
-                      selector: (context, model) => model.showCartoon2 == 2 || model.showCartoon2 == 3,
+                    child: Selector2<RemoteConfigModel, PetModel, bool>(
+                      selector: (context, model, petModel) => (model.showCartoon2 == 2 || model.showCartoon2 == 3) && petModel.isComplete == true,
                       builder: (context, showCartoon, child) => Center(
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
