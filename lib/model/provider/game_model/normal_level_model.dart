@@ -6,8 +6,6 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
-import 'package:flutter_ad_manager_plugin/model/sp/shared_preferences.dart';
-
 
 class NormalLevelModel {
   GameModel _model;
@@ -42,7 +40,7 @@ class NormalLevelModel {
     LevelShowDialogHelper.showTipTutorial(_model, _model.timer);
 
     //第一关
-    LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer,(){
+    LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer, () {
       _model.gameLevelTitleModel.showCartoonsDefaultDiscourse(_model);
     });
 
@@ -52,7 +50,7 @@ class NormalLevelModel {
     }
 
     //奖励关卡送道具
-    LevelShowDialogHelper.showRewardLevelListDialog(_model, _model.customsPass,_model.remoteConfigModel.rewardLevelList);
+    LevelShowDialogHelper.showRewardLevelListDialog(_model, _model.customsPass, _model.remoteConfigModel.rewardLevelList);
   }
 
   void answerCorrect() async {
@@ -64,7 +62,8 @@ class NormalLevelModel {
     _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
 
-    await _checkAddPetLevel();
+    //过关时，刷新宠物等级
+    _model.petModel.logic.updateLevel(_model.customsPass + 1);
 
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
   }
@@ -73,7 +72,8 @@ class NormalLevelModel {
     //打点
     umengEvent(name: "game_using_tips_v4", label: "${_model.customsPass + 1}_${_model.gameProfile.umentTag}_${3 - _model.hintCount}");
 
-    await _checkAddPetLevel();
+    //过关时，刷新宠物等级
+    _model.petModel.logic.updateLevel(_model.customsPass + 1);
 
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
     _model.nextLevel();
@@ -96,14 +96,4 @@ class NormalLevelModel {
 
   ///是否通过所有关卡
   bool get isAllPassCustoms => _model.customsPass >= gameNormalList.length - 1;
-
-  Future _checkAddPetLevel() async {
-    var sp = await SpUtil.instance;
-    var customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-
-    if (_model.customsPass == customsPass) {
-      //过关最新的关卡 宠物等级+1
-      _model.petModel.logic.addLevel();
-    }
-  }
 }

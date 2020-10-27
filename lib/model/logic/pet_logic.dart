@@ -76,14 +76,22 @@ class PetLogic {
 
   Future getLevel() async {
     var sp = await SpUtil.instance;
+    var customPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     _model.level = sp.getInt(SharedPreferencesKeys.petLevel) ?? 0;
+
+    if (_model.level == 0 && customPass > 0) {
+      //从宠物之前的版本更新到这版时，设置宠物等级
+      _model.level = customPass;
+      _saveLevel();
+    }
+
     _model.isComplete = _model.level >= petCompleteLevel;
   }
 
   void onUse(PetDecorationStyle style, PetDecoration decoration) async {
     FeedbackUtil.click();
 
-    if(!_model.isComplete){
+    if (!_model.isComplete) {
       showPetNotUpgradeDialog(_model.context);
       return;
     }
@@ -99,14 +107,14 @@ class PetLogic {
   void onBuy(PetDecorationStyle style, PetDecoration decoration) async {
     FeedbackUtil.click();
 
-    if(!_model.isComplete){
+    if (!_model.isComplete) {
       showPetNotUpgradeDialog(_model.context);
       return;
     }
 
-    if(_model.playerModel.logic.useCoin(decoration.coin)){
+    if (_model.playerModel.logic.useCoin(decoration.coin)) {
       _unlockUse(style.id, decoration);
-    }else{
+    } else {
       showCoinsNotEnoughDialog(_model.context);
     }
   }
@@ -114,7 +122,7 @@ class PetLogic {
   void onAd(PetDecorationStyle style, PetDecoration decoration) async {
     FeedbackUtil.click();
 
-    if(!_model.isComplete){
+    if (!_model.isComplete) {
       showPetNotUpgradeDialog(_model.context);
       return;
     }
@@ -125,8 +133,11 @@ class PetLogic {
     _unlockUse(style.id, decoration);
   }
 
-  void addLevel() {
-    _model.level++;
+  void updateLevel(int passLevel) async {
+    if (passLevel <= _model.level) return;
+
+    _model.level = passLevel;
+
     if (_model.level >= petCompleteLevel && !_model.isComplete) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
       _model.isComplete = true;
