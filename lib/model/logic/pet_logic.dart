@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
 import 'package:bestBrain/dialog/pet_not_upgrade_dialog.dart';
 import 'package:bestBrain/dialog/see_pet_dialog.dart';
@@ -13,6 +15,8 @@ import 'package:flutter/cupertino.dart';
 
 class PetLogic {
   PetModel _model;
+
+  Timer _seePetTimer;
 
   PetLogic(this._model);
 
@@ -87,6 +91,7 @@ class PetLogic {
     }
 
     _model.isComplete = _model.level >= petCompleteLevel;
+    _model.globalModel.logic.updatePetComplete(_model.isComplete);
   }
 
   void onUse(PetDecorationStyle style, PetDecoration decoration) async {
@@ -139,17 +144,24 @@ class PetLogic {
 
     _model.level = passLevel;
 
+    //第一次裂开 弹框引导
+    if (_model.level == petLevelSplit1) {
+      umengEvent(name: 'show_see_pet_dialog');
+
+      _seePetTimer?.cancel();
+      _seePetTimer = Timer(Duration(milliseconds: 1000), () {
+        showSeePetDialog(_model.context);
+      });
+    }
+
+    //完全体
     if (_model.level >= petCompleteLevel && !_model.isComplete) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
       _model.isComplete = true;
-      _model.globalModel.refresh();
+      _model.globalModel.logic.updatePetComplete(_model.isComplete);
     }
-    _saveLevel();
 
-    if(_model.level == petLevelSplit1) {
-      umengEvent(name: 'show_see_pet_dialog');
-      showSeePetDialog(_model.context);
-    }
+    _saveLevel();
 
     _model.refresh();
   }
@@ -182,5 +194,9 @@ class PetLogic {
   Future _saveLevel() async {
     var sp = await SpUtil.instance;
     return sp.putInt(SharedPreferencesKeys.petLevel, _model.level);
+  }
+
+  void dispose() {
+    _seePetTimer?.cancel();
   }
 }

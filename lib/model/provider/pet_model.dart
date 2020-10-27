@@ -39,7 +39,7 @@ class PetModel with ChangeNotifier {
     if (this.context == null) {
       this.context = context;
       this.playerModel = Provider.of<PlayerModel>(context, listen: false);
-      this.globalModel = Provider.of<GlobalModel>(context, listen: false)..setPetModel(this);
+      this.globalModel = Provider.of<GlobalModel>(context, listen: false);
 
       logic.getPetDecorationStyleList();
 
@@ -55,5 +55,11 @@ class PetModel with ChangeNotifier {
 
   void refresh() {
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    logic?.dispose();
+    super.dispose();
   }
 }

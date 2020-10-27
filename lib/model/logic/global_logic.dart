@@ -72,4 +72,9 @@ class GlobalLogic {
     _model.isGameToStore = false;
     PageConfig.instance.startStorePage(context);
   }
+
+  void updatePetComplete(bool isComplete){
+    _model.petComplete = isComplete;
+    _model.refresh();
+  }
 }
