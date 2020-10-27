@@ -82,21 +82,29 @@ class PetPot extends StatelessWidget {
       builder: (_, image, child) => image == null
           ? SizedBox.shrink()
           : Transform.scale(
-        scale: 1.54,
-        alignment: Alignment.topCenter,
-        child: Image.asset(
-          image,
-          width: convertTableWidth(context, 360),
-          height: convertTableWidth(context, 360),
-          fit: BoxFit.cover,
-          alignment: Alignment.topCenter,
-        ),
-      ),
+              scale: 1.54,
+              alignment: Alignment.topCenter,
+              child: Image.asset(
+                image,
+                width: convertTableWidth(context, 360),
+                height: convertTableWidth(context, 360),
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
+            ),
       selector: (_, model) {
         if (model.isComplete == null) return null;
 
         if (!model.isComplete) {
-          return model.level < petSplitLevel ? R.assetsImagesPetEgg : R.assetsImagesPetEggSplit;
+          if (model.level < petLevelSplit1) {
+            return R.assetsImagesPetEgg;
+          } else if (model.level < petLevelSplit2) {
+            return R.assetsImagesPetEggSplit1;
+          } else if (model.level < petLevelSplit3) {
+            return R.assetsImagesPetEggSplit2;
+          } else {
+            return R.assetsImagesPetEggSplit3;
+          }
         }
 
         return model.selectDecorationMap[PET_POT]?.image;

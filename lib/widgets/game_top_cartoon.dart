@@ -22,21 +22,6 @@ class GameTopCartoon extends StatelessWidget {
           } else {
             return _Pet();
           }
-
-          // Widget child;
-          //
-          // if (isComplete) {
-          //   child = _Pet();
-          // } else if (level < petSplitLevel) {
-          //   child = _DefCartoon(R.assetsImagesGamePetEgg);
-          // } else {
-          //   child = _DefCartoon(R.assetsImagesGamePetEggSplit);
-          // }
-          //
-          // return AnimatedSwitcher(
-          //   duration: const Duration(milliseconds: 250),
-          //   child: child,
-          // );
         },
         selector: (_, model, globalModel) => Tuple2(model.isComplete, globalModel.isShowCartoon),
       ),
@@ -57,28 +42,6 @@ class _Pet extends StatelessWidget {
           child: Container(
             child: PetWidget(),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _DefCartoon extends StatelessWidget {
-  final String image;
-
-  _DefCartoon(this.image) : super(key: ValueKey(image));
-
-  @override
-  Widget build(BuildContext context) {
-    return Transform.translate(
-      offset: Offset(-30, 0),
-      child: Container(
-        width: 232,
-        height: 191,
-        alignment: Alignment.topLeft,
-        child: Image.asset(
-          image,
-          width: 93,
         ),
       ),
     );
