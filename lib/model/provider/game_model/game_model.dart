@@ -5,6 +5,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/share_dialog.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/balls_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/common_level_model.dart';
@@ -19,7 +20,6 @@ import 'package:bestBrain/model/provider/game_model/story_level_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
-import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/statistical_one_day_utils.dart';
@@ -423,15 +423,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///下一个关卡
   void nextLevel({bool ad = false}) async {
     //只有点击下一关按钮的时候 才考虑插屏
-    if(ad){
-      if (_startGameMode == normalMode) {
-        await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context,level: _customsPass);
-      } else if (_startGameMode == storyMode) {
-        await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context);
-      } else if (_startGameMode == ballsMode) {
-        await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context);
-      }
-    }
+    if(ad) await showInterstitialFuture(context);
 
     if (_startGameMode == normalMode) {
       //当前关卡是球球  判断下一关是否是球球

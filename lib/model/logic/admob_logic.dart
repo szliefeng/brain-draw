@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/bean/admob_bean.dart';
@@ -11,7 +10,6 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_qxplay_plugin/flutter_qxplay_plugin.dart';
 import 'package:package_info/package_info.dart';
-import 'package:provider/provider.dart';
 
 class AdMobLogic {
   AdMobModel _model;
@@ -171,8 +169,6 @@ class AdMobLogic {
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           _cancelShowInterstitialTimer?.cancel();
           _cancelShowInterstitialTimer = null;
-          //表示已经显示，此时应该重置计时
-          Provider.of<ShowInterstitialModel>(_model.context,listen: false).startTiming(_model.context);
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_interstitial_id);
         }
         AdjustHelper.adShowTrackEvent(type, name, id);
@@ -203,6 +199,8 @@ class AdMobLogic {
           _rewardedCallback = null;
 
           _delayChangeShowRewarded();
+          //关闭激励的时候，也重置插屏的倒计时
+          _delayChangeShowInterstitial();
         }
 
         _updateState();

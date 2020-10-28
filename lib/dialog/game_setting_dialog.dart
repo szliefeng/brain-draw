@@ -2,11 +2,11 @@ import 'dart:ui';
 
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
-import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
@@ -125,7 +125,7 @@ class _ExitGame extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () async {
-        await Provider.of<ShowInterstitialModel>(context, listen: false).showInterstitial(context, level: level);
+        await showInterstitialFuture(context);
 
         Navigator.pop(context);
         exitGameCall?.call();

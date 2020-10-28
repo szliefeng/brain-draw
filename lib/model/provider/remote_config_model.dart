@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
@@ -44,8 +43,6 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int get showInterstitialAfterLevel => _remoteConfig.getInt("show_interstitial_after_level");
 
-  int get showInterstitialTime => _remoteConfig.getInt("show_interstitial_time");
-
   bool get showCartoon => _remoteConfig.getBool("show_cartoon");
 
   ///0表示显示，1表示不显示，2表示显示并且可以自由配置 3表示关闭并且可以自由配置。
@@ -82,7 +79,6 @@ class RemoteConfigModel extends ChangeNotifier {
       "reward_level_list": "",
       "level_rewarded_num": 1,
       "show_interstitial_after_level": 8,
-      "show_interstitial_time": 45,
       "show_cartoon": true,
       "show_cartoon_2": 2,
       "tip_to_signin_page": true,
@@ -97,7 +93,6 @@ class RemoteConfigModel extends ChangeNotifier {
       debugPrint('Unable to fetch remote config. Cached or default values will be used');
     }
 
-    Provider.of<ShowInterstitialModel>(context, listen: false).startTiming(context);
     Provider.of<GlobalModel>(context, listen: false).logic.getIsShowCartoon();
   }
 

@@ -25,7 +25,6 @@ import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
-import 'package:bestBrain/model/provider/show_interstitial_model.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:flutter/material.dart';
@@ -58,7 +57,6 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => AdMobModel()),
         ChangeNotifierProvider(create: (_) => AdModel()),
         ChangeNotifierProvider(create: (_) => PayModel()),
-        ChangeNotifierProvider(create: (_) => ShowInterstitialModel()),
         ChangeNotifierProvider(create: (_) => PetModel()),
         ChangeNotifierProvider(create: (_) => PlayerModel()),
         ChangeNotifierProvider(create: (_) => SettingsToolModel()),
