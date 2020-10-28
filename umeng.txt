@@ -106,5 +106,11 @@ dialog_pet_not_upgrade_go_play,宠物未升级弹框点击play,0
 dialog_pet_not_upgrade_close,宠物未升级弹框点击no,0
 game_next_level_coin_ad_show,过关页面显示金币广告按钮,0
 game_next_level_coin_ad_complete,过关页面金币广告按钮获得奖励,0
-show_see_pet_notification,打开看宠物的通知栏,0
-notification_see_pet_click,提示看宠物的通知栏点击,0
+show_egg_split1_notification,显示蛋第1次裂开通知栏,0
+notification_egg_split1_click,蛋第1次裂开通知栏点击,0
+show_egg_split2_notification,显示蛋第2次裂开通知栏,0
+notification_egg_split2_click,蛋第2次裂开通知栏点击,0
+show_egg_split3_notification,显示蛋第3次裂开通知栏,0
+notification_egg_split3_click,蛋第3次裂开通知栏点击,0
+show_pet_notification,显示宠物通知栏,0
+notification_pet_click,宠物通知栏点击,0
