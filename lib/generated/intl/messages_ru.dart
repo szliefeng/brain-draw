@@ -176,6 +176,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "task" : MessageLookupByLibrary.simpleMessage("ЗАДАЧА"),
     "terms" : MessageLookupByLibrary.simpleMessage("Условия предоставления услуг"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Спасибо за ваш выбор, мы получили ваше предложение"),
+    "timeUp" : MessageLookupByLibrary.simpleMessage("время вышло"),
     "titleGuessIs" : MessageLookupByLibrary.simpleMessage("Неправильный ответ,Я думаю это "),
     "toBeContinued" : MessageLookupByLibrary.simpleMessage("Продолжение следует…"),
     "try_again" : MessageLookupByLibrary.simpleMessage("ПОПРОБОВАТЬ ЕЩЕ РАЗ"),

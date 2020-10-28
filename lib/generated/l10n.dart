@@ -1942,6 +1942,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Time Up`
+  String get timeUp {
+    return Intl.message(
+      'Time Up',
+      name: 'timeUp',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

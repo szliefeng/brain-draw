@@ -86,7 +86,7 @@ dependencies:
   native_color: ^1.0.0
   flutter_svg: ^0.17.4
   carousel_slider: ^2.2.1
-  assets_audio_player: 1.7.0
+  assets_audio_player: ^1.7.0
   soundpool: ^1.1.2
 
 dev_dependencies:

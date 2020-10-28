@@ -219,6 +219,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "task" : MessageLookupByLibrary.simpleMessage("작업"),
     "terms" : MessageLookupByLibrary.simpleMessage("서비스 약관"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("선택해 주셔서 감사합니다. 제안을 받았습니다."),
+    "timeUp" : MessageLookupByLibrary.simpleMessage("시간 최대"),
     "titleGuessIs" : MessageLookupByLibrary.simpleMessage("답이 틀렸나 봐요 "),
     "toBeContinued" : MessageLookupByLibrary.simpleMessage("계속하려면…"),
     "try_again" : MessageLookupByLibrary.simpleMessage("다시 시도"),

@@ -178,6 +178,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "task" : MessageLookupByLibrary.simpleMessage("TASK"),
     "terms" : MessageLookupByLibrary.simpleMessage("Điều khoản dịch vụ"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Cảm ơn bạn đã lựa chọn, chúng tôi đã nhận được đề xuất của bạn"),
+    "timeUp" : MessageLookupByLibrary.simpleMessage("hết giờ"),
     "titleGuessIs" : MessageLookupByLibrary.simpleMessage("Câu trả lời sai,Tôi đoán đây là "),
     "toBeContinued" : MessageLookupByLibrary.simpleMessage("Còn tiếp tục…"),
     "try_again" : MessageLookupByLibrary.simpleMessage("THỬ LẠI"),

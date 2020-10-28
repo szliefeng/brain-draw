@@ -199,8 +199,6 @@ class AdMobLogic {
           _rewardedCallback = null;
 
           _delayChangeShowRewarded();
-          //关闭激励的时候，也重置插屏的倒计时
-          _delayChangeShowInterstitial();
         }
 
         _updateState();

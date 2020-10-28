@@ -219,6 +219,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "task" : MessageLookupByLibrary.simpleMessage("केस"),
     "terms" : MessageLookupByLibrary.simpleMessage("सेवा की शर्तें"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("आपकी पसंद के लिए धन्यवाद, हमें आपका सुझाव मिला है"),
+    "timeUp" : MessageLookupByLibrary.simpleMessage("समय समाप्त"),
     "titleGuessIs" : MessageLookupByLibrary.simpleMessage("उत्तर गलत है, मुझे लगता है कि यह है"),
     "toBeContinued" : MessageLookupByLibrary.simpleMessage("निरंतर होना ..."),
     "try_again" : MessageLookupByLibrary.simpleMessage("फिर से कोशिश करें"),

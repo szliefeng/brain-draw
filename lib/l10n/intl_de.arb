@@ -190,5 +190,6 @@
   "pet_level_progress": "Es kann nach {level} Levels herauswachsen!",
   "it_can_grow_out_after": "Es kann nach {level} Levels herauswachsen! Lass das Haustier erwachsen werden",
   "go_see": "Go see",
-  "see_pet_tip": "Deine Eier sind im Begriff zu schlüpfen, komm und sieh sie dir an."
+  "see_pet_tip": "Deine Eier sind im Begriff zu schlüpfen, komm und sieh sie dir an.",
+  "timeUp": "Zeit um"
 }

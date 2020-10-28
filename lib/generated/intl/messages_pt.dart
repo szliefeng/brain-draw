@@ -217,6 +217,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "task" : MessageLookupByLibrary.simpleMessage("TAREFA"),
     "terms" : MessageLookupByLibrary.simpleMessage("Termos de Serviço"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Obrigado pela sua escolha, recebemos a sua sugestão"),
+    "timeUp" : MessageLookupByLibrary.simpleMessage("tempo esgotado"),
     "titleGuessIs" : MessageLookupByLibrary.simpleMessage("A resposta está errada, acho que é "),
     "toBeContinued" : MessageLookupByLibrary.simpleMessage("Continua…"),
     "try_again" : MessageLookupByLibrary.simpleMessage("TENTAR NOVAMENTE"),

@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +38,7 @@ class _TimingUpDialog extends StatelessWidget {
                   constraints: BoxConstraints(minWidth: 295, minHeight: 191, maxWidth: 295 * 1.1, maxHeight: 191 * 1.1),
                   decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesTimeUpBg))),
                   child: StrokeTextWidget(
-                    text: "Time Up",
+                    text: S.of(context).timeUp,
                     fontSize: 26,
                     fontFamily: "",
                     fontWeight:FontWeight.w900,

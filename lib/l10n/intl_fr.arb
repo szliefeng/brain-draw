@@ -189,5 +189,6 @@
   "pet_level_progress": "Il peut pousser après {level} niveaux!",
   "it_can_grow_out_after": "Il peut pousser après {level} niveaux! Laissez le familier grandir",
   "go_see": "Allez voir",
-  "see_pet_tip": "Vos œufs sont sur le point d'éclore, venez jeter un œil."
+  "see_pet_tip": "Vos œufs sont sur le point d'éclore, venez jeter un œil.",
+  "timeUp": "Temps écoulé"
 }

@@ -219,6 +219,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "task" : MessageLookupByLibrary.simpleMessage("案件"),
     "terms" : MessageLookupByLibrary.simpleMessage("服務條款"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("感謝您的選擇，我們已收到了您的建議"),
+    "timeUp" : MessageLookupByLibrary.simpleMessage("時間到"),
     "titleGuessIs" : MessageLookupByLibrary.simpleMessage("答錯了,我猜這是"),
     "toBeContinued" : MessageLookupByLibrary.simpleMessage("待續..."),
     "try_again" : MessageLookupByLibrary.simpleMessage("再試一次"),
