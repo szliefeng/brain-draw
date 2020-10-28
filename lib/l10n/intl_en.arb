@@ -188,6 +188,5 @@
   "cant_wear": "CAN'T WEAR",
   "pet_level_progress": "It can grow out after {level} levels!",
   "it_can_grow_out_after": "It can grow out after {level} levels! Let the pet grow up",
-  "go_see": "Go see",
-  "see_pet_tip": "Your eggs are about to hatch, come and have a look."
+  "notification_msg_see_pet": "Your eggs are about to hatch, comeand have a look."
 }

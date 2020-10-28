@@ -188,6 +188,5 @@
   "cant_wear": "착용 불가",
   "pet_level_progress": "{level} 레벨 이후에 성장할 수 있습니다!",
   "it_can_grow_out_after": "{level} 레벨 이후에 자랄 수 있습니다! 애완 동물을 키우십시오.",
-  "go_see": "보러 가세요",
-  "see_pet_tip": "알이 부화하려고합니다. 와서 살펴보세요."
+  "notification_msg_see_pet": "알이 부화하려고합니다. 이리와보세요."
 }

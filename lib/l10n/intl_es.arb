@@ -188,6 +188,5 @@
   "cant_wear": "NO PUEDE USAR",
   "pet_level_progress": "¡Puede crecer después de {level} niveles!",
   "it_can_grow_out_after": "¡Puede crecer después de los niveles de {level}! Deja que la mascota crezca",
-  "go_see": "Ve a ver",
-  "see_pet_tip": "Tus huevos están a punto de eclosionar, ven y echa un vistazo"
+  "notification_msg_see_pet": "Tus huevos están a punto de eclosionar, ven y echa un vistazo"
 }

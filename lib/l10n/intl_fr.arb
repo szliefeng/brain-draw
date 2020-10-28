@@ -188,6 +188,5 @@
   "cant_wear": "NE PEUT PAS PORTER",
   "pet_level_progress": "Il peut pousser après {level} niveaux!",
   "it_can_grow_out_after": "Il peut pousser après {level} niveaux! Laissez le familier grandir",
-  "go_see": "Allez voir",
-  "see_pet_tip": "Vos œufs sont sur le point d'éclore, venez jeter un œil."
+  "notification_msg_see_pet": "Vos œufs sont sur le point d'éclore, venez et jetez un œil."
 }
