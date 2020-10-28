@@ -185,7 +185,7 @@ class _Area extends StatelessWidget {
           builder: (context, isScopeDetection, child) => isScopeDetection
               ? SizedBox(height: 22)
               : Image.asset(
-            isScopeDetection ? R.assetsImagesIcAreaLimit : R.assetsImagesIcAreaNotLimit,
+            Provider.of<GameModel>(context, listen: false).gameProfile.isScopeDetection ? R.assetsImagesIcAreaLimit : R.assetsImagesIcAreaNotLimit,
             width: 22,
           ),
         ),
