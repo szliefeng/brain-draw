@@ -263,6 +263,7 @@ flutter:
     - assets/images/skip_dialog_close.png
     - assets/images/pet_hat_4.png
     - assets/images/store_remove_ad.png
+    - assets/images/img_see_pet.png
     - assets/images/sign_in_lock.png
     - assets/images/home_bottom_bar_detective_off.png
     - assets/images/setting_language_select_bg.png

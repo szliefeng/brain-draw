@@ -9,14 +9,15 @@ class GlobalModel with ChangeNotifier {
 
   GlobalLogic logic;
 
-  PetModel petModel;
-
   Locale currentLocale;
 
   bool _isShowCartoon = true;
 
+  bool petComplete;
+
   bool get isShowCartoon {
-    if (petModel?.isComplete != true) return false;
+    //宠物没有完全体的时候， 始终为关闭卡通形象的状态
+    if (petComplete != true) return false;
 
     int config = Provider.of<RemoteConfigModel>(context, listen: false).showCartoon2;
     if (config == 0) {
@@ -48,10 +49,6 @@ class GlobalModel with ChangeNotifier {
 
       refresh();
     }
-  }
-
-  void setPetModel(PetModel petModel) {
-    this.petModel = petModel;
   }
 
   void refresh() {

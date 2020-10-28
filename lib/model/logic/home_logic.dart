@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
@@ -38,7 +39,7 @@ class HomeLogic {
     umengEvent(name: "click_setting");
     FeedbackUtil.click();
 
-    await _model.showInterstitialModel.showInterstitial(_model.context);
+    await showInterstitial(_model.context);
     showSettingDialog(_model.context);
   }
 

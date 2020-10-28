@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
+import 'package:bestBrain/dialog/see_pet_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
@@ -190,6 +191,12 @@ class _TestPageState extends State<TestPage> {
                 showRewardSuccessDialog(context, light: 1, coin: 100, isStore: false);
               },
               child: Text("showRewardSuccessDialog"),
+            ),
+            RaisedButton(
+              onPressed: () async {
+                showSeePetDialog(context);
+              },
+              child: Text("showSeePetDialog"),
             ),
 
             Expanded(flex: 1, child: LevelList())

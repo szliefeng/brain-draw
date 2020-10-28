@@ -1922,6 +1922,26 @@ class S {
       args: [level],
     );
   }
+
+  /// `Go see`
+  String get go_see {
+    return Intl.message(
+      'Go see',
+      name: 'go_see',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your eggs are about to hatch, come and have a look.`
+  String get see_pet_tip {
+    return Intl.message(
+      'Your eggs are about to hatch, come and have a look.',
+      name: 'see_pet_tip',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
