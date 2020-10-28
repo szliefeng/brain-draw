@@ -52,9 +52,15 @@ class _TipText extends StatelessWidget {
       constraints: BoxConstraints(minHeight: 36.5),
       padding: EdgeInsets.all(5),
       alignment: Alignment(0, 0.2),
-      child: Text(
-        S.of(context).pet_level_progress(level),
-        style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+      child: RichText(
+        text: TextSpan(
+          children: [
+            TextSpan(text: S.of(context).notification_pass),
+            TextSpan(text: ' $level ', style: TextStyle(color: HexColor('#F0504D'))),
+            TextSpan(text: S.of(context).notification_more_levels),
+          ],
+          style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+        ),
       ),
     );
   }
