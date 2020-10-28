@@ -190,6 +190,6 @@
   "it_can_grow_out_after": "它可以在{level}个级之后长出来！让宠物长大",
   "go_see": "去看看",
   "see_pet_tip": "您的蛋蛋即将孵化，快来看看。",
-  "timeUp": "时间到"
+  "timeUp": "时间到",
   "notification_msg_see_pet": "您的蛋即将孵化，快来看看。"
 }

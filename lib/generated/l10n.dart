@@ -1923,11 +1923,21 @@ class S {
     );
   }
 
-  /// `Your eggs are about to hatch, comeand have a look.`
-  String get notification_msg_see_pet {
+  /// `Go see`
+  String get go_see {
     return Intl.message(
-      'Your eggs are about to hatch, comeand have a look.',
-      name: 'notification_msg_see_pet',
+      'Go see',
+      name: 'go_see',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your eggs are about to hatch, come and have a look.`
+  String get see_pet_tip {
+    return Intl.message(
+      'Your eggs are about to hatch, come and have a look.',
+      name: 'see_pet_tip',
       desc: '',
       args: [],
     );
@@ -1938,6 +1948,16 @@ class S {
     return Intl.message(
       'Time Up',
       name: 'timeUp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your eggs are about to hatch, comeand have a look.`
+  String get notification_msg_see_pet {
+    return Intl.message(
+      'Your eggs are about to hatch, comeand have a look.',
+      name: 'notification_msg_see_pet',
       desc: '',
       args: [],
     );
