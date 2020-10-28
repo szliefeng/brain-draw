@@ -55,6 +55,10 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int get timeLaterHideLevelTitle => _remoteConfig.getInt("time_later_hide_level_title");
 
+  /// 0 表示保持当前版本范围配置 1 表示全部开启范围限制
+  // int get areaLimit => _remoteConfig.getInt("area_limit");
+  int get areaLimit => 0;
+
   Timer _timer;
 
   Random _random = Random();
@@ -87,6 +91,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "show_cartoon_2": 2,
       "tip_to_signin_page": true,
       "time_later_hide_level_title": 8,
+      "area_limit": 0,
     });
     try {
       await _remoteConfig.fetch();

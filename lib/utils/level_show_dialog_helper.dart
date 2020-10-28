@@ -116,7 +116,7 @@ class LevelShowDialogHelper {
 
   ///第9关显示
   static void autoShowAnswerAreaTipDialog(BuildContext context, int customsPass) async {
-    if (customsPass == 8 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
+    if (customsPass == 8 && Provider.of<RemoteConfigModel>(context,listen: false).areaLimit != 1 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
       showAnswerAreaTipDialog(context);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog);
     }

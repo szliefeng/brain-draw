@@ -32,7 +32,7 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   int countTimer;
 
-  CountdownTimer _hideLevelTitleTimer;
+  Timer _hideLevelTitleTimer;
 
   GameLevelTitleModel(this.context);
 
@@ -124,14 +124,15 @@ class GameLevelTitleModel extends ChangeNotifier {
       countTimer = delayHideLevelTime;
 
       //3s后隐藏
-      _hideLevelTitleTimer = CountdownTimer(Duration(seconds: delayHideLevelTime), Duration(seconds: 1));
-      _hideLevelTitleTimer.listen((event) {
+      _hideLevelTitleTimer = Timer.periodic(Duration(seconds: 1), (timer) {
         countTimer -= 1;
         notifyListeners();
-      }, onDone: () {
-        hideLevelTitle = true;
-        countTimer = null;
-        notifyListeners();
+        if (countTimer == 0) {
+          hideLevelTitle = true;
+          countTimer = null;
+          _hideLevelTitleTimer?.cancel();
+          notifyListeners();
+        }
       });
     }
   }

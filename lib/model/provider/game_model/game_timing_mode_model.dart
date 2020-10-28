@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 
 class GameTimingModeModel extends ChangeNotifier {
   ///计时模式的关卡
-  List<int> timingList = [];
+  List<int> timingList = [20];
 
   ///是否显示计时器
   bool showTiming = false;
@@ -47,21 +47,23 @@ class GameTimingModeModel extends ChangeNotifier {
   }
 
   void _startTiming(BuildContext context, int time) {
+    debugPrint("_startTiming");
+
     showTiming = true;
     isTimeEnd = false;
     countTimer = time;
+    cancelHideLevelTitleTimer(false);
+    notifyListeners();
 
     _hideTimingTimer = Timer.periodic(Duration(seconds: 1), (timer) {
       countTimer -= 1;
       notifyListeners();
 
-      if (countTimer <= 0) {
+      if (countTimer == 0) {
         isTimeEnd = true;
-        cancelHideLevelTitleTimer(false);
         notifyListeners();
         showTimingUpDialog(context, againClick: () {
           _startTiming(context, gameTimingTime);
-          notifyListeners();
         });
       }
     });

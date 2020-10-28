@@ -9,6 +9,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_level_title_widget.dart';
+import 'package:bestBrain/pages/game_page/game_timing_time_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -45,10 +46,15 @@ class GameTopBarWidget extends StatelessWidget {
                       child: _GameTopBarSetting(),
                     ),
                   if (!isShowCartoon)
-                    Align(
-                      alignment: Alignment(0.0, -0.10),
-                      child: AreaIcon(),
-                    ),
+                    model.remoteConfigModel.areaLimit == 0
+                        ? Align(
+                            alignment: Alignment(0.0, -0.10),
+                            child: AreaIcon(),
+                          )
+                        : Align(
+                            alignment: Alignment(0.0, -0.35),
+                            child: Transform.translate(offset: Offset(7.0, 0.0), child: GameTimingTime(true)),
+                          ),
                   SizedBox(width: 16),
                   Align(alignment: Alignment(0.0, -0.55), child: StoreNumWidget(isClick: true)),
                 ],
