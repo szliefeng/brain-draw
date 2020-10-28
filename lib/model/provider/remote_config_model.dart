@@ -53,8 +53,7 @@ class RemoteConfigModel extends ChangeNotifier {
   int get timeLaterHideLevelTitle => _remoteConfig.getInt("time_later_hide_level_title");
 
   /// 0 表示保持当前版本范围配置 1 表示全部开启范围限制
-  // int get areaLimit => _remoteConfig.getInt("area_limit");
-  int get areaLimit => 0;
+  int get areaLimit => _remoteConfig.getInt("area_limit");
 
   Timer _timer;
 

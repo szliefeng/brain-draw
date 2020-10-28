@@ -39,6 +39,7 @@ class _StorePageState extends State<StorePage> {
               Align(
                 alignment: Alignment.center,
                 child: Container(
+                    margin: EdgeInsets.only(top: 50),
                     padding: EdgeInsets.symmetric(horizontal: 4),
                     constraints: BoxConstraints(
                       maxWidth: 352 * 1.1,
@@ -56,7 +57,7 @@ class _StorePageState extends State<StorePage> {
                                   child: Container(
                                     decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoreBg))),
                                     child: StoreWidget(
-                                      padding: EdgeInsets.only(left: 32, right: 26, top: 65, bottom: 70),
+                                      padding: EdgeInsets.only(left: 18, right: 12, top: 65, bottom: 70),
                                     ),
                                   ),
                                 ),
@@ -136,8 +137,8 @@ class StoreWidget extends StatelessWidget {
                 child: Selector<AdMobModel, bool>(
                   selector: (context, model) => model.isRewarded,
                   builder: (context, isReward, child) => _StoreItem(
-                    bulbNum: "+1",
-                    coinNum: "+50",
+                    bulbNum: "+1   ",
+                    coinNum: "+50   ",
                     buyText: "",
                     buyImage: isReward ? R.assetsImagesStoreAdFree : R.assetsImagesStoreAdNotLoadingBg,
                     isReward: isReward,
@@ -253,47 +254,62 @@ class _StoreItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Image.asset(R.assetsImagesStoreLightPic, width: 31, height: 31, fit: BoxFit.contain),
-        SizedBox(width: 2),
-        Container(
-          width: 50,
-          child: Text(
-            bulbNum,
-            maxLines: 1,
-            textAlign: TextAlign.left,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: 'baloob'),
+        Expanded(
+          flex: 3,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Image.asset(R.assetsImagesStoreLightPic, width: 31, height: 31, fit: BoxFit.contain),
+              SizedBox(width: 2),
+              Text(
+                bulbNum,
+                maxLines: 1,
+                textAlign: TextAlign.left,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: 'baloob'),
+              ),
+            ],
           ),
         ),
-        Image.asset(R.assetsImagesStoreCoinPic, width: 31, height: 31, fit: BoxFit.contain),
-        SizedBox(width: 2),
-        Text(
-          coinNum,
-          maxLines: 1,
-          textAlign: TextAlign.left,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: 'baloob'),
+        Expanded(
+          flex: 4,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Image.asset(R.assetsImagesStoreCoinPic, width: 31, height: 31, fit: BoxFit.contain),
+              SizedBox(width: 2),
+              Text(
+                coinNum,
+                maxLines: 1,
+                textAlign: TextAlign.left,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: 'baloob'),
+              ),
+            ],
+          ),
         ),
-        Spacer(),
-        GestureDetector(
-          onTap: click,
-          child: Container(
-            width: 116,
-            height: isReward ? 53 : 56,
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
-            alignment: isReward ? Alignment.center : Alignment(0.0, 0.3),
-            child: isReward
-                ? StrokeTextWidget(
-                    text: buyText,
-                    fontSize: 20,
-                    fontWeight: getFontWeight(context),
-                    fontFamily: 'baloob',
-                    strokeWidth: 4,
-                  )
-                : Text(
-                    S.of(context).loading,
-                    style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: getFontWeight(context), fontFamily: 'baloob'),
-                  ),
+        Expanded(
+          flex: 4,
+          child: GestureDetector(
+            onTap: click,
+            child: Container(
+              width: 116,
+              height: isReward ? 53 : 56,
+              decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
+              alignment: isReward ? Alignment.center : Alignment(0.0, 0.3),
+              child: isReward
+                  ? StrokeTextWidget(
+                      text: buyText,
+                      fontSize: 20,
+                      fontWeight: getFontWeight(context),
+                      fontFamily: 'baloob',
+                      strokeWidth: 4,
+                    )
+                  : Text(
+                      S.of(context).loading,
+                      style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: getFontWeight(context), fontFamily: 'baloob'),
+                    ),
+            ),
           ),
         ),
       ],
@@ -314,32 +330,43 @@ class _RemoveAdItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Image.asset(R.assetsImagesStoreRemoveAd, width: 45, height: 45, fit: BoxFit.contain),
-        SizedBox(width: 4),
-        Expanded(
-          flex: 1,
-          child: Text(
-            S.of(context).noAds,
-            maxLines: 1,
-            textAlign: TextAlign.left,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 24, color: Colors.black, fontWeight: FontWeight.bold),
+        Flexible(
+          flex: 7,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              SizedBox(width: 4,),
+              Image.asset(R.assetsImagesStoreRemoveAd, width: 45, height: 45, fit: BoxFit.contain),
+              SizedBox(width: 4),
+              Expanded(
+                flex: 1,
+                child: Text(
+                  S.of(context).noAds,
+                  maxLines: 1,
+                  textAlign: TextAlign.left,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 24, color: Colors.black, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
           ),
         ),
-        SizedBox(width: 4),
-        GestureDetector(
-          onTap: click,
-          child: Container(
-            width: 116,
-            height: 53,
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
-            alignment: Alignment.center,
-            child: StrokeTextWidget(
-              text: buyText,
-              fontSize: 20,
-              fontWeight: getFontWeight(context),
-              fontFamily: 'baloob',
-              strokeWidth: 4,
+        Expanded(
+          flex: 4,
+          child: GestureDetector(
+            onTap: click,
+            child: Container(
+              width: 116,
+              height: 53,
+              decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
+              alignment: Alignment.center,
+              child: StrokeTextWidget(
+                text: buyText,
+                fontSize: 20,
+                fontWeight: getFontWeight(context),
+                fontFamily: 'baloob',
+                strokeWidth: 4,
+              ),
             ),
           ),
         ),
