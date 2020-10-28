@@ -190,5 +190,6 @@
   "it_can_grow_out_after": "Ele pode crescer depois de {level} níveis! Deixe o animal crescer",
   "go_see": "Vá ver",
   "see_pet_tip": "Seus ovos estão prestes a eclodir, venha e dê uma olhada.",
-  "timeUp": "tempo esgotado"
+  "timeUp": "tempo esgotado",
+  "notification_msg_see_pet": "Seus ovos estão prestes a eclodir, venha e dê uma olhada."
 }

@@ -190,5 +190,6 @@
   "it_can_grow_out_ after": "Nó có thể phát triển sau {level} cấp độ! Hãy để thú cưng lớn lên",
   "go_see": "Đi xem",
   "see_pet_tip": "Trứng của bạn sắp nở, hãy đến xem.",
-  "timeUp": "hết giờ"
+  "timeUp": "hết giờ",
+  "notification_msg_see_pet": "Trứng của bạn sắp nở, hãy xem thử."
 }

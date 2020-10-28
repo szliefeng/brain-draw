@@ -201,6 +201,7 @@ flutter:
     - assets/images/setting_language_close.png
     - assets/images/pet_pot_3.png
     - assets/images/game_setting_vibration_off.png
+    - assets/images/ic_notification_egg_split1.png
     - assets/images/prompt_store_bg.png
     - assets/images/img_arm.png
     - assets/images/level_list_reward.png
@@ -263,7 +264,6 @@ flutter:
     - assets/images/skip_dialog_close.png
     - assets/images/pet_hat_4.png
     - assets/images/store_remove_ad.png
-    - assets/images/img_see_pet.png
     - assets/images/sign_in_lock.png
     - assets/images/home_bottom_bar_detective_off.png
     - assets/images/setting_language_select_bg.png
@@ -355,6 +355,7 @@ flutter:
     - assets/images/store_dialog_bg.png
     - assets/images/people_mask.png
     - assets/images/ic_pet_pot_3.png
+    - assets/images/ic_notification_next.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
     - assets/images/store_light_bulb.png

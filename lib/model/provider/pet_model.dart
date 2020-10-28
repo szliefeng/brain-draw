@@ -56,10 +56,4 @@ class PetModel with ChangeNotifier {
   void refresh() {
     notifyListeners();
   }
-
-  @override
-  void dispose() {
-    logic?.dispose();
-    super.dispose();
-  }
 }

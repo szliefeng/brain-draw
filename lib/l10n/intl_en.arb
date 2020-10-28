@@ -190,5 +190,6 @@
   "it_can_grow_out_after": "It can grow out after {level} levels! Let the pet grow up",
   "go_see": "Go see",
   "see_pet_tip": "Your eggs are about to hatch, come and have a look.",
-  "timeUp": "Time Up"
+  "timeUp": "Time Up",
+  "notification_msg_see_pet": "Your eggs are about to hatch, comeand have a look."
 }
