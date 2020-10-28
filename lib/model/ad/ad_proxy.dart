@@ -13,12 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 
-//显示插屏广告 回调
-void showInterstitial(BuildContext context, {VoidCallback onNext, VoidCallback onNoAd}) {
-  AdMobLogic logic = Provider.of<AdMobModel>(context, listen: false).logic;
-  logic.showInterstitialAd(callback: InterstitialCallback(onNext: onNext, onNoAd: onNoAd ?? onNext));
-}
-
 ////显示插屏广告 Future
 Future<bool> showInterstitialFuture(BuildContext context) async {
   //关卡等级满足条件才显示插屏
@@ -28,7 +22,14 @@ Future<bool> showInterstitialFuture(BuildContext context) async {
   if (currentLevel < showAdLevel) return false;
 
   Completer<bool> completer = Completer();
-  showInterstitial(context, onNext: () => completer.complete(true), onNoAd: () => completer.complete(false));
+
+  Provider.of<AdMobModel>(context, listen: false).logic.showInterstitialAd(
+        callback: InterstitialCallback(
+          onNext: () => completer.complete(true),
+          onNoAd: () => completer.complete(false),
+        ),
+      );
+
   return completer.future;
 }
 
