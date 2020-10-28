@@ -180,6 +180,7 @@ flutter:
     - assets/images/game_add_hint.png
     - assets/images/pass_all_dialog_bg.png
     - assets/images/remove_ad_bg.png
+    - assets/images/ic_pet_bubble.png
     - assets/images/draw_error_tips.png
     - assets/images/setting_music.png
     - assets/images/prompt_dialog_have_ad_bg.png
