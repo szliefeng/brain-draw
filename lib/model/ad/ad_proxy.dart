@@ -13,8 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 
-////显示插屏广告 Future
-Future<bool> showInterstitialFuture(BuildContext context) async {
+////显示插屏广告
+Future<bool> showInterstitial(BuildContext context) async {
   //关卡等级满足条件才显示插屏
   var sp = await SpUtil.instance;
   var currentLevel = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;

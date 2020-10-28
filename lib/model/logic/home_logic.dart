@@ -39,7 +39,7 @@ class HomeLogic {
     umengEvent(name: "click_setting");
     FeedbackUtil.click();
 
-    await showInterstitialFuture(_model.context);
+    await showInterstitial(_model.context);
     showSettingDialog(_model.context);
   }
 
