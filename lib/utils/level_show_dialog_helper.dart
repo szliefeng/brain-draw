@@ -109,7 +109,7 @@ class LevelShowDialogHelper {
   static void showRewardLevelListDialog(GameModel model, int customsPass, List<String> levelList) async {
     if (levelList.contains("${customsPass + 1}") && !await AdjustHelper.onlyOnceSp("reward_level_${customsPass + 1}")) {
       showRewardLightDialog(model.context,
-          count: Provider.of<RemoteConfigModel>(model.context, listen: false).levelRewardedNum);
+          count: Provider.of<RemoteConfigModel>(model.context, listen: false).levelRewardedNum, isHideBag: true);
       AdjustHelper.setOnlyOnceSp("reward_level_${customsPass + 1}");
     }
   }
