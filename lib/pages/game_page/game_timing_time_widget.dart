@@ -11,8 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
-import 'game_level_title_widget.dart';
-
 class GameFollowTopBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -24,13 +22,6 @@ class GameFollowTopBarWidget extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Align(
-              alignment: Alignment(0.0, 0.6),
-              child: Selector<GlobalModel, bool>(
-                selector: (context, model) => model.isShowCartoon,
-                builder: (context, isShowCartoon, child) => isShowCartoon ? AreaIcon() : SizedBox.shrink(),
-              ),
-            ),
             SizedBox(width: 9),
             _RightWidget(),
           ],
@@ -46,7 +37,7 @@ class _RightWidget extends StatelessWidget {
     return Selector2<GameModel, GlobalModel, Tuple2<bool, bool>>(
       builder: (context, tuple, child) => AnimatedSwitcher(
         duration: Duration(milliseconds: 50),
-        child: tuple.item1 ? _CoinNumWidget() : GameTimingTime(tuple.item2 || Provider.of<RemoteConfigModel>(context,listen: false).areaLimit == 0),
+        child: tuple.item1 ? _CoinNumWidget() : GameTimingTime(tuple.item2),
       ),
       selector: (context, model, globalModel) => Tuple2(model.isGameStatusCorrect, globalModel.isShowCartoon),
     );

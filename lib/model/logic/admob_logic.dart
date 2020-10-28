@@ -208,6 +208,8 @@ class AdMobLogic {
           _isRewardedState = true;
           umengEventLocale(name: "showRewarded_complete");
           AdjustHelper.adjustTrackEvent(AdjustHelper.get_reward_id);
+          //获取奖励的时候，也重置插屏的倒计时
+          _delayChangeShowInterstitial();
         }
 
         _updateState();
