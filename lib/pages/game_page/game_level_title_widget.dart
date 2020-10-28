@@ -7,6 +7,7 @@ import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
@@ -181,12 +182,15 @@ class AreaIcon extends StatelessWidget {
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
       child: SafeArea(
-        child: Selector<GameModel, Tuple2<bool, GameStatus>>(
-          selector: (context, model) => Tuple2(model.gameProfile?.isScopeDetection, model.gameStatus),
-          builder: (context, tuple, child) => tuple.item1 == null || tuple.item2 == GameStatus.correct
+        child: Selector2<GameModel, RemoteConfigModel, bool>(
+          selector: (context, model, remoteModel) =>
+              model.gameProfile?.isScopeDetection == null || model.isGameStatusCorrect || remoteModel.areaLimit == 1,
+          builder: (context, isScopeDetection, child) => isScopeDetection
               ? SizedBox(height: 37, width: 37)
               : Image.asset(
-                  tuple.item1 ? R.assetsImagesGameAreaOffPic : R.assetsImagesGameAreaOnPic,
+                  Provider.of<GameModel>(context, listen: false).gameProfile.isScopeDetection
+                      ? R.assetsImagesGameAreaOffPic
+                      : R.assetsImagesGameAreaOnPic,
                   width: 37,
                 ),
         ),

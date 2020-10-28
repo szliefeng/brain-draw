@@ -25,7 +25,6 @@ class GlobalModel with ChangeNotifier {
     } else if (config == 1) {
       _isShowCartoon = false;
     }
-    debugPrint("isShowCartoon --> $_isShowCartoon");
     return _isShowCartoon;
   }
 
