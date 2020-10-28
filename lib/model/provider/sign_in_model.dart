@@ -66,7 +66,8 @@ class SignInModel extends ChangeNotifier {
           .logic
           .add(light: signList[index].awardNum, coin: signList[index].coin ?? 0);
 
-      showRewardSuccessDialog(context, light: signList[index].awardNum, coin: signList[index].coin, isStore: false);
+      await showRewardSuccessDialog(context, light: signList[index].awardNum, coin: signList[index].coin, isStore: false);
+      Navigator.pop(context);
     }
   }
 }
