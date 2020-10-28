@@ -64,7 +64,7 @@ class _NotificationAnim extends StatefulWidget {
   _NotificationAnim({
     this.onDismiss,
     this.onClick,
-    this.duration = const Duration(seconds: 8),
+    this.duration = const Duration(seconds: 5),
     this.image,
     this.beforeBlackText,
     this.afterBlackText,
