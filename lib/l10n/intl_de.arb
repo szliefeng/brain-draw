@@ -192,5 +192,7 @@
   "go_see": "Go see",
   "see_pet_tip": "Deine Eier sind im Begriff zu schlüpfen, komm und sieh sie dir an.",
   "timeUp": "Zeit um",
-  "notification_msg_see_pet": "Ihre Eier sind im Begriff zu schlüpfen, kommen und schauen."
+  "notification_pass": "Wenn Sie",
+  "notification_more_levels": "weitere Level bestehen, wird das Haustier geboren",
+  "notification_pets": "Haustiere haben viele Kostüme, gehen Sie und sehen Sie"
 }

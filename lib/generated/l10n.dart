@@ -1955,11 +1955,31 @@ class S {
     );
   }
 
-  /// `Your eggs are about to hatch, comeand have a look.`
-  String get notification_msg_see_pet {
+  /// `Pass`
+  String get notification_pass {
     return Intl.message(
-      'Your eggs are about to hatch, comeand have a look.',
-      name: 'notification_msg_see_pet',
+      'Pass',
+      name: 'notification_pass',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `more levels and the pet will be born`
+  String get notification_more_levels {
+    return Intl.message(
+      'more levels and the pet will be born',
+      name: 'notification_more_levels',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pets have a lot of costumes, go and see`
+  String get notification_pets {
+    return Intl.message(
+      'Pets have a lot of costumes, go and see',
+      name: 'notification_pets',
       desc: '',
       args: [],
     );

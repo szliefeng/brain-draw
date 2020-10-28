@@ -191,5 +191,7 @@
   "go_see": "Go see",
   "see_pet_tip": "Your eggs are about to hatch, come and have a look.",
   "timeUp": "Time Up",
-  "notification_msg_see_pet": "Your eggs are about to hatch, comeand have a look."
+  "notification_pass": "Pass",
+  "notification_more_levels": "more levels and the pet will be born",
+  "notification_pets": "Pets have a lot of costumes, go and see"
 }

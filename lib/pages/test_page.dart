@@ -4,6 +4,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/see_pet_notification.dart';
 import 'package:flare_flutter/flare_actor.dart';
@@ -194,9 +195,16 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                showSeePetNotification(context);
+                // showEggSplitNotification(context, 'notification_egg_split1_click', R.assetsImagesIcNotificationEggSplit1, 15);
+                // showEggSplitNotification(context, 'notification_egg_split2_click', R.assetsImagesIcNotificationEggSplit2, 10);
+                // showEggSplitNotification(context, 'notification_egg_split3_click', R.assetsImagesIcNotificationEggSplit3, 5);
+                showPetNotification(context, 'notification_pet_click', R.assetsImagesIcNotificationPet);
               },
               child: Text("showSeePetNotification"),
+            ),
+            RaisedButton(
+              onPressed: () => PageConfig.instance.startTestBallsPage(context),
+              child: Text("Test Balls"),
             ),
 
             Expanded(flex: 1, child: LevelList())

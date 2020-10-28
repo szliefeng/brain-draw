@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
 import 'package:bestBrain/dialog/pet_not_upgrade_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -142,15 +143,27 @@ class PetLogic {
 
     _model.level = passLevel;
 
-    //第一次裂开 弹框引导
     if (_model.level == petLevelSplit1) {
-      umengEvent(name: 'show_see_pet_notification');
-      showSeePetNotification(_model.context);
+      //第1次裂开 弹框引导
+      umengEvent(name: 'show_egg_split1_notification');
+      showEggSplitNotification(_model.context, 'notification_egg_split1_click', R.assetsImagesIcNotificationEggSplit1, 15);
+    } else if (_model.level == petLevelSplit2) {
+      //第2次裂开 弹框引导
+      umengEvent(name: 'show_egg_split2_notification');
+      showEggSplitNotification(_model.context, 'notification_egg_split2_click', R.assetsImagesIcNotificationEggSplit2, 10);
+    } else if (_model.level == petLevelSplit3) {
+      //第3次裂开 弹框引导
+      umengEvent(name: 'show_egg_split3_notification');
+      showEggSplitNotification(_model.context, 'notification_egg_split3_click', R.assetsImagesIcNotificationEggSplit3, 5);
     }
 
     //完全体
-    if (_model.level >= petCompleteLevel && !_model.isComplete) {
+    if (_model.level == petCompleteLevel && !_model.isComplete) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
+
+      umengEvent(name: 'show_pet_notification');
+      showPetNotification(_model.context, 'notification_pet_click', R.assetsImagesIcNotificationPet);
+
       _model.isComplete = true;
       _model.globalModel.logic.updatePetComplete(_model.isComplete);
     }

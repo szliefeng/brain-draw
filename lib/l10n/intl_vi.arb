@@ -191,5 +191,7 @@
   "go_see": "Đi xem",
   "see_pet_tip": "Trứng của bạn sắp nở, hãy đến xem.",
   "timeUp": "hết giờ",
-  "notification_msg_see_pet": "Trứng của bạn sắp nở, hãy xem thử."
+  "notification_pass": "Vượt qua",
+  "notification_more_levels": "cấp độ nữa và thú cưng sẽ được sinh ra",
+  "notification_pets": "Thú cưng có rất nhiều trang phục, hãy vào xem"
 }

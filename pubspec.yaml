@@ -141,6 +141,7 @@ flutter:
     - assets/images/ic_pet_hat_5.png
     - assets/images/brush_7.png
     - assets/images/store_back.png
+    - assets/images/ic_notification_pet.png
     - assets/images/home_hand.png
     - assets/images/brush_lock_dialog_ok.png
     - assets/images/task_card.png
@@ -219,6 +220,7 @@ flutter:
     - assets/images/home_bottom_bar_main_line_on.png
     - assets/images/game_complete_under_development.png
     - assets/images/pet_pot_4.png
+    - assets/images/ic_notification_egg_split2.png
     - assets/images/mode_select_alpaca.png
     - assets/images/ic_coin_bg.png
     - assets/images/game_setting_bg.png
@@ -233,6 +235,7 @@ flutter:
     - assets/images/home_top_bar_pen.png
     - assets/images/home_ball.png
     - assets/images/pet_arm_2.png
+    - assets/images/ic_notification_egg_split3.png
     - assets/images/pet_pot_5.png
     - assets/images/img_area_limit.png
     - assets/images/game_level_title_bg.png

@@ -100,14 +100,6 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                     child: Text("Test"),
                   ),
                 ),
-              if (!isRelease)
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: RaisedButton(
-                    onPressed: () => PageConfig.instance.startTestBallsPage(context),
-                    child: Text("Test Balls"),
-                  ),
-                ),
             ],
           ),
         ),

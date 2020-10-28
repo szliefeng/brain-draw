@@ -191,5 +191,7 @@
   "go_see": "Allez voir",
   "see_pet_tip": "Vos œufs sont sur le point d'éclore, venez jeter un œil.",
   "timeUp": "Temps écoulé",
-  "notification_msg_see_pet": "Vos œufs sont sur le point d'éclore, venez et jetez un œil."
+  "notification_pass": "Passez",
+  "notification_more_levels": "niveaux supplémentaires et l'animal va naître",
+  "notification_pets": "Les animaux domestiques ont beaucoup de costumes, allez voir"
 }

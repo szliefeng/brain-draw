@@ -191,5 +191,7 @@
   "go_see": "Vá ver",
   "see_pet_tip": "Seus ovos estão prestes a eclodir, venha e dê uma olhada.",
   "timeUp": "tempo esgotado",
-  "notification_msg_see_pet": "Seus ovos estão prestes a eclodir, venha e dê uma olhada."
+  "notification_pass": "Passe mais",
+  "notification_more_levels": "níveis e o animal nascerá",
+  "notification_pets": "Animais de estimação têm muitas fantasias, vá e veja"
 }

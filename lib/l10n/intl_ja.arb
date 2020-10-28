@@ -191,5 +191,7 @@
   "go_see": "見に行きます",
   "see_pet_tip": "あなたの卵は孵化し、来て見てみましょう。",
   "timeUp": "タイムアップ",
-  "notification_msg_see_pet": "あなたの卵は孵化しようとしています、来て見てください。"
+  "notification_pass": "さらに",
+  "notification_more_levels": "レベルを通過すると、ペットが生まれます",
+  "notification_pets": "ペットにはたくさんのコスチュームがあります、行って見てください"
 }

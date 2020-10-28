@@ -187,9 +187,11 @@
   "close": "關閉",
   "cant_wear": "不能穿",
   "pet_level_progress": "它可以在{level}個級別後長出來！",
-  "it_can_grow_out_after": "它可以在{level}個級之後長出來！讓寵物長大",
+  "it_can_grow_out_after": "它可以在{level}個級別之後長出來！讓寵物長大",
   "go_see": "去看看",
   "see_pet_tip": "您的蛋蛋即將孵化，快來看看。",
   "timeUp": "時間到",
-  "notification_msg_see_pet": "您的蛋即將孵化，快來看看。"
+  "notification_pass": "再通過",
+  "notification_more_levels": "個關卡，寵物就會出生",
+  "notification_pets": "寵物有很多服飾，去看看"
 }

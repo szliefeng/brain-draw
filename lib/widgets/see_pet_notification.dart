@@ -7,8 +7,29 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:flutter/material.dart';
+import 'package:native_color/native_color.dart';
 
-void showSeePetNotification(BuildContext context) {
+void showEggSplitNotification(BuildContext context, String umeng, String image, int level) {
+  _showSeePetNotification(
+    context,
+    umeng: umeng,
+    image: image,
+    beforeBlackText: S.of(context).notification_pass,
+    centerRedText: ' $level ',
+    afterBlackText: S.of(context).notification_more_levels,
+  );
+}
+
+void showPetNotification(BuildContext context, String umeng, String image) {
+  _showSeePetNotification(
+    context,
+    umeng: umeng,
+    image: image,
+    beforeBlackText: S.of(context).notification_pets,
+  );
+}
+
+void _showSeePetNotification(BuildContext context, {String umeng, String image, String beforeBlackText, String afterBlackText, String centerRedText}) {
   OverlayEntry _overlayEntry;
 
   _overlayEntry = OverlayEntry(
@@ -17,9 +38,13 @@ void showSeePetNotification(BuildContext context) {
       child: _NotificationAnim(
         onDismiss: () => _overlayEntry?.remove(),
         onClick: () {
-          umengEvent(name: 'notification_see_pet_click');
+          if (umeng != null) umengEvent(name: umeng);
           PageConfig.instance.popToHome(context);
         },
+        image: image,
+        beforeBlackText: beforeBlackText,
+        afterBlackText: afterBlackText,
+        centerRedText: centerRedText,
       ),
     ),
   );
@@ -31,11 +56,19 @@ class _NotificationAnim extends StatefulWidget {
   final VoidCallback onDismiss;
   final VoidCallback onClick;
   final Duration duration;
+  final String image;
+  final String beforeBlackText;
+  final String afterBlackText;
+  final String centerRedText;
 
   _NotificationAnim({
     this.onDismiss,
     this.onClick,
-    this.duration = const Duration(seconds: 5),
+    this.duration = const Duration(seconds: 8),
+    this.image,
+    this.beforeBlackText,
+    this.afterBlackText,
+    this.centerRedText,
   });
 
   @override
@@ -81,6 +114,10 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
           _controller.reverse();
           widget.onClick?.call();
         },
+        image: widget.image,
+        beforeBlackText: widget.beforeBlackText,
+        afterBlackText: widget.afterBlackText,
+        centerRedText: widget.centerRedText,
       ),
     );
   }
@@ -91,8 +128,12 @@ const _bgPath =
 
 class _SeePetNotification extends StatelessWidget {
   final VoidCallback onTap;
+  final String image;
+  final String beforeBlackText;
+  final String afterBlackText;
+  final String centerRedText;
 
-  _SeePetNotification({this.onTap});
+  _SeePetNotification({this.onTap, this.image, this.beforeBlackText, this.afterBlackText, this.centerRedText});
 
   @override
   Widget build(BuildContext context) {
@@ -105,19 +146,27 @@ class _SeePetNotification extends StatelessWidget {
           shape: ClipperShapeBorder(_bgPath, Size(664, 136), borderWidth: 4),
           clipBehavior: Clip.antiAlias,
           child: Padding(
-            padding: EdgeInsets.only(top: convertWidth(context, 9), bottom: convertWidth(context, 12), left: convertWidth(context, 15), right: convertWidth(context, 16)),
+            padding: EdgeInsets.all(convertWidth(context, 5)),
             child: Row(
               children: <Widget>[
                 Image.asset(
-                  R.assetsImagesIcNotificationEggSplit1,
-                  width: convertWidth(context, 37),
-                  height: convertWidth(context, 47),
+                  image,
+                  width: convertWidth(context, 58),
                 ),
                 SizedBox(width: convertWidth(context, 15)),
                 Expanded(
-                  child: Text(
-                    S.of(context).notification_msg_see_pet,
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: convertWidth(context, 2)),
+                    child: RichText(
+                      text: TextSpan(
+                        children: [
+                          if (beforeBlackText != null) TextSpan(text: beforeBlackText),
+                          if (centerRedText != null) TextSpan(text: centerRedText, style: TextStyle(color: HexColor('#F0504D'))),
+                          if (afterBlackText != null) TextSpan(text: afterBlackText),
+                        ],
+                        style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
+                      ),
+                    ),
                   ),
                 ),
                 SizedBox(width: convertWidth(context, 15)),
@@ -131,6 +180,7 @@ class _SeePetNotification extends StatelessWidget {
                     height: convertWidth(context, 47),
                   ),
                 ),
+                SizedBox(width: convertWidth(context, 11)),
               ],
             ),
           ),

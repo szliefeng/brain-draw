@@ -27,7 +27,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m3(level) => "關卡 ${level}";
 
-  static m4(level) => "它可以在${level}個級之後長出來！讓寵物長大";
+  static m4(level) => "它可以在${level}個級別之後長出來！讓寵物長大";
 
   static m5(price) => "3天免費, 然後${price}/1年,你可以\n任何時間取消訂閱.";
 
@@ -173,7 +173,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_task" : MessageLookupByLibrary.simpleMessage("沒有案件"),
     "no_task_desc" : MessageLookupByLibrary.simpleMessage("“正在開發更多令人興奮的內容，敬請期待”"),
     "notEnoughCoins" : MessageLookupByLibrary.simpleMessage("金幣不足"),
-    "notification_msg_see_pet" : MessageLookupByLibrary.simpleMessage("您的蛋即將孵化，快來看看。"),
+    "notification_more_levels" : MessageLookupByLibrary.simpleMessage("個關卡，寵物就會出生"),
+    "notification_pass" : MessageLookupByLibrary.simpleMessage("再通過"),
+    "notification_pets" : MessageLookupByLibrary.simpleMessage("寵物有很多服飾，去看看"),
     "open" : MessageLookupByLibrary.simpleMessage("打開"),
     "others" : MessageLookupByLibrary.simpleMessage("其他"),
     "passAll" : MessageLookupByLibrary.simpleMessage("全部通過"),
