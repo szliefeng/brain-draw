@@ -105,10 +105,7 @@ class _LevelTitle extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Padding(
-              padding: EdgeInsets.only(left: 10, right: 10, top: 14, bottom: 9),
-              child: SizedBox(height: 22),
-            ),
+            _Area(),
             Flexible(
               child: Text(
                 levelTitle,
@@ -121,7 +118,7 @@ class _LevelTitle extends StatelessWidget {
                 ),
               ),
             ),
-            _CountdownHide(),
+            SizedBox(width: 30),
           ],
         ),
       ),
@@ -174,25 +171,23 @@ class _CartoonMessage extends StatelessWidget {
   }
 }
 
-class AreaIcon extends StatelessWidget {
+class _Area extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () => Provider.of<GameModel>(context, listen: false).onAnswerTip(),
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
-      child: SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(left: 12, top: 9, bottom: 9, right: 9),
         child: Selector2<GameModel, RemoteConfigModel, bool>(
-          selector: (context, model, remoteModel) =>
-              model.gameProfile?.isScopeDetection == null || model.isGameStatusCorrect || remoteModel.areaLimit == 1,
+          selector: (context, model,remoteModel) => model.gameProfile?.isScopeDetection == null || remoteModel.areaLimit == 1,
           builder: (context, isScopeDetection, child) => isScopeDetection
-              ? SizedBox(height: 37, width: 37)
+              ? SizedBox(height: 22)
               : Image.asset(
-                  Provider.of<GameModel>(context, listen: false).gameProfile.isScopeDetection
-                      ? R.assetsImagesGameAreaOffPic
-                      : R.assetsImagesGameAreaOnPic,
-                  width: 37,
-                ),
+            isScopeDetection ? R.assetsImagesIcAreaLimit : R.assetsImagesIcAreaNotLimit,
+            width: 22,
+          ),
         ),
       ),
     );

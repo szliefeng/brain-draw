@@ -86,7 +86,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "show_cartoon_2": 2,
       "tip_to_signin_page": true,
       "time_later_hide_level_title": 8,
-      "area_limit": 0,
+      "area_limit": 1,
     });
     try {
       await _remoteConfig.fetch();

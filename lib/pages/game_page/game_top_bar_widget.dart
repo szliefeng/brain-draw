@@ -46,15 +46,10 @@ class GameTopBarWidget extends StatelessWidget {
                       child: _GameTopBarSetting(),
                     ),
                   if (!isShowCartoon)
-                    model.remoteConfigModel.areaLimit == 0
-                        ? Align(
-                            alignment: Alignment(0.0, -0.10),
-                            child: AreaIcon(),
-                          )
-                        : Align(
-                            alignment: Alignment(0.0, -0.35),
-                            child: Transform.translate(offset: Offset(7.0, 0.0), child: GameTimingTime(true)),
-                          ),
+                    Align(
+                      alignment: Alignment(0.0, -0.35),
+                      child: Transform.translate(offset: Offset(7.0, 0.0), child: GameTimingTime(true)),
+                    ),
                   SizedBox(width: 16),
                   Align(alignment: Alignment(0.0, -0.55), child: StoreNumWidget(isClick: true)),
                 ],

@@ -120,7 +120,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     hideLevelTitle = false;
     _hideLevelTitleTimer?.cancel();
 
-    if (hideList.contains(level + 1)) {
+    // if (hideList.contains(level + 1)) {
       countTimer = delayHideLevelTime;
 
       //3s后隐藏
@@ -134,7 +134,7 @@ class GameLevelTitleModel extends ChangeNotifier {
           notifyListeners();
         }
       });
-    }
+    // }
   }
 
   @override
