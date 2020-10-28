@@ -11,8 +11,6 @@ class JailModel with ChangeNotifier {
 
   final String tag;
 
-  String tipText;
-
   JailModel(this.peopleSvgPath, this.tag) {
     logic = JailLogic(this);
   }

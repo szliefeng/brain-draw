@@ -143,6 +143,8 @@ class R {
   static final String assetsImagesPassAllDialogBg = 'assets/images/pass_all_dialog_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/remove_ad_bg.png)
   static final String assetsImagesRemoveAdBg = 'assets/images/remove_ad_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_pet_bubble.png)
+  static final String assetsImagesIcPetBubble = 'assets/images/ic_pet_bubble.png';
   /// ![](http://127.0.0.1:1080/assets/images/draw_error_tips.png)
   static final String assetsImagesDrawErrorTips = 'assets/images/draw_error_tips.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_music.png)

@@ -6,8 +6,7 @@ import 'package:bestBrain/widgets/game_top_cartoon.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'child/top_cartoon_message_box.dart';
-import 'child/top_home.dart';
+import 'child/jail_top.dart';
 
 class JailPage extends StatelessWidget {
   @override
@@ -23,23 +22,14 @@ class JailPage extends StatelessWidget {
               SafeArea(
                 bottom: false,
                 child: Stack(
+                  fit: StackFit.expand,
                   children: <Widget>[
                     JailPeople(),
                     Align(
                       alignment: Alignment.topLeft,
                       child: GameTopCartoon(),
                     ),
-                    Positioned(
-                      right: 16,
-                      top: 5,
-                      child: TopHome(),
-                    ),
-                    Positioned(
-                      left: 45,
-                      right: MediaQuery.of(context).size.width / 4,
-                      top: 65,
-                      child: TopCartoonMessageBox(),
-                    ),
+                    JailTop(),
                     Align(
                       alignment: Alignment.bottomCenter,
                       child: BottomContainer(),
