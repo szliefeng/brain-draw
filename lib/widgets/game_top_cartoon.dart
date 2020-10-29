@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
@@ -39,7 +40,10 @@ class _Pet extends StatelessWidget {
         alignment: Alignment.topLeft,
         child: Transform.rotate(
           angle: pi / 8,
-          child: Container(
+          child: InkWell(
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            onTap: () => PageConfig.instance.popToHome(context),
             child: PetWidget(),
           ),
         ),
