@@ -13,6 +13,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 Future showCoinsNotEnoughDialog(BuildContext context) {
+  umengEvent(name: 'show_coins_not_enough_dialog');
+
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_coins_not_enough",

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
 import 'package:bestBrain/dialog/pet_not_upgrade_dialog.dart';
-import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -12,7 +11,6 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/see_pet_notification.dart';
-import 'package:flutter/cupertino.dart';
 
 class PetLogic {
   PetModel _model;
@@ -101,9 +99,10 @@ class PetLogic {
       return;
     }
 
+    umengEvent(name: 'pet_decoration_use', map: {'styleId': style.id, 'decorationId': '${decoration.id}', 'id': '${style.id}_${decoration.id}'});
+
     _model.selectDecorationMap[style.id] = decoration;
     if (!_verifyValid(style.id)) _model.selectDecorationMap[style.id] = style.defDecoration;
-    debugPrint('${style.id}   ${_model.selectDecorationMap[style.id].image}');
     _model.refresh();
 
     _saveSelectId(style.id);
@@ -118,6 +117,7 @@ class PetLogic {
     }
 
     if (_model.playerModel.logic.useCoin(decoration.coin)) {
+      umengEvent(name: 'pet_decoration_buy', map: {'styleId': style.id, 'decorationId': '${decoration.id}', 'id': '${style.id}_${decoration.id}'});
       _unlockUse(style.id, decoration);
     } else {
       showCoinsNotEnoughDialog(_model.context);

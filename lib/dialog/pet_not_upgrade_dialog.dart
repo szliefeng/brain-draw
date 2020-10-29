@@ -15,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 Future showPetNotUpgradeDialog(BuildContext context) {
+  umengEvent(name: 'show_pet_not_upgrade_dialog');
+
   return showScaleReboundDialog(
     routeName: "dialog_coins_not_enough",
     context: context,
