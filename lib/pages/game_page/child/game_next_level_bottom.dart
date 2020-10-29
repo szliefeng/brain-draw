@@ -3,6 +3,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_next_level_coin_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -47,7 +48,7 @@ class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with Single
           tag: 'bingo_scale',
         )
         .addAnimatable(
-          animatable: Tween<Offset>(begin: Offset(0, 50), end: Offset(0, 50)),
+          animatable: Tween<Offset>(begin: Offset(0, convertTableWidth(context, 50)), end: Offset(0, convertTableWidth(context, 50))),
           from: Duration.zero,
           to: const Duration(milliseconds: 1),
           tag: 'coin_offset',
@@ -59,7 +60,7 @@ class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with Single
           tag: 'coin_opacity',
         )
         .addAnimatable(
-          animatable: Tween<Offset>(begin: Offset(0, 70), end: Offset(0, 70)),
+          animatable: Tween<Offset>(begin: Offset(0, convertTableWidth(context, 70)), end: Offset(0, convertTableWidth(context, 70))),
           from: Duration.zero,
           to: const Duration(milliseconds: 1),
           tag: 'next_offset',
@@ -79,7 +80,7 @@ class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with Single
           curve: ElasticOutCurve(0.8),
         )
         .addAnimatable(
-          animatable: Tween<Offset>(begin: Offset(0, 50), end: Offset.zero),
+          animatable: Tween<Offset>(begin: Offset(0, convertTableWidth(context, 50)), end: Offset.zero),
           from: const Duration(milliseconds: 1400),
           to: const Duration(milliseconds: 2200),
           tag: 'coin_offset',
@@ -101,14 +102,14 @@ class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with Single
           curve: Curves.ease,
         )
         .addAnimatable(
-          animatable: Tween<Offset>(begin: Offset.zero, end: Offset(0, -70)),
+          animatable: Tween<Offset>(begin: Offset.zero, end: Offset(0, -convertTableWidth(context, 70))),
           from: const Duration(milliseconds: 2800),
           to: const Duration(milliseconds: 3050),
           tag: 'coin_offset',
           curve: Curves.ease,
         )
         .addAnimatable(
-          animatable: Tween<Offset>(begin: Offset(0, 70), end: Offset.zero),
+          animatable: Tween<Offset>(begin: Offset(0, convertTableWidth(context, 70)), end: Offset.zero),
           from: const Duration(milliseconds: 2800),
           to: const Duration(milliseconds: 3050),
           tag: 'next_offset',
@@ -137,12 +138,12 @@ class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with Single
     Provider.of<GameNextLevelCoinModel>(context, listen: false).setContext(context);
 
     return Container(
-      height: 250,
+      height: convertTableWidth(context, 250),
       child: Stack(
         alignment: Alignment.bottomCenter,
         children: [
           Positioned(
-            bottom: 135,
+            bottom: convertTableWidth(context, 135),
             child: AnimatedBuilder(
               animation: _sequenceAnimation['bingo_scale'],
               builder: (_, child) => Transform.scale(
@@ -165,7 +166,7 @@ class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with Single
               mainAxisSize: MainAxisSize.min,
               children: [
                 _Share(),
-                SizedBox(width: 15),
+                SizedBox(width: convertTableWidth(context, 15)),
                 _Next(),
               ],
             ),
@@ -197,8 +198,8 @@ class _Bingo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 85,
-      width: 288,
+      height: convertTableWidth(context, 85),
+      width: convertTableWidth(context, 288),
       decoration: BoxDecoration(
         image: DecorationImage(image: AssetImage(R.assetsImagesIcBingoBg)),
       ),
@@ -206,7 +207,7 @@ class _Bingo extends StatelessWidget {
       child: StrokeTextWidget(
         text: S.of(context).bingo,
         fontWeight: FontWeight.bold,
-        fontSize: 28,
+        fontSize: convertTableWidth(context, 28),
       ),
     );
   }
@@ -224,7 +225,7 @@ class _Share extends StatelessWidget {
           onTap: () => Provider.of<GameModel>(context, listen: false).onShare(context),
           child: Image.asset(
             R.assetsImagesGameShare,
-            width: 111,
+            width: convertTableWidth(context, 111),
           ),
         ),
       ),
@@ -245,7 +246,7 @@ class _Next extends StatelessWidget {
       },
       child: Image.asset(
         R.assetsImagesNextLevel,
-        width: 111,
+        width: convertTableWidth(context, 111),
       ),
     );
   }
@@ -255,8 +256,8 @@ class _CoinText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 157,
-      height: 51,
+      width: convertTableWidth(context, 157),
+      height: convertTableWidth(context, 51),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
@@ -274,15 +275,15 @@ class _CoinText extends StatelessWidget {
         children: <Widget>[
           Image.asset(
             R.assetsImagesIcGameCoin,
-            width: 34,
+            width: convertTableWidth(context, 34),
           ),
-          SizedBox(width: 15),
+          SizedBox(width: convertTableWidth(context, 15)),
           Transform.scale(
             scale: 1.8,
             child: Selector<GameNextLevelCoinModel, int>(
               builder: (_, coin, child) => StrokeTextWidget(
                 text: '+$coin',
-                fontSize: 24,
+                fontSize: convertTableWidth(context, 24),
                 secondColor: HexColor('#F7CC4D'),
                 strokeWidth: 2 / 1.8,
               ),
@@ -310,17 +311,17 @@ class _CoinAd extends StatelessWidget {
           highlightColor: Colors.transparent,
           onTap: () => Provider.of<GameNextLevelCoinModel>(context, listen: false).logic.onAd(),
           child: Container(
-            width: 236,
-            height: 62,
+            width: convertTableWidth(context, 236),
+            height: convertTableWidth(context, 62),
             decoration: BoxDecoration(
               image: DecorationImage(image: AssetImage(R.assetsImagesIcGameAdCoinBg)),
             ),
-            padding: EdgeInsets.only(left: 145),
-            margin: EdgeInsets.only(top: 10),
+            padding: EdgeInsets.only(left: convertTableWidth(context, 145)),
+            margin: EdgeInsets.only(top: convertTableWidth(context, 10)),
             alignment: Alignment.centerLeft,
             child: Text(
               'x$scale',
-              style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold, fontFamily: 'baloob'),
+              style: TextStyle(fontSize: convertTableWidth(context, 40), fontWeight: FontWeight.bold, fontFamily: 'baloob'),
             ),
           ),
         );
