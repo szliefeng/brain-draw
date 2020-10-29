@@ -17,7 +17,7 @@ class HomeBottom extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              height: 158,
+              height: 163,
               margin: EdgeInsets.only(bottom: max(MediaQuery.of(context).size.height * 0.05, 26)),
               child: Stack(
                 children: <Widget>[
@@ -48,16 +48,15 @@ class _PlayList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 158,
-      height: 158,
-      margin: EdgeInsets.only(right: 25),
+      width: 184,
+      height: 163,
       decoration: BoxDecoration(
         image: DecorationImage(image: AssetImage(R.assetsImagesHomePlayList)),
       ),
       child: Stack(
         children: <Widget>[
           Align(
-            alignment: Alignment.bottomRight,
+            alignment: Alignment.bottomCenter,
             child: InkWell(
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
@@ -65,6 +64,19 @@ class _PlayList extends StatelessWidget {
               child: SizedBox(
                 width: 130,
                 height: 140,
+              ),
+            ),
+          ),
+          Positioned(
+            right: 0,
+            top: 0,
+            child: InkWell(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onList(initPage: 1),
+              child: SizedBox(
+                width: 60,
+                height: 60,
               ),
             ),
           ),
