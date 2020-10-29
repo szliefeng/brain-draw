@@ -218,7 +218,7 @@ PODS:
   - adjust_sdk (4.22.0):
     - Adjust (= 4.22.1)
     - Flutter
-  - audioplayers (0.0.1):
+  - assets_audio_player (0.0.1):
     - Flutter
   - BoringSSL-GRPC (0.0.7):
     - BoringSSL-GRPC/Implementation (= 0.0.7)
@@ -265,9 +265,12 @@ PODS:
   - Firebase/Storage (6.26.0):
     - Firebase/CoreOnly
     - FirebaseStorage (~> 3.6.1)
-  - firebase_analytics (0.0.1):
-    - Firebase/Analytics (~> 6.0)
-    - Firebase/Core
+  - firebase_analytics (6.0.2):
+    - Firebase/Analytics (~> 6.26.0)
+    - Firebase/CoreOnly (~> 6.26.0)
+    - firebase_core
+    - Flutter
+  - firebase_analytics_web (0.1.0):
     - Flutter
   - firebase_core (0.5.0-1):
     - Firebase/CoreOnly (~> 6.26.0)
@@ -501,6 +504,12 @@ PODS:
     - Flutter
   - shared_preferences_web (0.0.1):
     - Flutter
+  - soundpool (0.0.1):
+    - Flutter
+  - soundpool_macos (0.0.1):
+    - Flutter
+  - soundpool_web (0.0.1):
+    - Flutter
   - sqflite (0.0.1):
     - Flutter
     - FMDB (~> 2.7.2)
@@ -573,12 +582,13 @@ PODS:
 
 DEPENDENCIES:
   - adjust_sdk (from `.symlinks/plugins/adjust_sdk/ios`)
-  - audioplayers (from `.symlinks/plugins/audioplayers/ios`)
+  - assets_audio_player (from `.symlinks/plugins/assets_audio_player/ios`)
   - cloud_firestore (from `.symlinks/plugins/cloud_firestore/ios`)
   - cloud_firestore_web (from `.symlinks/plugins/cloud_firestore_web/ios`)
   - device_info (from `.symlinks/plugins/device_info/ios`)
   - esys_flutter_share (from `.symlinks/plugins/esys_flutter_share/ios`)
   - firebase_analytics (from `.symlinks/plugins/firebase_analytics/ios`)
+  - firebase_analytics_web (from `.symlinks/plugins/firebase_analytics_web/ios`)
   - firebase_core (from `.symlinks/plugins/firebase_core/ios`)
   - firebase_core_web (from `.symlinks/plugins/firebase_core_web/ios`)
   - firebase_crashlytics (from `.symlinks/plugins/firebase_crashlytics/ios`)
@@ -601,6 +611,9 @@ DEPENDENCIES:
   - shared_preferences (from `.symlinks/plugins/shared_preferences/ios`)
   - shared_preferences_macos (from `.symlinks/plugins/shared_preferences_macos/ios`)
   - shared_preferences_web (from `.symlinks/plugins/shared_preferences_web/ios`)
+  - soundpool (from `.symlinks/plugins/soundpool/ios`)
+  - soundpool_macos (from `.symlinks/plugins/soundpool_macos/ios`)
+  - soundpool_web (from `.symlinks/plugins/soundpool_web/ios`)
   - sqflite (from `.symlinks/plugins/sqflite/ios`)
   - tflite (from `.symlinks/plugins/tflite/ios`)
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
@@ -663,8 +676,8 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   adjust_sdk:
     :path: ".symlinks/plugins/adjust_sdk/ios"
-  audioplayers:
-    :path: ".symlinks/plugins/audioplayers/ios"
+  assets_audio_player:
+    :path: ".symlinks/plugins/assets_audio_player/ios"
   cloud_firestore:
     :path: ".symlinks/plugins/cloud_firestore/ios"
   cloud_firestore_web:
@@ -675,6 +688,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/esys_flutter_share/ios"
   firebase_analytics:
     :path: ".symlinks/plugins/firebase_analytics/ios"
+  firebase_analytics_web:
+    :path: ".symlinks/plugins/firebase_analytics_web/ios"
   firebase_core:
     :path: ".symlinks/plugins/firebase_core/ios"
   firebase_core_web:
@@ -719,6 +734,12 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/shared_preferences_macos/ios"
   shared_preferences_web:
     :path: ".symlinks/plugins/shared_preferences_web/ios"
+  soundpool:
+    :path: ".symlinks/plugins/soundpool/ios"
+  soundpool_macos:
+    :path: ".symlinks/plugins/soundpool_macos/ios"
+  soundpool_web:
+    :path: ".symlinks/plugins/soundpool_web/ios"
   sqflite:
     :path: ".symlinks/plugins/sqflite/ios"
   tflite:
@@ -736,7 +757,7 @@ SPEC CHECKSUMS:
   abseil: 6c8eb7892aefa08d929b39f9bb108e5367e3228f
   Adjust: 7cd2d1cf61dff44d2d15541d83ffde87abbcd193
   adjust_sdk: dc957745075bddd3f999693c7400e2d7e7803192
-  audioplayers: 84f968cea3f2deab00ec4f8ff53358b3c0b3992c
+  assets_audio_player: 1f5d855ea3e0484357e2efb0cb703b17959e6170
   BoringSSL-GRPC: 8edf627ee524575e2f8d19d56f068b448eea3879
   cloud_firestore: db3dab8f6a348f0f6ec01c3ba911ec5ac5e0df1a
   cloud_firestore_web: 9ec3dc7f5f98de5129339802d491c1204462bfec
@@ -745,7 +766,8 @@ SPEC CHECKSUMS:
   FBAudienceNetwork: 6cdcc40aa475e8045ab14398e181a3dc90a5014e
   FBSDKCoreKit: 9d27fe97a2fa2abe5eeefea8240e837623ab88e0
   Firebase: 7cf5f9c67f03cb3b606d1d6535286e1080e57eb6
-  firebase_analytics: 2f3ab38886ff9d915b076d5aae2f964dc5ce7549
+  firebase_analytics: 31b66f23a42fa62bdf6a134af1d3a3a50bf5ac3e
+  firebase_analytics_web: 7d539061ea4af07563a0e21044af89cab70efec0
   firebase_core: 00e54a4744164a6b5a250b96dd1ad5afaba7a342
   firebase_core_web: d501d8b946b60c8af265428ce483b0fff5ad52d1
   firebase_crashlytics: d98ee7212fc6a7102c0f775a7cc30cd3f7041f5a
@@ -799,6 +821,9 @@ SPEC CHECKSUMS:
   shared_preferences: af6bfa751691cdc24be3045c43ec037377ada40d
   shared_preferences_macos: f3f29b71ccbb56bf40c9dd6396c9acf15e214087
   shared_preferences_web: 141cce0c3ed1a1c5bf2a0e44f52d31eeb66e5ea9
+  soundpool: c7f4422ca206e77f8900ed3c4ee6a6ff5a0e38a9
+  soundpool_macos: 36b3b9047369167e8b68ef1e1b6f25fb7c893825
+  soundpool_web: bd713866c1993a5bfd40bfc875e7ebb30cbe8342
   sqflite: 4001a31ff81d210346b500c55b17f4d6c7589dd0
   TensorFlowLite: 8b9dc4eb32eac0f8cb660c66bca7604da56dcc5a
   tflite: 487522100c94a00c227074f4f1cd5372c75ba961
@@ -820,4 +845,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: c1b34269bf95e90b6647bf1a6afe1ab381fe5ad6
 
-COCOAPODS: 1.10.0.beta.2
+COCOAPODS: 1.9.3
