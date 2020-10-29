@@ -138,7 +138,7 @@ class StoreWidget extends StatelessWidget {
                   selector: (context, model) => model.isRewarded,
                   builder: (context, isReward, child) => _StoreItem(
                     bulbNum: "+1   ",
-                    coinNum: "+50   ",
+                    coinNum: null,
                     buyText: "",
                     buyImage: isReward ? R.assetsImagesStoreAdFree : R.assetsImagesStoreAdNotLoadingBg,
                     isReward: isReward,
@@ -148,8 +148,8 @@ class StoreWidget extends StatelessWidget {
                       if (bool) {
                         umengEvent(name: "click_store_tip_1");
                         FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
-                        Provider.of<PlayerModel>(context, listen: false).logic.add(light: 1, coin: 50);
-                        showRewardSuccessDialog(context, light: 1, coin: 50);
+                        Provider.of<PlayerModel>(context, listen: false).logic.addLight(1);
+                        showRewardSuccessDialog(context, light: 1);
                       }
                     },
                   ),
@@ -273,19 +273,22 @@ class _StoreItem extends StatelessWidget {
         ),
         Expanded(
           flex: 4,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Image.asset(R.assetsImagesStoreCoinPic, width: 31, height: 31, fit: BoxFit.contain),
-              SizedBox(width: 2),
-              Text(
-                coinNum,
-                maxLines: 1,
-                textAlign: TextAlign.left,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: 'baloob'),
-              ),
-            ],
+          child: Visibility(
+            visible: coinNum != null,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Image.asset(R.assetsImagesStoreCoinPic, width: 31, height: 31, fit: BoxFit.contain),
+                SizedBox(width: 2),
+                Text(
+                  coinNum ?? "",
+                  maxLines: 1,
+                  textAlign: TextAlign.left,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: 'baloob'),
+                ),
+              ],
+            ),
           ),
         ),
         Expanded(
