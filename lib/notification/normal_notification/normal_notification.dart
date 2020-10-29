@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 void showNormalNotification(
   BuildContext context, {
   @required String umengKey,
+  Map<String, String> umengMap,
   @required String image,
   @required String text,
   @required VoidCallback onTap,
@@ -17,6 +18,7 @@ void showNormalNotification(
   showNotification(
     context,
     umengKey: umengKey,
+    umengMap: umengMap,
     child: NormalNotification(
       onTap: () {
         onTap?.call();

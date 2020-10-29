@@ -10,6 +10,7 @@ import 'package:native_color/native_color.dart';
 void showEggSplitNotification(
   BuildContext context, {
   @required String umengKey,
+  Map<String, String> umengMap,
   @required String image,
   @required int level,
   Duration duration = const Duration(seconds: 5),
@@ -19,6 +20,7 @@ void showEggSplitNotification(
   showNotification(
     context,
     umengKey: umengKey,
+    umengMap: umengMap,
     child: _EggSplitNotification(
       onTap: () {
         _onDismiss?.call();

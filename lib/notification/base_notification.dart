@@ -8,11 +8,12 @@ typedef ShowNotificationCallback = Function(VoidCallback onDismiss);
 void showNotification(
   BuildContext context, {
   @required String umengKey,
+  @required Map<String, String> umengMap,
   @required Widget child,
   @required ShowNotificationCallback callback,
   Duration duration = const Duration(seconds: 5),
 }) {
-  if (umengKey != null) umengEvent(name: 'show_$umengKey\_notification');
+  if (umengKey != null) umengEvent(name: 'show_$umengKey\_notification', map: umengMap);
 
   OverlayEntry _overlayEntry;
 
@@ -23,7 +24,7 @@ void showNotification(
         var _onDismiss;
 
         var onDismiss = () {
-          if (umengKey != null) umengEvent(name: 'notification_$umengKey\_click');
+          if (umengKey != null) umengEvent(name: 'notification_$umengKey\_click', map: umengMap);
 
           _onDismiss?.call();
         };

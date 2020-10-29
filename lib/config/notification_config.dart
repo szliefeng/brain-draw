@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/notification/egg_split_notification/egg_split_notification.dart';
 import 'package:bestBrain/notification/normal_notification/normal_notification.dart';
 import 'package:bestBrain/r.dart';
@@ -35,5 +36,21 @@ class NotificationConfig {
 
   void showPet(BuildContext context) {
     showNormalNotification(context, umengKey: 'pet', image: R.assetsImagesIcNotificationPet, text: S.of(context).notification_pets, onTap: () => PageConfig.instance.popToHome(context));
+  }
+
+  void showPetHelp(BuildContext context, {@required int level}) {
+    var image;
+
+    if (level < petLevelSplit1) {
+      image = R.assetsImagesIcNotificationEggSplit1;
+    } else if (level < petLevelSplit2) {
+      image = R.assetsImagesIcNotificationEggSplit2;
+    } else if (level < petLevelSplit3) {
+      image = R.assetsImagesIcNotificationEggSplit3;
+    } else {
+      return;
+    }
+
+    showNormalNotification(context, umengKey: 'pet_help', umengMap: {'level': '$level'}, image: image, text: 'text', onTap: () => PageConfig.instance.popToHome(context));
   }
 }
