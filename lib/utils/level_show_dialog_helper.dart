@@ -114,14 +114,6 @@ class LevelShowDialogHelper {
     }
   }
 
-  ///第9关显示
-  static void autoShowAnswerAreaTipDialog(BuildContext context, int customsPass) async {
-    if (customsPass == 8 && Provider.of<RemoteConfigModel>(context,listen: false).areaLimit != 1 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
-      showAnswerAreaTipDialog(context);
-      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog);
-    }
-  }
-
   static Future level10showRatingDialog(int customPass, BuildContext context) async {
     if (customPass == 9 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showRatingDialog)) {
       await showRatingDialog(context);

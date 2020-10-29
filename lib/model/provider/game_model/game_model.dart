@@ -249,7 +249,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       gameTestModeModel.testShowResult(isContains);
     } else {
       if (isContains) {
-        if (_gameProfile.isScopeDetection && !checkRange) {
+        if (!checkRange) {
           _commonLevelModel.answerCorrectLocationError();
         } else {
           ///表示答案正确

@@ -95,12 +95,8 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver,RouteAw
   }
 }
 
-class _BrainDrawMainWidget extends StatefulWidget {
-  @override
-  __BrainDrawMainWidgetState createState() => __BrainDrawMainWidgetState();
-}
+class _BrainDrawMainWidget extends StatelessWidget {
 
-class __BrainDrawMainWidgetState extends State<_BrainDrawMainWidget> {
   final _globalKey = GlobalKey();
 
   @override

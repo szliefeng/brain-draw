@@ -32,6 +32,7 @@ class GameProfileBean with BaseGameNormal{
   ///设置按下是否画出
   final bool isDrawPointDown;
 
+  @Deprecated("已不再使用,配置无效")
   final bool isScopeDetection;
 
   //tflite返回值 取前5个

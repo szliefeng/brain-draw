@@ -23,9 +23,6 @@ class NormalLevelModel {
     //第三关
     LevelShowDialogHelper.showDefaultRewardDialog(_model, _model.customsPass);
 
-    //第9关，自动打开答案区域的弹框
-    LevelShowDialogHelper.autoShowAnswerAreaTipDialog(_model.context, _model.customsPass);
-
     //当在第10关的时候要弹出一个去评价的弹窗。
     LevelShowDialogHelper.level10showRatingDialog(_model.customsPass, _model.context);
 

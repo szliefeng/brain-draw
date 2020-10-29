@@ -1,13 +1,10 @@
 import 'dart:math';
 
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
-import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
@@ -105,7 +102,10 @@ class _LevelTitle extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            _Area(),
+            Padding(
+              padding: EdgeInsets.only(left: 10, right: 10, top: 14, bottom: 9),
+              child: SizedBox(height: 22),
+            ),
             Flexible(
               child: Text(
                 levelTitle,
@@ -165,29 +165,6 @@ class _CartoonMessage extends StatelessWidget {
               ),
             ),
           ]),
-        ),
-      ),
-    );
-  }
-}
-
-class _Area extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () => Provider.of<GameModel>(context, listen: false).onAnswerTip(),
-      highlightColor: Colors.transparent,
-      splashColor: Colors.transparent,
-      child: Padding(
-        padding: EdgeInsets.only(left: 12, top: 9, bottom: 9, right: 9),
-        child: Selector2<GameModel, RemoteConfigModel, bool>(
-          selector: (context, model,remoteModel) => model.gameProfile?.isScopeDetection == null || remoteModel.areaLimit == 1,
-          builder: (context, isScopeDetection, child) => isScopeDetection
-              ? SizedBox(height: 22)
-              : Image.asset(
-            Provider.of<GameModel>(context, listen: false).gameProfile.isScopeDetection ? R.assetsImagesIcAreaLimit : R.assetsImagesIcAreaNotLimit,
-            width: 22,
-          ),
         ),
       ),
     );
