@@ -1,0 +1,39 @@
+import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/notification/egg_split_notification/egg_split_notification.dart';
+import 'package:bestBrain/notification/normal_notification/normal_notification.dart';
+import 'package:bestBrain/r.dart';
+import 'package:flutter/cupertino.dart';
+
+class NotificationConfig {
+  factory NotificationConfig() => _getInstance();
+
+  static NotificationConfig get instance => _getInstance();
+
+  static NotificationConfig _instance;
+
+  static NotificationConfig _getInstance() {
+    if (_instance == null) {
+      _instance = NotificationConfig._internal();
+    }
+    return _instance;
+  }
+
+  NotificationConfig._internal();
+
+  void showEggSplit1(BuildContext context) {
+    showEggSplitNotification(context, umengKey: 'egg_split1', image: R.assetsImagesIcNotificationEggSplit1, level: 15);
+  }
+
+  void showEggSplit2(BuildContext context) {
+    showEggSplitNotification(context, umengKey: 'egg_split2', image: R.assetsImagesIcNotificationEggSplit2, level: 10);
+  }
+
+  void showEggSplit3(BuildContext context) {
+    showEggSplitNotification(context, umengKey: 'egg_split3', image: R.assetsImagesIcNotificationEggSplit3, level: 5);
+  }
+
+  void showPet(BuildContext context) {
+    showNormalNotification(context, umengKey: 'pet', image: R.assetsImagesIcNotificationPet, text: S.of(context).notification_pets, onTap: () => PageConfig.instance.popToHome(context));
+  }
+}

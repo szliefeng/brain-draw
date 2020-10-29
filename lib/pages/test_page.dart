@@ -1,12 +1,11 @@
+import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
-import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
-import 'package:bestBrain/widgets/see_pet_notification.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
@@ -195,12 +194,12 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                // showEggSplitNotification(context, 'notification_egg_split1_click', R.assetsImagesIcNotificationEggSplit1, 15);
-                // showEggSplitNotification(context, 'notification_egg_split2_click', R.assetsImagesIcNotificationEggSplit2, 10);
-                // showEggSplitNotification(context, 'notification_egg_split3_click', R.assetsImagesIcNotificationEggSplit3, 5);
-                showPetNotification(context, 'notification_pet_click', R.assetsImagesIcNotificationPet);
+                NotificationConfig.instance.showEggSplit1(context);
+                NotificationConfig.instance.showEggSplit2(context);
+                NotificationConfig.instance.showEggSplit3(context);
+                NotificationConfig.instance.showPet(context);
               },
-              child: Text("showSeePetNotification"),
+              child: Text("showNotification"),
             ),
             RaisedButton(
               onPressed: () => PageConfig.instance.startTestBallsPage(context),
