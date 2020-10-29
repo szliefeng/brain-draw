@@ -193,5 +193,6 @@
   "timeUp": "Time Up",
   "notification_pass": "Pass",
   "notification_more_levels": "more levels and the pet will be born",
-  "notification_pets": "Pets have a lot of costumes, go and see"
+  "notification_pets": "Pets have a lot of costumes, go and see",
+  "iCanHelpYouAfterBirth": "I can help you after birth"
 }

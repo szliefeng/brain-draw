@@ -193,5 +193,6 @@
   "timeUp": "时间到",
   "notification_pass": "再通过",
   "notification_more_levels": "个关卡，宠物就会出生",
-  "notification_pets": "宠物有很多服饰，去看看"
+  "notification_pets": "宠物有很多服饰，去看看",
+  "iCanHelpYouAfterBirth": "我出生后可以帮您哦"
 }

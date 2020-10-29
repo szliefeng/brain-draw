@@ -9,8 +9,6 @@ import 'intl/messages_all.dart';
 // **************************************************************************
 
 // ignore_for_file: non_constant_identifier_names, lines_longer_than_80_chars
-// ignore_for_file: join_return_with_assignment, prefer_final_in_for_each
-// ignore_for_file: avoid_redundant_argument_values
 
 class S {
   S();
@@ -1980,6 +1978,16 @@ class S {
     return Intl.message(
       'Pets have a lot of costumes, go and see',
       name: 'notification_pets',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I can help you after birth`
+  String get iCanHelpYouAfterBirth {
+    return Intl.message(
+      'I can help you after birth',
+      name: 'iCanHelpYouAfterBirth',
       desc: '',
       args: [],
     );

@@ -193,5 +193,6 @@
   "timeUp": "se acabó el tiempo",
   "notification_pass": "Pasa",
   "notification_more_levels": "niveles más y nacerá la mascota",
-  "notification_pets": "Las mascotas tienen muchos disfraces, ve a ver"
+  "notification_pets": "Las mascotas tienen muchos disfraces, ve a ver",
+  "iCanHelpYouAfterBirth": "Puedo ayudarte después del nacimiento"
 }

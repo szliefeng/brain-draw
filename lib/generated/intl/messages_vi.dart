@@ -107,6 +107,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "guilty" : MessageLookupByLibrary.simpleMessage("GUILTY"),
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("Giúp mọi người xăm hình"),
     "iCan" : MessageLookupByLibrary.simpleMessage("TÔI CÓ THỂ!"),
+    "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("Tôi có thể giúp bạn sau khi sinh"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("Tôi đã vượt qua, bạn có thể vượt qua?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("THƯ VIỆN ĐẦU TƯ"),

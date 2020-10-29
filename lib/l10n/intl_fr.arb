@@ -193,5 +193,6 @@
   "timeUp": "Temps écoulé",
   "notification_pass": "Passez",
   "notification_more_levels": "niveaux supplémentaires et l'animal va naître",
-  "notification_pets": "Les animaux domestiques ont beaucoup de costumes, allez voir"
+  "notification_pets": "Les animaux domestiques ont beaucoup de costumes, allez voir",
+  "iCanHelpYouAfterBirth": "Je peux t'aider après la naissance"
 }

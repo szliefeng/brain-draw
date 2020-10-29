@@ -34,6 +34,10 @@ class CommonLevelModel {
       _model.gameStatus = GameStatus.error;
       _model.refresh();
     });
+
+    if(_model.gameMode == normalMode && showPetNotificationList.contains(_model.customsPass + 1)){
+      _model.gameDrawTipModel.noOperationShowPetNotification(_model.context, _model.customsPass + 1);
+    }
   }
 
   void answerCorrectLocationError() {

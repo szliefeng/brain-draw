@@ -22,7 +22,12 @@ const int ballsCountConfig = 2;
 const bool TEST_DETECT = false;
 
 ///无操作时间
-const int noOperationTime = 5;
+const int noOperationShakeTime = 5;
+
+///20s无操作显示宠物的通知
+const int noOperationShowPetNotificationTime = 20;
+
+const List<int> showPetNotificationList = [3, 6, 8];
 
 ///从第二笔开始抖动
 const int fewStrokesBeganToWobble = 2;

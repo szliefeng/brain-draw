@@ -51,6 +51,6 @@ class NotificationConfig {
       return;
     }
 
-    showNormalNotification(context, umengKey: 'pet_help', umengMap: {'level': '$level'}, image: image, text: 'text', onTap: () => PageConfig.instance.popToHome(context));
+    showNormalNotification(context, umengKey: 'pet_help', umengMap: {'level': '$level'}, image: image, text: S.of(context).iCanHelpYouAfterBirth, onTap: () => PageConfig.instance.popToHome(context));
   }
 }

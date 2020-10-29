@@ -193,5 +193,6 @@
   "timeUp": "время вышло",
   "notification_pass": "Пройдите еще",
   "notification_more_levels": "уровней и питомец родится",
-  "notification_pets": "У питомцев много костюмов, сходите и посмотрите"
+  "notification_pets": "У питомцев много костюмов, сходите и посмотрите",
+  "iCanHelpYouAfterBirth": "Я могу помочь тебе после рождения"
 }

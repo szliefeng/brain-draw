@@ -193,5 +193,6 @@
   "timeUp": "tempo esgotado",
   "notification_pass": "Passe mais",
   "notification_more_levels": "níveis e o animal nascerá",
-  "notification_pets": "Animais de estimação têm muitas fantasias, vá e veja"
+  "notification_pets": "Animais de estimação têm muitas fantasias, vá e veja",
+  "iCanHelpYouAfterBirth": "Eu posso te ajudar depois do nascimento"
 }

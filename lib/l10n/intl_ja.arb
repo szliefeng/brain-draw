@@ -193,5 +193,6 @@
   "timeUp": "タイムアップ",
   "notification_pass": "さらに",
   "notification_more_levels": "レベルを通過すると、ペットが生まれます",
-  "notification_pets": "ペットにはたくさんのコスチュームがあります、行って見てください"
+  "notification_pets": "ペットにはたくさんのコスチュームがあります、行って見てください",
+  "iCanHelpYouAfterBirth": "私は出生後にあなたを助けることができます"
 }

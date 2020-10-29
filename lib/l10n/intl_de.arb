@@ -194,5 +194,6 @@
   "timeUp": "Zeit um",
   "notification_pass": "Wenn Sie",
   "notification_more_levels": "weitere Level bestehen, wird das Haustier geboren",
-  "notification_pets": "Haustiere haben viele Kostüme, gehen Sie und sehen Sie"
+  "notification_pets": "Haustiere haben viele Kostüme, gehen Sie und sehen Sie",
+  "iCanHelpYouAfterBirth": "Ich kann dir nach der Geburt helfen"
 }
