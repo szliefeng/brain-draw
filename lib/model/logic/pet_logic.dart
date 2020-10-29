@@ -158,7 +158,7 @@ class PetLogic {
     }
 
     //完全体
-    if (_model.level == petCompleteLevel && !_model.isComplete) {
+    if (_model.level >= petCompleteLevel && !_model.isComplete) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
 
       umengEvent(name: 'show_pet_notification');
