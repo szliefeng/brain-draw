@@ -79,20 +79,15 @@ class LevelShowDialogHelper {
   }
 
   ///在第一关的时候去显示引导弹窗
-  static Future firstShowTutorialDialog(BuildContext context, int customsPass, Timer timer, VoidCallback onNext) async {
+  static Future firstShowTutorialDialog(BuildContext context, int customsPass, Timer timer) async {
     var spUtil = await SpUtil.instance;
     if (spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true) {
       if (customsPass == 0) {
         timer = Timer(Duration(milliseconds: 1000), () async {
           umengEvent(name: "show_tutorial_dialog");
           await showTutorialDialog(context);
-          timer = Timer(Duration(milliseconds: 500), () {
-            onNext();
-          });
         });
       }
-    } else {
-      onNext();
     }
   }
 

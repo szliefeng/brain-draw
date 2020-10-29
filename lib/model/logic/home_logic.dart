@@ -17,10 +17,10 @@ class HomeLogic {
     PageConfig.instance.startNormalGamePage(_model.context);
   }
 
-  void onList() {
+  void onList({int initPage = 0}) {
     umengEvent(name: "home_click_main_line_list");
     FeedbackUtil.click();
-    PageConfig.instance.startMainLineListPage(_model.context);
+    PageConfig.instance.startMainLineListPage(_model.context,initPage: initPage);
   }
 
   void onBall() {

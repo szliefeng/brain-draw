@@ -36,17 +36,6 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   GameLevelTitleModel(this.context);
 
-  void showCartoonsDefaultDiscourse(GameModel model) async {
-    if ((model.customsPass == 0 || model.customsPass == 14) &&
-        !await AdjustHelper.onlyOnceSp("DefaultDiscourse_${model.customsPass}")) {
-      currentTipText = S.of(context).sometimesImRightAndSometimesImWrong;
-      notifyListeners();
-
-      AdjustHelper.setOnlyOnceSp("DefaultDiscourse_${model.customsPass}");
-      _delayHideLevelTip();
-    }
-  }
-
   void initTitleData() {
     currentTipText = "";
     currentDetectAnswer = "";
