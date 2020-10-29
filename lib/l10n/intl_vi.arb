@@ -193,5 +193,6 @@
   "timeUp": "hết giờ",
   "notification_pass": "Vượt qua",
   "notification_more_levels": "cấp độ nữa và thú cưng sẽ được sinh ra",
-  "notification_pets": "Thú cưng có rất nhiều trang phục, hãy vào xem"
+  "notification_pets": "Thú cưng có rất nhiều trang phục, hãy vào xem",
+  "iCanHelpYouAfterBirth": "Tôi có thể giúp bạn sau khi sinh"
 }

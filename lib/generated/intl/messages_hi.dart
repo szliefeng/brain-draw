@@ -147,6 +147,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "guilty" : MessageLookupByLibrary.simpleMessage("दोषी"),
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("हेल्प पीपल टैटू"),
     "iCan" : MessageLookupByLibrary.simpleMessage("मैं कर सकता हूँ!"),
+    "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("मैं जन्म के बाद आपकी मदद कर सकता हूं"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("मैं बीत चुका हूं, क्या आप कर सकते हैं?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("निमंत्रण पत्र"),

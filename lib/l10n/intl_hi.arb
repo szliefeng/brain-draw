@@ -193,5 +193,6 @@
   "timeUp": "समय समाप्त",
   "notification_pass": "पास",
   "notification_more_levels": "अधिक स्तर और पालतू पैदा होगा",
-  "notification_pets": "पालतू जानवरों के लिए बहुत सी पोशाकें हैं, जाओ और देखो"
+  "notification_pets": "पालतू जानवरों के लिए बहुत सी पोशाकें हैं, जाओ और देखो",
+  "iCanHelpYouAfterBirth": "मैं जन्म के बाद आपकी मदद कर सकता हूं"
 }

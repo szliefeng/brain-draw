@@ -135,6 +135,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "guilty" : MessageLookupByLibrary.simpleMessage("SCHULDIG"),
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("Helfen Sie Menschen beim Tätowieren"),
     "iCan" : MessageLookupByLibrary.simpleMessage("ICH KANN!"),
+    "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("Ich kann dir nach der Geburt helfen"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("Ich habe bestanden, kannst du bestehen?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("EINLADUNGSBUCHSTABE"),
