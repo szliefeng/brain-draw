@@ -114,8 +114,14 @@ show_egg_split3_notification,显示蛋第3次裂开的通知,0
 notification_egg_split3_click,点击蛋第3次裂开的通知栏,0
 show_pet_notification,显示宠物的通知,0
 notification_pet_click,点击宠物的通知栏,0
-show_pet_help_notification,显示宠物帮助,0
+show_pet_help_notification,显示宠物帮助的通知,0
 notification_pet_help_click,点击宠物帮助的通知栏,0
+show_tutorial_ball_notification,显示球球引导的通知,0
+notification_tutorial_ball_click,点击球球引导的通知栏,0
+show_tutorial_feature_notification,显示大侦探引导的通知,0
+notification_tutorial_feature_click,点击大侦探引导的通知栏,0
+show_tutorial_story_notification,显示剧情引导的通知,0
+notification_tutorial_story_click,点击剧情引导的通知栏,0
 pet_decoration_buy,购买宠物装扮,0
 pet_decoration_use,使用宠物装扮,0
 show_pet_not_upgrade_dialog,显示宠物还没升级的弹框,0
