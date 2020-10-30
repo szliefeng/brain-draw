@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
+import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/dialog/pet_not_upgrade_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
@@ -158,7 +159,7 @@ class PetLogic {
     if (_model.level >= petCompleteLevel && !_model.isComplete) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
 
-      NotificationConfig.instance.showPet(_model.context);
+      showEggBrokenDialog(_model.context);
 
       _model.isComplete = true;
       _model.globalModel.logic.updatePetComplete(_model.isComplete);

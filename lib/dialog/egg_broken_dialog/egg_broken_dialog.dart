@@ -1,8 +1,8 @@
-import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:flutter/material.dart';
 
+import 'child/pet_egg_bottom.dart';
 import 'child/pet_egg_broken_anim.dart';
 
 Future showEggBrokenDialog(BuildContext context) {
@@ -23,17 +23,8 @@ class _EggBrokenDialog extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Transform.scale(
-                  scale: 1.2,
-                  child: PetEggBrokenAnim(),
-                ),
-                InkWell(
-                  onTap: () => PageConfig.instance.popToHomePetEdit(context),
-                  child: Padding(
-                    padding: EdgeInsets.all(10),
-                    child: Text('go'),
-                  ),
-                ),
+                PetEggBrokenAnim(),
+                PetEggBottom(),
               ],
             ),
           ),
