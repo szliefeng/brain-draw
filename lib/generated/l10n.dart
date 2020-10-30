@@ -1994,6 +1994,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Do you want to continue to challenge?`
+  String get pet_continue {
+    return Intl.message(
+      'Do you want to continue to challenge?',
+      name: 'pet_continue',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

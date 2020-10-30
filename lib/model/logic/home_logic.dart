@@ -8,7 +8,6 @@ import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
-import 'package:flutter/cupertino.dart';
 
 class HomeLogic {
   HomeModel _model;
@@ -19,7 +18,6 @@ class HomeLogic {
 
   void initEventBus() {
     eventBus.on<HomeEvent>().listen((event) {
-      debugPrint('event');
       switch (event.id) {
         case EVENT_HOME_PET_EDIT:
           onEnterPet();
@@ -27,7 +25,11 @@ class HomeLogic {
         case EVENT_HOME_PET_EDIT_EGG_ROTATE:
           onEnterPet();
           _model.eggController?.forward(from: 0);
-          debugPrint('egg');
+          break;
+        case EVENT_HOME_PET_EDIT_EGG_BROKEN:
+          onEnterPet();
+          _model.isShowPetContinue = true;
+          _model.refresh();
           break;
       }
     });
@@ -93,11 +95,22 @@ class HomeLogic {
 
     _model.isPetEditPage = true;
     _model.petEditController?.forward();
+    _model.refresh();
   }
 
   void onExitPet() {
     _model.isPetEditPage = false;
+    _model.isShowPetContinue = false;
     _model.petEditController?.reverse();
+    _model.refresh();
+  }
+
+  void onContinue(){
+    FeedbackUtil.click();
+
+    PageConfig.instance.startNormalGamePage(_model.context);
+
+    _model.isShowPetContinue = false;
   }
 
   Future<bool> onWillPop() async {

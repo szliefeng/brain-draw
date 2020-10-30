@@ -183,6 +183,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "permission_camera" : MessageLookupByLibrary.simpleMessage("camera"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("photos"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("storage"),
+    "pet_continue" : MessageLookupByLibrary.simpleMessage("Do you want to continue to challenge?"),
     "pet_level_progress" : m6,
     "playAgain" : MessageLookupByLibrary.simpleMessage("Play again"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("Please unlock the last item first"),

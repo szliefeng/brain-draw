@@ -9,6 +9,7 @@ import 'package:bestBrain/widgets/pet_wdiget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'pet_continue.dart';
 import 'pet_image_bubble.dart';
 
 class HomePet extends StatelessWidget {
@@ -28,6 +29,10 @@ class HomePet extends StatelessWidget {
           Align(
             alignment: Alignment(0, -0.65),
             child: PetLevelProgress(),
+          ),
+          Align(
+            alignment: Alignment(0, -0.85),
+            child: PetContinue(),
           ),
           PetImageBubble(),
         ],

@@ -145,6 +145,11 @@ class PageConfig {
     eventBus.fire(HomeEvent(EVENT_HOME_PET_EDIT_EGG_ROTATE));
   }
 
+  void popToHomePetEditEggBroken(BuildContext context){
+    popToHome(context);
+    eventBus.fire(HomeEvent(EVENT_HOME_PET_EDIT_EGG_BROKEN));
+  }
+
   void popToHome(BuildContext context) {
     Navigator.popUntil(context, ModalRoute.withName(Routes.home));
   }

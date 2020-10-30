@@ -22,7 +22,8 @@ class PetEggBottom extends StatelessWidget {
               FeedbackUtil.click();
               umengEvent(name: "dialog_pet_egg_go_see");
 
-              PageConfig.instance.popToHomePetEdit(context);
+              // PageConfig.instance.popToHomePetEdit(context);
+              PageConfig.instance.popToHomePetEditEggBroken(context);
             },
             child: Container(
               width: convertTableWidth(context,140),

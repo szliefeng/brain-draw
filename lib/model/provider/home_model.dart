@@ -12,6 +12,8 @@ class HomeModel extends ChangeNotifier {
 
   bool isPetEditPage = false;
 
+  bool isShowPetContinue = false;
+
   AnimationController petEditController;
 
   AnimationController eggController;

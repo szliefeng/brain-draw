@@ -16,6 +16,7 @@ import 'package:provider/provider.dart';
 
 import 'child/home_bottom.dart';
 import 'child/home_bottom_pet.dart';
+import 'child/home_pet_tap.dart';
 import 'child/home_top.dart';
 
 class HomePage extends StatefulWidget {
@@ -66,11 +67,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                 child: HomePet(),
               ),
 
-              InkWell(
-                splashColor: Colors.transparent,
-                highlightColor: Colors.transparent,
-                onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onEnterPet(),
-              ),
+              HomePetTap(),
 
               Align(
                 alignment: Alignment.topCenter,
