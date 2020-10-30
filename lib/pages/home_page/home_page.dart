@@ -25,6 +25,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin, WidgetsBindingObserver, BgmMixin {
   AnimationController _controller;
+  HomeModel _homeModel;
 
   @override
   void initState() {
@@ -32,12 +33,13 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     umengEvent(name: "enter_home_page");
     _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
 
-    Provider.of<HomeModel>(context, listen: false).setPetEditController(_controller);
+    _homeModel = Provider.of<HomeModel>(context, listen: false)..setPetEditController(_controller);
   }
 
   @override
   void dispose() {
     _controller?.dispose();
+    _homeModel.setPetEditController(null);
     super.dispose();
   }
 

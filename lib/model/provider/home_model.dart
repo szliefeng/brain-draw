@@ -14,6 +14,8 @@ class HomeModel extends ChangeNotifier {
 
   AnimationController petEditController;
 
+  AnimationController eggController;
+
   HomeModel() {
     logic = HomeLogic(this);
   }
@@ -27,6 +29,10 @@ class HomeModel extends ChangeNotifier {
   }
 
   void setPetEditController(AnimationController animationController) {
+    this.petEditController = animationController;
+  }
+
+  void setEggController(AnimationController animationController) {
     this.petEditController = animationController;
   }
 

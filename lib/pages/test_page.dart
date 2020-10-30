@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -207,6 +208,10 @@ class _TestPageState extends State<TestPage> {
             RaisedButton(
               onPressed: () => PageConfig.instance.startTestBallsPage(context),
               child: Text("Test Balls"),
+            ),
+            RaisedButton(
+              onPressed: () => showEggBrokenDialog(context),
+              child: Text("showEggBrokenDialog"),
             ),
 
             Expanded(flex: 1, child: LevelList())
