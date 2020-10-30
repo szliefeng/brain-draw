@@ -39,11 +39,6 @@ class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with Single
   void initState() {
     super.initState();
     _controller = AnimationController(vsync: this);
-    _controller.addStatusListener((status) {
-      if (status == AnimationStatus.completed && Provider.of<GameModel>(context, listen: false).gameMode == normalMode) {
-        NotificationConfig.instance.showTutorialNotification(context, level: Provider.of<GameModel>(context, listen: false).customsPass + 1);
-      }
-    });
 
     _sequenceAnimation = SequenceAnimationBuilder()
         //初始值

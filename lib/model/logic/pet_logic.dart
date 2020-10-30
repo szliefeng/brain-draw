@@ -139,25 +139,32 @@ class PetLogic {
     _unlockUse(style.id, decoration);
   }
 
-  void updateLevel(int passLevel) async {
-    if (passLevel <= _model.level) return;
+  ///返回 true 表示显示通知， 返回false表示未显示
+  Future<bool> updateLevel(int passLevel) async {
+    if (passLevel <= _model.level) return false;
 
     _model.level = passLevel;
+
+    bool isShowNotification = false;
 
     if (_model.level == petLevelSplit1) {
       //第1次裂开
       NotificationConfig.instance.showEggSplit1(_model.context);
+      isShowNotification = true;
     } else if (_model.level == petLevelSplit2) {
       //第2次裂开
       NotificationConfig.instance.showEggSplit2(_model.context);
+      isShowNotification = true;
     } else if (_model.level == petLevelSplit3) {
       //第3次裂开
       NotificationConfig.instance.showEggSplit3(_model.context);
+      isShowNotification = true;
     }
 
     //完全体
     if (_model.level >= petCompleteLevel && !_model.isComplete) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
+      isShowNotification = true;
 
       showEggBrokenDialog(_model.context);
 
@@ -168,6 +175,8 @@ class PetLogic {
     _saveLevel();
 
     _model.refresh();
+
+    return isShowNotification;
   }
 
   //解锁并使用

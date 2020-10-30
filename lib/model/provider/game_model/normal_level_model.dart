@@ -1,3 +1,4 @@
+import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
@@ -16,8 +17,6 @@ class NormalLevelModel {
   NormalLevelModel(this._model);
 
   void loadGameProfile() {
-    _model.gameLevelTitleModel.showMoreThanLabel(_model.customsPass);
-
     ///打点开启第一关
     LevelShowDialogHelper.level1TrackEvent(_model.customsPass);
 
@@ -54,8 +53,7 @@ class NormalLevelModel {
     _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
 
-    //过关时，刷新宠物等级
-    _model.petModel.logic.updateLevel(_model.customsPass + 1);
+    await _showNotification();
 
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
   }
@@ -64,8 +62,7 @@ class NormalLevelModel {
     //打点
     umengEvent(name: "game_using_tips_v4", label: "${_model.customsPass + 1}_${_model.gameProfile.umentTag}_${3 - _model.hintCount}");
 
-    //过关时，刷新宠物等级
-    _model.petModel.logic.updateLevel(_model.customsPass + 1);
+    await _showNotification();
 
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
     _model.nextLevel();
@@ -88,4 +85,17 @@ class NormalLevelModel {
 
   ///是否通过所有关卡
   bool get isAllPassCustoms => _model.customsPass >= gameNormalList.length - 1;
+
+  Future _showNotification() async{
+    //过关时，刷新宠物等级
+    var isShowPetNotification = await _model.petModel.logic.updateLevel(_model.customsPass + 1);
+    if (!isShowPetNotification) {
+      //过关时显示引导
+      var isShowTutorial = await NotificationConfig.instance.showTutorial(_model);
+      if(!isShowTutorial){
+        //显示超过多少的标签
+        _model.gameLevelTitleModel.showMoreThanLabel(_model.customsPass);
+      }
+    }
+  }
 }

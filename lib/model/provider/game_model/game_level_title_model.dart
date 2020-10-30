@@ -28,7 +28,7 @@ class GameLevelTitleModel extends ChangeNotifier {
   bool hideLevelTitle = false;
 
   ///特定的关卡需要隐藏
-  List<int> hideList = [24, 25, 26, 27, 28];
+  List<int> hideList = [];
 
   int countTimer;
 
@@ -112,7 +112,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     // if (hideList.contains(level + 1)) {
       countTimer = delayHideLevelTime;
 
-      //3s后隐藏
+      //8s后隐藏
       _hideLevelTitleTimer = Timer.periodic(Duration(seconds: 1), (timer) {
         countTimer -= 1;
         notifyListeners();
