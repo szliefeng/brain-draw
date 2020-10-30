@@ -1,3 +1,4 @@
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/widgets/rebound_translate_anim.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
+import 'package:provider/provider.dart';
 
 class PetEggBottom extends StatelessWidget {
   @override
@@ -21,9 +23,11 @@ class PetEggBottom extends StatelessWidget {
             onTap: () async {
               FeedbackUtil.click();
               umengEvent(name: "dialog_pet_egg_go_see");
-
-              // PageConfig.instance.popToHomePetEdit(context);
-              PageConfig.instance.popToHomePetEditEggBroken(context);
+              if(Provider.of<RemoteConfigModel>(context,listen: false).petEggBrokenGoSeeType == 1){
+                PageConfig.instance.popToHomePetEdit(context);
+              }else{
+                PageConfig.instance.popToHomePetEditEggBroken(context);
+              }
             },
             child: Container(
               width: convertTableWidth(context,140),
