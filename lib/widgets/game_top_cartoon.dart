@@ -43,7 +43,7 @@ class _Pet extends StatelessWidget {
           child: InkWell(
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
-            onTap: () => PageConfig.instance.popToHome(context),
+            onTap: () => PageConfig.instance.popToHomePetEdit(context),
             child: PetWidget(),
           ),
         ),
