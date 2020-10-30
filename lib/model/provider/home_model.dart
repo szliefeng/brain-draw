@@ -33,7 +33,7 @@ class HomeModel extends ChangeNotifier {
   }
 
   void setEggController(AnimationController animationController) {
-    this.petEditController = animationController;
+    this.eggController = animationController;
   }
 
   void refresh() {

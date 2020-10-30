@@ -21,7 +21,7 @@ void showEggSplitNotification(
     umengMap: umengMap,
     onTapChild: NotificationNext(),
     builder: (_, onTapChild) => _EggSplitNotification(onTapChild: onTapChild, image: image, level: level),
-    onTapNotification: (ctx) => PageConfig.instance.popToHomePetEdit(ctx),
+    onTapNotification: (ctx) => PageConfig.instance.popToHomePetEditEggRotate(ctx),
     duration: duration,
   );
 }

@@ -1,8 +1,11 @@
+import 'dart:math';
+
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:provider/provider.dart';
 
 class PetEgg extends StatelessWidget {
@@ -38,32 +41,86 @@ class _Egg extends StatefulWidget {
 
 class __EggState extends State<_Egg> with SingleTickerProviderStateMixin {
   AnimationController _controller;
+  Animation _rotateAnim;
   HomeModel _homeModel;
 
   @override
   void initState() {
     super.initState();
 
-    // _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 500));
-    //
-    // _homeModel = Provider.of<HomeModel>(context, listen: false)..setEggController(_controller);
+    _controller = AnimationController(vsync: this);
+
+    double angle1 = 20 * pi / 180 / 2;
+    double angle2 = 15 * pi / 180 / 2;
+
+    var duration = Duration(milliseconds: 250);
+
+    var _sequenceAnimation = SequenceAnimationBuilder()
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: -angle1),
+          from: Duration.zero,
+          to: duration,
+          tag: 'rotate',
+          curve: Curves.ease,
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: -angle1, end: angle1),
+          from: duration,
+          to: duration * 3,
+          tag: 'rotate',
+          curve: Curves.ease,
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: angle1, end: -angle2),
+          from: duration * 3,
+          to: duration * 5,
+          tag: 'rotate',
+          curve: Curves.ease,
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: -angle2, end: angle2),
+          from: duration * 5,
+          to: duration * 7,
+          tag: 'rotate',
+          curve: Curves.ease,
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: angle2, end: 0),
+          from: duration * 7,
+          to: duration * 9,
+          tag: 'rotate',
+          curve: Curves.ease,
+        )
+        .animate(_controller);
+
+    _rotateAnim = _sequenceAnimation['rotate'];
+
+    _homeModel = Provider.of<HomeModel>(context, listen: false)..setEggController(_controller);
   }
 
   @override
   void dispose() {
-    // _controller?.dispose();
-    // _homeModel.setEggController(null);
+    _controller?.dispose();
+    _homeModel.setEggController(null);
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      widget.image,
-      width: convertTableWidth(context, 360),
-      height: convertTableWidth(context, 360),
-      fit: BoxFit.cover,
-      alignment: Alignment.topCenter,
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (_, child) => Transform.rotate(
+        angle: _rotateAnim?.value,
+        alignment: Alignment(0, 0.5),
+        child: child,
+      ),
+      child: Image.asset(
+        widget.image,
+        width: convertTableWidth(context, 360),
+        height: convertTableWidth(context, 360),
+        fit: BoxFit.cover,
+        alignment: Alignment.topCenter,
+      ),
     );
   }
 }
