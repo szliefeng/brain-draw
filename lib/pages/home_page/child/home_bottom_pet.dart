@@ -8,7 +8,7 @@ import 'package:provider/provider.dart';
 class HomeBottomPet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return HomePetChangeAnim(
+    return HomePetSlideAnim(
       tween: Tween<Offset>(begin: Offset(0, 1), end: Offset.zero),
       child: MultiProvider(
         providers: [

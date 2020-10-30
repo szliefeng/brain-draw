@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 class PetEditBack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return HomePetChangeAnim(
+    return HomePetSlideAnim(
       tween: Tween<Offset>(begin: Offset(-1, 0), end: Offset.zero),
       child: Container(
         margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6.5, left: 10.5),
