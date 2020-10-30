@@ -2,7 +2,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/notification/base_notification.dart';
 import 'package:bestBrain/notification/notification_bg.dart';
-import 'package:bestBrain/r.dart';
+import 'package:bestBrain/notification/notification_next.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
@@ -15,32 +15,23 @@ void showEggSplitNotification(
   @required int level,
   Duration duration = const Duration(seconds: 5),
 }) {
-  var _onDismiss;
-
   showNotification(
     context,
     umengKey: umengKey,
     umengMap: umengMap,
-    child: _EggSplitNotification(
-      onTap: (ctx) {
-        _onDismiss?.call();
-
-        PageConfig.instance.popToHomePetEdit(ctx);
-      },
-      image: image,
-      level: level,
-    ),
-    callback: (onDismiss) => _onDismiss = onDismiss,
+    onTapChild: NotificationNext(),
+    builder: (_, onTapChild) => _EggSplitNotification(onTapChild: onTapChild, image: image, level: level),
+    onTapNotification: (ctx) => PageConfig.instance.popToHomePetEdit(ctx),
     duration: duration,
   );
 }
 
 class _EggSplitNotification extends StatelessWidget {
+  final Widget onTapChild;
   final String image;
   final int level;
-  final OnTapNotification onTap;
 
-  _EggSplitNotification({@required this.image, @required this.level, @required this.onTap});
+  _EggSplitNotification({@required this.onTapChild, @required this.image, @required this.level});
 
   @override
   Widget build(BuildContext context) {
@@ -70,18 +61,7 @@ class _EggSplitNotification extends StatelessWidget {
               ),
             ),
             SizedBox(width: convertWidth(context, 15)),
-            InkWell(
-              splashColor: Colors.transparent,
-              highlightColor: Colors.transparent,
-              onTap: (){
-                onTap(context);
-              },
-              child: Image.asset(
-                R.assetsImagesIcNotificationNext,
-                width: convertWidth(context, 37),
-                height: convertWidth(context, 47),
-              ),
-            ),
+            onTapChild,
             SizedBox(width: convertWidth(context, 11)),
           ],
         ),

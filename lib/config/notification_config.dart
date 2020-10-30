@@ -35,7 +35,7 @@ class NotificationConfig {
   }
 
   void showPet(BuildContext context) {
-    showNormalNotification(context, umengKey: 'pet', image: R.assetsImagesIcNotificationPet, text: S.of(context).notification_pets, onTap: (ctx) => PageConfig.instance.popToHomePetEdit(ctx));
+    showNormalNotification(context, umengKey: 'pet', image: R.assetsImagesIcNotificationPet, text: S.of(context).notification_pets, onTapNotification: (ctx) => PageConfig.instance.popToHomePetEdit(ctx));
   }
 
   void showPetHelp(BuildContext context, {@required int level}) {
@@ -51,6 +51,6 @@ class NotificationConfig {
       return;
     }
 
-    showNormalNotification(context, umengKey: 'pet_help', umengMap: {'level': '$level'}, image: image, text: S.of(context).iCanHelpYouAfterBirth, onTap: (ctx) => PageConfig.instance.popToHomePetEdit(ctx));
+    showNormalNotification(context, umengKey: 'pet_help', umengMap: {'level': '$level'}, image: image, text: S.of(context).iCanHelpYouAfterBirth, onTapNotification: (ctx) => PageConfig.instance.popToHomePetEdit(ctx));
   }
 }
