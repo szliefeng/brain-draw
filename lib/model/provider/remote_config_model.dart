@@ -56,6 +56,8 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int get timeLaterHideLevelTitle => _remoteConfig.getInt("time_later_hide_level_title");
 
+  int get petEggBrokenGoSeeType => _remoteConfig.getInt("pet_egg_broken_go_see_type");
+
   Timer _timer;
 
   Random _random = Random();
@@ -89,6 +91,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "show_cartoon_2": 2,
       "tip_to_signin_page": true,
       "time_later_hide_level_title": 8,
+      "pet_egg_broken_go_see_type" : 1,
     });
     try {
       await _remoteConfig.fetch();
