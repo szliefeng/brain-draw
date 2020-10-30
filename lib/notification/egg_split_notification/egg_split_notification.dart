@@ -25,7 +25,7 @@ void showEggSplitNotification(
       onTap: (ctx) {
         _onDismiss?.call();
 
-        PageConfig.instance.popToHome(ctx);
+        PageConfig.instance.popToHomePetEdit(ctx);
       },
       image: image,
       level: level,

@@ -22,14 +22,21 @@ class HomeModel extends ChangeNotifier {
     if (this.context == null) {
       this.context = context;
       this.globalModel = Provider.of<GlobalModel>(context, listen: false);
+      logic.initEventBus();
     }
   }
 
-  void setPetEditController(AnimationController animationController){
+  void setPetEditController(AnimationController animationController) {
     this.petEditController = animationController;
   }
 
   void refresh() {
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    logic?.dispose();
+    super.dispose();
   }
 }

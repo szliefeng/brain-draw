@@ -88,6 +88,7 @@ dependencies:
   carousel_slider: ^2.2.1
   assets_audio_player: ^1.7.0
   soundpool: ^1.1.2
+  event_bus: ^1.1.1
 
 dev_dependencies:
   flutter_test:
