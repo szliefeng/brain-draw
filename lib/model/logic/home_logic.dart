@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/event/event_bus.dart';
+import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
@@ -8,7 +12,19 @@ import 'package:bestBrain/utils/feedback_util.dart';
 class HomeLogic {
   HomeModel _model;
 
+  StreamSubscription _streamSubscription;
+
   HomeLogic(this._model);
+
+  void initEventBus() {
+    eventBus.on<HomeEvent>().listen((event) {
+      switch (event.id) {
+        case EVENT_HOME_PET_EDIT:
+          onEnterPet();
+          break;
+      }
+    });
+  }
 
   void onPlay() async {
     umengEvent(name: "click_play");
@@ -20,7 +36,7 @@ class HomeLogic {
   void onList({int initPage = 0}) {
     umengEvent(name: "home_click_main_line_list");
     FeedbackUtil.click();
-    PageConfig.instance.startMainLineListPage(_model.context,initPage: initPage);
+    PageConfig.instance.startMainLineListPage(_model.context, initPage: initPage);
   }
 
   void onBall() {
@@ -84,5 +100,10 @@ class HomeLogic {
     }
 
     return true;
+  }
+
+  void dispose() {
+    _streamSubscription?.cancel();
+    _streamSubscription = null;
   }
 }

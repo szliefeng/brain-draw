@@ -1,6 +1,6 @@
 import 'package:bestBrain/notification/base_notification.dart';
 import 'package:bestBrain/notification/notification_bg.dart';
-import 'package:bestBrain/r.dart';
+import 'package:bestBrain/notification/notification_next.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
 
@@ -10,34 +10,26 @@ void showNormalNotification(
   Map<String, String> umengMap,
   @required String image,
   @required String text,
-  @required OnTapNotification onTap,
+  @required OnTapNotification onTapNotification,
   Duration duration = const Duration(seconds: 5),
 }) {
-  var _onDismiss;
-
   showNotification(
     context,
     umengKey: umengKey,
     umengMap: umengMap,
-    child: NormalNotification(
-      onTap: (ctx) {
-        onTap?.call(ctx);
-        _onDismiss?.call();
-      },
-      image: image,
-      text: text,
-    ),
-    callback: (onDismiss) => _onDismiss = onDismiss,
+    onTapChild: NotificationNext(),
+    builder: (_, onTapChild) => NormalNotification(onTapChild: onTapChild, image: image, text: text),
+    onTapNotification: onTapNotification,
     duration: duration,
   );
 }
 
 class NormalNotification extends StatelessWidget {
-  final OnTapNotification onTap;
+  final Widget onTapChild;
   final String image;
   final String text;
 
-  NormalNotification({this.onTap, this.image, this.text});
+  NormalNotification({@required this.onTapChild, @required this.image, @required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -63,18 +55,7 @@ class NormalNotification extends StatelessWidget {
               ),
             ),
             SizedBox(width: convertWidth(context, 15)),
-            InkWell(
-              splashColor: Colors.transparent,
-              highlightColor: Colors.transparent,
-              onTap: (){
-                onTap(context);
-              },
-              child: Image.asset(
-                R.assetsImagesIcNotificationNext,
-                width: convertWidth(context, 37),
-                height: convertWidth(context, 47),
-              ),
-            ),
+            onTapChild,
             SizedBox(width: convertWidth(context, 11)),
           ],
         ),

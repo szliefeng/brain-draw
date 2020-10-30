@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/bean/people_svg_path.dart';
+import 'package:bestBrain/model/event/event_bus.dart';
+import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -131,6 +133,11 @@ class PageConfig {
 
   Future startMainLineListPage(BuildContext context, {int initPage = 0}) {
     return Application.router.navigateTo(context, '${Routes.mainLineList}?initPage=$initPage');
+  }
+
+  void popToHomePetEdit(BuildContext context){
+    popToHome(context);
+    eventBus.fire(HomeEvent(EVENT_HOME_PET_EDIT));
   }
 
   void popToHome(BuildContext context) {

@@ -194,13 +194,13 @@ class _TestPageState extends State<TestPage> {
             ),
             RaisedButton(
               onPressed: () async {
-                // NotificationConfig.instance.showEggSplit1(context);
+                NotificationConfig.instance.showEggSplit1(context);
                 // NotificationConfig.instance.showEggSplit2(context);
                 // NotificationConfig.instance.showEggSplit3(context);
                 // NotificationConfig.instance.showPet(context);
                 // NotificationConfig.instance.showPetHelp(context, level: 3);
                 // NotificationConfig.instance.showPetHelp(context, level: 6);
-                NotificationConfig.instance.showPetHelp(context, level: 9);
+                // NotificationConfig.instance.showPetHelp(context, level: 8);
               },
               child: Text("showNotification"),
             ),
