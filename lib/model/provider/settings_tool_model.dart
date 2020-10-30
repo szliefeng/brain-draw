@@ -8,7 +8,7 @@ class SettingsToolModel with ChangeNotifier{
 
   bool music = true;
 
-  bool vibrate = true;
+  bool vibrate = false;
 
   SettingsToolModel() {
     logic = SettingsToolLogic(this);

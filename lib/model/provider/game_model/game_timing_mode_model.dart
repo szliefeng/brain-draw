@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 
 class GameTimingModeModel extends ChangeNotifier {
   ///计时模式的关卡
-  List<int> timingList = [20];
+  List<int> timingList = [];
 
   ///是否显示计时器
   bool showTiming = false;
