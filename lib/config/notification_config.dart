@@ -57,7 +57,7 @@ class NotificationConfig {
       return;
     }
 
-    showNormalNotification(context, umengKey: 'pet_help', umengMap: {'level': '$level'}, image: image, text: S.of(context).iCanHelpYouAfterBirth, onTapNotification: (ctx) => PageConfig.instance.popToHomePetEdit(ctx));
+    showNormalNotification(context, umengKey: 'pet_help', umengMap: {'level': '$level'}, image: image, text: S.of(context).iCanHelpYouAfterBirth, onTapNotification: (ctx) => PageConfig.instance.popToHomePetEditEggRotate(ctx));
   }
 
   Future showTutorialNotification(BuildContext context, {@required int level}) async {

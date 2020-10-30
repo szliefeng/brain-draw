@@ -8,6 +8,7 @@ import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:flutter/cupertino.dart';
 
 class HomeLogic {
   HomeModel _model;
@@ -18,9 +19,15 @@ class HomeLogic {
 
   void initEventBus() {
     eventBus.on<HomeEvent>().listen((event) {
+      debugPrint('event');
       switch (event.id) {
         case EVENT_HOME_PET_EDIT:
           onEnterPet();
+          break;
+        case EVENT_HOME_PET_EDIT_EGG_ROTATE:
+          onEnterPet();
+          _model.eggController?.forward(from: 0);
+          debugPrint('egg');
           break;
       }
     });
