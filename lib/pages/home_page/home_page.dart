@@ -60,10 +60,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
             alignment: Alignment.center,
             fit: StackFit.expand,
             children: <Widget>[
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: HomeBg(),
-              ),
+              HomeBg(),
 
               Center(
                 child: HomePet(),

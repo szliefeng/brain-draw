@@ -179,7 +179,6 @@ flutter:
     - assets/images/img_hat.png
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
-    - assets/images/ic_home_bg.png
     - assets/images/game_add_hint.png
     - assets/images/pass_all_dialog_bg.png
     - assets/images/remove_ad_bg.png
@@ -273,6 +272,7 @@ flutter:
     - assets/images/home_bottom_bar_detective_off.png
     - assets/images/setting_language_select_bg.png
     - assets/images/sign_in_7_day_stay_bg.png
+    - assets/images/home_bg.png
     - assets/images/home_bottom_bar_bg.png
     - assets/images/pet_egg_split1.png
     - assets/images/ic_pet_decoration_item_bg.png
