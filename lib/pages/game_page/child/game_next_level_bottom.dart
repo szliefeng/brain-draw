@@ -1,3 +1,4 @@
+import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
@@ -38,6 +39,11 @@ class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with Single
   void initState() {
     super.initState();
     _controller = AnimationController(vsync: this);
+    _controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed && Provider.of<GameModel>(context, listen: false).gameMode == normalMode) {
+        NotificationConfig.instance.showTutorialNotification(context, level: Provider.of<GameModel>(context, listen: false).customsPass + 1);
+      }
+    });
 
     _sequenceAnimation = SequenceAnimationBuilder()
         //初始值
