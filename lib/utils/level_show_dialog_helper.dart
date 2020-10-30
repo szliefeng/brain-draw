@@ -1,10 +1,8 @@
 import 'dart:async';
 
-import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
-import 'package:bestBrain/dialog/show_tutorial_story_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
@@ -113,14 +111,6 @@ class LevelShowDialogHelper {
     if (customPass == 9 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showRatingDialog)) {
       await showRatingDialog(context);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showRatingDialog);
-    }
-  }
-
-  static Future level5showTutorialDialog(bool openStory, BuildContext context) async {
-    if (openStory && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog)) {
-      umengEvent(name: "show_tutorial_story_dialog");
-      await showTutorialStoryDialog(context);
-      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialStoryDialog);
     }
   }
 

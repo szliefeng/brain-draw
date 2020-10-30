@@ -47,7 +47,11 @@ class SharedPreferencesKeys {
 
   static String showSelectModeDialog = "showSelectModeDialog";
 
-  static String showTutorialStoryDialog = "showTutorialStoryDialog";
+  static String showTutorialStory = "showTutorialStory";
+
+  static String showTutorialBall = "showTutorialBall";
+
+  static String showTutorialFeature = "showTutorialFeature";
 
   static String showAnswerAreaTipDialog = "showAnswerAreaTipDialog";
 
