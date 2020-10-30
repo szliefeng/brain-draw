@@ -4,12 +4,9 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
 
 class PetWidget extends StatelessWidget {
-  final bool showPotFore;
-
-  PetWidget({this.showPotFore = false});
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -19,19 +16,7 @@ class PetWidget extends StatelessWidget {
         builder: (_, isComplete, child) {
           if (isComplete != true) return SizedBox.shrink();
 
-          return Stack(
-            children: <Widget>[
-              _Pet(),
-              if (showPotFore)
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Transform.translate(
-                    offset: Offset(0, convertTableWidth(context, 27.5)),
-                    child: _PotFore(),
-                  ),
-                ),
-            ],
-          );
+          return _Pet();
         },
         selector: (_, model) => model.isComplete,
       ),
@@ -113,17 +98,17 @@ class PetPot extends StatelessWidget {
   }
 }
 
-class _PotFore extends StatelessWidget {
+class PetPotFore extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<PetModel, String>(
-      builder: (_, image, child) => image == null
+    return Selector<PetModel, Tuple2>(
+      builder: (_, tuple, child) => tuple.item1 != true || tuple.item2 == null
           ? SizedBox.shrink()
           : Image.asset(
-              image,
+              tuple.item2,
               width: convertTableWidth(context, 117.5),
             ),
-      selector: (_, model) => model.selectDecorationMap[PET_POT]?.image?.replaceFirst('pet_pot', 'pet_pot_fore'),
+      selector: (_, model) => Tuple2(model.isComplete, model.selectDecorationMap[PET_POT]?.image?.replaceFirst('pet_pot', 'pet_pot_fore')),
     );
   }
 }

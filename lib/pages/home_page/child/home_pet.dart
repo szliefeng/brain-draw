@@ -1,8 +1,11 @@
+import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/pages/home_page/child/pet_level_progress.dart';
-import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/widgets/pet_wdiget.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'pet_image_bubble.dart';
 
 class HomePet extends StatelessWidget {
   @override
@@ -13,33 +16,38 @@ class HomePet extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: <Widget>[
-          Transform.translate(
-            offset: Offset(0, convertTableWidth(context, 125.5)),
-            child: PetPot(),
-          ),
-          PetWidget(
-            showPotFore: true,
+          ScaleTransition(
+            scale: CurvedAnimation(parent: Provider.of<HomeModel>(context, listen: false).petEditController, curve: Curves.ease, reverseCurve: Curves.easeInCubic)
+                .drive(Tween<double>(begin: 0.81, end: 1)),
+            child: _PetAndPot(),
           ),
           Align(
             alignment: Alignment(0, -0.65),
             child: PetLevelProgress(),
           ),
-          Align(
-            alignment: Alignment(0.75, 0.15),
-            child: _ImageBubble(),
-          ),
+          PetImageBubble(),
         ],
       ),
     );
   }
 }
 
-class _ImageBubble extends StatelessWidget {
+class _PetAndPot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      R.assetsImagesIcPetBubble,
-      width: convertTableWidth(context, 73),
+    return Stack(
+      alignment: Alignment.center,
+      children: <Widget>[
+        Transform.translate(
+          offset: Offset(0, convertTableWidth(context, 125.5)),
+          child: PetPot(),
+        ),
+        PetWidget(),
+        Transform.translate(
+          offset: Offset(0, convertTableWidth(context, 88.5)),
+          child: PetPotFore(),
+        ),
+      ],
     );
   }
 }
