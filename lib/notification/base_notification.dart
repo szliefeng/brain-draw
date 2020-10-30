@@ -4,6 +4,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/material.dart';
 
 typedef ShowNotificationCallback = Function(VoidCallback onDismiss);
+typedef OnTapNotification = void Function(BuildContext context);
 
 void showNotification(
   BuildContext context, {

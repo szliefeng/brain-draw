@@ -22,10 +22,10 @@ void showEggSplitNotification(
     umengKey: umengKey,
     umengMap: umengMap,
     child: _EggSplitNotification(
-      onTap: () {
+      onTap: (ctx) {
         _onDismiss?.call();
 
-        PageConfig.instance.popToHome(context);
+        PageConfig.instance.popToHome(ctx);
       },
       image: image,
       level: level,
@@ -38,7 +38,7 @@ void showEggSplitNotification(
 class _EggSplitNotification extends StatelessWidget {
   final String image;
   final int level;
-  final VoidCallback onTap;
+  final OnTapNotification onTap;
 
   _EggSplitNotification({@required this.image, @required this.level, @required this.onTap});
 
@@ -73,7 +73,9 @@ class _EggSplitNotification extends StatelessWidget {
             InkWell(
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
-              onTap: onTap,
+              onTap: (){
+                onTap(context);
+              },
               child: Image.asset(
                 R.assetsImagesIcNotificationNext,
                 width: convertWidth(context, 37),

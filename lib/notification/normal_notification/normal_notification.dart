@@ -10,7 +10,7 @@ void showNormalNotification(
   Map<String, String> umengMap,
   @required String image,
   @required String text,
-  @required VoidCallback onTap,
+  @required OnTapNotification onTap,
   Duration duration = const Duration(seconds: 5),
 }) {
   var _onDismiss;
@@ -20,8 +20,8 @@ void showNormalNotification(
     umengKey: umengKey,
     umengMap: umengMap,
     child: NormalNotification(
-      onTap: () {
-        onTap?.call();
+      onTap: (ctx) {
+        onTap?.call(ctx);
         _onDismiss?.call();
       },
       image: image,
@@ -33,7 +33,7 @@ void showNormalNotification(
 }
 
 class NormalNotification extends StatelessWidget {
-  final VoidCallback onTap;
+  final OnTapNotification onTap;
   final String image;
   final String text;
 
@@ -66,7 +66,9 @@ class NormalNotification extends StatelessWidget {
             InkWell(
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
-              onTap: onTap,
+              onTap: (){
+                onTap(context);
+              },
               child: Image.asset(
                 R.assetsImagesIcNotificationNext,
                 width: convertWidth(context, 37),
