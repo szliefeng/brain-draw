@@ -194,5 +194,8 @@
   "notification_pass": "Pasa",
   "notification_more_levels": "niveles más y nacerá la mascota",
   "notification_pets": "Las mascotas tienen muchos disfraces, ve a ver",
-  "iCanHelpYouAfterBirth": "Puedo ayudarte después del nacimiento"
+  "iCanHelpYouAfterBirth": "Puedo ayudarte después del nacimiento",
+  "egg_broken_no": "No",
+  "pet_continue": "¿Quieres seguir desafiando?",
+  "new_mode_challenge": "Nuevo desafío de modo"
 }

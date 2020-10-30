@@ -91,7 +91,7 @@ class NormalLevelModel {
     var isShowPetNotification = await _model.petModel.logic.updateLevel(_model.customsPass + 1);
     if (!isShowPetNotification) {
       //过关时显示引导
-      var isShowTutorial = await NotificationConfig.instance.showTutorial(_model);
+      var isShowTutorial = await NotificationConfig.instance.showTutorial(_model.context, _model);
       if(!isShowTutorial){
         //显示超过多少的标签
         _model.gameLevelTitleModel.showMoreThanLabel(_model.customsPass);

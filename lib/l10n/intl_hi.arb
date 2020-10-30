@@ -194,5 +194,8 @@
   "notification_pass": "पास",
   "notification_more_levels": "अधिक स्तर और पालतू पैदा होगा",
   "notification_pets": "पालतू जानवरों के लिए बहुत सी पोशाकें हैं, जाओ और देखो",
-  "iCanHelpYouAfterBirth": "मैं जन्म के बाद आपकी मदद कर सकता हूं"
+  "iCanHelpYouAfterBirth": "मैं जन्म के बाद आपकी मदद कर सकता हूं",
+  "egg_broken_no": "नहीं",
+  "pet_continue": "क्या आप चुनौती जारी रखना चाहते हैं?",
+  "new_mode_challenge": "न्यू मोड चैलेंज"
 }

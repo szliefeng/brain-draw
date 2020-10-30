@@ -194,5 +194,8 @@
   "notification_pass": "さらに",
   "notification_more_levels": "レベルを通過すると、ペットが生まれます",
   "notification_pets": "ペットにはたくさんのコスチュームがあります、行って見てください",
-  "iCanHelpYouAfterBirth": "私は出生後にあなたを助けることができます"
+  "iCanHelpYouAfterBirth": "私は出生後にあなたを助けることができます",
+  "egg_broken_no": "いいえ",
+  "pet_continue": "挑戦を続けますか？",
+  "new_mode_challenge": "新しいモードのチャレンジ"
 }

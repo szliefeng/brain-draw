@@ -194,5 +194,8 @@
   "notification_pass": "再通過",
   "notification_more_levels": "個關卡，寵物就會出生",
   "notification_pets": "寵物有很多服飾，去看看",
-  "iCanHelpYouAfterBirth": "我出生後可以幫您哦"
+  "iCanHelpYouAfterBirth": "我出生後可以幫您哦",
+  "egg_broken_no": "殘忍拒絕",
+  "pet_continue": "您想繼續挑戰嗎？",
+  "new_mode_challenge": "新模式挑戰"
 }

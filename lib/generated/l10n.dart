@@ -9,6 +9,8 @@ import 'intl/messages_all.dart';
 // **************************************************************************
 
 // ignore_for_file: non_constant_identifier_names, lines_longer_than_80_chars
+// ignore_for_file: join_return_with_assignment, prefer_final_in_for_each
+// ignore_for_file: avoid_redundant_argument_values
 
 class S {
   S();
@@ -1993,11 +1995,31 @@ class S {
     );
   }
 
+  /// `No`
+  String get egg_broken_no {
+    return Intl.message(
+      'No',
+      name: 'egg_broken_no',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Do you want to continue to challenge?`
   String get pet_continue {
     return Intl.message(
       'Do you want to continue to challenge?',
       name: 'pet_continue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New mode challenge`
+  String get new_mode_challenge {
+    return Intl.message(
+      'New mode challenge',
+      name: 'new_mode_challenge',
       desc: '',
       args: [],
     );

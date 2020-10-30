@@ -58,7 +58,7 @@ class PetEggBottom extends StatelessWidget {
                     image: AssetImage(R.assetsImagesCoinsNotEnoughClose),
                   )),
               child: StrokeTextWidget(
-                text: S.of(context).no,
+                text: S.of(context).egg_broken_no,
                 fontWeight: FontWeight.w900,
                 fontFamily: "",
                 strokeWidth: 4,

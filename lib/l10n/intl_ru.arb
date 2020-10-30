@@ -194,5 +194,8 @@
   "notification_pass": "Пройдите еще",
   "notification_more_levels": "уровней и питомец родится",
   "notification_pets": "У питомцев много костюмов, сходите и посмотрите",
-  "iCanHelpYouAfterBirth": "Я могу помочь тебе после рождения"
+  "iCanHelpYouAfterBirth": "Я могу помочь тебе после рождения",
+  "egg_broken_no": "Нет",
+  "pet_continue": "Хотите продолжить вызов?",
+  "new_mode_challenge": "Вызов нового режима"
 }

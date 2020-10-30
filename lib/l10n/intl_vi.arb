@@ -194,5 +194,8 @@
   "notification_pass": "Vượt qua",
   "notification_more_levels": "cấp độ nữa và thú cưng sẽ được sinh ra",
   "notification_pets": "Thú cưng có rất nhiều trang phục, hãy vào xem",
-  "iCanHelpYouAfterBirth": "Tôi có thể giúp bạn sau khi sinh"
+  "iCanHelpYouAfterBirth": "Tôi có thể giúp bạn sau khi sinh",
+  "egg_broken_no": "Không",
+  "pet_continue": "Bạn có muốn tiếp tục thử thách không?",
+  "new_mode_challenge": "Thử thách chế độ mới"
 }

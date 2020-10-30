@@ -194,5 +194,8 @@
   "notification_pass": "Passe mais",
   "notification_more_levels": "níveis e o animal nascerá",
   "notification_pets": "Animais de estimação têm muitas fantasias, vá e veja",
-  "iCanHelpYouAfterBirth": "Eu posso te ajudar depois do nascimento"
+  "iCanHelpYouAfterBirth": "Eu posso te ajudar depois do nascimento",
+  "egg_broken_no": "Não",
+  "pet_continue": "Deseja continuar a desafiar?",
+  "new_mode_challenge": "Novo desafio de modo"
 }

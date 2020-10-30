@@ -195,5 +195,7 @@
   "notification_more_levels": "more levels and the pet will be born",
   "notification_pets": "Pets have a lot of costumes, go and see",
   "iCanHelpYouAfterBirth": "I can help you after birth",
-  "pet_continue": "Do you want to continue to challenge?"
+  "egg_broken_no": "No",
+  "pet_continue": "Do you want to continue to challenge?",
+  "new_mode_challenge": "New mode challenge"
 }

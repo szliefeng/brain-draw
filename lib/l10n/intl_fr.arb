@@ -194,5 +194,8 @@
   "notification_pass": "Passez",
   "notification_more_levels": "niveaux supplémentaires et l'animal va naître",
   "notification_pets": "Les animaux domestiques ont beaucoup de costumes, allez voir",
-  "iCanHelpYouAfterBirth": "Je peux t'aider après la naissance"
+  "iCanHelpYouAfterBirth": "Je peux t'aider après la naissance",
+  "egg_broken_no": "Non",
+  "pet_continue": "Voulez-vous continuer à défier?",
+  "new_mode_challenge": "Nouveau défi de mode"
 }

@@ -194,5 +194,8 @@
   "notification_pass": "再通过",
   "notification_more_levels": "个关卡，宠物就会出生",
   "notification_pets": "宠物有很多服饰，去看看",
-  "iCanHelpYouAfterBirth": "我出生后可以帮您哦"
+  "iCanHelpYouAfterBirth": "我出生后可以帮您哦",
+  "egg_broken_no": "残忍拒绝",
+  "pet_continue": "您想继续挑战吗？",
+  "new_mode_challenge": "新模式挑战"
 }

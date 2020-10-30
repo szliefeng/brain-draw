@@ -62,14 +62,14 @@ class NotificationConfig {
     showNormalNotification(context, umengKey: 'pet_help', umengMap: {'level': '$level'}, image: image, text: S.of(context).iCanHelpYouAfterBirth, onTapNotification: (ctx) => PageConfig.instance.popToHomePetEditEggRotate(ctx));
   }
 
-  Future<bool> showTutorial(GameModel model)async {
+  Future<bool> showTutorial(BuildContext context, GameModel model)async {
     if (model.gameMode == normalMode) {
-      return await NotificationConfig.instance._showTutorialNotification(model, level: model.customsPass + 1);
+      return await NotificationConfig.instance._showTutorialNotification(context, model, level: model.customsPass + 1);
     }
     return false;
   }
 
-  Future<bool> _showTutorialNotification(GameModel model, {@required int level}) async {
+  Future<bool> _showTutorialNotification(BuildContext context, GameModel model, {@required int level}) async {
     String image;
     String text;
     String umengKey;
@@ -81,7 +81,7 @@ class NotificationConfig {
 
     if (level >= int.tryParse(remoteModel.tutorialBall[0]) && remoteModel.tutorialBall[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialBall)) {
       image = R.assetsImagesTutorialBall;
-      text = "新模式挑战";
+      text = S.of(context).new_mode_challenge;
       umengKey = "tutorial_ball";
       onTap = (ctx) {
         FeedbackUtil.click();
@@ -92,7 +92,7 @@ class NotificationConfig {
     }
     if (level >= int.tryParse(remoteModel.tutorialFeature[0]) && remoteModel.tutorialFeature[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialFeature)) {
       image = R.assetsImagesTutorialFeature;
-      text = "新模式挑战";
+      text = S.of(context).new_mode_challenge;
       umengKey = "tutorial_feature";
       onTap = (ctx) {
         FeedbackUtil.click();
@@ -103,7 +103,7 @@ class NotificationConfig {
     }
     if (level >= int.tryParse(remoteModel.tutorialStory[0]) && remoteModel.tutorialStory[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStory)) {
       image = R.assetsImagesTutorialStory;
-      text = "新模式挑战";
+      text = S.of(context).new_mode_challenge;
       umengKey = "tutorial_story";
       onTap = (ctx) {
         FeedbackUtil.click();

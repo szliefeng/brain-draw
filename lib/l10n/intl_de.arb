@@ -195,5 +195,8 @@
   "notification_pass": "Wenn Sie",
   "notification_more_levels": "weitere Level bestehen, wird das Haustier geboren",
   "notification_pets": "Haustiere haben viele Kostüme, gehen Sie und sehen Sie",
-  "iCanHelpYouAfterBirth": "Ich kann dir nach der Geburt helfen"
+  "iCanHelpYouAfterBirth": "Ich kann dir nach der Geburt helfen",
+  "egg_broken_no": "Nein",
+  "pet_continue": "Willst du weiter herausfordern?",
+  "new_mode_challenge": "Neue Modus-Herausforderung"
 }
