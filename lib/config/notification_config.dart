@@ -104,7 +104,7 @@ class NotificationConfig {
 
     if(spKey != null){
       AdjustHelper.setOnlyOnceSp(spKey);
-      showNormalNotification(context, umengKey: umengKey, image: image, text: text, onTap: onTap);
+      showNormalNotification(context, umengKey: umengKey, image: image, text: text, onTapNotification: onTap);
     }
 
   }
