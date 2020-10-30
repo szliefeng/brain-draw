@@ -1,5 +1,7 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -60,15 +62,24 @@ class NotificationConfig {
     showNormalNotification(context, umengKey: 'pet_help', umengMap: {'level': '$level'}, image: image, text: S.of(context).iCanHelpYouAfterBirth, onTapNotification: (ctx) => PageConfig.instance.popToHomePetEditEggRotate(ctx));
   }
 
-  Future showTutorialNotification(BuildContext context, {@required int level}) async {
+  Future<bool> showTutorial(GameModel model)async {
+    if (model.gameMode == normalMode) {
+      return await NotificationConfig.instance._showTutorialNotification(model, level: model.customsPass + 1);
+    }
+    return false;
+  }
+
+  Future<bool> _showTutorialNotification(GameModel model, {@required int level}) async {
     String image;
     String text;
     String umengKey;
     OnTapNotification onTap;
     String spKey;
-    var remoteModel = Provider.of<RemoteConfigModel>(context, listen: false);
+    var remoteModel = model.remoteConfigModel;
 
-    if (level == int.tryParse(remoteModel.tutorialBall[0]) && remoteModel.tutorialBall[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialBall)) {
+    bool isShow = false;
+
+    if (level >= int.tryParse(remoteModel.tutorialBall[0]) && remoteModel.tutorialBall[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialBall)) {
       image = R.assetsImagesTutorialBall;
       text = "新模式挑战";
       umengKey = "tutorial_ball";
@@ -79,7 +90,7 @@ class NotificationConfig {
       };
       spKey = SharedPreferencesKeys.showTutorialBall;
     }
-    if (level == int.tryParse(remoteModel.tutorialFeature[0]) && remoteModel.tutorialFeature[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialFeature)) {
+    if (level >= int.tryParse(remoteModel.tutorialFeature[0]) && remoteModel.tutorialFeature[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialFeature)) {
       image = R.assetsImagesTutorialFeature;
       text = "新模式挑战";
       umengKey = "tutorial_feature";
@@ -90,7 +101,7 @@ class NotificationConfig {
       };
       spKey = SharedPreferencesKeys.showTutorialFeature;
     }
-    if (level == int.tryParse(remoteModel.tutorialStory[0]) && remoteModel.tutorialStory[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStory)) {
+    if (level >= int.tryParse(remoteModel.tutorialStory[0]) && remoteModel.tutorialStory[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStory)) {
       image = R.assetsImagesTutorialStory;
       text = "新模式挑战";
       umengKey = "tutorial_story";
@@ -103,9 +114,11 @@ class NotificationConfig {
     }
 
     if(spKey != null){
+      isShow = true;
       AdjustHelper.setOnlyOnceSp(spKey);
-      showNormalNotification(context, umengKey: umengKey, image: image, text: text, onTapNotification: onTap);
+      showNormalNotification(model.context, umengKey: umengKey, image: image, text: text, onTapNotification: onTap);
     }
 
+    return isShow;
   }
 }
