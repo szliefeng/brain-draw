@@ -9,6 +9,7 @@ import 'package:bestBrain/model/sound/bgm_mixin.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_bg.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet.dart';
+import 'package:bestBrain/pages/home_page/child/home_push_ad.dart';
 import 'package:bestBrain/pages/home_page/child/pet_edit_back.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:flutter/material.dart';
@@ -62,6 +63,12 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
             fit: StackFit.expand,
             children: <Widget>[
               HomeBg(),
+
+              Positioned(
+                top: 125,
+                right: 14,
+                child: HomePushAd(),
+              ),
 
               Center(
                 child: HomePet(),

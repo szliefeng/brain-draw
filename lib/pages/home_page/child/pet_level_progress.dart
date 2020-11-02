@@ -4,6 +4,7 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
+import 'package:simple_animations/simple_animations.dart';
 
 class PetLevelProgress extends StatelessWidget {
   @override
@@ -18,24 +19,35 @@ class PetLevelProgress extends StatelessWidget {
 class _PetLevelProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 231,
-      // height: 78,
-      decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(R.assetsImagesIcPetLevelProgressBg), fit: BoxFit.fill),
+    return PlayAnimation<double>(
+      tween: Tween(begin: 1.0, end: 0.0),
+      duration: Duration(milliseconds: 500),
+      delay: Duration(milliseconds: 4500),
+      curve: Curves.ease,
+      builder: (_, child, value) => Transform.scale(
+        scale: value,
+        alignment: Alignment(0.0, 1.0),
+        child: child,
       ),
-      padding: EdgeInsets.only(bottom: 19.5),
-      child: Selector<PetModel, int>(
-        builder: (_, level, child) => Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            _TipText(level: petCompleteLevel - level),
-            _ProgressBar(
-              percent: level / petCompleteLevel,
-            ),
-          ],
+      child: Container(
+        width: 231,
+        // height: 78,
+        decoration: BoxDecoration(
+          image: DecorationImage(image: AssetImage(R.assetsImagesIcPetLevelProgressBg), fit: BoxFit.fill),
         ),
-        selector: (_, model) => model.level,
+        padding: EdgeInsets.only(bottom: 19.5),
+        child: Selector<PetModel, int>(
+          builder: (_, level, child) => Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              _TipText(level: petCompleteLevel - level),
+              _ProgressBar(
+                percent: level / petCompleteLevel,
+              ),
+            ],
+          ),
+          selector: (_, model) => model.level,
+        ),
       ),
     );
   }
