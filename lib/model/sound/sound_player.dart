@@ -44,7 +44,7 @@ class SoundPlayer {
 
     _initMusic();
 
-   // if (_musicSt) startMusic();
+   if (_musicSt) startMusic();
 
     await _initSoundPool();
 
@@ -52,9 +52,11 @@ class SoundPlayer {
   }
 
   void _initMusic() {
-    _assetsAudioPlayer = AssetsAudioPlayer.newPlayer();
-    _assetsAudioPlayer.loop = true;
-    _assetsAudioPlayer.open(Audio(folderName + bg), autoStart: _musicSt);
+    _assetsAudioPlayer = AssetsAudioPlayer()
+      ..open(AssetsAudio(
+        asset: bg,
+        folder: folderName,
+      ));
   }
 
   void startMusic() {

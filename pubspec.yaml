@@ -30,7 +30,7 @@ dependencies:
   image: ^2.1.12
   oktoast: ^2.3.2
   tflite: ^1.0.6
-  route_observer_mixin: ^1.4.2+1
+  route_observer_mixin: ^1.0.1
   shared_preferences: ^0.5.7+3
   fluro:  # ^1.5.1 增加透明路由   修改获取的路由名称，截取?之前的
     path: plugins/fluro
@@ -86,7 +86,8 @@ dependencies:
   native_color: ^1.0.0
   flutter_svg: ^0.17.4
   carousel_slider: ^2.2.1
-  assets_audio_player: ^1.7.0
+  assets_audio_player: #^1.0.1
+    path: plugins/Flutter-AssetsAudioPlayer
   soundpool: ^1.1.2
   event_bus: ^1.1.1
 
