@@ -2,9 +2,10 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
-import 'package:simple_animations/simple_animations.dart';
+import 'package:route_observer_mixin/route_observer_mixin.dart';
 
 class PetLevelProgress extends StatelessWidget {
   @override
@@ -16,17 +17,64 @@ class PetLevelProgress extends StatelessWidget {
   }
 }
 
-class _PetLevelProgress extends StatelessWidget {
+class _PetLevelProgress extends StatefulWidget {
+  @override
+  __PetLevelProgressState createState() => __PetLevelProgressState();
+}
+
+class __PetLevelProgressState extends State<_PetLevelProgress> with SingleTickerProviderStateMixin, RouteAware, RouteObserverMixin {
+  AnimationController _controller;
+  SequenceAnimation _sequenceAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this);
+
+    _sequenceAnimation = SequenceAnimationBuilder()
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: 1.0),
+          from: Duration.zero,
+          to: const Duration(milliseconds: 500),
+          tag: 'scale',
+          curve: ElasticOutCurve(0.8),
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: 1.0, end: 1.0),
+          from: const Duration(milliseconds: 500),
+          to: const Duration(milliseconds: 4750),
+          tag: 'scale',
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: 1.0, end: 0),
+          from: const Duration(milliseconds: 4750),
+          to: const Duration(milliseconds: 5000),
+          tag: 'scale',
+          curve: Curves.easeInCubic,
+        )
+        .animate(_controller);
+
+    _controller.forward();
+  }
+
+  @override
+  void didPopNext() {
+    _controller?.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return PlayAnimation<double>(
-      tween: Tween(begin: 1.0, end: 0.0),
-      duration: Duration(milliseconds: 500),
-      delay: Duration(milliseconds: 4500),
-      curve: Curves.ease,
-      builder: (_, child, value) => Transform.scale(
-        scale: value,
-        alignment: Alignment(0.0, 1.0),
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (_, child) => Transform.scale(
+        scale: _sequenceAnimation['scale']?.value ?? 0,
+        alignment: Alignment(0, 2),
         child: child,
       ),
       child: Container(
