@@ -15,6 +15,8 @@ class PetEditModel with ChangeNotifier {
 
   int tabIndex = 0;
 
+  bool isEdit = true;
+
   PetEditModel() {
     logic = PetEditLogic(this);
   }

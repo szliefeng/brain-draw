@@ -9,34 +9,40 @@ const String PET_HAT = 'hat';
 class PetDecorationStyle {
   String id;
 
+  String image;
+
   String icon;
 
   List<PetDecoration> decorationList;
 
   PetDecoration get defDecoration => decorationList?.where((element) => element.type == PetDecorationType.DEFAULT)?.first;
 
-  PetDecorationStyle._({this.id, this.icon, this.decorationList});
+  PetDecorationStyle._({this.id, this.image, this.icon, this.decorationList});
 
   factory PetDecorationStyle.pot({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
         id: PET_POT,
+        image: R.assetsImagesImgPot,
         icon: R.assetsImagesIcPot,
         decorationList: decorationList,
       );
 
   factory PetDecorationStyle.arm({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
         id: PET_ARM,
+        image: R.assetsImagesImgArm,
         icon: R.assetsImagesIcArm,
         decorationList: decorationList,
       );
 
   factory PetDecorationStyle.face({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
         id: PET_FACE,
+        image: R.assetsImagesImgFace,
         icon: R.assetsImagesIcFace,
         decorationList: decorationList,
       );
 
   factory PetDecorationStyle.hat({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
         id: PET_HAT,
+        image: R.assetsImagesImgHat,
         icon: R.assetsImagesIcHat,
         decorationList: decorationList,
       );

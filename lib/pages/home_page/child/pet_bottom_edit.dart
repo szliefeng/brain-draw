@@ -12,6 +12,10 @@ class PetBottomEdit extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
+        Align(
+          alignment: Alignment.centerRight,
+          child: _Hide(),
+        ),
         SizedBox(height: 2),
         PetEditTab(),
         Container(
@@ -27,6 +31,25 @@ class PetBottomEdit extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _Hide extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () => Provider.of<PetEditModel>(context, listen: false).logic.onHide(),
+      child: Padding(
+        padding: EdgeInsets.all(6.5),
+
+        child: Image.asset(
+          R.assetsImagesIcHide,
+          width: 31,
+        ),
+      ),
     );
   }
 }
