@@ -119,7 +119,6 @@ flutter:
     - assets/images/level_list_ban_bg.png
     - assets/images/reward_bag.png
     - assets/images/game_setting_cartoon_on.png
-    - assets/images/img_face.png
     - assets/images/sign_in_7_day_ban_bg.png
     - assets/images/detective_try_again.png
     - assets/images/ic_pet_hat_2.png
@@ -177,7 +176,6 @@ flutter:
     - assets/images/game_title_bg.png
     - assets/images/pet_pot_fore_2.png
     - assets/images/pet_pot_1.png
-    - assets/images/img_hat.png
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
     - assets/images/game_add_hint.png
@@ -207,7 +205,6 @@ flutter:
     - assets/images/game_setting_vibration_off.png
     - assets/images/ic_notification_egg_split1.png
     - assets/images/prompt_store_bg.png
-    - assets/images/img_arm.png
     - assets/images/level_list_reward.png
     - assets/images/mode_select_pen.png
     - assets/images/game_light_num_bg.png
@@ -340,7 +337,6 @@ flutter:
     - assets/images/pet_egg.png
     - assets/images/ic_pet_face_5.png
     - assets/images/ic_light_reward.png
-    - assets/images/img_pot.png
     - assets/images/level_list_tick.png
     - assets/images/game_brush.png
     - assets/images/ic_pet_face_4.png

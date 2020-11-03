@@ -17,8 +17,6 @@ class R {
   static final String assetsImagesRewardBag = 'assets/images/reward_bag.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_setting_cartoon_on.png)
   static final String assetsImagesGameSettingCartoonOn = 'assets/images/game_setting_cartoon_on.png';
-  /// ![](http://127.0.0.1:1080/assets/images/img_face.png)
-  static final String assetsImagesImgFace = 'assets/images/img_face.png';
   /// ![](http://127.0.0.1:1080/assets/images/sign_in_7_day_ban_bg.png)
   static final String assetsImagesSignIn7DayBanBg = 'assets/images/sign_in_7_day_ban_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/detective_try_again.png)
@@ -133,8 +131,6 @@ class R {
   static final String assetsImagesPetPotFore2 = 'assets/images/pet_pot_fore_2.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_pot_1.png)
   static final String assetsImagesPetPot1 = 'assets/images/pet_pot_1.png';
-  /// ![](http://127.0.0.1:1080/assets/images/img_hat.png)
-  static final String assetsImagesImgHat = 'assets/images/img_hat.png';
   /// ![](http://127.0.0.1:1080/assets/images/tutorial_story_no_bg.png)
   static final String assetsImagesTutorialStoryNoBg = 'assets/images/tutorial_story_no_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_setting_music_off.png)
@@ -193,8 +189,6 @@ class R {
   static final String assetsImagesIcNotificationEggSplit1 = 'assets/images/ic_notification_egg_split1.png';
   /// ![](http://127.0.0.1:1080/assets/images/prompt_store_bg.png)
   static final String assetsImagesPromptStoreBg = 'assets/images/prompt_store_bg.png';
-  /// ![](http://127.0.0.1:1080/assets/images/img_arm.png)
-  static final String assetsImagesImgArm = 'assets/images/img_arm.png';
   /// ![](http://127.0.0.1:1080/assets/images/level_list_reward.png)
   static final String assetsImagesLevelListReward = 'assets/images/level_list_reward.png';
   /// ![](http://127.0.0.1:1080/assets/images/mode_select_pen.png)
@@ -459,8 +453,6 @@ class R {
   static final String assetsImagesIcPetFace5 = 'assets/images/ic_pet_face_5.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_light_reward.png)
   static final String assetsImagesIcLightReward = 'assets/images/ic_light_reward.png';
-  /// ![](http://127.0.0.1:1080/assets/images/img_pot.png)
-  static final String assetsImagesImgPot = 'assets/images/img_pot.png';
   /// ![](http://127.0.0.1:1080/assets/images/level_list_tick.png)
   static final String assetsImagesLevelListTick = 'assets/images/level_list_tick.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_brush.png)
