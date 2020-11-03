@@ -20,7 +20,7 @@ class RewardLightCoinAnim extends StatefulWidget {
     int light,
     int coin,
     this.translateDuration = const Duration(milliseconds: 1000),
-    this.stayDuration = const Duration(milliseconds: 2000),
+    this.stayDuration = const Duration(milliseconds: 0),
     this.onComplete,
     this.offsetY = 50,
     Key key,

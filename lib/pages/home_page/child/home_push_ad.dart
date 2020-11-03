@@ -8,7 +8,12 @@ class HomePushAd extends StatelessWidget {
   Widget build(BuildContext context) {
     return HomePetSlideAnim(
       tween: Tween<Offset>(begin: Offset.zero, end: Offset(1, 0)),
-      child: SafeArea(child: HomeAd()),
+      child: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.only(right: 14),
+          child: HomeAd(),
+        ),
+      ),
     );
   }
 }

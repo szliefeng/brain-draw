@@ -10,7 +10,6 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_bg.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet.dart';
 import 'package:bestBrain/pages/home_page/child/home_push_ad.dart';
-import 'package:bestBrain/pages/home_page/child/pet_edit_back.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -64,25 +63,23 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
             children: <Widget>[
               HomeBg(),
 
+              HomePetTap(),
+
               Positioned(
                 top: 125,
-                right: 14,
+                right: 0,
                 child: HomePushAd(),
               ),
 
               Center(
-                child: HomePet(),
+                child: IgnorePointer(
+                  child: HomePet(),
+                ),
               ),
-
-              HomePetTap(),
 
               Align(
                 alignment: Alignment.topCenter,
                 child: HomeTop(),
-              ),
-              Align(
-                alignment: Alignment.topLeft,
-                child: PetEditBack(),
               ),
 
               Align(

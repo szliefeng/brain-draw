@@ -9,13 +9,6 @@ class PetEditLogic {
     _model.petDecorationStyle = _model.petModel.list[_model.tabIndex];
   }
 
-  void onTab(int index) {
-    _model.isEdit = true;
-    _model.tabIndex = index;
-    getPetDecorationStyle();
-    _model.refresh();
-  }
-
   void onChangeTab(int index) {
     if (_model.tabIndex == index) return;
 
@@ -25,7 +18,6 @@ class PetEditLogic {
   }
 
   void onCloseEdit() {
-    _model.isEdit = false;
-    _model.refresh();
+    _model.homeModel.logic.onExitPet();
   }
 }
