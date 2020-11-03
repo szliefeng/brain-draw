@@ -18,6 +18,7 @@ import 'child/home_bottom.dart';
 import 'child/home_bottom_pet.dart';
 import 'child/home_pet_tap.dart';
 import 'child/home_top.dart';
+import 'child/pet_edit_back.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -80,6 +81,10 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
               Align(
                 alignment: Alignment.topCenter,
                 child: HomeTop(),
+              ),
+              Align(
+                alignment: Alignment.topLeft,
+                child: PetEditBack(),
               ),
 
               Align(

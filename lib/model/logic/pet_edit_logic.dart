@@ -16,8 +16,4 @@ class PetEditLogic {
     getPetDecorationStyle();
     _model.refresh();
   }
-
-  void onCloseEdit() {
-    _model.homeModel.logic.onExitPet();
-  }
 }

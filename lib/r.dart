@@ -29,8 +29,6 @@ class R {
   static final String assetsImagesHomeCenterTopBarPen = 'assets/images/home_center_top_bar_pen.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_pot_fore_5.png)
   static final String assetsImagesPetPotFore5 = 'assets/images/pet_pot_fore_5.png';
-  /// ![](http://127.0.0.1:1080/assets/images/ic_pet_edit_close.png)
-  static final String assetsImagesIcPetEditClose = 'assets/images/ic_pet_edit_close.png';
   /// ![](http://127.0.0.1:1080/assets/images/brush_2.png)
   static final String assetsImagesBrush2 = 'assets/images/brush_2.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_back.png)
