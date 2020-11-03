@@ -237,9 +237,9 @@ PODS:
     - Flutter
   - esys_flutter_share (0.0.1):
     - Flutter
-  - FBAudienceNetwork (5.10.1):
-    - FBSDKCoreKit/Basics (>= 5.6.0)
-  - FBSDKCoreKit/Basics (8.0.0)
+  - FBAudienceNetwork (6.0.0):
+    - FBSDKCoreKit/Basics (>= 7.0.1)
+  - FBSDKCoreKit/Basics (8.1.0)
   - Firebase/Analytics (6.26.0):
     - Firebase/Core
   - Firebase/Core (6.26.0):
@@ -396,14 +396,14 @@ PODS:
     - Flutter
   - flutter_inapp_purchase (0.0.1):
     - Flutter
-  - flutter_qxplay_plugin (5011):
+  - flutter_qxplay_plugin (5015):
     - Flutter
-    - YF_FineAdSDK/AdMob (= 5011)
-    - YF_FineAdSDK/Facebook (= 5011)
-    - YF_FineAdSDK/FBBidding (= 5011)
-    - YF_FineAdSDK/IronSource (= 5011)
-    - YF_FineAdSDK/UnityAds (= 5011)
-    - YF_FineAdSDK/Vungle (= 5011)
+    - YF_FineAdSDK/AdMob (= 5015)
+    - YF_FineAdSDK/Facebook (= 5015)
+    - YF_FineAdSDK/FBBidding (= 5015)
+    - YF_FineAdSDK/IronSource (= 5015)
+    - YF_FineAdSDK/UnityAds (= 5015)
+    - YF_FineAdSDK/Vungle (= 5015)
   - flutter_umplus (1.1.0):
     - Flutter
     - "UMCAnalyticsGame (= 7.1.1+G)"
@@ -428,12 +428,12 @@ PODS:
   - GoogleDataTransportCCTSupport (3.2.0):
     - GoogleDataTransport (~> 6.1)
     - nanopb (~> 1.30905.0)
-  - GoogleToolboxForMac/Defines (2.2.2)
-  - GoogleToolboxForMac/Logger (2.2.2):
-    - GoogleToolboxForMac/Defines (= 2.2.2)
-  - "GoogleToolboxForMac/NSData+zlib (2.2.2)":
-    - GoogleToolboxForMac/Defines (= 2.2.2)
-  - GoogleUserMessagingPlatform (1.2.0)
+  - GoogleToolboxForMac/Defines (2.3.0)
+  - GoogleToolboxForMac/Logger (2.3.0):
+    - GoogleToolboxForMac/Defines (= 2.3.0)
+  - "GoogleToolboxForMac/NSData+zlib (2.3.0)":
+    - GoogleToolboxForMac/Defines (= 2.3.0)
+  - GoogleUserMessagingPlatform (1.3.0)
   - GoogleUtilities/AppDelegateSwizzler (6.7.2):
     - GoogleUtilities/Environment
     - GoogleUtilities/Logger
@@ -478,7 +478,7 @@ PODS:
     - BoringSSL-GRPC (= 0.0.7)
     - gRPC-Core/Interface (= 1.28.2)
   - gRPC-Core/Interface (1.28.2)
-  - GTMSessionFetcher/Core (1.4.0)
+  - GTMSessionFetcher/Core (1.5.0)
   - IronSourceSDK (7.0.1.0)
   - launch_review (0.0.1):
     - Flutter
@@ -523,7 +523,7 @@ PODS:
   - UMCCommonLog (2.0.0)
   - UMCErrorCatch (1.0.0):
     - UMCCommon
-  - UnityAds (3.4.8)
+  - UnityAds (3.5.0)
   - url_launcher (0.0.1):
     - Flutter
   - url_launcher_macos (0.0.1):
@@ -533,52 +533,52 @@ PODS:
   - vibration (1.4.0):
     - Flutter
   - VungleSDK-iOS (6.8.0)
-  - YF_Core (1.1.0):
+  - YF_Core (1.1.1):
     - YF_Utils (>= 1.0.5)
-  - YF_Data (1.1.2):
+  - YF_Data (1.1.6):
     - YF_Core
   - YF_FBBiddingKit (2.0.1)
-  - YF_FineAdSDK/AdMob (5011):
+  - YF_FineAdSDK/AdMob (5015):
     - Google-Mobile-Ads-SDK (= 7.65.0)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/Facebook (5011):
-    - FBAudienceNetwork (= 5.10.1)
+  - YF_FineAdSDK/Facebook (5015):
+    - FBAudienceNetwork (= 6.0.0)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/FBBidding (5011):
+  - YF_FineAdSDK/FBBidding (5015):
     - YF_Core
     - YF_Data
     - YF_FBBiddingKit (= 2.0.1)
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/FineSDK (5011):
+  - YF_FineAdSDK/FineSDK (5015):
     - YF_Core
     - YF_Data
     - YF_Utils
-  - YF_FineAdSDK/IronSource (5011):
+  - YF_FineAdSDK/IronSource (5015):
     - IronSourceSDK (= 7.0.1)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/UnityAds (5011):
-    - UnityAds (= 3.4.8)
+  - YF_FineAdSDK/UnityAds (5015):
+    - UnityAds (= 3.5.0)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/Vungle (5011):
+  - YF_FineAdSDK/Vungle (5015):
     - VungleSDK-iOS (= 6.8.0)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_Utils (1.1.0)
+  - YF_Utils (1.1.2)
 
 DEPENDENCIES:
   - adjust_sdk (from `.symlinks/plugins/adjust_sdk/ios`)
@@ -757,14 +757,14 @@ SPEC CHECKSUMS:
   abseil: 6c8eb7892aefa08d929b39f9bb108e5367e3228f
   Adjust: 7cd2d1cf61dff44d2d15541d83ffde87abbcd193
   adjust_sdk: dc957745075bddd3f999693c7400e2d7e7803192
-  assets_audio_player: 1f5d855ea3e0484357e2efb0cb703b17959e6170
+  assets_audio_player: 828c5761d1e51c569f40e622db3a2cbfd61ecb7d
   BoringSSL-GRPC: 8edf627ee524575e2f8d19d56f068b448eea3879
   cloud_firestore: db3dab8f6a348f0f6ec01c3ba911ec5ac5e0df1a
   cloud_firestore_web: 9ec3dc7f5f98de5129339802d491c1204462bfec
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
   esys_flutter_share: 403498dab005b36ce1f8d7aff377e81f0621b0b4
-  FBAudienceNetwork: 6cdcc40aa475e8045ab14398e181a3dc90a5014e
-  FBSDKCoreKit: 9d27fe97a2fa2abe5eeefea8240e837623ab88e0
+  FBAudienceNetwork: 39c76716acc24686fbef267d926bd9f278a55dbf
+  FBSDKCoreKit: b3ca27e124dae67122d3bb47c8f96800b39986a6
   Firebase: 7cf5f9c67f03cb3b606d1d6535286e1080e57eb6
   firebase_analytics: 31b66f23a42fa62bdf6a134af1d3a3a50bf5ac3e
   firebase_analytics_web: 7d539061ea4af07563a0e21044af89cab70efec0
@@ -794,7 +794,7 @@ SPEC CHECKSUMS:
   flutter_ad_manager_plugin: d4c5b9fa4541444b8b5f2ab9c84ec90419705ce9
   flutter_device_locale: 94fbcacb38980dc1a9e31eb4ee8ae6d1c3a73042
   flutter_inapp_purchase: 5c6a1ac3f11b11d0c8c0321c0c41c1f05805e4c8
-  flutter_qxplay_plugin: 9e406b96e56bf4781ee808438d9aa589604e3ab3
+  flutter_qxplay_plugin: 5837295783799800fe386a086e20ae1bd7422804
   flutter_umplus: a1ef0410a92b12f3bab4ec4f7fa02d74eae1bc3a
   flutter_unity: 6b3a3f90b8b19f70b52794ed3178881feec2c92b
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
@@ -802,12 +802,12 @@ SPEC CHECKSUMS:
   GoogleAppMeasurement: 67458367830514fb20fd9e233496f1eef9d90185
   GoogleDataTransport: 9a8a16f79feffc7f42096743de2a7c4815e84020
   GoogleDataTransportCCTSupport: 489c1265d2c85b68187a83a911913d190012158d
-  GoogleToolboxForMac: 800648f8b3127618c1b59c7f97684427630c5ea3
-  GoogleUserMessagingPlatform: c85530d930ba509583aa5a6d50a10aca22cf8502
+  GoogleToolboxForMac: 1350d40e86a76f7863928d63bcb0b89c84c521c5
+  GoogleUserMessagingPlatform: 1d4b6946710d18cec34742054092e2c2bddae61f
   GoogleUtilities: 7f2f5a07f888cdb145101d6042bc4422f57e70b3
   "gRPC-C++": 13d8ccef97d5c3c441b7e3c529ef28ebee86fad2
   gRPC-Core: 4afa11bfbedf7cdecd04de535a9e046893404ed5
-  GTMSessionFetcher: 6f5c8abbab8a9bce4bb3f057e317728ec6182b10
+  GTMSessionFetcher: b3503b20a988c4e20cc189aa798fd18220133f52
   IronSourceSDK: 01aab7263997553adcf753363fb6f6fe7d1edab6
   launch_review: 75d5a956ba8eaa493e9c9d4bf4c05e505e8d5ed0
   leveldb-library: 55d93ee664b4007aac644a782d11da33fba316f7
@@ -831,17 +831,17 @@ SPEC CHECKSUMS:
   UMCCommon: 0cb2629b93884531621100ed66ff2bca8b181f1f
   UMCCommonLog: 9b7ddde5d14a52fc1986ba5ac3121b8b2f433638
   UMCErrorCatch: 51f1b68f920233e90a3fa6d51f0456174507ec78
-  UnityAds: 729ce6e485d5ae45df03ad13e440cde6967feee3
+  UnityAds: 84b080493348d6995771f171e6bdc3c84b198686
   url_launcher: 6fef411d543ceb26efce54b05a0a40bfd74cbbef
   url_launcher_macos: fd7894421cd39320dce5f292fc99ea9270b2a313
   url_launcher_web: e5527357f037c87560776e36436bf2b0288b965c
   vibration: 2275f5e3ab5da73de1d948dc96c026799e08ff6d
   VungleSDK-iOS: 3bf1dcbf02e3997ea7798e65a416952f8d309c2a
-  YF_Core: ab0ef487983a537be63768e13521088a7861f3e8
-  YF_Data: 75363427c41080f2c4940b0b290a39a0e7bb75cf
+  YF_Core: 6ae19aa33445d76ca26c70ea7407aaff6bd4d823
+  YF_Data: 0756096fd0454d4b4beefc82cf90c537d9c9acb8
   YF_FBBiddingKit: 5737ec2d4e5d050c3bbbe52afa6346fca18fdbe4
-  YF_FineAdSDK: 5229be5c23890bfb93dbe89610ee4647cf5dcbbe
-  YF_Utils: d7c6e9e68a05bc2773454066e7b0d5dcf56e3704
+  YF_FineAdSDK: 062cd26e84f60983025d2d3766820474d7689bee
+  YF_Utils: 6fe784f3a2b86edf3ef8b6d8745590132c73b537
 
 PODFILE CHECKSUM: c1b34269bf95e90b6647bf1a6afe1ab381fe5ad6
 
