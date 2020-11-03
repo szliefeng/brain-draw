@@ -63,17 +63,19 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
             children: <Widget>[
               HomeBg(),
 
+              HomePetTap(),
+
               Positioned(
                 top: 125,
-                right: 14,
+                right: 0,
                 child: HomePushAd(),
               ),
 
               Center(
-                child: HomePet(),
+                child: IgnorePointer(
+                  child: HomePet(),
+                ),
               ),
-
-              HomePetTap(),
 
               Align(
                 alignment: Alignment.topCenter,
