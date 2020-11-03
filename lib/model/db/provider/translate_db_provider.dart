@@ -20,6 +20,7 @@ class TranslateDbProvider extends BaseDbProvider {
   final String columnZHCN = "ZH__CN";
   final String columnVI = "VI";
   final String columnHI = "HI";
+  final String columnTH = "TH";
 
   int id;
   String de;
@@ -36,6 +37,7 @@ class TranslateDbProvider extends BaseDbProvider {
   String zhcn;
   String vi;
   String hi;
+  String th;
 
   TranslateDbProvider();
 
@@ -66,7 +68,8 @@ class TranslateDbProvider extends BaseDbProvider {
     $columnZH TEXT not null,
     $columnZHCN TEXT not null,
     $columnVI TEXT not null,
-    $columnHI TEXT not null)
+    $columnHI TEXT not null,
+    $columnTH TEXT not null)
     ''';
   }
 
@@ -91,6 +94,7 @@ class TranslateDbProvider extends BaseDbProvider {
     zhcn = map[columnZHCN];
     vi = map[columnVI];
     hi = map[columnHI];
+    th = map[columnTH];
   }
 
   Future<TranslateDbProvider> queryTranslate(String en) async {

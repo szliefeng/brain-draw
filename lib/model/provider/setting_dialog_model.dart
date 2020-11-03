@@ -42,6 +42,8 @@ class SettingDialogModel extends ChangeNotifier {
     LanguageBean(languageName: "Tiếng Việt", locale: Locale("vi")),
     //印地语
     LanguageBean(languageName: "हिंदी",locale: Locale("hi")),
+    //泰语
+    LanguageBean(languageName: "ไทย",locale: Locale("th")),
   ];
 
   String get currentLanguageName => languageList[_currentIndex].languageName;

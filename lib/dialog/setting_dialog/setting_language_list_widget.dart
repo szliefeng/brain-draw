@@ -23,20 +23,20 @@ class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
     return Consumer<SettingDialogModel>(
       builder: (context, model, child) => Container(
         alignment: Alignment(0.0, -0.1),
-        padding: EdgeInsets.symmetric(horizontal: 14),
+        padding: EdgeInsets.symmetric(horizontal: 8),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              constraints: BoxConstraints(maxWidth: 328 * 1.1, maxHeight: 467 * 1.1),
+              constraints: BoxConstraints(maxWidth: 344 * 1.1, maxHeight: 512 * 1.1),
               child: AspectRatio(
-                aspectRatio: 328 / 467,
+                aspectRatio: 344 / 512,
                 child: Stack(
                   children: [
                     Positioned.fill(child: Image.asset(R.assetsImagesSettingLanguageBg, fit: BoxFit.contain)),
                     Align(
-                      alignment: Alignment(0, -0.90),
+                      alignment: Alignment(0, -0.92),
                       child: Container(
                         height: 45,
                         alignment: Alignment.center,
@@ -51,13 +51,13 @@ class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
                       ),
                     ),
                     Align(
-                      alignment: Alignment(0.0, 0.2),
+                      alignment: Alignment(0.0, 0.30),
                       child: GridView.builder(
                         shrinkWrap: true,
                         padding: EdgeInsets.only(left: 35, right: 35),
                         itemCount: model.languageList.length,
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2, crossAxisSpacing: 14, mainAxisSpacing: 10, childAspectRatio: 134 / 43),
+                            crossAxisCount: 2, crossAxisSpacing: 14, mainAxisSpacing: 15, childAspectRatio: 134 / 43),
                         itemBuilder: (context, index) => AnimatedSwitcher(
                           key: ValueKey(model.languageList[index]),
                           duration: Duration(milliseconds: 200),
