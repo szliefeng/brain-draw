@@ -58,6 +58,9 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int get petEggBrokenGoSeeType => _remoteConfig.getInt("pet_egg_broken_go_see_type");
 
+  //激励里面的内推 间隔时间
+  int get internalWithinRewardedAdOffsetTime => _remoteConfig.getInt("internal_within_rewarded_ad_offset_time");
+
   Timer _timer;
 
   Random _random = Random();
@@ -92,6 +95,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "tip_to_signin_page": true,
       "time_later_hide_level_title": 8,
       "pet_egg_broken_go_see_type" : 1,
+      "internal_within_rewarded_ad_offset_time" : 10,
     });
     try {
       await _remoteConfig.fetch();

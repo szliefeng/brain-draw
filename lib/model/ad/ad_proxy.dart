@@ -23,7 +23,7 @@ Future<bool> showInterstitial(BuildContext context) async {
 
   Completer<bool> completer = Completer();
 
-  Provider.of<AdMobModel>(context, listen: false).logic.showInterstitialAd(
+  Provider.of<AdMobModel>(context, listen: false).logic.showInterstitialComposeAd(
         callback: InterstitialCallback(
           onNext: () => completer.complete(true),
           onNoAd: () => completer.complete(false),
@@ -40,7 +40,7 @@ Future<bool> showRewarded(BuildContext context) {
 
   Completer<bool> completer = Completer();
 
-  Provider.of<AdMobModel>(context, listen: false).logic.showRewardedAd(
+  Provider.of<AdMobModel>(context, listen: false).logic.showRewardedComposeAd(
         callback: RewardedCallback(
           onNext: () {
             completer.complete(true);

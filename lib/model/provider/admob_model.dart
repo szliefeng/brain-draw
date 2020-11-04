@@ -1,11 +1,15 @@
 import 'package:bestBrain/model/logic/admob_logic.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:provider/provider.dart';
 
 class AdMobModel with ChangeNotifier {
   BuildContext context;
 
   AdMobLogic logic;
+
+  RemoteConfigModel remoteConfigModel;
 
   //考虑到间隔时间，是否屏蔽广告，是否加载完成
   bool _isBanner = false; //是否显示
@@ -45,7 +49,10 @@ class AdMobModel with ChangeNotifier {
   }
 
   void setContext(BuildContext context){
-    this.context = context;
+    if(this.context == null){
+      this.context = context;
+      this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
+    }
   }
 
   Future init(bool isVip, bool isPayRemoveAd) async {

@@ -48,7 +48,7 @@ dependencies:
   flutter_ad_manager_plugin:
     git:
       url: https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git
-      ref: 1.1.1
+      ref: 1.1.2
   flutter_umplus:
     git:
       url: https://bitbucket.org/pengkr/flutter_umplus.git
@@ -90,6 +90,7 @@ dependencies:
     path: plugins/Flutter-AssetsAudioPlayer
   soundpool: ^1.1.2
   event_bus: ^1.1.1
+  connectivity: ^2.0.1
 
 dev_dependencies:
   flutter_test:
