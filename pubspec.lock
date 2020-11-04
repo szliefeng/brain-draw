@@ -313,8 +313,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "1.1.2"
-      resolved-ref: "2bfa45846c699cf59b5116f36d459f701eeb6a50"
+      ref: "1.1.3"
+      resolved-ref: b516829fbd9acad45feb57114c98213f6a551aeb
       url: "https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git"
     source: git
     version: "1.0.0"

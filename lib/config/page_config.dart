@@ -12,6 +12,7 @@ import 'package:flutter/cupertino.dart';
 
 import 'package:bestBrain/routers/application.dart';
 import 'package:bestBrain/routers/routers.dart';
+import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
 
 class PageConfig {
   factory PageConfig() => _getInstance();
@@ -135,17 +136,21 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.mainLineList}?initPage=$initPage');
   }
 
-  void popToHomePetEdit(BuildContext context){
+  Future startInternalAdPage(BuildContext context, {@required AdDetailLocal adDetailLocal}) {
+    return Application.router.navigateTo(context, '${Routes.internalAd}?adDetailLocal=${Uri.encodeComponent(json.encode(adDetailLocal.toJson()))}');
+  }
+
+  void popToHomePetEdit(BuildContext context) {
     popToHome(context);
     eventBus.fire(HomeEvent(EVENT_HOME_PET_EDIT));
   }
 
-  void popToHomePetEditEggRotate(BuildContext context){
+  void popToHomePetEditEggRotate(BuildContext context) {
     popToHome(context);
     eventBus.fire(HomeEvent(EVENT_HOME_PET_EDIT_EGG_ROTATE));
   }
 
-  void popToHomePetEditEggBroken(BuildContext context){
+  void popToHomePetEditEggBroken(BuildContext context) {
     popToHome(context);
     eventBus.fire(HomeEvent(EVENT_HOME_PET_EDIT_EGG_BROKEN));
   }

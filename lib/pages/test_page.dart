@@ -10,6 +10,8 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
+import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -212,6 +214,18 @@ class _TestPageState extends State<TestPage> {
             RaisedButton(
               onPressed: () => showEggBrokenDialog(context),
               child: Text("showEggBrokenDialog"),
+            ),
+            RaisedButton(
+              onPressed: () async{
+                var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
+                if (adDetailLocal != null) {
+                  await PageConfig.instance.startInternalAdPage(context, adDetailLocal: adDetailLocal);
+                  showToast('关闭内推，继续');
+                } else {
+                  showToast('没有内推');
+                }
+              },
+              child: Text("startInternalAdPage"),
             ),
 
             Expanded(flex: 1, child: LevelList())

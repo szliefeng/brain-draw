@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/bean/admob_bean.dart';
@@ -11,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
 
 import 'package:flutter_qxplay_plugin/flutter_qxplay_plugin.dart';
-import 'package:oktoast/oktoast.dart';
 import 'package:package_info/package_info.dart';
 
 class AdMobLogic {
@@ -177,8 +177,6 @@ class AdMobLogic {
         _updateState();
       },
       onClosed: (type, name, id) {
-        debugPrint("xushiwei --> onClosed --> type= $type name= $name");
-
         if (type == FlutterQxplayPlugin.TYPE_BANNER) {
           // _isShowBanner = false;
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
@@ -335,12 +333,11 @@ class AdMobLogic {
       _showInterstitialAd(callback);
     } else if (await _interstitialInternalReady()) {
       //显示内推
-      var detail = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
-      if (detail != null) {
+      var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
+      if (adDetailLocal != null) {
         umengEventLocale(name: "showInterstitial_success", map: {'type': 'internal'});
         _interstitialCallback = callback;
-        showToast('显示内推页面，${detail.name}，关闭时继续');
-        // await showInterialAdPage(detail);
+        await PageConfig.instance.startInternalAdPage(_model.context, adDetailLocal: adDetailLocal);
 
         _closeInterstitialAd();
 
@@ -377,12 +374,11 @@ class AdMobLogic {
       }
     } else if (await _rewardedInternalReady()) {
       //显示内推
-      var detail = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
-      if (detail != null) {
+      var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
+      if (adDetailLocal != null) {
         umengEventLocale(name: "showRewarded_success", map: {'type': 'internal'});
         _rewardedCallback = callback;
-        showToast('显示内推页面，${detail.name}，关闭时给出奖励');
-        // await showInterialAdPage(detail);
+        await PageConfig.instance.startInternalAdPage(_model.context, adDetailLocal: adDetailLocal);
         _rewardedSuccess();
 
         _delayChangeShowRewardedInternal();

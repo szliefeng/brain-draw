@@ -12,8 +12,8 @@ import 'package:bestBrain/pages/home_ball_page/home_ball_page.dart';
 import 'package:bestBrain/pages/home_detective_page/home_detective_page.dart';
 import 'package:bestBrain/pages/home_page/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';
+import 'package:bestBrain/pages/internal_ad_page/internal_ad_page.dart';
 import 'package:bestBrain/pages/jail_page/jail_page.dart';
-import 'package:bestBrain/pages/level_list_page.dart';
 import 'package:bestBrain/pages/main_line_list_page/main_line_list_page.dart';
 import 'package:bestBrain/pages/sign_in_page.dart';
 import 'package:bestBrain/pages/splash_page.dart';
@@ -23,6 +23,7 @@ import 'package:bestBrain/pages/test_detective_page.dart';
 import 'package:bestBrain/pages/test_page.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
 
 var splashHandle = Handler(handlerFunc: (context, params) => SplashPage());
 
@@ -121,3 +122,12 @@ var mainLineListHandler = Handler(
     );
   },
 );
+
+var internalAdHandler = Handler(handlerFunc: (context, params) {
+  var map = json.decode(params['adDetailLocal']?.first);
+
+  return ProviderConfig.instance.getInternalAdModel(
+    child: InternalAdPage(),
+    adDetailLocal: AdDetailLocal.fromJson(map),
+  );
+});

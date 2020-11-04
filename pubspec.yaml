@@ -48,7 +48,7 @@ dependencies:
   flutter_ad_manager_plugin:
     git:
       url: https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git
-      ref: 1.1.2
+      ref: 1.1.3
   flutter_umplus:
     git:
       url: https://bitbucket.org/pengkr/flutter_umplus.git
@@ -157,6 +157,7 @@ flutter:
     - assets/images/pet_pot_fore_1.png
     - assets/images/pet_pot_fore_3.png
     - assets/images/ic_clip.png
+    - assets/images/ic_internal_icon_bg.png
     - assets/images/ic_pet_hat_6.png
     - assets/images/pet_body_def.png
     - assets/images/ic_face.png
@@ -210,6 +211,7 @@ flutter:
     - assets/images/img_arm.png
     - assets/images/level_list_reward.png
     - assets/images/mode_select_pen.png
+    - assets/images/ic_internal_ad_tag.png
     - assets/images/game_light_num_bg.png
     - assets/images/skip_dialog_bg.png
     - assets/images/setting_right_arrow.png
@@ -262,6 +264,7 @@ flutter:
     - assets/images/game_timing_mode_end_bg.png
     - assets/images/game_complete_under_development_bg.png
     - assets/images/sign_in_success_bg.png
+    - assets/images/ic_internal_ad_bg.png
     - assets/images/ic_paper_clip.png
     - assets/images/ic_pet_def.png
     - assets/images/ic_game_ad_coin_bg.png
@@ -273,6 +276,7 @@ flutter:
     - assets/images/home_bottom_bar_detective_off.png
     - assets/images/setting_language_select_bg.png
     - assets/images/sign_in_7_day_stay_bg.png
+    - assets/images/ic_internal_install_bg.png
     - assets/images/home_bg.png
     - assets/images/home_bottom_bar_bg.png
     - assets/images/pet_egg_split1.png

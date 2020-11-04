@@ -15,6 +15,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_ball_model.dart';
 import 'package:bestBrain/model/provider/home_detective_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/internal_ad_model.dart';
 import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/provider/main_line_list_model.dart';
@@ -28,6 +29,7 @@ import 'package:bestBrain/model/provider/settings_tool_model.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
@@ -155,6 +157,15 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => MainLineListModel(initPage)),
         ChangeNotifierProvider(create: (context) => LevelListModel()),
         ChangeNotifierProvider(create: (context) => StoryListModel(context)),
+      ],
+      child: child,
+    );
+  }
+
+  getInternalAdModel({Widget child, @required AdDetailLocal adDetailLocal}) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => InternalAdModel(adDetailLocal)),
       ],
       child: child,
     );

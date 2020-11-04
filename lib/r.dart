@@ -91,6 +91,8 @@ class R {
   static final String assetsImagesPetPotFore3 = 'assets/images/pet_pot_fore_3.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_clip.png)
   static final String assetsImagesIcClip = 'assets/images/ic_clip.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_internal_icon_bg.png)
+  static final String assetsImagesIcInternalIconBg = 'assets/images/ic_internal_icon_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_hat_6.png)
   static final String assetsImagesIcPetHat6 = 'assets/images/ic_pet_hat_6.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_body_def.png)
@@ -197,6 +199,8 @@ class R {
   static final String assetsImagesLevelListReward = 'assets/images/level_list_reward.png';
   /// ![](http://127.0.0.1:1080/assets/images/mode_select_pen.png)
   static final String assetsImagesModeSelectPen = 'assets/images/mode_select_pen.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_internal_ad_tag.png)
+  static final String assetsImagesIcInternalAdTag = 'assets/images/ic_internal_ad_tag.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_light_num_bg.png)
   static final String assetsImagesGameLightNumBg = 'assets/images/game_light_num_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/skip_dialog_bg.png)
@@ -301,6 +305,8 @@ class R {
   static final String assetsImagesGameCompleteUnderDevelopmentBg = 'assets/images/game_complete_under_development_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/sign_in_success_bg.png)
   static final String assetsImagesSignInSuccessBg = 'assets/images/sign_in_success_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_internal_ad_bg.png)
+  static final String assetsImagesIcInternalAdBg = 'assets/images/ic_internal_ad_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_paper_clip.png)
   static final String assetsImagesIcPaperClip = 'assets/images/ic_paper_clip.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_def.png)
@@ -323,6 +329,8 @@ class R {
   static final String assetsImagesSettingLanguageSelectBg = 'assets/images/setting_language_select_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/sign_in_7_day_stay_bg.png)
   static final String assetsImagesSignIn7DayStayBg = 'assets/images/sign_in_7_day_stay_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_internal_install_bg.png)
+  static final String assetsImagesIcInternalInstallBg = 'assets/images/ic_internal_install_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_bg.png)
   static final String assetsImagesHomeBg = 'assets/images/home_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_bottom_bar_bg.png)
