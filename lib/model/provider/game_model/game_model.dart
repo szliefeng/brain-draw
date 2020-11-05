@@ -159,6 +159,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         normalLevelModel.loadGameProfile();
       });
     } else if (_startGameMode == storyMode) {
+      //是否是没玩过的关卡
+      isNewLevel = true;
+
       ///游戏模式
       if (level != null) {
         ///表示刚进入
