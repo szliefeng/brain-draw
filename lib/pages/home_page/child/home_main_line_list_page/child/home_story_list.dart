@@ -4,6 +4,7 @@ import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
@@ -58,7 +59,7 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
                   child: ListView.builder(
                     itemCount: gameStoryList.length,
                     physics: ClampingScrollPhysics(),
-                    padding: EdgeInsets.only(top: 10, left: 29, right: 29, bottom: 10),
+                    padding: EdgeInsets.only(top: 10, left: 29, right: 29, bottom: convertWidth(context, 30)),
                     itemBuilder: (context, index) => InkWell(
                         splashColor: Colors.transparent,
                         highlightColor: Colors.transparent,

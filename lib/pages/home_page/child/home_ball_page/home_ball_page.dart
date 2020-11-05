@@ -1,4 +1,6 @@
 import 'package:bestBrain/model/provider/home_ball_model.dart';
+import 'package:bestBrain/pages/home_page/child/home_white_bottom_bg.dart';
+import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
@@ -25,23 +27,33 @@ class _HomeBallPageState extends State<HomeBallPage> with RouteAware, RouteObser
     Provider.of<HomeBallModel>(context, listen: false).setContext(context);
 
     return HomeBallBg(
-      child: SafeArea(
-        child: Column(
-          children: <Widget>[
-            SizedBox(height: 6),
-            HomeBallTop(),
-            Expanded(
-              flex: 3,
-              child: Center(
-                child: BallCenterContainer(),
-              ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          SafeArea(
+            child: Column(
+              children: <Widget>[
+                SizedBox(height: 6),
+                HomeBallTop(),
+                Expanded(
+                  flex: 3,
+                  child: Center(
+                    child: BallCenterContainer(),
+                  ),
+                ),
+                Expanded(
+                  child: BallPlay(),
+                ),
+                SizedBox(height: convertWidth(context, 46)),
+                SizedBox(height: Device.get().isTablet ? 100 : 50),
+              ],
             ),
-            Expanded(
-              child: BallPlay(),
-            ),
-            SizedBox(height: Device.get().isTablet ? 100 : 50),
-          ],
-        ),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: HomeWhiteBottomBg(),
+          ),
+        ],
       ),
     );
   }

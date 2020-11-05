@@ -14,7 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'child/home_ball_page/home_ball_page.dart';
-import 'child/home_bottom.dart';
+import 'child/home_bottom_tab.dart';
+import 'child/home_index_stack.dart';
 import 'child/home_main_line_list_page/main_line_list_page.dart';
 
 class HomePage extends StatefulWidget {
@@ -56,22 +57,13 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
           resizeToAvoidBottomPadding: false,
           backgroundColor: Colors.white,
           body: Stack(
-            alignment: Alignment.center,
             fit: StackFit.expand,
             children: <Widget>[
-              IndexedStack(
-                index: 0,
-                children: <Widget>[
-                  HomePetPage(),
-                  HomeMainLineListPage(),
-                  HomeBallPage(),
-                  HomeDetectivePage(),
-                ],
-              ),
+              HomeIndexStack(),
 
               Align(
                 alignment: Alignment.bottomCenter,
-                child: HomeBottom(),
+                child: HomeBottomTab(),
               ),
 
               /// test

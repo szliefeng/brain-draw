@@ -1,0 +1,154 @@
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/widgets/tmp_admob_banner.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class HomeBottomTab extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return HomePetSlideAnim(
+      tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, 1)),
+      child: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: <Widget>[
+                _FirstTab(),
+                _TabMainLine(),
+                _TabDetective(),
+                _TabBall(),
+              ],
+            ),
+            SizedBox(height: convertTableWidth(context, 9)),
+            TmpAdMobBanner(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _FirstTab extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<PetModel, bool>(
+      builder: (_, isComplete, child) => isComplete == true ? _TabPet() : _TabEgg(),
+      selector: (_, model) => model.isComplete,
+    );
+  }
+}
+
+class _TabEgg extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<HomeModel, bool>(
+      builder: (_, selected, child) => _TabItem(
+        image: selected ? R.assetsImagesTabHomeEggTrue : R.assetsImagesTabHomeEggFalse,
+        text: S.of(context).pet,
+        page: 0,
+      ),
+      selector: (_, model) => model.page == 0,
+    );
+  }
+}
+
+class _TabPet extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<HomeModel, bool>(
+      builder: (_, selected, child) => _TabItem(
+        image: selected ? R.assetsImagesTabHomePetTrue : R.assetsImagesTabHomePetFalse,
+        text: S.of(context).pet_duck,
+        page: 0,
+      ),
+      selector: (_, model) => model.page == 0,
+    );
+  }
+}
+
+class _TabMainLine extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<HomeModel, bool>(
+      builder: (_, selected, child) => _TabItem(
+        image: selected ? R.assetsImagesTabHomeMainLineTrue : R.assetsImagesTabHomeMainLineFalse,
+        text: S.of(context).mainLine,
+        page: 1,
+      ),
+      selector: (_, model) => model.page == 1,
+    );
+  }
+}
+
+class _TabDetective extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<HomeModel, bool>(
+      builder: (_, selected, child) => _TabItem(
+        image: selected ? R.assetsImagesTabHomeDetectiveTrue : R.assetsImagesTabHomeDetectiveFalse,
+        text: S.of(context).detective,
+        page: 2,
+      ),
+      selector: (_, model) => model.page == 2,
+    );
+  }
+}
+
+class _TabBall extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<HomeModel, bool>(
+      builder: (_, selected, child) => _TabItem(
+        image: selected ? R.assetsImagesTabHomeBallTrue : R.assetsImagesTabHomeBallFalse,
+        text: S.of(context).ball,
+        page: 3,
+      ),
+      selector: (_, model) => model.page == 3,
+    );
+  }
+}
+
+class _TabItem extends StatelessWidget {
+  final String image;
+  final String text;
+  final int page;
+
+  _TabItem({this.image, this.text, this.page, Key key}) : super(key: ValueKey(image));
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      highlightColor: Colors.transparent,
+      splashColor: Colors.transparent,
+      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onChangePage(page),
+      child: Container(
+        width: convertWidth(context, 72),
+        height: convertTableWidth(context, 69),
+        decoration: BoxDecoration(
+          image: DecorationImage(image: AssetImage(image)),
+        ),
+        alignment: Alignment.bottomCenter,
+        child: Container(
+          height: convertTableWidth(context, 26),
+          alignment: Alignment.center,
+          child: OverflowBox(
+            maxHeight: convertTableWidth(context, 40),
+            maxWidth: convertWidth(context, 100),
+            child: Text(
+              text,
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+              maxLines: 1,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

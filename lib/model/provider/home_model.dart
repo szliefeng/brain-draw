@@ -18,6 +18,8 @@ class HomeModel extends ChangeNotifier {
 
   AnimationController eggController;
 
+  int page = 0;
+
   HomeModel() {
     logic = HomeLogic(this);
   }

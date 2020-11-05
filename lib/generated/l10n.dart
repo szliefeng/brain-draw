@@ -2024,6 +2024,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Pet`
+  String get pet {
+    return Intl.message(
+      'Pet',
+      name: 'pet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pet duck`
+  String get pet_duck {
+    return Intl.message(
+      'Pet duck',
+      name: 'pet_duck',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

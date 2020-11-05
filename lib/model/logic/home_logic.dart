@@ -113,6 +113,13 @@ class HomeLogic {
     _model.isShowPetContinue = false;
   }
 
+  void onChangePage(int page){
+    if(_model.page == page) return;
+
+    _model.page = page;
+    _model.refresh();
+  }
+
   Future<bool> onWillPop() async {
     if (_model.isPetEditPage) {
       onExitPet();

@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/provider/home_detective_model.dart';
+import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
@@ -42,6 +43,7 @@ class _HomeDetectivePageState extends State<HomeDetectivePage> with RouteAware, 
               Expanded(
                 child: HomeDetectiveGo(),
               ),
+              SizedBox(height: convertWidth(context, 46)),
               SizedBox(height: Device.get().isTablet ? 100 : 50),
             ],
           ),

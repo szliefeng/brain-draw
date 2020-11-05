@@ -112,9 +112,13 @@ flutter:
     # assets-generator-begin
     # assets/images/*
     - assets/images/ic_pet_hat_3.png
+    - assets/images/tab_home_pet_true.png
     - assets/images/brush_1.png
+    - assets/images/tab_home_egg_true.png
+    - assets/images/tab_home_egg_false.png
     - assets/images/brush_equipment_pic.png
     - assets/images/tutorial_story_yes_bg.png
+    - assets/images/tab_home_pet_false.png
     - assets/images/game_complete_start_again.png
     - assets/images/pet_pot_def.png
     - assets/images/level_list_ban_bg.png
@@ -130,6 +134,7 @@ flutter:
     - assets/images/brush_2.png
     - assets/images/game_back.png
     - assets/images/game_top_bar_life_progress.png
+    - assets/images/tab_home_main_line_true.png
     - assets/images/brush_3.png
     - assets/images/sign_in_7_day_signin_bg.png
     - assets/images/level_list_mark.png
@@ -165,9 +170,8 @@ flutter:
     - assets/images/answer_area_tip_dialog_bg.png
     - assets/images/brush_4.png
     - assets/images/tutorial_feature.png
-    - assets/images/home_bottom_bar_main_line_off.png
+    - assets/images/tab_home_main_line_false.png
     - assets/images/ic_close.png
-    - assets/images/home_detective.png
     - assets/images/ic_area_not_limit.png
     - assets/images/brush_5.png
     - assets/images/home_brain_draw.png
@@ -221,7 +225,6 @@ flutter:
     - assets/images/mode_select_robot.png
     - assets/images/pet_arm_1.png
     - assets/images/reward_label_bg.png
-    - assets/images/home_bottom_bar_main_line_on.png
     - assets/images/game_complete_under_development.png
     - assets/images/pet_pot_4.png
     - assets/images/ic_notification_egg_split2.png
@@ -237,7 +240,6 @@ flutter:
     - assets/images/home_detective_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
-    - assets/images/home_ball.png
     - assets/images/pet_arm_2.png
     - assets/images/ic_notification_egg_split3.png
     - assets/images/pet_pot_5.png
@@ -246,10 +248,9 @@ flutter:
     - assets/images/ball_item_lock_bg.png
     - assets/images/pet_hat_6.png
     - assets/images/detective_restart.png
-    - assets/images/home_play_list.png
-    - assets/images/home_bottom_bar_developing.png
     - assets/images/ic_light_bg.png
     - assets/images/ic_coin_normal_bg.png
+    - assets/images/tab_home_ball_false.png
     - assets/images/reward_label_light.png
     - assets/images/pass_all_ok.png
     - assets/images/setting_vibration.png
@@ -273,7 +274,6 @@ flutter:
     - assets/images/pet_hat_4.png
     - assets/images/store_remove_ad.png
     - assets/images/sign_in_lock.png
-    - assets/images/home_bottom_bar_detective_off.png
     - assets/images/setting_language_select_bg.png
     - assets/images/sign_in_7_day_stay_bg.png
     - assets/images/ic_internal_install_bg.png
@@ -284,16 +284,15 @@ flutter:
     - assets/images/home_store.png
     - assets/images/brush_has_equipment_bg.png
     - assets/images/ic_game_coin.png
-    - assets/images/home_bottom_bar_detective_on.png
     - assets/images/game_top_bar_setting.png
     - assets/images/prompt_dialog_no_ad_bg.png
-    - assets/images/home_bottom_bar_balls_off.png
     - assets/images/setting_language_unselect_bg.png
     - assets/images/pet_hat_1.png
     - assets/images/sign_in_7_stay_gift.png
     - assets/images/ic_hide.png
     - assets/images/game_setting_vibration_on.png
     - assets/images/store_light_pic.png
+    - assets/images/tab_home_ball_true.png
     - assets/images/ic_pet_level_progress_bg.png
     - assets/images/ic_approved.png
     - assets/images/story_end_select_bg.png
@@ -329,6 +328,7 @@ flutter:
     - assets/images/pet_face_1.png
     - assets/images/brush_9.png
     - assets/images/ic_pet_pot_5.png
+    - assets/images/tab_home_detective_true.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
     - assets/images/game_timing_mode_bg.png
@@ -338,7 +338,6 @@ flutter:
     - assets/images/ic_pet_arm_2.png
     - assets/images/remove_ad_trash.png
     - assets/images/again_play_bg.png
-    - assets/images/home_bottom_bar_balls_on.png
     - assets/images/setting_bg.png
     - assets/images/time_up_bg.png
     - assets/images/pet_face_3.png
@@ -385,6 +384,7 @@ flutter:
     - assets/images/store_ad_free.png
     - assets/images/ic_pet_face_3.png
     - assets/images/ic_selected.png
+    - assets/images/tab_home_detective_false.png
     - assets/images/ic_pet_face_2.png
     - assets/images/remove_ad_close.png
     - assets/images/coins_not_enough_close.png

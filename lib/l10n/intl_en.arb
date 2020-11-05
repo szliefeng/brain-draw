@@ -197,5 +197,7 @@
   "iCanHelpYouAfterBirth": "I can help you after birth",
   "egg_broken_no": "No",
   "pet_continue": "Do you want to continue to challenge?",
-  "new_mode_challenge": "New mode challenge"
+  "new_mode_challenge": "New mode challenge",
+  "pet": "Pet",
+  "pet_duck": "Pet duck"
 }

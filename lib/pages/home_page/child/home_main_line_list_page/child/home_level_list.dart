@@ -2,6 +2,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -67,7 +68,7 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
             itemCount: gameNormalList.length,
             physics: ClampingScrollPhysics(),
             controller: _controller,
-            padding: EdgeInsets.only(left: 27, right: 16, top: 10, bottom: 10),
+            padding: EdgeInsets.only(left: 27, right: 16, top: 10, bottom: convertWidth(context, 80)),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 13, childAspectRatio: 100 / 86),
             itemBuilder: (context, index) => LevelItem(index),
           ),
