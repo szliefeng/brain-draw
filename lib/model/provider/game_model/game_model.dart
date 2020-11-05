@@ -90,6 +90,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   BallsLevelModel ballsLevelModel;
 
+  //是否是 没玩过的关卡
+  bool isNewLevel = false;
+
   GameModel(this.context, {int selectLevel, int gameMode, int startGameMode}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
@@ -134,6 +137,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         _customsPass ++;
         hintCount = await GameHelper.getLightBulbCount();
       }
+
+      //是否是没玩过的关卡
+      isNewLevel = _customsPass >= custom;
+
       var data = gameNormalList[_customsPass];
 
       if(data is GameBallsBean){
@@ -179,12 +186,17 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       });
     } else if (_startGameMode == ballsMode) {
       var sp = await SpUtil.instance;
+      var custom = sp.getInt(SharedPreferencesKeys.ballCustomsPass) ?? 0;
+
       ///普通模式
       if (level != null) {
         _customsPass = level;
       } else {
-        _customsPass = sp.getInt(SharedPreferencesKeys.ballCustomsPass) ?? 0;
+        _customsPass = custom;
       }
+
+      //是否是没玩过的关卡
+      isNewLevel = _customsPass >= custom;
 
       _loadBalls(gameBallList[_customsPass]);
     }

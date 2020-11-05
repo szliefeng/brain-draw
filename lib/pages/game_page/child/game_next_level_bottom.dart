@@ -14,11 +14,15 @@ import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
 class GameNextLevelBottom extends StatelessWidget {
+  final bool isNewLevel;
+
+  GameNextLevelBottom(this.isNewLevel);
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => GameNextLevelCoinModel()),
+        ChangeNotifierProvider(create: (_) => GameNextLevelCoinModel(isNewLevel)),
       ],
       child: _GameNextLevelBottom(),
     );

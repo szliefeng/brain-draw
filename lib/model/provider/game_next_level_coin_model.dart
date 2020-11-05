@@ -19,8 +19,12 @@ class GameNextLevelCoinModel with ChangeNotifier {
 
   bool showAdButton = true;
 
-  GameNextLevelCoinModel() {
+  final bool isNewLevel;
+
+  GameNextLevelCoinModel(this.isNewLevel) {
     logic = GameNextLevelCoinLogic(this);
+
+    coin = isNewLevel ? 5 : 2;
   }
 
   void setContext(BuildContext context) async {
