@@ -5,7 +5,7 @@ import 'child/home_pet.dart';
 import 'child/home_pet_bg.dart';
 import 'child/home_pet_tap.dart';
 import 'child/home_push_ad.dart';
-import 'child/home_top.dart';
+import 'child/home_pet_top.dart';
 import 'child/pet_edit_back.dart';
 
 class HomePetPage extends StatelessWidget {
@@ -33,7 +33,7 @@ class HomePetPage extends StatelessWidget {
 
         Align(
           alignment: Alignment.topCenter,
-          child: HomeTop(),
+          child: HomePetTop(),
         ),
         Align(
           alignment: Alignment.topLeft,

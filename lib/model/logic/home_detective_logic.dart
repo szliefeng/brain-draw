@@ -127,32 +127,4 @@ class HomeDetectiveLogic {
 
     PageConfig.instance.startDetectivePage(_model.context, level: _customsPass);
   }
-
-  void onPen() {
-    umengEvent(name: "home_detective_click_pen_list");
-    FeedbackUtil.click();
-
-    PageConfig.instance.startBrushListPage(_model.context);
-  }
-
-  void onSignIn() {
-    umengEvent(name: "home_detective_click_sign_in");
-    FeedbackUtil.click();
-
-    PageConfig.instance.startSignInPage(_model.context);
-  }
-
-  void onStore() {
-    umengEvent(name: "home_detective_click_store_page");
-    FeedbackUtil.click();
-
-    _model.globalModel.isGameToStore = false;
-    PageConfig.instance.startStorePage(_model.context);
-  }
-
-  void onBack(){
-    FeedbackUtil.click();
-
-    Navigator.pop(_model.context);
-  }
 }

@@ -6,10 +6,10 @@ import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 
+import '../home_top.dart';
 import 'child/ball_center_container.dart';
 import 'child/ball_play.dart';
 import 'child/home_ball_bg.dart';
-import 'child/home_ball_top.dart';
 
 class HomeBallPage extends StatefulWidget {
   @override
@@ -34,7 +34,7 @@ class _HomeBallPageState extends State<HomeBallPage> with RouteAware, RouteObser
             child: Column(
               children: <Widget>[
                 SizedBox(height: 6),
-                HomeBallTop(),
+                HomeTop(),
                 Expanded(
                   flex: 3,
                   child: Center(

@@ -1,19 +1,19 @@
-import 'package:bestBrain/model/provider/home_ball_model.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class HomeBallTop extends StatelessWidget {
+class HomeTop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 43,
+      height: 44,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           SizedBox(width: 10.5),
-          _Back(),
+          _Settings(),
           Expanded(child: Container()),
           _Pen(),
           SizedBox(width: 11.5),
@@ -31,7 +31,7 @@ class _Pen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClickScaleWidget(
-      onTap: () => Provider.of<HomeBallModel>(context, listen: false).logic.onPen(),
+      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onPen(),
       scale: 0.9,
       width: 38,
       height: 37,
@@ -44,7 +44,7 @@ class _SignIn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClickScaleWidget(
-      onTap: () => Provider.of<HomeBallModel>(context, listen: false).logic.onSignIn(),
+      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onSignIn(),
       scale: 0.9,
       width: 38,
       height: 37,
@@ -57,7 +57,7 @@ class _Store extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClickScaleWidget(
-      onTap: () => Provider.of<HomeBallModel>(context, listen: false).logic.onStore(),
+      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onStore(),
       scale: 0.9,
       width: 38,
       height: 37,
@@ -66,17 +66,15 @@ class _Store extends StatelessWidget {
   }
 }
 
-class _Back extends StatelessWidget {
+class _Settings extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
-      onTap: () => Provider.of<HomeBallModel>(context, listen: false).logic.onBack(),
-      child: Image.asset(
-        R.assetsImagesIcBack,
-        width: 43,
-      ),
+    return ClickScaleWidget(
+      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onSettings(),
+      scale: 0.9,
+      width: 44,
+      height: 44,
+      child: Image.asset(R.assetsImagesHomeSetting),
     );
   }
 }

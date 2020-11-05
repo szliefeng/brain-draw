@@ -7,7 +7,7 @@ import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class HomeTop extends StatelessWidget {
+class HomePetTop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -19,7 +19,7 @@ class HomeTop extends StatelessWidget {
             child: HomePetSlideAnim(
               tween: Tween<Offset>(begin: Offset.zero, end: Offset(-1, 0)),
               child: Container(
-                margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6.5, left: 10.5),
+                margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6, left: 10.5),
                 child: _Settings(),
               ),
             ),

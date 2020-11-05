@@ -5,10 +5,10 @@ import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 
+import '../home_top.dart';
 import 'child/home_detective_bg.dart';
 import 'child/home_detective_content.dart';
 import 'child/home_detective_go.dart';
-import 'child/home_detective_top.dart';
 
 class HomeDetectivePage extends StatefulWidget {
   @override
@@ -33,7 +33,7 @@ class _HomeDetectivePageState extends State<HomeDetectivePage> with RouteAware, 
           child: Column(
             children: <Widget>[
               SizedBox(height: 6),
-              HomeDetectiveTop(),
+              HomeTop(),
               Expanded(
                 flex: 3,
                 child: Center(
