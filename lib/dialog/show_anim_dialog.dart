@@ -7,6 +7,7 @@ enum DialogAnimType {
   inFromBottom,
   fadeIn,
   scale,
+  scaleReverseFade,
 }
 
 Future<T> showAnimDialog<T>({
@@ -22,11 +23,12 @@ Future<T> showAnimDialog<T>({
       Widget child,
   WidgetBuilder builder,
   DialogAnimType animType = DialogAnimType.fadeIn,
-  Curve  curve = Curves.easeIn,
-  Curve reverseCurve = Curves.easeOut,
+  Curve curve = Curves.ease,
+  Curve reverseCurve = Curves.ease,
   Duration transitionDuration = const Duration(milliseconds: 250),
+  Duration reverseTransitionDuration,
   bool safe = true,
-  Alignment alignment = Alignment.center
+  Alignment alignment = Alignment.center,
 }) {
   assert(child == null || builder == null);
   assert(debugCheckHasMaterialLocalizations(context));
@@ -44,7 +46,7 @@ Future<T> showAnimDialog<T>({
         return theme != null ? Theme(data: theme, child: pageChild) : pageChild;
       });
 
-      if(safe) return SafeArea(child: widget);
+      if (safe) return SafeArea(child: widget);
 
       return widget;
     },
@@ -52,12 +54,13 @@ Future<T> showAnimDialog<T>({
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: barrierColor,
     transitionDuration: transitionDuration,
-    transitionBuilder: (context, animation, secondaryAnimation, child) => _getAnim(context, animation, secondaryAnimation, child, animType, curve, reverseCurve,alignment),
+    reverseTransitionDuration: reverseTransitionDuration ?? transitionDuration,
+    transitionBuilder: (context, animation, secondaryAnimation, child) => _getAnim(context, animation, secondaryAnimation, child, animType, curve, reverseCurve, alignment),
     settings: RouteSettings(name: routeName),
   );
 }
 
-Widget _getAnim(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child, DialogAnimType animType, Curve curve, Curve reverseCurve,Alignment alignment) {
+Widget _getAnim(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child, DialogAnimType animType, Curve curve, Curve reverseCurve, Alignment alignment) {
   Widget _widget;
 
   switch (animType) {
@@ -111,6 +114,36 @@ Widget _getAnim(BuildContext context, Animation<double> animation, Animation<dou
         child: child,
       );
       break;
+    case DialogAnimType.scaleReverseFade:
+      if (animation.status == AnimationStatus.reverse) {
+        _widget = FadeTransition(
+          opacity: CurvedAnimation(
+            parent: animation,
+            curve: curve,
+            reverseCurve: reverseCurve,
+          ),
+          child: ScaleTransition(
+            alignment: alignment,
+            scale: CurvedAnimation(
+              parent: animation,
+              curve: curve,
+              reverseCurve: reverseCurve,
+            ).drive(Tween<double>(begin: 0.95, end: 1.0)),
+            child: child,
+          ),
+        );
+      } else {
+        _widget = ScaleTransition(
+          alignment: alignment,
+          scale: CurvedAnimation(
+            parent: animation,
+            curve: curve,
+            reverseCurve: reverseCurve,
+          ),
+          child: child,
+        );
+      }
+      break;
   }
 
   return _widget ??
@@ -131,6 +164,7 @@ Future<T> _showGeneralDialog<T>({
   String barrierLabel,
   Color barrierColor,
   Duration transitionDuration,
+  Duration reverseTransitionDuration,
   RouteTransitionsBuilder transitionBuilder,
   RouteSettings settings,
 }) {
@@ -142,6 +176,7 @@ Future<T> _showGeneralDialog<T>({
       barrierLabel: barrierLabel,
       barrierColor: barrierColor,
       transitionDuration: transitionDuration,
+      reverseTransitionDuration: reverseTransitionDuration,
       transitionBuilder: transitionBuilder,
       settings: settings));
 }
@@ -153,6 +188,7 @@ class _DialogRoute<T> extends PopupRoute<T> {
     String barrierLabel,
     Color barrierColor = const Color(0x80000000),
     Duration transitionDuration = const Duration(milliseconds: 200),
+    Duration reverseTransitionDuration = const Duration(milliseconds: 200),
     RouteTransitionsBuilder transitionBuilder,
     RouteSettings settings,
   })  : assert(barrierDismissible != null),
@@ -161,6 +197,7 @@ class _DialogRoute<T> extends PopupRoute<T> {
         _barrierLabel = barrierLabel,
         _barrierColor = barrierColor,
         _transitionDuration = transitionDuration,
+        _reverseTransitionDuration = reverseTransitionDuration,
         _transitionBuilder = transitionBuilder,
         super(settings: settings);
 
@@ -180,7 +217,13 @@ class _DialogRoute<T> extends PopupRoute<T> {
 
   @override
   Duration get transitionDuration => _transitionDuration;
+
+  @override
+  Duration get reverseTransitionDuration => _reverseTransitionDuration;
+
   final Duration _transitionDuration;
+
+  final Duration _reverseTransitionDuration;
 
   final RouteTransitionsBuilder _transitionBuilder;
 

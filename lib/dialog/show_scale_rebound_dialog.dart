@@ -12,10 +12,11 @@ Future showScaleReboundDialog({
   return showAnimDialog(
     context: context,
     routeName: routeName,
-    animType: DialogAnimType.scale,
-    curve: rebound,
     alignment: alignment,
-    transitionDuration: const Duration(milliseconds: 250),
+    animType: DialogAnimType.scaleReverseFade,
+    curve: const ElasticOutCurve(1.2),
+    transitionDuration: const Duration(milliseconds: 400),
+    reverseTransitionDuration: const Duration(milliseconds: 200),
     builder: builder,
   );
 }
