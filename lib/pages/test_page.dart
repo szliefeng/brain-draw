@@ -144,16 +144,36 @@ class _TestPageState extends State<TestPage> {
                     child: Text("showRewardSuccessDialog  light: 1"),
                   ),
                   RaisedButton(
-                    onPressed: () async {
-                      NotificationConfig.instance.showEggSplit1(context);
-                      // NotificationConfig.instance.showEggSplit2(context);
-                      // NotificationConfig.instance.showEggSplit3(context);
-                      // NotificationConfig.instance.showPet(context);
-                      // NotificationConfig.instance.showPetHelp(context, level: 3);
-                      // NotificationConfig.instance.showPetHelp(context, level: 6);
-                      // NotificationConfig.instance.showPetHelp(context, level: 8);
-                    },
-                    child: Text("showNotification EggSplit1"),
+                    onPressed: () => NotificationConfig.instance.showEggSplit1(context),
+                    child: Text("showEggSplit1"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showEggSplit2(context),
+                    child: Text("showEggSplit2"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showEggSplit3(context),
+                    child: Text("showEggSplit3"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showPet(context),
+                    child: Text("showPet"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showPetHelp(context, level: 3),
+                    child: Text("showPetHelp 3"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showTutorialBall(context),
+                    child: Text("showTutorialBall"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showTutorialDetective(context),
+                    child: Text("showTutorialDetective"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showTutorialStory(context),
+                    child: Text("showTutorialStory"),
                   ),
                   RaisedButton(
                     onPressed: () => PageConfig.instance.startTestBallsPage(context),

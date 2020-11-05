@@ -1,13 +1,14 @@
 import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
+import 'package:flutter/cupertino.dart';
 
 class NormalLevelModel {
   GameModel _model;
@@ -86,16 +87,38 @@ class NormalLevelModel {
   ///是否通过所有关卡
   bool get isAllPassCustoms => _model.customsPass >= gameNormalList.length - 1;
 
-  Future _showNotification() async{
+  Future _showNotification() async {
     //过关时，刷新宠物等级
-    var isShowPetNotification = await _model.petModel.logic.updateLevel(_model.customsPass + 1);
-    if (!isShowPetNotification) {
-      //过关时显示引导
-      var isShowTutorial = await NotificationConfig.instance.showTutorial(_model.context, _model);
-      if(!isShowTutorial){
-        //显示超过多少的标签
-        _model.gameLevelTitleModel.showMoreThanLabel(_model.customsPass);
-      }
+    if (await _model.petModel.logic.updateLevel(_model.customsPass + 1)) return;
+
+    if (_model.customsPass + 1 >= int.tryParse(_model.remoteConfigModel.tutorialBall[0]) &&
+        _model.remoteConfigModel.tutorialBall[1] == "true" &&
+        !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialBall)) {
+      //引导球球
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialBall);
+      NotificationConfig.instance.showTutorialBall(_model.context);
+      return;
     }
+
+    if (_model.customsPass + 1 >= int.tryParse(_model.remoteConfigModel.tutorialFeature[0]) &&
+        _model.remoteConfigModel.tutorialFeature[1] == "true" &&
+        !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialFeature)) {
+      //引导大侦探
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialFeature);
+      NotificationConfig.instance.showTutorialDetective(_model.context);
+      return;
+    }
+
+    if (_model.customsPass + 1 >= int.tryParse(_model.remoteConfigModel.tutorialStory[0]) &&
+        _model.remoteConfigModel.tutorialStory[1] == "true" &&
+        !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStory)) {
+      //引导剧情
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialStory);
+      NotificationConfig.instance.showTutorialStory(_model.context);
+      return;
+    }
+
+    //显示超过多少的标签
+    if (await _model.gameLevelTitleModel.showMoreThanLabel(_model.customsPass)) return;
   }
 }

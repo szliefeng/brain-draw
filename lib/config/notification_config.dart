@@ -43,7 +43,13 @@ class NotificationConfig {
   }
 
   void showPet(BuildContext context) {
-    showNormalNotification(context, umengKey: 'pet', image: R.assetsImagesIcNotificationPet, text: S.of(context).notification_pets, onTapNotification: (ctx) => PageConfig.instance.popToHomePetEdit(ctx));
+    showNormalNotification(
+      context,
+      umengKey: 'pet',
+      image: R.assetsImagesIcNotificationPet,
+      text: S.of(context).notification_pets,
+      onTapNotification: (ctx) => PageConfig.instance.popToHomePetEdit(ctx),
+    );
   }
 
   void showPetHelp(BuildContext context, {@required int level}) {
@@ -59,66 +65,52 @@ class NotificationConfig {
       return;
     }
 
-    showNormalNotification(context, umengKey: 'pet_help', umengMap: {'level': '$level'}, image: image, text: S.of(context).iCanHelpYouAfterBirth, onTapNotification: (ctx) => PageConfig.instance.popToHomePetEditEggRotate(ctx));
+    showNormalNotification(
+      context,
+      umengKey: 'pet_help',
+      umengMap: {'level': '$level'},
+      image: image,
+      text: S.of(context).iCanHelpYouAfterBirth,
+      onTapNotification: (ctx) => PageConfig.instance.popToHomePetEditEggRotate(ctx),
+    );
   }
 
-  Future<bool> showTutorial(BuildContext context, GameModel model)async {
-    if (model.gameMode == normalMode) {
-      return await NotificationConfig.instance._showTutorialNotification(context, model, level: model.customsPass + 1);
-    }
-    return false;
-  }
-
-  Future<bool> _showTutorialNotification(BuildContext context, GameModel model, {@required int level}) async {
-    String image;
-    String text;
-    String umengKey;
-    OnTapNotification onTap;
-    String spKey;
-    var remoteModel = model.remoteConfigModel;
-
-    bool isShow = false;
-
-    if (level >= int.tryParse(remoteModel.tutorialBall[0]) && remoteModel.tutorialBall[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialBall)) {
-      image = R.assetsImagesTutorialBall;
-      text = S.of(context).new_mode_challenge;
-      umengKey = "tutorial_ball";
-      onTap = (ctx) {
-        FeedbackUtil.click();
+  void showTutorialBall(BuildContext context) {
+    showNormalNotification(
+      context,
+      umengKey: 'tutorial_ball',
+      image: R.assetsImagesTutorialBall,
+      text: S.of(context).new_mode_challenge,
+      onTapNotification: (ctx) {
         PageConfig.instance.popToHome(ctx);
         PageConfig.instance.startHomeBallPage(ctx);
-      };
-      spKey = SharedPreferencesKeys.showTutorialBall;
-    }
-    if (level >= int.tryParse(remoteModel.tutorialFeature[0]) && remoteModel.tutorialFeature[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialFeature)) {
-      image = R.assetsImagesTutorialFeature;
-      text = S.of(context).new_mode_challenge;
-      umengKey = "tutorial_feature";
-      onTap = (ctx) {
-        FeedbackUtil.click();
+      },
+    );
+  }
+
+  void showTutorialDetective(BuildContext context) {
+    showNormalNotification(
+      context,
+      umengKey: 'tutorial_feature',
+      image: R.assetsImagesTutorialFeature,
+      text: S.of(context).new_mode_challenge,
+      onTapNotification: (ctx) {
         PageConfig.instance.popToHome(ctx);
         PageConfig.instance.startHomeDetectivePage(ctx);
-      };
-      spKey = SharedPreferencesKeys.showTutorialFeature;
-    }
-    if (level >= int.tryParse(remoteModel.tutorialStory[0]) && remoteModel.tutorialStory[1] == "true" && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStory)) {
-      image = R.assetsImagesTutorialStory;
-      text = S.of(context).new_mode_challenge;
-      umengKey = "tutorial_story";
-      onTap = (ctx) {
-        FeedbackUtil.click();
+      },
+    );
+  }
+
+  void showTutorialStory(BuildContext context) {
+    showNormalNotification(
+      context,
+      umengKey: 'tutorial_story',
+      image: R.assetsImagesTutorialStory,
+      text: S.of(context).new_mode_challenge,
+      onTapNotification: (ctx) {
         PageConfig.instance.popToHome(ctx);
         PageConfig.instance.startMainLineListPage(ctx, initPage: 1);
-      };
-      spKey = SharedPreferencesKeys.showTutorialStory;
-    }
-
-    if(spKey != null){
-      isShow = true;
-      AdjustHelper.setOnlyOnceSp(spKey);
-      showNormalNotification(model.context, umengKey: umengKey, image: image, text: text, onTapNotification: onTap);
-    }
-
-    return isShow;
+      },
+    );
   }
 }

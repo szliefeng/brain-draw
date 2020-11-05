@@ -78,7 +78,7 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   ///显示超过多少的标签
-  void showMoreThanLabel(int customsPass) async {
+  Future<bool> showMoreThanLabel(int customsPass) async {
     ///弹出超过多少比例的标签
     if (levelPlayerData.containsKey(customsPass + 1) &&
         !await AdjustHelper.onlyOnceSp("more_than_${customsPass + 1}")) {
@@ -89,7 +89,9 @@ class GameLevelTitleModel extends ChangeNotifier {
       });
       AdjustHelper.setOnlyOnceSp("more_than_${customsPass + 1}");
       notifyListeners();
+      return true;
     }
+    return false;
   }
 
   void cancelErrorAnswerTimer() {

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/material.dart';
 
 typedef OnTapNotification = void Function(BuildContext context);
@@ -101,6 +102,7 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
           onTap: () {
+            FeedbackUtil.click();
             _onDismiss();
             widget.onTapNotification?.call(context);
           },
