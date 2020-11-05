@@ -15,10 +15,11 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_ball_model.dart';
 import 'package:bestBrain/model/provider/home_detective_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/internal_ad_model.dart';
 import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
-import 'package:bestBrain/model/provider/main_line_list_model.dart';
+import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
@@ -71,6 +72,12 @@ class ProviderConfig {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => HomeModel()),
+        ChangeNotifierProvider(create: (_) => HomePetModel()),
+        ChangeNotifierProvider(create: (_) => HomeBallModel()),
+        ChangeNotifierProvider(create: (_) => HomeDetectiveModel()),
+        ChangeNotifierProvider(create: (_) => HomeMainLineListModel()),
+        ChangeNotifierProvider(create: (_) => LevelListModel()),
+        ChangeNotifierProvider(create: (context) => StoryListModel(context)),
       ],
       child: child,
     );
@@ -128,35 +135,6 @@ class ProviderConfig {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => JailModel(peopleSvgPath, tag)),
-      ],
-      child: child,
-    );
-  }
-
-  getHomeBallModel({Widget child}) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => HomeBallModel()),
-      ],
-      child: child,
-    );
-  }
-
-  getHomeDetectiveModel({Widget child}) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => HomeDetectiveModel()),
-      ],
-      child: child,
-    );
-  }
-
-  getMainLineListModel({Widget child, int initPage = 0}) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => MainLineListModel(initPage)),
-        ChangeNotifierProvider(create: (context) => LevelListModel()),
-        ChangeNotifierProvider(create: (context) => StoryListModel(context)),
       ],
       child: child,
     );

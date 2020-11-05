@@ -124,17 +124,11 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.testDetective}');
   }
 
-  Future startHomeBallPage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.homeBall}');
-  }
+  Future startHomeBallPage(BuildContext context) {}
 
-  Future startHomeDetectivePage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.homeDetective}');
-  }
+  Future startHomeDetectivePage(BuildContext context) {}
 
-  Future startMainLineListPage(BuildContext context, {int initPage = 0}) {
-    return Application.router.navigateTo(context, '${Routes.mainLineList}?initPage=$initPage');
-  }
+  Future startMainLineListPage(BuildContext context, {int initPage = 0}) {}
 
   Future startInternalAdPage(BuildContext context, {@required AdDetailLocal adDetailLocal, int seconds = -1}) {
     return Application.router.navigateTo(context, '${Routes.internalAd}?adDetailLocal=${Uri.encodeComponent(json.encode(adDetailLocal.toJson()))}&&seconds=$seconds');

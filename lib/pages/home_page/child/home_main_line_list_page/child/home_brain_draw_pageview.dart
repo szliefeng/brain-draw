@@ -1,5 +1,5 @@
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/provider/main_line_list_model.dart';
+import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -13,13 +13,7 @@ class HomeBrainDrawPageView extends StatefulWidget {
 }
 
 class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
-  PageController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = PageController(initialPage: Provider.of<MainLineListModel>(context, listen: false).initPage);
-  }
+  final PageController _controller = PageController();
 
   @override
   void dispose() {
@@ -128,18 +122,12 @@ class __HomeTopBarWidgetState extends State<_HomeTopBarWidget> {
               widget.text,
               maxLines: 1,
               overflow: TextOverflow.visible,
-              style: TextStyle(
-                  fontSize: 24,
-                  color: Colors.black.withOpacity(_value < 0.4 ? 0.4 : _value),
-                  fontWeight: FontWeight.w900),
+              style: TextStyle(fontSize: 24, color: Colors.black.withOpacity(_value < 0.4 ? 0.4 : _value), fontWeight: FontWeight.w900),
             ),
           ),
           SizedBox(height: 3),
           widget.index == 0
-              ? Transform(
-                  transform: Matrix4.translationValues(100 - _value * 100, 1.0, 1.0),
-                  alignment: Alignment.center,
-                  child: Image.asset(R.assetsImagesHomeCenterTopBarPen, width: 52, height: 16))
+              ? Transform(transform: Matrix4.translationValues(100 - _value * 100, 1.0, 1.0), alignment: Alignment.center, child: Image.asset(R.assetsImagesHomeCenterTopBarPen, width: 52, height: 16))
               : Container(
                   width: 52,
                   height: 16,

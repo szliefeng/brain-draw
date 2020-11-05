@@ -1,6 +1,6 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
-import 'package:bestBrain/model/provider/main_line_list_model.dart';
+import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:flutter/material.dart';
@@ -50,14 +50,14 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
           if (scrollNotification.runtimeType == ScrollUpdateNotification) {
             var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
             if (delta < 0 && delta.abs() > 1 && model.isGoJump) {
-              Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
+              Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
             } else if (delta > 0 && delta.abs() > 1 && model.isGoJump) {
-              Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(true);
+              Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(true);
             }
           } else if (scrollNotification.runtimeType == OverscrollNotification) {
             var overscroll = (scrollNotification as OverscrollNotification).overscroll;
             if (overscroll < 0 && overscroll.abs() > 1) {
-              Provider.of<MainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
+              Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
             }
           }
           return true;

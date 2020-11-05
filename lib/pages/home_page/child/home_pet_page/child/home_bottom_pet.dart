@@ -1,7 +1,7 @@
 import 'package:bestBrain/model/provider/pet_edit_model.dart';
-import 'package:bestBrain/pages/home_page/child/home_pet_change_anim.dart';
-import 'package:bestBrain/pages/home_page/child/pet_bottom_edit.dart';
-import 'package:bestBrain/pages/home_page/child/pet_bottom_tab.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_bottom_edit.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_bottom_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

@@ -1,4 +1,4 @@
-import 'package:bestBrain/model/provider/main_line_list_model.dart';
+import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 class MainLineListTop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<MainLineListModel,bool>(
+    return Selector<HomeMainLineListModel,bool>(
       selector: (context,model) => model.isShrinkageTopBar,
       builder: (context,isShrinkage,child) => AnimatedContainer(
         duration: Duration(milliseconds: 250),
@@ -37,7 +37,7 @@ class _Pen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClickScaleWidget(
-      onTap: () => Provider.of<MainLineListModel>(context, listen: false).logic.onPen(),
+      onTap: () => Provider.of<HomeMainLineListModel>(context, listen: false).logic.onPen(),
       scale: 0.9,
       width: 38,
       height: 37,
@@ -50,7 +50,7 @@ class _SignIn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClickScaleWidget(
-      onTap: () => Provider.of<MainLineListModel>(context, listen: false).logic.onSignIn(),
+      onTap: () => Provider.of<HomeMainLineListModel>(context, listen: false).logic.onSignIn(),
       scale: 0.9,
       width: 38,
       height: 37,
@@ -63,7 +63,7 @@ class _Store extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClickScaleWidget(
-      onTap: () => Provider.of<MainLineListModel>(context, listen: false).logic.onStore(),
+      onTap: () => Provider.of<HomeMainLineListModel>(context, listen: false).logic.onStore(),
       scale: 0.9,
       width: 38,
       height: 37,
@@ -78,7 +78,7 @@ class _Back extends StatelessWidget {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: () => Provider.of<MainLineListModel>(context, listen: false).logic.onBack(),
+      onTap: () => Provider.of<HomeMainLineListModel>(context, listen: false).logic.onBack(),
       child: Image.asset(
         R.assetsImagesIcBack,
         width: 43,

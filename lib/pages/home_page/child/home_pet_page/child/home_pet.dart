@@ -1,8 +1,8 @@
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
-import 'package:bestBrain/pages/home_page/child/pet_level_progress.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_level_progress.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
-import 'package:bestBrain/pages/home_page/child/pet_egg.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_egg.dart';
 import 'package:bestBrain/widgets/pet_pot.dart';
 import 'package:bestBrain/widgets/pet_pot_fore.dart';
 import 'package:bestBrain/widgets/pet_wdiget.dart';

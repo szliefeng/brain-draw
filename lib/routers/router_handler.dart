@@ -8,13 +8,10 @@ import 'package:bestBrain/pages/detective_page/detective_page.dart';
 import 'package:bestBrain/pages/game_complete_page.dart';
 import 'package:bestBrain/pages/game_page.dart';
 import 'package:bestBrain/pages/game_story_end_page.dart';
-import 'package:bestBrain/pages/home_ball_page/home_ball_page.dart';
-import 'package:bestBrain/pages/home_detective_page/home_detective_page.dart';
 import 'package:bestBrain/pages/home_page/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';
 import 'package:bestBrain/pages/internal_ad_page/internal_ad_page.dart';
 import 'package:bestBrain/pages/jail_page/jail_page.dart';
-import 'package:bestBrain/pages/main_line_list_page/main_line_list_page.dart';
 import 'package:bestBrain/pages/sign_in_page.dart';
 import 'package:bestBrain/pages/splash_page.dart';
 import 'package:bestBrain/pages/store_page.dart';
@@ -22,7 +19,6 @@ import 'package:bestBrain/pages/test_balls_page.dart';
 import 'package:bestBrain/pages/test_detective_page.dart';
 import 'package:bestBrain/pages/test_page.dart';
 import 'package:fluro/fluro.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
 
 var splashHandle = Handler(handlerFunc: (context, params) => SplashPage());
@@ -100,28 +96,6 @@ var detectiveChangeTaskHandler = Handler(
 var brushListHandle = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getBrushListModel(child: BrushListPage()));
 
 var testDetectiveHandle = Handler(handlerFunc: (context, params) => TestDetectivePage());
-
-var homeBallHandler = Handler(
-  handlerFunc: (context, params) => ProviderConfig.instance.getHomeBallModel(
-    child: HomeBallPage(),
-  ),
-);
-
-var homeDetectiveHandler = Handler(
-  handlerFunc: (context, params) => ProviderConfig.instance.getHomeDetectiveModel(
-    child: HomeDetectivePage(),
-  ),
-);
-
-var mainLineListHandler = Handler(
-  handlerFunc: (context, params) {
-    debugPrint('params: $params');
-    return ProviderConfig.instance.getMainLineListModel(
-      child: MainLineListPage(),
-      initPage: int.tryParse(params['initPage']?.first),
-    );
-  },
-);
 
 var internalAdHandler = Handler(handlerFunc: (context, params) {
   var map = json.decode(params['adDetailLocal']?.first);

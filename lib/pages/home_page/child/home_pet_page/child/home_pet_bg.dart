@@ -1,12 +1,12 @@
 import 'dart:ui';
 
-import 'package:bestBrain/pages/home_page/child/home_pet_change_anim.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
 
-class HomeBg extends StatelessWidget {
+class HomePetBg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HomePetScaleAnim(

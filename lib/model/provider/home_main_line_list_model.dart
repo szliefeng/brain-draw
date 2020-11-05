@@ -3,19 +3,17 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class MainLineListModel with ChangeNotifier {
+class HomeMainLineListModel with ChangeNotifier {
   BuildContext context;
 
-  MainLineListLogic logic;
+  HomeMainLineListLogic logic;
 
   GlobalModel globalModel;
 
-  final int initPage;
-
   bool isShrinkageTopBar = false;
 
-  MainLineListModel(this.initPage) {
-    logic = MainLineListLogic(this);
+  HomeMainLineListModel() {
+    logic = HomeMainLineListLogic(this);
   }
 
   void setContext(BuildContext context) async {

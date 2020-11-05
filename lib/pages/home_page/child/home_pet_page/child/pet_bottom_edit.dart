@@ -1,6 +1,6 @@
 import 'package:bestBrain/model/provider/pet_edit_model.dart';
-import 'package:bestBrain/pages/home_page/child/pet_edit_list.dart';
-import 'package:bestBrain/pages/home_page/child/pet_edit_tab.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_edit_list.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_edit_tab.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';

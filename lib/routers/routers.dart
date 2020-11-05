@@ -19,9 +19,6 @@ class Routes {
   static String detectiveChangeTask = "page_detective_change_task";
   static String brushList = "page_brush_list";
   static String testDetective = "page_test_detective";
-  static String homeBall = 'page_home_ball';
-  static String homeDetective = 'page_home_detective';
-  static String mainLineList = 'page_main_line_list';
   static String internalAd = 'page_internal_ad';
 
   static void configureRoutes(fluro.Router router) {
@@ -45,9 +42,6 @@ class Routes {
     router.define(detectiveChangeTask, handler: detectiveChangeTaskHandler, transitionType: fluro.TransitionType.transparent);
     router.define(brushList, handler: brushListHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(testDetective, handler: testDetectiveHandle, transitionType: fluro.TransitionType.cupertino);
-    router.define(homeBall, handler: homeBallHandler, transitionType: fluro.TransitionType.cupertino);
-    router.define(homeDetective, handler: homeDetectiveHandler, transitionType: fluro.TransitionType.cupertino);
-    router.define(mainLineList, handler: mainLineListHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(internalAd, handler: internalAdHandler, transitionType: fluro.TransitionType.cupertino);
   }
 }

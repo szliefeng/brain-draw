@@ -7,19 +7,15 @@ import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
 import 'package:bestBrain/model/sound/bgm_mixin.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/home_page/child/home_bg.dart';
-import 'package:bestBrain/pages/home_page/child/home_pet.dart';
-import 'package:bestBrain/pages/home_page/child/home_push_ad.dart';
-import 'package:bestBrain/pages/home_page/child/pet_edit_back.dart';
+import 'package:bestBrain/pages/home_page/child/home_detective_page/home_detective_page.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/home_pet_page.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'child/home_ball_page/home_ball_page.dart';
 import 'child/home_bottom.dart';
-import 'child/home_bottom_pet.dart';
-import 'child/home_pet_tap.dart';
-import 'child/home_top.dart';
-import 'child/pet_edit_back.dart';
+import 'child/home_main_line_list_page/main_line_list_page.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -63,38 +59,19 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
             alignment: Alignment.center,
             fit: StackFit.expand,
             children: <Widget>[
-              HomeBg(),
-
-              HomePetTap(),
-
-              Positioned(
-                top: 125,
-                right: 0,
-                child: HomePushAd(),
-              ),
-
-              Center(
-                child: IgnorePointer(
-                  child: HomePet(),
-                ),
-              ),
-
-              Align(
-                alignment: Alignment.topCenter,
-                child: HomeTop(),
-              ),
-              Align(
-                alignment: Alignment.topLeft,
-                child: PetEditBack(),
+              IndexedStack(
+                index: 0,
+                children: <Widget>[
+                  HomePetPage(),
+                  HomeMainLineListPage(),
+                  HomeBallPage(),
+                  HomeDetectivePage(),
+                ],
               ),
 
               Align(
                 alignment: Alignment.bottomCenter,
                 child: HomeBottom(),
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: HomeBottomPet(),
               ),
 
               /// test
