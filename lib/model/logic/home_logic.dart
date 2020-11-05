@@ -20,15 +20,38 @@ class HomeLogic {
     eventBus.on<HomeEvent>().listen((event) {
       switch (event.id) {
         case EVENT_HOME_PET_EDIT:
-          onEnterPet();
+          _model.page = PAGE_PET;
+          _enterPet();
+          _model.refresh();
           break;
         case EVENT_HOME_PET_EDIT_EGG_ROTATE:
-          onEnterPet();
+          _model.page = PAGE_PET;
+          _enterPet();
           _model.eggController?.forward(from: 0);
+          _model.refresh();
           break;
         case EVENT_HOME_PET_EDIT_EGG_BROKEN:
-          onEnterPet();
+          _model.page = PAGE_PET;
+          _enterPet();
           _model.isShowPetContinue = true;
+          _model.refresh();
+          break;
+        case EVENT_HOME_MAIN_LINE:
+          _model.page = PAGE_MAIN_LINE;
+          _model.homeMainLineListModel.logic.updatePage(0);
+          _model.refresh();
+          break;
+        case EVENT_HOME_MAIN_LINE_STORY:
+          _model.page = PAGE_MAIN_LINE;
+          _model.homeMainLineListModel.logic.updatePage(1);
+          _model.refresh();
+          break;
+        case EVENT_HOME_BALL:
+          _model.page = PAGE_BALL;
+          _model.refresh();
+          break;
+        case EVENT_HOME_DETECTIVE:
+          _model.page = PAGE_DETECTIVE;
           _model.refresh();
           break;
       }
@@ -68,9 +91,13 @@ class HomeLogic {
   void onEnterPet() {
     if (_model.isPetEditPage) return;
 
+    _enterPet();
+    _model.refresh();
+  }
+
+  void _enterPet() {
     _model.isPetEditPage = true;
     _model.petEditController?.forward();
-    _model.refresh();
   }
 
   void onExitPet() {
@@ -80,7 +107,7 @@ class HomeLogic {
     _model.refresh();
   }
 
-  void onContinue(){
+  void onContinue() {
     FeedbackUtil.click();
 
     PageConfig.instance.startNormalGamePage(_model.context);
@@ -88,8 +115,8 @@ class HomeLogic {
     _model.isShowPetContinue = false;
   }
 
-  void onChangePage(int page){
-    if(_model.page == page) return;
+  void onChangePage(int page) {
+    if (_model.page == page) return;
 
     _model.page = page;
     _model.refresh();

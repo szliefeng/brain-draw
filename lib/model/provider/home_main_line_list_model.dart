@@ -12,6 +12,8 @@ class HomeMainLineListModel with ChangeNotifier {
 
   bool isShrinkageTopBar = false;
 
+  PageController pageController;
+
   HomeMainLineListModel() {
     logic = HomeMainLineListLogic(this);
   }
@@ -21,6 +23,10 @@ class HomeMainLineListModel with ChangeNotifier {
       this.context = context;
       this.globalModel = Provider.of<GlobalModel>(context, listen: false);
     }
+  }
+
+  void setPageController(PageController controller){
+    this.pageController = controller;
   }
 
   void refresh() {

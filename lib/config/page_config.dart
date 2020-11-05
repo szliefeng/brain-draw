@@ -124,12 +124,6 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.testDetective}');
   }
 
-  Future startHomeBallPage(BuildContext context) {}
-
-  Future startHomeDetectivePage(BuildContext context) {}
-
-  Future startMainLineListPage(BuildContext context, {int initPage = 0}) {}
-
   Future startInternalAdPage(BuildContext context, {@required AdDetailLocal adDetailLocal, int seconds = -1}) {
     return Application.router.navigateTo(context, '${Routes.internalAd}?adDetailLocal=${Uri.encodeComponent(json.encode(adDetailLocal.toJson()))}&&seconds=$seconds');
   }
@@ -147,6 +141,26 @@ class PageConfig {
   void popToHomePetEditEggBroken(BuildContext context) {
     popToHome(context);
     eventBus.fire(HomeEvent(EVENT_HOME_PET_EDIT_EGG_BROKEN));
+  }
+
+  void popToHomeMainLine(BuildContext context) {
+    popToHome(context);
+    eventBus.fire(HomeEvent(EVENT_HOME_MAIN_LINE));
+  }
+
+  void popToHomeMainLineStory(BuildContext context) {
+    popToHome(context);
+    eventBus.fire(HomeEvent(EVENT_HOME_MAIN_LINE_STORY));
+  }
+
+  void popToHomeBall(BuildContext context) {
+    popToHome(context);
+    eventBus.fire(HomeEvent(EVENT_HOME_BALL));
+  }
+
+  void popToHomeDetective(BuildContext context) {
+    popToHome(context);
+    eventBus.fire(HomeEvent(EVENT_HOME_DETECTIVE));
   }
 
   void popToHome(BuildContext context) {

@@ -13,10 +13,23 @@ class HomeBrainDrawPageView extends StatefulWidget {
 }
 
 class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
-  final PageController _controller = PageController();
+  PageController _controller;
+  HomeMainLineListModel _model;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = PageController();
+
+    _model = Provider.of<HomeMainLineListModel>(context, listen: false);
+
+    _model.setPageController(_controller);
+  }
 
   @override
   void dispose() {
+    _model.setPageController(null);
     _controller?.dispose();
     super.dispose();
   }

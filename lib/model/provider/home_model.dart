@@ -1,7 +1,13 @@
 import 'package:bestBrain/model/logic/home_logic.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+const int PAGE_PET = 0;
+const int PAGE_MAIN_LINE = 1;
+const int PAGE_DETECTIVE = 2;
+const int PAGE_BALL = 3;
 
 class HomeModel extends ChangeNotifier {
   BuildContext context;
@@ -9,6 +15,8 @@ class HomeModel extends ChangeNotifier {
   HomeLogic logic;
 
   GlobalModel globalModel;
+
+  HomeMainLineListModel homeMainLineListModel;
 
   bool isPetEditPage = false;
 
@@ -28,6 +36,8 @@ class HomeModel extends ChangeNotifier {
     if (this.context == null) {
       this.context = context;
       this.globalModel = Provider.of<GlobalModel>(context, listen: false);
+      this.homeMainLineListModel = Provider.of<HomeMainLineListModel>(context, listen: false);
+
       logic.initEventBus();
     }
   }

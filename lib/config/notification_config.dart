@@ -83,7 +83,7 @@ class NotificationConfig {
       text: S.of(context).new_mode_challenge,
       onTapNotification: (ctx) {
         PageConfig.instance.popToHome(ctx);
-        PageConfig.instance.startHomeBallPage(ctx);
+        PageConfig.instance.popToHomeBall(ctx);
       },
     );
   }
@@ -96,7 +96,7 @@ class NotificationConfig {
       text: S.of(context).new_mode_challenge,
       onTapNotification: (ctx) {
         PageConfig.instance.popToHome(ctx);
-        PageConfig.instance.startHomeDetectivePage(ctx);
+        PageConfig.instance.popToHomeDetective(ctx);
       },
     );
   }
@@ -109,7 +109,7 @@ class NotificationConfig {
       text: S.of(context).new_mode_challenge,
       onTapNotification: (ctx) {
         PageConfig.instance.popToHome(ctx);
-        PageConfig.instance.startMainLineListPage(ctx, initPage: 1);
+        PageConfig.instance.popToHomeMainLineStory(ctx);
       },
     );
   }

@@ -13,4 +13,8 @@ class HomeMainLineListLogic {
     _model.isShrinkageTopBar = b;
     _model.refresh();
   }
+
+  void updatePage(int page) {
+    _model.pageController?.jumpToPage(page);
+  }
 }

@@ -1,6 +1,10 @@
 const int EVENT_HOME_PET_EDIT = 0;
 const int EVENT_HOME_PET_EDIT_EGG_ROTATE = 1;
 const int EVENT_HOME_PET_EDIT_EGG_BROKEN = 2;
+const int EVENT_HOME_MAIN_LINE = 3;
+const int EVENT_HOME_MAIN_LINE_STORY = 4;
+const int EVENT_HOME_BALL = 5;
+const int EVENT_HOME_DETECTIVE = 6;
 
 class HomeEvent {
   int id;

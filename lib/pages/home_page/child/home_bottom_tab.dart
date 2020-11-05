@@ -52,9 +52,9 @@ class _TabEgg extends StatelessWidget {
       builder: (_, selected, child) => _TabItem(
         image: selected ? R.assetsImagesTabHomeEggTrue : R.assetsImagesTabHomeEggFalse,
         text: S.of(context).pet,
-        page: 0,
+        page: PAGE_PET,
       ),
-      selector: (_, model) => model.page == 0,
+      selector: (_, model) => model.page == PAGE_PET,
     );
   }
 }
@@ -66,9 +66,9 @@ class _TabPet extends StatelessWidget {
       builder: (_, selected, child) => _TabItem(
         image: selected ? R.assetsImagesTabHomePetTrue : R.assetsImagesTabHomePetFalse,
         text: S.of(context).pet_duck,
-        page: 0,
+        page: PAGE_PET,
       ),
-      selector: (_, model) => model.page == 0,
+      selector: (_, model) => model.page == PAGE_PET,
     );
   }
 }
@@ -80,9 +80,9 @@ class _TabMainLine extends StatelessWidget {
       builder: (_, selected, child) => _TabItem(
         image: selected ? R.assetsImagesTabHomeMainLineTrue : R.assetsImagesTabHomeMainLineFalse,
         text: S.of(context).mainLine,
-        page: 1,
+        page: PAGE_MAIN_LINE,
       ),
-      selector: (_, model) => model.page == 1,
+      selector: (_, model) => model.page == PAGE_MAIN_LINE,
     );
   }
 }
@@ -94,9 +94,9 @@ class _TabDetective extends StatelessWidget {
       builder: (_, selected, child) => _TabItem(
         image: selected ? R.assetsImagesTabHomeDetectiveTrue : R.assetsImagesTabHomeDetectiveFalse,
         text: S.of(context).detective,
-        page: 2,
+        page: PAGE_DETECTIVE,
       ),
-      selector: (_, model) => model.page == 2,
+      selector: (_, model) => model.page == PAGE_DETECTIVE,
     );
   }
 }
@@ -108,9 +108,9 @@ class _TabBall extends StatelessWidget {
       builder: (_, selected, child) => _TabItem(
         image: selected ? R.assetsImagesTabHomeBallTrue : R.assetsImagesTabHomeBallFalse,
         text: S.of(context).ball,
-        page: 3,
+        page: PAGE_BALL,
       ),
-      selector: (_, model) => model.page == 3,
+      selector: (_, model) => model.page == PAGE_BALL,
     );
   }
 }
