@@ -378,7 +378,7 @@ class AdMobLogic {
       if (adDetailLocal != null) {
         umengEventLocale(name: "showRewarded_success", map: {'type': 'internal'});
         _rewardedCallback = callback;
-        await PageConfig.instance.startInternalAdPage(_model.context, adDetailLocal: adDetailLocal);
+        await PageConfig.instance.startInternalAdPage(_model.context, adDetailLocal: adDetailLocal, seconds: 10);
         _rewardedSuccess();
 
         _delayChangeShowRewardedInternal();

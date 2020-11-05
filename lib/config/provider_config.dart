@@ -162,10 +162,10 @@ class ProviderConfig {
     );
   }
 
-  getInternalAdModel({Widget child, @required AdDetailLocal adDetailLocal}) {
+  getInternalAdModel({Widget child, @required AdDetailLocal adDetailLocal, @required int seconds}) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => InternalAdModel(adDetailLocal)),
+        ChangeNotifierProvider(create: (_) => InternalAdModel(adDetailLocal, seconds)),
       ],
       child: child,
     );

@@ -129,5 +129,6 @@ var internalAdHandler = Handler(handlerFunc: (context, params) {
   return ProviderConfig.instance.getInternalAdModel(
     child: InternalAdPage(),
     adDetailLocal: AdDetailLocal.fromJson(map),
+    seconds: int.tryParse(params['seconds']?.first),
   );
 });

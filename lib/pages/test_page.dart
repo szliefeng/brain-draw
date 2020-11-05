@@ -1,8 +1,12 @@
 import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
+import 'package:bestBrain/dialog/game_setting_dialog.dart';
+import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -13,48 +17,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
-
-void main() {
-  WidgetsFlutterBinding.ensureInitialized();
-  runApp(TestFlareActor());
-}
-
-class TestFlareActor extends StatefulWidget {
-  @override
-  _TestFlareActorState createState() => _TestFlareActorState();
-}
-
-class _TestFlareActorState extends State<TestFlareActor> {
-  FlareControls _controls;
-
-  @override
-  void initState() {
-    super.initState();
-    _controls = FlareControls();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      alignment: Alignment.center,
-      child: Container(
-        height: 600,
-        child: GestureDetector(
-          onTap: () {
-            _controls.play("2");
-          },
-          child: FlareActor(
-            "assets/animations/sun.flr",
-            alignment: Alignment.center,
-            controller: _controls,
-            fit: BoxFit.cover,
-            animation: "1",
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 class TestPage extends StatefulWidget {
   @override
@@ -96,170 +58,168 @@ class _TestPageState extends State<TestPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Container(
-            child: Column(
-          mainAxisSize: MainAxisSize.max,
-          children: <Widget>[
-            TextField(
-              controller: _lightController,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(labelText: '灯泡'),
-            ),
-            RaisedButton(
-              onPressed: () async {
-                var light = int.parse(_lightController.text);
-                Provider.of<PlayerModel>(context, listen: false)
-                  ..light = light
-                  ..refresh();
+      body: CustomScrollView(
+        physics: BouncingScrollPhysics(),
+        slivers: <Widget>[
+          SliverSafeArea(
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  TextField(
+                    controller: _lightController,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(labelText: '灯泡'),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      var light = int.parse(_lightController.text);
+                      Provider.of<PlayerModel>(context, listen: false)
+                        ..light = light
+                        ..refresh();
 
-                var spUtil = await SpUtil.instance;
-                spUtil.putInt(SharedPreferencesKeys.tipCount, light);
+                      var spUtil = await SpUtil.instance;
+                      spUtil.putInt(SharedPreferencesKeys.tipCount, light);
 
-                Navigator.pop(context);
-              },
-              child: Text("确定"),
-            ),
-            Text("当前最大关卡为 ${gameNormalList.length}"),
-            RaisedButton(
-              onPressed: () async {
-                Navigator.of(context).pop();
-              },
-              child: Text("退出当前页面"),
-            ),
-            TextField(
-              controller: _coinController,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(labelText: '金币'),
-            ),
-            RaisedButton(
-              onPressed: () async {
-                var coin = int.parse(_coinController.text);
-                Provider.of<PlayerModel>(context, listen: false)
-                  ..coin = coin
-                  ..refresh();
+                      Navigator.pop(context);
+                    },
+                    child: Text("确定"),
+                  ),
+                  Text("当前最大关卡为 ${gameNormalList.length}"),
+                  RaisedButton(
+                    onPressed: () async {
+                      Navigator.of(context).pop();
+                    },
+                    child: Text("退出当前页面"),
+                  ),
+                  TextField(
+                    controller: _coinController,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(labelText: '金币'),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      var coin = int.parse(_coinController.text);
+                      Provider.of<PlayerModel>(context, listen: false)
+                        ..coin = coin
+                        ..refresh();
 
-                var spUtil = await SpUtil.instance;
-                spUtil.putInt(SharedPreferencesKeys.coin, coin);
+                      var spUtil = await SpUtil.instance;
+                      spUtil.putInt(SharedPreferencesKeys.coin, coin);
 
-                Navigator.pop(context);
-              },
-              child: Text("确定"),
+                      Navigator.pop(context);
+                    },
+                    child: Text("确定"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      showGameSettingDialog(context);
+                    },
+                    child: Text("game Setting dialog"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      showRewardLightDialog(context, isHideBag: true);
+                    },
+                    child: Text("show Reward Light"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      PageConfig.instance.startGameCompletePage(context, replace: true);
+                    },
+                    child: Text("game complete"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      PageConfig.instance.startStoryEndPage(context, 0, replace: true);
+                    },
+                    child: Text("game story end"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      showRewardSuccessDialog(context, light: 1, coin: 50);
+                    },
+                    child: Text("showRewardSuccessDialog  light: 1, coin: 50"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      showRewardSuccessDialog(context, light: 1);
+                    },
+                    child: Text("showRewardSuccessDialog  light: 1"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      NotificationConfig.instance.showEggSplit1(context);
+                      // NotificationConfig.instance.showEggSplit2(context);
+                      // NotificationConfig.instance.showEggSplit3(context);
+                      // NotificationConfig.instance.showPet(context);
+                      // NotificationConfig.instance.showPetHelp(context, level: 3);
+                      // NotificationConfig.instance.showPetHelp(context, level: 6);
+                      // NotificationConfig.instance.showPetHelp(context, level: 8);
+                    },
+                    child: Text("showNotification EggSplit1"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => PageConfig.instance.startTestBallsPage(context),
+                    child: Text("球球关卡"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => PageConfig.instance.startTestDetectivePage(context),
+                    child: Text("大侦探关卡"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => showEggBrokenDialog(context),
+                    child: Text("showEggBrokenDialog"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
+                      if (adDetailLocal != null) {
+                        await PageConfig.instance.startInternalAdPage(context, adDetailLocal: adDetailLocal, seconds: 10);
+                        showToast('关闭内推，继续');
+                      } else {
+                        showToast('没有内推');
+                      }
+                    },
+                    child: Text("激励里面的内推 10s"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
+                      if (adDetailLocal != null) {
+                        await PageConfig.instance.startInternalAdPage(context, adDetailLocal: adDetailLocal);
+                        showToast('关闭内推，继续');
+                      } else {
+                        showToast('没有内推');
+                      }
+                    },
+                    child: Text("插屏里面的内推"),
+                  ),
+                ],
+              ),
             ),
-
-            // RaisedButton(
-            //   onPressed: () async {
-            //     showGameSettingDialog(context);
-            //   },
-            //   child: Text("game Setting dialog"),
-            // ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     showRewardLightDialog(context,isHideBag: true);
-            //   },
-            //   child: Text("show Reward Light"),
-            // ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     PageConfig.instance.startGameCompletePage(context, replace: true);
-            //   },
-            //   child: Text("game complete"),
-            // ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     showCoinsNotEnoughDialog(context);
-            //   },
-            //   child: Text("show Coins NotEnough"),
-            // ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     PageConfig.instance.startStoryEndPage(context, 0,replace: true);
-            //   },
-            //   child: Text("game story end"),
-            // ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     showRewardSuccessDialog(context,award: 1,coin: 50);
-            //   },
-            //   child: Text("showRewardSuccessDialog"),
-            // ),
-            // RaisedButton(
-            //   onPressed: () async {
-            //     showTutorialStoryDialog(context);
-            //   },
-            //   child: Text("showTutorialStoryDialog"),
-            // ),
-            RaisedButton(
-              onPressed: () async {
-                showRewardSuccessDialog(context, light: 1);
-              },
-              child: Text("showRewardSuccessDialog"),
+          ),
+          SliverList(
+            delegate: SliverChildBuilderDelegate(
+              (_, index) => InkWell(
+                onTap: () async {
+                  var spUtil = await SpUtil.instance;
+                  spUtil.putInt(SharedPreferencesKeys.customsPass, index);
+                  PageConfig.instance.startGamePage(context, selectLevel: index);
+                },
+                child: Container(
+                  height: 50,
+                  alignment: Alignment.center,
+                  child: buildText(index),
+                ),
+              ),
+              childCount: gameNormalList.length,
             ),
-            RaisedButton(
-              onPressed: () async {
-                NotificationConfig.instance.showEggSplit1(context);
-                // NotificationConfig.instance.showEggSplit2(context);
-                // NotificationConfig.instance.showEggSplit3(context);
-                // NotificationConfig.instance.showPet(context);
-                // NotificationConfig.instance.showPetHelp(context, level: 3);
-                // NotificationConfig.instance.showPetHelp(context, level: 6);
-                // NotificationConfig.instance.showPetHelp(context, level: 8);
-              },
-              child: Text("showNotification"),
-            ),
-            RaisedButton(
-              onPressed: () => PageConfig.instance.startTestBallsPage(context),
-              child: Text("Test Balls"),
-            ),
-            RaisedButton(
-              onPressed: () => showEggBrokenDialog(context),
-              child: Text("showEggBrokenDialog"),
-            ),
-            RaisedButton(
-              onPressed: () async{
-                var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
-                if (adDetailLocal != null) {
-                  await PageConfig.instance.startInternalAdPage(context, adDetailLocal: adDetailLocal);
-                  showToast('关闭内推，继续');
-                } else {
-                  showToast('没有内推');
-                }
-              },
-              child: Text("startInternalAdPage"),
-            ),
-
-            Expanded(flex: 1, child: LevelList())
-          ],
-        )),
+          ),
+          SliverPadding(padding: EdgeInsets.all(50)),
+        ],
       ),
     );
-  }
-}
-
-class LevelList extends StatefulWidget {
-  @override
-  _LevelListState createState() => _LevelListState();
-}
-
-class _LevelListState extends State<LevelList> {
-  @override
-  Widget build(BuildContext context) {
-    return ListView.builder(
-        shrinkWrap: true,
-        scrollDirection: Axis.vertical,
-        itemCount: gameNormalList.length,
-        itemBuilder: (context, index) => InkWell(
-              onTap: () async {
-                var spUtil = await SpUtil.instance;
-                spUtil.putInt(SharedPreferencesKeys.customsPass, index);
-                PageConfig.instance.startGamePage(context, selectLevel: index);
-              },
-              child: Container(
-                height: 50,
-                alignment: Alignment.center,
-                child: buildText(index),
-              ),
-            ));
   }
 
   Widget buildText(int index) {

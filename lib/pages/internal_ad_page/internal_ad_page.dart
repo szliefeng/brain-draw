@@ -6,36 +6,44 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'child/internal_ad_center.dart';
+import 'child/internal_ad_countdown.dart';
 
 class InternalAdPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    Provider.of<InternalAdModel>(context, listen: false).setContext(context);
+    var model = Provider.of<InternalAdModel>(context, listen: false)..setContext(context);
 
-    return Scaffold(
-      resizeToAvoidBottomPadding: false,
-      body: InternalAdBg(
-        child: SafeArea(
-          top: false,
-          child: Stack(
-            alignment: Alignment.center,
-            fit: StackFit.expand,
-            children: <Widget>[
-              Align(
-                alignment: Alignment.topLeft,
-                child: InternalAdTag(),
+    return WillPopScope(
+        child: Scaffold(
+          resizeToAvoidBottomPadding: false,
+          body: InternalAdBg(
+            child: SafeArea(
+              top: false,
+              child: Stack(
+                alignment: Alignment.center,
+                fit: StackFit.expand,
+                children: <Widget>[
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: InternalAdTag(),
+                  ),
+                  Positioned(
+                    top: 14.5,
+                    right: 15.5,
+                    child: InternalAdCountdown(),
+                  ),
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: InternalAdClose(),
+                  ),
+                  Center(
+                    child: InternalAdCenter(),
+                  ),
+                ],
               ),
-              Align(
-                alignment: Alignment.topRight,
-                child: InternalAdClose(),
-              ),
-              Center(
-                child: InternalAdCenter(),
-              ),
-            ],
+            ),
           ),
         ),
-      ),
-    );
+        onWillPop: () async => model.showClose);
   }
 }

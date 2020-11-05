@@ -6,6 +6,19 @@ import 'package:provider/provider.dart';
 class InternalAdClose extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    return Selector<InternalAdModel, bool>(
+      builder: (_, showClose, child) => AnimatedSwitcher(
+        duration: const Duration(milliseconds: 250),
+        child: showClose ? _Close() : SizedBox.shrink(),
+      ),
+      selector: (_, model) => model.showClose,
+    );
+  }
+}
+
+class _Close extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
     return SafeArea(
       child: InkWell(
         splashColor: Colors.transparent,

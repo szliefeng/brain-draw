@@ -136,8 +136,8 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.mainLineList}?initPage=$initPage');
   }
 
-  Future startInternalAdPage(BuildContext context, {@required AdDetailLocal adDetailLocal}) {
-    return Application.router.navigateTo(context, '${Routes.internalAd}?adDetailLocal=${Uri.encodeComponent(json.encode(adDetailLocal.toJson()))}');
+  Future startInternalAdPage(BuildContext context, {@required AdDetailLocal adDetailLocal, int seconds = -1}) {
+    return Application.router.navigateTo(context, '${Routes.internalAd}?adDetailLocal=${Uri.encodeComponent(json.encode(adDetailLocal.toJson()))}&&seconds=$seconds');
   }
 
   void popToHomePetEdit(BuildContext context) {

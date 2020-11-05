@@ -9,17 +9,32 @@ class InternalAdModel with ChangeNotifier {
 
   final AdDetailLocal adDetailLocal;
 
-  InternalAdModel(this.adDetailLocal){
+  final int seconds;
+
+  int time;
+
+  bool showClose = false;
+
+  InternalAdModel(this.adDetailLocal, this.seconds){
     this.logic = InternalAdLogic(this);
   }
 
   void setContext(BuildContext context) async {
     if (this.context == null) {
       this.context = context;
+
+      logic.showUmengEvent();
+      logic.startCountdown();
     }
   }
 
   void refresh() {
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    logic?.dispose();
+    super.dispose();
   }
 }
