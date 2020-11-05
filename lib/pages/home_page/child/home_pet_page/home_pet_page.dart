@@ -16,21 +16,17 @@ class HomePetPage extends StatelessWidget {
       fit: StackFit.expand,
       children: <Widget>[
         HomePetBg(),
-
         HomePetTap(),
-
         Positioned(
           top: 125,
           right: 0,
           child: HomePushAd(),
         ),
-
         Center(
           child: IgnorePointer(
             child: HomePet(),
           ),
         ),
-
         Align(
           alignment: Alignment.topCenter,
           child: HomePetTop(),
@@ -39,11 +35,6 @@ class HomePetPage extends StatelessWidget {
           alignment: Alignment.topLeft,
           child: PetEditBack(),
         ),
-
-        // Align(
-        //   alignment: Alignment.bottomCenter,
-        //   child: HomeBottom(),
-        // ),
         Align(
           alignment: Alignment.bottomCenter,
           child: HomeBottomPet(),

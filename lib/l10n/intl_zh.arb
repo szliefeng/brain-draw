@@ -197,5 +197,7 @@
   "iCanHelpYouAfterBirth": "我出生后可以帮您哦",
   "egg_broken_no": "残忍拒绝",
   "pet_continue": "您想继续挑战吗？",
-  "new_mode_challenge": "新模式挑战"
+  "new_mode_challenge": "新模式挑战",
+  "pet": "宠物",
+  "pet_duck": "宠物鸭"
 }

@@ -197,5 +197,7 @@
   "iCanHelpYouAfterBirth": "私は出生後にあなたを助けることができます",
   "egg_broken_no": "いいえ",
   "pet_continue": "挑戦を続けますか？",
-  "new_mode_challenge": "新しいモードのチャレンジ"
+  "new_mode_challenge": "新しいモードのチャレンジ",
+  "pet": "ペット",
+  "pet_duck": "ペットのアヒル"
 }

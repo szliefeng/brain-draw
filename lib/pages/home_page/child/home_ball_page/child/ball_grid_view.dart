@@ -40,35 +40,35 @@ class _UnlockItem extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () => Provider.of<HomeBallModel>(context, listen: false).logic.onItem(index),
-      child: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(R.assetsImagesLevelListLock)),
-        ),
-        child: Stack(
-          children: [
-            Align(
-              alignment: Alignment.center,
-              child: Text(
-                "${index + 1}",
-                style: TextStyle(fontSize: 42, color: Colors.black, fontFamily: "baloob"),
-              ),
-            ),
-            Align(
-              alignment: Alignment.bottomRight,
-              child: Transform.translate(
-                offset: Offset(8.5, 8.5),
-                child: Selector<HomeBallModel, int>(
-                  builder: (_, level, child) => Image.asset(
-                    index == level ? R.assetsImagesLevelListMark : R.assetsImagesLevelListTick,
-                    width: 41,
-                    height: 41,
-                  ),
-                  selector: (_, model) => model.level,
+      child: Selector<HomeBallModel, int>(
+        builder: (_, level, child) => Container(
+          decoration: BoxDecoration(
+            image: DecorationImage(image: AssetImage(index == level ? R.assetsImagesBallItemUnlockBg : R.assetsImagesLevelListLock)),
+          ),
+          child: Stack(
+            children: [
+              Align(
+                alignment: Alignment.center,
+                child: Text(
+                  "${index + 1}",
+                  style: TextStyle(fontSize: 42, color: Colors.black, fontFamily: "baloob"),
                 ),
               ),
-            ),
-          ],
+              Align(
+                alignment: Alignment.bottomRight,
+                child: Transform.translate(
+                  offset: Offset(5, -2),
+                  child: Image.asset(
+                    index == level ? R.assetsImagesLevelListMark : R.assetsImagesLevelListTick,
+                    width: 39,
+                    height: 39,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
+        selector: (_, model) => model.level,
       ),
     );
   }

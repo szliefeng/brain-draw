@@ -197,5 +197,7 @@
   "iCanHelpYouAfterBirth": "Puedo ayudarte después del nacimiento",
   "egg_broken_no": "No",
   "pet_continue": "¿Quieres seguir desafiando?",
-  "new_mode_challenge": "Nuevo desafío de modo"
+  "new_mode_challenge": "Nuevo desafío de modo",
+  "pet": "mascota",
+  "pet_duck": "Pato mascota"
 }

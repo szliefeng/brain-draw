@@ -197,5 +197,7 @@
   "iCanHelpYouAfterBirth": "Я могу помочь тебе после рождения",
   "egg_broken_no": "Нет",
   "pet_continue": "Хотите продолжить вызов?",
-  "new_mode_challenge": "Вызов нового режима"
+  "new_mode_challenge": "Вызов нового режима",
+  "pet": "Домашнее животное",
+  "pet_duck": "Домашняя утка"
 }

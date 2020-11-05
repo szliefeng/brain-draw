@@ -267,8 +267,6 @@ class R {
   static final String assetsImagesImgAreaLimit = 'assets/images/img_area_limit.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_level_title_bg.png)
   static final String assetsImagesGameLevelTitleBg = 'assets/images/game_level_title_bg.png';
-  /// ![](http://127.0.0.1:1080/assets/images/ball_item_lock_bg.png)
-  static final String assetsImagesBallItemLockBg = 'assets/images/ball_item_lock_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_hat_6.png)
   static final String assetsImagesPetHat6 = 'assets/images/pet_hat_6.png';
   /// ![](http://127.0.0.1:1080/assets/images/detective_restart.png)
