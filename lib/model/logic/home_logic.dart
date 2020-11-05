@@ -35,31 +35,6 @@ class HomeLogic {
     });
   }
 
-  void onPlay() async {
-    umengEvent(name: "click_play");
-    FeedbackUtil.click();
-
-    PageConfig.instance.startNormalGamePage(_model.context);
-  }
-
-  void onList({int initPage = 0}) {
-    umengEvent(name: "home_click_main_line_list");
-    FeedbackUtil.click();
-    PageConfig.instance.startMainLineListPage(_model.context, initPage: initPage);
-  }
-
-  void onBall() {
-    umengEvent(name: "home_click_ball");
-    FeedbackUtil.click();
-    PageConfig.instance.startHomeBallPage(_model.context);
-  }
-
-  void onDetective() {
-    umengEvent(name: "home_click_detective");
-    FeedbackUtil.click();
-    PageConfig.instance.startHomeDetectivePage(_model.context);
-  }
-
   void onSettings() async {
     umengEvent(name: "click_setting");
     FeedbackUtil.click();

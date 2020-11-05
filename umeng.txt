@@ -88,19 +88,7 @@ ad_incentive_all,总的激励点击包含成功或失败,0
 ad_incentive_fail,激励视频失败用户取消,0
 
 
-home_click_ball,首页点击去球球首页,0
-home_click_detective,首页点击去大侦探首页,0
-home_click_main_line_list,首页点击去主线列表,0
 home_click_sign_in,首页点击去签到页面,0
-home_ball_click_pen_list,球球首页点击去画笔页面,0
-home_ball_click_sign_in,球球首页点击去签到页面,0
-home_ball_click_store_page,球球首页点击去商店页面,0
-home_detective_click_pen_list,大侦探首页点击去画笔页面,0
-home_detective_click_sign_in,大侦探首页点击去签到页面,0
-home_detective_click_store_page,大侦探首页点击去商店页面,0
-main_line_list_click_pen_list,主线列表页面点击去画笔页面,0
-main_line_list_click_sign_in,主线列表页面点击去签到页面,0
-main_line_list_click_store_page,主线列表页面点击去商店页面,0
 pet_upgrade_complete,宠物升级到完全体,0
 dialog_pet_not_upgrade_go_play,宠物未升级弹框点击play,0
 dialog_pet_not_upgrade_close,宠物未升级弹框点击no,0
