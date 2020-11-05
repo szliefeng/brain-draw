@@ -12,8 +12,10 @@ class InternalAdLogic {
 
   InternalAdLogic(this._model);
 
-  void showUmengEvent() {
+  void init() {
     umengEvent(name: 'show_internal_ad_page', map: {'time': '${_model.seconds}', 'packageName': _model.adDetailLocal.packageName});
+
+    _model.adMobModel.logic.updateAllowBannerStatus(false);
   }
 
   void startCountdown() {
@@ -48,5 +50,6 @@ class InternalAdLogic {
 
   void dispose() {
     _timer?.cancel();
+    _model.adMobModel.logic.updateAllowBannerStatus(true);
   }
 }

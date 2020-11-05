@@ -63,6 +63,9 @@ class AdMobLogic {
 
   Timer _cancelShowInterstitialTimer;
 
+  //是否允许显示banner  进入内推页面的时候 不能显示banner
+  bool _allowDisplayBanner = true;
+
   AdMobLogic(this._model);
 
   void setConfig({bool isVipRemoveAd = false, bool isPayRemoveAd = false}) {
@@ -151,17 +154,13 @@ class AdMobLogic {
     FlutterQxplayPlugin.adListener(
       log: !inProduction,
       onLoadSucceeded: (type, name, id) {
-        debugPrint("xushiwei --> onLoadSucceeded --> type= $type name= $name");
         if (type == FlutterQxplayPlugin.TYPE_BANNER && !_isShowBanner) {
           _showBanner();
         }
         _updateState();
       },
-      onError: (type, name, id, msg) {
-        debugPrint("xushiwei --> onError --> type= $type name= $name msg=$msg");
-      },
+      onError: (type, name, id, msg) {},
       onShow: (type, name, id) {
-        debugPrint("xushiwei --> onShow --> type= $type name= $name");
         if (type == FlutterQxplayPlugin.TYPE_BANNER) {
           _isShowBanner = true;
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_banner_id);
@@ -444,6 +443,19 @@ class AdMobLogic {
     _isRemoveAd = isVipRemoveAd || isPayRemoveAd;
   }
 
+  //是否允许显示banner  进入内推页面的时候 不能显示banner
+  void updateAllowBannerStatus(bool status) {
+    _allowDisplayBanner = status;
+    if (status) {
+      _showBanner();
+    } else {
+      _isShowBanner = false;
+      FlutterQxplayPlugin.hideBanner();
+    }
+
+    _updateBannerState();
+  }
+
   void dispose() {
     _timer?.cancel();
     _interstitialTimer?.cancel();
@@ -486,7 +498,7 @@ class AdMobLogic {
     _model.refresh();
   }
 
-  Future<bool> _bannerReady() async => _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_banner && !_isRemoveAd && _isShowAd && await FlutterQxplayPlugin.hasBanner();
+  Future<bool> _bannerReady() async => _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_banner && !_isRemoveAd && _isShowAd && await FlutterQxplayPlugin.hasBanner() && _allowDisplayBanner;
 
   Future<bool> _interstitialReady() async =>
       _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_insert_ad && _isShowInterstitialAd && !_isRemoveAd && _isShowAd && await FlutterQxplayPlugin.hasInterstitial();
