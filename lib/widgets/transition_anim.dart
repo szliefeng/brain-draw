@@ -119,7 +119,7 @@ class _TransitionAnimState extends State<TransitionAnim> with TickerProviderStat
 
   void _delayDismiss() {
     // _timer = Timer(widget.showTextDuration, () => _reversController.forward());
-    _reversController.forward();
+    _reversController?.forward();
   }
 
   @override
@@ -127,6 +127,8 @@ class _TransitionAnimState extends State<TransitionAnim> with TickerProviderStat
     _forwardController?.dispose();
     _reversController?.dispose();
     _timer?.cancel();
+    _forwardController = null;
+    _reversController = null;
     super.dispose();
   }
 
