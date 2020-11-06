@@ -147,6 +147,9 @@ class PetLogic {
     if (passLevel <= _model.level) return false;
 
     _model.level = passLevel;
+    _model.refresh();
+
+    _saveLevel();
 
     bool isShowNotification = false;
 
@@ -169,15 +172,13 @@ class PetLogic {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
       isShowNotification = true;
 
-      showEggBrokenDialog(_model.context);
-
       _model.isComplete = true;
+      _model.refresh();
+
+      await showEggBrokenDialog(_model.context);
+
       _model.globalModel.logic.updatePetComplete(_model.isComplete);
     }
-
-    _saveLevel();
-
-    _model.refresh();
 
     return isShowNotification;
   }
