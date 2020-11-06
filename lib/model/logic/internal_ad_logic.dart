@@ -13,7 +13,7 @@ class InternalAdLogic {
   InternalAdLogic(this._model);
 
   void init() {
-    umengEvent(name: 'show_internal_ad_page', map: {'time': '${_model.seconds}', 'packageName': _model.adDetailLocal.packageName});
+    umengEvent(name: 'showInternal_ad_page', map: {'time': '${_model.seconds}', 'packageName': _model.adDetailLocal.packageName});
 
     _model.adMobModel.logic.updateAllowBannerStatus(false);
   }

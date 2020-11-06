@@ -115,7 +115,7 @@ pet_decoration_use,使用宠物装扮,0
 show_pet_not_upgrade_dialog,显示宠物还没升级的弹框,0
 show_coins_not_enough_dialog,显示金币不足的弹框,0
 
-show_internal_ad_page,显示内推页面,0
+showInternal_ad_page,显示内推页面,0
 internal_ad_go_play,内推页面点击去玩,0
 showInterstitial_compose_success,显示组合插屏成功,0
 showRewarded_compose_success,显示组合激励成功,0
