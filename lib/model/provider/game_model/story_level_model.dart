@@ -32,6 +32,9 @@ class StoryLevelModel {
     _model.clearPaintBoard();
     _model.gameDrawAnswerModel.clearTitleExplain();
 
+    //保存最大值 判断是否是新关卡需要
+    await _saveMaximum();
+
     Future.delayed(Duration.zero, () {
       storySchedule++;
       storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
@@ -45,7 +48,10 @@ class StoryLevelModel {
     });
   }
 
-  void skipSuccess() {
+  void skipSuccess() async {
+    //保存最大值 判断是否是新关卡需要
+    await _saveMaximum();
+
     storySchedule++;
     storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
 
@@ -83,5 +89,12 @@ class StoryLevelModel {
     if (pass == defaultPasss) {
       sp.putInt(SharedPreferencesKeys.storyCustomsPass, pass + 1);
     }
+  }
+
+  Future _saveMaximum() async {
+    var sp = await SpUtil.instance;
+    var maximum = sp.getInt('maximum_${gameStory.title}') ?? 0;
+    //新关卡
+    if (storySchedule >= maximum) sp.putInt('maximum_${gameStory.title}', storySchedule + 1);
   }
 }

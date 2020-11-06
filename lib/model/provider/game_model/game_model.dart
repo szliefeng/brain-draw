@@ -134,7 +134,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           hintCount = hintCountConfig;
         }
       } else {
-        _customsPass ++;
+        _customsPass++;
         hintCount = await GameHelper.getLightBulbCount();
       }
 
@@ -143,7 +143,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
       var data = gameNormalList[_customsPass];
 
-      if(data is GameBallsBean){
+      if (data is GameBallsBean) {
         //球球
         _gameMode = ballsMode;
         _gameProfile = null;
@@ -159,9 +159,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         normalLevelModel.loadGameProfile();
       });
     } else if (_startGameMode == storyMode) {
-      //是否是没玩过的关卡
-      isNewLevel = true;
-
       ///游戏模式
       if (level != null) {
         ///表示刚进入
@@ -187,6 +184,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         _commonLevelModel.loadGameProfile();
         storyLevelModel.loadGameProfile();
       });
+
+      //是否是没玩过的关卡
+      var sp = await SpUtil.instance;
+      var maximum = sp.getInt('maximum_${storyLevelModel.gameStory.title}') ?? 0;
+      isNewLevel = storyLevelModel.storySchedule >= maximum;
     } else if (_startGameMode == ballsMode) {
       var sp = await SpUtil.instance;
       var custom = sp.getInt(SharedPreferencesKeys.ballCustomsPass) ?? 0;
@@ -205,7 +207,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
   }
 
-  void _loadBalls(GameBallsBean data){
+  void _loadBalls(GameBallsBean data) {
     ballsLevelModel.gameBallsBean = data;
     umentTag = ballsLevelModel.gameBallsBean.levelId;
 
@@ -230,8 +232,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     gameTestModeModel.testDetectImage(image);
 
-    var recognitions =
-    await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+    var recognitions = await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
     recognitions = await GameHelper.specialLevel(recognitions, _gameProfile, paintIndex, image, _tfliteUtils);
 
     image.dispose();
@@ -395,7 +396,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     if (_gameMode == normalMode || _gameMode == storyMode) {
       _commonLevelModel.hintSuccess();
-    } else if (_gameMode == ballsMode){
+    } else if (_gameMode == ballsMode) {
       ballsLevelModel.hintSuccess();
     }
 
@@ -438,12 +439,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///下一个关卡
   void nextLevel({bool ad = false}) async {
     //只有点击下一关按钮的时候 才考虑插屏
-    if(ad) await showInterstitial(context);
+    if (ad) await showInterstitial(context);
 
     if (_startGameMode == normalMode) {
       //当前关卡是球球  判断下一关是否是球球
       if (_gameMode == ballsMode) {
-        if(_customsPass + 1 <= gameNormalList.length - 1){
+        if (_customsPass + 1 <= gameNormalList.length - 1) {
           var nextLevelData = gameNormalList[_customsPass + 1];
           if (nextLevelData is GameBallsBean) {
             //下一关是球球
@@ -489,12 +490,12 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   set gameStatus(GameStatus status) {
     this._gameStatus = status;
 
-    if(status == GameStatus.correct) FeedbackUtil.onceVibration();
+    if (status == GameStatus.correct) FeedbackUtil.onceVibration();
 
     notifyListeners();
   }
 
-  String get lightAnimationName => GameHelper.lightAnimationName(hintCount,_gameMode);
+  String get lightAnimationName => GameHelper.lightAnimationName(hintCount, _gameMode);
 
   int get gameMode => _gameMode;
 
