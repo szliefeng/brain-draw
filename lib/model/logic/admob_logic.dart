@@ -259,27 +259,36 @@ class AdMobLogic {
   }
 
   void showInterstitialAd({InterstitialCallback callback}) async {
-    if (_interstitialCallback != null) return;
+    if (_interstitialCallback != null) {
+      callback?.onRepeat?.call();
+      return;
+    }
 
     _interstitialCallback = callback;
     if (await _interstitialReady()) {
       umengEventLocale(name: "showInterstitial_success");
       FlutterQxplayPlugin.showInterstitial();
     } else {
-      umengEventLocale(name: "showInterstitial_fail");
+      umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType()});
       _noInterstitialAd();
     }
   }
 
   void showRewardedAd({RewardedCallback callback}) async {
-    if (_rewardedCallback != null) return;
+    if (_rewardedCallback != null) {
+      callback?.onRepeat?.call();
+      return;
+    }
+
+    AdjustHelper.adjustTrackEvent(AdjustHelper.reawrd_num);
+    umengEvent(name: "showRewarded_all");
 
     _rewardedCallback = callback;
     if (await _rewardedReady()) {
       umengEventLocale(name: "showRewarded_success");
       FlutterQxplayPlugin.showVideo();
     } else {
-      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": "noAd"});
+      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType()});
       AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_fail);
 
       _noRewardedAd();
@@ -318,7 +327,10 @@ class AdMobLogic {
 
   // 插屏 > 内推
   void showInterstitialComposeAd({InterstitialCallback callback}) async {
-    if (_interstitialCallback != null) return;
+    if (_interstitialCallback != null) {
+      callback?.onRepeat?.call();
+      return;
+    }
 
     _interstitialCallback = callback;
     if (await _interstitialReady()) {
@@ -327,7 +339,7 @@ class AdMobLogic {
       umengEventLocale(name: "showInterstitial_compose_success", map: {'type': 'interstitial'});
       FlutterQxplayPlugin.showInterstitial();
     } else {
-      umengEventLocale(name: "showInterstitial_fail");
+      umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType()});
 
       if (await _interstitialInternalReady()) {
         //显示内推
@@ -350,7 +362,13 @@ class AdMobLogic {
 
   // 激励 > 插屏 > 内推
   void showRewardedComposeAd({RewardedCallback callback}) async {
-    if (_rewardedCallback != null) return;
+    if (_rewardedCallback != null) {
+      callback?.onRepeat?.call();
+      return;
+    }
+
+    AdjustHelper.adjustTrackEvent(AdjustHelper.reawrd_num);
+    umengEvent(name: "showRewarded_all");
 
     _rewardedCallback = callback;
     if (await _rewardedReady()) {
@@ -359,7 +377,7 @@ class AdMobLogic {
       umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'video'});
       FlutterQxplayPlugin.showVideo();
     } else {
-      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": "noAd"});
+      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType()});
       AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_fail);
 
       if (await _rewardedInterstitialReady()) {
@@ -531,19 +549,76 @@ class AdMobLogic {
       await AdManager.instance.isShowAd(isCheckCount: false, isCheckOffsetTime: false);
 
   Future<bool> _interstitialComposeReady() async => await _interstitialReady() || await _interstitialInternalReady();
+
+  Future<String> _getRewardedNoAdType() async {
+    if (_adMob == null) {
+      //没有获取到admob表
+      return 'firebase_no_data';
+    } else if (_model.isVersionNameBlockAd) {
+      //admob表屏蔽了当前版本的广告
+      return 'firebase_block_ad_version';
+    } else if (!_adMob.show_rewarded_ad) {
+      //admob表关闭了激励广告
+      return 'firebase_close_rewarded';
+    } else if (!_isShowRewardedAd) {
+      //不满足admob表设置的间隔时间
+      return 'offset_time_false';
+    } else if (_isRemoveAd && _isRemoveRewarded) {
+      //购买了去广告并且同时去掉激励广告
+      return 'remove_ad';
+    } else if (!_isShowAd) {
+      //测试版关闭了广告
+      return 'dev_test_close_ad';
+    } else if (!await FlutterQxplayPlugin.hasVideo()) {
+      //qxplay没有填充
+      return 'qxplay_no_ad';
+    }
+
+    return 'unknown';
+  }
+
+  Future<String> _getInterstitialNoAdType() async {
+    if (_adMob == null) {
+      //没有获取到admob表
+      return 'firebase_no_data';
+    } else if (_model.isVersionNameBlockAd) {
+      //admob表屏蔽了当前版本的广告
+      return 'firebase_block_ad_version';
+    } else if (!_adMob.show_insert_ad) {
+      //admob表关闭了插屏广告
+      return 'firebase_close_insert_ad';
+    } else if (!_isShowInterstitialAd) {
+      //不满足admob表设置的间隔时间
+      return 'offset_time_false';
+    } else if (_isRemoveAd) {
+      //购买了去广告
+      return 'remove_ad';
+    } else if (!_isShowAd) {
+      //测试版关闭了广告
+      return 'dev_test_close_ad';
+    } else if (!await FlutterQxplayPlugin.hasInterstitial()) {
+      //qxplay没有填充
+      return 'qxplay_no_ad';
+    }
+
+    return 'unknown';
+  }
+
 }
 
 class RewardedCallback {
   VoidCallback onNext;
   VoidCallback onCancel;
   VoidCallback onNoAd;
+  VoidCallback onRepeat;
 
-  RewardedCallback({this.onNext, this.onCancel, this.onNoAd});
+  RewardedCallback({this.onNext, this.onCancel, this.onNoAd, this.onRepeat});
 }
 
 class InterstitialCallback {
   VoidCallback onNoAd;
   VoidCallback onNext;
+  VoidCallback onRepeat;
 
-  InterstitialCallback({this.onNoAd, this.onNext});
+  InterstitialCallback({this.onNoAd, this.onNext, this.onRepeat});
 }
