@@ -22,7 +22,7 @@ class PetImageBubble extends StatelessWidget {
           );
         } else {
           return Align(
-            alignment: Alignment(-0.6, -0),
+            alignment: Alignment(-0.6, -0.2),
             child: _ImageBubble(),
           );
         }
