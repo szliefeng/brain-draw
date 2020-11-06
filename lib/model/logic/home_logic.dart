@@ -39,19 +39,23 @@ class HomeLogic {
         case EVENT_HOME_MAIN_LINE:
           _model.page = PAGE_MAIN_LINE;
           _model.homeMainLineListModel.logic.updatePage(0);
+          _exitPet();
           _model.refresh();
           break;
         case EVENT_HOME_MAIN_LINE_STORY:
           _model.page = PAGE_MAIN_LINE;
           _model.homeMainLineListModel.logic.updatePage(1);
+          _exitPet();
           _model.refresh();
           break;
         case EVENT_HOME_BALL:
           _model.page = PAGE_BALL;
+          _exitPet();
           _model.refresh();
           break;
         case EVENT_HOME_DETECTIVE:
           _model.page = PAGE_DETECTIVE;
+          _exitPet();
           _model.refresh();
           break;
       }
@@ -101,10 +105,14 @@ class HomeLogic {
   }
 
   void onExitPet() {
+    _exitPet();
+    _model.refresh();
+  }
+
+  void _exitPet(){
     _model.isPetEditPage = false;
     _model.isShowPetContinue = false;
     _model.petEditController?.reverse();
-    _model.refresh();
   }
 
   void onContinue() {

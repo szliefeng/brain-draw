@@ -35,19 +35,19 @@ class _Pet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Transform.translate(
-      offset: Offset(convertTableWidth(context, -10), 0),
+      offset: Offset(convertWidth(context, -10), 0),
       child: Stack(
         overflow: Overflow.visible,
         children: <Widget>[
           Image.asset(
             R.assetsImagesIcGamePetPotDef,
-            width: convertTableWidth(context, 101),
-            height: convertTableWidth(context, 101),
+            width: convertWidth(context, 101),
+            height: convertWidth(context, 101),
           ),
           Positioned(
-            left: convertTableWidth(context, 18),
+            left: convertWidth(context, 18),
             child: Transform.scale(
-              scale: convertTabletScale(0.18, scale: 0.5),
+              scale: convertTabletScale(0.18, scale: 2 / 3),
               alignment: Alignment.topLeft,
               child: PetWidget(),
             ),
@@ -58,8 +58,8 @@ class _Pet extends StatelessWidget {
             onTap: () => PageConfig.instance.popToHomePetEdit(context),
             child: Image.asset(
               R.assetsImagesIcGamePetPotForeDef,
-              width: convertTableWidth(context, 101),
-              height: convertTableWidth(context, 101),
+              width: convertWidth(context, 101),
+              height: convertWidth(context, 101),
             ),
           ),
         ],
