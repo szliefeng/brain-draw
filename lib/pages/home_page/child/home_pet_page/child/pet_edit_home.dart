@@ -4,7 +4,7 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class PetEditBack extends StatelessWidget {
+class PetEditHome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HomePetSlideAnim(
@@ -16,7 +16,7 @@ class PetEditBack extends StatelessWidget {
           highlightColor: Colors.transparent,
           onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onExitPet(),
           child: Image.asset(
-            R.assetsImagesIcBack,
+            R.assetsImagesGameTopBarSetting,
             width: 43,
           ),
         ),
