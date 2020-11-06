@@ -2,10 +2,9 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 
 const String PET_POT = 'pot';
-const String PET_ARM = 'arm';
-const String PET_FACE = 'face';
 const String PET_HAT = 'hat';
 const String PET_GLASSES = 'glasses';
+const String PET_CLOTHES = 'clothes';
 
 class PetDecorationStyle {
   String id;
@@ -27,20 +26,6 @@ class PetDecorationStyle {
         decorationList: decorationList,
       );
 
-  factory PetDecorationStyle.arm({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
-        id: PET_ARM,
-        image: R.assetsImagesImgArm,
-        icon: R.assetsImagesIcArm,
-        decorationList: decorationList,
-      );
-
-  factory PetDecorationStyle.face({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
-        id: PET_FACE,
-        image: R.assetsImagesImgFace,
-        icon: R.assetsImagesIcFace,
-        decorationList: decorationList,
-      );
-
   factory PetDecorationStyle.hat({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
         id: PET_HAT,
         image: R.assetsImagesImgHat,
@@ -50,8 +35,15 @@ class PetDecorationStyle {
 
   factory PetDecorationStyle.glasses({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
     id: PET_GLASSES,
-    image: R.assetsImagesImgFace,
-    icon: R.assetsImagesIcFace,
+    image: R.assetsImagesImgGlasses,
+    icon: R.assetsImagesIcGlasses,
+    decorationList: decorationList,
+  );
+
+  factory PetDecorationStyle.clothes({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
+    id: PET_CLOTHES,
+    image: R.assetsImagesImgClothes,
+    icon: R.assetsImagesIcClothes,
     decorationList: decorationList,
   );
 

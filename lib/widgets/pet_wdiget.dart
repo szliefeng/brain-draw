@@ -14,14 +14,8 @@ class PetWidget extends StatelessWidget {
       height: convertTableWidth(context, 360),
       child: Stack(
         alignment: Alignment.center,
+        overflow: Overflow.visible,
         children: <Widget>[
-          Positioned(
-            bottom: convertTableWidth(context, 8.5),
-            child: _DecorationImage(
-              styleId: PET_ARM,
-              width: convertTableWidth(context, 233),
-            ),
-          ),
           Align(
             alignment: Alignment.bottomCenter,
             child: _Body(),
@@ -44,10 +38,10 @@ class PetWidget extends StatelessWidget {
             ),
           ),
           Positioned(
-            bottom: convertTableWidth(context, 33.5),
+            top: convertTableWidth(context, 148),
             child: _DecorationImage(
-              styleId: PET_FACE,
-              width: convertTableWidth(context, 87),
+              styleId: PET_CLOTHES,
+              width: convertTableWidth(context, 386),
             ),
           ),
         ],
