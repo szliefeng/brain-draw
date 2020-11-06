@@ -130,16 +130,16 @@ class _TabItem extends StatelessWidget {
       onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onChangePage(page),
       child: Container(
         width: convertWidth(context, 72),
-        height: convertTableWidth(context, 69),
+        height: convertWidth(context, 69),
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(image)),
         ),
         alignment: Alignment.bottomCenter,
         child: Container(
-          height: convertTableWidth(context, 26),
+          height: convertWidth(context, 26),
           alignment: Alignment.center,
           child: OverflowBox(
-            maxHeight: convertTableWidth(context, 40),
+            maxHeight: convertWidth(context, 40),
             maxWidth: convertWidth(context, 100),
             child: Text(
               text,
