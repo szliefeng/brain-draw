@@ -143,6 +143,8 @@ class StoreWidget extends StatelessWidget {
                     buyImage: isReward ? R.assetsImagesStoreAdFree : R.assetsImagesStoreAdNotLoadingBg,
                     isReward: isReward,
                     click: () async {
+                      if(!isReward) return;
+
                       FeedbackUtil.click();
                       var bool = await showRewarded(context);
                       if (bool) {
