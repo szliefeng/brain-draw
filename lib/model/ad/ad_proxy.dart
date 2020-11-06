@@ -25,7 +25,14 @@ Future<bool> showInterstitial(BuildContext context) async {
         callback: InterstitialCallback(
           onNext: () => completer.complete(true),
           onNoAd: () => completer.complete(false),
-          onRepeat: () => completer.complete(false),
+          onRepeat: () {
+            debugPrint('InterstitialCallback  onRepeat');
+            completer.complete(false);
+          },
+          onInvalid: () {
+            debugPrint('InterstitialCallback  onInvalid');
+            completer.complete(false);
+          },
         ),
       );
 
@@ -49,7 +56,14 @@ Future<bool> showRewarded(BuildContext context) {
             showToast(S.of(context).ad_not_ready);
             completer.complete(false);
           },
-          onRepeat: () => completer.complete(false),
+          onRepeat: () {
+            debugPrint('RewardedCallback  onRepeat');
+            completer.complete(false);
+          },
+          onInvalid: () {
+            debugPrint('RewardedCallback  onInvalid');
+            completer.complete(false);
+          },
         ),
       );
 

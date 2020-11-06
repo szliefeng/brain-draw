@@ -64,6 +64,8 @@ class AdMobLogic {
   //是否允许显示banner  进入内推页面的时候 不能显示banner
   bool _allowDisplayBanner = true;
 
+  Timer _cancelShowInterstitialTimer;
+
   AdMobLogic(this._model);
 
   void setConfig({bool isVipRemoveAd = false, bool isPayRemoveAd = false}) {
@@ -167,6 +169,7 @@ class AdMobLogic {
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_id);
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_interstitial_id);
+          _cancelShowInterstitialTimer?.cancel();
         }
         AdjustHelper.adShowTrackEvent(type, name, id);
         _updateState();
@@ -176,7 +179,6 @@ class AdMobLogic {
           // _isShowBanner = false;
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           _closeInterstitialAd();
-
           if (_rewardedCallback != null) _rewardedSuccess();
         } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
           if (_isRewardedState) {
@@ -268,6 +270,13 @@ class AdMobLogic {
     if (await _interstitialReady()) {
       umengEventLocale(name: "showInterstitial_success");
       FlutterQxplayPlugin.showInterstitial();
+
+      _cancelShowInterstitialTimer?.cancel();
+      _cancelShowInterstitialTimer = Timer(const Duration(milliseconds: 100), (){
+        //无效
+        _interstitialCallback?.onInvalid?.call();
+        _interstitialCallback = null;
+      });
     } else {
       umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType()});
       _noInterstitialAd();
@@ -338,6 +347,13 @@ class AdMobLogic {
       umengEventLocale(name: "showInterstitial_success");
       umengEventLocale(name: "showInterstitial_compose_success", map: {'type': 'interstitial'});
       FlutterQxplayPlugin.showInterstitial();
+
+      _cancelShowInterstitialTimer?.cancel();
+      _cancelShowInterstitialTimer = Timer(const Duration(milliseconds: 100), (){
+        //无效
+        _interstitialCallback?.onInvalid?.call();
+        _interstitialCallback = null;
+      });
     } else {
       umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType()});
 
@@ -384,6 +400,13 @@ class AdMobLogic {
         //显示插屏
         umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'interstitial'});
         FlutterQxplayPlugin.showInterstitial();
+
+        _cancelShowInterstitialTimer?.cancel();
+        _cancelShowInterstitialTimer = Timer(const Duration(milliseconds: 100), (){
+          //无效
+          _rewardedCallback?.onInvalid?.call();
+          _rewardedCallback = null;
+        });
       } else if (await _rewardedInternalReady()) {
         //显示内推
         var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
@@ -474,6 +497,7 @@ class AdMobLogic {
     _interstitialTimer?.cancel();
     _rewardedTimer?.cancel();
     _rewardedInternalTimer?.cancel();
+    _cancelShowInterstitialTimer?.cancel();
   }
 
   _updateBannerState() async {
@@ -611,14 +635,16 @@ class RewardedCallback {
   VoidCallback onCancel;
   VoidCallback onNoAd;
   VoidCallback onRepeat;
+  VoidCallback onInvalid;
 
-  RewardedCallback({this.onNext, this.onCancel, this.onNoAd, this.onRepeat});
+  RewardedCallback({this.onNext, this.onCancel, this.onNoAd, this.onRepeat, this.onInvalid});
 }
 
 class InterstitialCallback {
   VoidCallback onNoAd;
   VoidCallback onNext;
   VoidCallback onRepeat;
+  VoidCallback onInvalid;
 
-  InterstitialCallback({this.onNoAd, this.onNext, this.onRepeat});
+  InterstitialCallback({this.onNoAd, this.onNext, this.onRepeat, this.onInvalid});
 }
