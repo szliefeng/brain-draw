@@ -209,6 +209,7 @@ flutter:
     - assets/images/ic_pass_all.png
     - assets/images/ic_light_normal_bg.png
     - assets/images/setting_language_bg_pic.png
+    - assets/images/ic_game_pet_pot_fore_def.png
     - assets/images/ic_hat.png
     - assets/images/game_share.png
     - assets/images/store_buy.png
@@ -388,6 +389,7 @@ flutter:
     - assets/images/setting_close.png
     - assets/images/store_light_bulb.png
     - assets/images/game_level_count_down_bg.png
+    - assets/images/ic_game_pet_pot_def.png
     - assets/images/home_story_list_unlock_bg.png
     - assets/images/home_setting.png
     - assets/images/level_list_lock.png

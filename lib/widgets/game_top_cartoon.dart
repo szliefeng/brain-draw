@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/widgets/pet_wdiget.dart';
 import 'package:flutter/material.dart';
@@ -34,19 +35,25 @@ class _Pet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Transform.translate(
-      offset: Offset(-35, -10),
-      child: Transform.scale(
-        scale: convertTabletScale(0.5, scale: 0.5),
-        alignment: Alignment.topLeft,
-        child: Transform.rotate(
-          angle: pi / 8,
-          child: InkWell(
+      offset: Offset(-10, 0),
+      child: Stack(
+        children: <Widget>[
+          Image.asset(R.assetsImagesIcGamePetPotDef, width: 101, height: 101),
+          Positioned(
+            left: 15,
+            child: Transform.scale(
+              scale: convertTabletScale(0.18, scale: 0.5),
+              alignment: Alignment.topLeft,
+              child: PetWidget(),
+            ),
+          ),
+          InkWell(
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
             onTap: () => PageConfig.instance.popToHomePetEdit(context),
-            child: PetWidget(),
+            child: Image.asset(R.assetsImagesIcGamePetPotForeDef, width: 101, height: 101),
           ),
-        ),
+        ],
       ),
     );
   }

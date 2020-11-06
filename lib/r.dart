@@ -195,6 +195,8 @@ class R {
   static final String assetsImagesIcLightNormalBg = 'assets/images/ic_light_normal_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_language_bg_pic.png)
   static final String assetsImagesSettingLanguageBgPic = 'assets/images/setting_language_bg_pic.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_game_pet_pot_fore_def.png)
+  static final String assetsImagesIcGamePetPotForeDef = 'assets/images/ic_game_pet_pot_fore_def.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_hat.png)
   static final String assetsImagesIcHat = 'assets/images/ic_hat.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_share.png)
@@ -553,6 +555,8 @@ class R {
   static final String assetsImagesStoreLightBulb = 'assets/images/store_light_bulb.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_level_count_down_bg.png)
   static final String assetsImagesGameLevelCountDownBg = 'assets/images/game_level_count_down_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_game_pet_pot_def.png)
+  static final String assetsImagesIcGamePetPotDef = 'assets/images/ic_game_pet_pot_def.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_story_list_unlock_bg.png)
   static final String assetsImagesHomeStoryListUnlockBg = 'assets/images/home_story_list_unlock_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_setting.png)
