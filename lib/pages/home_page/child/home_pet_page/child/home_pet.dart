@@ -53,18 +53,23 @@ class _PetAndPot extends StatelessWidget {
         return Stack(
           alignment: Alignment.center,
           children: <Widget>[
-            Transform.translate(
-              offset: Offset(0, convertTableWidth(context, 125.5)),
-              child: Transform.scale(
-                scale: 1.54,
-                alignment: Alignment.topCenter,
-                child: isComplete ? PetPot() : PetEgg(),
+            //花盆 蛋
+            Selector<PetModel, bool>(
+              builder: (_, isDefPot, child) => Transform.translate(
+                offset: Offset(0, convertTableWidth(context, isDefPot ? 75.5 : 125.5)),
+                child: Transform.scale(
+                  scale: 1.54,
+                  alignment: Alignment.topCenter,
+                  child: isComplete ? PetPot() : PetEgg(),
+                ),
               ),
+              selector: (_, model) => model.selectDecorationMap[PET_POT]?.image == R.assetsImagesPetPotDef,
             ),
+            //宠物
             if (isComplete)
               Selector<PetModel, bool>(
                 builder: (_, isDefPot, child) => Transform.translate(
-                  offset: Offset(0, convertTableWidth(context, isDefPot ? 130 : 20)),
+                  offset: Offset(0, convertTableWidth(context, isDefPot ? 80 : 20)),
                   child: Transform.scale(
                     scale: isDefPot ? 1.0 : 0.72,
                     alignment: Alignment.topCenter,
@@ -73,14 +78,16 @@ class _PetAndPot extends StatelessWidget {
                 ),
                 selector: (_, model) => model.selectDecorationMap[PET_POT]?.image == R.assetsImagesPetPotDef,
               ),
+            //花盆前景
             if (isComplete)
               Transform.translate(
                 offset: Offset(0, convertTableWidth(context, 98)),
                 child: PetPotFore(),
               ),
+            //花盆蛋的前景
             if (isComplete)
               Transform.translate(
-                offset: Offset(0, convertTableWidth(context, 125.5)),
+                offset: Offset(0, convertTableWidth(context, 75.5)),
                 child: Transform.scale(
                   scale: 1.54,
                   alignment: Alignment.topCenter,
