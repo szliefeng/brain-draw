@@ -15,14 +15,14 @@ class PetImageBubble extends StatelessWidget {
       builder: (_, tuple, child) {
         if (tuple.item1 == null) return SizedBox.shrink();
 
-        if (tuple.item1) {
+        if (tuple.item1 && !tuple.item2) {
           return Align(
-            alignment: tuple.item2 ? Alignment(0.7, 0.2) : Alignment(0.6, -1),
+            alignment: Alignment(-0.6, -0.85),
             child: _ImageBubble(),
           );
         } else {
           return Align(
-            alignment: Alignment(0.75, 0.15),
+            alignment: Alignment(-0.6, -0),
             child: _ImageBubble(),
           );
         }

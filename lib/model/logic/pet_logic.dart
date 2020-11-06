@@ -107,7 +107,7 @@ class PetLogic {
       return;
     }
 
-    umengEvent(name: 'pet_decoration_use', map: {'styleId': style.id, 'decorationId': '${decoration.id}', 'id': '${style.id}_${decoration.id}'});
+    umengEvent(name: 'pet_decoration_use', map: {'styleId': style.id, 'decorationId': '${decoration.id}', 'composeId': '${style.id}_${decoration.id}'});
 
     _model.selectDecorationMap[style.id] = decoration;
     if (!_verifyValid(style.id)) _model.selectDecorationMap[style.id] = style.defDecoration;
@@ -125,7 +125,7 @@ class PetLogic {
     }
 
     if (_model.playerModel.logic.useCoin(decoration.coin)) {
-      umengEvent(name: 'pet_decoration_buy', map: {'styleId': style.id, 'decorationId': '${decoration.id}', 'id': '${style.id}_${decoration.id}'});
+      umengEvent(name: 'pet_decoration_buy', map: {'styleId': style.id, 'decorationId': '${decoration.id}', 'composeId': '${style.id}_${decoration.id}'});
       _unlockUse(style.id, decoration);
     } else {
       showCoinsNotEnoughDialog(_model.context);
