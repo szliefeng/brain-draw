@@ -136,6 +136,7 @@ flutter:
     - assets/images/game_top_bar_life_progress.png
     - assets/images/tab_home_main_line_true.png
     - assets/images/brush_3.png
+    - assets/images/ic_pet_glasses_4.png
     - assets/images/sign_in_7_day_signin_bg.png
     - assets/images/level_list_mark.png
     - assets/images/game_setting_cartoon_off.png
@@ -155,6 +156,7 @@ flutter:
     - assets/images/sign_in_white_light.png
     - assets/images/story_item_lock_bg.png
     - assets/images/brush_6.png
+    - assets/images/ic_pet_glasses_1.png
     - assets/images/ic_area_limit.png
     - assets/images/ic_pet_hat_4.png
     - assets/images/sign_in_obtain_bg.png
@@ -169,9 +171,11 @@ flutter:
     - assets/images/img_detective_bg.png
     - assets/images/answer_area_tip_dialog_bg.png
     - assets/images/brush_4.png
+    - assets/images/ic_pet_glasses_3.png
     - assets/images/tutorial_feature.png
     - assets/images/tab_home_main_line_false.png
     - assets/images/ic_close.png
+    - assets/images/ic_pet_glasses_2.png
     - assets/images/ic_area_not_limit.png
     - assets/images/brush_5.png
     - assets/images/home_brain_draw.png
@@ -247,6 +251,8 @@ flutter:
     - assets/images/game_level_title_bg.png
     - assets/images/pet_hat_6.png
     - assets/images/detective_restart.png
+    - assets/images/pet_glasses_2.png
+    - assets/images/pet_glasses_3.png
     - assets/images/ic_light_bg.png
     - assets/images/ic_coin_normal_bg.png
     - assets/images/tab_home_ball_false.png
@@ -258,6 +264,7 @@ flutter:
     - assets/images/tutorial_light.png
     - assets/images/pet_hat_5.png
     - assets/images/setting_music_off.png
+    - assets/images/pet_glasses_1.png
     - assets/images/ic_question_mark.png
     - assets/images/setting_vibration_on.png
     - assets/images/tutorial_hand.png
@@ -281,6 +288,7 @@ flutter:
     - assets/images/pet_egg_split1.png
     - assets/images/ic_pet_decoration_item_bg.png
     - assets/images/home_store.png
+    - assets/images/pet_glasses_4.png
     - assets/images/brush_has_equipment_bg.png
     - assets/images/ic_game_coin.png
     - assets/images/game_top_bar_setting.png

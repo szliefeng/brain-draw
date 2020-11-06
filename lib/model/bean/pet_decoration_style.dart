@@ -5,6 +5,7 @@ const String PET_POT = 'pot';
 const String PET_ARM = 'arm';
 const String PET_FACE = 'face';
 const String PET_HAT = 'hat';
+const String PET_GLASSES = 'glasses';
 
 class PetDecorationStyle {
   String id;
@@ -46,6 +47,13 @@ class PetDecorationStyle {
         icon: R.assetsImagesIcHat,
         decorationList: decorationList,
       );
+
+  factory PetDecorationStyle.glasses({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
+    id: PET_GLASSES,
+    image: R.assetsImagesImgFace,
+    icon: R.assetsImagesIcFace,
+    decorationList: decorationList,
+  );
 
   PetDecoration getPetDecoration(int petDecorationId) {
     return decorationList?.where((petDecoration) => petDecoration.id == petDecorationId || (petDecorationId == -1 && petDecoration.type == PetDecorationType.DEFAULT))?.first;

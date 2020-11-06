@@ -10,8 +10,8 @@ class PetWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: convertTableWidth(context, 233),
-      height: convertTableWidth(context, 191),
+      width: convertTableWidth(context, 360),
+      height: convertTableWidth(context, 360),
       child: Stack(
         alignment: Alignment.center,
         children: <Widget>[
@@ -28,9 +28,19 @@ class PetWidget extends StatelessWidget {
           ),
           Align(
             alignment: Alignment.topCenter,
+            child: Transform.translate(
+              offset: Offset(0, convertTableWidth(context, -33.5)),
+              child: _DecorationImage(
+                styleId: PET_HAT,
+                width: convertTableWidth(context, 145),
+              ),
+            ),
+          ),
+          Positioned(
+            top: convertTableWidth(context, 25),
             child: _DecorationImage(
-              styleId: PET_HAT,
-              width: convertTableWidth(context, 138),
+              styleId: PET_GLASSES,
+              width: convertTableWidth(context, 145),
             ),
           ),
           Positioned(
@@ -49,9 +59,13 @@ class PetWidget extends StatelessWidget {
 class _Body extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      R.assetsImagesPetBodyDef,
-      width: convertTableWidth(context, 85),
+    return Transform.scale(
+      scale: 1.54,
+      alignment: Alignment.topCenter,
+      child: Image.asset(
+        R.assetsImagesPetBodyDef,
+        width: convertTableWidth(context, convertTableWidth(context, 360)),
+      ),
     );
   }
 }

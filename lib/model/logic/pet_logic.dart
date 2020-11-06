@@ -29,21 +29,21 @@ class PetLogic {
         PetDecoration.coin(id: 1004, icon: R.assetsImagesIcPetPot4, image: R.assetsImagesPetPot4, coin: 200),
         PetDecoration.coin(id: 1005, icon: R.assetsImagesIcPetPot5, image: R.assetsImagesPetPot5, coin: 200),
       ]),
-      PetDecorationStyle.arm(decorationList: [
-        PetDecoration.def(id: 2000, icon: R.assetsImagesIcPetDef, image: R.assetsImagesPetArmDef),
-        PetDecoration.coin(id: 2001, icon: R.assetsImagesIcPetArm1, image: R.assetsImagesPetArm1, coin: 100),
-        PetDecoration.coin(id: 2002, icon: R.assetsImagesIcPetArm2, image: R.assetsImagesPetArm2, coin: 100),
-        PetDecoration.coin(id: 2003, icon: R.assetsImagesIcPetArm3, image: R.assetsImagesPetArm3, coin: 150),
-        PetDecoration.coin(id: 2004, icon: R.assetsImagesIcPetArm4, image: R.assetsImagesPetArm4, coin: 200),
-      ]),
-      PetDecorationStyle.face(decorationList: [
-        PetDecoration.def(id: 3000, icon: R.assetsImagesIcPetDef, image: R.assetsImagesPetFaceDef),
-        PetDecoration.coin(id: 3001, icon: R.assetsImagesIcPetFace1, image: R.assetsImagesPetFace1, coin: 100),
-        PetDecoration.coin(id: 3002, icon: R.assetsImagesIcPetFace2, image: R.assetsImagesPetFace2, coin: 100),
-        PetDecoration.coin(id: 3003, icon: R.assetsImagesIcPetFace3, image: R.assetsImagesPetFace3, coin: 150),
-        PetDecoration.coin(id: 3004, icon: R.assetsImagesIcPetFace4, image: R.assetsImagesPetFace4, coin: 200),
-        PetDecoration.coin(id: 3005, icon: R.assetsImagesIcPetFace5, image: R.assetsImagesPetFace5, coin: 200),
-      ]),
+      // PetDecorationStyle.arm(decorationList: [
+      //   PetDecoration.def(id: 2000, icon: R.assetsImagesIcPetDef, image: R.assetsImagesPetArmDef),
+      //   PetDecoration.coin(id: 2001, icon: R.assetsImagesIcPetArm1, image: R.assetsImagesPetArm1, coin: 100),
+      //   PetDecoration.coin(id: 2002, icon: R.assetsImagesIcPetArm2, image: R.assetsImagesPetArm2, coin: 100),
+      //   PetDecoration.coin(id: 2003, icon: R.assetsImagesIcPetArm3, image: R.assetsImagesPetArm3, coin: 150),
+      //   PetDecoration.coin(id: 2004, icon: R.assetsImagesIcPetArm4, image: R.assetsImagesPetArm4, coin: 200),
+      // ]),
+      // PetDecorationStyle.face(decorationList: [
+      //   PetDecoration.def(id: 3000, icon: R.assetsImagesIcPetDef, image: R.assetsImagesPetFaceDef),
+      //   PetDecoration.coin(id: 3001, icon: R.assetsImagesIcPetFace1, image: R.assetsImagesPetFace1, coin: 100),
+      //   PetDecoration.coin(id: 3002, icon: R.assetsImagesIcPetFace2, image: R.assetsImagesPetFace2, coin: 100),
+      //   PetDecoration.coin(id: 3003, icon: R.assetsImagesIcPetFace3, image: R.assetsImagesPetFace3, coin: 150),
+      //   PetDecoration.coin(id: 3004, icon: R.assetsImagesIcPetFace4, image: R.assetsImagesPetFace4, coin: 200),
+      //   PetDecoration.coin(id: 3005, icon: R.assetsImagesIcPetFace5, image: R.assetsImagesPetFace5, coin: 200),
+      // ]),
       PetDecorationStyle.hat(decorationList: [
         PetDecoration.def(id: 4000, icon: R.assetsImagesIcPetDef),
         PetDecoration.coin(id: 4001, icon: R.assetsImagesIcPetHat1, image: R.assetsImagesPetHat1, coin: 100),
@@ -52,6 +52,13 @@ class PetLogic {
         PetDecoration.coin(id: 4004, icon: R.assetsImagesIcPetHat4, image: R.assetsImagesPetHat4, coin: 200),
         PetDecoration.coin(id: 4005, icon: R.assetsImagesIcPetHat5, image: R.assetsImagesPetHat5, coin: 200),
         PetDecoration.coin(id: 4006, icon: R.assetsImagesIcPetHat6, image: R.assetsImagesPetHat6, coin: 200),
+      ]),
+      PetDecorationStyle.glasses(decorationList: [
+        PetDecoration.def(id: 5000, icon: R.assetsImagesIcPetDef),
+        PetDecoration.coin(id: 5001, icon: R.assetsImagesIcPetGlasses1, image: R.assetsImagesPetGlasses1, coin: 100),
+        PetDecoration.coin(id: 5002, icon: R.assetsImagesIcPetGlasses2, image: R.assetsImagesPetGlasses2, coin: 100),
+        PetDecoration.coin(id: 5003, icon: R.assetsImagesIcPetGlasses3, image: R.assetsImagesPetGlasses3, coin: 150),
+        PetDecoration.coin(id: 5004, icon: R.assetsImagesIcPetGlasses4, image: R.assetsImagesPetGlasses4, coin: 200),
       ]),
     ];
   }

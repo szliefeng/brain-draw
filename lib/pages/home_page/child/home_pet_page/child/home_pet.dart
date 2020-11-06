@@ -1,6 +1,8 @@
+import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_level_progress.dart';
+import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_egg.dart';
 import 'package:bestBrain/widgets/pet_pot.dart';
@@ -59,11 +61,31 @@ class _PetAndPot extends StatelessWidget {
                 child: isComplete ? PetPot() : PetEgg(),
               ),
             ),
-            if (isComplete) PetWidget(),
+            if (isComplete)
+              Selector<PetModel, bool>(
+                builder: (_, isDefPot, child) => Transform.translate(
+                  offset: Offset(0, convertTableWidth(context, isDefPot ? 130 : 20)),
+                  child: Transform.scale(
+                    scale: isDefPot ? 1.0 : 0.72,
+                    alignment: Alignment.topCenter,
+                    child: PetWidget(),
+                  ),
+                ),
+                selector: (_, model) => model.selectDecorationMap[PET_POT]?.image == R.assetsImagesPetPotDef,
+              ),
             if (isComplete)
               Transform.translate(
-                offset: Offset(0, convertTableWidth(context, 88.5)),
+                offset: Offset(0, convertTableWidth(context, 98)),
                 child: PetPotFore(),
+              ),
+            if (isComplete)
+              Transform.translate(
+                offset: Offset(0, convertTableWidth(context, 125.5)),
+                child: Transform.scale(
+                  scale: 1.54,
+                  alignment: Alignment.topCenter,
+                  child: DefPetPotFore(),
+                ),
               ),
           ],
         );
