@@ -28,7 +28,7 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
     _controller = createController();
     _controls = FlareControls();
     _curvedAnimation = CurvedAnimation(parent: _controller, curve: Curves.easeInOutBack);
-    _animation = Tween(begin: Offset(108, 0), end: Offset(10, 0)).animate(_curvedAnimation);
+    _animation = Tween(begin: Offset(130, 0), end: Offset(10, 0)).animate(_curvedAnimation);
   }
 
   @override
@@ -55,7 +55,7 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
           }
         },
         child: Container(
-          width: 108,
+          width: 130,
           height: 49,
           decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesRewardLabelBg))),
           child: Row(
@@ -74,16 +74,13 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
                   controller: _controls,
                 ),
               ),
-              SizedBox(width: 6),
-              Image.asset(R.assetsImagesRewardLabelLight, width: 19, height: 26),
-              Expanded(
-                child: Text(
-                  "+${model.rewardCount}",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.black, fontSize: 18, fontFamily: "baloob"),
-                ),
+              SizedBox(width: 2),
+              Image.asset(R.assetsImagesStoreCoinPic, width: 31),
+              Text(
+                "+${model.rewardCount}",
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.black, fontSize: 18, fontFamily: "baloob"),
               ),
-              SizedBox(width: 10)
             ],
           ),
         ),
