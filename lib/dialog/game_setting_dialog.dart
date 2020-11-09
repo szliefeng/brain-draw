@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
@@ -129,7 +130,7 @@ class _ExitGame extends StatelessWidget {
 
         Navigator.pop(context);
         exitGameCall?.call();
-        Navigator.pop(context);
+        PageConfig.instance.popToHomeTutorial(context);
       },
       child: Container(
         width: 250,

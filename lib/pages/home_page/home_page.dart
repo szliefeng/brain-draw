@@ -75,7 +75,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                 Align(
                   alignment: Alignment.centerRight,
                   child: RaisedButton(
-                    onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showHomeTutorial(),
+                    onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showHomeTutorial(test: true),
                     child: Text("tutorial"),
                   ),
                 ),

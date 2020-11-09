@@ -65,6 +65,9 @@ class HomeLogic {
           _exitPet();
           _model.refresh();
           break;
+        case EVENT_HOME_TUTORIAL:
+          showHomeTutorial();
+          break;
       }
     });
   }
@@ -150,12 +153,14 @@ class HomeLogic {
     return true;
   }
 
-  void showHomeTutorial() async {
+  void showHomeTutorial({bool test = false}) async {
     var sp = await SpUtil.instance;
-    var homeTutorial = sp.getBool(SharedPreferencesKeys.homeTutorial) ?? false;
-    // if (homeTutorial) return;
+    if (!test) {
+      var homeTutorial = sp.getBool(SharedPreferencesKeys.homeTutorial) ?? false;
+      if (homeTutorial) return;
 
-    umengEvent(name: 'show_home_tutorial');
+      umengEvent(name: 'show_home_tutorial');
+    }
 
     TutorialCoachMark(_model.context, opacityShadow: 0.76, paddingFocus: 0, targets: [
       TargetFocus(
