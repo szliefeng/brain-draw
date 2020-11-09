@@ -2045,6 +2045,36 @@ class S {
     );
   }
 
+  /// `The conversion ratio of gold coins is`
+  String get the_conversion {
+    return Intl.message(
+      'The conversion ratio of gold coins is',
+      name: 'the_conversion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `, and an additional`
+  String get and_an_additional {
+    return Intl.message(
+      ', and an additional',
+      name: 'and_an_additional',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `of gold coins will be given away`
+  String get of_gold_coins {
+    return Intl.message(
+      'of gold coins will be given away',
+      name: 'of_gold_coins',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Your pet will hatch in here!`
   String get home_tutorial_step1 {
     return Intl.message(

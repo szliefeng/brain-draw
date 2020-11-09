@@ -199,5 +199,11 @@
   "pet_continue": "¿Quieres seguir desafiando?",
   "new_mode_challenge": "Nuevo desafío de modo",
   "pet": "mascota",
-  "pet_duck": "Pato mascota"
+  "pet_duck": "Pato mascota",
+  "the_conversion": "La tasa de conversión de monedas de oro es",
+  "and_an_additional": "y un adicional",
+  "of_gold_coins": "de monedas de oro se regalarán",
+  "home_tutorial_step1": "¡Tu mascota nacerá aquí!",
+  "home_tutorial_step2": "Hay tres juegos diferentes que se pueden jugar",
+  "home_tutorial_step3": "¡Empecemos ahora al juego!"
 }

@@ -1,12 +1,13 @@
 import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/event/event_bus.dart';
 import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_tutorial_step1.dart';
 import 'package:bestBrain/pages/home_page/child/home_tutorial_step2.dart';
@@ -149,7 +150,11 @@ class HomeLogic {
     return true;
   }
 
-  void showHomeTutorial() {
+  void showHomeTutorial() async {
+    var sp = await SpUtil.instance;
+    var homeTutorial = sp.getBool(SharedPreferencesKeys.homeTutorial) ?? false;
+    // if (homeTutorial) return;
+
     TutorialCoachMark(_model.context, opacityShadow: 0.76, paddingFocus: 0, targets: [
       TargetFocus(
         keyTarget: _model.petTabKey,
@@ -173,7 +178,9 @@ class HomeLogic {
       ),
     ], clickTarget: (target) {
       if (target.identify == 3) onChangePage(PAGE_MAIN_LINE);
-    }, finish: () async {})
+    }, finish: () async {
+      sp.putBool(SharedPreferencesKeys.homeTutorial, true);
+    })
       ..show();
   }
 

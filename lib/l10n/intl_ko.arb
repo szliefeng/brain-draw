@@ -199,5 +199,11 @@
   "pet_continue": "계속 도전 하시겠습니까?",
   "new_mode_challenge": "새로운 모드 도전",
   "pet": "애완 동물",
-  "pet_duck": "애완 오리"
+  "pet_duck": "애완 오리",
+  "the_conversion": "금화의 전환율은",
+  "and_an_additional": "및 추가",
+  "of_gold_coins": "금화 중 지급됩니다",
+  "home_tutorial_step1": "당신의 애완 동물이 여기에서 부화합니다!",
+  "home_tutorial_step2": "플레이 할 수있는 세 가지 다른 플레이가 있습니다.",
+  "home_tutorial_step3": "지금 게임을 시작합시다!"
 }

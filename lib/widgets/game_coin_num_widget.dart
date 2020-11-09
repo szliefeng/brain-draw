@@ -47,7 +47,7 @@ class GameCoinNumWidget extends StatelessWidget {
                       "$light",
                       textAlign: TextAlign.center,
                       softWrap: true,
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.black),
                     ),
                     selector: (_, model) => model.coin,
                   ),

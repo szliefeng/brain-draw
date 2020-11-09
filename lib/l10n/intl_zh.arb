@@ -199,5 +199,11 @@
   "pet_continue": "您想继续挑战吗？",
   "new_mode_challenge": "新模式挑战",
   "pet": "宠物",
-  "pet_duck": "宠物鸭"
+  "pet_duck": "宠物鸭",
+  "the_conversion": "金币的兑换率为",
+  "and_an_additional": "，以及其他",
+  "of_gold_coins": "将赠送金币",
+  "home_tutorial_step1": "您的宠物会在这里孵化！",
+  "home_tutorial_step2": "可以玩三种不同的游戏",
+  "home_tutorial_step3": "现在就加入游戏吧！"
 }

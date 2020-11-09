@@ -199,5 +199,11 @@
   "pet_continue": "Voulez-vous continuer à défier?",
   "new_mode_challenge": "Nouveau défi de mode",
   "pet": "Animal de compagnie",
-  "pet_duck": "Canard de compagnie"
+  "pet_duck": "Canard de compagnie",
+  "the_conversion": "Le taux de conversion des pièces d'or est",
+  "and_an_additional": ", et un",
+  "of_gold_coins": "des pièces d'or seront données",
+  "home_tutorial_step1": "Votre animal va éclore ici!",
+  "home_tutorial_step2": "Il y a trois jeux différents que vous pouvez jouer",
+  "home_tutorial_step3": "Entrons dans le jeu maintenant!"
 }

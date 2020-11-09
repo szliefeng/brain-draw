@@ -78,4 +78,6 @@ class SharedPreferencesKeys {
   static String petLevel = 'petLevel';
 
   static String nextLevelNoVideo = 'next_level_no_video';
+
+  static String homeTutorial = 'home_tutorial';
 }
