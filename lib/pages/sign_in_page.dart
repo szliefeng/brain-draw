@@ -170,50 +170,22 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
         ),
         Align(
           alignment: Alignment(0.0, -0.15),
-          child: Column(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Image.asset(
-                    R.assetsImagesStoreLightPic,
-                    width: 31,
-                    height: 31,
-                    fit: BoxFit.contain,
-                  ),
-                  StrokeTextWidget(
-                    text: "+${signBean.awardNum}",
-                    fontWeight: FontWeight.w500,
-                    fontSize: 18,
-                    strokeWidth: 0,
-                    secondColor: Colors.black,
-                  )
-                ],
+            children: <Widget>[
+              Image.asset(
+                R.assetsImagesStoreCoinPic,
+                width: 31,
+                height: 31,
+                fit: BoxFit.contain,
               ),
-              SizedBox(height: 2),
-              Visibility(
-                visible: signBean.coin != null,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Image.asset(
-                      R.assetsImagesStoreCoinPic,
-                      width: 31,
-                      height: 31,
-                      fit: BoxFit.contain,
-                    ),
-                    StrokeTextWidget(
-                      text: "+${signBean.coin}",
-                      fontWeight: FontWeight.w500,
-                      fontSize: 18,
-                      strokeWidth: 0,
-                      secondColor: Colors.black,
-                    )
-                  ],
-                ),
-              ),
+              StrokeTextWidget(
+                text: "+${signBean.coin}",
+                fontWeight: FontWeight.w500,
+                fontSize: 18,
+                strokeWidth: 0,
+                secondColor: Colors.black,
+              )
             ],
           ),
         ),
@@ -292,20 +264,6 @@ class SignInSevenDayWidget extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        Image.asset(
-                          R.assetsImagesStoreLightPic,
-                          width: 52,
-                          height: 52,
-                          fit: BoxFit.contain,
-                        ),
-                        StrokeTextWidget(
-                          text: "+${signInBean.awardNum}",
-                          fontWeight: FontWeight.w500,
-                          fontSize: 30,
-                          strokeWidth: 0,
-                          secondColor: Colors.black,
-                        ),
-                        SizedBox(width: 25),
                         Image.asset(
                           R.assetsImagesStoreCoinPic,
                           width: 52,

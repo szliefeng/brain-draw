@@ -8,7 +8,6 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
-import 'package:flutter/cupertino.dart';
 
 class NormalLevelModel {
   GameModel _model;
@@ -22,7 +21,7 @@ class NormalLevelModel {
     LevelShowDialogHelper.level1TrackEvent(_model.customsPass);
 
     //第三关
-    LevelShowDialogHelper.showDefaultRewardDialog(_model, _model.customsPass);
+    LevelShowDialogHelper.showDefaultRewardDialog(_model.context, _model.customsPass);
 
     //当在第10关的时候要弹出一个去评价的弹窗。
     LevelShowDialogHelper.level10showRatingDialog(_model.customsPass, _model.context);
@@ -42,7 +41,7 @@ class NormalLevelModel {
     }
 
     //奖励关卡送道具
-    LevelShowDialogHelper.showRewardLevelListDialog(_model, _model.customsPass, _model.remoteConfigModel.rewardLevelList);
+    LevelShowDialogHelper.showRewardLevelListDialog(_model.context, _model.customsPass, _model.remoteConfigModel.rewardLevelList);
   }
 
   void answerCorrect() async {

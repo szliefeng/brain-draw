@@ -282,9 +282,10 @@ class _CoinText extends StatelessWidget {
             R.assetsImagesIcGameCoin,
             width: convertTableWidth(context, 34),
           ),
-          SizedBox(width: convertTableWidth(context, 15)),
+          SizedBox(width: convertTableWidth(context, 5)),
           Transform.scale(
             scale: 1.8,
+            alignment: Alignment.centerLeft,
             child: Selector<GameNextLevelCoinModel, int>(
               builder: (_, coin, child) => StrokeTextWidget(
                 text: '+$coin',
@@ -325,13 +326,13 @@ class _CoinAd extends StatelessWidget {
             margin: EdgeInsets.only(top: convertTableWidth(context, 10)),
             alignment: Alignment.centerLeft,
             child: Text(
-              'x$scale',
+              '+$scale',
               style: TextStyle(fontSize: convertTableWidth(context, 40), fontWeight: FontWeight.bold, fontFamily: 'baloob'),
             ),
           ),
         );
       },
-      selector: (_, model) => Tuple2(model.scale, model.showAdButton),
+      selector: (_, model) => Tuple2(model.adCoin, model.showAdButton),
     );
   }
 }

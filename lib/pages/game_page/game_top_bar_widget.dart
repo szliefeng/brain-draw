@@ -13,6 +13,7 @@ import 'package:bestBrain/pages/game_page/game_timing_time_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/widgets/game_coin_num_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -51,7 +52,7 @@ class GameTopBarWidget extends StatelessWidget {
                       child: Transform.translate(offset: Offset(7.0, 0.0), child: GameTimingTime(true)),
                     ),
                   SizedBox(width: 16),
-                  Align(alignment: Alignment(0.0, -0.55), child: StoreNumWidget(isClick: true)),
+                  Align(alignment: Alignment(0.0, -0.55), child: GameCoinNumWidget(isClick: true)),
                 ],
               ),
             ),
@@ -181,63 +182,6 @@ class _GameTopBarSetting extends StatelessWidget {
           R.assetsImagesGameTopBarSetting,
           width: 42,
           height: 42,
-        ),
-      ),
-    );
-  }
-}
-
-class StoreNumWidget extends StatelessWidget {
-  final bool isClick;
-
-  StoreNumWidget({this.isClick = false});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () {
-        if (isClick) {
-          umengEvent(name: "game_click_store");
-          FeedbackUtil.click();
-          if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
-            return;
-          }
-          Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
-          PageConfig.instance.startStorePage(context);
-        }
-      },
-      child: Padding(
-        padding: EdgeInsets.only(right: 14),
-        child: Container(
-          width: 45,
-          height: 44,
-          child: Stack(
-            children: [
-              Align(
-                alignment: Alignment.bottomLeft,
-                child: Image.asset(R.assetsImagesGameLightNumPic, width: 34, height: 37),
-              ),
-              Align(
-                alignment: Alignment.topRight,
-                child: Container(
-                  width: 29,
-                  height: 15,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
-                  child: Selector<PlayerModel, int>(
-                    builder: (_, light, child) => Text(
-                      "$light",
-                      textAlign: TextAlign.center,
-                      softWrap: true,
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
-                    ),
-                    selector: (_, model) => model.light,
-                  ),
-                ),
-              )
-            ],
-          ),
         ),
       ),
     );

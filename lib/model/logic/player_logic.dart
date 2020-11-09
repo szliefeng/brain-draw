@@ -10,7 +10,8 @@ class PlayerLogic {
 
   Future getLight() async {
     var sp = await SpUtil.instance;
-    _model.light = sp.getInt(SharedPreferencesKeys.tipCount) ?? 0;
+    var light = sp.getInt(SharedPreferencesKeys.tipCount) ?? 0;
+    // _model.light = sp.getInt(SharedPreferencesKeys.tipCount) ?? 0;
   }
 
   Future getCoin() async {
@@ -35,46 +36,8 @@ class PlayerLogic {
     return true;
   }
 
-  void addLight(int light) {
-    _model.light += light;
-    _model.refresh();
-
-    _saveLight();
-  }
-
-  bool useLight(int light) {
-    if (_model.light < light) return false;
-
-    _model.light -= light;
-    _model.refresh();
-
-    _saveLight();
-    return true;
-  }
-
-  void add({int light = 0, int coin = 0}) {
-    if (light <= 0 && coin <= 0) return;
-
-    if (light > 0) {
-      _model.light += light;
-      _saveLight();
-    }
-
-    if (coin > 0) {
-      _model.coin += coin;
-      _saveCoin();
-    }
-
-    _model.refresh();
-  }
-
   Future _saveCoin() async {
     var sp = await SpUtil.instance;
     return sp.putInt(SharedPreferencesKeys.coin, _model.coin);
-  }
-
-  Future _saveLight() async {
-    var sp = await SpUtil.instance;
-    return sp.putInt(SharedPreferencesKeys.tipCount, _model.light);
   }
 }

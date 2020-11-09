@@ -15,7 +15,7 @@ class GameNextLevelCoinModel with ChangeNotifier {
 
   int coin = 5;
 
-  int scale = 2;
+  int adCoin = 0;
 
   bool showAdButton = true;
 
@@ -34,7 +34,7 @@ class GameNextLevelCoinModel with ChangeNotifier {
       this.adMobModel = Provider.of<AdMobModel>(context, listen: false);
 
       logic.getShowAdButton();
-      await logic.getScale();
+      await logic.getAdCoin();
       logic.rewardCoin();
 
       refresh();

@@ -343,7 +343,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       isSkip = true;
       FlutterUmplus.use(UmengFlag.skipItem, 1, 0);
     } else {
-      isSkip = Provider.of<PlayerModel>(context, listen: false).logic.useLight(1);
+      isSkip = Provider.of<PlayerModel>(context, listen: false).logic.useCoin(100);
 
       if (isSkip && hintCount == 3) {
         FlutterUmplus.use(UmengFlag.showRangeItem, 1, 1);

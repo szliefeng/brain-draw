@@ -37,7 +37,7 @@ class _RightWidget extends StatelessWidget {
     return Selector2<GameModel, GlobalModel, Tuple2<bool, bool>>(
       builder: (context, tuple, child) => AnimatedSwitcher(
         duration: Duration(milliseconds: 50),
-        child: tuple.item1 ? _CoinNumWidget() : GameTimingTime(tuple.item2),
+        child: tuple.item1 ? Container() : GameTimingTime(tuple.item2),
       ),
       selector: (context, model, globalModel) => Tuple2(model.isGameStatusCorrect, globalModel.isShowCartoon),
     );
@@ -70,53 +70,6 @@ class GameTimingTime extends StatelessWidget {
             "${model.countTimer - 1}",
             style: TextStyle(fontSize: 15, color: Colors.black, fontWeight: FontWeight.bold),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CoinNumWidget extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () {
-        umengEvent(name: "game_click_coin");
-        FeedbackUtil.click();
-        if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
-          return;
-        }
-        PageConfig.instance.startStorePage(context);
-      },
-      child: Container(
-        width: 50,
-        height: 48,
-        child: Stack(
-          children: [
-            Align(
-              alignment: Alignment.bottomLeft,
-              child: Image.asset(R.assetsImagesStoreCoinPic, width: 42, height: 42),
-            ),
-            Align(
-              alignment: Alignment.topRight,
-              child: Container(
-                width: 29,
-                height: 15,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
-                child: Selector<PlayerModel, int>(
-                  builder: (_, coin, child) => Text(
-                    "$coin",
-                    textAlign: TextAlign.center,
-                    softWrap: true,
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
-                  ),
-                  selector: (_, model) => model.coin,
-                ),
-              ),
-            )
-          ],
         ),
       ),
     );

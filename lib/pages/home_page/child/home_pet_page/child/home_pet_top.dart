@@ -27,22 +27,9 @@ class HomePetTop extends StatelessWidget {
           Positioned(
             top: 0,
             right: 9.5,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                HomePetSlideAnim(
-                  tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, -1)),
-                  child: Container(
-                    margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 9.5),
-                    child: Light(),
-                  ),
-                ),
-                SizedBox(width: 7.5),
-                Container(
-                  margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 9.5),
-                  child: Coin(),
-                ),
-              ],
+            child: Container(
+              margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 9.5),
+              child: Coin(),
             ),
           ),
           Positioned(
@@ -117,63 +104,6 @@ class _Store extends StatelessWidget {
       width: 38,
       height: 37,
       child: Image.asset(R.assetsImagesHomeTopBarStore),
-    );
-  }
-}
-
-class Light extends StatelessWidget {
-  final bool enable;
-
-  Light({this.enable = true});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
-      onTap: !enable ? null : () => Provider.of<GlobalModel>(context, listen: false).logic.onLight(context),
-      child: Container(
-        width: 94,
-        height: 40,
-        padding: EdgeInsets.only(left: 28, right: 22, top: 1),
-        decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(R.assetsImagesIcLightBg)),
-        ),
-        alignment: Alignment(0, 0.1),
-        child: Selector<PlayerModel, int>(
-          builder: (_, light, child) => Text(
-            '$light',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
-            maxLines: 1,
-          ),
-          selector: (_, model) => model.light,
-        ),
-      ),
-    );
-  }
-}
-
-class LightNormal extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 87.5,
-      height: 39,
-      padding: EdgeInsets.only(left: 28, right: 7, top: 1),
-      decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(R.assetsImagesIcLightNormalBg)),
-      ),
-      alignment: Alignment(0, 0.1),
-      child: Selector<PlayerModel, int>(
-        builder: (_, light, child) => Text(
-          '$light',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
-          maxLines: 1,
-        ),
-        selector: (_, model) => model.light,
-      ),
     );
   }
 }
