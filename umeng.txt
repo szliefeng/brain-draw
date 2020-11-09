@@ -122,3 +122,5 @@ showRewarded_compose_success,显示组合激励成功,0
 
 show_light_convert_coin_dialog,显示灯泡转换金币弹框,0
 dialog_light_convert_coin_ok,灯泡转换金币弹框点击ok,0
+show_home_tutorial,显示首页教程,0
+home_tutorial_complete,完成首页教程,0

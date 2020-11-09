@@ -155,6 +155,8 @@ class HomeLogic {
     var homeTutorial = sp.getBool(SharedPreferencesKeys.homeTutorial) ?? false;
     // if (homeTutorial) return;
 
+    umengEvent(name: 'show_home_tutorial');
+
     TutorialCoachMark(_model.context, opacityShadow: 0.76, paddingFocus: 0, targets: [
       TargetFocus(
         keyTarget: _model.petTabKey,
@@ -179,6 +181,7 @@ class HomeLogic {
     ], clickTarget: (target) {
       if (target.identify == 3) onChangePage(PAGE_MAIN_LINE);
     }, finish: () async {
+      umengEvent(name: 'home_tutorial_complete');
       sp.putBool(SharedPreferencesKeys.homeTutorial, true);
     })
       ..show();
