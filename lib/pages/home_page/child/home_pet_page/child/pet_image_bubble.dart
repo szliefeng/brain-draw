@@ -37,7 +37,7 @@ class _ImageBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     return HomePetScaleAnim(
       tween: Tween<double>(begin: 1, end: 0),
-      alignment: Alignment(-0.5, 1),
+      alignment: Alignment(0.5, 1),
       child: Image.asset(
         R.assetsImagesIcPetBubble,
         width: convertTableWidth(context, 73),

@@ -29,7 +29,7 @@ class HomePet extends StatelessWidget {
             child: _PetAndPot(),
           ),
           Align(
-            alignment: Alignment(0, -0.65),
+            alignment: Alignment(0, -0.8),
             child: PetLevelProgress(),
           ),
           Align(
