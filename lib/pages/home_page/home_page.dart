@@ -7,16 +7,12 @@ import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
 import 'package:bestBrain/model/sound/bgm_mixin.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/home_page/child/home_detective_page/home_detective_page.dart';
-import 'package:bestBrain/pages/home_page/child/home_pet_page/home_pet_page.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'child/home_ball_page/home_ball_page.dart';
 import 'child/home_bottom_tab.dart';
 import 'child/home_index_stack.dart';
-import 'child/home_main_line_list_page/main_line_list_page.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -75,6 +71,13 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                     child: Text("Test"),
                   ),
                 ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: RaisedButton(
+                  onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showHomeTutorial(),
+                  child: Text("tutorial"),
+                ),
+              ),
             ],
           ),
         ),

@@ -199,5 +199,8 @@
   "pet_continue": "Do you want to continue to challenge?",
   "new_mode_challenge": "New mode challenge",
   "pet": "Pet",
-  "pet_duck": "Pet duck"
+  "pet_duck": "Pet duck",
+  "home_tutorial_step1": "Your pet will hatch in here!",
+  "home_tutorial_step2": "There are three different play can play",
+  "home_tutorial_step3": "Let’s get into the game now!"
 }

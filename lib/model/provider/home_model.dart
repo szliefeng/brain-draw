@@ -28,6 +28,10 @@ class HomeModel extends ChangeNotifier {
 
   int page = 0;
 
+  GlobalKey petTabKey = GlobalKey();
+  GlobalKey mainLineTabKey = GlobalKey();
+  GlobalKey groupTabKey = GlobalKey();
+
   HomeModel() {
     logic = HomeLogic(this);
   }

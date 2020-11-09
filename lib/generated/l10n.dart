@@ -2044,6 +2044,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Your pet will hatch in here!`
+  String get home_tutorial_step1 {
+    return Intl.message(
+      'Your pet will hatch in here!',
+      name: 'home_tutorial_step1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `There are three different play can play`
+  String get home_tutorial_step2 {
+    return Intl.message(
+      'There are three different play can play',
+      name: 'home_tutorial_step2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Let’s get into the game now!`
+  String get home_tutorial_step3 {
+    return Intl.message(
+      'Let’s get into the game now!',
+      name: 'home_tutorial_step3',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
