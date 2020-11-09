@@ -207,7 +207,6 @@ flutter:
     - assets/images/pet_pot_2.png
     - assets/images/prompt_dialog_bg.png
     - assets/images/ic_pass_all.png
-    - assets/images/ic_light_normal_bg.png
     - assets/images/setting_language_bg_pic.png
     - assets/images/ic_game_pet_pot_fore_def.png
     - assets/images/ic_hat.png
@@ -262,12 +261,10 @@ flutter:
     - assets/images/ic_pet_clothes_2.png
     - assets/images/pet_glasses_2.png
     - assets/images/pet_glasses_3.png
-    - assets/images/ic_light_bg.png
     - assets/images/ic_pet_clothes_3.png
     - assets/images/ic_coin_normal_bg.png
     - assets/images/pet_hat_7.png
     - assets/images/tab_home_ball_false.png
-    - assets/images/reward_label_light.png
     - assets/images/pass_all_ok.png
     - assets/images/setting_vibration.png
     - assets/images/brush_equipment_bg.png
@@ -312,7 +309,6 @@ flutter:
     - assets/images/sign_in_7_stay_gift.png
     - assets/images/ic_hide.png
     - assets/images/game_setting_vibration_on.png
-    - assets/images/store_light_pic.png
     - assets/images/tab_home_ball_true.png
     - assets/images/ic_pet_level_progress_bg.png
     - assets/images/ic_approved.png
@@ -363,7 +359,6 @@ flutter:
     - assets/images/time_up_bg.png
     - assets/images/pet_face_3.png
     - assets/images/pet_egg.png
-    - assets/images/ic_light_reward.png
     - assets/images/img_pot.png
     - assets/images/level_list_tick.png
     - assets/images/game_brush.png
@@ -393,7 +388,6 @@ flutter:
     - assets/images/home_story_list_unlock_bg.png
     - assets/images/home_setting.png
     - assets/images/level_list_lock.png
-    - assets/images/game_light_num_pic.png
     - assets/images/game_more_than_bg.png
     - assets/images/game_top_bar_sister_progress.png
     - assets/images/ic_pet_pot_1.png

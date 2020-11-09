@@ -9,7 +9,6 @@ import 'dart:ui';
 import 'package:native_color/native_color.dart';
 
 class RewardLightCoinAnim extends StatefulWidget {
-  final int light;
   final int coin;
   final Duration translateDuration;
   final Duration stayDuration;
@@ -17,15 +16,13 @@ class RewardLightCoinAnim extends StatefulWidget {
   final double offsetY;
 
   RewardLightCoinAnim({
-    int light,
     int coin,
     this.translateDuration = const Duration(milliseconds: 1000),
     this.stayDuration = const Duration(milliseconds: 0),
     this.onComplete,
     this.offsetY = 50,
     Key key,
-  })  : this.light = light ?? 0,
-        this.coin = coin ?? 0,
+  })  : this.coin = coin ?? 0,
         super(key: key);
 
   @override
@@ -113,8 +110,6 @@ class _RewardLightCoinAnimState extends State<RewardLightCoinAnim> with SingleTi
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          if (widget.light > 0) _Item(image: R.assetsImagesIcLightReward, count: widget.light),
-          if (widget.light > 0 && widget.coin > 0) SizedBox(height: convertTableWidth(context, 14)),
           if (widget.coin > 0) _Item(image: R.assetsImagesIcCoinReward, count: widget.coin),
         ],
       ),
