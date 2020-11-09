@@ -8,7 +8,12 @@ import 'package:bestBrain/model/event/event_bus.dart';
 import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/home_page/child/home_tutorial_step1.dart';
+import 'package:bestBrain/pages/home_page/child/home_tutorial_step2.dart';
+import 'package:bestBrain/pages/home_page/child/home_tutorial_step3.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:tutorial_coach_mark/animated_focus_light.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
 class HomeLogic {
   HomeModel _model;
@@ -142,6 +147,34 @@ class HomeLogic {
     }
 
     return true;
+  }
+
+  void showHomeTutorial() {
+    TutorialCoachMark(_model.context, opacityShadow: 0.76, paddingFocus: 0, targets: [
+      TargetFocus(
+        keyTarget: _model.petTabKey,
+        contents: [
+          ContentTarget(child: HomeTutorialStep1()),
+        ],
+      ),
+      TargetFocus(
+        keyTarget: _model.groupTabKey,
+        shape: ShapeLightFocus.RRect,
+        contents: [
+          ContentTarget(child: HomeTutorialStep2()),
+        ],
+      ),
+      TargetFocus(
+        keyTarget: _model.mainLineTabKey,
+        identify: 3,
+        contents: [
+          ContentTarget(child: HomeTutorialStep3()),
+        ],
+      ),
+    ], clickTarget: (target) {
+      if (target.identify == 3) onChangePage(PAGE_MAIN_LINE);
+    }, finish: () async {})
+      ..show();
   }
 
   void dispose() {

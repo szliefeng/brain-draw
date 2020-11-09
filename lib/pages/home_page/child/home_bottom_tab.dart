@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -11,19 +13,33 @@ import 'package:provider/provider.dart';
 class HomeBottomTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    var offsetWidth = (MediaQueryData.fromWindow(window).size.width - (convertWidth(context, 72) * 4)) / 5;
+
     return HomePetSlideAnim(
       tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, 1)),
       child: SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            Stack(
               children: <Widget>[
-                _FirstTab(),
-                _TabMainLine(),
-                _TabDetective(),
-                _TabBall(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: <Widget>[
+                    _FirstTab(),
+                    _TabMainLine(),
+                    _TabDetective(),
+                    _TabBall(),
+                  ],
+                ),
+                Positioned(
+                  right: offsetWidth,
+                  child: Container(
+                    key: Provider.of<HomeModel>(context, listen: false).groupTabKey,
+                    width: convertWidth(context, 72) * 3 + offsetWidth * 2,
+                    height: convertWidth(context, 69),
+                  ),
+                ),
               ],
             ),
             SizedBox(height: convertTableWidth(context, 9)),
@@ -39,6 +55,7 @@ class _FirstTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<PetModel, bool>(
+      key: Provider.of<HomeModel>(context, listen: false).petTabKey,
       builder: (_, isComplete, child) => isComplete == true ? _TabPet() : _TabEgg(),
       selector: (_, model) => model.isComplete,
     );
@@ -77,6 +94,7 @@ class _TabMainLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<HomeModel, bool>(
+      key: Provider.of<HomeModel>(context, listen: false).mainLineTabKey,
       builder: (_, selected, child) => _TabItem(
         image: selected ? R.assetsImagesTabHomeMainLineTrue : R.assetsImagesTabHomeMainLineFalse,
         text: S.of(context).mainLine,

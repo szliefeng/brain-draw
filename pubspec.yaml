@@ -325,6 +325,7 @@ flutter:
     - assets/images/pet_egg_split2.png
     - assets/images/rating_dialog_bg.png
     - assets/images/pet_pot_fore_def.png
+    - assets/images/home_tutorial_hand.png
     - assets/images/pet_egg_split3.png
     - assets/images/ic_coin.png
     - assets/images/no_more_tips.png
@@ -341,6 +342,7 @@ flutter:
     - assets/images/home_top_bar_signin.png
     - assets/images/store_coin_pic.png
     - assets/images/ic_clothes.png
+    - assets/images/ic_home_tutorial_text_right_bg.png
     - assets/images/setting_language_back.png
     - assets/images/setting_vibration_off.png
     - assets/images/ic_arrest.png
@@ -357,6 +359,7 @@ flutter:
     - assets/images/remove_ad_trash.png
     - assets/images/again_play_bg.png
     - assets/images/ic_pet_hat_9.png
+    - assets/images/ic_home_tutorial_text_left_bg.png
     - assets/images/setting_bg.png
     - assets/images/time_up_bg.png
     - assets/images/pet_face_3.png

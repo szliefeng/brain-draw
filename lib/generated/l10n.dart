@@ -2045,31 +2045,31 @@ class S {
     );
   }
 
-  /// `The conversion ratio of gold coins is`
-  String get the_conversion {
+  /// `Your pet will hatch in here!`
+  String get home_tutorial_step1 {
     return Intl.message(
-      'The conversion ratio of gold coins is',
-      name: 'the_conversion',
+      'Your pet will hatch in here!',
+      name: 'home_tutorial_step1',
       desc: '',
       args: [],
     );
   }
 
-  /// `, and an additional`
-  String get and_an_additional {
+  /// `There are three different play can play`
+  String get home_tutorial_step2 {
     return Intl.message(
-      ', and an additional',
-      name: 'and_an_additional',
+      'There are three different play can play',
+      name: 'home_tutorial_step2',
       desc: '',
       args: [],
     );
   }
 
-  /// `of gold coins will be given away`
-  String get of_gold_coins {
+  /// `Let’s get into the game now!`
+  String get home_tutorial_step3 {
     return Intl.message(
-      'of gold coins will be given away',
-      name: 'of_gold_coins',
+      'Let’s get into the game now!',
+      name: 'home_tutorial_step3',
       desc: '',
       args: [],
     );
