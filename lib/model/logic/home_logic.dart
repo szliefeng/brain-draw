@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/event/event_bus.dart';
@@ -62,6 +63,10 @@ class HomeLogic {
     });
   }
 
+  void init() {
+    _model.playerModel.logic.checkOldLight(_model.context);
+  }
+
   void onSettings() async {
     umengEvent(name: "click_setting");
     FeedbackUtil.click();
@@ -109,7 +114,7 @@ class HomeLogic {
     _model.refresh();
   }
 
-  void _exitPet(){
+  void _exitPet() {
     _model.isPetEditPage = false;
     _model.isShowPetContinue = false;
     _model.petEditController?.reverse();

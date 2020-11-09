@@ -123,6 +123,7 @@ flutter:
     - assets/images/pet_hat_10.png
     - assets/images/pet_pot_def.png
     - assets/images/level_list_ban_bg.png
+    - assets/images/ic_light_convert_coin_coin.png
     - assets/images/reward_bag.png
     - assets/images/game_setting_cartoon_on.png
     - assets/images/sign_in_7_day_ban_bg.png
@@ -317,6 +318,7 @@ flutter:
     - assets/images/setting_language_pic.png
     - assets/images/ic_back.png
     - assets/images/setting_language_bg.png
+    - assets/images/ic_light_convert_coin_light.png
     - assets/images/store_bg.png
     - assets/images/img_jail_bg.png
     - assets/images/pet_hat_3.png
@@ -390,6 +392,7 @@ flutter:
     - assets/images/level_list_lock.png
     - assets/images/game_more_than_bg.png
     - assets/images/game_top_bar_sister_progress.png
+    - assets/images/ic_light_convert_coin_convert.png
     - assets/images/ic_pet_pot_1.png
     - assets/images/brush_erase.png
     - assets/images/pet_face_5.png

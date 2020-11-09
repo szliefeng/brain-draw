@@ -23,6 +23,8 @@ class R {
   static final String assetsImagesPetPotDef = 'assets/images/pet_pot_def.png';
   /// ![](http://127.0.0.1:1080/assets/images/level_list_ban_bg.png)
   static final String assetsImagesLevelListBanBg = 'assets/images/level_list_ban_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_light_convert_coin_coin.png)
+  static final String assetsImagesIcLightConvertCoinCoin = 'assets/images/ic_light_convert_coin_coin.png';
   /// ![](http://127.0.0.1:1080/assets/images/reward_bag.png)
   static final String assetsImagesRewardBag = 'assets/images/reward_bag.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_setting_cartoon_on.png)
@@ -411,6 +413,8 @@ class R {
   static final String assetsImagesIcBack = 'assets/images/ic_back.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_language_bg.png)
   static final String assetsImagesSettingLanguageBg = 'assets/images/setting_language_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_light_convert_coin_light.png)
+  static final String assetsImagesIcLightConvertCoinLight = 'assets/images/ic_light_convert_coin_light.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_bg.png)
   static final String assetsImagesStoreBg = 'assets/images/store_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/img_jail_bg.png)
@@ -557,6 +561,8 @@ class R {
   static final String assetsImagesGameMoreThanBg = 'assets/images/game_more_than_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_top_bar_sister_progress.png)
   static final String assetsImagesGameTopBarSisterProgress = 'assets/images/game_top_bar_sister_progress.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_light_convert_coin_convert.png)
+  static final String assetsImagesIcLightConvertCoinConvert = 'assets/images/ic_light_convert_coin_convert.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_pot_1.png)
   static final String assetsImagesIcPetPot1 = 'assets/images/ic_pet_pot_1.png';
   /// ![](http://127.0.0.1:1080/assets/images/brush_erase.png)

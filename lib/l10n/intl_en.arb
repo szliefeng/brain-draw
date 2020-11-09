@@ -199,5 +199,8 @@
   "pet_continue": "Do you want to continue to challenge?",
   "new_mode_challenge": "New mode challenge",
   "pet": "Pet",
-  "pet_duck": "Pet duck"
+  "pet_duck": "Pet duck",
+  "the_conversion": "The conversion ratio of gold coins is",
+  "and_an_additional": ", and an additional",
+  "of_gold_coins": "of gold coins will be given away"
 }

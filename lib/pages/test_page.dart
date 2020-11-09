@@ -2,6 +2,7 @@ import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
+import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -177,6 +178,10 @@ class _TestPageState extends State<TestPage> {
                       }
                     },
                     child: Text("插屏里面的内推"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => showLightConvertCoinDialog(context, 3, 315),
+                    child: Text("showLightConvertCoinDialog"),
                   ),
                 ],
               ),

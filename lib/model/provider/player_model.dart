@@ -16,7 +16,6 @@ class PlayerModel with ChangeNotifier {
     if (this.context == null) {
       this.context = context;
 
-      await logic.getLight();
       await logic.getCoin();
 
       refresh();
