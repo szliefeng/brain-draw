@@ -65,6 +65,7 @@ class AdMobLogic {
   bool _allowDisplayBanner = true;
 
   Timer _cancelShowInterstitialTimer;
+  Timer _cancelShowRewardedTimer;
 
   AdMobLogic(this._model);
 
@@ -167,6 +168,7 @@ class AdMobLogic {
         } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
           _isRewardedState = false;
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_id);
+          _cancelShowRewardedTimer?.cancel();
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_interstitial_id);
           _cancelShowInterstitialTimer?.cancel();
@@ -296,6 +298,13 @@ class AdMobLogic {
     if (await _rewardedReady()) {
       umengEventLocale(name: "showRewarded_success");
       FlutterQxplayPlugin.showVideo();
+
+      _cancelShowRewardedTimer?.cancel();
+      _cancelShowRewardedTimer = Timer(const Duration(milliseconds: 100), (){
+        //无效
+        _rewardedCallback?.onInvalid?.call();
+        _rewardedCallback = null;
+      });
     } else {
       umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType()});
       AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_fail);
@@ -392,6 +401,13 @@ class AdMobLogic {
       umengEventLocale(name: "showRewarded_success");
       umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'video'});
       FlutterQxplayPlugin.showVideo();
+
+      _cancelShowRewardedTimer?.cancel();
+      _cancelShowRewardedTimer = Timer(const Duration(milliseconds: 100), (){
+        //无效
+        _rewardedCallback?.onInvalid?.call();
+        _rewardedCallback = null;
+      });
     } else {
       umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType()});
       AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_fail);
@@ -498,6 +514,7 @@ class AdMobLogic {
     _rewardedTimer?.cancel();
     _rewardedInternalTimer?.cancel();
     _cancelShowInterstitialTimer?.cancel();
+    _cancelShowRewardedTimer?.cancel();
   }
 
   _updateBannerState() async {
