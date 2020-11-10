@@ -138,8 +138,8 @@ class _LightConvertCoinDialog extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                       image: DecorationImage(
-                    image: AssetImage(R.assetsImagesSignInSuccessGoPlay),
-                  )),
+                        image: AssetImage(R.assetsImagesSignInSuccessGoPlay),
+                      )),
                   child: StrokeTextWidget(
                     text: S.of(context).OK,
                     fontWeight: getFontWeight(context),

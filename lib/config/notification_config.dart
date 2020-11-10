@@ -1,18 +1,10 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
-import 'package:bestBrain/model/provider/remote_config_model.dart';
-import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
-import 'package:bestBrain/notification/base_notification.dart';
 import 'package:bestBrain/notification/egg_split_notification/egg_split_notification.dart';
 import 'package:bestBrain/notification/normal_notification/normal_notification.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/adjust_helper.dart';
-import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:provider/provider.dart';
 
 class NotificationConfig {
   factory NotificationConfig() => _getInstance();

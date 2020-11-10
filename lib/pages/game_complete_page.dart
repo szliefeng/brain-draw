@@ -1,8 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
-import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_story_end_page.dart';
 import 'package:bestBrain/r.dart';
@@ -122,13 +120,7 @@ class GameCompletePage extends StatelessWidget {
                                     imageBg: R.assetsImagesStoryEndSelectBg,
                                     text: S.of(context).startAgain,
                                     onNext: () async {
-                                      var sp = await SpUtil.instance;
-                                      if (gameModel == ballsMode) {
-                                        sp.putInt(SharedPreferencesKeys.ballCustomsPass, 0);
-                                      } else {
-                                        sp.putInt(SharedPreferencesKeys.customsPass, 0);
-                                      }
-                                      PageConfig.instance.startGamePage(context, gameMode: gameModel, replace: true);
+                                      PageConfig.instance.startGamePage(context, gameMode: gameModel, replace: true, selectLevel: 0);
                                     },
                                   )),
                               SizedBox(height: 12),

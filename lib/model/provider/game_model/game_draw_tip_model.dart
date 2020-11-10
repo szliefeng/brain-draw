@@ -22,7 +22,7 @@ class GameDrawTipModel extends ChangeNotifier {
   Timer _drawTipTimer;
 
   Timer _noOperationTimer;
-  
+
   Timer _noOperationShowPetNotificationTimer;
 
   bool _isNoOperation = false;
@@ -34,18 +34,16 @@ class GameDrawTipModel extends ChangeNotifier {
 
   int get drawStrokeNum => _drawStrokeNum;
 
-  String tipChangeStr = "";
-
-  void initStrokeNum(){
+  void initStrokeNum() {
     _drawStrokeNum = 0;
     notifyListeners();
   }
 
-  void addStrokeNum(){
-    _drawStrokeNum ++;
+  void addStrokeNum() {
+    _drawStrokeNum++;
   }
 
-  void noOperationShake({VoidCallback onNext}){
+  void noOperationShake({VoidCallback onNext}) {
     ///5秒无操作
     _noOperationTimer = Timer(Duration(seconds: noOperationShakeTime), () {
       onNext();
@@ -77,12 +75,6 @@ class GameDrawTipModel extends ChangeNotifier {
       _drawTipStatus = DrawTipStatus.noTip;
       notifyListeners();
     });
-  }
-
-  void showTipCountStr(int count){
-    tipChangeStr = "";
-    tipChangeStr = "$count";
-    notifyListeners();
   }
 
   @override

@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:bestBrain/dialog/loading_dialog.dart';
-import 'package:esys_flutter_share/esys_flutter_share.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +9,8 @@ import 'dart:ui' as ui;
 import 'package:path_provider/path_provider.dart';
 import 'dart:math';
 import 'dart:typed_data';
+
+import 'package:share/share.dart';
 
 class ImageUtils {
   static Future<ui.Image> loadImage(var path, bool isUrl) async {
@@ -159,8 +160,10 @@ class ImageUtils {
     var image = await boundary.toImage(pixelRatio: ui.window.devicePixelRatio);
 
     var byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-    await Share.file('ImgText File', "brain_draw_level.png", byteData.buffer.asUint8List(), 'image/png',
-        text: 'share file.');
+    final tempDir = await getTemporaryDirectory();
+    final file = await new File('${tempDir.path}/brain_draw_level.png').create();
+    await file.writeAsBytes(byteData.buffer.asUint8List());
+    await Share.shareFiles([file.path],text: "share image");
     Navigator.of(context).pop();
   }
 

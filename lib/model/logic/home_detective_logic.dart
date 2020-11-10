@@ -11,7 +11,6 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/build_text.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
-import 'package:flutter/material.dart';
 
 class HomeDetectiveLogic {
   HomeDetectiveModel _model;
