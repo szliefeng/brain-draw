@@ -35,10 +35,6 @@ class GameDrawTipModel extends ChangeNotifier {
 
   int get drawStrokeNum => _drawStrokeNum;
 
-  CustomAnimationControl _coinReduceControl = CustomAnimationControl.STOP;
-
-  CustomAnimationControl get coinReduceControl => _coinReduceControl;
-
   void initStrokeNum() {
     _drawStrokeNum = 0;
     notifyListeners();
@@ -80,11 +76,6 @@ class GameDrawTipModel extends ChangeNotifier {
       _drawTipStatus = DrawTipStatus.noTip;
       notifyListeners();
     });
-  }
-
-  void showTipCountStr() {
-    _coinReduceControl = CustomAnimationControl.PLAY_FROM_START;
-    notifyListeners();
   }
 
   @override

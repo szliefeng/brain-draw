@@ -122,13 +122,7 @@ class GameCompletePage extends StatelessWidget {
                                     imageBg: R.assetsImagesStoryEndSelectBg,
                                     text: S.of(context).startAgain,
                                     onNext: () async {
-                                      var sp = await SpUtil.instance;
-                                      if (gameModel == ballsMode) {
-                                        sp.putInt(SharedPreferencesKeys.ballCustomsPass, 0);
-                                      } else {
-                                        sp.putInt(SharedPreferencesKeys.customsPass, 0);
-                                      }
-                                      PageConfig.instance.startGamePage(context, gameMode: gameModel, replace: true);
+                                      PageConfig.instance.startGamePage(context, gameMode: gameModel, replace: true, selectLevel: 0);
                                     },
                                   )),
                               SizedBox(height: 12),

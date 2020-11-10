@@ -345,7 +345,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
       if (isSkip && hintCount == 3) {
         FlutterUmplus.use(UmengFlag.showRangeItem, 1, 1);
-        gameDrawTipModel.showTipCountStr();
 
         if (_gameMode == normalMode) {
           GameHelper.saveLightBulbCount(2, customsPass: _customsPass);
@@ -354,7 +353,6 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         }
       } else if (isSkip && hintCount == 2) {
         FlutterUmplus.use(UmengFlag.showAnswerItem, 1, 1);
-        gameDrawTipModel.showTipCountStr();
 
         if (_gameMode == normalMode) {
           GameHelper.saveLightBulbCount(1, customsPass: _customsPass);
