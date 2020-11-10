@@ -183,7 +183,7 @@ class HomeLogic {
         ],
       ),
       TargetFocus(
-        keyTarget: _model.mainLineTabKey,
+        keyTarget: _model.currentItemKey,
         identify: 3,
         contents: [
           ContentTarget(child: HomeTutorialStep3()),

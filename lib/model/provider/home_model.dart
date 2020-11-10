@@ -32,8 +32,8 @@ class HomeModel extends ChangeNotifier {
   int page = PAGE_MAIN_LINE;
 
   GlobalKey petTabKey = GlobalKey();
-  GlobalKey mainLineTabKey = GlobalKey();
   GlobalKey groupTabKey = GlobalKey();
+  GlobalKey currentItemKey = GlobalKey();
 
   HomeModel() {
     logic = HomeLogic(this);

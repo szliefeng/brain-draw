@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/r.dart';
@@ -70,7 +71,10 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
             controller: _controller,
             padding: EdgeInsets.only(left: 27, right: 16, top: 10, bottom: convertWidth(context, 80)),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 13, childAspectRatio: 100 / 86),
-            itemBuilder: (context, index) => LevelItem(index),
+            itemBuilder: (context, index) => Selector<LevelListModel, int>(
+              builder: (_, customPass, child) => customPass == index ? CurrentLevelItem(index) : LevelItem(index, customPass),
+              selector: (_, model) => model.customPass,
+            ),
           ),
         ),
       ),
@@ -83,8 +87,9 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
 
 class LevelItem extends StatelessWidget {
   final int index;
+  final int customPass;
 
-  const LevelItem(this.index);
+  const LevelItem(this.index, this.customPass);
 
   @override
   Widget build(BuildContext context) {
@@ -130,6 +135,56 @@ class LevelItem extends StatelessWidget {
         ),
       ),
       selector: (_, model) => model.customPass,
+    );
+  }
+}
+
+class CurrentLevelItem extends StatelessWidget {
+  final int index;
+
+  const CurrentLevelItem(this.index);
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () => Provider.of<LevelListModel>(context, listen: false).logic.clickLevelItem(index),
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          Align(
+            alignment: Alignment.topLeft,
+            child: FractionallySizedBox(
+                key: Provider.of<HomeModel>(context, listen: false).currentItemKey,
+                widthFactor: 90 / 100,
+                heightFactor: 82 / 86,
+                child: Image.asset(
+                  R.assetsImagesLevelListLock,
+                  fit: BoxFit.contain,
+                )),
+          ),
+          Align(
+            alignment: Alignment.bottomRight,
+            child: FractionallySizedBox(
+              widthFactor: 39 / 100,
+              heightFactor: 39 / 86,
+              child: Image.asset(
+                R.assetsImagesLevelListMark,
+                width: 39,
+                height: 39,
+              ),
+            ),
+          ),
+          Align(
+            alignment: Alignment(-0.12, 0.0),
+            child: _LevelItemBg(
+              index: index,
+              customPass: index,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

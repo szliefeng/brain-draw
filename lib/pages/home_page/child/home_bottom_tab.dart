@@ -94,7 +94,6 @@ class _TabMainLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<HomeModel, bool>(
-      key: Provider.of<HomeModel>(context, listen: false).mainLineTabKey,
       builder: (_, selected, child) => _TabItem(
         image: selected ? R.assetsImagesTabHomeMainLineTrue : R.assetsImagesTabHomeMainLineFalse,
         text: S.of(context).mainLine,
