@@ -76,7 +76,7 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
         }
       });
 
-    _curvedAnimation = CurvedAnimation(parent: _controller, curve: Curves.ease);
+    _curvedAnimation = CurvedAnimation(parent: _controller, curve: const ElasticOutCurve(2.0), reverseCurve: Curves.ease);
 
     WidgetsBinding.instance.addPostFrameCallback(_afterLayout);
     widget.streamTap.listen((_) {

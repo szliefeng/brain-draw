@@ -29,7 +29,7 @@ class _HomeTutorialStep3State extends State<HomeTutorialStep3> with TickerProvid
     Duration delayDuration = const Duration(milliseconds: 0);
     Duration moveDuration = const Duration(milliseconds: 500);
 
-    double repeatAngle = -pi / 12;
+    double repeatAngle = -pi / 70;
     Duration repeatDuration = const Duration(milliseconds: 500);
 
     SequenceAnimation sequenceAnimation = SequenceAnimationBuilder()
