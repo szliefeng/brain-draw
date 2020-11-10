@@ -1,4 +1,5 @@
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
@@ -10,9 +11,9 @@ import 'package:route_observer_mixin/route_observer_mixin.dart';
 class PetLevelProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<PetModel, bool>(
-      builder: (_, isComplete, child) => isComplete == false ? _PetLevelProgress() : SizedBox.shrink(),
-      selector: (_, model) => model.isComplete,
+    return Selector2<PetModel, HomeModel, bool>(
+      builder: (_, show, child) => show == true ? _PetLevelProgress() : SizedBox.shrink(),
+      selector: (_, model, homeModel) => model.isComplete == false && homeModel.page == PAGE_PET,
     );
   }
 }
