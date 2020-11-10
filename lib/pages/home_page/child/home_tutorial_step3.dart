@@ -25,7 +25,7 @@ class _HomeTutorialStep3State extends State<HomeTutorialStep3> with TickerProvid
     _repeatController = AnimationController(vsync: this);
 
     double beginAngle = pi / 3;
-    double endAngle = -pi / 12;
+    double endAngle = 0;
     Duration delayDuration = const Duration(milliseconds: 0);
     Duration moveDuration = const Duration(milliseconds: 500);
 
@@ -92,7 +92,7 @@ class _HomeTutorialStep3State extends State<HomeTutorialStep3> with TickerProvid
     return Column(
       children: <Widget>[
         Transform.translate(
-          offset: Offset(convertWidth(context, -120), convertWidth(context, -150)),
+          offset: Offset(convertWidth(context, -80), convertWidth(context, 90)),
           child: Text(
             S.of(context).home_tutorial_step3,
             style: TextStyle(color: HexColor('#FFCB20'), fontSize: 18, fontWeight: FontWeight.bold),
@@ -106,7 +106,7 @@ class _HomeTutorialStep3State extends State<HomeTutorialStep3> with TickerProvid
             child: child,
           ),
           child: Transform.translate(
-            offset: Offset(convertWidth(context, 40), convertWidth(context, -200)),
+            offset: Offset(convertWidth(context, 40), convertWidth(context, -180)),
             child: Image.asset(
               R.assetsImagesHomeTutorialHand,
               width: convertWidth(context, 287),
