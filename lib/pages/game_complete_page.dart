@@ -1,8 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
-import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_story_end_page.dart';
 import 'package:bestBrain/r.dart';

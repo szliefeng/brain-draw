@@ -1,6 +1,4 @@
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
-import 'package:bestBrain/r.dart';
-import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

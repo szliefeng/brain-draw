@@ -1,10 +1,7 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
-import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
 
 class PetContinue extends StatelessWidget {

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:flutter/material.dart';
-import 'package:simple_animations/simple_animations.dart';
 
 class GameDrawTipModel extends ChangeNotifier {
   DrawTipStatus _drawTipStatus = DrawTipStatus.noTip;

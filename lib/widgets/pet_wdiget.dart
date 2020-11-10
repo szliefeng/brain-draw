@@ -4,7 +4,6 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tuple/tuple.dart';
 
 class PetWidget extends StatelessWidget {
   @override

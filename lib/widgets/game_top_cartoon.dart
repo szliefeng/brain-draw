@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';

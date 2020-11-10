@@ -1,6 +1,5 @@
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/utils/convert_tablet_size.dart';
-import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
