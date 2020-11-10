@@ -16,13 +16,13 @@ class SignInModel extends ChangeNotifier {
   int get curSignInIndex => _curSignInIndex;
 
   final List<SignInBean> signList = [
+    SignInBean(coin: 50),
     SignInBean(coin: 100),
+    SignInBean(coin: 150),
     SignInBean(coin: 200),
-    SignInBean(coin: 200),
-    SignInBean(coin: 200),
-    SignInBean(coin: 200),
-    SignInBean(coin: 200),
+    SignInBean(coin: 250),
     SignInBean(coin: 300),
+    SignInBean(coin: 350),
   ];
 
   void initSignInList() async {
