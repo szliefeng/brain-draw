@@ -30,8 +30,6 @@ class LevelListLogic {
 
   void onUpdate() async {
     await getCustomPass();
-    jumpPosition();
-
     _model.refresh();
   }
 
