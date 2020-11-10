@@ -171,6 +171,7 @@ class HomeLogic {
     TutorialCoachMark(_model.context, opacityShadow: 0.76, paddingFocus: 0, targets: [
       TargetFocus(
         keyTarget: _model.petTabKey,
+        fullScreenTap: true,
         contents: [
           ContentTarget(child: HomeTutorialStep1()),
         ],
@@ -178,6 +179,7 @@ class HomeLogic {
       TargetFocus(
         keyTarget: _model.groupTabKey,
         shape: ShapeLightFocus.RRect,
+        fullScreenTap: true,
         contents: [
           ContentTarget(child: HomeTutorialStep2()),
         ],
