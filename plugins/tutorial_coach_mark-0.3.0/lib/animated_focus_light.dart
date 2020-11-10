@@ -89,36 +89,41 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent,
-      child: AnimatedBuilder(
-          animation: _controller,
-          builder: (_, chuild) {
-            progressAnimated = _curvedAnimation.value;
-            return Container(
-              width: double.maxFinite,
-              height: double.maxFinite,
-              child: currentFocus != -1
-                  ? CustomPaint(
-                      painter: widget?.targets[currentFocus]?.shape == ShapeLightFocus.RRect
-                          ? LightPaintRect(
-                              colorShadow: widget.colorShadow,
-                              positioned: positioned,
-                              progress: progressAnimated,
-                              offset: widget.paddingFocus,
-                              target: targetPosition,
-                              radius: 15,
-                              opacityShadow: widget.opacityShadow,
-                            )
-                          : LightPaint(
-                              progressAnimated,
-                              positioned,
-                              sizeCircle,
-                              colorShadow: widget.colorShadow,
-                              opacityShadow: widget.opacityShadow,
-                            ),
-                    )
-                  : Container(),
-            );
-          }),
+      child: InkWell(
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        onTap: currentFocus >= 0 && widget?.targets[currentFocus]?.fullScreenTap == true ? _tapHandler : null,
+        child: AnimatedBuilder(
+            animation: _controller,
+            builder: (_, chuild) {
+              progressAnimated = _curvedAnimation.value;
+              return Container(
+                width: double.maxFinite,
+                height: double.maxFinite,
+                child: currentFocus != -1
+                    ? CustomPaint(
+                        painter: widget?.targets[currentFocus]?.shape == ShapeLightFocus.RRect
+                            ? LightPaintRect(
+                                colorShadow: widget.colorShadow,
+                                positioned: positioned,
+                                progress: progressAnimated,
+                                offset: widget.paddingFocus,
+                                target: targetPosition,
+                                radius: 15,
+                                opacityShadow: widget.opacityShadow,
+                              )
+                            : LightPaint(
+                                progressAnimated,
+                                positioned,
+                                sizeCircle,
+                                colorShadow: widget.colorShadow,
+                                opacityShadow: widget.opacityShadow,
+                              ),
+                      )
+                    : Container(),
+              );
+            }),
+      ),
     );
   }
 
