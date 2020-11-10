@@ -233,11 +233,16 @@ PODS:
     - Flutter
   - cloud_firestore_web (0.1.0):
     - Flutter
+  - connectivity (0.0.1):
+    - Flutter
+    - Reachability
+  - connectivity_for_web (0.1.0):
+    - Flutter
+  - connectivity_macos (0.0.1):
+    - Flutter
   - device_info (0.0.1):
     - Flutter
-  - esys_flutter_share (0.0.1):
-    - Flutter
-  - FBAudienceNetwork (6.0.0):
+  - FBAudienceNetwork (6.2.0):
     - FBSDKCoreKit/Basics (>= 7.0.1)
   - FBSDKCoreKit/Basics (8.1.0)
   - Firebase/Analytics (6.26.0):
@@ -396,14 +401,14 @@ PODS:
     - Flutter
   - flutter_inapp_purchase (0.0.1):
     - Flutter
-  - flutter_qxplay_plugin (5015):
+  - flutter_qxplay_plugin (5016):
     - Flutter
-    - YF_FineAdSDK/AdMob (= 5015)
-    - YF_FineAdSDK/Facebook (= 5015)
-    - YF_FineAdSDK/FBBidding (= 5015)
-    - YF_FineAdSDK/IronSource (= 5015)
-    - YF_FineAdSDK/UnityAds (= 5015)
-    - YF_FineAdSDK/Vungle (= 5015)
+    - YF_FineAdSDK/AdMob (= 5016)
+    - YF_FineAdSDK/Facebook (= 5016)
+    - YF_FineAdSDK/FBBidding (= 5016)
+    - YF_FineAdSDK/IronSource (= 5016)
+    - YF_FineAdSDK/UnityAds (= 5016)
+    - YF_FineAdSDK/Vungle (= 5016)
   - flutter_umplus (1.1.0):
     - Flutter
     - "UMCAnalyticsGame (= 7.1.1+G)"
@@ -498,6 +503,9 @@ PODS:
     - Flutter
   - PromisesObjC (1.2.11)
   - Protobuf (3.13.0)
+  - Reachability (3.2)
+  - share (0.0.1):
+    - Flutter
   - shared_preferences (0.0.1):
     - Flutter
   - shared_preferences_macos (0.0.1):
@@ -538,41 +546,41 @@ PODS:
   - YF_Data (1.1.6):
     - YF_Core
   - YF_FBBiddingKit (2.0.1)
-  - YF_FineAdSDK/AdMob (5015):
+  - YF_FineAdSDK/AdMob (5016):
     - Google-Mobile-Ads-SDK (= 7.65.0)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/Facebook (5015):
-    - FBAudienceNetwork (= 6.0.0)
+  - YF_FineAdSDK/Facebook (5016):
+    - FBAudienceNetwork (= 6.2.0)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/FBBidding (5015):
+  - YF_FineAdSDK/FBBidding (5016):
     - YF_Core
     - YF_Data
     - YF_FBBiddingKit (= 2.0.1)
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/FineSDK (5015):
+  - YF_FineAdSDK/FineSDK (5016):
     - YF_Core
     - YF_Data
     - YF_Utils
-  - YF_FineAdSDK/IronSource (5015):
+  - YF_FineAdSDK/IronSource (5016):
     - IronSourceSDK (= 7.0.1)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/UnityAds (5015):
+  - YF_FineAdSDK/UnityAds (5016):
     - UnityAds (= 3.5.0)
     - YF_Core
     - YF_Data
     - YF_FineAdSDK/FineSDK
     - YF_Utils
-  - YF_FineAdSDK/Vungle (5015):
+  - YF_FineAdSDK/Vungle (5016):
     - VungleSDK-iOS (= 6.8.0)
     - YF_Core
     - YF_Data
@@ -585,8 +593,10 @@ DEPENDENCIES:
   - assets_audio_player (from `.symlinks/plugins/assets_audio_player/ios`)
   - cloud_firestore (from `.symlinks/plugins/cloud_firestore/ios`)
   - cloud_firestore_web (from `.symlinks/plugins/cloud_firestore_web/ios`)
+  - connectivity (from `.symlinks/plugins/connectivity/ios`)
+  - connectivity_for_web (from `.symlinks/plugins/connectivity_for_web/ios`)
+  - connectivity_macos (from `.symlinks/plugins/connectivity_macos/ios`)
   - device_info (from `.symlinks/plugins/device_info/ios`)
-  - esys_flutter_share (from `.symlinks/plugins/esys_flutter_share/ios`)
   - firebase_analytics (from `.symlinks/plugins/firebase_analytics/ios`)
   - firebase_analytics_web (from `.symlinks/plugins/firebase_analytics_web/ios`)
   - firebase_core (from `.symlinks/plugins/firebase_core/ios`)
@@ -608,6 +618,7 @@ DEPENDENCIES:
   - path_provider (from `.symlinks/plugins/path_provider/ios`)
   - path_provider_linux (from `.symlinks/plugins/path_provider_linux/ios`)
   - path_provider_macos (from `.symlinks/plugins/path_provider_macos/ios`)
+  - share (from `.symlinks/plugins/share/ios`)
   - shared_preferences (from `.symlinks/plugins/shared_preferences/ios`)
   - shared_preferences_macos (from `.symlinks/plugins/shared_preferences_macos/ios`)
   - shared_preferences_web (from `.symlinks/plugins/shared_preferences_web/ios`)
@@ -660,6 +671,7 @@ SPEC REPOS:
     - nanopb
     - PromisesObjC
     - Protobuf
+    - Reachability
     - TensorFlowLite
     - UMCAnalyticsGame
     - UMCCommon
@@ -682,10 +694,14 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/cloud_firestore/ios"
   cloud_firestore_web:
     :path: ".symlinks/plugins/cloud_firestore_web/ios"
+  connectivity:
+    :path: ".symlinks/plugins/connectivity/ios"
+  connectivity_for_web:
+    :path: ".symlinks/plugins/connectivity_for_web/ios"
+  connectivity_macos:
+    :path: ".symlinks/plugins/connectivity_macos/ios"
   device_info:
     :path: ".symlinks/plugins/device_info/ios"
-  esys_flutter_share:
-    :path: ".symlinks/plugins/esys_flutter_share/ios"
   firebase_analytics:
     :path: ".symlinks/plugins/firebase_analytics/ios"
   firebase_analytics_web:
@@ -728,6 +744,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/path_provider_linux/ios"
   path_provider_macos:
     :path: ".symlinks/plugins/path_provider_macos/ios"
+  share:
+    :path: ".symlinks/plugins/share/ios"
   shared_preferences:
     :path: ".symlinks/plugins/shared_preferences/ios"
   shared_preferences_macos:
@@ -761,9 +779,11 @@ SPEC CHECKSUMS:
   BoringSSL-GRPC: 8edf627ee524575e2f8d19d56f068b448eea3879
   cloud_firestore: db3dab8f6a348f0f6ec01c3ba911ec5ac5e0df1a
   cloud_firestore_web: 9ec3dc7f5f98de5129339802d491c1204462bfec
+  connectivity: c4130b2985d4ef6fd26f9702e886bd5260681467
+  connectivity_for_web: 2b8584556930d4bd490d82b836bcf45067ce345b
+  connectivity_macos: e2e9731b6b22dda39eb1b128f6969d574460e191
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
-  esys_flutter_share: 403498dab005b36ce1f8d7aff377e81f0621b0b4
-  FBAudienceNetwork: 39c76716acc24686fbef267d926bd9f278a55dbf
+  FBAudienceNetwork: 69193f0362accc40305703fb3265342416971446
   FBSDKCoreKit: b3ca27e124dae67122d3bb47c8f96800b39986a6
   Firebase: 7cf5f9c67f03cb3b606d1d6535286e1080e57eb6
   firebase_analytics: 31b66f23a42fa62bdf6a134af1d3a3a50bf5ac3e
@@ -794,7 +814,7 @@ SPEC CHECKSUMS:
   flutter_ad_manager_plugin: d4c5b9fa4541444b8b5f2ab9c84ec90419705ce9
   flutter_device_locale: 94fbcacb38980dc1a9e31eb4ee8ae6d1c3a73042
   flutter_inapp_purchase: 5c6a1ac3f11b11d0c8c0321c0c41c1f05805e4c8
-  flutter_qxplay_plugin: 5837295783799800fe386a086e20ae1bd7422804
+  flutter_qxplay_plugin: ea0ecb968845cd3f1fc3445d84b5dfc4b52e93bf
   flutter_umplus: a1ef0410a92b12f3bab4ec4f7fa02d74eae1bc3a
   flutter_unity: 6b3a3f90b8b19f70b52794ed3178881feec2c92b
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
@@ -818,6 +838,8 @@ SPEC CHECKSUMS:
   path_provider_macos: f760a3c5b04357c380e2fddb6f9db6f3015897e0
   PromisesObjC: 8c196f5a328c2cba3e74624585467a557dcb482f
   Protobuf: 3dac39b34a08151c6d949560efe3f86134a3f748
+  Reachability: 33e18b67625424e47b6cde6d202dce689ad7af96
+  share: 0b2c3e82132f5888bccca3351c504d0003b3b410
   shared_preferences: af6bfa751691cdc24be3045c43ec037377ada40d
   shared_preferences_macos: f3f29b71ccbb56bf40c9dd6396c9acf15e214087
   shared_preferences_web: 141cce0c3ed1a1c5bf2a0e44f52d31eeb66e5ea9
@@ -840,9 +862,9 @@ SPEC CHECKSUMS:
   YF_Core: 6ae19aa33445d76ca26c70ea7407aaff6bd4d823
   YF_Data: 0756096fd0454d4b4beefc82cf90c537d9c9acb8
   YF_FBBiddingKit: 5737ec2d4e5d050c3bbbe52afa6346fca18fdbe4
-  YF_FineAdSDK: 062cd26e84f60983025d2d3766820474d7689bee
+  YF_FineAdSDK: 4233931919d08827fc145e0fd642fc1a5f79a270
   YF_Utils: 6fe784f3a2b86edf3ef8b6d8745590132c73b537
 
 PODFILE CHECKSUM: c1b34269bf95e90b6647bf1a6afe1ab381fe5ad6
 
-COCOAPODS: 1.9.3
+COCOAPODS: 1.10.0.beta.2

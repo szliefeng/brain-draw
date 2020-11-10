@@ -300,7 +300,7 @@ class AdMobLogic {
       FlutterQxplayPlugin.showVideo();
 
       _cancelShowRewardedTimer?.cancel();
-      _cancelShowRewardedTimer = Timer(const Duration(milliseconds: 100), (){
+      _cancelShowRewardedTimer = Timer(const Duration(milliseconds: 200), (){
         //无效
         _rewardedCallback?.onInvalid?.call();
         _rewardedCallback = null;
@@ -403,7 +403,7 @@ class AdMobLogic {
       FlutterQxplayPlugin.showVideo();
 
       _cancelShowRewardedTimer?.cancel();
-      _cancelShowRewardedTimer = Timer(const Duration(milliseconds: 100), (){
+      _cancelShowRewardedTimer = Timer(const Duration(milliseconds: 200), (){
         //无效
         _rewardedCallback?.onInvalid?.call();
         _rewardedCallback = null;
@@ -418,7 +418,7 @@ class AdMobLogic {
         FlutterQxplayPlugin.showInterstitial();
 
         _cancelShowInterstitialTimer?.cancel();
-        _cancelShowInterstitialTimer = Timer(const Duration(milliseconds: 100), (){
+        _cancelShowInterstitialTimer = Timer(const Duration(milliseconds: 200), (){
           //无效
           _rewardedCallback?.onInvalid?.call();
           _rewardedCallback = null;
