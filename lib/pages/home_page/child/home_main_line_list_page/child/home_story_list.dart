@@ -114,7 +114,7 @@ class StoryItem extends StatelessWidget {
             Align(
               alignment: Alignment.topCenter,
               child: Container(
-                height: 38.tws_1_5,
+                height: 42.tws_1_5,
                 alignment: Alignment.center,
                 child: FutureBuilder(
                   future: TranslationHelper.translationTitle(context, gameStoryList[index].title),

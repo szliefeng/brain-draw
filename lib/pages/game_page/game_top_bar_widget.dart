@@ -48,7 +48,7 @@ class GameTopBarWidget extends StatelessWidget {
                       child: Transform.translate(offset: Offset(7.0, 0.0), child: GameTimingTime(true)),
                     ),
                   SizedBox(width: 16.w),
-                  Align(alignment: Alignment(0.0, -0.55), child: GameCoinNumWidget(isClick: true)),
+                  Align(alignment: Alignment(0.0, -0.1), child: GameCoinNumWidget(isClick: true)),
                 ],
               ),
             ),
