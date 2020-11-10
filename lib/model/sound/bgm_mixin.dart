@@ -22,7 +22,7 @@ mixin BgmMixin<T extends StatefulWidget> on State<T>, WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       //后台->前台
       SoundPlayer.instance.startMusic();
-    } else if (state == AppLifecycleState.paused) {
+    } else if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
       //前台->后台
       SoundPlayer.instance.pauseMusic();
     }
