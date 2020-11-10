@@ -46,17 +46,7 @@ class _SplashPageState extends State<SplashPage> {
       await _recordUserSplash();
       await StatisticalOneDayUtils.instance.enterApp();
 
-      var spUtil = await SpUtil.instance;
-      var isFirstApp = spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true;
-      var isSignInToday = await checkSignInToday();
-
       PageConfig.instance.startHomePage(context, replace: true);
-
-      if (isFirstApp) {
-        PageConfig.instance.startGamePage(context, selectLevel: 0);
-      } else if (isSignInToday) {
-        PageConfig.instance.startSignInPage(context);
-      }
     });
   }
 

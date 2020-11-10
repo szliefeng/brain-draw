@@ -36,13 +36,13 @@ class PlayerLogic {
     return sp.putInt(SharedPreferencesKeys.coin, _model.coin);
   }
 
-  void checkOldLight(BuildContext context) async {
+  Future checkLightConvertCoin(BuildContext context) async {
     var sp = await SpUtil.instance;
-    var oldLight = sp.getInt(SharedPreferencesKeys.tipCount) ?? 0;
+    var light = sp.getInt(SharedPreferencesKeys.tipCount) ?? 0;
 
-    if (oldLight > 0) {
-      int convertCoin = (oldLight * 105).toInt();
-      var result = await showLightConvertCoinDialog(context, oldLight, convertCoin);
+    if (light > 0) {
+      int convertCoin = (light * 105).toInt();
+      var result = await showLightConvertCoinDialog(context, light, convertCoin);
       if (result == true) {
         var sp = await SpUtil.instance;
         sp.remove(SharedPreferencesKeys.tipCount);

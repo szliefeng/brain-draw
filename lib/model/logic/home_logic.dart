@@ -13,6 +13,7 @@ import 'package:bestBrain/pages/home_page/child/home_tutorial_step1.dart';
 import 'package:bestBrain/pages/home_page/child/home_tutorial_step2.dart';
 import 'package:bestBrain/pages/home_page/child/home_tutorial_step3.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/time_util.dart';
 import 'package:tutorial_coach_mark/animated_focus_light.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
@@ -65,15 +66,18 @@ class HomeLogic {
           _exitPet();
           _model.refresh();
           break;
-        case EVENT_HOME_TUTORIAL:
-          showHomeTutorial();
-          break;
       }
     });
   }
 
-  void init() {
-    _model.playerModel.logic.checkOldLight(_model.context);
+  Future autoTask() async {
+    //灯泡转金币
+    await _model.playerModel.logic.checkLightConvertCoin(_model.context);
+
+    //如果显示了教程 就不进行后面的弹框操作了
+    if (await showHomeTutorial()) return;
+
+    if (await checkSignInToday()) await PageConfig.instance.startSignInPage(_model.context);
   }
 
   void onSettings() async {
@@ -153,11 +157,13 @@ class HomeLogic {
     return true;
   }
 
-  void showHomeTutorial({bool test = false}) async {
+  Future<bool> showHomeTutorial({bool test = false}) async {
+    var completer = Completer<bool>();
+
     var sp = await SpUtil.instance;
     if (!test) {
       var homeTutorial = sp.getBool(SharedPreferencesKeys.homeTutorial) ?? false;
-      if (homeTutorial) return;
+      if (homeTutorial) return false;
 
       umengEvent(name: 'show_home_tutorial');
     }
@@ -184,12 +190,16 @@ class HomeLogic {
         ],
       ),
     ], clickTarget: (target) {
-      if (target.identify == 3) onChangePage(PAGE_MAIN_LINE);
+      if (target.identify == 3) PageConfig.instance.startNormalGamePage(_model.context);
     }, finish: () async {
       umengEvent(name: 'home_tutorial_complete');
       sp.putBool(SharedPreferencesKeys.homeTutorial, true);
+
+      completer.complete(true);
     })
       ..show();
+
+    return completer.future;
   }
 
   void dispose() {

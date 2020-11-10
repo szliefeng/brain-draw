@@ -5,7 +5,6 @@ const int EVENT_HOME_MAIN_LINE = 3;
 const int EVENT_HOME_MAIN_LINE_STORY = 4;
 const int EVENT_HOME_BALL = 5;
 const int EVENT_HOME_DETECTIVE = 6;
-const int EVENT_HOME_TUTORIAL = 7;
 
 class HomeEvent {
   int id;

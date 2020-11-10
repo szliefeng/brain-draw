@@ -29,7 +29,7 @@ class HomeModel extends ChangeNotifier {
 
   AnimationController eggController;
 
-  int page = 0;
+  int page = PAGE_MAIN_LINE;
 
   GlobalKey petTabKey = GlobalKey();
   GlobalKey mainLineTabKey = GlobalKey();
@@ -46,7 +46,7 @@ class HomeModel extends ChangeNotifier {
       this.homeMainLineListModel = Provider.of<HomeMainLineListModel>(context, listen: false);
       this.playerModel = Provider.of<PlayerModel>(context, listen: false);
 
-      logic.init();
+      logic.autoTask();
       logic.initEventBus();
     }
   }
