@@ -76,7 +76,7 @@ class _SplashPageState extends State<SplashPage> {
             children: [
               Align(
                 alignment: Alignment(0.0, -0.4),
-                child: Image.asset(R.assetsImagesHomeBrainDraw, width: 300, height: 190),
+                child: Image.asset(R.assetsImagesHomeBrainDraw, width: 300.tws_1_5, height: 190.tws_1_5),
               ),
               Align(
                 alignment: Alignment(0.0, 0.8),
@@ -86,12 +86,12 @@ class _SplashPageState extends State<SplashPage> {
                   children: [
                     Text(
                       S.of(context).app_name,
-                      style: TextStyle(fontSize: 20, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+                      style: TextStyle(fontSize: 20.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                     ),
-                    SizedBox(height: 5),
+                    SizedBox(height: 5.w),
                     Text(
                       S.of(context).splash_bottom_text,
-                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                      style: TextStyle(fontSize: 14.sp, color: Colors.grey),
                     )
                   ],
                 ),

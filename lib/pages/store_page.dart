@@ -43,8 +43,8 @@ class _StorePageState extends State<StorePage> {
                     margin: EdgeInsets.only(top: 50.w),
                     padding: EdgeInsets.symmetric(horizontal: 4),
                     constraints: BoxConstraints(
-                      maxWidth: 352 * 1.1,
-                      maxHeight: 582 * 1.1,
+                      maxWidth: 352.w * 1.1,
+                      maxHeight: 582.w * 1.1,
                     ),
                     child: AspectRatio(
                       aspectRatio: 352 / 582,

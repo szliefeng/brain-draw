@@ -7,6 +7,7 @@ import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class LevelListLogic {
   LevelListModel _model;
@@ -24,7 +25,7 @@ class LevelListLogic {
 
   void jumpPosition() {
     var width = _model.globalKey.currentContext.size.width;
-    _model.controller?.jumpTo(max((((_model.customPass) / 3 - 1).floor().toDouble()) * ((width - 27 - 16 - 20) / 300 * 86 + 13), 0));
+    _model.controller?.jumpTo(max((((_model.customPass) / 3 - 1).floor().toDouble()) * ((width - 27.tws_1_5 - 16.tws_1_5 - 20.tws_1_5) / 300 * 86 + 13.tws_1_5), 0));
     _model.isGoJump = true;
   }
 

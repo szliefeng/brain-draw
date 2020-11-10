@@ -41,7 +41,7 @@ class _BallCenterContainerState extends State<BallCenterContainer> {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 22),
-      constraints: BoxConstraints(maxWidth: 316 * 1.5, maxHeight: 348 * 1.5),
+      constraints: BoxConstraints(maxWidth: 316.w * 1.5, maxHeight: 348.w * 1.5),
       margin: EdgeInsets.only(top: 74.5),
       child: AspectRatio(
         aspectRatio: 316 / 348,

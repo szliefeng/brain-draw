@@ -6,6 +6,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class BallGridView extends StatelessWidget {
   final int pageIndex;
@@ -18,7 +19,7 @@ class BallGridView extends StatelessWidget {
       child: GridView.builder(
         itemCount: min(gameBallList.length - pageIndex * 9, 9),
         physics: ClampingScrollPhysics(),
-        padding: EdgeInsets.only(left: 18, top: 22, right: 18),
+        padding: EdgeInsets.only(left: 18.w, top: 22.w, right: 18.w),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 12, mainAxisSpacing: 14, childAspectRatio: 1),
         itemBuilder: (_, index) => Selector<HomeBallModel, bool>(
           builder: (_, isOpen, child) => isOpen ? _UnlockItem(index + pageIndex * 9) : _LockItem(index + pageIndex * 9),
@@ -51,17 +52,17 @@ class _UnlockItem extends StatelessWidget {
                 alignment: Alignment.center,
                 child: Text(
                   "${index + 1}",
-                  style: TextStyle(fontSize: 42, color: Colors.black, fontFamily: "baloob"),
+                  style: TextStyle(fontSize: 42.sp, color: Colors.black, fontFamily: "baloob"),
                 ),
               ),
               Align(
                 alignment: Alignment.bottomRight,
                 child: Transform.translate(
-                  offset: Offset(5, -2),
+                  offset: Offset(5.w, -2.w),
                   child: Image.asset(
                     index == level ? R.assetsImagesLevelListMark : R.assetsImagesLevelListTick,
-                    width: 39,
-                    height: 39,
+                    width: 39.w,
+                    height: 39.w,
                   ),
                 ),
               ),
@@ -88,7 +89,7 @@ class _LockItem extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         "${index + 1}",
-        style: TextStyle(fontSize: 42, color: Colors.black, fontFamily: "baloob"),
+        style: TextStyle(fontSize: 42.sp, color: Colors.black, fontFamily: "baloob"),
       ),
     );
   }
