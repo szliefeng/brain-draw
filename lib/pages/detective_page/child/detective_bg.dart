@@ -2,6 +2,7 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:native_color/native_color.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class DetectiveBg extends StatelessWidget {
   @override
@@ -24,11 +25,11 @@ class DetectiveBg extends StatelessWidget {
             Expanded(
               child: Center(
                 child: Transform.translate(
-                  offset: Offset(0, -22),
+                  offset: Offset(0, -22.w),
                   child: Image.asset(
                     R.assetsImagesSceneChoosePeople,
                     fit: BoxFit.fill,
-                    height: 553.5,
+                    height: 553.5.w,
                     width: double.infinity,
                   ),
                 ),

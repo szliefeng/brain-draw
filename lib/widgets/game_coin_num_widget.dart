@@ -6,6 +6,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class GameCoinNumWidget extends StatelessWidget {
   final bool isClick;
@@ -25,21 +26,21 @@ class GameCoinNumWidget extends StatelessWidget {
         }
       },
       child: Padding(
-        padding: EdgeInsets.only(right: 14),
+        padding: EdgeInsets.only(right: 14.w),
         child: Container(
-          width: 45,
-          height: 44,
+          width: 45.w,
+          height: 44.w,
           child: Stack(
             children: [
               Align(
                 alignment: Alignment.bottomLeft,
-                child: Image.asset(R.assetsImagesStoreCoinPic, width: 42, height: 42),
+                child: Image.asset(R.assetsImagesStoreCoinPic, width: 42.w, height: 42.w),
               ),
               Align(
                 alignment: Alignment.topRight,
                 child: Container(
-                  width: 29,
-                  height: 15,
+                  width: 29.w,
+                  height: 15.w,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
                   child: Selector<PlayerModel, int>(
@@ -47,7 +48,7 @@ class GameCoinNumWidget extends StatelessWidget {
                       "$light",
                       textAlign: TextAlign.center,
                       softWrap: true,
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.black),
+                      style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.black),
                     ),
                     selector: (_, model) => model.coin,
                   ),

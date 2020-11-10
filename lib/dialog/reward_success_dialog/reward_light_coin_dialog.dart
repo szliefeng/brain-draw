@@ -1,10 +1,11 @@
 import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/common_top_bar.dart';
 import 'package:bestBrain/widgets/game_coin_num_widget.dart';
 import 'package:bestBrain/widgets/reward_light_coin_anim.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 const int TYPE_DEFAULT = 0;
 const int TYPE_STORE = 1;
@@ -38,7 +39,7 @@ class _RewardSuccessDialog extends StatelessWidget {
               alignment: Alignment(0, -0.1),
               child: RewardLightCoinAnim(
                 coin: coin,
-                offsetY: convertTableWidth(context, 50),
+                offsetY: 50.tws_1_5,
                 onComplete: () => Navigator.pop(context),
               ),
             ),
@@ -55,7 +56,7 @@ class _GameTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 66,
+      height: 66.w,
       alignment: Alignment(1, -0.55),
       child: GameCoinNumWidget(isClick: true),
     );

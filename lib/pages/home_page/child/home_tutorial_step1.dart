@@ -1,17 +1,17 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomeTutorialStep1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Transform.translate(
-      offset: Offset(convertWidth(context, -36), convertWidth(context, -120)),
+      offset: Offset(-36.w, -120.w),
       child: Container(
-        width: convertWidth(context, 190),
-        height: convertWidth(context, 65),
+        width: 190.w,
+        height: 65.w,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcHomeTutorialTextLeftBg)),
         ),

@@ -5,6 +5,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class PetBottomEdit extends StatelessWidget {
   @override
@@ -16,7 +17,7 @@ class PetBottomEdit extends StatelessWidget {
           alignment: Alignment.centerRight,
           child: _Hide(),
         ),
-        SizedBox(height: 2),
+        SizedBox(height: 2.w),
         PetEditTab(),
         Container(
           color: Colors.white,
@@ -43,11 +44,11 @@ class _Hide extends StatelessWidget {
       highlightColor: Colors.transparent,
       onTap: () => Provider.of<PetEditModel>(context, listen: false).logic.onHide(),
       child: Padding(
-        padding: EdgeInsets.all(6.5),
+        padding: EdgeInsets.all(6.5.w),
 
         child: Image.asset(
           R.assetsImagesIcHide,
-          width: 31,
+          width: 31.w,
         ),
       ),
     );

@@ -2,6 +2,7 @@ import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class TopCartoonMessageBox extends StatelessWidget {
   @override
@@ -43,12 +44,12 @@ class _MessageBox extends StatelessWidget {
 
     return Material(
       color: Color(0xffFFE99F),
-      shape: ClipperShapeBorder(_clipperPath, Size(375, 83), borderWidth: 2),
+      shape: ClipperShapeBorder(_clipperPath, Size(375, 83), borderWidth: 2.w),
       child: Container(
-        padding: EdgeInsets.only(left: 22, right: 20, top: 11, bottom: 12),
+        padding: EdgeInsets.only(left: 22.w, right: 20.w, top: 11.w, bottom: 12.w),
         child: Text(
           text,
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold),
           textAlign: TextAlign.center,
         ),
       ),

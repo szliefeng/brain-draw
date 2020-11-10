@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class CompleteSuccess extends StatefulWidget {
   @override
@@ -111,10 +112,10 @@ class _CompleteSuccessState extends State<CompleteSuccess> with SingleTickerProv
       alignment: Alignment.center,
       children: <Widget>[
         Positioned(
-          top: 10,
+          top: 10.w,
           child: Text(
             S.of(context).guilty,
-            style: TextStyle(color: HexColor('#DE5C54'), fontSize: 40, fontFamily: 'baloob'),
+            style: TextStyle(color: HexColor('#DE5C54'), fontSize: 40.sp, fontFamily: 'baloob'),
           ),
         ),
       ],

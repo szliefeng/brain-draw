@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:provider/provider.dart';
@@ -116,8 +116,8 @@ class __EggState extends State<_Egg> with SingleTickerProviderStateMixin {
       ),
       child: Image.asset(
         widget.image,
-        width: convertTableWidth(context, 360),
-        height: convertTableWidth(context, 360),
+        width: 360.tws_1_5,
+        height: 360.tws_1_5,
         fit: BoxFit.cover,
         alignment: Alignment.topCenter,
       ),

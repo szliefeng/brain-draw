@@ -9,6 +9,7 @@ import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class GameRewardLabelWidget extends StatefulWidget {
   @override
@@ -28,7 +29,7 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
     _controller = createController();
     _controls = FlareControls();
     _curvedAnimation = CurvedAnimation(parent: _controller, curve: Curves.easeInOutBack);
-    _animation = Tween(begin: Offset(130, 0), end: Offset(10, 0)).animate(_curvedAnimation);
+    _animation = Tween(begin: Offset(130.w, 0), end: Offset(10.w, 0)).animate(_curvedAnimation);
   }
 
   @override
@@ -55,16 +56,16 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
           }
         },
         child: Container(
-          width: 130,
-          height: 49,
+          width: 130.w,
+          height: 49.w,
           decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesRewardLabelBg))),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              SizedBox(width: 9),
+              SizedBox(width: 9.w),
               SizedBox(
-                width: 37,
-                height: 35,
+                width: 37.w,
+                height: 35.w,
                 child: FlareActor(
                   "assets/animations/reawrd_label_tv.flr",
                   fit: BoxFit.contain,
@@ -74,12 +75,12 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
                   controller: _controls,
                 ),
               ),
-              SizedBox(width: 2),
-              Image.asset(R.assetsImagesStoreCoinPic, width: 31),
+              SizedBox(width: 2.w),
+              Image.asset(R.assetsImagesStoreCoinPic, width: 31.w),
               Text(
                 "+${model.rewardCount}",
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black, fontSize: 18, fontFamily: "baloob"),
+                style: TextStyle(color: Colors.black, fontSize: 18.sp, fontFamily: "baloob"),
               ),
             ],
           ),

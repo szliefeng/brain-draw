@@ -1,5 +1,6 @@
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HandTipWidget extends StatefulWidget {
   @override
@@ -27,7 +28,7 @@ class _HandTipWidgetState extends State<HandTipWidget> with SingleTickerProvider
   Widget build(BuildContext context) {
     return SlideTransition(
       position: _animation,
-      child: Image.asset(R.assetsImagesHomeHand, width: 86, height: 79),
+      child: Image.asset(R.assetsImagesHomeHand, width: 86.w, height: 79.w),
     );
   }
 }

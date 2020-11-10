@@ -3,6 +3,7 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 enum GameHintChangeTween { offset, opacity }
 
@@ -22,9 +23,9 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> {
     _tween.add(GameHintChangeTween.opacity, Tween(begin: 0.0, end: 1.0), Duration(milliseconds: 700));
     _tween.add(GameHintChangeTween.opacity, Tween(begin: 1.0, end: 1.0), Duration(milliseconds: 800));
     _tween.add(GameHintChangeTween.opacity, Tween(begin: 1.0, end: 0.0), Duration(milliseconds: 400));
-    _tween.add(GameHintChangeTween.offset, Tween(begin: Offset.zero, end: Offset(0, -10)), Duration(milliseconds: 600));
+    _tween.add(GameHintChangeTween.offset, Tween(begin: Offset.zero, end: Offset(0, -10.w)), Duration(milliseconds: 600));
     _tween.add(
-        GameHintChangeTween.offset, Tween(begin: Offset(0, -10), end: Offset(0, -35)), Duration(milliseconds: 1000));
+        GameHintChangeTween.offset, Tween(begin: Offset(0, -10.w), end: Offset(0, -35.w)), Duration(milliseconds: 1000));
   }
 
   @override
@@ -42,11 +43,11 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> {
       ),
       child: SafeArea(
         child: Container(
-          width: 79,
+          width: 79.w,
           alignment: Alignment.center,
           child: StrokeTextWidget(
             text: tipChangeStr,
-            fontSize: 22,
+            fontSize: 22.sp,
             fontFamily: "baloob",
             firstColor: Colors.black,
             secondColor: Colors.amberAccent,

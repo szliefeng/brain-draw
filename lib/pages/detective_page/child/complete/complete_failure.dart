@@ -9,6 +9,7 @@ import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class CompleteFailure extends StatefulWidget {
   @override
@@ -96,42 +97,42 @@ class _CompleteFailureState extends State<CompleteFailure> with SingleTickerProv
   Widget _content() {
     return Column(
       children: <Widget>[
-        Container(height: 10),
+        Container(height: 10.w),
         Container(
-          height: 52,
+          height: 52.w,
           alignment: Alignment.center,
           child: Text(
             S.of(context).got_the_wrong_man,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
           ),
         ),
         InkWell(
           onTap: () => Provider.of<DetectiveModel>(context, listen: false).logic.onTryAgain(_controller),
           child: Container(
-            width: 177.7,
-            height: 71,
+            width: 177.7.w,
+            height: 71.w,
             decoration: BoxDecoration(
               image: DecorationImage(image: AssetImage(R.assetsImagesDetectiveTryAgain)),
             ),
             alignment: Alignment(0, 0.1),
             child: StrokeTextWidget(
               text: S.of(context).try_again,
-              fontSize: 22,
+              fontSize: 22.sp,
             ),
           ),
         ),
         InkWell(
           onTap: () => Provider.of<DetectiveModel>(context, listen: false).logic.onRestart(_controller),
           child: Container(
-            width: 175,
-            height: 68,
+            width: 175.w,
+            height: 68.w,
             decoration: BoxDecoration(
               image: DecorationImage(image: AssetImage(R.assetsImagesDetectiveRestart)),
             ),
             alignment: Alignment.center,
             child: StrokeTextWidget(
               text: S.of(context).restart,
-              fontSize: 22,
+              fontSize: 22.sp,
             ),
           ),
         ),

@@ -2,6 +2,7 @@ import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class TopHome extends StatelessWidget {
   final String isBackHome;
@@ -16,7 +17,7 @@ class TopHome extends StatelessWidget {
       onTap: () => Provider.of<DetectiveModel>(context, listen: false).logic.onHome(),
       child: Image.asset(
         R.assetsImagesGameTopBarSetting,
-        width: 35,
+        width: 35.w,
       ),
     );
   }

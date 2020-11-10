@@ -100,28 +100,25 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
 
     return Selector<GlobalModel, Locale>(
       selector: (context, model) => model.currentLocale,
-      builder: (context, local, child) => MediaQuery(
-        data: MediaQueryData.fromWindow(WidgetsBinding.instance.window).copyWith(textScaleFactor: 1),
-        child: OKToast(
-          textStyle: TextStyle(fontSize: 16.0, color: Colors.white),
-          textPadding: EdgeInsets.all(10),
-          position: ToastPosition.bottom,
-          child: MaterialApp(
-            title: "Brain Draw",
-            localizationsDelegates: const [
-              S.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-            ],
-            supportedLocales: S.delegate.supportedLocales,
-            locale: local,
-            onGenerateRoute: Application.router.generator,
-            navigatorObservers: [
-              RouteObserverProvider.of(context),
-              Analytics.observer,
-            ],
-          ),
+      builder: (context, local, child) => OKToast(
+        textStyle: TextStyle(fontSize: 16.0, color: Colors.white),
+        textPadding: EdgeInsets.all(10),
+        position: ToastPosition.bottom,
+        child: MaterialApp(
+          title: "Brain Draw",
+          localizationsDelegates: const [
+            S.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+          ],
+          supportedLocales: S.delegate.supportedLocales,
+          locale: local,
+          onGenerateRoute: Application.router.generator,
+          navigatorObservers: [
+            RouteObserverProvider.of(context),
+            Analytics.observer,
+          ],
         ),
       ),
     );

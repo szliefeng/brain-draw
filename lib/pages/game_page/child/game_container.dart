@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
 import 'game_unity_container.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class GameContainer extends StatelessWidget {
   @override
@@ -20,7 +21,7 @@ class GameContainer extends StatelessWidget {
     return SafeArea(
       child: Container(
         alignment: Alignment.center,
-        margin: EdgeInsets.only(top: 90, bottom: min(100.0, MediaQuery.of(context).size.height / 7) + 10.0 + (Device.get().isTablet ? 100 : 50)),
+        margin: EdgeInsets.only(top: 90.w, bottom: min(100.0.w, MediaQuery.of(context).size.height / 7) + 10.0.w + (Device.get().isTablet ? 100 : 50)),
         child: Selector<GameModel, Tuple4>(
             builder: (_, tuple, child) {
               int gameMode = tuple.item1;

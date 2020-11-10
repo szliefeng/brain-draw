@@ -1,6 +1,7 @@
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_top.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class StoreTopBar extends StatelessWidget {
   final VoidCallback onBack;
@@ -11,21 +12,21 @@ class StoreTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 49,
-      padding: EdgeInsets.only(top: 6),
+      height: 49.w,
+      padding: EdgeInsets.only(top: 6.w),
       child: Row(
         children: [
-          SizedBox(width: 10.5),
+          SizedBox(width: 10.5.w),
           if (showBack)
             InkWell(
               onTap: onBack,
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
-              child: Image.asset(R.assetsImagesStoreBack, width: 43),
+              child: Image.asset(R.assetsImagesStoreBack, width: 43.w),
             ),
           Expanded(child: Container()),
           CoinNormal(),
-          SizedBox(width: 12.5),
+          SizedBox(width: 12.5.w),
         ],
       ),
     );
@@ -42,21 +43,21 @@ class CommonTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 49,
-      padding: EdgeInsets.only(top: 6),
+      height: 49.w,
+      padding: EdgeInsets.only(top: 6.w),
       child: Row(
         children: [
-          SizedBox(width: 10.5),
+          SizedBox(width: 10.5.w),
           if (showBack)
             InkWell(
               onTap: onBack,
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
-              child: Image.asset(R.assetsImagesStoreBack, width: 43),
+              child: Image.asset(R.assetsImagesStoreBack, width: 43.w),
             ),
           Expanded(child: Container()),
           Coin(enable: enable),
-          SizedBox(width: 9.5),
+          SizedBox(width: 9.5.w),
         ],
       ),
     );

@@ -1,5 +1,5 @@
 import 'package:bestBrain/model/provider/home_detective_model.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +9,7 @@ import '../home_top.dart';
 import 'child/home_detective_bg.dart';
 import 'child/home_detective_content.dart';
 import 'child/home_detective_go.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomeDetectivePage extends StatefulWidget {
   @override
@@ -32,7 +33,7 @@ class _HomeDetectivePageState extends State<HomeDetectivePage> with RouteAware, 
         child: SafeArea(
           child: Column(
             children: <Widget>[
-              SizedBox(height: 6),
+              SizedBox(height: 6.w),
               HomeTop(),
               Expanded(
                 flex: 3,
@@ -43,7 +44,7 @@ class _HomeDetectivePageState extends State<HomeDetectivePage> with RouteAware, 
               Expanded(
                 child: HomeDetectiveGo(),
               ),
-              SizedBox(height: convertWidth(context, 46)),
+              SizedBox(height: 46.w),
               SizedBox(height: Device.get().isTablet ? 100 : 50),
             ],
           ),

@@ -1,5 +1,5 @@
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 
 class InternalAdTag extends StatelessWidget {
@@ -7,8 +7,8 @@ class InternalAdTag extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.asset(
       R.assetsImagesIcInternalAdTag,
-      width: convertTableWidth(context, 67),
-      height: convertTableWidth(context, 67),
+      width: 67.tws_1_5,
+      height: 67.tws_1_5,
       fit: BoxFit.fill,
     );
   }

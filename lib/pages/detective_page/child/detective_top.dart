@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'top_level_message_box.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class DetectiveTop extends StatelessWidget {
   @override
@@ -27,14 +28,14 @@ class _Top1 extends StatelessWidget {
           child: GameTopCartoon(),
         ),
         Positioned(
-          right: 16,
-          top: 5,
+          right: 16.w,
+          top: 5.w,
           child: TopHome(),
         ),
         Positioned(
-          left: 60,
-          right: 60,
-          top: 13,
+          left: 60.w,
+          right: 60.w,
+          top: 13.w,
           child: TopCartoonMessageBox(),
         ),
       ],
@@ -48,14 +49,14 @@ class _Top2 extends StatelessWidget {
     return Stack(
       children: <Widget>[
         Positioned(
-          left: 16,
-          top: 5,
+          left: 16.w,
+          top: 5.w,
           child: TopHome(),
         ),
         Positioned(
-          left: 64,
-          right: 64,
-          top: 13,
+          left: 64.w,
+          right: 64.w,
+          top: 13.w,
           child: TopLevelMessageBox(),
         ),
       ],

@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import 'home_level_list.dart';
 import 'home_story_list.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomeBrainDrawPageView extends StatefulWidget {
   @override
@@ -38,7 +39,7 @@ class _HomeBrainDrawPageViewState extends State<HomeBrainDrawPageView> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SizedBox(height: 60, child: HomeCenterBarView(controller: _controller)),
+        SizedBox(height: 60.w, child: HomeCenterBarView(controller: _controller)),
         Expanded(
           child: HomePageView(
             controller: _controller,
@@ -81,7 +82,7 @@ class HomeCenterBarView extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         _HomeTopBarWidget(S.of(context).level, controller, 0),
-        SizedBox(width: 20),
+        SizedBox(width: 20.w),
         _HomeTopBarWidget(S.of(context).story, controller, 1),
       ],
     );
@@ -130,20 +131,28 @@ class __HomeTopBarWidgetState extends State<_HomeTopBarWidget> {
         children: <Widget>[
           Container(
             alignment: Alignment.center,
-            width: 80,
+            width: 80.w,
             child: Text(
               widget.text,
               maxLines: 1,
               overflow: TextOverflow.visible,
-              style: TextStyle(fontSize: 24, color: Colors.black.withOpacity(_value < 0.4 ? 0.4 : _value), fontWeight: FontWeight.w900),
+              style: TextStyle(fontSize: 24.sp, color: Colors.black.withOpacity(_value < 0.4 ? 0.4 : _value), fontWeight: FontWeight.w900),
             ),
           ),
-          SizedBox(height: 3),
+          SizedBox(height: 3.w),
           widget.index == 0
-              ? Transform(transform: Matrix4.translationValues(100 - _value * 100, 1.0, 1.0), alignment: Alignment.center, child: Image.asset(R.assetsImagesHomeCenterTopBarPen, width: 52, height: 16))
+              ? Transform(
+                  transform: Matrix4.translationValues(100 - _value * 100, 1.0, 1.0),
+                  alignment: Alignment.center,
+                  child: Image.asset(
+                    R.assetsImagesHomeCenterTopBarPen,
+                    width: 52.w,
+                    height: 16.w,
+                  ),
+                )
               : Container(
-                  width: 52,
-                  height: 16,
+                  width: 52.w,
+                  height: 16.w,
                 ),
         ],
       ),

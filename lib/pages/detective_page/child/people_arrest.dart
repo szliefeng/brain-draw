@@ -4,6 +4,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class PeopleArrest extends StatelessWidget {
   @override
@@ -28,15 +29,15 @@ class _Arrest extends StatelessWidget {
     return InkWell(
       onTap: () => Provider.of<PeopleChooseModel>(context, listen: false).logic.arrest(),
       child: Container(
-        width: 175,
-        height: 68,
+        width: 175.w,
+        height: 68.w,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcArrest)),
         ),
         alignment: Alignment.center,
         child: StrokeTextWidget(
           text: S.of(context).arrest,
-          fontSize: 26,
+          fontSize: 26.sp,
         ),
       ),
     );

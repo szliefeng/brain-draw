@@ -6,12 +6,13 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomePetTop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 100 + MediaQuery.of(context).padding.top,
+      height: 100.w + MediaQuery.of(context).padding.top,
       child: Stack(
         children: <Widget>[
           Align(
@@ -19,33 +20,33 @@ class HomePetTop extends StatelessWidget {
             child: HomePetSlideAnim(
               tween: Tween<Offset>(begin: Offset.zero, end: Offset(-1, 0)),
               child: Container(
-                margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6, left: 10.5),
+                margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6.w, left: 10.5.w),
                 child: _Settings(),
               ),
             ),
           ),
           Positioned(
             top: 0,
-            right: 9.5,
+            right: 9.5.w,
             child: Container(
-              margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 9.5),
+              margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 9.5.w),
               child: Coin(),
             ),
           ),
           Positioned(
             right: 0,
-            top: 57 + MediaQuery.of(context).padding.top,
+            top: 57.w + MediaQuery.of(context).padding.top,
             child: HomePetSlideAnim(
               tween: Tween<Offset>(begin: Offset.zero, end: Offset(1, 0)),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   _Pen(),
-                  SizedBox(width: 11.5),
+                  SizedBox(width: 11.5.w),
                   _SignIn(),
-                  SizedBox(width: 11.5),
+                  SizedBox(width: 11.5.w),
                   _Store(),
-                  SizedBox(width: 13.5),
+                  SizedBox(width: 13.5.w),
                 ],
               ),
             ),
@@ -62,8 +63,8 @@ class _Settings extends StatelessWidget {
     return ClickScaleWidget(
       onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onSettings(),
       scale: 0.9,
-      width: 44,
-      height: 44,
+      width: 44.w,
+      height: 44.w,
       child: Image.asset(R.assetsImagesHomeSetting),
     );
   }
@@ -75,8 +76,8 @@ class _Pen extends StatelessWidget {
     return ClickScaleWidget(
       onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onPen(),
       scale: 0.9,
-      width: 38,
-      height: 37,
+      width: 38.w,
+      height: 37.w,
       child: Image.asset(R.assetsImagesHomeTopBarPen),
     );
   }
@@ -88,8 +89,8 @@ class _SignIn extends StatelessWidget {
     return ClickScaleWidget(
       onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onSignIn(),
       scale: 0.9,
-      width: 38,
-      height: 37,
+      width: 38.w,
+      height: 37.w,
       child: Image.asset(R.assetsImagesHomeTopBarSignin),
     );
   }
@@ -101,8 +102,8 @@ class _Store extends StatelessWidget {
     return ClickScaleWidget(
       onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onStore(),
       scale: 0.9,
-      width: 38,
-      height: 37,
+      width: 38.w,
+      height: 37.w,
       child: Image.asset(R.assetsImagesHomeTopBarStore),
     );
   }
@@ -120,9 +121,9 @@ class Coin extends StatelessWidget {
       highlightColor: Colors.transparent,
       onTap: !enable ? null : () => Provider.of<GlobalModel>(context, listen: false).logic.onCoin(context),
       child: Container(
-        width: 94,
-        height: 40,
-        padding: EdgeInsets.only(left: 30, right: 20, top: 1),
+        width: 94.w,
+        height: 40.w,
+        padding: EdgeInsets.only(left: 30.w, right: 20.w, top: 1.w),
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcCoinBg)),
         ),
@@ -131,7 +132,7 @@ class Coin extends StatelessWidget {
           builder: (_, coin, child) => Text(
             '$coin',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
+            style: TextStyle(fontSize: 16.sp, fontFamily: 'baloob'),
             maxLines: 1,
           ),
           selector: (_, model) => model.coin,
@@ -145,9 +146,9 @@ class CoinNormal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 87.5,
-      height: 39,
-      padding: EdgeInsets.only(left: 30, right: 5, top: 1),
+      width: 87.5.w,
+      height: 39.w,
+      padding: EdgeInsets.only(left: 30.w, right: 5.w, top: 1.w),
       decoration: BoxDecoration(
         image: DecorationImage(image: AssetImage(R.assetsImagesIcCoinNormalBg)),
       ),
@@ -156,7 +157,7 @@ class CoinNormal extends StatelessWidget {
         builder: (_, coin, child) => Text(
           '$coin',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 16, fontFamily: 'baloob'),
+          style: TextStyle(fontSize: 16.sp, fontFamily: 'baloob'),
           maxLines: 1,
         ),
         selector: (_, model) => model.coin,

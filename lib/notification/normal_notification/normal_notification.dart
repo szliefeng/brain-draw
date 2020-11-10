@@ -1,8 +1,9 @@
 import 'package:bestBrain/notification/base_notification.dart';
 import 'package:bestBrain/notification/notification_bg.dart';
 import 'package:bestBrain/notification/notification_next.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 void showNormalNotification(
   BuildContext context, {
@@ -35,17 +36,17 @@ class NormalNotification extends StatelessWidget {
   Widget build(BuildContext context) {
     return NotificationBg(
       child: Padding(
-        padding: EdgeInsets.all(convertWidth(context, 5)),
+        padding: EdgeInsets.all(5.w),
         child: Row(
           children: <Widget>[
             Image.asset(
               image,
-              width: convertWidth(context, 58),
+              width: 58.w,
             ),
-            SizedBox(width: convertWidth(context, 15)),
+            SizedBox(width: 15.w),
             Expanded(
               child: Padding(
-                padding: EdgeInsets.only(bottom: convertWidth(context, 2)),
+                padding: EdgeInsets.only(bottom: 2.w),
                 child: text == null
                     ? Container()
                     : Text(
@@ -54,9 +55,9 @@ class NormalNotification extends StatelessWidget {
                       ),
               ),
             ),
-            SizedBox(width: convertWidth(context, 15)),
+            SizedBox(width: 15.w),
             onTapChild,
-            SizedBox(width: convertWidth(context, 11)),
+            SizedBox(width: 11.w),
           ],
         ),
       ),

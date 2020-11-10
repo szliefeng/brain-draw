@@ -5,6 +5,7 @@ import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class PetBottomTab extends StatelessWidget {
   @override
@@ -14,8 +15,8 @@ class PetBottomTab extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Container(
-            height: 63,
-            margin: EdgeInsets.only(bottom: 24),
+            height: 63.w,
+            margin: EdgeInsets.only(bottom: 24.w),
             child: Selector<PetModel, Tuple2>(
               builder: (_, tuple, child) {
                 List<PetDecorationStyle> list = tuple.item1;
@@ -50,7 +51,7 @@ class _Item extends StatelessWidget {
       onTap: () => Provider.of<PetEditModel>(context, listen: false).logic.onTab(index),
       child: Image.asset(
         image,
-        width: 63,
+        width: 63.w,
       ),
     );
   }

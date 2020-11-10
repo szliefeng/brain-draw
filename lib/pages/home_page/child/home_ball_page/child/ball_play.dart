@@ -5,6 +5,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class BallPlay extends StatelessWidget {
   @override
@@ -14,15 +15,15 @@ class BallPlay extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       child: Container(
-        width: 220,
-        height: 85,
+        width: 220.w,
+        height: 85.w,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesHomeBallListGoBg)),
         ),
         child: StrokeTextWidget(
           text: S.of(context).go,
-          fontSize: 28,
+          fontSize: 28.sp,
           fontWeight: getFontWeight(context),
           fontFamily: getFamilyName(context),
         ),

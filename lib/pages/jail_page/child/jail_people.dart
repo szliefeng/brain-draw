@@ -4,15 +4,16 @@ import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/widgets/svg_people_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class JailPeople extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        width: 125,
-        height: 330,
-        margin: EdgeInsets.only(bottom: 10),
+        width: 125.w,
+        height: 330.w,
+        margin: EdgeInsets.only(bottom: 10.w),
         alignment: Alignment.bottomCenter,
         child: Transform.scale(
           scale: 1.4,
@@ -35,7 +36,7 @@ class _People extends StatelessWidget {
         tag: model.tag,
         child: SvgPeopleImage(
           model.peopleSvgPath.getArrestSvg(),
-          width: 125,
+          width: 125.w,
           alignment: Alignment.bottomCenter,
           fit: BoxFit.fitWidth,
         ),

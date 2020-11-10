@@ -14,6 +14,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 Future showLightConvertCoinDialog(BuildContext context, int light, int coin) {
   umengEvent(name: 'show_light_convert_coin_dialog');
@@ -45,19 +46,19 @@ class _LightConvertCoinDialog extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
         child: Container(
           alignment: Alignment(0.0, -0.1),
-          padding: EdgeInsets.only(left: 30, right: 25),
+          padding: EdgeInsets.only(left: 30.w, right: 25.w),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 348 * 1.1),
+                constraints: BoxConstraints(maxWidth: 306.w * 1.1, maxHeight: 348.w * 1.1),
                 child: AspectRatio(
                   aspectRatio: 306 / 348,
                   child: Material(
                     color: Colors.white,
                     clipBehavior: Clip.antiAlias,
-                    shape: ClipperShapeBorder(_clipPathBg, Size(626, 1206), borderWidth: 4),
+                    shape: ClipperShapeBorder(_clipPathBg, Size(626, 1206), borderWidth: 4.w),
                     child: Container(
                       alignment: Alignment(0, -0.3),
                       child: Column(
@@ -67,21 +68,21 @@ class _LightConvertCoinDialog extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: <Widget>[
                               Container(
-                                width: 120,
-                                height: 60,
+                                width: 120.w,
+                                height: 60.w,
                                 alignment: Alignment.center,
                                 child: Text(
                                   '$light',
-                                  style: TextStyle(fontSize: 31, fontWeight: FontWeight.bold),
+                                  style: TextStyle(fontSize: 31.sp, fontWeight: FontWeight.bold),
                                 ),
                               ),
                               Container(
-                                width: 120,
-                                height: 60,
+                                width: 120.w,
+                                height: 60.w,
                                 alignment: Alignment.center,
                                 child: Text(
                                   '$coin',
-                                  style: TextStyle(fontSize: 31, fontWeight: FontWeight.bold),
+                                  style: TextStyle(fontSize: 31.sp, fontWeight: FontWeight.bold),
                                 ),
                               ),
                             ],
@@ -91,23 +92,23 @@ class _LightConvertCoinDialog extends StatelessWidget {
                             children: <Widget>[
                               Image.asset(
                                 R.assetsImagesIcLightConvertCoinLight,
-                                width: 78,
+                                width: 78.w,
                               ),
-                              SizedBox(width: 6),
+                              SizedBox(width: 6.w),
                               Image.asset(
                                 R.assetsImagesIcLightConvertCoinConvert,
-                                width: 32,
+                                width: 32.w,
                               ),
-                              SizedBox(width: 6),
+                              SizedBox(width: 6.w),
                               Image.asset(
                                 R.assetsImagesIcLightConvertCoinCoin,
-                                width: 78,
+                                width: 78.w,
                               ),
                             ],
                           ),
-                          SizedBox(height: 40),
+                          SizedBox(height: 40.w),
                           Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 40),
+                            padding: EdgeInsets.symmetric(horizontal: 40.w),
                             child: RichText(
                               text: TextSpan(children: [
                                 TextSpan(text: S.of(context).the_conversion),
@@ -115,7 +116,7 @@ class _LightConvertCoinDialog extends StatelessWidget {
                                 TextSpan(text: S.of(context).and_an_additional),
                                 TextSpan(text: ' 5% ', style: TextStyle(color: HexColor('#FFA742'))),
                                 TextSpan(text: S.of(context).of_gold_coins),
-                              ], style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold)),
+                              ], style: TextStyle(color: Colors.black, fontSize: 16.sp, fontWeight: FontWeight.bold)),
                             ),
                           ),
                         ],
@@ -124,7 +125,7 @@ class _LightConvertCoinDialog extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 18),
+              SizedBox(height: 18.w),
               GestureDetector(
                 onTap: () async {
                   FeedbackUtil.click();
@@ -132,8 +133,8 @@ class _LightConvertCoinDialog extends StatelessWidget {
                   Navigator.pop(context, true);
                 },
                 child: Container(
-                  width: 140,
-                  height: 56,
+                  width: 140.w,
+                  height: 56.w,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                       image: DecorationImage(
@@ -143,8 +144,8 @@ class _LightConvertCoinDialog extends StatelessWidget {
                     text: S.of(context).OK,
                     fontWeight: getFontWeight(context),
                     fontFamily: getFamilyName(context),
-                    strokeWidth: 4,
-                    fontSize: 22,
+                    strokeWidth: 4.w,
+                    fontSize: 22.sp,
                   ),
                 ),
               ),

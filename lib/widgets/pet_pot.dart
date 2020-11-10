@@ -1,6 +1,6 @@
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -27,8 +27,8 @@ class _Pot extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.asset(
       image,
-      width: convertTableWidth(context, 360),
-      height: convertTableWidth(context, 360),
+      width: 360.tws_1_5,
+      height: 360.tws_1_5,
       fit: BoxFit.cover,
       alignment: Alignment.topCenter,
     );

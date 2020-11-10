@@ -4,6 +4,7 @@ import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_bottom_e
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_bottom_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomeBottomPet extends StatelessWidget {
   @override
@@ -35,7 +36,7 @@ class _HomeBottomPet extends StatelessWidget {
         switchInCurve: Curves.ease,
         child: Container(
           key: ValueKey(isEdit),
-          height: 300,
+          height: 300.w,
           alignment: Alignment.bottomCenter,
           child: isEdit ? PetBottomEdit() : PetBottomTab(),
         ),

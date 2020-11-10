@@ -5,15 +5,16 @@ import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class HomeBottomTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    var offsetWidth = (MediaQueryData.fromWindow(window).size.width - (convertWidth(context, 72) * 4)) / 5;
+    var offsetWidth = (MediaQueryData.fromWindow(window).size.width - (72.w * 4)) / 5;
 
     return HomePetSlideAnim(
       tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, 1)),
@@ -36,13 +37,13 @@ class HomeBottomTab extends StatelessWidget {
                   right: offsetWidth,
                   child: Container(
                     key: Provider.of<HomeModel>(context, listen: false).groupTabKey,
-                    width: convertWidth(context, 72) * 3 + offsetWidth * 2,
-                    height: convertWidth(context, 69),
+                    width: 72.w * 3 + offsetWidth * 2,
+                    height: 69.w,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: convertTableWidth(context, 9)),
+            SizedBox(height: 9.tws_1_5),
             TmpAdMobBanner(),
           ],
         ),
@@ -146,21 +147,21 @@ class _TabItem extends StatelessWidget {
       splashColor: Colors.transparent,
       onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onChangePage(page),
       child: Container(
-        width: convertWidth(context, 72),
-        height: convertWidth(context, 69),
+        width: 72.w,
+        height: 69.w,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(image)),
         ),
         alignment: Alignment.bottomCenter,
         child: Container(
-          height: convertWidth(context, 26),
+          height: 26.w,
           alignment: Alignment.center,
           child: OverflowBox(
-            maxHeight: convertWidth(context, 40),
-            maxWidth: convertWidth(context, 100),
+            maxHeight: 40.w,
+            maxWidth: 100.w,
             child: Text(
               text,
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold),
               maxLines: 1,
             ),
           ),

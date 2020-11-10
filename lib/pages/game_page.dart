@@ -31,6 +31,7 @@ import 'game_page/game_draw_tip_widget.dart';
 import 'game_page/game_hint_change_widget.dart';
 import 'game_page/game_level_title_widget.dart';
 import 'game_page/game_timing_time_widget.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 
 class GamePage extends StatefulWidget {
@@ -107,14 +108,14 @@ class _BrainDrawMainWidget extends StatelessWidget {
         Positioned(
           left: 0,
           right: 0,
-          bottom: 15.0 + (Device.get().isTablet ? 100 : 50),
+          bottom: 15.0.w + (Device.get().isTablet ? 100 : 50),
           child: GameBottomOperateWidget(),
         ),
-        Positioned(right: 14, top: 56, child: GameFollowTopBarWidget()),
+        Positioned(right: 14.w, top: 56.w, child: GameFollowTopBarWidget()),
         Positioned(
-            left: 40,
-            right: 40,
-            top: 58,
+            left: 40.w,
+            right: 40.w,
+            top: 58.w,
             child: SafeArea(
               child: GameLevelTitleWidget(),
             )),
@@ -126,11 +127,11 @@ class _BrainDrawMainWidget extends StatelessWidget {
           alignment: Alignment.topLeft,
           child: GameTopCartoon(),
         ),
-        Positioned(left: 45, right: MediaQuery.of(context).size.width / 4, top: 65, child: SafeArea(child: GameCartoonWidget())),
+        Positioned(left: 45.w, right: MediaQuery.of(context).size.width / 4, top: 65.w, child: SafeArea(child: GameCartoonWidget())),
         Align(
           alignment: Alignment.topCenter,
           child: Padding(
-            padding: EdgeInsets.only(top: 49),
+            padding: EdgeInsets.only(top: 49.w),
             child: GameMoreThanPeopleWidget(),
           ),
         )
@@ -156,14 +157,14 @@ class _BrainDrawMainWidget extends StatelessWidget {
               if (isShowPaintBoard) PaintBoard(),
               if (!isShowTutorial) operateWidget,
               Positioned(
-                bottom: 23 + 79 + (Device.get().isTablet ? 100 : 50).toDouble(),
-                left: (MediaQuery.of(context).size.width - 53 * 2) / 4 - 10,
+                bottom: 23.w + 79.w + (Device.get().isTablet ? 100 : 50).toDouble(),
+                left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,
                 child: GameDrawTipWidget(),
               ),
-              Positioned(bottom: 80 + (Device.get().isTablet ? 100 : 50).toDouble(), right: (MediaQuery.of(context).size.width - 79 * 2) / 4, child: GameHintChangeWidget()),
+              Positioned(bottom: 80.w + (Device.get().isTablet ? 100 : 50).toDouble(), right: (MediaQuery.of(context).size.width - 79.w * 2) / 4, child: GameHintChangeWidget()),
               Positioned(
                 right: 0,
-                top: 64.0 + 95,
+                top: 64.0.w + 95.w,
                 child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel, builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
               ),
               if (TEST_DETECT)
@@ -190,7 +191,7 @@ class _TimingModeView extends StatelessWidget {
           alignment: Alignment.topCenter,
           child: SafeArea(
             child: Container(
-              height: 66,
+              height: 66.w,
               child: Stack(
                 children: <Widget>[
                   Align(
@@ -224,7 +225,7 @@ class _Test extends StatelessWidget {
                       builder: (_, bytes, child) => bytes != null ? Image.memory(bytes) : Container(),
                       selector: (_, model) => model.detectImage,
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 10.w),
                     Selector<GameTestModeModel, Tuple2>(
                       builder: (_, tuple, child) => Text('answer: ${tuple.item1}'),
                       selector: (_, model) => Tuple2(model.answer, model.answer?.length),

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class PeopleItem extends StatefulWidget {
   final int index;
@@ -112,9 +113,9 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
             child: Container(
-              width: 179,
+              width: 179.w,
               alignment: Alignment.bottomCenter,
-              padding: EdgeInsets.symmetric(horizontal: 27),
+              padding: EdgeInsets.symmetric(horizontal: 27.w),
               child: AnimatedBuilder(
                 animation: _controller,
                 builder: (_, child) => Transform.translate(
@@ -136,7 +137,7 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
 
   Widget _peopleImage() {
     return Transform.translate(
-      offset: Offset(-6, 0),
+      offset: Offset(-6.w, 0),
       child: Selector<PeopleChooseModel, Tuple3>(
         builder: (_, tuple, child) {
           var chooseIndex = tuple.item1;
@@ -156,7 +157,7 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
             tag: 'tag_${widget.index}',
             child: SvgPeopleImage(
               svgFuture,
-              width: 125,
+              width: 125.w,
               alignment: Alignment.bottomCenter,
               fit: BoxFit.fitWidth,
             ),

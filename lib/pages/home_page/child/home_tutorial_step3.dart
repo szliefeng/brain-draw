@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:native_color/native_color.dart';
@@ -92,7 +92,7 @@ class _HomeTutorialStep3State extends State<HomeTutorialStep3> with TickerProvid
     return Column(
       children: <Widget>[
         Transform.translate(
-          offset: Offset(convertWidth(context, -80), convertWidth(context, 90)),
+          offset: Offset(-80.tws_1_5, 90.tws_1_5),
           child: Text(
             S.of(context).home_tutorial_step3,
             style: TextStyle(color: HexColor('#FFCB20'), fontSize: 18, fontWeight: FontWeight.bold),
@@ -106,11 +106,11 @@ class _HomeTutorialStep3State extends State<HomeTutorialStep3> with TickerProvid
             child: child,
           ),
           child: Transform.translate(
-            offset: Offset(convertWidth(context, 40), convertWidth(context, -180)),
+            offset: Offset(40.tws_1_5, -180.tws_1_5),
             child: Image.asset(
               R.assetsImagesHomeTutorialHand,
-              width: convertWidth(context, 287),
-              height: convertWidth(context, 219),
+              width: 287.tws_1_5,
+              height: 219.tws_1_5,
             ),
           ),
         ),

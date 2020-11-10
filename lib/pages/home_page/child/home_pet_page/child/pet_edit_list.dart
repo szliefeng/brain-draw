@@ -6,21 +6,22 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class PetEditList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 120,
+      height: 120.w,
       child: Selector<PetEditModel, PetDecorationStyle>(
         builder: (_, petDecorationStyle, child) => ListView.builder(
           key: ObjectKey(petDecorationStyle),
           physics: BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           itemBuilder: (_, index) => _Item(petDecorationStyle, petDecorationStyle.decorationList[index]),
           itemCount: petDecorationStyle.decorationList.length,
-          padding: EdgeInsets.symmetric(horizontal: 8),
+          padding: EdgeInsets.symmetric(horizontal: 8.w),
           scrollDirection: Axis.horizontal,
-          itemExtent: 102.5,
+          itemExtent: 102.5.w,
         ),
         selector: (_, model) => model.petDecorationStyle,
       ),
@@ -43,7 +44,7 @@ class _Item extends StatelessWidget {
       highlightColor: Colors.transparent,
       onTap: () => onTap?.call(),
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 14),
+        padding: EdgeInsets.symmetric(vertical: 14.w),
         child: Stack(
           children: <Widget>[
             Align(
@@ -96,8 +97,8 @@ class _ImageContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.asset(
       icon,
-      width: 90,
-      height: 82,
+      width: 90.w,
+      height: 82.w,
     );
   }
 }
@@ -110,28 +111,28 @@ class _CoinContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 74,
-      height: 27,
+      width: 74.w,
+      height: 27.w,
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(width: 2),
-        borderRadius: BorderRadius.circular(20),
+        border: Border.all(width: 2.w),
+        borderRadius: BorderRadius.circular(20.w),
       ),
       child: Row(
         children: <Widget>[
-          SizedBox(width: 4.5),
-          Image.asset(R.assetsImagesIcCoin, width: 17),
+          SizedBox(width: 4.5.w),
+          Image.asset(R.assetsImagesIcCoin, width: 17.w),
           Expanded(
             child: Selector<PlayerModel, bool>(
               builder: (_, available, child) => Text(
                 '$coin',
-                style: TextStyle(fontSize: 16, color: available ? Colors.black : Colors.red,fontFamily: 'baloob'),
+                style: TextStyle(fontSize: 16.sp, color: available ? Colors.black : Colors.red,fontFamily: 'baloob'),
                 textAlign: TextAlign.center,
               ),
               selector: (_, model) => model.coin >= coin,
             ),
           ),
-          SizedBox(width: 8),
+          SizedBox(width: 8.w),
         ],
       ),
     );
@@ -141,6 +142,6 @@ class _CoinContainer extends StatelessWidget {
 class _Selected extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Image.asset(R.assetsImagesIcSelected, width: 29);
+    return Image.asset(R.assetsImagesIcSelected, width: 29.w);
   }
 }

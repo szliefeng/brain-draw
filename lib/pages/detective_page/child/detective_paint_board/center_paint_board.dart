@@ -1,6 +1,7 @@
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/color_paint_board.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class CenterPaintBoard extends StatelessWidget {
   @override
@@ -30,7 +31,7 @@ class CenterPaintBoard extends StatelessWidget {
           IgnorePointer(
             child: DecoratedBox(
               decoration: BoxDecoration(
-                border: Border.all(width: 2),
+                border: Border.all(width: 2.w),
               ),
             ),
           ),

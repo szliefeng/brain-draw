@@ -16,12 +16,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:tuple/tuple.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class GameToolBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: BoxConstraints(maxHeight: min(100, (MediaQuery.of(context).size.height / 7))),
+      constraints: BoxConstraints(maxHeight: min(100.w, (MediaQuery.of(context).size.height / 7))),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
@@ -69,7 +70,7 @@ class _ClearWidgetState extends State<_ClearWidget> {
           ),
           Text(
             S.of(context).game_clear,
-            style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+            style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
           )
         ],
       ),
@@ -96,8 +97,8 @@ class _HintWidgetState extends State<_HintWidget> {
     super.initState();
     _controls = FlareControls();
 
-    var left = Offset(-5, 0);
-    var right = Offset(5, 0);
+    var left = Offset(-5.w, 0);
+    var right = Offset(5.w, 0);
     var offsetDuration = const Duration(milliseconds: 20);
 
     _tween.add(HintTween.offset, Tween(begin: Offset.zero, end: left), offsetDuration);
@@ -154,10 +155,10 @@ class _HintWidgetState extends State<_HintWidget> {
                             //控制提示框的范围
                             Positioned(
                               key: LevelShowDialogHelper.hintKey,
-                              top: 30,
+                              top: 30.w,
                               bottom: 0,
-                              left: 10,
-                              right: 10,
+                              left: 10.w,
+                              right: 10.w,
                               child: Container(),
                             ),
                             FlareActor(
@@ -177,7 +178,7 @@ class _HintWidgetState extends State<_HintWidget> {
                   ),
                   Text(
                     model.lightAnimationName == "Switch" ? S.of(context).skip : S.of(context).game_hint,
-                    style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+                    style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                   )
                 ],
               ),

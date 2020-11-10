@@ -3,11 +3,12 @@ import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class LevelListWidget extends StatefulWidget {
   @override
@@ -46,7 +47,7 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
 
     return Container(
       key: model.globalKey,
-      constraints: BoxConstraints(maxWidth: 320 * 1.2),
+      width: 360.tws_1_5,
       child: NotificationListener<ScrollNotification>(
         onNotification: (scrollNotification) {
           if (scrollNotification.runtimeType == ScrollUpdateNotification) {
@@ -69,7 +70,7 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
             itemCount: gameNormalList.length,
             physics: ClampingScrollPhysics(),
             controller: _controller,
-            padding: EdgeInsets.only(left: 27, right: 16, top: 10, bottom: convertWidth(context, 80)),
+            padding: EdgeInsets.only(left: 27.w, right: 16.w, top: 10.w, bottom: 80.w),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 13, childAspectRatio: 100 / 86),
             itemBuilder: (context, index) => Selector<LevelListModel, int>(
               builder: (_, customPass, child) => customPass == index ? CurrentLevelItem(index) : LevelItem(index, customPass),
@@ -119,8 +120,8 @@ class LevelItem extends StatelessWidget {
                   heightFactor: 39 / 86,
                   child: Image.asset(
                     index == customPass ? R.assetsImagesLevelListMark : R.assetsImagesLevelListTick,
-                    width: 39,
-                    height: 39,
+                    width: 39.w,
+                    height: 39.w,
                   ),
                 ),
               ),
@@ -171,8 +172,8 @@ class CurrentLevelItem extends StatelessWidget {
               heightFactor: 39 / 86,
               child: Image.asset(
                 R.assetsImagesLevelListMark,
-                width: 39,
-                height: 39,
+                width: 39.w,
+                height: 39.w,
               ),
             ),
           ),
@@ -201,7 +202,7 @@ class _LevelItemBg extends StatelessWidget {
       //表示已解锁
       return Text(
         "${(index + 1).toString().padLeft(2, '0')}",
-        style: TextStyle(fontFamily: "baloob", fontSize: 32, color: Colors.black),
+        style: TextStyle(fontFamily: "baloob", fontSize: 32.sp, color: Colors.black),
       );
     } else {
       return Selector<LevelListModel, bool>(

@@ -7,6 +7,7 @@ import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class PetLevelProgress extends StatelessWidget {
   @override
@@ -79,12 +80,12 @@ class __PetLevelProgressState extends State<_PetLevelProgress> with SingleTicker
         child: child,
       ),
       child: Container(
-        width: 231,
+        width: 231.w,
         // height: 78,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcPetLevelProgressBg), fit: BoxFit.fill),
         ),
-        padding: EdgeInsets.only(bottom: 19.5),
+        padding: EdgeInsets.only(bottom: 19.5.w),
         child: Selector<PetModel, int>(
           builder: (_, level, child) => Column(
             mainAxisSize: MainAxisSize.min,
@@ -110,8 +111,8 @@ class _TipText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: BoxConstraints(minHeight: 36.5),
-      padding: EdgeInsets.all(5),
+      constraints: BoxConstraints(minHeight: 36.5.w),
+      padding: EdgeInsets.all(5.w),
       alignment: Alignment(0, 0.2),
       child: RichText(
         text: TextSpan(
@@ -120,7 +121,7 @@ class _TipText extends StatelessWidget {
             TextSpan(text: ' $level ', style: TextStyle(color: HexColor('#F0504D'))),
             TextSpan(text: S.of(context).notification_more_levels),
           ],
-          style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Colors.black, fontSize: 12.sp, fontWeight: FontWeight.bold),
         ),
       ),
     );
@@ -135,15 +136,15 @@ class _ProgressBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 219,
-      height: 22,
+      width: 219.w,
+      height: 22.w,
       child: Stack(
         children: <Widget>[
           Container(
             decoration: BoxDecoration(
               color: HexColor('#C7AE5A'),
-              border: Border.all(width: 2),
-              borderRadius: BorderRadius.circular(11),
+              border: Border.all(width: 2.w),
+              borderRadius: BorderRadius.circular(11.w),
             ),
           ),
           FractionallySizedBox(
@@ -151,7 +152,7 @@ class _ProgressBar extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 color: HexColor('#F7CC4D'),
-                border: Border.all(width: 2),
+                border: Border.all(width: 2.w),
                 borderRadius: BorderRadius.circular(11),
               ),
             ),

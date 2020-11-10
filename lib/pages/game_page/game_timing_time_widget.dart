@@ -1,13 +1,9 @@
-import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/provider/player_model.dart';
-import 'package:bestBrain/model/provider/remote_config_model.dart';
-import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
@@ -16,13 +12,13 @@ class GameFollowTopBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Container(
-        width: 103,
-        height: 48,
+        width: 103.w,
+        height: 48.w,
         alignment: Alignment.centerRight,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            SizedBox(width: 9),
+            SizedBox(width: 9.w),
             _RightWidget(),
           ],
         ),
@@ -56,9 +52,9 @@ class GameTimingTime extends StatelessWidget {
       builder: (context, model, child) => Visibility(
         visible: model.showTiming && isShow,
         child: Container(
-          margin: EdgeInsets.only(left: 7, right: 5),
-          width: 42,
-          height: 45,
+          margin: EdgeInsets.only(left: 7.w, right: 5.w),
+          width: 42.w,
+          height: 45.w,
           alignment: Alignment(0.0, 0.2),
           decoration: BoxDecoration(
             image: DecorationImage(
@@ -68,7 +64,7 @@ class GameTimingTime extends StatelessWidget {
           ),
           child: Text(
             "${model.countTimer - 1}",
-            style: TextStyle(fontSize: 15, color: Colors.black, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 15.sp, color: Colors.black, fontWeight: FontWeight.bold),
           ),
         ),
       ),

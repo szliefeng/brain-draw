@@ -2,6 +2,7 @@ import 'package:bestBrain/widgets/home_ad.dart';
 import 'package:flutter/material.dart';
 
 import 'home_pet_change_anim.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomePushAd extends StatelessWidget {
   @override
@@ -10,7 +11,7 @@ class HomePushAd extends StatelessWidget {
       tween: Tween<Offset>(begin: Offset.zero, end: Offset(1, 0)),
       child: SafeArea(
         child: Padding(
-          padding: EdgeInsets.only(right: 14),
+          padding: EdgeInsets.only(right: 14.w),
           child: HomeAd(),
         ),
       ),

@@ -1,6 +1,4 @@
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
-import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +6,7 @@ import '../home_white_bottom_bg.dart';
 import 'child/home_brain_draw_pageview.dart';
 import 'child/main_line_list_bg.dart';
 import 'child/main_line_list_top.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomeMainLineListPage extends StatelessWidget {
   @override
@@ -21,13 +20,13 @@ class HomeMainLineListPage extends StatelessWidget {
           SafeArea(
             child: Column(
               children: <Widget>[
-                SizedBox(height: 6),
+                SizedBox(height: 6.w),
                 MainLineListTop(),
-                SizedBox(height: 10),
+                SizedBox(height: 10.w),
                 Expanded(
                   child: HomeBrainDrawPageView(),
                 ),
-                SizedBox(height: convertWidth(context, 46)),
+                SizedBox(height: 46.w),
               ],
             ),
           ),

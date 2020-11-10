@@ -1,8 +1,8 @@
 import 'package:bestBrain/model/provider/home_ball_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_white_bottom_bg.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 
@@ -33,7 +33,7 @@ class _HomeBallPageState extends State<HomeBallPage> with RouteAware, RouteObser
           SafeArea(
             child: Column(
               children: <Widget>[
-                SizedBox(height: 6),
+                SizedBox(height: 6.w),
                 HomeTop(),
                 Expanded(
                   flex: 3,
@@ -44,7 +44,7 @@ class _HomeBallPageState extends State<HomeBallPage> with RouteAware, RouteObser
                 Expanded(
                   child: BallPlay(),
                 ),
-                SizedBox(height: convertWidth(context, 46)),
+                SizedBox(height: 46.w),
                 SizedBox(height: Device.get().isTablet ? 100 : 50),
               ],
             ),

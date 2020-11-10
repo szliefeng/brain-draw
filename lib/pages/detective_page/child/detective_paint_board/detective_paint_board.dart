@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import 'bottom_tool.dart';
 import 'center_paint_board.dart';
 import 'top_tool.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class DetectivePaintBoard extends StatelessWidget {
   DetectivePaintBoard({Key key}) : super(key: key);
@@ -32,13 +33,13 @@ class _DetectivePaintBoard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: HexColor('#92A0C0'),
-        border: Border.all(width: 2),
+        border: Border.all(width: 2.w),
       ),
       child: Column(
         children: <Widget>[
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(left: 15, right: 15, top: 15),
+              padding: EdgeInsets.only(left: 15.w, right: 15.w, top: 15.w),
               child: Stack(
                 children: <Widget>[
                   CenterPaintBoard(),
@@ -46,7 +47,7 @@ class _DetectivePaintBoard extends StatelessWidget {
                   Align(
                     alignment: Alignment.topCenter,
                     child: Transform.translate(
-                      offset: Offset(0, -(15 + 20.0 + 2)),
+                      offset: Offset(0, -(15 + 20.0 + 2).w),
                       child: ArtboardClip(),
                     ),
                   ),

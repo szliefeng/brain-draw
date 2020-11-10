@@ -1,12 +1,13 @@
 import 'dart:async';
 
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'dart:ui';
 
 import 'package:native_color/native_color.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class RewardLightCoinAnim extends StatefulWidget {
   final int coin;
@@ -126,8 +127,8 @@ class _Item extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: convertTableWidth(context, 296),
-      height: convertTableWidth(context, 87),
+      width: 296.tws_1_5,
+      height: 87.tws_1_5,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
@@ -144,18 +145,11 @@ class _Item extends StatelessWidget {
         children: <Widget>[
           Image.asset(
             image,
-            width: convertTableWidth(context, 78),
+            width: 78.tws_1_5,
           ),
-          Transform.scale(
-            scale: convertTabletScale(2),
-            alignment: Alignment.centerLeft,
-            child: Container(
-              width: convertTableWidth(context, 80),
-              child: Text(
-                '+$count',
-                style: TextStyle(color: HexColor('#FFCB20'), fontFamily: 'baloob', fontSize: 30),
-              ),
-            ),
+          Text(
+            '+$count',
+            style: TextStyle(color: HexColor('#FFCB20'), fontFamily: 'baloob', fontSize: 60.sp),
           ),
         ],
       ),

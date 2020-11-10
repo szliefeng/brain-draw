@@ -3,6 +3,7 @@ import 'package:bestBrain/pages/jail_page/child/top_home.dart';
 import 'package:bestBrain/widgets/game_top_cartoon.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class JailTop extends StatelessWidget {
   @override
@@ -24,8 +25,8 @@ class _Top1 extends StatelessWidget {
           child: GameTopCartoon(),
         ),
         Positioned(
-          right: 16,
-          top: 5,
+          right: 16.w,
+          top: 5.w,
           child: TopHome(),
         ),
       ],
@@ -39,8 +40,8 @@ class _Top2 extends StatelessWidget {
     return Stack(
       children: <Widget>[
         Positioned(
-          left: 16,
-          top: 5,
+          left: 16.w,
+          top: 5.w,
           child: TopHome(),
         ),
       ],

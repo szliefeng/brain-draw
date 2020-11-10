@@ -1,9 +1,9 @@
 import 'dart:ui';
 
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomeWhiteBottomBg extends StatelessWidget {
   @override
@@ -14,7 +14,7 @@ class HomeWhiteBottomBg extends StatelessWidget {
         Image.asset(
           R.assetsImagesHomeBottomBarBg,
           width: double.infinity,
-          height: convertWidth(context, 72),
+          height: 72.w,
           fit: BoxFit.fill,
         ),
         TmpAdMobBanner(),

@@ -5,6 +5,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class GameMoreThanPeopleWidget extends StatefulWidget {
   @override
@@ -27,8 +28,8 @@ class _GameMoreThanPeopleWidgetState extends State<GameMoreThanPeopleWidget> {
           child: label.isEmpty
               ? SizedBox.shrink()
               : Container(
-                  margin: EdgeInsets.symmetric(horizontal: 28),
-                  constraints: BoxConstraints(maxWidth: 301 * 1.1, maxHeight: 58 * 1.1),
+                  margin: EdgeInsets.symmetric(horizontal: 28.w),
+                  constraints: BoxConstraints(maxWidth: 301.w * 1.1, maxHeight: 58.w * 1.1),
                   child: AspectRatio(
                     aspectRatio: 301 / 58,
                     child: Stack(
@@ -40,7 +41,7 @@ class _GameMoreThanPeopleWidgetState extends State<GameMoreThanPeopleWidget> {
                             S.of(context).youBeatLabelOfPeople(label),
                             style: TextStyle(
                               color: Colors.black,
-                              fontSize: 16,
+                              fontSize: 16.sp,
                               fontFamily: getFamilyName(context),
                               fontWeight: getFontWeight(context),
                             ),

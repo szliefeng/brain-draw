@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ad_manager_plugin/model/bean/ad_detail_local.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomeAd extends StatefulWidget {
   @override
@@ -68,35 +69,35 @@ class _HomeAdState extends State<HomeAd> with WidgetsBindingObserver, RouteAware
                   highlightColor: Colors.transparent,
                   onTap: () => Provider.of<AdModel>(context, listen: false).logic.onHomeClickAd(homeAd),
                   child: Container(
-                    width: 98,
-                    height: 153,
+                    width: 98.w,
+                    height: 153.w,
                     child: Stack(
                       children: <Widget>[
                         Positioned.fill(child: Image.asset(R.assetsImagesHomeAdBg)),
                         Positioned(
-                          top: 48,
-                          left: 9,
-                          right: 9,
+                          top: 48.w,
+                          left: 9.w,
+                          right: 9.w,
                           child: Image.file(
                             File(homeAd.iconPath),
                             fit: BoxFit.fill,
-                            width: 80,
-                            height: 80,
+                            width: 80.w,
+                            height: 80.w,
                           ),
                         ),
                         Positioned(
-                          top: 48,
-                          right: 9,
-                          child: Image.asset(R.assetsImagesHomeAdTag, width: 31, height: 31),
+                          top: 48.w,
+                          right: 9.w,
+                          child: Image.asset(R.assetsImagesHomeAdTag, width: 31.w, height: 31.w),
                         ),
                         Positioned(
-                          bottom: 5,
+                          bottom: 5.w,
                           left: 0,
                           right: 0,
                           child: Text(
                             homeAd.name,
                             textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 14, color: Color(0xff23272D), fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+                            style: TextStyle(fontSize: 14.sp, color: Color(0xff23272D), fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                           ),
                         )
                       ],

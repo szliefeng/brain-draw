@@ -1,5 +1,5 @@
 import 'package:bestBrain/model/provider/remote_config_model.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/rebound_translate_anim.dart';
 import 'package:flutter/material.dart';
 
@@ -10,6 +10,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class PetEggBottom extends StatelessWidget {
   @override
@@ -30,8 +31,8 @@ class PetEggBottom extends StatelessWidget {
               }
             },
             child: Container(
-              width: convertTableWidth(context,140),
-              height: convertTableWidth(context,56),
+              width: 140.w,
+              height: 56.w,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                   image: DecorationImage(
@@ -41,12 +42,12 @@ class PetEggBottom extends StatelessWidget {
                 text: S.of(context).go_see,
                 fontWeight: FontWeight.w900,
                 fontFamily: "",
-                strokeWidth: 4,
-                fontSize: 22,
+                strokeWidth: 4.w,
+                fontSize: 22.sp,
               ),
             ),
           ),
-          SizedBox(width: 9),
+          SizedBox(width: 9.w),
           GestureDetector(
             onTap: () {
               FeedbackUtil.click();
@@ -54,8 +55,8 @@ class PetEggBottom extends StatelessWidget {
               Navigator.of(context).pop();
             },
             child: Container(
-              width: convertTableWidth(context,140),
-              height: convertTableWidth(context,56),
+              width: 140.w,
+              height: 56.w,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                   image: DecorationImage(
@@ -65,8 +66,8 @@ class PetEggBottom extends StatelessWidget {
                 text: S.of(context).egg_broken_no,
                 fontWeight: FontWeight.w900,
                 fontFamily: "",
-                strokeWidth: 4,
-                fontSize: 22,
+                strokeWidth: 4.w,
+                fontSize: 22.sp,
               ),
             ),
           )

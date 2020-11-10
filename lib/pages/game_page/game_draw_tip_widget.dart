@@ -5,6 +5,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class GameHintTipWidget extends StatefulWidget {
   @override
@@ -19,8 +20,8 @@ class _GameHintTipWidgetState extends State<GameHintTipWidget> {
       builder: (context, isNoTip, child) => Visibility(
         visible: isNoTip,
         child: Container(
-          width: 141,
-          height: 60,
+          width: 141.w,
+          height: 60.w,
           alignment: Alignment(0, -0.2),
           decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesNoMoreTips))),
           child: Text(
@@ -28,7 +29,7 @@ class _GameHintTipWidgetState extends State<GameHintTipWidget> {
             style: TextStyle(
                 fontWeight: getFontWeight(context),
                 fontFamily: getFamilyName(context),
-                fontSize: 16,
+                fontSize: 16.sp,
                 color: Colors.black),
           ),
         ),
@@ -63,9 +64,9 @@ class _GameDrawTipWidgetState extends State<GameDrawTipWidget> {
 
   double _getTipWidth(DrawTipStatus status) {
     if (status == DrawTipStatus.wrong) {
-      return 163;
+      return 163.w;
     } else if (status == DrawTipStatus.correctButLocationWrong) {
-      return 215;
+      return 215.w;
     }
     return 0;
   }
@@ -88,7 +89,7 @@ class _GameDrawTipWidgetState extends State<GameDrawTipWidget> {
             ? SafeArea(
                 child: Container(
                   width: _getTipWidth(drawTipStatus),
-                  height: 60,
+                  height: 60.w,
                   alignment: Alignment(0, -0.2),
                   decoration: BoxDecoration(image: DecorationImage(image: AssetImage(_getTipImage(drawTipStatus)))),
                   child: Text(

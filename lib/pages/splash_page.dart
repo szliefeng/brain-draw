@@ -4,17 +4,18 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
 import 'package:bestBrain/model/db/user_db_manager.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/firebase_message_helper.dart';
 import 'package:bestBrain/utils/statistical_one_day_utils.dart';
-import 'package:bestBrain/utils/time_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_unity/flutter_unity.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class SplashPage extends StatefulWidget {
   @override
@@ -58,6 +59,12 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (Device.get().isTablet) {
+      ScreenUtil.init(context, designSize: Size(720, 1280));
+    } else {
+      ScreenUtil.init(context, designSize: Size(360, 640));
+    }
+
     return WillPopScope(
         onWillPop: () async {
           return false;

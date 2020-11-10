@@ -6,6 +6,7 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class BottomContainer extends StatelessWidget {
   @override
@@ -33,15 +34,15 @@ class _NextCase extends StatelessWidget {
       child: InkWell(
         onTap: () => Provider.of<JailModel>(context, listen: false).logic.onNextCase(),
         child: Container(
-          width: 220,
-          height: 65,
+          width: 220.w,
+          height: 65.w,
           decoration: BoxDecoration(
             image: DecorationImage(image: AssetImage(R.assetsImagesHomeBallListGoBg)),
           ),
           alignment: Alignment.center,
           child: StrokeTextWidget(
             text: S.of(context).next_case,
-            fontSize: 20,
+            fontSize: 20.sp,
           ),
         ),
       ),

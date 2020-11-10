@@ -1,14 +1,13 @@
-import 'dart:math';
-
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/widgets/pet_wdiget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class GameTopCartoon extends StatelessWidget {
   @override
@@ -35,19 +34,19 @@ class _Pet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Transform.translate(
-      offset: Offset(convertWidth(context, -10), 0),
+      offset: Offset(-10.w, 0),
       child: Stack(
         overflow: Overflow.visible,
         children: <Widget>[
           Image.asset(
             R.assetsImagesIcGamePetPotDef,
-            width: convertWidth(context, 101),
-            height: convertWidth(context, 101),
+            width: 101.w,
+            height: 101.w,
           ),
           Positioned(
-            left: convertWidth(context, 18),
+            left: 18.w,
             child: Transform.scale(
-              scale: convertTabletScale(0.18, scale: 2 / 3),
+              scale: Device.get().isTablet ? 0.18 * 2 / 3 : 0.18,
               alignment: Alignment.topLeft,
               child: PetWidget(),
             ),
@@ -58,8 +57,8 @@ class _Pet extends StatelessWidget {
             onTap: () => PageConfig.instance.popToHomePetEdit(context),
             child: Image.asset(
               R.assetsImagesIcGamePetPotForeDef,
-              width: convertWidth(context, 101),
-              height: convertWidth(context, 101),
+              width: 101.w,
+              height: 101.w,
             ),
           ),
         ],

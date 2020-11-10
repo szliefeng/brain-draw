@@ -15,6 +15,7 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 Future showGameSettingDialog(BuildContext context, {VoidCallback exitGameCall, int level, bool bgBlur = true}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
@@ -63,8 +64,8 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
   Widget _body() {
     return Center(
       child: Container(
-        margin: EdgeInsets.only(left: 30, right: 23),
-        constraints: BoxConstraints(maxWidth: 307 * 1.1, maxHeight: 292 * 1.1),
+        margin: EdgeInsets.only(left: 30.w, right: 23.w),
+        constraints: BoxConstraints(maxWidth: 307.w * 1.1, maxHeight: 292.w * 1.1),
         child: AspectRatio(
           aspectRatio: 307 / 292,
           child: Stack(
@@ -82,9 +83,9 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             _SettingMusic(),
-                            SizedBox(width: 30),
+                            SizedBox(width: 30.w),
                             _SettingVibration(),
-                            if (showCartoon) SizedBox(width: 30),
+                            if (showCartoon) SizedBox(width: 30.w),
                             if (showCartoon) _SettingCartoon(),
                           ],
                         ),
@@ -101,7 +102,7 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                       child: _ExitGame(exitGameCall: widget.exitGameCall),
                     ),
                   ),
-                  SizedBox(height: 16),
+                  SizedBox(height: 16.w),
                 ],
               )
             ],
@@ -132,13 +133,13 @@ class _ExitGame extends StatelessWidget {
         Navigator.pop(context);
       },
       child: Container(
-        width: 250,
-        height: 55,
+        width: 250.w,
+        height: 55.w,
         alignment: Alignment(0.0, -0.2),
         decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoryEndSelectBg))),
         child: StrokeTextWidget(
           text: S.of(context).backHome,
-          fontSize: 22,
+          fontSize: 22.sp,
           fontFamily: getFamilyName(context),
           fontWeight: getFontWeight(context),
         ),
@@ -158,13 +159,13 @@ class _ContinuePlay extends StatelessWidget {
         Navigator.of(context).pop();
       },
       child: Container(
-        width: 250,
-        height: 55,
+        width: 250.w,
+        height: 55.w,
         alignment: Alignment(0.0, -0.2),
         decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoryEndSelectGreenBg))),
         child: StrokeTextWidget(
           text: S.of(context).continueToPlay,
-          fontSize: 22,
+          fontSize: 22.sp,
           fontFamily: getFamilyName(context),
           fontWeight: getFontWeight(context),
         ),
@@ -190,13 +191,13 @@ class __SettingMusicState extends State<_SettingMusic> {
           children: [
             Image.asset(
               isPlay ? R.assetsImagesGameSettingMusicOn : R.assetsImagesGameSettingMusicOff,
-              width: 55,
-              height: 55,
+              width: 55.w,
+              height: 55.w,
             ),
-            SizedBox(height: 9),
+            SizedBox(height: 9.w),
             Text(
               S.of(context).setting_music,
-              style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+              style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold),
             )
           ],
         ),
@@ -217,13 +218,13 @@ class _SettingVibration extends StatelessWidget {
           children: [
             Image.asset(
               isPlay ? R.assetsImagesGameSettingVibrationOn : R.assetsImagesGameSettingVibrationOff,
-              width: 55,
-              height: 55,
+              width: 55.w,
+              height: 55.w,
             ),
-            SizedBox(height: 9),
+            SizedBox(height: 9.w),
             Text(
               S.of(context).setting_vibration,
-              style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+              style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -248,13 +249,13 @@ class _SettingCartoon extends StatelessWidget {
                 children: [
                   Image.asset(
                     isPlay ? R.assetsImagesGameSettingCartoonOn : R.assetsImagesGameSettingCartoonOff,
-                    width: 55,
-                    height: 55,
+                    width: 55.w,
+                    height: 55.w,
                   ),
-                  SizedBox(height: 9),
+                  SizedBox(height: 9.w),
                   Text(
                     S.of(context).cartoon,
-                    style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+                    style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold),
                   )
                 ],
               ),

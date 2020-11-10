@@ -7,6 +7,7 @@ import 'child/home_pet_tap.dart';
 import 'child/home_push_ad.dart';
 import 'child/home_pet_top.dart';
 import 'child/pet_edit_home.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomePetPage extends StatelessWidget {
   @override
@@ -18,7 +19,7 @@ class HomePetPage extends StatelessWidget {
         HomePetBg(),
         HomePetTap(),
         Positioned(
-          top: 125,
+          top: 125.w,
           right: 0,
           child: HomePushAd(),
         ),

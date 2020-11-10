@@ -5,6 +5,7 @@ import 'package:bestBrain/pages/detective_page/child/people_item.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class PeopleListContainer extends StatelessWidget {
   @override
@@ -20,7 +21,7 @@ class PeopleListContainer extends StatelessWidget {
           itemBuilder: (_, index) => PeopleItem(index, tuple3.item1[index]),
           itemCount: tuple3.item2,
           scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: (MediaQueryData.fromWindow(window).size.width - 179) / 2),
+          padding: EdgeInsets.symmetric(horizontal: (MediaQueryData.fromWindow(window).size.width - 179.w) / 2),
         ),
       ),
       selector: (_, model) => Tuple3(model.peopleList, model.peopleList?.length ?? 0, model.isScrolled),

@@ -1,11 +1,9 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
-import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class PetContinue extends StatelessWidget {
   @override
@@ -21,12 +19,12 @@ class _PetContinue extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 231,
-      height: 78,
+      width: 231.w,
+      height: 78.w,
       decoration: BoxDecoration(
         image: DecorationImage(image: AssetImage(R.assetsImagesIcPetLevelProgressBg), fit: BoxFit.fill),
       ),
-      padding: EdgeInsets.only(bottom: 13, right: 15, left: 15),
+      padding: EdgeInsets.only(bottom: 13.w, right: 15.w, left: 15.w),
       child: Row(
         children: <Widget>[
           Expanded(
@@ -44,10 +42,10 @@ class _TipText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(5),
+        padding: EdgeInsets.all(5.w),
         child: Text(
           S.of(context).pet_continue,
-          style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold),
         ),
       ),
     );
@@ -63,8 +61,8 @@ class _Continue extends StatelessWidget {
       onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onContinue(),
       child: Image.asset(
         R.assetsImagesIcNotificationNext,
-        width: 37,
-        height: 47,
+        width: 37.w,
+        height: 47.w,
       ),
     );
   }

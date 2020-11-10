@@ -1,7 +1,7 @@
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -13,7 +13,7 @@ class PetPotFore extends StatelessWidget {
           ? SizedBox.shrink()
           : Image.asset(
               image,
-              width: convertTableWidth(context, 103),
+              width: 103.tws_1_5,
             ),
       selector: (_, model) {
         //默认的pot不用这个前景
@@ -33,7 +33,7 @@ class DefPetPotFore extends StatelessWidget {
           ? SizedBox.shrink()
           : Image.asset(
               image,
-              width: convertTableWidth(context, 360),
+              width: 360.tws_1_5,
             ),
       selector: (_, model) {
         //默认的pot不用这个前景

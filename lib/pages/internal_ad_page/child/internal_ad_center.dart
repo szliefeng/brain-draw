@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/internal_ad_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
@@ -19,9 +19,9 @@ class InternalAdCenter extends StatelessWidget {
       children: <Widget>[
         _Icon(adDetailLocal.iconPath),
         _Name(adDetailLocal.name),
-        SizedBox(height: convertTableWidth(context, 5.5)),
+        SizedBox(height: 5.5.tws_1_5),
         _Desc(adDetailLocal.desc),
-        SizedBox(height: convertTableWidth(context, 56.5)),
+        SizedBox(height: 56.5.tws_1_5),
         _Install(),
       ],
     );
@@ -36,19 +36,19 @@ class _Icon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: convertTableWidth(context, 196),
-      height: convertTableWidth(context, 196),
+      width: 196.tws_1_5,
+      height: 196.tws_1_5,
       decoration: BoxDecoration(
         image: DecorationImage(image: AssetImage(R.assetsImagesIcInternalIconBg)),
       ),
       alignment: Alignment.center,
-      padding: EdgeInsets.only(bottom: convertTableWidth(context, 3)),
+      padding: EdgeInsets.only(bottom: 3.tws_1_5),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(convertTableWidth(context, 23)),
+        borderRadius: BorderRadius.circular(23.tws_1_5),
         child: Image.file(
           File(image),
-          width: convertTableWidth(context, 141),
-          height: convertTableWidth(context, 141),
+          width: 141.tws_1_5,
+          height: 141.tws_1_5,
           fit: BoxFit.fill,
         ),
       ),
@@ -78,7 +78,7 @@ class _Desc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: convertTableWidth(context, 20)),
+      padding: EdgeInsets.symmetric(horizontal: 20.tws_1_5),
       child: Text(
         desc,
         style: TextStyle(color: Colors.black, fontSize: 16),
@@ -95,8 +95,8 @@ class _Install extends StatelessWidget {
       highlightColor: Colors.transparent,
       onTap: ()=> Provider.of<InternalAdModel>(context, listen: false).logic.onInstall(),
       child: Container(
-        width: convertTableWidth(context, 140),
-        height: convertTableWidth(context, 56),
+        width: 140.tws_1_5,
+        height: 56.tws_1_5,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcInternalInstallBg)),
         ),

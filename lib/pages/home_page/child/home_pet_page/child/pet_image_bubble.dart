@@ -1,7 +1,7 @@
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
@@ -40,7 +40,7 @@ class _ImageBubble extends StatelessWidget {
       alignment: Alignment(0.5, 1),
       child: Image.asset(
         R.assetsImagesIcPetBubble,
-        width: convertTableWidth(context, 73),
+        width: 73.tws_1_5,
       ),
     );
   }

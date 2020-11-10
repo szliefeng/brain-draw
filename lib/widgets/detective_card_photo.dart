@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/svg_people_image.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
@@ -32,21 +32,21 @@ class DetectiveCardPhoto extends StatelessWidget {
 
     if (image != null && image.isNotEmpty) {
       showQuestionMark = false;
-      imagePhotoWidget = Image.asset(image, width: convertTableWidth(context, 86));
+      imagePhotoWidget = Image.asset(image, width: 86.tws_1_5);
     }
 
     return Stack(
       children: <Widget>[
         Positioned(
-          top: convertTableWidth(context, 42),
-          left: convertTableWidth(context, 22),
+          top: 42.tws_1_5,
+          left: 22.tws_1_5,
           child: Transform.rotate(
             angle: -pi / 15,
             child: Stack(
               children: <Widget>[
                 Container(
-                  width: convertTableWidth(context, 72),
-                  height: convertTableWidth(context, 80),
+                  width: 72.tws_1_5,
+                  height: 80.tws_1_5,
                   color: HexColor('#D5D5D5'),
                   child: svgPhotoWidget,
                 ),
@@ -56,20 +56,20 @@ class DetectiveCardPhoto extends StatelessWidget {
         ),
         if (imagePhotoWidget != null)
           Positioned(
-            top: convertTableWidth(context, 35),
-            left: convertTableWidth(context, 15),
+            top: 35.tws_1_5,
+            left: 15.tws_1_5,
             child: imagePhotoWidget,
           ),
         if (showQuestionMark)
           Positioned(
-            top: convertTableWidth(context, 34.5),
-            left: convertTableWidth(context, 31.5),
-            child: Image.asset(R.assetsImagesIcQuestionMark, width: convertTableWidth(context, 55)),
+            top: 34.5.tws_1_5,
+            left: 31.5.tws_1_5,
+            child: Image.asset(R.assetsImagesIcQuestionMark, width: 55.tws_1_5),
           ),
         Positioned(
-          top: convertTableWidth(context, 27),
-          left: convertTableWidth(context, 40),
-          child: Image.asset(R.assetsImagesIcPaperClip, width: convertTableWidth(context, 17)),
+          top: 27.tws_1_5,
+          left: 40.tws_1_5,
+          child: Image.asset(R.assetsImagesIcPaperClip, width: 17.tws_1_5),
         ),
       ],
     );

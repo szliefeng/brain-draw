@@ -3,7 +3,7 @@ import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_level_progress.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_egg.dart';
 import 'package:bestBrain/widgets/pet_pot.dart';
 import 'package:bestBrain/widgets/pet_pot_fore.dart';
@@ -18,8 +18,8 @@ class HomePet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: convertTableWidth(context, 360),
-      height: convertTableWidth(context, 360),
+      width: 360.tws_1_5,
+      height: 360.tws_1_5,
       child: Stack(
         alignment: Alignment.center,
         children: <Widget>[
@@ -56,7 +56,7 @@ class _PetAndPot extends StatelessWidget {
             //花盆 蛋
             Selector<PetModel, bool>(
               builder: (_, isDefPot, child) => Transform.translate(
-                offset: Offset(0, convertTableWidth(context, isDefPot ? 75.5 : 125.5)),
+                offset: Offset(0, (isDefPot ? 75.5 : 125.5).tws_1_5),
                 child: Transform.scale(
                   scale: 1.54,
                   alignment: Alignment.topCenter,
@@ -69,7 +69,7 @@ class _PetAndPot extends StatelessWidget {
             if (isComplete)
               Selector<PetModel, bool>(
                 builder: (_, isDefPot, child) => Transform.translate(
-                  offset: Offset(0, convertTableWidth(context, isDefPot ? 80 : 20)),
+                  offset: Offset(0, (isDefPot ? 80 : 20).tws_1_5),
                   child: Transform.scale(
                     scale: isDefPot ? 1.0 : 0.72,
                     alignment: Alignment.topCenter,
@@ -81,13 +81,13 @@ class _PetAndPot extends StatelessWidget {
             //花盆前景
             if (isComplete)
               Transform.translate(
-                offset: Offset(0, convertTableWidth(context, 98)),
+                offset: Offset(0, 98.tws_1_5),
                 child: PetPotFore(),
               ),
             //花盆蛋的前景
             if (isComplete)
               Transform.translate(
-                offset: Offset(0, convertTableWidth(context, 75.5)),
+                offset: Offset(0, 75.5.tws_1_5),
                 child: Transform.scale(
                   scale: 1.54,
                   alignment: Alignment.topCenter,

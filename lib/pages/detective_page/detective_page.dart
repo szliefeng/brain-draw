@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'child/complete/complete_container.dart';
 import 'child/detective_content.dart';
 import 'child/detective_top.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class DetectivePage extends StatelessWidget {
   @override
@@ -23,7 +24,7 @@ class DetectivePage extends StatelessWidget {
                 fit: StackFit.expand,
                 children: <Widget>[
                   Padding(
-                    padding: EdgeInsets.only(top: 86),
+                    padding: EdgeInsets.only(top: 86.w),
                     child: DetectiveContent(),
                   ),
                   DetectiveTop(),

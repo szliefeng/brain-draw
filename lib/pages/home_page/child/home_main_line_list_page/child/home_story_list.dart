@@ -4,15 +4,16 @@ import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class HomeStoryList extends StatefulWidget {
   @override
@@ -37,7 +38,7 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
 
     return Consumer<StoryListModel>(
         builder: (context, model, child) => Container(
-              constraints: BoxConstraints(maxWidth: 297 * 1.2),
+          width: 360.tws_1_5,
               child: NotificationListener<ScrollNotification>(
                 onNotification: (scrollNotification) {
                   if (scrollNotification.runtimeType == ScrollUpdateNotification) {
@@ -59,7 +60,7 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
                   child: ListView.builder(
                     itemCount: gameStoryList.length,
                     physics: ClampingScrollPhysics(),
-                    padding: EdgeInsets.only(top: 10, left: 29, right: 29, bottom: convertWidth(context, 30)),
+                    padding: EdgeInsets.only(top: 10.w, left: 29.w, right: 29.w, bottom: 30.w),
                     itemBuilder: (context, index) => InkWell(
                         splashColor: Colors.transparent,
                         highlightColor: Colors.transparent,
@@ -90,7 +91,7 @@ class StoryItem extends StatelessWidget {
     var model = Provider.of<StoryListModel>(context, listen: false);
 
     return Padding(
-      padding: EdgeInsets.only(bottom: 50),
+      padding: EdgeInsets.only(bottom: 50.w),
       child: AspectRatio(
         aspectRatio: 297 / 280,
         child: Stack(
@@ -104,7 +105,7 @@ class StoryItem extends StatelessWidget {
                 child: Material(
                   color: Color(0xffefefef),
                   clipBehavior: Clip.antiAlias,
-                  shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4),
+                  shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4.w),
                   child: MaterialView(GameHelper.getGameProfileBean(model.getScheduleAnimation(index)), false),
                 ),
               ),
@@ -113,16 +114,16 @@ class StoryItem extends StatelessWidget {
             Align(
               alignment: Alignment.topCenter,
               child: Container(
-                height: 46,
+                height: 38.w,
                 alignment: Alignment.center,
                 child: FutureBuilder(
                   future: TranslationHelper.translationTitle(context, gameStoryList[index].title),
                   initialData: "",
                   builder: (context, builder) => StrokeTextWidget(
                     text: builder.hasData ? builder.data : "",
-                    fontSize: 21,
+                    fontSize: 18.sp,
                     secondColor: Color(0xffFFCB20),
-                    strokeWidth: 3,
+                    strokeWidth: 3.w,
                   ),
                 ),
               ),

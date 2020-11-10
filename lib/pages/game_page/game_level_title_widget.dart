@@ -12,6 +12,7 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class GameLevelTitleWidget extends StatelessWidget {
   @override
@@ -95,30 +96,30 @@ class _LevelTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: Colors.white,
-      shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2),
+      shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2.w),
       child: Container(
-        constraints: BoxConstraints(minWidth: min(240, MediaQuery.of(context).size.width - 130)),
+        constraints: BoxConstraints(minWidth: min(240.w, MediaQuery.of(context).size.width - 130.w)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Padding(
-              padding: EdgeInsets.only(left: 10, right: 10, top: 14, bottom: 9),
-              child: SizedBox(height: 22),
+              padding: EdgeInsets.only(left: 10.w, right: 10.w, top: 14.w, bottom: 9.w),
+              child: SizedBox(height: 22.w),
             ),
             Flexible(
               child: Text(
                 levelTitle,
                 style: TextStyle(
                   color: Color(0xff2B2B2B),
-                  fontSize: 14,
-                  height: 0.9,
+                  fontSize: 14.sp,
+                  height: 0.9.w,
                   fontWeight: getTitleFontWeight(context),
                   fontFamily: getTitleFamilyName(context),
                 ),
               ),
             ),
-            SizedBox(width: 30),
+            SizedBox(width: 30.w),
           ],
         ),
       ),
@@ -142,7 +143,7 @@ class _CartoonMessage extends StatelessWidget {
       color: Color(0xffFFE99F),
       shape: ClipperShapeBorder(_clipperPath, Size(360, 90), borderWidth: 2),
       child: Container(
-        padding: EdgeInsets.only(left: 30, right: 30, top: 14, bottom: 9),
+        padding: EdgeInsets.only(left: 30.w, right: 30.w, top: 14.w, bottom: 9.w),
         child: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(children: <TextSpan>[
@@ -150,7 +151,7 @@ class _CartoonMessage extends StatelessWidget {
               text: tuple2.item1.isEmpty ? tuple2.item2.isEmpty ? "" : S.of(context).titleGuessIs : tuple2.item1,
               style: TextStyle(
                 color: Color(0xff2B2B2B),
-                fontSize: 14,
+                fontSize: 14.sp,
                 fontWeight: getTitleFontWeight(context),
                 fontFamily: getTitleFamilyName(context),
               ),
@@ -159,7 +160,7 @@ class _CartoonMessage extends StatelessWidget {
               text: tuple2.item2.isNotEmpty && tuple2.item1.isEmpty ? tuple2.item2 : "",
               style: TextStyle(
                 color: Colors.red,
-                fontSize: 14,
+                fontSize: 14.sp,
                 fontWeight: getTitleFontWeight(context),
                 fontFamily: getTitleFamilyName(context),
               ),
@@ -178,18 +179,18 @@ class _CountdownHide extends StatelessWidget {
       selector: (context, model) => Tuple2(model.hideLevelTitle, model.countTimer),
       builder: (context, tuple, child) => !tuple.item1 && tuple.item2 != null
           ? Container(
-              margin: EdgeInsets.symmetric(horizontal: 10),
-              width: 57,
-              height: 29,
+              margin: EdgeInsets.symmetric(horizontal: 10.w),
+              width: 57.w,
+              height: 29.w,
               decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLevelCountDownBg))),
               alignment: Alignment.center,
               child: StrokeTextWidget(
                 text: "${tuple.item2}s",
-                fontSize: 12,
+                fontSize: 12.sp,
               ),
             )
           : SizedBox(
-              width: 30,
+              width: 30.w,
             ),
     );
   }

@@ -14,6 +14,7 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class StorePage extends StatefulWidget {
   @override
@@ -39,7 +40,7 @@ class _StorePageState extends State<StorePage> {
               Align(
                 alignment: Alignment.center,
                 child: Container(
-                    margin: EdgeInsets.only(top: 50),
+                    margin: EdgeInsets.only(top: 50.w),
                     padding: EdgeInsets.symmetric(horizontal: 4),
                     constraints: BoxConstraints(
                       maxWidth: 352 * 1.1,
@@ -71,7 +72,7 @@ class _StorePageState extends State<StorePage> {
                                         S.of(context).store,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 26, color: Colors.black),
+                                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 26.sp, color: Colors.black),
                                       ),
                                     ),
                                   ),
@@ -91,7 +92,7 @@ class _StorePageState extends State<StorePage> {
                                 S.of(context).restore_purchase,
                                 style: TextStyle(
                                   color: Colors.black,
-                                  fontSize: 14,
+                                  fontSize: 14.sp,
                                   fontWeight: FontWeight.bold,
                                   decorationColor: Colors.black,
                                 ),
@@ -128,7 +129,7 @@ class StoreWidget extends StatelessWidget {
         child: Column(
           children: <Widget>[
             SizedBox(
-              height: 29,
+              height: 29.w,
             ),
             Expanded(
               flex: 1,
@@ -212,7 +213,7 @@ class StoreWidget extends StatelessWidget {
               ),
             ),
             SizedBox(
-              height: 29,
+              height: 29.w,
             )
           ],
         ),
@@ -241,14 +242,14 @@ class _StoreItem extends StatelessWidget {
         Expanded(
           child: Row(
             children: <Widget>[
-              Image.asset(R.assetsImagesStoreCoinPic, width: 31, height: 31, fit: BoxFit.contain),
-              SizedBox(width: 2),
+              Image.asset(R.assetsImagesStoreCoinPic, width: 46.w, height: 46.w, fit: BoxFit.contain),
+              SizedBox(width: 2.w),
               Text(
                 coinNum ?? "",
                 maxLines: 1,
                 textAlign: TextAlign.left,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 24, color: Colors.black, fontFamily: 'baloob'),
+                style: TextStyle(fontSize: 24.sp, color: Colors.black, fontFamily: 'baloob'),
               ),
             ],
           ),
@@ -256,21 +257,21 @@ class _StoreItem extends StatelessWidget {
         GestureDetector(
           onTap: click,
           child: Container(
-            width: 116,
-            height: isReward ? 53 : 56,
+            width: 116.w,
+            height: isReward ? 53.w : 56.w,
             decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
             alignment: isReward ? Alignment.center : Alignment(0.0, 0.3),
             child: isReward
                 ? StrokeTextWidget(
                     text: buyText,
-                    fontSize: 20,
+                    fontSize: 20.sp,
                     fontWeight: getFontWeight(context),
                     fontFamily: 'baloob',
-                    strokeWidth: 4,
+                    strokeWidth: 4.w,
                   )
                 : Text(
                     S.of(context).loading,
-                    style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: getFontWeight(context), fontFamily: 'baloob'),
+                    style: TextStyle(color: Colors.black, fontSize: 16.sp, fontWeight: getFontWeight(context), fontFamily: 'baloob'),
                   ),
           ),
         ),
@@ -295,8 +296,8 @@ class _RemoveAdItem extends StatelessWidget {
         Flexible(
           child: Row(
             children: <Widget>[
-              Image.asset(R.assetsImagesStoreRemoveAd, width: 45, height: 45, fit: BoxFit.contain),
-              SizedBox(width: 4),
+              Image.asset(R.assetsImagesStoreRemoveAd, width: 45.w, height: 45.w, fit: BoxFit.contain),
+              SizedBox(width: 4.w),
               Expanded(
                 flex: 1,
                 child: Text(
@@ -304,7 +305,7 @@ class _RemoveAdItem extends StatelessWidget {
                   maxLines: 1,
                   textAlign: TextAlign.left,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 24, color: Colors.black, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 24.sp, color: Colors.black, fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -313,16 +314,16 @@ class _RemoveAdItem extends StatelessWidget {
         GestureDetector(
           onTap: click,
           child: Container(
-            width: 116,
-            height: 53,
+            width: 116.w,
+            height: 53.w,
             decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
             alignment: Alignment.center,
             child: StrokeTextWidget(
               text: buyText,
-              fontSize: 20,
+              fontSize: 20.sp,
               fontWeight: getFontWeight(context),
               fontFamily: 'baloob',
-              strokeWidth: 4,
+              strokeWidth: 4.w,
             ),
           ),
         ),

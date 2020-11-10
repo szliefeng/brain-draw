@@ -1,11 +1,12 @@
 import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:native_color/native_color.dart';
 
 import 'detective_card_photo.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class DetectiveTaskCard extends StatelessWidget {
   final String taskTitle;
@@ -31,8 +32,8 @@ class DetectiveTaskCard extends StatelessWidget {
         width: double.infinity,
         alignment: Alignment.center,
         child: Container(
-          width: convertTableWidth(context, 265),
-          height: convertTableWidth(context, 348),
+          width: 265.tws_1_5,
+          height: 348.tws_1_5,
           decoration: BoxDecoration(
             image: DecorationImage(image: AssetImage(R.assetsImagesTaskCard)),
           ),
@@ -46,7 +47,7 @@ class DetectiveTaskCard extends StatelessWidget {
               ),
               // Title
               Positioned(
-                bottom: convertTableWidth(context, 69),
+                bottom: 69.tws_1_5,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
@@ -58,8 +59,8 @@ class DetectiveTaskCard extends StatelessWidget {
               // APPROVED
               if (isApproved)
                 Positioned(
-                  right: convertTableWidth(context, 36),
-                  bottom: convertTableWidth(context, 19.5),
+                  right: 36.tws_1_5,
+                  bottom: 19.5.tws_1_5,
                   child: _Approved(),
                 ),
             ],
@@ -78,17 +79,17 @@ class _Desc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: convertTableWidth(context, 183),
-      height: convertTableWidth(context, 83),
+      width: 183.tws_1_5,
+      height: 83.tws_1_5,
       decoration: BoxDecoration(
         color: HexColor('#886040'),
-        border: Border.all(color: HexColor('#6A4B30'), width: 3),
-        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: HexColor('#6A4B30'), width: 3.w),
+        borderRadius: BorderRadius.circular(15.w),
       ),
       alignment: Alignment.center,
       child: Text(
         taskDesc ?? '',
-        style: TextStyle(color: HexColor('#DBA779'), fontSize: 16, fontWeight: FontWeight.bold),
+        style: TextStyle(color: HexColor('#DBA779'), fontSize: 16.sp, fontWeight: FontWeight.bold),
         textAlign: TextAlign.center,
       ),
     );
@@ -103,11 +104,11 @@ class _Task extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: convertTableWidth(context, 50),
+      height: 50.tws_1_5,
       alignment: Alignment.center,
       child: Text(
         taskTitle ?? '',
-        style: TextStyle(color: HexColor('#533924'), fontSize: 26, fontWeight: FontWeight.bold),
+        style: TextStyle(color: HexColor('#533924'), fontSize: 26.sp, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -118,7 +119,7 @@ class _Approved extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.asset(
       R.assetsImagesIcApproved,
-      width: convertTableWidth(context, 77),
+      width: 77.tws_1_5,
     );
   }
 }

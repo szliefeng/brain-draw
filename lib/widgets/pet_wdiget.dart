@@ -1,7 +1,7 @@
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/convert_tablet_size.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
@@ -10,8 +10,8 @@ class PetWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: convertTableWidth(context, 360),
-      height: convertTableWidth(context, 360),
+      width: 360.tws_1_5,
+      height: 360.tws_1_5,
       child: Stack(
         alignment: Alignment.center,
         overflow: Overflow.visible,
@@ -23,25 +23,25 @@ class PetWidget extends StatelessWidget {
           Align(
             alignment: Alignment.topCenter,
             child: Transform.translate(
-              offset: Offset(0, convertTableWidth(context, -33.5)),
+              offset: Offset(0, -33.5.tws_1_5),
               child: _DecorationImage(
                 styleId: PET_HAT,
-                width: convertTableWidth(context, 145),
+                width: 145.tws_1_5,
               ),
             ),
           ),
           Positioned(
-            top: convertTableWidth(context, 25),
+            top: 25.tws_1_5,
             child: _DecorationImage(
               styleId: PET_GLASSES,
-              width: convertTableWidth(context, 145),
+              width: 145.tws_1_5,
             ),
           ),
           Positioned(
-            top: convertTableWidth(context, 148),
+            top: 148.tws_1_5,
             child: _DecorationImage(
               styleId: PET_CLOTHES,
-              width: convertTableWidth(context, 386),
+              width: 386.tws_1_5,
             ),
           ),
         ],
@@ -58,7 +58,7 @@ class _Body extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: Image.asset(
         R.assetsImagesPetBodyDef,
-        width: convertTableWidth(context, convertTableWidth(context, 360)),
+        width: 360.tws_1_5,
       ),
     );
   }
