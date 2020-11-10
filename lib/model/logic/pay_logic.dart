@@ -137,13 +137,13 @@ class PayLogic {
   void _rewardConsumableState(PurchasedItem details) {
     if (details.productId == TIP_10) {
       Provider.of<PlayerModel>(_model.context, listen: false).logic.addCoin(1000);
-      showRewardSuccessDialog(_model.context, coin: 100, type: TYPE_STORE);
+      showRewardSuccessDialog(_model.context, coin: 1000, type: TYPE_STORE);
     } else if (details.productId == TIP_20) {
       Provider.of<PlayerModel>(_model.context, listen: false).logic.addCoin(2000);
-      showRewardSuccessDialog(_model.context, coin: 200, type: TYPE_STORE);
+      showRewardSuccessDialog(_model.context, coin: 2000, type: TYPE_STORE);
     } else if (details.productId == TIP_40) {
       Provider.of<PlayerModel>(_model.context, listen: false).logic.addCoin(4000);
-      showRewardSuccessDialog(_model.context, coin: 400, type: TYPE_STORE);
+      showRewardSuccessDialog(_model.context, coin: 4000, type: TYPE_STORE);
     }
   }
 
