@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:flutter/material.dart';
+import 'package:simple_animations/simple_animations.dart';
 
 class GameDrawTipModel extends ChangeNotifier {
   DrawTipStatus _drawTipStatus = DrawTipStatus.noTip;
@@ -22,7 +23,7 @@ class GameDrawTipModel extends ChangeNotifier {
   Timer _drawTipTimer;
 
   Timer _noOperationTimer;
-  
+
   Timer _noOperationShowPetNotificationTimer;
 
   bool _isNoOperation = false;
@@ -34,18 +35,20 @@ class GameDrawTipModel extends ChangeNotifier {
 
   int get drawStrokeNum => _drawStrokeNum;
 
-  String tipChangeStr = "";
+  CustomAnimationControl _coinReduceControl = CustomAnimationControl.STOP;
 
-  void initStrokeNum(){
+  CustomAnimationControl get coinReduceControl => _coinReduceControl;
+
+  void initStrokeNum() {
     _drawStrokeNum = 0;
     notifyListeners();
   }
 
-  void addStrokeNum(){
-    _drawStrokeNum ++;
+  void addStrokeNum() {
+    _drawStrokeNum++;
   }
 
-  void noOperationShake({VoidCallback onNext}){
+  void noOperationShake({VoidCallback onNext}) {
     ///5秒无操作
     _noOperationTimer = Timer(Duration(seconds: noOperationShakeTime), () {
       onNext();
@@ -79,9 +82,8 @@ class GameDrawTipModel extends ChangeNotifier {
     });
   }
 
-  void showTipCountStr(int count){
-    tipChangeStr = "";
-    tipChangeStr = "$count";
+  void showTipCountStr() {
+    _coinReduceControl = CustomAnimationControl.PLAY_FROM_START;
     notifyListeners();
   }
 

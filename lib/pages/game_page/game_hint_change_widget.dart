@@ -1,4 +1,4 @@
-import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -13,7 +13,6 @@ class GameHintChangeWidget extends StatefulWidget {
 
 class _GameHintChangeWidgetState extends State<GameHintChangeWidget> {
   final _tween = MultiTween<GameHintChangeTween>();
-  CustomAnimationControl _control = CustomAnimationControl.STOP;
 
   @override
   void initState() {
@@ -29,12 +28,10 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> {
 
   @override
   Widget build(BuildContext context) {
-    _control = CustomAnimationControl.PLAY_FROM_START;
-
-    return Selector<GameModel, String>(selector: (context, model) => model.gameDrawTipModel.tipChangeStr,
-    builder: (context, tipChangeStr, child) => CustomAnimation<MultiTweenValues<GameHintChangeTween>>(
+    var model = Provider.of<GameDrawTipModel>(context);
+    return CustomAnimation<MultiTweenValues<GameHintChangeTween>>(
       tween: _tween,
-      control: _control,
+      control: model.coinReduceControl,
       duration: _tween.duration,
       builder: (context, child, value) => Opacity(
         opacity: value.get(GameHintChangeTween.opacity),
@@ -45,7 +42,7 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> {
           width: 79,
           alignment: Alignment.center,
           child: StrokeTextWidget(
-            text: tipChangeStr,
+            text: "-100",
             fontSize: 22,
             fontFamily: "baloob",
             firstColor: Colors.black,
@@ -53,6 +50,6 @@ class _GameHintChangeWidgetState extends State<GameHintChangeWidget> {
           ),
         ),
       ),
-    ));
+    );
   }
 }
