@@ -5,6 +5,8 @@ import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/logic/admob_logic.dart';
+import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -111,6 +113,7 @@ class _TestPageState extends State<TestPage> {
                     },
                     child: Text("showRewardSuccessDialog  coin: 100 type_game"),
                   ),
+                  Divider(),
                   RaisedButton(
                     onPressed: () => NotificationConfig.instance.showEggSplit1(context),
                     child: Text("showEggSplit1"),
@@ -143,6 +146,7 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => NotificationConfig.instance.showTutorialStory(context),
                     child: Text("showTutorialStory"),
                   ),
+                  Divider(),
                   RaisedButton(
                     onPressed: () => PageConfig.instance.startTestBallsPage(context),
                     child: Text("球球关卡"),
@@ -155,6 +159,7 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => showEggBrokenDialog(context),
                     child: Text("showEggBrokenDialog"),
                   ),
+                  Divider(),
                   RaisedButton(
                     onPressed: () async {
                       var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
@@ -179,6 +184,61 @@ class _TestPageState extends State<TestPage> {
                     },
                     child: Text("插屏里面的内推"),
                   ),
+                  RaisedButton(
+                    onPressed: () async {
+                      Provider.of<AdMobModel>(context, listen: false).logic.showInterstitialComposeAd(
+                            callback: InterstitialCallback(
+                              onNext: () => showToast('组合插屏 true onNext'),
+                              onNoAd: () => showToast('组合插屏 false onNoAd'),
+                              onRepeat: () => showToast('组合插屏 false onRepeat'),
+                              onInvalid: () => showToast('组合插屏 false onInvalid'),
+                            ),
+                          );
+                    },
+                    child: Text("组合插屏"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      Provider.of<AdMobModel>(context, listen: false).logic.showRewardedComposeAd(
+                            callback: RewardedCallback(
+                              onNext: () => showToast('组合激励 true onNext'),
+                              onCancel: () => showToast('组合激励 true onCancel'),
+                              onNoAd: () => showToast('组合激励 false onNoAd'),
+                              onRepeat: () => showToast('组合激励 false onRepeat'),
+                              onInvalid: () => showToast('组合激励 false onInvalid'),
+                            ),
+                          );
+                    },
+                    child: Text("组合激励"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      Provider.of<AdMobModel>(context, listen: false).logic.showInterstitialAd(
+                            callback: InterstitialCallback(
+                              onNext: () => showToast('插屏 true onNext'),
+                              onNoAd: () => showToast('插屏 false onNoAd'),
+                              onRepeat: () => showToast('插屏 false onRepeat'),
+                              onInvalid: () => showToast('插屏 false onInvalid'),
+                            ),
+                          );
+                    },
+                    child: Text("插屏"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      Provider.of<AdMobModel>(context, listen: false).logic.showRewardedAd(
+                            callback: RewardedCallback(
+                              onNext: () => showToast('激励 true onNext'),
+                              onCancel: () => showToast('激励 true onCancel'),
+                              onNoAd: () => showToast('激励 false onNoAd'),
+                              onRepeat: () => showToast('激励 false onRepeat'),
+                              onInvalid: () => showToast('激励 false onInvalid'),
+                            ),
+                          );
+                    },
+                    child: Text("激励"),
+                  ),
+                  Divider(),
                   RaisedButton(
                     onPressed: () => showLightConvertCoinDialog(context, 3, 315),
                     child: Text("showLightConvertCoinDialog"),
