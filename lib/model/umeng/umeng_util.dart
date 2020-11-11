@@ -19,7 +19,7 @@ initUmeng() {
   );
 }
 
-umengEventLocale({@required String name, Map<String ,String> map})async{
+umengEventLocale({@required String name, Map<String, String> map}) async {
   var locale = await DeviceLocale.getCurrentLocale();
   var localeString = locale?.toString() ?? 'unknown';
   var newMap = map ?? {};
@@ -40,6 +40,11 @@ umengEvent({@required String name, String label, Map<String, String> map, VoidCa
   }
 
   debugPrint('---->   um event name:$name map: $parameters');
+
+  if (!isRelease) {
+    debugPrint('测试版 不上传友盟事件');
+    return;
+  }
 
   Analytics.analytics.logEvent(name: 'custom_$name', parameters: parameters);
 //  FacebookConfig.instance.logEvent('custom_$name', parameters: parameters);
