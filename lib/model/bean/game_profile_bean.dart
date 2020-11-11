@@ -322,6 +322,13 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
         MultipleAnswer(answer: ["cloud","pond"], correctEffect: "assets/animations/multiple_crow_drinks_water_two_correct.png")
       ]),
 
+  GameProfileBean(["hour hand"], "hour_hand", "assets/animations/hour_hand_normal.png", RectScope(185, 122, 176, 176), "assets/answers/hour_hand.png", Color(0xffFFDC73)),
+  GameProfileBean(["knife"], "knife", "assets/animations/knife_normal.png", RectScope(43, 88, 255, 255), "assets/answers/knife.png", Color(0xffE0F8FF),rangeTextColor: Colors.black),
+  GameProfileBean(["rope"], "rope", "assets/animations/rope_normal.png", RectScope(129, 109, 176, 176), "assets/answers/rope.png", Color(0xff542D15)),
+  GameProfileBean(["mineral water"], "mineral_water", "assets/animations/mineral_water_normal.png", RectScope(149, 116, 176, 176), "assets/answers/mineral_water.png", Color(0xff6EA2FF)),
+  GameProfileBean(["wifi"], "wifi", "assets/animations/wifi_normal.png", RectScope(74, 95, 176, 176), "assets/answers/wifi.png", Color(0xff80C4FF),rangeTextColor: Colors.black),
+
+
 //  GameProfileBean(["toe"], "toe", "assets/animations/toe_normal.png", RectScope(47, 238, 176, 176), "assets/answers/toe.png", Color(0xffffe2c0)),
 //  GameProfileBean(["shoe","flip flops"], "shoe", "assets/animations/shoe_normal.png", RectScope(129, 250, 176, 176), "assets/answers/shoe.png", Color(0xffbf8858)),
 //  GameProfileBean(["cup", "mug"], "cup", "assets/animations/cup.flr", RectScope(167, 119, 176, 176), "assets/answers/cup.png", Color(0xffFFB616)),
