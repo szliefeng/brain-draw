@@ -83,7 +83,7 @@ class GameHelper {
       debugPrint("打点完成整个关卡");
 
       ///表示已通关。
-      umengEvent(name: "have_customs_clearance",label: "normalMode");
+      umengEvent(name: "have_customs_clearance", label: "normalMode");
       AdjustHelper.adjustTrackEvent(AdjustHelper.pass_level_last);
       AdjustHelper.setOnlyOnceSp(AdjustHelper.pass_level_last);
     }
@@ -110,7 +110,7 @@ class GameHelper {
     }
 
     if (customsPass >= gameBallList.length && !await AdjustHelper.onlyOnceSp("ball_pass_all")) {
-      umengEvent(name: "have_customs_clearance", label : "ballMode");
+      umengEvent(name: "have_customs_clearance", label: "ballMode");
       AdjustHelper.setOnlyOnceSp("ball_pass_all");
     }
   }
@@ -138,7 +138,7 @@ class GameHelper {
 
       //针对特殊关卡做180度旋转处理。
       if ((gameProfileBean.answer[0] == "carrot" || gameProfileBean.answer[0] == "light bulb") &&
-          !isContainsAnswer(result, gameProfileBean)) {
+          !isContainsAnswer(result, gameProfileBean.answer)) {
         rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
         recognitionList = await tfliteUtils?.detectImage(
             rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
@@ -151,14 +151,14 @@ class GameHelper {
               gameProfileBean.answer[0] == "cursor" ||
               gameProfileBean.answer[0] == "banknote" ||
               gameProfileBean.answer[0] == "hook") &&
-          !isContainsAnswer(result, gameProfileBean)) {
+          !isContainsAnswer(result, gameProfileBean.answer)) {
         //针对特殊关卡作45度旋转处理
         for (var i = 1; i < 5; i++) {
           rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 4);
           recognitionList = await tfliteUtils?.detectImage(
               rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
           result = recognitionList.item1.map((result) => result['label']).toList().cast();
-          if (isContainsAnswer(result, gameProfileBean)) {
+          if (isContainsAnswer(result, gameProfileBean.answer)) {
             break;
           }
         }
@@ -171,10 +171,10 @@ class GameHelper {
     return recognitionList;
   }
 
-  static bool isContainsAnswer(List result, GameProfileBean gameProfileBean) {
+  static bool isContainsAnswer(List result, List<String> answer) {
     bool isContains;
 
-    for (String answer in gameProfileBean.answer) {
+    for (String answer in answer) {
       if (result.contains(answer)) {
         isContains = true;
         break;
@@ -223,7 +223,7 @@ class GameHelper {
     //最接近区间的终点
     int j = i + (filterResult.length ~/ 6);
 
-    var isAllContain = isContainsAnswer(filterResult, model.gameProfile);
+    var isAllContain = isContainsAnswer(filterResult, model.gameProfile.answer);
 
     debugPrint("isAllContain --> $isAllContain");
 
@@ -273,12 +273,12 @@ class GameHelper {
     var filterResult = allResult.map((result) => result['label']).toList().cast();
 
     ///先判断所有选项是否包含答案
-    var isAllContain = isContainsAnswer(filterResult, model.gameProfile);
+    var isAllContain = isContainsAnswer(filterResult, model.gameProfile.answer);
     if (isAllContain) {
       ///找到答案里最接近的位置
       minIndex = findResultMinIndex(filterResult, model.gameProfile.answer);
 
-      var isContain = isContainsAnswer(filterResult.sublist(i, j), model.gameProfile);
+      var isContain = isContainsAnswer(filterResult.sublist(i, j), model.gameProfile.answer);
       if (isContain) {
         errorText = S.of(context).PoorLittle;
       } else {
@@ -316,7 +316,7 @@ class GameHelper {
     //最接近区间的终点
     int j = i + (filterResult.length ~/ 3);
 
-    var isAllContain = isContainsAnswer(filterResult, model.gameProfile);
+    var isAllContain = isContainsAnswer(filterResult, model.gameProfile.answer);
 
     debugPrint("isAllContain --> $isAllContain");
 
@@ -371,5 +371,17 @@ class GameHelper {
     var spUtil = await SpUtil.instance;
     var count = spUtil.getInt(SharedPreferencesKeys.lightBulbCount);
     return count ?? hintCountConfig;
+  }
+
+  static bool isFlrAnimation(String name) {
+    var last = name.split(".").last;
+    if (last == "flr") {
+      return true;
+    }
+    return false;
+  }
+
+  static String replaceEffect(String effect) {
+    return effect.replaceAll("normal", "correct");
   }
 }

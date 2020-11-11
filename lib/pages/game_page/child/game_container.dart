@@ -39,6 +39,7 @@ class GameContainer extends StatelessWidget {
                   key: ValueKey("${customsPass}_${gameProfileBean.umentTag}"),
                   gameProfileBean: gameProfileBean,
                   isGameStatusCorrect: isGameStatusCorrect,
+                  model: model,
                 );
               } else {
                 return SizedBox.shrink();

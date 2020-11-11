@@ -65,7 +65,7 @@ class NormalLevelModel {
     await _showNotification();
 
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
-    _model.nextLevel();
+    nextLevel();
   }
 
   void nextLevel() {
@@ -77,10 +77,10 @@ class NormalLevelModel {
     //恢复默认配置，并且加载下一关的数据
     _model.hintCount = hintCountConfig;
     _model.gameStatus = GameStatus.normal;
-    _model.loadGameProfile();
-
     _model.clearPaintBoard();
     _model.paintBoardModel.lock = false;
+    _model.multipleAnswerModel.clearMultipleAnswer();
+    _model.loadGameProfile();
   }
 
   ///是否通过所有关卡
