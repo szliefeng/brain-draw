@@ -164,8 +164,13 @@ class _BrainDrawMainWidget extends StatelessWidget {
               Positioned(bottom: 80.w + (Device.get().isTablet ? 100 : 50).toDouble(), right: (MediaQuery.of(context).size.width - 79.w * 2) / 4, child: GameHintChangeWidget()),
               Positioned(
                 right: 0,
-                top: 64.0.w + 95.w,
-                child: Selector<RemoteConfigModel, bool>(selector: (context, model) => model.isShowLabel, builder: (context, isShowLabel, child) => GameRewardLabelWidget()),
+                top: 65.5.w,
+                child: Selector<RemoteConfigModel, bool>(
+                  selector: (context, model) => model.isShowLabel,
+                  builder: (context, isShowLabel, child) => SafeArea(
+                    child: GameRewardLabelWidget(),
+                  ),
+                ),
               ),
               if (TEST_DETECT)
                 Align(
