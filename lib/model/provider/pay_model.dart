@@ -54,33 +54,10 @@ class PayModel with ChangeNotifier {
       this.adMobModel = Provider.of<AdMobModel>(context, listen: false);
       this.adModel = Provider.of<AdModel>(context, listen: false);
 
+      await logic.getCache();
       await logic.connection();
-      await logic.init();
+      await logic.getPayData();
     }
-  }
-
-  void updateVipState(bool state) {
-    isVip = state;
-
-    adMobModel.logic.updateVipRemoveAdState(state);
-
-    AdManager.instance.updateVipState(state);
-
-    adModel.logic.updateHomeAd();
-
-    refresh();
-  }
-
-  void updateRemoveAdState(bool state) {
-    isPayRemoveAd = state;
-
-    adMobModel.logic.updatePayRemoveAdState(state);
-
-    AdManager.instance.updateRemoveAdState(state);
-
-    adModel.logic.updateHomeAd();
-
-    refresh();
   }
 
   void refresh() {

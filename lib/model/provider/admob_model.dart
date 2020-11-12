@@ -4,12 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 
+import 'pay_model.dart';
+
 class AdMobModel with ChangeNotifier {
   BuildContext context;
 
   AdMobLogic logic;
 
   RemoteConfigModel remoteConfigModel;
+
+  PayModel payModel;
 
   //考虑到间隔时间，是否屏蔽广告，是否加载完成
   bool _isBanner = false; //是否显示
@@ -52,16 +56,11 @@ class AdMobModel with ChangeNotifier {
     if(this.context == null){
       this.context = context;
       this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
+      this.payModel = Provider.of<PayModel>(context, listen: false);
+
+      logic.initAd();
+      logic.getConfig();
     }
-  }
-
-  Future init(bool isVip, bool isPayRemoveAd) async {
-    if (_isInit) return;
-    _isInit = true;
-
-    logic
-      ..setConfig(isVipRemoveAd: isVip, isPayRemoveAd: isPayRemoveAd)
-      ..init();
   }
 
   OverlayEntry _bannerOverlay() {

@@ -7,19 +7,18 @@ class AdModel with ChangeNotifier {
 
   AdLogic logic;
 
-  bool _isInit = false;
-
   AdDetailLocal homeAdDetail;
 
   AdModel() {
     logic = AdLogic(this);
   }
 
-  void init() {
-    if (_isInit) return;
-    _isInit = true;
+  void setContext(BuildContext context) async {
+    if (this.context == null) {
+      this.context = context;
 
-    logic.init();
+      logic.init();
+    }
   }
 
   void refresh() {
