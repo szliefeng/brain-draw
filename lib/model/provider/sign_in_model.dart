@@ -16,13 +16,13 @@ class SignInModel extends ChangeNotifier {
   int get curSignInIndex => _curSignInIndex;
 
   final List<SignInBean> signList = [
+    SignInBean(awardNum: 1),
     SignInBean(coin: 50),
     SignInBean(coin: 100),
     SignInBean(coin: 150),
     SignInBean(coin: 200),
     SignInBean(coin: 250),
-    SignInBean(coin: 300),
-    SignInBean(coin: 350),
+    SignInBean(awardNum: 3, coin: 300),
   ];
 
   void initSignInList() async {
@@ -64,9 +64,9 @@ class SignInModel extends ChangeNotifier {
       notifyListeners();
       Provider.of<PlayerModel>(context, listen: false)
           .logic
-          .addCoin(signList[index].coin);
+          .add(light: signList[index].awardNum, coin: signList[index].coin ?? 0);
 
-      await showRewardSuccessDialog(context, coin: signList[index].coin);
+      await showRewardSuccessDialog(context, light: signList[index].awardNum, coin: signList[index].coin);
       Navigator.pop(context);
     }
   }

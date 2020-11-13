@@ -11,12 +11,13 @@ const int TYPE_DEFAULT = 0;
 const int TYPE_STORE = 1;
 const int TYPE_GAME = 2;
 
-Future showRewardSuccessDialog(BuildContext context, {int coin, int type = TYPE_DEFAULT}) {
+Future showRewardSuccessDialog(BuildContext context, {int light, int coin, int type = TYPE_DEFAULT}) {
   return showAnimDialog(
     context: context,
     routeName: 'dialog_reward_success',
     barrierColor: Colors.black.withOpacity(0.6),
     builder: (_) => _RewardSuccessDialog(
+      light: light,
       coin: coin,
       type: type,
     ),
@@ -24,10 +25,11 @@ Future showRewardSuccessDialog(BuildContext context, {int coin, int type = TYPE_
 }
 
 class _RewardSuccessDialog extends StatelessWidget {
+  final int light;
   final int coin;
   final int type;
 
-  _RewardSuccessDialog({this.coin, this.type = TYPE_DEFAULT});
+  _RewardSuccessDialog({this.light, this.coin, this.type = TYPE_DEFAULT});
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +40,7 @@ class _RewardSuccessDialog extends StatelessWidget {
             Align(
               alignment: Alignment(0, -0.1),
               child: RewardLightCoinAnim(
+                light: light,
                 coin: coin,
                 offsetY: 50.tws_1_5,
                 onComplete: () => Navigator.pop(context),
@@ -56,8 +59,8 @@ class _GameTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 66.w,
-      alignment: Alignment(1, -0.1),
+      height: 66,
+      alignment: Alignment(1, -0.55),
       child: GameCoinNumWidget(isClick: true),
     );
   }

@@ -6,6 +6,8 @@ class PlayerModel with ChangeNotifier {
 
   PlayerLogic logic;
 
+  int light = 0;
+
   int coin = 0;
 
   PlayerModel() {

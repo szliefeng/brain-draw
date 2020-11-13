@@ -115,6 +115,26 @@ class GameHelper {
     }
   }
 
+  static void showAddLight(BuildContext context, VoidCallback onNext, {int count = 2}) {
+    OverlayEntry addLightOverlayEntry;
+
+    addLightOverlayEntry = OverlayEntry(
+      builder: (_) => Center(
+        child: RewardLightAnimGroup(
+          count: count,
+          onUpdate: () => Provider.of<PlayerModel>(context, listen: false).logic.addLight(1),
+          onComplete: () {
+            debugPrint("onComplete");
+            addLightOverlayEntry?.remove();
+            onNext();
+          },
+        ),
+      ),
+    );
+
+    Overlay.of(context).insert(addLightOverlayEntry);
+  }
+
   static String lightAnimationName(int hintCount, int storyMode) {
     var animationName;
     if (hintCount == 3 || (hintCount == 2 && storyMode == ballsMode)) {
