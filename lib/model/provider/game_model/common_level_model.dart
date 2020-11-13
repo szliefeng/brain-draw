@@ -84,6 +84,7 @@ class CommonLevelModel {
     }
     umengEvent(name: "game_Clear");
     _model.gameDrawTipModel.cancelNoOperationTimer();
+    _model.gameDrawTipModel.initStrokeNum();
     _model.gameLevelTitleModel.initTitleData();
     _model.gameStatus = GameStatus.normal;
     _model.clearPaintBoard();

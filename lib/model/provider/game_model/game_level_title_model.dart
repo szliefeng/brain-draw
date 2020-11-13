@@ -58,7 +58,7 @@ class GameLevelTitleModel extends ChangeNotifier {
   ///清除画板
   void _clearPaintBoard(){
     var strokeNum = Provider.of<GameDrawTipModel>(context,listen: false).drawStrokeNum;
-    if(strokeNum % 6 == 0){
+    if((strokeNum + 1) % 6 == 0){
       currentTipText = S.of(context).iDontUnderstandPleaseClearIt;
     }
   }
