@@ -206,5 +206,16 @@
   "of_gold_coins": "Goldmünzen werden verschenkt",
   "home_tutorial_step1": "Ihr Haustier wird hier schlüpfen!",
   "home_tutorial_step2": "Es gibt drei verschiedene Spielmöglichkeiten",
-  "home_tutorial_step3": "Lass uns jetzt ins Spiel kommen!"
+  "home_tutorial_step3": "Lass uns jetzt ins Spiel kommen!",
+  "tab_lock_unknown": "unbekannt",
+  "story_mode": "Story-Modus",
+  "special_gameplay": "Spezielles Gameplay",
+  "there_are": "there are",
+  "five_levels": " 5 Ebenen ",
+  "to_unlock": "entsperren",
+  "rescue_princess": "Rettungsprinzessin",
+  "help_litter_sister": "Hilf Wurfschwester",
+  "person_life": "Personenleben",
+  "escape_from_the_castle": "Flucht aus der Burg",
+  "is_unlocked_you_want_to_play_it": "ist entsperrt, willst du es spielen?"
 }
