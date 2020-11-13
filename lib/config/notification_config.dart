@@ -176,11 +176,13 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationUnlockRescuePrincess,
       modeName: S.of(context).story_mode,
       name: S.of(context).rescue_princess,
-      onTapNotification: (ctx, index){
-        if(index == 1){
+      onTapNotification: (ctx, index) {
+        if (index == 0) {
+          PageConfig.instance.popToHomeMainLineStory(context);
+        } else if (index == 1) {
           showToast('no');
         }
-      }
+      },
     );
   }
 
@@ -191,11 +193,13 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationUnlockHelpLitterSister,
       modeName: S.of(context).story_mode,
       name: S.of(context).help_litter_sister,
-      onTapNotification: (ctx, index){
-        if(index == 1){
+      onTapNotification: (ctx, index) {
+        if (index == 0) {
+          PageConfig.instance.popToHomeMainLineStory(context);
+        } else if (index == 1) {
           showToast('no');
         }
-      }
+      },
     );
   }
 
@@ -206,11 +210,13 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationUnlockPersonLife,
       modeName: S.of(context).story_mode,
       name: S.of(context).person_life,
-      onTapNotification: (ctx, index){
-        if(index == 1){
+      onTapNotification: (ctx, index) {
+        if (index == 0) {
+          PageConfig.instance.popToHomeMainLineStory(context);
+        } else if (index == 1) {
           showToast('no');
         }
-      }
+      },
     );
   }
 
@@ -221,11 +227,13 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationUnlockEscapeFromTheCastle,
       modeName: S.of(context).story_mode,
       name: S.of(context).escape_from_the_castle,
-      onTapNotification: (ctx, index){
-        if(index == 1){
+      onTapNotification: (ctx, index) {
+        if (index == 0) {
+          PageConfig.instance.popToHomeMainLineStory(context);
+        } else if (index == 1) {
           showToast('no');
         }
-      }
+      },
     );
   }
 
@@ -236,11 +244,13 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationUnlockDetective,
       modeName: S.of(context).special_gameplay,
       name: S.of(context).detective,
-      onTapNotification: (ctx, index){
-        if(index == 1){
+      onTapNotification: (ctx, index) {
+        if (index == 0) {
+          PageConfig.instance.popToHomeDetective(context);
+        } else if (index == 1) {
           showToast('no');
         }
-      }
+      },
     );
   }
 
@@ -251,11 +261,13 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationUnlockBall,
       modeName: S.of(context).special_gameplay,
       name: S.of(context).ball,
-      onTapNotification: (ctx, index){
-        if(index == 1){
+      onTapNotification: (ctx, index) {
+        if (index == 0) {
+          PageConfig.instance.popToHomeBall(context);
+        } else if (index == 1) {
           showToast('no');
         }
-      }
+      },
     );
   }
 }
