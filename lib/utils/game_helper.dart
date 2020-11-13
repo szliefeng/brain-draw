@@ -23,6 +23,9 @@ class GameHelper {
   ///原素材的高
   static final double materialHeight = 430;
 
+  static final List<String> _specialLevels = ["bone","razor","hammer","eraser","sleeping bag","cursor","banknote","glove","hook",
+  "broom"];
+
   ///根据实际屏幕大小转换验证范围
   static RectScope conversionRect(RectScope rectScope, Size size) {
     double scaleX = size.width / materialWidth;
@@ -143,18 +146,11 @@ class GameHelper {
         recognitionList = await tfliteUtils?.detectImage(
             rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
         rotatedImage.dispose();
-      } else if ((gameProfileBean.answer[0] == "bone" ||
-              gameProfileBean.answer[0] == "razor" ||
-              gameProfileBean.answer[0] == "hammer" ||
-              gameProfileBean.answer[0] == "eraser" ||
-              gameProfileBean.answer[0] == "sleeping bag" ||
-              gameProfileBean.answer[0] == "cursor" ||
-              gameProfileBean.answer[0] == "banknote" ||
-              gameProfileBean.answer[0] == "hook") &&
+      } else if (_specialLevels.contains(gameProfileBean.answer[0]) &&
           !isContainsAnswer(result, gameProfileBean.answer)) {
-        //针对特殊关卡作45度旋转处理
-        for (var i = 1; i < 5; i++) {
-          rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 4);
+        //针对特殊关卡作30度旋转处理
+        for (var i = 1; i < 7; i++) {
+          rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 6);
           recognitionList = await tfliteUtils?.detectImage(
               rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
           result = recognitionList.item1.map((result) => result['label']).toList().cast();
