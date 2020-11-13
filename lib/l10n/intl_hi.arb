@@ -205,5 +205,6 @@
   "of_gold_coins": "सोने के सिक्के दिए जाएंगे",
   "home_tutorial_step1": "आपका पालतू जानवर यहाँ हैच करेगा!",
   "home_tutorial_step2": "तीन अलग-अलग नाटक खेल सकते हैं",
-  "home_tutorial_step3": "चलो अब खेल में शामिल हों!"
+  "home_tutorial_step3": "चलो अब खेल में शामिल हों!",
+  "levelUnlocked": "स्तर {level} खुला"
 }

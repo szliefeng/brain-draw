@@ -9,8 +9,6 @@ import 'intl/messages_all.dart';
 // **************************************************************************
 
 // ignore_for_file: non_constant_identifier_names, lines_longer_than_80_chars
-// ignore_for_file: join_return_with_assignment, prefer_final_in_for_each
-// ignore_for_file: avoid_redundant_argument_values
 
 class S {
   S();
@@ -2112,6 +2110,16 @@ class S {
       name: 'tab_lock_unknown',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `Level {level} unlocked`
+  String levelUnlocked(Object level) {
+    return Intl.message(
+      'Level $level unlocked',
+      name: 'levelUnlocked',
+      desc: '',
+      args: [level],
     );
   }
 }

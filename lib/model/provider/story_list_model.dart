@@ -2,6 +2,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -9,6 +10,7 @@ import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class StoryListModel extends ChangeNotifier {
   int _customPass = 0;
@@ -26,16 +28,12 @@ class StoryListModel extends ChangeNotifier {
   void initData() async {
     debugPrint("story --> initData");
     var sp = await SpUtil.instance;
-    _customPass = sp.getInt(SharedPreferencesKeys.storyCustomsPass) ?? 0;
+    _customPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
 
     _provider = StoryDbProvider();
     _storyList = await _provider.queryStoryList();
 
     notifyListeners();
-  }
-
-  bool isLockStory(int index) {
-    return index <= _customPass;
   }
 
   GameProfileBean getScheduleAnimation(int index) {
@@ -58,15 +56,19 @@ class StoryListModel extends ChangeNotifier {
 
     umengEvent(name: "story_list_click_index", label: "${gameStoryList[index].title}");
 
-    var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title, orElse: () => null);
-    if (firstWhere == null || firstWhere.schedule == 0) {
-      var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle);
+    var lockModeModel = Provider.of<LockModeModel>(_context,listen: false);
+    if(lockModeModel.lockModeMap[gameStoryList[index].title].level < _customPass + 1) {
+      var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title,
+          orElse: () => null);
+      if (firstWhere == null || firstWhere.schedule == 0) {
+        var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle);
 
-      showTransitionAnim(_context, [gameStart], () {
+        showTransitionAnim(_context, [gameStart], () {
+          PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
+        });
+      } else {
         PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
-      });
-    } else {
-      PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
+      }
     }
   }
 }

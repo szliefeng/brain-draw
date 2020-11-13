@@ -206,5 +206,6 @@
   "of_gold_coins": "Goldmünzen werden verschenkt",
   "home_tutorial_step1": "Ihr Haustier wird hier schlüpfen!",
   "home_tutorial_step2": "Es gibt drei verschiedene Spielmöglichkeiten",
-  "home_tutorial_step3": "Lass uns jetzt ins Spiel kommen!"
+  "home_tutorial_step3": "Lass uns jetzt ins Spiel kommen!",
+  "levelUnlocked": "Level {level} freigeschaltet"
 }

@@ -205,5 +205,6 @@
   "of_gold_coins": "de moedas de ouro serão doadas",
   "home_tutorial_step1": "Seu animal de estimação nascerá aqui!",
   "home_tutorial_step2": "Existem três jogos diferentes que podem ser reproduzidos",
-  "home_tutorial_step3": "Vamos entrar no jogo agora!"
+  "home_tutorial_step3": "Vamos entrar no jogo agora!",
+  "levelUnlocked": "Nível {level} desbloqueado"
 }

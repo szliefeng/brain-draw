@@ -1,5 +1,8 @@
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
+import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
@@ -106,7 +109,7 @@ class StoryItem extends StatelessWidget {
                   color: Color(0xffefefef),
                   clipBehavior: Clip.antiAlias,
                   shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4.w),
-                  child: MaterialView(GameHelper.getGameProfileBean(model.getScheduleAnimation(index)), false),
+                  child : _StoryItemStatus(lockKey: gameStoryList[index].title,model: model, index: index,),
                 ),
               ),
             ),
@@ -134,3 +137,49 @@ class StoryItem extends StatelessWidget {
     );
   }
 }
+
+class _StoryItemStatus extends StatelessWidget {
+  final String lockKey;
+  
+  final StoryListModel model;
+  
+  final int index;
+
+  _StoryItemStatus({@required this.lockKey,this.model,this.index});
+
+  @override
+  Widget build(BuildContext context) {
+    return Selector<LockModeModel,bool>(
+      selector: (_, model) => model.lockModeMap[lockKey].status,
+      builder: (_, status, child) => Stack(
+        children: [
+          ColorFiltered(
+              colorFilter: ColorFilter.mode(Colors.grey, status ? BlendMode.dst : BlendMode.saturation),
+              child: MaterialView(GameHelper.getGameProfileBean(model.getScheduleAnimation(index)), false)),
+          Visibility(
+            visible: !status,
+            child: Align(
+              alignment: Alignment.center,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Image.asset(R.assetsImagesStoryListLock,width: 65.w, height: 78.w,),
+                  SizedBox(height: 10.w),
+                  StrokeTextWidget(
+                    text: S.of(context).levelUnlocked(Provider.of<LockModeModel>(context,listen: false).lockModeMap[lockKey].level),
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    fontFamily: "",
+                  )
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+

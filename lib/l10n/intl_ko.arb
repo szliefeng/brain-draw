@@ -205,5 +205,6 @@
   "of_gold_coins": "금화 중 지급됩니다",
   "home_tutorial_step1": "당신의 애완 동물이 여기에서 부화합니다!",
   "home_tutorial_step2": "플레이 할 수있는 세 가지 다른 플레이가 있습니다.",
-  "home_tutorial_step3": "지금 게임을 시작합시다!"
+  "home_tutorial_step3": "지금 게임을 시작합시다!",
+  "levelUnlocked": "레벨 {level} 잠금 해제"
 }
