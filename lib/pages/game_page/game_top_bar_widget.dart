@@ -49,6 +49,7 @@ class GameTopBarWidget extends StatelessWidget {
                     ),
                   SizedBox(width: 16.w),
                   Align(alignment: Alignment(0.0, -0.1), child: GameCoinNumWidget(isClick: true)),
+                  SizedBox(width: 14.w),
                 ],
               ),
             ),
