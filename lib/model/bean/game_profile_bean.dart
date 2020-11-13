@@ -193,7 +193,7 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["sun", 'lion', 'circle'], "sun", "assets/animations/sun.flr", RectScope(105, 30, 255, 255), "assets/answers/sun.png", Color(0xffFF7F00),isScopeDetection: true),
   GameProfileBean(["moon", "circle"], "moon", "assets/animations/moon.flr", RectScope(19, 47, 255, 255), "assets/answers/moon.png", Color(0xffFFD800),isScopeDetection: true),
   GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E)),
-  GameProfileBean(["matches", "popsicle", "lollipop", 'candle'], "matches", "assets/animations/matches_normal.png", RectScope(116, 107, 176, 176), "assets/answers/matches.png", Color(0xffFFB208),isScopeDetection: true),
+  GameProfileBean(["matches", "popsicle", "lollipop", 'candle'], "matches", "assets/animations/matches.flr", RectScope(116, 107, 176, 176), "assets/answers/matches.png", Color(0xffFFB208),isScopeDetection: true),
   /// 10
   GameProfileBean(["wheel", "soccer ball", 'donut', 'circle'], "wheel", "assets/animations/wheel.flr", RectScope(22, 215, 176, 176), "assets/answers/wheel.png", Color(0xff908485),isScopeDetection: true),
   GameProfileBean(["television", "square"], "television", "assets/animations/television_normal.png", RectScope(53, 30, 255, 255), "assets/answers/television.png", Color(0xff5373AD),isScopeDetection: true),

@@ -67,6 +67,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///提示次数。
   int hintCount;
 
+  ///记录使用提示的次数
+  int hintRecordCount = 0;
+
   GameProfileBean _gameProfile;
 
   String umentTag = "";
@@ -377,6 +380,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     if (isSkip) {
       //表示可以使用tip提示
+      _recordHintCount();
       return hintSuccess();
     } else {
       var bool = await checkSignInToday();
@@ -420,6 +424,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       }
     }
     return true;
+  }
+
+  void _recordHintCount(){
+    if(hintCount != 1){
+      hintRecordCount++;
+      refresh();
+    }
   }
 
   ///关卡失败时进行关卡统计
