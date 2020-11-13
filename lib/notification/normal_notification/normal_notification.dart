@@ -18,19 +18,19 @@ void showNormalNotification(
     context,
     umengKey: umengKey,
     umengMap: umengMap,
-    onTapChild: NotificationNext(),
-    builder: (_, onTapChild) => NormalNotification(onTapChild: onTapChild, image: image, text: text),
+    onTapChildList: [NotificationNext()],
+    builder: (_, onTapChildList) => NormalNotification(onTapChildList: onTapChildList, image: image, text: text),
     onTapNotification: onTapNotification,
     duration: duration,
   );
 }
 
 class NormalNotification extends StatelessWidget {
-  final Widget onTapChild;
+  final List<Widget> onTapChildList;
   final String image;
   final String text;
 
-  NormalNotification({@required this.onTapChild, @required this.image, @required this.text});
+  NormalNotification({@required this.onTapChildList, @required this.image, @required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +56,7 @@ class NormalNotification extends StatelessWidget {
               ),
             ),
             SizedBox(width: 15.w),
-            onTapChild,
+            onTapChildList[0],
             SizedBox(width: 11.w),
           ],
         ),

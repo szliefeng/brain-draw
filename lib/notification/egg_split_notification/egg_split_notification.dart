@@ -20,19 +20,19 @@ void showEggSplitNotification(
     context,
     umengKey: umengKey,
     umengMap: umengMap,
-    onTapChild: NotificationNext(),
-    builder: (_, onTapChild) => _EggSplitNotification(onTapChild: onTapChild, image: image, level: level),
-    onTapNotification: (ctx) => PageConfig.instance.popToHomePetEditEggRotate(ctx),
+    onTapChildList: [NotificationNext()],
+    builder: (_, onTapChildList) => _EggSplitNotification(onTapChildList: onTapChildList, image: image, level: level),
+    onTapNotification: (ctx, index) => PageConfig.instance.popToHomePetEditEggRotate(ctx),
     duration: duration,
   );
 }
 
 class _EggSplitNotification extends StatelessWidget {
-  final Widget onTapChild;
+  final List<Widget> onTapChildList;
   final String image;
   final int level;
 
-  _EggSplitNotification({@required this.onTapChild, @required this.image, @required this.level});
+  _EggSplitNotification({@required this.onTapChildList, @required this.image, @required this.level});
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +62,7 @@ class _EggSplitNotification extends StatelessWidget {
               ),
             ),
             SizedBox(width: 15.w),
-            onTapChild,
+            onTapChildList[0],
             SizedBox(width: 11.w),
           ],
         ),

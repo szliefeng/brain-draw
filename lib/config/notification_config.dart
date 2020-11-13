@@ -40,7 +40,7 @@ class NotificationConfig {
       umengKey: 'pet',
       image: R.assetsImagesIcNotificationPet,
       text: S.of(context).notification_pets,
-      onTapNotification: (ctx) => PageConfig.instance.popToHomePetEdit(ctx),
+      onTapNotification: (ctx, index) => PageConfig.instance.popToHomePetEdit(ctx),
     );
   }
 
@@ -63,7 +63,7 @@ class NotificationConfig {
       umengMap: {'level': '$level'},
       image: image,
       text: S.of(context).iCanHelpYouAfterBirth,
-      onTapNotification: (ctx) => PageConfig.instance.popToHomePetEditEggRotate(ctx),
+      onTapNotification: (ctx, index) => PageConfig.instance.popToHomePetEditEggRotate(ctx),
     );
   }
 
@@ -73,7 +73,7 @@ class NotificationConfig {
       umengKey: 'tutorial_ball',
       image: R.assetsImagesTutorialBall,
       text: S.of(context).new_mode_challenge,
-      onTapNotification: (ctx) {
+      onTapNotification: (ctx, index) {
         PageConfig.instance.popToHome(ctx);
         PageConfig.instance.popToHomeBall(ctx);
       },
@@ -86,7 +86,7 @@ class NotificationConfig {
       umengKey: 'tutorial_feature',
       image: R.assetsImagesTutorialFeature,
       text: S.of(context).new_mode_challenge,
-      onTapNotification: (ctx) {
+      onTapNotification: (ctx, index) {
         PageConfig.instance.popToHome(ctx);
         PageConfig.instance.popToHomeDetective(ctx);
       },
@@ -99,7 +99,7 @@ class NotificationConfig {
       umengKey: 'tutorial_story',
       image: R.assetsImagesTutorialStory,
       text: S.of(context).new_mode_challenge,
-      onTapNotification: (ctx) {
+      onTapNotification: (ctx, index) {
         PageConfig.instance.popToHome(ctx);
         PageConfig.instance.popToHomeMainLineStory(ctx);
       },
