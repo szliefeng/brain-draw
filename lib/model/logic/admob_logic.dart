@@ -196,14 +196,9 @@ class AdMobLogic {
     _updateState();
     _model.refresh();
 
-    if (!_isRemoveAd && _adMob.show_insert_ad) {
-      if (_interstitialTimer == null) _delayChangeShowInterstitial();
-    }
-
-    if (_adMob.show_rewarded_ad && !_isShowRewardedAd) {
-      if (_rewardedTimer == null) _delayChangeShowRewarded();
-      if (_rewardedInternalTimer == null) _delayChangeShowRewardedInternal();
-    }
+    if (_interstitialTimer == null) _delayChangeShowInterstitial();
+    if (_rewardedTimer == null) _delayChangeShowRewarded();
+    if (_rewardedInternalTimer == null) _delayChangeShowRewardedInternal();
   }
 
   //延时间隔时间，改为true
