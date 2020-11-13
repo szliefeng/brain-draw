@@ -91,8 +91,7 @@ class PayLogic {
       }
 
       //确认
-      await FlutterInappPurchase.instance
-          .finishTransaction(purchasedItem, isConsumable: _consumableIds.contains(purchasedItem.productId));
+      await FlutterInappPurchase.instance.finishTransaction(purchasedItem, isConsumable: _consumableIds.contains(purchasedItem.productId));
 
       //关闭loading弹框
       if (_showLoading) _dismissLoadingDialog();
@@ -147,36 +146,28 @@ class PayLogic {
     }
   }
 
-  Future init() async {
+  Future getCache() async {
     await _getVipCache();
     await _getRemoveAdCache();
-    _model.refresh();
 
+    _model.adMobModel.logic.updatePayState();
+
+    AdManager.instance.updateVipState(_model.isVip);
+    AdManager.instance.updateRemoveAdState(_model.isVip);
+    _model.adModel.logic.updateHomeAd();
+  }
+
+  Future getPayData() async {
     if (await _getProductList() == false) {
       debugPrint('网络不可用 无法获取待售商品');
       _timer?.cancel();
-      _timer = Timer(Duration(seconds: 10), () => init());
+      _timer = Timer(Duration(seconds: 10), () => getPayData());
       return;
     }
 
     await _getPurchasesList();
     await _checkVipState();
     await _checkRemoveAdState();
-
-    _initAd();
-  }
-
-  Future _initAd() async {
-    debugPrint('初始化广告');
-
-    await _model.adMobModel.init(_model.isVip, _model.isPayRemoveAd);
-
-    _model.refresh();
-
-    //内推
-    AdManager.instance.updateVipState(_model.isVip);
-    AdManager.instance.updateRemoveAdState(_model.isPayRemoveAd);
-    _model.adModel.init();
   }
 
   Future _getVipCache() async {
@@ -257,8 +248,7 @@ class PayLogic {
   Future<bool> _verifyPurchaseIOS(PurchasedItem purchasedItem, {bool isSandbox = false}) async {
     debugPrint('dio  _verifyPurchaseIOS');
     //先用正式网址验证 如果返回21007 再用沙盒网址验证
-    var url =
-        isSandbox ? 'https://sandbox.itunes.apple.com/verifyReceipt' : 'https://buy.itunes.apple.com/verifyReceipt';
+    var url = isSandbox ? 'https://sandbox.itunes.apple.com/verifyReceipt' : 'https://buy.itunes.apple.com/verifyReceipt';
 
     var completer = Completer<bool>();
 
@@ -377,7 +367,14 @@ class PayLogic {
   void _updateVipState(bool state) {
     if (_model.isVip == state) return;
 
-    _model.updateVipState(state);
+    _model.isVip = state;
+
+    _model.adMobModel.logic.updatePayState();
+
+    AdManager.instance.updateVipState(state);
+    _model.adModel.logic.updateHomeAd();
+
+    _model.refresh();
   }
 
   Future _saveVipCache() async {
@@ -412,7 +409,14 @@ class PayLogic {
   void _updateRemoveAdState(bool state) {
     if (_model.isPayRemoveAd == state) return;
 
-    _model.updateRemoveAdState(state);
+    _model.isPayRemoveAd = state;
+
+    _model.adMobModel.logic.updatePayState();
+
+    AdManager.instance.updateRemoveAdState(state);
+    _model.adModel.logic.updateHomeAd();
+
+    _model.refresh();
   }
 
   Future _saveRemoveAdCache() async {
@@ -501,8 +505,7 @@ class PayLogic {
 
     if (!state) {
       //查询失败，没有登录
-      showToast(
-          Platform.isIOS ? S.of(_model.context).query_store_error_ios : S.of(_model.context).query_store_error_android);
+      showToast(Platform.isIOS ? S.of(_model.context).query_store_error_ios : S.of(_model.context).query_store_error_android);
 
       debugPrint('查询失败，没有登录');
 
@@ -528,7 +531,7 @@ class PayLogic {
       debugPrint('更新商店状态');
 
       _timer?.cancel();
-      _timer = Timer(Duration(seconds: 2), () => init());
+      _timer = Timer(Duration(seconds: 2), () => getPayData());
     }
   }
 
