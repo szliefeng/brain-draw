@@ -148,9 +148,9 @@ class PageConfig {
     eventBus.fire(HomeEvent(EVENT_HOME_MAIN_LINE));
   }
 
-  void popToHomeMainLineStory(BuildContext context) {
+  void popToHomeMainLineStory(BuildContext context, {int index = 0}) {
     popToHome(context);
-    eventBus.fire(HomeEvent(EVENT_HOME_MAIN_LINE_STORY));
+    eventBus.fire(HomeEvent(EVENT_HOME_MAIN_LINE_STORY, data: index));
   }
 
   void popToHomeBall(BuildContext context) {

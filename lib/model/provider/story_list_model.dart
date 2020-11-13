@@ -11,6 +11,8 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class StoryListModel extends ChangeNotifier {
   int _customPass = 0;
@@ -22,6 +24,8 @@ class StoryListModel extends ChangeNotifier {
   StoryDbProvider _provider;
 
   List<StoryDbProvider> _storyList;
+
+  ScrollController controller;
 
   StoryListModel(this._context);
 
@@ -70,5 +74,13 @@ class StoryListModel extends ChangeNotifier {
         PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
       }
     }
+  }
+
+  void setScrollController(ScrollController controller) {
+    this.controller = controller;
+  }
+
+  void scrollToIndex(int index) {
+    controller?.jumpTo((280.tws_1_5 + 50.w) * index);
   }
 }
