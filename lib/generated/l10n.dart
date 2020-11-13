@@ -2104,6 +2104,16 @@ class S {
       args: [],
     );
   }
+
+  /// `unknown`
+  String get tab_lock_unknown {
+    return Intl.message(
+      'unknown',
+      name: 'tab_lock_unknown',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

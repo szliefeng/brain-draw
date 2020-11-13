@@ -230,6 +230,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "story" : MessageLookupByLibrary.simpleMessage("story"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("Story mode"),
     "successfully" : MessageLookupByLibrary.simpleMessage("Successfully saved!"),
+    "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("unknown"),
     "task" : MessageLookupByLibrary.simpleMessage("TASK"),
     "terms" : MessageLookupByLibrary.simpleMessage("Terms of Service"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Thank you for your choice, we have received your suggestion"),

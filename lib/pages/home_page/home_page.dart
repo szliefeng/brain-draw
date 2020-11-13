@@ -2,6 +2,7 @@ import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
@@ -46,6 +47,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     Provider.of<HomeModel>(context, listen: false).setContext(context);
     Provider.of<PetModel>(context, listen: false).setContext(context);
     Provider.of<SettingsToolModel>(context, listen: false).setContext(context);
+    Provider.of<LockModeModel>(context, listen: false).setContext(context);
 
     return WillPopScope(
       child: DoubleBackToCloseApp(

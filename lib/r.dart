@@ -149,6 +149,8 @@ class R {
   static final String assetsImagesHomeBrainDraw = 'assets/images/home_brain_draw.png';
   /// ![](http://127.0.0.1:1080/assets/images/sign_in_stay_bg.png)
   static final String assetsImagesSignInStayBg = 'assets/images/sign_in_stay_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/tab_home_lock.png)
+  static final String assetsImagesTabHomeLock = 'assets/images/tab_home_lock.png';
   /// ![](http://127.0.0.1:1080/assets/images/img_area_not_limit.png)
   static final String assetsImagesImgAreaNotLimit = 'assets/images/img_area_not_limit.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_musice_on.png)

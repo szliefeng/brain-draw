@@ -142,6 +142,16 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
         GameProfileBean(['meat','bread','potato','steak'],"princess_meat","assets/story/princess_meat_normal.png",RectScope(57, 128, 176, 176),"assets/story/princess_meat.png",Color(0xffE07070)),
       ]),
 
+  GameStoryBean(title: "help_little_sister",startTitle: "sister_start",endTitle: "sister_end", isStoryOver: false,
+      profileList: [
+        GameProfileBean(["scissors"],"sister_scissors","assets/story/sister_scissors_normal.png",RectScope(68, 203, 180, 180),"assets/story/sister_scissors.png",Color(0xffF0504D)),
+        GameProfileBean(["axe"],"sister_axe","assets/story/sister_axe_normal.png",RectScope(173, 173, 176, 176),"assets/story/sister_axe.png",Color(0xffD6AC82)),
+        GameProfileBean(["light bulb"],"sister_light_bulb","assets/story/sister_light_bulb_normal.png",RectScope(45, 108, 180, 180),"assets/story/sister_light_bulb.png",Color(0xffFFEB00),rangeTextColor: Colors.black,tfResultCount: 10),
+        GameProfileBean(["ladder"],"sister_ladder","assets/story/sister_ladder_normal.png",RectScope(102, 97, 254, 254),"assets/story/sister_ladder.png",Color(0xff946441)),
+        GameProfileBean(["wooden stick","baseball bat","marker"],"sister_wooden_stick","assets/story/sister_wooden_stick_normal.png",RectScope(59, 142, 176, 176),"assets/story/sister_wooden_stick.png",Color(0xff916B52)),
+        GameProfileBean(["bone","dumbbell","pillow","whale","crocodile"],"sister_bone","assets/story/sister_bone_normal.png",RectScope(122, 188, 176, 176),"assets/story/sister_bone.png",Color(0xffFFF395),rangeTextColor: Colors.black),
+      ]),
+
   GameStoryBean(title: "person_life",startTitle: "life_start",endTitle: "life_end", isStoryOver: true,
       profileList: [
         GameProfileBean(["bottle", 'candle','marker',"birthday cake","cake"],"life_bottle","assets/story/life_bottle_normal.png",RectScope(53, 78, 254, 254),"assets/story/life_bottle.png",Color(0xffF8EDD9),rangeTextColor: Colors.black,tfResultCount : 10 ,tfThreshold: 0.001),
@@ -154,16 +164,6 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
         GameProfileBean(["family","yoga"],"life_family","assets/story/life_family_normal.png",RectScope(53,114, 255, 255),"assets/story/life_family.png",Color(0xffFFE4E0),rangeTextColor: Colors.black,tfResultCount: 10),
         GameProfileBean(["wheelchair","tractor","toilet"],"life_wheelchair","assets/story/life_wheelchair_normal.png",RectScope(145, 210, 176, 176),"assets/story/life_wheelchair.png",Color(0xffCCE4EC),rangeTextColor: Colors.black),
         GameProfileBean(["alarm clock"],"life_alarm_clock","assets/story/life_alarm_clock_normal.png",RectScope(173, 96, 176, 176),"assets/story/life_alarm_clock.png",Color(0xffF0504D)),
-      ]),
-
-  GameStoryBean(title: "help_little_sister",startTitle: "sister_start",endTitle: "sister_end", isStoryOver: false,
-      profileList: [
-        GameProfileBean(["scissors"],"sister_scissors","assets/story/sister_scissors_normal.png",RectScope(68, 203, 180, 180),"assets/story/sister_scissors.png",Color(0xffF0504D)),
-        GameProfileBean(["axe"],"sister_axe","assets/story/sister_axe_normal.png",RectScope(173, 173, 176, 176),"assets/story/sister_axe.png",Color(0xffD6AC82)),
-        GameProfileBean(["light bulb"],"sister_light_bulb","assets/story/sister_light_bulb_normal.png",RectScope(45, 108, 180, 180),"assets/story/sister_light_bulb.png",Color(0xffFFEB00),rangeTextColor: Colors.black,tfResultCount: 10),
-        GameProfileBean(["ladder"],"sister_ladder","assets/story/sister_ladder_normal.png",RectScope(102, 97, 254, 254),"assets/story/sister_ladder.png",Color(0xff946441)),
-        GameProfileBean(["wooden stick","baseball bat","marker"],"sister_wooden_stick","assets/story/sister_wooden_stick_normal.png",RectScope(59, 142, 176, 176),"assets/story/sister_wooden_stick.png",Color(0xff916B52)),
-        GameProfileBean(["bone","dumbbell","pillow","whale","crocodile"],"sister_bone","assets/story/sister_bone_normal.png",RectScope(122, 188, 176, 176),"assets/story/sister_bone.png",Color(0xffFFF395),rangeTextColor: Colors.black),
       ]),
 
   GameStoryBean(

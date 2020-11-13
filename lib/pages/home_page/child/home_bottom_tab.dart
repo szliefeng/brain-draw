@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/r.dart';
@@ -29,8 +30,14 @@ class HomeBottomTab extends StatelessWidget {
                   children: <Widget>[
                     _FirstTab(),
                     _TabMainLine(),
-                    _TabDetective(),
-                    _TabBall(),
+                    _TabLockStatus(
+                      lockKey: LOCK_DETECTIVE,
+                      child: _TabDetective(),
+                    ),
+                    _TabLockStatus(
+                      lockKey: LOCK_BALL,
+                      child: _TabBall(),
+                    ),
                   ],
                 ),
                 Positioned(
@@ -133,19 +140,46 @@ class _TabBall extends StatelessWidget {
   }
 }
 
+class _TabLockStatus extends StatelessWidget {
+  final String lockKey;
+  final Widget child;
+
+  _TabLockStatus({@required this.lockKey, @required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Selector<LockModeModel, bool>(
+      builder: (_, status, __) => status ? child : _TabLock(),
+      selector: (_, model) => model.lockModeMap[lockKey].status,
+    );
+  }
+}
+
+class _TabLock extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return _TabItem(
+      image: R.assetsImagesTabHomeLock,
+      text: S.of(context).tab_lock_unknown,
+      enable: false,
+    );
+  }
+}
+
 class _TabItem extends StatelessWidget {
   final String image;
   final String text;
   final int page;
+  final bool enable;
 
-  _TabItem({this.image, this.text, this.page, Key key}) : super(key: ValueKey(image));
+  _TabItem({this.image, this.text, this.page, this.enable = true});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
-      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onChangePage(page),
+      onTap: !enable ? null : () => Provider.of<HomeModel>(context, listen: false).logic.onChangePage(page),
       child: Container(
         width: 72.w,
         height: 69.w,

@@ -20,6 +20,7 @@ import 'package:bestBrain/model/provider/internal_ad_model.dart';
 import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
+import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
@@ -63,6 +64,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => PetModel()),
         ChangeNotifierProvider(create: (_) => PlayerModel()),
         ChangeNotifierProvider(create: (_) => SettingsToolModel()),
+        ChangeNotifierProvider(create: (_) => LockModeModel()),
       ],
       child: child,
     );
