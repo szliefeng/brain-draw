@@ -183,4 +183,79 @@ class NotificationConfig {
       }
     );
   }
+
+  void showUnlockHelpLitterSister(BuildContext context) {
+    showUnlockModeNotification(
+      context,
+      umengKey: 'unlock_help_litter_sister',
+      bgImage: R.assetsImagesIcNotificationUnlockHelpLitterSister,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).help_litter_sister,
+      onTapNotification: (ctx, index){
+        if(index == 1){
+          showToast('no');
+        }
+      }
+    );
+  }
+
+  void showUnlockPersonLife(BuildContext context) {
+    showUnlockModeNotification(
+      context,
+      umengKey: 'unlock_person_life',
+      bgImage: R.assetsImagesIcNotificationUnlockPersonLife,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).person_life,
+      onTapNotification: (ctx, index){
+        if(index == 1){
+          showToast('no');
+        }
+      }
+    );
+  }
+
+  void showUnlockEscapeFromTheCastle(BuildContext context) {
+    showUnlockModeNotification(
+      context,
+      umengKey: 'unlock_escape_from_the_castle',
+      bgImage: R.assetsImagesIcNotificationUnlockEscapeFromTheCastle,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).escape_from_the_castle,
+      onTapNotification: (ctx, index){
+        if(index == 1){
+          showToast('no');
+        }
+      }
+    );
+  }
+
+  void showUnlockDetective(BuildContext context) {
+    showUnlockModeNotification(
+      context,
+      umengKey: 'unlock_detective',
+      bgImage: R.assetsImagesIcNotificationUnlockDetective,
+      modeName: S.of(context).special_gameplay,
+      name: S.of(context).detective,
+      onTapNotification: (ctx, index){
+        if(index == 1){
+          showToast('no');
+        }
+      }
+    );
+  }
+
+  void showUnlockBall(BuildContext context) {
+    showUnlockModeNotification(
+      context,
+      umengKey: 'unlock_ball',
+      bgImage: R.assetsImagesIcNotificationUnlockBall,
+      modeName: S.of(context).special_gameplay,
+      name: S.of(context).ball,
+      onTapNotification: (ctx, index){
+        if(index == 1){
+          showToast('no');
+        }
+      }
+    );
+  }
 }

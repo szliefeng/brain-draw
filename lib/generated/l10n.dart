@@ -2165,10 +2165,10 @@ class S {
     );
   }
 
-  /// `Rescue Princess`
+  /// `Rescue princess`
   String get rescue_princess {
     return Intl.message(
-      'Rescue Princess',
+      'Rescue princess',
       name: 'rescue_princess',
       desc: '',
       args: [],
