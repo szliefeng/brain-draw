@@ -15,7 +15,7 @@ Future showScaleReboundDialog({
     alignment: alignment,
     animType: DialogAnimType.scaleReverseFade,
     curve: const ElasticOutCurve(1.2),
-    transitionDuration: const Duration(milliseconds: 400),
+    transitionDuration: const Duration(milliseconds: 500),
     reverseTransitionDuration: const Duration(milliseconds: 200),
     builder: builder,
   );

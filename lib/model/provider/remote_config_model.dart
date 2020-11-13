@@ -131,7 +131,7 @@ class RemoteConfigModel extends ChangeNotifier {
           spUtil.putInt(SharedPreferencesKeys.noTipLabelCount, count + 1);
 
           isShowLabel = true;
-          _rewardCount = _getRewardCount(count) * 100;
+          _rewardCount = _getRewardCount(count);
           debugPrint("show label --> $_rewardCount");
           notifyListeners();
 
@@ -148,11 +148,11 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int _getRewardCount(int count) {
     if (count == 0) {
-      return 1;
+      return 120;
     } else if (count == 1) {
-      return 2;
+      return 150;
     } else {
-      return _random.nextInt(2) + 1;
+      return _random.nextInt(2) == 0 ? 120 : 150;
     }
   }
 

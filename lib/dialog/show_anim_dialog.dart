@@ -128,7 +128,7 @@ Widget _getAnim(BuildContext context, Animation<double> animation, Animation<dou
               parent: animation,
               curve: curve,
               reverseCurve: reverseCurve,
-            ).drive(Tween<double>(begin: 0.95, end: 1.0)),
+            ).drive(Tween<double>(begin: 1.2, end: 1.0)),
             child: child,
           ),
         );
