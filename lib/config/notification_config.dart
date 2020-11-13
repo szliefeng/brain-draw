@@ -3,8 +3,11 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/notification/egg_split_notification/egg_split_notification.dart';
 import 'package:bestBrain/notification/normal_notification/normal_notification.dart';
+import 'package:bestBrain/notification/unlock_mode_notification/unlock_mode_notification.dart';
+import 'package:bestBrain/notification/unlock_remind_notification/unlock_remind_notification.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:oktoast/oktoast.dart';
 
 class NotificationConfig {
   factory NotificationConfig() => _getInstance();
@@ -40,7 +43,7 @@ class NotificationConfig {
       umengKey: 'pet',
       image: R.assetsImagesIcNotificationPet,
       text: S.of(context).notification_pets,
-      onTapNotification: (ctx) => PageConfig.instance.popToHomePetEdit(ctx),
+      onTapNotification: (ctx, index) => PageConfig.instance.popToHomePetEdit(ctx),
     );
   }
 
@@ -63,7 +66,7 @@ class NotificationConfig {
       umengMap: {'level': '$level'},
       image: image,
       text: S.of(context).iCanHelpYouAfterBirth,
-      onTapNotification: (ctx) => PageConfig.instance.popToHomePetEditEggRotate(ctx),
+      onTapNotification: (ctx, index) => PageConfig.instance.popToHomePetEditEggRotate(ctx),
     );
   }
 
@@ -73,7 +76,7 @@ class NotificationConfig {
       umengKey: 'tutorial_ball',
       image: R.assetsImagesTutorialBall,
       text: S.of(context).new_mode_challenge,
-      onTapNotification: (ctx) {
+      onTapNotification: (ctx, index) {
         PageConfig.instance.popToHome(ctx);
         PageConfig.instance.popToHomeBall(ctx);
       },
@@ -86,7 +89,7 @@ class NotificationConfig {
       umengKey: 'tutorial_feature',
       image: R.assetsImagesTutorialFeature,
       text: S.of(context).new_mode_challenge,
-      onTapNotification: (ctx) {
+      onTapNotification: (ctx, index) {
         PageConfig.instance.popToHome(ctx);
         PageConfig.instance.popToHomeDetective(ctx);
       },
@@ -99,10 +102,85 @@ class NotificationConfig {
       umengKey: 'tutorial_story',
       image: R.assetsImagesTutorialStory,
       text: S.of(context).new_mode_challenge,
-      onTapNotification: (ctx) {
+      onTapNotification: (ctx, index) {
         PageConfig.instance.popToHome(ctx);
         PageConfig.instance.popToHomeMainLineStory(ctx);
       },
+    );
+  }
+
+  void showRemindRescuePrincess(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_rescue_princess',
+      bgImage: R.assetsImagesIcNotificationRemindRescuePrincess,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).rescue_princess,
+    );
+  }
+
+  void showRemindHelpLitterSister(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_help_litter_sister',
+      bgImage: R.assetsImagesIcNotificationRemindHelpLitterSister,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).help_litter_sister,
+    );
+  }
+
+  void showRemindPersonLife(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_person_life',
+      bgImage: R.assetsImagesIcNotificationRemindPersonLife,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).person_life,
+    );
+  }
+
+  void showRemindEscapeFromTheCastle(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_escape_from_the_castle',
+      bgImage: R.assetsImagesIcNotificationRemindEscapeFromTheCastle,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).escape_from_the_castle,
+    );
+  }
+
+  void showRemindDetective(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_detective',
+      bgImage: R.assetsImagesIcNotificationRemindDetective,
+      modeName: S.of(context).special_gameplay,
+      name: S.of(context).detective,
+    );
+  }
+
+  void showRemindBall(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_ball',
+      bgImage: R.assetsImagesIcNotificationRemindBall,
+      modeName: S.of(context).special_gameplay,
+      name: S.of(context).ball,
+    );
+  }
+
+  void showUnlockRescuePrincess(BuildContext context) {
+    showUnlockModeNotification(
+      context,
+      umengKey: 'unlock_rescue_princess',
+      bgImage: R.assetsImagesIcNotificationUnlockRescuePrincess,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).rescue_princess,
+      onTapNotification: (ctx, index){
+        if(index == 1){
+          showToast('no');
+        }
+      }
     );
   }
 }

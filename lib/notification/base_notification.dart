@@ -4,14 +4,14 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/material.dart';
 
-typedef OnTapNotification = void Function(BuildContext context);
-typedef NotificationBuilder = Widget Function(BuildContext context, Widget onTapWidget);
+typedef OnTapNotification = void Function(BuildContext context, int index);
+typedef NotificationBuilder = Widget Function(BuildContext context, List<Widget> onTapWidgetList);
 
 void showNotification(
   BuildContext context, {
   @required String umengKey,
   @required Map<String, String> umengMap,
-  @required Widget onTapChild,
+  @required List<Widget> onTapChildList,
   @required NotificationBuilder builder,
   @required OnTapNotification onTapNotification,
   Duration duration = const Duration(seconds: 5),
@@ -24,11 +24,11 @@ void showNotification(
     builder: (_) => Align(
       alignment: Alignment.topCenter,
       child: _NotificationAnim(
-        onTapChild: onTapChild,
+        onTapChildList: onTapChildList,
         builder: builder,
-        onTapNotification: (ctx) {
+        onTapNotification: (ctx, index) {
           if (umengKey != null) umengEvent(name: 'notification_$umengKey\_click', map: umengMap);
-          onTapNotification?.call(ctx);
+          onTapNotification?.call(ctx, index);
         },
         onDismiss: () => _overlayEntry?.remove(),
         duration: duration,
@@ -40,14 +40,14 @@ void showNotification(
 }
 
 class _NotificationAnim extends StatefulWidget {
-  final Widget onTapChild;
+  final List<Widget> onTapChildList;
   final NotificationBuilder builder;
   final OnTapNotification onTapNotification;
   final VoidCallback onDismiss;
   final Duration duration;
 
   _NotificationAnim({
-    @required this.onTapChild,
+    @required this.onTapChildList,
     @required this.builder,
     this.onTapNotification,
     this.onDismiss,
@@ -75,7 +75,7 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
       }
     });
 
-    _timer = Timer(widget.duration, () => _controller.reverse());
+    if(widget.duration > Duration.zero) _timer = Timer(widget.duration, () => _controller.reverse());
 
     _controller.forward();
   }
@@ -94,20 +94,31 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
 
   @override
   Widget build(BuildContext context) {
+    int index = 0;
+
     return SlideTransition(
       position: _animation,
       child: widget.builder(
         context,
-        InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          onTap: () {
-            FeedbackUtil.click();
-            _onDismiss();
-            widget.onTapNotification?.call(context);
+        widget.onTapChildList?.map(
+          (e) {
+            var _index = index;
+            index++;
+
+            debugPrint('_index: $_index');
+
+            return InkWell(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              onTap: () {
+                FeedbackUtil.click();
+                _onDismiss();
+                widget.onTapNotification?.call(context, _index);
+              },
+              child: widget.onTapChildList[_index],
+            );
           },
-          child: widget.onTapChild,
-        ),
+        )?.toList(),
       ),
     );
   }

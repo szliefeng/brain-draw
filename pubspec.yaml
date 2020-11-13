@@ -114,6 +114,7 @@ flutter:
     - assets/images/brush_1.png
     - assets/images/tab_home_egg_true.png
     - assets/images/tab_home_egg_false.png
+    - assets/images/ic_notification_no.png
     - assets/images/brush_equipment_pic.png
     - assets/images/tutorial_story_yes_bg.png
     - assets/images/tab_home_pet_false.png
@@ -124,13 +125,16 @@ flutter:
     - assets/images/ic_light_convert_coin_coin.png
     - assets/images/reward_bag.png
     - assets/images/game_setting_cartoon_on.png
+    - assets/images/ic_notification_unlock_person_life.png
     - assets/images/sign_in_7_day_ban_bg.png
     - assets/images/detective_try_again.png
     - assets/images/ic_pet_hat_2.png
     - assets/images/pet_face_def.png
     - assets/images/home_center_top_bar_pen.png
     - assets/images/pet_pot_fore_5.png
+    - assets/images/ic_notification_remind_escape_from_the_castle.png
     - assets/images/brush_2.png
+    - assets/images/ic_notification_unlock_rescue_princess.png
     - assets/images/game_back.png
     - assets/images/pet_clothes_4.png
     - assets/images/game_top_bar_life_progress.png
@@ -181,6 +185,7 @@ flutter:
     - assets/images/pet_clothes_2.png
     - assets/images/ic_pet_glasses_2.png
     - assets/images/ic_area_not_limit.png
+    - assets/images/ic_notification_unlock_ball.png
     - assets/images/brush_5.png
     - assets/images/home_brain_draw.png
     - assets/images/sign_in_stay_bg.png
@@ -193,10 +198,12 @@ flutter:
     - assets/images/pet_pot_fore_2.png
     - assets/images/pet_pot_1.png
     - assets/images/img_hat.png
+    - assets/images/ic_notification_remind_detective.png
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
     - assets/images/game_add_hint.png
     - assets/images/img_clothes.png
+    - assets/images/ic_notification_unlock_help_litter_sister.png
     - assets/images/pass_all_dialog_bg.png
     - assets/images/remove_ad_bg.png
     - assets/images/ic_pet_bubble.png
@@ -210,6 +217,7 @@ flutter:
     - assets/images/setting_language_bg_pic.png
     - assets/images/ic_game_pet_pot_fore_def.png
     - assets/images/ic_hat.png
+    - assets/images/ic_notification_remind_rescue_princess.png
     - assets/images/game_share.png
     - assets/images/store_buy.png
     - assets/images/pet_arm_4.png
@@ -238,6 +246,7 @@ flutter:
     - assets/images/reward_label_bg.png
     - assets/images/pet_hat_8.png
     - assets/images/game_complete_under_development.png
+    - assets/images/ic_notification_remind_help_litter_sister.png
     - assets/images/pet_pot_4.png
     - assets/images/ic_notification_egg_split2.png
     - assets/images/mode_select_alpaca.png
@@ -261,6 +270,7 @@ flutter:
     - assets/images/ic_pet_clothes_2.png
     - assets/images/pet_glasses_2.png
     - assets/images/pet_glasses_3.png
+    - assets/images/ic_notification_unlock_detective.png
     - assets/images/ic_pet_clothes_3.png
     - assets/images/ic_coin_normal_bg.png
     - assets/images/pet_hat_7.png
@@ -275,6 +285,7 @@ flutter:
     - assets/images/ic_pet_clothes_1.png
     - assets/images/pet_glasses_1.png
     - assets/images/ic_question_mark.png
+    - assets/images/ic_notification_yes.png
     - assets/images/setting_vibration_on.png
     - assets/images/tutorial_hand.png
     - assets/images/game_timing_mode_end_bg.png
@@ -370,6 +381,7 @@ flutter:
     - assets/images/pet_face_2.png
     - assets/images/story_end_select_green_bg.png
     - assets/images/share_app_icon.png
+    - assets/images/ic_notification_remind_person_life.png
     - assets/images/ic_pet_hat_8.png
     - assets/images/sign_in_success_return.png
     - assets/images/skip_dialog_skip_bg.png
@@ -377,6 +389,7 @@ flutter:
     - assets/images/reward_light.png
     - assets/images/ic_pet_pot_2.png
     - assets/images/game_setting_music_on.png
+    - assets/images/ic_notification_remind_ball.png
     - assets/images/hand_left.png
     - assets/images/brush_video_pic.png
     - assets/images/home_ball_list_go_bg.png
@@ -385,6 +398,7 @@ flutter:
     - assets/images/people_mask.png
     - assets/images/ic_pet_pot_3.png
     - assets/images/ic_notification_next.png
+    - assets/images/ic_notification_unlock_escape_from_the_castle.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
     - assets/images/store_light_bulb.png

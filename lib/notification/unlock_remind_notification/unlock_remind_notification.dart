@@ -1,0 +1,72 @@
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/notification/base_notification.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
+import 'package:native_color/native_color.dart';
+
+void showUnlockRemindNotification(
+  BuildContext context, {
+  @required String umengKey,
+  Map<String, String> umengMap,
+  @required String bgImage,
+  @required String modeName,
+  @required String name,
+  Duration duration = const Duration(seconds: 5),
+}) {
+  showNotification(
+    context,
+    umengKey: umengKey,
+    umengMap: umengMap,
+    onTapChildList: [],
+    builder: (_, onTapChildList) => UnlockRemindNotification(
+      bgImage: bgImage,
+      modeName: modeName,
+      name: name,
+    ),
+    onTapNotification: null,
+    duration: duration,
+  );
+}
+
+class UnlockRemindNotification extends StatelessWidget {
+  final String bgImage;
+  final String modeName;
+  final String name;
+
+  UnlockRemindNotification({
+    @required this.bgImage,
+    @required this.modeName,
+    @required this.name,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Container(
+        width: 360.w,
+        height: 87.w,
+        decoration: BoxDecoration(
+          image: DecorationImage(image: AssetImage(bgImage)),
+        ),
+        padding: EdgeInsets.only(left: 100.w, right: 30.w, top: 17.w),
+        child: Container(
+          alignment: Alignment.center,
+          child: RichText(
+            text: TextSpan(
+              children: [
+                TextSpan(text: modeName),
+                TextSpan(text: ': '),
+                TextSpan(text: name),
+                TextSpan(text: ', '),
+                TextSpan(text: S.of(context).there_are),
+                TextSpan(text: S.of(context).five_levels, style: TextStyle(color: HexColor('#F0504D'))),
+                TextSpan(text: S.of(context).to_unlock),
+              ],
+              style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
