@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
 
 class GameLevelTitleModel extends ChangeNotifier {
   BuildContext context;
@@ -46,9 +48,19 @@ class GameLevelTitleModel extends ChangeNotifier {
   void answerCorrectRangeError() {
     ///表示答案正确范围错误
     currentTipText = S.of(context).correctButWrongLocation;
+    _clearPaintBoard();
+
     notifyListeners();
 
     _delayHideLevelTip();
+  }
+
+  ///清除画板
+  void _clearPaintBoard(){
+    var strokeNum = Provider.of<GameDrawTipModel>(context,listen: false).drawStrokeNum;
+    if(strokeNum % 6 == 0){
+      currentTipText = S.of(context).iDontUnderstandPleaseClearIt;
+    }
   }
 
   ///答案错误
@@ -63,6 +75,7 @@ class GameLevelTitleModel extends ChangeNotifier {
         currentTipText = GameHelper.getErrorHitText2(result, allResult, gameModel, this, context);
       }
     }
+    _clearPaintBoard();
     notifyListeners();
 
     _delayHideLevelTip();
