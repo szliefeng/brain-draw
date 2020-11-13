@@ -10,6 +10,8 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class StoryListModel extends ChangeNotifier {
   int _customPass = 0;
@@ -77,7 +79,7 @@ class StoryListModel extends ChangeNotifier {
     this.controller = controller;
   }
 
-  void scrollToIndex(int index){
-    showToast('滑到$index');
+  void scrollToIndex(int index) {
+    controller?.jumpTo((280.tws_1_5 + 50.w) * index);
   }
 }
