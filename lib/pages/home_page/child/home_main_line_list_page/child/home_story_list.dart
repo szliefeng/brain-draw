@@ -21,10 +21,23 @@ class HomeStoryList extends StatefulWidget {
 }
 
 class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
+  ScrollController _controller;
+  StoryListModel _model;
+
   @override
   void initState() {
     super.initState();
     umengEvent(name: "enter_home_story_list");
+
+    _controller = ScrollController();
+    _model = Provider.of<StoryListModel>(context, listen: false)..setScrollController(_controller);
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    _model.setScrollController(null);
+    super.dispose();
   }
 
   @override
@@ -38,7 +51,7 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
 
     return Consumer<StoryListModel>(
         builder: (context, model, child) => Container(
-          width: 360.tws_1_5,
+              width: 360.tws_1_5,
               child: NotificationListener<ScrollNotification>(
                 onNotification: (scrollNotification) {
                   if (scrollNotification.runtimeType == ScrollUpdateNotification) {
@@ -60,6 +73,7 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
                   child: ListView.builder(
                     itemCount: gameStoryList.length,
                     physics: ClampingScrollPhysics(),
+                    controller: _controller,
                     padding: EdgeInsets.only(top: 10.w, left: 29.w, right: 29.w, bottom: 30.w),
                     itemBuilder: (context, index) => InkWell(
                         splashColor: Colors.transparent,

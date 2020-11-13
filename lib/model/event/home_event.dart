@@ -8,6 +8,7 @@ const int EVENT_HOME_DETECTIVE = 6;
 
 class HomeEvent {
   int id;
+  dynamic data;
 
-  HomeEvent(this.id);
+  HomeEvent(this.id, {this.data});
 }

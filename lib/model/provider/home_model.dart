@@ -2,6 +2,7 @@ import 'package:bestBrain/model/logic/home_logic.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
+import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -20,6 +21,8 @@ class HomeModel extends ChangeNotifier {
   HomeMainLineListModel homeMainLineListModel;
 
   PlayerModel playerModel;
+
+  StoryListModel storyListModel;
 
   bool isPetEditPage = false;
 
@@ -45,6 +48,7 @@ class HomeModel extends ChangeNotifier {
       this.globalModel = Provider.of<GlobalModel>(context, listen: false);
       this.homeMainLineListModel = Provider.of<HomeMainLineListModel>(context, listen: false);
       this.playerModel = Provider.of<PlayerModel>(context, listen: false);
+      this.storyListModel = Provider.of<StoryListModel>(context, listen: false);
 
       logic.autoTask();
       logic.initEventBus();

@@ -9,6 +9,7 @@ import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
+import 'package:oktoast/oktoast.dart';
 
 class StoryListModel extends ChangeNotifier {
   int _customPass = 0;
@@ -20,6 +21,8 @@ class StoryListModel extends ChangeNotifier {
   StoryDbProvider _provider;
 
   List<StoryDbProvider> _storyList;
+
+  ScrollController controller;
 
   StoryListModel(this._context);
 
@@ -68,5 +71,13 @@ class StoryListModel extends ChangeNotifier {
     } else {
       PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
     }
+  }
+
+  void setScrollController(ScrollController controller) {
+    this.controller = controller;
+  }
+
+  void scrollToIndex(int index){
+    showToast('滑到$index');
   }
 }

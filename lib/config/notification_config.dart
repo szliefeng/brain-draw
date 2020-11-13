@@ -178,7 +178,7 @@ class NotificationConfig {
       name: S.of(context).rescue_princess,
       onTapNotification: (ctx, index) {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context);
+          PageConfig.instance.popToHomeMainLineStory(context, index: 0);
         } else if (index == 1) {
           showToast('no');
         }
@@ -195,7 +195,7 @@ class NotificationConfig {
       name: S.of(context).help_litter_sister,
       onTapNotification: (ctx, index) {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context);
+          PageConfig.instance.popToHomeMainLineStory(context, index: 1);
         } else if (index == 1) {
           showToast('no');
         }
@@ -212,7 +212,7 @@ class NotificationConfig {
       name: S.of(context).person_life,
       onTapNotification: (ctx, index) {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context);
+          PageConfig.instance.popToHomeMainLineStory(context, index: 2);
         } else if (index == 1) {
           showToast('no');
         }
@@ -229,7 +229,7 @@ class NotificationConfig {
       name: S.of(context).escape_from_the_castle,
       onTapNotification: (ctx, index) {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context);
+          PageConfig.instance.popToHomeMainLineStory(context, index: 3);
         } else if (index == 1) {
           showToast('no');
         }

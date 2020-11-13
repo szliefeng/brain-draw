@@ -53,6 +53,7 @@ class HomeLogic {
         case EVENT_HOME_MAIN_LINE_STORY:
           _model.page = PAGE_MAIN_LINE;
           _model.homeMainLineListModel.logic.updatePage(1);
+          if (event.data != null) _model.storyListModel.scrollToIndex(event.data);
           _exitPet();
           _model.refresh();
           break;
