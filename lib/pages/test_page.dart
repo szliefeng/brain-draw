@@ -148,15 +148,9 @@ class _TestPageState extends State<TestPage> {
                   ),
                   RaisedButton(
                     onPressed: () async {
-                      showRewardSuccessDialog(context, coin: 100, type: TYPE_GAME);
+                      showRewardSuccessDialog(context, light: 2, type: TYPE_GAME);
                     },
-                    child: Text("showRewardSuccessDialog  coin: 100 type_game"),
-                  ),
-                  RaisedButton(
-                    onPressed: () async {
-                      showRewardSuccessDialog(context, light: 1);
-                    },
-                    child: Text("showRewardSuccessDialog  light: 1"),
+                    child: Text("showRewardSuccessDialog  light: 2 type_game"),
                   ),
                   Divider(),
                   RaisedButton(

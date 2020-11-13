@@ -2,7 +2,7 @@ import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/common_top_bar.dart';
-import 'package:bestBrain/widgets/game_coin_num_widget.dart';
+import 'package:bestBrain/widgets/game_light_num_widget.dart';
 import 'package:bestBrain/widgets/reward_light_coin_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
@@ -62,7 +62,7 @@ class _GameTopBar extends StatelessWidget {
       height: 66.w,
       alignment: Alignment(1, -0.55),
       padding: EdgeInsets.only(right: 14.w),
-      child: GameCoinNumWidget(isClick: true),
+      child: GameLightNumWidget(isClick: false),
     );
   }
 }
