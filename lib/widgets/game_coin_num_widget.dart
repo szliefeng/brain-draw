@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -19,43 +20,43 @@ class GameCoinNumWidget extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: () {
         if (isClick) {
+          if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
+            return;
+          }
           umengEvent(name: "game_click_store");
           FeedbackUtil.click();
           Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
           PageConfig.instance.startStorePage(context);
         }
       },
-      child: Padding(
-        padding: EdgeInsets.only(right: 14.w),
-        child: Container(
-          width: 45.w,
-          height: 44.w,
-          child: Stack(
-            children: [
-              Align(
-                alignment: Alignment.bottomLeft,
-                child: Image.asset(R.assetsImagesStoreCoinPic, width: 42.w, height: 42.w),
-              ),
-              Align(
-                alignment: Alignment.topRight,
-                child: Container(
-                  width: 29.w,
-                  height: 15.w,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
-                  child: Selector<PlayerModel, int>(
-                    builder: (_, light, child) => Text(
-                      "$light",
-                      textAlign: TextAlign.center,
-                      softWrap: true,
-                      style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.black),
-                    ),
-                    selector: (_, model) => model.coin,
+      child: Container(
+        width: 45.w,
+        height: 44.w,
+        child: Stack(
+          children: [
+            Align(
+              alignment: Alignment.bottomLeft,
+              child: Image.asset(R.assetsImagesStoreCoinPic, width: 42.w, height: 42.w),
+            ),
+            Align(
+              alignment: Alignment.topRight,
+              child: Container(
+                width: 29.w,
+                height: 15.w,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
+                child: Selector<PlayerModel, int>(
+                  builder: (_, light, child) => Text(
+                    "$light",
+                    textAlign: TextAlign.center,
+                    softWrap: true,
+                    style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.black),
                   ),
+                  selector: (_, model) => model.coin,
                 ),
-              )
-            ],
-          ),
+              ),
+            )
+          ],
         ),
       ),
     );
