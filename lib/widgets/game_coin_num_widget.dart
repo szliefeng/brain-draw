@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -19,6 +20,9 @@ class GameCoinNumWidget extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: () {
         if (isClick) {
+          if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
+            return;
+          }
           umengEvent(name: "game_click_store");
           FeedbackUtil.click();
           Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
