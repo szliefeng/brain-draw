@@ -287,7 +287,7 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["lighthouse",],"lighthouse","assets/animations/lighthouse_normal.png",RectScope(105, 30, 255, 255),"assets/answers/lighthouse.png",Color(0xffFFE180),rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["magnifier","frying pan"],"magnifier","assets/animations/magnifier_normal.png",RectScope(100, 168, 176, 176),"assets/answers/magnifier.png",Color(0xffDE6262)),
   GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true),
-  GameProfileBean(["snorkel",],"snorkel","assets/animations/snorkel_normal.png",RectScope(149, 83, 176, 176),"assets/answers/snorkel.png",Color(0xff9EE5C4),rangeTextColor: Colors.black,isScopeDetection: true),
+  GameProfileBean(["snorkel","line"],"snorkel","assets/animations/snorkel_normal.png",RectScope(149, 83, 176, 176),"assets/answers/snorkel.png",Color(0xff9EE5C4),rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["telescope","circle"],"telescope","assets/animations/telescope_normal.png",RectScope(91, 81, 246, 246),"assets/answers/telescope.png",Color(0xff444D54)),
   GameProfileBean(["hook","ear","leg","nose"],"hook","assets/animations/hook_normal.png",RectScope(98, 85, 176, 176),"assets/answers/hook.png",Color(0xff96B6D6),rangeTextColor: Colors.black),
   GameProfileBean(["balance beam","line"],"balance_beam","assets/animations/balance_beam_normal.png",RectScope(58, 96, 246, 246),"assets/answers/balance_beam.png",Color(0xffBA4545),isDrawPointDown: false,tfThreshold: 0.15),
