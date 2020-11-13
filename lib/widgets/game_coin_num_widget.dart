@@ -6,6 +6,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class GameCoinNumWidget extends StatelessWidget {
   final bool isClick;
@@ -24,37 +25,34 @@ class GameCoinNumWidget extends StatelessWidget {
           PageConfig.instance.startStorePage(context);
         }
       },
-      child: Padding(
-        padding: EdgeInsets.only(right: 14),
-        child: Container(
-          width: 45,
-          height: 44,
-          child: Stack(
-            children: [
-              Align(
-                alignment: Alignment.bottomLeft,
-                child: Image.asset(R.assetsImagesStoreCoinPic, width: 42, height: 42),
-              ),
-              Align(
-                alignment: Alignment.topRight,
-                child: Container(
-                  width: 29,
-                  height: 15,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
-                  child: Selector<PlayerModel, int>(
-                    builder: (_, light, child) => Text(
-                      "$light",
-                      textAlign: TextAlign.center,
-                      softWrap: true,
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
-                    ),
-                    selector: (_, model) => model.coin,
+      child: Container(
+        width: 45.w,
+        height: 44.w,
+        child: Stack(
+          children: [
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Image.asset(R.assetsImagesStoreCoinPic, width: 42.w, height: 42.w),
+            ),
+            Align(
+              alignment: Alignment.topRight,
+              child: Container(
+                width: 29.w,
+                height: 15.w,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
+                child: Selector<PlayerModel, int>(
+                  builder: (_, light, child) => Text(
+                    "$light",
+                    textAlign: TextAlign.center,
+                    softWrap: true,
+                    style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.black),
                   ),
+                  selector: (_, model) => model.coin,
                 ),
-              )
-            ],
-          ),
+              ),
+            )
+          ],
         ),
       ),
     );

@@ -59,8 +59,9 @@ class _GameTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 66,
+      height: 66.w,
       alignment: Alignment(1, -0.55),
+      padding: EdgeInsets.only(right: 14.w),
       child: GameCoinNumWidget(isClick: true),
     );
   }

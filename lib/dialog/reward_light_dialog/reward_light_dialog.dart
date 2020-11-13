@@ -1,19 +1,20 @@
 import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
-import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/game_light_num_widget.dart';
 import 'package:bestBrain/widgets/rebound_scale_anim.dart';
 import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
-Future showRewardLightDialog(BuildContext context, {int count = 2, VoidCallback onNext,bool isHideBag = false}) {
+Future showRewardLightDialog(BuildContext context, {int count = 2, VoidCallback onNext, bool isHideBag = false}) {
   return showAnimDialog(
     context: context,
     routeName: 'dialog_reward_light',
     barrierColor: Colors.black.withOpacity(0.76),
-    builder: (_) => _RewardLightDialog(count, onNext,isHideBag),
+    builder: (_) => _RewardLightDialog(count, onNext, isHideBag),
   );
 }
 
@@ -24,7 +25,7 @@ class _RewardLightDialog extends StatefulWidget {
 
   final bool isHideBag;
 
-  _RewardLightDialog(this.count, this.onNext,this.isHideBag);
+  _RewardLightDialog(this.count, this.onNext, this.isHideBag);
 
   @override
   __RewardLightDialogState createState() => __RewardLightDialogState();
@@ -49,17 +50,12 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
           Align(
             alignment: Alignment.topRight,
             child: Container(
-              height: 66,
-              child: Stack(
-                children: [
-                  Align(
-                    alignment: Alignment(1.0, -0.55),
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 250),
-                      child: _status ? StoreNumWidget() : Container(width: 10, height: 10),
-                    ),
-                  ),
-                ],
+              height: 66.w,
+              alignment: Alignment(1.0, -0.55),
+              padding: EdgeInsets.only(right: 14.w),
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 250),
+                child: _status ? GameLightNumWidget() : Container(width: 10, height: 10),
               ),
             ),
           ),
@@ -85,7 +81,7 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
     return ReboundScaleAnim(
       child: Image.asset(
         R.assetsImagesRewardBag,
-        width: 235,
+        width: 235.w,
       ),
       callback: () {
         setState(() {
@@ -97,15 +93,15 @@ class __RewardLightDialogState extends State<_RewardLightDialog> {
 
   Widget _light() {
     return Container(
-      width: 235,
-      height: 235,
+      width: 235.w,
+      height: 235.w,
       child: RewardLightAnimGroup(
         count: widget.count,
         onUpdate: () => Provider.of<PlayerModel>(context, listen: false).logic.addLight(1),
         onComplete: () {
           Navigator.pop(context);
 
-          if(widget.onNext != null){
+          if (widget.onNext != null) {
             widget.onNext();
             return;
           }

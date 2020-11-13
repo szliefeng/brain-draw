@@ -150,7 +150,7 @@ class StoreWidget extends StatelessWidget {
                       umengEvent(name: "click_store_tip_1");
                       FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
                       Provider.of<PlayerModel>(context, listen: false).logic.addLight(1);
-                      showRewardSuccessDialog(context, light: 1);
+                      showRewardSuccessDialog(context, light: 1, type: TYPE_STORE);
                     }
                   },
                 ),
