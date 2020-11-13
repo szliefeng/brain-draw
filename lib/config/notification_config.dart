@@ -1,3 +1,4 @@
+
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -7,7 +8,6 @@ import 'package:bestBrain/notification/unlock_mode_notification/unlock_mode_noti
 import 'package:bestBrain/notification/unlock_remind_notification/unlock_remind_notification.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:oktoast/oktoast.dart';
 
 class NotificationConfig {
   factory NotificationConfig() => _getInstance();
@@ -169,22 +169,22 @@ class NotificationConfig {
     );
   }
 
-  void showUnlockRescuePrincess(BuildContext context) {
+  void showUnlockRescuePrincess(BuildContext context, {VoidCallback onNext}) {
     showUnlockModeNotification(
-      context,
-      umengKey: 'unlock_rescue_princess',
-      bgImage: R.assetsImagesIcNotificationUnlockRescuePrincess,
-      modeName: S.of(context).story_mode,
-      name: S.of(context).rescue_princess,
-      onTapNotification: (ctx, index){
-        if(index == 1){
-          showToast('no');
+        context,
+        umengKey: 'unlock_rescue_princess',
+        bgImage: R.assetsImagesIcNotificationUnlockRescuePrincess,
+        modeName: S.of(context).story_mode,
+        name: S.of(context).rescue_princess,
+        onTapNotification: (ctx, index){
+          if(index == 1){
+            onNext?.call();
+          }
         }
-      }
     );
   }
 
-  void showUnlockHelpLitterSister(BuildContext context) {
+  void showUnlockHelpLitterSister(BuildContext context,{VoidCallback onNext}) {
     showUnlockModeNotification(
       context,
       umengKey: 'unlock_help_litter_sister',
@@ -193,13 +193,13 @@ class NotificationConfig {
       name: S.of(context).help_litter_sister,
       onTapNotification: (ctx, index){
         if(index == 1){
-          showToast('no');
+          onNext?.call();
         }
       }
     );
   }
 
-  void showUnlockPersonLife(BuildContext context) {
+  void showUnlockPersonLife(BuildContext context,{VoidCallback onNext}) {
     showUnlockModeNotification(
       context,
       umengKey: 'unlock_person_life',
@@ -208,13 +208,13 @@ class NotificationConfig {
       name: S.of(context).person_life,
       onTapNotification: (ctx, index){
         if(index == 1){
-          showToast('no');
+          onNext?.call();
         }
       }
     );
   }
 
-  void showUnlockEscapeFromTheCastle(BuildContext context) {
+  void showUnlockEscapeFromTheCastle(BuildContext context,{VoidCallback onNext}) {
     showUnlockModeNotification(
       context,
       umengKey: 'unlock_escape_from_the_castle',
@@ -223,13 +223,13 @@ class NotificationConfig {
       name: S.of(context).escape_from_the_castle,
       onTapNotification: (ctx, index){
         if(index == 1){
-          showToast('no');
+          onNext?.call();
         }
       }
     );
   }
 
-  void showUnlockDetective(BuildContext context) {
+  void showUnlockDetective(BuildContext context,{VoidCallback onNext}) {
     showUnlockModeNotification(
       context,
       umengKey: 'unlock_detective',
@@ -238,13 +238,13 @@ class NotificationConfig {
       name: S.of(context).detective,
       onTapNotification: (ctx, index){
         if(index == 1){
-          showToast('no');
+          onNext?.call();
         }
       }
     );
   }
 
-  void showUnlockBall(BuildContext context) {
+  void showUnlockBall(BuildContext context,{VoidCallback onNext}) {
     showUnlockModeNotification(
       context,
       umengKey: 'unlock_ball',
@@ -253,7 +253,7 @@ class NotificationConfig {
       name: S.of(context).ball,
       onTapNotification: (ctx, index){
         if(index == 1){
-          showToast('no');
+          onNext?.call();
         }
       }
     );

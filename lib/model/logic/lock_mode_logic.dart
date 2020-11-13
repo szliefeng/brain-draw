@@ -15,18 +15,18 @@ class LockModeLogic {
 
   void initLockModeMap() {
     var _list = [
-      LockModeBean(key: 'remind_' + gameStoryList[0].title, level: 4, showNotification: (ctx) => NotificationConfig.instance.showRemindRescuePrincess(ctx)),
-      LockModeBean(key: gameStoryList[0].title, level: 9, showNotification: (ctx) => NotificationConfig.instance.showUnlockRescuePrincess(ctx)),
-      LockModeBean(key: 'remind_' + gameStoryList[1].title, level: 11, showNotification: (ctx) => NotificationConfig.instance.showRemindHelpLitterSister(ctx)),
-      LockModeBean(key: gameStoryList[1].title, level: 16, showNotification: (ctx) => NotificationConfig.instance.showUnlockHelpLitterSister(ctx)),
-      LockModeBean(key: 'remind_' + gameStoryList[2].title, level: 31, showNotification: (ctx) => NotificationConfig.instance.showRemindPersonLife(ctx)),
-      LockModeBean(key: gameStoryList[2].title, level: 36, showNotification: (ctx) => NotificationConfig.instance.showUnlockPersonLife(ctx)),
-      LockModeBean(key: 'remind_' + gameStoryList[3].title, level: 41, showNotification: (ctx) => NotificationConfig.instance.showRemindEscapeFromTheCastle(ctx)),
-      LockModeBean(key: gameStoryList[3].title, level: 46, showNotification: (ctx) => NotificationConfig.instance.showUnlockEscapeFromTheCastle(ctx)),
-      LockModeBean(key: 'remind_' + LOCK_DETECTIVE, level: 51, showNotification: (ctx) => NotificationConfig.instance.showRemindDetective(ctx)),
-      LockModeBean(key: LOCK_DETECTIVE, level: 56, showNotification: (ctx) => NotificationConfig.instance.showUnlockDetective(ctx)),
-      LockModeBean(key: 'remind_' + LOCK_BALL, level: 61, showNotification: (ctx) => NotificationConfig.instance.showRemindBall(ctx)),
-      LockModeBean(key: LOCK_BALL, level: 66, showNotification: (ctx) => NotificationConfig.instance.showUnlockBall(ctx)),
+      LockModeBean(key: 'remind_' + gameStoryList[0].title, level: 4, showNotification: (onNext) => NotificationConfig.instance.showRemindRescuePrincess(_model.context)),
+      LockModeBean(key: gameStoryList[0].title, level: 9, showNotification: (onNext) => NotificationConfig.instance.showUnlockRescuePrincess(_model.context,onNext: onNext)),
+      LockModeBean(key: 'remind_' + gameStoryList[1].title, level: 11, showNotification: (onNext) => NotificationConfig.instance.showRemindHelpLitterSister(_model.context)),
+      LockModeBean(key: gameStoryList[1].title, level: 16, showNotification: (onNext) => NotificationConfig.instance.showUnlockHelpLitterSister(_model.context,onNext: onNext)),
+      LockModeBean(key: 'remind_' + gameStoryList[2].title, level: 31, showNotification: (onNext) => NotificationConfig.instance.showRemindPersonLife(_model.context)),
+      LockModeBean(key: gameStoryList[2].title, level: 36, showNotification: (onNext) => NotificationConfig.instance.showUnlockPersonLife(_model.context,onNext: onNext)),
+      LockModeBean(key: 'remind_' + gameStoryList[3].title, level: 41, showNotification: (onNext) => NotificationConfig.instance.showRemindEscapeFromTheCastle(_model.context)),
+      LockModeBean(key: gameStoryList[3].title, level: 46, showNotification: (onNext) => NotificationConfig.instance.showUnlockEscapeFromTheCastle(_model.context,onNext: onNext)),
+      LockModeBean(key: 'remind_' + LOCK_DETECTIVE, level: 51, showNotification: (onNext) => NotificationConfig.instance.showRemindDetective(_model.context)),
+      LockModeBean(key: LOCK_DETECTIVE, level: 56, showNotification: (onNext) => NotificationConfig.instance.showUnlockDetective(_model.context,onNext: onNext)),
+      LockModeBean(key: 'remind_' + LOCK_BALL, level: 61, showNotification: (onNext) => NotificationConfig.instance.showRemindBall(_model.context)),
+      LockModeBean(key: LOCK_BALL, level: 66, showNotification: (onNext) => NotificationConfig.instance.showUnlockBall(_model.context,onNext: onNext)),
     ];
 
     _model.lockModeMap = {};
@@ -54,7 +54,7 @@ class LockModeLogic {
   }
 
   //过关的时候，用来判断是否弹通知
-  Future<bool> passLevel(int passLevel) async {
+  Future<bool> passLevel(int passLevel,{VoidCallback onNext}) async {
     var sp = await SpUtil.instance;
 
     var _status = false;
@@ -67,6 +67,7 @@ class LockModeLogic {
         _status = true;
 
         debugPrint('新解锁  $key');
+        value.showNotification(onNext);
       }
       return MapEntry(key, value);
     });

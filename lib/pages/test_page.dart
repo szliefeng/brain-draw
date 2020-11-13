@@ -209,6 +209,10 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => showEggBrokenDialog(context),
                     child: Text("showEggBrokenDialog"),
                   ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showUnlockRescuePrincess(context),
+                    child: Text("showUnlockRescuePrincess"),
+                  ),
                   Divider(),
                   RaisedButton(
                     onPressed: () async {

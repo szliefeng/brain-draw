@@ -1,11 +1,9 @@
-import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 
@@ -117,9 +115,19 @@ class NormalLevelModel {
     //   return;
     // }
 
-    if(await _model.lockModeModel.logic.passLevel(_model.customsPass + 1)) return;
+    if(await _model.lockModeModel.logic.passLevel(_model.customsPass + 1, onNext: () => _refusedEnterStory())) return;
 
     //显示超过多少的标签
     if (await _model.gameLevelTitleModel.showMoreThanLabel(_model.customsPass)) return;
+  }
+
+  void _refusedEnterStory() {
+    if(_model != null){
+      _model.gameLevelTitleModel.resetHideLevelTitle(_model.customsPass, _model.remoteConfigModel.timeLaterHideLevelTitle,isRefresh: true);
+    }
+  }
+
+  void dispose(){
+    _model = null;
   }
 }

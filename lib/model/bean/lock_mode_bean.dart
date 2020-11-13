@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-typedef ShowNotification = Function(BuildContext context);
+typedef ShowNotification = Function(VoidCallback callback);
 
 class LockModeBean {
   String key;

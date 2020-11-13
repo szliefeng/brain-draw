@@ -2122,6 +2122,106 @@ class S {
       args: [level],
     );
   }
+
+  /// `Story mode`
+  String get story_mode {
+    return Intl.message(
+      'Story mode',
+      name: 'story_mode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Special gameplay`
+  String get special_gameplay {
+    return Intl.message(
+      'Special gameplay',
+      name: 'special_gameplay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `there are`
+  String get there_are {
+    return Intl.message(
+      'there are',
+      name: 'there_are',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// ` 5 levels `
+  String get five_levels {
+    return Intl.message(
+      ' 5 levels ',
+      name: 'five_levels',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `to unlock`
+  String get to_unlock {
+    return Intl.message(
+      'to unlock',
+      name: 'to_unlock',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rescue princess`
+  String get rescue_princess {
+    return Intl.message(
+      'Rescue princess',
+      name: 'rescue_princess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Help litter sister`
+  String get help_litter_sister {
+    return Intl.message(
+      'Help litter sister',
+      name: 'help_litter_sister',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Person life`
+  String get person_life {
+    return Intl.message(
+      'Person life',
+      name: 'person_life',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Escape from the castle`
+  String get escape_from_the_castle {
+    return Intl.message(
+      'Escape from the castle',
+      name: 'escape_from_the_castle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `is unlocked, you want to play it?`
+  String get is_unlocked_you_want_to_play_it {
+    return Intl.message(
+      'is unlocked, you want to play it?',
+      name: 'is_unlocked_you_want_to_play_it',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

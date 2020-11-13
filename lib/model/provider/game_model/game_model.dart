@@ -407,6 +407,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   /// 提示答案
   bool hintSuccess() {
     hintCount--;
+    umengEvent(name: "game_using_tips_v4", label: "${_customsPass + 1}_${_gameProfile.umentTag}_${3 - hintCount}");
 
     if (_gameMode == normalMode || _gameMode == storyMode) {
       _commonLevelModel.hintSuccess();
@@ -489,6 +490,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   void dispose() {
     timer?.cancel();
     ballsLevelModel?.dispose();
+    normalLevelModel?.dispose();
     super.dispose();
   }
 
