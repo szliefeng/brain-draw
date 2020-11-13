@@ -71,9 +71,6 @@ class HomeLogic {
   }
 
   Future autoTask() async {
-    //灯泡转金币
-    await _model.playerModel.logic.checkLightConvertCoin(_model.context);
-
     //如果显示了教程 就不进行后面的弹框操作了
     if (await showHomeTutorial()) return;
 

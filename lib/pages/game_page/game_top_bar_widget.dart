@@ -192,3 +192,61 @@ class _GameTopBarSetting extends StatelessWidget {
     );
   }
 }
+
+
+class StoreNumWidget extends StatelessWidget {
+  final bool isClick;
+
+  StoreNumWidget({this.isClick = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        if (isClick) {
+          umengEvent(name: "game_click_store");
+          FeedbackUtil.click();
+          if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
+            return;
+          }
+          Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
+          PageConfig.instance.startStorePage(context);
+        }
+      },
+      child: Padding(
+        padding: EdgeInsets.only(right: 14),
+        child: Container(
+          width: 45,
+          height: 44,
+          child: Stack(
+            children: [
+              Align(
+                alignment: Alignment.bottomLeft,
+                child: Image.asset(R.assetsImagesGameLightNumPic, width: 34, height: 37),
+              ),
+              Align(
+                alignment: Alignment.topRight,
+                child: Container(
+                  width: 29,
+                  height: 15,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameLightNumBg))),
+                  child: Selector<PlayerModel, int>(
+                    builder: (_, light, child) => Text(
+                      "$light",
+                      textAlign: TextAlign.center,
+                      softWrap: true,
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
+                    ),
+                    selector: (_, model) => model.light,
+                  ),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

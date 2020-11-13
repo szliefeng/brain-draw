@@ -15,7 +15,7 @@ class GameNextLevelCoinLogic {
     _model.showAdButton = _model.adMobModel.isRewarded;
   }
 
-  Future getScale() async {
+  Future getAdCoin() async {
     if (!_model.showAdButton) return;
 
     var sp = await SpUtil.instance;
@@ -28,20 +28,22 @@ class GameNextLevelCoinLogic {
 
     debugPrint('nextLevelNoVideo:  $nextLevelNoVideo   number: $number');
 
-    if (number >= 10) {
-      _model.scale = 8;
-    } else if (number >= 8) {
-      _model.scale = 6;
+    if (number >= 10 && _model.coin < 300) {
+      _model.adCoin = 250;
+    } else if (number >= 8 && _model.coin < 300) {
+      _model.adCoin = 200;
     } else if (number >= 6) {
-      _model.scale = 4;
+      _model.adCoin = 150;
     } else if (number >= 4) {
-      _model.scale = 2;
+      _model.adCoin = 110;
     } else {
-      _model.scale = 1;
+      _model.adCoin = 0;
       _model.showAdButton = false;
     }
 
-    if(_model.showAdButton) umengEvent(name: 'game_next_level_coin_ad_show', map: {'scale': '${_model.scale}'});
+    if (!_model.isNewLevel) _model.adCoin ~/= 2;
+
+    if (_model.showAdButton) umengEvent(name: 'game_next_level_coin_ad_show', map: {'adCoin': '${_model.adCoin}'});
   }
 
   void rewardCoin() {
@@ -54,12 +56,12 @@ class GameNextLevelCoinLogic {
     var result = await showRewarded(_model.context);
 
     if (result) {
-      umengEvent(name: 'game_next_level_coin_ad_complete', map: {'scale': '${_model.scale}'});
+      umengEvent(name: 'game_next_level_coin_ad_complete', map: {'adCoin': '${_model.adCoin}'});
 
-      _model.playerModel.logic.addCoin(_model.coin * (_model.scale - 1));
+      _model.playerModel.logic.addCoin(_model.adCoin);
 
       _model.showAdButton = false;
-      _model.coin *= _model.scale;
+      _model.coin += _model.adCoin;
       _model.refresh();
 
       //看了广告，次数归零
