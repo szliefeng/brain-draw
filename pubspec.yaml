@@ -52,7 +52,7 @@ dependencies:
   flutter_umplus:
     git:
       url: https://bitbucket.org/pengkr/flutter_umplus.git
-      ref: overseas_0.0.3
+      ref: overseas_0.0.4
 #      ref: 1.2.0
   flutter_html: ^0.11.1
   url_launcher: ^5.4.10

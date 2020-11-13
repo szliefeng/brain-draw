@@ -1,4 +1,3 @@
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -19,9 +18,8 @@ class GameHintChangeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<GameModel>(context,listen: false);
     return Selector<GameModel, int>(
-      builder: (_, hintCount, child) => hintCount == 3 || (model.customsPass == 1 && model.gameMode == normalMode)
+      builder: (_, hintCount, child) => hintCount == 0
           ? SizedBox.shrink()
           : CustomAnimation<MultiTweenValues<GameHintChangeTween>>(
         tween: _tween,
@@ -45,7 +43,7 @@ class GameHintChangeWidget extends StatelessWidget {
           ),
         ),
       ),
-      selector: (_, model) => model.hintCount,
+      selector: (_, model) => model.hintRecordCount,
     );
   }
 }

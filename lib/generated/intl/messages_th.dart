@@ -156,6 +156,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("เข้าเกมกันเลย!"),
     "iCan" : MessageLookupByLibrary.simpleMessage("ฉันทำได้!"),
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("ฉันสามารถช่วยคุณได้หลังจากฉันเกิด"),
+    "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("ฉันไม่เข้าใจโปรดล้างมัน"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("ฉันผ่านไปแล้วคุณผ่านได้ไหม"),
     "instagram" : MessageLookupByLibrary.simpleMessage("instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("จดหมายเชิญ"),

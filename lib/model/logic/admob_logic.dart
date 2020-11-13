@@ -47,19 +47,10 @@ class AdMobLogic {
   //用于测试时，打开关闭广告；
   bool _isShowAd = true;
 
-  //vip去广告
-  bool isVipRemoveAd = false;
-
-  //单独购买的去广告
-  bool isPayRemoveAd = false;
-
   Timer _timer;
   Timer _interstitialTimer;
   Timer _rewardedTimer;
   Timer _rewardedInternalTimer;
-
-  //是否已经初始化
-  bool _isInit = false;
 
   //是否允许显示banner  进入内推页面的时候 不能显示banner
   bool _allowDisplayBanner = true;
@@ -69,33 +60,21 @@ class AdMobLogic {
 
   AdMobLogic(this._model);
 
-  void setConfig({bool isVipRemoveAd = false, bool isPayRemoveAd = false}) {
-    this.isVipRemoveAd = isVipRemoveAd;
-    this.isPayRemoveAd = isPayRemoveAd;
-  }
-
-  Future init() async {
-    if (_isInit) {
-      debugPrint('admob_logic 不用重复初始化');
-      return;
-    }
-    _isInit = true;
-
-    debugPrint('admob_logic 初始化');
-
-    _initData();
-  }
-
-  void _initData() async {
-    _updateRemoveAdState();
-
+  void getConfig() async {
     var snapshot = await FirebaseFirestore.instance.collection('ad').doc(Platform.isIOS ? 'admob_ios' : 'admob').get().catchError((e) => debugPrint('admob error:$e'));
 
     if (snapshot == null || snapshot.data == null) {
       debugPrint('没有获取到admob 10s后重新获取');
       //如果没有获取到数据 10s后重新获取
       _timer?.cancel();
-      _timer = Timer(Duration(seconds: 10), () => _initData());
+      _timer = Timer(Duration(seconds: 10), () => getConfig());
+
+      //第一次获取失败 使用默认配置
+      if (_adMob == null) {
+        debugPrint('第一次获取失败，使用默认配置');
+        _adMob = AdMob(true, true, true, 40, 0, ['1.000'], 1);
+        _updateConfig();
+      }
 
       //创建表
 //      AdMob adMob = AdMob(true, true, true, 10, 0, ['1.000'], 1);
@@ -111,36 +90,10 @@ class AdMobLogic {
     //测试用
     // _adMob = AdMob(true, true, true, 0, 0, ['1.000'], 1);
 
-    PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    String versionName = packageInfo.version;
-
-    _model.isVersionNameBlockAd = _adMob.block_ad_version_name.contains(versionName);
-    _model.refresh();
-
-    //当前版本不显示广告
-    if (_model.isVersionNameBlockAd) {
-      debugPrint('当前版本不显示广告');
-      return;
-    }
-
-    debugPrint('去广告:$_isRemoveAd;  去广告同时去掉激励广告:$_isRemoveRewarded');
-
-    //购买了去广告， 并且去广告时也去掉激励广告
-    if (_isRemoveAd && _isRemoveRewarded) {
-      debugPrint('去广告， 并且去广告时也去掉激励广告');
-      return;
-    }
-
-    //不显示广告
-    if (!_isShowAd) {
-      debugPrint('代码中关闭了广告');
-      return;
-    }
-
-    _init();
+    _updateConfig();
   }
 
-  void _init() {
+  void initAd() {
     if (!inProduction) {
       FlutterQxplayPlugin.setDebug(!inProduction);
       FlutterQxplayPlugin.setAdmobTestId('E070B8C94BE8BBA70E89AB62A1DB6D74'); //mi 9
@@ -209,21 +162,43 @@ class AdMobLogic {
         _updateState();
       },
     );
-
-    if (!_isRemoveAd && _adMob.show_insert_ad) {
-      _delayChangeShowInterstitial();
-    }
-
-    if (_adMob.show_rewarded_ad && !_isShowRewardedAd) {
-      _delayChangeShowRewarded();
-      _delayChangeShowRewardedInternal();
-    }
   }
 
   _updateState() {
     _updateBannerState();
     _updateInterstitialState();
     _updateRewardedState();
+  }
+
+  updatePayState() async {
+    _isRemoveAd = _model.payModel.isVip || _model.payModel.isPayRemoveAd;
+
+    _updateConfig();
+  }
+
+  _updateConfig() async {
+    if (_adMob == null) return;
+
+    debugPrint('_updateConfig  ${_adMob.toJson()}');
+
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    String versionName = packageInfo.version;
+
+    _model.isVersionNameBlockAd = _adMob.block_ad_version_name.contains(versionName);
+
+    if (_adMob.show_banner && !_isRemoveAd) {
+      _showBanner();
+    } else {
+      _isShowBanner = false;
+      FlutterQxplayPlugin.hideBanner();
+    }
+
+    _updateState();
+    _model.refresh();
+
+    if (_interstitialTimer == null) _delayChangeShowInterstitial();
+    if (_rewardedTimer == null) _delayChangeShowRewarded();
+    if (_rewardedInternalTimer == null) _delayChangeShowRewardedInternal();
   }
 
   //延时间隔时间，改为true
@@ -274,7 +249,7 @@ class AdMobLogic {
       FlutterQxplayPlugin.showInterstitial();
 
       _cancelShowInterstitialTimer?.cancel();
-      _cancelShowInterstitialTimer = Timer(const Duration(milliseconds: 100), (){
+      _cancelShowInterstitialTimer = Timer(const Duration(milliseconds: 100), () {
         //无效
         _interstitialCallback?.onInvalid?.call();
         _interstitialCallback = null;
@@ -300,7 +275,7 @@ class AdMobLogic {
       FlutterQxplayPlugin.showVideo();
 
       _cancelShowRewardedTimer?.cancel();
-      _cancelShowRewardedTimer = Timer(const Duration(milliseconds: 200), (){
+      _cancelShowRewardedTimer = Timer(const Duration(milliseconds: 200), () {
         //无效
         _rewardedCallback?.onInvalid?.call();
         _rewardedCallback = null;
@@ -358,7 +333,7 @@ class AdMobLogic {
       FlutterQxplayPlugin.showInterstitial();
 
       _cancelShowInterstitialTimer?.cancel();
-      _cancelShowInterstitialTimer = Timer(const Duration(milliseconds: 100), (){
+      _cancelShowInterstitialTimer = Timer(const Duration(milliseconds: 100), () {
         //无效
         _interstitialCallback?.onInvalid?.call();
         _interstitialCallback = null;
@@ -374,11 +349,11 @@ class AdMobLogic {
           await PageConfig.instance.startInternalAdPage(_model.context, adDetailLocal: adDetailLocal);
 
           _closeInterstitialAd();
-
-          _updateAdState();
         } else {
           _noInterstitialAd();
         }
+
+        _updateState();
       } else {
         _noInterstitialAd();
       }
@@ -403,7 +378,7 @@ class AdMobLogic {
       FlutterQxplayPlugin.showVideo();
 
       _cancelShowRewardedTimer?.cancel();
-      _cancelShowRewardedTimer = Timer(const Duration(milliseconds: 200), (){
+      _cancelShowRewardedTimer = Timer(const Duration(milliseconds: 200), () {
         //无效
         _rewardedCallback?.onInvalid?.call();
         _rewardedCallback = null;
@@ -418,7 +393,7 @@ class AdMobLogic {
         FlutterQxplayPlugin.showInterstitial();
 
         _cancelShowInterstitialTimer?.cancel();
-        _cancelShowInterstitialTimer = Timer(const Duration(milliseconds: 200), (){
+        _cancelShowInterstitialTimer = Timer(const Duration(milliseconds: 200), () {
           //无效
           _rewardedCallback?.onInvalid?.call();
           _rewardedCallback = null;
@@ -452,47 +427,6 @@ class AdMobLogic {
     } else {
       umengEventLocale(name: "showBanner_fail");
     }
-  }
-
-  //支付购买去广告
-  Future updatePayRemoveAdState(bool state) async {
-    if (isPayRemoveAd == state) return;
-
-    isPayRemoveAd = state;
-
-    _updateAdState();
-  }
-
-  //vip去广告的状态
-  Future updateVipRemoveAdState(bool state) async {
-    debugPrint('admob_logic  updateVipRemoveAdState:$state');
-    if (this.isVipRemoveAd == state) return;
-
-    this.isVipRemoveAd = state;
-
-    _updateAdState();
-  }
-
-  _updateAdState() async {
-    await _updateRemoveAdState();
-
-    if (_isRemoveAd) {
-      _isShowBanner = false;
-      FlutterQxplayPlugin.hideBanner();
-    } else {
-      //vip到期
-      init();
-    }
-
-    _updateBannerState();
-    _updateRewardedState();
-    _updateInterstitialState();
-  }
-
-  Future _updateRemoveAdState() async {
-    debugPrint('_updateRemoveAdState  $isVipRemoveAd,  $isPayRemoveAd');
-
-    _isRemoveAd = isVipRemoveAd || isPayRemoveAd;
   }
 
   //是否允许显示banner  进入内推页面的时候 不能显示banner
@@ -644,7 +578,6 @@ class AdMobLogic {
 
     return 'unknown';
   }
-
 }
 
 class RewardedCallback {

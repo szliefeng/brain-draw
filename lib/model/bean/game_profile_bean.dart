@@ -193,7 +193,7 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["sun", 'lion', 'circle'], "sun", "assets/animations/sun.flr", RectScope(105, 30, 255, 255), "assets/answers/sun.png", Color(0xffFF7F00),isScopeDetection: true),
   GameProfileBean(["moon", "circle"], "moon", "assets/animations/moon.flr", RectScope(19, 47, 255, 255), "assets/answers/moon.png", Color(0xffFFD800),isScopeDetection: true),
   GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E)),
-  GameProfileBean(["matches", "popsicle", "lollipop", 'candle'], "matches", "assets/animations/matches_normal.png", RectScope(116, 107, 176, 176), "assets/answers/matches.png", Color(0xffFFB208),isScopeDetection: true),
+  GameProfileBean(["matches", "popsicle", "lollipop", 'candle'], "matches", "assets/animations/matches.flr", RectScope(116, 107, 176, 176), "assets/answers/matches.png", Color(0xffFFB208),isScopeDetection: true),
   /// 10
   GameProfileBean(["wheel", "soccer ball", 'donut', 'circle'], "wheel", "assets/animations/wheel.flr", RectScope(22, 215, 176, 176), "assets/answers/wheel.png", Color(0xff908485),isScopeDetection: true),
   GameProfileBean(["television", "square"], "television", "assets/animations/television_normal.png", RectScope(53, 30, 255, 255), "assets/answers/television.png", Color(0xff5373AD),isScopeDetection: true),
@@ -287,7 +287,7 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["lighthouse",],"lighthouse","assets/animations/lighthouse_normal.png",RectScope(105, 30, 255, 255),"assets/answers/lighthouse.png",Color(0xffFFE180),rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["magnifier","frying pan"],"magnifier","assets/animations/magnifier_normal.png",RectScope(100, 168, 176, 176),"assets/answers/magnifier.png",Color(0xffDE6262)),
   GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true),
-  GameProfileBean(["snorkel",],"snorkel","assets/animations/snorkel_normal.png",RectScope(149, 83, 176, 176),"assets/answers/snorkel.png",Color(0xff9EE5C4),rangeTextColor: Colors.black,isScopeDetection: true),
+  GameProfileBean(["snorkel","line"],"snorkel","assets/animations/snorkel_normal.png",RectScope(149, 83, 176, 176),"assets/answers/snorkel.png",Color(0xff9EE5C4),rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["telescope","circle"],"telescope","assets/animations/telescope_normal.png",RectScope(91, 81, 246, 246),"assets/answers/telescope.png",Color(0xff444D54)),
   GameProfileBean(["hook","ear","leg","nose"],"hook","assets/animations/hook_normal.png",RectScope(98, 85, 176, 176),"assets/answers/hook.png",Color(0xff96B6D6),rangeTextColor: Colors.black),
   GameProfileBean(["balance beam","line"],"balance_beam","assets/animations/balance_beam_normal.png",RectScope(58, 96, 246, 246),"assets/answers/balance_beam.png",Color(0xffBA4545),isDrawPointDown: false,tfThreshold: 0.15),
@@ -313,16 +313,18 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["screwdriver"], "screwdriver", "assets/animations/screwdriver_normal.png", RectScope(33, 175, 255, 255), "assets/answers/screwdriver.png", Color(0xff464652)),
   GameProfileBean(["glove","light bulb", "hot air balloon","blueberry"], "glove", "assets/animations/glove_normal.png", RectScope(23, 150, 176, 176), "assets/answers/glove.png", Color(0xffD35757),tfResultCount: 10,tfThreshold: 0.01),
 
-  GameProfileBean(["hair dryer","mushroom"], "multiple_barbershop", "assets/animations/multiple_barbershop_normal.png", RectScope(25, 78, 176, 176), "assets/answers/multiple_barbershop.png", Color(0xff6EA2FF),
-      multiAnswers: [
-        MultipleAnswer(answer: ["mirror","door","skyscraper"], correctEffect: "assets/animations/multiple_barbershop_two_correct.png")
-      ]),
-  GameProfileBean(["stone","circle","potato"], "multiple_crow_drinks_water", "assets/animations/multiple_crow_drinks_water_normal.png", RectScope(98, 236, 176, 176), "assets/answers/multiple_crow_drinks_water.png", Color(0xffA88F6F),
-      multiAnswers: [
-        MultipleAnswer(answer: ["cloud"], correctEffect: "assets/animations/multiple_crow_drinks_water_two_correct.png")
-      ]),
+  // GameProfileBean(["hair dryer","mushroom"], "multiple_barbershop", "assets/animations/multiple_barbershop_normal.png", RectScope(25, 78, 176, 176), "assets/answers/multiple_barbershop.png", Color(0xff6EA2FF),
+  //     multiAnswers: [
+  //       MultipleAnswer(answer: ["mirror","door","skyscraper"], correctEffect: "assets/animations/multiple_barbershop_two_correct.png")
+  //     ]),
+  // GameProfileBean(["stone","circle","potato"], "multiple_crow_drinks_water", "assets/animations/multiple_crow_drinks_water_normal.png", RectScope(98, 236, 176, 176), "assets/answers/multiple_crow_drinks_water.png", Color(0xffA88F6F),
+  //     multiAnswers: [
+  //       MultipleAnswer(answer: ["rain"], correctEffect: "assets/animations/multiple_crow_drinks_water_two_correct.png")
+  //     ]),
+  GameProfileBean(["hair dryer","mushroom","mailbox"], "multiple_barbershop", "assets/animations/multiple_barbershop_normal.png", RectScope(25, 78, 176, 176), "assets/answers/multiple_barbershop.png", Color(0xff6EA2FF),tfThreshold: 0.01,tfResultCount: 10),
+  GameProfileBean(["rain"], "multiple_crow_drinks_water", "assets/animations/multiple_crow_drinks_water_two_normal.png", RectScope(128, 22, 176, 176), "assets/answers/multiple_crow_drinks_water_two.png", Color(0xff80C4FF)),
 
-  GameProfileBean(["hour hand","line"], "hour_hand", "assets/animations/hour_hand_normal.png", RectScope(185, 122, 176, 176), "assets/answers/hour_hand.png", Color(0xffFFDC73)),
+  GameProfileBean(["hour hand","line"], "hour_hand", "assets/animations/hour_hand_normal.png", RectScope(185, 122, 176, 176), "assets/answers/hour_hand.png", Color(0xffFFDC73),rangeTextColor: Colors.black),
   GameProfileBean(["knife"], "knife", "assets/animations/knife_normal.png", RectScope(43, 88, 255, 255), "assets/answers/knife.png", Color(0xffE0F8FF),rangeTextColor: Colors.black),
   GameProfileBean(["rope","circle","pillow"], "rope", "assets/animations/rope_normal.png", RectScope(129, 109, 176, 176), "assets/answers/rope.png", Color(0xff542D15)),
   GameProfileBean(["mineral water","wine bottle","vase"], "mineral_water", "assets/animations/mineral_water_normal.png", RectScope(149, 116, 176, 176), "assets/answers/mineral_water.png", Color(0xff6EA2FF)),

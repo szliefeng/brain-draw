@@ -217,5 +217,6 @@
   "person_life": "Person life",
   "escape_from_the_castle": "城からの脱出",
   "is_unlocked_you_want_to_play_it": "ロックが解除されています,再生しますか？",
-  "levelUnlocked": "レベル{level}でロック解除"
+  "levelUnlocked": "レベル{level}でロック解除",
+  "iDontUnderstandPleaseClearIt": "わかりません、クリアしてください"
 }

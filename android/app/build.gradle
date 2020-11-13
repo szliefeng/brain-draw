@@ -130,8 +130,6 @@ dependencies {
             force 'com.google.firebase:firebase-config:19.2.0'
             exclude group: 'com.fineboost.ads', module: 'sdk'
             exclude group: 'com.umeng.umsdk',module: 'common'
-            exclude group: 'com.umeng.umsdk',module: 'asms'
-            exclude group: 'com.umeng.umsdk',module: 'crash'
         }
     }
 }

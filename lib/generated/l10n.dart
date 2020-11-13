@@ -2222,6 +2222,16 @@ class S {
       args: [],
     );
   }
+
+  /// `I don't understand, please clear it`
+  String get iDontUnderstandPleaseClearIt {
+    return Intl.message(
+      'I don\'t understand, please clear it',
+      name: 'iDontUnderstandPleaseClearIt',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
