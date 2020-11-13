@@ -3,6 +3,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/notification/egg_split_notification/egg_split_notification.dart';
 import 'package:bestBrain/notification/normal_notification/normal_notification.dart';
+import 'package:bestBrain/notification/unlock_remind_notification/unlock_remind_notification.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -103,6 +104,66 @@ class NotificationConfig {
         PageConfig.instance.popToHome(ctx);
         PageConfig.instance.popToHomeMainLineStory(ctx);
       },
+    );
+  }
+
+  void showRemindRescuePrincess(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_rescue_princess',
+      bgImage: R.assetsImagesIcNotificationRemindRescuePrincess,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).rescue_princess,
+    );
+  }
+
+  void showRemindHelpLitterSister(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_help_litter_sister',
+      bgImage: R.assetsImagesIcNotificationRemindHelpLitterSister,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).help_litter_sister,
+    );
+  }
+
+  void showRemindPersonLife(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_person_life',
+      bgImage: R.assetsImagesIcNotificationRemindPersonLife,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).person_life,
+    );
+  }
+
+  void showRemindEscapeFromTheCastle(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_escape_from_the_castle',
+      bgImage: R.assetsImagesIcNotificationRemindEscapeFromTheCastle,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).escape_from_the_castle,
+    );
+  }
+
+  void showRemindDetective(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_detective',
+      bgImage: R.assetsImagesIcNotificationRemindDetective,
+      modeName: S.of(context).special_gameplay,
+      name: S.of(context).detective,
+    );
+  }
+
+  void showRemindBall(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_ball',
+      bgImage: R.assetsImagesIcNotificationRemindBall,
+      modeName: S.of(context).special_gameplay,
+      name: S.of(context).ball,
     );
   }
 }

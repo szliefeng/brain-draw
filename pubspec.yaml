@@ -130,6 +130,7 @@ flutter:
     - assets/images/pet_face_def.png
     - assets/images/home_center_top_bar_pen.png
     - assets/images/pet_pot_fore_5.png
+    - assets/images/ic_notification_remind_escape_from_the_castle.png
     - assets/images/brush_2.png
     - assets/images/game_back.png
     - assets/images/pet_clothes_4.png
@@ -193,6 +194,7 @@ flutter:
     - assets/images/pet_pot_fore_2.png
     - assets/images/pet_pot_1.png
     - assets/images/img_hat.png
+    - assets/images/ic_notification_remind_detective.png
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
     - assets/images/game_add_hint.png
@@ -210,6 +212,7 @@ flutter:
     - assets/images/setting_language_bg_pic.png
     - assets/images/ic_game_pet_pot_fore_def.png
     - assets/images/ic_hat.png
+    - assets/images/ic_notification_remind_rescue_princess.png
     - assets/images/game_share.png
     - assets/images/store_buy.png
     - assets/images/pet_arm_4.png
@@ -238,6 +241,7 @@ flutter:
     - assets/images/reward_label_bg.png
     - assets/images/pet_hat_8.png
     - assets/images/game_complete_under_development.png
+    - assets/images/ic_notification_remind_help_litter_sister.png
     - assets/images/pet_pot_4.png
     - assets/images/ic_notification_egg_split2.png
     - assets/images/mode_select_alpaca.png
@@ -369,6 +373,7 @@ flutter:
     - assets/images/pet_face_2.png
     - assets/images/story_end_select_green_bg.png
     - assets/images/share_app_icon.png
+    - assets/images/ic_notification_remind_person_life.png
     - assets/images/ic_pet_hat_8.png
     - assets/images/sign_in_success_return.png
     - assets/images/skip_dialog_skip_bg.png
@@ -376,6 +381,7 @@ flutter:
     - assets/images/reward_light.png
     - assets/images/ic_pet_pot_2.png
     - assets/images/game_setting_music_on.png
+    - assets/images/ic_notification_remind_ball.png
     - assets/images/hand_left.png
     - assets/images/brush_video_pic.png
     - assets/images/home_ball_list_go_bg.png

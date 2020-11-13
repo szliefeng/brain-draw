@@ -206,5 +206,14 @@
   "home_tutorial_step1": "Your pet will hatch in here!",
   "home_tutorial_step2": "There are three different play can play",
   "home_tutorial_step3": "Let’s get into the game now!",
-  "tab_lock_unknown": "unknown"
+  "tab_lock_unknown": "unknown",
+  "story_mode": "Story mode",
+  "special_gameplay": "Special gameplay",
+  "there_are": "there are",
+  "five_levels": " 5 levels ",
+  "to_unlock": "to unlock",
+  "rescue_princess": "Rescue Princess",
+  "help_litter_sister": "Help litter sister",
+  "person_life": "Person life",
+  "escape_from_the_castle": "Escape from the castle"
 }

@@ -100,7 +100,7 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
       position: _animation,
       child: widget.builder(
         context,
-        widget.onTapChildList.map(
+        widget.onTapChildList?.map(
           (e) {
             var _index = index;
             index++;
@@ -118,7 +118,7 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
               child: widget.onTapChildList[_index],
             );
           },
-        ).toList(),
+        )?.toList(),
       ),
     );
   }

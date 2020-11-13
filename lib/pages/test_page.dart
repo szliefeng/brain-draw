@@ -148,6 +148,31 @@ class _TestPageState extends State<TestPage> {
                   ),
                   Divider(),
                   RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showRemindRescuePrincess(context),
+                    child: Text("showRemindRescuePrincess"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showRemindHelpLitterSister(context),
+                    child: Text("showRemindHelpLitterSister"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showRemindPersonLife(context),
+                    child: Text("showRemindPersonLife"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showRemindEscapeFromTheCastle(context),
+                    child: Text("showRemindEscapeFromTheCastle"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showRemindDetective(context),
+                    child: Text("showRemindDetective"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showRemindBall(context),
+                    child: Text("showRemindBall"),
+                  ),
+                  Divider(),
+                  RaisedButton(
                     onPressed: () => PageConfig.instance.startTestBallsPage(context),
                     child: Text("球球关卡"),
                   ),
