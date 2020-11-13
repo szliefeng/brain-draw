@@ -206,5 +206,16 @@
   "home_tutorial_step1": "¡Tu mascota nacerá aquí!",
   "home_tutorial_step2": "Hay tres juegos diferentes que se pueden jugar",
   "home_tutorial_step3": "¡Empecemos ahora al juego!",
+  "tab_lock_unknown": "desconocido",
+  "story_mode": "Modo historia",
+  "special_gameplay": "Juego especial",
+  "there_are": "hay",
+  "five_levels": " 5 niveles ",
+  "to_unlock": "para desbloquear",
+  "rescue_princess": "Princesa de rescate",
+  "help_litter_sister": "Ayuda a la hermana de la camada",
+  "person_life": "Vida personal",
+  "escape_from_the_castle": "Escape del castillo",
+  "is_unlocked_you_want_to_play_it": "está desbloqueado, ¿quieres jugar?",
   "levelUnlocked": "Nivel {level} desbloqueado"
 }

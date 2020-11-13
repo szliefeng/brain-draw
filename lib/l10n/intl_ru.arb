@@ -206,5 +206,16 @@
   "home_tutorial_step1": "Здесь вылупится ваш питомец!",
   "home_tutorial_step2": "Можно играть в три разных режима",
   "home_tutorial_step3": "Давайте приступим к игре!",
-  "levelUnlocked": "Уровень {level} разблокирован"
+  "levelUnlocked": "Уровень {level} разблокирован",
+  "tab_lock_unknown": "неизвестно",
+  "story_mode": "Режим истории",
+  "special_gameplay": "Особый игровой процесс",
+  "there_are": "есть",
+  "five_levels": " 5 уровней ",
+  "to_unlock": "разблокировать",
+  "rescue_princess": "Спасите принцессу",
+  "help_litter_sister": "Помогите помет сестре",
+  "person_life": "Жизнь человека",
+  "escape_from_the_castle": "Побег из замка",
+  "is_unlocked_you_want_to_play_it": "разблокирован, вы хотите сыграть в него?"
 }

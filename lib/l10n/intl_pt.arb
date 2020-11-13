@@ -206,5 +206,16 @@
   "home_tutorial_step1": "Seu animal de estimação nascerá aqui!",
   "home_tutorial_step2": "Existem três jogos diferentes que podem ser reproduzidos",
   "home_tutorial_step3": "Vamos entrar no jogo agora!",
-  "levelUnlocked": "Nível {level} desbloqueado"
+  "levelUnlocked": "Nível {level} desbloqueado",
+  "tab_lock_unknown": "desconhecido",
+  "story_mode": "modo Story",
+  "special_gameplay": "Jogabilidade especial",
+  "there_are": "há",
+  "five_levels": " 5 níveis ",
+  "to_unlock": "para desbloquear",
+  "rescue_princess": "Rescue princess",
+  "help_litter_sister": "Ajude a irmãzinha",
+  "person_life": "Vida pessoal",
+  "escape_from_the_castle": "Escape do castelo",
+  "is_unlocked_you_want_to_play_it": "está desbloqueado, deseja jogar?"
 }
