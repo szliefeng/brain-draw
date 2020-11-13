@@ -75,7 +75,7 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
       }
     });
 
-    _timer = Timer(widget.duration, () => _controller.reverse());
+    if(widget.duration > Duration.zero) _timer = Timer(widget.duration, () => _controller.reverse());
 
     _controller.forward();
   }

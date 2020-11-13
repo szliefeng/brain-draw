@@ -173,6 +173,11 @@ class _TestPageState extends State<TestPage> {
                   ),
                   Divider(),
                   RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showUnlockRescuePrincess(context),
+                    child: Text("showUnlockRescuePrincess"),
+                  ),
+                  Divider(),
+                  RaisedButton(
                     onPressed: () => PageConfig.instance.startTestBallsPage(context),
                     child: Text("球球关卡"),
                   ),

@@ -2204,6 +2204,16 @@ class S {
       args: [],
     );
   }
+
+  /// `is unlocked, you want to play it?`
+  String get is_unlocked_you_want_to_play_it {
+    return Intl.message(
+      'is unlocked, you want to play it?',
+      name: 'is_unlocked_you_want_to_play_it',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

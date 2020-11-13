@@ -3,9 +3,11 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/notification/egg_split_notification/egg_split_notification.dart';
 import 'package:bestBrain/notification/normal_notification/normal_notification.dart';
+import 'package:bestBrain/notification/unlock_mode_notification/unlock_mode_notification.dart';
 import 'package:bestBrain/notification/unlock_remind_notification/unlock_remind_notification.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:oktoast/oktoast.dart';
 
 class NotificationConfig {
   factory NotificationConfig() => _getInstance();
@@ -164,6 +166,21 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationRemindBall,
       modeName: S.of(context).special_gameplay,
       name: S.of(context).ball,
+    );
+  }
+
+  void showUnlockRescuePrincess(BuildContext context) {
+    showUnlockModeNotification(
+      context,
+      umengKey: 'unlock_rescue_princess',
+      bgImage: R.assetsImagesIcNotificationUnlockRescuePrincess,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).rescue_princess,
+      onTapNotification: (ctx, index){
+        if(index == 1){
+          showToast('no');
+        }
+      }
     );
   }
 }
