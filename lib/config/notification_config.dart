@@ -178,7 +178,7 @@ class NotificationConfig {
       name: S.of(context).rescue_princess,
       onTapNotification: (ctx, index) {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context, index: 0);
+          PageConfig.instance.popToHomeMainLineStory(ctx, index: 0);
         } else if (index == 1) {
           showToast('no');
         }
@@ -195,7 +195,7 @@ class NotificationConfig {
       name: S.of(context).help_litter_sister,
       onTapNotification: (ctx, index) {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context, index: 1);
+          PageConfig.instance.popToHomeMainLineStory(ctx, index: 1);
         } else if (index == 1) {
           showToast('no');
         }
@@ -212,7 +212,7 @@ class NotificationConfig {
       name: S.of(context).person_life,
       onTapNotification: (ctx, index) {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context, index: 2);
+          PageConfig.instance.popToHomeMainLineStory(ctx, index: 2);
         } else if (index == 1) {
           showToast('no');
         }
@@ -229,7 +229,7 @@ class NotificationConfig {
       name: S.of(context).escape_from_the_castle,
       onTapNotification: (ctx, index) {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context, index: 3);
+          PageConfig.instance.popToHomeMainLineStory(ctx, index: 3);
         } else if (index == 1) {
           showToast('no');
         }
@@ -246,7 +246,7 @@ class NotificationConfig {
       name: S.of(context).detective,
       onTapNotification: (ctx, index) {
         if (index == 0) {
-          PageConfig.instance.popToHomeDetective(context);
+          PageConfig.instance.popToHomeDetective(ctx);
         } else if (index == 1) {
           showToast('no');
         }
@@ -263,7 +263,7 @@ class NotificationConfig {
       name: S.of(context).ball,
       onTapNotification: (ctx, index) {
         if (index == 0) {
-          PageConfig.instance.popToHomeBall(context);
+          PageConfig.instance.popToHomeBall(ctx);
         } else if (index == 1) {
           showToast('no');
         }
