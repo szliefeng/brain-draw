@@ -213,7 +213,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("if you like our app,please take a \nmoment to rate it."),
     "receive" : MessageLookupByLibrary.simpleMessage("receive"),
     "remove_ads" : MessageLookupByLibrary.simpleMessage("REMOVE ADS"),
-    "rescue_princess" : MessageLookupByLibrary.simpleMessage("Rescue Princess"),
+    "rescue_princess" : MessageLookupByLibrary.simpleMessage("Rescue princess"),
     "restart" : MessageLookupByLibrary.simpleMessage("Restart"),
     "restore_error" : MessageLookupByLibrary.simpleMessage("No new purchase is found"),
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("Restore purchase"),

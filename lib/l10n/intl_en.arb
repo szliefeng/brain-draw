@@ -207,5 +207,15 @@
   "home_tutorial_step2": "There are three different play can play",
   "home_tutorial_step3": "Let’s get into the game now!",
   "tab_lock_unknown": "unknown",
-  "levelUnlocked": "Level {level} unlocked"
+  "levelUnlocked": "Level {level} unlocked",
+  "story_mode": "Story mode",
+  "special_gameplay": "Special gameplay",
+  "there_are": "there are",
+  "five_levels": " 5 levels ",
+  "to_unlock": "to unlock",
+  "rescue_princess": "Rescue princess",
+  "help_litter_sister": "Help litter sister",
+  "person_life": "Person life",
+  "escape_from_the_castle": "Escape from the castle",
+  "is_unlocked_you_want_to_play_it": "is unlocked, you want to play it?"
 }

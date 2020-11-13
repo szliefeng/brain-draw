@@ -176,6 +176,26 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => NotificationConfig.instance.showUnlockRescuePrincess(context),
                     child: Text("showUnlockRescuePrincess"),
                   ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showUnlockHelpLitterSister(context),
+                    child: Text("showUnlockHelpLitterSister"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showUnlockPersonLife(context),
+                    child: Text("showUnlockPersonLife"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showUnlockEscapeFromTheCastle(context),
+                    child: Text("showUnlockEscapeFromTheCastle"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showUnlockDetective(context),
+                    child: Text("showUnlockDetective"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showUnlockBall(context),
+                    child: Text("showUnlockBall"),
+                  ),
                   Divider(),
                   RaisedButton(
                     onPressed: () => PageConfig.instance.startTestBallsPage(context),
