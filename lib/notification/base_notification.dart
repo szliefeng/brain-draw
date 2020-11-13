@@ -27,7 +27,13 @@ void showNotification(
         onTapChildList: onTapChildList,
         builder: builder,
         onTapNotification: (ctx, index) {
-          if (umengKey != null) umengEvent(name: 'notification_$umengKey\_click', map: umengMap);
+          if (umengKey != null) {
+            if (onTapChildList != null && onTapChildList.length > 1) {
+              umengEvent(name: 'notification_$umengKey\_click_$index', map: umengMap);
+            } else {
+              umengEvent(name: 'notification_$umengKey\_click', map: umengMap);
+            }
+          }
           onTapNotification?.call(ctx, index);
         },
         onDismiss: () => _overlayEntry?.remove(),
@@ -75,7 +81,7 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
       }
     });
 
-    if(widget.duration > Duration.zero) _timer = Timer(widget.duration, () => _controller.reverse());
+    if (widget.duration > Duration.zero) _timer = Timer(widget.duration, () => _controller.reverse());
 
     _controller.forward();
   }
