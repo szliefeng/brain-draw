@@ -108,10 +108,10 @@ class __PromptDialogState extends State<_PromptDialog> {
                                       ? Row(
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
-                                            Image.asset(R.assetsImagesStoreCoinPic, width: 42, height: 42),
+                                            Image.asset(R.assetsImagesStoreLightBulb, width: 42, height: 42),
                                             SizedBox(width: 10),
                                             StrokeTextWidget(
-                                              text: "+100",
+                                              text: "+1",
                                               fontSize: 26,
                                               fontFamily: "baloob",
                                             ),
