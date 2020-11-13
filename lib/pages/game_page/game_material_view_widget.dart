@@ -1,42 +1,26 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/utils/game_helper.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
 
-class MaterialView extends StatefulWidget {
+class MaterialView extends StatelessWidget {
   final GameProfileBean _gameProfileBean;
 
   final bool isGameCorrect;
 
-  final bool isPause;
+  final GameModel model;
 
-  MaterialView(this._gameProfileBean, this.isGameCorrect, {this.isPause = false});
-
-  @override
-  _MaterialViewState createState() => _MaterialViewState();
-}
-
-class _MaterialViewState extends State<MaterialView> {
-  bool _isFlrAnimation(String name) {
-    var last = name.split(".").last;
-    if (last == "flr") {
-      return true;
-    }
-    return false;
-  }
-
-  String _replaceEffect(String effect) {
-    return effect.replaceAll("normal", "correct");
-  }
+  MaterialView(this._gameProfileBean, this.isGameCorrect, {this.model});
 
   @override
   Widget build(BuildContext context) {
-    return _isFlrAnimation(widget._gameProfileBean?.animationEffect)
+    return GameHelper.isFlrAnimation(_gameProfileBean?.animationEffect)
         ? FlareActor(
-            widget._gameProfileBean?.animationEffect,
+            _gameProfileBean?.animationEffect,
             alignment: Alignment.center,
             fit: BoxFit.cover,
-            isPaused: widget.isPause,
-            animation: widget.isGameCorrect ? "2" : "1",
+            animation: isGameCorrect ? "2" : "1",
             antialias: false,
           )
         : AnimatedSwitcher(
@@ -48,17 +32,24 @@ class _MaterialViewState extends State<MaterialView> {
               );
             },
             child: SizedBox.expand(
-              key: ValueKey(widget.isGameCorrect
-                  ? _replaceEffect(widget._gameProfileBean?.animationEffect)
-                  : widget._gameProfileBean?.animationEffect),
+              key: ValueKey(_getEffectName()),
               child: Image.asset(
-                  widget.isGameCorrect
-                      ? _replaceEffect(widget._gameProfileBean?.animationEffect)
-                      : widget._gameProfileBean?.animationEffect,
-                  fit: BoxFit.cover,
-                  gaplessPlayback: true,
-                  alignment: Alignment.center),
+                _getEffectName(),
+                fit: BoxFit.cover,
+                gaplessPlayback: true,
+                alignment: Alignment.center,
+              ),
             ),
           );
+  }
+
+  String _getEffectName() {
+    if (model != null && isGameCorrect && model.multipleAnswerModel.multipleAnswer != null) {
+      return model.multipleAnswerModel.multipleAnswer.correctEffect;
+    } else {
+      return isGameCorrect
+          ? GameHelper.replaceEffect(_gameProfileBean?.animationEffect)
+          : _gameProfileBean?.animationEffect;
+    }
   }
 }

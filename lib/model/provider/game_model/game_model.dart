@@ -15,6 +15,7 @@ import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
+import 'package:bestBrain/model/provider/game_model/multiple_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/normal_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/story_level_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -90,6 +91,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   BallsLevelModel ballsLevelModel;
 
+  MultipleAnswerModel multipleAnswerModel;
+
   //是否是 没玩过的关卡
   bool isNewLevel = false;
 
@@ -108,6 +111,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _commonLevelModel = CommonLevelModel(this);
     storyLevelModel = StoryLevelModel(this);
     ballsLevelModel = BallsLevelModel(this);
+    multipleAnswerModel = MultipleAnswerModel(this);
 
     _gameMode = gameMode;
     _startGameMode = startGameMode;
@@ -252,23 +256,32 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _showResult(list, recognitions.item2);
   }
 
-  ///显示识别后的结果
-  void _showResult(List result, List allResult) async {
+  bool checkRange(RectScope rectScope){
     var gameSize = gameEffectKey.currentContext.size;
-    var conversionRect = GameHelper.conversionRect(gameProfile.rectScope, gameSize);
+    var conversionRect = GameHelper.conversionRect(rectScope, gameSize);
     var offsetRect = GameHelper.globalKeyOffsetRect(gameEffectKey, gameDrawAnswerModel.paintKey, conversionRect);
     var checkRange = GameHelper.checkRange(offsetRect, paintBoardModel.centerOffset);
+    return checkRange;
+  }
 
-    bool isContains = GameHelper.isContainsAnswer(result, _gameProfile);
+  ///显示识别后的结果
+  void _showResult(List result, List allResult) async {
+    bool isContains = GameHelper.isContainsAnswer(result, _gameProfile.answer);
+    isContains = multipleAnswerModel.checkMultipleAnswer(isContains, result);
 
     if (TEST_DETECT) {
       gameTestModeModel.testShowResult(isContains);
     } else {
       if (isContains) {
-        if (_gameProfile.isScopeDetection && !checkRange) {
+        var isRange = checkRange(_gameProfile.rectScope);
+        //多答案不检查范围
+        if(multipleAnswerModel.multipleAnswer != null){
+          isRange = true;
+        }
+        if (_gameProfile.isScopeDetection && !isRange) {
           _commonLevelModel.answerCorrectLocationError();
         } else {
-          ///表示答案正确
+          //表示答案正确
           successLevelDotEvent();
           if (_gameMode == storyMode) {
             //故事模式并且进度没有满

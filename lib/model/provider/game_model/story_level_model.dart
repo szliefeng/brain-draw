@@ -75,6 +75,7 @@ class StoryLevelModel {
     _model.clearPaintBoard();
     _model.paintBoardModel.lock = false;
     _model.gameStatus = GameStatus.normal;
+    _model.multipleAnswerModel.clearMultipleAnswer();
     _model.loadGameProfile();
   }
 
