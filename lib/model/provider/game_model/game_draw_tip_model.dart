@@ -1,8 +1,6 @@
 import 'dart:async';
 
-import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:flutter/material.dart';
 
 class GameDrawTipModel extends ChangeNotifier {
@@ -23,8 +21,6 @@ class GameDrawTipModel extends ChangeNotifier {
   Timer _drawTipTimer;
 
   Timer _noOperationTimer;
-
-  Timer _noOperationShowPetNotificationTimer;
 
   bool _isNoOperation = false;
 
@@ -53,17 +49,9 @@ class GameDrawTipModel extends ChangeNotifier {
     });
   }
 
-  void noOperationShowPetNotification(BuildContext context, int level) {
-    ///20s无操作
-    _noOperationShowPetNotificationTimer = Timer(Duration(seconds: noOperationShowPetNotificationTime), () {
-      NotificationConfig.instance.showPetHelp(context, level: level);
-    });
-  }
-
   void cancelNoOperationTimer() {
     _isNoOperation = false;
     _noOperationTimer?.cancel();
-    _noOperationShowPetNotificationTimer?.cancel();
   }
 
   void showDrawTip(DrawTipStatus tipStatus) {
@@ -82,7 +70,6 @@ class GameDrawTipModel extends ChangeNotifier {
   void dispose() {
     _drawTipTimer?.cancel();
     _noOperationTimer?.cancel();
-    _noOperationShowPetNotificationTimer?.cancel();
     super.dispose();
   }
 }
