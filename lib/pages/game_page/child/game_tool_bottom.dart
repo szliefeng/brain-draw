@@ -200,7 +200,7 @@ class _GameBottomAddHint extends StatelessWidget {
         heightFactor: 0.35,
         child: Selector2<PlayerModel, GameModel, bool>(
           selector: (context, model1, model2) =>
-          model1.coin < 100 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && model2.hintCount != 1 && !model2.normalLevelModel.isShowTutorial,
+          model1.light == 0 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && model2.hintCount != 1 && !model2.normalLevelModel.isShowTutorial,
           builder: (context, isShow, child) => AnimatedOpacity(opacity: isShow ? 1.0 : 0.0, duration: Duration(milliseconds: 300), child: Image.asset(R.assetsImagesGameAddHint)),
         ),
       ),

@@ -136,7 +136,8 @@ class StoreWidget extends StatelessWidget {
               child: Selector<AdMobModel, bool>(
                 selector: (context, model) => model.isRewarded,
                 builder: (context, isReward, child) => _StoreItem(
-                  coinNum: "+100",
+                  bulbNum: "+1",
+                  coinNum: null,
                   buyText: "",
                   buyImage: isReward ? R.assetsImagesStoreAdFree : R.assetsImagesStoreAdNotLoadingBg,
                   isReward: isReward,
@@ -148,8 +149,8 @@ class StoreWidget extends StatelessWidget {
                     if (bool) {
                       umengEvent(name: "click_store_tip_1");
                       FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
-                      Provider.of<PlayerModel>(context, listen: false).logic.addCoin(100);
-                      showRewardSuccessDialog(context, coin: 100, type: TYPE_STORE);
+                      Provider.of<PlayerModel>(context, listen: false).logic.addLight(1);
+                      showRewardSuccessDialog(context, light: 1, type: TYPE_STORE);
                     }
                   },
                 ),
@@ -157,38 +158,50 @@ class StoreWidget extends StatelessWidget {
             ),
             Expanded(
               flex: 1,
-              child: _StoreItem(
-                coinNum: "+1000",
-                buyText: model.priceTip10.isEmpty ? S.of(context).buy : model.priceTip10,
-                buyImage: R.assetsImagesStoreBuy,
-                click: () {
-                  FeedbackUtil.click();
-                  model.logic.paySku(PayLogic.TIP_10);
-                },
+              child: Container(
+                alignment: Alignment.center,
+                child: _StoreItem(
+                  bulbNum: "+10",
+                  coinNum: "+100",
+                  buyText: model.priceTip10.isEmpty ? S.of(context).buy : model.priceTip10,
+                  buyImage: R.assetsImagesStoreBuy,
+                  click: () {
+                    FeedbackUtil.click();
+                    model.logic.paySku(PayLogic.TIP_10);
+                  },
+                ),
               ),
             ),
             Expanded(
               flex: 1,
-              child: _StoreItem(
-                coinNum: "+2000",
-                buyText: model.priceTip20.isEmpty ? S.of(context).buy : model.priceTip20,
-                buyImage: R.assetsImagesStoreBuy,
-                click: () {
-                  FeedbackUtil.click();
-                  model.logic.paySku(PayLogic.TIP_20);
-                },
+              child: Container(
+                alignment: Alignment.center,
+                child: _StoreItem(
+                  bulbNum: "+20",
+                  coinNum: "+200",
+                  buyText: model.priceTip20.isEmpty ? S.of(context).buy : model.priceTip20,
+                  buyImage: R.assetsImagesStoreBuy,
+                  click: () {
+                    FeedbackUtil.click();
+                    model.logic.paySku(PayLogic.TIP_20);
+                  },
+                ),
               ),
             ),
             Expanded(
               flex: 1,
-              child: _StoreItem(
-                coinNum: "+4000",
-                buyText: model.priceTip40.isEmpty ? S.of(context).buy : model.priceTip40,
-                buyImage: R.assetsImagesStoreBuy,
-                click: () {
-                  FeedbackUtil.click();
-                  model.logic.paySku(PayLogic.TIP_40);
-                },
+              child: Container(
+                alignment: Alignment.center,
+                child: _StoreItem(
+                  bulbNum: "+40",
+                  coinNum: "+400",
+                  buyText: model.priceTip40.isEmpty ? S.of(context).buy : model.priceTip40,
+                  buyImage: R.assetsImagesStoreBuy,
+                  click: () {
+                    FeedbackUtil.click();
+                    model.logic.paySku(PayLogic.TIP_40);
+                  },
+                ),
               ),
             ),
             Selector<PayModel, bool>(
@@ -223,6 +236,8 @@ class StoreWidget extends StatelessWidget {
 }
 
 class _StoreItem extends StatelessWidget {
+  final String bulbNum;
+
   final String coinNum;
 
   final String buyText;
@@ -233,19 +248,21 @@ class _StoreItem extends StatelessWidget {
 
   final bool isReward;
 
-  const _StoreItem({this.coinNum, this.buyText, this.buyImage, this.click, this.isReward = true});
+  const _StoreItem({this.bulbNum, this.coinNum, this.buyText, this.buyImage, this.click, this.isReward = true});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
         Expanded(
+          flex: 3,
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              Image.asset(R.assetsImagesStoreCoinPic, width: 46.w, height: 46.w, fit: BoxFit.contain),
+              Image.asset(R.assetsImagesStoreLightPic, width: 31.w, height: 31.w, fit: BoxFit.contain),
               SizedBox(width: 2.w),
               Text(
-                coinNum ?? "",
+                bulbNum,
                 maxLines: 1,
                 textAlign: TextAlign.left,
                 overflow: TextOverflow.ellipsis,
@@ -254,25 +271,48 @@ class _StoreItem extends StatelessWidget {
             ],
           ),
         ),
-        GestureDetector(
-          onTap: click,
-          child: Container(
-            width: 116.w,
-            height: isReward ? 53.w : 56.w,
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
-            alignment: isReward ? Alignment.center : Alignment(0.0, 0.3),
-            child: isReward
-                ? StrokeTextWidget(
-                    text: buyText,
-                    fontSize: 20.sp,
-                    fontWeight: getFontWeight(context),
-                    fontFamily: 'baloob',
-                    strokeWidth: 4.w,
-                  )
-                : Text(
-                    S.of(context).loading,
-                    style: TextStyle(color: Colors.black, fontSize: 16.sp, fontWeight: getFontWeight(context), fontFamily: 'baloob'),
-                  ),
+        Expanded(
+          flex: 4,
+          child: Visibility(
+            visible: coinNum != null,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Image.asset(R.assetsImagesStoreCoinPic, width: 31.w, height: 31.w, fit: BoxFit.contain),
+                SizedBox(width: 2.w),
+                Text(
+                  coinNum ?? "",
+                  maxLines: 1,
+                  textAlign: TextAlign.left,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 24.sp, color: Colors.black, fontFamily: 'baloob'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Expanded(
+          flex: 4,
+          child: GestureDetector(
+            onTap: click,
+            child: Container(
+              width: 116.w,
+              height: isReward ? 53.w : 56.w,
+              decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
+              alignment: isReward ? Alignment.center : Alignment(0.0, 0.3),
+              child: isReward
+                  ? StrokeTextWidget(
+                      text: buyText,
+                      fontSize: 20.sp,
+                      fontWeight: getFontWeight(context),
+                      fontFamily: 'baloob',
+                      strokeWidth: 4,
+                    )
+                  : Text(
+                      S.of(context).loading,
+                      style: TextStyle(color: Colors.black, fontSize: 16.sp, fontWeight: getFontWeight(context), fontFamily: 'baloob'),
+                    ),
+            ),
           ),
         ),
       ],

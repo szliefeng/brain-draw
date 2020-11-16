@@ -34,7 +34,7 @@ class GameHintChangeWidget extends StatelessWidget {
             width: 79.w,
             alignment: Alignment.center,
             child: StrokeTextWidget(
-              text: "-100",
+              text: "-1",
               fontSize: 22.sp,
               fontFamily: "baloob",
               firstColor: Colors.black,

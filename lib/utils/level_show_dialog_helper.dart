@@ -1,11 +1,10 @@
 import 'dart:async';
 
 import 'package:bestBrain/dialog/rating_dialog.dart';
-import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
+import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -93,10 +92,8 @@ class LevelShowDialogHelper {
   ///第三关显示
   static void showDefaultRewardDialog(BuildContext context, int customsPass) async {
     if (customsPass == 2 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
-      var coin = Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum * 100;
-
-      showRewardSuccessDialog(context, coin: coin, type: TYPE_GAME);
-      Provider.of<PlayerModel>(context, listen: false).logic.addCoin(coin);
+      showRewardLightDialog(context,
+          count: Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum,isHideBag: true);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
     }
   }
@@ -104,10 +101,8 @@ class LevelShowDialogHelper {
   ///有奖励的关卡
   static void showRewardLevelListDialog(BuildContext context, int customsPass, List<String> levelList) async {
     if (levelList.contains("${customsPass + 1}") && !await AdjustHelper.onlyOnceSp("reward_level_${customsPass + 1}")) {
-      var coin = Provider.of<RemoteConfigModel>(context, listen: false).levelRewardedNum * 100;
-
-      showRewardSuccessDialog(context, coin: coin, type: TYPE_GAME);
-      Provider.of<PlayerModel>(context, listen: false).logic.addCoin(coin);
+      showRewardLightDialog(context,
+          count: Provider.of<RemoteConfigModel>(context, listen: false).levelRewardedNum, isHideBag: true);
       AdjustHelper.setOnlyOnceSp("reward_level_${customsPass + 1}");
     }
   }

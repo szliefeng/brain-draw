@@ -3,6 +3,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
+import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/logic/admob_logic.dart';
@@ -22,11 +23,24 @@ class TestPage extends StatefulWidget {
 }
 
 class _TestPageState extends State<TestPage> {
+  TextEditingController _lightController;
   TextEditingController _coinController;
 
   @override
   void initState() {
     super.initState();
+    _lightController = TextEditingController.fromValue(
+      TextEditingValue(
+        text: '${Provider.of<PlayerModel>(context, listen: false).light}',
+        selection: TextSelection.fromPosition(
+          TextPosition(
+            affinity: TextAffinity.downstream,
+            offset: '${Provider.of<PlayerModel>(context, listen: false).light}'.length,
+          ),
+        ),
+      ),
+    );
+
     _coinController = TextEditingController.fromValue(
       TextEditingValue(
         text: '${Provider.of<PlayerModel>(context, listen: false).coin}',
@@ -51,6 +65,25 @@ class _TestPageState extends State<TestPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
+                  TextField(
+                    controller: _lightController,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(labelText: '灯泡'),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      var light = int.parse(_lightController.text);
+                      Provider.of<PlayerModel>(context, listen: false)
+                        ..light = light
+                        ..refresh();
+
+                      var spUtil = await SpUtil.instance;
+                      spUtil.putInt(SharedPreferencesKeys.tipCount, light);
+
+                      Navigator.pop(context);
+                    },
+                    child: Text("确定"),
+                  ),
                   Text("当前最大关卡为 ${gameNormalList.length}"),
                   RaisedButton(
                     onPressed: () async {
@@ -85,6 +118,12 @@ class _TestPageState extends State<TestPage> {
                   ),
                   RaisedButton(
                     onPressed: () async {
+                      showRewardLightDialog(context, isHideBag: true);
+                    },
+                    child: Text("show Reward Light"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
                       PageConfig.instance.startGameCompletePage(context, replace: true);
                     },
                     child: Text("game complete"),
@@ -103,15 +142,15 @@ class _TestPageState extends State<TestPage> {
                   ),
                   RaisedButton(
                     onPressed: () async {
-                      showRewardSuccessDialog(context, coin: 4000, type: TYPE_STORE);
+                      showRewardSuccessDialog(context, coin: 100, type: TYPE_STORE);
                     },
-                    child: Text("showRewardSuccessDialog  coin: 4000 type_store"),
+                    child: Text("showRewardSuccessDialog  coin: 100 type_store"),
                   ),
                   RaisedButton(
                     onPressed: () async {
-                      showRewardSuccessDialog(context, coin: 100, type: TYPE_GAME);
+                      showRewardSuccessDialog(context, light: 2, type: TYPE_GAME);
                     },
-                    child: Text("showRewardSuccessDialog  coin: 100 type_game"),
+                    child: Text("showRewardSuccessDialog  light: 2 type_game"),
                   ),
                   Divider(),
                   RaisedButton(

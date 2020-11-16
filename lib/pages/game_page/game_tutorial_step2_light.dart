@@ -1,7 +1,7 @@
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class GameTutorialStep2Light extends StatefulWidget {
   @override
@@ -65,21 +65,10 @@ class _GameTutorialStep2LightState extends State<GameTutorialStep2Light> with Si
         ),
       ),
       child: Transform.translate(
-        offset: Offset(-40, -60),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Image.asset(
-              R.assetsImagesStoreCoinPic,
-              width: 36,
-            ),
-            SizedBox(width: 5),
-            StrokeTextWidget(
-              text: '-100',
-              fontSize: 24,
-              secondColor: Color(0xffFFCB20),
-            ),
-          ],
+        offset: Offset(-30.w, -60.w),
+        child: Image.asset(
+          R.assetsImagesTutorialLight,
+          width: 60.w,
         ),
       ),
     );

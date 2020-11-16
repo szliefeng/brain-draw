@@ -35,7 +35,7 @@ class GameCoinNumWidget extends StatelessWidget {
         child: Stack(
           children: [
             Align(
-              alignment: Alignment.bottomLeft,
+              alignment: Alignment.bottomCenter,
               child: Image.asset(R.assetsImagesStoreCoinPic, width: 42.w, height: 42.w),
             ),
             Align(

@@ -2,6 +2,7 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/game_coin_num_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
@@ -33,7 +34,7 @@ class _RightWidget extends StatelessWidget {
     return Selector2<GameModel, GlobalModel, Tuple2<bool, bool>>(
       builder: (context, tuple, child) => AnimatedSwitcher(
         duration: Duration(milliseconds: 50),
-        child: tuple.item1 ? Container() : GameTimingTime(tuple.item2),
+        child: tuple.item1 ? GameCoinNumWidget(isClick: true) : GameTimingTime(tuple.item2),
       ),
       selector: (context, model, globalModel) => Tuple2(model.isGameStatusCorrect, globalModel.isShowCartoon),
     );

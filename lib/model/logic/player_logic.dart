@@ -1,4 +1,3 @@
-import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -8,6 +7,11 @@ class PlayerLogic {
   PlayerModel _model;
 
   PlayerLogic(this._model);
+
+  Future getLight() async {
+    var sp = await SpUtil.instance;
+    _model.light = sp.getInt(SharedPreferencesKeys.tipCount) ?? 0;
+  }
 
   Future getCoin() async {
     var sp = await SpUtil.instance;
@@ -31,23 +35,46 @@ class PlayerLogic {
     return true;
   }
 
+  void addLight(int light) {
+    _model.light += light;
+    _model.refresh();
+
+    _saveLight();
+  }
+
+  bool useLight(int light) {
+    if (_model.light < light) return false;
+
+    _model.light -= light;
+    _model.refresh();
+
+    _saveLight();
+    return true;
+  }
+
+  void add({int light = 0, int coin = 0}) {
+    if (light <= 0 && coin <= 0) return;
+
+    if (light > 0) {
+      _model.light += light;
+      _saveLight();
+    }
+
+    if (coin > 0) {
+      _model.coin += coin;
+      _saveCoin();
+    }
+
+    _model.refresh();
+  }
+
   Future _saveCoin() async {
     var sp = await SpUtil.instance;
     return sp.putInt(SharedPreferencesKeys.coin, _model.coin);
   }
 
-  Future checkLightConvertCoin(BuildContext context) async {
+  Future _saveLight() async {
     var sp = await SpUtil.instance;
-    var light = sp.getInt(SharedPreferencesKeys.tipCount) ?? 0;
-
-    if (light > 0) {
-      int convertCoin = (light * 105).toInt();
-      var result = await showLightConvertCoinDialog(context, light, convertCoin);
-      if (result == true) {
-        var sp = await SpUtil.instance;
-        sp.remove(SharedPreferencesKeys.tipCount);
-        if (result) addCoin(convertCoin);
-      }
-    }
+    return sp.putInt(SharedPreferencesKeys.tipCount, _model.light);
   }
 }

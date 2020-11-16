@@ -8,7 +8,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/pages/game_page/game_timing_time_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
-import 'package:bestBrain/widgets/game_coin_num_widget.dart';
+import 'package:bestBrain/widgets/game_light_num_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
@@ -48,7 +48,7 @@ class GameTopBarWidget extends StatelessWidget {
                       child: Transform.translate(offset: Offset(7.0, 0.0), child: GameTimingTime(true)),
                     ),
                   SizedBox(width: 16.w),
-                  Align(alignment: Alignment(0.0, -0.1), child: GameCoinNumWidget(isClick: true)),
+                  Align(alignment: Alignment(0.0, -0.55), child: GameLightNumWidget(isClick: true)),
                   SizedBox(width: 14.w),
                 ],
               ),

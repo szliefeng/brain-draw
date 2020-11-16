@@ -7,13 +7,16 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
+import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
 class GameHelper {
@@ -116,6 +119,26 @@ class GameHelper {
       umengEvent(name: "have_customs_clearance", label: "ballMode");
       AdjustHelper.setOnlyOnceSp("ball_pass_all");
     }
+  }
+
+  static void showAddLight(BuildContext context, VoidCallback onNext, {int count = 2}) {
+    OverlayEntry addLightOverlayEntry;
+
+    addLightOverlayEntry = OverlayEntry(
+      builder: (_) => Center(
+        child: RewardLightAnimGroup(
+          count: count,
+          onUpdate: () => Provider.of<PlayerModel>(context, listen: false).logic.addLight(1),
+          onComplete: () {
+            debugPrint("onComplete");
+            addLightOverlayEntry?.remove();
+            onNext();
+          },
+        ),
+      ),
+    );
+
+    Overlay.of(context).insert(addLightOverlayEntry);
   }
 
   static String lightAnimationName(int hintCount, int storyMode) {
