@@ -36,7 +36,7 @@ class LockModeLogic {
 
   Future getLockStatusMap() async {
     var sp = await SpUtil.instance;
-    int level = sp.getInt(SharedPreferencesKeys.customsPass);
+    int level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
 
     _model.lockModeMap = _model.lockModeMap.map((key, value) {
       var status = sp.getBool('lock_$key');
