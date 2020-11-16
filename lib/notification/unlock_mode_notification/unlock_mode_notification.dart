@@ -4,7 +4,6 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
-import 'package:native_color/native_color.dart';
 
 void showUnlockModeNotification(
   BuildContext context, {
@@ -14,7 +13,7 @@ void showUnlockModeNotification(
   @required String modeName,
   @required String name,
   @required OnTapNotification onTapNotification,
-  Duration duration = const Duration(seconds: -1),
+  Duration duration = const Duration(seconds: 5),
 }) {
   showNotification(
     context,
