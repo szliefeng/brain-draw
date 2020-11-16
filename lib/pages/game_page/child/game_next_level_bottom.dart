@@ -1,4 +1,3 @@
-import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
@@ -327,13 +326,13 @@ class _CoinAd extends StatelessWidget {
             margin: EdgeInsets.only(top: 10.tws_1_5),
             alignment: Alignment.centerLeft,
             child: Text(
-              '+$scale',
+              'x$scale',
               style: TextStyle(fontSize: 32.sp, fontWeight: FontWeight.bold, fontFamily: 'baloob'),
             ),
           ),
         );
       },
-      selector: (_, model) => Tuple2(model.adCoin, model.showAdButton),
+      selector: (_, model) => Tuple2(model.scale, model.showAdButton),
     );
   }
 }
