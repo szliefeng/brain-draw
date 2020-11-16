@@ -29,10 +29,6 @@ Future<bool> showInterstitial(BuildContext context) async {
             debugPrint('InterstitialCallback  onRepeat');
             completer.complete(false);
           },
-          onInvalid: () {
-            debugPrint('InterstitialCallback  onInvalid');
-            completer.complete(false);
-          },
         ),
       );
 
@@ -58,10 +54,6 @@ Future<bool> showRewarded(BuildContext context) {
           },
           onRepeat: () {
             debugPrint('RewardedCallback  onRepeat');
-            completer.complete(false);
-          },
-          onInvalid: () {
-            debugPrint('RewardedCallback  onInvalid');
             completer.complete(false);
           },
         ),

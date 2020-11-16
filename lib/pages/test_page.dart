@@ -268,7 +268,6 @@ class _TestPageState extends State<TestPage> {
                               onNext: () => showToast('组合插屏 true onNext'),
                               onNoAd: () => showToast('组合插屏 false onNoAd'),
                               onRepeat: () => showToast('组合插屏 false onRepeat'),
-                              onInvalid: () => showToast('组合插屏 false onInvalid'),
                             ),
                           );
                     },
@@ -282,7 +281,6 @@ class _TestPageState extends State<TestPage> {
                               onCancel: () => showToast('组合激励 true onCancel'),
                               onNoAd: () => showToast('组合激励 false onNoAd'),
                               onRepeat: () => showToast('组合激励 false onRepeat'),
-                              onInvalid: () => showToast('组合激励 false onInvalid'),
                             ),
                           );
                     },
@@ -295,7 +293,6 @@ class _TestPageState extends State<TestPage> {
                               onNext: () => showToast('插屏 true onNext'),
                               onNoAd: () => showToast('插屏 false onNoAd'),
                               onRepeat: () => showToast('插屏 false onRepeat'),
-                              onInvalid: () => showToast('插屏 false onInvalid'),
                             ),
                           );
                     },
@@ -309,7 +306,6 @@ class _TestPageState extends State<TestPage> {
                               onCancel: () => showToast('激励 true onCancel'),
                               onNoAd: () => showToast('激励 false onNoAd'),
                               onRepeat: () => showToast('激励 false onRepeat'),
-                              onInvalid: () => showToast('激励 false onInvalid'),
                             ),
                           );
                     },
