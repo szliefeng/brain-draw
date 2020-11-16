@@ -89,33 +89,6 @@ class NormalLevelModel {
     //过关时，刷新宠物等级
     if (await _model.petModel.logic.updateLevel(_model.customsPass + 1)) return;
 
-    // if (_model.customsPass + 1 >= int.tryParse(_model.remoteConfigModel.tutorialBall[0]) &&
-    //     _model.remoteConfigModel.tutorialBall[1] == "true" &&
-    //     !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialBall)) {
-    //   //引导球球
-    //   AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialBall);
-    //   NotificationConfig.instance.showTutorialBall(_model.context);
-    //   return;
-    // }
-    //
-    // if (_model.customsPass + 1 >= int.tryParse(_model.remoteConfigModel.tutorialFeature[0]) &&
-    //     _model.remoteConfigModel.tutorialFeature[1] == "true" &&
-    //     !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialFeature)) {
-    //   //引导大侦探
-    //   AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialFeature);
-    //   NotificationConfig.instance.showTutorialDetective(_model.context);
-    //   return;
-    // }
-    //
-    // if (_model.customsPass + 1 >= int.tryParse(_model.remoteConfigModel.tutorialStory[0]) &&
-    //     _model.remoteConfigModel.tutorialStory[1] == "true" &&
-    //     !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showTutorialStory)) {
-    //   //引导剧情
-    //   AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showTutorialStory);
-    //   NotificationConfig.instance.showTutorialStory(_model.context);
-    //   return;
-    // }
-
     if(await _model.lockModeModel.logic.passLevel(_model.customsPass + 1, onNext: () => _refusedEnterStory())) return;
 
     //显示超过多少的标签

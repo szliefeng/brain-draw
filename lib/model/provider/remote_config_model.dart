@@ -27,12 +27,6 @@ class RemoteConfigModel extends ChangeNotifier {
 
   List<String> get rewardLevelList => _remoteConfig.getString("reward_level_list").split(",");
 
-  List<String> get tutorialStory => _remoteConfig.getString("tutorial_story").split("_");
-
-  List<String> get tutorialBall => _remoteConfig.getString("tutorial_ball").split("_");
-
-  List<String> get tutorialFeature => _remoteConfig.getString("tutorial_feature").split("_");
-
   int get noTipTime => _remoteConfig.getInt("no_tip_time");
 
   int get countdownTime => _remoteConfig.getInt("countdown_time");
@@ -84,9 +78,6 @@ class RemoteConfigModel extends ChangeNotifier {
       "default_rewarded_num": 2,
       "open_mode_statistics": false,
       "title_tip_mode": 2,
-      "tutorial_story": "5_false",
-      "tutorial_ball":"7_false",
-      "tutorial_feature":"6_false",
       "reward_level_list": "",
       "level_rewarded_num": 1,
       "show_interstitial_after_level": 8,
