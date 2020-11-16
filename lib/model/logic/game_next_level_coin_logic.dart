@@ -1,10 +1,12 @@
 import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_next_level_coin_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
 
 class GameNextLevelCoinLogic {
   GameNextLevelCoinModel _model;
@@ -48,13 +50,15 @@ class GameNextLevelCoinLogic {
     _model.playerModel.logic.addCoin(_model.coin);
   }
 
-  void onAd() async {
+  void onAd({int gameMode}) async {
     FeedbackUtil.click();
+    debugPrint("gameMode --> $gameMode");
 
     var result = await showRewarded(_model.context);
 
     if (result) {
-      umengEvent(name: 'game_next_level_coin_ad_complete', map: {'scale': '${_model.scale}'});
+      debugPrint("result");
+      umengEvent(name: 'game_next_level_coin_ad_complete', map: {'scale': '${_model.scale}','mode':'gameMode: $gameMode'});
 
       _model.playerModel.logic.addCoin(_model.coin * (_model.scale - 1));
 

@@ -25,7 +25,9 @@ class GameLightNumWidget extends StatelessWidget {
           if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
             return;
           }
-          Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
+          Provider.of<GlobalModel>(context, listen: false)
+            ..isGameToStore = true
+            ..curPlayGameMode = Provider.of<GameModel>(context, listen: false).gameMode;
           PageConfig.instance.startStorePage(context);
         }
       },

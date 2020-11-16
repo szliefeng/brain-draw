@@ -59,7 +59,7 @@ class NormalLevelModel {
 
   void skipSuccess() async {
     //打点
-    umengEvent(name: "game_skip_success", label: "${_model.customsPass + 1}_${_model.gameProfile.umentTag}_${3 - _model.hintCount}");
+    umengEvent(name: "game_skip_success", label: "${_model.customsPass + 1}_${_model.umentTag}_${3 - _model.hintCount}");
 
     await _showNotification();
 

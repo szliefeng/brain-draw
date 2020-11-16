@@ -315,7 +315,7 @@ class _CoinAd extends StatelessWidget {
         return InkWell(
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
-          onTap: () => Provider.of<GameNextLevelCoinModel>(context, listen: false).logic.onAd(),
+          onTap: () => Provider.of<GameNextLevelCoinModel>(context, listen: false).logic.onAd(gameMode: Provider.of<GameModel>(context,listen: false).gameMode),
           child: Container(
             width: 236.tws_1_5,
             height: 62.tws_1_5,

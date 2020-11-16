@@ -16,19 +16,25 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-Future showPromptDialog(BuildContext context) {
+Future showPromptDialog(BuildContext context, int gameMode) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_prompt",
     context: context,
     builder: (context) => WillPopScope(
-      child: _PromptDialog(),
+      child: _PromptDialog(
+        gameMode: gameMode,
+      ),
       onWillPop: () async => false,
     ),
   );
 }
 
 class _PromptDialog extends StatefulWidget {
+  final int gameMode;
+
+  _PromptDialog({this.gameMode});
+
   @override
   __PromptDialogState createState() => __PromptDialogState();
 }
@@ -87,8 +93,9 @@ class __PromptDialogState extends State<_PromptDialog> {
                               onTap: () async {
                                 FeedbackUtil.click();
                                 var bool = await showRewarded(context);
+                                debugPrint("bool showRewarded -> $bool");
                                 if (bool) {
-                                  umengEvent(name: "click_prompt_reward");
+                                  umengEvent(name: "click_prompt_reward", label: "gameMode: ${widget.gameMode}");
                                   Navigator.of(context).pop(bool);
                                 }
                               },
@@ -138,7 +145,9 @@ class __PromptDialogState extends State<_PromptDialog> {
                               onTap: () {
                                 umengEvent(name: "prompt_start_store");
                                 FeedbackUtil.click();
-                                Provider.of<GlobalModel>(context,listen: false).isGameToStore = true;
+                                Provider.of<GlobalModel>(context, listen: false)
+                                  ..isGameToStore = true
+                                  ..curPlayGameMode = widget.gameMode;
                                 Navigator.of(context).pop(false);
                                 PageConfig.instance.startStorePage(context);
                               },
