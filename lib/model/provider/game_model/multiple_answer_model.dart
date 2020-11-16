@@ -36,4 +36,8 @@ class MultipleAnswerModel {
   void clearMultipleAnswer() {
     _multipleAnswer = null;
   }
+
+  void dispose(){
+    _model = null;
+  }
 }

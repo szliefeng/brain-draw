@@ -502,6 +502,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     timer?.cancel();
     ballsLevelModel?.dispose();
     normalLevelModel?.dispose();
+    _commonLevelModel?.dispose();
+    multipleAnswerModel?.dispose();
+    storyLevelModel?.dispose();
     super.dispose();
   }
 

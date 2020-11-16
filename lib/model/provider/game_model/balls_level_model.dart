@@ -106,5 +106,6 @@ class BallsLevelModel {
 
   void dispose() {
     _timer?.cancel();
+    _model = null;
   }
 }

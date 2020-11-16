@@ -91,4 +91,9 @@ class CommonLevelModel {
     _model.refresh();
     controls.play("xiangpica", mixSeconds: 0.0);
   }
+
+  void dispose(){
+    _model = null;
+  }
+
 }
