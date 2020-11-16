@@ -219,6 +219,6 @@
   "escape_from_the_castle": "Escape from the castle",
   "is_unlocked_you_want_to_play_it": "is unlocked, you want to play it?",
   "iDontUnderstandPleaseClearIt": "I don't understand, please clear it",
-  "the_mode_is_opened_after": "The {mode} is opened after",
-  "levels": "levels"
+  "startMode": "Start {mode} mode",
+  "afterLevels": "After {level} levels"
 }

@@ -2235,23 +2235,23 @@ class S {
     );
   }
 
-  /// `The {mode} is opened after`
-  String the_mode_is_opened_after(Object mode) {
+  /// `Start {mode} mode`
+  String startMode(Object mode) {
     return Intl.message(
-      'The $mode is opened after',
-      name: 'the_mode_is_opened_after',
+      'Start $mode mode',
+      name: 'startMode',
       desc: '',
       args: [mode],
     );
   }
 
-  /// `levels`
-  String get levels {
+  /// `After {level} levels`
+  String afterLevels(Object level) {
     return Intl.message(
-      'levels',
-      name: 'levels',
+      'After $level levels',
+      name: 'afterLevels',
       desc: '',
-      args: [],
+      args: [level],
     );
   }
 }
