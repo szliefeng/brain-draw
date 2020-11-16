@@ -148,11 +148,11 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int _getRewardCount(int count) {
     if (count == 0) {
-      return 120;
+      return 1;
     } else if (count == 1) {
-      return 150;
+      return 2;
     } else {
-      return _random.nextInt(2) == 0 ? 120 : 150;
+      return _random.nextInt(2) + 1;
     }
   }
 
