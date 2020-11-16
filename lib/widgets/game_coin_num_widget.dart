@@ -25,7 +25,9 @@ class GameCoinNumWidget extends StatelessWidget {
           }
           umengEvent(name: "game_click_store");
           FeedbackUtil.click();
-          Provider.of<GlobalModel>(context, listen: false).isGameToStore = true;
+          Provider.of<GlobalModel>(context, listen: false)
+            ..isGameToStore = true
+            ..curPlayGameMode = Provider.of<GameModel>(context, listen: false).gameMode;
           PageConfig.instance.startStorePage(context);
         }
       },

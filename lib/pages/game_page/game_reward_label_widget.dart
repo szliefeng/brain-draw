@@ -56,7 +56,7 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
           }
         },
         child: Container(
-          width: 108.w,
+          width: 113.w,
           height: 49.w,
           decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesRewardLabelBg))),
           child: Row(

@@ -396,7 +396,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         sp.putBool(SharedPreferencesKeys.isShowSignIn, true);
       } else {
         //是否成功看完激励广告。
-        var isReward = await showPromptDialog(context);
+        var isReward = await showPromptDialog(context, _gameMode);
         if (isReward) {
           if (hintCount == 3) {
             FlutterUmplus.use(UmengFlag.rewardRangeItem, 1, 0);
@@ -414,7 +414,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   /// 提示答案
   bool hintSuccess() {
     hintCount--;
-    umengEvent(name: "game_using_tips_v4", label: "${_customsPass + 1}_${_gameProfile.umentTag}_${3 - hintCount}");
+    umengEvent(name: "game_using_tips_v4", label: "${_customsPass + 1}_${umentTag}_${3 - hintCount}");
 
     if (_gameMode == normalMode || _gameMode == storyMode) {
       _commonLevelModel.hintSuccess();
