@@ -22,17 +22,15 @@ void showUnlockModeNotification(
     umengKey: umengKey,
     umengMap: umengMap,
     onTapChildList: [_Yes(), _No()],
-    builder: (_, onTapChildList) => UnlockModeNotification(
+    builder: (_, onTapChildList, timeStream) => UnlockModeNotification(
       tapChildList: onTapChildList,
       bgImage: bgImage,
       modeName: modeName,
       name: name,
+      timeStream: timeStream,
     ),
     onTapNotification: onTapNotification,
     duration: duration,
-    countdownCall: (timer){
-      Provider.of<LockModeModel>(context,listen: false).timer = timer;
-    }
   );
 }
 
@@ -41,59 +39,61 @@ class UnlockModeNotification extends StatelessWidget {
   final String bgImage;
   final String modeName;
   final String name;
+  final Stream<int> timeStream;
 
   UnlockModeNotification({
     @required this.tapChildList,
     @required this.bgImage,
     @required this.modeName,
     @required this.name,
+    @required this.timeStream,
   });
 
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-        child: Material(
-          type: MaterialType.transparency,
-          child: Container(
-            width: 360.w,
-            height: 119.w,
-            decoration: BoxDecoration(
-              image: DecorationImage(image: AssetImage(bgImage)),
-            ),
-            padding: EdgeInsets.only(left: 120.w, right: 30.w, top: 17.w, bottom: 13.5),
-            child: Column(
-              children: <Widget>[
-                Expanded(
-                  child: Container(
-                    alignment: Alignment.center,
-                    child: RichText(
-                      text: TextSpan(
-                        children: [
-                          TextSpan(text: modeName),
-                          TextSpan(text: ': '),
-                          TextSpan(text: name),
-                          TextSpan(text: ' '),
-                          TextSpan(text: S.of(context).is_unlocked_you_want_to_play_it),
-                        ],
-                        style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
-                      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Container(
+          width: 360.w,
+          height: 119.w,
+          decoration: BoxDecoration(
+            image: DecorationImage(image: AssetImage(bgImage)),
+          ),
+          padding: EdgeInsets.only(left: 120.w, right: 30.w, top: 17.w, bottom: 13.5),
+          child: Column(
+            children: <Widget>[
+              Expanded(
+                child: Container(
+                  alignment: Alignment.center,
+                  child: RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(text: modeName),
+                        TextSpan(text: ': '),
+                        TextSpan(text: name),
+                        TextSpan(text: ' '),
+                        TextSpan(text: S.of(context).is_unlocked_you_want_to_play_it),
+                      ],
+                      style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
                     ),
                   ),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: <Widget>[
-                    _CountDownTimer(),
-                    SizedBox(width: 10.w),
-                    tapChildList[0],
-                    SizedBox(width: 6.w),
-                    tapChildList[1],
-                  ],
-                ),
-              ],
-            ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: <Widget>[
+                  _CountDownTimer(timeStream),
+                  SizedBox(width: 10.w),
+                  tapChildList[0],
+                  SizedBox(width: 6.w),
+                  tapChildList[1],
+                ],
+              ),
+            ],
           ),
         ),
+      ),
     );
   }
 }
@@ -135,25 +135,28 @@ class _No extends StatelessWidget {
 }
 
 class _CountDownTimer extends StatelessWidget {
+  final Stream<int> timeStream;
+
+  _CountDownTimer(this.timeStream);
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 37.w,
-      height: 37.w,
-      decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(R.assetsImagesUnlockModeNotificationCountdown)
-        )
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        "${Provider.of<LockModeModel>(context).timer}s",
-        style: TextStyle(
-          fontSize: 15.sp,
-          color: Colors.black,
+    return StreamBuilder(
+      stream: timeStream,
+      builder: (_, snapshot) => Container(
+        width: 37.w,
+        height: 37.w,
+        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesUnlockModeNotificationCountdown))),
+        alignment: Alignment.center,
+        child: Text(
+          '${snapshot.data}s',
+          style: TextStyle(
+            fontSize: 14.5.sp,
+            color: Colors.black,
+            fontFamily: 'baloob',
+          ),
         ),
       ),
     );
   }
 }
-

@@ -12,15 +12,6 @@ class LockModeModel with ChangeNotifier {
 
   Map<String, LockModeBean> lockModeMap;
 
-  int _timer;
-
-  int get timer => _timer;
-
-  set timer(int value){
-    this._timer = value;
-    notifyListeners();
-  }
-
   LockModeModel() {
     logic = LockModeLogic(this);
   }

@@ -19,7 +19,7 @@ void showNormalNotification(
     umengKey: umengKey,
     umengMap: umengMap,
     onTapChildList: [NotificationNext()],
-    builder: (_, onTapChildList) => NormalNotification(onTapChildList: onTapChildList, image: image, text: text),
+    builder: (_, onTapChildList, timeStream) => NormalNotification(onTapChildList: onTapChildList, image: image, text: text),
     onTapNotification: onTapNotification,
     duration: duration,
   );
