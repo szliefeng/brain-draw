@@ -30,11 +30,18 @@ void showNotification(
           if (umengKey != null) {
             if (onTapChildList != null && onTapChildList.length > 1) {
               if (umengMap == null) umengMap = {};
-              umengMap.putIfAbsent('click_index', () => '$index');
+              umengMap.putIfAbsent('type', () => '$index');
             }
-            umengEvent(name: 'notification_$umengKey\_click', map: umengMap);
+            umengEvent(name: 'notification_$umengKey', map: umengMap);
           }
           onTapNotification?.call(ctx, index);
+        },
+        onAutoDismiss: () {
+          if (umengKey != null) {
+            if (umengMap == null) umengMap = {};
+            umengMap.putIfAbsent('type', () => '-1');
+            umengEvent(name: 'notification_$umengKey', map: umengMap);
+          }
         },
         onDismiss: () => _overlayEntry?.remove(),
         duration: duration,
@@ -50,6 +57,7 @@ class _NotificationAnim extends StatefulWidget {
   final NotificationBuilder builder;
   final OnTapNotification onTapNotification;
   final VoidCallback onDismiss;
+  final VoidCallback onAutoDismiss;
   final Duration duration;
 
   _NotificationAnim({
@@ -57,6 +65,7 @@ class _NotificationAnim extends StatefulWidget {
     @required this.builder,
     this.onTapNotification,
     this.onDismiss,
+    this.onAutoDismiss,
     this.duration = const Duration(seconds: 5),
   });
 
@@ -68,6 +77,7 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
   AnimationController _controller;
   Animation<Offset> _animation;
   Timer _timer;
+  bool _click = false;
 
   @override
   void initState() {
@@ -77,6 +87,7 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
 
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.dismissed) {
+        if (!_click) widget.onAutoDismiss?.call();
         widget.onDismiss?.call();
       }
     });
@@ -117,6 +128,7 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
               onTap: () {
+                _click = true;
                 FeedbackUtil.click();
                 _onDismiss();
                 widget.onTapNotification?.call(context, _index);
