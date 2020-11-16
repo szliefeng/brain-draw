@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 typedef OnTapNotification = void Function(BuildContext context, int index);
 typedef NotificationBuilder = Widget Function(BuildContext context, List<Widget> onTapWidgetList);
+typedef CountdownCall = void Function(int time);
 
 void showNotification(
   BuildContext context, {
@@ -15,6 +16,7 @@ void showNotification(
   @required NotificationBuilder builder,
   @required OnTapNotification onTapNotification,
   Duration duration = const Duration(seconds: 5),
+  CountdownCall countdownCall,
 }) {
   if (umengKey != null) umengEvent(name: 'show_$umengKey\_notification', map: umengMap);
 
@@ -45,6 +47,7 @@ void showNotification(
         },
         onDismiss: () => _overlayEntry?.remove(),
         duration: duration,
+        countdownCall: countdownCall,
       ),
     ),
   );
@@ -59,13 +62,15 @@ class _NotificationAnim extends StatefulWidget {
   final VoidCallback onDismiss;
   final VoidCallback onAutoDismiss;
   final Duration duration;
+  final CountdownCall countdownCall;
 
-  _NotificationAnim({
+      _NotificationAnim({
     @required this.onTapChildList,
     @required this.builder,
     this.onTapNotification,
     this.onDismiss,
     this.onAutoDismiss,
+    this.countdownCall,
     this.duration = const Duration(seconds: 5),
   });
 
@@ -78,12 +83,15 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
   Animation<Offset> _animation;
   Timer _timer;
   bool _click = false;
+  int timerCount = 0;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 800), reverseDuration: const Duration(milliseconds: 250));
-    _animation = CurvedAnimation(parent: _controller, curve: Curves.elasticOut, reverseCurve: Curves.easeInBack).drive(Tween(begin: Offset(0, -1), end: Offset.zero));
+    _controller = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 800), reverseDuration: const Duration(milliseconds: 250));
+    _animation = CurvedAnimation(parent: _controller, curve: Curves.elasticOut, reverseCurve: Curves.easeInBack)
+        .drive(Tween(begin: Offset(0, -1), end: Offset.zero));
 
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.dismissed) {
@@ -92,7 +100,14 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
       }
     });
 
-    if (widget.duration > Duration.zero) _timer = Timer(widget.duration, () => _controller.reverse());
+    if (widget.duration > Duration.zero) _timer = Timer.periodic(Duration(seconds: 1), (timer){
+        widget.countdownCall?.call(widget.duration.inSeconds - timerCount++);
+        if(timerCount > widget.duration.inSeconds){
+          _controller.reverse();
+          _timer?.cancel();
+          _timer = null;
+        }
+    });
 
     _controller.forward();
   }

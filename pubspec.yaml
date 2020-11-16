@@ -133,6 +133,7 @@ flutter:
     - assets/images/pet_face_def.png
     - assets/images/home_center_top_bar_pen.png
     - assets/images/pet_pot_fore_5.png
+    - assets/images/unlock_mode_notification_countdown.png
     - assets/images/ic_notification_remind_escape_from_the_castle.png
     - assets/images/brush_2.png
     - assets/images/ic_notification_unlock_rescue_princess.png
