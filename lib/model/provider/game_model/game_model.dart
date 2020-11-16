@@ -389,8 +389,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       return hintSuccess();
     } else {
       var bool = await checkSignInToday();
-      if (bool && remoteConfigModel.tipToSignInPage) {
+      var sp = await SpUtil.instance;
+      var isShow = sp.getBool(SharedPreferencesKeys.isShowSignIn) ?? false;
+      if (bool && remoteConfigModel.tipToSignInPage && !isShow) {
         PageConfig.instance.startSignInPage(context);
+        sp.putBool(SharedPreferencesKeys.isShowSignIn, true);
       } else {
         //是否成功看完激励广告。
         var isReward = await showPromptDialog(context);
