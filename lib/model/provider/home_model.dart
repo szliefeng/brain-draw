@@ -38,6 +38,12 @@ class HomeModel extends ChangeNotifier {
   GlobalKey groupTabKey = GlobalKey();
   GlobalKey currentItemKey = GlobalKey();
 
+  bool showTabDetectiveTip = false;
+  bool showTabBalTip = false;
+
+  AnimationController tabDetectiveTipController;
+  AnimationController tabBallTipController;
+
   HomeModel() {
     logic = HomeLogic(this);
   }
@@ -61,6 +67,14 @@ class HomeModel extends ChangeNotifier {
 
   void setEggController(AnimationController animationController) {
     this.eggController = animationController;
+  }
+
+  void setTabDetectiveTipController(AnimationController controller){
+    this.tabDetectiveTipController = controller;
+  }
+
+  void setTabBallTipController(AnimationController controller){
+    this.tabBallTipController = controller;
   }
 
   void refresh() {

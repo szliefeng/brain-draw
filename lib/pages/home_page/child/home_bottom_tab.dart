@@ -33,10 +33,12 @@ class HomeBottomTab extends StatelessWidget {
                     _TabLockStatus(
                       lockKey: LOCK_DETECTIVE,
                       child: _TabDetective(),
+                      onLockTap: () => Provider.of<HomeModel>(context, listen: false).logic.onLockDetective(),
                     ),
                     _TabLockStatus(
                       lockKey: LOCK_BALL,
                       child: _TabBall(),
+                      onLockTap: () => Provider.of<HomeModel>(context, listen: false).logic.onLockBall(),
                     ),
                   ],
                 ),
@@ -143,25 +145,35 @@ class _TabBall extends StatelessWidget {
 class _TabLockStatus extends StatelessWidget {
   final String lockKey;
   final Widget child;
+  final VoidCallback onLockTap;
 
-  _TabLockStatus({@required this.lockKey, @required this.child});
+  _TabLockStatus({@required this.lockKey, @required this.child, this.onLockTap});
 
   @override
   Widget build(BuildContext context) {
     return Selector<LockModeModel, bool>(
-      builder: (_, status, __) => status ? child : _TabLock(),
+      builder: (_, status, __) => status ? child : _TabLock(onTap: onLockTap),
       selector: (_, model) => model.lockModeMap[lockKey].status,
     );
   }
 }
 
 class _TabLock extends StatelessWidget {
+  final VoidCallback onTap;
+
+  _TabLock({this.onTap});
+
   @override
   Widget build(BuildContext context) {
-    return _TabItem(
-      image: R.assetsImagesTabHomeLock,
-      text: S.of(context).tab_lock_unknown,
-      enable: false,
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: onTap,
+      child: _TabItem(
+        image: R.assetsImagesTabHomeLock,
+        text: S.of(context).tab_lock_unknown,
+        enable: false,
+      ),
     );
   }
 }

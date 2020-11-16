@@ -37,6 +37,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(index) => "${index} DAY";
 
+  static m17(mode) => "The ${mode} is opened after";
+
   static m9(price) => "1 MONTH ${price}";
 
   static m10(price) => "3 days free, then 1 month ${price}";
@@ -168,6 +170,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("Let them together"),
     "level" : MessageLookupByLibrary.simpleMessage("level"),
     "levelUnlocked" : m5,
+    "levels" : MessageLookupByLibrary.simpleMessage("levels"),
     "loading" : MessageLookupByLibrary.simpleMessage("loading..."),
     "lock_tip" : m6,
     "mainLine" : MessageLookupByLibrary.simpleMessage("Main line"),
@@ -247,6 +250,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("Terms of Service"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Thank you for your choice, we have received your suggestion"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("The conversion ratio of gold coins is"),
+    "the_mode_is_opened_after" : m17,
     "there_are" : MessageLookupByLibrary.simpleMessage("there are"),
     "timeUp" : MessageLookupByLibrary.simpleMessage("Time Up"),
     "titleGuessIs" : MessageLookupByLibrary.simpleMessage("The answer is wrong, I guess it is "),

@@ -2234,6 +2234,26 @@ class S {
       args: [],
     );
   }
+
+  /// `The {mode} is opened after`
+  String the_mode_is_opened_after(Object mode) {
+    return Intl.message(
+      'The $mode is opened after',
+      name: 'the_mode_is_opened_after',
+      desc: '',
+      args: [mode],
+    );
+  }
+
+  /// `levels`
+  String get levels {
+    return Intl.message(
+      'levels',
+      name: 'levels',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

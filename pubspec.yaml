@@ -113,6 +113,7 @@ flutter:
     - assets/images/tab_home_pet_true.png
     - assets/images/brush_1.png
     - assets/images/tab_home_egg_true.png
+    - assets/images/ic_tab_detective_tip.png
     - assets/images/tab_home_egg_false.png
     - assets/images/ic_notification_no.png
     - assets/images/brush_equipment_pic.png
@@ -397,6 +398,7 @@ flutter:
     - assets/images/people_mask.png
     - assets/images/ic_pet_pot_3.png
     - assets/images/ic_notification_next.png
+    - assets/images/ic_tab_ball_tip.png
     - assets/images/ic_notification_unlock_escape_from_the_castle.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png

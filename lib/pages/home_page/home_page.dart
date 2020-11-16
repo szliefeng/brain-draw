@@ -9,12 +9,17 @@ import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
 import 'package:bestBrain/model/sound/bgm_mixin.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/home_page/child/tab_detective_tip.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'child/home_bottom_tab.dart';
 import 'child/home_index_stack.dart';
+import 'package:flutter_screenutil/size_extension.dart';
+
+import 'child/tab_ball_tip.dart';
+import 'child/tab_tip.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -63,7 +68,13 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
 
               Align(
                 alignment: Alignment.bottomCenter,
-                child: HomeBottomTab(),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    TabTip(),
+                    HomeBottomTab(),
+                  ],
+                ),
               ),
 
               /// test

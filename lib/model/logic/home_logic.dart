@@ -22,6 +22,8 @@ class HomeLogic {
 
   StreamSubscription _streamSubscription;
 
+  Timer _tabTipTimer;
+
   HomeLogic(this._model);
 
   void initEventBus() {
@@ -110,6 +112,9 @@ class HomeLogic {
 
   void onEnterPet() {
     if (_model.isPetEditPage) return;
+
+    _model.tabDetectiveTipController?.reverse();
+    _model.tabBallTipController?.reverse();
 
     _enterPet();
     _model.refresh();
@@ -202,8 +207,51 @@ class HomeLogic {
     return completer.future;
   }
 
+  void onLockDetective() {
+    if (!_model.showTabDetectiveTip) {
+      _model.showTabDetectiveTip = true;
+      _model.refresh();
+    }
+
+    _model.tabDetectiveTipController?.forward();
+    _model.tabBallTipController?.reverse();
+
+    _delayCancelTip();
+  }
+
+  void onLockBall() {
+    if (!_model.showTabBalTip) {
+      _model.showTabBalTip = true;
+      _model.refresh();
+    }
+
+    _model.tabBallTipController?.forward();
+    _model.tabDetectiveTipController?.reverse();
+
+    _delayCancelTip();
+  }
+
+  void hideTabDetectiveTip() {
+    _model.showTabDetectiveTip = false;
+    _model.refresh();
+  }
+
+  void hideTabBallTip() {
+    _model.showTabBalTip = false;
+    _model.refresh();
+  }
+
+  void _delayCancelTip() {
+    _tabTipTimer?.cancel();
+    _tabTipTimer = Timer(const Duration(seconds: 3), () {
+      _model.tabDetectiveTipController?.reverse();
+      _model.tabBallTipController?.reverse();
+    });
+  }
+
   void dispose() {
     _streamSubscription?.cancel();
     _streamSubscription = null;
+    _tabTipTimer?.cancel();
   }
 }
