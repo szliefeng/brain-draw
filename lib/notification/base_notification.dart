@@ -29,10 +29,10 @@ void showNotification(
         onTapNotification: (ctx, index) {
           if (umengKey != null) {
             if (onTapChildList != null && onTapChildList.length > 1) {
-              umengEvent(name: 'notification_$umengKey\_click_$index', map: umengMap);
-            } else {
-              umengEvent(name: 'notification_$umengKey\_click', map: umengMap);
+              if (umengMap == null) umengMap = {};
+              umengMap.putIfAbsent('click_index', () => '$index');
             }
+            umengEvent(name: 'notification_$umengKey\_click', map: umengMap);
           }
           onTapNotification?.call(ctx, index);
         },
