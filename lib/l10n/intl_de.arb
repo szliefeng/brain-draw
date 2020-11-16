@@ -219,5 +219,7 @@
   "escape_from_the_castle": "Flucht aus der Burg",
   "is_unlocked_you_want_to_play_it": "ist entsperrt, willst du es spielen?",
   "levelUnlocked": "Level {level} freigeschaltet",
-  "iDontUnderstandPleaseClearIt": "Ich verstehe nicht, bitte klären Sie es"
+  "iDontUnderstandPleaseClearIt": "Ich verstehe nicht, bitte klären Sie es",
+  "startMode": "Starten Sie den {mode}-Modus",
+  "afterLevels": "Nach {level} Levels"
 }

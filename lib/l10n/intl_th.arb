@@ -218,5 +218,7 @@
   "person_life": "ชีวิตบุคคล",
   "escape_from_the_castle": "หนีออกจากปราสาท",
   "is_unlocked_you_want_to_play_it": "ถูกปลดล็อกแล้วคุณต้องการเล่นหรือไม่",
-  "iDontUnderstandPleaseClearIt": "ฉันไม่เข้าใจโปรดล้างมัน"
+  "iDontUnderstandPleaseClearIt": "ฉันไม่เข้าใจโปรดล้างมัน",
+  "startMode": "เริ่มโหมด {mode}",
+  "afterLevels": "หลังจาก {level} ระดับ"
 }

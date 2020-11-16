@@ -34,7 +34,8 @@ class __TabBallTipState extends State<_TabBallTip> with SingleTickerProviderStat
     super.initState();
     _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
 
-    _animation = CurvedAnimation(parent: _controller, curve: const ElasticOutCurve(1.2), reverseCurve: Curves.easeInCubic);
+    _animation =
+        CurvedAnimation(parent: _controller, curve: const ElasticOutCurve(1.2), reverseCurve: Curves.easeInCubic);
 
     _controller.forward();
 
@@ -75,9 +76,9 @@ class __TabBallTipState extends State<_TabBallTip> with SingleTickerProviderStat
           builder: (_, level, child) => RichText(
             text: TextSpan(
               children: [
-                TextSpan(text: S.of(context).the_mode_is_opened_after(S.of(context).ball)),
-                TextSpan(text: ' '),
-                TextSpan(text: '$level ${S.of(context).levels}', style: TextStyle(color: HexColor('#F0504D'))),
+                TextSpan(text: S.of(context).afterLevels(level), style: TextStyle(color: HexColor('#F0504D'))),
+                TextSpan(text: ','),
+                TextSpan(text: S.of(context).startMode(S.of(context).ball)),
               ],
               style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
             ),

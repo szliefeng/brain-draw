@@ -73,9 +73,9 @@ class __TabDetectiveTipState extends State<_TabDetectiveTip> with SingleTickerPr
           builder: (_, level, child) => RichText(
             text: TextSpan(
               children: [
-                TextSpan(text: S.of(context).the_mode_is_opened_after(S.of(context).detective)),
-                TextSpan(text: ' '),
-                TextSpan(text: '$level ${S.of(context).levels}', style: TextStyle(color: HexColor('#F0504D'))),
+                TextSpan(text: S.of(context).afterLevels(level), style: TextStyle(color: HexColor('#F0504D'))),
+                TextSpan(text: ','),
+                TextSpan(text: S.of(context).startMode(S.of(context).detective)),
               ],
               style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
             ),
