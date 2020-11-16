@@ -98,4 +98,8 @@ class StoryLevelModel {
     //新关卡
     if (storySchedule >= maximum) sp.putInt('maximum_${gameStory.title}', storySchedule + 1);
   }
+
+  void dispose(){
+    _model = null;
+  }
 }
