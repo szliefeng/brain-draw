@@ -20,6 +20,7 @@ class HomeBottomTab extends StatelessWidget {
     return HomePetSlideAnim(
       tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, 1)),
       child: SafeArea(
+        top: false,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
