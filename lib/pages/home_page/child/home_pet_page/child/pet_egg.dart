@@ -16,14 +16,10 @@ class PetEgg extends StatelessWidget {
       selector: (_, model) {
         if (model.isComplete != false) return null;
 
-        if (model.level < petLevelSplit1) {
+        if (model.level < petLevelSplit) {
           return R.assetsImagesPetEgg;
-        } else if (model.level < petLevelSplit2) {
-          return R.assetsImagesPetEggSplit1;
-        } else if (model.level < petLevelSplit3) {
-          return R.assetsImagesPetEggSplit2;
         } else {
-          return R.assetsImagesPetEggSplit3;
+          return R.assetsImagesPetEggSplit;
         }
       },
     );

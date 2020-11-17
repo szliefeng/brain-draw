@@ -13,6 +13,8 @@ class R {
   static final String assetsImagesTabHomeEggFalse = 'assets/images/tab_home_egg_false.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_notification_no.png)
   static final String assetsImagesIcNotificationNo = 'assets/images/ic_notification_no.png';
+  /// ![](http://127.0.0.1:1080/assets/images/pet_egg_split.png)
+  static final String assetsImagesPetEggSplit = 'assets/images/pet_egg_split.png';
   /// ![](http://127.0.0.1:1080/assets/images/brush_equipment_pic.png)
   static final String assetsImagesBrushEquipmentPic = 'assets/images/brush_equipment_pic.png';
   /// ![](http://127.0.0.1:1080/assets/images/tutorial_story_yes_bg.png)
@@ -245,8 +247,6 @@ class R {
   static final String assetsImagesPetPot3 = 'assets/images/pet_pot_3.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_setting_vibration_off.png)
   static final String assetsImagesGameSettingVibrationOff = 'assets/images/game_setting_vibration_off.png';
-  /// ![](http://127.0.0.1:1080/assets/images/ic_notification_egg_split1.png)
-  static final String assetsImagesIcNotificationEggSplit1 = 'assets/images/ic_notification_egg_split1.png';
   /// ![](http://127.0.0.1:1080/assets/images/prompt_store_bg.png)
   static final String assetsImagesPromptStoreBg = 'assets/images/prompt_store_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_hat_9.png)
@@ -283,8 +283,6 @@ class R {
   static final String assetsImagesIcNotificationRemindHelpLitterSister = 'assets/images/ic_notification_remind_help_litter_sister.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_pot_4.png)
   static final String assetsImagesPetPot4 = 'assets/images/pet_pot_4.png';
-  /// ![](http://127.0.0.1:1080/assets/images/ic_notification_egg_split2.png)
-  static final String assetsImagesIcNotificationEggSplit2 = 'assets/images/ic_notification_egg_split2.png';
   /// ![](http://127.0.0.1:1080/assets/images/mode_select_alpaca.png)
   static final String assetsImagesModeSelectAlpaca = 'assets/images/mode_select_alpaca.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_coin_bg.png)
@@ -309,8 +307,6 @@ class R {
   static final String assetsImagesHomeTopBarPen = 'assets/images/home_top_bar_pen.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_arm_2.png)
   static final String assetsImagesPetArm2 = 'assets/images/pet_arm_2.png';
-  /// ![](http://127.0.0.1:1080/assets/images/ic_notification_egg_split3.png)
-  static final String assetsImagesIcNotificationEggSplit3 = 'assets/images/ic_notification_egg_split3.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_pot_5.png)
   static final String assetsImagesPetPot5 = 'assets/images/pet_pot_5.png';
   /// ![](http://127.0.0.1:1080/assets/images/img_area_limit.png)
@@ -403,8 +399,6 @@ class R {
   static final String assetsImagesImgGlasses = 'assets/images/img_glasses.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_bottom_bar_bg.png)
   static final String assetsImagesHomeBottomBarBg = 'assets/images/home_bottom_bar_bg.png';
-  /// ![](http://127.0.0.1:1080/assets/images/pet_egg_split1.png)
-  static final String assetsImagesPetEggSplit1 = 'assets/images/pet_egg_split1.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_decoration_item_bg.png)
   static final String assetsImagesIcPetDecorationItemBg = 'assets/images/ic_pet_decoration_item_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_clothes_4.png)
@@ -459,16 +453,12 @@ class R {
   static final String assetsImagesImgJailBg = 'assets/images/img_jail_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_hat_3.png)
   static final String assetsImagesPetHat3 = 'assets/images/pet_hat_3.png';
-  /// ![](http://127.0.0.1:1080/assets/images/pet_egg_split2.png)
-  static final String assetsImagesPetEggSplit2 = 'assets/images/pet_egg_split2.png';
   /// ![](http://127.0.0.1:1080/assets/images/rating_dialog_bg.png)
   static final String assetsImagesRatingDialogBg = 'assets/images/rating_dialog_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_pot_fore_def.png)
   static final String assetsImagesPetPotForeDef = 'assets/images/pet_pot_fore_def.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_tutorial_hand.png)
   static final String assetsImagesHomeTutorialHand = 'assets/images/home_tutorial_hand.png';
-  /// ![](http://127.0.0.1:1080/assets/images/pet_egg_split3.png)
-  static final String assetsImagesPetEggSplit3 = 'assets/images/pet_egg_split3.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_coin.png)
   static final String assetsImagesIcCoin = 'assets/images/ic_coin.png';
   /// ![](http://127.0.0.1:1080/assets/images/no_more_tips.png)
@@ -587,6 +577,8 @@ class R {
   static final String assetsImagesStoreDialogBg = 'assets/images/store_dialog_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/people_mask.png)
   static final String assetsImagesPeopleMask = 'assets/images/people_mask.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_notification_egg_split.png)
+  static final String assetsImagesIcNotificationEggSplit = 'assets/images/ic_notification_egg_split.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_pot_3.png)
   static final String assetsImagesIcPetPot3 = 'assets/images/ic_pet_pot_3.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_notification_next.png)

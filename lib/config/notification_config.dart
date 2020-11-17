@@ -25,16 +25,8 @@ class NotificationConfig {
 
   NotificationConfig._internal();
 
-  void showEggSplit1(BuildContext context) {
-    showEggSplitNotification(context, umengKey: 'egg_split1', image: R.assetsImagesIcNotificationEggSplit1, level: 15);
-  }
-
-  void showEggSplit2(BuildContext context) {
-    showEggSplitNotification(context, umengKey: 'egg_split2', image: R.assetsImagesIcNotificationEggSplit2, level: 10);
-  }
-
-  void showEggSplit3(BuildContext context) {
-    showEggSplitNotification(context, umengKey: 'egg_split3', image: R.assetsImagesIcNotificationEggSplit3, level: 5);
+  void showEggSplit(BuildContext context) {
+    showEggSplitNotification(context, umengKey: 'egg_split', image: R.assetsImagesIcNotificationEggSplit, level: 3);
   }
 
   void showPet(BuildContext context) {
@@ -50,12 +42,8 @@ class NotificationConfig {
   void showPetHelp(BuildContext context, {@required int level}) {
     var image;
 
-    if (level < petLevelSplit1) {
-      image = R.assetsImagesIcNotificationEggSplit1;
-    } else if (level < petLevelSplit2) {
-      image = R.assetsImagesIcNotificationEggSplit2;
-    } else if (level < petLevelSplit3) {
-      image = R.assetsImagesIcNotificationEggSplit3;
+    if (level < petLevelSplit) {
+      image = R.assetsImagesIcNotificationEggSplit;
     } else {
       return;
     }

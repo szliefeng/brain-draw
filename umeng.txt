@@ -146,3 +146,6 @@ notification_unlock_detective,解锁大侦探的通知,0
 
 show_unlock_ball_notification,显示解锁球球的通知,0
 notification_unlock_ball,解锁球球的通知,0
+
+show_egg_split_notification,显示蛋裂开的通知,0
+notification_egg_split,蛋裂开的通知,0

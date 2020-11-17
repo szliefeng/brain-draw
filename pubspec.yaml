@@ -116,6 +116,7 @@ flutter:
     - assets/images/ic_tab_detective_tip.png
     - assets/images/tab_home_egg_false.png
     - assets/images/ic_notification_no.png
+    - assets/images/pet_egg_split.png
     - assets/images/brush_equipment_pic.png
     - assets/images/tutorial_story_yes_bg.png
     - assets/images/tab_home_pet_false.png
@@ -232,7 +233,6 @@ flutter:
     - assets/images/setting_language_close.png
     - assets/images/pet_pot_3.png
     - assets/images/game_setting_vibration_off.png
-    - assets/images/ic_notification_egg_split1.png
     - assets/images/prompt_store_bg.png
     - assets/images/pet_hat_9.png
     - assets/images/level_list_reward.png
@@ -251,7 +251,6 @@ flutter:
     - assets/images/game_complete_under_development.png
     - assets/images/ic_notification_remind_help_litter_sister.png
     - assets/images/pet_pot_4.png
-    - assets/images/ic_notification_egg_split2.png
     - assets/images/mode_select_alpaca.png
     - assets/images/ic_coin_bg.png
     - assets/images/game_setting_bg.png
@@ -264,7 +263,6 @@ flutter:
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
     - assets/images/pet_arm_2.png
-    - assets/images/ic_notification_egg_split3.png
     - assets/images/pet_pot_5.png
     - assets/images/img_area_limit.png
     - assets/images/game_level_title_bg.png
@@ -311,7 +309,6 @@ flutter:
     - assets/images/home_bg.png
     - assets/images/img_glasses.png
     - assets/images/home_bottom_bar_bg.png
-    - assets/images/pet_egg_split1.png
     - assets/images/ic_pet_decoration_item_bg.png
     - assets/images/ic_pet_clothes_4.png
     - assets/images/home_store.png
@@ -339,11 +336,9 @@ flutter:
     - assets/images/story_list_lock.png
     - assets/images/img_jail_bg.png
     - assets/images/pet_hat_3.png
-    - assets/images/pet_egg_split2.png
     - assets/images/rating_dialog_bg.png
     - assets/images/pet_pot_fore_def.png
     - assets/images/home_tutorial_hand.png
-    - assets/images/pet_egg_split3.png
     - assets/images/ic_coin.png
     - assets/images/no_more_tips.png
     - assets/images/pet_hat_2.png
@@ -403,6 +398,7 @@ flutter:
     - assets/images/img_pet_not_upgrade.png
     - assets/images/store_dialog_bg.png
     - assets/images/people_mask.png
+    - assets/images/ic_notification_egg_split.png
     - assets/images/ic_pet_pot_3.png
     - assets/images/ic_notification_next.png
     - assets/images/ic_tab_ball_tip.png
