@@ -211,7 +211,7 @@
   "story_mode": "스토리 모드",
   "special_gameplay": "특별한 게임 플레이",
   "there_are": "있다",
-  "five_levels": "5 개 수준",
+  "number_levels": " {level} 개 수준",
   "to_unlock": "잠금 해제",
   "rescue_princess": "공주 구출",
   "help_litter_sister": "쓰레기 누나를 도와주세요",

@@ -11,6 +11,7 @@ void showUnlockRemindNotification(
   @required String bgImage,
   @required String modeName,
   @required String name,
+  int level = 5,
   Duration duration = const Duration(seconds: 5),
 }) {
   showNotification(
@@ -22,6 +23,7 @@ void showUnlockRemindNotification(
       bgImage: bgImage,
       modeName: modeName,
       name: name,
+      level: level,
     ),
     onTapNotification: null,
     duration: duration,
@@ -32,11 +34,13 @@ class UnlockRemindNotification extends StatelessWidget {
   final String bgImage;
   final String modeName;
   final String name;
+  final int level;
 
   UnlockRemindNotification({
     @required this.bgImage,
     @required this.modeName,
     @required this.name,
+    @required this.level,
   });
 
   @override
@@ -59,7 +63,7 @@ class UnlockRemindNotification extends StatelessWidget {
                 TextSpan(text: name),
                 TextSpan(text: ', '),
                 TextSpan(text: S.of(context).there_are),
-                TextSpan(text: S.of(context).five_levels, style: TextStyle(color: HexColor('#F0504D'))),
+                TextSpan(text: S.of(context).number_levels(level), style: TextStyle(color: HexColor('#F0504D'))),
                 TextSpan(text: S.of(context).to_unlock),
               ],
               style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),

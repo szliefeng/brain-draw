@@ -211,7 +211,7 @@
   "story_mode": "कहानी विधा",
   "special_gameplay": "स्पेशल गेमप्ले",
   "there_are": "वहाँ हैं",
-  "five_levels": " 5 लेवल ",
+  "number_levels": " {level} लेवल ",
   "to_unlock": "अनलॉक करने के लिए",
   "rescue_princess": "बचाव राजकुमारी",
   "help_litter_sister": "लिट्टी बहन की मदद करें",

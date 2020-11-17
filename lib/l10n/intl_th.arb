@@ -211,7 +211,7 @@
   "story_mode": "โหมดเนื้อเรื่อง",
   "special_gameplay": "การเล่นเกมพิเศษ",
   "there_are": "มี",
-  "five_levels": "5 ระดับ",
+  "number_levels": " {level} ระดับ",
   "to_unlock": "เพื่อปลดล็อก",
   "rescue_princess": "เจ้าหญิงกู้ภัย",
   "help_litter_sister": "ช่วยน้องสาวทิ้งขยะ",

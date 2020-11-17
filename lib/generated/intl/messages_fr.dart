@@ -35,27 +35,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m7(price) => "3 jours gratuits, puis ${price}/an, vous pouvez \ndésinscrire à tout moment.";
 
-  static m8(level) => "Il peut pousser après ${level} niveaux!";
+  static m8(level) => " ${level} niveaux ";
 
-  static m9(index) => "${index} jour";
+  static m9(level) => "Il peut pousser après ${level} niveaux!";
 
-  static m10(mode) => "Démarrer le mode ${mode}";
+  static m10(index) => "${index} jour";
 
-  static m11(price) => "1 MOIS ${price}";
+  static m11(mode) => "Démarrer le mode ${mode}";
 
-  static m12(price) => "3 jours gratuits, puis 1 mois ${price}";
+  static m12(price) => "1 MOIS ${price}";
 
-  static m13(price) => "${price}";
+  static m13(price) => "3 jours gratuits, puis 1 mois ${price}";
 
-  static m14(price) => "1 SEMAINE ${price}";
+  static m14(price) => "${price}";
 
-  static m15(price) => "3 jours gratuits, puis ${price} par semaine";
+  static m15(price) => "1 SEMAINE ${price}";
 
-  static m16(price) => "1 ANS ${price}";
+  static m16(price) => "3 jours gratuits, puis ${price} par semaine";
 
-  static m17(price) => "3 jours gratuits, puis 1 an ${price}";
+  static m17(price) => "1 ANS ${price}";
 
-  static m18(label) => "Vous avez battu ${label} des utilisateurs!";
+  static m18(price) => "3 jours gratuits, puis 1 an ${price}";
+
+  static m19(label) => "Vous avez battu ${label} des utilisateurs!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -145,7 +147,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Chaque fois que vous passez un niveau, vous obtiendrez 5 médailles d\'or"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Quitter le jeu"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
-    "five_levels" : MessageLookupByLibrary.simpleMessage(" 5 niveaux "),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Peut-être que vous vous éloignez de plus en plus de la réponse"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("clair"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("Plus excitant est en cours de développement,\nalors restez à l\'écoute "),
@@ -196,6 +197,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("niveaux supplémentaires et l\'animal va naître"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("Passez"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("Les animaux domestiques ont beaucoup de costumes, allez voir"),
+    "number_levels" : m8,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("des pièces d\'or seront données"),
     "open" : MessageLookupByLibrary.simpleMessage("allumer"),
     "others" : MessageLookupByLibrary.simpleMessage("Autres"),
@@ -207,7 +209,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pet" : MessageLookupByLibrary.simpleMessage("Animal de compagnie"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Voulez-vous continuer à défier?"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("Canard de compagnie"),
-    "pet_level_progress" : m8,
+    "pet_level_progress" : m9,
     "playAgain" : MessageLookupByLibrary.simpleMessage("Rejouer"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("Veuillez d\'abord déverrouiller le dernier élément"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("Chargement..."),
@@ -236,13 +238,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* L\'utilisateur abonné a un accès illimité aux services. \n* Le paiement sera débité du compte Google Play lors de la confirmation de l\'achat. \n* L\'abonnement se renouvelle automatiquement dans les 24 heures avant la fin de la période d\'abonnement en cours. \n* vous pouvez gérer et annuler les abonnements dans les paramètres du compte Google Play \n* L\'abonnement peut être géré et le renouvellement automatique peut être désactivé en accédant aux paramètres du compte de l\'utilisateur après l\'achat. \n* Toute partie inutilisée d\'une période d\'essai gratuite, si offert, sera annulé lorsque l\'utilisateur achètera un abonnement à cette publication, le cas échéant. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* L\'utilisateur abonné a un accès illimité aux services. \n* Le paiement sera débité du compte iTunes lors de la confirmation d\'achat. \n* L\'abonnement se renouvelle automatiquement dans les 24 heures avant la fin de la période d\'abonnement en cours. \n* vous pouvez gérer et annuler les abonnements dans les paramètres du compte de l\'App Store \n* L\'abonnement peut être géré et le renouvellement automatique peut être désactivé en accédant aux paramètres du compte de l\'utilisateur après l\'achat. \n* Toute partie inutilisée d\'une période d\'essai gratuite, si elle est offerte , sera annulé lorsque l\'utilisateur achètera un abonnement à cette publication, le cas échéant. "),
     "signIn" : MessageLookupByLibrary.simpleMessage("se connecter"),
-    "signInIndexDay" : m9,
+    "signInIndexDay" : m10,
     "skip" : MessageLookupByLibrary.simpleMessage("sauter"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Parfois j\'ai raison et parfois j\'ai tort"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("Gameplay spécial"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Vous ouvrez le monde avec un trou cérébral"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("RECOMMENCER"),
-    "startMode" : m10,
+    "startMode" : m11,
     "store" : MessageLookupByLibrary.simpleMessage("boutique"),
     "story" : MessageLookupByLibrary.simpleMessage("récit"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("Mode histoire"),
@@ -266,20 +268,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("Très nécessaire"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Accéder à toutes les fonctionnalités \nSupprimer toutes les annonces"),
-    "vip_month" : m11,
-    "vip_month_desc" : m12,
-    "vip_remove_ad" : m13,
+    "vip_month" : m12,
+    "vip_month_desc" : m13,
+    "vip_remove_ad" : m14,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Vous êtes devenu un utilisateur VIP."),
-    "vip_week" : m14,
-    "vip_week_desc" : m15,
-    "vip_year" : m16,
-    "vip_year_desc" : m17,
+    "vip_week" : m15,
+    "vip_week_desc" : m16,
+    "vip_year" : m17,
+    "vip_year_desc" : m18,
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Que ce soit pour ouvrir le mode histoire?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Quelle image préférez-vous?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Laquelle des fonctions suivantes souhaitez-vous?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("Qui l\'a fait?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Mauvaise réponse!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Oui"),
-    "youBeatLabelOfPeople" : m18
+    "youBeatLabelOfPeople" : m19
   };
 }

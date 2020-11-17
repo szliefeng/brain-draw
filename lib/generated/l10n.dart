@@ -2155,13 +2155,13 @@ class S {
     );
   }
 
-  /// ` 5 levels `
-  String get five_levels {
+  /// ` {level} levels `
+  String number_levels(Object level) {
     return Intl.message(
-      ' 5 levels ',
-      name: 'five_levels',
+      ' $level levels ',
+      name: 'number_levels',
       desc: '',
-      args: [],
+      args: [level],
     );
   }
 

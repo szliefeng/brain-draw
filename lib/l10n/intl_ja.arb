@@ -210,7 +210,7 @@
   "story_mode": "ストーリーモード",
   "special_gameplay": "特別なゲームプレイ",
   "there_are": "there are",
-  "five_levels": "5レベル",
+  "number_levels": "{level}レベル",
   "to_unlock": "ロックを解除する",
   "rescue_princess": "レスキュープリンセス",
   "help_litter_sister": "同腹の妹を助けて",

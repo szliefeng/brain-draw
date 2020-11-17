@@ -211,7 +211,7 @@
   "story_mode": "Story-Modus",
   "special_gameplay": "Spezielles Gameplay",
   "there_are": "there are",
-  "five_levels": " 5 Ebenen ",
+  "number_levels": "  {level} Ebenen ",
   "to_unlock": "entsperren",
   "rescue_princess": "Rettungsprinzessin",
   "help_litter_sister": "Hilf Wurfschwester",

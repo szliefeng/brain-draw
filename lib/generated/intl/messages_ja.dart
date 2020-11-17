@@ -35,27 +35,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m7(price) => "3日間無料,その後${price}/年,いつでも退会できます。";
 
-  static m8(level) => "${level}レベルの後に成長する可能性があります！";
+  static m8(level) => "${level}レベル";
 
-  static m9(index) => "${index} 日";
+  static m9(level) => "${level}レベルの後に成長する可能性があります！";
 
-  static m10(mode) => "${mode}モードを開始します";
+  static m10(index) => "${index} 日";
 
-  static m11(price) => "1か月${price}";
+  static m11(mode) => "${mode}モードを開始します";
 
-  static m12(price) => "3日間無料,その後1か月${price}";
+  static m12(price) => "1か月${price}";
 
-  static m13(price) => "${price}";
+  static m13(price) => "3日間無料,その後1か月${price}";
 
-  static m14(price) => "1週間${price}";
+  static m14(price) => "${price}";
 
-  static m15(price) => "3日間無料,その後は週あたり${price}";
+  static m15(price) => "1週間${price}";
 
-  static m16(price) => "1年${price}";
+  static m16(price) => "3日間無料,その後は週あたり${price}";
 
-  static m17(price) => "3日間無料,その後1年間${price}";
+  static m17(price) => "1年${price}";
 
-  static m18(label) => "ユーザーの${label}を打ち負かした!";
+  static m18(price) => "3日間無料,その後1年間${price}";
+
+  static m19(label) => "ユーザーの${label}を打ち負かした!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -145,7 +147,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("レベルを通過するたびに、5つのゴールドを獲得します"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("ゲームを終了"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
-    "five_levels" : MessageLookupByLibrary.simpleMessage("5レベル"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("たぶんあなたは答えから遠ざかっています"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("クリア"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“さらにエキサイティングなものが開発されてい\nるので, しばらくお待ちください”"),
@@ -196,6 +197,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("レベルを通過すると、ペットが生まれます"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("さらに"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("ペットにはたくさんのコスチュームがあります、行って見てください"),
+    "number_levels" : m8,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("の金貨が配られます"),
     "open" : MessageLookupByLibrary.simpleMessage("開いた"),
     "others" : MessageLookupByLibrary.simpleMessage("その他"),
@@ -207,7 +209,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pet" : MessageLookupByLibrary.simpleMessage("ペット"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("挑戦を続けますか？"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("ペットのアヒル"),
-    "pet_level_progress" : m8,
+    "pet_level_progress" : m9,
     "playAgain" : MessageLookupByLibrary.simpleMessage("もう一度再生"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("最初に最後のアイテムのロックを解除してください"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("読み込み中..."),
@@ -236,13 +238,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("*サブスクライブしたユーザーはサービスに無制限にアクセスできます。\n*支払いは購入確認時にGoogle Playアカウントに請求されます。\n*サブスクリプションは現在のサブスクリプション期間が終了する24時間以内に自動的に更新されます。\n* Google Playアカウント設定でサブスクリプションを管理およびキャンセルできます\n*購入後にユーザーのアカウント設定に移動すると,サブスクリプションが管理され,自動更新がオフになる場合があります。\n*無料試用期間の未使用部分は,提供され,ユーザーが該当する場合,そのパブリケーションへのサブスクリプションを購入すると没収されます。 "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("*サブスクライブしたユーザーはサービスに無制限にアクセスできます。\n*支払いは購入確認時にiTunesアカウントに請求されます。\n*サブスクリプションは現在のサブスクリプション期間が終了する24時間以内に自動的に更新されます。\n*アプリストアのアカウント設定でサブスクリプションを管理およびキャンセルできます\n*購入後にユーザーのアカウント設定に移動することで,サブスクリプションを管理し,自動更新をオフにすることができます。\n*無料試用期間の未使用部分（提供されている場合） ,該当する場合,ユーザーがそのパブリケーションへのサブスクリプションを購入すると没収されます。 "),
     "signIn" : MessageLookupByLibrary.simpleMessage("サインイン"),
-    "signInIndexDay" : m9,
+    "signInIndexDay" : m10,
     "skip" : MessageLookupByLibrary.simpleMessage("スキップ"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("時々私は正しく、時々私は間違っています"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("特別なゲームプレイ"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("あなたは脳の穴で世界を開きます"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("スタートスタート"),
-    "startMode" : m10,
+    "startMode" : m11,
     "store" : MessageLookupByLibrary.simpleMessage("ストア"),
     "story" : MessageLookupByLibrary.simpleMessage("物語"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("ストーリーモード"),
@@ -266,20 +268,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("とても必要"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("すべての機能にアクセス\nすべての広告を削除"),
-    "vip_month" : m11,
-    "vip_month_desc" : m12,
-    "vip_remove_ad" : m13,
+    "vip_month" : m12,
+    "vip_month_desc" : m13,
+    "vip_remove_ad" : m14,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("あなたはVIPユーザーになりました。"),
-    "vip_week" : m14,
-    "vip_week_desc" : m15,
-    "vip_year" : m16,
-    "vip_year_desc" : m17,
+    "vip_week" : m15,
+    "vip_week_desc" : m16,
+    "vip_year" : m17,
+    "vip_year_desc" : m18,
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("ストーリーモードを開くかどうか？"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("どちらの画像が好きですか？"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("次の機能のうちどれが必要ですか？"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("誰がやったの？"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("間違った答えです！"),
     "yes" : MessageLookupByLibrary.simpleMessage("はい"),
-    "youBeatLabelOfPeople" : m18
+    "youBeatLabelOfPeople" : m19
   };
 }

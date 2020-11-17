@@ -85,6 +85,7 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationRemindRescuePrincess,
       modeName: S.of(context).story_mode,
       name: S.of(context).rescue_princess,
+      level: 4,
     );
   }
 
