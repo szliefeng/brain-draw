@@ -39,25 +39,6 @@ class NotificationConfig {
     );
   }
 
-  void showPetHelp(BuildContext context, {@required int level}) {
-    var image;
-
-    if (level < petLevelSplit) {
-      image = R.assetsImagesIcNotificationEggSplit;
-    } else {
-      return;
-    }
-
-    showNormalNotification(
-      context,
-      umengKey: 'pet_help',
-      umengMap: {'level': '$level'},
-      image: image,
-      text: S.of(context).iCanHelpYouAfterBirth,
-      onTapNotification: (ctx, index) => PageConfig.instance.popToHomePetEditEggRotate(ctx),
-    );
-  }
-
   void showTutorialBall(BuildContext context) {
     showNormalNotification(
       context,

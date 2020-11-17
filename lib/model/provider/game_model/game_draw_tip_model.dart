@@ -24,8 +24,6 @@ class GameDrawTipModel extends ChangeNotifier {
 
   Timer _noOperationTimer;
 
-  Timer _noOperationShowPetNotificationTimer;
-
   bool _isNoOperation = false;
 
   bool get isNoOperation => _isNoOperation;
@@ -53,17 +51,9 @@ class GameDrawTipModel extends ChangeNotifier {
     });
   }
 
-  void noOperationShowPetNotification(BuildContext context, int level) {
-    ///20s无操作
-    _noOperationShowPetNotificationTimer = Timer(Duration(seconds: noOperationShowPetNotificationTime), () {
-      NotificationConfig.instance.showPetHelp(context, level: level);
-    });
-  }
-
   void cancelNoOperationTimer() {
     _isNoOperation = false;
     _noOperationTimer?.cancel();
-    _noOperationShowPetNotificationTimer?.cancel();
   }
 
   void showDrawTip(DrawTipStatus tipStatus) {
@@ -82,7 +72,6 @@ class GameDrawTipModel extends ChangeNotifier {
   void dispose() {
     _drawTipTimer?.cancel();
     _noOperationTimer?.cancel();
-    _noOperationShowPetNotificationTimer?.cancel();
     super.dispose();
   }
 }

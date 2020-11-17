@@ -162,10 +162,6 @@ class _TestPageState extends State<TestPage> {
                     child: Text("showPet"),
                   ),
                   RaisedButton(
-                    onPressed: () => NotificationConfig.instance.showPetHelp(context, level: 3),
-                    child: Text("showPetHelp 3"),
-                  ),
-                  RaisedButton(
                     onPressed: () => NotificationConfig.instance.showTutorialBall(context),
                     child: Text("showTutorialBall"),
                   ),
