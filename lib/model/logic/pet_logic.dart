@@ -153,6 +153,20 @@ class PetLogic {
 
     bool isShowNotification = false;
 
+    if (_model.level == petLevelSplit1) {
+      //第1次裂开
+      NotificationConfig.instance.showEggSplit1(_model.context);
+      isShowNotification = true;
+    } else if (_model.level == petLevelSplit2) {
+      //第2次裂开
+      NotificationConfig.instance.showEggSplit2(_model.context);
+      isShowNotification = true;
+    } else if (_model.level == petLevelSplit3) {
+      //第3次裂开
+      NotificationConfig.instance.showEggSplit3(_model.context);
+      isShowNotification = true;
+    }
+
     //完全体
     if (_model.level >= petCompleteLevel && !_model.isComplete) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});

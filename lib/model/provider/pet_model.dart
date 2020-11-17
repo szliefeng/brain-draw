@@ -5,7 +5,11 @@ import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-const int petCompleteLevel = 6;
+//10级才是完全体
+const int petCompleteLevel = 20;
+const int petLevelSplit1 = 5;
+const int petLevelSplit2 = 10;
+const int petLevelSplit3 = 15;
 
 class PetModel with ChangeNotifier {
   BuildContext context;

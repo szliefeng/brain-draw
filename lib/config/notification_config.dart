@@ -25,6 +25,18 @@ class NotificationConfig {
 
   NotificationConfig._internal();
 
+  void showEggSplit1(BuildContext context) {
+    showEggSplitNotification(context, umengKey: 'egg_split1', image: R.assetsImagesIcNotificationEggSplit1, level: 15);
+  }
+
+  void showEggSplit2(BuildContext context) {
+    showEggSplitNotification(context, umengKey: 'egg_split2', image: R.assetsImagesIcNotificationEggSplit2, level: 10);
+  }
+
+  void showEggSplit3(BuildContext context) {
+    showEggSplitNotification(context, umengKey: 'egg_split3', image: R.assetsImagesIcNotificationEggSplit3, level: 5);
+  }
+
   void showPet(BuildContext context) {
     showNormalNotification(
       context,
@@ -32,6 +44,29 @@ class NotificationConfig {
       image: R.assetsImagesIcNotificationPet,
       text: S.of(context).notification_pets,
       onTapNotification: (ctx, index) => PageConfig.instance.popToHomePetEdit(ctx),
+    );
+  }
+
+  void showPetHelp(BuildContext context, {@required int level}) {
+    var image;
+
+    if (level < petLevelSplit1) {
+      image = R.assetsImagesIcNotificationEggSplit1;
+    } else if (level < petLevelSplit2) {
+      image = R.assetsImagesIcNotificationEggSplit2;
+    } else if (level < petLevelSplit3) {
+      image = R.assetsImagesIcNotificationEggSplit3;
+    } else {
+      return;
+    }
+
+    showNormalNotification(
+      context,
+      umengKey: 'pet_help',
+      umengMap: {'level': '$level'},
+      image: image,
+      text: S.of(context).iCanHelpYouAfterBirth,
+      onTapNotification: (ctx, index) => PageConfig.instance.popToHomePetEditEggRotate(ctx),
     );
   }
 
