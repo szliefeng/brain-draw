@@ -35,27 +35,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m7(price) => "ฟรี 3 วันจากนั้น ${price} / 1 ปีคุณสามารถยกเลิกการสมัครได้ตลอดเวลา \n.";
 
-  static m8(level) => "สามารถเติบโตได้หลังจาก {ระดับ} เลเวล!";
+  static m8(level) => " ${level} ระดับ";
 
-  static m9(index) => "${index} วัน";
+  static m9(level) => "สามารถเติบโตได้หลังจาก {ระดับ} เลเวล!";
 
-  static m10(mode) => "เริ่มโหมด ${mode}";
+  static m10(index) => "${index} วัน";
 
-  static m11(price) => "1 เดือน ${price}";
+  static m11(mode) => "เริ่มโหมด ${mode}";
 
-  static m12(price) => "ฟรี 3 วันหลังจาก 1 เดือน ${price}";
+  static m12(price) => "1 เดือน ${price}";
 
-  static m13(price) => "${price}";
+  static m13(price) => "ฟรี 3 วันหลังจาก 1 เดือน ${price}";
 
-  static m14(price) => "1 สัปดาห์ ${price}";
+  static m14(price) => "${price}";
 
-  static m15(price) => "ฟรี 3 วันจากนั้นจ่าย ${price} ทุกสัปดาห์";
+  static m15(price) => "1 สัปดาห์ ${price}";
 
-  static m16(price) => "1 ปี ${price}";
+  static m16(price) => "ฟรี 3 วันจากนั้นจ่าย ${price} ทุกสัปดาห์";
 
-  static m17(price) => "ฟรี 3 วันหลังจาก 1 ปี ${price}";
+  static m17(price) => "1 ปี ${price}";
 
-  static m18(label) => "คุณเอาชนะผู้ใช้ ${label}!";
+  static m18(price) => "ฟรี 3 วันหลังจาก 1 ปี ${price}";
+
+  static m19(label) => "คุณเอาชนะผู้ใช้ ${label}!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -144,7 +146,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("ทุกครั้งที่คุณผ่านระดับคุณจะได้รับ 5 เหรียญทอง"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("ออกจากเกม"),
     "facebook" : MessageLookupByLibrary.simpleMessage("facebook"),
-    "five_levels" : MessageLookupByLibrary.simpleMessage("5 ระดับ"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("บางทีคุณอาจจะห่างไกลจากคำตอบมากขึ้นเรื่อย ๆ "),
     "game_clear" : MessageLookupByLibrary.simpleMessage("ล้าง"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“กำลังพัฒนาเนื้อหาที่น่าตื่นเต้นเพิ่มเติม \n โปรดอดใจรอ “"),
@@ -194,6 +195,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("หนึ่งระดับสัตว์เลี้ยงจะเกิด"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("ผ่านอีกครั้ง"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("สัตว์เลี้ยงมีหลายชุดไปดู"),
+    "number_levels" : m8,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("จะได้รับเหรียญทอง"),
     "open" : MessageLookupByLibrary.simpleMessage("เปิด"),
     "others" : MessageLookupByLibrary.simpleMessage("อื่น ๆ "),
@@ -205,7 +207,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pet" : MessageLookupByLibrary.simpleMessage("สัตว์เลี้ยง"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("คุณต้องการดำเนินการท้าทายต่อหรือไม่"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("เป็ดเลี้ยง"),
-    "pet_level_progress" : m8,
+    "pet_level_progress" : m9,
     "playAgain" : MessageLookupByLibrary.simpleMessage("เล่นอีกครั้ง"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("โปรดปลดล็อกรายการก่อนหน้านี้ก่อน"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("กำลังโหลด ... "),
@@ -234,12 +236,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* สมาชิกสามารถเข้าถึงบริการได้ไม่ จำกัด \n * การชำระเงินจะเข้าบัญชี Google Play หลังจากยืนยันการซื้อ \n * การสมัครสมาชิกจะต่ออายุโดยอัตโนมัติภายใน 24 ชั่วโมงก่อนสิ้นสุดระยะเวลาการสมัครปัจจุบัน \n * คุณ คุณสามารถจัดการและยกเลิกการสมัครสมาชิกได้ในการตั้งค่าบัญชี Google Play \n * สามารถจัดการการสมัครสมาชิกและต่ออายุอัตโนมัติได้โดยป้อนการตั้งค่าบัญชีของผู้ใช้จากนั้นซื้อ \n * ส่วนใด ๆ ที่ไม่ได้ใช้ในช่วงทดลองใช้งานฟรีหากมีให้จะพร้อมใช้งานสำหรับผู้ใช้ การสมัครรับข้อมูลสิ่งพิมพ์นี้ถูกยึด "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* สมาชิกสามารถเข้าถึงบริการได้ไม่ จำกัด \n * หลังจากยืนยันการซื้อแล้วการชำระเงินจะเข้าบัญชี iTunes \n * การสมัครสมาชิกจะต่ออายุโดยอัตโนมัติภายใน 24 ชั่วโมงก่อนสิ้นสุดระยะเวลาการสมัครปัจจุบัน \n * คุณสามารถจัดการและยกเลิกการสมัครสมาชิกได้ในการตั้งค่าบัญชี App Store \n * การสมัครสมาชิกสามารถจัดการได้และสามารถปิดการต่ออายุอัตโนมัติได้โดยป้อนการตั้งค่าบัญชีของผู้ใช้หลังการซื้อ \n * ส่วนที่ไม่ได้ใช้งานในช่วงทดลองใช้ฟรีหากมีให้ การสมัครรับข้อมูลสิ่งพิมพ์ถูกยึดเมื่อผู้ใช้ซื้อ "),
     "signIn" : MessageLookupByLibrary.simpleMessage("ลงชื่อเข้าใช้"),
-    "signInIndexDay" : m9,
+    "signInIndexDay" : m10,
     "skip" : MessageLookupByLibrary.simpleMessage("ข้าม"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("การเล่นเกมพิเศษ"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("คุณจะใช้สมองเพื่อเปิดโลก"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("รีสตาร์ท"),
-    "startMode" : m10,
+    "startMode" : m11,
     "store" : MessageLookupByLibrary.simpleMessage("ร้านค้า"),
     "story" : MessageLookupByLibrary.simpleMessage("เรื่องราว"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("โหมดเนื้อเรื่อง"),
@@ -261,20 +263,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("veryN needed"),
     "vip" : MessageLookupByLibrary.simpleMessage("วีไอพี"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("เข้าถึงคุณลักษณะทั้งหมด \n ลบโฆษณาทั้งหมด"),
-    "vip_month" : m11,
-    "vip_month_desc" : m12,
-    "vip_remove_ad" : m13,
+    "vip_month" : m12,
+    "vip_month_desc" : m13,
+    "vip_remove_ad" : m14,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("คุณได้เป็นผู้ใช้ VIP แล้ว"),
-    "vip_week" : m14,
-    "vip_week_desc" : m15,
-    "vip_year" : m16,
-    "vip_year_desc" : m17,
+    "vip_week" : m15,
+    "vip_week_desc" : m16,
+    "vip_year" : m17,
+    "vip_year_desc" : m18,
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("คุณต้องการเปิดโหมดเนื้อเรื่องหรือไม่"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("คุณชอบภาพไหนดีกว่ากัน"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("คุณต้องการฟังก์ชั่นใดต่อไปนี้"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("ใครเป็นคนทำ"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("คำตอบผิด!"),
     "yes" : MessageLookupByLibrary.simpleMessage("ใช่"),
-    "youBeatLabelOfPeople" : m18
+    "youBeatLabelOfPeople" : m19
   };
 }

@@ -211,7 +211,7 @@
   "story_mode": "Mode histoire",
   "special_gameplay": "Gameplay spécial",
   "there_are": "il y a",
-  "five_levels": " 5 niveaux ",
+  "number_levels": " {level} niveaux ",
   "to_unlock": "pour déverrouiller",
   "rescue_princess": "Rescue princess",
   "help_litter_sister": "Aidez la soeur portée",

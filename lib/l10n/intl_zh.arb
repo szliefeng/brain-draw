@@ -211,7 +211,7 @@
   "story_mode": "故事模式",
   "special_gameplay": "特殊游戏",
   "there_are": "还需要",
-  "five_levels": "5级",
+  "number_levels": "{level}级",
   "to_unlock": "解锁",
   "rescue_princess": "救援公主",
   "help_litter_sister": "救救小姐姐",

@@ -25,6 +25,10 @@ class NotificationConfig {
 
   NotificationConfig._internal();
 
+  void showEggSplit(BuildContext context) {
+    showEggSplitNotification(context, umengKey: 'egg_split', image: R.assetsImagesIcNotificationEggSplit, level: 3);
+  }
+
   void showPet(BuildContext context) {
     showNormalNotification(
       context,
@@ -81,6 +85,7 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationRemindRescuePrincess,
       modeName: S.of(context).story_mode,
       name: S.of(context).rescue_princess,
+      level: 4,
     );
   }
 

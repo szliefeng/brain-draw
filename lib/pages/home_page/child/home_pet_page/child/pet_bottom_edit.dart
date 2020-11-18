@@ -13,10 +13,10 @@ class PetBottomEdit extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Align(
-          alignment: Alignment.centerRight,
-          child: _Hide(),
-        ),
+        // Align(
+        //   alignment: Alignment.centerRight,
+        //   child: _Hide(),
+        // ),
         SizedBox(height: 2.w),
         PetEditTab(),
         Container(

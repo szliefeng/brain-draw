@@ -153,6 +153,11 @@ class PetLogic {
 
     bool isShowNotification = false;
 
+    if (_model.level == petLevelSplit) {
+      NotificationConfig.instance.showEggSplit(_model.context);
+      isShowNotification = true;
+    }
+
     //完全体
     if (_model.level >= petCompleteLevel && !_model.isComplete) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});

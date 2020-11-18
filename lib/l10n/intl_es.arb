@@ -210,7 +210,7 @@
   "story_mode": "Modo historia",
   "special_gameplay": "Juego especial",
   "there_are": "hay",
-  "five_levels": " 5 niveles ",
+  "number_levels": " {level} niveles ",
   "to_unlock": "para desbloquear",
   "rescue_princess": "Princesa de rescate",
   "help_litter_sister": "Ayuda a la hermana de la camada",

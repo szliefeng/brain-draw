@@ -11,14 +11,26 @@ import 'package:provider/provider.dart';
 class PetEgg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<PetModel, bool>(
-      builder: (_, isComplete, child) => isComplete != false ? SizedBox.shrink() : _Egg(),
-      selector: (_, model) => model.isComplete,
+    return Selector<PetModel, String>(
+      builder: (_, image, child) => image == null ? SizedBox.shrink() : _Egg(image),
+      selector: (_, model) {
+        if (model.isComplete != false) return null;
+
+        if (model.level < petLevelSplit) {
+          return R.assetsImagesPetEgg;
+        } else {
+          return R.assetsImagesPetEggSplit;
+        }
+      },
     );
   }
 }
 
 class _Egg extends StatefulWidget {
+  final String image;
+
+  _Egg(this.image);
+
   @override
   __EggState createState() => __EggState();
 }
@@ -99,7 +111,7 @@ class __EggState extends State<_Egg> with SingleTickerProviderStateMixin {
         child: child,
       ),
       child: Image.asset(
-        R.assetsImagesPetEgg,
+        widget.image,
         width: 360.tws_1_5,
         height: 360.tws_1_5,
         fit: BoxFit.cover,

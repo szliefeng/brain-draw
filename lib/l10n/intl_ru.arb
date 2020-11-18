@@ -211,7 +211,7 @@
   "story_mode": "Режим истории",
   "special_gameplay": "Особый игровой процесс",
   "there_are": "есть",
-  "five_levels": " 5 уровней ",
+  "number_levels": " {level} уровней ",
   "to_unlock": "разблокировать",
   "rescue_princess": "Спасите принцессу",
   "help_litter_sister": "Помогите помет сестре",

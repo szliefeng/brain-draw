@@ -15,7 +15,7 @@ class LockModeLogic {
 
   void initLockModeMap() {
     var _list = [
-      LockModeBean(key: 'remind_' + gameStoryList[0].title, level: 4, showNotification: (onNext) => NotificationConfig.instance.showRemindRescuePrincess(_model.context)),
+      LockModeBean(key: 'remind_' + gameStoryList[0].title, level: 5, showNotification: (onNext) => NotificationConfig.instance.showRemindRescuePrincess(_model.context)),
       LockModeBean(key: gameStoryList[0].title, level: 9, showNotification: (onNext) => NotificationConfig.instance.showUnlockRescuePrincess(_model.context,onNext: onNext)),
       LockModeBean(key: 'remind_' + gameStoryList[1].title, level: 11, showNotification: (onNext) => NotificationConfig.instance.showRemindHelpLitterSister(_model.context)),
       LockModeBean(key: gameStoryList[1].title, level: 16, showNotification: (onNext) => NotificationConfig.instance.showUnlockHelpLitterSister(_model.context,onNext: onNext)),

@@ -116,6 +116,7 @@ flutter:
     - assets/images/ic_tab_detective_tip.png
     - assets/images/tab_home_egg_false.png
     - assets/images/ic_notification_no.png
+    - assets/images/pet_egg_split.png
     - assets/images/brush_equipment_pic.png
     - assets/images/tutorial_story_yes_bg.png
     - assets/images/tab_home_pet_false.png
@@ -397,6 +398,7 @@ flutter:
     - assets/images/img_pet_not_upgrade.png
     - assets/images/store_dialog_bg.png
     - assets/images/people_mask.png
+    - assets/images/ic_notification_egg_split.png
     - assets/images/ic_pet_pot_3.png
     - assets/images/ic_notification_next.png
     - assets/images/ic_tab_ball_tip.png

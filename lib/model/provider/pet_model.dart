@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 const int petCompleteLevel = 6;
+const int petLevelSplit = 3;
 
 class PetModel with ChangeNotifier {
   BuildContext context;

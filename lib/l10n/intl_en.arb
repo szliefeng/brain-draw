@@ -211,7 +211,7 @@
   "story_mode": "Story mode",
   "special_gameplay": "Special gameplay",
   "there_are": "there are",
-  "five_levels": " 5 levels ",
+  "number_levels": " {level} levels ",
   "to_unlock": "to unlock",
   "rescue_princess": "Rescue princess",
   "help_litter_sister": "Help litter sister",

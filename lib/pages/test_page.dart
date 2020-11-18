@@ -154,6 +154,10 @@ class _TestPageState extends State<TestPage> {
                   ),
                   Divider(),
                   RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showEggSplit(context),
+                    child: Text("showEggSplit"),
+                  ),
+                  RaisedButton(
                     onPressed: () => NotificationConfig.instance.showPet(context),
                     child: Text("showPet"),
                   ),
