@@ -3,6 +3,7 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
+import 'package:bestBrain/widgets/pet_anim_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -44,6 +45,8 @@ class HomeModel extends ChangeNotifier {
   AnimationController tabDetectiveTipController;
   AnimationController tabBallTipController;
 
+  PetDuckAnimController petDuckAnimController;
+
   HomeModel() {
     logic = HomeLogic(this);
   }
@@ -75,6 +78,10 @@ class HomeModel extends ChangeNotifier {
 
   void setTabBallTipController(AnimationController controller){
     this.tabBallTipController = controller;
+  }
+
+  void setPetDuckAnimController(PetDuckAnimController controller){
+    this.petDuckAnimController = controller;
   }
 
   void refresh() {

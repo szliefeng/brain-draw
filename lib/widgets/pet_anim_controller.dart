@@ -17,18 +17,15 @@ class PetDuckAnimController extends FlareControls {
   final PetModel _petModel;
   final bool wave;
 
-  PetDuckAnimController(this._petModel, {this.wave = false});
+  PetDuckAnimController(this._petModel, {this.wave = true});
 
   @override
   bool advance(FlutterActorArtboard artboard, double elapsed) {
-    // _petModel?.selectDecorationMap?.forEach((key, value) {
-    //   if (key == PET_HAT) {
-    //   } else if (key == PET_CLOTHES) {
-    //     _setClothesIndex(2);
-    //   } else if (key == PET_GLASSES) {}
-    // });
-
-    _setClothesIndex(1);
+    if (_petModel?.selectDecorationMap != null) {
+      _setHatIndex(_petModel.selectDecorationMap[PET_HAT].animIndex);
+      _setClothesIndex(_petModel.selectDecorationMap[PET_CLOTHES].animIndex);
+      _setGlassesIndex(_petModel.selectDecorationMap[PET_GLASSES].animIndex);
+    }
 
     return super.advance(artboard, elapsed);
   }
@@ -51,6 +48,26 @@ class PetDuckAnimController extends FlareControls {
       _clothesNode.setActiveChildIndex(index);
       _leftSleeveNode.setActiveChildIndex(index);
       _rightSleeveNode.setActiveChildIndex(index);
+
+      if (wave) play(ANIM_WAVE);
+    }
+  }
+
+  void _setGlassesIndex(int index) {
+    if (_glassesNode == null) return;
+
+    if (index <= _glassesNode.children.length && _glassesNode.activeChildIndex != index) {
+      _glassesNode.setActiveChildIndex(index);
+
+      if (wave) play(ANIM_WAVE);
+    }
+  }
+
+  void _setHatIndex(int index) {
+    if (_hatNode == null) return;
+
+    if (index <= _hatNode.children.length && _hatNode.activeChildIndex != index) {
+      _hatNode.setActiveChildIndex(index);
 
       if (wave) play(ANIM_WAVE);
     }

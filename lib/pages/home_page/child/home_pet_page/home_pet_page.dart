@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'child/home_bottom_pet.dart';
-import 'child/home_pet.dart';
+import 'child/home_pet_content.dart';
 import 'child/home_pet_bg.dart';
 import 'child/home_pet_tap.dart';
 import 'child/home_push_ad.dart';
@@ -25,7 +25,7 @@ class HomePetPage extends StatelessWidget {
         ),
         Center(
           child: IgnorePointer(
-            child: HomePet(),
+            child: HomePetContent(),
           ),
         ),
         Align(

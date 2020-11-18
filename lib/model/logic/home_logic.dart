@@ -147,6 +147,12 @@ class HomeLogic {
   void onChangePage(int page) {
     if (_model.page == page) return;
 
+    switch (page) {
+      case PAGE_PET:
+        _model.petDuckAnimController?.playWave();
+        break;
+    }
+
     _model.page = page;
     _model.refresh();
   }

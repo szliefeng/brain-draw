@@ -34,18 +34,18 @@ class PetDecorationStyle {
       );
 
   factory PetDecorationStyle.glasses({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
-    id: PET_GLASSES,
-    image: R.assetsImagesImgGlasses,
-    icon: R.assetsImagesIcGlasses,
-    decorationList: decorationList,
-  );
+        id: PET_GLASSES,
+        image: R.assetsImagesImgGlasses,
+        icon: R.assetsImagesIcGlasses,
+        decorationList: decorationList,
+      );
 
   factory PetDecorationStyle.clothes({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
-    id: PET_CLOTHES,
-    image: R.assetsImagesImgClothes,
-    icon: R.assetsImagesIcClothes,
-    decorationList: decorationList,
-  );
+        id: PET_CLOTHES,
+        image: R.assetsImagesImgClothes,
+        icon: R.assetsImagesIcClothes,
+        decorationList: decorationList,
+      );
 
   PetDecoration getPetDecoration(int petDecorationId) {
     return decorationList?.where((petDecoration) => petDecoration.id == petDecorationId || (petDecorationId == -1 && petDecoration.type == PetDecorationType.DEFAULT))?.first;
@@ -65,32 +65,37 @@ class PetDecoration {
 
   String image;
 
+  int animIndex;
+
   PetDecorationType type;
 
   int coin;
 
-  PetDecoration._({this.id, this.icon, this.image, this.type, this.coin});
+  PetDecoration._({this.id, this.icon, this.image, this.animIndex, this.type, this.coin});
 
   factory PetDecoration.def({@required int id, @required String icon, String image}) => PetDecoration._(
         id: id,
         icon: icon,
         image: image,
+        animIndex: 0,
         type: PetDecorationType.DEFAULT,
         coin: -1,
       );
 
-  factory PetDecoration.coin({@required id, @required String icon, @required String image, @required int coin}) => PetDecoration._(
+  factory PetDecoration.coin({@required id, @required String icon, @required String image, @required int animIndex, @required int coin}) => PetDecoration._(
         id: id,
         icon: icon,
         image: image,
+        animIndex: animIndex,
         type: PetDecorationType.COIN,
         coin: coin,
       );
 
-  factory PetDecoration.ad({@required id, @required String icon, @required String image}) => PetDecoration._(
+  factory PetDecoration.ad({@required id, @required String icon, @required String image, @required int animIndex}) => PetDecoration._(
         id: id,
         icon: icon,
         image: image,
+        animIndex: animIndex,
         type: PetDecorationType.AD,
         coin: -1,
       );

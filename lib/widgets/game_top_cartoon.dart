@@ -2,12 +2,13 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/widgets/pet_wdiget.dart';
+import 'package:bestBrain/widgets/pet_anim_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+
+import 'pet_anim_controller.dart';
 
 class GameTopCartoon extends StatelessWidget {
   @override
@@ -45,10 +46,15 @@ class _Pet extends StatelessWidget {
           ),
           Positioned(
             left: 18.w,
-            child: Transform.scale(
-              scale: Device.get().isTablet ? 0.18 * 2 / 3 : 0.18,
-              alignment: Alignment.topLeft,
-              child: PetWidget(),
+            child: Transform.translate(
+              offset: Offset(0, -19.w),
+              child: Container(
+                width: 64.8.w,
+                height: 101.w,
+                child: PetAnimWidget(
+                  controller: PetDuckAnimController(Provider.of<PetModel>(context, listen: false), wave: false),
+                ),
+              ),
             ),
           ),
           InkWell(

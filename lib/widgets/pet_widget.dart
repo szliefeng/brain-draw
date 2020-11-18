@@ -5,20 +5,9 @@ import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'pet.dart';
-
 class PetWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Transform.translate(
-      offset: Offset(0, 95.tws_1_5),
-      child: Container(
-        width: 360.tws_1_5,
-        height: 360.tws_1_5,
-        child: Pet(),
-      ),
-    );
-
     return Container(
       width: 360.tws_1_5,
       height: 360.tws_1_5,
