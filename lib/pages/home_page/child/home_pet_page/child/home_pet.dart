@@ -66,6 +66,18 @@ class _PetAndPot extends StatelessWidget {
               selector: (_, model) => model.selectDecorationMap[PET_POT]?.image == R.assetsImagesPetPotDef,
             ),
             //宠物
+            // if (isComplete)
+            //   Selector<PetModel, bool>(
+            //     builder: (_, isDefPot, child) => Transform.translate(
+            //       offset: Offset(0, (isDefPot ? 75.5 : 125.5).tws_1_5),
+            //       child: Transform.scale(
+            //         scale: 1.54,
+            //         alignment: Alignment.topCenter,
+            //         child: PetWidget(),
+            //       ),
+            //     ),
+            //     selector: (_, model) => model.selectDecorationMap[PET_POT]?.image == R.assetsImagesPetPotDef,
+            //   ),
             if (isComplete)
               Selector<PetModel, bool>(
                 builder: (_, isDefPot, child) => Transform.translate(
