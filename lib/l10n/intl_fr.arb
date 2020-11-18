@@ -218,7 +218,7 @@
   "person_life": "Vie de la personne",
   "escape_from_the_castle": "S'échapper du château",
   "is_unlocked_you_want_to_play_it": "est déverrouillé, vous voulez y jouer?",
-  "iDontUnderstandPleaseClearIt": "Je ne comprends pas, veuillez l'effacer",
+  "iDontUnderstandPleaseClearIt": "Un peu brouillon, veuillez l'effacer",
   "startMode": "Démarrer le mode {mode}",
   "afterLevels": "Après {level} niveaux"
 }

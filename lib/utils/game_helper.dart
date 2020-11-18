@@ -293,27 +293,33 @@ class GameHelper {
 
     ///先判断所有选项是否包含答案
     var isAllContain = isContainsAnswer(filterResult, model.gameProfile.answer);
-    if (isAllContain) {
-      ///找到答案里最接近的位置
-      minIndex = findResultMinIndex(filterResult, model.gameProfile.answer);
-
-      var isContain = isContainsAnswer(filterResult.sublist(i, j), model.gameProfile.answer);
-      if (isContain) {
-        errorText = S.of(context).PoorLittle;
-      } else {
-        if (levelTitleModel.minErrorIndex == null) {
-          errorText = S.of(context).almostRight;
-        } else {
-          if (minIndex > levelTitleModel.minErrorIndex) {
-            errorText = S.of(context).furtherAwayFromTheAnswer;
-          } else {
-            errorText = S.of(context).almostRight;
-          }
-        }
-        levelTitleModel.minErrorIndex = minIndex;
-      }
+    //是否是乱涂乱画
+    var isSquiggle = isContainsAnswer(result, ['squiggle']) && model.gameDrawTipModel.drawStrokeNum > 3;
+    if (isSquiggle) {
+      errorText = S.of(context).iDontUnderstandPleaseClearIt;
     } else {
-      errorText = S.of(context).HowIsThatPossible;
+      if (isAllContain) {
+        ///找到答案里最接近的位置
+        minIndex = findResultMinIndex(filterResult, model.gameProfile.answer);
+
+        var isContain = isContainsAnswer(filterResult.sublist(i, j), model.gameProfile.answer);
+        if (isContain) {
+          errorText = S.of(context).PoorLittle;
+        } else {
+          if (levelTitleModel.minErrorIndex == null) {
+            errorText = S.of(context).almostRight;
+          } else {
+            if (minIndex > levelTitleModel.minErrorIndex) {
+              errorText = S.of(context).furtherAwayFromTheAnswer;
+            } else {
+              errorText = S.of(context).almostRight;
+            }
+          }
+          levelTitleModel.minErrorIndex = minIndex;
+        }
+      } else {
+        errorText = S.of(context).HowIsThatPossible;
+      }
     }
     return errorText;
   }

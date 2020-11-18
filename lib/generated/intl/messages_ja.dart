@@ -163,7 +163,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("今すぐゲームに参加しましょう！"),
     "iCan" : MessageLookupByLibrary.simpleMessage("できます！"),
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("私は出生後にあなたを助けることができます"),
-    "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("わかりません、クリアしてください"),
+    "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("少し厄介、クリアしてください"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("合格しました、合格できますか？"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("招待状"),

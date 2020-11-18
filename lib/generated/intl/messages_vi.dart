@@ -122,7 +122,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("Hãy bắt đầu trò chơi ngay bây giờ!"),
     "iCan" : MessageLookupByLibrary.simpleMessage("TÔI CÓ THỂ!"),
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("Tôi có thể giúp bạn sau khi sinh"),
-    "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("Tôi không hiểu, vui lòng giải thích nó"),
+    "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("Nó hơi lộn xộn, vui lòng giải tỏa nó"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("Tôi đã vượt qua, bạn có thể vượt qua?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("THƯ VIỆN ĐẦU TƯ"),

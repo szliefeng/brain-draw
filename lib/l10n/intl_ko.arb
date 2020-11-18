@@ -218,7 +218,7 @@
   "person_life": "개인 생활",
   "escape_from_the_castle": "성에서 탈출",
   "is_unlocked_you_want_to_play_it": "잠금 해제되었습니다. 재생 하시겠습니까?",
-  "iDontUnderstandPleaseClearIt": "이해가 안 돼요 지우세요",
+  "iDontUnderstandPleaseClearIt": "좀 지저분하니 정리 해주세요",
   "startMode": "{mode} 모드 시작",
   "afterLevels": "{level} 레벨 이후"
 }

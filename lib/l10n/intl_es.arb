@@ -218,7 +218,7 @@
   "escape_from_the_castle": "Escape del castillo",
   "is_unlocked_you_want_to_play_it": "está desbloqueado, ¿quieres jugar?",
   "levelUnlocked": "Nivel {level} desbloqueado",
-  "iDontUnderstandPleaseClearIt": "No entiendo, por favor aclara",
+  "iDontUnderstandPleaseClearIt": "Un poco desordenado, por favor aclara",
   "startMode": "Iniciar el modo {mode}",
   "afterLevels": "Después de {level} niveles"
 }

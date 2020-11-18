@@ -162,7 +162,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("¡Empecemos ahora al juego!"),
     "iCan" : MessageLookupByLibrary.simpleMessage("¡PUEDO!"),
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("Puedo ayudarte después del nacimiento"),
-    "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("No entiendo, por favor aclara"),
+    "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("Un poco desordenado, por favor aclara"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("He pasado, ¿puedes pasar?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("CARTA DE INVITACIÓN"),

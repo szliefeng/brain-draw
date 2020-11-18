@@ -2225,10 +2225,10 @@ class S {
     );
   }
 
-  /// `I don't understand, please clear it`
+  /// `A bit messy, please clear it`
   String get iDontUnderstandPleaseClearIt {
     return Intl.message(
-      'I don\'t understand, please clear it',
+      'A bit messy, please clear it',
       name: 'iDontUnderstandPleaseClearIt',
       desc: '',
       args: [],
