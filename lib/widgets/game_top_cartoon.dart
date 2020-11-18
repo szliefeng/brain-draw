@@ -52,7 +52,7 @@ class _Pet extends StatelessWidget {
                 width: 64.8.w,
                 height: 101.w,
                 child: PetAnimWidget(
-                  controller: PetDuckAnimController(Provider.of<PetModel>(context, listen: false), wave: false),
+                  controller: PetDuckAnimController(Provider.of<PetModel>(context, listen: false)),
                 ),
               ),
             ),
