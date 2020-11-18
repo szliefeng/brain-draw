@@ -1,21 +1,19 @@
-import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tuple/tuple.dart';
 
 import 'home_pet_change_anim.dart';
 
 class PetImageBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<PetModel, Tuple2>(
-      builder: (_, tuple, child) {
-        if (tuple.item1 == null) return SizedBox.shrink();
+    return Selector<PetModel, bool>(
+      builder: (_, isComplete, child) {
+        if (isComplete == null) return SizedBox.shrink();
 
-        if (tuple.item1 && !tuple.item2) {
+        if (isComplete) {
           return Align(
             alignment: Alignment(-0.6, -0.85),
             child: _ImageBubble(),
@@ -27,7 +25,7 @@ class PetImageBubble extends StatelessWidget {
           );
         }
       },
-      selector: (_, model) => Tuple2(model.isComplete, model.selectDecorationMap[PET_POT]?.image == R.assetsImagesPetPotDef),
+      selector: (_, model) => model.isComplete,
     );
   }
 }

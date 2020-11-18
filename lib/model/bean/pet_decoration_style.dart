@@ -1,7 +1,6 @@
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 
-const String PET_POT = 'pot';
 const String PET_HAT = 'hat';
 const String PET_GLASSES = 'glasses';
 const String PET_CLOTHES = 'clothes';
@@ -18,13 +17,6 @@ class PetDecorationStyle {
   PetDecoration get defDecoration => decorationList?.where((element) => element.type == PetDecorationType.DEFAULT)?.first;
 
   PetDecorationStyle._({this.id, this.image, this.icon, this.decorationList});
-
-  factory PetDecorationStyle.pot({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
-        id: PET_POT,
-        image: R.assetsImagesImgPot,
-        icon: R.assetsImagesIcPot,
-        decorationList: decorationList,
-      );
 
   factory PetDecorationStyle.hat({@required List<PetDecoration> decorationList}) => PetDecorationStyle._(
         id: PET_HAT,

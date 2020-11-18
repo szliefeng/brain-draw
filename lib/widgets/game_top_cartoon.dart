@@ -35,39 +35,18 @@ class _Pet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Transform.translate(
-      offset: Offset(-10.w, 0),
-      child: Stack(
-        overflow: Overflow.visible,
-        children: <Widget>[
-          Image.asset(
-            R.assetsImagesIcGamePetPotDef,
-            width: 101.w,
-            height: 101.w,
+      offset: Offset(8.w, -19.w),
+      child: InkWell(
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        onTap: () => PageConfig.instance.popToHomePetEdit(context),
+        child: Container(
+          width: 64.8.w,
+          height: 101.w,
+          child: PetAnimWidget(
+            controller: PetDuckAnimController(Provider.of<PetModel>(context, listen: false)),
           ),
-          Positioned(
-            left: 18.w,
-            child: Transform.translate(
-              offset: Offset(0, -19.w),
-              child: Container(
-                width: 64.8.w,
-                height: 101.w,
-                child: PetAnimWidget(
-                  controller: PetDuckAnimController(Provider.of<PetModel>(context, listen: false)),
-                ),
-              ),
-            ),
-          ),
-          InkWell(
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            onTap: () => PageConfig.instance.popToHomePetEdit(context),
-            child: Image.asset(
-              R.assetsImagesIcGamePetPotForeDef,
-              width: 101.w,
-              height: 101.w,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
