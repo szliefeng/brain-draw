@@ -28,12 +28,9 @@ class _RedPointState extends State<RedPoint> with SingleTickerProviderStateMixin
   Widget build(BuildContext context) {
     return ScaleTransition(
       scale: _controller.drive(Tween(begin: 1.0, end: 1.2)),
-      child: Transform.translate(
-        offset: Offset(1.5.w, -2.5.w),
-        child: Image.asset(
-          R.assetsImagesIcRedPoint,
-          width: 15.w,
-        ),
+      child: Image.asset(
+        R.assetsImagesIcRedPoint,
+        width: 15.w,
       ),
     );
   }

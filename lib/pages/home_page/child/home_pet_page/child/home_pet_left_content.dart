@@ -18,7 +18,7 @@ class HomePetLeftContent extends StatelessWidget {
         HomePetSlideAnim(
           tween: Tween<Offset>(begin: Offset.zero, end: Offset(-1, 0)),
           child: Padding(
-            padding: EdgeInsets.only(left: 14.w),
+            padding: EdgeInsets.only(left: 9.w),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
@@ -26,14 +26,13 @@ class HomePetLeftContent extends StatelessWidget {
                   builder: (_, isMax, child) => isMax ? SceneMax() : SceneUpgrade(),
                   selector: (_, model) => model.isMax,
                 ),
-                SizedBox(height: 8.w),
                 PetEdit(),
               ],
             ),
           ),
         ),
         Transform.translate(
-          offset: Offset(37.5.w, -41.5.w),
+          offset: Offset(35.w, -37.w),
           child: SceneUpgradeTipNoCoin(),
         ),
       ],

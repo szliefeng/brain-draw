@@ -17,23 +17,24 @@ class SceneUpgrade extends StatelessWidget {
       splashColor: Colors.transparent,
       onTap: () => Provider.of<HomePetModel>(context, listen: false).logic.onSceneUpgrade(),
       child: Container(
-        width: 53.w,
-        height: 52.5.w,
+        width: 63.w,
+        height: 63.w,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcUpgradeScene)),
         ),
         child: Stack(
           children: <Widget>[
             Align(
-              alignment: Alignment(0, -0.65),
+              alignment: Alignment(0, -0.5),
               child: _Level(),
             ),
             Align(
-              alignment: Alignment(0, 0.9),
+              alignment: Alignment(0, 0.68),
               child: _Coin(),
             ),
-            Align(
-              alignment: Alignment.topRight,
+            Positioned(
+              top: 3.w,
+              right: 7.w,
               child: _RedPoint(),
             ),
           ],
@@ -59,7 +60,7 @@ class _Level extends StatelessWidget {
     return Selector<HomeSceneModel, int>(
       builder: (_, level, child) => StrokeTextWidget(
         text: '$level',
-        fontSize: 14.sp,
+        fontSize: 16.sp,
         strokeWidth: 3.w,
       ),
       selector: (_, model) => model.upgradeScene?.level,
@@ -72,8 +73,8 @@ class _Coin extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector<HomeSceneModel, int>(
       builder: (_, coin, child) => Text(
-        '-$coin',
-        style: TextStyle(fontSize: 13.sp, fontFamily: 'baloob'),
+        '$coin',
+        style: TextStyle(fontSize: 12.sp, fontFamily: 'baloob'),
       ),
       selector: (_, model) => model.upgradeScene?.coin,
     );

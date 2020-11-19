@@ -13,7 +13,7 @@ class PetEdit extends StatelessWidget {
       onTap: () => Provider.of<HomePetModel>(context, listen: false).logic.onPetEdit(),
       child: Image.asset(
         R.assetsImagesIcPetEdit,
-        width: 53.w,
+        width: 63.w,
       ),
     );
   }
