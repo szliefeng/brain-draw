@@ -1,9 +1,9 @@
+import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_edit.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/scene_upgrade_tip_no_coin.dart';
-import 'package:bestBrain/pages/home_page/child/home_pet_page/home_pet_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
