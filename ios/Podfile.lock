@@ -484,6 +484,8 @@ PODS:
     - gRPC-Core/Interface (= 1.28.2)
   - gRPC-Core/Interface (1.28.2)
   - GTMSessionFetcher/Core (1.5.0)
+  - in_app_review (0.2.0):
+    - Flutter
   - IronSourceSDK (7.0.1.0)
   - launch_review (0.0.1):
     - Flutter
@@ -534,9 +536,13 @@ PODS:
   - UnityAds (3.5.0)
   - url_launcher (0.0.1):
     - Flutter
+  - url_launcher_linux (0.0.1):
+    - Flutter
   - url_launcher_macos (0.0.1):
     - Flutter
   - url_launcher_web (0.0.1):
+    - Flutter
+  - url_launcher_windows (0.0.1):
     - Flutter
   - vibration (1.4.0):
     - Flutter
@@ -613,6 +619,7 @@ DEPENDENCIES:
   - flutter_qxplay_plugin (from `.symlinks/plugins/flutter_qxplay_plugin/ios`)
   - flutter_umplus (from `.symlinks/plugins/flutter_umplus/ios`)
   - flutter_unity (from `.symlinks/plugins/flutter_unity/ios`)
+  - in_app_review (from `.symlinks/plugins/in_app_review/ios`)
   - launch_review (from `.symlinks/plugins/launch_review/ios`)
   - package_info (from `.symlinks/plugins/package_info/ios`)
   - path_provider (from `.symlinks/plugins/path_provider/ios`)
@@ -628,8 +635,10 @@ DEPENDENCIES:
   - sqflite (from `.symlinks/plugins/sqflite/ios`)
   - tflite (from `.symlinks/plugins/tflite/ios`)
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
+  - url_launcher_linux (from `.symlinks/plugins/url_launcher_linux/ios`)
   - url_launcher_macos (from `.symlinks/plugins/url_launcher_macos/ios`)
   - url_launcher_web (from `.symlinks/plugins/url_launcher_web/ios`)
+  - url_launcher_windows (from `.symlinks/plugins/url_launcher_windows/ios`)
   - vibration (from `.symlinks/plugins/vibration/ios`)
 
 SPEC REPOS:
@@ -734,6 +743,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/flutter_umplus/ios"
   flutter_unity:
     :path: ".symlinks/plugins/flutter_unity/ios"
+  in_app_review:
+    :path: ".symlinks/plugins/in_app_review/ios"
   launch_review:
     :path: ".symlinks/plugins/launch_review/ios"
   package_info:
@@ -764,10 +775,14 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/tflite/ios"
   url_launcher:
     :path: ".symlinks/plugins/url_launcher/ios"
+  url_launcher_linux:
+    :path: ".symlinks/plugins/url_launcher_linux/ios"
   url_launcher_macos:
     :path: ".symlinks/plugins/url_launcher_macos/ios"
   url_launcher_web:
     :path: ".symlinks/plugins/url_launcher_web/ios"
+  url_launcher_windows:
+    :path: ".symlinks/plugins/url_launcher_windows/ios"
   vibration:
     :path: ".symlinks/plugins/vibration/ios"
 
@@ -828,6 +843,7 @@ SPEC CHECKSUMS:
   "gRPC-C++": 13d8ccef97d5c3c441b7e3c529ef28ebee86fad2
   gRPC-Core: 4afa11bfbedf7cdecd04de535a9e046893404ed5
   GTMSessionFetcher: b3503b20a988c4e20cc189aa798fd18220133f52
+  in_app_review: 4a97249f7a2f539a0f294c2d9196b7fe35e49541
   IronSourceSDK: 01aab7263997553adcf753363fb6f6fe7d1edab6
   launch_review: 75d5a956ba8eaa493e9c9d4bf4c05e505e8d5ed0
   leveldb-library: 55d93ee664b4007aac644a782d11da33fba316f7
@@ -855,8 +871,10 @@ SPEC CHECKSUMS:
   UMCErrorCatch: 51f1b68f920233e90a3fa6d51f0456174507ec78
   UnityAds: 84b080493348d6995771f171e6bdc3c84b198686
   url_launcher: 6fef411d543ceb26efce54b05a0a40bfd74cbbef
+  url_launcher_linux: ac237cb7a8058736e4aae38bdbcc748a4b394cc0
   url_launcher_macos: fd7894421cd39320dce5f292fc99ea9270b2a313
   url_launcher_web: e5527357f037c87560776e36436bf2b0288b965c
+  url_launcher_windows: 683d7c283894db8d1914d3ab2223b20cc1ad95d5
   vibration: 2275f5e3ab5da73de1d948dc96c026799e08ff6d
   VungleSDK-iOS: 3bf1dcbf02e3997ea7798e65a416952f8d309c2a
   YF_Core: 6ae19aa33445d76ca26c70ea7407aaff6bd4d823
@@ -867,4 +885,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: c1b34269bf95e90b6647bf1a6afe1ab381fe5ad6
 
-COCOAPODS: 1.9.3
+COCOAPODS: 1.10.0.beta.2

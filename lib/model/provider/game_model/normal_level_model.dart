@@ -22,9 +22,6 @@ class NormalLevelModel {
     //第三关
     LevelShowDialogHelper.showDefaultRewardDialog(_model.context, _model.customsPass);
 
-    //当在第10关的时候要弹出一个去评价的弹窗。
-    LevelShowDialogHelper.level10showRatingDialog(_model.customsPass, _model.context);
-
     //当在第6关的时候弹出一个统计用户选择模式的弹窗。
     LevelShowDialogHelper.level6showRatingDialog(_model.customsPass, _model.context, _model.remoteConfigModel.openModeStatistics);
 
@@ -52,6 +49,7 @@ class NormalLevelModel {
     _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
 
+    LevelShowDialogHelper.level10showRatingDialog(_model.customsPass);
     await _showNotification();
 
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
