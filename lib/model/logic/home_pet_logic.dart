@@ -37,6 +37,10 @@ class HomePetLogic {
     _delayCancelTip();
   }
 
+  void reverseUpgradeNoCoinTip(){
+    _model.upgradeNoCoinTipController?.reverse();
+  }
+
   void hideUpgradeNoCoinTip() {
     _model.showUpgradeNoCoinTip = false;
     _model.refresh();
