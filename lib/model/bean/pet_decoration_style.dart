@@ -50,38 +50,33 @@ class PetDecoration {
 
   String icon;
 
-  String image;
-
   int animIndex;
 
   PetDecorationType type;
 
   int coin;
 
-  PetDecoration._({this.id, this.icon, this.image, this.animIndex, this.type, this.coin});
+  PetDecoration._({this.id, this.icon, this.animIndex, this.type, this.coin});
 
   factory PetDecoration.def({@required int id, @required String icon, String image}) => PetDecoration._(
         id: id,
         icon: icon,
-        image: image,
         animIndex: 1,
         type: PetDecorationType.DEFAULT,
         coin: -1,
       );
 
-  factory PetDecoration.coin({@required id, @required String icon, @required String image, @required int animIndex, @required int coin}) => PetDecoration._(
+  factory PetDecoration.coin({@required id, @required String icon, @required int animIndex, @required int coin}) => PetDecoration._(
         id: id,
         icon: icon,
-        image: image,
         animIndex: animIndex,
         type: PetDecorationType.COIN,
         coin: coin,
       );
 
-  factory PetDecoration.ad({@required id, @required String icon, @required String image, @required int animIndex}) => PetDecoration._(
+  factory PetDecoration.ad({@required id, @required String icon, @required int animIndex}) => PetDecoration._(
         id: id,
         icon: icon,
-        image: image,
         animIndex: animIndex,
         type: PetDecorationType.AD,
         coin: -1,
