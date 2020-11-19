@@ -1,23 +1,28 @@
-import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 class GameCongratulationsWidget extends StatelessWidget {
+  const GameCongratulationsWidget(this.isShow, {this.onDismiss, Key key}) : super(key: key);
+
+  final bool isShow;
+
+  final VoidCallback onDismiss;
+
   @override
   Widget build(BuildContext context) {
-    return Selector<GameModel, bool>(
-        selector: (context, model) => model.isGameStatusCorrect,
-        builder: (context, isShow, child) {
-          return isShow
-              ? FlareActor(
-                  "assets/animations/congratulations.flr",
-                  alignment: Alignment.center,
-                  fit: BoxFit.cover,
-                  animation: "congratulations",
-                  antialias: false,
-                )
-              : SizedBox.shrink();
-        });
+    return isShow
+        ? FlareActor(
+            "assets/animations/congratulations.flr",
+            alignment: Alignment.center,
+            fit: BoxFit.cover,
+            animation: "congratulations",
+            antialias: false,
+            callback: (name){
+              if(name == "congratulations"){
+                onDismiss?.call();
+              }
+            },
+          )
+        : SizedBox.shrink();
   }
 }

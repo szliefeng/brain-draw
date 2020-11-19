@@ -1,49 +1,58 @@
-import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 
 enum GameHintChangeTween { offset, opacity }
 
 class GameHintChangeWidget extends StatelessWidget {
-  final _tween = MultiTween<GameHintChangeTween>()
-    ..add(GameHintChangeTween.opacity, Tween(begin: 0.0, end: 0.0), Duration(milliseconds: 600))
-    ..add(GameHintChangeTween.opacity, Tween(begin: 0.0, end: 1.0), Duration(milliseconds: 700))
-    ..add(GameHintChangeTween.opacity, Tween(begin: 1.0, end: 1.0), Duration(milliseconds: 800))
-    ..add(GameHintChangeTween.opacity, Tween(begin: 1.0, end: 0.0), Duration(milliseconds: 400))
-    ..add(GameHintChangeTween.offset, Tween(begin: Offset.zero, end: Offset(0, -10.w)), Duration(milliseconds: 600))
-    ..add(GameHintChangeTween.offset, Tween(begin: Offset(0, -10.w), end: Offset(0, -35.w)), Duration(milliseconds: 1000));
+  GameHintChangeWidget(this.coin, {this.control = CustomAnimationControl.STOP, this.speed = 1.0, this.onDismiss, Key key}) : super(key: key);
+
+  final CustomAnimationControl control;
+
+  final String coin;
+
+  final double speed;
+
+  final VoidCallback onDismiss;
 
   @override
   Widget build(BuildContext context) {
-    return Selector<GameModel, int>(
-      builder: (_, hintCount, child) => hintCount == 0
-          ? SizedBox.shrink()
-          : CustomAnimation<MultiTweenValues<GameHintChangeTween>>(
-        tween: _tween,
-        control: CustomAnimationControl.PLAY_FROM_START,
-        duration: _tween.duration,
-        builder: (context, child, value) => Opacity(
-          opacity: value.get(GameHintChangeTween.opacity),
-          child: Transform.translate(offset: value.get(GameHintChangeTween.offset), child: child),
-        ),
-        child: SafeArea(
-          child: Container(
-            width: 79.w,
-            alignment: Alignment.center,
-            child: StrokeTextWidget(
-              text: "-1",
-              fontSize: 22.sp,
-              fontFamily: "baloob",
-              firstColor: Colors.black,
-              secondColor: Colors.amberAccent,
+    final _tween = MultiTween<GameHintChangeTween>()
+      ..add(GameHintChangeTween.opacity, Tween(begin: 0.0, end: 0.0), Duration(milliseconds: (600 * speed).floor()))
+      ..add(GameHintChangeTween.opacity, Tween(begin: 0.0, end: 1.0), Duration(milliseconds: (700 * speed).floor()))
+      ..add(GameHintChangeTween.opacity, Tween(begin: 1.0, end: 1.0), Duration(milliseconds: (800 * speed).floor()))
+      ..add(GameHintChangeTween.opacity, Tween(begin: 1.0, end: 0.0), Duration(milliseconds: (400 * speed).floor()))
+      ..add(GameHintChangeTween.offset, Tween(begin: Offset.zero, end: Offset(0, -10.w)), Duration(milliseconds: (600 * speed).floor()))
+      ..add(GameHintChangeTween.offset, Tween(begin: Offset(0, -10.w), end: Offset(0, -35.w)),
+          Duration(milliseconds: (1000 * speed).floor()));
+
+    return CustomAnimation<MultiTweenValues<GameHintChangeTween>>(
+            tween: _tween,
+            control: control,
+            duration: _tween.duration,
+            builder: (context, child, value) => Opacity(
+              opacity: value.get(GameHintChangeTween.opacity),
+              child: Transform.translate(offset: value.get(GameHintChangeTween.offset), child: child),
             ),
-          ),
-        ),
-      ),
-      selector: (_, model) => model.hintRecordCount,
-    );
+            animationStatusListener: (state){
+              if(state == AnimationStatus.dismissed || state == AnimationStatus.completed){
+                onDismiss?.call();
+              }
+            },
+            child: SafeArea(
+              child: Container(
+                width: 79.w,
+                alignment: Alignment.center,
+                child: StrokeTextWidget(
+                  text: "$coin",
+                  fontSize: 22.sp,
+                  fontFamily: "baloob",
+                  firstColor: Colors.black,
+                  secondColor: Colors.amberAccent,
+                ),
+              ),
+            ),
+          );
   }
 }

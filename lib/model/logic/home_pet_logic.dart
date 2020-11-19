@@ -11,6 +11,8 @@ class HomePetLogic {
   HomePetLogic(this._model);
 
   void onSceneUpgrade() async {
+    if(_model.isUpgrade) return;
+
     _model.homeModel.logic.playWave();
     var result = await _model.homeSceneModel.logic.onUpgrade();
     if (result == false) {
@@ -18,6 +20,8 @@ class HomePetLogic {
       _showUpgradeNoCoinTip();
     } else if (result == true) {
       //升级成功
+      _model.isUpgrade = true;
+      _model.refresh();
       showToast('升级成功');
     }
   }
@@ -51,6 +55,11 @@ class HomePetLogic {
     _tipTimer = Timer(const Duration(seconds: 3), () {
       _model.upgradeNoCoinTipController?.reverse();
     });
+  }
+
+  void upgradeFinish(){
+    _model.isUpgrade = false;
+    _model.refresh();
   }
 
   void dispose() {

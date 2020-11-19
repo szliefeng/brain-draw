@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
+import 'package:simple_animations/simple_animations.dart';
 import 'package:tuple/tuple.dart';
 import 'package:bestBrain/widgets/game_top_cartoon.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
@@ -151,7 +152,10 @@ class _BrainDrawMainWidget extends StatelessWidget {
             children: [
               GameContainer(),
               GameHandTip(),
-              GameCongratulationsWidget(),
+              Selector<GameModel, bool>(
+                selector: (context, model) => model.isGameStatusCorrect,
+                builder: (context, isShow, child) => GameCongratulationsWidget(isShow),
+              ),
               if (isShowTutorial) operateWidget,
               if (isShowTutorial) Overlay(key: LevelShowDialogHelper.overlayKey),
               if (isShowPaintBoard) PaintBoard(),
@@ -161,7 +165,17 @@ class _BrainDrawMainWidget extends StatelessWidget {
                 left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,
                 child: GameDrawTipWidget(),
               ),
-              Positioned(bottom: 80.w + (Device.get().isTablet ? 100 : 50).toDouble(), right: (MediaQuery.of(context).size.width - 79.w * 2) / 4, child: GameHintChangeWidget()),
+              Positioned(
+                bottom: 80.w + (Device.get().isTablet ? 100 : 50).toDouble(),
+                right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
+                child: Selector<GameModel, int>(
+                  builder: (_, hintCount, child) => GameHintChangeWidget(
+                    "-1",
+                    control: hintCount == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+                  ),
+                  selector: (_, model) => model.hintRecordCount,
+                ),
+              ),
               Positioned(
                 right: 0,
                 top: 65.5.w,
