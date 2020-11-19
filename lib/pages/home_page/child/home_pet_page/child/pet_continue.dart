@@ -19,8 +19,8 @@ class _PetContinue extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 231.w,
-      height: 78.w,
+      width: 190.w,
+      height: 63.w,
       decoration: BoxDecoration(
         image: DecorationImage(image: AssetImage(R.assetsImagesIcPetLevelProgressBg), fit: BoxFit.fill),
       ),
@@ -42,10 +42,10 @@ class _TipText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(5.w),
+        padding: EdgeInsets.all(2.w),
         child: Text(
           S.of(context).pet_continue,
-          style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Colors.black, fontSize: 12.sp, fontWeight: FontWeight.bold),
         ),
       ),
     );
@@ -61,8 +61,7 @@ class _Continue extends StatelessWidget {
       onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onContinue(),
       child: Image.asset(
         R.assetsImagesIcNotificationNext,
-        width: 37.w,
-        height: 47.w,
+        width: 30.w,
       ),
     );
   }

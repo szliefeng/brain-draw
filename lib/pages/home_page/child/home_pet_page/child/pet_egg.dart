@@ -14,7 +14,7 @@ class PetEgg extends StatelessWidget {
     return Selector<PetModel, String>(
       builder: (_, image, child) => image == null ? SizedBox.shrink() : _Egg(image),
       selector: (_, model) {
-        if (model.isComplete != false) return null;
+        // if (model.isComplete != false) return null;
 
         if (model.level < petLevelSplit) {
           return R.assetsImagesPetEgg;
@@ -110,12 +110,24 @@ class __EggState extends State<_Egg> with SingleTickerProviderStateMixin {
         alignment: Alignment(0, 0.5),
         child: child,
       ),
-      child: Image.asset(
-        widget.image,
-        width: 360.tws_1_5,
-        height: 360.tws_1_5,
-        fit: BoxFit.cover,
-        alignment: Alignment.topCenter,
+      child: Stack(
+        alignment: Alignment.center,
+        children: <Widget>[
+          Positioned(
+            bottom: 60,
+            child: Image.asset(
+              R.assetsImagesIcEggFore,
+              width: 122.tws_1_5 * 1.4,
+            ),
+          ),
+          Image.asset(
+            widget.image,
+            width: 360.tws_1_5,
+            height: 360.tws_1_5,
+            fit: BoxFit.cover,
+            alignment: Alignment.topCenter,
+          ),
+        ],
       ),
     );
   }

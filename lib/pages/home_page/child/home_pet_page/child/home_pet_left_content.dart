@@ -1,5 +1,3 @@
-import 'package:bestBrain/model/bean/scene.dart';
-import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
@@ -23,7 +21,7 @@ class HomePetLeftContent extends StatelessWidget {
         HomePetSlideAnim(
           tween: Tween<Offset>(begin: Offset.zero, end: Offset(-1, 0)),
           child: Padding(
-            padding: EdgeInsets.only(left: 14.w),
+            padding: EdgeInsets.only(left: 9.w),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
@@ -31,7 +29,6 @@ class HomePetLeftContent extends StatelessWidget {
                   builder: (_, isMax, child) => isMax ? SceneMax() : SceneUpgrade(),
                   selector: (_, model) => model.isMax,
                 ),
-                SizedBox(height: 8.w),
                 PetEdit(),
               ],
             ),
@@ -55,7 +52,7 @@ class HomePetLeftContent extends StatelessWidget {
           ),
         ),
         Transform.translate(
-          offset: Offset(37.5.w, -41.5.w),
+          offset: Offset(35.w, -37.w),
           child: SceneUpgradeTipNoCoin(),
         ),
       ],

@@ -33,6 +33,7 @@ class _SceneUpgradeTipNoCoin extends StatelessWidget {
         child: Text(
           S.of(context).not_enough_gold,
           style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
+          textAlign: TextAlign.center,
         ),
       ),
       alignment: Alignment(-0.9, 1),
