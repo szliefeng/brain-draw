@@ -14,8 +14,12 @@ class PetDuckAnimController extends FlareControls {
   ActorNodeSolo _glassesNode;
   ActorNodeSolo _hatNode;
 
+  ActorNodeSolo _brandNode;
+
   final PetModel _petModel;
   final bool wave;
+
+  int _brandIndex = 0;
 
   PetDuckAnimController(this._petModel, {this.wave = true});
 
@@ -39,6 +43,9 @@ class PetDuckAnimController extends FlareControls {
     _rightSleeveNode = artboard.getNode('右袖子');
     _glassesNode = artboard.getNode('眼镜');
     _hatNode = artboard.getNode('帽子');
+    _brandNode = artboard.getNode('牌子');
+
+    setBrandIndex(0);
   }
 
   void _setClothesIndex(int index) {
@@ -70,6 +77,14 @@ class PetDuckAnimController extends FlareControls {
       _hatNode.setActiveChildIndex(index);
 
       if (wave) play(ANIM_WAVE);
+    }
+  }
+
+  void setBrandIndex(int index) {
+    if (_brandNode == null) return;
+
+    if (index <= _brandNode.children.length && _brandNode.activeChildIndex != index) {
+      _brandNode.setActiveChildIndex(index);
     }
   }
 

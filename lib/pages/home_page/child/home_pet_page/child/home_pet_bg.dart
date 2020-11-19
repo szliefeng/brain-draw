@@ -1,24 +1,21 @@
 import 'dart:ui';
 
+import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
-import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
+import 'package:provider/provider.dart';
 
 class HomePetBg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HomePetScaleAnim(
       tween: Tween(begin: 1, end: 1 / 0.81),
-      child: Container(
-        color: HexColor('#757CB5'),
-        padding: EdgeInsets.only(bottom: (MediaQueryData.fromWindow(window).size.height - 360.tws_1_5) * 0.2),
-        child: Image.asset(
-          R.assetsImagesHomeBg,
+      child: Selector<HomeSceneModel, String>(
+        builder: (_, image, child) => Image.asset(
+          image,
           fit: BoxFit.cover,
-          alignment: Alignment.bottomCenter,
         ),
+        selector: (_, model) => model.scene.image,
       ),
     );
   }

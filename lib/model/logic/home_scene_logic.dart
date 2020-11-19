@@ -2,6 +2,7 @@ import 'package:bestBrain/model/bean/scene.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/r.dart';
 
 class HomeSceneLogic {
   HomeSceneModel _model;
@@ -15,16 +16,16 @@ class HomeSceneLogic {
   void getList() {
     _sceneList = [
       Scene.def(),
-      Scene(1, 10),
-      Scene(2, 50),
-      Scene(3, 80),
-      Scene(4, 100),
-      Scene(5, 120),
-      Scene(6, 150),
-      Scene(7, 200),
-      Scene(8, 250),
-      Scene(9, 300),
-      Scene(10, 350),
+      Scene(1, 10, R.assetsImagesScene1),
+      Scene(2, 50, R.assetsImagesScene1),
+      Scene(3, 80, R.assetsImagesScene1),
+      Scene(4, 100, R.assetsImagesScene1),
+      Scene(5, 120, R.assetsImagesScene1),
+      Scene(6, 150, R.assetsImagesScene1),
+      Scene(7, 200, R.assetsImagesScene1),
+      Scene(8, 250, R.assetsImagesScene1),
+      Scene(9, 300, R.assetsImagesScene1),
+      Scene(10, 350, R.assetsImagesScene1),
     ];
   }
 

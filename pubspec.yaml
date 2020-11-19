@@ -273,7 +273,6 @@ flutter:
     - assets/images/setting_language_select_bg.png
     - assets/images/sign_in_7_day_stay_bg.png
     - assets/images/ic_internal_install_bg.png
-    - assets/images/home_bg.png
     - assets/images/home_bottom_bar_bg.png
     - assets/images/ic_pet_decoration_item_bg.png
     - assets/images/ic_pet_clothes_4.png
@@ -366,6 +365,7 @@ flutter:
     - assets/images/level_list_lock.png
     - assets/images/game_light_num_pic.png
     - assets/images/game_more_than_bg.png
+    - assets/images/scene_0.png
     - assets/images/game_top_bar_sister_progress.png
     - assets/images/ic_light_convert_coin_convert.png
     - assets/images/brush_erase.png
@@ -377,6 +377,7 @@ flutter:
     - assets/images/store_ad_not_loading_bg.png
     - assets/images/tutorial_story.png
     - assets/images/home_ball_bg.png
+    - assets/images/scene_1.png
     - assets/images/game_area_off_pic.png
     - assets/images/skip_button.png
     - assets/images/game_viewport_bg.png
