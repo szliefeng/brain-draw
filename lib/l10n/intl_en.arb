@@ -220,5 +220,6 @@
   "is_unlocked_you_want_to_play_it": "is unlocked, you want to play it?",
   "iDontUnderstandPleaseClearIt": "I don't understand, please clear it",
   "startMode": "Start {mode} mode",
-  "afterLevels": "After {level} levels"
+  "afterLevels": "After {level} levels",
+  "not_enough_gold": "Not enough gold coins, go play the game!"
 }

@@ -1,15 +1,15 @@
 import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 
 import 'child/home_bottom_pet.dart';
-import 'child/home_pet_content.dart';
 import 'child/home_pet_bg.dart';
+import 'child/home_pet_content.dart';
 import 'child/home_pet_left_content.dart';
-import 'child/home_push_ad.dart';
 import 'child/home_pet_top.dart';
+import 'child/home_push_ad.dart';
 import 'child/pet_edit_home.dart';
-import 'package:flutter_screenutil/size_extension.dart';
 
 class HomePetPage extends StatelessWidget {
   @override

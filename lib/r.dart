@@ -409,6 +409,8 @@ class R {
   static final String assetsImagesTabHomeBallTrue = 'assets/images/tab_home_ball_true.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_level_progress_bg.png)
   static final String assetsImagesIcPetLevelProgressBg = 'assets/images/ic_pet_level_progress_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_upgrade_no_coin_tip_bg.png)
+  static final String assetsImagesIcUpgradeNoCoinTipBg = 'assets/images/ic_upgrade_no_coin_tip_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_approved.png)
   static final String assetsImagesIcApproved = 'assets/images/ic_approved.png';
   /// ![](http://127.0.0.1:1080/assets/images/story_end_select_bg.png)

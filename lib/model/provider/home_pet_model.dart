@@ -13,6 +13,10 @@ class HomePetModel with ChangeNotifier {
 
   HomeSceneModel homeSceneModel;
 
+  bool showUpgradeNoCoinTip = false;
+
+  AnimationController upgradeNoCoinTipController;
+
   HomePetModel() {
     logic = HomePetLogic(this);
   }
@@ -25,7 +29,17 @@ class HomePetModel with ChangeNotifier {
     }
   }
 
+  void setUpgradeNoCoinTipController(AnimationController controller) {
+    this.upgradeNoCoinTipController = controller;
+  }
+
   void refresh() {
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    logic.dispose();
+    super.dispose();
   }
 }

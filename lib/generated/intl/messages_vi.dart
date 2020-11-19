@@ -152,6 +152,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_task" : MessageLookupByLibrary.simpleMessage("KHÔNG CÓ NHIỆM VỤ"),
     "no_task_desc" : MessageLookupByLibrary.simpleMessage("Nhiều điều thú vị hơn đang được phát triển, vì vậy hãy chú ý theo dõi"),
     "notEnoughCoins" : MessageLookupByLibrary.simpleMessage("Không đủ xu"),
+    "not_enough_gold" : MessageLookupByLibrary.simpleMessage("Không đủ tiền vàng, hãy chơi game!"),
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("cấp độ nữa và thú cưng sẽ được sinh ra"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("Vượt qua"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("Thú cưng có rất nhiều trang phục, hãy vào xem"),

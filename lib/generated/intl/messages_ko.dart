@@ -194,6 +194,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_task" : MessageLookupByLibrary.simpleMessage("태스크 없음"),
     "no_task_desc" : MessageLookupByLibrary.simpleMessage("더 흥미 진진한 개발이 진행되고 있으므로 계속 지켜봐주십시오."),
     "notEnoughCoins" : MessageLookupByLibrary.simpleMessage("동전 부족"),
+    "not_enough_gold" : MessageLookupByLibrary.simpleMessage("금화가 부족합니다. 게임을 시작하세요!"),
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("더 많은 레벨과 애완 동물이 태어날 것입니다"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("통과"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("애완 동물은 의상이 많으니 가서보세요"),

@@ -221,5 +221,6 @@
   "levelUnlocked": "Level {level} freigeschaltet",
   "iDontUnderstandPleaseClearIt": "Ich verstehe nicht, bitte klären Sie es",
   "startMode": "Starten Sie den {mode}-Modus",
-  "afterLevels": "Nach {level} Levels"
+  "afterLevels": "Nach {level} Levels",
+  "not_enough_gold": "Nicht genug Goldmünzen, spielen Sie das Spiel!"
 }

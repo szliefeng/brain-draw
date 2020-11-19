@@ -1,9 +1,8 @@
-import 'dart:async';
-
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/tip_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:native_color/native_color.dart';
@@ -19,51 +18,12 @@ class TabBallTip extends StatelessWidget {
   }
 }
 
-class _TabBallTip extends StatefulWidget {
-  @override
-  __TabBallTipState createState() => __TabBallTipState();
-}
-
-class __TabBallTipState extends State<_TabBallTip> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  CurvedAnimation _animation;
-  HomeModel _model;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
-
-    _animation =
-        CurvedAnimation(parent: _controller, curve: const ElasticOutCurve(1.2), reverseCurve: Curves.easeInCubic);
-
-    _controller.forward();
-
-    _model = Provider.of<HomeModel>(context, listen: false)..setTabBallTipController(_controller);
-
-    _controller.addStatusListener((status) {
-      if (status == AnimationStatus.dismissed) {
-        _model.logic.hideTabBallTip();
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _model.setTabBallTipController(null);
-    _controller?.dispose();
-    super.dispose();
-  }
-
+class _TabBallTip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (_, child) => Transform.scale(
-        scale: _animation.value,
-        alignment: Alignment(0.5, 1.5),
-        child: child,
-      ),
+    var model = Provider.of<HomeModel>(context, listen: false);
+
+    return TipAnim(
       child: Container(
         width: 180.w,
         height: 66.w,
@@ -87,6 +47,9 @@ class __TabBallTipState extends State<_TabBallTip> with SingleTickerProviderStat
           selector: (_, model) => model.lockModeMap[LOCK_BALL].level,
         ),
       ),
+      alignment: Alignment(0.5, 1.5),
+      onUpdateController: (controller) => model.setTabBallTipController(controller),
+      onDismiss: () => model.logic.hideTabBallTip(),
     );
   }
 }

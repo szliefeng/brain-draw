@@ -194,6 +194,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_task" : MessageLookupByLibrary.simpleMessage("沒有案件"),
     "no_task_desc" : MessageLookupByLibrary.simpleMessage("“正在開發更多令人興奮的內容，敬請期待”"),
     "notEnoughCoins" : MessageLookupByLibrary.simpleMessage("金幣不足"),
+    "not_enough_gold" : MessageLookupByLibrary.simpleMessage("金幣不足，請去玩遊戲！"),
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("個關卡，寵物就會出生"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("再通過"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("寵物有很多服飾，去看看"),

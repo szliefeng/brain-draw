@@ -220,5 +220,6 @@
   "is_unlocked_you_want_to_play_it": "đã được mở khóa, bạn có muốn chơi không?",
   "iDontUnderstandPleaseClearIt": "Tôi không hiểu, vui lòng giải thích nó",
   "startMode": "Bắt đầu chế độ {mode}",
-  "afterLevels": "Sau cấp độ {level}"
+  "afterLevels": "Sau cấp độ {level}",
+  "not_enough_gold": "Không đủ tiền vàng, hãy chơi game!"
 }

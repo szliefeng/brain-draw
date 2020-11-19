@@ -220,5 +220,6 @@
   "is_unlocked_you_want_to_play_it": "está desbloqueado, deseja jogar?",
   "iDontUnderstandPleaseClearIt": "Eu não entendo, por favor, limpe",
   "startMode": "Iniciar modo {mode}",
-  "afterLevels": "Após o nível {level}"
+  "afterLevels": "Após o nível {level}",
+  "not_enough_gold": "Não há moedas de ouro suficientes, vá jogar!"
 }

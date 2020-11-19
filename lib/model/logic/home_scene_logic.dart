@@ -53,8 +53,8 @@ class HomeSceneLogic {
     _model.upgradeScene = _sceneList[_level + 1];
   }
 
-  void onUpgrade() async {
-    if (_model.isMax) return;
+  Future<bool> onUpgrade() async {
+    if (_model.isMax) return null;
 
     if (_model.playerModel.logic.useCoin(_model.upgradeScene.coin)) {
       //升级成功
@@ -64,8 +64,10 @@ class HomeSceneLogic {
       _model.refresh();
 
       _saveLevel();
+      return true;
     } else {
       //金币不足
+      return false;
     }
   }
 

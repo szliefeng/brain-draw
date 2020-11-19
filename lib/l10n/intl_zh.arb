@@ -220,5 +220,6 @@
   "is_unlocked_you_want_to_play_it": "已解锁，您想玩吗？",
   "iDontUnderstandPleaseClearIt": "看不懂,清空一下吧",
   "startMode": "开始{mode}模式",
-  "afterLevels": "{level}关后"
+  "afterLevels": "{level}关后",
+  "not_enough_gold": "金币不足，请去玩游戏！"
 }

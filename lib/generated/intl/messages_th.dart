@@ -192,6 +192,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_task" : MessageLookupByLibrary.simpleMessage("ไม่มีกรณี"),
     "no_task_desc" : MessageLookupByLibrary.simpleMessage("“กำลังพัฒนาเนื้อหาที่น่าตื่นเต้นเพิ่มเติมโปรดอดใจรอ“"),
     "notEnoughCoins" : MessageLookupByLibrary.simpleMessage("เหรียญไม่เพียงพอ"),
+    "not_enough_gold" : MessageLookupByLibrary.simpleMessage("เหรียญทองไม่พอไปเล่นเกม!"),
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("หนึ่งระดับสัตว์เลี้ยงจะเกิด"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("ผ่านอีกครั้ง"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("สัตว์เลี้ยงมีหลายชุดไปดู"),

@@ -194,6 +194,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_task" : MessageLookupByLibrary.simpleMessage("कोई मामला नहीं"),
     "no_task_desc" : MessageLookupByLibrary.simpleMessage("“अधिक रोमांचक सामग्री विकसित की जा रही है, इसलिए बने रहें“"),
     "notEnoughCoins" : MessageLookupByLibrary.simpleMessage("पर्याप्त सिक्के नहीं है"),
+    "not_enough_gold" : MessageLookupByLibrary.simpleMessage("सोने के पर्याप्त सिक्के नहीं, खेल खेलें!"),
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("अधिक स्तर और पालतू पैदा होगा"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("पास"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("पालतू जानवरों के लिए बहुत सी पोशाकें हैं, जाओ और देखो"),

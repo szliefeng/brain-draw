@@ -194,6 +194,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_task" : MessageLookupByLibrary.simpleMessage("NO TASK"),
     "no_task_desc" : MessageLookupByLibrary.simpleMessage("More exciting is being developed, so stay tuned"),
     "notEnoughCoins" : MessageLookupByLibrary.simpleMessage("Not enough coins"),
+    "not_enough_gold" : MessageLookupByLibrary.simpleMessage("Not enough gold coins, go play the game!"),
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("more levels and the pet will be born"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("Pass"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("Pets have a lot of costumes, go and see"),

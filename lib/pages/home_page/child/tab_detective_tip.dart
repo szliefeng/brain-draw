@@ -2,6 +2,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/tip_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:native_color/native_color.dart';
@@ -17,50 +18,12 @@ class TabDetectiveTip extends StatelessWidget {
   }
 }
 
-class _TabDetectiveTip extends StatefulWidget {
-  @override
-  __TabDetectiveTipState createState() => __TabDetectiveTipState();
-}
-
-class __TabDetectiveTipState extends State<_TabDetectiveTip> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  CurvedAnimation _animation;
-  HomeModel _model;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
-
-    _animation = CurvedAnimation(parent: _controller, curve: const ElasticOutCurve(1.2), reverseCurve: Curves.easeInCubic);
-
-    _controller.forward();
-
-    _model = Provider.of<HomeModel>(context, listen: false)..setTabDetectiveTipController(_controller);
-
-    _controller.addStatusListener((status) {
-      if (status == AnimationStatus.dismissed) {
-        _model.logic.hideTabDetectiveTip();
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _model.setTabDetectiveTipController(null);
-    _controller?.dispose();
-    super.dispose();
-  }
-
+class _TabDetectiveTip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (_, child) => Transform.scale(
-        scale: _animation.value,
-        alignment: Alignment(0, 1.5),
-        child: child,
-      ),
+    var model = Provider.of<HomeModel>(context, listen: false);
+
+    return TipAnim(
       child: Container(
         width: 180.w,
         height: 68.w,
@@ -84,6 +47,9 @@ class __TabDetectiveTipState extends State<_TabDetectiveTip> with SingleTickerPr
           selector: (_, model) => model.lockModeMap[LOCK_DETECTIVE].level,
         ),
       ),
+      alignment: Alignment(0, 1.5),
+      onUpdateController: (controller) => model.setTabDetectiveTipController(controller),
+      onDismiss: () => model.logic.hideTabDetectiveTip(),
     );
   }
 }

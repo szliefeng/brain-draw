@@ -314,6 +314,7 @@ flutter:
     - assets/images/store_light_pic.png
     - assets/images/tab_home_ball_true.png
     - assets/images/ic_pet_level_progress_bg.png
+    - assets/images/ic_upgrade_no_coin_tip_bg.png
     - assets/images/ic_approved.png
     - assets/images/story_end_select_bg.png
     - assets/images/sign_in_ban_bg.png

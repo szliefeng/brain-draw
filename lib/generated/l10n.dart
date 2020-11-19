@@ -2254,6 +2254,16 @@ class S {
       args: [level],
     );
   }
+
+  /// `Not enough gold coins, go play the game!`
+  String get not_enough_gold {
+    return Intl.message(
+      'Not enough gold coins, go play the game!',
+      name: 'not_enough_gold',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

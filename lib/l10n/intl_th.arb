@@ -220,5 +220,6 @@
   "is_unlocked_you_want_to_play_it": "ถูกปลดล็อกแล้วคุณต้องการเล่นหรือไม่",
   "iDontUnderstandPleaseClearIt": "ฉันไม่เข้าใจโปรดล้างมัน",
   "startMode": "เริ่มโหมด {mode}",
-  "afterLevels": "หลังจาก {level} ระดับ"
+  "afterLevels": "หลังจาก {level} ระดับ",
+  "not_enough_gold": "เหรียญทองไม่พอไปเล่นเกม!"
 }

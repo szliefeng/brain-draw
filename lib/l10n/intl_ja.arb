@@ -220,5 +220,6 @@
   "levelUnlocked": "レベル{level}でロック解除",
   "iDontUnderstandPleaseClearIt": "わかりません、クリアしてください",
   "startMode": "{mode}モードを開始します",
-  "afterLevels": "{level}レベル後"
+  "afterLevels": "{level}レベル後",
+  "not_enough_gold": "金貨が足りません。ゲームに参加してください！"
 }
