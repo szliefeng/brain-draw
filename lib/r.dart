@@ -337,6 +337,8 @@ class R {
   static final String assetsImagesIcPetClothes4 = 'assets/images/ic_pet_clothes_4.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_store.png)
   static final String assetsImagesHomeStore = 'assets/images/home_store.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_home_pet_fore.png)
+  static final String assetsImagesIcHomePetFore = 'assets/images/ic_home_pet_fore.png';
   /// ![](http://127.0.0.1:1080/assets/images/brush_has_equipment_bg.png)
   static final String assetsImagesBrushHasEquipmentBg = 'assets/images/brush_has_equipment_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_game_coin.png)
