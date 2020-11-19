@@ -69,7 +69,7 @@ class PetDecoration {
         id: id,
         icon: icon,
         image: image,
-        animIndex: 0,
+        animIndex: 1,
         type: PetDecorationType.DEFAULT,
         coin: -1,
       );
