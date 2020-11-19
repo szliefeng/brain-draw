@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
+import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -76,6 +77,19 @@ class _Coin extends StatelessWidget {
         style: TextStyle(fontSize: 13.sp, fontFamily: 'baloob'),
       ),
       selector: (_, model) => model.upgradeScene?.coin,
+    );
+  }
+}
+
+class SceneUpgradeCongratulation extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<HomePetModel, bool>(
+      builder: (_, isUpgrade, child) => GameCongratulationsWidget(
+        isUpgrade,
+        onDismiss: () => Provider.of<HomePetModel>(context, listen: false).logic.upgradeFinish(),
+      ),
+      selector: (_, model) => model.isUpgrade,
     );
   }
 }

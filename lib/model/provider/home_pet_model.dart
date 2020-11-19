@@ -17,6 +17,9 @@ class HomePetModel with ChangeNotifier {
 
   AnimationController upgradeNoCoinTipController;
 
+  ///是否升级完的标志
+  bool isUpgrade = false;
+
   HomePetModel() {
     logic = HomePetLogic(this);
   }

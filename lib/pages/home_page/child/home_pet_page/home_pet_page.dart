@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/provider/home_pet_model.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/scene_upgrade.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
@@ -29,6 +30,7 @@ class HomePetPage extends StatelessWidget {
         Center(
           child: HomePetContent(),
         ),
+        SceneUpgradeCongratulation(),
         Align(
           alignment: Alignment(-1, -0.2),
           child: HomePetLeftContent(),
