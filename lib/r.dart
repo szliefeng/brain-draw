@@ -227,6 +227,8 @@ class R {
   static final String assetsImagesSettingLanguageClose = 'assets/images/setting_language_close.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_setting_vibration_off.png)
   static final String assetsImagesGameSettingVibrationOff = 'assets/images/game_setting_vibration_off.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_upgrade_scene.png)
+  static final String assetsImagesIcUpgradeScene = 'assets/images/ic_upgrade_scene.png';
   /// ![](http://127.0.0.1:1080/assets/images/prompt_store_bg.png)
   static final String assetsImagesPromptStoreBg = 'assets/images/prompt_store_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_hat_9.png)
@@ -547,6 +549,8 @@ class R {
   static final String assetsImagesIcNotificationNext = 'assets/images/ic_notification_next.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_tab_ball_tip.png)
   static final String assetsImagesIcTabBallTip = 'assets/images/ic_tab_ball_tip.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_pet_edit.png)
+  static final String assetsImagesIcPetEdit = 'assets/images/ic_pet_edit.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_notification_unlock_escape_from_the_castle.png)
   static final String assetsImagesIcNotificationUnlockEscapeFromTheCastle = 'assets/images/ic_notification_unlock_escape_from_the_castle.png';
   /// ![](http://127.0.0.1:1080/assets/images/setting_feedback.png)

@@ -15,7 +15,7 @@ class PetEditHome extends StatelessWidget {
         child: InkWell(
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
-          onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onExitPet(),
+          onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onExitPetEdit(),
           child: Image.asset(
             R.assetsImagesGameTopBarSetting,
             width: 43.w,

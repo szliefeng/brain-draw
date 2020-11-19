@@ -31,42 +31,42 @@ class HomeLogic {
       switch (event.id) {
         case EVENT_HOME_PET_EDIT:
           _model.page = PAGE_PET;
-          _enterPet();
+          _enterPetEdit();
           _model.refresh();
           break;
         case EVENT_HOME_PET_EDIT_EGG_ROTATE:
           _model.page = PAGE_PET;
-          _enterPet();
+          _enterPetEdit();
           _model.eggController?.forward(from: 0);
           _model.refresh();
           break;
         case EVENT_HOME_PET_EDIT_EGG_BROKEN:
           _model.page = PAGE_PET;
-          _enterPet();
+          _enterPetEdit();
           _model.isShowPetContinue = true;
           _model.refresh();
           break;
         case EVENT_HOME_MAIN_LINE:
           _model.page = PAGE_MAIN_LINE;
           _model.homeMainLineListModel.logic.updatePage(0);
-          _exitPet();
+          _exitPetEdit();
           _model.refresh();
           break;
         case EVENT_HOME_MAIN_LINE_STORY:
           _model.page = PAGE_MAIN_LINE;
           _model.homeMainLineListModel.logic.updatePage(1);
           if (event.data != null) _model.storyListModel.scrollToIndex(event.data);
-          _exitPet();
+          _exitPetEdit();
           _model.refresh();
           break;
         case EVENT_HOME_BALL:
           _model.page = PAGE_BALL;
-          _exitPet();
+          _exitPetEdit();
           _model.refresh();
           break;
         case EVENT_HOME_DETECTIVE:
           _model.page = PAGE_DETECTIVE;
-          _exitPet();
+          _exitPetEdit();
           _model.refresh();
           break;
       }
@@ -110,27 +110,27 @@ class HomeLogic {
     PageConfig.instance.startStorePage(_model.context);
   }
 
-  void onEnterPet() {
+  void onEnterPetEdit() {
     if (_model.isPetEditPage) return;
 
     _model.tabDetectiveTipController?.reverse();
     _model.tabBallTipController?.reverse();
 
-    _enterPet();
+    _enterPetEdit();
     _model.refresh();
   }
 
-  void _enterPet() {
+  void _enterPetEdit() {
     _model.isPetEditPage = true;
     _model.petEditController?.forward();
   }
 
-  void onExitPet() {
-    _exitPet();
+  void onExitPetEdit() {
+    _exitPetEdit();
     _model.refresh();
   }
 
-  void _exitPet() {
+  void _exitPetEdit() {
     _model.isPetEditPage = false;
     _model.isShowPetContinue = false;
     _model.petEditController?.reverse();
@@ -159,7 +159,7 @@ class HomeLogic {
 
   Future<bool> onWillPop() async {
     if (_model.isPetEditPage) {
-      onExitPet();
+      onExitPetEdit();
       return false;
     }
 

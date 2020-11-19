@@ -223,6 +223,7 @@ flutter:
     - assets/images/ic_home_ball_title.png
     - assets/images/setting_language_close.png
     - assets/images/game_setting_vibration_off.png
+    - assets/images/ic_upgrade_scene.png
     - assets/images/prompt_store_bg.png
     - assets/images/pet_hat_9.png
     - assets/images/level_list_reward.png
@@ -383,6 +384,7 @@ flutter:
     - assets/images/ic_notification_egg_split.png
     - assets/images/ic_notification_next.png
     - assets/images/ic_tab_ball_tip.png
+    - assets/images/ic_pet_edit.png
     - assets/images/ic_notification_unlock_escape_from_the_castle.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png

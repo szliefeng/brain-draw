@@ -39,11 +39,16 @@ class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
   Widget build(BuildContext context) {
     return Transform.translate(
       offset: Offset(0, 95.tws_1_5),
-      child: Container(
-        width: 360.tws_1_5,
-        height: 360.tws_1_5,
-        child: PetAnimWidget(
-          controller: _controller,
+      child: InkWell(
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        onTap: () => _controller?.playWave(),
+        child: Container(
+          width: 360.tws_1_5,
+          height: 360.tws_1_5,
+          child: PetAnimWidget(
+            controller: _controller,
+          ),
         ),
       ),
     );
