@@ -2225,10 +2225,10 @@ class S {
     );
   }
 
-  /// `I don't understand, please clear it`
+  /// `A bit messy, please clear it`
   String get iDontUnderstandPleaseClearIt {
     return Intl.message(
-      'I don\'t understand, please clear it',
+      'A bit messy, please clear it',
       name: 'iDontUnderstandPleaseClearIt',
       desc: '',
       args: [],
@@ -2281,6 +2281,7 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
       Locale.fromSubtags(languageCode: 'pt'),
       Locale.fromSubtags(languageCode: 'ru'),
       Locale.fromSubtags(languageCode: 'th'),
+      Locale.fromSubtags(languageCode: 'tr'),
       Locale.fromSubtags(languageCode: 'vi'),
       Locale.fromSubtags(languageCode: 'zh'),
       Locale.fromSubtags(languageCode: 'zh', countryCode: 'HK'),

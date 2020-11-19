@@ -13,6 +13,7 @@ import 'package:bestBrain/pages/game_page/game_tutorial_step1.dart';
 import 'package:bestBrain/pages/game_page/game_tutorial_step2.dart';
 import 'package:bestBrain/pages/game_page/game_tutorial_step2_light.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
+import 'package:bestBrain/utils/in_app_review_help.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
@@ -107,10 +108,10 @@ class LevelShowDialogHelper {
     }
   }
 
-  static Future level10showRatingDialog(int customPass, BuildContext context) async {
-    if (customPass == 9 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showRatingDialog)) {
-      await showRatingDialog(context);
-      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showRatingDialog);
+  static void level10showRatingDialog(int customPass){
+    if (customPass == 9) {
+      debugPrint("show Rating");
+      InAppReviewHelp.requestReview();
     }
   }
 

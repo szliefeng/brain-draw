@@ -125,7 +125,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("Давайте приступим к игре!"),
     "iCan" : MessageLookupByLibrary.simpleMessage("Я МОГУ!"),
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("Я могу помочь тебе после рождения"),
-    "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("Я не понимаю, пожалуйста, очистите это"),
+    "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("Это немного беспорядочно, пожалуйста, проясните это"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("Я прошел, ты можешь пройти?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "is_unlocked_you_want_to_play_it" : MessageLookupByLibrary.simpleMessage("разблокирован, вы хотите сыграть в него?"),

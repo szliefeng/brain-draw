@@ -11,6 +11,7 @@ import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/in_app_review_help.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
@@ -319,6 +320,10 @@ class _TestPageState extends State<TestPage> {
                   RaisedButton(
                     onPressed: () => showLightConvertCoinDialog(context, 3, 315),
                     child: Text("showLightConvertCoinDialog"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => InAppReviewHelp.requestReview(),
+                    child: Text("request Review"),
                   ),
                 ],
               ),

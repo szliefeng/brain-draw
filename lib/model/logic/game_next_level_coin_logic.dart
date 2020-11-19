@@ -1,12 +1,10 @@
 import 'package:bestBrain/model/ad/ad_proxy.dart';
-import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_next_level_coin_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter/material.dart';
 
 class GameNextLevelCoinLogic {
   GameNextLevelCoinModel _model;
@@ -31,19 +29,18 @@ class GameNextLevelCoinLogic {
     debugPrint('nextLevelNoVideo:  $nextLevelNoVideo   number: $number');
 
     if (number >= 10) {
-      _model.scale = 8;
+      if (_model.playerModel.coin < 300) _model.scale = 8;
     } else if (number >= 8) {
       _model.scale = 6;
     } else if (number >= 6) {
       _model.scale = 4;
     } else if (number >= 4) {
       _model.scale = 2;
-    } else {
-      _model.scale = 1;
-      _model.showAdButton = false;
     }
 
-    if(_model.showAdButton) umengEvent(name: 'game_next_level_coin_ad_show', map: {'scale': '${_model.scale}'});
+    _model.showAdButton = _model.scale > 1;
+
+    if (_model.showAdButton) umengEvent(name: 'game_next_level_coin_ad_show', map: {'scale': '${_model.scale}'});
   }
 
   void rewardCoin() {
@@ -58,7 +55,7 @@ class GameNextLevelCoinLogic {
 
     if (result) {
       debugPrint("result");
-      umengEvent(name: 'game_next_level_coin_ad_complete', map: {'scale': '${_model.scale}','mode':'gameMode: $gameMode'});
+      umengEvent(name: 'game_next_level_coin_ad_complete', map: {'scale': '${_model.scale}', 'mode': 'gameMode: $gameMode'});
 
       _model.playerModel.logic.addCoin(_model.coin * (_model.scale - 1));
 
