@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/logic/home_pet_logic.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -10,6 +11,8 @@ class HomePetModel with ChangeNotifier {
 
   HomeModel homeModel;
 
+  HomeSceneModel homeSceneModel;
+
   HomePetModel() {
     logic = HomePetLogic(this);
   }
@@ -18,6 +21,7 @@ class HomePetModel with ChangeNotifier {
     if (this.context == null) {
       this.context = context;
       this.homeModel = Provider.of<HomeModel>(context, listen: false);
+      this.homeSceneModel = Provider.of<HomeSceneModel>(context, listen: false);
     }
   }
 

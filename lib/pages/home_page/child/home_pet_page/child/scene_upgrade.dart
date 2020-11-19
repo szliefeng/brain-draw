@@ -1,8 +1,13 @@
 import 'package:bestBrain/model/provider/home_pet_model.dart';
+import 'package:bestBrain/model/provider/home_scene_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
+
+import 'red_point.dart';
 
 class SceneUpgrade extends StatelessWidget {
   @override
@@ -10,14 +15,67 @@ class SceneUpgrade extends StatelessWidget {
     return InkWell(
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
-      onTap: () => Provider.of<HomePetModel>(context, listen: false).logic.onPetEdit(),
+      onTap: () => Provider.of<HomePetModel>(context, listen: false).logic.onSceneUpgrade(),
       child: Container(
         width: 53.w,
         height: 52.5.w,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcUpgradeScene)),
         ),
+        child: Stack(
+          children: <Widget>[
+            Align(
+              alignment: Alignment(0, -0.65),
+              child: _Level(),
+            ),
+            Align(
+              alignment: Alignment(0, 0.9),
+              child: _Coin(),
+            ),
+            Align(
+              alignment: Alignment.topRight,
+              child: _RedPoint(),
+            ),
+          ],
+        ),
       ),
+    );
+  }
+}
+
+class _RedPoint extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector2<PlayerModel, HomeSceneModel, bool>(
+      builder: (_, isShow, child) => isShow ? RedPoint() : SizedBox.shrink(),
+      selector: (_, playerModel, homeSceneModel) => playerModel.coin >= homeSceneModel.upgradeScene.coin,
+    );
+  }
+}
+
+class _Level extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<HomeSceneModel, int>(
+      builder: (_, level, child) => StrokeTextWidget(
+        text: '$level',
+        fontSize: 16.sp,
+        strokeWidth: 3.w,
+      ),
+      selector: (_, model) => model.upgradeScene.level,
+    );
+  }
+}
+
+class _Coin extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<HomeSceneModel, int>(
+      builder: (_, coin, child) => Text(
+        '-$coin',
+        style: TextStyle(fontSize: 13.sp, fontFamily: 'baloob'),
+      ),
+      selector: (_, model) => model.upgradeScene.coin,
     );
   }
 }

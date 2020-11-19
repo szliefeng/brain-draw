@@ -16,6 +16,7 @@ import 'package:bestBrain/model/provider/home_ball_model.dart';
 import 'package:bestBrain/model/provider/home_detective_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/home_pet_model.dart';
+import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/internal_ad_model.dart';
 import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
@@ -80,6 +81,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => HomeMainLineListModel()),
         ChangeNotifierProvider(create: (_) => LevelListModel()),
         ChangeNotifierProvider(create: (context) => StoryListModel(context)),
+        ChangeNotifierProvider(create: (_) => HomeSceneModel()),
       ],
       child: child,
     );

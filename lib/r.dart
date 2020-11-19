@@ -443,6 +443,8 @@ class R {
   static final String assetsImagesPetHat2 = 'assets/images/pet_hat_2.png';
   /// ![](http://127.0.0.1:1080/assets/images/brush_video_bg.png)
   static final String assetsImagesBrushVideoBg = 'assets/images/brush_video_bg.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_red_point.png)
+  static final String assetsImagesIcRedPoint = 'assets/images/ic_red_point.png';
   /// ![](http://127.0.0.1:1080/assets/images/sign_in_bg.png)
   static final String assetsImagesSignInBg = 'assets/images/sign_in_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/pet_arm_def.png)

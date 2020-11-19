@@ -1,0 +1,42 @@
+import 'package:bestBrain/model/bean/scene.dart';
+import 'package:bestBrain/model/logic/home_scene_logic.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class HomeSceneModel with ChangeNotifier {
+  BuildContext context;
+
+  HomeSceneLogic logic;
+
+  PlayerModel playerModel;
+
+  //当前用的场景
+  Scene scene = Scene.def();
+
+  Scene upgradeScene;
+
+  bool isMax = false;
+
+  HomeSceneModel() {
+    logic = HomeSceneLogic(this);
+  }
+
+  void setContext(BuildContext context) async {
+    if (this.context == null) {
+      this.context = context;
+      this.playerModel = Provider.of<PlayerModel>(context, listen: false);
+
+      logic.getList();
+      await logic.getLevel();
+      logic.getScene();
+      logic.getUpgradeScene();
+
+      refresh();
+    }
+  }
+
+  void refresh() {
+    notifyListeners();
+  }
+}

@@ -1,8 +1,11 @@
+import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_edit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
+import 'package:provider/provider.dart';
 
+import 'scene_max.dart';
 import 'scene_upgrade.dart';
 
 class HomePetLeftContent extends StatelessWidget {
@@ -15,7 +18,10 @@ class HomePetLeftContent extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            SceneUpgrade(),
+            Selector<HomeSceneModel, bool>(
+              builder: (_, isMax, child) => isMax ? SceneMax() : SceneUpgrade(),
+              selector: (_, model) => model.isMax,
+            ),
             SizedBox(height: 8.w),
             PetEdit(),
           ],

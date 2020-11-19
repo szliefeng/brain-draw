@@ -82,4 +82,6 @@ class SharedPreferencesKeys {
   static String homeTutorial = 'home_tutorial';
 
   static String isShowSignIn = 'isShowSignIn';
+
+  static String sceneLevel = 'sceneLevel';
 }

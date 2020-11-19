@@ -149,7 +149,7 @@ class HomeLogic {
 
     switch (page) {
       case PAGE_PET:
-        _model.petDuckAnimController?.playWave();
+        playWave();
         break;
     }
 
@@ -253,6 +253,10 @@ class HomeLogic {
       _model.tabDetectiveTipController?.reverse();
       _model.tabBallTipController?.reverse();
     });
+  }
+
+  void playWave(){
+    _model.petDuckAnimController?.playWave();
   }
 
   void dispose() {
