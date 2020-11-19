@@ -115,7 +115,7 @@ class HomeLogic {
 
     _model.tabDetectiveTipController?.reverse();
     _model.tabBallTipController?.reverse();
-    _model.homePetModel.logic.reverseUpgradeNoCoinTip();
+    _model.homePetModel.logic.reverseUpgradeTip();
 
     _enterPetEdit();
     _model.refresh();

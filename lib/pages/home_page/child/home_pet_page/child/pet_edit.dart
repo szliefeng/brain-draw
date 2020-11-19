@@ -18,3 +18,13 @@ class PetEdit extends StatelessWidget {
     );
   }
 }
+
+class PetLockEdit extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      R.assetsImagesIcPetEditLock,
+      width: 63.w,
+    );
+  }
+}

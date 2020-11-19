@@ -223,9 +223,11 @@ flutter:
     - assets/images/setting_right_arrow.png
     - assets/images/img_detective_success_bg.png
     - assets/images/game_top_bar_princess_progress.png
+    - assets/images/ic_pet_edit_lock.png
     - assets/images/scene_choose_people.png
     - assets/images/mode_select_robot.png
     - assets/images/reward_label_bg.png
+    - assets/images/ic_full_level_scene.png
     - assets/images/game_complete_under_development.png
     - assets/images/ic_notification_remind_help_litter_sister.png
     - assets/images/mode_select_alpaca.png
@@ -309,6 +311,7 @@ flutter:
     - assets/images/sign_in_bg.png
     - assets/images/ic_coin_reward.png
     - assets/images/coins_not_enough_bg.png
+    - assets/images/ic_scene_lock_scene.png
     - assets/images/tutorial_ball.png
     - assets/images/brush_8.png
     - assets/images/home_top_bar_signin.png
@@ -362,6 +365,7 @@ flutter:
     - assets/images/store_light_bulb.png
     - assets/images/game_level_count_down_bg.png
     - assets/images/home_story_list_unlock_bg.png
+    - assets/images/ic_upgrade_full_level_tip_bg.png
     - assets/images/home_setting.png
     - assets/images/level_list_lock.png
     - assets/images/game_light_num_pic.png

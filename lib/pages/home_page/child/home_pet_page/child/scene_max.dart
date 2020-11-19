@@ -15,10 +15,10 @@ class SceneMax extends StatelessWidget {
         width: 63.w,
         height: 63.w,
         decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(R.assetsImagesIcUpgradeScene)),
+          image: DecorationImage(image: AssetImage(R.assetsImagesIcFullLevelScene)),
         ),
         alignment: Alignment.center,
-        child: Text('max'),
+        child: Text('10'),
       ),
     );
   }
