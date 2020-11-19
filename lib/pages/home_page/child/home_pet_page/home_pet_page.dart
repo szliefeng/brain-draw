@@ -27,7 +27,8 @@ class HomePetPage extends StatelessWidget {
           right: 0,
           child: HomePushAd(),
         ),
-        Center(
+        Align(
+          alignment: Alignment(0, 0.3),
           child: HomePetContent(),
         ),
         Align(

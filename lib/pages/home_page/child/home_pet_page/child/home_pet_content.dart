@@ -8,14 +8,13 @@ import 'package:provider/provider.dart';
 
 import 'home_pet.dart';
 import 'pet_continue.dart';
-import 'pet_image_bubble.dart';
 
 class HomePetContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 360.tws_1_5,
-      height: 360.tws_1_5,
+      height: 420.tws_1_5,
       child: Stack(
         alignment: Alignment.center,
         children: <Widget>[
@@ -25,14 +24,13 @@ class HomePetContent extends StatelessWidget {
             child: _PetOrEgg(),
           ),
           Align(
-            alignment: Alignment(0, -0.8),
+            alignment: Alignment.topCenter,
             child: PetLevelProgress(),
           ),
           Align(
-            alignment: Alignment(0, -0.85),
+            alignment: Alignment.topCenter,
             child: PetContinue(),
           ),
-          PetImageBubble(),
         ],
       ),
     );
@@ -51,18 +49,11 @@ class _PetOrEgg extends StatelessWidget {
           children: <Widget>[
             //蛋
             if (!isComplete)
-              Transform.translate(
-                offset: Offset(0, 125.5.tws_1_5),
-                child: Transform.scale(
-                  scale: 1.54,
-                  alignment: Alignment.topCenter,
-                  child: PetEgg(),
-                ),
-              ),
+              PetEgg(),
             //宠物
             if (isComplete)
               Transform.translate(
-                offset: Offset(0, 20.tws_1_5),
+                offset: Offset(0, 50.tws_1_5),
                 child: Transform.scale(
                   scale: 0.72,
                   alignment: Alignment.topCenter,

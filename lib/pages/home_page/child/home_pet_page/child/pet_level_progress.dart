@@ -80,7 +80,7 @@ class __PetLevelProgressState extends State<_PetLevelProgress> with SingleTicker
         child: child,
       ),
       child: Container(
-        width: 231.w,
+        width: 190.w,
         // height: 78,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcPetLevelProgressBg), fit: BoxFit.fill),
@@ -111,8 +111,8 @@ class _TipText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: BoxConstraints(minHeight: 36.5.w),
-      padding: EdgeInsets.all(5.w),
+      constraints: BoxConstraints(minHeight: 30.w),
+      padding: EdgeInsets.all(2.w),
       alignment: Alignment(0, 0.2),
       child: RichText(
         text: TextSpan(
@@ -121,7 +121,7 @@ class _TipText extends StatelessWidget {
             TextSpan(text: ' $level ', style: TextStyle(color: HexColor('#F0504D'))),
             TextSpan(text: S.of(context).notification_more_levels),
           ],
-          style: TextStyle(color: Colors.black, fontSize: 12.sp, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Colors.black, fontSize: 10.sp, fontWeight: FontWeight.bold),
         ),
       ),
     );
@@ -136,8 +136,8 @@ class _ProgressBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 219.w,
-      height: 22.w,
+      width: 180.w,
+      height: 18.w,
       child: Stack(
         children: <Widget>[
           Container(
