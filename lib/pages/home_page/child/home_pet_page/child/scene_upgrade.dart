@@ -48,7 +48,7 @@ class _RedPoint extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector2<PlayerModel, HomeSceneModel, bool>(
       builder: (_, isShow, child) => isShow ? RedPoint() : SizedBox.shrink(),
-      selector: (_, playerModel, homeSceneModel) => playerModel.coin >= homeSceneModel.upgradeScene.coin,
+      selector: (_, playerModel, homeSceneModel) => homeSceneModel.upgradeScene != null && playerModel.coin >= homeSceneModel.upgradeScene.coin,
     );
   }
 }
@@ -59,10 +59,10 @@ class _Level extends StatelessWidget {
     return Selector<HomeSceneModel, int>(
       builder: (_, level, child) => StrokeTextWidget(
         text: '$level',
-        fontSize: 16.sp,
+        fontSize: 14.sp,
         strokeWidth: 3.w,
       ),
-      selector: (_, model) => model.upgradeScene.level,
+      selector: (_, model) => model.upgradeScene?.level,
     );
   }
 }
@@ -75,7 +75,7 @@ class _Coin extends StatelessWidget {
         '-$coin',
         style: TextStyle(fontSize: 13.sp, fontFamily: 'baloob'),
       ),
-      selector: (_, model) => model.upgradeScene.coin,
+      selector: (_, model) => model.upgradeScene?.coin,
     );
   }
 }
