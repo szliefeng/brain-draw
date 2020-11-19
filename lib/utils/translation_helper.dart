@@ -237,5 +237,5 @@ bool isTraditional(String language) {
 
 ///是否是小众字体
 bool isSmallFont(String language) {
-  return language.contains("hi") || language.contains("th");
+  return language.contains("hi") || language.contains("th") || language.contains("tr");
 }

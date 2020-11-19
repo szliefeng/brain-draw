@@ -164,7 +164,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("지금 게임을 시작합시다!"),
     "iCan" : MessageLookupByLibrary.simpleMessage("저 할 수 있어요!"),
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("출산 후 도와 드릴 수 있습니다"),
-    "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("이해가 안 돼요 지우세요"),
+    "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("좀 지저분하니 정리 해주세요"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("나는 통과했습니다. 통과 할 수 있습니까?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("초대 편지"),

@@ -25,6 +25,7 @@ import 'messages_ko.dart' as messages_ko;
 import 'messages_pt.dart' as messages_pt;
 import 'messages_ru.dart' as messages_ru;
 import 'messages_th.dart' as messages_th;
+import 'messages_tr.dart' as messages_tr;
 import 'messages_vi.dart' as messages_vi;
 import 'messages_zh.dart' as messages_zh;
 import 'messages_zh_HK.dart' as messages_zh_hk;
@@ -43,6 +44,7 @@ Map<String, LibraryLoader> _deferredLibraries = {
   'pt': () => new Future.value(null),
   'ru': () => new Future.value(null),
   'th': () => new Future.value(null),
+  'tr': () => new Future.value(null),
   'vi': () => new Future.value(null),
   'zh': () => new Future.value(null),
   'zh_HK': () => new Future.value(null),
@@ -72,6 +74,8 @@ MessageLookupByLibrary _findExact(String localeName) {
       return messages_ru.messages;
     case 'th':
       return messages_th.messages;
+    case 'tr':
+      return messages_tr.messages;
     case 'vi':
       return messages_vi.messages;
     case 'zh':

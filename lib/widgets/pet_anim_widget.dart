@@ -11,13 +11,17 @@ class PetAnimWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FlareActor(
-      'assets/animations/pet_duck.flr',
-      animation: ANIM_IDLE,
-      fit: BoxFit.fitWidth,
-      alignment: Alignment.bottomCenter,
-      shouldClip: false,
-      controller: controller,
+    return Transform.scale(
+      scale: 1.22,
+      alignment: Alignment(0, 0.5),
+      child: FlareActor(
+        'assets/animations/pet_duck.flr',
+        animation: ANIM_IDLE,
+        fit: BoxFit.fitWidth,
+        alignment: Alignment.bottomCenter,
+        shouldClip: false,
+        controller: controller,
+      ),
     );
   }
 }
