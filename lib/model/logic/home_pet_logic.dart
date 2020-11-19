@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:bestBrain/model/provider/home_pet_model.dart';
-import 'package:oktoast/oktoast.dart';
 
 class HomePetLogic {
   HomePetModel _model;
@@ -11,7 +10,7 @@ class HomePetLogic {
   HomePetLogic(this._model);
 
   void onSceneUpgrade() async {
-    if(_model.isUpgrade) return;
+    if (_model.isUpgrade) return;
 
     _model.homeModel.logic.playWave();
     var result = await _model.homeSceneModel.logic.onUpgrade();
@@ -22,7 +21,6 @@ class HomePetLogic {
       //升级成功
       _model.isUpgrade = true;
       _model.refresh();
-      showToast('升级成功');
     }
   }
 
@@ -41,7 +39,7 @@ class HomePetLogic {
     _delayCancelTip();
   }
 
-  void reverseUpgradeNoCoinTip(){
+  void reverseUpgradeNoCoinTip() {
     _model.upgradeNoCoinTipController?.reverse();
   }
 
@@ -57,7 +55,7 @@ class HomePetLogic {
     });
   }
 
-  void upgradeFinish(){
+  void upgradeFinish() {
     _model.isUpgrade = false;
     _model.refresh();
   }
