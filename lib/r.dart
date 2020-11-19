@@ -167,8 +167,6 @@ class R {
   static final String assetsImagesHomeTopBarStore = 'assets/images/home_top_bar_store.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_title_bg.png)
   static final String assetsImagesGameTitleBg = 'assets/images/game_title_bg.png';
-  /// ![](http://127.0.0.1:1080/assets/images/img_hat.png)
-  static final String assetsImagesImgHat = 'assets/images/img_hat.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_notification_remind_detective.png)
   static final String assetsImagesIcNotificationRemindDetective = 'assets/images/ic_notification_remind_detective.png';
   /// ![](http://127.0.0.1:1080/assets/images/tutorial_story_no_bg.png)
@@ -177,8 +175,6 @@ class R {
   static final String assetsImagesGameSettingMusicOff = 'assets/images/game_setting_music_off.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_add_hint.png)
   static final String assetsImagesGameAddHint = 'assets/images/game_add_hint.png';
-  /// ![](http://127.0.0.1:1080/assets/images/img_clothes.png)
-  static final String assetsImagesImgClothes = 'assets/images/img_clothes.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_notification_unlock_help_litter_sister.png)
   static final String assetsImagesIcNotificationUnlockHelpLitterSister = 'assets/images/ic_notification_unlock_help_litter_sister.png';
   /// ![](http://127.0.0.1:1080/assets/images/pass_all_dialog_bg.png)
@@ -373,8 +369,6 @@ class R {
   static final String assetsImagesIcInternalInstallBg = 'assets/images/ic_internal_install_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_bg.png)
   static final String assetsImagesHomeBg = 'assets/images/home_bg.png';
-  /// ![](http://127.0.0.1:1080/assets/images/img_glasses.png)
-  static final String assetsImagesImgGlasses = 'assets/images/img_glasses.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_bottom_bar_bg.png)
   static final String assetsImagesHomeBottomBarBg = 'assets/images/home_bottom_bar_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_decoration_item_bg.png)
@@ -399,8 +393,6 @@ class R {
   static final String assetsImagesPetHat1 = 'assets/images/pet_hat_1.png';
   /// ![](http://127.0.0.1:1080/assets/images/sign_in_7_stay_gift.png)
   static final String assetsImagesSignIn7StayGift = 'assets/images/sign_in_7_stay_gift.png';
-  /// ![](http://127.0.0.1:1080/assets/images/ic_hide.png)
-  static final String assetsImagesIcHide = 'assets/images/ic_hide.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_setting_vibration_on.png)
   static final String assetsImagesGameSettingVibrationOn = 'assets/images/game_setting_vibration_on.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_light_pic.png)

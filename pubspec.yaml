@@ -193,12 +193,10 @@ flutter:
     - assets/images/ic_pet_hat_7.png
     - assets/images/home_top_bar_store.png
     - assets/images/game_title_bg.png
-    - assets/images/img_hat.png
     - assets/images/ic_notification_remind_detective.png
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
     - assets/images/game_add_hint.png
-    - assets/images/img_clothes.png
     - assets/images/ic_notification_unlock_help_litter_sister.png
     - assets/images/pass_all_dialog_bg.png
     - assets/images/remove_ad_bg.png
@@ -296,7 +294,6 @@ flutter:
     - assets/images/sign_in_7_day_stay_bg.png
     - assets/images/ic_internal_install_bg.png
     - assets/images/home_bg.png
-    - assets/images/img_glasses.png
     - assets/images/home_bottom_bar_bg.png
     - assets/images/ic_pet_decoration_item_bg.png
     - assets/images/ic_pet_clothes_4.png
@@ -309,7 +306,6 @@ flutter:
     - assets/images/setting_language_unselect_bg.png
     - assets/images/pet_hat_1.png
     - assets/images/sign_in_7_stay_gift.png
-    - assets/images/ic_hide.png
     - assets/images/game_setting_vibration_on.png
     - assets/images/store_light_pic.png
     - assets/images/tab_home_ball_true.png

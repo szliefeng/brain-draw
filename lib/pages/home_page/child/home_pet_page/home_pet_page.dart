@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 
-import 'child/home_bottom_pet.dart';
+import 'child/home_bottom_pet_edit.dart';
 import 'child/home_pet_bg.dart';
 import 'child/home_pet_content.dart';
 import 'child/home_pet_left_content.dart';
@@ -18,9 +18,10 @@ class HomePetPage extends StatelessWidget {
 
     return Stack(
       alignment: Alignment.center,
-      fit: StackFit.expand,
       children: <Widget>[
-        HomePetBg(),
+        Positioned.fill(
+          child: HomePetBg(),
+        ),
         Positioned(
           top: 125.w,
           right: 0,
@@ -43,7 +44,7 @@ class HomePetPage extends StatelessWidget {
         ),
         Align(
           alignment: Alignment.bottomCenter,
-          child: HomeBottomPet(),
+          child: HomeBottomPetEdit(),
         ),
       ],
     );
