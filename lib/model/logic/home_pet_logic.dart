@@ -61,6 +61,8 @@ class HomePetLogic {
   }
 
   void upgradeFinish() {
+    if(!_model.isUpgrade) return;
+
     _model.isUpgrade = false;
     _model.refresh();
   }
