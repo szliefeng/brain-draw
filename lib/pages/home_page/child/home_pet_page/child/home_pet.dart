@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/pet_anim_controller.dart';
 import 'package:bestBrain/widgets/pet_anim_widget.dart';
@@ -46,29 +47,34 @@ class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
       child: Container(
         width: 360.tws_1_5,
         height: 360.tws_1_5,
-        child: Stack(
-          alignment: Alignment.center,
-          children: <Widget>[
-            Selector<HomeSceneModel, bool>(
-              builder: (_, showFore, child) => ClipRect(
+        child: Selector<HomeSceneModel, bool>(
+          builder: (_, showFore, child) => Stack(
+            alignment: Alignment.center,
+            children: <Widget>[
+              if (!showFore)
+                Positioned(
+                  bottom: 26.tws_1_5,
+                  child: Image.asset(
+                    R.assetsImagesIcPetShadow,
+                    width: 122.tws_1_5 * 1.4,
+                  ),
+                ),
+              ClipRect(
                 clipper: _Clipper(showFore),
                 child: PetAnimWidget(
                   controller: _controller,
                 ),
               ),
-              selector: (_, model) => model.scene.showFore,
-            ),
-            Positioned(
-              bottom: 80.tws_1_5,
-              child: Selector<HomeSceneModel, bool>(
-                builder: (_, showFore, child) => AnimatedSwitcher(
+              Positioned(
+                bottom: 80.tws_1_5,
+                child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
                   child: showFore ? _Fore() : SizedBox.shrink(),
                 ),
-                selector: (_, model) => model.scene.showFore,
               ),
-            ),
-          ],
+            ],
+          ),
+          selector: (_, model) => model.scene.showFore,
         ),
       ),
     );

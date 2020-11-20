@@ -131,8 +131,6 @@ class R {
   static final String assetsImagesTabHomeMainLineFalse = 'assets/images/tab_home_main_line_false.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_close.png)
   static final String assetsImagesIcClose = 'assets/images/ic_close.png';
-  /// ![](http://127.0.0.1:1080/assets/images/ic_egg_fore.png)
-  static final String assetsImagesIcEggFore = 'assets/images/ic_egg_fore.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_glasses_2.png)
   static final String assetsImagesIcPetGlasses2 = 'assets/images/ic_pet_glasses_2.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_area_not_limit.png)
@@ -265,6 +263,8 @@ class R {
   static final String assetsImagesHomeAdBg = 'assets/images/home_ad_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_top_bar_pen.png)
   static final String assetsImagesHomeTopBarPen = 'assets/images/home_top_bar_pen.png';
+  /// ![](http://127.0.0.1:1080/assets/images/scene_temp.png)
+  static final String assetsImagesSceneTemp = 'assets/images/scene_temp.png';
   /// ![](http://127.0.0.1:1080/assets/images/img_area_limit.png)
   static final String assetsImagesImgAreaLimit = 'assets/images/img_area_limit.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_level_title_bg.png)
@@ -467,6 +467,8 @@ class R {
   static final String assetsImagesLevelListTick = 'assets/images/level_list_tick.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_brush.png)
   static final String assetsImagesGameBrush = 'assets/images/game_brush.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_pet_shadow.png)
+  static final String assetsImagesIcPetShadow = 'assets/images/ic_pet_shadow.png';
   /// ![](http://127.0.0.1:1080/assets/images/story_end_select_green_bg.png)
   static final String assetsImagesStoryEndSelectGreenBg = 'assets/images/story_end_select_green_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/share_app_icon.png)

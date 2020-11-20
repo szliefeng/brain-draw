@@ -10,6 +10,7 @@ import 'child/home_pet_content.dart';
 import 'child/home_pet_left_content.dart';
 import 'child/home_pet_top.dart';
 import 'child/home_push_ad.dart';
+import 'child/home_scene_fore.dart';
 import 'child/pet_edit_home.dart';
 
 class HomePetPage extends StatelessWidget {
@@ -31,6 +32,11 @@ class HomePetPage extends StatelessWidget {
         Align(
           alignment: Alignment(0, 0.35),
           child: HomePetContent(),
+        ),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: HomeSceneFore(),
+          ),
         ),
         SceneUpgradeCongratulation(),
         Align(
