@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 
 import 'child/home_bottom_pet_edit.dart';
-import 'child/home_pet_bg.dart';
+import 'child/home_scene_bg.dart';
 import 'child/home_pet_content.dart';
 import 'child/home_pet_left_content.dart';
 import 'child/home_pet_top.dart';
@@ -21,7 +21,7 @@ class HomePetPage extends StatelessWidget {
       alignment: Alignment.center,
       children: <Widget>[
         Positioned.fill(
-          child: HomePetBg(),
+          child: HomeSceneBg(),
         ),
         Positioned(
           top: 125.w,

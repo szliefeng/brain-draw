@@ -168,6 +168,7 @@ flutter:
     - assets/images/ic_clip.png
     - assets/images/ic_internal_icon_bg.png
     - assets/images/ic_pet_hat_6.png
+    - assets/images/scene_9.png
     - assets/images/img_detective_bg.png
     - assets/images/answer_area_tip_dialog_bg.png
     - assets/images/brush_4.png
@@ -183,6 +184,7 @@ flutter:
     - assets/images/home_brain_draw.png
     - assets/images/sign_in_stay_bg.png
     - assets/images/tab_home_lock.png
+    - assets/images/scene_8.png
     - assets/images/img_area_not_limit.png
     - assets/images/setting_musice_on.png
     - assets/images/ic_pet_hat_7.png
@@ -311,6 +313,7 @@ flutter:
     - assets/images/sign_in_bg.png
     - assets/images/ic_coin_reward.png
     - assets/images/coins_not_enough_bg.png
+    - assets/images/scene_5.png
     - assets/images/ic_scene_lock_scene.png
     - assets/images/tutorial_ball.png
     - assets/images/brush_8.png
@@ -325,6 +328,7 @@ flutter:
     - assets/images/tab_home_detective_true.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
+    - assets/images/scene_4.png
     - assets/images/game_timing_mode_bg.png
     - assets/images/ic_bingo_bg.png
     - assets/images/home_ad_tag.png
@@ -333,6 +337,7 @@ flutter:
     - assets/images/again_play_bg.png
     - assets/images/ic_pet_hat_9.png
     - assets/images/ic_home_tutorial_text_left_bg.png
+    - assets/images/scene_6.png
     - assets/images/setting_bg.png
     - assets/images/time_up_bg.png
     - assets/images/pet_egg.png
@@ -342,10 +347,12 @@ flutter:
     - assets/images/story_end_select_green_bg.png
     - assets/images/share_app_icon.png
     - assets/images/ic_notification_remind_person_life.png
+    - assets/images/scene_7.png
     - assets/images/ic_pet_hat_8.png
     - assets/images/sign_in_success_return.png
     - assets/images/skip_dialog_skip_bg.png
     - assets/images/correct_wrong_location.png
+    - assets/images/scene_3.png
     - assets/images/reward_light.png
     - assets/images/game_setting_music_on.png
     - assets/images/ic_notification_remind_ball.png
@@ -359,6 +366,7 @@ flutter:
     - assets/images/ic_notification_next.png
     - assets/images/ic_tab_ball_tip.png
     - assets/images/ic_pet_edit.png
+    - assets/images/scene_2.png
     - assets/images/ic_notification_unlock_escape_from_the_castle.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
