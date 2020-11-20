@@ -3,9 +3,12 @@ import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:flare_flutter/flare.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flare_dart/actor_node_solo.dart';
+import 'package:flutter/cupertino.dart';
 
 const String ANIM_IDLE = '呼吸';
 const String ANIM_WAVE = '挥手';
+
+typedef GetBrandIndex = int Function();
 
 class PetDuckAnimController extends FlareControls {
   ActorNodeSolo _clothesNode;
@@ -18,10 +21,9 @@ class PetDuckAnimController extends FlareControls {
 
   final PetModel _petModel;
   final bool wave;
+  final GetBrandIndex getBrandIndex;
 
-  int _brandIndex = 0;
-
-  PetDuckAnimController(this._petModel, {this.wave = true});
+  PetDuckAnimController(this._petModel, {this.wave = true, this.getBrandIndex});
 
   @override
   bool advance(FlutterActorArtboard artboard, double elapsed) {
@@ -30,6 +32,8 @@ class PetDuckAnimController extends FlareControls {
       _setClothesIndex(_petModel.selectDecorationMap[PET_CLOTHES].animIndex);
       _setGlassesIndex(_petModel.selectDecorationMap[PET_GLASSES].animIndex);
     }
+
+    _setBrandIndex(getBrandIndex?.call() ?? 0);
 
     return super.advance(artboard, elapsed);
   }
@@ -44,8 +48,6 @@ class PetDuckAnimController extends FlareControls {
     _glassesNode = artboard.getNode('眼镜');
     _hatNode = artboard.getNode('帽子');
     _brandNode = artboard.getNode('牌子');
-
-    setBrandIndex(0);
   }
 
   void _setClothesIndex(int index) {
@@ -80,7 +82,7 @@ class PetDuckAnimController extends FlareControls {
     }
   }
 
-  void setBrandIndex(int index) {
+  void _setBrandIndex(int index) {
     if (_brandNode == null) return;
 
     if (index <= _brandNode.children.length && _brandNode.activeChildIndex != index) {

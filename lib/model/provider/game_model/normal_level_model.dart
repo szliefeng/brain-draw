@@ -47,7 +47,6 @@ class NormalLevelModel {
 
     _model.clearPaintBoard();
     _model.gameDrawAnswerModel.clearTitleExplain();
-    _model.petAnimControllerModel.hiddenBrand();
     _model.refresh();
 
     LevelShowDialogHelper.level10showRatingDialog(_model.customsPass);
