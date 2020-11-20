@@ -22,7 +22,6 @@ class CommonLevelModel {
 
     //设置画笔颜色
     _model.paintBoardModel.color = _model.gameProfile.drawColor;
-    _model.petAnimControllerModel.forTheBrand(_model.gameProfile.isScopeDetection);
     _model.refresh();
 
     //事件

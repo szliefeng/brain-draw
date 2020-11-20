@@ -1,6 +1,8 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/pet_anim_widget.dart';
@@ -35,6 +37,8 @@ class GameTopCartoon extends StatelessWidget {
 class _Pet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final model = Provider.of<GameModel>(context, listen: false);
+
     return Transform.translate(
       offset: Offset(8.w, -19.w),
       child: Container(
@@ -50,9 +54,20 @@ class _Pet extends StatelessWidget {
                 highlightColor: Colors.transparent,
                 onTap: () => PageConfig.instance.popToHomePetEdit(context),
                 child: SizedBox(
-                    width: 64.8.w,
-                    height: 101.w,
-                    child: PetAnimWidget(controller: Provider.of<GameModel>(context, listen: false).petAnimControllerModel.controller)),
+                  width: 64.8.w,
+                  height: 101.w,
+                  child: PetAnimWidget(
+                    controller: PetDuckAnimController(Provider.of<PetModel>(context, listen: false), getBrandIndex: () {
+                      var index = 0;
+                      if (model.isGameStatusCorrect || model.gameProfile == null) {
+                        index = 0;
+                      } else {
+                        index = model.gameProfile.isScopeDetection ? 3 : 2;
+                      }
+                      return index;
+                    }),
+                  ),
+                ),
               ),
             ),
             Align(
