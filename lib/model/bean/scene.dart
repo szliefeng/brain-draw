@@ -1,4 +1,5 @@
 import 'package:bestBrain/r.dart';
+import 'package:flutter/material.dart';
 
 class Scene {
   int level;
@@ -7,7 +8,9 @@ class Scene {
 
   String image;
 
-  Scene(this.level, this.coin, this.image);
+  bool showFore;
 
-  factory Scene.def() => Scene(0, 0, R.assetsImagesScene0);
+  Scene({@required this.level, @required this.coin, @required this.image, this.showFore = true});
+
+  factory Scene.def() => Scene(level: 0, coin: 0, image: R.assetsImagesScene0, showFore: false);
 }

@@ -16,16 +16,16 @@ class HomeSceneLogic {
   void getList() {
     _sceneList = [
       Scene.def(),
-      Scene(1, 10, R.assetsImagesScene1),
-      Scene(2, 50, R.assetsImagesScene1),
-      Scene(3, 80, R.assetsImagesScene1),
-      Scene(4, 100, R.assetsImagesScene1),
-      Scene(5, 120, R.assetsImagesScene1),
-      Scene(6, 150, R.assetsImagesScene1),
-      Scene(7, 200, R.assetsImagesScene1),
-      Scene(8, 250, R.assetsImagesScene1),
-      Scene(9, 300, R.assetsImagesScene1),
-      Scene(10, 350, R.assetsImagesScene1),
+      Scene(level: 1, coin: 10, image: R.assetsImagesScene1),
+      Scene(level: 2, coin: 50, image: R.assetsImagesScene1),
+      Scene(level: 3, coin: 80, image: R.assetsImagesScene1),
+      Scene(level: 4, coin: 100, image: R.assetsImagesScene1),
+      Scene(level: 5, coin: 120, image: R.assetsImagesScene1),
+      Scene(level: 6, coin: 150, image: R.assetsImagesScene1),
+      Scene(level: 7, coin: 200, image: R.assetsImagesScene1),
+      Scene(level: 8, coin: 250, image: R.assetsImagesScene1),
+      Scene(level: 9, coin: 300, image: R.assetsImagesScene1),
+      Scene(level: 10, coin: 350, image: R.assetsImagesScene1),
     ];
   }
 

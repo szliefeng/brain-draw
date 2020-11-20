@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/pet_anim_controller.dart';
@@ -52,16 +53,29 @@ class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
             ),
             Align(
               alignment: Alignment.bottomCenter,
-              child: Transform.translate(
-                offset: Offset(0, 19.tws_1_5),
-                child: Image.asset(
-                  R.assetsImagesIcHomePetFore,
-                  width: 143.3.tws_1_5 * 2,
+              child: Selector<HomeSceneModel, bool>(
+                builder: (_, showFore, child) => AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 250),
+                  child: showFore ? _Fore() : SizedBox.shrink(),
                 ),
+                selector: (_, model) => model.scene.showFore,
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _Fore extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Transform.translate(
+      offset: Offset(0, 19.tws_1_5),
+      child: Image.asset(
+        R.assetsImagesIcHomePetFore,
+        width: 143.3.tws_1_5 * 2,
       ),
     );
   }
