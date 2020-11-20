@@ -221,5 +221,6 @@
   "iDontUnderstandPleaseClearIt": "有点乱,清空一下吧",
   "startMode": "开始{mode}模式",
   "afterLevels": "{level}关后",
-  "not_enough_gold": "金币不足，请去玩游戏！"
+  "not_enough_gold": "金币不足，请去玩游戏！",
+  "fullLevel": "满级"
 }

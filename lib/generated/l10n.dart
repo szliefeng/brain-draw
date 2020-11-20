@@ -2264,6 +2264,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Full level`
+  String get fullLevel {
+    return Intl.message(
+      'Full level',
+      name: 'fullLevel',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

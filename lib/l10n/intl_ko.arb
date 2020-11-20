@@ -221,5 +221,6 @@
   "iDontUnderstandPleaseClearIt": "좀 지저분하니 정리 해주세요",
   "startMode": "{mode} 모드 시작",
   "afterLevels": "{level} 레벨 이후",
-  "not_enough_gold": "금화가 부족합니다. 게임을 시작하세요!"
+  "not_enough_gold": "금화가 부족합니다. 게임을 시작하세요!",
+  "fullLevel": "전체 수준"
 }

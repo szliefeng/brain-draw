@@ -220,5 +220,6 @@
   "is_unlocked_you_want_to_play_it": "Kilitli değil, oynamak ister misin?",
   "iDontUnderstandPleaseClearIt": "Biraz dağınık, lütfen düzeltin",
   "startMode": "{mode} modunu başlat",
-  "afterLevels": "{level} AfterLevels"
+  "afterLevels": "{level} AfterLevels",
+  "fullLevel": "Tam seviye"
 }

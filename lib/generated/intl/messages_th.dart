@@ -146,6 +146,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("ทุกครั้งที่คุณผ่านระดับคุณจะได้รับ 5 เหรียญทอง"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("ออกจากเกม"),
     "facebook" : MessageLookupByLibrary.simpleMessage("facebook"),
+    "fullLevel" : MessageLookupByLibrary.simpleMessage("ระดับเต็ม"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("บางทีคุณอาจจะห่างไกลจากคำตอบมากขึ้นเรื่อย ๆ "),
     "game_clear" : MessageLookupByLibrary.simpleMessage("ล้าง"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“กำลังพัฒนาเนื้อหาที่น่าตื่นเต้นเพิ่มเติม \n โปรดอดใจรอ “"),

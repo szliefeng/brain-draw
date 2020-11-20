@@ -221,5 +221,6 @@
   "iDontUnderstandPleaseClearIt": "Un peu brouillon, veuillez l'effacer",
   "startMode": "Démarrer le mode {mode}",
   "afterLevels": "Après {level} niveaux",
-  "not_enough_gold": "Pas assez de pièces d'or, va jouer au jeu!"
+  "not_enough_gold": "Pas assez de pièces d'or, va jouer au jeu!",
+  "fullLevel": "Niveau complet"
 }

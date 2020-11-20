@@ -221,5 +221,6 @@
   "iDontUnderstandPleaseClearIt": "Nó hơi lộn xộn, vui lòng giải tỏa nó",
   "startMode": "Bắt đầu chế độ {mode}",
   "afterLevels": "Sau cấp độ {level}",
-  "not_enough_gold": "Không đủ tiền vàng, hãy chơi game!"
+  "not_enough_gold": "Không đủ tiền vàng, hãy chơi game!",
+  "fullLevel": "Cấp đầy đủ"
 }

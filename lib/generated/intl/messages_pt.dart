@@ -146,6 +146,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Cada vez que você passar de nível, receberá 5 ouros"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Sair do jogo"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "fullLevel" : MessageLookupByLibrary.simpleMessage("Nível completo"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Talvez você esteja cada vez mais longe da resposta"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("CLARO"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Mais emocionante está sendo\ndesenvolvido, portanto, fique atento”"),

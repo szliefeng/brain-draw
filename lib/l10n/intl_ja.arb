@@ -221,5 +221,6 @@
   "iDontUnderstandPleaseClearIt": "少し厄介、クリアしてください",
   "startMode": "{mode}モードを開始します",
   "afterLevels": "{level}レベル後",
-  "not_enough_gold": "金貨が足りません。ゲームに参加してください！"
+  "not_enough_gold": "金貨が足りません。ゲームに参加してください！",
+  "fullLevel": "フルレベル"
 }

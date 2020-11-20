@@ -147,6 +147,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("每次通過一個關卡，您將獲得5金幣"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("退出遊戲"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "fullLevel" : MessageLookupByLibrary.simpleMessage("滿級"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("可能你離答案越來越遠了"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("清除"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“正在開發更多令人興奮的內容，\n敬請期待”"),

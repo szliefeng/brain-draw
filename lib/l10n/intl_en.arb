@@ -221,5 +221,6 @@
   "iDontUnderstandPleaseClearIt": "A bit messy, please clear it",
   "startMode": "Start {mode} mode",
   "afterLevels": "After {level} levels",
-  "not_enough_gold": "Not enough gold coins, go play the game!"
+  "not_enough_gold": "Not enough gold coins, go play the game!",
+  "fullLevel": "Full level"
 }

@@ -106,6 +106,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Mỗi khi bạn vượt qua một cấp độ, bạn sẽ nhận được 5 vàng"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Thoát trò chơi"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "fullLevel" : MessageLookupByLibrary.simpleMessage("Cấp đầy đủ"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Có thể bạn đang ngày càng đi xa câu trả lời"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("RAR RÀNG"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("Nhiều điều thú vị hơn đang được phát triển, vì vậy hãy tiếp tục theo dõi"),

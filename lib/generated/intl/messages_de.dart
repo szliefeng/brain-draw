@@ -135,6 +135,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Jedes Mal, wenn Sie ein Level bestehen, erhalten Sie 5 Goldmedaillen"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Spiel verlassen"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "fullLevel" : MessageLookupByLibrary.simpleMessage("Volles Level"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Vielleicht entfernen Sie sich immer weiter von der Antwort"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("klar"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Spannender ist das Sein\n entwickelt, also bleibt dran”"),

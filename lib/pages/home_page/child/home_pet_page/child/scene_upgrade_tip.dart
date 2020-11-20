@@ -74,7 +74,7 @@ class _FullLevel extends StatelessWidget {
       alignment: Alignment(0, -0.1),
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: Text(
-        "Full level",
+        S.of(context).fullLevel,
         style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
         textAlign: TextAlign.center,
       ),

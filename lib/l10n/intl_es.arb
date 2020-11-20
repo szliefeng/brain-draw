@@ -221,5 +221,6 @@
   "iDontUnderstandPleaseClearIt": "Un poco desordenado, por favor aclara",
   "startMode": "Iniciar el modo {mode}",
   "afterLevels": "Después de {level} niveles",
-  "not_enough_gold": "¡No hay suficientes monedas de oro, ve a jugar!"
+  "not_enough_gold": "¡No hay suficientes monedas de oro, ve a jugar!",
+  "fullLevel": "Nivel completo"
 }

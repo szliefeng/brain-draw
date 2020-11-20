@@ -221,5 +221,6 @@
   "iDontUnderstandPleaseClearIt": "มันค่อนข้างยุ่งโปรดล้างมัน",
   "startMode": "เริ่มโหมด {mode}",
   "afterLevels": "หลังจาก {level} ระดับ",
-  "not_enough_gold": "เหรียญทองไม่พอไปเล่นเกม!"
+  "not_enough_gold": "เหรียญทองไม่พอไปเล่นเกม!",
+  "fullLevel": "ระดับเต็ม"
 }

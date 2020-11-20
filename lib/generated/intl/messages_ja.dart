@@ -147,6 +147,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("レベルを通過するたびに、5つのゴールドを獲得します"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("ゲームを終了"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "fullLevel" : MessageLookupByLibrary.simpleMessage("フルレベル"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("たぶんあなたは答えから遠ざかっています"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("クリア"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“さらにエキサイティングなものが開発されてい\nるので, しばらくお待ちください”"),

@@ -147,6 +147,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("हर बार जब आप एक स्तर पास करते हैं, तो आपको 5 स्वर्ण मिलेंगे"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("गेम से बाहर निकलें"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "fullLevel" : MessageLookupByLibrary.simpleMessage("पूर्ण स्तर"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("हो सकता है कि आप आगे और आगे उत्तर से दूर हो रहे हों"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("साफ़ करें"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“अधिक रोमांचक सामग्री विकसित की जा रही है, \n बने रहें“"),

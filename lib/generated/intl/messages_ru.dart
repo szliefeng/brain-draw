@@ -108,6 +108,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Каждый раз, когда вы проходите уровень, вы получаете 5 золотых"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Выйти из игры"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "fullLevel" : MessageLookupByLibrary.simpleMessage("Полный уровень"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Может быть, вы все дальше и дальше уходите от ответа"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("ЧИСТО"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Более захватывающе разрабатывается,\nтак что следите за обновлениями”"),

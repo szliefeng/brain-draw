@@ -146,6 +146,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Bir seviyeyi her geçtiğinizde 5 altın para kazanacaksınız"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Oyundan çık"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "fullLevel" : MessageLookupByLibrary.simpleMessage("Tam seviye"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Belki de yanıttan gitgide daha da uzaklaşıyorsunuzdur"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("Temizle"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Daha heyecan verici içerik geliştiriliyor, \n bizi izlemeye devam edin”"),
