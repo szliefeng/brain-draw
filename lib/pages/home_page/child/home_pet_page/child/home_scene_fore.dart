@@ -8,7 +8,6 @@ import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 
-
 class HomeSceneFore extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -27,7 +26,7 @@ class HomeSceneFore extends StatelessWidget {
               child: Stack(
                 alignment: Alignment.center,
                 children: <Widget>[
-                  if (showFish) _Fish(),
+                  if (showFish) Device.get().isTablet ? _FishTablet() : _Fish(),
                 ],
               ),
             ),
@@ -47,6 +46,28 @@ class _Fish extends StatelessWidget {
 
     return Transform.translate(
       offset: Offset(width / 2 - 40.tws_2, height / 2 + 45.tws_2),
+      child: Container(
+        width: width,
+        height: height,
+        child: FlareActor(
+          'assets/animations/fish.flr',
+          animation: '1',
+          fit: BoxFit.fitWidth,
+          shouldClip: false,
+        ),
+      ),
+    );
+  }
+}
+
+class _FishTablet extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    var width = 235.ths_2 * 0.81;
+    var height = 128.ths_2 * 0.81;
+
+    return Transform.translate(
+      offset: Offset(width / 2 - 40.ths_2, height / 2 + 45.ths_2),
       child: Container(
         width: width,
         height: height,
