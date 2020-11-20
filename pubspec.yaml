@@ -176,7 +176,6 @@ flutter:
     - assets/images/tutorial_feature.png
     - assets/images/tab_home_main_line_false.png
     - assets/images/ic_close.png
-    - assets/images/ic_egg_fore.png
     - assets/images/ic_pet_glasses_2.png
     - assets/images/ic_area_not_limit.png
     - assets/images/ic_notification_unlock_ball.png
@@ -345,6 +344,7 @@ flutter:
     - assets/images/ic_light_reward.png
     - assets/images/level_list_tick.png
     - assets/images/game_brush.png
+    - assets/images/ic_pet_shadow.png
     - assets/images/story_end_select_green_bg.png
     - assets/images/share_app_icon.png
     - assets/images/ic_notification_remind_person_life.png
