@@ -4,6 +4,7 @@ import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/game_light_num_widget.dart';
@@ -21,18 +22,30 @@ class GameTopBarWidget extends StatelessWidget {
         height: 66.w,
         child: Stack(
           children: [
-            Row(
-              children: [
-                _GameTopBarEmpty(),
-                SizedBox(
-                  width: 16.w,
-                ),
-                Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : Container()),
-                Align(alignment: Alignment(0.0, -0.28), child: _GameTopBarSetting()),
-                SizedBox(width: 16.w),
-                Align(alignment: Alignment(0.0, -0.55), child: GameLightNumWidget(isClick: true)),
-                SizedBox(width: 14.w),
-              ],
+            Selector<PetModel,bool>(
+              builder: (_, isComplete, child) => Row(
+                children: [
+                  if (isComplete) _GameTopBarEmpty(),
+                  if (!isComplete)
+                    Align(
+                      alignment: Alignment(0.0, -0.28),
+                      child: _GameTopBarSetting(),
+                    ),
+                  SizedBox(
+                    width: 16.w,
+                  ),
+                  Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : Container()),
+                  if (isComplete)
+                    Align(
+                      alignment: Alignment(0.0, -0.28),
+                      child: _GameTopBarSetting(),
+                    ),
+                  SizedBox(width: 16.w),
+                  Align(alignment: Alignment(0.0, -0.55), child: GameLightNumWidget(isClick: true)),
+                  SizedBox(width: 14.w),
+                ],
+              ),
+              selector: (_, model) => model.isComplete ?? false,
             ),
             if (model.gameMode != storyMode)
               Align(

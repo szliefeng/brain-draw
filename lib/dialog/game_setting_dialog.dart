@@ -75,15 +75,18 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                   Expanded(
                     flex: 5,
                     child: Center(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _SettingMusic(),
-                          SizedBox(width: 30.w),
-                          _SettingVibration(),
-                          SizedBox(width: 30.w),
-                          _SettingCartoon(),
-                        ],
+                      child: Selector<PetModel, bool>(
+                        builder: (_, isComplete, child) => Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _SettingMusic(),
+                            SizedBox(width: 30.w),
+                            _SettingVibration(),
+                            if (isComplete) SizedBox(width: 30.w),
+                            if (isComplete) _SettingCartoon(),
+                          ],
+                        ),
+                        selector: (_, model) => model.isComplete ?? false,
                       ),
                     ),
                   ),
