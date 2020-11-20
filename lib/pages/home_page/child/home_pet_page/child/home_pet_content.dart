@@ -3,6 +3,7 @@ import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_egg.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_level_progress.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
+import 'package:bestBrain/widgets/random_translate.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -57,7 +58,9 @@ class _PetOrEgg extends StatelessWidget {
                 child: Transform.scale(
                   scale: 0.72,
                   alignment: Alignment.topCenter,
-                  child: HomePet(),
+                  child: RandomTranslate(
+                    child: HomePet(),
+                  ),
                 ),
               ),
           ],
