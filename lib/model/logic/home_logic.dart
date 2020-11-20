@@ -153,6 +153,7 @@ class HomeLogic {
         playWave();
         break;
     }
+    _model.homePetModel.logic.upgradeFinish();
 
     _model.page = page;
     _model.refresh();

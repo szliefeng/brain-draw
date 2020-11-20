@@ -11,7 +11,6 @@ class PetAnimWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    debugPrint("controole --> ${controller.hashCode}");
     return Transform.scale(
       scale: 1.22,
       alignment: Alignment(0, 0.5),
