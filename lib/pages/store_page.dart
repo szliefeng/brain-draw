@@ -3,6 +3,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/logic/pay_logic.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -146,14 +147,17 @@ class StoreWidget extends StatelessWidget {
                     if (!isReward) return;
 
                     FeedbackUtil.click();
-                    var bool = await showRewarded(context);
                     var globalModel = Provider.of<GlobalModel>(context, listen: false);
+                    var gameMode;
+                    if (globalModel.isGameToStore) {
+                      gameMode = globalModel.curPlayGameMode;
+                    } else {
+                      gameMode = storeRewarded;
+                    }
+
+                    var bool = await showRewarded(context, gameMode: gameMode);
                     if (bool) {
-                      if (globalModel.isGameToStore) {
-                        umengEvent(name: "click_store_tip_1", label: "gameMode:${globalModel.curPlayGameMode}");
-                      } else {
-                        umengEvent(name: "click_store_tip_1");
-                      }
+                      umengEvent(name: "click_store_tip_1", label: "gameMode:${gameMode}");
                       FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
                       Provider.of<PlayerModel>(context, listen: false).logic.addLight(1);
                       showRewardSuccessDialog(context, light: 1, type: TYPE_STORE);

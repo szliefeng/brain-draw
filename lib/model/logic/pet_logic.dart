@@ -6,6 +6,7 @@ import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/dialog/pet_not_upgrade_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -128,7 +129,7 @@ class PetLogic {
       return;
     }
 
-    var result = await showRewarded(_model.context);
+    var result = await showRewarded(_model.context, gameMode: petRewarded);
     if (!result) return;
 
     _unlockUse(style.id, decoration);

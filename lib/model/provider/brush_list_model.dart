@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/brush_bean.dart';
 import 'package:bestBrain/model/db/provider/brush_db_provider.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -118,7 +119,7 @@ class BrushListModel extends ChangeNotifier {
       notifyListeners();
     } else if (status == BrushStatus.lock && brushBean is VideoBrushBean) {
       //去掉解锁顺序
-      var bool = await showRewarded(context);
+      var bool = await showRewarded(context, gameMode: brushRewarded);
       if (bool) {
         (_list[_currentIndex] as VideoBrushBean).videoCount--;
         _brushDbProvider.addBrush(brushBean.brushName, (_list[_currentIndex] as VideoBrushBean).videoCount);

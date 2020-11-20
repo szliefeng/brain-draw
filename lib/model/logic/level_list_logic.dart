@@ -6,6 +6,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 
@@ -42,6 +43,8 @@ class LevelListLogic {
       if (gameNormalList[index] is GameBallsBean) {
         gameMode = ballsMode;
       }
+
+      umengEvent(name: "play_game_mode", map: {"normal": "normal", "type": "Home"});
 
       PageConfig.instance.startGamePage(_model.context, selectLevel: index, gameMode: gameMode, startGameMode: normalMode);
     }

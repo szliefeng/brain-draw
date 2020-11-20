@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -48,7 +49,7 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
       child: GestureDetector(
         onTap: () async {
           FeedbackUtil.click();
-          var bool = await showRewarded(context);
+          var bool = await showRewarded(context, gameMode: Provider.of<GameModel>(context, listen: false).gameMode);
           if (bool) {
             umengEvent(name: "get_reward_label");
             Provider.of<PlayerModel>(context, listen: false).logic.addLight(model.rewardCount);

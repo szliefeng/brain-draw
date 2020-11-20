@@ -5,6 +5,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/game_detective_bean.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/cupertino.dart';
@@ -74,7 +75,7 @@ class DetectiveLogic {
   void onTryAgain(AnimationController controller) async {
     FeedbackUtil.click();
 
-    var result = await showRewarded(_model.context);
+    var result = await showRewarded(_model.context, gameMode: detectiveMode);
     umengEvent(name: 'detective_try_again', map: {'level': '${_model.level + 1}'});
     if (result) {
       _onReChoose(controller);

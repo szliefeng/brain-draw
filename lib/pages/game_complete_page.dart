@@ -103,6 +103,7 @@ class GameCompletePage extends StatelessWidget {
                                   onNext: () {
                                     FeedbackUtil.click();
                                     umengEvent(name: "game_complete_go_story");
+                                    umengEvent(name: "play_game_mode", map: {"mode": "story", "type": "GameComplete"});
                                     PageConfig.instance.startGamePage(context, selectLevel: 0, gameMode: storyMode, replace: true);
                                   },
                                 ),
@@ -120,6 +121,11 @@ class GameCompletePage extends StatelessWidget {
                                     imageBg: R.assetsImagesStoryEndSelectBg,
                                     text: S.of(context).startAgain,
                                     onNext: () async {
+                                      if(gameModel == normalMode){
+                                        umengEvent(name: "play_game_mode", map: {"mode": "normal", "type": "GameComplete"});
+                                      }else if(gameModel == ballsMode){
+                                        umengEvent(name: "play_game_mode", map: {"mode": "ball", "type": "GameComplete"});
+                                      }
                                       PageConfig.instance.startGamePage(context, gameMode: gameModel, replace: true, selectLevel: 0);
                                     },
                                   )),

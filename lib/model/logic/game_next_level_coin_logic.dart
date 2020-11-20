@@ -51,7 +51,7 @@ class GameNextLevelCoinLogic {
     FeedbackUtil.click();
     debugPrint("gameMode --> $gameMode");
 
-    var result = await showRewarded(_model.context);
+    var result = await showRewarded(_model.context, gameMode: gameMode);
 
     if (result) {
       debugPrint("result");

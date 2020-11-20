@@ -341,14 +341,17 @@ class AdMobLogic {
       return;
     }
 
+    _rewardedCallback = callback;
+
     AdjustHelper.adjustTrackEvent(AdjustHelper.reawrd_num);
     umengEvent(name: "showRewarded_all");
+    _rewardedCallback?.onShowReward?.call();
 
-    _rewardedCallback = callback;
     if (await _rewardedReady()) {
       //显示激励广告
       umengEventLocale(name: "showRewarded_success");
       umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'video'});
+      _rewardedCallback?.onShowSuccess?.call("video");
       FlutterQxplayPlugin.showVideo();
     } else {
       umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType()});
@@ -357,12 +360,14 @@ class AdMobLogic {
       if (await _rewardedInterstitialReady()) {
         //显示插屏
         umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'interstitial'});
+        _rewardedCallback?.onShowSuccess?.call("interstitial");
         FlutterQxplayPlugin.showInterstitial();
       } else if (await _rewardedInternalReady()) {
         //显示内推
         var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
         if (adDetailLocal != null) {
           umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'internal'});
+          _rewardedCallback?.onShowSuccess?.call("internal");
           await PageConfig.instance.startInternalAdPage(_model.context, adDetailLocal: adDetailLocal, seconds: 10);
           _rewardedSuccess();
 
@@ -538,13 +543,17 @@ class AdMobLogic {
   }
 }
 
+typedef OnShowSuccess = void Function(String type);
+
 class RewardedCallback {
   VoidCallback onNext;
   VoidCallback onCancel;
   VoidCallback onNoAd;
   VoidCallback onRepeat;
+  VoidCallback onShowReward;
+  OnShowSuccess onShowSuccess;
 
-  RewardedCallback({this.onNext, this.onCancel, this.onNoAd, this.onRepeat});
+  RewardedCallback({this.onNext, this.onCancel, this.onNoAd, this.onRepeat, this.onShowReward, this.onShowSuccess});
 }
 
 class InterstitialCallback {

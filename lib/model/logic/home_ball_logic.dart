@@ -33,6 +33,7 @@ class HomeBallLogic {
   void onItem(int index) {
     if (index <= _model.level) {
       umengEvent(name: "home_click_balls_item", label: "${gameBallList[index].levelId}");
+      umengEvent(name: "play_game_mode", map: {"mode": "ball", "type": "Home"});
       FeedbackUtil.click();
       PageConfig.instance.startGamePage(_model.context, selectLevel: index, gameMode: ballsMode);
     }
@@ -40,6 +41,7 @@ class HomeBallLogic {
 
   void onPlay() {
     umengEvent(name: "home_play_balls");
+    umengEvent(name: "play_game_mode", map: {"mode": "ball", "type": "Home"});
     FeedbackUtil.click();
 
     if (_model.level >= gameBallList.length) {

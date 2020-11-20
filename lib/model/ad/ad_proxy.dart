@@ -6,6 +6,7 @@ import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
@@ -36,28 +37,38 @@ Future<bool> showInterstitial(BuildContext context) async {
 }
 
 //显示激励广告
-Future<bool> showRewarded(BuildContext context) {
+Future<bool> showRewarded(BuildContext context, {int gameMode}) {
   Completer<bool> completer = Completer();
 
   Provider.of<AdMobModel>(context, listen: false).logic.showRewardedComposeAd(
-        callback: RewardedCallback(
-          onNext: () {
-            completer.complete(true);
-            StatisticalOneDayUtils.instance.addRewardCount();
-          },
-          onCancel: () {
-            completer.complete(false);
-          },
-          onNoAd: () {
-            showToast(S.of(context).ad_not_ready);
-            completer.complete(false);
-          },
-          onRepeat: () {
-            debugPrint('RewardedCallback  onRepeat');
-            completer.complete(false);
-          },
-        ),
-      );
+      callback: RewardedCallback(
+        onNext: () {
+          completer.complete(true);
+          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "complete"});
+          StatisticalOneDayUtils.instance.addRewardCount();
+        },
+        onCancel: () {
+          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "close"});
+          completer.complete(false);
+        },
+        onNoAd: () {
+          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "noAd"});
+          showToast(S.of(context).ad_not_ready);
+          completer.complete(false);
+        },
+        onRepeat: () {
+          debugPrint('RewardedCallback  onRepeat');
+          completer.complete(false);
+        },
+        onShowReward: () {
+          debugPrint("show Reward");
+          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "all"});
+        },
+        onShowSuccess: (type) {
+          debugPrint("onShowSuccess --> $type");
+          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "type" : type, "status" : "success"});
+        }
+      ));
 
   return completer.future;
 }

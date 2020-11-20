@@ -22,6 +22,7 @@ class GameStoryEndModel extends ChangeNotifier {
   void playAgain(BuildContext context) {
     FeedbackUtil.click();
     umengEvent(name: "story_end_play_again", label: gameStoryList[storyIndex].title);
+    umengEvent(name: "play_game_mode", map: {"mode": "story", "type": "GameComplete"});
     PageConfig.instance.startGamePage(context, selectLevel: storyIndex, gameMode: storyMode, replace: true);
   }
 

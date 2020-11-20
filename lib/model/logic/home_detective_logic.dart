@@ -123,6 +123,7 @@ class HomeDetectiveLogic {
     }
 
     umengEvent(name: "home_play_detective");
+    umengEvent(name: "play_game_mode", map: {"mode": "detective", "type": "Home"});
 
     PageConfig.instance.startDetectivePage(_model.context, level: _customsPass);
   }

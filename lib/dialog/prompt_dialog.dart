@@ -92,7 +92,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                             InkWell(
                               onTap: () async {
                                 FeedbackUtil.click();
-                                var bool = await showRewarded(context);
+                                var bool = await showRewarded(context, gameMode: widget.gameMode);
                                 debugPrint("bool showRewarded -> $bool");
                                 if (bool) {
                                   umengEvent(name: "click_prompt_reward", label: "gameMode: ${widget.gameMode}");

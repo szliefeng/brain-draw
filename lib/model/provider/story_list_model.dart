@@ -68,9 +68,11 @@ class StoryListModel extends ChangeNotifier {
         var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle);
 
         showTransitionAnim(_context, [gameStart], () {
+          umengEvent(name: "play_game_mode", map: {"normal": "story", "type": "Home"});
           PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
         });
       } else {
+        umengEvent(name: "play_game_mode", map: {"normal": "story", "type": "Home"});
         PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
       }
     }
