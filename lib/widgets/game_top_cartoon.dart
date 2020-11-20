@@ -1,15 +1,14 @@
+import 'dart:math';
+
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
-import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/pet_anim_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
-
-import 'pet_anim_controller.dart';
 
 class GameTopCartoon extends StatelessWidget {
   @override
@@ -36,43 +35,49 @@ class _Pet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Transform.translate(
-      offset: Offset(8.w, -19.w),
-      child: Container(
-        width: 104.8.w,
-        height: 101.w,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: InkWell(
-                splashColor: Colors.transparent,
-                highlightColor: Colors.transparent,
-                onTap: () => PageConfig.instance.popToHomePetEdit(context),
-                child: SizedBox(
-                    width: 64.8.w,
-                    height: 101.w,
-                    child: PetAnimWidget(controller: Provider.of<GameModel>(context, listen: false).petAnimControllerModel.controller)),
-              ),
-            ),
-            Align(
-              alignment: Alignment(1.0, 0.0),
-              child: Selector<GameModel, bool>(
-                builder: (_, isCorrect, child) => Visibility(
-                  visible: !isCorrect,
-                  child: InkWell(
-                    splashColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    onTap: () {
-                      Provider.of<GameModel>(context, listen: false).onAnswerTip();
-                    },
-                    child: Container(width: 55.w, height: 75.w),
+      offset: Offset(-40.w, 0.w),
+      child: Transform.rotate(
+        angle: pi / 5,
+        child: Container(
+          width: 120.w,
+          height: 130.w,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: InkWell(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: () => PageConfig.instance.popToHomePetEdit(context),
+                  child: SizedBox(
+                    width: 100.w,
+                    child: PetAnimWidget(controller: Provider.of<GameModel>(context, listen: false).petAnimControllerModel.controller),
                   ),
                 ),
-                selector: (_, model) => model.isGameStatusCorrect,
               ),
-            )
-          ],
+              Align(
+                alignment: Alignment.topRight,
+                child: Selector<GameModel, bool>(
+                  builder: (_, isCorrect, child) => Visibility(
+                    visible: !isCorrect,
+                    child: InkWell(
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () {
+                        Provider.of<GameModel>(context, listen: false).onAnswerTip();
+                      },
+                      child: Container(
+                        width: 55.w,
+                        height: 75.w,
+                      ),
+                    ),
+                  ),
+                  selector: (_, model) => model.isGameStatusCorrect,
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );
