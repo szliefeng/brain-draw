@@ -503,6 +503,8 @@ class R {
   static final String assetsImagesSettingFeedback = 'assets/images/setting_feedback.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_close.png)
   static final String assetsImagesSettingClose = 'assets/images/setting_close.png';
+  /// ![](http://127.0.0.1:1060/assets/images/answer_area_tip_dialog_ok.png)
+  static final String assetsImagesAnswerAreaTipDialogOk = 'assets/images/answer_area_tip_dialog_ok.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_light_bulb.png)
   static final String assetsImagesStoreLightBulb = 'assets/images/store_light_bulb.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_level_count_down_bg.png)

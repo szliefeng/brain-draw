@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bestBrain/model/provider/home_pet_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 
 class HomePetLogic {
   HomePetModel _model;
@@ -19,6 +20,7 @@ class HomePetLogic {
       _showUpgradeTip(PetSceneUpgradeTip.noCoin);
     } else if (result == true) {
       //升级成功
+      umengEvent(name: "pet_scene_upgrade_success", label: "${_model.homeSceneModel.scene.level}");
       _model.isUpgrade = true;
       _model.refresh();
     }

@@ -1105,20 +1105,20 @@ class S {
     );
   }
 
-  /// `Restrict drawing area`
+  /// `Answer restricted area`
   String get area_limit {
     return Intl.message(
-      'Restrict drawing area',
+      'Answer restricted area',
       name: 'area_limit',
       desc: '',
       args: [],
     );
   }
 
-  /// `Do not show the drawing area`
+  /// `The answer does not limit the area`
   String get area_not_limit {
     return Intl.message(
-      'Do not show the drawing area',
+      'The answer does not limit the area',
       name: 'area_not_limit',
       desc: '',
       args: [],

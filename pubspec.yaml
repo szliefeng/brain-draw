@@ -362,6 +362,7 @@ flutter:
     - assets/images/ic_notification_unlock_escape_from_the_castle.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
+    - assets/images/answer_area_tip_dialog_ok.png
     - assets/images/store_light_bulb.png
     - assets/images/game_level_count_down_bg.png
     - assets/images/home_story_list_unlock_bg.png

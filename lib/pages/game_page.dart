@@ -103,7 +103,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var operateWidget = Stack(
+    final operateWidget = Stack(
       key: _globalKey,
       children: <Widget>[
         Positioned(

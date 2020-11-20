@@ -152,3 +152,4 @@ notification_egg_split,蛋裂开的通知,0
 
 play_game_mode,开始游戏的模式,0
 show_Rewarded_game_mode,激励广告加游戏模式的事件,0
+pet_scene_upgrade_success,场景升级,0

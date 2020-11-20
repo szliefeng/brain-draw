@@ -13,6 +13,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_pet_anim_controller.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/multiple_answer_model.dart';
@@ -26,6 +27,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
+import 'package:bestBrain/widgets/pet_anim_controller.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -99,6 +101,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   MultipleAnswerModel multipleAnswerModel;
 
+  GamePetAnimControllerModel petAnimControllerModel;
+
   //是否是 没玩过的关卡
   bool isNewLevel = false;
 
@@ -120,6 +124,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     storyLevelModel = StoryLevelModel(this);
     ballsLevelModel = BallsLevelModel(this);
     multipleAnswerModel = MultipleAnswerModel(this);
+    petAnimControllerModel = GamePetAnimControllerModel()..controller = PetDuckAnimController(petModel);
 
     _gameMode = gameMode;
     _startGameMode = startGameMode;
@@ -171,7 +176,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         normalLevelModel.loadGameProfile();
       });
     } else if (_startGameMode == storyMode) {
-      ///游戏模式
+      ///故事模式
       if (level != null) {
         ///表示刚进入
         _customsPass = level;

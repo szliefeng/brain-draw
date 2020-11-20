@@ -1,17 +1,22 @@
 import 'dart:ui';
 
 import 'package:bestBrain/dialog/base_dialog.dart';
-import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
+
+import '../show_anim_dialog.dart';
 
 Future showAnswerAreaTipDialog(BuildContext context) async {
-  return showScaleReboundDialog(
+  return showAnimDialog(
     context: context,
     routeName: 'dialog_answer_area_tip',
     builder: (_) => _AnswerAreaTipDialog(),
-    alignment: Alignment(-0.4,-0.7)
+    alignment: Alignment(-0.7,-0.75),
+    animType: DialogAnimType.scale,
   );
 }
 
@@ -23,25 +28,22 @@ class _AnswerAreaTipDialog extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
         child: Container(
           alignment: Alignment.topCenter,
-          padding: EdgeInsets.only(top: 94),
-          child: Container(
-            margin: EdgeInsets.only(left: 30,right: 25),
-            constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 446 * 1.1),
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogBg))),
-            child: AspectRatio(
-              aspectRatio: 306 / 446,
-              child: Stack(
-                children: <Widget>[
-                  Align(
-                      alignment: Alignment.center,
-                      child: _Content()),
-                  Align(
-                    alignment: Alignment(1.0,-0.94),
-                    child: _Close(),
-                  ),
-                ],
+          padding: EdgeInsets.only(top: 70),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                margin: EdgeInsets.only(left: 28,right: 33),
+                constraints: BoxConstraints(maxWidth: 299 * 1.1, maxHeight: 418 * 1.1),
+                decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogBg))),
+                child: AspectRatio(
+                  aspectRatio: 299 / 418,
+                  child: _Content(),
+                ),
               ),
-            ),
+              SizedBox(height: 20),
+              _Ok(),
+            ],
           ),
         ),
       ),
@@ -83,18 +85,25 @@ class _Content extends StatelessWidget {
   }
 }
 
-class _Close extends StatelessWidget {
+class _Ok extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: ()=> Navigator.pop(context),
-      child: Padding(
-        padding: EdgeInsets.all(20),
-        child: Image.asset(
-          R.assetsImagesIcClose,
-          width: 17,
-        ),
-      ),
-    );
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        onTap: () => Navigator.of(context).pop(),
+        child: Container(
+          width: 200,
+          height: 77,
+          alignment: Alignment(0.0, -0.1),
+          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogOk))),
+          child: StrokeTextWidget(
+            text: S.of(context).OK,
+            fontSize: 28.sp,
+            fontWeight: getFontWeight(context),
+            fontFamily: getFamilyName(context),
+          ),
+        ));
   }
 }
+
