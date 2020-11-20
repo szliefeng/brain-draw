@@ -59,7 +59,7 @@ class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
               selector: (_, model) => model.scene.showFore,
             ),
             Positioned(
-              bottom: 65.tws_1_5,
+              bottom: 80.tws_1_5,
               child: Selector<HomeSceneModel, bool>(
                 builder: (_, showFore, child) => AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
@@ -80,7 +80,7 @@ class _Fore extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.asset(
       R.assetsImagesIcHomePetFore,
-      width: 143.5.tws_1_5 * 2,
+      width: 133.5.tws_1_5 * 2,
     );
   }
 }

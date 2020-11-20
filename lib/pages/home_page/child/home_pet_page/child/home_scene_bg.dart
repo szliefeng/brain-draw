@@ -12,7 +12,7 @@ class HomeSceneBg extends StatelessWidget {
       tween: Tween(begin: 1, end: 1 / 0.81),
       child: Selector<HomeSceneModel, String>(
         builder: (_, image, child) => FittedBox(
-          fit: BoxFit.cover,
+          // fit: BoxFit.cover,
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 250),
             child: Image.asset(
