@@ -10,4 +10,9 @@ extension TabletSizeExtension on num {
 
   //平板上缩放2
   double get ts_2 => this * (Device.get().isTablet ? 2 : 1);
+
+  double get tws_2 => ScreenUtil().setWidth(this) * (Device.get().isTablet ? 2 : 1);
+
 }
+
+
