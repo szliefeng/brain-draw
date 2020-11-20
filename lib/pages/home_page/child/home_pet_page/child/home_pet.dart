@@ -47,12 +47,16 @@ class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
         width: 360.tws_1_5,
         height: 360.tws_1_5,
         child: Stack(
+          alignment: Alignment.center,
           children: <Widget>[
-            PetAnimWidget(
-              controller: _controller,
+            ClipRect(
+              clipper: _Clipper(),
+              child: PetAnimWidget(
+                controller: _controller,
+              ),
             ),
-            Align(
-              alignment: Alignment.bottomCenter,
+            Positioned(
+              bottom: 65.tws_1_5,
               child: Selector<HomeSceneModel, bool>(
                 builder: (_, showFore, child) => AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
@@ -71,12 +75,19 @@ class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
 class _Fore extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Transform.translate(
-      offset: Offset(0, 19.tws_1_5),
-      child: Image.asset(
-        R.assetsImagesIcHomePetFore,
-        width: 143.3.tws_1_5 * 2,
-      ),
+    return Image.asset(
+      R.assetsImagesIcHomePetFore,
+      width: 143.5.tws_1_5 * 2,
     );
   }
+}
+
+class _Clipper extends CustomClipper<Rect> {
+  @override
+  Rect getClip(Size size) {
+    return Rect.fromLTRB(0, -size.height, size.width, size.height * 0.75);
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Rect> oldClipper) => false;
 }
