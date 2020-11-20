@@ -22,6 +22,7 @@ class HomePetContent extends StatelessWidget {
           ScaleTransition(
             scale: CurvedAnimation(parent: Provider.of<HomeModel>(context, listen: false).petEditController, curve: Curves.ease, reverseCurve: Curves.easeInCubic)
                 .drive(Tween<double>(begin: 0.81, end: 1)),
+            alignment: Alignment(0, -0.3),
             child: _PetOrEgg(),
           ),
           Align(
