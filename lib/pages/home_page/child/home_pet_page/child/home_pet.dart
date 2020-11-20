@@ -49,11 +49,14 @@ class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
         child: Stack(
           alignment: Alignment.center,
           children: <Widget>[
-            ClipRect(
-              clipper: _Clipper(),
-              child: PetAnimWidget(
-                controller: _controller,
+            Selector<HomeSceneModel, bool>(
+              builder: (_, showFore, child) => ClipRect(
+                clipper: _Clipper(showFore),
+                child: PetAnimWidget(
+                  controller: _controller,
+                ),
               ),
+              selector: (_, model) => model.scene.showFore,
             ),
             Positioned(
               bottom: 65.tws_1_5,
@@ -83,11 +86,15 @@ class _Fore extends StatelessWidget {
 }
 
 class _Clipper extends CustomClipper<Rect> {
+  final bool showFore;
+
+  _Clipper(this.showFore);
+
   @override
   Rect getClip(Size size) {
-    return Rect.fromLTRB(0, -size.height, size.width, size.height * 0.75);
+    return Rect.fromLTRB(0, -size.height, size.width, showFore ? size.height * 0.75 : size.height);
   }
 
   @override
-  bool shouldReclip(CustomClipper<Rect> oldClipper) => false;
+  bool shouldReclip(_Clipper oldClipper) => oldClipper.showFore != showFore;
 }
