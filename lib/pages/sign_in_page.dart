@@ -120,11 +120,14 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
   Widget _signInBottomWidget(SignInState state) {
     if (state == SignInState.signIn) {
       ///已获得
-      return Image.asset(
-        R.assetsImagesSignInObtainTick,
-        width: 52.w,
-        height: 40.w,
-        fit: BoxFit.contain,
+      return Transform.translate(
+        offset: Offset(0.0, 5.w),
+        child: Image.asset(
+          R.assetsImagesSignInObtainTick,
+          width: 41.w,
+          height: 32.w,
+          fit: BoxFit.contain,
+        ),
       );
     } else if (state == SignInState.stay) {
       ///待签到
