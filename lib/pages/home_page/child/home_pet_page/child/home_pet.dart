@@ -1,13 +1,13 @@
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
-import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/pet_anim_controller.dart';
 import 'package:bestBrain/widgets/pet_anim_widget.dart';
+import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
-import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class HomePet extends StatefulWidget {
   @override
@@ -78,9 +78,15 @@ class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
 class _Fore extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      R.assetsImagesIcHomePetFore,
+    return Container(
       width: 133.5.tws_1_5 * 2,
+      height: 22.tws_1_5 * 2,
+      child: FlareActor(
+        'assets/animations/water_ripple.flr',
+        animation: '1',
+        fit: BoxFit.fitWidth,
+        shouldClip: false,
+      ),
     );
   }
 }

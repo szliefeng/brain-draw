@@ -282,7 +282,6 @@ flutter:
     - assets/images/ic_pet_decoration_item_bg.png
     - assets/images/ic_pet_clothes_4.png
     - assets/images/home_store.png
-    - assets/images/ic_home_pet_fore.png
     - assets/images/brush_has_equipment_bg.png
     - assets/images/ic_game_coin.png
     - assets/images/game_top_bar_setting.png
@@ -305,6 +304,7 @@ flutter:
     - assets/images/story_list_lock.png
     - assets/images/img_jail_bg.png
     - assets/images/rating_dialog_bg.png
+    - assets/images/scene_10.png
     - assets/images/home_tutorial_hand.png
     - assets/images/ic_coin.png
     - assets/images/no_more_tips.png

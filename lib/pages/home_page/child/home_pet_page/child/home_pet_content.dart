@@ -15,14 +15,14 @@ class HomePetContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 360.tws_1_5,
-      height: 420.tws_1_5,
+      height: 460.tws_1_5,
       child: Stack(
         alignment: Alignment.center,
         children: <Widget>[
           ScaleTransition(
             scale: CurvedAnimation(parent: Provider.of<HomeModel>(context, listen: false).petEditController, curve: Curves.ease, reverseCurve: Curves.easeInCubic)
                 .drive(Tween<double>(begin: 0.81, end: 1)),
-            alignment: Alignment(0, -0.3),
+            alignment: Alignment(0, -0.35),
             child: _PetOrEgg(),
           ),
           Align(

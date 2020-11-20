@@ -29,7 +29,7 @@ class HomePetPage extends StatelessWidget {
           child: HomePushAd(),
         ),
         Align(
-          alignment: Alignment(0, 0.3),
+          alignment: Alignment(0, 0.35),
           child: HomePetContent(),
         ),
         SceneUpgradeCongratulation(),
