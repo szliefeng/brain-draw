@@ -243,6 +243,7 @@ flutter:
     - assets/images/home_detective_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
+    - assets/images/scene_temp.png
     - assets/images/img_area_limit.png
     - assets/images/game_level_title_bg.png
     - assets/images/detective_restart.png

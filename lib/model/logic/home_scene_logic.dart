@@ -21,11 +21,11 @@ class HomeSceneLogic {
       Scene(level: 3, coin: 80, image: R.assetsImagesScene3),
       Scene(level: 4, coin: 100, image: R.assetsImagesScene4),
       Scene(level: 5, coin: 120, image: R.assetsImagesScene5),
-      Scene(level: 6, coin: 150, image: R.assetsImagesScene6),
-      Scene(level: 7, coin: 200, image: R.assetsImagesScene7),
-      Scene(level: 8, coin: 250, image: R.assetsImagesScene8),
-      Scene(level: 9, coin: 300, image: R.assetsImagesScene9),
-      Scene(level: 10, coin: 350, image: R.assetsImagesScene10),
+      Scene(level: 6, coin: 150, image: R.assetsImagesScene6, showFish: true),
+      Scene(level: 7, coin: 200, image: R.assetsImagesScene7, showFish: true),
+      Scene(level: 8, coin: 250, image: R.assetsImagesScene8, showFish: true),
+      Scene(level: 9, coin: 300, image: R.assetsImagesScene9, showFish: true),
+      Scene(level: 10, coin: 350, image: R.assetsImagesScene10, showFish: true),
     ];
   }
 

@@ -265,6 +265,8 @@ class R {
   static final String assetsImagesHomeAdBg = 'assets/images/home_ad_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/home_top_bar_pen.png)
   static final String assetsImagesHomeTopBarPen = 'assets/images/home_top_bar_pen.png';
+  /// ![](http://127.0.0.1:1080/assets/images/scene_temp.png)
+  static final String assetsImagesSceneTemp = 'assets/images/scene_temp.png';
   /// ![](http://127.0.0.1:1080/assets/images/img_area_limit.png)
   static final String assetsImagesImgAreaLimit = 'assets/images/img_area_limit.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_level_title_bg.png)
