@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
@@ -40,54 +42,62 @@ class _Pet extends StatelessWidget {
     final model = Provider.of<GameModel>(context, listen: false);
 
     return Transform.translate(
-      offset: Offset(8.w, -19.w),
-      child: Container(
-        width: 104.8.w,
-        height: 101.w,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: InkWell(
-                splashColor: Colors.transparent,
-                highlightColor: Colors.transparent,
-                onTap: () => PageConfig.instance.popToHomePetEdit(context),
-                child: SizedBox(
-                  width: 64.8.w,
-                  height: 101.w,
-                  child: PetAnimWidget(
-                    controller: PetDuckAnimController(Provider.of<PetModel>(context, listen: false), getBrandIndex: () {
-                      var index = 0;
-                      if (model.isGameStatusCorrect || model.gameProfile == null) {
-                        index = 0;
-                      } else {
-                        index = model.gameProfile.isScopeDetection ? 3 : 2;
-                      }
-                      return index;
-                    }),
+      offset: Offset(-40.w, 0.w),
+      child: Transform.rotate(
+        angle: pi / 5,
+        child: Container(
+          width: 120.w,
+          height: 130.w,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: InkWell(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: () => PageConfig.instance.popToHomePetEdit(context),
+                  child: SizedBox(
+                    width: 100.w,
+                    child: PetAnimWidget(
+                      controller: PetDuckAnimController(
+                        Provider.of<PetModel>(context, listen: false),
+                        getBrandIndex: () {
+                          var index = 0;
+                          if (model.isGameStatusCorrect || model.gameProfile == null) {
+                            index = 0;
+                          } else {
+                            index = model.gameProfile.isScopeDetection ? 3 : 2;
+                          }
+                          return index;
+                        },
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-            Align(
-              alignment: Alignment(1.0, 0.0),
-              child: Selector<GameModel, bool>(
-                builder: (_, isCorrect, child) => Visibility(
-                  visible: !isCorrect,
-                  child: InkWell(
-                    splashColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    onTap: () {
-                      Provider.of<GameModel>(context, listen: false).onAnswerTip();
-                    },
-                    child: Container(width: 55.w, height: 75.w),
+              Align(
+                alignment: Alignment.topRight,
+                child: Selector<GameModel, bool>(
+                  builder: (_, isCorrect, child) => Visibility(
+                    visible: !isCorrect,
+                    child: InkWell(
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () {
+                        Provider.of<GameModel>(context, listen: false).onAnswerTip();
+                      },
+                      child: Container(
+                        width: 55.w,
+                        height: 75.w,
+                      ),
+                    ),
                   ),
+                  selector: (_, model) => model.isGameStatusCorrect,
                 ),
-                selector: (_, model) => model.isGameStatusCorrect,
-              ),
-            )
-          ],
+              )
+            ],
+          ),
         ),
       ),
     );
