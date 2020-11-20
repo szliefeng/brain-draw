@@ -114,9 +114,9 @@ class __EggState extends State<_Egg> with SingleTickerProviderStateMixin {
         alignment: Alignment.center,
         children: <Widget>[
           Positioned(
-            bottom: 60,
+            bottom: 55.tws_1_5,
             child: Image.asset(
-              R.assetsImagesIcEggFore,
+              R.assetsImagesIcPetShadow,
               width: 122.tws_1_5 * 1.4,
             ),
           ),

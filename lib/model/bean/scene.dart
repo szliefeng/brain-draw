@@ -10,7 +10,9 @@ class Scene {
 
   bool showFore;
 
-  Scene({@required this.level, @required this.coin, @required this.image, this.showFore = true});
+  bool showFish;
+
+  Scene({@required this.level, @required this.coin, @required this.image, this.showFore = true, this.showFish = false});
 
   factory Scene.def() => Scene(level: 0, coin: 0, image: R.assetsImagesScene0, showFore: false);
 }
