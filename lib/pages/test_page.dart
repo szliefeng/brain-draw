@@ -11,6 +11,8 @@ import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/routers/application.dart';
+import 'package:bestBrain/routers/routers.dart';
 import 'package:bestBrain/utils/in_app_review_help.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
@@ -324,6 +326,14 @@ class _TestPageState extends State<TestPage> {
                   RaisedButton(
                     onPressed: () => InAppReviewHelp.requestReview(),
                     child: Text("request Review"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      var sp = await SpUtil.instance;
+                      await sp.putInt(SharedPreferencesKeys.sceneLevel, 0);
+                      Application.router.navigateTo(context, '${Routes.splash}', clearStack: true);
+                    },
+                    child: Text("重置场景等级，会重启app生效"),
                   ),
                 ],
               ),
