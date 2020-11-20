@@ -188,7 +188,7 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true),
   GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true),
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true),
-  GameProfileBean(["mouth", "banana", "necklace", "canoe", "circle", 'watermelon'], "mouth", "assets/animations/mouth_normal.png", RectScope(180, 56, 176, 176), "assets/answers/mouth.png", Color(0xffFFE5E0),isScopeDetection: true, rangeTextColor: Colors.black),
+  GameProfileBean(["mouth", "banana", "necklace", "canoe", "circle", 'watermelon'], "mouth", "assets/animations/mouth_normal.png", RectScope(92, 127, 176, 176), "assets/answers/mouth.png", Color(0xffF2413E),isScopeDetection: true),
   GameProfileBean(["toothpaste", "marker", "pencil"], "toothpaste", "assets/animations/toothpaste_normal.png", RectScope(107, 46, 255, 255), "assets/answers/toothpaste.png", Color(0xffF2413E),isScopeDetection: true),
   GameProfileBean(["sun", 'lion', 'circle'], "sun", "assets/animations/sun.flr", RectScope(105, 30, 255, 255), "assets/answers/sun.png", Color(0xffFF7F00),isScopeDetection: true),
   GameProfileBean(["moon", "circle"], "moon", "assets/animations/moon.flr", RectScope(19, 47, 255, 255), "assets/answers/moon.png", Color(0xffFFD800),isScopeDetection: true),
@@ -329,6 +329,7 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["rope","circle","pillow"], "rope", "assets/animations/rope_normal.png", RectScope(129, 109, 176, 176), "assets/answers/rope.png", Color(0xff542D15)),
   GameProfileBean(["mineral water","wine bottle","vase"], "mineral_water", "assets/animations/mineral_water_normal.png", RectScope(149, 116, 176, 176), "assets/answers/mineral_water.png", Color(0xff6EA2FF)),
   GameProfileBean(["wifi","rainbow"], "wifi", "assets/animations/wifi_normal.png", RectScope(74, 95, 176, 176), "assets/answers/wifi.png", Color(0xff80C4FF),rangeTextColor: Colors.black),
+  GameProfileBean(["mouth", "banana", "necklace", "canoe", "circle", 'watermelon'], "mouth_crowd", "assets/animations/mouth_crowd_normal.png", RectScope(180, 56, 176, 176), "assets/answers/mouth_crowd.png", Color(0xffFFE5E0),isScopeDetection: true, rangeTextColor: Colors.black),
 
 //  GameProfileBean(["toe"], "toe", "assets/animations/toe_normal.png", RectScope(47, 238, 176, 176), "assets/answers/toe.png", Color(0xffffe2c0)),
 //  GameProfileBean(["shoe","flip flops"], "shoe", "assets/animations/shoe_normal.png", RectScope(129, 250, 176, 176), "assets/answers/shoe.png", Color(0xffbf8858)),
