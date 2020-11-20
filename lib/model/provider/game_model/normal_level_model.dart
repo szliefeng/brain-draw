@@ -22,9 +22,6 @@ class NormalLevelModel {
     //第三关
     LevelShowDialogHelper.showDefaultRewardDialog(_model.context, _model.customsPass);
 
-    //当在第6关的时候弹出一个统计用户选择模式的弹窗。
-    LevelShowDialogHelper.level6showRatingDialog(_model.customsPass, _model.context, _model.remoteConfigModel.openModeStatistics);
-
     //显示提示引导教程，第二关
     LevelShowDialogHelper.showTipTutorial(_model, _model.timer);
 
@@ -35,6 +32,8 @@ class NormalLevelModel {
     if (_model.hintCount == hintCountConfig) {
       _model.remoteConfigModel.configLevel(_model.context, _model.customsPass + 1);
     }
+
+    LevelShowDialogHelper.showAnswerAreaDialog(_model.context, _model.customsPass);
 
     //奖励关卡送道具
     LevelShowDialogHelper.showRewardLevelListDialog(_model.context, _model.customsPass, _model.remoteConfigModel.rewardLevelList);

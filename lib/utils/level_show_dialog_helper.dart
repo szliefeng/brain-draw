@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/rating_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/select_mode_statistical_dialog.dart';
@@ -115,12 +116,11 @@ class LevelShowDialogHelper {
     }
   }
 
-  static Future level6showRatingDialog(int customPass, BuildContext context, bool openModeStatistics) async {
-    if (customPass == 5 &&
-        !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showSelectModeDialog) &&
-        openModeStatistics) {
-      await showSelectModeStatisticalDialog(context);
-      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showSelectModeDialog);
+  ///第9关显示
+  static void showAnswerAreaDialog(BuildContext context, int customsPass) async {
+    if (customsPass == 8 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
+      showAnswerAreaTipDialog(context);
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog);
     }
   }
 
