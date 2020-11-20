@@ -223,5 +223,6 @@
   "startMode": "Starten Sie den {mode}-Modus",
   "afterLevels": "Nach {level} Levels",
   "not_enough_gold": "Nicht genug Goldmünzen, spielen Sie das Spiel!",
-  "fullLevel": "Volles Level"
+  "fullLevel": "Volles Level",
+  "game_setting_quiet": "Ruhig"
 }

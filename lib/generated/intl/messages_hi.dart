@@ -153,6 +153,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“अधिक रोमांचक सामग्री विकसित की जा रही है, \n बने रहें“"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("संकेत"),
     "game_level" : m4,
+    "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("चुप"),
     "go" : MessageLookupByLibrary.simpleMessage("प्रारंभ"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("गो प्ले"),
     "go_see" : MessageLookupByLibrary.simpleMessage("जाओ देखो"),

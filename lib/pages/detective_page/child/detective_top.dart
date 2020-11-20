@@ -11,10 +11,7 @@ import 'package:flutter_screenutil/size_extension.dart';
 class DetectiveTop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<GlobalModel, bool>(
-      builder: (_, isShowCartoon, child) => isShowCartoon ? _Top1() : _Top2(),
-      selector: (_, model) => model.isShowCartoon,
-    );
+    return  _Top1();
   }
 }
 

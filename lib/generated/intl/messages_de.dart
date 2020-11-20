@@ -141,6 +141,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Spannender ist das Sein\n entwickelt, also bleibt dran”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("TIPP"),
     "game_level" : m4,
+    "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("Ruhig"),
     "go" : MessageLookupByLibrary.simpleMessage("Gehen"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("Geh spielen"),
     "go_see" : MessageLookupByLibrary.simpleMessage("Go see"),

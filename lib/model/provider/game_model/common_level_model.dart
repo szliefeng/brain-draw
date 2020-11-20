@@ -39,7 +39,7 @@ class CommonLevelModel {
   void answerCorrectLocationError() {
     umengEvent(name: "answer_correct_but_range_error", label: _model.umentTag);
     _model.gameLevelTitleModel.answerCorrectRangeError();
-    if (!Provider.of<GlobalModel>(_model.context, listen: false).isShowCartoon) {
+    if (!Provider.of<GlobalModel>(_model.context, listen: false).isNotQuietCartoon) {
       _model.gameDrawTipModel.showDrawTip(DrawTipStatus.correctButLocationWrong);
     }
     _model.gameStatus = GameStatus.error;
@@ -48,7 +48,7 @@ class CommonLevelModel {
 
   void answerError(List result, List allResult) {
     _model.gameLevelTitleModel.answerError(result, allResult, _model);
-    if (!Provider.of<GlobalModel>(_model.context, listen: false).isShowCartoon) {
+    if (!Provider.of<GlobalModel>(_model.context, listen: false).isNotQuietCartoon) {
       _model.gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
     }
     _model.gameStatus = GameStatus.error;

@@ -152,6 +152,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Daha heyecan verici içerik geliştiriliyor, \n bizi izlemeye devam edin”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("İpucu"),
     "game_level" : m4,
+    "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("Sessiz"),
     "go" : MessageLookupByLibrary.simpleMessage("Başlat"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("Git Oyna"),
     "go_see" : MessageLookupByLibrary.simpleMessage("Git ve gör"),

@@ -25,7 +25,7 @@ class GameLevelTitleWidget extends StatelessWidget {
             levelTitleModel.currentDetectAnswer,
             levelTitleModel.minErrorIndex,
             gameDrawTipModel.drawStrokeNum,
-            globalModel.isShowCartoon,
+            globalModel.isNotQuietCartoon,
             levelTitleModel.hideLevelTitle),
         builder: (context, tuple, child) => tuple.item1.isEmpty
             ? SizedBox.shrink()
@@ -60,7 +60,7 @@ class GameCartoonWidget extends StatelessWidget {
             levelTitleModel.currentDetectAnswer,
             levelTitleModel.minErrorIndex,
             gameDrawTipModel.drawStrokeNum,
-            globalModel.isShowCartoon),
+            globalModel.isNotQuietCartoon),
         builder: (context, tuple, child) => AnimatedSwitcher(
             duration: Duration(milliseconds: 225),
             reverseDuration: Duration(milliseconds: 150),

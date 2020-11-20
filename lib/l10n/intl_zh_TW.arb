@@ -222,5 +222,6 @@
   "startMode": "開始{mode}模式",
   "afterLevels": "{level}關後",
   "not_enough_gold": "金幣不足，請去玩遊戲！",
-  "fullLevel": "滿級"
+  "fullLevel": "滿級",
+  "game_setting_quiet": "安靜"
 }

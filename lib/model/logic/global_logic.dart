@@ -38,25 +38,19 @@ class GlobalLogic {
     _model.refresh();
   }
 
-  Future getIsShowCartoon() async {
+  Future getIsNotQuietCartoon() async {
     var sp = await SpUtil.instance;
-    var cartoon = sp.getBool(SharedPreferencesKeys.isShowCartoon);
+    var cartoon = sp.getBool(SharedPreferencesKeys.isQuietCartoon);
     if (cartoon == null) {
-      int config = Provider.of<RemoteConfigModel>(_model.context, listen: false).showCartoon2;
-      if (config == 2) {
-        _model.isShowCartoon = true;
-      } else if (config == 3) {
-        debugPrint("set show == false");
-        _model.isShowCartoon = false;
-      }
+      _model.isNotQuietCartoon = Provider.of<RemoteConfigModel>(_model.context, listen: false).quietCartoon;
     } else {
-      _model.isShowCartoon = cartoon ?? true;
+      _model.isNotQuietCartoon = cartoon ?? true;
     }
   }
 
-  Future changeShowCartoon(bool b) async {
+  Future changeQuietCartoon(bool b) async {
     var sp = await SpUtil.instance;
-    sp.putBool(SharedPreferencesKeys.isShowCartoon, b);
+    sp.putBool(SharedPreferencesKeys.isQuietCartoon, b);
   }
 
   void onLight(BuildContext context) {

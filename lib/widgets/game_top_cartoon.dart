@@ -19,18 +19,15 @@ class GameTopCartoon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector2<PetModel, GlobalModel, Tuple2>(
-        builder: (_, tuple, child) {
-          var isComplete = tuple.item1;
-          var isShowCartoon = tuple.item2;
-
-          if (isComplete != true || !isShowCartoon) {
+      child: Selector<PetModel, bool>(
+        builder: (_, isComplete, child) {
+          if (isComplete != true) {
             return SizedBox.shrink();
           } else {
             return _Pet();
           }
         },
-        selector: (_, model, globalModel) => Tuple2(model.isComplete, globalModel.isShowCartoon),
+        selector: (_, model) => model.isComplete,
       ),
     );
   }

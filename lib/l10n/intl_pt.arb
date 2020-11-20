@@ -222,5 +222,6 @@
   "startMode": "Iniciar modo {mode}",
   "afterLevels": "Após o nível {level}",
   "not_enough_gold": "Não há moedas de ouro suficientes, vá jogar!",
-  "fullLevel": "Nível completo"
+  "fullLevel": "Nível completo",
+  "game_setting_quiet": "Quieto"
 }

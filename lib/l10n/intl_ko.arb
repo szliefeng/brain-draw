@@ -222,5 +222,6 @@
   "startMode": "{mode} 모드 시작",
   "afterLevels": "{level} 레벨 이후",
   "not_enough_gold": "금화가 부족합니다. 게임을 시작하세요!",
-  "fullLevel": "전체 수준"
+  "fullLevel": "전체 수준",
+  "game_setting_quiet": "조용한"
 }

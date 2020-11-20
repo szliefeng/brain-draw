@@ -221,5 +221,6 @@
   "iDontUnderstandPleaseClearIt": "Biraz dağınık, lütfen düzeltin",
   "startMode": "{mode} modunu başlat",
   "afterLevels": "{level} AfterLevels",
-  "fullLevel": "Tam seviye"
+  "fullLevel": "Tam seviye",
+  "game_setting_quiet": "Sessiz"
 }

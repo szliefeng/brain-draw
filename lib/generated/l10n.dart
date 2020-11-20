@@ -2274,6 +2274,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Quiet`
+  String get game_setting_quiet {
+    return Intl.message(
+      'Quiet',
+      name: 'game_setting_quiet',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

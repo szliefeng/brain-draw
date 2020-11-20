@@ -222,5 +222,6 @@
   "startMode": "Запустить режим {mode}",
   "afterLevels": "После {level} уровней",
   "not_enough_gold": "Недостаточно золотых монет, продолжайте играть!",
-  "fullLevel": "Полный уровень"
+  "fullLevel": "Полный уровень",
+  "game_setting_quiet": "Тихо"
 }

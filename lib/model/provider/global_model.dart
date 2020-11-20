@@ -11,26 +11,20 @@ class GlobalModel with ChangeNotifier {
 
   Locale currentLocale;
 
-  bool _isShowCartoon = true;
+  ///是否开启卡通人物说话
+  bool _isNotQuietCartoon = true;
 
   bool petComplete;
 
-  bool get isShowCartoon {
+  bool get isNotQuietCartoon {
     //宠物没有完全体的时候， 始终为关闭卡通形象的状态
     if (petComplete != true) return false;
-
-    int config = Provider.of<RemoteConfigModel>(context, listen: false).showCartoon2;
-    if (config == 0) {
-      _isShowCartoon = true;
-    } else if (config == 1) {
-      _isShowCartoon = false;
-    }
-    return _isShowCartoon;
+    return _isNotQuietCartoon;
   }
 
-  set isShowCartoon(bool b) {
-    this._isShowCartoon = b;
-    logic.changeShowCartoon(b);
+  set isNotQuietCartoon(bool b) {
+    this._isNotQuietCartoon = b;
+    logic.changeQuietCartoon(b);
     notifyListeners();
   }
 

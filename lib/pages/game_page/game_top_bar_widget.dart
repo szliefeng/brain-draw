@@ -4,8 +4,6 @@ import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/pages/game_page/game_timing_time_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/game_light_num_widget.dart';
@@ -23,35 +21,18 @@ class GameTopBarWidget extends StatelessWidget {
         height: 66.w,
         child: Stack(
           children: [
-            Selector<GlobalModel, bool>(
-              selector: (context, model) => model.isShowCartoon,
-              builder: (context, isShowCartoon, child) => Row(
-                children: [
-                  if (isShowCartoon) _GameTopBarEmpty(),
-                  if (!isShowCartoon)
-                    Align(
-                      alignment: Alignment(0.0, -0.28),
-                      child: _GameTopBarSetting(),
-                    ),
-                  SizedBox(
-                    width: 16.w,
-                  ),
-                  Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : Container()),
-                  if (isShowCartoon)
-                    Align(
-                      alignment: Alignment(0.0, -0.28),
-                      child: _GameTopBarSetting(),
-                    ),
-                  if (!isShowCartoon)
-                    Align(
-                      alignment: Alignment(0.0, -0.35),
-                      child: Transform.translate(offset: Offset(7.0, 0.0), child: GameTimingTime(true)),
-                    ),
-                  SizedBox(width: 16.w),
-                  Align(alignment: Alignment(0.0, -0.55), child: GameLightNumWidget(isClick: true)),
-                  SizedBox(width: 14.w),
-                ],
-              ),
+            Row(
+              children: [
+                _GameTopBarEmpty(),
+                SizedBox(
+                  width: 16.w,
+                ),
+                Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : Container()),
+                Align(alignment: Alignment(0.0, -0.28), child: _GameTopBarSetting()),
+                SizedBox(width: 16.w),
+                Align(alignment: Alignment(0.0, -0.55), child: GameLightNumWidget(isClick: true)),
+                SizedBox(width: 14.w),
+              ],
             ),
             if (model.gameMode != storyMode)
               Align(
@@ -72,7 +53,11 @@ class GameLevelTitle extends StatelessWidget {
       selector: (context, model) => model.customsPass,
       builder: (context, customsPass, child) => Text(
         S.of(context).game_level(customsPass + 1),
-        style: TextStyle(fontSize: 22.sp, color: Color(0xff2b2b2b), fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+        style: TextStyle(
+            fontSize: 22.sp,
+            color: Color(0xff2b2b2b),
+            fontWeight: getFontWeight(context),
+            fontFamily: getFamilyName(context)),
       ),
     );
   }
@@ -173,7 +158,8 @@ class _GameTopBarSetting extends StatelessWidget {
 
         if (Platform.isIOS) bgBlur = model.gameMode != ballsMode;
 
-        showGameSettingDialog(context, level: model.gameMode == normalMode ? model.customsPass : null, exitGameCall: () {
+        showGameSettingDialog(context, level: model.gameMode == normalMode ? model.customsPass : null,
+            exitGameCall: () {
           model.onTopBack();
         }, bgBlur: bgBlur);
       },

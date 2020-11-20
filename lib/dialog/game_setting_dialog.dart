@@ -4,8 +4,6 @@ import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/provider/pet_model.dart';
-import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
@@ -76,19 +74,16 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                 children: [
                   Expanded(
                     flex: 5,
-                    child: Selector2<RemoteConfigModel, PetModel, bool>(
-                      selector: (context, model, petModel) => (model.showCartoon2 == 2 || model.showCartoon2 == 3) && petModel.isComplete == true,
-                      builder: (context, showCartoon, child) => Center(
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _SettingMusic(),
-                            SizedBox(width: 30.w),
-                            _SettingVibration(),
-                            if (showCartoon) SizedBox(width: 30.w),
-                            if (showCartoon) _SettingCartoon(),
-                          ],
-                        ),
+                    child: Center(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _SettingMusic(),
+                          SizedBox(width: 30.w),
+                          _SettingVibration(),
+                          SizedBox(width: 30.w),
+                          _SettingCartoon(),
+                        ],
                       ),
                     ),
                   ),
@@ -237,12 +232,12 @@ class _SettingCartoon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<GlobalModel, bool>(
-        selector: (context, model) => model.isShowCartoon,
+        selector: (context, model) => model.isNotQuietCartoon,
         builder: (context, isPlay, child) => GestureDetector(
               onTap: () {
                 umengEvent(name: "setting_showCartoon", label: "${!isPlay}");
                 FeedbackUtil.click();
-                Provider.of<GlobalModel>(context, listen: false).isShowCartoon = !isPlay;
+                Provider.of<GlobalModel>(context, listen: false).isNotQuietCartoon = !isPlay;
               },
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -254,7 +249,7 @@ class _SettingCartoon extends StatelessWidget {
                   ),
                   SizedBox(height: 9.w),
                   Text(
-                    S.of(context).cartoon,
+                    S.of(context).game_setting_quiet,
                     style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold),
                   )
                 ],

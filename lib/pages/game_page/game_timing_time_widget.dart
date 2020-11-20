@@ -36,7 +36,7 @@ class _RightWidget extends StatelessWidget {
         duration: Duration(milliseconds: 50),
         child: tuple.item1 ? GameCoinNumWidget(isClick: true) : GameTimingTime(tuple.item2),
       ),
-      selector: (context, model, globalModel) => Tuple2(model.isGameStatusCorrect, globalModel.isShowCartoon),
+      selector: (context, model, globalModel) => Tuple2(model.isGameStatusCorrect, globalModel.isNotQuietCartoon),
     );
   }
 }

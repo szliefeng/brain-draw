@@ -114,6 +114,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Более захватывающе разрабатывается,\nтак что следите за обновлениями”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("ПОДСКАЗКА"),
     "game_level" : m4,
+    "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("Тихо"),
     "go" : MessageLookupByLibrary.simpleMessage("Начало"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("Иди играть"),
     "go_see" : MessageLookupByLibrary.simpleMessage("Иди и посмотри"),

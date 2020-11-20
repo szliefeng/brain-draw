@@ -153,6 +153,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“正在開發更多令人興奮的內容，\n敬請期待”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("提示"),
     "game_level" : m4,
+    "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("安靜"),
     "go" : MessageLookupByLibrary.simpleMessage("去玩"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("去玩"),
     "go_see" : MessageLookupByLibrary.simpleMessage("去看看"),

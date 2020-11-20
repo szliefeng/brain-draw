@@ -41,10 +41,9 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int get showInterstitialAfterLevel => _remoteConfig.getInt("show_interstitial_after_level");
 
-  bool get showCartoon => _remoteConfig.getBool("show_cartoon");
 
   ///0表示显示，1表示不显示，2表示显示并且可以自由配置 3表示关闭并且可以自由配置。
-  int get showCartoon2 => _remoteConfig.getInt("show_cartoon_2");
+  bool get quietCartoon => _remoteConfig.getBool("quiet_cartoon");
 
   bool get tipToSignInPage => _remoteConfig.getBool("tip_to_signin_page");
 
@@ -81,8 +80,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "reward_level_list": "",
       "level_rewarded_num": 1,
       "show_interstitial_after_level": 8,
-      "show_cartoon": true,
-      "show_cartoon_2": 2,
+      "quiet_cartoon": true,
       "tip_to_signin_page": true,
       "time_later_hide_level_title": 8,
       "pet_egg_broken_go_see_type" : 1,
@@ -97,13 +95,13 @@ class RemoteConfigModel extends ChangeNotifier {
       debugPrint('Unable to fetch remote config. Cached or default values will be used');
     }
 
-    Provider.of<GlobalModel>(context, listen: false).logic.getIsShowCartoon();
+    Provider.of<GlobalModel>(context, listen: false).logic.getIsNotQuietCartoon();
   }
 
   ///是否是在配置的关卡中
   void configLevel(BuildContext context, int level) {
     debugPrint(
-        "configLevels --> ${configLevels.toString()} noTipTime--> $noTipTime countdownTime --> $countdownTime default_rewarded_num --> $defaultsRewardedNum show_cartoon_2--> $showCartoon2");
+        "configLevels --> ${configLevels.toString()} noTipTime--> $noTipTime countdownTime --> $countdownTime default_rewarded_num --> $defaultsRewardedNum");
 
     if (_remoteConfig == null) {
       debugPrint("remoteConfig is null");
