@@ -41,8 +41,6 @@ class RemoteConfigModel extends ChangeNotifier {
 
   int get showInterstitialAfterLevel => _remoteConfig.getInt("show_interstitial_after_level");
 
-
-  ///0表示显示，1表示不显示，2表示显示并且可以自由配置 3表示关闭并且可以自由配置。
   bool get quietCartoon => _remoteConfig.getBool("quiet_cartoon");
 
   bool get tipToSignInPage => _remoteConfig.getBool("tip_to_signin_page");

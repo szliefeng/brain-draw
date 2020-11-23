@@ -39,19 +39,6 @@ class NotificationConfig {
     );
   }
 
-  void showTutorialBall(BuildContext context) {
-    showNormalNotification(
-      context,
-      umengKey: 'tutorial_ball',
-      image: R.assetsImagesTutorialBall,
-      text: S.of(context).new_mode_challenge,
-      onTapNotification: (ctx, index) {
-        PageConfig.instance.popToHome(ctx);
-        PageConfig.instance.popToHomeBall(ctx);
-      },
-    );
-  }
-
   void showTutorialDetective(BuildContext context) {
     showNormalNotification(
       context,
@@ -126,16 +113,6 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationRemindDetective,
       modeName: S.of(context).special_gameplay,
       name: S.of(context).detective,
-    );
-  }
-
-  void showRemindBall(BuildContext context) {
-    showUnlockRemindNotification(
-      context,
-      umengKey: 'remind_ball',
-      bgImage: R.assetsImagesIcNotificationRemindBall,
-      modeName: S.of(context).special_gameplay,
-      name: S.of(context).ball,
     );
   }
 
@@ -224,20 +201,4 @@ class NotificationConfig {
     );
   }
 
-  void showUnlockBall(BuildContext context,{VoidCallback onNext}) {
-    showUnlockModeNotification(
-        context,
-        umengKey: 'unlock_ball',
-        bgImage: R.assetsImagesIcNotificationUnlockBall,
-        modeName: S.of(context).special_gameplay,
-        name: S.of(context).ball,
-        onTapNotification: (ctx, index){
-          if (index == 0) {
-            PageConfig.instance.popToHomeBall(context);
-          } else if(index == 1){
-            onNext?.call();
-          }
-        }
-    );
-  }
 }

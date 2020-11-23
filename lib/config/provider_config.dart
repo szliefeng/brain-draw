@@ -12,7 +12,6 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_story_end_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/provider/home_ball_model.dart';
 import 'package:bestBrain/model/provider/home_detective_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/home_pet_model.dart';
@@ -76,7 +75,6 @@ class ProviderConfig {
       providers: [
         ChangeNotifierProvider(create: (_) => HomeModel()),
         ChangeNotifierProvider(create: (_) => HomePetModel()),
-        ChangeNotifierProvider(create: (_) => HomeBallModel()),
         ChangeNotifierProvider(create: (_) => HomeDetectiveModel()),
         ChangeNotifierProvider(create: (_) => HomeMainLineListModel()),
         ChangeNotifierProvider(create: (_) => LevelListModel()),

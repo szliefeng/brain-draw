@@ -3,7 +3,6 @@ import 'package:bestBrain/model/logic/lock_mode_logic.dart';
 import 'package:flutter/material.dart';
 
 const String LOCK_DETECTIVE = 'lock_detective';
-const String LOCK_BALL = 'lock_ball';
 
 class LockModeModel with ChangeNotifier {
   BuildContext context;

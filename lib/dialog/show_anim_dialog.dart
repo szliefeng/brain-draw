@@ -35,7 +35,7 @@ Future<T> showAnimDialog<T>({
 
   assert(routeName != null, '没有设置路由名称');
 
-  final ThemeData theme = Theme.of(context, shadowThemeOnly: true);
+  final ThemeData theme = Theme.of(context);
 
   return _showGeneralDialog(
     context: context,

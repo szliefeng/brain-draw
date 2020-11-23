@@ -6,8 +6,6 @@ const int normalMode = 1;
 
 const int storyMode = 2;
 
-const int ballsMode = 3;
-
 const int detectiveMode = 4;
 
 const int brushRewarded = 5;
@@ -22,9 +20,6 @@ const String pathRangeBox =
 
 ///表示brainDraw 模式提示次数
 const int hintCountConfig = 3;
-
-///表示球球模式下的提示次数
-const int ballsCountConfig = 2;
 
 //测试识别
 const bool TEST_DETECT = false;

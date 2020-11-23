@@ -13,7 +13,6 @@ class Routes {
   static String html = "page_html";
   static String test = "page_test";
   static String storyEnd = "page_story_end";
-  static String testBalls = "page_test_balls";
   static String detective = "page_detective";
   static String jail = "page_jail";
   static String detectiveChangeTask = "page_detective_change_task";
@@ -36,7 +35,6 @@ class Routes {
     router.define(html, handler: htmlHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(test, handler: testHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(storyEnd, handler: storyEndHandle, transitionType: fluro.TransitionType.cupertino);
-    router.define(testBalls, handler: testBallsHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(detective, handler: detectiveHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(jail, handler: jailHandler, transitionType: fluro.TransitionType.fadeIn);
     router.define(detectiveChangeTask, handler: detectiveChangeTaskHandler, transitionType: fluro.TransitionType.transparent);

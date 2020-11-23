@@ -11,7 +11,6 @@ import 'package:provider/provider.dart';
 const int PAGE_PET = 0;
 const int PAGE_MAIN_LINE = 1;
 const int PAGE_DETECTIVE = 2;
-const int PAGE_BALL = 3;
 
 class HomeModel extends ChangeNotifier {
   BuildContext context;
@@ -46,7 +45,6 @@ class HomeModel extends ChangeNotifier {
   bool showTabBalTip = false;
 
   AnimationController tabDetectiveTipController;
-  AnimationController tabBallTipController;
 
   PetDuckAnimController petDuckAnimController;
 
@@ -78,10 +76,6 @@ class HomeModel extends ChangeNotifier {
 
   void setTabDetectiveTipController(AnimationController controller){
     this.tabDetectiveTipController = controller;
-  }
-
-  void setTabBallTipController(AnimationController controller){
-    this.tabBallTipController = controller;
   }
 
   void setPetDuckAnimController(PetDuckAnimController controller){

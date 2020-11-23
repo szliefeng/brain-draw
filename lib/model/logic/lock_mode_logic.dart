@@ -25,8 +25,6 @@ class LockModeLogic {
       LockModeBean(key: gameStoryList[3].title, level: 46, showNotification: (onNext) => NotificationConfig.instance.showUnlockEscapeFromTheCastle(_model.context,onNext: onNext)),
       LockModeBean(key: 'remind_' + LOCK_DETECTIVE, level: 51, showNotification: (onNext) => NotificationConfig.instance.showRemindDetective(_model.context)),
       LockModeBean(key: LOCK_DETECTIVE, level: 56, showNotification: (onNext) => NotificationConfig.instance.showUnlockDetective(_model.context,onNext: onNext)),
-      LockModeBean(key: 'remind_' + LOCK_BALL, level: 61, showNotification: (onNext) => NotificationConfig.instance.showRemindBall(_model.context)),
-      LockModeBean(key: LOCK_BALL, level: 66, showNotification: (onNext) => NotificationConfig.instance.showUnlockBall(_model.context,onNext: onNext)),
     ];
 
     _model.lockModeMap = {};

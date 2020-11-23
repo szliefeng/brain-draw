@@ -123,7 +123,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("Помогите людям татуировать"),
     "help_litter_sister" : MessageLookupByLibrary.simpleMessage("Помогите помет сестре"),
     "home_tutorial_step1" : MessageLookupByLibrary.simpleMessage("Здесь вылупится ваш питомец!"),
-    "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("Можно играть в три разных режима"),
+    "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("Может играть в две разные игры"),
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("Давайте приступим к игре!"),
     "iCan" : MessageLookupByLibrary.simpleMessage("Я МОГУ!"),
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("Я могу помочь тебе после рождения"),

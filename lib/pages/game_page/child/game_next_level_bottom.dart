@@ -1,5 +1,4 @@
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_next_level_coin_model.dart';
 import 'package:bestBrain/r.dart';
@@ -221,20 +220,14 @@ class _Bingo extends StatelessWidget {
 class _Share extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<GameModel, bool>(
-      builder: (_, visible, child) => Visibility(
-        visible: visible,
-        child: InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          onTap: () => Provider.of<GameModel>(context, listen: false).onShare(context),
-          child: Image.asset(
-            R.assetsImagesGameShare,
-            width: 111.tws_1_5,
-          ),
-        ),
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () => Provider.of<GameModel>(context, listen: false).onShare(context),
+      child: Image.asset(
+        R.assetsImagesGameShare,
+        width: 111.tws_1_5,
       ),
-      selector: (_, model) => model.gameMode != ballsMode,
     );
   }
 }

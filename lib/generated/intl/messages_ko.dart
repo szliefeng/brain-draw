@@ -162,7 +162,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("사람들의 문신을 도와주세요"),
     "help_litter_sister" : MessageLookupByLibrary.simpleMessage("쓰레기 누나를 도와주세요"),
     "home_tutorial_step1" : MessageLookupByLibrary.simpleMessage("당신의 애완 동물이 여기에서 부화합니다!"),
-    "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("플레이 할 수있는 세 가지 다른 플레이가 있습니다."),
+    "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("두 가지 다른 게임을 할 수 있습니다"),
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("지금 게임을 시작합시다!"),
     "iCan" : MessageLookupByLibrary.simpleMessage("저 할 수 있어요!"),
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("출산 후 도와 드릴 수 있습니다"),

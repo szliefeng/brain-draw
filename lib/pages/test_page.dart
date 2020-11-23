@@ -165,10 +165,6 @@ class _TestPageState extends State<TestPage> {
                     child: Text("showPet"),
                   ),
                   RaisedButton(
-                    onPressed: () => NotificationConfig.instance.showTutorialBall(context),
-                    child: Text("showTutorialBall"),
-                  ),
-                  RaisedButton(
                     onPressed: () => NotificationConfig.instance.showTutorialDetective(context),
                     child: Text("showTutorialDetective"),
                   ),
@@ -197,10 +193,6 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => NotificationConfig.instance.showRemindDetective(context),
                     child: Text("showRemindDetective"),
                   ),
-                  RaisedButton(
-                    onPressed: () => NotificationConfig.instance.showRemindBall(context),
-                    child: Text("showRemindBall"),
-                  ),
                   Divider(),
                   RaisedButton(
                     onPressed: () => NotificationConfig.instance.showUnlockRescuePrincess(context),
@@ -222,15 +214,7 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => NotificationConfig.instance.showUnlockDetective(context),
                     child: Text("showUnlockDetective"),
                   ),
-                  RaisedButton(
-                    onPressed: () => NotificationConfig.instance.showUnlockBall(context),
-                    child: Text("showUnlockBall"),
-                  ),
                   Divider(),
-                  RaisedButton(
-                    onPressed: () => PageConfig.instance.startTestBallsPage(context),
-                    child: Text("球球关卡"),
-                  ),
                   RaisedButton(
                     onPressed: () => PageConfig.instance.startTestDetectivePage(context),
                     child: Text("大侦探关卡"),
@@ -367,8 +351,6 @@ class _TestPageState extends State<TestPage> {
     var data = gameNormalList[index];
     if (data is GameProfileBean) {
       str = data.answer.toString();
-    } else if (data is GameBallsBean) {
-      str = '球球 ${data.levelId}';
     }
 
     return Text(

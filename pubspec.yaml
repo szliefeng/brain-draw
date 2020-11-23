@@ -77,11 +77,10 @@ dependencies:
   flutter_inapp_purchase: ^2.2.0
   share: ^0.6.5+4
   animated_text_kit: ^2.2.0
-  flutter_unity: ^0.2.1+5
   firebase_crashlytics: ^0.2.1+1
   firebase_performance: ^0.4.0+2
   native_color: ^1.0.0
-  flutter_svg: ^0.17.4
+  flutter_svg: ^0.19.2+1
   carousel_slider: ^2.2.1
   assets_audio_player: #^1.0.1
     path: plugins/Flutter-AssetsAudioPlayer
@@ -181,7 +180,6 @@ flutter:
     - assets/images/ic_close.png
     - assets/images/ic_pet_glasses_2.png
     - assets/images/ic_area_not_limit.png
-    - assets/images/ic_notification_unlock_ball.png
     - assets/images/brush_5.png
     - assets/images/home_brain_draw.png
     - assets/images/sign_in_stay_bg.png
@@ -212,10 +210,8 @@ flutter:
     - assets/images/game_share.png
     - assets/images/store_buy.png
     - assets/images/sign_in_7_ban_gift.png
-    - assets/images/home_ball_list_bg.png
     - assets/images/game_top_bar_castle_progress.png
     - assets/images/share_image_bg.png
-    - assets/images/ic_home_ball_title.png
     - assets/images/setting_language_close.png
     - assets/images/game_setting_vibration_off.png
     - assets/images/ic_upgrade_scene.png
@@ -240,7 +236,6 @@ flutter:
     - assets/images/game_setting_bg.png
     - assets/images/brush_unlock_bg.png
     - assets/images/setting_rating.png
-    - assets/images/ball_item_unlock_bg.png
     - assets/images/store_bottom_bg.png
     - assets/images/home_detective_bg.png
     - assets/images/home_ad_bg.png
@@ -254,7 +249,6 @@ flutter:
     - assets/images/ic_notification_unlock_detective.png
     - assets/images/ic_pet_clothes_3.png
     - assets/images/ic_coin_normal_bg.png
-    - assets/images/tab_home_ball_false.png
     - assets/images/reward_label_light.png
     - assets/images/pass_all_ok.png
     - assets/images/setting_vibration.png
@@ -293,7 +287,6 @@ flutter:
     - assets/images/sign_in_7_stay_gift.png
     - assets/images/game_setting_vibration_on.png
     - assets/images/store_light_pic.png
-    - assets/images/tab_home_ball_true.png
     - assets/images/ic_pet_level_progress_bg.png
     - assets/images/ic_upgrade_no_coin_tip_bg.png
     - assets/images/ic_approved.png
@@ -318,7 +311,6 @@ flutter:
     - assets/images/coins_not_enough_bg.png
     - assets/images/scene_5.png
     - assets/images/ic_scene_lock_scene.png
-    - assets/images/tutorial_ball.png
     - assets/images/brush_8.png
     - assets/images/home_top_bar_signin.png
     - assets/images/store_coin_pic.png
@@ -359,7 +351,6 @@ flutter:
     - assets/images/scene_3.png
     - assets/images/reward_light.png
     - assets/images/game_setting_music_on.png
-    - assets/images/ic_notification_remind_ball.png
     - assets/images/hand_left.png
     - assets/images/brush_video_pic.png
     - assets/images/home_ball_list_go_bg.png
@@ -394,7 +385,6 @@ flutter:
     - assets/images/coins_not_enough_close.png
     - assets/images/store_ad_not_loading_bg.png
     - assets/images/tutorial_story.png
-    - assets/images/home_ball_bg.png
     - assets/images/scene_1.png
     - assets/images/game_area_off_pic.png
     - assets/images/skip_button.png

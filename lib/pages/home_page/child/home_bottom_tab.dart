@@ -15,7 +15,7 @@ import 'package:bestBrain/utils/tablet_size_extension.dart';
 class HomeBottomTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    var offsetWidth = (MediaQueryData.fromWindow(window).size.width - (72.w * 4)) / 5;
+    var offsetWidth = (MediaQueryData.fromWindow(window).size.width - (72.w * 3)) / 5;
 
     return HomePetSlideAnim(
       tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, 1)),
@@ -36,18 +36,13 @@ class HomeBottomTab extends StatelessWidget {
                       child: _TabDetective(),
                       onLockTap: () => Provider.of<HomeModel>(context, listen: false).logic.onLockDetective(),
                     ),
-                    _TabLockStatus(
-                      lockKey: LOCK_BALL,
-                      child: _TabBall(),
-                      onLockTap: () => Provider.of<HomeModel>(context, listen: false).logic.onLockBall(),
-                    ),
                   ],
                 ),
                 Positioned(
                   right: offsetWidth,
                   child: Container(
                     key: Provider.of<HomeModel>(context, listen: false).groupTabKey,
-                    width: 72.w * 3 + offsetWidth * 2,
+                    width: 72.w * 2 + offsetWidth * 2,
                     height: 69.w,
                   ),
                 ),
@@ -125,20 +120,6 @@ class _TabDetective extends StatelessWidget {
         page: PAGE_DETECTIVE,
       ),
       selector: (_, model) => model.page == PAGE_DETECTIVE,
-    );
-  }
-}
-
-class _TabBall extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Selector<HomeModel, bool>(
-      builder: (_, selected, child) => _TabItem(
-        image: selected ? R.assetsImagesTabHomeBallTrue : R.assetsImagesTabHomeBallFalse,
-        text: S.of(context).ball,
-        page: PAGE_BALL,
-      ),
-      selector: (_, model) => model.page == PAGE_BALL,
     );
   }
 }

@@ -161,7 +161,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("Ayuda a la gente a tatuarse"),
     "help_litter_sister" : MessageLookupByLibrary.simpleMessage("Ayuda a la hermana de la camada"),
     "home_tutorial_step1" : MessageLookupByLibrary.simpleMessage("¡Tu mascota nacerá aquí!"),
-    "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("Hay tres juegos diferentes que se pueden jugar"),
+    "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("Puede jugar dos juegos diferentes"),
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("¡Empecemos ahora al juego!"),
     "iCan" : MessageLookupByLibrary.simpleMessage("¡PUEDO!"),
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("Puedo ayudarte después del nacimiento"),

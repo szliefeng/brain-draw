@@ -40,9 +40,6 @@ class LevelListLogic {
       FeedbackUtil.click();
 
       int gameMode = normalMode;
-      if (gameNormalList[index] is GameBallsBean) {
-        gameMode = ballsMode;
-      }
 
       umengEvent(name: "play_game_mode", map: {"normal": "normal", "type": "Home"});
 

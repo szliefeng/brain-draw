@@ -14,7 +14,6 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_unity/flutter_unity.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class SplashPage extends StatefulWidget {
@@ -95,10 +94,6 @@ class _SplashPageState extends State<SplashPage> {
                     )
                   ],
                 ),
-              ),
-              Opacity(
-                opacity: 0,
-                child: UnityView(),
               ),
             ],
           ),

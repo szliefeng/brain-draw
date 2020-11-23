@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -167,14 +165,10 @@ class _GameTopBarSetting extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () {
-        var bgBlur = true;
-
-        if (Platform.isIOS) bgBlur = model.gameMode != ballsMode;
-
         showGameSettingDialog(context, level: model.gameMode == normalMode ? model.customsPass : null,
             exitGameCall: () {
           model.onTopBack();
-        }, bgBlur: bgBlur);
+        }, bgBlur: true);
       },
       child: Padding(
         padding: EdgeInsets.only(left: 16.w),

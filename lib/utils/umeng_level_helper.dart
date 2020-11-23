@@ -15,8 +15,6 @@ class UmengLevelHelper {
       var tag;
       if(gameBean is GameProfileBean){
         tag = gameBean.answer[0];
-      }else if(gameBean is GameBallsBean){
-        tag = 'Ball_${gameBean.levelId}';
       }
       if(tag != null) sb.write("${i + 1},${tag},${await TranslationHelper.translationAnswer(context, tag)}\n");
 //      sb.write("${gameBean.umentTag},${await TranslationHelper.translation(context, gameBean.answer[0])}_${i + 1}\n");

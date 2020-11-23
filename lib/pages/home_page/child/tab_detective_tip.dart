@@ -28,7 +28,7 @@ class _TabDetectiveTip extends StatelessWidget {
         width: 180.w,
         height: 68.w,
         decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(R.assetsImagesIcTabDetectiveTip)),
+          image: DecorationImage(image: AssetImage(R.assetsImagesIcTabBallTip)),
         ),
         alignment: Alignment(0, -0.3),
         padding: EdgeInsets.symmetric(horizontal: 10.w),

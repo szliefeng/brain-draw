@@ -2085,10 +2085,10 @@ class S {
     );
   }
 
-  /// `There are three different play can play`
+  /// `Can play two different games`
   String get home_tutorial_step2 {
     return Intl.message(
-      'There are three different play can play',
+      'Can play two different games',
       name: 'home_tutorial_step2',
       desc: '',
       args: [],

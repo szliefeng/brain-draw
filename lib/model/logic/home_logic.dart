@@ -59,11 +59,6 @@ class HomeLogic {
           _exitPetEdit();
           _model.refresh();
           break;
-        case EVENT_HOME_BALL:
-          _model.page = PAGE_BALL;
-          _exitPetEdit();
-          _model.refresh();
-          break;
         case EVENT_HOME_DETECTIVE:
           _model.page = PAGE_DETECTIVE;
           _exitPetEdit();
@@ -114,7 +109,6 @@ class HomeLogic {
     if (_model.isPetEditPage) return;
 
     _model.tabDetectiveTipController?.reverse();
-    _model.tabBallTipController?.reverse();
     _model.homePetModel.logic.reverseUpgradeTip();
 
     _enterPetEdit();
@@ -222,19 +216,6 @@ class HomeLogic {
     }
 
     _model.tabDetectiveTipController?.forward();
-    _model.tabBallTipController?.reverse();
-
-    _delayCancelTip();
-  }
-
-  void onLockBall() {
-    if (!_model.showTabBalTip) {
-      _model.showTabBalTip = true;
-      _model.refresh();
-    }
-
-    _model.tabBallTipController?.forward();
-    _model.tabDetectiveTipController?.reverse();
 
     _delayCancelTip();
   }
@@ -244,16 +225,10 @@ class HomeLogic {
     _model.refresh();
   }
 
-  void hideTabBallTip() {
-    _model.showTabBalTip = false;
-    _model.refresh();
-  }
-
   void _delayCancelTip() {
     _tabTipTimer?.cancel();
     _tabTipTimer = Timer(const Duration(seconds: 3), () {
       _model.tabDetectiveTipController?.reverse();
-      _model.tabBallTipController?.reverse();
     });
   }
 

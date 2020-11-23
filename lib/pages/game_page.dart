@@ -147,14 +147,9 @@ class _BrainDrawMainWidget extends StatelessWidget {
         )
       ],
     );
-    return Selector<GameModel, Tuple2>(
-      selector: (context, model) => Tuple2(model.normalLevelModel.isShowTutorial, model.gameMode),
-      builder: (context, tuple, child) {
-        bool isShowTutorial = tuple.item1;
-        int gameMode = tuple.item2;
-
-        bool isShowPaintBoard = gameMode != ballsMode;
-
+    return Selector<GameModel, bool>(
+      selector: (context, model) => model.normalLevelModel.isShowTutorial,
+      builder: (context, isShowTutorial, child) {
         return GamePen(
           child: Stack(
             fit: StackFit.expand,
@@ -167,7 +162,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
               ),
               if (isShowTutorial) operateWidget,
               if (isShowTutorial) Overlay(key: LevelShowDialogHelper.overlayKey),
-              if (isShowPaintBoard) PaintBoard(),
+              PaintBoard(),
               if (!isShowTutorial) operateWidget,
               Positioned(
                 bottom: 23.w + 79.w + (Device.get().isTablet ? 100 : 50).toDouble(),

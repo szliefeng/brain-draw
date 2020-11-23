@@ -95,32 +95,6 @@ class GameHelper {
     }
   }
 
-  static void saveBallCustomsPass({String key, int pass}) async {
-    var sp = await SpUtil.instance;
-    var customsPass;
-    var defaultPasss = sp.get(key) ?? 0;
-
-    if (pass != null) {
-      customsPass = pass + 1;
-      if (pass == defaultPasss) {
-        sp.putInt(key, customsPass);
-      }
-    } else {
-      customsPass = defaultPasss + 1;
-      sp.putInt(key, customsPass);
-    }
-
-    if (!await AdjustHelper.onlyOnceSp("ball_level:$pass")) {
-      umengEvent(name: "ball_pass_level", label: "$pass");
-      AdjustHelper.setOnlyOnceSp("ball_level:$pass");
-    }
-
-    if (customsPass >= gameBallList.length && !await AdjustHelper.onlyOnceSp("ball_pass_all")) {
-      umengEvent(name: "have_customs_clearance", label: "ballMode");
-      AdjustHelper.setOnlyOnceSp("ball_pass_all");
-    }
-  }
-
   static void showAddLight(BuildContext context, VoidCallback onNext, {int count = 2}) {
     OverlayEntry addLightOverlayEntry;
 
@@ -143,7 +117,7 @@ class GameHelper {
 
   static String lightAnimationName(int hintCount, int storyMode) {
     var animationName;
-    if (hintCount == 3 || (hintCount == 2 && storyMode == ballsMode)) {
+    if (hintCount == 3) {
       animationName = "static";
     } else if (hintCount == 2) {
       animationName = "light bulb";

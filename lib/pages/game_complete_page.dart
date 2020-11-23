@@ -123,8 +123,6 @@ class GameCompletePage extends StatelessWidget {
                                     onNext: () async {
                                       if(gameModel == normalMode){
                                         umengEvent(name: "play_game_mode", map: {"mode": "normal", "type": "GameComplete"});
-                                      }else if(gameModel == ballsMode){
-                                        umengEvent(name: "play_game_mode", map: {"mode": "ball", "type": "GameComplete"});
                                       }
                                       PageConfig.instance.startGamePage(context, gameMode: gameModel, replace: true, selectLevel: 0);
                                     },

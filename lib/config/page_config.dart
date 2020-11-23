@@ -86,10 +86,6 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.brushList}');
   }
 
-  Future startTestBallsPage(BuildContext context) {
-    return Application.router.navigateTo(context, '${Routes.testBalls}');
-  }
-
   Future startDetectivePage(BuildContext context, {@required int level}) {
     return Application.router.navigateTo(context, '${Routes.detective}?level=$level');
   }
@@ -151,11 +147,6 @@ class PageConfig {
   void popToHomeMainLineStory(BuildContext context, {int index = 0}) {
     popToHome(context);
     eventBus.fire(HomeEvent(EVENT_HOME_MAIN_LINE_STORY, data: index));
-  }
-
-  void popToHomeBall(BuildContext context) {
-    popToHome(context);
-    eventBus.fire(HomeEvent(EVENT_HOME_BALL));
   }
 
   void popToHomeDetective(BuildContext context) {
