@@ -16,6 +16,13 @@ import 'package:tuple/tuple.dart';
 import 'pet_anim_controller.dart';
 
 class GameTopCartoon extends StatelessWidget {
+
+  const GameTopCartoon({this.getBrandIndex, this.isGamePage = false});
+
+  final GetBrandIndex getBrandIndex;
+
+  final bool isGamePage;
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -24,7 +31,7 @@ class GameTopCartoon extends StatelessWidget {
           if (isComplete != true) {
             return SizedBox.shrink();
           } else {
-            return _Pet();
+            return _Pet(getBrandIndex: getBrandIndex, isGamePage: isGamePage,);
           }
         },
         selector: (_, model) => model.isComplete,
@@ -34,10 +41,15 @@ class GameTopCartoon extends StatelessWidget {
 }
 
 class _Pet extends StatelessWidget {
+
+  const _Pet({this.getBrandIndex, this.isGamePage = false});
+
+  final GetBrandIndex getBrandIndex;
+
+  final bool isGamePage;
+
   @override
   Widget build(BuildContext context) {
-    final model = Provider.of<GameModel>(context, listen: false);
-
     return Transform.translate(
       offset: Offset(-40.w, 0.w),
       child: Transform.rotate(
@@ -59,20 +71,13 @@ class _Pet extends StatelessWidget {
                     child: PetAnimWidget(
                       controller: PetDuckAnimController(
                         Provider.of<PetModel>(context, listen: false),
-                        getBrandIndex: () {
-                          var index = 0;
-                          if (model.isGameStatusCorrect || model.gameProfile == null) {
-                            index = 0;
-                          } else {
-                            index = model.gameProfile.isScopeDetection ? 3 : 2;
-                          }
-                          return index;
-                        },
+                        getBrandIndex: getBrandIndex ?? null,
                       ),
                     ),
                   ),
                 ),
               ),
+              if(isGamePage)
               Align(
                 alignment: Alignment.topRight,
                 child: Selector<GameModel, bool>(

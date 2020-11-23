@@ -126,7 +126,16 @@ class _BrainDrawMainWidget extends StatelessWidget {
         ),
         Align(
           alignment: Alignment.topLeft,
-          child: GameTopCartoon(),
+          child: GameTopCartoon(getBrandIndex: (){
+            final model = Provider.of<GameModel>(context, listen: false);
+            var index = 0;
+            if (model.isGameStatusCorrect || model.gameProfile == null) {
+              index = 0;
+            } else {
+              index = model.gameProfile.isScopeDetection ? 3 : 2;
+            }
+            return index;
+          }, isGamePage: true,),
         ),
         Positioned(left: 45.w, right: MediaQuery.of(context).size.width / 4, top: 65.w, child: SafeArea(child: GameCartoonWidget())),
         Align(

@@ -19,7 +19,7 @@ class _Top1 extends StatelessWidget {
       children: <Widget>[
         Align(
           alignment: Alignment.topLeft,
-          child: GameTopCartoon(),
+          child: GameTopCartoon(isGamePage: false),
         ),
         Positioned(
           right: 16.w,

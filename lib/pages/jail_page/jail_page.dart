@@ -27,7 +27,7 @@ class JailPage extends StatelessWidget {
                     JailPeople(),
                     Align(
                       alignment: Alignment.topLeft,
-                      child: GameTopCartoon(),
+                      child: GameTopCartoon(isGamePage: false,),
                     ),
                     JailTop(),
                     Align(
