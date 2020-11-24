@@ -3,6 +3,7 @@ import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_clothes_tip.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_edit.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/scene_upgrade_tip.dart';
 import 'package:flutter/material.dart';
@@ -59,6 +60,7 @@ class HomePetLeftContent extends StatelessWidget {
           ),
         ),
         SceneUpgradeTip(),
+        PetClothesTip(),
       ],
     );
   }

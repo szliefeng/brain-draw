@@ -23,11 +23,17 @@ class _SceneUpgradeTip extends StatelessWidget {
     var widget;
     var offset;
     if (model.petSceneUpgradeTip == PetSceneUpgradeTip.noCoin) {
-      widget = _NoTip();
+      widget = _NoTip(tip: S.of(context).not_enough_gold);
       offset = Offset(35.w, -37.w);
     } else if (model.petSceneUpgradeTip == PetSceneUpgradeTip.fullLevel) {
       widget = _FullLevel();
       offset = Offset(38.w, -27.w);
+    }else if(model.petSceneUpgradeTip == PetSceneUpgradeTip.noComplete) {
+      widget = _NoTip(tip: "Please let the pet be born first, pass 6 levels");
+      offset = Offset(35.w, -37.w);
+    }else if(model.petSceneUpgradeTip == PetSceneUpgradeTip.upgradeGuide){
+      widget = _NoTip(tip: "The background can be upgraded here");
+      offset = Offset(35.w, -37.w);
     }
 
     return Transform.translate(
@@ -43,6 +49,10 @@ class _SceneUpgradeTip extends StatelessWidget {
 }
 
 class _NoTip extends StatelessWidget {
+  const _NoTip({this.tip});
+
+  final String tip;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -54,7 +64,7 @@ class _NoTip extends StatelessWidget {
       alignment: Alignment(0, -0.3),
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: Text(
-        S.of(context).not_enough_gold,
+        tip,
         style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
         textAlign: TextAlign.center,
       ),

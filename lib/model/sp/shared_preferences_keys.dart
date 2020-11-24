@@ -80,4 +80,20 @@ class SharedPreferencesKeys {
   static String isShowSignIn = 'isShowSignIn';
 
   static String sceneLevel = 'sceneLevel';
+
+  static String petRewardLevelListPopTime = "petRewardLevelListPopTime";
+
+  static String petRewardPassLevelCount = "petRewardPassLevelCount";
+
+  static String petRewardListCount = "petRewardListCount";
+
+  static String petRewardPassCount = "petRewardPassCount";
+
+  static String petRewardPopTime = "petRewardPopTime";
+
+  static String petFirstInit = "petFirstInit";
+
+  static String showUpgradeGuide = "showUpgradeGuide";
+
+  static String showClothesGuide = "showClothesGuide";
 }

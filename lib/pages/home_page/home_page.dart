@@ -7,6 +7,7 @@ import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
 import 'package:bestBrain/model/sound/bgm_mixin.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -35,6 +36,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
 
     _homeModel = Provider.of<HomeModel>(context, listen: false)..setPetEditController(_controller);
+    Provider.of<PetRewardedLevelModel>(context,listen: false).initData();
   }
 
   @override

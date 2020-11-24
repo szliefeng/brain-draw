@@ -1,7 +1,11 @@
 import 'dart:async';
 
 import 'package:bestBrain/model/provider/home_pet_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 
 class HomePetLogic {
   HomePetModel _model;
@@ -26,26 +30,61 @@ class HomePetLogic {
     }
   }
 
+  void onNoComplete() {
+    _showUpgradeTip(PetSceneUpgradeTip.noComplete);
+  }
+
   void onSceneMax() {
     _showUpgradeTip(PetSceneUpgradeTip.fullLevel);
+  }
+
+  Future showPetGuide() async {
+    debugPrint("showPetGuide");
+    var spUtil = await SpUtil.instance;
+    if (!(spUtil.getBool(SharedPreferencesKeys.showUpgradeGuide) ?? false)) {
+      spUtil.putBool(SharedPreferencesKeys.showUpgradeGuide, true);
+      _showUpgradeTip(PetSceneUpgradeTip.upgradeGuide, isGuide: true);
+    } else if (!(spUtil.getBool(SharedPreferencesKeys.showClothesGuide) ?? false)) {
+      _showClothesTip();
+    }
   }
 
   void onPetEdit() {
     _model.homeModel.logic.onEnterPetEdit();
   }
 
-  void _showUpgradeTip(PetSceneUpgradeTip tip) {
+  void _showUpgradeTip(PetSceneUpgradeTip tip, {bool isGuide = false}) {
+    if(_model.showUpgradeTip || _model.showClothesTip) return;
+
     if (!_model.showUpgradeTip) {
       _model.showUpgradeTip = true;
       _model.petSceneUpgradeTip = tip;
       _model.refresh();
     }
-
-    _delayCancelTip();
+    if (isGuide) {
+      _delayCancelTip(status: 1, time: 5, onDismiss: (){
+        _showClothesTip();
+      });
+    } else {
+      _delayCancelTip(status: 1);
+    }
   }
 
-  void reverseUpgradeTip(){
+  void _showClothesTip() async {
+    var spUtil = await SpUtil.instance;
+    spUtil.putBool(SharedPreferencesKeys.showClothesGuide, true);
+
+    if (!_model.showClothesTip) {
+      _model.showClothesTip = true;
+      _model.refresh();
+    }
+
+    _delayCancelTip(status: 2, time: 5);
+  }
+
+  void reverseTip() {
     _model.upgradeTipController?.reverse();
+    _model.clothesTipController?.reverse();
   }
 
   void hideUpgradeTip() {
@@ -53,15 +92,25 @@ class HomePetLogic {
     _model.refresh();
   }
 
-  void _delayCancelTip() {
+  void hideClothesTip() {
+    _model.showClothesTip = false;
+    _model.refresh();
+  }
+
+  void _delayCancelTip({int status, int time = 3, VoidCallback onDismiss}) {
     _tipTimer?.cancel();
-    _tipTimer = Timer(const Duration(seconds: 3), () {
-      _model.upgradeTipController?.reverse();
+    _tipTimer = Timer(Duration(seconds: time), () {
+      if (status == 1) {
+        _model.upgradeTipController?.reverse();
+      } else if (status == 2) {
+        _model.clothesTipController?.reverse();
+      }
+      onDismiss?.call();
     });
   }
 
   void upgradeFinish() {
-    if(!_model.isUpgrade) return;
+    if (!_model.isUpgrade) return;
 
     _model.isUpgrade = false;
     _model.refresh();

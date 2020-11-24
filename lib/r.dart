@@ -475,6 +475,8 @@ class R {
   static final String assetsImagesScene3 = 'assets/images/scene_3.png';
   /// ![](http://127.0.0.1:1060/assets/images/reward_light.png)
   static final String assetsImagesRewardLight = 'assets/images/reward_light.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_clothes_tip_bg.png)
+  static final String assetsImagesIcClothesTipBg = 'assets/images/ic_clothes_tip_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_setting_music_on.png)
   static final String assetsImagesGameSettingMusicOn = 'assets/images/game_setting_music_on.png';
   /// ![](http://127.0.0.1:1060/assets/images/hand_left.png)

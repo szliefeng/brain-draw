@@ -109,7 +109,7 @@ class HomeLogic {
     if (_model.isPetEditPage) return;
 
     _model.tabDetectiveTipController?.reverse();
-    _model.homePetModel.logic.reverseUpgradeTip();
+    _model.homePetModel.logic.reverseTip();
 
     _enterPetEdit();
     _model.refresh();
@@ -145,9 +145,10 @@ class HomeLogic {
     switch (page) {
       case PAGE_PET:
         playWave();
+        _model.homePetModel.logic.showPetGuide();
         break;
     }
-    _model.homePetModel.logic.upgradeFinish();
+    _model.homePetModel.logic..upgradeFinish()..reverseTip();
 
     _model.page = page;
     _model.refresh();

@@ -7,6 +7,8 @@ import 'package:provider/provider.dart';
 enum PetSceneUpgradeTip {
   noCoin,
   fullLevel,
+  noComplete,
+  upgradeGuide,
 }
 
 class HomePetModel with ChangeNotifier {
@@ -23,6 +25,10 @@ class HomePetModel with ChangeNotifier {
   PetSceneUpgradeTip petSceneUpgradeTip;
 
   AnimationController upgradeTipController;
+
+  AnimationController clothesTipController;
+
+  bool showClothesTip = false;
 
   ///是否升级完的标志
   bool isUpgrade = false;
@@ -41,6 +47,10 @@ class HomePetModel with ChangeNotifier {
 
   void setUpgradeTipController(AnimationController controller) {
     this.upgradeTipController = controller;
+  }
+
+  void setClothesTipController(AnimationController controller) {
+    this.clothesTipController = controller;
   }
 
   void refresh() {

@@ -1,6 +1,8 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
@@ -56,18 +58,29 @@ class __PetLevelProgressState extends State<_PetLevelProgress> with SingleTicker
         )
         .animate(_controller);
 
-    _controller.forward();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _startAnimation();
+    });
   }
 
   @override
   void didPopNext() {
-    _controller?.forward(from: 0);
+    _startAnimation();
   }
 
   @override
   void dispose() {
     _controller?.dispose();
     super.dispose();
+  }
+
+  Future _startAnimation() async {
+    var spUtil = await SpUtil.instance;
+    var upgradeGuide = spUtil.getBool(SharedPreferencesKeys.showUpgradeGuide) ?? false;
+    var clothesGuide = spUtil.getBool(SharedPreferencesKeys.showClothesGuide) ?? false;
+    if (upgradeGuide && clothesGuide) {
+      _controller?.forward(from: 0);
+    }
   }
 
   @override
