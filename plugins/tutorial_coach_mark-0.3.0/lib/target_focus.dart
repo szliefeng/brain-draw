@@ -10,6 +10,7 @@ class TargetFocus {
   final List<ContentTarget> contents;
   final ShapeLightFocus shape;
   final bool fullScreenTap;
+  final double radius;
 
   TargetFocus({
     this.identify,
@@ -18,6 +19,7 @@ class TargetFocus {
     this.contents,
     this.shape,
     this.fullScreenTap = false,
+    this.radius = 15
   }) : assert(keyTarget != null || targetPosition != null);
 
   @override

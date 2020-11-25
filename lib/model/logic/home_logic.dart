@@ -5,15 +5,20 @@ import 'package:bestBrain/dialog/setting_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/event/event_bus.dart';
 import 'package:bestBrain/model/event/home_event.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_tutorial_step1.dart';
 import 'package:bestBrain/pages/home_page/child/home_tutorial_step2.dart';
 import 'package:bestBrain/pages/home_page/child/home_tutorial_step3.dart';
+import 'package:bestBrain/pages/home_page/child/story_tutorial.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/time_util.dart';
+import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/animated_focus_light.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
@@ -71,6 +76,8 @@ class HomeLogic {
   Future autoTask() async {
     //如果显示了教程 就不进行后面的弹框操作了
     if (await showHomeTutorial()) return;
+
+    if (await showStoryTutorial()) return;
 
     if (await checkSignInToday()) await PageConfig.instance.startSignInPage(_model.context);
   }
@@ -185,6 +192,7 @@ class HomeLogic {
       TargetFocus(
         keyTarget: _model.groupTabKey,
         shape: ShapeLightFocus.RRect,
+        radius: 20,
         fullScreenTap: true,
         contents: [
           ContentTarget(child: HomeTutorialStep2()),
@@ -202,6 +210,61 @@ class HomeLogic {
     }, finish: () async {
       umengEvent(name: 'home_tutorial_complete');
       sp.putBool(SharedPreferencesKeys.homeTutorial, true);
+
+      completer.complete(true);
+    })
+      ..show();
+
+    return completer.future;
+  }
+
+  Future<bool> showStoryTutorial({bool test = false}) async {
+    var completer = Completer<bool>();
+
+    var sp = await SpUtil.instance;
+    if (!test) {
+      var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
+      var customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+      if (storyTutorial || customsPass < 8) return false;
+
+      umengEvent(name: 'show_story_tutorial');
+    }
+    Provider.of<StoryListModel>(_model.context, listen: false).scrollToIndex(0);
+
+    TutorialCoachMark(_model.context, opacityShadow: 0.76, paddingFocus: 0, targets: [
+      TargetFocus(
+        keyTarget: _model.mainTabKey,
+        fullScreenTap: true,
+        contents: [
+          ContentTarget(child: StoryTutorialStep1()),
+        ],
+      ),
+      TargetFocus(
+        keyTarget: _model.storyTabKey,
+        identify: 2,
+        fullScreenTap: true,
+        contents: [
+          ContentTarget(child: StoryTutorialStep2()),
+        ],
+      ),
+      TargetFocus(
+        keyTarget: _model.currentStoryKey,
+        identify: 3,
+        fullScreenTap: true,
+        shape: ShapeLightFocus.RRect,
+        radius: 20,
+        contents: [
+          ContentTarget(child: StoryTutorialStep3()),
+        ],
+      ),
+    ], clickTarget: (target) {
+      if (target.identify == 2) {
+        _model.homeMainLineListModel.logic.updatePage(1);
+      }
+      if (target.identify == 3) PageConfig.instance.startGamePage(_model.context, selectLevel: 0, gameMode: storyMode);
+    }, finish: () async {
+      umengEvent(name: 'story_tutorial_complete');
+      sp.putBool(SharedPreferencesKeys.storyTutorial, true);
 
       completer.complete(true);
     })

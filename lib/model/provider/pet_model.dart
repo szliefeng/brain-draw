@@ -28,6 +28,13 @@ class PetModel with ChangeNotifier {
 
   int level = 0;
 
+  ///说话的
+  int speakSentence = 0;
+
+  List<String> speaks;
+
+  String get speak => speaks[speakSentence % speaks.length];
+
   PetModel() {
     logic = PetLogic(this);
   }
@@ -39,6 +46,7 @@ class PetModel with ChangeNotifier {
       this.globalModel = Provider.of<GlobalModel>(context, listen: false);
 
       logic.getPetDecorationStyleList();
+      logic.initSpeaks();
 
       logic.initUnlockIdMap();
       logic.initSelectDecorationMap();

@@ -4,6 +4,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -76,6 +77,15 @@ class GameLevelTitleModel extends ChangeNotifier {
       }
     }
     _clearPaintBoard();
+    notifyListeners();
+
+    _delayHideLevelTip();
+  }
+
+  void showSpeak(){
+    final petModel = Provider.of<PetModel>(context,listen: false);
+    petModel.logic.changeSpeak();
+    currentTipText = petModel.speak;
     notifyListeners();
 
     _delayHideLevelTip();

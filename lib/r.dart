@@ -11,6 +11,8 @@ class R {
   static final String assetsImagesIcTabDetectiveTip = 'assets/images/ic_tab_detective_tip.png';
   /// ![](http://127.0.0.1:1060/assets/images/tab_home_egg_false.png)
   static final String assetsImagesTabHomeEggFalse = 'assets/images/tab_home_egg_false.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_pet_speak_bg.png)
+  static final String assetsImagesIcPetSpeakBg = 'assets/images/ic_pet_speak_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_notification_no.png)
   static final String assetsImagesIcNotificationNo = 'assets/images/ic_notification_no.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_egg_split.png)
@@ -93,6 +95,8 @@ class R {
   static final String assetsImagesTaskCard = 'assets/images/task_card.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_white_light.png)
   static final String assetsImagesSignInWhiteLight = 'assets/images/sign_in_white_light.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_story_tutorial_hand_1.png)
+  static final String assetsImagesIcStoryTutorialHand1 = 'assets/images/ic_story_tutorial_hand_1.png';
   /// ![](http://127.0.0.1:1060/assets/images/story_item_lock_bg.png)
   static final String assetsImagesStoryItemLockBg = 'assets/images/story_item_lock_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_hat_10.png)
@@ -127,10 +131,14 @@ class R {
   static final String assetsImagesIcPetGlasses3 = 'assets/images/ic_pet_glasses_3.png';
   /// ![](http://127.0.0.1:1060/assets/images/tutorial_feature.png)
   static final String assetsImagesTutorialFeature = 'assets/images/tutorial_feature.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_story_tutorial_hand_3.png)
+  static final String assetsImagesIcStoryTutorialHand3 = 'assets/images/ic_story_tutorial_hand_3.png';
   /// ![](http://127.0.0.1:1060/assets/images/tab_home_main_line_false.png)
   static final String assetsImagesTabHomeMainLineFalse = 'assets/images/tab_home_main_line_false.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_close.png)
   static final String assetsImagesIcClose = 'assets/images/ic_close.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_story_tutorial_hand_2.png)
+  static final String assetsImagesIcStoryTutorialHand2 = 'assets/images/ic_story_tutorial_hand_2.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_glasses_2.png)
   static final String assetsImagesIcPetGlasses2 = 'assets/images/ic_pet_glasses_2.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_area_not_limit.png)

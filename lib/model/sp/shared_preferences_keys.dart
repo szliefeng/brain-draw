@@ -96,4 +96,6 @@ class SharedPreferencesKeys {
   static String showUpgradeGuide = "showUpgradeGuide";
 
   static String showClothesGuide = "showClothesGuide";
+
+  static String storyTutorial = "storyTutorial";
 }

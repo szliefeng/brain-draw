@@ -52,6 +52,23 @@ class PetLogic {
     ];
   }
 
+  void initSpeaks(){
+    _model.speaks = [
+      "帮我装扮下，可以吗？",
+      "我要美美哒。",
+      "哼，你去看看我窝。",
+      "我可爱吗？",
+    ];
+  }
+
+  void changeSpeak(){
+    if(_model.speakSentence % _model.speaks.length == 0){
+      _model.speaks.shuffle();
+    }
+    _model.speakSentence ++;
+    _model.refresh();
+  }
+
   void initSelectDecorationMap() {
     _model.selectDecorationMap = {};
     _model.list.forEach((style) => _model.selectDecorationMap.putIfAbsent(style.id, () => style.defDecoration));

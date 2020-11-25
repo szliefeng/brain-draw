@@ -1,8 +1,6 @@
 import 'dart:async';
 
-import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:flutter/material.dart';
 
 class GameDrawTipModel extends ChangeNotifier {

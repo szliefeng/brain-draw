@@ -43,9 +43,9 @@ class LightPaintRect extends CustomPainter {
 
     double h = maxSise * (1 - progress) + target.size.height + offset;
 
-    var radius = max(w, h) / 2;
-    w += radius / 8;
-    x -= radius / 16;
+    var interval = max(w, h) / 2;
+    w += interval / 8;
+    x -= interval / 16;
 
     RRect rrect = RRect.fromRectAndRadius(Rect.fromLTWH(x, y, w, h), Radius.circular(radius));
     canvas.drawRRect(rrect, _paintFocus);

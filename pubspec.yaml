@@ -92,6 +92,7 @@ dependencies:
     git:
       url: https://bitbucket.org/xsw1997/flutterinappreview.git
       ref: 0.0.1
+  supercharged: ^1.11.1
 
 dev_dependencies:
   flutter_test:
@@ -118,6 +119,7 @@ flutter:
     - assets/images/tab_home_egg_true.png
     - assets/images/ic_tab_detective_tip.png
     - assets/images/tab_home_egg_false.png
+    - assets/images/ic_pet_speak_bg.png
     - assets/images/ic_notification_no.png
     - assets/images/pet_egg_split.png
     - assets/images/brush_equipment_pic.png
@@ -159,6 +161,7 @@ flutter:
     - assets/images/brush_lock_dialog_ok.png
     - assets/images/task_card.png
     - assets/images/sign_in_white_light.png
+    - assets/images/ic_story_tutorial_hand_1.png
     - assets/images/story_item_lock_bg.png
     - assets/images/ic_pet_hat_10.png
     - assets/images/brush_6.png
@@ -176,8 +179,10 @@ flutter:
     - assets/images/brush_4.png
     - assets/images/ic_pet_glasses_3.png
     - assets/images/tutorial_feature.png
+    - assets/images/ic_story_tutorial_hand_3.png
     - assets/images/tab_home_main_line_false.png
     - assets/images/ic_close.png
+    - assets/images/ic_story_tutorial_hand_2.png
     - assets/images/ic_pet_glasses_2.png
     - assets/images/ic_area_not_limit.png
     - assets/images/brush_5.png

@@ -41,6 +41,10 @@ class HomeModel extends ChangeNotifier {
   GlobalKey groupTabKey = GlobalKey();
   GlobalKey currentItemKey = GlobalKey();
 
+  GlobalKey mainTabKey = GlobalKey();
+  GlobalKey storyTabKey = GlobalKey();
+  GlobalKey currentStoryKey = GlobalKey();
+
   bool showTabDetectiveTip = false;
   bool showTabBalTip = false;
 

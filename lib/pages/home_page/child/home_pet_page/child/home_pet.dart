@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
@@ -43,7 +44,10 @@ class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: () => _controller?.playWave(),
+      onTap: () {
+        _controller?.playWave();
+        Provider.of<HomePetModel>(context,listen: false).logic.showSpeak();
+      },
       child: Container(
         width: 360.tws_1_5,
         height: 360.tws_1_5,

@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_speak_tip.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_egg.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_level_progress.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
@@ -64,6 +65,8 @@ class _PetOrEgg extends StatelessWidget {
                   ),
                 ),
               ),
+            if(isComplete)
+              HomePetSpeakTip(),
           ],
         );
       },

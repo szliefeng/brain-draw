@@ -2,6 +2,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -77,14 +78,16 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
                     itemCount: gameStoryList.length,
                     physics: ClampingScrollPhysics(),
                     controller: _controller,
-                    padding: EdgeInsets.only(top: 10.w, left: 29.w, right: 29.w, bottom: 30.w),
+                    padding: EdgeInsets.only(left: 29.w, right: 29.w, bottom: 30.w),
                     itemBuilder: (context, index) => InkWell(
                         splashColor: Colors.transparent,
                         highlightColor: Colors.transparent,
                         onTap: () {
                           Provider.of<StoryListModel>(context, listen: false).clickStoryItem(index);
                         },
-                        child: StoryItem(index)),
+                        child: index == 0
+                            ? StoryItem(index, key: Provider.of<HomeModel>(context, listen: false).currentStoryKey)
+                            : StoryItem(index)),
                   ),
                 ),
               ),
@@ -101,14 +104,14 @@ const String _storyPath =
 class StoryItem extends StatelessWidget {
   final int index;
 
-  const StoryItem(this.index);
+  const StoryItem(this.index, {Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<StoryListModel>(context, listen: false);
 
     return Padding(
-      padding: EdgeInsets.only(bottom: 50.w),
+      padding: EdgeInsets.only(top: 25.w, bottom: 25.w),
       child: AspectRatio(
         aspectRatio: 297 / 280,
         child: Stack(

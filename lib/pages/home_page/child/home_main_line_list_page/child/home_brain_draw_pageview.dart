@@ -1,5 +1,6 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -83,7 +84,7 @@ class HomeCenterBarView extends StatelessWidget {
       children: <Widget>[
         _HomeTopBarWidget(S.of(context).level, controller, 0),
         SizedBox(width: 20.w),
-        _HomeTopBarWidget(S.of(context).story, controller, 1),
+        _HomeTopBarWidget(S.of(context).story, controller, 1, key: Provider.of<HomeModel>(context,listen: false).storyTabKey,),
       ],
     );
   }
@@ -96,7 +97,7 @@ class _HomeTopBarWidget extends StatefulWidget {
 
   final int index;
 
-  _HomeTopBarWidget(this.text, this.controller, this.index);
+  _HomeTopBarWidget(this.text, this.controller, this.index, {Key key}) : super(key: key);
 
   @override
   __HomeTopBarWidgetState createState() => __HomeTopBarWidgetState();
@@ -142,7 +143,7 @@ class __HomeTopBarWidgetState extends State<_HomeTopBarWidget> {
           SizedBox(height: 3.w),
           widget.index == 0
               ? Transform(
-                  transform: Matrix4.translationValues(100 - _value * 100, 1.0, 1.0),
+                  transform: Matrix4.translationValues(100.w - _value * 100.w, 1.0, 1.0),
                   alignment: Alignment.center,
                   child: Image.asset(
                     R.assetsImagesHomeCenterTopBarPen,

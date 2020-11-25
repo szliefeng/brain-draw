@@ -109,7 +109,7 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
                                 progress: progressAnimated,
                                 offset: widget.paddingFocus,
                                 target: targetPosition,
-                                radius: 15,
+                                radius: widget?.targets[currentFocus]?.radius,
                                 opacityShadow: widget.opacityShadow,
                               )
                             : LightPaint(
@@ -145,20 +145,20 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
           _controller.reverse();
         }
       });
-
-      _timer = Timer(Duration(milliseconds: 1250), () {});
     } else {
-      widget?.removeFocus();
-      _nextFocus();
-
-      _timer = Timer(Duration(milliseconds: 250), () {
-        widget?.focus(widget.targets[currentFocus]);
+      _timer = Timer(Duration(milliseconds: 50), () {
+        widget?.removeFocus();
+        _nextFocus();
 
         _timer = Timer(Duration(milliseconds: 250), () {
-          //最后一个不显示 自动点击
-          if (widget.targets[currentFocus].identify == -1) {
-            _tapHandler(auto: true);
-          }
+          widget?.focus(widget.targets[currentFocus]);
+
+          _timer = Timer(Duration(milliseconds: 250), () {
+            //最后一个不显示 自动点击
+            if (widget.targets[currentFocus].identify == -1) {
+              _tapHandler(auto: true);
+            }
+          });
         });
       });
     }

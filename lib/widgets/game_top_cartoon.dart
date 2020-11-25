@@ -1,17 +1,13 @@
 import 'dart:math';
 
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
-import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/pet_anim_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
-import 'package:tuple/tuple.dart';
 
 import 'pet_anim_controller.dart';
 
@@ -65,7 +61,13 @@ class _Pet extends StatelessWidget {
                 child: InkWell(
                   splashColor: Colors.transparent,
                   highlightColor: Colors.transparent,
-                  onTap: () => PageConfig.instance.popToHomePetEdit(context),
+                  onTap: () {
+                    if (isGamePage) {
+                      Provider.of<GameLevelTitleModel>(context, listen: false).showSpeak();
+                    } else {
+                      PageConfig.instance.popToHomePetEdit(context);
+                    }
+                  },
                   child: SizedBox(
                     width: 100.w,
                     child: PetAnimWidget(

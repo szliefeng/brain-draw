@@ -30,6 +30,10 @@ class HomePetModel with ChangeNotifier {
 
   bool showClothesTip = false;
 
+  AnimationController speakController;
+
+  bool showSpeak = false;
+
   ///是否升级完的标志
   bool isUpgrade = false;
 
@@ -51,6 +55,10 @@ class HomePetModel with ChangeNotifier {
 
   void setClothesTipController(AnimationController controller) {
     this.clothesTipController = controller;
+  }
+
+  void setSpeakController(AnimationController controller){
+    this.speakController = controller;
   }
 
   void refresh() {

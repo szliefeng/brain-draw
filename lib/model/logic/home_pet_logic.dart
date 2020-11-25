@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:bestBrain/model/provider/home_pet_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
 
 class HomePetLogic {
   HomePetModel _model;
@@ -54,7 +56,7 @@ class HomePetLogic {
   }
 
   void _showUpgradeTip(PetSceneUpgradeTip tip, {bool isGuide = false}) {
-    if(_model.showUpgradeTip || _model.showClothesTip) return;
+    if(_model.showUpgradeTip || _model.showClothesTip || _model.showSpeak) return;
 
     if (!_model.showUpgradeTip) {
       _model.showUpgradeTip = true;
@@ -82,9 +84,22 @@ class HomePetLogic {
     _delayCancelTip(status: 2, time: 5);
   }
 
+  void showSpeak() {
+    if(_model.showUpgradeTip || _model.showClothesTip) return;
+
+    if (!_model.showSpeak) {
+      _model.showSpeak = true;
+      _model.refresh();
+      Provider.of<PetModel>(_model.context,listen: false).logic.changeSpeak();
+    }
+
+    _delayCancelTip(status: 3);
+  }
+
   void reverseTip() {
     _model.upgradeTipController?.reverse();
     _model.clothesTipController?.reverse();
+    _model.speakController?.reverse();
   }
 
   void hideUpgradeTip() {
@@ -97,6 +112,11 @@ class HomePetLogic {
     _model.refresh();
   }
 
+  void hideSpeak(){
+    _model.showSpeak = false;
+    _model.refresh();
+  }
+
   void _delayCancelTip({int status, int time = 3, VoidCallback onDismiss}) {
     _tipTimer?.cancel();
     _tipTimer = Timer(Duration(seconds: time), () {
@@ -104,6 +124,8 @@ class HomePetLogic {
         _model.upgradeTipController?.reverse();
       } else if (status == 2) {
         _model.clothesTipController?.reverse();
+      } else if (status == 3) {
+        _model.speakController?.reverse();
       }
       onDismiss?.call();
     });
