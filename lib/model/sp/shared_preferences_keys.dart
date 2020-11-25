@@ -98,4 +98,11 @@ class SharedPreferencesKeys {
   static String showClothesGuide = "showClothesGuide";
 
   static String storyTutorial = "storyTutorial";
+
+  static String upgradeNoCoinPopTime = "upgradeNoCoinPopTime";
+
+  static String upgradeNoCoinFirstInit = "upgradeNoCoinFirstInit";
+
+  static String upgradeNoCoinCount = "upgradeNoCoinCount";
+
 }

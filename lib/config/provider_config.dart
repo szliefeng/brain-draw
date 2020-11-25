@@ -25,6 +25,8 @@ import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
+import 'package:bestBrain/model/provider/pet_upgrade_no_coin_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
@@ -65,6 +67,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => PlayerModel()),
         ChangeNotifierProvider(create: (_) => SettingsToolModel()),
         ChangeNotifierProvider(create: (_) => LockModeModel()),
+        ChangeNotifierProvider(create: (_) => PetRewardedLevelModel()),
       ],
       child: child,
     );
@@ -80,6 +83,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => LevelListModel()),
         ChangeNotifierProvider(create: (context) => StoryListModel(context)),
         ChangeNotifierProvider(create: (_) => HomeSceneModel()),
+        ChangeNotifierProvider(create: (_) => PetUpgradeNoCoinModel()),
       ],
       child: child,
     );

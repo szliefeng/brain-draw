@@ -5,6 +5,7 @@ import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
+import 'package:bestBrain/dialog/upgrade_no_coin_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/logic/admob_logic.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
@@ -310,6 +311,10 @@ class _TestPageState extends State<TestPage> {
                   RaisedButton(
                     onPressed: () => InAppReviewHelp.requestReview(),
                     child: Text("request Review"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => showUpgradeNoCoinDialog(context, count: 3),
+                    child: Text("show Upgrade NoCoinDialog"),
                   ),
                   RaisedButton(
                     onPressed: () async {

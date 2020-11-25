@@ -57,6 +57,8 @@ class R {
   static final String assetsImagesGameTopBarLifeProgress = 'assets/images/game_top_bar_life_progress.png';
   /// ![](http://127.0.0.1:1060/assets/images/tab_home_main_line_true.png)
   static final String assetsImagesTabHomeMainLineTrue = 'assets/images/tab_home_main_line_true.png';
+  /// ![](http://127.0.0.1:1060/assets/images/upgrade_no_coin_dialog_bg.png)
+  static final String assetsImagesUpgradeNoCoinDialogBg = 'assets/images/upgrade_no_coin_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_3.png)
   static final String assetsImagesBrush3 = 'assets/images/brush_3.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_glasses_4.png)

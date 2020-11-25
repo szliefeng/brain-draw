@@ -156,3 +156,5 @@ pet_scene_upgrade_success,场景升级,0
 
 show_story_tutorial,显示故事模式引导,0
 story_tutorial_complete,故事模式引导结束,0
+
+upgrade_no_coin_show,显示没有金币的弹窗次数,0

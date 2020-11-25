@@ -142,6 +142,7 @@ flutter:
     - assets/images/game_back.png
     - assets/images/game_top_bar_life_progress.png
     - assets/images/tab_home_main_line_true.png
+    - assets/images/upgrade_no_coin_dialog_bg.png
     - assets/images/brush_3.png
     - assets/images/ic_pet_glasses_4.png
     - assets/images/sign_in_7_day_signin_bg.png
