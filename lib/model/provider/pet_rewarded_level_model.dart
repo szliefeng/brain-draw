@@ -2,6 +2,7 @@ import 'package:bestBrain/dialog/pet_rewarded_dialog.dart';
 import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -37,11 +38,14 @@ const String TAG = "PetRewardedLevelModel";
 class PetRewardedLevelModel with ChangeNotifier {
   PetRewardedLevelModel(this._context) {
     _adModel = Provider.of<AdMobModel>(_context, listen: false);
+    _petModel = Provider.of<PetModel>(_context, listen: false);
   }
 
   final BuildContext _context;
 
   AdMobModel _adModel;
+
+  PetModel _petModel;
 
   int _listCount;
 
@@ -74,19 +78,21 @@ class PetRewardedLevelModel with ChangeNotifier {
       spUtil.putInt(SharedPreferencesKeys.petRewardPassLevelCount, 0);
       spUtil.putBool(SharedPreferencesKeys.petFirstInit, false);
     }
+
     _listCount = spUtil.getInt(SharedPreferencesKeys.petRewardListCount) ?? 0;
     _passCount = spUtil.getInt(SharedPreferencesKeys.petRewardPassCount) ?? 0;
     _showDuration = spUtil.getInt(SharedPreferencesKeys.petRewardLevelListPopTime) ?? curTime;
     _continuousLevel = spUtil.getInt(SharedPreferencesKeys.petRewardPassLevelCount) ?? 0;
     _level = spUtil.getInt(SharedPreferencesKeys.petRewardedLevel) ?? 0;
-    debugPrint(
-        "$TAG +  _listCount --> $_listCount _passCount --> $_passCount _showDuration --> $_showDuration _continuousLevel--> $_continuousLevel");
+
+    debugPrint("$TAG +  _listCount --> $_listCount _passCount --> $_passCount _showDuration --> $_showDuration _continuousLevel--> $_continuousLevel");
   }
 
   ///显示激励弹窗
   Future<bool> showRewardedDialog(BuildContext context,
       {@required PetRewardedPopType type, bool replace = false}) async {
     bool canPop;
+
     if (type == PetRewardedPopType.levelList) {
       canPop = _canPopUpInLevelList();
       if (canPop) {
@@ -100,6 +106,7 @@ class PetRewardedLevelModel with ChangeNotifier {
       }
     }
     debugPrint("$TAG +  canPop --> $canPop");
+
     if (!canPop) {
       return false;
     } else {
@@ -127,19 +134,14 @@ class PetRewardedLevelModel with ChangeNotifier {
 
   ///能否在关卡列表弹出
   bool _canPopUpInLevelList() {
-    return (_listCount < _maxLevelListPopUpCount) &&
-        _isNotInterval() &&
-        _level <= petRewardedList.length &&
-        _adModel.isRewarded;
+    return (_listCount < _maxLevelListPopUpCount) && _isNotInterval()
+        && _level <= petRewardedList.length && _adModel.isRewarded && _petModel.isComplete;
   }
 
   ///能否在通过关卡时弹出
   bool _canPopUpInPassLevel() {
-    debugPrint("$TAG + _canPopUpInPassLevel --> $_continuousLevel");
-    return (_passCount < _maxPassLevelPopUpCount) &&
-        _continuousLevel >= _passLevelInterval &&
-        _level <= petRewardedList.length &&
-        _adModel.isRewarded;
+    return (_passCount < _maxPassLevelPopUpCount) && _continuousLevel >= _passLevelInterval &&
+        _level <= petRewardedList.length && _adModel.isRewarded && _petModel.isComplete;
   }
 
   Future<void> _saveLevelListConfiguration() async {
