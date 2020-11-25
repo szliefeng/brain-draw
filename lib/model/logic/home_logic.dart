@@ -225,7 +225,7 @@ class HomeLogic {
     if (!test) {
       var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
       var customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-      if (storyTutorial || customsPass < 8) return false;
+      if (storyTutorial || customsPass <= 8) return false;
 
       umengEvent(name: 'show_story_tutorial');
     }

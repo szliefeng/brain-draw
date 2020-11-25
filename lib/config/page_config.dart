@@ -43,6 +43,15 @@ class PageConfig {
     );
   }
 
+  Future startPetRewardedLevelPage(BuildContext context, {int selectLevel, int startGameMode, int gameMode = petRewardedMode, bool replace = false}) {
+    startGameMode ??= gameMode;
+    return Application.router.navigateTo(
+      context,
+      '${Routes.game}?level=${Uri.encodeComponent('$selectLevel')}&&startGameMode=$startGameMode&&gameMode=${Uri.encodeComponent('$gameMode')}',
+      replace: replace,
+    );
+  }
+
   Future startNormalGamePage(BuildContext context, {bool replace = false}) async {
     var sp = await SpUtil.instance;
     int customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;

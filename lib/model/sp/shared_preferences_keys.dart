@@ -105,4 +105,6 @@ class SharedPreferencesKeys {
 
   static String upgradeNoCoinCount = "upgradeNoCoinCount";
 
+  static String petRewardedLevel = "petRewardedLevel";
+
 }

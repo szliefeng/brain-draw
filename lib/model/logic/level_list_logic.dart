@@ -4,11 +4,14 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
+import 'package:dio/dio.dart';
+import 'package:provider/provider.dart';
 
 class LevelListLogic {
   LevelListModel _model;
@@ -39,11 +42,15 @@ class LevelListLogic {
     if (index <= _model.customPass) {
       FeedbackUtil.click();
 
-      int gameMode = normalMode;
+      var isShow = await Provider.of<PetRewardedLevelModel>(_model.context, listen: false).showRewardedDialog(_model.context, type: PetRewardedPopType.levelList);
 
-      umengEvent(name: "play_game_mode", map: {"normal": "normal", "type": "Home"});
+      if(!isShow){
+        int gameMode = normalMode;
 
-      PageConfig.instance.startGamePage(_model.context, selectLevel: index, gameMode: gameMode, startGameMode: normalMode);
+        umengEvent(name: "play_game_mode", map: {"normal": "normal", "type": "Home"});
+
+        PageConfig.instance.startGamePage(_model.context, selectLevel: index, gameMode: gameMode, startGameMode: normalMode);
+      }
     }
   }
 }

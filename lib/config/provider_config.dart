@@ -67,7 +67,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => PlayerModel()),
         ChangeNotifierProvider(create: (_) => SettingsToolModel()),
         ChangeNotifierProvider(create: (_) => LockModeModel()),
-        ChangeNotifierProvider(create: (_) => PetRewardedLevelModel()),
+        ChangeNotifierProvider(create: (context) => PetRewardedLevelModel(context)),
       ],
       child: child,
     );

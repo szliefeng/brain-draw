@@ -2,11 +2,12 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:dio/dio.dart';
 
 class NormalLevelModel {
   GameModel _model;
@@ -64,19 +65,23 @@ class NormalLevelModel {
     nextLevel();
   }
 
-  void nextLevel() {
+  Future nextLevel() async {
     if (isAllPassCustoms) {
       PageConfig.instance.startGameCompletePage(_model.context, replace: true);
       return;
     }
 
-    //恢复默认配置，并且加载下一关的数据
-    _model.hintCount = hintCountConfig;
-    _model.gameStatus = GameStatus.normal;
-    _model.clearPaintBoard();
-    _model.paintBoardModel.lock = false;
-    _model.multipleAnswerModel.clearMultipleAnswer();
-    _model.loadGameProfile();
+    var isShow = await _model.petRewardedLevelModel.showRewardedDialog(_model.context, type: PetRewardedPopType.passLevel, replace: true);
+
+    if(!isShow){
+      //恢复默认配置，并且加载下一关的数据
+      _model.hintCount = hintCountConfig;
+      _model.gameStatus = GameStatus.normal;
+      _model.clearPaintBoard();
+      _model.paintBoardModel.lock = false;
+      _model.multipleAnswerModel.clearMultipleAnswer();
+      _model.loadGameProfile();
+    }
   }
 
   ///是否通过所有关卡

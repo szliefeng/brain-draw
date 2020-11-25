@@ -6,6 +6,7 @@ import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.d
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/common_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -19,6 +20,7 @@ import 'package:bestBrain/model/provider/game_model/normal_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/story_level_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -42,6 +44,8 @@ import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:tuple/tuple.dart';
 
+import 'game_pet_rewared_level_model.dart';
+
 class GameModel with ChangeNotifier implements PaintBoardListener {
   TfliteUtils _tfliteUtils;
 
@@ -62,6 +66,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   PetModel petModel;
 
   LockModeModel lockModeModel;
+
+  PetRewardedLevelModel petRewardedLevelModel;
 
   ///关卡
   int _customsPass = 0;
@@ -96,6 +102,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   MultipleAnswerModel multipleAnswerModel;
 
+  GamePetRewardedLevelModel gamePetRewardedLevelModel;
+
   //是否是 没玩过的关卡
   bool isNewLevel = false;
 
@@ -109,6 +117,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     this.gameTimingModeModel = Provider.of<GameTimingModeModel>(context, listen: false);
     this.petModel = Provider.of<PetModel>(context, listen: false);
     this.lockModeModel = Provider.of<LockModeModel>(context, listen: false);
+    this.petRewardedLevelModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
 
     _loadTflite();
 
@@ -116,6 +125,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _commonLevelModel = CommonLevelModel(this);
     storyLevelModel = StoryLevelModel(this);
     multipleAnswerModel = MultipleAnswerModel(this);
+    gamePetRewardedLevelModel = GamePetRewardedLevelModel(this);
 
     _gameMode = gameMode;
     _startGameMode = startGameMode;
@@ -128,7 +138,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///加载当前关卡配置文件
-  Future loadGameProfile({int level}) async {
+  Future loadGameProfile({int level, int mode}) async {
+    if (mode != null) {
+      _gameMode = mode;
+      _startGameMode = mode;
+    }
     if (_startGameMode == normalMode) {
       var sp = await SpUtil.instance;
       var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
@@ -188,6 +202,18 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       var sp = await SpUtil.instance;
       var maximum = sp.getInt('maximum_${storyLevelModel.gameStory.title}') ?? 0;
       isNewLevel = storyLevelModel.storySchedule >= maximum;
+    } else if (_startGameMode == petRewardedMode) {
+      _customsPass = petRewardedLevelModel.level;
+      hintCount = hintCountConfig;
+
+      gamePetRewardedLevelModel.petLevelBean = petRewardedList[_customsPass];
+      _gameProfile = petRewardedList[_customsPass].profileBean;
+      umentTag = _gameProfile.umentTag;
+
+      Future.delayed(Duration.zero, () {
+        _commonLevelModel.loadGameProfile();
+        gamePetRewardedLevelModel.loadGameProfile();
+      });
     }
   }
 
@@ -254,8 +280,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
           if (_gameMode == storyMode) {
             //故事模式并且进度没有满
             storyLevelModel.answerCorrect();
-          } else {
+          } else if(_gameMode == normalMode) {
             normalLevelModel.answerCorrect();
+          } else if(_gameMode == petRewardedMode) {
+            gamePetRewardedLevelModel.answerCorrect();
           }
         }
       } else {
@@ -273,7 +301,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///底部清除按钮
   void onBottomClear(BuildContext context, FlareControls controls) {
     FeedbackUtil.click();
-    if (_gameMode == normalMode || _gameMode == storyMode) {
+    if (_gameMode == normalMode || _gameMode == storyMode || _gameMode == petRewardedMode) {
       _commonLevelModel.bottomClear(context, controls);
     }
   }
@@ -289,7 +317,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     umengEvent(name: "game_back");
     FeedbackUtil.click();
 
-    if (_gameMode == normalMode || _gameMode == storyMode) {
+    if (_gameMode == normalMode || _gameMode == storyMode || _gameMode == petRewardedMode) {
       if (normalLevelModel.isShowTutorial) {
         return;
       }
@@ -374,7 +402,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     hintCount--;
     umengEvent(name: "game_using_tips_v4", label: "${_customsPass + 1}_${umentTag}_${3 - hintCount}");
 
-    if (_gameMode == normalMode || _gameMode == storyMode) {
+    if (_gameMode == normalMode || _gameMode == storyMode || _gameMode == petRewardedMode) {
       _commonLevelModel.hintSuccess();
     }
 
@@ -384,6 +412,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         storyLevelModel.skipSuccess();
       } else if (_gameMode == normalMode) {
         normalLevelModel.skipSuccess();
+      } else if(_gameMode == petRewardedMode) {
+        gamePetRewardedLevelModel.skipSuccess();
       }
     }
     return true;
@@ -425,9 +455,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if (ad) await showInterstitial(context);
 
     if (_startGameMode == normalMode) {
-      normalLevelModel.nextLevel();
+      await normalLevelModel.nextLevel();
     } else if (_startGameMode == storyMode) {
-      storyLevelModel.nextLevel();
+      await storyLevelModel.nextLevel();
+    } else if(_startGameMode == petRewardedMode) {
+      gamePetRewardedLevelModel.nextLevel();
     }
   }
 
@@ -447,6 +479,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _commonLevelModel?.dispose();
     multipleAnswerModel?.dispose();
     storyLevelModel?.dispose();
+    gamePetRewardedLevelModel?.dispose();
     super.dispose();
   }
 

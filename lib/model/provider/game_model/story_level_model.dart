@@ -58,7 +58,7 @@ class StoryLevelModel {
     nextLevel();
   }
 
-  void nextLevel() async {
+  Future nextLevel() async {
     if (storySchedule >= gameStory.profileList.length) {
       ///最后一关
       storyProvider.addMaterial(gameStory.title, 0, hintCountConfig);

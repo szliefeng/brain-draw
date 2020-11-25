@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/logic/admob_logic.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -46,6 +47,7 @@ Future<bool> showRewarded(BuildContext context, {int gameMode}) {
           completer.complete(true);
           umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "complete"});
           StatisticalOneDayUtils.instance.addRewardCount();
+          Provider.of<PetRewardedLevelModel>(context,listen: false).rewardedResetCount(gameMode);
         },
         onCancel: () {
           umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "close"});

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/provider/pet_upgrade_no_coin_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -23,7 +24,10 @@ class HomePetLogic {
     var result = await _model.homeSceneModel.logic.onUpgrade();
     if (result == false) {
       //金币不足
-      _showUpgradeTip(PetSceneUpgradeTip.noCoin);
+      var isShow = await Provider.of<PetUpgradeNoCoinModel>(_model.context, listen: false).showNoCoinDialog(_model.context);
+      if(!isShow) {
+        _showUpgradeTip(PetSceneUpgradeTip.noCoin);
+      }
     } else if (result == true) {
       //升级成功
       umengEvent(name: "pet_scene_upgrade_success", label: "${_model.homeSceneModel.scene.level}");
