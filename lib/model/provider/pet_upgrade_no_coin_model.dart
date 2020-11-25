@@ -12,9 +12,9 @@ const int _maxNoCoinDialogPopUpCount = 3;
 
 ///间隔时间才会弹一次
 const Map<int, int> _intervalTime = {
-  0: 5 * 60 * 1000,
-  1: 15 * 60 * 1000,
-  2: 20 * 60 * 1000,
+  0: 2 * 60 * 1000,
+  1: 6 * 60 * 1000,
+  2: 10 * 60 * 1000,
   3: 20 * 60 * 1000,
 };
 
