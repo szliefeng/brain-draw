@@ -62,6 +62,11 @@ class PetRewardedLevelModel with ChangeNotifier {
 
   int get level => _level;
 
+  ///是否查看解锁的鸭子
+  bool _isGenerateNewPet = false;
+
+  bool get isGenerateNewPet => _isGenerateNewPet;
+
   Future<void> initData() async {
     var spUtil = await SpUtil.instance;
     var curTime = DateTime.now().millisecondsSinceEpoch;
@@ -120,6 +125,13 @@ class PetRewardedLevelModel with ChangeNotifier {
     var spUtil = await SpUtil.instance;
     _level++;
     spUtil.putInt(SharedPreferencesKeys.petRewardedLevel, _level);
+    _isGenerateNewPet = true;
+  }
+
+  void lookNewPet() {
+    if(_isGenerateNewPet){
+      _isGenerateNewPet = false;
+    }
   }
 
   Future _uploadStatisticsData(bool isUpload) async {

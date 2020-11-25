@@ -8,6 +8,7 @@ import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -153,6 +154,7 @@ class HomeLogic {
       case PAGE_PET:
         playWave();
         _model.homePetModel.logic.showPetGuide();
+        Provider.of<PetRewardedLevelModel>(_model.context, listen: false).lookNewPet();
         break;
     }
     _model.homePetModel.logic..upgradeFinish()..reverseTip();

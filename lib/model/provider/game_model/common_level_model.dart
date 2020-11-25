@@ -31,9 +31,12 @@ class CommonLevelModel {
     _model.gameDrawAnswerModel.loadRangeBoxImage(_model.gameProfile, _model.context);
 
     _model.gameDrawTipModel.noOperationShake(onNext: () {
+      _model.gameLevelTitleModel.showLookNewPetTip();
+
       _model.gameStatus = GameStatus.error;
       _model.refresh();
     });
+
   }
 
   void answerCorrectLocationError() {

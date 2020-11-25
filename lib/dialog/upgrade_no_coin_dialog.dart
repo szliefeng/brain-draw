@@ -141,10 +141,10 @@ class _RewardedButton extends StatelessWidget {
           highlightColor: Colors.transparent,
           onTap: () async {
             var bool = await showRewarded(context, gameMode: petRewarded);
-            Navigator.of(context).pop();
             if (bool) {
               showRewardSuccessDialog(context, coin: 20);
             }
+            Navigator.of(context).pop();
           },
           child: Container(
             width: 236.w,

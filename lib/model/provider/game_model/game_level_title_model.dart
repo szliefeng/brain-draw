@@ -5,6 +5,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -89,6 +90,16 @@ class GameLevelTitleModel extends ChangeNotifier {
     notifyListeners();
 
     _delayHideLevelTip();
+  }
+
+  void showLookNewPetTip(){
+    final petRewardedModel = Provider.of<PetRewardedLevelModel>(context,listen: false);
+    if(petRewardedModel.isGenerateNewPet){
+      currentTipText = "小鸭子救回来了一只，来看看吧.";
+      notifyListeners();
+      _delayHideLevelTip();
+      petRewardedModel.lookNewPet();
+    }
   }
 
   void _delayHideLevelTip() {
