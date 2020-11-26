@@ -65,7 +65,7 @@ class _Pet extends StatelessWidget {
                     if (isGamePage) {
                       Provider.of<GameLevelTitleModel>(context, listen: false).showSpeak();
                     } else {
-                      PageConfig.instance.popToHomePetEdit(context);
+                      PageConfig.instance.popToHomePet(context);
                     }
                   },
                   child: SizedBox(

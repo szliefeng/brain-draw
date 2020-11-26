@@ -133,17 +133,17 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.internalAd}?adDetailLocal=${Uri.encodeComponent(json.encode(adDetailLocal.toJson()))}&&seconds=$seconds');
   }
 
-  void popToHomePetEdit(BuildContext context) {
+  void popToHomePet(BuildContext context) {
     popToHome(context);
     eventBus.fire(HomeEvent(EVENT_HOME_PET_EDIT));
   }
 
-  void popToHomePetEditEggRotate(BuildContext context) {
+  void popToHomePetEggRotate(BuildContext context) {
     popToHome(context);
     eventBus.fire(HomeEvent(EVENT_HOME_PET_EDIT_EGG_ROTATE));
   }
 
-  void popToHomePetEditEggBroken(BuildContext context) {
+  void popToHomePetEggBroken(BuildContext context) {
     popToHome(context);
     eventBus.fire(HomeEvent(EVENT_HOME_PET_EDIT_EGG_BROKEN));
   }

@@ -37,20 +37,20 @@ class HomeLogic {
       switch (event.id) {
         case EVENT_HOME_PET_EDIT:
           _model.page = PAGE_PET;
-          _enterPetEdit();
           _model.refresh();
+          _model.homePetModel.logic.showPetGuide();
           break;
         case EVENT_HOME_PET_EDIT_EGG_ROTATE:
           _model.page = PAGE_PET;
-          _enterPetEdit();
           _model.eggController?.forward(from: 0);
           _model.refresh();
+          _model.homePetModel.logic.showPetGuide();
           break;
         case EVENT_HOME_PET_EDIT_EGG_BROKEN:
           _model.page = PAGE_PET;
-          _enterPetEdit();
           _model.isShowPetContinue = true;
           _model.refresh();
+          _model.homePetModel.logic.showPetGuide();
           break;
         case EVENT_HOME_MAIN_LINE:
           _model.page = PAGE_MAIN_LINE;

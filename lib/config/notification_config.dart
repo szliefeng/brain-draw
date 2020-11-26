@@ -35,7 +35,7 @@ class NotificationConfig {
       umengKey: 'pet',
       image: R.assetsImagesIcNotificationPet,
       text: S.of(context).notification_pets,
-      onTapNotification: (ctx, index) => PageConfig.instance.popToHomePetEdit(ctx),
+      onTapNotification: (ctx, index) => PageConfig.instance.popToHomePet(ctx),
     );
   }
 

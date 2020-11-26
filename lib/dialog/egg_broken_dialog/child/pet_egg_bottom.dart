@@ -25,9 +25,9 @@ class PetEggBottom extends StatelessWidget {
               FeedbackUtil.click();
               umengEvent(name: "dialog_pet_egg_go_see");
               if(Provider.of<RemoteConfigModel>(context,listen: false).petEggBrokenGoSeeType == 1){
-                PageConfig.instance.popToHomePetEdit(context);
+                PageConfig.instance.popToHomePet(context);
               }else{
-                PageConfig.instance.popToHomePetEditEggBroken(context);
+                PageConfig.instance.popToHomePetEggBroken(context);
               }
             },
             child: Container(
