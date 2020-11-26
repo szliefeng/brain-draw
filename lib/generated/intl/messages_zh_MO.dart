@@ -23,41 +23,43 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m1(level) => "${level}關後";
 
-  static m2(app_name, permission_name) => "在手機設置裡找到 \"${app_name}\" 並且打開 ${permission_name}";
+  static m2(count) => "今天還剩${count}次";
 
-  static m3(permission_name) => "該功能需要使用 ${permission_name}";
+  static m3(app_name, permission_name) => "在手機設置裡找到 \"${app_name}\" 並且打開 ${permission_name}";
 
-  static m4(level) => "關卡 ${level}";
+  static m4(permission_name) => "該功能需要使用 ${permission_name}";
 
-  static m5(level) => "它可以在${level}個級別之後長出來！讓寵物長大";
+  static m5(level) => "關卡 ${level}";
 
-  static m6(level) => "${level}級解鎖";
+  static m6(level) => "它可以在${level}個級別之後長出來！讓寵物長大";
 
-  static m7(price) => "3天免費, 然後${price}/1年,你可以\n任何時間取消訂閱.";
+  static m7(level) => "${level}級解鎖";
 
-  static m8(level) => "${level}級";
+  static m8(price) => "3天免費, 然後${price}/1年,你可以\n任何時間取消訂閱.";
 
-  static m9(level) => "它可以在${level}個級別後長出來！";
+  static m9(level) => "${level}級";
 
-  static m10(index) => "${index} 天";
+  static m10(level) => "它可以在${level}個級別後長出來！";
 
-  static m11(mode) => "開始${mode}模式";
+  static m11(index) => "${index} 天";
 
-  static m12(price) => "1個月 ${price}";
+  static m12(mode) => "開始${mode}模式";
 
-  static m13(price) => "3天免費, 之後1月 ${price}";
+  static m13(price) => "1個月 ${price}";
 
-  static m14(price) => "${price}";
+  static m14(price) => "3天免費, 之後1月 ${price}";
 
-  static m15(price) => "1週 ${price}";
+  static m15(price) => "${price}";
 
-  static m16(price) => "3天免費, 然後每週 ${price}";
+  static m16(price) => "1週 ${price}";
 
-  static m17(price) => "1年 ${price}";
+  static m17(price) => "3天免費, 然後每週 ${price}";
 
-  static m18(price) => "3天免費, 之後1年 ${price}";
+  static m18(price) => "1年 ${price}";
 
-  static m19(label) => "您打敗了${label}的用戶!";
+  static m19(price) => "3天免費, 之後1年 ${price}";
+
+  static m20(label) => "您打敗了${label}的用戶!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -89,6 +91,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("無法連接iTunes商店"),
     "continueToPlay" : MessageLookupByLibrary.simpleMessage("繼續遊戲"),
     "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("正確，但是位置錯誤!"),
+    "countTimesLeftToday" : m2,
     "deficiency" : MessageLookupByLibrary.simpleMessage("缺失"),
     "detective" : MessageLookupByLibrary.simpleMessage("大偵探"),
     "detective_desc_10_1" : MessageLookupByLibrary.simpleMessage("襲擊者很可怕！那人穿著黑色服飾"),
@@ -130,10 +133,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_title_8" : MessageLookupByLibrary.simpleMessage("小店匪徒"),
     "detective_title_9" : MessageLookupByLibrary.simpleMessage("缺德惡徒"),
     "developing" : MessageLookupByLibrary.simpleMessage("開發"),
-    "dialog_permission_content" : m2,
+    "dialog_permission_content" : m3,
     "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("不是現在"),
     "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("打開設置"),
-    "dialog_permission_title" : m3,
+    "dialog_permission_title" : m4,
     "doYouLikeStoriesLikeThisWeNeedToDo" : MessageLookupByLibrary.simpleMessage("我們需要續集嗎？"),
     "done" : MessageLookupByLibrary.simpleMessage("完成"),
     "double_pop_tip" : MessageLookupByLibrary.simpleMessage("請再一次退出應用"),
@@ -152,10 +155,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_clear" : MessageLookupByLibrary.simpleMessage("清除"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“正在開發更多令人興奮的內容，\n敬請期待”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("提示"),
-    "game_level" : m4,
+    "game_level" : m5,
     "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("安靜"),
     "go" : MessageLookupByLibrary.simpleMessage("去玩"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("去玩"),
+    "goToLookNewPet" : MessageLookupByLibrary.simpleMessage("小鴨子救回來了一隻，來看看吧."),
     "go_see" : MessageLookupByLibrary.simpleMessage("去看看"),
     "got_the_wrong_man" : MessageLookupByLibrary.simpleMessage("抓錯人了！"),
     "guilty" : MessageLookupByLibrary.simpleMessage("有罪"),
@@ -171,13 +175,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("邀請函"),
     "is_unlocked_you_want_to_play_it" : MessageLookupByLibrary.simpleMessage("已解鎖，您想玩嗎？"),
-    "it_can_grow_out_after" : m5,
+    "it_can_grow_out_after" : m6,
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("畫出缺失（標紅）部分即可過關！"),
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("讓他們在一起"),
     "level" : MessageLookupByLibrary.simpleMessage("關卡"),
-    "levelUnlocked" : m6,
+    "levelUnlocked" : m7,
     "loading" : MessageLookupByLibrary.simpleMessage("加載中..."),
-    "lock_tip" : m7,
+    "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("主要"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("多人遊戲模式"),
     "need" : MessageLookupByLibrary.simpleMessage("需要"),
@@ -200,7 +204,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("個關卡，寵物就會出生"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("再通過"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("寵物有很多服飾，去看看"),
-    "number_levels" : m8,
+    "number_levels" : m9,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("將贈送金幣"),
     "open" : MessageLookupByLibrary.simpleMessage("打開"),
     "others" : MessageLookupByLibrary.simpleMessage("其他"),
@@ -210,9 +214,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "permission_storage" : MessageLookupByLibrary.simpleMessage("存儲"),
     "person_life" : MessageLookupByLibrary.simpleMessage("人的一生"),
     "pet" : MessageLookupByLibrary.simpleMessage("寵物"),
+    "petClothesGuideTip" : MessageLookupByLibrary.simpleMessage("在這裡你可以給寵物換衣服"),
+    "petSpeak1" : MessageLookupByLibrary.simpleMessage("幫我裝扮下，可以嗎？"),
+    "petSpeak2" : MessageLookupByLibrary.simpleMessage("我要美美噠。"),
+    "petSpeak3" : MessageLookupByLibrary.simpleMessage("哼，你去看看我窩。"),
+    "petSpeak4" : MessageLookupByLibrary.simpleMessage("我可愛嗎？"),
+    "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("可以在這裡升級背景"),
+    "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("請讓寵物先出生,"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("您想繼續挑戰嗎？"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("寵物鴨"),
-    "pet_level_progress" : m9,
+    "pet_level_progress" : m10,
     "playAgain" : MessageLookupByLibrary.simpleMessage("再玩一次"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("請先解鎖上一個道具"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("請等待..."),
@@ -241,13 +252,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* 訂閱用戶可以無限制地訪問服務. \n* 付款將在購買確認後記入Google Play賬戶. \n* 訂閱將在當前訂閱期結束前24小時內自動更新. \n* 你可以在Google Play賬戶設置中管理和取消訂閱\n* 訂閱可以管理和自動更新可以關閉通過進入用戶的帳戶設置後購買. \n* 免費試用期內任何未使用的部分，如果提供，將在用戶購買該出版物的訂閱時被沒收."),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* 訂閱用戶可以無限制地訪問服務. \n* 購買確認後，付款將被記入iTunes賬戶. \n* 訂閱將在當前訂閱期結束前24小時內自動更新. \n*你可以在App Store賬戶設置中管理和取消訂閱\n* 訂閱可以管理和自動更新可以關閉通過進入用戶的帳戶設置後購買. \n* 免費試用期內任何未使用的部分，如果提供，將在用戶購買該出版物的訂閱時被沒收."),
     "signIn" : MessageLookupByLibrary.simpleMessage("签到"),
-    "signInIndexDay" : m10,
+    "signInIndexDay" : m11,
     "skip" : MessageLookupByLibrary.simpleMessage("跳過"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("有時候我是對的，有時候我是錯的"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("特殊遊戲"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("你將用腦洞打開世界."),
     "startAgain" : MessageLookupByLibrary.simpleMessage("重新開始"),
-    "startMode" : m11,
+    "startMode" : m12,
     "store" : MessageLookupByLibrary.simpleMessage("商店"),
     "story" : MessageLookupByLibrary.simpleMessage("故事"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("故事模式"),
@@ -271,20 +282,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("非常需要"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("訪問所有功能\n移除所有廣告"),
-    "vip_month" : m12,
-    "vip_month_desc" : m13,
-    "vip_remove_ad" : m14,
+    "vip_month" : m13,
+    "vip_month_desc" : m14,
+    "vip_remove_ad" : m15,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("您已成為VIP用戶."),
-    "vip_week" : m15,
-    "vip_week_desc" : m16,
-    "vip_year" : m17,
-    "vip_year_desc" : m18,
+    "vip_week" : m16,
+    "vip_week_desc" : m17,
+    "vip_year" : m18,
+    "vip_year_desc" : m19,
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("是否打開故事模式？"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("您更喜歡哪個圖像?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("您需要以下哪些功能？"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("是誰幹的？"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("錯誤的答案!"),
     "yes" : MessageLookupByLibrary.simpleMessage("是"),
-    "youBeatLabelOfPeople" : m19
+    "youBeatLabelOfPeople" : m20
   };
 }

@@ -4,6 +4,7 @@ import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/dialog/pet_not_upgrade_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -56,10 +57,10 @@ class PetLogic {
 
   void initSpeaks(){
     _model.speaks = [
-      "帮我装扮下，可以吗？",
-      "我要美美哒。",
-      "哼，你去看看我窝。",
-      "我可爱吗？",
+      S.of(_model.context).petSpeak1,
+      S.of(_model.context).petSpeak2,
+      S.of(_model.context).petSpeak3,
+      S.of(_model.context).petSpeak4,
     ];
   }
 

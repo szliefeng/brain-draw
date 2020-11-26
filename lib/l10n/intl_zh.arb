@@ -223,5 +223,14 @@
   "afterLevels": "{level}关后",
   "not_enough_gold": "金币不足，请去玩游戏！",
   "fullLevel": "满级",
-  "game_setting_quiet": "安静"
+  "game_setting_quiet": "安静",
+  "petUpgradeGuideText": "可以在这里升级背景",
+  "petUpgradeNoComplete": "请让宠物先出生,",
+  "petClothesGuideTip": "在这里你可以给宠物换衣服",
+  "petSpeak1": "帮我装扮下，可以吗？",
+  "petSpeak2": "我要美美哒。",
+  "petSpeak3": "哼，你去看看我窝。",
+  "petSpeak4": "我可爱吗？",
+  "countTimesLeftToday": "今天还剩{count}次",
+  "goToLookNewPet": "小鸭子救回来了一只，来看看吧."
 }

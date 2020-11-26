@@ -23,41 +23,43 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m1(level) => "หลังจาก ${level} ระดับ";
 
-  static m2(app_name, permission_name) => "ค้นหา \"${app_name}\" ในการตั้งค่าโทรศัพท์และเปิด ${permission_name}";
+  static m2(count) => "วันนี้เหลืออีก ${count} ครั้ง";
 
-  static m3(permission_name) => "ฟีเจอร์นี้ต้องใช้ ${permission_name}";
+  static m3(app_name, permission_name) => "ค้นหา \"${app_name}\" ในการตั้งค่าโทรศัพท์และเปิด ${permission_name}";
 
-  static m4(level) => "ระดับ ${level}";
+  static m4(permission_name) => "ฟีเจอร์นี้ต้องใช้ ${permission_name}";
 
-  static m5(level) => "มันสามารถเติบโตได้หลังจาก {ระดับ} เลเวล! ปล่อยให้สัตว์เลี้ยงเติบโต";
+  static m5(level) => "ระดับ ${level}";
 
-  static m6(level) => "ปลดล็อคระดับ ${level} แล้ว";
+  static m6(level) => "มันสามารถเติบโตได้หลังจาก {ระดับ} เลเวล! ปล่อยให้สัตว์เลี้ยงเติบโต";
 
-  static m7(price) => "ฟรี 3 วันจากนั้น ${price} / 1 ปีคุณสามารถยกเลิกการสมัครได้ตลอดเวลา \n.";
+  static m7(level) => "ปลดล็อคระดับ ${level} แล้ว";
 
-  static m8(level) => " ${level} ระดับ";
+  static m8(price) => "ฟรี 3 วันจากนั้น ${price} / 1 ปีคุณสามารถยกเลิกการสมัครได้ตลอดเวลา \n.";
 
-  static m9(level) => "สามารถเติบโตได้หลังจาก {ระดับ} เลเวล!";
+  static m9(level) => " ${level} ระดับ";
 
-  static m10(index) => "${index} วัน";
+  static m10(level) => "สามารถเติบโตได้หลังจาก {ระดับ} เลเวล!";
 
-  static m11(mode) => "เริ่มโหมด ${mode}";
+  static m11(index) => "${index} วัน";
 
-  static m12(price) => "1 เดือน ${price}";
+  static m12(mode) => "เริ่มโหมด ${mode}";
 
-  static m13(price) => "ฟรี 3 วันหลังจาก 1 เดือน ${price}";
+  static m13(price) => "1 เดือน ${price}";
 
-  static m14(price) => "${price}";
+  static m14(price) => "ฟรี 3 วันหลังจาก 1 เดือน ${price}";
 
-  static m15(price) => "1 สัปดาห์ ${price}";
+  static m15(price) => "${price}";
 
-  static m16(price) => "ฟรี 3 วันจากนั้นจ่าย ${price} ทุกสัปดาห์";
+  static m16(price) => "1 สัปดาห์ ${price}";
 
-  static m17(price) => "1 ปี ${price}";
+  static m17(price) => "ฟรี 3 วันจากนั้นจ่าย ${price} ทุกสัปดาห์";
 
-  static m18(price) => "ฟรี 3 วันหลังจาก 1 ปี ${price}";
+  static m18(price) => "1 ปี ${price}";
 
-  static m19(label) => "คุณเอาชนะผู้ใช้ ${label}!";
+  static m19(price) => "ฟรี 3 วันหลังจาก 1 ปี ${price}";
+
+  static m20(label) => "คุณเอาชนะผู้ใช้ ${label}!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -89,6 +91,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("ไม่สามารถเชื่อมต่อกับ iTunes store"),
     "continueToPlay" : MessageLookupByLibrary.simpleMessage("เล่นเกมต่อ"),
     "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("ถูกต้อง แต่ตำแหน่งไม่ถูกต้อง!"),
+    "countTimesLeftToday" : m2,
     "deficiency" : MessageLookupByLibrary.simpleMessage("ขาดหายไป"),
     "detective" : MessageLookupByLibrary.simpleMessage("นักสืบ"),
     "detective_desc_10_1" : MessageLookupByLibrary.simpleMessage("ผู้โจมตีแย่มาก! ชายสวมชุดดำ"),
@@ -129,10 +132,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_title_7" : MessageLookupByLibrary.simpleMessage("โจรเปียก"),
     "detective_title_8" : MessageLookupByLibrary.simpleMessage("นักเลงร้านเล็ก"),
     "detective_title_9" : MessageLookupByLibrary.simpleMessage("จอมวายร้าย"),
-    "dialog_permission_content" : m2,
+    "dialog_permission_content" : m3,
     "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("ไม่ใช่ตอนนี้"),
     "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("เปิดการตั้งค่า"),
-    "dialog_permission_title" : m3,
+    "dialog_permission_title" : m4,
     "doYouLikeStoriesLikeThisWeNeedToDo" : MessageLookupByLibrary.simpleMessage("เราต้องการภาคต่อหรือไม่"),
     "done" : MessageLookupByLibrary.simpleMessage("เสร็จสิ้น"),
     "double_pop_tip" : MessageLookupByLibrary.simpleMessage("โปรดออกจากแอปพลิเคชันอีกครั้ง"),
@@ -151,10 +154,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_clear" : MessageLookupByLibrary.simpleMessage("ล้าง"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“กำลังพัฒนาเนื้อหาที่น่าตื่นเต้นเพิ่มเติม \n โปรดอดใจรอ “"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("คำแนะนำ"),
-    "game_level" : m4,
+    "game_level" : m5,
     "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("เงียบ"),
     "go" : MessageLookupByLibrary.simpleMessage("เริ่ม"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("ไปเล่น"),
+    "goToLookNewPet" : MessageLookupByLibrary.simpleMessage("เป็ดน้อยได้รับการช่วยเหลือแล้วมาดูกัน"),
     "go_see" : MessageLookupByLibrary.simpleMessage("ไปดู"),
     "got_the_wrong_man" : MessageLookupByLibrary.simpleMessage("จับคนผิดแล้ว!"),
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("ช่วยคนสัก"),
@@ -169,13 +173,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "instagram" : MessageLookupByLibrary.simpleMessage("instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("จดหมายเชิญ"),
     "is_unlocked_you_want_to_play_it" : MessageLookupByLibrary.simpleMessage("ถูกปลดล็อกแล้วคุณต้องการเล่นหรือไม่"),
-    "it_can_grow_out_after" : m5,
+    "it_can_grow_out_after" : m6,
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("วาดส่วนที่ขาดหายไป (ทำเครื่องหมายสีแดง) เพื่อส่งผ่าน!"),
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("ให้พวกเขาอยู่ด้วยกัน"),
     "level" : MessageLookupByLibrary.simpleMessage("ระดับ"),
-    "levelUnlocked" : m6,
+    "levelUnlocked" : m7,
     "loading" : MessageLookupByLibrary.simpleMessage("กำลังโหลด ... "),
-    "lock_tip" : m7,
+    "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("สายหลัก"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("โหมดผู้เล่นหลายคน"),
     "need" : MessageLookupByLibrary.simpleMessage("ต้องการ"),
@@ -198,7 +202,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("หนึ่งระดับสัตว์เลี้ยงจะเกิด"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("ผ่านอีกครั้ง"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("สัตว์เลี้ยงมีหลายชุดไปดู"),
-    "number_levels" : m8,
+    "number_levels" : m9,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("จะได้รับเหรียญทอง"),
     "open" : MessageLookupByLibrary.simpleMessage("เปิด"),
     "others" : MessageLookupByLibrary.simpleMessage("อื่น ๆ "),
@@ -208,9 +212,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "permission_storage" : MessageLookupByLibrary.simpleMessage("ที่เก็บข้อมูล"),
     "person_life" : MessageLookupByLibrary.simpleMessage("ชีวิตบุคคล"),
     "pet" : MessageLookupByLibrary.simpleMessage("สัตว์เลี้ยง"),
+    "petClothesGuideTip" : MessageLookupByLibrary.simpleMessage("ที่นี่คุณสามารถเปลี่ยนเสื้อผ้าสัตว์เลี้ยงของคุณ"),
+    "petSpeak1" : MessageLookupByLibrary.simpleMessage("ช่วยแต่งตัวหน่อยได้ไหม"),
+    "petSpeak2" : MessageLookupByLibrary.simpleMessage("อยากสวย"),
+    "petSpeak3" : MessageLookupByLibrary.simpleMessage("หึไปดูรังของฉันสิ"),
+    "petSpeak4" : MessageLookupByLibrary.simpleMessage("ฉันน่ารักไหม"),
+    "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("คุณสามารถอัปเกรดพื้นหลังได้ที่นี่"),
+    "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("โปรดปล่อยให้สัตว์เลี้ยงเกิดก่อน"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("คุณต้องการดำเนินการท้าทายต่อหรือไม่"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("เป็ดเลี้ยง"),
-    "pet_level_progress" : m9,
+    "pet_level_progress" : m10,
     "playAgain" : MessageLookupByLibrary.simpleMessage("เล่นอีกครั้ง"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("โปรดปลดล็อกรายการก่อนหน้านี้ก่อน"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("กำลังโหลด ... "),
@@ -239,12 +250,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* สมาชิกสามารถเข้าถึงบริการได้ไม่ จำกัด \n * การชำระเงินจะเข้าบัญชี Google Play หลังจากยืนยันการซื้อ \n * การสมัครสมาชิกจะต่ออายุโดยอัตโนมัติภายใน 24 ชั่วโมงก่อนสิ้นสุดระยะเวลาการสมัครปัจจุบัน \n * คุณ คุณสามารถจัดการและยกเลิกการสมัครสมาชิกได้ในการตั้งค่าบัญชี Google Play \n * สามารถจัดการการสมัครสมาชิกและต่ออายุอัตโนมัติได้โดยป้อนการตั้งค่าบัญชีของผู้ใช้จากนั้นซื้อ \n * ส่วนใด ๆ ที่ไม่ได้ใช้ในช่วงทดลองใช้งานฟรีหากมีให้จะพร้อมใช้งานสำหรับผู้ใช้ การสมัครรับข้อมูลสิ่งพิมพ์นี้ถูกยึด "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* สมาชิกสามารถเข้าถึงบริการได้ไม่ จำกัด \n * หลังจากยืนยันการซื้อแล้วการชำระเงินจะเข้าบัญชี iTunes \n * การสมัครสมาชิกจะต่ออายุโดยอัตโนมัติภายใน 24 ชั่วโมงก่อนสิ้นสุดระยะเวลาการสมัครปัจจุบัน \n * คุณสามารถจัดการและยกเลิกการสมัครสมาชิกได้ในการตั้งค่าบัญชี App Store \n * การสมัครสมาชิกสามารถจัดการได้และสามารถปิดการต่ออายุอัตโนมัติได้โดยป้อนการตั้งค่าบัญชีของผู้ใช้หลังการซื้อ \n * ส่วนที่ไม่ได้ใช้งานในช่วงทดลองใช้ฟรีหากมีให้ การสมัครรับข้อมูลสิ่งพิมพ์ถูกยึดเมื่อผู้ใช้ซื้อ "),
     "signIn" : MessageLookupByLibrary.simpleMessage("ลงชื่อเข้าใช้"),
-    "signInIndexDay" : m10,
+    "signInIndexDay" : m11,
     "skip" : MessageLookupByLibrary.simpleMessage("ข้าม"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("การเล่นเกมพิเศษ"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("คุณจะใช้สมองเพื่อเปิดโลก"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("รีสตาร์ท"),
-    "startMode" : m11,
+    "startMode" : m12,
     "store" : MessageLookupByLibrary.simpleMessage("ร้านค้า"),
     "story" : MessageLookupByLibrary.simpleMessage("เรื่องราว"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("โหมดเนื้อเรื่อง"),
@@ -266,20 +277,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("veryN needed"),
     "vip" : MessageLookupByLibrary.simpleMessage("วีไอพี"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("เข้าถึงคุณลักษณะทั้งหมด \n ลบโฆษณาทั้งหมด"),
-    "vip_month" : m12,
-    "vip_month_desc" : m13,
-    "vip_remove_ad" : m14,
+    "vip_month" : m13,
+    "vip_month_desc" : m14,
+    "vip_remove_ad" : m15,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("คุณได้เป็นผู้ใช้ VIP แล้ว"),
-    "vip_week" : m15,
-    "vip_week_desc" : m16,
-    "vip_year" : m17,
-    "vip_year_desc" : m18,
+    "vip_week" : m16,
+    "vip_week_desc" : m17,
+    "vip_year" : m18,
+    "vip_year_desc" : m19,
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("คุณต้องการเปิดโหมดเนื้อเรื่องหรือไม่"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("คุณชอบภาพไหนดีกว่ากัน"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("คุณต้องการฟังก์ชั่นใดต่อไปนี้"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("ใครเป็นคนทำ"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("คำตอบผิด!"),
     "yes" : MessageLookupByLibrary.simpleMessage("ใช่"),
-    "youBeatLabelOfPeople" : m19
+    "youBeatLabelOfPeople" : m20
   };
 }

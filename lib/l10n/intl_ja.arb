@@ -223,5 +223,14 @@
   "afterLevels": "{level}レベル後",
   "not_enough_gold": "金貨が足りません。ゲームに参加してください！",
   "fullLevel": "フルレベル",
-  "game_setting_quiet": "静か"
+  "game_setting_quiet": "静か",
+  "petUpgradeGuideText": "ここで背景をアップグレードできます",
+  "petUpgradeNoComplete": "最初にペットを生まれさせてください ",
+  "petClothesGuideTip": "ここでペットの服を着替えることができます",
+  "petSpeak1": "ドレスアップを手伝ってくれませんか？",
+  "petSpeak2": "美しくなりたい",
+  "petSpeak3": "ええと、私の巣を見に行ってください。",
+  "petSpeak4": "私はかわいいですか？",
+  "countTimesLeftToday": "{count}回今日残っています",
+  "goToLookNewPet": "小さなアヒルが救出されました。見てみましょう。"
 }

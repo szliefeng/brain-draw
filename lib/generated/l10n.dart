@@ -2284,6 +2284,96 @@ class S {
       args: [],
     );
   }
+
+  /// `You can upgrade the background here`
+  String get petUpgradeGuideText {
+    return Intl.message(
+      'You can upgrade the background here',
+      name: 'petUpgradeGuideText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please let the pet be born first,`
+  String get petUpgradeNoComplete {
+    return Intl.message(
+      'Please let the pet be born first,',
+      name: 'petUpgradeNoComplete',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Here you can change your pet clothes`
+  String get petClothesGuideTip {
+    return Intl.message(
+      'Here you can change your pet clothes',
+      name: 'petClothesGuideTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Help me dress up, can you?`
+  String get petSpeak1 {
+    return Intl.message(
+      'Help me dress up, can you?',
+      name: 'petSpeak1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I want to be beautiful.`
+  String get petSpeak2 {
+    return Intl.message(
+      'I want to be beautiful.',
+      name: 'petSpeak2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Huh, go and see my nest.`
+  String get petSpeak3 {
+    return Intl.message(
+      'Huh, go and see my nest.',
+      name: 'petSpeak3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Am I cute?`
+  String get petSpeak4 {
+    return Intl.message(
+      'Am I cute?',
+      name: 'petSpeak4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} times left today`
+  String countTimesLeftToday(Object count) {
+    return Intl.message(
+      '$count times left today',
+      name: 'countTimesLeftToday',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `The little duck has been rescued, let's take a look.`
+  String get goToLookNewPet {
+    return Intl.message(
+      'The little duck has been rescued, let\'s take a look.',
+      name: 'goToLookNewPet',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -223,5 +223,14 @@
   "afterLevels": "Após o nível {level}",
   "not_enough_gold": "Não há moedas de ouro suficientes, vá jogar!",
   "fullLevel": "Nível completo",
-  "game_setting_quiet": "Quieto"
+  "game_setting_quiet": "Quieto",
+  "petUpgradeGuideText": "Você pode atualizar o plano de fundo aqui",
+  "petUpgradeNoComplete": "Por favor, deixe o animal nascer primeiro,",
+  "petClothesGuideTip": "Aqui você pode trocar a roupa do seu animal de estimação",
+  "petSpeak1": "Ajude-me a me vestir, pode?",
+  "petSpeak2": "Eu quero ser bonita.",
+  "petSpeak3": "Huh, vá e veja meu ninho.",
+  "petSpeak4": "Sou uma gracinha?",
+  "countTimesLeftToday": "{count} vezes restantes hoje",
+  "goToLookNewPet": "O patinho foi resgatado, vamos dar uma olhada."
 }

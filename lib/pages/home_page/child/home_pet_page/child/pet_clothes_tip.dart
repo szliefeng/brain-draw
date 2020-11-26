@@ -47,7 +47,7 @@ class _GuideTip extends StatelessWidget {
       alignment: Alignment(0, 0.3),
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: Text(
-        "Here you can change clothes for pets",
+        S.of(context).petClothesGuideTip,
         style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
         textAlign: TextAlign.center,
       ),

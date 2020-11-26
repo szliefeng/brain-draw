@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/r.dart';
@@ -131,9 +132,12 @@ class _RewardedButton extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          "$count Times left today",
-          style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: FontWeight.bold),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 15.w),
+          child: Text(
+            S.of(context).countTimesLeftToday(count),
+            style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: FontWeight.bold),
+          ),
         ),
         SizedBox(height: 12.w),
         InkWell(

@@ -222,5 +222,14 @@
   "startMode": "{mode} modunu başlat",
   "afterLevels": "{level} AfterLevels",
   "fullLevel": "Tam seviye",
-  "game_setting_quiet": "Sessiz"
+  "game_setting_quiet": "Sessiz",
+  "petUpgradeGuideText": "Arka planı buradan yükseltebilirsiniz",
+  "petUpgradeNoComplete": "Lütfen önce evcil hayvanın doğmasına izin verin,",
+  "petClothesGuideTip": "Evcil hayvanınızın giysilerini buradan değiştirebilirsiniz",
+  "petSpeak1": "Giyinmeme yardım et, olur mu?",
+  "petSpeak2": "Güzel olmak istiyorum.",
+  "petSpeak3": "Huh, git ve yuvamı gör.",
+  "petSpeak4": "Şirin miyim?",
+  "countTimesLeftToday": "Bugün {count} kez kaldı",
+  "goToLookNewPet": "Küçük ördek kurtarıldı, hadi bir bakalım."
 }

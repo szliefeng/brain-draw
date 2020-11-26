@@ -223,5 +223,14 @@
   "afterLevels": "หลังจาก {level} ระดับ",
   "not_enough_gold": "เหรียญทองไม่พอไปเล่นเกม!",
   "fullLevel": "ระดับเต็ม",
-  "game_setting_quiet": "เงียบ"
+  "game_setting_quiet": "เงียบ",
+  "petUpgradeGuideText": "คุณสามารถอัปเกรดพื้นหลังได้ที่นี่",
+  "petUpgradeNoComplete": "โปรดปล่อยให้สัตว์เลี้ยงเกิดก่อน",
+  "petClothesGuideTip": "ที่นี่คุณสามารถเปลี่ยนเสื้อผ้าสัตว์เลี้ยงของคุณ",
+  "petSpeak1": "ช่วยแต่งตัวหน่อยได้ไหม",
+  "petSpeak2": "อยากสวย",
+  "petSpeak3": "หึไปดูรังของฉันสิ",
+  "petSpeak4": "ฉันน่ารักไหม",
+  "countTimesLeftToday": "วันนี้เหลืออีก {count} ครั้ง",
+  "goToLookNewPet": "เป็ดน้อยได้รับการช่วยเหลือแล้วมาดูกัน"
 }

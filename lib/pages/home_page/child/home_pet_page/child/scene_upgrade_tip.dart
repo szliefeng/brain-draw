@@ -28,11 +28,11 @@ class _SceneUpgradeTip extends StatelessWidget {
     } else if (model.petSceneUpgradeTip == PetSceneUpgradeTip.fullLevel) {
       widget = _FullLevel();
       offset = Offset(38.w, -27.w);
-    }else if(model.petSceneUpgradeTip == PetSceneUpgradeTip.noComplete) {
-      widget = _NoTip(tip: "Please let the pet be born first, pass 6 levels");
+    } else if (model.petSceneUpgradeTip == PetSceneUpgradeTip.noComplete) {
+      widget = _NoTip(child: _buildNoComplete(context));
       offset = Offset(35.w, -37.w);
-    }else if(model.petSceneUpgradeTip == PetSceneUpgradeTip.upgradeGuide){
-      widget = _NoTip(tip: "The background can be upgraded here");
+    } else if (model.petSceneUpgradeTip == PetSceneUpgradeTip.upgradeGuide) {
+      widget = _NoTip(tip: S.of(context).petUpgradeGuideText);
       offset = Offset(35.w, -37.w);
     }
 
@@ -46,29 +46,47 @@ class _SceneUpgradeTip extends StatelessWidget {
       ),
     );
   }
+  
+  Widget _buildNoComplete(BuildContext context){
+    return RichText(
+      text: TextSpan(
+        children: [
+          TextSpan(text: S.of(context).petUpgradeNoComplete, style: TextStyle(
+              fontSize: 13.sp, fontWeight: FontWeight.bold,
+          )),
+          TextSpan(text: S.of(context).afterLevels(6), style: TextStyle(
+            fontSize: 13.sp, fontWeight: FontWeight.bold, color: Colors.red,
+          )),
+        ],
+      ),
+    );
+  }
 }
 
 class _NoTip extends StatelessWidget {
-  const _NoTip({this.tip});
+  const _NoTip({this.tip, this.child});
 
   final String tip;
 
+  final Widget child;
+
   @override
   Widget build(BuildContext context) {
+    final widget = child ??
+        Text(
+          tip,
+          style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
+          textAlign: TextAlign.center,
+        );
     return Container(
-      width: 172.5.w,
-      height: 57.w,
-      decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(R.assetsImagesIcUpgradeNoCoinTipBg)),
-      ),
-      alignment: Alignment(0, -0.3),
-      padding: EdgeInsets.symmetric(horizontal: 12.w),
-      child: Text(
-        tip,
-        style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
-        textAlign: TextAlign.center,
-      ),
-    );
+        width: 172.5.w,
+        height: 57.w,
+        decoration: BoxDecoration(
+          image: DecorationImage(image: AssetImage(R.assetsImagesIcUpgradeNoCoinTipBg)),
+        ),
+        alignment: Alignment(0, -0.3),
+        padding: EdgeInsets.symmetric(horizontal: 12.w),
+        child: widget);
   }
 }
 

@@ -223,5 +223,14 @@
   "afterLevels": "After {level} levels",
   "not_enough_gold": "Not enough gold coins, go play the game!",
   "fullLevel": "Full level",
-  "game_setting_quiet": "Quiet"
+  "game_setting_quiet": "Quiet",
+  "petUpgradeGuideText": "You can upgrade the background here",
+  "petUpgradeNoComplete": "Please let the pet be born first,",
+  "petClothesGuideTip": "Here you can change your pet clothes",
+  "petSpeak1": "Help me dress up, can you?",
+  "petSpeak2": "I want to be beautiful.",
+  "petSpeak3": "Huh, go and see my nest.",
+  "petSpeak4": "Am I cute?",
+  "countTimesLeftToday": "{count} times left today",
+  "goToLookNewPet": "The little duck has been rescued, let's take a look."
 }

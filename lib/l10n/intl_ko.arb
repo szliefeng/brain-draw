@@ -223,5 +223,14 @@
   "afterLevels": "{level} 레벨 이후",
   "not_enough_gold": "금화가 부족합니다. 게임을 시작하세요!",
   "fullLevel": "전체 수준",
-  "game_setting_quiet": "조용한"
+  "game_setting_quiet": "조용한",
+  "petUpgradeGuideText": "여기에서 배경을 업그레이드 할 수 있습니다.",
+  "petUpgradeNoComplete": "애완 동물이 먼저 태어나게하십시오",
+  "petClothesGuideTip": "여기에서 애완 동물 옷을 갈아 입을 수 있습니다",
+  "petSpeak1": "옷 입혀 줄래요?",
+  "petSpeak2": "나는 아름답고 싶다.",
+  "petSpeak3": "어, 가서 내 둥지를 봐.",
+  "petSpeak4": "내가 귀여워?",
+  "countTimesLeftToday": "오늘 남은 {count} 회",
+  "goToLookNewPet": "작은 오리가 구출되었습니다. 살펴 보겠습니다."
 }

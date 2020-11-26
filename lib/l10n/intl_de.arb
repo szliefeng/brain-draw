@@ -224,5 +224,14 @@
   "afterLevels": "Nach {level} Levels",
   "not_enough_gold": "Nicht genug Goldmünzen, spielen Sie das Spiel!",
   "fullLevel": "Volles Level",
-  "game_setting_quiet": "Ruhig"
+  "game_setting_quiet": "Ruhig",
+  "petUpgradeGuideText": "Hier können Sie den Hintergrund aktualisieren",
+  "petUpgradeNoComplete": "Bitte lassen Sie das Haustier zuerst geboren werden",
+  "petClothesGuideTip": "Hier können Sie Ihre Haustierkleidung wechseln",
+  "petSpeak1": "Hilf mir, mich anzuziehen, oder?",
+  "petSpeak2": "Ich will Schönheit.",
+  "petSpeak3": "Huh, geh und sieh dir mein Nest an.",
+  "petSpeak4": "Bin ich süß?",
+  "countTimesLeftToday": "{count} mal heute übrig",
+  "goToLookNewPet": "Die kleine Ente wurde gerettet, schauen wir mal."
 }

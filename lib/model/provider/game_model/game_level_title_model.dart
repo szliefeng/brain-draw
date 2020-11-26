@@ -84,7 +84,7 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   void showSpeak(){
-    final petModel = Provider.of<PetModel>(context,listen: false);
+    final petModel = Provider.of<PetModel>(context, listen: false);
     petModel.logic.changeSpeak();
     currentTipText = petModel.speak;
     notifyListeners();
@@ -93,9 +93,9 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   void showLookNewPetTip(){
-    final petRewardedModel = Provider.of<PetRewardedLevelModel>(context,listen: false);
-    if(petRewardedModel.isGenerateNewPet){
-      currentTipText = "小鸭子救回来了一只，来看看吧.";
+    final petRewardedModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
+    if(petRewardedModel.isGenerateNewPet) {
+      currentTipText = S.of(context).goToLookNewPet;
       notifyListeners();
       _delayHideLevelTip();
       petRewardedModel.lookNewPet();

@@ -223,5 +223,14 @@
   "afterLevels": "После {level} уровней",
   "not_enough_gold": "Недостаточно золотых монет, продолжайте играть!",
   "fullLevel": "Полный уровень",
-  "game_setting_quiet": "Тихо"
+  "game_setting_quiet": "Тихо",
+  "petUpgradeGuideText": "Здесь вы можете обновить фон",
+  "petUpgradeNoComplete": "Пожалуйста, позвольте питомцу родиться первым",
+  "petClothesGuideTip": "Здесь вы можете переодеть своего питомца",
+  "petSpeak1": "Помогите мне одеться, а?",
+  "petSpeak2": "Я хочу быть красивой.",
+  "petSpeak3": "А, пойди и посмотри на мое гнездо.",
+  "petSpeak4": "Я милый?",
+  "countTimesLeftToday": "Сегодня осталось {count} раз",
+  "goToLookNewPet": "Маленькая утка спасена, давайте посмотрим"
 }

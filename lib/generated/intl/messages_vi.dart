@@ -23,39 +23,41 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m1(level) => "Sau cấp độ ${level}";
 
-  static m2(app_name, permission_name) => "trong cài đặt điện thoại, nhấn \"${app_name}\"và bật ${permission_name}";
+  static m2(count) => "Còn ${count} lần hôm nay";
 
-  static m3(permission_name) => "Tính năng này yêu cầu quyền truy cập ${permission_name}";
+  static m3(app_name, permission_name) => "trong cài đặt điện thoại, nhấn \"${app_name}\"và bật ${permission_name}";
 
-  static m4(level) => "tắt ${level}";
+  static m4(permission_name) => "Tính năng này yêu cầu quyền truy cập ${permission_name}";
 
-  static m6(level) => "Đã mở khóa cấp ${level}";
+  static m5(level) => "tắt ${level}";
 
-  static m7(price) => "3 ngày miễn phí, sau đó ${price} / năm, bạn có thể đăng ký bất cứ lúc nào.";
+  static m7(level) => "Đã mở khóa cấp ${level}";
 
-  static m8(level) => " ${level} cấp độ";
+  static m8(price) => "3 ngày miễn phí, sau đó ${price} / năm, bạn có thể đăng ký bất cứ lúc nào.";
 
-  static m9(level) => "Nó có thể lớn dần lên sau ${level} cấp!";
+  static m9(level) => " ${level} cấp độ";
 
-  static m10(index) => "${index} ngày";
+  static m10(level) => "Nó có thể lớn dần lên sau ${level} cấp!";
 
-  static m11(mode) => "Bắt đầu chế độ ${mode}";
+  static m11(index) => "${index} ngày";
 
-  static m12(price) => "1 THÁNG ${price}";
+  static m12(mode) => "Bắt đầu chế độ ${mode}";
 
-  static m13(price) => "3 ngày miễn phí, sau đó 1 tháng ${price}";
+  static m13(price) => "1 THÁNG ${price}";
 
-  static m14(price) => "${price}";
+  static m14(price) => "3 ngày miễn phí, sau đó 1 tháng ${price}";
 
-  static m15(price) => "1 TUẦN ${price}";
+  static m15(price) => "${price}";
 
-  static m16(price) => "3 ngày miễn phí, sau đó ${price} mỗi tuần";
+  static m16(price) => "1 TUẦN ${price}";
 
-  static m17(price) => "1 NĂM ${price}";
+  static m17(price) => "3 ngày miễn phí, sau đó ${price} mỗi tuần";
 
-  static m18(price) => "3 ngày miễn phí, sau đó 1 năm ${price}";
+  static m18(price) => "1 NĂM ${price}";
 
-  static m19(label) => "Bạn đánh bại ${label} người dùng!";
+  static m19(price) => "3 ngày miễn phí, sau đó 1 năm ${price}";
+
+  static m20(label) => "Bạn đánh bại ${label} người dùng!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -87,13 +89,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("Không thể kết nối với iTunes Store"),
     "continueToPlay" : MessageLookupByLibrary.simpleMessage("Tiếp tục trò chơi"),
     "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("Đúng, nhưng sai vị trí!"),
+    "countTimesLeftToday" : m2,
     "deficiency" : MessageLookupByLibrary.simpleMessage("Còn thiếu "),
     "detective" : MessageLookupByLibrary.simpleMessage("Thám tử"),
     "developing" : MessageLookupByLibrary.simpleMessage("Phát triển"),
-    "dialog_permission_content" : m2,
+    "dialog_permission_content" : m3,
     "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("Không phải bây giờ"),
     "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("Mở cài đặt"),
-    "dialog_permission_title" : m3,
+    "dialog_permission_title" : m4,
     "doYouLikeStoriesLikeThisWeNeedToDo" : MessageLookupByLibrary.simpleMessage("Chúng ta cần làm phần tiếp theo chứ?"),
     "done" : MessageLookupByLibrary.simpleMessage("hoàn thành"),
     "double_pop_tip" : MessageLookupByLibrary.simpleMessage("Xin vui lòng một lần nữa để thoát khỏi applicaion"),
@@ -111,10 +114,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_clear" : MessageLookupByLibrary.simpleMessage("RAR RÀNG"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("Nhiều điều thú vị hơn đang được phát triển, vì vậy hãy tiếp tục theo dõi"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("GỢI Ý"),
-    "game_level" : m4,
+    "game_level" : m5,
     "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("Yên tĩnh"),
     "go" : MessageLookupByLibrary.simpleMessage("đi"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("Đi chơi"),
+    "goToLookNewPet" : MessageLookupByLibrary.simpleMessage("Chú vịt nhỏ đã được giải cứu, chúng ta cùng xem nhé."),
     "go_see" : MessageLookupByLibrary.simpleMessage("Đi xem"),
     "got_the_wrong_man" : MessageLookupByLibrary.simpleMessage("Tìm nhầm người!"),
     "guilty" : MessageLookupByLibrary.simpleMessage("GUILTY"),
@@ -133,9 +137,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Vẽ phần bị thiếu (đánh dấu đỏ) để vượt qua!"),
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("Hãy để họ cùng nhau"),
     "level" : MessageLookupByLibrary.simpleMessage("cấp"),
-    "levelUnlocked" : m6,
+    "levelUnlocked" : m7,
     "loading" : MessageLookupByLibrary.simpleMessage("đang tải ..."),
-    "lock_tip" : m7,
+    "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("chủ yếu"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Chế độ nhiều người chơi"),
     "need" : MessageLookupByLibrary.simpleMessage("nhu cầu"),
@@ -158,7 +162,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_more_levels" : MessageLookupByLibrary.simpleMessage("cấp độ nữa và thú cưng sẽ được sinh ra"),
     "notification_pass" : MessageLookupByLibrary.simpleMessage("Vượt qua"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("Thú cưng có rất nhiều trang phục, hãy vào xem"),
-    "number_levels" : m8,
+    "number_levels" : m9,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("số tiền vàng sẽ được tặng"),
     "open" : MessageLookupByLibrary.simpleMessage("mở"),
     "others" : MessageLookupByLibrary.simpleMessage("Những người khác"),
@@ -168,9 +172,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "permission_storage" : MessageLookupByLibrary.simpleMessage("lưu trữ"),
     "person_life" : MessageLookupByLibrary.simpleMessage("Đời người"),
     "pet" : MessageLookupByLibrary.simpleMessage("Thú cưng"),
+    "petClothesGuideTip" : MessageLookupByLibrary.simpleMessage("Ở đây bạn có thể thay quần áo cho thú cưng của mình"),
+    "petSpeak1" : MessageLookupByLibrary.simpleMessage("Giúp tôi mặc quần áo được không?"),
+    "petSpeak2" : MessageLookupByLibrary.simpleMessage("Tôi muốn trở nên xinh đẹp."),
+    "petSpeak3" : MessageLookupByLibrary.simpleMessage("Huh, đi xem tổ của tôi."),
+    "petSpeak4" : MessageLookupByLibrary.simpleMessage("Tôi có dễ thương không?"),
+    "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("Bạn có thể nâng cấp nền tại đây"),
+    "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("Vui lòng để thú cưng được sinh trước"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Bạn có muốn tiếp tục thử thách không?"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("Con vịt cưng"),
-    "pet_level_progress" : m9,
+    "pet_level_progress" : m10,
     "playAgain" : MessageLookupByLibrary.simpleMessage("Chơi lại"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("Vui lòng mở khóa vật phẩm cuối cùng trước"),
     "pleaseWait" : MessageLookupByLibrary.simpleMessage("Đang tải..."),
@@ -198,13 +209,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Người dùng đã đăng ký có quyền truy cập không giới hạn vào các dịch vụ. \n* Thanh toán sẽ được tính vào Tài khoản Google Play khi mua hàng xác nhận. \n* Đăng ký tự động gia hạn trong vòng 24 giờ trước thời hạn đăng ký hiện tại. \n* bạn có thể quản lý và hủy đăng ký tại cài đặt tài khoản Google Play \n* Đăng ký có thể được quản lý và tự động gia hạn có thể được tắt bằng cách truy cập Cài đặt tài khoản của người dùng sau khi mua. \n* Bất kỳ phần nào không được sử dụng trong thời gian dùng thử miễn phí, nếu được cung cấp, sẽ bị mất khi người dùng mua đăng ký cho ấn phẩm đó, nếu có. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Người dùng đã đăng ký có quyền truy cập không giới hạn vào các dịch vụ. \n* Thanh toán sẽ được tính vào Tài khoản iTunes khi mua hàng xác nhận. \n* Đăng ký tự động gia hạn trong vòng 24 giờ trước thời hạn đăng ký hiện tại. \n* bạn có thể quản lý và hủy đăng ký tại cài đặt tài khoản của cửa hàng ứng dụng \n* Đăng ký có thể được quản lý và tự động gia hạn có thể được tắt bằng cách truy cập Cài đặt tài khoản của người dùng sau khi mua. \n* Bất kỳ phần nào chưa sử dụng trong thời gian dùng thử miễn phí, nếu được cung cấp , sẽ bị mất khi người dùng mua đăng ký cho ấn phẩm đó, nếu có. "),
     "signIn" : MessageLookupByLibrary.simpleMessage("ký tên"),
-    "signInIndexDay" : m10,
+    "signInIndexDay" : m11,
     "skip" : MessageLookupByLibrary.simpleMessage("NHẢY"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Đôi khi tôi đúng và đôi khi tôi sai"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("Cách chơi đặc biệt"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Bạn mở thế giới với lỗ não"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("BẮT ĐẦU LẠI"),
-    "startMode" : m11,
+    "startMode" : m12,
     "store" : MessageLookupByLibrary.simpleMessage("CỬA HÀNG"),
     "story" : MessageLookupByLibrary.simpleMessage("câu chuyện"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("Chế độ câu chuyện"),
@@ -228,20 +239,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("Rất cần thiết"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Truy cập tất cả các tính năng \nXóa tất cả quảng cáo"),
-    "vip_month" : m12,
-    "vip_month_desc" : m13,
-    "vip_remove_ad" : m14,
+    "vip_month" : m13,
+    "vip_month_desc" : m14,
+    "vip_remove_ad" : m15,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Bạn đã trở thành người dùng VIP."),
-    "vip_week" : m15,
-    "vip_week_desc" : m16,
-    "vip_year" : m17,
-    "vip_year_desc" : m18,
+    "vip_week" : m16,
+    "vip_week_desc" : m17,
+    "vip_year" : m18,
+    "vip_year_desc" : m19,
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Có mở chế độ câu chuyện không?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Bạn thích hình ảnh nào hơn?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Bạn muốn chức năng nào sau đây?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("Ai đã làm điều đó?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Trả lời sai!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Đúng"),
-    "youBeatLabelOfPeople" : m19
+    "youBeatLabelOfPeople" : m20
   };
 }
