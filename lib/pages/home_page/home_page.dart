@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/open_scroll_dialog/open_scroll_dialog.dart';
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
@@ -38,7 +39,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
 
     _homeModel = Provider.of<HomeModel>(context, listen: false)..setPetEditController(_controller);
-    Provider.of<PetRewardedLevelModel>(context,listen: false).initData();
+    Provider.of<PetRewardedLevelModel>(context, listen: false).initData();
     Provider.of<PetUpgradeNoCoinModel>(context, listen: false).initData();
   }
 
@@ -99,9 +100,22 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
               if (!isRelease)
                 Align(
                   alignment: Alignment.centerRight,
-                  child: RaisedButton(
-                    onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showStoryTutorial(test: true),
-                    child: Text("tutorial"),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      RaisedButton(
+                        onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showHomeTutorial(test: true),
+                        child: Text("tutorial"),
+                      ),
+                      RaisedButton(
+                        onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showStoryTutorial(test: true),
+                        child: Text("story tutorial"),
+                      ),
+                      RaisedButton(
+                        onPressed: () => showOpenScrollDialog(context, onNext: () => Provider.of<HomeModel>(context, listen: false).logic.showStoryTutorial(test: true)),
+                        child: Text("showOpenScrollDialog"),
+                      ),
+                    ],
                   ),
                 ),
             ],
