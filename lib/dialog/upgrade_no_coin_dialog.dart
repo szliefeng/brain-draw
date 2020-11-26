@@ -146,9 +146,11 @@ class _RewardedButton extends StatelessWidget {
           onTap: () async {
             var bool = await showRewarded(context, gameMode: petRewarded);
             if (bool) {
-              showRewardSuccessDialog(context, coin: 20);
+              Navigator.of(context).pop();
+              await showRewardSuccessDialog(context, coin: 20);
+            }else {
+              Navigator.of(context).pop();
             }
-            Navigator.of(context).pop();
           },
           child: Container(
             width: 236.w,
