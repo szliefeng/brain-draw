@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,29 +8,19 @@ import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 
 import 'child/scroll_content.dart';
 
-class OpenScrollTutorial extends StatelessWidget {
+class OpenScrollTutorial extends StatefulWidget {
   final GlobalKey targetKey;
   final VoidCallback onNext;
+  final String title;
+  final GameProfileBean gameProfileBean;
 
-  OpenScrollTutorial({this.targetKey, this.onNext});
-
-  @override
-  Widget build(BuildContext context) {
-    return _OpenScrollDialog(targetKey, onNext);
-  }
-}
-
-class _OpenScrollDialog extends StatefulWidget {
-  final GlobalKey targetKey;
-  final VoidCallback onNext;
-
-  _OpenScrollDialog(this.targetKey, this.onNext);
+  OpenScrollTutorial({this.targetKey, this.onNext, this.title, this.gameProfileBean});
 
   @override
-  __OpenScrollDialogState createState() => __OpenScrollDialogState();
+  _OpenScrollTutorialState createState() => _OpenScrollTutorialState();
 }
 
-class __OpenScrollDialogState extends State<_OpenScrollDialog> with SingleTickerProviderStateMixin {
+class _OpenScrollTutorialState extends State<OpenScrollTutorial> with SingleTickerProviderStateMixin {
   AnimationController _controller;
   SequenceAnimation _sequenceAnimation;
   GlobalKey _scrollKey = GlobalKey();
@@ -154,6 +145,8 @@ class __OpenScrollDialogState extends State<_OpenScrollDialog> with SingleTicker
               key: _scrollKey,
               openAnim: _openAnim,
               lockAnim: _lockOpacityAnim,
+              title: widget.title,
+              gameProfileBean: widget.gameProfileBean,
             ),
           ),
         ],

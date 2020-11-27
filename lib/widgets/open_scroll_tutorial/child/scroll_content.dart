@@ -1,3 +1,5 @@
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
@@ -8,8 +10,10 @@ import 'package:flutter_screenutil/size_extension.dart';
 class OpenScrollContent extends StatelessWidget {
   final Animation openAnim;
   final Animation lockAnim;
+  final String title;
+  final GameProfileBean gameProfileBean;
 
-  OpenScrollContent({this.openAnim, this.lockAnim, Key key}) : super(key: key);
+  OpenScrollContent({this.openAnim, this.lockAnim, this.title, this.gameProfileBean, Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +25,14 @@ class OpenScrollContent extends StatelessWidget {
           : Stack(
               alignment: Alignment.center,
               children: [
-                _Image(openAnim: openAnim),
-                _Top(openAnim: openAnim),
+                _Image(
+                  openAnim: openAnim,
+                  gameProfileBean: gameProfileBean,
+                ),
+                _Top(
+                  openAnim: openAnim,
+                  title: title,
+                ),
                 _Bottom(openAnim: openAnim),
                 _Lock(lockAnim: lockAnim),
               ],
@@ -33,8 +43,9 @@ class OpenScrollContent extends StatelessWidget {
 
 class _Top extends StatelessWidget {
   final Animation openAnim;
+  final String title;
 
-  _Top({this.openAnim});
+  _Top({this.openAnim, this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +70,7 @@ class _Top extends StatelessWidget {
             child: child,
           ),
           child: StrokeTextWidget(
-            text: 'Name',
+            text: title,
             fontSize: 18.sp,
             secondColor: Color(0xffFFCB20),
             strokeWidth: 3.w,
@@ -125,20 +136,22 @@ const String _storyPath =
 
 class _Image extends StatelessWidget {
   final Animation openAnim;
+  final GameProfileBean gameProfileBean;
 
-  _Image({this.openAnim});
+  _Image({this.openAnim, this.gameProfileBean});
 
   @override
   Widget build(BuildContext context) {
-    return ClipPath(
-      clipper: _ImageClipper(openAnim: openAnim),
-      child: Material(
-        color: Color(0xffefefef),
-        clipBehavior: Clip.antiAlias,
-        shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4.w),
-        child: Image.asset(
-          R.assetsImagesIcScrollImg,
-          width: 258.tws_1_5,
+    return Container(
+      width: 258.tws_1_5,
+      height: 203.tws_1_5,
+      child: ClipPath(
+        clipper: _ImageClipper(openAnim: openAnim),
+        child: Material(
+          color: Color(0xffefefef),
+          clipBehavior: Clip.antiAlias,
+          shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4.w),
+          child: MaterialView(gameProfileBean, false),
         ),
       ),
     );

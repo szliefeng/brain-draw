@@ -83,8 +83,6 @@ class R {
   static final String assetsImagesShareShareBg = 'assets/images/share_share_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_pet_hat_5.png)
   static final String assetsImagesIcPetHat5 = 'assets/images/ic_pet_hat_5.png';
-  /// ![](http://127.0.0.1:1080/assets/images/ic_scroll_img.png)
-  static final String assetsImagesIcScrollImg = 'assets/images/ic_scroll_img.png';
   /// ![](http://127.0.0.1:1080/assets/images/brush_7.png)
   static final String assetsImagesBrush7 = 'assets/images/brush_7.png';
   /// ![](http://127.0.0.1:1080/assets/images/store_back.png)
