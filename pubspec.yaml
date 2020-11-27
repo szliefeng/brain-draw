@@ -80,7 +80,7 @@ dependencies:
   firebase_crashlytics: ^0.2.1+1
   firebase_performance: ^0.4.0+2
   native_color: ^1.0.0
-  flutter_svg: ^0.19.2+1
+  flutter_svg: ^0.19.0
   carousel_slider: ^2.2.1
   assets_audio_player: #^1.0.1
     path: plugins/Flutter-AssetsAudioPlayer
@@ -276,6 +276,7 @@ flutter:
     - assets/images/ic_game_ad_coin_bg.png
     - assets/images/rating_dialog_go_now.png
     - assets/images/skip_dialog_close.png
+    - assets/images/ic_scroll_bottom.png
     - assets/images/store_remove_ad.png
     - assets/images/sign_in_lock.png
     - assets/images/setting_language_select_bg.png
@@ -323,6 +324,7 @@ flutter:
     - assets/images/ic_clothes.png
     - assets/images/ic_home_tutorial_text_right_bg.png
     - assets/images/setting_language_back.png
+    - assets/images/ic_scroll_top.png
     - assets/images/setting_vibration_off.png
     - assets/images/ic_arrest.png
     - assets/images/brush_9.png
@@ -392,6 +394,7 @@ flutter:
     - assets/images/coins_not_enough_close.png
     - assets/images/store_ad_not_loading_bg.png
     - assets/images/tutorial_story.png
+    - assets/images/ic_scroll_lock.png
     - assets/images/scene_1.png
     - assets/images/game_area_off_pic.png
     - assets/images/skip_button.png

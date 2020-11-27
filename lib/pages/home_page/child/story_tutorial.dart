@@ -9,10 +9,10 @@ import 'package:flutter_screenutil/size_extension.dart';
 class StoryTutorial extends StatefulWidget {
   const StoryTutorial(
       {@required this.rotateTween,
-      this.rotateTime = const Duration(milliseconds: 450),
+      this.rotateTime = const Duration(milliseconds: 500),
       this.rotateDelayTime = const Duration(milliseconds: 0),
       this.repeatRotate = (-pi / 70),
-      this.repeatDelayTime = const Duration(milliseconds: 450),
+      this.repeatDelayTime = const Duration(milliseconds: 500),
       this.repeatTime = const Duration(milliseconds: 500),
       this.rotateAlign = const Alignment(0.0, 0.0),
       this.repeatAlign = const Alignment(0.0, 0.0),
@@ -51,7 +51,7 @@ class _StoryTutorialState extends State<StoryTutorial> with AnimationMixin {
   void initState() {
     super.initState();
     _rotateTween = MultiTween<DefaultAnimationProperties>()
-      ..add(DefaultAnimationProperties.rotation, widget.rotateTween, widget.rotateTime, Curves.easeIn);
+      ..add(DefaultAnimationProperties.rotation, widget.rotateTween, widget.rotateTime, Curves.ease);
     _repeatRotateTween = MultiTween<DefaultAnimationProperties>()
       ..add(DefaultAnimationProperties.rotation, 0.0.tweenTo(widget.repeatRotate), widget.repeatTime)
       ..add(DefaultAnimationProperties.rotation, (widget.repeatRotate).tweenTo(0.0), widget.repeatTime);
@@ -61,6 +61,7 @@ class _StoryTutorialState extends State<StoryTutorial> with AnimationMixin {
   Widget build(BuildContext context) {
     return CustomAnimation<MultiTweenValues<DefaultAnimationProperties>>(
       builder: (_, child, value) => Transform.rotate(
+        alignment: widget.repeatAlign,
         angle: value.get(DefaultAnimationProperties.rotation),
         child: child,
       ),
@@ -70,6 +71,7 @@ class _StoryTutorialState extends State<StoryTutorial> with AnimationMixin {
       control: CustomAnimationControl.LOOP,
       child: CustomAnimation<MultiTweenValues<DefaultAnimationProperties>>(
         builder: (_, child, value) => Transform.rotate(
+          alignment: widget.rotateAlign,
           angle: value.get(DefaultAnimationProperties.rotation),
           child: child,
         ),
@@ -106,11 +108,11 @@ class StoryTutorialStep2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StoryTutorial(
-      rotateTween: (-pi*0.7 ).tweenTo(0.0),
-      rotateAlign: Alignment.topRight,
-      repeatAlign: Alignment.topRight,
+      rotateTween: (-pi*0.8).tweenTo(0.0),
+      rotateAlign: Alignment(2.0, -2.0),
+      repeatAlign: Alignment(2.0, -2.0),
       child: Transform.translate(
-        offset: Offset(-30.w, 48.w),
+        offset: Offset(-30.w, 25.w),
         child: Image.asset(
           R.assetsImagesIcStoryTutorialHand2,
           width: 287.w,
@@ -125,11 +127,11 @@ class StoryTutorialStep3 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StoryTutorial(
-      rotateTween: (-pi * 0.7).tweenTo(0.0),
-      rotateAlign: Alignment.topRight,
-      repeatAlign: Alignment.topRight,
+      rotateTween: (-pi*0.8).tweenTo(0.0),
+      rotateAlign: Alignment(2.0, -2.0),
+      repeatAlign: Alignment(2.0, -2.0),
       child: Transform.translate(
-        offset: Offset(20.w, 180.w),
+        offset: Offset(20.w, 150.w),
         child: Image.asset(
           R.assetsImagesIcStoryTutorialHand3,
           width: 282.w,

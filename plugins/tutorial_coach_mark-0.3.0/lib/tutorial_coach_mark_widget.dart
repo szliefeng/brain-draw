@@ -33,15 +33,19 @@ class TutorialCoachMarkWidget extends StatefulWidget {
       : super(key: key);
 
   @override
-  _TutorialCoachMarkWidgetState createState() =>
-      _TutorialCoachMarkWidgetState();
+  TutorialCoachMarkWidgetState createState() =>
+      TutorialCoachMarkWidgetState();
 }
 
-class _TutorialCoachMarkWidgetState extends State<TutorialCoachMarkWidget> {
+class TutorialCoachMarkWidgetState extends State<TutorialCoachMarkWidget> {
   StreamController _controllerFade = StreamController<double>.broadcast();
   StreamController _controllerTapChild = StreamController<void>.broadcast();
 
   TargetFocus currentTarget;
+
+  void loadNext(){
+    _controllerTapChild.add(null);
+  }
 
   @override
   Widget build(BuildContext context) {

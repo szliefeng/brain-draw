@@ -194,7 +194,11 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
       }
     });
 
-    _controller.forward();
+    if (widget.targets[currentFocus].keyTarget == null) {
+      _controller.forward(from: 1.0);
+    } else {
+      _controller.forward();
+    }
   }
 
   void _finish() {

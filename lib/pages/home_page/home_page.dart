@@ -19,7 +19,6 @@ import 'package:route_observer_mixin/route_observer_mixin.dart';
 
 import 'child/home_bottom_tab.dart';
 import 'child/home_index_stack.dart';
-
 import 'child/tab_tip.dart';
 
 class HomePage extends StatefulWidget {
@@ -38,7 +37,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
 
     _homeModel = Provider.of<HomeModel>(context, listen: false)..setPetEditController(_controller);
-    Provider.of<PetRewardedLevelModel>(context,listen: false).initData();
+    Provider.of<PetRewardedLevelModel>(context, listen: false).initData();
     Provider.of<PetUpgradeNoCoinModel>(context, listen: false).initData();
   }
 
@@ -99,9 +98,18 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
               if (!isRelease)
                 Align(
                   alignment: Alignment.centerRight,
-                  child: RaisedButton(
-                    onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showStoryTutorial(test: true),
-                    child: Text("tutorial"),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      RaisedButton(
+                        onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showHomeTutorial(test: true),
+                        child: Text("tutorial"),
+                      ),
+                      RaisedButton(
+                        onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showStoryTutorial(test: true),
+                        child: Text("story tutorial"),
+                      ),
+                    ],
                   ),
                 ),
             ],
