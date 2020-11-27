@@ -199,6 +199,7 @@ class HomeLogic {
       ),
       TargetFocus(
         keyTarget: _model.groupTabKey,
+        identify: 2,
         shape: ShapeLightFocus.RRect,
         radius: 65.w,
         fullScreenTap: true,
@@ -214,6 +215,10 @@ class HomeLogic {
         ],
       ),
     ], clickTarget: (target) {
+      if (target.identify == 2) {
+        onChangePage(PAGE_MAIN_LINE);
+        _model.homeMainLineListModel.logic.updatePage(0);
+      }
       if (target.identify == 3) PageConfig.instance.startNormalGamePage(_model.context);
     }, finish: () async {
       umengEvent(name: 'home_tutorial_complete');
@@ -239,6 +244,9 @@ class HomeLogic {
     }
     Provider.of<StoryListModel>(_model.context, listen: false).scrollToIndex(0);
 
+    //显示教程的时候 先强制切到主线页面
+    onChangePage(PAGE_MAIN_LINE);
+
     var key = GlobalKey();
     TutorialCoachMark(_model.context, key: key, opacityShadow: 0.76, paddingFocus: 0, targets: [
       TargetFocus(
@@ -247,7 +255,7 @@ class HomeLogic {
         contents: [
           ContentTarget(
             child: OpenScrollTutorial(
-              targetKey: _model.mainTabKey,
+              targetKey: _model.storyTabKey,
               onNext: () {
                 TutorialCoachMarkWidgetState state = key.currentState;
                 state.loadNext();
@@ -256,14 +264,14 @@ class HomeLogic {
           ),
         ],
       ),
-      TargetFocus(
-        keyTarget: _model.mainTabKey,
-        identify: 1,
-        fullScreenTap: true,
-        contents: [
-          ContentTarget(child: StoryTutorialStep1()),
-        ],
-      ),
+      // TargetFocus(
+      //   keyTarget: _model.mainTabKey,
+      //   identify: 1,
+      //   fullScreenTap: true,
+      //   contents: [
+      //     ContentTarget(child: StoryTutorialStep1()),
+      //   ],
+      // ),
       TargetFocus(
         keyTarget: _model.storyTabKey,
         identify: 2,
@@ -283,7 +291,7 @@ class HomeLogic {
         ],
       ),
     ], clickTarget: (target) {
-      if(target.identify == 1) onChangePage(PAGE_MAIN_LINE);
+      // if(target.identify == 1) onChangePage(PAGE_MAIN_LINE);
       if (target.identify == 2) {
         _model.homeMainLineListModel.logic.updatePage(1);
       }
