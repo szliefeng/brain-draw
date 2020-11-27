@@ -18,6 +18,7 @@ class TutorialCoachMark {
   final TextStyle textStyleSkip;
   final Color colorShadow;
   final double opacityShadow;
+  final GlobalKey key;
 
   OverlayEntry _overlayEntry;
 
@@ -33,11 +34,13 @@ class TutorialCoachMark {
     this.textSkip = "SKIP",
     this.textStyleSkip = const TextStyle(color: Colors.white),
     this.opacityShadow = 0.8,
+    this.key,
   }) : assert(targets != null, opacityShadow >= 0 && opacityShadow <= 1);
 
   OverlayEntry _buildOverlay() {
     return OverlayEntry(builder: (context) {
       return TutorialCoachMarkWidget(
+        key: key,
         targets: targets,
         clickTarget: clickTarget,
         paddingFocus: paddingFocus,

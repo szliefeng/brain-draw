@@ -1,6 +1,5 @@
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/dialog/open_scroll_dialog/open_scroll_dialog.dart';
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
@@ -20,7 +19,6 @@ import 'package:route_observer_mixin/route_observer_mixin.dart';
 
 import 'child/home_bottom_tab.dart';
 import 'child/home_index_stack.dart';
-
 import 'child/tab_tip.dart';
 
 class HomePage extends StatefulWidget {
@@ -110,10 +108,6 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                       RaisedButton(
                         onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showStoryTutorial(test: true),
                         child: Text("story tutorial"),
-                      ),
-                      RaisedButton(
-                        onPressed: () => showOpenScrollDialog(context, onNext: () => Provider.of<HomeModel>(context, listen: false).logic.showStoryTutorial(test: true)),
-                        child: Text("showOpenScrollDialog"),
                       ),
                     ],
                   ),

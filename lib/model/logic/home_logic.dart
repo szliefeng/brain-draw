@@ -6,7 +6,6 @@ import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/event/event_bus.dart';
 import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
@@ -19,9 +18,14 @@ import 'package:bestBrain/pages/home_page/child/home_tutorial_step3.dart';
 import 'package:bestBrain/pages/home_page/child/story_tutorial.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/time_util.dart';
+import 'package:bestBrain/widgets/open_scroll_tutorial/open_scroll_tutorial.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/animated_focus_light.dart';
+import 'package:tutorial_coach_mark/target_position.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark_widget.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomeLogic {
   HomeModel _model;
@@ -157,7 +161,9 @@ class HomeLogic {
         Provider.of<PetRewardedLevelModel>(_model.context, listen: false).lookNewPet();
         break;
     }
-    _model.homePetModel.logic..upgradeFinish()..reverseTip();
+    _model.homePetModel.logic
+      ..upgradeFinish()
+      ..reverseTip();
 
     _model.page = page;
     _model.refresh();
@@ -194,7 +200,7 @@ class HomeLogic {
       TargetFocus(
         keyTarget: _model.groupTabKey,
         shape: ShapeLightFocus.RRect,
-        radius: 20,
+        radius: 65.w,
         fullScreenTap: true,
         contents: [
           ContentTarget(child: HomeTutorialStep2()),
@@ -233,9 +239,26 @@ class HomeLogic {
     }
     Provider.of<StoryListModel>(_model.context, listen: false).scrollToIndex(0);
 
-    TutorialCoachMark(_model.context, opacityShadow: 0.76, paddingFocus: 0, targets: [
+    var key = GlobalKey();
+    TutorialCoachMark(_model.context, key: key, opacityShadow: 0.76, paddingFocus: 0, targets: [
+      TargetFocus(
+        keyTarget: null,
+        targetPosition: TargetPosition(Size.zero, Offset.zero),
+        contents: [
+          ContentTarget(
+            child: OpenScrollTutorial(
+              targetKey: _model.mainTabKey,
+              onNext: () {
+                TutorialCoachMarkWidgetState state = key.currentState;
+                state.loadNext();
+              },
+            ),
+          ),
+        ],
+      ),
       TargetFocus(
         keyTarget: _model.mainTabKey,
+        identify: 1,
         fullScreenTap: true,
         contents: [
           ContentTarget(child: StoryTutorialStep1()),
@@ -254,12 +277,13 @@ class HomeLogic {
         identify: 3,
         fullScreenTap: true,
         shape: ShapeLightFocus.RRect,
-        radius: 20,
+        radius: 20.w,
         contents: [
           ContentTarget(child: StoryTutorialStep3()),
         ],
       ),
     ], clickTarget: (target) {
+      if(target.identify == 1) onChangePage(PAGE_MAIN_LINE);
       if (target.identify == 2) {
         _model.homeMainLineListModel.logic.updatePage(1);
       }
@@ -298,7 +322,7 @@ class HomeLogic {
     });
   }
 
-  void playWave(){
+  void playWave() {
     _model.petDuckAnimController?.playWave();
   }
 

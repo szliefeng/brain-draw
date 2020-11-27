@@ -7,8 +7,9 @@ import 'package:flutter_screenutil/size_extension.dart';
 
 class OpenScrollContent extends StatelessWidget {
   final Animation openAnim;
+  final Animation lockAnim;
 
-  OpenScrollContent({this.openAnim, Key key}) : super(key: key);
+  OpenScrollContent({this.openAnim, this.lockAnim, Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +24,7 @@ class OpenScrollContent extends StatelessWidget {
                 _Image(openAnim: openAnim),
                 _Top(openAnim: openAnim),
                 _Bottom(openAnim: openAnim),
-                _Lock(openAnim: openAnim),
+                _Lock(lockAnim: lockAnim),
               ],
             ),
     );
@@ -95,16 +96,16 @@ class _Bottom extends StatelessWidget {
 }
 
 class _Lock extends StatelessWidget {
-  final Animation openAnim;
+  final Animation lockAnim;
 
-  _Lock({this.openAnim});
+  _Lock({this.lockAnim});
 
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: openAnim,
+      animation: lockAnim,
       builder: (_, child) => Opacity(
-        opacity: openAnim.drive(Tween<double>(begin: 1.0, end: 0)).value,
+        opacity: lockAnim.value,
         child: child,
       ),
       child: Container(
