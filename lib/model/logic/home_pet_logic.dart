@@ -81,6 +81,8 @@ class HomePetLogic {
     var spUtil = await SpUtil.instance;
     spUtil.putBool(SharedPreferencesKeys.showClothesGuide, true);
 
+    umengEvent(name: 'show_pet_guide');
+
     if (!_model.showClothesTip) {
       _model.showClothesTip = true;
       _model.refresh();

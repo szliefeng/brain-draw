@@ -9,6 +9,7 @@ import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -89,7 +90,10 @@ class __PetRewardedLevelDialogState extends State<_PetRewardedLevelDialog> {
                   child: InkWell(
                     splashColor: Colors.transparent,
                     highlightColor: Colors.transparent,
-                    onTap: () => Navigator.of(context).pop(false),
+                    onTap: () {
+                      umengEvent(name: 'click_pet_rewarded_level_close');
+                      Navigator.of(context).pop(false);
+                    },
                     child: Padding(
                       padding: EdgeInsets.all(13.w),
                       child: Image.asset(R.assetsImagesIcClose, width: 17.w, height: 17.w),
@@ -169,6 +173,7 @@ class _RewardedButton extends StatelessWidget {
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
           onTap: () async {
+            umengEvent(name: 'click_pet_rewarded_level_ad');
             timer?.cancel();
             var bool = await showRewarded(context);
             if (bool) {

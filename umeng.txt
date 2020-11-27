@@ -159,3 +159,14 @@ story_tutorial_complete,故事模式引导结束,0
 
 upgrade_no_coin_show,显示没有金币的弹窗次数,0
 click_pet_speak,点击宠物说话次数,0
+
+upgrade_no_coin_show，没有金币弹框弹出事件,0
+click_no_coin_dialog_ad,点击没有金币弹窗的广告事件,0
+click_no_coin_dialog_close,点击没有金币弹窗的关闭事件,0
+
+pet_show_rewarded_level,鸭鸭激励关卡弹窗弹出事件,0
+click_pet_rewarded_level_ad,点击鸭鸭激励弹窗的广告事件,0
+click_pet_rewarded_level_close,点击鸭鸭激励弹窗的关闭事件,0
+
+show_pet_guide,显示宠物界面的引导,0
+

@@ -140,7 +140,7 @@ class PetRewardedLevelModel with ChangeNotifier {
       var listCount = spUtil.getInt(SharedPreferencesKeys.petRewardListCount) ?? 0;
       var passCount = spUtil.getInt(SharedPreferencesKeys.petRewardPassCount) ?? 0;
       umengEvent(
-          name: "pet_show_rewarded_level", map: {"levelListCount": "$listCount", "passLevelCount": "$passCount"});
+          name: "pet_show_rewarded_level", map: {"levelListCount": "$listCount", "passLevelCount": "$passCount", 'level' : '$_level'});
     }
   }
 

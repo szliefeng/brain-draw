@@ -5,8 +5,8 @@ import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -85,7 +85,10 @@ class __UpgradeNoCoinDialogState extends State<_UpgradeNoCoinDialog> {
                   child: InkWell(
                     splashColor: Colors.transparent,
                     highlightColor: Colors.transparent,
-                    onTap: () => Navigator.of(context).pop(),
+                    onTap: () {
+                      umengEvent(name: 'click_no_coin_dialog_close');
+                      Navigator.of(context).pop();
+                    },
                     child: Padding(
                       padding: EdgeInsets.all(13.w),
                       child: Image.asset(R.assetsImagesIcClose, width: 17.w, height: 17.w),
@@ -98,6 +101,14 @@ class __UpgradeNoCoinDialogState extends State<_UpgradeNoCoinDialog> {
                   left: 0,
                   right: 0,
                   child: _RewardedButton(widget.count, _timer),
+                ),
+                Positioned(
+                  left: 24.w,
+                  top: 0,
+                  child: Transform.translate(
+                    offset: Offset(0.0, -30.w),
+                    child: _Tip(),
+                  ),
                 )
               ],
             ),
@@ -154,6 +165,7 @@ class _RewardedButton extends StatelessWidget {
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
           onTap: () async {
+            umengEvent(name: 'click_no_coin_dialog_ad');
             timer?.cancel();
             var bool = await showRewarded(context, gameMode: petRewarded);
             if (bool) {
@@ -180,6 +192,26 @@ class _RewardedButton extends StatelessWidget {
           ),
         )
       ],
+    );
+  }
+}
+
+class _Tip extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 173.w,
+      height: 60.w,
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage(R.assetsImagesIcPetSpeakBg)),
+      ),
+      alignment: Alignment(0.0, -0.3),
+      padding: EdgeInsets.symmetric(horizontal: 12.w),
+      child: Text(
+        "Reward of gold",
+        style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.black),
+        textAlign: TextAlign.center,
+      ),
     );
   }
 }
