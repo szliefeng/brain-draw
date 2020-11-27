@@ -258,6 +258,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "skip" : MessageLookupByLibrary.simpleMessage("跳過"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("有時候我是對的，有時候我是錯的"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("特殊遊戲"),
+    "special_level" : MessageLookupByLibrary.simpleMessage("特殊關卡"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("你將用腦洞打開世界."),
     "startAgain" : MessageLookupByLibrary.simpleMessage("重新開始"),
     "startMode" : m12,

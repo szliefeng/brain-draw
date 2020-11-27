@@ -256,6 +256,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "skip" : MessageLookupByLibrary.simpleMessage("Atla"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Bazen haklıyım, bazen yanılıyorum"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("Özel Oyun"),
+    "special_level" : MessageLookupByLibrary.simpleMessage("Özel düzey"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Dünyayı açmak için beyninizi kullanacaksınız."),
     "startAgain" : MessageLookupByLibrary.simpleMessage("Yeniden Başlat"),
     "startMode" : m12,

@@ -473,6 +473,8 @@ class R {
   static final String assetsImagesStoryEndSelectGreenBg = 'assets/images/story_end_select_green_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/share_app_icon.png)
   static final String assetsImagesShareAppIcon = 'assets/images/share_app_icon.png';
+  /// ![](http://127.0.0.1:1080/assets/images/ic_go_now_bg.png)
+  static final String assetsImagesIcGoNowBg = 'assets/images/ic_go_now_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/ic_notification_remind_person_life.png)
   static final String assetsImagesIcNotificationRemindPersonLife = 'assets/images/ic_notification_remind_person_life.png';
   /// ![](http://127.0.0.1:1080/assets/images/scene_7.png)

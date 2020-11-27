@@ -258,6 +258,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "skip" : MessageLookupByLibrary.simpleMessage("スキップ"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("時々私は正しく、時々私は間違っています"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("特別なゲームプレイ"),
+    "special_level" : MessageLookupByLibrary.simpleMessage("特別レベル"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("あなたは脳の穴で世界を開きます"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("スタートスタート"),
     "startMode" : m12,

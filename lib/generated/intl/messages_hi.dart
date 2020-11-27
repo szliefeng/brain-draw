@@ -258,6 +258,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "skip" : MessageLookupByLibrary.simpleMessage("छोड़ें"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("कभी-कभी मैं सही हूं, कभी-कभी मैं गलत हूं,"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("स्पेशल गेमप्ले"),
+    "special_level" : MessageLookupByLibrary.simpleMessage("विशेष स्तर"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("आप अपने मस्तिष्क का उपयोग दुनिया को खोलने के लिए करेंगे।"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("पुनरारंभ करें"),
     "startMode" : m12,

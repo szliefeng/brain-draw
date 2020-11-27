@@ -234,5 +234,6 @@
   "countTimesLeftToday": "今天還剩{count}次",
   "goToLookNewPet": "小鴨子救回來了一隻，來看看吧.",
   "pet_level": "寵物關卡",
-  "reward_of_gold": "金幣獎勵"
+  "reward_of_gold": "金幣獎勵",
+  "special_level": "特殊關卡"
 }

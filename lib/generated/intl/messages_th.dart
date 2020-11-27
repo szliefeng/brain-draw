@@ -255,6 +255,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "signInIndexDay" : m11,
     "skip" : MessageLookupByLibrary.simpleMessage("ข้าม"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("การเล่นเกมพิเศษ"),
+    "special_level" : MessageLookupByLibrary.simpleMessage("ระดับพิเศษ"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("คุณจะใช้สมองเพื่อเปิดโลก"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("รีสตาร์ท"),
     "startMode" : m12,

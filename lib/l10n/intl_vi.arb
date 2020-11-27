@@ -234,5 +234,6 @@
   "countTimesLeftToday": "Còn {count} lần hôm nay",
   "goToLookNewPet": "Chú vịt nhỏ đã được giải cứu, chúng ta cùng xem nhé.",
   "pet_level": "Cấp độ thú cưng",
-  "Rew_of_gold": "Phần thưởng bằng vàng"
+  "special_level": "Phần thưởng bằng vàng",
+  "special_level": "Cấp đặc biệt"
 }

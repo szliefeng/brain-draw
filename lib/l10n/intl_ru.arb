@@ -234,5 +234,6 @@
   "countTimesLeftToday": "Сегодня осталось {count} раз",
   "goToLookNewPet": "Маленькая утка спасена, давайте посмотрим",
   "pet_level": "Уровень питомца",
-  "reward_of_gold": "Награда в золоте"
+  "reward_of_gold": "Награда в золоте",
+  "special_level": "Особый уровень"
 }

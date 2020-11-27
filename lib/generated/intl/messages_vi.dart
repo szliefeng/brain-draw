@@ -214,6 +214,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "skip" : MessageLookupByLibrary.simpleMessage("NHẢY"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Đôi khi tôi đúng và đôi khi tôi sai"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("Cách chơi đặc biệt"),
+    "special_level" : MessageLookupByLibrary.simpleMessage("Cấp đặc biệt"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Bạn mở thế giới với lỗ não"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("BẮT ĐẦU LẠI"),
     "startMode" : m12,

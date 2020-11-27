@@ -177,9 +177,6 @@ class _RewardedButton extends StatelessWidget {
             timer?.cancel();
             var bool = await showRewarded(context);
             if (bool) {
-              Provider.of<PlayerModel>(context, listen: false)
-                  .logic
-                  .add(coin: 20);
               Navigator.of(context).pop(true);
               PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: Provider.of<PetRewardedLevelModel>(context,listen: false).level, replace: replace);
             } else {
@@ -189,12 +186,13 @@ class _RewardedButton extends StatelessWidget {
           child: Container(
             width: 236.w,
             height: 62.w,
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesIcGameAdCoinBg))),
-            alignment: Alignment(0.54, 0.0),
+            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesIcGoNowBg))),
+            padding: EdgeInsets.only(left: 70.w),
+            alignment: Alignment.center,
             child: StrokeTextWidget(
-              text: "+20",
+              text: S.of(context).ratingGoNow,
               fontWeight: FontWeight.w900,
-              fontSize: 26.sp,
+              fontSize: 22.sp,
               strokeWidth: 3.w,
             ),
           ),
@@ -216,7 +214,7 @@ class _Tip extends StatelessWidget {
       alignment: Alignment(0.0, -0.3),
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: Text(
-          S.of(context).pet_level,
+          S.of(context).special_level,
           style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.black),
           textAlign: TextAlign.center,
         ),

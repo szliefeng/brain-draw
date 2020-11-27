@@ -401,6 +401,8 @@ PODS:
     - Flutter
   - flutter_inapp_purchase (0.0.1):
     - Flutter
+  - flutter_inapp_review (0.0.1):
+    - Flutter
   - flutter_qxplay_plugin (5016):
     - Flutter
     - YF_FineAdSDK/AdMob (= 5016)
@@ -415,8 +417,6 @@ PODS:
     - UMCCommon
     - UMCCommonLog
     - UMCErrorCatch
-  - flutter_unity (0.0.1):
-    - Flutter
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
@@ -484,8 +484,6 @@ PODS:
     - gRPC-Core/Interface (= 1.28.2)
   - gRPC-Core/Interface (1.28.2)
   - GTMSessionFetcher/Core (1.5.0)
-  - in_app_review (0.2.0):
-    - Flutter
   - IronSourceSDK (7.0.1.0)
   - launch_review (0.0.1):
     - Flutter
@@ -616,10 +614,9 @@ DEPENDENCIES:
   - flutter_ad_manager_plugin (from `.symlinks/plugins/flutter_ad_manager_plugin/ios`)
   - flutter_device_locale (from `.symlinks/plugins/flutter_device_locale/ios`)
   - flutter_inapp_purchase (from `.symlinks/plugins/flutter_inapp_purchase/ios`)
+  - flutter_inapp_review (from `.symlinks/plugins/flutter_inapp_review/ios`)
   - flutter_qxplay_plugin (from `.symlinks/plugins/flutter_qxplay_plugin/ios`)
   - flutter_umplus (from `.symlinks/plugins/flutter_umplus/ios`)
-  - flutter_unity (from `.symlinks/plugins/flutter_unity/ios`)
-  - in_app_review (from `.symlinks/plugins/in_app_review/ios`)
   - launch_review (from `.symlinks/plugins/launch_review/ios`)
   - package_info (from `.symlinks/plugins/package_info/ios`)
   - path_provider (from `.symlinks/plugins/path_provider/ios`)
@@ -737,14 +734,12 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/flutter_device_locale/ios"
   flutter_inapp_purchase:
     :path: ".symlinks/plugins/flutter_inapp_purchase/ios"
+  flutter_inapp_review:
+    :path: ".symlinks/plugins/flutter_inapp_review/ios"
   flutter_qxplay_plugin:
     :path: ".symlinks/plugins/flutter_qxplay_plugin/ios"
   flutter_umplus:
     :path: ".symlinks/plugins/flutter_umplus/ios"
-  flutter_unity:
-    :path: ".symlinks/plugins/flutter_unity/ios"
-  in_app_review:
-    :path: ".symlinks/plugins/in_app_review/ios"
   launch_review:
     :path: ".symlinks/plugins/launch_review/ios"
   package_info:
@@ -829,9 +824,9 @@ SPEC CHECKSUMS:
   flutter_ad_manager_plugin: d4c5b9fa4541444b8b5f2ab9c84ec90419705ce9
   flutter_device_locale: 94fbcacb38980dc1a9e31eb4ee8ae6d1c3a73042
   flutter_inapp_purchase: 5c6a1ac3f11b11d0c8c0321c0c41c1f05805e4c8
+  flutter_inapp_review: 911cc6830dee403c69b1db623ef91a5a4870582b
   flutter_qxplay_plugin: ea0ecb968845cd3f1fc3445d84b5dfc4b52e93bf
   flutter_umplus: a1ef0410a92b12f3bab4ec4f7fa02d74eae1bc3a
-  flutter_unity: 6b3a3f90b8b19f70b52794ed3178881feec2c92b
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   Google-Mobile-Ads-SDK: af735e001ee534d9dd2ce0a87cd8c355b19844b5
   GoogleAppMeasurement: 67458367830514fb20fd9e233496f1eef9d90185
@@ -843,7 +838,6 @@ SPEC CHECKSUMS:
   "gRPC-C++": 13d8ccef97d5c3c441b7e3c529ef28ebee86fad2
   gRPC-Core: 4afa11bfbedf7cdecd04de535a9e046893404ed5
   GTMSessionFetcher: b3503b20a988c4e20cc189aa798fd18220133f52
-  in_app_review: 4a97249f7a2f539a0f294c2d9196b7fe35e49541
   IronSourceSDK: 01aab7263997553adcf753363fb6f6fe7d1edab6
   launch_review: 75d5a956ba8eaa493e9c9d4bf4c05e505e8d5ed0
   leveldb-library: 55d93ee664b4007aac644a782d11da33fba316f7
@@ -885,4 +879,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: c1b34269bf95e90b6647bf1a6afe1ab381fe5ad6
 
-COCOAPODS: 1.10.0.beta.2
+COCOAPODS: 1.10.0

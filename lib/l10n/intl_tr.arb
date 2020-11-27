@@ -233,5 +233,6 @@
   "countTimesLeftToday": "Bugün {count} kez kaldı",
   "goToLookNewPet": "Küçük ördek kurtarıldı, hadi bir bakalım.",
   "pet_level": "Evcil hayvan seviyesi",
-  "reward_of_gold": "Altın ödülü"
+  "reward_of_gold": "Altın ödülü",
+  "special_level": "Özel düzey"
 }

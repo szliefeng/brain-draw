@@ -234,5 +234,6 @@
   "countTimesLeftToday": "{count} बार बचे आज",
   "goToLookNewPet": "छोटी बतख को बचाया गया है, आइए एक नज़र डालें।",
   "pet_level": "पालतू स्तर",
-  "reward_of_gold": "सोने का इनाम"
+  "reward_of_gold": "सोने का इनाम",
+  "special_level": "विशेष स्तर"
 }

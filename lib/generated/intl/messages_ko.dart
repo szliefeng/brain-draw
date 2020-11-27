@@ -258,6 +258,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "skip" : MessageLookupByLibrary.simpleMessage("건너 뛰기"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("때로는 내가 옳고 때로는 내가 틀렸어"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("특별한 게임 플레이"),
+    "special_level" : MessageLookupByLibrary.simpleMessage("특수 수준"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("당신은 두뇌 구멍으로 세상을 엽니 다"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("다시 시작"),
     "startMode" : m12,

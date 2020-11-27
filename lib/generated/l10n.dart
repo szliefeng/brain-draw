@@ -2394,6 +2394,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Special level`
+  String get special_level {
+    return Intl.message(
+      'Special level',
+      name: 'special_level',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
