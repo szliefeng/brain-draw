@@ -216,7 +216,7 @@ class _Tip extends StatelessWidget {
       alignment: Alignment(0.0, -0.3),
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: Text(
-          "Pet level",
+          S.of(context).pet_level,
           style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.black),
           textAlign: TextAlign.center,
         ),

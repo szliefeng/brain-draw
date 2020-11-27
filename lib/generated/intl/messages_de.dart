@@ -211,6 +211,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("Bitte lassen Sie das Haustier zuerst geboren werden"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Willst du weiter herausfordern?"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("Haustier Ente"),
+    "pet_level" : MessageLookupByLibrary.simpleMessage("Pet level"),
     "pet_level_progress" : m10,
     "playAgain" : MessageLookupByLibrary.simpleMessage("Wieder spielen"),
     "pleaseUnlockThePreviousItemFirst" : MessageLookupByLibrary.simpleMessage("Bitte entsperren Sie zuerst den letzten Gegenstand"),

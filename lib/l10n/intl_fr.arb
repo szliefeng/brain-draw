@@ -232,5 +232,7 @@
   "petSpeak3": "Euh, allez voir mon nid.",
   "petSpeak4": "Suis-je mignon?",
   "countTimesLeftToday": "Il reste {count} fois aujourd'hui",
-  "goToLookNewPet": "Le petit canard a été sauvé, jetons un œil."
+  "goToLookNewPet": "Le petit canard a été sauvé, jetons un œil.",
+  "pet_level": "Niveau de l'animal",
+  "award_of_gold": "Récompense d'or"
 }

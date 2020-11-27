@@ -232,5 +232,7 @@
   "petSpeak3": "哼，你去看看我窝。",
   "petSpeak4": "我可爱吗？",
   "countTimesLeftToday": "今天还剩{count}次",
-  "goToLookNewPet": "小鸭子救回来了一只，来看看吧."
+  "goToLookNewPet": "小鸭子救回来了一只，来看看吧.",
+  "pet_level": "宠物关卡",
+  "reward_of_gold": "金币奖励"
 }

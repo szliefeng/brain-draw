@@ -232,5 +232,7 @@
   "petSpeak3": "Huh, vá e veja meu ninho.",
   "petSpeak4": "Sou uma gracinha?",
   "countTimesLeftToday": "{count} vezes restantes hoje",
-  "goToLookNewPet": "O patinho foi resgatado, vamos dar uma olhada."
+  "goToLookNewPet": "O patinho foi resgatado, vamos dar uma olhada.",
+  "pet_level": "Nível do animal de estimação",
+  "Rewards_of_gold": "Recompensa de ouro"
 }
