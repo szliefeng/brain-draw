@@ -10,6 +10,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
+import 'package:tuple/tuple.dart';
 
 class GameTopBarWidget extends StatelessWidget {
   @override
@@ -60,15 +61,14 @@ class GameTopBarWidget extends StatelessWidget {
 class GameLevelTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<GameModel, int>(
-      selector: (context, model) => model.customsPass,
-      builder: (context, customsPass, child) => Text(
-        S.of(context).game_level(customsPass + 1),
+    return Selector<GameModel, Tuple2<int, int>>(
+      selector: (context, model) => Tuple2(model.customsPass, model.gameMode),
+      builder: (context, tuple, child) => Text(
+        tuple.item2 == petRewardedLevelMode ? "激励关卡" : S.of(context).game_level(tuple.item1 + 1),
         style: TextStyle(
             fontSize: 22.sp,
             color: Color(0xff2b2b2b),
-            fontWeight: getFontWeight(context),
-            fontFamily: getFamilyName(context)),
+            fontWeight: FontWeight.w900),
       ),
     );
   }

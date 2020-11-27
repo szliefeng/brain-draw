@@ -8,6 +8,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -171,6 +172,9 @@ class _RewardedButton extends StatelessWidget {
             timer?.cancel();
             var bool = await showRewarded(context);
             if (bool) {
+              Provider.of<PlayerModel>(context, listen: false)
+                  .logic
+                  .add(coin: 20);
               Navigator.of(context).pop(true);
               PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: Provider.of<PetRewardedLevelModel>(context,listen: false).level, replace: replace);
             } else {

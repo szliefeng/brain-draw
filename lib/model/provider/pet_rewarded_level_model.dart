@@ -18,9 +18,9 @@ const int _passLevelInterval = 8;
 
 ///间隔20分钟才会弹一次
 const Map<int, int> _levelListIntervalTime = {
-  0: 5 * 60 * 1,
-  1: 8 * 60 * 1,
-  2: 12 * 60 * 1,
+  0: 3 * 60 * 1000,
+  1: 5 * 60 * 1000,
+  2: 10 * 60 * 1000,
   3: 20 * 60 * 1000
 };
 
@@ -152,7 +152,7 @@ class PetRewardedLevelModel with ChangeNotifier {
 
   ///能否在通过关卡时弹出
   bool _canPopUpInPassLevel() {
-    return (_passCount + _passCount < _maxLevelPopUpCount) && _continuousLevel >= _passLevelInterval &&
+    return (_passCount + _listCount < _maxLevelPopUpCount) && _continuousLevel >= _passLevelInterval &&
         _level <= petRewardedList.length && _adModel.isRewarded && _petModel.isComplete;
   }
 

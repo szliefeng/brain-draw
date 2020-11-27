@@ -13,7 +13,7 @@ class PetRewardedLevelBean {
 }
 
 final UnmodifiableListView<PetRewardedLevelBean> petRewardedList = UnmodifiableListView<PetRewardedLevelBean>([
-  PetRewardedLevelBean(petName: "", petImage: "", profileBean:   GameProfileBean(["glasses"], "pet_glasses", "assets/pet/pet_glasses_normal.png", RectScope(12, 52, 176, 176), "assets/pet/pet_glasses.png", Color(0xffC0DBE4),isScopeDetection: true, rangeTextColor: Colors.black)),
+  PetRewardedLevelBean(petName: "", petImage: "", profileBean:   GameProfileBean(["eyeglasses"], "pet_glasses", "assets/pet/pet_glasses_normal.png", RectScope(12, 52, 176, 176), "assets/pet/pet_glasses.png", Color(0xffC0DBE4),isScopeDetection: true, rangeTextColor: Colors.black)),
   PetRewardedLevelBean(petName: "", petImage: "", profileBean:   GameProfileBean(["hospital"], "pet_hospital", "assets/pet/pet_hospital_normal.png", RectScope(58, 72, 246, 246), "assets/pet/pet_hospital.png", Color(0xffDB4F4F),isScopeDetection: true)),
   PetRewardedLevelBean(petName: "", petImage: "", profileBean:   GameProfileBean(["kangaroo", "bear"], "pet_kangaroo", "assets/pet/pet_kangaroo_normal.png", RectScope(29, 88, 255, 255), "assets/pet/pet_kangaroo.png", Color(0xffFFBD61),isScopeDetection: true)),
   PetRewardedLevelBean(petName: "", petImage: "", profileBean:   GameProfileBean(["key"], "pet_key", "assets/pet/pet_key_normal.png", RectScope(105, 45, 246, 246), "assets/pet/pet_key.png", Color(0xffACC9F2),isScopeDetection: true, rangeTextColor: Colors.black)),
