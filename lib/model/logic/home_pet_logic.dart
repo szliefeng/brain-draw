@@ -45,7 +45,8 @@ class HomePetLogic {
   }
 
   Future showPetGuide() async {
-    debugPrint("showPetGuide");
+    if(_model.petModel.isComplete != true) return;
+
     var spUtil = await SpUtil.instance;
     if (!(spUtil.getBool(SharedPreferencesKeys.showUpgradeGuide) ?? false)) {
       spUtil.putBool(SharedPreferencesKeys.showUpgradeGuide, true);
