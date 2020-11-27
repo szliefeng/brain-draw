@@ -4,6 +4,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
@@ -84,6 +85,8 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   void showSpeak(){
+    umengEvent(name: "click_pet_speak", label: 'game_page');
+
     final petModel = Provider.of<PetModel>(context, listen: false);
     petModel.logic.changeSpeak();
     currentTipText = petModel.speak;

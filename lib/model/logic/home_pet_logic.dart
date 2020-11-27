@@ -93,6 +93,7 @@ class HomePetLogic {
     if(_model.showUpgradeTip || _model.showClothesTip) return;
 
     if (!_model.showSpeak) {
+      umengEvent(name: "click_pet_speak", label: 'pet_page');
       _model.showSpeak = true;
       _model.refresh();
       Provider.of<PetModel>(_model.context,listen: false).logic.changeSpeak();

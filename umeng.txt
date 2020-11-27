@@ -158,3 +158,4 @@ show_story_tutorial,显示故事模式引导,0
 story_tutorial_complete,故事模式引导结束,0
 
 upgrade_no_coin_show,显示没有金币的弹窗次数,0
+click_pet_speak,点击宠物说话次数,0
