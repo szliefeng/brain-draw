@@ -1,0 +1,216 @@
+import 'dart:async';
+import 'dart:ui';
+
+import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
+import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
+import 'package:provider/provider.dart';
+import 'package:supercharged/supercharged.dart';
+
+Future showPetRewardedLevelDialog(BuildContext context, {int count = 0, bool replace = false}) async {
+  // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
+  return await showScaleReboundDialog(
+    routeName: "dialog_pet_rewarded_level",
+    context: context,
+    builder: (context) => WillPopScope(
+      child: _PetRewardedLevelDialog(count, replace),
+      onWillPop: () async => false,
+    ),
+  );
+}
+
+class _PetRewardedLevelDialog extends StatefulWidget {
+  const _PetRewardedLevelDialog(this.count, this.replace);
+
+  final int count;
+
+  final bool replace;
+
+  @override
+  __PetRewardedLevelDialogState createState() => __PetRewardedLevelDialogState();
+}
+
+class __PetRewardedLevelDialogState extends State<_PetRewardedLevelDialog> {
+  Timer _timer;
+
+  int _time = 0;
+
+  final int maxTime = 5;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(1.seconds, (timer) {
+      setState(() {
+        _time ++;
+      });
+
+      debugPrint("time --> $_time");
+      if (_time >= 5) {
+        _timer?.cancel();
+        Navigator.of(context).pop(false);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _timer?.cancel();
+    _timer = null;
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+        child: Center(
+          child: Container(
+            width: 306.w,
+            height: 389.w,
+            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesUpgradeNoCoinDialogBg))),
+            child: Stack(
+              children: [
+                Positioned(
+                  right: 5.w,
+                  top: 7.w,
+                  child: InkWell(
+                    splashColor: Colors.transparent,
+                    highlightColor: Colors.transparent,
+                    onTap: () => Navigator.of(context).pop(false),
+                    child: Padding(
+                      padding: EdgeInsets.all(13.w),
+                      child: Image.asset(R.assetsImagesIcClose, width: 17.w, height: 17.w),
+                    ),
+                  ),
+                ),
+                Positioned(top: 85.w, left: 102.w, child: _Countdown(maxTime, _time)),
+                Positioned(
+                  bottom: 62.w,
+                  left: 0,
+                  right: 0,
+                  child: _RewardedButton(widget.count, widget.replace, _timer),
+                ),
+                Positioned(
+                  left: 24.w,
+                  top: 0,
+                  child: Transform.translate(
+                    offset: Offset(0.0, -30.w),
+                    child: _Tip(),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Countdown extends StatelessWidget {
+
+  const _Countdown(this.maxTime, this.time);
+
+  final int maxTime;
+  final int time;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 100.w,
+      height: 100.w,
+      alignment: Alignment.center,
+      child: StrokeTextWidget(
+        text: "${maxTime - time}",
+        fontSize: 64.sp,
+        fontWeight: FontWeight.w900,
+        strokeWidth: 4.w,
+      ),
+    );
+  }
+}
+
+class _RewardedButton extends StatelessWidget {
+  const _RewardedButton(this.count, this.replace, this.timer);
+
+  final int count;
+
+  final bool replace;
+
+  final Timer timer;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 15.w),
+          child: Text(
+            S.of(context).countTimesLeftToday(count),
+            style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: FontWeight.bold),
+          ),
+        ),
+        SizedBox(height: 12.w),
+        InkWell(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          onTap: () async {
+            timer?.cancel();
+            var bool = await showRewarded(context);
+            if (bool) {
+              Navigator.of(context).pop(true);
+              PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: Provider.of<PetRewardedLevelModel>(context,listen: false).level, replace: replace);
+            } else {
+              Navigator.of(context).pop(false);
+            }
+          },
+          child: Container(
+            width: 236.w,
+            height: 62.w,
+            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesIcGameAdCoinBg))),
+            alignment: Alignment(0.54, 0.0),
+            child: StrokeTextWidget(
+              text: "+20",
+              fontWeight: FontWeight.w900,
+              fontSize: 26.sp,
+              strokeWidth: 3.w,
+            ),
+          ),
+        )
+      ],
+    );
+  }
+}
+
+class _Tip extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 173.w,
+      height: 60.w,
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage(R.assetsImagesIcPetSpeakBg)),
+      ),
+      alignment: Alignment(0.0, -0.3),
+      padding: EdgeInsets.symmetric(horizontal: 12.w),
+      child: Text(
+          "Pet level",
+          style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.black),
+          textAlign: TextAlign.center,
+        ),
+    );
+  }
+}

@@ -52,7 +52,7 @@ class _SceneUpgradeTip extends StatelessWidget {
       text: TextSpan(
         children: [
           TextSpan(text: S.of(context).petUpgradeNoComplete, style: TextStyle(
-              fontSize: 13.sp, fontWeight: FontWeight.bold,
+              fontSize: 13.sp, fontWeight: FontWeight.bold, color: Colors.black
           )),
           TextSpan(text: S.of(context).afterLevels(6), style: TextStyle(
             fontSize: 13.sp, fontWeight: FontWeight.bold, color: Colors.red,

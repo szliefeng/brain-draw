@@ -1,4 +1,4 @@
-import 'package:bestBrain/dialog/pet_rewarded_dialog.dart';
+import 'package:bestBrain/dialog/pet_rewarded_level_dialog.dart';
 import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -10,20 +10,17 @@ import 'package:bestBrain/utils/time_util.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-///在关卡列表中一天可以弹出的最大次数
-const int _maxLevelListPopUpCount = 3;
-
-///过关时一天中可以弹出的最大次数
-const int _maxPassLevelPopUpCount = 3;
+///一天可以弹出的最大次数
+const int _maxLevelPopUpCount = 3;
 
 ///间隔多少关卡并且未看激励广告才弹出
 const int _passLevelInterval = 8;
 
 ///间隔20分钟才会弹一次
 const Map<int, int> _levelListIntervalTime = {
-  0: 5 * 60 * 1000,
-  1: 8 * 60 * 1000,
-  2: 12 * 60 * 1000,
+  0: 5 * 60 * 1,
+  1: 8 * 60 * 1,
+  2: 12 * 60 * 1,
   3: 20 * 60 * 1000
 };
 
@@ -97,16 +94,19 @@ class PetRewardedLevelModel with ChangeNotifier {
   Future<bool> showRewardedDialog(BuildContext context,
       {@required PetRewardedPopType type, bool replace = false}) async {
     bool canPop;
+    int count;
 
     if (type == PetRewardedPopType.levelList) {
       canPop = _canPopUpInLevelList();
       if (canPop) {
+        count = _maxLevelPopUpCount - _listCount - _passCount;
         await _saveLevelListConfiguration();
       }
     } else if (type == PetRewardedPopType.passLevel) {
       _continuousLevel++;
       canPop = _canPopUpInPassLevel();
       if (canPop) {
+        count = _maxLevelPopUpCount - _listCount - _passCount;
         await _savePassLevelConfiguration();
       }
     }
@@ -115,7 +115,7 @@ class PetRewardedLevelModel with ChangeNotifier {
     if (!canPop) {
       return false;
     } else {
-      var b = await showPetRewardedDialog(context, replace: replace);
+      var b = await showPetRewardedLevelDialog(context, replace: replace, count: count);
       debugPrint("$TAG + b --> $b");
       return b;
     }
@@ -146,13 +146,13 @@ class PetRewardedLevelModel with ChangeNotifier {
 
   ///能否在关卡列表弹出
   bool _canPopUpInLevelList() {
-    return (_listCount < _maxLevelListPopUpCount) && _isNotInterval()
+    return (_listCount + _passCount < _maxLevelPopUpCount) && _isNotInterval()
         && _level <= petRewardedList.length && _adModel.isRewarded && _petModel.isComplete;
   }
 
   ///能否在通过关卡时弹出
   bool _canPopUpInPassLevel() {
-    return (_passCount < _maxPassLevelPopUpCount) && _continuousLevel >= _passLevelInterval &&
+    return (_passCount + _passCount < _maxLevelPopUpCount) && _continuousLevel >= _passLevelInterval &&
         _level <= petRewardedList.length && _adModel.isRewarded && _petModel.isComplete;
   }
 

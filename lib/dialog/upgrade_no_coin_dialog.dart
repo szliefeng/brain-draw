@@ -24,10 +24,45 @@ Future showUpgradeNoCoinDialog(BuildContext context, {int count = 0}) async {
   );
 }
 
-class _UpgradeNoCoinDialog extends StatelessWidget {
+class _UpgradeNoCoinDialog extends StatefulWidget {
   const _UpgradeNoCoinDialog(this.count);
 
   final int count;
+
+  @override
+  __UpgradeNoCoinDialogState createState() => __UpgradeNoCoinDialogState();
+}
+
+class __UpgradeNoCoinDialogState extends State<_UpgradeNoCoinDialog> {
+
+  Timer _timer;
+
+  int _time = 0;
+
+  final int maxTime = 5;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(1.seconds, (timer) {
+      setState(() {
+        _time ++;
+      });
+
+      debugPrint("time --> $_time");
+      if (_time >= 5) {
+        _timer?.cancel();
+        Navigator.of(context).pop(false);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _timer?.cancel();
+    _timer = null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,12 +90,12 @@ class _UpgradeNoCoinDialog extends StatelessWidget {
                     ),
                   ),
                 ),
-                Positioned(top: 85.w, left: 102.w, child: _Countdown()),
+                Positioned(top: 85.w, left: 102.w, child: _Countdown(maxTime, _time)),
                 Positioned(
                   bottom: 62.w,
                   left: 0,
                   right: 0,
-                  child: _RewardedButton(count),
+                  child: _RewardedButton(widget.count, _timer),
                 )
               ],
             ),
@@ -71,40 +106,11 @@ class _UpgradeNoCoinDialog extends StatelessWidget {
   }
 }
 
-class _Countdown extends StatefulWidget {
-  @override
-  __CountdownState createState() => __CountdownState();
-}
+class _Countdown extends StatelessWidget {
+  const _Countdown(this.maxTime, this.time);
 
-class __CountdownState extends State<_Countdown> {
-  Timer _timer;
-
-  int _time = 0;
-
-  final int maxTime = 5;
-
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer.periodic(1.seconds, (timer) {
-      setState(() {
-        _time ++;
-      });
-
-      debugPrint("time --> $_time");
-      if (_time >= 5) {
-        _timer?.cancel();
-        Navigator.of(context).pop();
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-    _timer?.cancel();
-    _timer = null;
-  }
+  final int maxTime;
+  final int time;
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +119,7 @@ class __CountdownState extends State<_Countdown> {
       height: 100.w,
       alignment: Alignment.center,
       child: StrokeTextWidget(
-        text: "${maxTime - _time}",
+        text: "${maxTime - time}",
         fontSize: 64.sp,
         fontWeight: FontWeight.w900,
         strokeWidth: 4.w,
@@ -123,9 +129,11 @@ class __CountdownState extends State<_Countdown> {
 }
 
 class _RewardedButton extends StatelessWidget {
-  const _RewardedButton(this.count);
+  const _RewardedButton(this.count, this.timer);
 
   final int count;
+
+  final Timer timer;
 
   @override
   Widget build(BuildContext context) {
@@ -144,6 +152,7 @@ class _RewardedButton extends StatelessWidget {
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
           onTap: () async {
+            timer?.cancel();
             var bool = await showRewarded(context, gameMode: petRewarded);
             if (bool) {
               Navigator.of(context).pop();
