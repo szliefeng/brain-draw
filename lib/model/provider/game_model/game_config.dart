@@ -14,7 +14,7 @@ const int petRewarded = 6;
 
 const int storeRewarded = 7;
 
-const int petRewardedMode = 8;
+const int petRewardedLevelMode = 8;
 
 ///答案框路径
 const String pathRangeBox =

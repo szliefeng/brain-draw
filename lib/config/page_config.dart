@@ -43,7 +43,7 @@ class PageConfig {
     );
   }
 
-  Future startPetRewardedLevelPage(BuildContext context, {int selectLevel, int startGameMode, int gameMode = petRewardedMode, bool replace = false}) {
+  Future startPetRewardedLevelPage(BuildContext context, {int selectLevel, int startGameMode, int gameMode = petRewardedLevelMode, bool replace = false}) {
     startGameMode ??= gameMode;
     return Application.router.navigateTo(
       context,
