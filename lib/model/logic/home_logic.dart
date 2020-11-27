@@ -21,6 +21,7 @@ import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/open_scroll_tutorial/open_scroll_tutorial.dart';
+import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/animated_focus_light.dart';
@@ -293,12 +294,17 @@ class HomeLogic {
           ContentTarget(child: StoryTutorialStep3()),
         ],
       ),
-    ], clickTarget: (target) {
+    ], clickTarget: (target) async {
       // if(target.identify == 1) onChangePage(PAGE_MAIN_LINE);
       if (target.identify == 2) {
         _model.homeMainLineListModel.logic.updatePage(1);
       }
-      if (target.identify == 3) PageConfig.instance.startGamePage(_model.context, selectLevel: 0, gameMode: storyMode);
+      if (target.identify == 3) {
+        var gameStart = await TranslationHelper.translationTitle(_model.context, gameStoryList[0].startTitle);
+        showTransitionAnim(_model.context, [gameStart], () {
+          PageConfig.instance.startGamePage(_model.context, selectLevel: 0, gameMode: storyMode);
+        });
+      }
     }, finish: () async {
       umengEvent(name: 'story_tutorial_complete');
       sp.putBool(SharedPreferencesKeys.storyTutorial, true);
