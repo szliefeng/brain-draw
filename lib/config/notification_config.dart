@@ -1,7 +1,7 @@
-
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/notification/egg_split_notification/egg_split_notification.dart';
 import 'package:bestBrain/notification/normal_notification/normal_notification.dart';
 import 'package:bestBrain/notification/unlock_mode_notification/unlock_mode_notification.dart';
@@ -118,87 +118,104 @@ class NotificationConfig {
 
   void showUnlockRescuePrincess(BuildContext context, {VoidCallback onNext}) {
     showUnlockModeNotification(
-        context,
-        umengKey: 'unlock_rescue_princess',
-        bgImage: R.assetsImagesIcNotificationUnlockRescuePrincess,
-        modeName: S.of(context).story_mode,
-        name: S.of(context).rescue_princess,
-        onTapNotification: (ctx, index){
-          if (index == 0) {
+      context,
+      umengKey: 'unlock_rescue_princess',
+      bgImage: R.assetsImagesIcNotificationUnlockRescuePrincess,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).rescue_princess,
+      onTapNotification: (ctx, index) async {
+        if (index == 0) {
+          var sp = await SpUtil.instance;
+          var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
+          if (storyTutorial) {
             PageConfig.instance.popToHomeMainLineStory(context, index: 0);
-          } else if(index == 1){
-            onNext?.call();
+          } else {
+            PageConfig.instance.popToHomeMainLine(context);
           }
+        } else if (index == 1) {
+          onNext?.call();
         }
+      },
     );
   }
 
-  void showUnlockHelpLitterSister(BuildContext context,{VoidCallback onNext}) {
+  void showUnlockHelpLitterSister(BuildContext context, {VoidCallback onNext}) {
     showUnlockModeNotification(
-        context,
-        umengKey: 'unlock_help_litter_sister',
-        bgImage: R.assetsImagesIcNotificationUnlockHelpLitterSister,
-        modeName: S.of(context).story_mode,
-        name: S.of(context).help_litter_sister,
-        onTapNotification: (ctx, index){
-          if (index == 0) {
+      context,
+      umengKey: 'unlock_help_litter_sister',
+      bgImage: R.assetsImagesIcNotificationUnlockHelpLitterSister,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).help_litter_sister,
+      onTapNotification: (ctx, index) async {
+        if (index == 0) {
+          var sp = await SpUtil.instance;
+          var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
+          if (storyTutorial) {
             PageConfig.instance.popToHomeMainLineStory(context, index: 1);
-          } else if(index == 1){
-            onNext?.call();
+          } else {
+            PageConfig.instance.popToHomeMainLine(context);
           }
+        } else if (index == 1) {
+          onNext?.call();
         }
+      },
     );
   }
 
-  void showUnlockPersonLife(BuildContext context,{VoidCallback onNext}) {
+  void showUnlockPersonLife(BuildContext context, {VoidCallback onNext}) {
     showUnlockModeNotification(
-        context,
-        umengKey: 'unlock_person_life',
-        bgImage: R.assetsImagesIcNotificationUnlockPersonLife,
-        modeName: S.of(context).story_mode,
-        name: S.of(context).person_life,
-        onTapNotification: (ctx, index){
-          if (index == 0) {
+      context,
+      umengKey: 'unlock_person_life',
+      bgImage: R.assetsImagesIcNotificationUnlockPersonLife,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).person_life,
+      onTapNotification: (ctx, index) async {
+        if (index == 0) {
+          var sp = await SpUtil.instance;
+          var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
+          if (storyTutorial) {
             PageConfig.instance.popToHomeMainLineStory(context, index: 2);
-          } else if(index == 1){
-            onNext?.call();
+          } else {
+            PageConfig.instance.popToHomeMainLine(context);
           }
+        } else if (index == 1) {
+          onNext?.call();
         }
+      },
     );
   }
 
-  void showUnlockEscapeFromTheCastle(BuildContext context,{VoidCallback onNext}) {
+  void showUnlockEscapeFromTheCastle(BuildContext context, {VoidCallback onNext}) {
     showUnlockModeNotification(
-        context,
-        umengKey: 'unlock_escape_from_the_castle',
-        bgImage: R.assetsImagesIcNotificationUnlockEscapeFromTheCastle,
-        modeName: S.of(context).story_mode,
-        name: S.of(context).escape_from_the_castle,
-        onTapNotification: (ctx, index){
-          if (index == 0) {
+      context,
+      umengKey: 'unlock_escape_from_the_castle',
+      bgImage: R.assetsImagesIcNotificationUnlockEscapeFromTheCastle,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).escape_from_the_castle,
+      onTapNotification: (ctx, index) async {
+        if (index == 0) {
+          var sp = await SpUtil.instance;
+          var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
+          if (storyTutorial) {
             PageConfig.instance.popToHomeMainLineStory(context, index: 3);
-          } else if(index == 1){
-            onNext?.call();
+          } else {
+            PageConfig.instance.popToHomeMainLine(context);
           }
+        } else if (index == 1) {
+          onNext?.call();
         }
+      },
     );
   }
 
-  void showUnlockDetective(BuildContext context,{VoidCallback onNext}) {
-    showUnlockModeNotification(
-        context,
-        umengKey: 'unlock_detective',
-        bgImage: R.assetsImagesIcNotificationUnlockDetective,
-        modeName: S.of(context).special_gameplay,
-        name: S.of(context).detective,
-        onTapNotification: (ctx, index){
+  void showUnlockDetective(BuildContext context, {VoidCallback onNext}) {
+    showUnlockModeNotification(context, umengKey: 'unlock_detective', bgImage: R.assetsImagesIcNotificationUnlockDetective, modeName: S.of(context).special_gameplay, name: S.of(context).detective,
+        onTapNotification: (ctx, index) {
           if (index == 0) {
             PageConfig.instance.popToHomeDetective(context);
-          } else if(index == 1){
+          } else if (index == 1) {
             onNext?.call();
           }
-        }
-    );
+        });
   }
-
 }
