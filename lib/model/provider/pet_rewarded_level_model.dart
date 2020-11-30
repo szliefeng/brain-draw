@@ -18,9 +18,9 @@ const int _passLevelInterval = 8;
 
 ///间隔20分钟才会弹一次
 const Map<int, int> _levelListIntervalTime = {
-  0: 3 * 60 * 1000,
-  1: 5 * 60 * 1000,
-  2: 10 * 60 * 1000,
+  0: 30 * 1000,
+  1: 1 * 60 * 1000,
+  2: 2 * 60 * 1000,
   3: 20 * 60 * 1000
 };
 

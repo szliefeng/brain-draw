@@ -12,10 +12,10 @@ const int _maxNoCoinDialogPopUpCount = 3;
 
 ///间隔时间才会弹一次
 const Map<int, int> _intervalTime = {
-  0: 2 * 60 * 1000,
-  1: 5 * 60 * 1000,
-  2: 8 * 60 * 1000,
-  3: 20 * 60 * 1000,
+  0: 30 * 1000,
+  1: 1 * 60 * 1000,
+  2: 2 * 60 * 1000,
+  3: 20 * 60 * 1000
 };
 
 const String TAG = "PetUpgradeNoCoinModel";
@@ -26,6 +26,7 @@ class PetUpgradeNoCoinModel with ChangeNotifier {
 
   ///上一次弹出的时间
   int _showDuration;
+
 
   Future<void> initData() async {
     var spUtil = await SpUtil.instance;
