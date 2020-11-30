@@ -232,5 +232,8 @@
   "petSpeak3": "Huh, go and see my nest.",
   "petSpeak4": "Am I cute?",
   "countTimesLeftToday": "{count} times left today",
-  "goToLookNewPet": "The little duck has been rescued, let's take a look."
+  "goToLookNewPet": "The little duck has been rescued, let's take a look.",
+  "pet_level": "Pet level",
+  "reward_of_gold": "Reward of gold",
+  "special_level": "Special level"
 }

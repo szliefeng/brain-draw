@@ -209,7 +209,7 @@ class _Tip extends StatelessWidget {
       alignment: Alignment(0.0, -0.3),
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: Text(
-        "Reward of gold",
+        S.of(context).reward_of_gold,
         style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.black),
         textAlign: TextAlign.center,
       ),

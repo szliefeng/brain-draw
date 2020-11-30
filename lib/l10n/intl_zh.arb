@@ -204,7 +204,7 @@
   "and_an_additional": "，以及其他",
   "of_gold_coins": "将赠送金币",
   "home_tutorial_step1": "您的宠物会在这里孵化！",
-  "home_tutorial_step2": "可以玩二种不同的游戏",
+  "home_tutorial_step2": "可以玩两种不同的游戏",
   "home_tutorial_step3": "现在就加入游戏吧！",
   "levelUnlocked": "{level}级解锁",
   "tab_lock_unknown": "未知",
@@ -232,5 +232,8 @@
   "petSpeak3": "哼，你去看看我窝。",
   "petSpeak4": "我可爱吗？",
   "countTimesLeftToday": "今天还剩{count}次",
-  "goToLookNewPet": "小鸭子救回来了一只，来看看吧."
+  "goToLookNewPet": "小鸭子救回来了一只，来看看吧.",
+  "pet_level": "宠物关卡",
+  "reward_of_gold": "金币奖励",
+  "special_level": "特殊关卡"
 }

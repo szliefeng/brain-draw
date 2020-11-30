@@ -232,5 +232,8 @@
   "petSpeak3": "ええと、私の巣を見に行ってください。",
   "petSpeak4": "私はかわいいですか？",
   "countTimesLeftToday": "{count}回今日残っています",
-  "goToLookNewPet": "小さなアヒルが救出されました。見てみましょう。"
+  "goToLookNewPet": "小さなアヒルが救出されました。見てみましょう。",
+  "pet_level": "ペットレベル",
+  "reward_of_gold": "ゴールドの報酬",
+  "special_level": "特別レベル"
 }

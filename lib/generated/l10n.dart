@@ -2374,6 +2374,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Pet level`
+  String get pet_level {
+    return Intl.message(
+      'Pet level',
+      name: 'pet_level',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reward of gold`
+  String get reward_of_gold {
+    return Intl.message(
+      'Reward of gold',
+      name: 'reward_of_gold',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Special level`
+  String get special_level {
+    return Intl.message(
+      'Special level',
+      name: 'special_level',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

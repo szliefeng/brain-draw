@@ -232,5 +232,8 @@
   "petSpeak3": "어, 가서 내 둥지를 봐.",
   "petSpeak4": "내가 귀여워?",
   "countTimesLeftToday": "오늘 남은 {count} 회",
-  "goToLookNewPet": "작은 오리가 구출되었습니다. 살펴 보겠습니다."
+  "goToLookNewPet": "작은 오리가 구출되었습니다. 살펴 보겠습니다.",
+  "pet_level": "애완 동물 수준",
+  "reward_of_gold": "골드 보상",
+  "special_level": "특수 수준"
 }

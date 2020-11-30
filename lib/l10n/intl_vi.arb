@@ -232,5 +232,8 @@
   "petSpeak3": "Huh, đi xem tổ của tôi.",
   "petSpeak4": "Tôi có dễ thương không?",
   "countTimesLeftToday": "Còn {count} lần hôm nay",
-  "goToLookNewPet": "Chú vịt nhỏ đã được giải cứu, chúng ta cùng xem nhé."
+  "goToLookNewPet": "Chú vịt nhỏ đã được giải cứu, chúng ta cùng xem nhé.",
+  "pet_level": "Cấp độ thú cưng",
+  "special_level": "Phần thưởng bằng vàng",
+  "special_level": "Cấp đặc biệt"
 }

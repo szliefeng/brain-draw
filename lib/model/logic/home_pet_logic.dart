@@ -58,6 +58,8 @@ class HomePetLogic {
 
   void onPetEdit() {
     _model.homeModel.logic.onEnterPetEdit();
+    upgradeFinish();
+    reverseTip();
   }
 
   void _showUpgradeTip(PetSceneUpgradeTip tip, {bool isGuide = false}) {
