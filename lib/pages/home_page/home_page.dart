@@ -51,7 +51,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   @override
   void didPopNext() {
     super.didPopNext();
-    Provider.of<HomeModel>(context, listen: false).logic.showStoryTutorial();
+    Provider.of<HomeModel>(context, listen: false).logic.showTutorial();
   }
 
   @override

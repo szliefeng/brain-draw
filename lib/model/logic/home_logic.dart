@@ -82,12 +82,28 @@ class HomeLogic {
   }
 
   Future autoTask() async {
-    //如果显示了教程 就不进行后面的弹框操作了
-    if (await showHomeTutorial()) return;
+    if(await showTutorial()) return;
 
-    if (await showStoryTutorial()) return;
+    if (await checkFirstEnterApp()) {
+      await PageConfig.instance.startNormalGamePage(_model.context);
+      return;
+    }
 
     if (await checkSignInToday()) await PageConfig.instance.startSignInPage(_model.context);
+  }
+
+  Future<bool> showTutorial() async{
+    //如果显示了教程 就不进行后面的弹框操作了
+    if (!(await checkFirstEnterApp()) && await showHomeTutorial()) return true;
+
+    if (!(await checkFirstEnterApp()) && await showStoryTutorial()) return true;
+
+    return false;
+  }
+
+  Future<bool> checkFirstEnterApp() async{
+    var spUtil = await SpUtil.instance;
+    return spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true;
   }
 
   void onSettings() async {
