@@ -76,8 +76,8 @@ class DetectiveLogic {
     FeedbackUtil.click();
 
     var result = await showRewarded(_model.context, gameMode: detectiveMode);
-    umengEvent(name: 'detective_try_again', map: {'level': '${_model.level + 1}'});
     if (result) {
+      umengEvent(name: 'detective_try_again', map: {'level': '${_model.level + 1}'});
       _onReChoose(controller);
     }
   }

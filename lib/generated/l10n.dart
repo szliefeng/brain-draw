@@ -1825,6 +1825,396 @@ class S {
     );
   }
 
+  /// `Cruel passerby`
+  String get detective_title_11 {
+    return Intl.message(
+      'Cruel passerby',
+      name: 'detective_title_11',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The man is wearing a western hat`
+  String get detective_desc_11_1 {
+    return Intl.message(
+      'The man is wearing a western hat',
+      name: 'detective_desc_11_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wearing blue clothes`
+  String get detective_desc_11_2 {
+    return Intl.message(
+      'Wearing blue clothes',
+      name: 'detective_desc_11_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wear a yellow scarf`
+  String get detective_desc_11_3 {
+    return Intl.message(
+      'Wear a yellow scarf',
+      name: 'detective_desc_11_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sandwich shop shootout`
+  String get detective_title_12 {
+    return Intl.message(
+      'Sandwich shop shootout',
+      name: 'detective_title_12',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The criminal has a goatee`
+  String get detective_desc_12_1 {
+    return Intl.message(
+      'The criminal has a goatee',
+      name: 'detective_desc_12_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wear a brown jacket`
+  String get detective_desc_12_2 {
+    return Intl.message(
+      'Wear a brown jacket',
+      name: 'detective_desc_12_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It looks very gentle`
+  String get detective_desc_12_3 {
+    return Intl.message(
+      'It looks very gentle',
+      name: 'detective_desc_12_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Smelly Gangster`
+  String get detective_title_13 {
+    return Intl.message(
+      'Smelly Gangster',
+      name: 'detective_title_13',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The gangster has long hair tied up`
+  String get detective_desc_13_1 {
+    return Intl.message(
+      'The gangster has long hair tied up',
+      name: 'detective_desc_13_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wear a beautiful short skirt`
+  String get detective_desc_13_2 {
+    return Intl.message(
+      'Wear a beautiful short skirt',
+      name: 'detective_desc_13_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wearing high heels`
+  String get detective_desc_13_3 {
+    return Intl.message(
+      'Wearing high heels',
+      name: 'detective_desc_13_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Taco shop fight`
+  String get detective_title_14 {
+    return Intl.message(
+      'Taco shop fight',
+      name: 'detective_title_14',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The attacker is wearing a casual hat`
+  String get detective_desc_14_1 {
+    return Intl.message(
+      'The attacker is wearing a casual hat',
+      name: 'detective_desc_14_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Looks fierce`
+  String get detective_desc_14_2 {
+    return Intl.message(
+      'Looks fierce',
+      name: 'detective_desc_14_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A green suit`
+  String get detective_desc_14_3 {
+    return Intl.message(
+      'A green suit',
+      name: 'detective_desc_14_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cunning clerk`
+  String get detective_title_15 {
+    return Intl.message(
+      'Cunning clerk',
+      name: 'detective_title_15',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The criminal is wearing a green dress`
+  String get detective_desc_15_1 {
+    return Intl.message(
+      'The criminal is wearing a green dress',
+      name: 'detective_desc_15_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Can't see the criminal's face`
+  String get detective_desc_15_2 {
+    return Intl.message(
+      'Can\'t see the criminal\'s face',
+      name: 'detective_desc_15_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wearing square glasses`
+  String get detective_desc_15_3 {
+    return Intl.message(
+      'Wearing square glasses',
+      name: 'detective_desc_15_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stolen Silk Scarf`
+  String get detective_title_16 {
+    return Intl.message(
+      'Stolen Silk Scarf',
+      name: 'detective_title_16',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The robber is wearing a silk scarf`
+  String get detective_desc_16_1 {
+    return Intl.message(
+      'The robber is wearing a silk scarf',
+      name: 'detective_desc_16_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wearing red clothes`
+  String get detective_desc_16_2 {
+    return Intl.message(
+      'Wearing red clothes',
+      name: 'detective_desc_16_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cruel Neighbor`
+  String get detective_title_17 {
+    return Intl.message(
+      'Cruel Neighbor',
+      name: 'detective_title_17',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `That person is wearing summer dress with suspenders`
+  String get detective_desc_17_1 {
+    return Intl.message(
+      'That person is wearing summer dress with suspenders',
+      name: 'detective_desc_17_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Smile leaking from the corner of the mouth`
+  String get detective_desc_17_2 {
+    return Intl.message(
+      'Smile leaking from the corner of the mouth',
+      name: 'detective_desc_17_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wearing a beautiful bow hat`
+  String get detective_desc_17_3 {
+    return Intl.message(
+      'Wearing a beautiful bow hat',
+      name: 'detective_desc_17_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mine Maniac`
+  String get detective_title_18 {
+    return Intl.message(
+      'Mine Maniac',
+      name: 'detective_title_18',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `That madman is wearing a striped shirt`
+  String get detective_desc_18_1 {
+    return Intl.message(
+      'That madman is wearing a striped shirt',
+      name: 'detective_desc_18_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wearing a mask`
+  String get detective_desc_18_2 {
+    return Intl.message(
+      'Wearing a mask',
+      name: 'detective_desc_18_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A thick explosive head`
+  String get detective_desc_18_3 {
+    return Intl.message(
+      'A thick explosive head',
+      name: 'detective_desc_18_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nervous Criminal`
+  String get detective_title_19 {
+    return Intl.message(
+      'Nervous Criminal',
+      name: 'detective_title_19',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The criminal does not look very happy`
+  String get detective_desc_19_1 {
+    return Intl.message(
+      'The criminal does not look very happy',
+      name: 'detective_desc_19_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Distribution in one head`
+  String get detective_desc_19_2 {
+    return Intl.message(
+      'Distribution in one head',
+      name: 'detective_desc_19_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wear a lightweight sweater`
+  String get detective_desc_19_3 {
+    return Intl.message(
+      'Wear a lightweight sweater',
+      name: 'detective_desc_19_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Express Murder Case`
+  String get detective_title_20 {
+    return Intl.message(
+      'Express Murder Case',
+      name: 'detective_title_20',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The murderer is wearing a gray or green sweater`
+  String get detective_desc_20_1 {
+    return Intl.message(
+      'The murderer is wearing a gray or green sweater',
+      name: 'detective_desc_20_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `He has thick hair`
+  String get detective_desc_20_2 {
+    return Intl.message(
+      'He has thick hair',
+      name: 'detective_desc_20_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The skin is very dark and dark`
+  String get detective_desc_20_3 {
+    return Intl.message(
+      'The skin is very dark and dark',
+      name: 'detective_desc_20_3',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Please unlock the last item first`
   String get pleaseUnlockThePreviousItemFirst {
     return Intl.message(
