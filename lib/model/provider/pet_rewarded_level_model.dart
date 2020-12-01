@@ -115,7 +115,7 @@ class PetRewardedLevelModel with ChangeNotifier {
     if (!canPop) {
       return false;
     } else {
-      var b = await showPetRewardedLevelDialog(context, replace: replace, count: count);
+      var b = await showPetRewardedLevelDialog(context, petRewardedList[_level], replace: replace, count: count);
       debugPrint("$TAG + b --> $b");
       return b;
     }

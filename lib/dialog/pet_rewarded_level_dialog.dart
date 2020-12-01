@@ -6,6 +6,7 @@ import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
+import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -17,24 +18,26 @@ import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:supercharged/supercharged.dart';
 
-Future showPetRewardedLevelDialog(BuildContext context, {int count = 0, bool replace = false}) async {
+Future showPetRewardedLevelDialog(BuildContext context, PetRewardedLevelBean bean, {int count = 0, bool replace = false}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return await showScaleReboundDialog(
     routeName: "dialog_pet_rewarded_level",
     context: context,
     builder: (context) => WillPopScope(
-      child: _PetRewardedLevelDialog(count, replace),
+      child: _PetRewardedLevelDialog(count, replace, bean),
       onWillPop: () async => false,
     ),
   );
 }
 
 class _PetRewardedLevelDialog extends StatefulWidget {
-  const _PetRewardedLevelDialog(this.count, this.replace);
+  const _PetRewardedLevelDialog(this.count, this.replace, this.bean);
 
   final int count;
 
   final bool replace;
+
+  final PetRewardedLevelBean bean;
 
   @override
   __PetRewardedLevelDialogState createState() => __PetRewardedLevelDialogState();
@@ -80,8 +83,8 @@ class __PetRewardedLevelDialogState extends State<_PetRewardedLevelDialog> {
         child: Center(
           child: Container(
             width: 306.w,
-            height: 389.w,
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesUpgradeNoCoinDialogBg))),
+            height: 382.w,
+            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(widget.bean.petDialogBg))),
             child: Stack(
               children: [
                 Positioned(
@@ -102,7 +105,7 @@ class __PetRewardedLevelDialogState extends State<_PetRewardedLevelDialog> {
                 ),
                 Positioned(top: 85.w, left: 102.w, child: _Countdown(maxTime, _time)),
                 Positioned(
-                  bottom: 62.w,
+                  bottom: 33.w,
                   left: 0,
                   right: 0,
                   child: _RewardedButton(widget.count, widget.replace, _timer),
@@ -137,6 +140,10 @@ class _Countdown extends StatelessWidget {
       width: 100.w,
       height: 100.w,
       alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.red,
+      ),
       child: StrokeTextWidget(
         text: "${maxTime - time}",
         fontSize: 64.sp,
@@ -206,15 +213,15 @@ class _Tip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 173.w,
+      width: 188.w,
       height: 60.w,
       decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(R.assetsImagesIcPetSpeakBg)),
+        image: DecorationImage(image: AssetImage(R.assetsImagesPetRewardedLevelDialogTipBg)),
       ),
       alignment: Alignment(0.0, -0.3),
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: Text(
-          S.of(context).special_level,
+          S.of(context).saveMyChild,
           style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.black),
           textAlign: TextAlign.center,
         ),
