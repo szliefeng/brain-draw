@@ -2385,10 +2385,10 @@ class S {
     );
   }
 
-  /// `Reward of gold`
+  /// `Reward free coins`
   String get reward_of_gold {
     return Intl.message(
-      'Reward of gold',
+      'Reward free coins',
       name: 'reward_of_gold',
       desc: '',
       args: [],

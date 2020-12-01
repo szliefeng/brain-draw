@@ -242,7 +242,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("구매 복구"),
     "restore_success" : MessageLookupByLibrary.simpleMessage("구매 성공 복원"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("반환"),
-    "reward_of_gold" : MessageLookupByLibrary.simpleMessage("골드 보상"),
+    "reward_of_gold" : MessageLookupByLibrary.simpleMessage("무료 코인 보상"),
     "saveMyChild" : MessageLookupByLibrary.simpleMessage("내 아이를 구 해주세요 !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("알이 부화하려고합니다. 와서 살펴보세요."),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("피드백"),

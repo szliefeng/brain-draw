@@ -199,6 +199,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("Khôi phục mua hàng"),
     "restore_success" : MessageLookupByLibrary.simpleMessage("Khôi phục thành công mua hàng"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("Trở về"),
+    "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Thưởng tiền xu miễn phí"),
     "saveMyChild" : MessageLookupByLibrary.simpleMessage("Cứu con tôi !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("Trứng của bạn sắp nở, hãy đến xem."),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Phản hồi"),

@@ -222,7 +222,7 @@ class _Tip extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: Text(
           S.of(context).saveMyChild,
-          style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.black),
+          style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colors.black),
           textAlign: TextAlign.center,
         ),
     );

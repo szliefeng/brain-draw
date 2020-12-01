@@ -241,7 +241,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("Restaurar compra"),
     "restore_success" : MessageLookupByLibrary.simpleMessage("Restaurar éxito de compra"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("Regreso"),
-    "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Recompensa de oro"),
+    "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Recompensa monedas gratis"),
     "saveMyChild" : MessageLookupByLibrary.simpleMessage("¡Salva a mi hijo!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("Tus huevos están a punto de eclosionar, ven y echa un vistazo"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Comentarios"),

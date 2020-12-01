@@ -242,7 +242,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("購入を復元"),
     "restore_success" : MessageLookupByLibrary.simpleMessage("購入を復元しました"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("戻る"),
-    "reward_of_gold" : MessageLookupByLibrary.simpleMessage("ゴールドの報酬"),
+    "reward_of_gold" : MessageLookupByLibrary.simpleMessage("無料のコインに報酬を与える"),
     "saveMyChild" : MessageLookupByLibrary.simpleMessage("私の子供を救ってください！"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("あなたの卵は孵化し、来て見てみましょう。"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("フィードバック"),

@@ -199,7 +199,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("Восстановить покупку"),
     "restore_success" : MessageLookupByLibrary.simpleMessage("Восстановление покупки успешно"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("близко"),
-    "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Награда в золоте"),
+    "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Вознаграждение бесплатных монет"),
     "saveMyChild" : MessageLookupByLibrary.simpleMessage("Спаси моего ребенка !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("Ваши яйца вот-вот вылупятся, подойдите и посмотрите"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Обратная связь"),

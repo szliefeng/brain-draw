@@ -230,7 +230,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("Kauf wiederherstellen"),
     "restore_success" : MessageLookupByLibrary.simpleMessage("Kauferfolg wiederherstellen"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("Rückkehr"),
-    "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Belohnung für Gold"),
+    "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Belohnungsfreie Münzen"),
     "saveMyChild" : MessageLookupByLibrary.simpleMessage("Rette mein Kind !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("Deine Eier sind im Begriff zu schlüpfen, komm und sieh sie dir an."),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Feedback"),
