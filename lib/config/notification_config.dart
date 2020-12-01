@@ -1,5 +1,7 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/event/event_bus.dart';
+import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/notification/egg_split_notification/egg_split_notification.dart';
@@ -141,6 +143,7 @@ class NotificationConfig {
             PageConfig.instance.popToHomeMainLineStory(context, index: 0);
           } else {
             PageConfig.instance.popToHomeMainLine(context);
+            eventBus.fire(HomeEvent(EVENT_HOME_SHOW_STORY_TUTORIAL));
           }
         } else if (index == 1) {
           onNext?.call();
@@ -164,6 +167,7 @@ class NotificationConfig {
             PageConfig.instance.popToHomeMainLineStory(context, index: 1);
           } else {
             PageConfig.instance.popToHomeMainLine(context);
+            eventBus.fire(HomeEvent(EVENT_HOME_SHOW_STORY_TUTORIAL));
           }
         } else if (index == 1) {
           onNext?.call();
@@ -187,6 +191,7 @@ class NotificationConfig {
             PageConfig.instance.popToHomeMainLineStory(context, index: 2);
           } else {
             PageConfig.instance.popToHomeMainLine(context);
+            eventBus.fire(HomeEvent(EVENT_HOME_SHOW_STORY_TUTORIAL));
           }
         } else if (index == 1) {
           onNext?.call();
@@ -210,6 +215,7 @@ class NotificationConfig {
             PageConfig.instance.popToHomeMainLineStory(context, index: 2);
           } else {
             PageConfig.instance.popToHomeMainLine(context);
+            eventBus.fire(HomeEvent(EVENT_HOME_SHOW_STORY_TUTORIAL));
           }
         } else if (index == 1) {
           onNext?.call();
@@ -233,6 +239,7 @@ class NotificationConfig {
             PageConfig.instance.popToHomeMainLineStory(context, index: 3);
           } else {
             PageConfig.instance.popToHomeMainLine(context);
+            eventBus.fire(HomeEvent(EVENT_HOME_SHOW_STORY_TUTORIAL));
           }
         } else if (index == 1) {
           onNext?.call();
@@ -244,11 +251,11 @@ class NotificationConfig {
   void showUnlockDetective(BuildContext context, {VoidCallback onNext}) {
     showUnlockModeNotification(context, umengKey: 'unlock_detective', bgImage: R.assetsImagesIcNotificationUnlockDetective, modeName: S.of(context).special_gameplay, name: S.of(context).detective,
         onTapNotification: (ctx, index) {
-          if (index == 0) {
-            PageConfig.instance.popToHomeDetective(context);
-          } else if (index == 1) {
-            onNext?.call();
-          }
-        });
+      if (index == 0) {
+        PageConfig.instance.popToHomeDetective(context);
+      } else if (index == 1) {
+        onNext?.call();
+      }
+    });
   }
 }

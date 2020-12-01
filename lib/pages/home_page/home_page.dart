@@ -15,7 +15,6 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/widgets/double_back_to_close_app.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:route_observer_mixin/route_observer_mixin.dart';
 
 import 'child/home_bottom_tab.dart';
 import 'child/home_index_stack.dart';
@@ -26,7 +25,7 @@ class HomePage extends StatefulWidget {
   _HomePageState createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin, WidgetsBindingObserver, BgmMixin, RouteAware, RouteObserverMixin {
+class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin, WidgetsBindingObserver, BgmMixin{
   AnimationController _controller;
   HomeModel _homeModel;
 
@@ -46,12 +45,6 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     _controller?.dispose();
     _homeModel.setPetEditController(null);
     super.dispose();
-  }
-
-  @override
-  void didPopNext() {
-    super.didPopNext();
-    Provider.of<HomeModel>(context, listen: false).logic.showTutorial();
   }
 
   @override

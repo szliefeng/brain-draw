@@ -9,7 +9,6 @@ import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
-import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -77,31 +76,40 @@ class HomeLogic {
           _exitPetEdit();
           _model.refresh();
           break;
+        case EVENT_HOME_SHOW_STORY_TUTORIAL:
+          showStoryTutorial();
+          _exitPetEdit();
+          _model.refresh();
+          break;
+        case EVENT_HOME_FROM_GAME:
+          popFromGame();
+          _exitPetEdit();
+          _model.refresh();
+          break;
       }
     });
   }
 
   Future autoTask() async {
-    if(await showTutorial()) return;
-
     if (await checkFirstEnterApp()) {
       await PageConfig.instance.startNormalGamePage(_model.context);
       return;
     }
 
+    if (await showStoryTutorial()) return;
+
+    if (await showHomeTutorial()) return;
+
     if (await checkSignInToday()) await PageConfig.instance.startSignInPage(_model.context);
   }
 
-  Future<bool> showTutorial() async{
-    //如果显示了教程 就不进行后面的弹框操作了
-    if (!(await checkFirstEnterApp()) && await showHomeTutorial()) return true;
-
-    if (!(await checkFirstEnterApp()) && await showStoryTutorial()) return true;
-
-    return false;
+  //从游戏页面返回到首页
+  void popFromGame() async {
+    if (await showStoryTutorial()) return;
+    //返回首页时只弹剧情引导 不弹首页引导
   }
 
-  Future<bool> checkFirstEnterApp() async{
+  Future<bool> checkFirstEnterApp() async {
     var spUtil = await SpUtil.instance;
     return spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true;
   }
