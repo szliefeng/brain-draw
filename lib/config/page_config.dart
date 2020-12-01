@@ -163,6 +163,12 @@ class PageConfig {
     eventBus.fire(HomeEvent(EVENT_HOME_DETECTIVE));
   }
 
+  //游戏页面 返回弹框 点击返回首页
+  void popToHomeFromGame(BuildContext context){
+    popToHome(context);
+    eventBus.fire(HomeEvent(EVENT_HOME_FROM_GAME));
+  }
+
   void popToHome(BuildContext context) {
     Navigator.popUntil(context, ModalRoute.withName(Routes.home));
   }
