@@ -130,6 +130,7 @@ flutter:
     - assets/images/level_list_ban_bg.png
     - assets/images/ic_light_convert_coin_coin.png
     - assets/images/reward_bag.png
+    - assets/images/pet_challenge_dialog_finish.png
     - assets/images/game_setting_cartoon_on.png
     - assets/images/ic_notification_unlock_person_life.png
     - assets/images/sign_in_7_day_ban_bg.png
@@ -198,11 +199,13 @@ flutter:
     - assets/images/ic_notification_remind_deserted_island.png
     - assets/images/home_top_bar_store.png
     - assets/images/game_title_bg.png
+    - assets/images/pet_challenge_title_bg.png
     - assets/images/ic_notification_remind_detective.png
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
     - assets/images/game_add_hint.png
     - assets/images/ic_notification_unlock_help_litter_sister.png
+    - assets/images/pet_challenge_watch_video.png
     - assets/images/pass_all_dialog_bg.png
     - assets/images/remove_ad_bg.png
     - assets/images/draw_error_tips.png
@@ -240,6 +243,7 @@ flutter:
     - assets/images/ic_full_level_scene.png
     - assets/images/game_complete_under_development.png
     - assets/images/ic_notification_remind_help_litter_sister.png
+    - assets/images/pet_challenge_dialog_bg.png
     - assets/images/mode_select_alpaca.png
     - assets/images/ic_coin_bg.png
     - assets/images/game_setting_bg.png
@@ -319,6 +323,7 @@ flutter:
     - assets/images/rating_dialog_bg.png
     - assets/images/scene_10.png
     - assets/images/home_tutorial_hand.png
+    - assets/images/ic_pet_challenge.png
     - assets/images/ic_coin.png
     - assets/images/no_more_tips.png
     - assets/images/brush_video_bg.png
@@ -358,6 +363,7 @@ flutter:
     - assets/images/time_up_bg.png
     - assets/images/pet_egg.png
     - assets/images/ic_light_reward.png
+    - assets/images/pet_challenge_dialog_go_on.png
     - assets/images/level_list_tick.png
     - assets/images/game_brush.png
     - assets/images/ic_pet_shadow.png

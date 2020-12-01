@@ -3,6 +3,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
+import 'package:bestBrain/dialog/pet_challenge_dialog.dart';
 import 'package:bestBrain/dialog/pet_rewarded_level_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
@@ -11,6 +12,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/logic/admob_logic.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -238,6 +240,10 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => NotificationConfig.instance.showUnlockRescuePrincess(context),
                     child: Text("showUnlockRescuePrincess"),
                   ),
+                  RaisedButton(
+                    onPressed: ()=> showPetChallengeDialog(context),
+                    child: Text('showPetChallengeDialog'),
+                  ),
                   Divider(),
                   RaisedButton(
                     onPressed: () async {
@@ -327,7 +333,7 @@ class _TestPageState extends State<TestPage> {
                     child: Text("show Upgrade NoCoinDialog"),
                   ),
                   RaisedButton(
-                    onPressed: () => showPetRewardedLevelDialog(context, petRewardedList[0], count: 3),
+                    onPressed: () => showPetRewardedLevelDialog(context, Provider.of<PetRewardedLevelModel>(context,listen: false).shows(), count: 1),
                     child: Text("show PetRewardedLevel Dialog"),
                   ),
                   RaisedButton(

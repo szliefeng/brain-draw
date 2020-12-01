@@ -31,7 +31,7 @@ class GamePetRewardedLevelModel {
     _model.gameDrawAnswerModel.clearTitleExplain();
     _model.refresh();
 
-    _model.petRewardedLevelModel.passPetLevel();
+    _model.petRewardedLevelModel.passPetLevel(petLevelBean.petName);
   }
 
   void skipSuccess() async {
@@ -39,7 +39,7 @@ class GamePetRewardedLevelModel {
     umengEvent(
         name: "game_skip_success", label: "${_model.customsPass + 1}_${_model.umentTag}_${3 - _model.hintCount}");
 
-    _model.petRewardedLevelModel.passPetLevel();
+    _model.petRewardedLevelModel.passPetLevel(petLevelBean.petName);
     nextLevel();
   }
 

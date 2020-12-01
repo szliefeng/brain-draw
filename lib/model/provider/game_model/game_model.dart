@@ -203,7 +203,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       var maximum = sp.getInt('maximum_${storyLevelModel.gameStory.title}') ?? 0;
       isNewLevel = storyLevelModel.storySchedule >= maximum;
     } else if (_startGameMode == petRewardedLevelMode) {
-      _customsPass = petRewardedLevelModel.level;
+      _customsPass = level;
       hintCount = hintCountConfig;
 
       gamePetRewardedLevelModel.petLevelBean = petRewardedList[_customsPass];

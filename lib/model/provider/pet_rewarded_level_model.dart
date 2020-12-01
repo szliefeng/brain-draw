@@ -1,5 +1,6 @@
 import 'package:bestBrain/dialog/pet_rewarded_level_dialog.dart';
 import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
+import 'package:bestBrain/model/db/provider/pet_rewarded_db_provider.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -17,12 +18,7 @@ const int _maxLevelPopUpCount = 3;
 const int _passLevelInterval = 8;
 
 ///间隔20分钟才会弹一次
-const Map<int, int> _levelListIntervalTime = {
-  0: 30 * 1000,
-  1: 1 * 60 * 1000,
-  2: 2 * 60 * 1000,
-  3: 20 * 60 * 1000
-};
+const Map<int, int> _levelListIntervalTime = {0: 30 * 1000, 1: 1 * 60 * 1000, 2: 2 * 60 * 1000, 3: 20 * 60 * 1000};
 
 ///宠物激励在哪里弹出的类型
 enum PetRewardedPopType {
@@ -44,6 +40,8 @@ class PetRewardedLevelModel with ChangeNotifier {
 
   PetModel _petModel;
 
+  PetRewardedDbProvider _dbProvider;
+
   int _listCount;
 
   int _passCount;
@@ -64,13 +62,25 @@ class PetRewardedLevelModel with ChangeNotifier {
 
   bool get isGenerateNewPet => _isGenerateNewPet;
 
+  List<String> _petLevelList = [];
+
+  List<PetRewardedDbProvider> _dbList = [];
+
+  List<PetRewardedDbProvider> get dbList => _dbList;
+
   Future<void> initData() async {
+    _dbProvider = PetRewardedDbProvider();
+
     var spUtil = await SpUtil.instance;
     var curTime = DateTime.now().millisecondsSinceEpoch;
     var isTomorrow = await checkToday(SharedPreferencesKeys.petRewardPopTime, curTime);
     var isFirstInit = spUtil.getBool(SharedPreferencesKeys.petFirstInit) ?? true;
     debugPrint("$TAG + isTomorrow --> $isTomorrow isFirstInit --> $isFirstInit");
     await _uploadStatisticsData(isTomorrow);
+
+    if (isFirstInit) {
+      await _initDBData();
+    }
 
     if (isTomorrow || isFirstInit) {
       spUtil.putInt(SharedPreferencesKeys.petRewardPopTime, curTime);
@@ -79,6 +89,7 @@ class PetRewardedLevelModel with ChangeNotifier {
       spUtil.putInt(SharedPreferencesKeys.petRewardLevelListPopTime, curTime);
       spUtil.putInt(SharedPreferencesKeys.petRewardPassLevelCount, 0);
       spUtil.putBool(SharedPreferencesKeys.petFirstInit, false);
+      spUtil.putStringList(SharedPreferencesKeys.petRewardedLevelList, []);
     }
 
     _listCount = spUtil.getInt(SharedPreferencesKeys.petRewardListCount) ?? 0;
@@ -86,8 +97,11 @@ class PetRewardedLevelModel with ChangeNotifier {
     _showDuration = spUtil.getInt(SharedPreferencesKeys.petRewardLevelListPopTime) ?? curTime;
     _continuousLevel = spUtil.getInt(SharedPreferencesKeys.petRewardPassLevelCount) ?? 0;
     _level = spUtil.getInt(SharedPreferencesKeys.petRewardedLevel) ?? 0;
+    _petLevelList = spUtil.getStringList(SharedPreferencesKeys.petRewardedLevelList) ?? [];
+    _generateTodayLevelList();
 
-    debugPrint("$TAG +  _listCount --> $_listCount _passCount --> $_passCount _showDuration --> $_showDuration _continuousLevel--> $_continuousLevel");
+    debugPrint(
+        "$TAG +  _listCount --> $_listCount _passCount --> $_passCount _showDuration --> $_showDuration _continuousLevel--> $_continuousLevel");
   }
 
   ///显示激励弹窗
@@ -115,21 +129,23 @@ class PetRewardedLevelModel with ChangeNotifier {
     if (!canPop) {
       return false;
     } else {
-      var b = await showPetRewardedLevelDialog(context, petRewardedList[_level], replace: replace, count: count);
+      var b = await showPetRewardedLevelDialog(context, _getPetLevelBean(), replace: replace, count: count);
       debugPrint("$TAG + b --> $b");
       return b;
     }
   }
 
-  Future passPetLevel() async {
+  Future passPetLevel(String petName) async {
     var spUtil = await SpUtil.instance;
     _level++;
     spUtil.putInt(SharedPreferencesKeys.petRewardedLevel, _level);
     _isGenerateNewPet = true;
+
+    updatePetLevelDb(petName, 1);
   }
 
   void lookNewPet() {
-    if(_isGenerateNewPet){
+    if (_isGenerateNewPet) {
       _isGenerateNewPet = false;
     }
   }
@@ -140,20 +156,27 @@ class PetRewardedLevelModel with ChangeNotifier {
       var listCount = spUtil.getInt(SharedPreferencesKeys.petRewardListCount) ?? 0;
       var passCount = spUtil.getInt(SharedPreferencesKeys.petRewardPassCount) ?? 0;
       umengEvent(
-          name: "pet_show_rewarded_level", map: {"levelListCount": "$listCount", "passLevelCount": "$passCount", 'level' : '$_level'});
+          name: "pet_show_rewarded_level",
+          map: {"levelListCount": "$listCount", "passLevelCount": "$passCount", 'level': '$_level'});
     }
   }
 
   ///能否在关卡列表弹出
   bool _canPopUpInLevelList() {
-    return (_listCount + _passCount < _maxLevelPopUpCount) && _isNotInterval()
-        && _level <= petRewardedList.length && _adModel.isRewarded && _petModel.isComplete;
+    return (_listCount + _passCount < _maxLevelPopUpCount) &&
+        _isNotInterval() &&
+        _level <= petRewardedList.length &&
+        _adModel.isRewarded &&
+        _petModel.isComplete && _getPetLevelBean() != null;
   }
 
   ///能否在通过关卡时弹出
   bool _canPopUpInPassLevel() {
-    return (_passCount + _listCount < _maxLevelPopUpCount) && _continuousLevel >= _passLevelInterval &&
-        _level <= petRewardedList.length && _adModel.isRewarded && _petModel.isComplete;
+    return (_passCount + _listCount < _maxLevelPopUpCount) &&
+        _continuousLevel >= _passLevelInterval &&
+        _level <= petRewardedList.length &&
+        _adModel.isRewarded &&
+        _petModel.isComplete && _getPetLevelBean() != null;
   }
 
   Future<void> _saveLevelListConfiguration() async {
@@ -196,5 +219,66 @@ class PetRewardedLevelModel with ChangeNotifier {
     spUtil.putInt(SharedPreferencesKeys.petRewardListCount, _listCount);
     spUtil.putInt(SharedPreferencesKeys.petRewardPassCount, _passCount);
     spUtil.putInt(SharedPreferencesKeys.petRewardPassLevelCount, _continuousLevel);
+  }
+
+  void _generateTodayLevelList() async {
+    if (_petLevelList.isNotEmpty) {
+      for(var name in _petLevelList) {
+        _dbList.add(await _dbProvider.queryPetLevel(name));
+      }
+    } else {
+      List<PetRewardedDbProvider> filterList = [];
+      List<PetRewardedDbProvider> list = await _dbProvider.queryPetLevelList();
+      filterList = list.where((element) => element.petStatus != 1).toList();
+      if (filterList.length >= 3) {
+        _dbList = filterList.take(3).toList();
+      } else {
+        _dbList = filterList;
+      }
+      if (_dbList.isNotEmpty) {
+        for (var dbBean in _dbList) {
+          _petLevelList.add(dbBean.petName);
+        }
+      }
+      var spUtil = await SpUtil.instance;
+      spUtil.putStringList(SharedPreferencesKeys.petRewardedLevelList, _petLevelList);
+    }
+  }
+
+  ///随机抽取一道题目
+  PetRewardedLevelBean _getPetLevelBean() {
+    if (_dbList.isEmpty) return null;
+
+    for (var dbLevel in _dbList) {
+      if (dbLevel.petStatus != 1) {
+        return petRewardedList.firstWhere((element) => element.petName == dbLevel.petName, orElse: ()=> null);
+      }
+    }
+    return null;
+  }
+
+  PetRewardedLevelBean shows(){
+    return _getPetLevelBean();
+  }
+
+  void updatePetLevelDb(String petName, int status) async{
+    var firstWhere = _dbList.firstWhere((element) => element.petName == petName, orElse: () => null);
+    firstWhere.petStatus = status;
+    await _dbProvider.addPetLevel(petName, status);
+  }
+
+  int getLevelIndex(String petName) {
+    return petRewardedList.indexWhere((element) => element.petName == petName);
+  }
+
+  PetRewardedLevelBean getPetBean(String petName) {
+    return petRewardedList.firstWhere((element) => element.petName == petName, orElse: ()=> null);
+  }
+
+  Future _initDBData() async {
+    for (var petLevel in petRewardedList) {
+      debugPrint("name --> ${petLevel.petName}");
+      await _dbProvider.addPetLevel(petLevel.petName, -1);
+    }
   }
 }

@@ -108,7 +108,7 @@ class __PetRewardedLevelDialogState extends State<_PetRewardedLevelDialog> {
                   bottom: 33.w,
                   left: 0,
                   right: 0,
-                  child: _RewardedButton(widget.count, widget.replace, _timer),
+                  child: _RewardedButton(widget.count, widget.replace, _timer, widget.bean),
                 ),
                 Positioned(
                   left: 24.w,
@@ -155,13 +155,15 @@ class _Countdown extends StatelessWidget {
 }
 
 class _RewardedButton extends StatelessWidget {
-  const _RewardedButton(this.count, this.replace, this.timer);
+  const _RewardedButton(this.count, this.replace, this.timer, this.bean);
 
   final int count;
 
   final bool replace;
 
   final Timer timer;
+
+  final PetRewardedLevelBean bean;
 
   @override
   Widget build(BuildContext context) {
@@ -182,10 +184,14 @@ class _RewardedButton extends StatelessWidget {
           onTap: () async {
             umengEvent(name: 'click_pet_rewarded_level_ad');
             timer?.cancel();
+            final model = Provider.of<PetRewardedLevelModel>(context,listen: false);
             var bool = await showRewarded(context);
-            if (bool) {
+            if (true) {
+              model.updatePetLevelDb(bean.petName, 0);
               Navigator.of(context).pop(true);
-              PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: Provider.of<PetRewardedLevelModel>(context,listen: false).level, replace: replace);
+              PageConfig.instance.startPetRewardedLevelPage(context,
+                  selectLevel: model.getLevelIndex(bean.petName),
+                  replace: replace);
             } else {
               Navigator.of(context).pop(false);
             }
