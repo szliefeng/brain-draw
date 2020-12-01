@@ -125,7 +125,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_desc_19_3" : MessageLookupByLibrary.simpleMessage("穿着轻便的卫衣"),
     "detective_desc_1_1" : MessageLookupByLibrary.simpleMessage("他穿着一件条纹T恤（下面画一件条纹T恤）"),
     "detective_desc_1_2" : MessageLookupByLibrary.simpleMessage("他还戴着蓝色眼镜！（下面画眼镜）"),
-    "detective_desc_20_1" : MessageLookupByLibrary.simpleMessage("凶手穿着黑色或绿色的衣服"),
+    "detective_desc_20_1" : MessageLookupByLibrary.simpleMessage("凶手穿着灰色或绿色的卫衣"),
     "detective_desc_20_2" : MessageLookupByLibrary.simpleMessage("他毛发浓密"),
     "detective_desc_20_3" : MessageLookupByLibrary.simpleMessage("皮肤很黑很黑"),
     "detective_desc_2_1" : MessageLookupByLibrary.simpleMessage("他看起来很高"),

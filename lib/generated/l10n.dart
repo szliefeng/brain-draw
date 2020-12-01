@@ -2185,10 +2185,10 @@ class S {
     );
   }
 
-  /// `凶手穿着黑色或绿色的衣服`
+  /// `凶手穿着灰色或绿色的卫衣`
   String get detective_desc_20_1 {
     return Intl.message(
-      '凶手穿着黑色或绿色的衣服',
+      '凶手穿着灰色或绿色的卫衣',
       name: 'detective_desc_20_1',
       desc: '',
       args: [],
