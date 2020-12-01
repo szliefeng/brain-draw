@@ -1,7 +1,9 @@
 import 'dart:ui';
 
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/db/provider/pet_rewarded_db_provider.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
@@ -90,6 +92,8 @@ class _PetItem extends StatelessWidget {
             : Image.asset(R.assetsImagesPetChallengeDialogFinish, width: 86.tws_1_5, height: 33.tws_1_5);
     final text = status == 1 ? 'cleared' : S.of(context).ratingGoNow;
 
+    final model = Provider.of<PetRewardedLevelModel>(context, listen: false);
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 4.tws_1_5),
       child: Column(
@@ -109,22 +113,39 @@ class _PetItem extends StatelessWidget {
             child: Image.asset(bean.profileBean.animationEffect),
           ),
           SizedBox(height: 13.tws_1_5),
-          Container(
-            width: 87.tws_1_5,
-            height: 40.tws_1_5,
-            child: Stack(
-              children: [
-                Align(alignment: Alignment.bottomCenter, child: btnImage),
-                Align(
-                  alignment: Alignment(0.0, 0.3),
-                  child: StrokeTextWidget(
-                    text: text,
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w900,
-                    strokeWidth: 2.tws_1_5,
+          InkWell(
+            onTap: () async{
+              if(status == -1) {
+                var bool = await showRewarded(context);
+                if (bool) {
+                  model.updatePetLevelDb(bean.petName, 0);
+                  Navigator.of(context).pop(true);
+                  PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName));
+                } else {
+                  Navigator.of(context).pop(false);
+                }
+              } else if (status == 0) {
+                Navigator.of(context).pop(true);
+                PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName));
+              }
+            },
+            child: Container(
+              width: 87.tws_1_5,
+              height: 40.tws_1_5,
+              child: Stack(
+                children: [
+                  Align(alignment: Alignment.bottomCenter, child: btnImage),
+                  Align(
+                    alignment: Alignment(0.0, 0.3),
+                    child: StrokeTextWidget(
+                      text: text,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w900,
+                      strokeWidth: 2.tws_1_5,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           )
         ],

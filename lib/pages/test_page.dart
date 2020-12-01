@@ -240,10 +240,6 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => NotificationConfig.instance.showUnlockRescuePrincess(context),
                     child: Text("showUnlockRescuePrincess"),
                   ),
-                  RaisedButton(
-                    onPressed: ()=> showPetChallengeDialog(context),
-                    child: Text('showPetChallengeDialog'),
-                  ),
                   Divider(),
                   RaisedButton(
                     onPressed: () async {
@@ -335,6 +331,10 @@ class _TestPageState extends State<TestPage> {
                   RaisedButton(
                     onPressed: () => showPetRewardedLevelDialog(context, Provider.of<PetRewardedLevelModel>(context,listen: false).shows(), count: 1),
                     child: Text("show PetRewardedLevel Dialog"),
+                  ),
+                  RaisedButton(
+                    onPressed: ()=> showPetChallengeDialog(context),
+                    child: Text('showPetChallengeDialog'),
                   ),
                   RaisedButton(
                     onPressed: () async {

@@ -186,7 +186,7 @@ class _RewardedButton extends StatelessWidget {
             timer?.cancel();
             final model = Provider.of<PetRewardedLevelModel>(context,listen: false);
             var bool = await showRewarded(context);
-            if (true) {
+            if (bool) {
               model.updatePetLevelDb(bean.petName, 0);
               Navigator.of(context).pop(true);
               PageConfig.instance.startPetRewardedLevelPage(context,
