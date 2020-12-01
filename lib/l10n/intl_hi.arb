@@ -235,5 +235,8 @@
   "goToLookNewPet": "छोटी बतख को बचाया गया है, आइए एक नज़र डालें।",
   "pet_level": "पालतू स्तर",
   "reward_of_gold": "सोने का इनाम",
-  "special_level": "विशेष स्तर"
+  "special_level": "विशेष स्तर",
+  "survivalonadesertedisland": "एक निर्जन द्वीप पर जीवन रक्षा",
+  "wouldYouLikeToHelpDuck": "क्या आप बत्तख की मदद करना चाहेंगे?",
+  "saveMyChild": "मेरे बच्चे को बचाओ !!!"
 }

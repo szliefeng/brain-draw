@@ -86,6 +86,16 @@ class NotificationConfig {
     );
   }
 
+  void showRemindDesertedIsland(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_survival_on_a_Deserted_Island',
+      bgImage: R.assetsImagesIcNotificationRemindDesertedIsland,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).survivalonadesertedisland,
+    );
+  }
+
   void showRemindPersonLife(BuildContext context) {
     showUnlockRemindNotification(
       context,
@@ -152,6 +162,29 @@ class NotificationConfig {
           var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
           if (storyTutorial) {
             PageConfig.instance.popToHomeMainLineStory(context, index: 1);
+          } else {
+            PageConfig.instance.popToHomeMainLine(context);
+          }
+        } else if (index == 1) {
+          onNext?.call();
+        }
+      },
+    );
+  }
+
+  void showUnlockDesertedIsland(BuildContext context, {VoidCallback onNext}) {
+    showUnlockModeNotification(
+      context,
+      umengKey: 'survival_on_a_Deserted_Island',
+      bgImage: R.assetsImagesIcNotificationUnlockDesertedIsland,
+      modeName: S.of(context).story_mode,
+      name: S.of(context).survivalonadesertedisland,
+      onTapNotification: (ctx, index) async {
+        if (index == 0) {
+          var sp = await SpUtil.instance;
+          var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
+          if (storyTutorial) {
+            PageConfig.instance.popToHomeMainLineStory(context, index: 2);
           } else {
             PageConfig.instance.popToHomeMainLine(context);
           }

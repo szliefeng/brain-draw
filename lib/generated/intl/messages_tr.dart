@@ -241,6 +241,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("Satın alma başarısını geri yükleyin"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("Geri Dön"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Altın ödülü"),
+    "saveMyChild" : MessageLookupByLibrary.simpleMessage("Çocuğumu kurtar !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("Yumurtanız çatlamak üzere, gelin ve bir bakın."),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Geri Bildirim"),
     "setting_language" : MessageLookupByLibrary.simpleMessage("Dil"),
@@ -265,6 +266,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "storyMode" : MessageLookupByLibrary.simpleMessage("Hikaye Modu"),
     "story_mode" : MessageLookupByLibrary.simpleMessage("Hikaye Modu"),
     "successfully" : MessageLookupByLibrary.simpleMessage("Başarıyla kaydet"),
+    "survivalonadesertedisland" : MessageLookupByLibrary.simpleMessage("Issız Bir Adada Hayatta Kalma"),
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("Bilinmiyor"),
     "task" : MessageLookupByLibrary.simpleMessage("Durum"),
     "terms" : MessageLookupByLibrary.simpleMessage("Hizmet Şartları"),
@@ -295,6 +297,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Hangi resmi daha çok seviyorsunuz?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Aşağıdaki işlevlerden hangisine ihtiyacınız var?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("Kim yaptı?"),
+    "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("Ördeğe yardım etmeye istekli misin?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Yanlış cevap!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Evet"),
     "youBeatLabelOfPeople" : m20

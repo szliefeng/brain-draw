@@ -199,6 +199,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_purchase" : MessageLookupByLibrary.simpleMessage("Khôi phục mua hàng"),
     "restore_success" : MessageLookupByLibrary.simpleMessage("Khôi phục thành công mua hàng"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("Trở về"),
+    "saveMyChild" : MessageLookupByLibrary.simpleMessage("Cứu con tôi !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("Trứng của bạn sắp nở, hãy đến xem."),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Phản hồi"),
     "setting_language" : MessageLookupByLibrary.simpleMessage("Ngôn ngữ"),
@@ -223,6 +224,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "storyMode" : MessageLookupByLibrary.simpleMessage("Chế độ câu chuyện"),
     "story_mode" : MessageLookupByLibrary.simpleMessage("Chế độ câu chuyện"),
     "successfully" : MessageLookupByLibrary.simpleMessage("Đã lưu thành công!"),
+    "survivalonadesertedisland" : MessageLookupByLibrary.simpleMessage("Sống sót trên đảo hoang"),
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("không xác định"),
     "task" : MessageLookupByLibrary.simpleMessage("TASK"),
     "terms" : MessageLookupByLibrary.simpleMessage("Điều khoản dịch vụ"),
@@ -253,6 +255,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Bạn thích hình ảnh nào hơn?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Bạn muốn chức năng nào sau đây?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("Ai đã làm điều đó?"),
+    "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("Bạn có sẵn sàng giúp đỡ con vịt không?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Trả lời sai!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Đúng"),
     "youBeatLabelOfPeople" : m20

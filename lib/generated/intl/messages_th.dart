@@ -241,6 +241,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("กู้คืนความสำเร็จในการซื้อ"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("กลับ"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("รางวัลทองคำ"),
+    "saveMyChild" : MessageLookupByLibrary.simpleMessage("ช่วยลูกของฉัน !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("ไข่ของคุณกำลังจะฟักออกมาดูสิ"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("ข้อเสนอแนะ"),
     "setting_language" : MessageLookupByLibrary.simpleMessage("ภาษา"),
@@ -263,6 +264,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "story" : MessageLookupByLibrary.simpleMessage("เรื่องราว"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("โหมดเนื้อเรื่อง"),
     "story_mode" : MessageLookupByLibrary.simpleMessage("โหมดเนื้อเรื่อง"),
+    "survivalonadesertedisland" : MessageLookupByLibrary.simpleMessage("เอาชีวิตรอดบนเกาะร้าง"),
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("ไม่ทราบ"),
     "task" : MessageLookupByLibrary.simpleMessage("Case"),
     "terms" : MessageLookupByLibrary.simpleMessage("ข้อกำหนดในการให้บริการ"),
@@ -292,6 +294,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("คุณชอบภาพไหนดีกว่ากัน"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("คุณต้องการฟังก์ชั่นใดต่อไปนี้"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("ใครเป็นคนทำ"),
+    "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("คุณยินดีที่จะช่วยเป็ดหรือไม่?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("คำตอบผิด!"),
     "yes" : MessageLookupByLibrary.simpleMessage("ใช่"),
     "youBeatLabelOfPeople" : m20

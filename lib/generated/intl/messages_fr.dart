@@ -243,6 +243,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("Restaurer le succès de l\'achat"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("Revenir"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Récompense d\'or"),
+    "saveMyChild" : MessageLookupByLibrary.simpleMessage("Sauve mon enfant !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("Vos œufs sont sur le point d\'éclore, venez jeter un œil."),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Commentaires"),
     "setting_language" : MessageLookupByLibrary.simpleMessage("Langue"),
@@ -267,6 +268,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "storyMode" : MessageLookupByLibrary.simpleMessage("Mode histoire"),
     "story_mode" : MessageLookupByLibrary.simpleMessage("Mode histoire"),
     "successfully" : MessageLookupByLibrary.simpleMessage("Enregistré avec succès!"),
+    "survivalonadesertedisland" : MessageLookupByLibrary.simpleMessage("Survie sur une île déserte"),
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("inconnu"),
     "task" : MessageLookupByLibrary.simpleMessage("TÂCHE"),
     "terms" : MessageLookupByLibrary.simpleMessage("Conditions d\'utilisation"),
@@ -297,6 +299,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Quelle image préférez-vous?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Laquelle des fonctions suivantes souhaitez-vous?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("Qui l\'a fait?"),
+    "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("Voulez-vous aider Duck?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Mauvaise réponse!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Oui"),
     "youBeatLabelOfPeople" : m20

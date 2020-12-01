@@ -243,6 +243,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("Restore purchase success"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("Return"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Reward of gold"),
+    "saveMyChild" : MessageLookupByLibrary.simpleMessage("Save my child!!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("Your eggs are about to hatch, come and have a look."),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Feedback"),
     "setting_language" : MessageLookupByLibrary.simpleMessage("Language"),
@@ -267,6 +268,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "storyMode" : MessageLookupByLibrary.simpleMessage("Story mode"),
     "story_mode" : MessageLookupByLibrary.simpleMessage("Story mode"),
     "successfully" : MessageLookupByLibrary.simpleMessage("Successfully saved!"),
+    "survivalonadesertedisland" : MessageLookupByLibrary.simpleMessage("survival on a Deserted Island"),
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("unknown"),
     "task" : MessageLookupByLibrary.simpleMessage("TASK"),
     "terms" : MessageLookupByLibrary.simpleMessage("Terms of Service"),
@@ -297,6 +299,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Which image do you like better?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Which of the following functions do you want?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("Who did it?"),
+    "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("Would you like to help Duck?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Wrong answer!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Yes"),
     "youBeatLabelOfPeople" : m20

@@ -235,5 +235,8 @@
   "goToLookNewPet": "小さなアヒルが救出されました。見てみましょう。",
   "pet_level": "ペットレベル",
   "reward_of_gold": "ゴールドの報酬",
-  "special_level": "特別レベル"
+  "special_level": "特別レベル",
+  "survivalonadesertedisland": "無人島での生存",
+  "wouldYouLikeToHelpDuck": "アヒルを助けたいですか？",
+  "saveMyChild": "私の子供を救ってください！"
 }

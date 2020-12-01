@@ -200,6 +200,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("Восстановление покупки успешно"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("близко"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Награда в золоте"),
+    "saveMyChild" : MessageLookupByLibrary.simpleMessage("Спаси моего ребенка !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("Ваши яйца вот-вот вылупятся, подойдите и посмотрите"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Обратная связь"),
     "setting_language" : MessageLookupByLibrary.simpleMessage("язык"),
@@ -224,6 +225,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "storyMode" : MessageLookupByLibrary.simpleMessage("Режим истории"),
     "story_mode" : MessageLookupByLibrary.simpleMessage("Режим истории"),
     "successfully" : MessageLookupByLibrary.simpleMessage("Успешно сохранено!"),
+    "survivalonadesertedisland" : MessageLookupByLibrary.simpleMessage("Выживание на необитаемом острове"),
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("неизвестно"),
     "task" : MessageLookupByLibrary.simpleMessage("ЗАДАЧА"),
     "terms" : MessageLookupByLibrary.simpleMessage("Условия предоставления услуг"),
@@ -253,6 +255,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Какое изображение вам больше нравится?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("Какие из следующих функций вам нужны?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("Кто это сделал?"),
+    "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("Вы готовы помочь утке?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Неправильный ответ!"),
     "yes" : MessageLookupByLibrary.simpleMessage("да"),
     "youBeatLabelOfPeople" : m20

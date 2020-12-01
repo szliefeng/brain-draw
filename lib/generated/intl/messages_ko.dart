@@ -243,6 +243,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("구매 성공 복원"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("반환"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("골드 보상"),
+    "saveMyChild" : MessageLookupByLibrary.simpleMessage("내 아이를 구 해주세요 !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("알이 부화하려고합니다. 와서 살펴보세요."),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("피드백"),
     "setting_language" : MessageLookupByLibrary.simpleMessage("언어"),
@@ -267,6 +268,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "storyMode" : MessageLookupByLibrary.simpleMessage("스토리 모드"),
     "story_mode" : MessageLookupByLibrary.simpleMessage("스토리 모드"),
     "successfully" : MessageLookupByLibrary.simpleMessage("성공적으로 저장되었습니다!"),
+    "survivalonadesertedisland" : MessageLookupByLibrary.simpleMessage("무인도에서의 생존"),
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("알 수 없음"),
     "task" : MessageLookupByLibrary.simpleMessage("작업"),
     "terms" : MessageLookupByLibrary.simpleMessage("서비스 약관"),
@@ -297,6 +299,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("어떤 이미지가 더 좋습니까?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("다음 중 원하는 기능은 무엇입니까?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("누가 그랬어?"),
+    "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("오리를 도울 의향이 있습니까?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("답이 잘못되었습니다!"),
     "yes" : MessageLookupByLibrary.simpleMessage("예"),
     "youBeatLabelOfPeople" : m20

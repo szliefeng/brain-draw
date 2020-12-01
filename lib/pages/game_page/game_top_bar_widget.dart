@@ -1,10 +1,10 @@
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/game_light_num_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -74,24 +74,7 @@ class GameLevelTitle extends StatelessWidget {
   }
 }
 
-class _GameTopBarProgress extends StatefulWidget {
-  @override
-  __GameTopBarProgressState createState() => __GameTopBarProgressState();
-}
-
-class __GameTopBarProgressState extends State<_GameTopBarProgress> {
-  _getProgressImage(int customsPass) {
-    if (customsPass == 0) {
-      return R.assetsImagesGameTopBarPrincessProgress;
-    } else if (customsPass == 1) {
-      return R.assetsImagesGameTopBarLifeProgress;
-    } else if (customsPass == 2) {
-      return R.assetsImagesGameTopBarSisterProgress;
-    } else if (customsPass == 3) {
-      return R.assetsImagesGameTopBarCastleProgress;
-    }
-    return R.assetsImagesGameTopBarPrincessProgress;
-  }
+class _GameTopBarProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
@@ -136,7 +119,7 @@ class __GameTopBarProgressState extends State<_GameTopBarProgress> {
                   top: 6.w,
                   duration: Duration(milliseconds: 1500),
                   child: Image.asset(
-                    _getProgressImage(model.customsPass),
+                    gameStoryList[model.customsPass].progressImage,
                     width: 24.w,
                     height: 40.w,
                   ),

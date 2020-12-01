@@ -243,6 +243,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("購入を復元しました"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("戻る"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("ゴールドの報酬"),
+    "saveMyChild" : MessageLookupByLibrary.simpleMessage("私の子供を救ってください！"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("あなたの卵は孵化し、来て見てみましょう。"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("フィードバック"),
     "setting_language" : MessageLookupByLibrary.simpleMessage("言語"),
@@ -267,6 +268,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "storyMode" : MessageLookupByLibrary.simpleMessage("ストーリーモード"),
     "story_mode" : MessageLookupByLibrary.simpleMessage("ストーリーモード"),
     "successfully" : MessageLookupByLibrary.simpleMessage("成功しました！"),
+    "survivalonadesertedisland" : MessageLookupByLibrary.simpleMessage("無人島での生存"),
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("不明"),
     "task" : MessageLookupByLibrary.simpleMessage("タスク"),
     "terms" : MessageLookupByLibrary.simpleMessage("利用規約"),
@@ -297,6 +299,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("どちらの画像が好きですか？"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("次の機能のうちどれが必要ですか？"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("誰がやったの？"),
+    "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("アヒルを助けたいですか？"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("間違った答えです！"),
     "yes" : MessageLookupByLibrary.simpleMessage("はい"),
     "youBeatLabelOfPeople" : m20

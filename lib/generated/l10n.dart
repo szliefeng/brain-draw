@@ -2404,6 +2404,36 @@ class S {
       args: [],
     );
   }
+
+  /// `survival on a Deserted Island`
+  String get survivalonadesertedisland {
+    return Intl.message(
+      'survival on a Deserted Island',
+      name: 'survivalonadesertedisland',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Would you like to help Duck?`
+  String get wouldYouLikeToHelpDuck {
+    return Intl.message(
+      'Would you like to help Duck?',
+      name: 'wouldYouLikeToHelpDuck',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save my child!!!`
+  String get saveMyChild {
+    return Intl.message(
+      'Save my child!!!',
+      name: 'saveMyChild',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

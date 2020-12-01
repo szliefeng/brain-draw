@@ -235,5 +235,8 @@
   "goToLookNewPet": "El patito ha sido rescatado, echemos un vistazo",
   "pet_level": "Nivel de mascota",
   "reward_of_gold": "Recompensa de oro",
-  "special_level": "Nivel especial"
+  "special_level": "Nivel especial",
+  "survivalonadesertedisland": "Supervivencia en una isla desierta",
+  "wouldYouLikeToHelpDuck": "¿Te gustaría ayudar a Duck?",
+  "saveMyChild": "¡Salva a mi hijo!"
 }

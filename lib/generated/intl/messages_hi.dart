@@ -243,6 +243,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("पुनर्स्थापना खरीद सफलता"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("वापसी"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("सोने का इनाम"),
+    "saveMyChild" : MessageLookupByLibrary.simpleMessage("मेरे बच्चे को बचाओ !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("आपके अंडे हैच के बारे में हैं, आओ और देखो।"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("फ़ीडबैक"),
     "setting_language" : MessageLookupByLibrary.simpleMessage("भाषा"),
@@ -267,6 +268,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "storyMode" : MessageLookupByLibrary.simpleMessage("स्टोरी मोड"),
     "story_mode" : MessageLookupByLibrary.simpleMessage("कहानी विधा"),
     "successfully" : MessageLookupByLibrary.simpleMessage("सफलतापूर्वक सहेजें"),
+    "survivalonadesertedisland" : MessageLookupByLibrary.simpleMessage("एक निर्जन द्वीप पर जीवन रक्षा"),
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("अज्ञात"),
     "task" : MessageLookupByLibrary.simpleMessage("केस"),
     "terms" : MessageLookupByLibrary.simpleMessage("सेवा की शर्तें"),
@@ -297,6 +299,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("आपको कौन सी छवि बेहतर लगी?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("आपको निम्नलिखित में से किस कार्य की आवश्यकता है?"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("किसने किया?"),
+    "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("क्या आप बत्तख की मदद करना चाहेंगे?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("गलत उत्तर!"),
     "yes" : MessageLookupByLibrary.simpleMessage("हाँ"),
     "youBeatLabelOfPeople" : m20

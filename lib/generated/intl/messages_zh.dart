@@ -243,6 +243,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("恢复购买成功"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("返回"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("金币奖励"),
+    "saveMyChild" : MessageLookupByLibrary.simpleMessage("救救我的孩子!!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("您的蛋蛋即将孵化，快来看看。"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("反馈"),
     "setting_language" : MessageLookupByLibrary.simpleMessage("语言"),
@@ -267,6 +268,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "storyMode" : MessageLookupByLibrary.simpleMessage("故事模式"),
     "story_mode" : MessageLookupByLibrary.simpleMessage("故事模式"),
     "successfully" : MessageLookupByLibrary.simpleMessage("保存成功"),
+    "survivalonadesertedisland" : MessageLookupByLibrary.simpleMessage("荒岛求生"),
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("未知"),
     "task" : MessageLookupByLibrary.simpleMessage("案件"),
     "terms" : MessageLookupByLibrary.simpleMessage("服务条款"),
@@ -297,6 +299,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("您更喜欢哪个图像?"),
     "whichOfTheFollowingFunctionsDoYouWant" : MessageLookupByLibrary.simpleMessage("您需要以下哪些功能？"),
     "who_did_it" : MessageLookupByLibrary.simpleMessage("是谁干的？"),
+    "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("您愿意帮助鸭子吗？"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("错误的答案!"),
     "yes" : MessageLookupByLibrary.simpleMessage("是"),
     "youBeatLabelOfPeople" : m20
