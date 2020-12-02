@@ -75,11 +75,13 @@ class PetRewardedLevelModel with ChangeNotifier {
     var curTime = DateTime.now().millisecondsSinceEpoch;
     var isTomorrow = await checkToday(SharedPreferencesKeys.petRewardPopTime, curTime);
     var isFirstInit = spUtil.getBool(SharedPreferencesKeys.petFirstInit) ?? true;
+    var isDbFirstInit = spUtil.getBool(SharedPreferencesKeys.petDbFirstInit) ?? true;
     debugPrint("$TAG + isTomorrow --> $isTomorrow isFirstInit --> $isFirstInit");
     await _uploadStatisticsData(isTomorrow);
 
-    if (isFirstInit) {
+    if (isDbFirstInit) {
       await _initDBData();
+      spUtil.putBool(SharedPreferencesKeys.petDbFirstInit, false);
     }
 
     if (isTomorrow || isFirstInit) {

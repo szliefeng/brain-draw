@@ -169,3 +169,4 @@ click_pet_rewarded_level_close,点击鸭鸭激励弹窗的关闭事件,0
 
 show_pet_guide,显示宠物界面的引导,0
 
+click_home_pet_challenge,点击首页每日挑战,0

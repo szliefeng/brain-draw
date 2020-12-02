@@ -152,8 +152,7 @@ class _CartoonMessage extends StatelessWidget {
               style: TextStyle(
                 color: Color(0xff2B2B2B),
                 fontSize: 14.sp,
-                fontWeight: getTitleFontWeight(context),
-                fontFamily: getTitleFamilyName(context),
+                fontWeight: FontWeight.w900
               ),
             ),
             TextSpan(
@@ -161,8 +160,7 @@ class _CartoonMessage extends StatelessWidget {
               style: TextStyle(
                 color: Colors.red,
                 fontSize: 14.sp,
-                fontWeight: getTitleFontWeight(context),
-                fontFamily: getTitleFamilyName(context),
+                  fontWeight: FontWeight.w900
               ),
             ),
           ]),

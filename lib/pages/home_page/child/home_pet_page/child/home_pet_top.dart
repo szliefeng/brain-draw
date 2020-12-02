@@ -1,8 +1,10 @@
 import 'package:bestBrain/dialog/pet_challenge_dialog.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
@@ -115,14 +117,17 @@ class _SignIn extends StatelessWidget {
 class _PetChallenge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<PetRewardedLevelModel, bool>(
-      builder: (_, isAllPass, child) => Visibility(
-        visible: !isAllPass,
+    return Selector2<PetRewardedLevelModel, PetModel, bool>(
+      builder: (_, isShow, child) => Visibility(
+        visible: isShow,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             ClickScaleWidget(
-              onTap: () => showPetChallengeDialog(context),
+              onTap: () {
+                umengEvent(name: "click_home_pet_challenge");
+                showPetChallengeDialog(context);
+              },
               scale: 0.9,
               width: 38.w,
               height: 37.w,
@@ -132,7 +137,7 @@ class _PetChallenge extends StatelessWidget {
           ],
         ),
       ),
-      selector: (_, model) => model.isAllChallengePass,
+      selector: (_, model, petModel) => !model.isAllChallengePass && petModel.isComplete == true,
     );
   }
 }

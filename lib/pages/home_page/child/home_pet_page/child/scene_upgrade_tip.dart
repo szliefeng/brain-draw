@@ -52,10 +52,10 @@ class _SceneUpgradeTip extends StatelessWidget {
       text: TextSpan(
         children: [
           TextSpan(text: S.of(context).petUpgradeNoComplete, style: TextStyle(
-              fontSize: 13.sp, fontWeight: FontWeight.bold, color: Colors.black
+              fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.black
           )),
           TextSpan(text: S.of(context).afterLevels(6), style: TextStyle(
-            fontSize: 13.sp, fontWeight: FontWeight.bold, color: Colors.red,
+            fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.red,
           )),
         ],
       ),
@@ -75,7 +75,7 @@ class _NoTip extends StatelessWidget {
     final widget = child ??
         Text(
           tip,
-          style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold),
           textAlign: TextAlign.center,
         );
     return Container(
@@ -103,7 +103,7 @@ class _FullLevel extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: Text(
         S.of(context).fullLevel,
-        style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
+        style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold),
         textAlign: TextAlign.center,
       ),
     );

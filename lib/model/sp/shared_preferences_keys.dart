@@ -93,6 +93,8 @@ class SharedPreferencesKeys {
 
   static String petFirstInit = "petFirstInit";
 
+  static String petDbFirstInit = "petDbFirstInit";
+
   static String showUpgradeGuide = "showUpgradeGuide";
 
   static String showClothesGuide = "showClothesGuide";
