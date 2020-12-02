@@ -277,5 +277,8 @@
   "special_level": "ระดับพิเศษ",
   "survivalonadesertedisland": "เอาชีวิตรอดบนเกาะร้าง",
   "wouldYouLikeToHelpDuck": "คุณยินดีที่จะช่วยเป็ดหรือไม่?",
-  "saveMyChild": "ช่วยลูกของฉัน !!!"
+  "saveMyChild": "ช่วยลูกของฉัน !!!",
+  "cleared": "ดำเนินการ",
+  "challenge": "ท้าทาย",
+  "petLevel": "ระดับสัตว์เลี้ยง"
 }

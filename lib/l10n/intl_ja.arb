@@ -277,5 +277,8 @@
   "special_level": "特別レベル",
   "survivalonadesertedisland": "無人島での生存",
   "wouldYouLikeToHelpDuck": "アヒルを助けたいですか？",
-  "saveMyChild": "私の子供を救ってください！"
+  "saveMyChild": "私の子供を救ってください！",
+  "cleared": "実施する",
+  "challenge": "チャレンジ",
+  "petLevel": "ペットレベル"
 }

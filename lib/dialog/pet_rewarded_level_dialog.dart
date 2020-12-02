@@ -167,6 +167,13 @@ class _RewardedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final model = Provider.of<PetRewardedLevelModel>(context,listen: false);
+    final dbProvider = model.getPetDbProvider(bean.petName);
+    final int status = dbProvider.petStatus;
+
+    final String imageBg = status == -1 ? R.assetsImagesIcGoNowBg : R.assetsImagesDetectiveRestart;
+    final double padding = status == -1 ? 70.w : 0.0;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -184,26 +191,28 @@ class _RewardedButton extends StatelessWidget {
           onTap: () async {
             umengEvent(name: 'click_pet_rewarded_level_ad');
             timer?.cancel();
-            final model = Provider.of<PetRewardedLevelModel>(context,listen: false);
-            var bool = await showRewarded(context);
-            if (bool) {
-              model.updatePetLevelDb(bean.petName, 0);
+            if (status == -1) {
+              var bool = await showRewarded(context);
+              if (bool) {
+                model.updatePetLevelDb(bean.petName, 0);
+                Navigator.of(context).pop(true);
+                PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName), replace: replace);
+              } else {
+                Navigator.of(context).pop(false);
+              }
+            } else if (status == 0) {
               Navigator.of(context).pop(true);
-              PageConfig.instance.startPetRewardedLevelPage(context,
-                  selectLevel: model.getLevelIndex(bean.petName),
-                  replace: replace);
-            } else {
-              Navigator.of(context).pop(false);
+              PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName), replace: replace);
             }
           },
           child: Container(
             width: 236.w,
             height: 62.w,
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesIcGoNowBg))),
-            padding: EdgeInsets.only(left: 70.w),
+            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(imageBg))),
+            padding: EdgeInsets.only(left: padding),
             alignment: Alignment.center,
             child: StrokeTextWidget(
-              text: S.of(context).ratingGoNow,
+              text: S.of(context).challenge,
               fontWeight: FontWeight.w900,
               fontSize: 22.sp,
               strokeWidth: 3.w,

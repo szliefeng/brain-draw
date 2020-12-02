@@ -262,7 +262,7 @@ class PetRewardedLevelModel with ChangeNotifier {
   }
 
   void updatePetLevelDb(String petName, int status) async{
-    var firstWhere = _dbList.firstWhere((element) => element.petName == petName, orElse: () => null);
+    var firstWhere = getPetDbProvider(petName);
     firstWhere.petStatus = status;
     await _dbProvider.addPetLevel(petName, status);
   }
@@ -275,10 +275,16 @@ class PetRewardedLevelModel with ChangeNotifier {
     return petRewardedList.firstWhere((element) => element.petName == petName, orElse: ()=> null);
   }
 
+  PetRewardedDbProvider getPetDbProvider(String petName) {
+    return _dbList.firstWhere((element) => element.petName == petName, orElse: () => null);
+  }
+
   Future _initDBData() async {
     for (var petLevel in petRewardedList) {
       debugPrint("name --> ${petLevel.petName}");
       await _dbProvider.addPetLevel(petLevel.petName, -1);
     }
   }
+
+  bool get isAllChallengePass => _dbList.isEmpty;
 }

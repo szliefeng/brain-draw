@@ -329,7 +329,7 @@ class _TestPageState extends State<TestPage> {
                     child: Text("show Upgrade NoCoinDialog"),
                   ),
                   RaisedButton(
-                    onPressed: () => showPetRewardedLevelDialog(context, Provider.of<PetRewardedLevelModel>(context,listen: false).shows(), count: 1),
+                    onPressed: () => Provider.of<PetRewardedLevelModel>(context,listen: false).showRewardedDialog(context, type: PetRewardedPopType.passLevel),
                     child: Text("show PetRewardedLevel Dialog"),
                   ),
                   RaisedButton(

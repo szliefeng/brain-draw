@@ -277,5 +277,8 @@
   "special_level": "Niveau spécial",
   "survivalonadesertedisland": "Survie sur une île déserte",
   "wouldYouLikeToHelpDuck": "Voulez-vous aider Duck?",
-  "saveMyChild": "Sauve mon enfant !!!"
+  "saveMyChild": "Sauve mon enfant !!!",
+  "cleared": "terminé",
+  "challenge": "défi",
+  "petLevel": "Niveau de l'animal"
 }

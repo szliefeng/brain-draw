@@ -277,5 +277,8 @@
   "special_level": "특수 수준",
   "survivalonadesertedisland": "무인도에서의 생존",
   "wouldYouLikeToHelpDuck": "오리를 도울 의향이 있습니까?",
-  "saveMyChild": "내 아이를 구 해주세요 !!!"
+  "saveMyChild": "내 아이를 구 해주세요 !!!",
+  "cleared": "수행하다",
+  "challenge": "도전",
+  "petLevel": "애완 동물 수준"
 }

@@ -1,6 +1,7 @@
 import 'package:bestBrain/dialog/pet_challenge_dialog.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/r.dart';
@@ -57,8 +58,7 @@ class HomePetTop extends StatelessWidget {
                 children: <Widget>[
                   _Pen(),
                   SizedBox(width: 11.5.w),
-                  _petChallenge(),
-                  SizedBox(width: 11.5.w),
+                  _PetChallenge(),
                   _SignIn(),
                   SizedBox(width: 11.5.w),
                   _Store(),
@@ -112,15 +112,27 @@ class _SignIn extends StatelessWidget {
   }
 }
 
-class _petChallenge extends StatelessWidget {
+class _PetChallenge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ClickScaleWidget(
-      onTap: () => showPetChallengeDialog(context),
-      scale: 0.9,
-      width: 38.w,
-      height: 37.w,
-      child: Image.asset(R.assetsImagesIcPetChallenge),
+    return Selector<PetRewardedLevelModel, bool>(
+      builder: (_, isAllPass, child) => Visibility(
+        visible: !isAllPass,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ClickScaleWidget(
+              onTap: () => showPetChallengeDialog(context),
+              scale: 0.9,
+              width: 38.w,
+              height: 37.w,
+              child: Image.asset(R.assetsImagesIcPetChallenge),
+            ),
+            SizedBox(width: 11.5.w),
+          ],
+        ),
+      ),
+      selector: (_, model) => model.isAllChallengePass,
     );
   }
 }

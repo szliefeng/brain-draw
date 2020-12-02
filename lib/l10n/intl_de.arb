@@ -278,5 +278,8 @@
   "special_level": "Special level",
   "survivalonadesertedisland": "Überleben auf einer einsamen Insel",
   "wouldYouLikeToHelpDuck": "Möchten Sie Duck helfen?",
-  "saveMyChild": "Rette mein Kind !!!"
+  "saveMyChild": "Rette mein Kind !!!",
+  "cleared": "abgeschlossen",
+  "challenge": "Herausforderung",
+  "petLevel": "Tierstufe"
 }

@@ -2824,6 +2824,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Completed`
+  String get cleared {
+    return Intl.message(
+      'Completed',
+      name: 'cleared',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Challenge`
+  String get challenge {
+    return Intl.message(
+      'Challenge',
+      name: 'challenge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `PET LEVEL`
+  String get petLevel {
+    return Intl.message(
+      'PET LEVEL',
+      name: 'petLevel',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

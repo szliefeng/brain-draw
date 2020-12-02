@@ -90,7 +90,7 @@ class _PetItem extends StatelessWidget {
         : status == 0
             ? Image.asset(R.assetsImagesPetChallengeDialogGoOn, width: 86.tws_1_5, height: 33.tws_1_5)
             : Image.asset(R.assetsImagesPetChallengeDialogFinish, width: 86.tws_1_5, height: 33.tws_1_5);
-    final text = status == 1 ? 'cleared' : S.of(context).ratingGoNow;
+    final text = status == 1 ? S.of(context).cleared : S.of(context).challenge;
 
     final model = Provider.of<PetRewardedLevelModel>(context, listen: false);
 
@@ -165,7 +165,7 @@ class _Title extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetChallengeTitleBg))),
         child: Text(
-          'PET LEVEL',
+          S.of(context).petLevel,
           style: TextStyle(color: Colors.black, fontSize: 18.sp, fontWeight: FontWeight.w700),
         ),
       ),
