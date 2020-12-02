@@ -4,6 +4,7 @@ import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/r.dart';
@@ -60,6 +61,7 @@ class HomePetTop extends StatelessWidget {
                 children: <Widget>[
                   _Pen(),
                   SizedBox(width: 11.5.w),
+                  _Christmas(),
                   _PetChallenge(),
                   _SignIn(),
                   SizedBox(width: 11.5.w),
@@ -110,6 +112,34 @@ class _SignIn extends StatelessWidget {
       width: 38.w,
       height: 37.w,
       child: Image.asset(R.assetsImagesHomeTopBarSignin),
+    );
+  }
+}
+
+class _Christmas extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<RemoteConfigModel, bool>(
+      builder: (_, isShow, child) => Visibility(
+        visible: isShow,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ClickScaleWidget(
+              onTap: () {
+                umengEvent(name: "click_home_pet_challenge");
+                showPetChallengeDialog(context);
+              },
+              scale: 0.9,
+              width: 38.w,
+              height: 37.w,
+              child: Image.asset(R.assetsImagesIcHomeChristmas),
+            ),
+            SizedBox(width: 11.5.w),
+          ],
+        ),
+      ),
+      selector: (_, model) => model.showChristmasEntrance,
     );
   }
 }

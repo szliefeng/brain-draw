@@ -52,6 +52,9 @@ class RemoteConfigModel extends ChangeNotifier {
   //激励里面的内推 间隔时间
   int get internalWithinRewardedAdOffsetTime => _remoteConfig.getInt("internal_within_rewarded_ad_offset_time");
 
+  //是否显示圣诞关卡的入口
+  bool get showChristmasEntrance => _remoteConfig.getBool('show_christmas_entrance');
+
   Timer _timer;
 
   Random _random = Random();
@@ -83,6 +86,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "time_later_hide_level_title": 8,
       "pet_egg_broken_go_see_type" : 1,
       "internal_within_rewarded_ad_offset_time" : 10,
+      "show_christmas_entrance" : false
     });
     try {
       await _remoteConfig.fetch();
