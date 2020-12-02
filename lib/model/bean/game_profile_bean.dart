@@ -124,7 +124,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
       title: 'survival_on_a_Deserted_Island', startTitle: 'island_start', endTitle: 'island_end', isStoryOver: false, progressImage: 'assets/images/game_top_bar_island_progress.png',
       profileList: [
         GameProfileBean(["shorts"],"island_shorts","assets/story/island_shorts_normal.png",RectScope(34, 117, 255, 255),"assets/story/island_shorts.png",Color(0xff544932)),
-        GameProfileBean(["fishing rod"],"island_fishing_rod","assets/story/island_fishing_rod_normal.png",RectScope(70, 103, 255, 255),"assets/story/island_fishing_rod.png",Color(0xffBA9577)),
+        GameProfileBean(["fishing rod", 'mountain', 'boomerang'],"island_fishing_rod","assets/story/island_fishing_rod_normal.png",RectScope(70, 103, 255, 255),"assets/story/island_fishing_rod.png",Color(0xffBA9577)),
         GameProfileBean(["campfire"],"island_campfire","assets/story/island_campfire_normal.png",RectScope(140, 142, 180, 180),"assets/story/island_campfire.png",Color(0xffFF8000)),
         GameProfileBean(["canoe"],"island_canoe","assets/story/island_canoe_normal.png",RectScope(74, 142, 255, 255),"assets/story/island_canoe.png",Color(0xffBA9577)),
       ]
