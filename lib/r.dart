@@ -361,6 +361,8 @@ class R {
   static final String assetsImagesSignIn7DayStayBg = 'assets/images/sign_in_7_day_stay_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_internal_install_bg.png)
   static final String assetsImagesIcInternalInstallBg = 'assets/images/ic_internal_install_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_home_christmas.png)
+  static final String assetsImagesIcHomeChristmas = 'assets/images/ic_home_christmas.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_bottom_bar_bg.png)
   static final String assetsImagesHomeBottomBarBg = 'assets/images/home_bottom_bar_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_decoration_item_bg.png)
