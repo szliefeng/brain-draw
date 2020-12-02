@@ -212,11 +212,11 @@ PODS:
     - abseil/base/base_internal
     - abseil/base/config
     - abseil/meta/type_traits
-  - Adjust (4.22.1):
-    - Adjust/Core (= 4.22.1)
-  - Adjust/Core (4.22.1)
-  - adjust_sdk (4.22.0):
-    - Adjust (= 4.22.1)
+  - Adjust (4.23.2):
+    - Adjust/Core (= 4.23.2)
+  - Adjust/Core (4.23.2)
+  - adjust_sdk (4.23.2):
+    - Adjust (= 4.23.2)
     - Flutter
   - assets_audio_player (0.0.1):
     - Flutter
@@ -708,8 +708,8 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   abseil: 6c8eb7892aefa08d929b39f9bb108e5367e3228f
-  Adjust: 7cd2d1cf61dff44d2d15541d83ffde87abbcd193
-  adjust_sdk: dc957745075bddd3f999693c7400e2d7e7803192
+  Adjust: 2faf94752c2069c0bc68bc41c03d00175de4555f
+  adjust_sdk: 00967d6a6a8e6623a79f7c0244e4b481629f4347
   assets_audio_player: 828c5761d1e51c569f40e622db3a2cbfd61ecb7d
   BoringSSL-GRPC: 8edf627ee524575e2f8d19d56f068b448eea3879
   cloud_firestore: db3dab8f6a348f0f6ec01c3ba911ec5ac5e0df1a
@@ -789,4 +789,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: aafe91acc616949ddb318b77800a7f51bffa2a4c
 
-COCOAPODS: 1.10.0
+COCOAPODS: 1.10.0.beta.2
