@@ -125,13 +125,6 @@ class RemoteConfigModel extends ChangeNotifier {
           _rewardCount = _getRewardCount(count);
           debugPrint("show label --> $_rewardCount");
           notifyListeners();
-
-          //10秒后消失
-          _timer = Timer(Duration(seconds: countdownTime), () {
-            isShowLabel = false;
-            debugPrint("not show label");
-            notifyListeners();
-          });
         }
       });
     }

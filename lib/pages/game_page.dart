@@ -186,7 +186,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
                 child: Selector<RemoteConfigModel, bool>(
                   selector: (context, model) => model.isShowLabel,
                   builder: (context, isShowLabel, child) => SafeArea(
-                    child: GameRewardLabelWidget(),
+                    child: isShowLabel ? GameRewardLabelWidget() : SizedBox.shrink(),
                   ),
                 ),
               ),

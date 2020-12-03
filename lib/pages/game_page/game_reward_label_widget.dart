@@ -6,7 +6,6 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flare_flutter/flare_actor.dart';
-import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
@@ -22,29 +21,21 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
   Animation<Offset> _animation;
   CurvedAnimation _curvedAnimation;
 
-  FlareControls _controls;
-
   @override
   void initState() {
     super.initState();
     _controller = createController();
-    _controls = FlareControls();
     _curvedAnimation = CurvedAnimation(parent: _controller, curve: Curves.easeInOutBack);
     _animation = Tween(begin: Offset(108.w, 0), end: Offset(10.w, 0)).animate(_curvedAnimation);
+    _controller.play(duration: Duration(milliseconds: 500));
   }
 
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<RemoteConfigModel>(context, listen: false);
-    if (model.isShowLabel) {
-      _controller.play(duration: Duration(milliseconds: 500));
-      _controls.play("1");
-    } else {
-      _controller.playReverse(duration: Duration(milliseconds: 500));
-    }
 
     return AnimatedBuilder(
-      animation: _animation,
+      animation: _controller,
       builder: (context, child) => Transform.translate(offset: _animation.value, child: child),
       child: GestureDetector(
         onTap: () async {
@@ -73,7 +64,12 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
                   animation: "1",
                   antialias: false,
                   alignment: Alignment.center,
-                  controller: _controls,
+                  callback: (name) async {
+                    if (name == '1') {
+                      await _controller.playReverse(duration: Duration(milliseconds: 500));
+                      model.cancel();
+                    }
+                  },
                 ),
               ),
               SizedBox(width: 6.w),
