@@ -54,6 +54,7 @@ class _Fish extends StatelessWidget {
           animation: '1',
           fit: BoxFit.fitWidth,
           shouldClip: false,
+          antialias: false,
         ),
       ),
     );
@@ -76,6 +77,7 @@ class _FishTablet extends StatelessWidget {
           animation: '1',
           fit: BoxFit.fitWidth,
           shouldClip: false,
+          antialias: false,
         ),
       ),
     );

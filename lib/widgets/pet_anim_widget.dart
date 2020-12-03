@@ -21,6 +21,7 @@ class PetAnimWidget extends StatelessWidget {
         alignment: Alignment.bottomCenter,
         shouldClip: false,
         controller: controller,
+        antialias: false,
       ),
     );
   }

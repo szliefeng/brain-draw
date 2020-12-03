@@ -15,6 +15,7 @@ class PetEggBrokenAnim extends StatelessWidget {
         fit: BoxFit.fitWidth,
         alignment: Alignment.bottomCenter,
         shouldClip: false,
+        antialias: false,
       ),
     );
   }
