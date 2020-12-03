@@ -216,6 +216,8 @@ class HomeLogic {
       umengEvent(name: 'show_home_tutorial');
     }
 
+    _model.adMobModel.logic.updateAllowBannerStatus(false);
+
     TutorialCoachMark(_model.context, opacityShadow: 0.76, paddingFocus: 0, targets: [
       TargetFocus(
         keyTarget: _model.petTabKey,
@@ -250,6 +252,8 @@ class HomeLogic {
     }, finish: () async {
       umengEvent(name: 'home_tutorial_complete');
       sp.putBool(SharedPreferencesKeys.homeTutorial, true);
+
+      _model.adMobModel.logic.updateAllowBannerStatus(true);
 
       completer.complete(true);
     })
