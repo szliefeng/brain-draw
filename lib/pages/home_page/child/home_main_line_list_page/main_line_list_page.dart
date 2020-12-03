@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
+import 'package:bestBrain/pages/home_page/child/home_main_line_list_page/child/home_level_list.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -23,9 +24,10 @@ class HomeMainLineListPage extends StatelessWidget {
                 SizedBox(height: 6.w),
                 MainLineListTop(),
                 SizedBox(height: 10.w),
-                Expanded(
-                  child: HomeBrainDrawPageView(),
-                ),
+                // Expanded(
+                //   child: HomeBrainDrawPageView(),
+                // ),
+                Expanded(child: LevelListWidget()),
                 SizedBox(height: 46.w),
               ],
             ),
@@ -39,3 +41,6 @@ class HomeMainLineListPage extends StatelessWidget {
     );
   }
 }
+
+
+

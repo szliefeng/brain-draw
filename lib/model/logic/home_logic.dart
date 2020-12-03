@@ -60,13 +60,13 @@ class HomeLogic {
           break;
         case EVENT_HOME_MAIN_LINE:
           _model.page = PAGE_MAIN_LINE;
-          _model.homeMainLineListModel.logic.updatePage(0);
+          // _model.homeMainLineListModel.logic.updatePage(0);
           _exitPetEdit();
           _model.refresh();
           break;
         case EVENT_HOME_MAIN_LINE_STORY:
-          _model.page = PAGE_MAIN_LINE;
-          _model.homeMainLineListModel.logic.updatePage(1);
+          _model.page = PAGE_DETECTIVE;
+          // _model.homeMainLineListModel.logic.updatePage(1);
           if (event.data != null) _model.storyListModel.scrollToIndex(event.data);
           _exitPetEdit();
           _model.refresh();
@@ -325,7 +325,7 @@ class HomeLogic {
     ], clickTarget: (target) async {
       // if(target.identify == 1) onChangePage(PAGE_MAIN_LINE);
       if (target.identify == 2) {
-        _model.homeMainLineListModel.logic.updatePage(1);
+        onChangePage(PAGE_DETECTIVE);
       }
       if (target.identify == 3) {
         var gameStart = await TranslationHelper.translationTitle(_model.context, gameStoryList[0].startTitle);

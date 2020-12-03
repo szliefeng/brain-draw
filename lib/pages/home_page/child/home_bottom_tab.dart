@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -32,7 +33,7 @@ class HomeBottomTab extends StatelessWidget {
                     _FirstTab(),
                     _TabMainLine(),
                     _TabLockStatus(
-                      lockKey: LOCK_DETECTIVE,
+                      lockKey: gameStoryList[0].title,
                       child: _TabDetective(),
                       onLockTap: () => Provider.of<HomeModel>(context, listen: false).logic.onLockDetective(),
                     ),
@@ -115,9 +116,10 @@ class _TabDetective extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<HomeModel, bool>(
+      key: Provider.of<HomeModel>(context, listen: false).storyTabKey,
       builder: (_, selected, child) => _TabItem(
-        image: selected ? R.assetsImagesTabHomeDetectiveTrue : R.assetsImagesTabHomeDetectiveFalse,
-        text: S.of(context).detective,
+        image: selected ? R.assetsImagesTabHomeStoryTrue : R.assetsImagesTabHomeStoryFalse,
+        text: S.of(context).story,
         page: PAGE_DETECTIVE,
       ),
       selector: (_, model) => model.page == PAGE_DETECTIVE,

@@ -108,11 +108,11 @@ class StoryTutorialStep2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StoryTutorial(
-      rotateTween: (-pi*0.8).tweenTo(0.0),
-      rotateAlign: Alignment(2.0, -2.0),
-      repeatAlign: Alignment(2.0, -2.0),
+      rotateTween: (pi * 0.8).tweenTo(0.0),
+      rotateAlign: Alignment(2.0, 1.0),
+      repeatAlign: Alignment(2.0, 1.0),
       child: Transform.translate(
-        offset: Offset(-30.w, 25.w),
+        offset: Offset(-70.w, -265.w),
         child: Image.asset(
           R.assetsImagesIcStoryTutorialHand2,
           width: 287.w,

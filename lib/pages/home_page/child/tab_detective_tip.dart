@@ -1,4 +1,5 @@
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/r.dart';
@@ -38,13 +39,13 @@ class _TabDetectiveTip extends StatelessWidget {
               children: [
                 TextSpan(text: S.of(context).afterLevels(level), style: TextStyle(color: HexColor('#F0504D'))),
                 TextSpan(text: ','),
-                TextSpan(text: S.of(context).startMode(S.of(context).detective)),
+                TextSpan(text: S.of(context).startMode(S.of(context).story)),
               ],
               style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
             ),
             textAlign: TextAlign.center,
           ),
-          selector: (_, model) => model.lockModeMap[LOCK_DETECTIVE].level,
+          selector: (_, model) => model.lockModeMap[gameStoryList[0].title].level,
         ),
       ),
       alignment: Alignment(0, 1.5),
