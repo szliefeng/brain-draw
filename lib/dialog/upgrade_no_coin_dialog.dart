@@ -55,7 +55,7 @@ class __UpgradeNoCoinDialogState extends State<_UpgradeNoCoinDialog> {
       debugPrint("time --> $_time");
       if (_time >= 5) {
         _timer?.cancel();
-        Navigator.of(context).pop(false);
+        Navigator.of(context).pop();
       }
     });
   }
@@ -89,6 +89,7 @@ class __UpgradeNoCoinDialogState extends State<_UpgradeNoCoinDialog> {
                     onTap: () {
                       umengEvent(name: 'click_no_coin_dialog_close');
                       Navigator.of(context).pop();
+                      _timer?.cancel();
                     },
                     child: Padding(
                       padding: EdgeInsets.all(13.w),

@@ -96,6 +96,7 @@ class __PetRewardedLevelDialogState extends State<_PetRewardedLevelDialog> {
                     onTap: () {
                       umengEvent(name: 'click_pet_rewarded_level_close');
                       Navigator.of(context).pop(false);
+                      _timer?.cancel();
                     },
                     child: Padding(
                       padding: EdgeInsets.all(13.w),
