@@ -207,7 +207,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("人々の入れ墨を助ける"),
     "help_litter_sister" : MessageLookupByLibrary.simpleMessage("同腹の妹を助けて"),
     "home_tutorial_step1" : MessageLookupByLibrary.simpleMessage("あなたのペットはここで孵化します！"),
-    "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("2つの異なるゲームをプレイできます"),
+    "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("2つの異なるモードでプレイできます"),
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("今すぐゲームに参加しましょう！"),
     "iCan" : MessageLookupByLibrary.simpleMessage("できます！"),
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("私は出生後にあなたを助けることができます"),

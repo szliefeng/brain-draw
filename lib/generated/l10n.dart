@@ -2475,10 +2475,10 @@ class S {
     );
   }
 
-  /// `Can play two different games`
+  /// `You can play in two different modes`
   String get home_tutorial_step2 {
     return Intl.message(
-      'Can play two different games',
+      'You can play in two different modes',
       name: 'home_tutorial_step2',
       desc: '',
       args: [],

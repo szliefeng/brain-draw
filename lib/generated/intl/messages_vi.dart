@@ -204,7 +204,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("Giúp mọi người xăm hình"),
     "help_litter_sister" : MessageLookupByLibrary.simpleMessage("Giúp đỡ em gái"),
     "home_tutorial_step1" : MessageLookupByLibrary.simpleMessage("Thú cưng của bạn sẽ nở ra ở đây!"),
-    "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("Có thể chơi hai trò chơi khác nhau"),
+    "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("Bạn có thể chơi ở hai chế độ khác nhau"),
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("Hãy bắt đầu trò chơi ngay bây giờ!"),
     "iCan" : MessageLookupByLibrary.simpleMessage("TÔI CÓ THỂ!"),
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("Tôi có thể giúp bạn sau khi sinh"),
