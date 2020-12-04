@@ -1,4 +1,7 @@
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/pet_challenge_dialog.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -8,7 +11,9 @@ import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
+import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/size_extension.dart';
@@ -126,9 +131,12 @@ class _Christmas extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ClickScaleWidget(
-              onTap: () {
-                umengEvent(name: "click_home_pet_challenge");
-                showPetChallengeDialog(context);
+              onTap: () async{
+                var selectLevel = gameStoryList.indexWhere((element) => element.title == christmasName);
+                var text = await TranslationHelper.translationTitle(context, gameStoryList[selectLevel].startTitle);
+                showTransitionAnim(context, [text], () {
+                  PageConfig.instance.startGamePage(context, selectLevel: selectLevel, gameMode: storyMode);
+                });
               },
               scale: 0.9,
               width: 38.w,

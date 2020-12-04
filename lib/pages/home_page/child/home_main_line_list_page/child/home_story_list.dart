@@ -110,6 +110,8 @@ class StoryItem extends StatelessWidget {
   Widget build(BuildContext context) {
     var model = Provider.of<StoryListModel>(context, listen: false);
 
+    if(gameStoryList[index].title == christmasName) return SizedBox.shrink();
+
     return Padding(
       padding: EdgeInsets.only(top: 25.w, bottom: 25.w),
       child: AspectRatio(
@@ -126,7 +128,7 @@ class StoryItem extends StatelessWidget {
                   color: Color(0xffefefef),
                   clipBehavior: Clip.antiAlias,
                   shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4.w),
-                  child : _StoryItemStatus(lockKey: gameStoryList[index].title,model: model, index: index,),
+                  child : _StoryItemStatus(lockKey: gameStoryList[index].title, model: model, index: index,),
                 ),
               ),
             ),

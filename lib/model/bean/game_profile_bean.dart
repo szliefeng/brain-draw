@@ -93,6 +93,8 @@ class GameStoryBean{
   GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver, this.progressImage});
 }
 
+const String christmasName = 'christmas';
+
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
   GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end",isStoryOver: false, progressImage: 'assets/images/game_top_bar_princess_progress.png',
       profileList: [
@@ -157,6 +159,17 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
       GameProfileBean(["cloud","pond"],"castle_cloud","assets/story/castle_cloud_normal.png",RectScope(185, 68, 176, 176),"assets/story/castle_cloud.png",Color(0xff6779A3)),
       GameProfileBean(["alarm clock"],"castle_alarm_clock","assets/story/castle_alarm_clock_normal.png",RectScope(178, 171, 180, 180),"assets/story/castle_alarm_clock.png",Color(0xffE0544F)),
     ]
+  ),
+
+  GameStoryBean(
+      title: christmasName, startTitle: 'christmas_start', endTitle: 'christmas_end', isStoryOver: true, progressImage: 'assets/images/game_top_bar_christmas_progress.png',
+      profileList: [
+        GameProfileBean(["hat", 'triangle', 'pear'],"christmas_hat","assets/story/christmas_hat_normal.png",RectScope(85, 33, 176, 176),"assets/story/christmas_hat.png",Color(0xffE05555), tfResultCount: 8),
+        GameProfileBean(["sled", 'mouth', 'seesaw'],"christmas_sled","assets/story/christmas_sled_normal.png",RectScope(64, 163, 255, 255),"assets/story/christmas_sled.png",Color(0xffC69E84), tfResultCount: 10),
+        GameProfileBean(["gift bag", 'potato', 'alarm clock', 'pear'],"christmas_gift_bag","assets/story/christmas_gift_bag_normal.png",RectScope(53, 100, 255, 255),"assets/story/christmas_gift_bag.png",Color(0xff647F8C)),
+        GameProfileBean(["chimney", 'door', 'square'],"christmas_chimney","assets/story/christmas_chimney_normal.png",RectScope(131, 115, 176, 176),"assets/story/christmas_chimney.png",Color(0xff54637A)),
+        GameProfileBean(["sock", "shoe"],"christmas_socks","assets/story/christmas_socks_normal.png",RectScope(45, 182, 176, 176),"assets/story/christmas_socks.png",Color(0xffDA4342)),
+      ]
   ),
 
 ]);
