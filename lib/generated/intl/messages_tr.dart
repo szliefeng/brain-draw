@@ -283,7 +283,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("Satın alma başarısını geri yükleyin"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("Geri Dön"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Ücretsiz jetonları ödüllendirin"),
-    "santaClausIsInTroubleHelpHim" : MessageLookupByLibrary.simpleMessage("Noel Baba\'nın başı dertte, ona yardım et !!!"),
     "saveMyChild" : MessageLookupByLibrary.simpleMessage("Çocuğumu kurtar !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("Yumurtanız çatlamak üzere, gelin ve bir bakın."),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Geri Bildirim"),

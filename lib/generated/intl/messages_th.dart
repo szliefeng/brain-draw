@@ -283,7 +283,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("กู้คืนความสำเร็จในการซื้อ"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("กลับ"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("ให้รางวัลเหรียญฟรี"),
-    "santaClausIsInTroubleHelpHim" : MessageLookupByLibrary.simpleMessage("ซานต้าเดือดร้อนช่วยเขาที !!!"),
     "saveMyChild" : MessageLookupByLibrary.simpleMessage("ช่วยลูกของฉัน !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("ไข่ของคุณกำลังจะฟักออกมาดูสิ"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("ข้อเสนอแนะ"),

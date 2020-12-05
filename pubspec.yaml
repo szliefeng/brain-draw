@@ -206,7 +206,6 @@ flutter:
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
     - assets/images/game_add_hint.png
-    - assets/images/christmas_guide_dialog_bg.png
     - assets/images/ic_notification_unlock_help_litter_sister.png
     - assets/images/pet_challenge_watch_video.png
     - assets/images/pass_all_dialog_bg.png
@@ -360,7 +359,6 @@ flutter:
     - assets/images/home_ad_tag.png
     - assets/images/game_area_on_pic.png
     - assets/images/remove_ad_trash.png
-    - assets/images/christmas_guide_go_now_bg.png
     - assets/images/again_play_bg.png
     - assets/images/ic_pet_hat_9.png
     - assets/images/ic_home_tutorial_text_left_bg.png
