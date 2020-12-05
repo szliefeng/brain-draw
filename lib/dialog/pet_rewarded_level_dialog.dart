@@ -20,7 +20,7 @@ import 'package:supercharged/supercharged.dart';
 
 Future showPetRewardedLevelDialog(BuildContext context, PetRewardedLevelBean bean, {int count = 0, bool replace = false}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
-  return await showScaleReboundDialog(
+  return showScaleReboundDialog(
     routeName: "dialog_pet_rewarded_level",
     context: context,
     builder: (context) => WillPopScope(
@@ -78,49 +78,46 @@ class __PetRewardedLevelDialogState extends State<_PetRewardedLevelDialog> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-        child: Center(
-          child: Container(
-            width: 306.w,
-            height: 382.w,
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(widget.bean.petDialogBg))),
-            child: Stack(
-              children: [
-                Positioned(
-                  right: 5.w,
-                  top: 7.w,
-                  child: InkWell(
-                    splashColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    onTap: () {
-                      umengEvent(name: 'click_pet_rewarded_level_close');
-                      Navigator.of(context).pop(false);
-                      _timer?.cancel();
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.all(13.w),
-                      child: Image.asset(R.assetsImagesIcClose, width: 17.w, height: 17.w),
-                    ),
+      body: Center(
+        child: Container(
+          width: 306.w,
+          height: 382.w,
+          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(widget.bean.petDialogBg))),
+          child: Stack(
+            children: [
+              Positioned(
+                right: 5.w,
+                top: 7.w,
+                child: InkWell(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: () {
+                    umengEvent(name: 'click_pet_rewarded_level_close');
+                    Navigator.of(context).pop(false);
+                    _timer?.cancel();
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.all(13.w),
+                    child: Image.asset(R.assetsImagesIcClose, width: 17.w, height: 17.w),
                   ),
                 ),
-                Positioned(top: 85.w, left: 102.w, child: _Countdown(maxTime, _time)),
-                Positioned(
-                  bottom: 33.w,
-                  left: 0,
-                  right: 0,
-                  child: _RewardedButton(widget.count, widget.replace, _timer, widget.bean),
+              ),
+              Positioned(top: 85.w, left: 102.w, child: _Countdown(maxTime, _time)),
+              Positioned(
+                bottom: 33.w,
+                left: 0,
+                right: 0,
+                child: _RewardedButton(widget.count, widget.replace, _timer, widget.bean),
+              ),
+              Positioned(
+                left: 24.w,
+                top: 0,
+                child: Transform.translate(
+                  offset: Offset(0.0, -30.w),
+                  child: _Tip(),
                 ),
-                Positioned(
-                  left: 24.w,
-                  top: 0,
-                  child: Transform.translate(
-                    offset: Offset(0.0, -30.w),
-                    child: _Tip(),
-                  ),
-                )
-              ],
-            ),
+              )
+            ],
           ),
         ),
       ),

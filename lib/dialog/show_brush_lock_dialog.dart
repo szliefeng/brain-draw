@@ -40,84 +40,81 @@ class _BrushLockDialogState extends State<_BrushLockDialog> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-        child: Container(
-          alignment: Alignment(0.0, -0.1),
-          padding: EdgeInsets.only(left: 30, right: 25),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 348 * 1.1),
-                child: AspectRatio(
-                  aspectRatio: 306 / 348,
-                  child: Material(
-                    color: Colors.white,
-                    clipBehavior: Clip.antiAlias,
-                    shape: ClipperShapeBorder(_clipPathBg, Size(626, 1206), borderWidth: 2),
-                    child: Stack(
-                      children: <Widget>[
-                        Positioned(
-                          left: 25,
-                          right: 25,
-                          top: 25,
-                          bottom: 100,
-                          child: Transform(
-                            alignment: Alignment.center,
-                            transform: Matrix4.identity()..rotateZ(2 / pi),
-                            child: Image.asset(widget.brushImage),
-                          ),
+      body: Container(
+        alignment: Alignment(0.0, -0.1),
+        padding: EdgeInsets.only(left: 30, right: 25),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 348 * 1.1),
+              child: AspectRatio(
+                aspectRatio: 306 / 348,
+                child: Material(
+                  color: Colors.white,
+                  clipBehavior: Clip.antiAlias,
+                  shape: ClipperShapeBorder(_clipPathBg, Size(626, 1206), borderWidth: 2),
+                  child: Stack(
+                    children: <Widget>[
+                      Positioned(
+                        left: 25,
+                        right: 25,
+                        top: 25,
+                        bottom: 100,
+                        child: Transform(
+                          alignment: Alignment.center,
+                          transform: Matrix4.identity()..rotateZ(2 / pi),
+                          child: Image.asset(widget.brushImage),
                         ),
-                        Align(
-                          alignment: Alignment.bottomCenter,
-                          child: Container(
-                            constraints: BoxConstraints(maxHeight: 100, minHeight: 80),
-                            padding: EdgeInsets.symmetric(horizontal: 50),
-                            alignment: Alignment.center,
-                            child: Text(
-                              S.of(context).pleaseUnlockThePreviousItemFirst,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 18,
-                                color: Colors.black,
-                                fontFamily: getFamilyName(context),
-                                fontWeight: getFontWeight(context),
-                              ),
+                      ),
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Container(
+                          constraints: BoxConstraints(maxHeight: 100, minHeight: 80),
+                          padding: EdgeInsets.symmetric(horizontal: 50),
+                          alignment: Alignment.center,
+                          child: Text(
+                            S.of(context).pleaseUnlockThePreviousItemFirst,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 18,
+                              color: Colors.black,
+                              fontFamily: getFamilyName(context),
+                              fontWeight: getFontWeight(context),
                             ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-              SizedBox(height: 24),
-              GestureDetector(
-                onTap: () async {
-                  FeedbackUtil.click();
-                  Navigator.of(context).pop();
-                },
-                child: Container(
-                  width: 200,
-                  height: 77,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                      image: DecorationImage(
-                    image: AssetImage(R.assetsImagesBrushLockDialogOk),
-                  )),
-                  child: StrokeTextWidget(
-                    text: S.of(context).OK,
-                    fontWeight: getFontWeight(context),
-                    fontFamily: getFamilyName(context),
-                    strokeWidth: 4,
-                    fontSize: 24,
-                  ),
+            ),
+            SizedBox(height: 24),
+            GestureDetector(
+              onTap: () async {
+                FeedbackUtil.click();
+                Navigator.of(context).pop();
+              },
+              child: Container(
+                width: 200,
+                height: 77,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                    image: DecorationImage(
+                  image: AssetImage(R.assetsImagesBrushLockDialogOk),
+                )),
+                child: StrokeTextWidget(
+                  text: S.of(context).OK,
+                  fontWeight: getFontWeight(context),
+                  fontFamily: getFamilyName(context),
+                  strokeWidth: 4,
+                  fontSize: 24,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

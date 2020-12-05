@@ -18,18 +18,15 @@ Future showPassAllDialog(BuildContext context) {
 class _PassAllDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return BackdropFilter(
-      filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-      child: BaseDialog(
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              PassAllTopCard(),
-              Container(height: 19),
-              PassAllOk(),
-            ],
-          ),
+    return BaseDialog(
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            PassAllTopCard(),
+            Container(height: 19),
+            PassAllOk(),
+          ],
         ),
       ),
     );

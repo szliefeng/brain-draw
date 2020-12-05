@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
@@ -17,7 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 
-Future showGameSettingDialog(BuildContext context, {VoidCallback exitGameCall, int level, bool bgBlur = true}) {
+Future showGameSettingDialog(BuildContext context, {VoidCallback exitGameCall, int level}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_game_setting",
@@ -25,7 +26,6 @@ Future showGameSettingDialog(BuildContext context, {VoidCallback exitGameCall, i
     builder: (context) => WillPopScope(
       child: _GameSettingDialog(
         exitGameCall: exitGameCall,
-        bgBlur: bgBlur,
         level: level,
       ),
       onWillPop: () async => false,
@@ -33,31 +33,18 @@ Future showGameSettingDialog(BuildContext context, {VoidCallback exitGameCall, i
   );
 }
 
-class _GameSettingDialog extends StatefulWidget {
+class _GameSettingDialog extends StatelessWidget {
   final VoidCallback exitGameCall;
-
-  final bool bgBlur;
 
   final int level;
 
-  const _GameSettingDialog({this.exitGameCall, this.level, this.bgBlur = true});
+  const _GameSettingDialog({this.exitGameCall, this.level});
 
-  @override
-  __GameSettingDialogState createState() => __GameSettingDialogState();
-}
-
-class __GameSettingDialogState extends State<_GameSettingDialog> {
   @override
   Widget build(BuildContext context) {
-    var child = _body();
-
-    if (widget.bgBlur) {
-      child = BackdropFilter(filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2), child: _body());
-    }
-
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: child,
+      body: _body(),
     );
   }
 
@@ -99,7 +86,7 @@ class __GameSettingDialogState extends State<_GameSettingDialog> {
                   Expanded(
                     flex: 3,
                     child: Center(
-                      child: _ExitGame(exitGameCall: widget.exitGameCall),
+                      child: _ExitGame(exitGameCall: exitGameCall),
                     ),
                   ),
                   SizedBox(height: 16.w),
@@ -174,12 +161,7 @@ class _ContinuePlay extends StatelessWidget {
   }
 }
 
-class _SettingMusic extends StatefulWidget {
-  @override
-  __SettingMusicState createState() => __SettingMusicState();
-}
-
-class __SettingMusicState extends State<_SettingMusic> {
+class _SettingMusic extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<SettingsToolModel, bool>(

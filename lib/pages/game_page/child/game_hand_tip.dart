@@ -26,7 +26,7 @@ class _GameHandTip extends StatelessWidget {
           alignment: Alignment(0.8, 0.0),
           child: DelayShowBox(
             child: HandTipWidget(),
-            delay: Duration(milliseconds: 500),
+            delay: Duration(milliseconds: 300),
           ),
         ),
       ),

@@ -31,26 +31,23 @@ class _PetChallengeDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-        child: Center(
-          child: SizedBox(
-            width: 342.tws_1_5,
-            height: 251.tws_1_5,
-            child: Stack(
-              children: [
-                Container(
-                  width: 342.tws_1_5,
-                  height: 251.tws_1_5,
-                  alignment: Alignment.center,
-                  decoration:
-                      BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetChallengeDialogBg))),
-                  child: _PetLevelList(),
-                ),
-                Align(alignment: Alignment.topCenter, child: _Title()),
-                Positioned(top: 4.tws_1_5, right: 4.tws_1_5, child: _Close()),
-              ],
-            ),
+      body: Center(
+        child: SizedBox(
+          width: 342.tws_1_5,
+          height: 251.tws_1_5,
+          child: Stack(
+            children: [
+              Container(
+                width: 342.tws_1_5,
+                height: 251.tws_1_5,
+                alignment: Alignment.center,
+                decoration:
+                    BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetChallengeDialogBg))),
+                child: _PetLevelList(),
+              ),
+              Align(alignment: Alignment.topCenter, child: _Title()),
+              Positioned(top: 4.tws_1_5, right: 4.tws_1_5, child: _Close()),
+            ],
           ),
         ),
       ),

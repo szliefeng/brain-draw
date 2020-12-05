@@ -94,10 +94,7 @@ class HomeLogic {
   }
 
   Future autoTask() async {
-    if (await checkFirstEnterApp()) {
-      await PageConfig.instance.startNormalGamePage(_model.context);
-      return;
-    }
+    if(await checkFirstEnterApp()) return;
 
     if (await showStoryTutorial()) return;
 

@@ -4,6 +4,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
 import 'package:bestBrain/model/db/user_db_manager.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
@@ -47,7 +48,15 @@ class _SplashPageState extends State<SplashPage> {
       await StatisticalOneDayUtils.instance.enterApp();
 
       PageConfig.instance.startHomePage(context, replace: true);
+      if (await checkFirstEnterApp()) {
+        await PageConfig.instance.startNormalGamePage(context);
+      }
     });
+  }
+
+  Future<bool> checkFirstEnterApp() async {
+    var spUtil = await SpUtil.instance;
+    return spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true;
   }
 
   @override

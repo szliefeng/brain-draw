@@ -116,9 +116,9 @@ class LevelShowDialogHelper {
     }
   }
 
-  ///第9关显示
+  ///第12关显示
   static void showAnswerAreaDialog(BuildContext context, int customsPass) async {
-    if (customsPass == 8 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
+    if (customsPass == 11 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
       showAnswerAreaTipDialog(context);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog);
     }

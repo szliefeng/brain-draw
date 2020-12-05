@@ -7,7 +7,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
-import 'package:dio/dio.dart';
+import 'package:supercharged/supercharged.dart';
 
 class NormalLevelModel {
   GameModel _model;
@@ -19,25 +19,21 @@ class NormalLevelModel {
   void loadGameProfile() {
     ///打点开启第一关
     LevelShowDialogHelper.level1TrackEvent(_model.customsPass);
-
-    //第三关
-    LevelShowDialogHelper.showDefaultRewardDialog(_model.context, _model.customsPass);
-
     //显示提示引导教程，第二关
     LevelShowDialogHelper.showTipTutorial(_model, _model.timer);
-
-    //第一关
-    LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer);
-
-    //配置特定关卡弹出的奖励label
-    if (_model.hintCount == hintCountConfig) {
-      _model.remoteConfigModel.configLevel(_model.context, _model.customsPass + 1);
-    }
-
-    LevelShowDialogHelper.showAnswerAreaDialog(_model.context, _model.customsPass);
-
+    //第三关
+    LevelShowDialogHelper.showDefaultRewardDialog(_model.context, _model.customsPass);
     //奖励关卡送道具
     LevelShowDialogHelper.showRewardLevelListDialog(_model.context, _model.customsPass, _model.remoteConfigModel.rewardLevelList);
+    Future.delayed(400.milliseconds, () {
+      //第一关
+      LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer);
+      //配置特定关卡弹出的奖励label
+      if (_model.hintCount == hintCountConfig) {
+        _model.remoteConfigModel.configLevel(_model.context, _model.customsPass + 1);
+      }
+      LevelShowDialogHelper.showAnswerAreaDialog(_model.context, _model.customsPass);
+    });
   }
 
   void answerCorrect() async {

@@ -9,14 +9,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 
 import '../show_anim_dialog.dart';
+import '../show_scale_rebound_dialog.dart';
 
 Future showAnswerAreaTipDialog(BuildContext context) async {
-  return showAnimDialog(
+  return showScaleReboundDialog(
     context: context,
     routeName: 'dialog_answer_area_tip',
     builder: (_) => _AnswerAreaTipDialog(),
     alignment: Alignment(-0.7,-0.75),
-    animType: DialogAnimType.scale,
   );
 }
 
@@ -24,27 +24,24 @@ class _AnswerAreaTipDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseDialog(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-        child: Container(
-          alignment: Alignment.topCenter,
-          padding: EdgeInsets.only(top: 70),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                margin: EdgeInsets.only(left: 28,right: 33),
-                constraints: BoxConstraints(maxWidth: 299 * 1.1, maxHeight: 418 * 1.1),
-                decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogBg))),
-                child: AspectRatio(
-                  aspectRatio: 299 / 418,
-                  child: _Content(),
-                ),
+      child: Container(
+        alignment: Alignment.topCenter,
+        padding: EdgeInsets.only(top: 70),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              margin: EdgeInsets.only(left: 28,right: 33),
+              constraints: BoxConstraints(maxWidth: 299 * 1.1, maxHeight: 418 * 1.1),
+              decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogBg))),
+              child: AspectRatio(
+                aspectRatio: 299 / 418,
+                child: _Content(),
               ),
-              SizedBox(height: 20),
-              _Ok(),
-            ],
-          ),
+            ),
+            SizedBox(height: 20),
+            _Ok(),
+          ],
         ),
       ),
     );

@@ -32,75 +32,72 @@ class _ChristmasGuideDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(
-                width: 306.w,
-                height: 348.w,
-                child: Stack(
-                  children: [
-                    Positioned.fill(child: Image.asset(R.assetsImagesChristmasGuideDialogBg)),
-                    Positioned(
-                      right: 5.w,
-                      top: 7.w,
-                      child: InkWell(
-                        splashColor: Colors.transparent,
-                        highlightColor: Colors.transparent,
-                        onTap: () {
-                          umengEvent(name: 'click_christmas_guide_close');
-                          Navigator.of(context).pop();
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.all(13.w),
-                          child: Image.asset(R.assetsImagesIcClose, width: 17.w, height: 17.w),
-                        ),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: 306.w,
+              height: 348.w,
+              child: Stack(
+                children: [
+                  Positioned.fill(child: Image.asset(R.assetsImagesChristmasGuideDialogBg)),
+                  Positioned(
+                    right: 5.w,
+                    top: 7.w,
+                    child: InkWell(
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () {
+                        umengEvent(name: 'click_christmas_guide_close');
+                        Navigator.of(context).pop();
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.all(13.w),
+                        child: Image.asset(R.assetsImagesIcClose, width: 17.w, height: 17.w),
                       ),
                     ),
-                    Positioned(
-                      left: 50.w,
-                      right: 50.w,
-                      bottom: 29.w,
-                      child: Text(
-                        S.of(context).santaClausIsInTroubleHelpHim,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.sp, color: Colors.black),
-                      ),
+                  ),
+                  Positioned(
+                    left: 50.w,
+                    right: 50.w,
+                    bottom: 29.w,
+                    child: Text(
+                      S.of(context).santaClausIsInTroubleHelpHim,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.sp, color: Colors.black),
                     ),
-                  ],
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 15.w),
+            InkWell(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              onTap: () async {
+                var selectLevel = gameStoryList.indexWhere((element) => element.title == christmasName);
+                var text = await TranslationHelper.translationTitle(context, gameStoryList[selectLevel].startTitle);
+                showTransitionAnim(context, [text], () {
+                  PageConfig.instance.startGamePage(context, selectLevel: selectLevel, gameMode: storyMode);
+                });
+              },
+              child: Container(
+                width: 236.w,
+                height: 62.w,
+                alignment: Alignment.center,
+                decoration:
+                    BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesChristmasGuideGoNowBg))),
+                child: StrokeTextWidget(
+                  text: S.of(context).ratingGoNow,
+                  fontSize: 22.sp,
+                  fontWeight: FontWeight.w900,
+                  fontFamily: '',
+                  strokeWidth: 3.w,
                 ),
               ),
-              SizedBox(height: 15.w),
-              InkWell(
-                splashColor: Colors.transparent,
-                highlightColor: Colors.transparent,
-                onTap: () async {
-                  var selectLevel = gameStoryList.indexWhere((element) => element.title == christmasName);
-                  var text = await TranslationHelper.translationTitle(context, gameStoryList[selectLevel].startTitle);
-                  showTransitionAnim(context, [text], () {
-                    PageConfig.instance.startGamePage(context, selectLevel: selectLevel, gameMode: storyMode);
-                  });
-                },
-                child: Container(
-                  width: 236.w,
-                  height: 62.w,
-                  alignment: Alignment.center,
-                  decoration:
-                      BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesChristmasGuideGoNowBg))),
-                  child: StrokeTextWidget(
-                    text: S.of(context).ratingGoNow,
-                    fontSize: 22.sp,
-                    fontWeight: FontWeight.w900,
-                    fontFamily: '',
-                    strokeWidth: 3.w,
-                  ),
-                ),
-              )
-            ],
-          ),
+            )
+          ],
         ),
       ),
     );

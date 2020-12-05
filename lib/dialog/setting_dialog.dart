@@ -27,21 +27,19 @@ class _SettingDialog extends StatelessWidget {
       backgroundColor: Colors.transparent,
       body: ChangeNotifierProvider(
         create: (context) => SettingDialogModel(),
-        builder: (context, child) => BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-            child: Consumer<SettingDialogModel>(
-              builder: (context, model, child) => AnimatedSwitcher(
-                duration: Duration(milliseconds: 250),
-                child: model.isShowLanguage ? SettingLanguageListWidget() : SettingMainWidget(),
-                transitionBuilder: (child, transitions) {
-                  return MySlideTransition(
-                    child: child,
-                    direction: model.isShowLanguage? AxisDirection.left :AxisDirection.right,
-                    position: transitions,
-                  );
-                },
-              ),
-            )),
+        builder: (context, child) => Consumer<SettingDialogModel>(
+          builder: (context, model, child) => AnimatedSwitcher(
+            duration: Duration(milliseconds: 250),
+            child: model.isShowLanguage ? SettingLanguageListWidget() : SettingMainWidget(),
+            transitionBuilder: (child, transitions) {
+              return MySlideTransition(
+                child: child,
+                direction: model.isShowLanguage? AxisDirection.left :AxisDirection.right,
+                position: transitions,
+              );
+            },
+          ),
+        ),
       ),
     );
   }

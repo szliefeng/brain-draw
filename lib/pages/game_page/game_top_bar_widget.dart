@@ -151,7 +151,7 @@ class _GameTopBarSetting extends StatelessWidget {
         showGameSettingDialog(context, level: model.gameMode == normalMode ? model.customsPass : null,
             exitGameCall: () {
           model.onTopBack();
-        }, bgBlur: true);
+        });
       },
       child: Padding(
         padding: EdgeInsets.only(left: 16.w),
