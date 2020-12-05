@@ -111,6 +111,4 @@ class SharedPreferencesKeys {
 
   static String petRewardedLevelList = 'petRewardedLevelList';
 
-  static String isShowChristmas = 'isShowChristmas';
-
 }

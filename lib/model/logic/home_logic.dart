@@ -1,9 +1,7 @@
 import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/dialog/christmas_guide_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
-import 'package:bestBrain/dialog/upgrade_no_coin_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/event/event_bus.dart';
@@ -11,7 +9,6 @@ import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
-import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -103,21 +100,7 @@ class HomeLogic {
 
     if (await showHomeTutorial()) return;
 
-    if (await showChristmas()) return;
-
     if (await checkSignInToday()) await PageConfig.instance.startSignInPage(_model.context);
-  }
-
-  Future<bool> showChristmas() async{
-    var spUtil = await SpUtil.instance;
-    var isShow = spUtil.getBool(SharedPreferencesKeys.isShowChristmas) ?? false;
-    if(!isShow && Provider.of<RemoteConfigModel>(_model.context, listen: false).showChristmasEntrance) {
-      umengEvent(name: 'home_show_christmas_guide');
-      await showChristmasGuideDialog(_model.context);
-      spUtil.putBool(SharedPreferencesKeys.isShowChristmas, true);
-      return true;
-    }
-    return false;
   }
 
   //从游戏页面返回到首页
@@ -263,7 +246,7 @@ class HomeLogic {
     ], clickTarget: (target) {
       if (target.identify == 2) {
         onChangePage(PAGE_MAIN_LINE);
-        // _model.homeMainLineListModel.logic.updatePage(0);
+        _model.homeMainLineListModel.logic.updatePage(0);
       }
       if (target.identify == 3) PageConfig.instance.startNormalGamePage(_model.context);
     }, finish: () async {

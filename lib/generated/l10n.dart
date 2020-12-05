@@ -2854,16 +2854,6 @@ class S {
       args: [],
     );
   }
-
-  /// `Santa is in trouble, help him!!!`
-  String get santaClausIsInTroubleHelpHim {
-    return Intl.message(
-      'Santa is in trouble, help him!!!',
-      name: 'santaClausIsInTroubleHelpHim',
-      desc: '',
-      args: [],
-    );
-  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
