@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/christmas_guide_dialog.dart';
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
@@ -333,8 +334,8 @@ class _TestPageState extends State<TestPage> {
                     child: Text("show PetRewardedLevel Dialog"),
                   ),
                   RaisedButton(
-                    onPressed: ()=> showPetChallengeDialog(context),
-                    child: Text('showPetChallengeDialog'),
+                    onPressed: ()=> showChristmasGuideDialog(context),
+                    child: Text('showChristmasGuideDialog'),
                   ),
                   RaisedButton(
                     onPressed: () async {

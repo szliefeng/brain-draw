@@ -185,6 +185,8 @@ class R {
   static final String assetsImagesGameSettingMusicOff = 'assets/images/game_setting_music_off.png';
   /// ![](http://127.0.0.1:106/assets/images/game_add_hint.png)
   static final String assetsImagesGameAddHint = 'assets/images/game_add_hint.png';
+  /// ![](http://127.0.0.1:106/assets/images/christmas_guide_dialog_bg.png)
+  static final String assetsImagesChristmasGuideDialogBg = 'assets/images/christmas_guide_dialog_bg.png';
   /// ![](http://127.0.0.1:106/assets/images/ic_notification_unlock_help_litter_sister.png)
   static final String assetsImagesIcNotificationUnlockHelpLitterSister = 'assets/images/ic_notification_unlock_help_litter_sister.png';
   /// ![](http://127.0.0.1:106/assets/images/pet_challenge_watch_video.png)
@@ -491,6 +493,8 @@ class R {
   static final String assetsImagesGameAreaOnPic = 'assets/images/game_area_on_pic.png';
   /// ![](http://127.0.0.1:106/assets/images/remove_ad_trash.png)
   static final String assetsImagesRemoveAdTrash = 'assets/images/remove_ad_trash.png';
+  /// ![](http://127.0.0.1:106/assets/images/christmas_guide_go_now_bg.png)
+  static final String assetsImagesChristmasGuideGoNowBg = 'assets/images/christmas_guide_go_now_bg.png';
   /// ![](http://127.0.0.1:106/assets/images/again_play_bg.png)
   static final String assetsImagesAgainPlayBg = 'assets/images/again_play_bg.png';
   /// ![](http://127.0.0.1:106/assets/images/ic_pet_hat_9.png)
