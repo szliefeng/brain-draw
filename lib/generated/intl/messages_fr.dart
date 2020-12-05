@@ -285,6 +285,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("Restaurer le succès de l\'achat"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("Revenir"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("Récompensez des pièces gratuites"),
+    "santaClausIsInTroubleHelpHim" : MessageLookupByLibrary.simpleMessage("Le Père Noël est en difficulté, aidez-le !!!"),
     "saveMyChild" : MessageLookupByLibrary.simpleMessage("Sauve mon enfant !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("Vos œufs sont sur le point d\'éclore, venez jeter un œil."),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("Commentaires"),

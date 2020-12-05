@@ -285,6 +285,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restore_success" : MessageLookupByLibrary.simpleMessage("पुनर्स्थापना खरीद सफलता"),
     "reward_dialog_return" : MessageLookupByLibrary.simpleMessage("वापसी"),
     "reward_of_gold" : MessageLookupByLibrary.simpleMessage("पुरस्कार मुफ्त सिक्के"),
+    "santaClausIsInTroubleHelpHim" : MessageLookupByLibrary.simpleMessage("सांता मुसीबत में है, उसकी मदद करो !!!"),
     "saveMyChild" : MessageLookupByLibrary.simpleMessage("मेरे बच्चे को बचाओ !!!"),
     "see_pet_tip" : MessageLookupByLibrary.simpleMessage("आपके अंडे हैच के बारे में हैं, आओ और देखो।"),
     "setting_feedback" : MessageLookupByLibrary.simpleMessage("फ़ीडबैक"),
