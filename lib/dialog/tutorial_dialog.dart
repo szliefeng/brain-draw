@@ -89,7 +89,7 @@ class _TutorialDialog extends StatelessWidget {
               width: 220,
               height: 85,
               child: Container(
-                decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesRatingDialogGoNow))),
+                decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogOk))),
                 alignment: Alignment.center,
                 child: StrokeTextWidget(
                   text: S.of(context).iCan,
