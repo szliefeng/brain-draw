@@ -257,6 +257,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "petSpeak2" : MessageLookupByLibrary.simpleMessage("Tôi muốn trở nên xinh đẹp."),
     "petSpeak3" : MessageLookupByLibrary.simpleMessage("Huh, đi xem tổ của tôi."),
     "petSpeak4" : MessageLookupByLibrary.simpleMessage("Tôi có dễ thương không?"),
+    "petSpeak5" : MessageLookupByLibrary.simpleMessage("Tôi không thích trở thành một con vịt quay"),
     "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("Bạn có thể nâng cấp nền tại đây"),
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("Vui lòng để thú cưng được sinh trước"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Bạn có muốn tiếp tục thử thách không?"),

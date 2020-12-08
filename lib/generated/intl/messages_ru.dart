@@ -256,6 +256,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "petSpeak2" : MessageLookupByLibrary.simpleMessage("Я хочу быть красивой."),
     "petSpeak3" : MessageLookupByLibrary.simpleMessage("А, пойди и посмотри на мое гнездо."),
     "petSpeak4" : MessageLookupByLibrary.simpleMessage("Я милый?"),
+    "petSpeak5" : MessageLookupByLibrary.simpleMessage("Я не люблю быть жареной уткой"),
     "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("Здесь вы можете обновить фон"),
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("Пожалуйста, позвольте питомцу родиться первым"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Хотите продолжить вызов?"),

@@ -261,6 +261,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "petSpeak2" : MessageLookupByLibrary.simpleMessage("나는 아름답고 싶다."),
     "petSpeak3" : MessageLookupByLibrary.simpleMessage("어, 가서 내 둥지를 봐."),
     "petSpeak4" : MessageLookupByLibrary.simpleMessage("내가 귀여워?"),
+    "petSpeak5" : MessageLookupByLibrary.simpleMessage("나는 구운 오리가되는 것을 좋아하지 않는다"),
     "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("여기에서 배경을 업그레이드 할 수 있습니다."),
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("애완 동물이 먼저 태어나게하십시오"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("계속 도전 하시겠습니까?"),

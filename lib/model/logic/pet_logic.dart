@@ -61,6 +61,7 @@ class PetLogic {
       S.of(_model.context).petSpeak2,
       S.of(_model.context).petSpeak3,
       S.of(_model.context).petSpeak4,
+      S.of(_model.context).petSpeak5,
     ];
   }
 

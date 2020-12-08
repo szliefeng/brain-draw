@@ -259,6 +259,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "petSpeak2" : MessageLookupByLibrary.simpleMessage("Güzel olmak istiyorum."),
     "petSpeak3" : MessageLookupByLibrary.simpleMessage("Huh, git ve yuvamı gör."),
     "petSpeak4" : MessageLookupByLibrary.simpleMessage("Şirin miyim?"),
+    "petSpeak5" : MessageLookupByLibrary.simpleMessage("Kızarmış ördek olmayı sevmiyorum"),
     "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("Arka planı buradan yükseltebilirsiniz"),
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("Lütfen önce evcil hayvanın doğmasına izin verin,"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Meydan okumaya devam etmek istiyor musunuz?"),

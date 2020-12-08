@@ -259,6 +259,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "petSpeak2" : MessageLookupByLibrary.simpleMessage("Ich will Schönheit."),
     "petSpeak3" : MessageLookupByLibrary.simpleMessage("Huh, geh und sieh dir mein Nest an."),
     "petSpeak4" : MessageLookupByLibrary.simpleMessage("Bin ich süß?"),
+    "petSpeak5" : MessageLookupByLibrary.simpleMessage("Ich mag es nicht, eine gebratene Ente zu sein"),
     "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("Hier können Sie den Hintergrund aktualisieren"),
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("Bitte lassen Sie das Haustier zuerst geboren werden"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Willst du weiter herausfordern?"),

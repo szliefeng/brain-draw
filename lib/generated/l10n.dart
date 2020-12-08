@@ -2864,6 +2864,16 @@ class S {
       args: [],
     );
   }
+
+  /// `I don't like being a roast duck`
+  String get petSpeak5 {
+    return Intl.message(
+      'I don\'t like being a roast duck',
+      name: 'petSpeak5',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

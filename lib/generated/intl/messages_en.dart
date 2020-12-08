@@ -261,6 +261,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "petSpeak2" : MessageLookupByLibrary.simpleMessage("I want to be beautiful."),
     "petSpeak3" : MessageLookupByLibrary.simpleMessage("Huh, go and see my nest."),
     "petSpeak4" : MessageLookupByLibrary.simpleMessage("Am I cute?"),
+    "petSpeak5" : MessageLookupByLibrary.simpleMessage("I don\'t like being a roast duck"),
     "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("You can upgrade the background here"),
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("Please let the pet be born first,"),
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Do you want to continue to challenge?"),
