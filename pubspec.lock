@@ -340,9 +340,9 @@ packages:
   flutter_device_type:
     dependency: "direct main"
     description:
-      name: flutter_device_type
-      url: "https://pub.flutter-io.cn"
-    source: hosted
+      path: "plugins/flutter_device_type-0.2.0"
+      relative: true
+    source: path
     version: "0.2.0"
   flutter_html:
     dependency: "direct main"
