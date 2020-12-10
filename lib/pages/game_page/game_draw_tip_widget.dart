@@ -97,7 +97,7 @@ class _GameDrawTipWidgetState extends State<GameDrawTipWidget> {
                     style: TextStyle(
                         fontWeight: getFontWeight(context),
                         fontFamily: getFamilyName(context),
-                        fontSize: 15,
+                        fontSize: 15.sp,
                         color: Colors.black),
                   ),
                 ),

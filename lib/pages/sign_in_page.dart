@@ -1,3 +1,4 @@
+import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/sign_in_bean.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';
@@ -19,6 +20,7 @@ class SignInPage extends StatelessWidget {
       body: SafeArea(
         child: Stack(
           fit: StackFit.expand,
+          alignment: Alignment.center,
           children: <Widget>[
             Image.asset(R.assetsImagesSignInBg, fit: BoxFit.cover),
             Align(
@@ -29,7 +31,7 @@ class SignInPage extends StatelessWidget {
                     Navigator.pop(context);
                   },
                 )),
-            Align(alignment: Alignment.center, child: SignInWidget()),
+            Positioned(top: 49.w + 15.w, bottom: bottomAdHeight + 10.w, child: SignInWidget()),
           ],
         ),
       ),
@@ -55,9 +57,9 @@ class _SignInWidgetState extends State<SignInWidget> {
   Widget build(BuildContext context) {
     return Consumer<SignInModel>(
       builder: (context, model, child) => Container(
-        padding: EdgeInsets.symmetric(horizontal: 14.w),
         width: 332.w,
         height: 448.w,
+        alignment: Alignment.center,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -82,7 +84,7 @@ class SignInGridWidget extends StatelessWidget {
           itemCount: 6,
           physics: ClampingScrollPhysics(),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 18, childAspectRatio: 104 / 139),
+              crossAxisCount: 3, crossAxisSpacing: 10.w, mainAxisSpacing: 18.w, childAspectRatio: 104 / 139),
           itemBuilder: (context, index) => InkWell(
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,

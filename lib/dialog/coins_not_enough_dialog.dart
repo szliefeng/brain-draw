@@ -48,7 +48,8 @@ class _CoinsNotEnoughDialogState extends State<_CoinNotEnoughDialog> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              constraints: BoxConstraints(maxWidth: 306.w * 1.1, maxHeight: 348.w * 1.1),
+              width: 306.w,
+              height: 348.w,
               child: AspectRatio(
                 aspectRatio: 306 / 348,
                 child: Material(

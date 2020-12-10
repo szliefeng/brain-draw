@@ -15,6 +15,7 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 Future showPromptDialog(BuildContext context, int gameMode) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
@@ -46,13 +47,14 @@ class __PromptDialogState extends State<_PromptDialog> {
       backgroundColor: Colors.transparent,
       body: Container(
         alignment: Alignment(0.0, -0.1),
-        padding: EdgeInsets.symmetric(horizontal: 14),
+        padding: EdgeInsets.symmetric(horizontal: 14.w),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              constraints: BoxConstraints(maxWidth: 302 * 1.1, maxHeight: 268 * 1.1),
+              width: 302.w,
+              height: 268.w,
               child: AspectRatio(
                 aspectRatio: 302 / 268,
                 child: Stack(
@@ -65,8 +67,8 @@ class __PromptDialogState extends State<_PromptDialog> {
                     Align(
                       alignment: Alignment.topCenter,
                       child: Container(
-                        height: 40,
-                        width: 100,
+                        height: 40.w,
+                        width: 100.w,
                         alignment: Alignment.center,
                         child: Text(
                           S.of(context).prompt,
@@ -74,7 +76,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                           textAlign: TextAlign.center,
                           overflow: TextOverflow.visible,
                           style: TextStyle(
-                            fontSize: 24,
+                            fontSize: 24.sp,
                             color: Colors.black,
                             fontFamily: getFamilyName(context),
                             fontWeight: getFontWeight(context),
@@ -100,9 +102,9 @@ class __PromptDialogState extends State<_PromptDialog> {
                             child: Selector<AdMobModel, bool>(
                               selector: (context, model) => model.isRewarded,
                               builder: (context, isRewarded, child) => Container(
-                                width: 221,
-                                height: 73,
-                                padding: EdgeInsets.all(5),
+                                width: 221.w,
+                                height: 73.w,
+                                padding: EdgeInsets.all(5.w),
                                 alignment: Alignment(0.0, 0.3),
                                 decoration: BoxDecoration(
                                     image: DecorationImage(
@@ -113,11 +115,11 @@ class __PromptDialogState extends State<_PromptDialog> {
                                     ? Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          Image.asset(R.assetsImagesStoreLightBulb, width: 42, height: 42),
-                                          SizedBox(width: 10),
+                                          Image.asset(R.assetsImagesStoreLightBulb, width: 42.w, height: 42.w),
+                                          SizedBox(width: 10.w),
                                           StrokeTextWidget(
                                             text: "+1",
-                                            fontSize: 26,
+                                            fontSize: 26.sp,
                                             fontFamily: "baloob",
                                           ),
                                         ],
@@ -127,7 +129,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                                         maxLines: 1,
                                         overflow: TextOverflow.visible,
                                         style: TextStyle(
-                                          fontSize: 20,
+                                          fontSize: 20.sp,
                                           color: Colors.black,
                                           fontFamily: getFamilyName(context),
                                           fontWeight: getFontWeight(context),
@@ -137,7 +139,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                             ),
                           ),
                           SizedBox(
-                            height: 14,
+                            height: 14.w,
                           ),
                           InkWell(
                             onTap: () {
@@ -150,20 +152,20 @@ class __PromptDialogState extends State<_PromptDialog> {
                               PageConfig.instance.startStorePage(context);
                             },
                             child: Container(
-                              width: 221,
-                              height: 73,
-                              padding: EdgeInsets.all(5),
+                              width: 221.w,
+                              height: 73.w,
+                              padding: EdgeInsets.all(5.w),
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                   image: DecorationImage(image: AssetImage(R.assetsImagesPromptStoreBg))),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Image.asset(R.assetsImagesHomeStore, width: 42, height: 42),
-                                  SizedBox(width: 10),
+                                  Image.asset(R.assetsImagesHomeStore, width: 42.w, height: 42.w),
+                                  SizedBox(width: 10.w),
                                   StrokeTextWidget(
                                     text: S.of(context).store,
-                                    fontSize: 20,
+                                    fontSize: 20.sp,
                                     fontFamily: getFamilyName(context),
                                     fontWeight: getFontWeight(context),
                                   ),
@@ -178,17 +180,17 @@ class __PromptDialogState extends State<_PromptDialog> {
                 ),
               ),
             ),
-            SizedBox(height: 18),
+            SizedBox(height: 18.w),
             ClickScaleWidget(
                 onTap: () {
                   umengEvent(name: "prompt_close");
                   FeedbackUtil.click();
                   Navigator.of(context).pop(false);
                 },
-                width: 44,
-                height: 44,
+                width: 44.w,
+                height: 44.w,
                 scale: 0.9,
-                child: Image.asset(R.assetsImagesSettingClose, width: 44, height: 44))
+                child: Image.asset(R.assetsImagesSettingClose, fit: BoxFit.contain,))
           ],
         ),
       ),

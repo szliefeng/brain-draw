@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/brush_bean.dart';
 import 'package:bestBrain/model/provider/brush_list_model.dart';
@@ -11,6 +12,9 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_device_type/flutter_device_type.dart';
+
 
 class BrushListPage extends StatelessWidget {
   @override
@@ -39,8 +43,8 @@ class BrushListPage extends StatelessWidget {
                 ),
               ),
               Positioned(
-                top: 140,
-                bottom: 225,
+                top: 49.w + 30.w,
+                bottom: bottomAdHeight + 20  + 85.w + 30.w,
                 left: 0,
                 right: 0,
                 child: Center(
@@ -50,12 +54,11 @@ class BrushListPage extends StatelessWidget {
                       Expanded(
                         child: Container(
                             width: double.infinity,
-                            height: MediaQuery.of(context).size.width * 0.8,
                             child: _BrushPageView()),
                       ),
                       Container(
-                        width: 80,
-                        height: 80,
+                        width: 80.w,
+                        height: 80.w,
                         alignment: Alignment.center,
                         child: _PageViewBottomWidget(),
                       ),
@@ -66,7 +69,7 @@ class BrushListPage extends StatelessWidget {
               Positioned(
                 left: 0,
                 right: 0,
-                bottom: 65,
+                bottom: bottomAdHeight + 20,
                 child: _BrushBottom(),
               ),
             ],
@@ -136,14 +139,14 @@ class _PageViewBottomWidget extends StatelessWidget {
       case BrushStatus.equipment:
         return Image.asset(
           R.assetsImagesBrushEquipmentPic,
-          width: 61,
-          height: 46,
+          width: 61.w,
+          height: 46.w,
         );
       case BrushStatus.lock:
         return Image.asset(
           R.assetsImagesBrushUnlockPic,
-          width: 49,
-          height: 56,
+          width: 49.w,
+          height: 56.w,
         );
       default:
         return SizedBox.shrink();
@@ -175,8 +178,8 @@ class _BrushBottom extends StatelessWidget {
         Provider.of<BrushListModel>(context, listen: false).clickItem(context);
       },
       child: Container(
-        width: 220,
-        height: 105,
+        width: 220.w,
+        height: 85.w,
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -186,7 +189,9 @@ class _BrushBottom extends StatelessWidget {
             ),
             Align(
               alignment: Alignment.topCenter,
-              child: _BottomVideo(),
+              child: Transform.translate(
+                  offset: Offset(0.0, -20.w),
+                  child: _BottomVideo()),
             )
           ],
         ),
@@ -203,8 +208,8 @@ class _BottomVideo extends StatelessWidget {
       builder: (context, count, child) => Visibility(
         visible: count != 0,
         child: Container(
-          width: 89,
-          height: 43,
+          width: 89.w,
+          height: 43.w,
           alignment: Alignment.center,
           decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesBrushVideoBg))),
           child: Row(
@@ -212,13 +217,13 @@ class _BottomVideo extends StatelessWidget {
             children: [
               Image.asset(
                 R.assetsImagesBrushVideoPic,
-                width: 32,
-                height: 31,
+                width: 32.w,
+                height: 31.w,
               ),
-              SizedBox(width: 5),
+              SizedBox(width: 5.w),
               Text(
                 "x$count",
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 22.sp, fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -264,8 +269,8 @@ class _BottomBg extends StatelessWidget {
         builder: (context, data) => Visibility(
           visible: data.data != null,
           child: Container(
-            width: 220,
-            height: 85,
+            width: 220.w,
+            height: 85.w,
             decoration: BoxDecoration(
                 image: DecorationImage(
               image: AssetImage(_getImage(data.data)),
@@ -273,8 +278,8 @@ class _BottomBg extends StatelessWidget {
             alignment: Alignment(0.0, 0.1),
             child: StrokeTextWidget(
               text: _getText(context, data.data),
-              fontSize: 24,
-              strokeWidth: 4,
+              fontSize: 24.sp,
+              strokeWidth: 4.w,
               fontFamily: getFamilyName(context),
               fontWeight: getFontWeight(context),
             ),

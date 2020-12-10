@@ -56,7 +56,7 @@ class _EggSplitNotification extends StatelessWidget {
                       TextSpan(text: ' $level ', style: TextStyle(color: HexColor('#F0504D'))),
                       TextSpan(text: S.of(context).notification_more_levels),
                     ],
-                    style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
+                    style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold, height: 1.5),
                   ),
                 ),
               ),

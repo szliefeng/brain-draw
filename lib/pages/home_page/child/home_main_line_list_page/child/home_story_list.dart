@@ -186,7 +186,7 @@ class _StoryItemStatus extends StatelessWidget {
                   SizedBox(height: 10.w),
                   StrokeTextWidget(
                     text: S.of(context).levelUnlocked(Provider.of<LockModeModel>(context,listen: false).lockModeMap[lockKey].level),
-                    fontSize: 18,
+                    fontSize: 18.sp,
                     fontWeight: FontWeight.w900,
                     fontFamily: "",
                   )

@@ -41,7 +41,7 @@ class _TabDetectiveTip extends StatelessWidget {
                 TextSpan(text: ','),
                 TextSpan(text: S.of(context).startMode(S.of(context).story)),
               ],
-              style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
+              style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold, height: 1.5),
             ),
             textAlign: TextAlign.center,
           ),

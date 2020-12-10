@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
@@ -12,6 +13,7 @@ import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 Future showTutorialDialog(BuildContext context) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
@@ -44,9 +46,9 @@ class _TutorialDialog extends StatelessWidget {
                 animation: "Painting path",
                 antialias: false,
               )),
-          SizedBox(height: 30),
+          SizedBox(height: 30.w),
           Padding(
-              padding: EdgeInsets.symmetric(horizontal: 32),
+              padding: EdgeInsets.symmetric(horizontal: 32.w),
               child: RichText(
                 textAlign: TextAlign.center,
                 text: TextSpan(children: [
@@ -54,7 +56,7 @@ class _TutorialDialog extends StatelessWidget {
                     text: S.of(context).drawIt,
                     style: TextStyle(
                         color: Colors.black,
-                        fontSize: 27,
+                        fontSize: 27.sp,
                         fontWeight: getFontWeight(context),
                         fontFamily: getFamilyName(context)),
                   ),
@@ -62,7 +64,7 @@ class _TutorialDialog extends StatelessWidget {
                     text: S.of(context).deficiency,
                     style: TextStyle(
                         color: Colors.red,
-                        fontSize: 27,
+                        fontSize: 27.sp,
                         fontWeight: getFontWeight(context),
                         fontFamily: getFamilyName(context)),
                   ),
@@ -70,13 +72,13 @@ class _TutorialDialog extends StatelessWidget {
                     text: S.of(context).canPassABarrier,
                     style: TextStyle(
                         color: Colors.black,
-                        fontSize: 27,
+                        fontSize: 27.sp,
                         fontWeight: getFontWeight(context),
                         fontFamily: getFamilyName(context)),
                   ),
                 ]),
               )),
-          SizedBox(height: 18),
+          SizedBox(height: 18.w),
           ClickScaleWidget(
               onTap: () async {
                 umengEvent(name: "click_tutorial_close");
@@ -86,19 +88,19 @@ class _TutorialDialog extends StatelessWidget {
                 Navigator.of(context).pop();
               },
               scale: 0.9,
-              width: 220,
-              height: 85,
+              width: 220.w,
+              height: 85.w,
               child: Container(
                 decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogOk))),
                 alignment: Alignment.center,
                 child: StrokeTextWidget(
                   text: S.of(context).iCan,
-                  fontSize: 24,
+                  fontSize: 24.sp,
                   fontWeight: getFontWeight(context),
                   fontFamily: getFamilyName(context),
                 ),
               )),
-          SizedBox(height: 94),
+          SizedBox(height: bottomAdHeight + 20.w)
         ],
       ),
     );

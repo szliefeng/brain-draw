@@ -1,7 +1,5 @@
-import 'dart:math';
-
-import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_feedback_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_language_widget.dart';
 import 'package:bestBrain/dialog/setting_dialog/setting_muisc_widget.dart';
@@ -16,6 +14,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class SettingMainWidget extends StatefulWidget {
   @override
@@ -33,78 +32,84 @@ class _SettingMainWidgetState extends State<SettingMainWidget> {
 
   @override
   Widget build(BuildContext context) {
+    return _Setting();
+  }
+}
+
+class _Setting extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
     return Container(
-      alignment: Alignment(0.0, -0.1),
-      padding: EdgeInsets.symmetric(horizontal: 14),
-      child: Stack(
-        children: <Widget>[
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                constraints: BoxConstraints(maxWidth: 346 * 1.1, maxHeight: 507 * 1.1),
-                child: AspectRatio(
-                  aspectRatio: 346 / 507,
-                  child: Stack(
-                    children: [
-                      Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
-                      Align(
-                        alignment: Alignment(0, -0.92),
-                        child: Container(
-                          height: 45,
-                          alignment: Alignment.center,
-                          child: Text(
-                            S.of(context).setting_set_up,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 24, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+      constraints: BoxConstraints(maxHeight: safetyHeight),
+      alignment: Alignment.center,
+      padding: EdgeInsets.symmetric(vertical: 30.w),
+      child: SizedBox(
+        width: 346.w,
+        height: 557.w,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Expanded(
+              child: AspectRatio(
+                aspectRatio: 346 / 513,
+                child: Stack(
+                  children: [
+                    Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
+                    Positioned(
+                      left: 25.w,
+                      right: 36.w,
+                      top: 0,
+                      bottom: 0,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            flex: 4,
+                            child: Container(
+                              alignment: Alignment(0.0, -0.15),
+                              child: Text(
+                                S.of(context).setting_set_up,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    fontSize: 24.sp,
+                                    color: Colors.black,
+                                    fontWeight: getFontWeight(context),
+                                    fontFamily: getFamilyName(context)),
+                              ),
+                            ),
                           ),
-                        ),
+                          Expanded(flex: 3, child: SettingMusicWidget()),
+                          Expanded(flex: 3, child: SettingVibratorWidget()),
+                          Expanded(flex: 3, child: SettingRatingWidget()),
+                          Expanded(flex: 3, child: SettingFeedBackWidget()),
+                          Expanded(flex: 3, child: SettingLanguageWidget()),
+                          Expanded(
+                            flex: 2,
+                            child: _PrivacyAndService(),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: SizedBox(),
+                          )
+                        ],
                       ),
-                      Padding(
-                        padding: EdgeInsets.only(left: min(MediaQuery.of(context).size.width / 10, 45), right: min(MediaQuery.of(context).size.width / 9, 36), top: 80, bottom: 20),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Expanded(flex: 3, child: SettingMusicWidget()),
-                            Expanded(flex: 3, child: SettingVibratorWidget()),
-                            Expanded(flex: 3, child: SettingRatingWidget()),
-                            Expanded(flex: 3, child: SettingFeedBackWidget()),
-                            Expanded(flex: 3, child: SettingLanguageWidget()),
-                            Expanded(
-                              flex: 2,
-                              child: _PrivacyAndService(),
-                            )
-                          ],
-                        ),
-                      )
-                    ],
-                  ),
+                    )
+                  ],
                 ),
               ),
-              SizedBox(height: 18),
-              ClickScaleWidget(
-                  onTap: () {
-                    umengEvent(name: "setting_close");
-                    FeedbackUtil.click();
-                    Navigator.of(context).pop();
-                  },
-                  width: 44,
-                  height: 44,
-                  scale: 0.9,
-                  child: Image.asset(R.assetsImagesSettingClose, width: 44, height: 44))
-            ],
-          ),
-          if (detectiveTest)
-            Positioned(
-              top: 10,
-              child: RaisedButton(
-                onPressed: () => PageConfig.instance.startTestDetectivePage(context),
-                child: Text('大侦探测试'),
-              ),
             ),
-        ],
+            ClickScaleWidget(
+                onTap: () {
+                  umengEvent(name: "setting_close");
+                  FeedbackUtil.click();
+                  Navigator.of(context).pop();
+                },
+                width: 44.w,
+                height: 44.w,
+                scale: 0.9,
+                child: Image.asset(R.assetsImagesSettingClose, width: 44.w, height: 44.w))
+          ],
+        ),
       ),
     );
   }
@@ -133,7 +138,7 @@ class _PrivacyAndService extends StatelessWidget {
                     overflow: TextOverflow.visible,
                     style: TextStyle(
                       color: Colors.black,
-                      fontSize: 12,
+                      fontSize: 12.sp,
                       fontWeight: getFontWeight(context),
                       decoration: TextDecoration.underline,
                       decorationColor: Colors.black,
@@ -158,7 +163,7 @@ class _PrivacyAndService extends StatelessWidget {
                     overflow: TextOverflow.visible,
                     style: TextStyle(
                       color: Colors.black,
-                      fontSize: 12,
+                      fontSize: 12.sp,
                       decoration: TextDecoration.underline,
                       decorationColor: Colors.black,
                       fontWeight: getFontWeight(context),
@@ -170,7 +175,6 @@ class _PrivacyAndService extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: 15),
       ],
     );
   }

@@ -5,6 +5,7 @@ import 'package:bestBrain/utils/email_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class SettingFeedBackWidget extends StatelessWidget {
   @override
@@ -17,8 +18,8 @@ class SettingFeedBackWidget extends StatelessWidget {
       },
       child: Row(
         children: [
-          Image.asset(R.assetsImagesSettingFeedback, width: 44, height: 44),
-          SizedBox(width: 7),
+          Image.asset(R.assetsImagesSettingFeedback, width: 44.w, height: 44.w),
+          SizedBox(width: 7.w),
           Expanded(
             flex: 1,
             child: Text(
@@ -26,7 +27,7 @@ class SettingFeedBackWidget extends StatelessWidget {
               overflow: TextOverflow.visible,
               maxLines: 1,
               style: TextStyle(
-                  fontSize: 19.5,
+                  fontSize: 19.5.sp,
                   color: Colors.black,
                   fontWeight: getFontWeight(context),
                   fontFamily: getFamilyName(context)),
@@ -34,8 +35,8 @@ class SettingFeedBackWidget extends StatelessWidget {
           ),
           Image.asset(
             R.assetsImagesSettingRightArrow,
-            width: 30,
-            height: 30,
+            width: 30.w,
+            height: 30.w,
           )
         ],
       ),

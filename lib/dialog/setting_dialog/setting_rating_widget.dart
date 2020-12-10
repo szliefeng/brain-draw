@@ -6,6 +6,7 @@ import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:launch_review/launch_review.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class SettingRatingWidget extends StatelessWidget {
   @override
@@ -24,12 +25,12 @@ class SettingRatingWidget extends StatelessWidget {
       },
       child: Row(
         children: [
-          Image.asset(R.assetsImagesSettingRating, width: 44, height: 44),
-          SizedBox(width: 7),
+          Image.asset(R.assetsImagesSettingRating, width: 44.w, height: 44.w),
+          SizedBox(width: 7.w),
           Text(
             S.of(context).setting_rating,
             style: TextStyle(
-                fontSize: 19.5,
+                fontSize: 19.5.sp,
                 color: Colors.black,
                 fontWeight: getFontWeight(context),
                 fontFamily: getFamilyName(context)),
@@ -37,8 +38,8 @@ class SettingRatingWidget extends StatelessWidget {
           Spacer(),
           Image.asset(
             R.assetsImagesSettingRightArrow,
-            width: 30,
-            height: 30,
+            width: 30.w,
+            height: 30.w,
           )
         ],
       ),

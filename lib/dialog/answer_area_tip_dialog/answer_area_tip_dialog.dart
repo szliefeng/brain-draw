@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/r.dart';
@@ -8,7 +9,6 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 
-import '../show_anim_dialog.dart';
 import '../show_scale_rebound_dialog.dart';
 
 Future showAnswerAreaTipDialog(BuildContext context) async {
@@ -25,22 +25,26 @@ class _AnswerAreaTipDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseDialog(
       child: Container(
+        padding: EdgeInsets.only(top: 70.w, bottom: 30.w, left: 30.w, right: 30.w),
+        constraints: BoxConstraints(maxHeight: safetyHeight),
         alignment: Alignment.topCenter,
-        padding: EdgeInsets.only(top: 70),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              margin: EdgeInsets.only(left: 28,right: 33),
-              constraints: BoxConstraints(maxWidth: 299 * 1.1, maxHeight: 418 * 1.1),
-              decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogBg))),
+            Expanded(
               child: AspectRatio(
                 aspectRatio: 299 / 418,
-                child: _Content(),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Positioned.fill(child: Image.asset(R.assetsImagesAnswerAreaTipDialogBg)),
+                    _Content(),
+                  ],
+                ),
               ),
             ),
-            SizedBox(height: 20),
+            SizedBox(height: 10.w),
             _Ok(),
+            SizedBox(height: 40.w),
           ],
         ),
       ),
@@ -54,25 +58,26 @@ class _Content extends StatelessWidget {
     return Column(
       children: <Widget>[
         Expanded(flex: 1,child: SizedBox()),
+        SizedBox(height: 10.w),
         Expanded(
             flex: 2,child: Image.asset(R.assetsImagesImgAreaLimit)),
         Container(
-          margin: EdgeInsets.only(top: 15),
+          margin: EdgeInsets.only(top: 15.w, left: 10.w, right: 10.w),
           child: Text(
             S.of(context).area_limit,
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           ),
         ),
-        SizedBox(height: 58),
+        SizedBox(height: 20.w),
         Expanded(
             flex: 2,
             child: Image.asset(R.assetsImagesImgAreaNotLimit)),
         Container(
-          margin: EdgeInsets.only(top: 15),
+          margin: EdgeInsets.only(top: 15.w, left: 10.w, right: 10.w),
           child: Text(
             S.of(context).area_not_limit,
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           ),
         ),
@@ -90,8 +95,8 @@ class _Ok extends StatelessWidget {
         highlightColor: Colors.transparent,
         onTap: () => Navigator.of(context).pop(),
         child: Container(
-          width: 200,
-          height: 77,
+          width: 200.w,
+          height: 77.w,
           alignment: Alignment(0.0, -0.1),
           decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesAnswerAreaTipDialogOk))),
           child: StrokeTextWidget(

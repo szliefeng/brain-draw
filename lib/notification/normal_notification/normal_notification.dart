@@ -51,7 +51,7 @@ class NormalNotification extends StatelessWidget {
                     ? Container()
                     : Text(
                         text,
-                        style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
+                        style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold, height: 1.5),
                       ),
               ),
             ),

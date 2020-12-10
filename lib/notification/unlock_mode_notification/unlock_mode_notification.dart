@@ -75,7 +75,7 @@ class UnlockModeNotification extends StatelessWidget {
                         TextSpan(text: ' '),
                         TextSpan(text: S.of(context).is_unlocked_you_want_to_play_it),
                       ],
-                      style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, height: 1.5),
+                      style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold, height: 1.5),
                     ),
                   ),
                 ),

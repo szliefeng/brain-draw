@@ -4,17 +4,18 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class SettingMusicWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Image.asset(R.assetsImagesSettingMusic, width: 44, height: 44),
-        SizedBox(width: 7),
+        Image.asset(R.assetsImagesSettingMusic, width: 44.w, height: 44.w),
+        SizedBox(width: 7.w),
         Text(
           S.of(context).setting_music,
-          style: TextStyle(fontSize: 19.5, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context), decoration: null),
+          style: TextStyle(fontSize: 19.5.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context), decoration: null),
         ),
         Spacer(),
         Selector<SettingsToolModel, bool>(
@@ -23,8 +24,8 @@ class SettingMusicWidget extends StatelessWidget {
             onTap: () => Provider.of<SettingsToolModel>(context, listen: false).logic.onMusic(),
             child: Image.asset(
               isPlay ? R.assetsImagesSettingMusiceOn : R.assetsImagesSettingMusicOff,
-              width: 66,
-              height: 34,
+              width: 66.w,
+              height: 34.w,
             ),
           ),
         ),

@@ -2,13 +2,17 @@ import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/christmas_guide_dialog.dart';
+import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
 import 'package:bestBrain/dialog/pet_challenge_dialog.dart';
+import 'package:bestBrain/dialog/pet_not_upgrade_dialog.dart';
 import 'package:bestBrain/dialog/pet_rewarded_level_dialog.dart';
+import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
+import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/dialog/upgrade_no_coin_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
@@ -336,8 +340,8 @@ class _TestPageState extends State<TestPage> {
                     child: Text("show PetRewardedLevel Dialog"),
                   ),
                   RaisedButton(
-                    onPressed: ()=> showChristmasGuideDialog(context),
-                    child: Text('showChristmasGuideDialog'),
+                    onPressed: ()=> showShareDialog(context, gameProfileBean: gameNormalList[0]),
+                    child: Text('showShareDialog'),
                   ),
                   RaisedButton(
                     onPressed: ()=> showGameSettingDialog(context, level: 1),
