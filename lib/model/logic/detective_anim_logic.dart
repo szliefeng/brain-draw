@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/model/provider/detective_anim_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
@@ -91,7 +92,7 @@ class DetectiveAnimLogic {
   void startMoveDownAnim() {
     RenderBox renderBox = _model.paintBoardKey.currentContext.findRenderObject();
     //去掉底部安全距离 banner高度 一半 再往上移5
-    var targetY = (renderBox.size.height - MediaQueryData.fromWindow(window).padding.bottom - (Device.get().isTablet ? 100 : 50)) / 2 - 5;
+    var targetY = (renderBox.size.height - MediaQueryData.fromWindow(window).padding.bottom - (bottomAdHeight)) / 2 - 5;
 
     var duration = const Duration(seconds: 1);
 

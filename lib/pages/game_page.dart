@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
@@ -109,7 +110,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
         Positioned(
           left: 0,
           right: 0,
-          bottom: 15.0.w + (Device.get().isTablet ? 100 : 50),
+          bottom: 15.0.w + (bottomAdHeight),
           child: GameBottomOperateWidget(),
         ),
         Positioned(right: 14.w, top: 56.w, child: GameFollowTopBarWidget()),
@@ -165,12 +166,12 @@ class _BrainDrawMainWidget extends StatelessWidget {
               PaintBoard(),
               if (!isShowTutorial) operateWidget,
               Positioned(
-                bottom: 23.w + 79.w + (Device.get().isTablet ? 100 : 50).toDouble(),
+                bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
                 left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,
                 child: GameDrawTipWidget(),
               ),
               Positioned(
-                bottom: 80.w + (Device.get().isTablet ? 100 : 50).toDouble(),
+                bottom: 80.w + (bottomAdHeight).toDouble(),
                 right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
                 child: Selector<GameModel, int>(
                   builder: (_, hintCount, child) => GameHintChangeWidget(

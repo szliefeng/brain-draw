@@ -130,7 +130,7 @@ class _StorePageState extends State<StorePage> {
 class StoreWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final double intervalHeight = 16.tws_1_5;
+    final double intervalHeight = 13.tws_1_5;
 
     return Consumer<PayModel>(
       builder: (context, model, child) => Column(
@@ -238,7 +238,7 @@ class _StoreItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: isReward ? 53.tws_1_5 : 56.tws_1_5,
+      height: 56.tws_1_5,
       child: Row(
         children: <Widget>[
           Expanded(

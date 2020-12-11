@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/game_page/child/game_normal_container.dart';
@@ -19,7 +20,7 @@ class GameContainer extends StatelessWidget {
     return SafeArea(
       child: Container(
         alignment: Alignment.center,
-        margin: EdgeInsets.only(top: 90.w, bottom: min(100.0.w, MediaQuery.of(context).size.height / 7) + 10.0.w + (Device.get().isTablet ? 100 : 50)),
+        margin: EdgeInsets.only(top: 90.w, bottom: min(100.0.w, MediaQuery.of(context).size.height / 7) + 10.0.w + (bottomAdHeight)),
         child: Selector<GameModel, Tuple3>(
             builder: (_, tuple, child) {
               int customsPass = tuple.item1;
