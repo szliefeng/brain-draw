@@ -1,4 +1,6 @@
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/tmp_admob_banner.dart';
+import 'package:bestBrain/widgets/tmp_safe_bottom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:native_color/native_color.dart';
@@ -35,8 +37,8 @@ class DetectiveBg extends StatelessWidget {
                 ),
               ),
             ),
-            Container(height: Device.get().isTablet ? 100 : 50),
-            Container(height: MediaQuery.of(context).padding.bottom),
+            TmpAdMobBanner(alwaysShow: true),
+            TmpSafeBottom(),
           ],
         ),
       ],

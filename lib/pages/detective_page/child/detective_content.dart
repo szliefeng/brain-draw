@@ -2,6 +2,8 @@ import 'package:bestBrain/model/provider/detective_anim_model.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/pages/detective_page/child/detective_paint_board/hand_outside.dart';
 import 'package:bestBrain/pages/detective_page/child/people_arrest.dart';
+import 'package:bestBrain/widgets/tmp_admob_banner.dart';
+import 'package:bestBrain/widgets/tmp_safe_bottom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
@@ -65,8 +67,8 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
                     child: PeopleListContainer(),
                   ),
                 ),
-                Container(height: Device.get().isTablet ? 100 : 50),
-                Container(height: MediaQuery.of(context).padding.bottom),
+                TmpAdMobBanner(alwaysShow: true),
+                TmpSafeBottom(),
               ],
             ),
             //画板
@@ -93,8 +95,8 @@ class _DetectiveContentState extends State<DetectiveContent> with TickerProvider
                     child: PeopleArrest(),
                   ),
                 ),
-                Container(height: Device.get().isTablet ? 100 : 50),
-                Container(height: MediaQuery.of(context).padding.bottom),
+                TmpAdMobBanner(alwaysShow: true),
+                TmpSafeBottom(),
               ],
             ),
           ],

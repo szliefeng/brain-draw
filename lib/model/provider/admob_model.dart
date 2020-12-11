@@ -24,8 +24,6 @@ class AdMobModel with ChangeNotifier {
   // true:屏蔽广告，不显示广告   false:不屏蔽广告，需要显示广告
   bool isVersionNameBlockAd = false;
 
-  bool _isInit = false;
-
   OverlayEntry _overlayEntry;
 
   bool get isBanner => _isBanner;
