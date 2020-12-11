@@ -1,6 +1,8 @@
 import 'package:bestBrain/model/provider/color_paint_board.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/pages/detective_page/child/detective_paint_board/artboard_clip.dart';
+import 'package:bestBrain/widgets/tmp_admob_banner.dart';
+import 'package:bestBrain/widgets/tmp_safe_bottom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:native_color/native_color.dart';
@@ -56,8 +58,8 @@ class _DetectivePaintBoard extends StatelessWidget {
             ),
           ),
           BottomTool(),
-          Container(height: Device.get().isTablet ? 100 : 50),
-          Container(height: MediaQuery.of(context).padding.bottom),
+          TmpAdMobBanner(alwaysShow: true),
+          TmpSafeBottom(),
         ],
       ),
     );

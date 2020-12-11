@@ -3,16 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
-class TmpAdMobBanner extends StatefulWidget {
+class TmpAdMobBanner extends StatelessWidget {
   final color;
+  final bool alwaysShow;
 
-  TmpAdMobBanner({this.color = Colors.black});
+  TmpAdMobBanner({this.color = Colors.transparent, this.alwaysShow = false});
 
-  @override
-  _TmpAdMobBannerState createState() => new _TmpAdMobBannerState();
-}
-
-class _TmpAdMobBannerState extends State<TmpAdMobBanner> {
   @override
   Widget build(BuildContext context) {
     return Selector<AdMobModel, Tuple2>(
@@ -20,10 +16,10 @@ class _TmpAdMobBannerState extends State<TmpAdMobBanner> {
         offstage: !tuple.item1,
         child: Container(
           height: tuple.item2,
-          color: widget.color,
+          color: color,
         ),
       ),
-      selector: (_, model) => Tuple2(model.isBanner, model.bannerHeight.toDouble()),
+      selector: (_, model) => Tuple2(model.isBanner || alwaysShow, model.bannerHeight.toDouble()),
     );
   }
 }

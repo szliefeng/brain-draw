@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/provider/home_detective_model.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
+import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
@@ -45,7 +46,7 @@ class _HomeDetectivePageState extends State<HomeDetectivePage> with RouteAware, 
                 child: HomeDetectiveGo(),
               ),
               SizedBox(height: 46.w),
-              SizedBox(height: Device.get().isTablet ? 100 : 50),
+              TmpAdMobBanner(),
             ],
           ),
         ),
