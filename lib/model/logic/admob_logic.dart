@@ -111,8 +111,11 @@ class AdMobLogic {
         _updateState();
       },
       onError: (type, name, id, msg) {},
-      onShow: (type, name, id) {
+      onShow: (type, name, id) async {
         if (type == FlutterQxplayPlugin.TYPE_BANNER) {
+          _model.bannerHeight = await FlutterQxplayPlugin.getAdmobBannerHeight();
+          _model.refresh();
+
           _isShowBanner = true;
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_banner_id);
         } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {

@@ -375,11 +375,9 @@ packages:
   flutter_qxplay_plugin:
     dependency: "direct main"
     description:
-      path: "."
-      ref: eyewind_android_5031_ios_5016_2
-      resolved-ref: fe93e9f469b82a83bfe0c264e84f32262fa0ddb6
-      url: "https://bitbucket.org/liefeng/flutter_qxplay_plugin.git"
-    source: git
+      path: "../flutter_qxplay_plugin"
+      relative: true
+    source: path
     version: "1.1.2"
   flutter_screenutil:
     dependency: "direct main"
