@@ -30,6 +30,8 @@ class AdMobModel with ChangeNotifier {
 
   bool get isBanner => _isBanner;
 
+  int bannerHeight = 0;
+
   set isBanner(bool value) {
     _isBanner = value;
 
@@ -68,7 +70,7 @@ class AdMobModel with ChangeNotifier {
       builder: (context) => Align(
         alignment: Alignment.bottomCenter,
         child: Container(
-          height: (Device.get().isTablet ? 100 : 50) + MediaQuery.of(context).padding.bottom,
+          height: bannerHeight + MediaQuery.of(context).padding.bottom,
           color: Colors.black,
         ),
       ),
