@@ -55,6 +55,8 @@ class RemoteConfigModel extends ChangeNotifier {
   //是否显示圣诞关卡的入口
   bool get showChristmasEntrance => _remoteConfig.getBool('show_christmas_entrance');
 
+  int get recognitionNumber => _remoteConfig.getInt('recognition_number');
+
   Timer _timer;
 
   Random _random = Random();
@@ -86,7 +88,8 @@ class RemoteConfigModel extends ChangeNotifier {
       "time_later_hide_level_title": 8,
       "pet_egg_broken_go_see_type" : 1,
       "internal_within_rewarded_ad_offset_time" : 10,
-      "show_christmas_entrance" : false
+      "show_christmas_entrance" : false,
+      "recognition_number" : 5
     });
     try {
       await _remoteConfig.fetch();

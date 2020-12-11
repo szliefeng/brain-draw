@@ -230,7 +230,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
     gameTestModeModel.testDetectImage(image);
 
-    var recognitions = await _tfliteUtils?.detectImage(image, paintIndex, _gameProfile.tfResultCount, _gameProfile.tfThreshold);
+    var recognitions = await _tfliteUtils?.detectImage(image, paintIndex, remoteConfigModel.recognitionNumber, _gameProfile.tfThreshold);
     recognitions = await GameHelper.specialLevel(recognitions, _gameProfile, paintIndex, image, _tfliteUtils);
 
     image.dispose();
