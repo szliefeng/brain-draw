@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class StorePage extends StatefulWidget {
   @override
@@ -42,62 +43,73 @@ class _StorePageState extends State<StorePage> {
                 ),
               ),
               Positioned(
-                top: 49.w + 15.w,
-                bottom: bottomAdHeight + 10.w,
-                child: Container(
-                    width: 352.w,
-                    height: 582.w,
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: AspectRatio(
-                            aspectRatio: 352 / 562,
+                top: 49.tws_1_5 + 4.tws_1_5,
+                bottom: bottomAdHeight + 5.tws_1_5,
+                child: Center(
+                  child: Container(
+                      width: 339.tws_1_5,
+                      height: 478.tws_1_5 + 22.tws_1_5,
+                      child: Column(
+                        children: [
+                          Expanded(
                             child: Stack(
                               children: [
                                 Positioned.fill(child: Image.asset(R.assetsImagesStoreBg)),
                                 Positioned(
-                                  left: 20.w,
-                                  right: 20.w,
-                                  top: 40.w,
-                                  bottom: 50.w,
-                                  child: Container(
-                                      alignment: Alignment.center,
-                                      child: StoreWidget()),
+                                  left: 20.tws_1_5,
+                                  right: 22.tws_1_5,
+                                  top: 25.tws_1_5,
+                                  bottom: 102.tws_1_5,
+                                  child: Container(alignment: Alignment.center, child: StoreWidget()),
                                 ),
-                                Align(
-                                  alignment: Alignment(0.0, -0.97),
-                                  child: Text(
-                                    S.of(context).store,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24.sp, color: Colors.black),
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  top: 0,
+                                  child: Transform.translate(
+                                    offset: Offset(0.0, -20.tws_1_5),
+                                    child: Container(
+                                      height: 40.tws_1_5,
+                                      width: 131.tws_1_5,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                          image: DecorationImage(image: AssetImage(R.assetsImagesStoreTopTitleBg))),
+                                      child: Text(
+                                        S.of(context).store,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style:
+                                            TextStyle(fontWeight: FontWeight.w900, fontSize: 24.sp_1_5, color: Colors.black),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                        ),
-                        InkWell(
-                          splashColor: Colors.transparent,
-                          highlightColor: Colors.transparent,
-                          onTap: () {
-                            Provider.of<PayModel>(context, listen: false).logic.restorePurchase();
-                          },
-                          child: Padding(
-                            padding: EdgeInsets.all(5.w),
-                            child: Text(
-                              S.of(context).restore_purchase,
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.bold,
-                                decorationColor: Colors.black,
+                          InkWell(
+                            splashColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () {
+                              Provider.of<PayModel>(context, listen: false).logic.restorePurchase();
+                            },
+                            child: Container(
+                              height: 22.tws_1_5,
+                              alignment: Alignment.center,
+                              child: Text(
+                                S.of(context).restore_purchase,
+                                style: TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 14.sp_1_5,
+                                  fontWeight: FontWeight.bold,
+                                  decorationColor: Colors.black,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
-                    )),
+                        ],
+                      )),
+                ),
               ),
               Align(
                 alignment: Alignment.topCenter,
@@ -118,7 +130,7 @@ class _StorePageState extends State<StorePage> {
 class StoreWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final double intervalHeight = 5.w;
+    final double intervalHeight = 16.tws_1_5;
 
     return Consumer<PayModel>(
       builder: (context, model, child) => Column(
@@ -226,23 +238,22 @@ class _StoreItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 56.w,
+      height: isReward ? 53.tws_1_5 : 56.tws_1_5,
       child: Row(
         children: <Widget>[
           Expanded(
-            flex: 7,
+            flex: 5,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                Image.asset(R.assetsImagesStoreLightPic, width: 31.w, height: 31.w, fit: BoxFit.contain),
-                SizedBox(width: 2.w),
+                Image.asset(R.assetsImagesStoreLightPic, width: 31.tws_1_5, height: 31.tws_1_5, fit: BoxFit.contain),
                 Expanded(
                   child: Text(
                     bulbNum,
                     maxLines: 1,
                     textAlign: TextAlign.left,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 20.sp, color: Colors.black, fontFamily: 'baloob'),
+                    style: TextStyle(fontSize: 18.sp_1_5, color: Colors.black, fontFamily: 'baloob'),
                   ),
                 ),
               ],
@@ -255,17 +266,14 @@ class _StoreItem extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: 31.w, maxHeight: 31.w),
-                      child: Image.asset(R.assetsImagesStoreCoinPic, fit: BoxFit.contain)),
-                  SizedBox(width: 2.w),
+                  Image.asset(R.assetsImagesStoreCoinPic, width: 31.tws_1_5, height: 31.tws_1_5, fit: BoxFit.contain),
                   Expanded(
                     child: Text(
                       coinNum ?? "",
                       maxLines: 1,
                       textAlign: TextAlign.left,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 20.sp, color: Colors.black, fontFamily: 'baloob'),
+                      style: TextStyle(fontSize: 18.sp_1_5, color: Colors.black, fontFamily: 'baloob'),
                     ),
                   ),
                 ],
@@ -277,21 +285,25 @@ class _StoreItem extends StatelessWidget {
             child: GestureDetector(
               onTap: click,
               child: Container(
-                height: isReward ? 53.w : 56.w,
+                height: isReward ? 53.tws_1_5 : 56.tws_1_5,
                 decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
                 alignment: isReward ? Alignment.center : Alignment(0.0, 0.3),
                 child: isReward
                     ? StrokeTextWidget(
                         text: buyText,
-                        fontSize: 20.sp,
+                        fontSize: 20.sp_1_5,
                         fontWeight: getFontWeight(context),
                         fontFamily: 'baloob',
-                        strokeWidth: 2.w,
+                        strokeWidth: 2.tws_1_5,
                       )
                     : Text(
                         S.of(context).loading,
                         maxLines: 1,
-                        style: TextStyle(color: Colors.black, fontSize: 16.sp, fontWeight: getFontWeight(context), fontFamily: 'baloob'),
+                        style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 16.sp_1_5,
+                            fontWeight: getFontWeight(context),
+                            fontFamily: 'baloob'),
                       ),
               ),
             ),
@@ -314,17 +326,17 @@ class _RemoveAdItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 56.w,
+      height: 56.tws_1_5,
       child: Row(
         children: <Widget>[
           Expanded(
-            flex: 15,
+            flex: 13,
             child: Row(
               children: <Widget>[
                 ConstrainedBox(
-                    constraints: BoxConstraints(maxHeight: 45.w, maxWidth: 45.w),
+                    constraints: BoxConstraints(maxHeight: 45.tws_1_5, maxWidth: 45.tws_1_5),
                     child: Image.asset(R.assetsImagesStoreRemoveAd, fit: BoxFit.contain)),
-                SizedBox(width: 4.w),
+                SizedBox(width: 4.tws_1_5),
                 Expanded(
                   flex: 1,
                   child: Text(
@@ -332,7 +344,7 @@ class _RemoveAdItem extends StatelessWidget {
                     maxLines: 1,
                     textAlign: TextAlign.left,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 20.sp, color: Colors.black, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 24.sp_1_5, color: Colors.black, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
@@ -343,15 +355,15 @@ class _RemoveAdItem extends StatelessWidget {
             child: GestureDetector(
               onTap: click,
               child: Container(
-                height: 56.w,
+                height: 56.tws_1_5,
                 decoration: BoxDecoration(image: DecorationImage(image: AssetImage(buyImage))),
                 alignment: Alignment.center,
                 child: StrokeTextWidget(
                   text: buyText,
-                  fontSize: 20.sp,
+                  fontSize: 20.sp_1_5,
                   fontWeight: getFontWeight(context),
                   fontFamily: 'baloob',
-                  strokeWidth: 2.w,
+                  strokeWidth: 2.tws_1_5,
                 ),
               ),
             ),

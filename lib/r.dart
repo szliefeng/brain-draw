@@ -21,6 +21,8 @@ class R {
   static final String assetsImagesIcNotificationNo = 'assets/images/ic_notification_no.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_egg_split.png)
   static final String assetsImagesPetEggSplit = 'assets/images/pet_egg_split.png';
+  /// ![](http://127.0.0.1:1060/assets/images/store_top_title_bg.png)
+  static final String assetsImagesStoreTopTitleBg = 'assets/images/store_top_title_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_equipment_pic.png)
   static final String assetsImagesBrushEquipmentPic = 'assets/images/brush_equipment_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/tutorial_story_yes_bg.png)

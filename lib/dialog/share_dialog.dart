@@ -14,6 +14,7 @@ import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 Future showShareDialog(BuildContext context, {GameProfileBean gameProfileBean, String umentTag}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
@@ -43,127 +44,117 @@ class _ShareDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: Container(
-            constraints: BoxConstraints(maxHeight: safetyHeight),
-            padding: EdgeInsets.symmetric(vertical: 20.w),
-            alignment: Alignment.center,
-            child: Column(
-              children: [
-                Expanded(
-                  flex: 1,
-                  child: Center(
-                    child: SizedBox(
-                      width: 302.w,
-                      child: AspectRatio(
-                        aspectRatio: 302 / 444,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            RepaintBoundary(
-                              key: _paintKey,
+      body: Container(
+          alignment: Alignment(0.0, -0.2),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 302.tws_1_5,
+                height: 433.tws_1_5,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    RepaintBoundary(
+                      key: _paintKey,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: <Widget>[
+                          Positioned.fill(child: Image.asset(R.assetsImagesShareImageBg, fit: BoxFit.contain)),
+                          Column(children: <Widget>[
+                            Expanded(
+                              flex: 1,
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: <Widget>[
-                                  Positioned.fill(child: Image.asset(R.assetsImagesShareImageBg, fit: BoxFit.contain,)),
-                                  Column(children: <Widget>[
-                                    Expanded(
-                                      flex: 1,
-                                      child: Stack(
-                                        fit: StackFit.expand,
-                                        children: <Widget>[
-                                          if (gameProfileBean != null)
-                                            Padding(
-                                                padding: EdgeInsets.all(10.w), child: MaterialView(gameProfileBean, false)),
-                                          Align(
-                                            alignment: Alignment(-0.78, -0.9),
-                                            child: Column(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: <Widget>[
-                                                Image.asset(
-                                                  R.assetsImagesShareAppIcon,
-                                                  width: 43.w,
-                                                  height: 43.w,
-                                                ),
-                                                SizedBox(
-                                                  height: 2.w,
-                                                ),
-                                                Text(
-                                                  "brain draw",
-                                                  style: TextStyle(
-                                                      fontSize: 9.sp,
-                                                      color: Colors.black,
-                                                      fontFamily: "yuan",
-                                                      fontWeight: FontWeight.bold),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    Container(
-                                      height: 81.w,
-                                      padding: EdgeInsets.symmetric(horizontal: 42.w),
-                                      child: Text(
-                                        S.of(context).iHavePassedTheLevelSeeWhoIsSmarter,
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                          fontSize: 18.sp,
-                                          color: Colors.black,
-                                          fontWeight: getFontWeight(context),
-                                          fontFamily: getFamilyName(context),
+                                  if (gameProfileBean != null)
+                                    Padding(padding: EdgeInsets.all(10.tws_1_5), child: MaterialView(gameProfileBean, false)),
+                                  Positioned(
+                                    left: 14.tws_1_5,
+                                    top: 12.tws_1_5,
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        Image.asset(
+                                          R.assetsImagesShareAppIcon,
+                                          width: 43.tws_1_5,
+                                          height: 43.tws_1_5,
                                         ),
-                                      ),
-                                    )
-                                  ]),
+                                        SizedBox(
+                                          height: 2.tws_1_5,
+                                        ),
+                                        Text(
+                                          "brain draw",
+                                          style: TextStyle(
+                                              fontSize: 9.sp_1_5,
+                                              color: Colors.black,
+                                              fontFamily: "yuan",
+                                              fontWeight: FontWeight.bold),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
-                            Align(
-                              alignment: Alignment(0.84, -0.92),
-                              child: InkWell(
-                                  splashColor: Colors.transparent,
-                                  highlightColor: Colors.transparent,
-                                  onTap: () {
-                                    FeedbackUtil.click();
-                                    Navigator.of(context).pop();
-                                  },
-                                  child: Image.asset(R.assetsImagesGameBack, width: 27.w, height: 27.w)),
-                            ),
-                          ],
-                        ),
+                            Container(
+                              height: 81.tws_1_5,
+                              padding: EdgeInsets.symmetric(horizontal: 42.tws_1_5),
+                              child: Text(
+                                S.of(context).iHavePassedTheLevelSeeWhoIsSmarter,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 18.sp_1_5,
+                                  color: Colors.black,
+                                  fontWeight: getFontWeight(context),
+                                  fontFamily: getFamilyName(context),
+                                ),
+                              ),
+                            )
+                          ]),
+                        ],
                       ),
                     ),
-                  ),
-                ),
-                SizedBox(
-                  height: 15.w,
-                ),
-                ClickScaleWidget(
-                  width: 200.w,
-                  height: 77.w,
-                  onTap: () async {
-                    FeedbackUtil.click();
-                    umengEvent(name: "share_image", label: umentTag);
-                    await ImageUtils.shareImage(context, _paintKey);
-                    Navigator.of(context).pop();
-                  },
-                  child: Container(
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesShareShareBg))),
-                    child: StrokeTextWidget(
-                      text: S.of(context).share,
-                      fontSize: 24.sp,
-                      fontWeight: getFontWeight(context),
-                      fontFamily: getFamilyName(context),
+                    Positioned(
+                      right: 14.tws_1_5,
+                      top: 15.tws_1_5,
+                      child: InkWell(
+                          splashColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () {
+                            FeedbackUtil.click();
+                            Navigator.of(context).pop();
+                          },
+                          child: Image.asset(R.assetsImagesGameBack, width: 27.tws_1_5, height: 27.tws_1_5)),
                     ),
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 15.tws_1_5,
+              ),
+              ClickScaleWidget(
+                width: 200.w,
+                height: 77.w,
+                onTap: () async {
+                  FeedbackUtil.click();
+                  umengEvent(name: "share_image", label: umentTag);
+                  await ImageUtils.shareImage(context, _paintKey);
+                  Navigator.of(context).pop();
+                },
+                child: Container(
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesShareShareBg))),
+                  child: StrokeTextWidget(
+                    text: S.of(context).share,
+                    fontSize: 24.sp,
+                    fontWeight: getFontWeight(context),
+                    fontFamily: getFamilyName(context),
                   ),
-                )
-              ],
-            )),
-      ),
+                ),
+              )
+            ],
+          )),
     );
   }
 }

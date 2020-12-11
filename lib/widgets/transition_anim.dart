@@ -5,7 +5,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 void showTransitionAnim(BuildContext context, List<String> text, VoidCallback onNext) {
   OverlayEntry overlayEntry;
@@ -192,7 +192,7 @@ class _TransitionAnimState extends State<TransitionAnim> with TickerProviderStat
             S.of(context).skip,
             style: TextStyle(
               color: Colors.white,
-              fontSize: 14.sp,
+              fontSize: 14.sp_1_5,
               fontWeight: FontWeight.bold
             ),
           )),
@@ -204,7 +204,7 @@ class _TransitionAnimState extends State<TransitionAnim> with TickerProviderStat
 
     child = TyperAnimatedTextKit(
       text: widget.text,
-      textStyle: TextStyle(color: Colors.white, fontSize: 16.sp, fontWeight: FontWeight.bold),
+      textStyle: TextStyle(color: Colors.white, fontSize: 16.sp_1_5, fontWeight: FontWeight.bold),
       textAlign: TextAlign.center,
       onFinished: _delayDismiss,
       isRepeatingAnimation: false,

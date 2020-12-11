@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 
 import '../home_white_bottom_bg.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class HomeStoryPage extends StatelessWidget {
   @override
@@ -18,12 +19,12 @@ class HomeStoryPage extends StatelessWidget {
               children: <Widget>[
                 SizedBox(height: 6.w),
                 MainLineListTop(),
-                SizedBox(height: 10.w),
+                SizedBox(height: 10.tws_1_5),
                 // Expanded(
                 //   child: HomeBrainDrawPageView(),
                 // ),
                 Expanded(child: HomeStoryList()),
-                SizedBox(height: 46.w),
+                SizedBox(height: 46.tws_1_5),
               ],
             ),
           ),

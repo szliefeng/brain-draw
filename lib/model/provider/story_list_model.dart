@@ -83,6 +83,6 @@ class StoryListModel extends ChangeNotifier {
   }
 
   void scrollToIndex(int index) {
-    controller?.jumpTo((280.tws_1_5 + 50.w) * index);
+    controller?.jumpTo((280.tws_1_5 + 50.tws_1_5) * index);
   }
 }

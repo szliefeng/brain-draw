@@ -10,6 +10,7 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class SignInPage extends StatelessWidget {
   @override
@@ -31,7 +32,7 @@ class SignInPage extends StatelessWidget {
                     Navigator.pop(context);
                   },
                 )),
-            Positioned(top: 49.w + 15.w, bottom: bottomAdHeight + 10.w, child: SignInWidget()),
+            Positioned(top: 49.tws_1_5 + 15.tws_1_5, bottom: bottomAdHeight + 10.tws_1_5, child: SignInWidget()),
           ],
         ),
       ),
@@ -57,15 +58,15 @@ class _SignInWidgetState extends State<SignInWidget> {
   Widget build(BuildContext context) {
     return Consumer<SignInModel>(
       builder: (context, model, child) => Container(
-        width: 332.w,
-        height: 448.w,
+        width: 332.tws_1_5,
+        height: 448.tws_1_5,
         alignment: Alignment.center,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             SignInGridWidget(),
             SizedBox(
-              height: 14.w,
+              height: 14.tws_1_5,
             ),
             SignInSevenDayWidget()
           ],
@@ -84,7 +85,7 @@ class SignInGridWidget extends StatelessWidget {
           itemCount: 6,
           physics: ClampingScrollPhysics(),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3, crossAxisSpacing: 10.w, mainAxisSpacing: 18.w, childAspectRatio: 104 / 139),
+              crossAxisCount: 3, crossAxisSpacing: 10.tws_1_5, mainAxisSpacing: 18.tws_1_5, childAspectRatio: 104 / 139),
           itemBuilder: (context, index) => InkWell(
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
@@ -123,11 +124,11 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
     if (state == SignInState.signIn) {
       ///已获得
       return Transform.translate(
-        offset: Offset(0.0, 5.w),
+        offset: Offset(0.0, 5.tws_1_5),
         child: Image.asset(
           R.assetsImagesSignInObtainTick,
-          width: 41.w,
-          height: 32.w,
+          width: 41.tws_1_5,
+          height: 32.tws_1_5,
           fit: BoxFit.contain,
         ),
       );
@@ -135,15 +136,15 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
       ///待签到
       return StrokeTextWidget(
         text: S.of(context).receive,
-        fontSize: 14.sp,
+        fontSize: 14.sp_1_5,
         fontWeight: FontWeight.w800,
       );
     } else {
       ///未解锁
       return Image.asset(
         R.assetsImagesSignInLock,
-        width: 17.w,
-        height: 20.w,
+        width: 17.tws_1_5,
+        height: 20.tws_1_5,
         fit: BoxFit.contain,
       );
     }
@@ -164,11 +165,11 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
         Align(
           alignment: Alignment.topCenter,
           child: Container(
-            height: 26.w,
+            height: 26.tws_1_5,
             alignment: Alignment.center,
             child: Text(
               S.of(context).signInIndexDay(widget.index + 1),
-              style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 14.sp),
+              style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 14.sp_1_5),
             ),
           ),
         ),
@@ -183,20 +184,20 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
                 children: <Widget>[
                   Image.asset(
                     R.assetsImagesStoreLightPic,
-                    width: 31.w,
-                    height: 31.w,
+                    width: 31.tws_1_5,
+                    height: 31.tws_1_5,
                     fit: BoxFit.contain,
                   ),
                   StrokeTextWidget(
                     text: "+${signBean.awardNum}",
                     fontWeight: FontWeight.w500,
-                    fontSize: 18.sp,
+                    fontSize: 18.sp_1_5,
                     strokeWidth: 0,
                     secondColor: Colors.black,
                   )
                 ],
               ),
-              SizedBox(height: 2.w),
+              SizedBox(height: 2.tws_1_5),
               Visibility(
                 visible: signBean.coin != null,
                 child: Row(
@@ -204,14 +205,14 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
                   children: <Widget>[
                     Image.asset(
                       R.assetsImagesStoreCoinPic,
-                      width: 31.w,
-                      height: 31.w,
+                      width: 31.tws_1_5,
+                      height: 31.tws_1_5,
                       fit: BoxFit.contain,
                     ),
                     StrokeTextWidget(
                       text: "+${signBean.coin}",
                       fontWeight: FontWeight.w500,
-                      fontSize: 18.sp,
+                      fontSize: 18.sp_1_5,
                       strokeWidth: 0,
                       secondColor: Colors.black,
                     )
@@ -224,7 +225,7 @@ class _SignInGridItemWidgetState extends State<SignInGridItemWidget> {
         Align(
           alignment: Alignment(0.0, 0.92),
           child: Container(
-              height: signBean.state == SignInState.signIn ? 50.w : 40.w,
+              height: signBean.state == SignInState.signIn ? 50.tws_1_5 : 40.tws_1_5,
               alignment: Alignment.center,
               child: _signInBottomWidget(signBean.state)),
         )
@@ -277,16 +278,16 @@ class SignInSevenDayWidget extends StatelessWidget {
                 left: 0,
                 right: 0,
                 top: 0,
-                bottom: 10.w,
+                bottom: 10.tws_1_5,
                 child: Image.asset(_signInBg(signInBean.state), fit: BoxFit.contain)),
             Align(
               alignment: Alignment.topCenter,
               child: Container(
-                height: 26.w,
+                height: 26.tws_1_5,
                 alignment: Alignment.center,
                 child: Text(
                   S.of(context).signInIndexDay(7),
-                  style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 14.sp),
+                  style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 14.sp_1_5),
                 ),
               ),
             ),
@@ -298,28 +299,28 @@ class SignInSevenDayWidget extends StatelessWidget {
                       children: <Widget>[
                         Image.asset(
                           R.assetsImagesStoreLightPic,
-                          width: 52.w,
-                          height: 52.w,
+                          width: 52.tws_1_5,
+                          height: 52.tws_1_5,
                           fit: BoxFit.contain,
                         ),
                         StrokeTextWidget(
                           text: "+${signInBean.awardNum}",
                           fontWeight: FontWeight.w500,
-                          fontSize: 30.sp,
+                          fontSize: 30.sp_1_5,
                           strokeWidth: 0,
                           secondColor: Colors.black,
                         ),
-                        SizedBox(width: 25.w),
+                        SizedBox(width: 25.tws_1_5),
                         Image.asset(
                           R.assetsImagesStoreCoinPic,
-                          width: 52.w,
-                          height: 52.w,
+                          width: 52.tws_1_5,
+                          height: 52.tws_1_5,
                           fit: BoxFit.contain,
                         ),
                         StrokeTextWidget(
                           text: "+${signInBean.coin}",
                           fontWeight: FontWeight.w500,
-                          fontSize: 30.w,
+                          fontSize: 30.tws_1_5,
                           strokeWidth: 0,
                           secondColor: Colors.black,
                         ),
@@ -330,8 +331,8 @@ class SignInSevenDayWidget extends StatelessWidget {
                     alignment: Alignment(0.0, 0.3),
                     child: Image.asset(
                       R.assetsImagesSignIn7BanGift,
-                      width: 61.w,
-                      height: 71.w,
+                      width: 61.tws_1_5,
+                      height: 71.tws_1_5,
                       fit: BoxFit.contain,
                     ),
                   ),
@@ -339,7 +340,7 @@ class SignInSevenDayWidget extends StatelessWidget {
               alignment: Alignment(0.55, 1.0),
               child: Visibility(
                   visible: signInBean.state == SignInState.signIn ? true : false,
-                  child: Image.asset(R.assetsImagesSignInObtainTick, width: 60.w, height: 46.w, fit: BoxFit.contain)),
+                  child: Image.asset(R.assetsImagesSignInObtainTick, width: 60.tws_1_5, height: 46.tws_1_5, fit: BoxFit.contain)),
             )
           ],
         ),

@@ -67,11 +67,11 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
-    // if (Device.get().isTablet) {
-    //   ScreenUtil.init(context, designSize: Size(720, 1280));
-    // } else {
+    if (Device.get().isTablet) {
+      ScreenUtil.init(context, designSize: Size(720, 1280));
+    } else {
       ScreenUtil.init(context, designSize: Size(360, 640));
-    // }
+    }
 
     return WillPopScope(
         onWillPop: () async {

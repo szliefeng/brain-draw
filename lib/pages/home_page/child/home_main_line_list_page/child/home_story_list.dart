@@ -113,7 +113,7 @@ class StoryItem extends StatelessWidget {
     if(gameStoryList[index].title == christmasName) return SizedBox.shrink();
 
     return Padding(
-      padding: EdgeInsets.only(top: 25.w, bottom: 25.w),
+      padding: EdgeInsets.only(top: 25.tws_1_5, bottom: 25.tws_1_5),
       child: AspectRatio(
         aspectRatio: 297 / 280,
         child: Stack(
@@ -127,7 +127,7 @@ class StoryItem extends StatelessWidget {
                 child: Material(
                   color: Color(0xffefefef),
                   clipBehavior: Clip.antiAlias,
-                  shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4.w),
+                  shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4.tws_1_5),
                   child : _StoryItemStatus(lockKey: gameStoryList[index].title, model: model, index: index,),
                 ),
               ),
@@ -143,9 +143,9 @@ class StoryItem extends StatelessWidget {
                   initialData: "",
                   builder: (context, builder) => StrokeTextWidget(
                     text: builder.hasData ? builder.data : "",
-                    fontSize: 18.sp,
+                    fontSize: 18.sp_1_5,
                     secondColor: Color(0xffFFCB20),
-                    strokeWidth: 3.w,
+                    strokeWidth: 3.tws_1_5
                   ),
                 ),
               ),
@@ -182,11 +182,11 @@ class _StoryItemStatus extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Image.asset(R.assetsImagesStoryListLock,width: 65.w, height: 78.w,),
+                  Image.asset(R.assetsImagesStoryListLock,width: 65.tws_1_5, height: 78.tws_1_5,),
                   SizedBox(height: 10.w),
                   StrokeTextWidget(
                     text: S.of(context).levelUnlocked(Provider.of<LockModeModel>(context,listen: false).lockModeMap[lockKey].level),
-                    fontSize: 18.sp,
+                    fontSize: 18.sp_1_5,
                     fontWeight: FontWeight.w900,
                     fontFamily: "",
                   )
