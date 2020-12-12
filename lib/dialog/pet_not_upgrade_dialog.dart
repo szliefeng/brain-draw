@@ -43,47 +43,44 @@ class _CoinsNotEnoughDialogState extends State<_PetNotUpgradeDialog> {
       backgroundColor: Colors.transparent,
       body: Container(
         alignment: Alignment(0.0, -0.1),
-        padding: EdgeInsets.only(left: 30.w, right: 25.w),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              constraints: BoxConstraints(maxWidth: 306.w * 1.1, maxHeight: 348.w * 1.1),
-              child: AspectRatio(
-                aspectRatio: 306 / 348,
-                child: Material(
-                    color: Colors.white,
-                    clipBehavior: Clip.antiAlias,
-                    shape: ClipperShapeBorder(_clipPathBg, Size(626, 1206), borderWidth: 4.w),
-                    child: Padding(
-                      padding: EdgeInsets.only(left: 39.w, right: 44.w),
-                      child: Column(
-                        children: <Widget>[
-                          SizedBox(height: 31.w),
-                          Expanded(
-                            child: Image.asset(R.assetsImagesImgPetNotUpgrade),
-                          ),
-                          SizedBox(height: 25.w),
-                          Text(
-                            S.of(context).cant_wear,
+              width: 306.w,
+              height: 348.w,
+              child: Material(
+                  color: Colors.white,
+                  clipBehavior: Clip.antiAlias,
+                  shape: ClipperShapeBorder(_clipPathBg, Size(626, 1206), borderWidth: 4.w),
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 39.w, right: 44.w),
+                    child: Column(
+                      children: <Widget>[
+                        SizedBox(height: 31.w),
+                        Expanded(
+                          child: Image.asset(R.assetsImagesImgPetNotUpgrade),
+                        ),
+                        SizedBox(height: 25.w),
+                        Text(
+                          S.of(context).cant_wear,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Colors.black, fontSize: 18.sp, fontWeight: FontWeight.w900),
+                        ),
+                        SizedBox(height: 16.w),
+                        Selector<PetModel, int>(
+                          builder: (_, level, child) => Text(
+                            S.of(context).it_can_grow_out_after(level),
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.black, fontSize: 18.sp, fontWeight: FontWeight.w900),
+                            style: TextStyle(color: Colors.black, fontWeight: FontWeight.w500, fontSize: 16.sp),
                           ),
-                          SizedBox(height: 16.w),
-                          Selector<PetModel, int>(
-                            builder: (_, level, child) => Text(
-                              S.of(context).it_can_grow_out_after(level),
-                              textAlign: TextAlign.center,
-                              style: TextStyle(color: Colors.black, fontWeight: FontWeight.w500, fontSize: 16.sp),
-                            ),
-                            selector: (_, model) => petCompleteLevel - model.level,
-                          ),
-                          SizedBox(height: 57.w),
-                        ],
-                      ),
-                    )),
-              ),
+                          selector: (_, model) => petCompleteLevel - model.level,
+                        ),
+                        SizedBox(height: 57.w),
+                      ],
+                    ),
+                  )),
             ),
             SizedBox(height: 18.w),
             Row(

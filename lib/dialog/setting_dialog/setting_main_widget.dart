@@ -40,9 +40,8 @@ class _Setting extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: BoxConstraints(maxHeight: safetyHeight),
       alignment: Alignment.center,
-      padding: EdgeInsets.symmetric(vertical: 30.w),
+      padding: EdgeInsets.only(bottom: bottomAdHeight, top: safeTopHeight),
       child: SizedBox(
         width: 346.w,
         height: 557.w,
@@ -50,52 +49,49 @@ class _Setting extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Expanded(
-              child: AspectRatio(
-                aspectRatio: 346 / 513,
-                child: Stack(
-                  children: [
-                    Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
-                    Positioned(
-                      left: 25.w,
-                      right: 36.w,
-                      top: 0,
-                      bottom: 0,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            flex: 4,
-                            child: Container(
-                              alignment: Alignment(0.0, -0.15),
-                              child: Text(
-                                S.of(context).setting_set_up,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    fontSize: 24.sp,
-                                    color: Colors.black,
-                                    fontWeight: getFontWeight(context),
-                                    fontFamily: getFamilyName(context)),
-                              ),
+              child: Stack(
+                children: [
+                  Positioned.fill(child: Image.asset(R.assetsImagesSettingBg, fit: BoxFit.contain)),
+                  Positioned(
+                    left: 25.w,
+                    right: 36.w,
+                    top: 0,
+                    bottom: 0,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 4,
+                          child: Container(
+                            alignment: Alignment(0.0, -0.15),
+                            child: Text(
+                              S.of(context).setting_set_up,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  fontSize: 24.sp,
+                                  color: Colors.black,
+                                  fontWeight: getFontWeight(context),
+                                  fontFamily: getFamilyName(context)),
                             ),
                           ),
-                          Expanded(flex: 3, child: SettingMusicWidget()),
-                          Expanded(flex: 3, child: SettingVibratorWidget()),
-                          Expanded(flex: 3, child: SettingRatingWidget()),
-                          Expanded(flex: 3, child: SettingFeedBackWidget()),
-                          Expanded(flex: 3, child: SettingLanguageWidget()),
-                          Expanded(
-                            flex: 2,
-                            child: _PrivacyAndService(),
-                          ),
-                          Expanded(
-                            flex: 2,
-                            child: SizedBox(),
-                          )
-                        ],
-                      ),
-                    )
-                  ],
-                ),
+                        ),
+                        Expanded(flex: 3, child: SettingMusicWidget()),
+                        Expanded(flex: 3, child: SettingVibratorWidget()),
+                        Expanded(flex: 3, child: SettingRatingWidget()),
+                        Expanded(flex: 3, child: SettingFeedBackWidget()),
+                        Expanded(flex: 3, child: SettingLanguageWidget()),
+                        Expanded(
+                          flex: 2,
+                          child: _PrivacyAndService(),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: SizedBox(),
+                        )
+                      ],
+                    ),
+                  )
+                ],
               ),
             ),
             ClickScaleWidget(

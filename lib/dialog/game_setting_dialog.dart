@@ -1,7 +1,6 @@
 import 'dart:ui';
 
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
@@ -51,49 +50,46 @@ class _GameSettingDialog extends StatelessWidget {
   Widget _body() {
     return Center(
       child: Container(
-        margin: EdgeInsets.only(left: 30.w, right: 23.w),
-        constraints: BoxConstraints(maxWidth: 307.w * 1.1, maxHeight: 292.w * 1.1),
-        child: AspectRatio(
-          aspectRatio: 307 / 292,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Positioned.fill(child: Image.asset(R.assetsImagesGameSettingBg)),
-              Column(
-                children: [
-                  Expanded(
-                    flex: 5,
-                    child: Center(
-                      child: Selector<PetModel, bool>(
-                        builder: (_, isComplete, child) => Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _SettingMusic(),
-                            SizedBox(width: 30.w),
-                            _SettingVibration(),
-                            if (isComplete) SizedBox(width: 30.w),
-                            if (isComplete) _SettingCartoon(),
-                          ],
-                        ),
-                        selector: (_, model) => model.isComplete ?? false,
+        width: 307.w,
+        height: 292.w,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Positioned.fill(child: Image.asset(R.assetsImagesGameSettingBg)),
+            Column(
+              children: [
+                Expanded(
+                  flex: 5,
+                  child: Center(
+                    child: Selector<PetModel, bool>(
+                      builder: (_, isComplete, child) => Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _SettingMusic(),
+                          SizedBox(width: 30.w),
+                          _SettingVibration(),
+                          if (isComplete) SizedBox(width: 30.w),
+                          if (isComplete) _SettingCartoon(),
+                        ],
                       ),
+                      selector: (_, model) => model.isComplete ?? false,
                     ),
                   ),
-                  Expanded(
-                    flex: 3,
-                    child: Center(child: _ContinuePlay()),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Center(child: _ContinuePlay()),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Center(
+                    child: _ExitGame(exitGameCall: exitGameCall),
                   ),
-                  Expanded(
-                    flex: 3,
-                    child: Center(
-                      child: _ExitGame(exitGameCall: exitGameCall),
-                    ),
-                  ),
-                  SizedBox(height: 16.w),
-                ],
-              )
-            ],
-          ),
+                ),
+                SizedBox(height: 16.w),
+              ],
+            )
+          ],
         ),
       ),
     );

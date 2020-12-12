@@ -50,37 +50,34 @@ class _CoinsNotEnoughDialogState extends State<_CoinNotEnoughDialog> {
             Container(
               width: 306.w,
               height: 348.w,
-              child: AspectRatio(
-                aspectRatio: 306 / 348,
-                child: Material(
-                    color: Colors.white,
-                    clipBehavior: Clip.antiAlias,
-                    shape: ClipperShapeBorder(_clipPathBg, Size(626, 1206), borderWidth: 4.w),
-                    child: Padding(
-                      padding: EdgeInsets.only(left: 39, right: 44),
-                      child: Column(
-                        children: <Widget>[
-                          SizedBox(height: 31.w),
-                          Expanded(
-                            child: Image.asset(R.assetsImagesCoinsNotEnoughBg),
-                          ),
-                          SizedBox(height: 25.w),
-                          Text(
-                            S.of(context).notEnoughCoins,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.black, fontSize: 18.sp, fontWeight: FontWeight.w900),
-                          ),
-                          SizedBox(height: 16.w),
-                          Text(
-                            S.of(context).everyTimeYouPassALevelYouWillGet5,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.black, fontWeight: FontWeight.w500, fontSize: 16.sp),
-                          ),
-                          SizedBox(height: 57.w),
-                        ],
-                      ),
-                    )),
-              ),
+              child: Material(
+                  color: Colors.white,
+                  clipBehavior: Clip.antiAlias,
+                  shape: ClipperShapeBorder(_clipPathBg, Size(626, 1206), borderWidth: 4.w),
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 39, right: 44),
+                    child: Column(
+                      children: <Widget>[
+                        SizedBox(height: 31.w),
+                        Expanded(
+                          child: Image.asset(R.assetsImagesCoinsNotEnoughBg),
+                        ),
+                        SizedBox(height: 25.w),
+                        Text(
+                          S.of(context).notEnoughCoins,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Colors.black, fontSize: 18.sp, fontWeight: FontWeight.w900),
+                        ),
+                        SizedBox(height: 16.w),
+                        Text(
+                          S.of(context).everyTimeYouPassALevelYouWillGet5,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Colors.black, fontWeight: FontWeight.w500, fontSize: 16.sp),
+                        ),
+                        SizedBox(height: 57.w),
+                      ],
+                    ),
+                  )),
             ),
             SizedBox(height: 18.w),
             Row(
