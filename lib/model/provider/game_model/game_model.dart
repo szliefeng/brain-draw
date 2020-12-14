@@ -13,6 +13,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/multiple_answer_model.dart';
@@ -62,6 +63,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   GameLevelTitleModel gameLevelTitleModel;
 
   GameTimingModeModel gameTimingModeModel;
+
+  GameLikeModel gameLikeModel;
 
   PetModel petModel;
 
@@ -118,6 +121,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     this.petModel = Provider.of<PetModel>(context, listen: false);
     this.lockModeModel = Provider.of<LockModeModel>(context, listen: false);
     this.petRewardedLevelModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
+    this.gameLikeModel = Provider.of<GameLikeModel>(context, listen: false);
 
     _loadTflite();
 

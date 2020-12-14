@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/size_extension.dart';
 enum GameHintChangeTween { offset, opacity }
 
 class GameHintChangeWidget extends StatelessWidget {
-  GameHintChangeWidget(this.coin, {this.control = CustomAnimationControl.STOP, this.speed = 1.0, this.onDismiss, Key key}) : super(key: key);
+  GameHintChangeWidget(this.coin, {this.control = CustomAnimationControl.STOP, this.speed = 1.0, this.onDismiss, this.width,  Key key}) : super(key: key);
 
   final CustomAnimationControl control;
 
@@ -15,6 +15,8 @@ class GameHintChangeWidget extends StatelessWidget {
   final double speed;
 
   final VoidCallback onDismiss;
+
+  final double width;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +44,7 @@ class GameHintChangeWidget extends StatelessWidget {
             },
             child: SafeArea(
               child: Container(
-                width: 79.w,
+                width: width,
                 alignment: Alignment.center,
                 child: StrokeTextWidget(
                   text: "$coin",

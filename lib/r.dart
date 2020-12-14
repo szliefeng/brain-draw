@@ -101,6 +101,8 @@ class R {
   static final String assetsImagesBrushLockDialogOk = 'assets/images/brush_lock_dialog_ok.png';
   /// ![](http://127.0.0.1:1060/assets/images/task_card.png)
   static final String assetsImagesTaskCard = 'assets/images/task_card.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_like.png)
+  static final String assetsImagesIcLike = 'assets/images/ic_like.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_white_light.png)
   static final String assetsImagesSignInWhiteLight = 'assets/images/sign_in_white_light.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_story_tutorial_hand_1.png)
@@ -557,6 +559,8 @@ class R {
   static final String assetsImagesSettingClose = 'assets/images/setting_close.png';
   /// ![](http://127.0.0.1:1060/assets/images/answer_area_tip_dialog_ok.png)
   static final String assetsImagesAnswerAreaTipDialogOk = 'assets/images/answer_area_tip_dialog_ok.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_dislike.png)
+  static final String assetsImagesIcDislike = 'assets/images/ic_dislike.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_light_bulb.png)
   static final String assetsImagesStoreLightBulb = 'assets/images/store_light_bulb.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_level_count_down_bg.png)

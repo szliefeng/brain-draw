@@ -11,6 +11,7 @@ import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:bestBrain/pages/game_page/game_level_title_widget.dart';
+import 'package:bestBrain/pages/game_page/game_like_widget.dart';
 import 'package:bestBrain/pages/game_page/game_more_than_people_widget.dart';
 import 'package:bestBrain/pages/game_page/game_paint_board.dart';
 import 'package:bestBrain/pages/game_page/game_reward_label_widget.dart';
@@ -145,6 +146,10 @@ class _BrainDrawMainWidget extends StatelessWidget {
             padding: EdgeInsets.only(top: 49.w),
             child: GameMoreThanPeopleWidget(),
           ),
+        ),
+        Align(
+          alignment: Alignment(1.0, -0.1),
+          child: GameLikeWidget(),
         )
       ],
     );
@@ -176,6 +181,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
                 child: Selector<GameModel, int>(
                   builder: (_, hintCount, child) => GameHintChangeWidget(
                     "-1",
+                    width: 79.w,
                     control: hintCount == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
                   ),
                   selector: (_, model) => model.hintRecordCount,

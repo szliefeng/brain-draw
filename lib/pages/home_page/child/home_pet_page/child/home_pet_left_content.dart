@@ -51,6 +51,7 @@ class HomePetLeftContent extends StatelessWidget {
               child: Selector<HomePetModel, bool>(
                 builder: (_, isUpgrade, child) => GameHintChangeWidget(
                   "-${Provider.of<HomePetModel>(context, listen: false).homeSceneModel.scene.coin}",
+                  width: 79.w,
                   control: isUpgrade ? CustomAnimationControl.PLAY_FROM_START : CustomAnimationControl.STOP,
                   speed: 0.5,
                 ),

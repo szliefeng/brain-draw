@@ -8,6 +8,7 @@ import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_story_end_model.dart';
@@ -98,6 +99,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => PaintBoardModel()),
         ChangeNotifierProvider(create: (context) => GameLevelTitleModel(context)),
         ChangeNotifierProvider(create: (_) => GameTimingModeModel()),
+        ChangeNotifierProvider(create: (_) => GameLikeModel()),
         ChangeNotifierProvider(create: (context) => GameModel(context, selectLevel: level, gameMode: gameMode, startGameMode: startGameMode)),
       ],
       child: child,

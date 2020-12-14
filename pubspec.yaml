@@ -165,6 +165,7 @@ flutter:
     - assets/images/home_hand.png
     - assets/images/brush_lock_dialog_ok.png
     - assets/images/task_card.png
+    - assets/images/ic_like.png
     - assets/images/sign_in_white_light.png
     - assets/images/ic_story_tutorial_hand_1.png
     - assets/images/story_item_lock_bg.png
@@ -393,6 +394,7 @@ flutter:
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png
     - assets/images/answer_area_tip_dialog_ok.png
+    - assets/images/ic_dislike.png
     - assets/images/store_light_bulb.png
     - assets/images/game_level_count_down_bg.png
     - assets/images/game_top_bar_christmas_progress.png

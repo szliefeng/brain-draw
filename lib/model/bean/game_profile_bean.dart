@@ -199,8 +199,8 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   /// 20
   GameProfileBean(["nose"], "nose", "assets/animations/nose_normal.png", RectScope(92, 127, 176, 176), "assets/answers/nose.png", Color(0xffFFB616),isScopeDetection: true),
   GameProfileBean(["sock", "shoe"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255), "assets/answers/sock.png", Color(0xffF2413E), tfResultCount: 15, tfThreshold: 0.001,isScopeDetection: true),
+  GameProfileBean(["traffic light",],"traffic_light_old_lady","assets/animations/traffic_light_old_lady_normal.png",RectScope(105, 32, 255, 255),"assets/answers/traffic_light_old_lady.png",Color(0xffFF0000)),
   GameProfileBean(["tooth", "square"], "tooth", "assets/animations/tooth.flr", RectScope(75, 137, 176, 176), "assets/answers/tooth.png", Color(0xffFFB100), tfResultCount: 10,isScopeDetection: true),
-  GameProfileBean(["ladder"], "ladder", "assets/animations/ladder_normal.png", RectScope(105, 126, 255, 255), "assets/answers/ladder.png", Color(0xffcc9c62),isScopeDetection: true),
   GameProfileBean(["belt", 'bandage',"bench","keyboard"], "belt", "assets/animations/belt_normal.png", RectScope(104, 163, 176, 176), "assets/answers/belt.png", Color(0xffA55600)),
   GameProfileBean(["skull"], "skull", "assets/animations/skull_normal.png", RectScope(185, 27, 176, 176), "assets/answers/skull.png", Color(0xffFFB208),isScopeDetection: true),
   GameProfileBean(["wristwatch"], "wristwatch", "assets/animations/wristwatch.flr", RectScope(105, 41, 255, 255), "assets/answers/wristwatch.png", Color(0xffFFD800)),
@@ -236,7 +236,7 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["flashlight","sleeping bag"],"flashlight","assets/animations/flashlight_normal.png",RectScope(39, 203, 176, 176),"assets/answers/flashlight.png",Color(0xffFF4D4A)),
   GameProfileBean(["light bulb",],"light_bulb","assets/animations/game_light_bulb.flr",RectScope(90, 50, 180, 180),"assets/answers/light_bulb.png",Color(0xffFFEB00),tfResultCount: 10,rangeTextColor: Colors.black),
   GameProfileBean(["mountain",],"mountain","assets/animations/mountain_normal.png",RectScope(53, 70, 255, 255),"assets/answers/mountain.png",Color(0xffA7D6AA)),
-  GameProfileBean(["traffic light",],"traffic_light_old_lady","assets/animations/traffic_light_old_lady_normal.png",RectScope(105, 32, 255, 255),"assets/answers/traffic_light_old_lady.png",Color(0xffFF0000)),
+  GameProfileBean(["ladder"], "ladder", "assets/animations/ladder_normal.png", RectScope(105, 126, 255, 255), "assets/answers/ladder.png", Color(0xffcc9c62),isScopeDetection: true),
   GameProfileBean(["circle",],"circle_archery","assets/animations/circle_archery.flr",RectScope(185, 67, 176, 176),"assets/answers/circle_archery.png",Color(0xffEB6854)),
   GameProfileBean(["fish",],"fish","assets/animations/fish_normal.png",RectScope(24, 170, 255, 255),"assets/answers/fish.png",Color(0xff92BDE8),isScopeDetection: true),
   GameProfileBean(["ice cream",],"ice_cream","assets/animations/ice_cream_normal.png",RectScope(137, 107, 176, 176),"assets/answers/ice_cream.png",Color(0xffFFEB00),rangeTextColor: Colors.black),

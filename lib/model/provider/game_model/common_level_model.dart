@@ -30,6 +30,8 @@ class CommonLevelModel {
     //加载范围框
     _model.gameDrawAnswerModel.loadRangeBoxImage(_model.gameProfile, _model.context);
 
+    _model.gameLikeModel.hasLike(_model.umentTag);
+
     _model.gameDrawTipModel.noOperationShake(onNext: () {
       _model.gameLevelTitleModel.showLookNewPetTip();
 
