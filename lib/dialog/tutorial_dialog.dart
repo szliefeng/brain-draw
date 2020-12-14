@@ -43,7 +43,7 @@ class _TutorialDialog extends StatelessWidget {
                 "assets/animations/Painting_path.flr",
                 fit: BoxFit.contain,
                 alignment: Alignment.center,
-                animation: "1",
+                animation: "Painting path",
                 antialias: false,
               )),
           SizedBox(height: 30.w),
