@@ -11,22 +11,30 @@ class GameHandTip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(
       selector: (context, model) => model.customsPass == 0 && model.gameMode == normalMode && !model.isGameStatusCorrect,
-      builder: (context, isShow, child) => isShow ? _GameHandTip() : SizedBox.shrink(),
+      builder: (context, isShow, child) => _GameHandTip(isShow: isShow),
     );
   }
 }
 
 class _GameHandTip extends StatelessWidget {
+
+  const _GameHandTip({this.isShow = false});
+
+  final bool isShow;
+
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: AspectRatio(
-        aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
-        child: Container(
-          alignment: Alignment(0.8, 0.0),
-          child: DelayShowBox(
-            child: HandTipWidget(),
-            delay: Duration(milliseconds: 300),
+    return Visibility(
+      visible: isShow,
+      child: SafeArea(
+        child: AspectRatio(
+          aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
+          child: Container(
+            alignment: Alignment(0.8, 0.0),
+            child: DelayShowBox(
+              child: HandTipWidget(),
+              delay: Duration(milliseconds: 300),
+            ),
           ),
         ),
       ),

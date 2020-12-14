@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/christmas_guide_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
@@ -283,7 +284,7 @@ class HomeLogic {
     if (!test) {
       var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
       var customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-      if (storyTutorial || customsPass <= 8) return false;
+      if (storyTutorial || customsPass <= 8 || !isRelease) return false;
 
       umengEvent(name: 'show_story_tutorial');
     }

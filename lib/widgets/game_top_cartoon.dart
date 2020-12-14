@@ -59,7 +59,7 @@ class __PetState extends State<_Pet> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer(250.milliseconds, () {
+    _timer = Timer(350.milliseconds, () {
       setState(() {
         _isShowPet = true;
       });
@@ -77,61 +77,63 @@ class __PetState extends State<_Pet> {
     return AnimatedSwitcher(
       duration: 500.milliseconds,
       transitionBuilder: (child, builder) => MySlideTransition(position: builder, direction: AxisDirection.right, child: child),
-      child: _isShowPet ? Transform.translate(
-        offset: Offset(-40.w, 0.w),
-        child: Transform.rotate(
-          angle: pi / 5,
-          child: Container(
-            width: 120.w,
-            height: 130.w,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: InkWell(
-                    splashColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    onTap: () {
-                      if (widget.isGamePage) {
-                        Provider.of<GameLevelTitleModel>(context, listen: false).showSpeak();
-                      } else {
-                        PageConfig.instance.popToHomePet(context);
-                      }
-                    },
-                    child: SizedBox(
-                      width: 100.w,
-                      child: PetAnimWidget(
-                        controller: PetDuckAnimController(
-                          Provider.of<PetModel>(context, listen: false),
-                          getBrandIndex: widget.getBrandIndex ?? null,
+      child: _isShowPet ? ClipRect(
+        child: Transform.translate(
+          offset: Offset(-40.w, 0.w),
+          child: Transform.rotate(
+            angle: pi / 5,
+            child: Container(
+              width: 120.w,
+              height: 130.w,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: InkWell(
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () {
+                        if (widget.isGamePage) {
+                          Provider.of<GameLevelTitleModel>(context, listen: false).showSpeak();
+                        } else {
+                          PageConfig.instance.popToHomePet(context);
+                        }
+                      },
+                      child: SizedBox(
+                        width: 100.w,
+                        child: PetAnimWidget(
+                          controller: PetDuckAnimController(
+                            Provider.of<PetModel>(context, listen: false),
+                            getBrandIndex: widget.getBrandIndex ?? null,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                if(widget.isGamePage)
-                Align(
-                  alignment: Alignment.topRight,
-                  child: Selector<GameModel, bool>(
-                    builder: (_, isCorrect, child) => Visibility(
-                      visible: !isCorrect,
-                      child: InkWell(
-                        splashColor: Colors.transparent,
-                        highlightColor: Colors.transparent,
-                        onTap: () {
-                          Provider.of<GameModel>(context, listen: false).onAnswerTip();
-                        },
-                        child: Container(
-                          width: 55.w,
-                          height: 75.w,
+                  if(widget.isGamePage)
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: Selector<GameModel, bool>(
+                      builder: (_, isCorrect, child) => Visibility(
+                        visible: !isCorrect,
+                        child: InkWell(
+                          splashColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () {
+                            Provider.of<GameModel>(context, listen: false).onAnswerTip();
+                          },
+                          child: Container(
+                            width: 55.w,
+                            height: 75.w,
+                          ),
                         ),
                       ),
+                      selector: (_, model) => model.isGameStatusCorrect,
                     ),
-                    selector: (_, model) => model.isGameStatusCorrect,
-                  ),
-                )
-              ],
+                  )
+                ],
+              ),
             ),
           ),
         ),
