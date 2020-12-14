@@ -106,6 +106,7 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   void _delayHideLevelTip() {
+    _changeErrorAnswerTimer?.cancel();
     _changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {
       currentTipText = "";
       currentDetectAnswer = "";
