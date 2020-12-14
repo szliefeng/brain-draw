@@ -15,6 +15,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 
 class PetLogic {
@@ -56,6 +57,7 @@ class PetLogic {
   }
 
   void initSpeaks(){
+    _model.speaks?.clear();
     _model.speaks = [
       S.of(_model.context).petSpeak1,
       S.of(_model.context).petSpeak2,
@@ -66,6 +68,7 @@ class PetLogic {
   }
 
   void changeSpeak(){
+    initSpeaks();
     if(_model.speakSentence % _model.speaks.length == 0){
       _model.speaks.shuffle();
     }
