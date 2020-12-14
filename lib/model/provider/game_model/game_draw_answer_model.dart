@@ -60,12 +60,10 @@ class GameDrawAnswerModel extends ChangeNotifier {
   }
 
   Future loadTipAnswer(GameProfileBean gameProfileBean) async {
-    Future.delayed(Duration(milliseconds: 500), () async {
-      tipAnswerImage?.dispose();
-      tipAnswerImage = null;
-      tipAnswerImage = await ImageUtils.getImageAsset(gameProfileBean.tipAnswer);
-      notifyListeners();
-    });
+    tipAnswerImage?.dispose();
+    tipAnswerImage = null;
+    tipAnswerImage = await ImageUtils.getImageAsset(gameProfileBean.tipAnswer);
+    notifyListeners();
   }
 
   Future _loadTitleExplain(GameProfileBean gameProfileBean, BuildContext context) async {
