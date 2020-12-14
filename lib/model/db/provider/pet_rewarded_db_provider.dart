@@ -80,13 +80,11 @@ class PetRewardedDbProvider extends BaseDbProvider {
   Future<int> addPetLevel(String petName, int petStatus) async {
     var db = await getDataBase();
     var provider = await queryPetLevel(petName);
-    debugPrint("provider --> ${provider.toString()}");
 
     if (provider != null) {
       return await db.update(myTableName, provider.toMap(petName, petStatus),
           where: "$columnPetName = ?", whereArgs: [petName]);
     } else {
-      debugPrint("insert");
       return await db.insert(myTableName, toMap(petName, petStatus));
     }
   }

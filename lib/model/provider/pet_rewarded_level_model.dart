@@ -283,7 +283,6 @@ class PetRewardedLevelModel with ChangeNotifier {
 
   Future _initDBData() async {
     for (var petLevel in petRewardedList) {
-      debugPrint("name --> ${petLevel.petName}");
       await _dbProvider.addPetLevel(petLevel.petName, -1);
     }
   }
