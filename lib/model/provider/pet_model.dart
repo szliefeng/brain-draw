@@ -1,4 +1,4 @@
-import 'package:bestBrain/model/bean/pet_decoration_style.dart';
+import 'package:bestBrain/model/bean/pet_decoration.dart';
 import 'package:bestBrain/model/logic/pet_logic.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -17,11 +17,9 @@ class PetModel with ChangeNotifier {
 
   GlobalModel globalModel;
 
-  List<PetDecorationStyle> list;
+  PetDecoration decoration = PetDecoration.def();
 
-  Map<String, List<int>> unlockIdMap;
-
-  Map<String, PetDecoration> selectDecorationMap;
+  int decorationLevel = 0;
 
   //完全体
   bool isComplete;
@@ -35,6 +33,10 @@ class PetModel with ChangeNotifier {
 
   String get speak => speaks[speakSentence % speaks.length];
 
+  PetDecoration nextUpgradeDecoration;
+
+  bool isMax = false;
+
   PetModel() {
     logic = PetLogic(this);
   }
@@ -45,14 +47,13 @@ class PetModel with ChangeNotifier {
       this.playerModel = Provider.of<PlayerModel>(context, listen: false);
       this.globalModel = Provider.of<GlobalModel>(context, listen: false);
 
-      logic.getPetDecorationStyleList();
+      logic.getPetDecorationList();
       logic.initSpeaks();
 
-      logic.initUnlockIdMap();
-      logic.initSelectDecorationMap();
-
-      await logic.getData();
       await logic.getLevel();
+      await logic.getDecorationLevel();
+      logic.getDecoration();
+      logic.getNextUpgradeDecoration();
 
       refresh();
     }

@@ -1,9 +1,7 @@
-import 'package:bestBrain/model/bean/pet_decoration_style.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:flare_dart/actor_node_solo.dart';
 import 'package:flare_flutter/flare.dart';
 import 'package:flare_flutter/flare_controls.dart';
-import 'package:flare_dart/actor_node_solo.dart';
-import 'package:flutter/cupertino.dart';
 
 const String ANIM_IDLE = '呼吸';
 const String ANIM_WAVE = '挥手';
@@ -27,10 +25,10 @@ class PetDuckAnimController extends FlareControls {
 
   @override
   bool advance(FlutterActorArtboard artboard, double elapsed) {
-    if (_petModel?.selectDecorationMap != null) {
-      _setHatIndex(_petModel.selectDecorationMap[PET_HAT].animIndex);
-      _setClothesIndex(_petModel.selectDecorationMap[PET_CLOTHES].animIndex);
-      _setGlassesIndex(_petModel.selectDecorationMap[PET_GLASSES].animIndex);
+    if (_petModel?.decoration != null) {
+      _setHatIndex(_petModel.decoration.hatIndex);
+      _setClothesIndex(_petModel.decoration.clothesIndex);
+      _setGlassesIndex(_petModel.decoration.glassesIndex);
     }
 
     _setBrandIndex(getBrandIndex?.call() ?? 0);
