@@ -10,10 +10,13 @@ class GameLikeModel with ChangeNotifier {
 
   bool get isVisible => _isVisible;
 
-  bool isClick = false;
+  ///是否点击
+  bool _isClick = false;
+
+  bool get isClick => _isClick;
 
   Future<void> hasLike(String umTag) async {
-    isClick = false;
+    _isClick = false;
 
     if (await AdjustHelper.onlyOnceSp('like_$umTag')) {
       _isVisible = false;
@@ -24,20 +27,23 @@ class GameLikeModel with ChangeNotifier {
   }
 
   void onLike(String umTag, bool isLike, BuildContext context) {
-    if(isClick) return;
+    if (_isClick) return;
 
-    isClick = true;
     AdjustHelper.setOnlyOnceSp('like_$umTag');
     umengEvent(name: 'click_like_level', map: {'level': '$umTag', 'isLike': '$isLike'});
     Provider.of<PlayerModel>(context, listen: false).logic.addCoin(1);
-
-    notifyListeners();
+    _showCoinTip();
   }
 
   void onLikeInvisible() async {
-    debugPrint('dismiss');
     _isVisible = false;
-    isClick = false;
+    _isClick = false;
+    notifyListeners();
+  }
+
+  ///显示金币提示
+  void _showCoinTip() {
+    _isClick = true;
     notifyListeners();
   }
 }

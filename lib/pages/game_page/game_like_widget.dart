@@ -1,6 +1,5 @@
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -13,7 +12,7 @@ import 'package:simple_animations/simple_animations.dart';
 class GameLikeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector2<GameLikeModel,GameModel, bool>(
+    return Selector2<GameLikeModel, GameModel, bool>(
       builder: (_, isVisible, child) => Visibility(
         child: child,
         visible: isVisible,
@@ -78,20 +77,22 @@ class _Tip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<GameLikeModel, bool>(
-      builder: (_, isClick, child) => isClick
-          ? Container(
-              height: 20.w,
-              width: 40.w,
-              child: GameHintChangeWidget(
-                '+1',
-                control: CustomAnimationControl.PLAY_FROM_START,
-                speed: 0.6,
-                onDismiss: () {
-                  Provider.of<GameLikeModel>(context, listen: false).onLikeInvisible();
-                },
-              ),
-            )
-          : SizedBox.shrink(),
+      builder: (_, isClick, child) => Visibility(
+        visible: isClick,
+        child: child,
+      ),
+      child: Container(
+        height: 20.w,
+        width: 40.w,
+        child: GameHintChangeWidget(
+          '+1',
+          control: CustomAnimationControl.PLAY_FROM_START,
+          speed: 0.6,
+          onDismiss: () {
+            Provider.of<GameLikeModel>(context, listen: false).onLikeInvisible();
+          },
+        ),
+      ),
       selector: (_, model) => model.isClick,
     );
   }
