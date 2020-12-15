@@ -34,8 +34,8 @@ class HomeBottomTab extends StatelessWidget {
                     _TabMainLine(),
                     _TabLockStatus(
                       lockKey: gameStoryList[0].title,
-                      child: _TabDetective(),
-                      onLockTap: () => Provider.of<HomeModel>(context, listen: false).logic.onLockDetective(),
+                      child: _TabStory(),
+                      onLockTap: () => Provider.of<HomeModel>(context, listen: false).logic.onLockStory(),
                     ),
                   ],
                 ),
@@ -112,7 +112,7 @@ class _TabMainLine extends StatelessWidget {
   }
 }
 
-class _TabDetective extends StatelessWidget {
+class _TabStory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<HomeModel, bool>(
@@ -120,9 +120,9 @@ class _TabDetective extends StatelessWidget {
       builder: (_, selected, child) => _TabItem(
         image: selected ? R.assetsImagesTabHomeStoryTrue : R.assetsImagesTabHomeStoryFalse,
         text: S.of(context).story,
-        page: PAGE_DETECTIVE,
+        page: PAGE_STORY,
       ),
-      selector: (_, model) => model.page == PAGE_DETECTIVE,
+      selector: (_, model) => model.page == PAGE_STORY,
     );
   }
 }

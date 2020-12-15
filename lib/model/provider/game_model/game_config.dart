@@ -6,8 +6,6 @@ const int normalMode = 1;
 
 const int storyMode = 2;
 
-const int detectiveMode = 4;
-
 const int brushRewarded = 5;
 
 const int petRewarded = 6;

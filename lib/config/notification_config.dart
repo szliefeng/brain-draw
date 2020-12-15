@@ -41,19 +41,6 @@ class NotificationConfig {
     );
   }
 
-  void showTutorialDetective(BuildContext context) {
-    showNormalNotification(
-      context,
-      umengKey: 'tutorial_feature',
-      image: R.assetsImagesTutorialFeature,
-      text: S.of(context).new_mode_challenge,
-      onTapNotification: (ctx, index) {
-        PageConfig.instance.popToHome(ctx);
-        PageConfig.instance.popToHomeDetective(ctx);
-      },
-    );
-  }
-
   void showTutorialStory(BuildContext context) {
     showNormalNotification(
       context,
@@ -118,16 +105,6 @@ class NotificationConfig {
     );
   }
 
-  void showRemindDetective(BuildContext context) {
-    showUnlockRemindNotification(
-      context,
-      umengKey: 'remind_detective',
-      bgImage: R.assetsImagesIcNotificationRemindDetective,
-      modeName: S.of(context).special_gameplay,
-      name: S.of(context).detective,
-    );
-  }
-
   void showUnlockRescuePrincess(BuildContext context, {VoidCallback onNext}) {
     showUnlockModeNotification(
       context,
@@ -135,16 +112,9 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationUnlockRescuePrincess,
       modeName: S.of(context).story_mode,
       name: S.of(context).rescue_princess,
-      onTapNotification: (ctx, index) async {
+      onTapNotification: (ctx, index) {
         if (index == 0) {
-          var sp = await SpUtil.instance;
-          var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
-          if (storyTutorial) {
-            PageConfig.instance.popToHomeMainLineStory(context, index: 0);
-          } else {
-            PageConfig.instance.popToHomeMainLine(context);
-            eventBus.fire(HomeEvent(EVENT_HOME_SHOW_STORY_TUTORIAL));
-          }
+          PageConfig.instance.popToHomeMainLineStory(context, index: 0);
         } else if (index == 1) {
           onNext?.call();
         }
@@ -159,16 +129,9 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationUnlockHelpLitterSister,
       modeName: S.of(context).story_mode,
       name: S.of(context).help_litter_sister,
-      onTapNotification: (ctx, index) async {
+      onTapNotification: (ctx, index) {
         if (index == 0) {
-          var sp = await SpUtil.instance;
-          var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
-          if (storyTutorial) {
-            PageConfig.instance.popToHomeMainLineStory(context, index: 1);
-          } else {
-            PageConfig.instance.popToHomeMainLine(context);
-            eventBus.fire(HomeEvent(EVENT_HOME_SHOW_STORY_TUTORIAL));
-          }
+          PageConfig.instance.popToHomeMainLineStory(context, index: 1);
         } else if (index == 1) {
           onNext?.call();
         }
@@ -183,16 +146,9 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationUnlockDesertedIsland,
       modeName: S.of(context).story_mode,
       name: S.of(context).survivalonadesertedisland,
-      onTapNotification: (ctx, index) async {
+      onTapNotification: (ctx, index) {
         if (index == 0) {
-          var sp = await SpUtil.instance;
-          var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
-          if (storyTutorial) {
-            PageConfig.instance.popToHomeMainLineStory(context, index: 2);
-          } else {
-            PageConfig.instance.popToHomeMainLine(context);
-            eventBus.fire(HomeEvent(EVENT_HOME_SHOW_STORY_TUTORIAL));
-          }
+          PageConfig.instance.popToHomeMainLineStory(context, index: 2);
         } else if (index == 1) {
           onNext?.call();
         }
@@ -207,16 +163,9 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationUnlockPersonLife,
       modeName: S.of(context).story_mode,
       name: S.of(context).person_life,
-      onTapNotification: (ctx, index) async {
+      onTapNotification: (ctx, index) {
         if (index == 0) {
-          var sp = await SpUtil.instance;
-          var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
-          if (storyTutorial) {
-            PageConfig.instance.popToHomeMainLineStory(context, index: 2);
-          } else {
-            PageConfig.instance.popToHomeMainLine(context);
-            eventBus.fire(HomeEvent(EVENT_HOME_SHOW_STORY_TUTORIAL));
-          }
+          PageConfig.instance.popToHomeMainLineStory(context, index: 2);
         } else if (index == 1) {
           onNext?.call();
         }
@@ -231,16 +180,9 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationUnlockEscapeFromTheCastle,
       modeName: S.of(context).story_mode,
       name: S.of(context).escape_from_the_castle,
-      onTapNotification: (ctx, index) async {
+      onTapNotification: (ctx, index) {
         if (index == 0) {
-          var sp = await SpUtil.instance;
-          var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
-          if (storyTutorial) {
-            PageConfig.instance.popToHomeMainLineStory(context, index: 3);
-          } else {
-            PageConfig.instance.popToHomeMainLine(context);
-            eventBus.fire(HomeEvent(EVENT_HOME_SHOW_STORY_TUTORIAL));
-          }
+          PageConfig.instance.popToHomeMainLineStory(context, index: 3);
         } else if (index == 1) {
           onNext?.call();
         }
@@ -248,14 +190,4 @@ class NotificationConfig {
     );
   }
 
-  void showUnlockDetective(BuildContext context, {VoidCallback onNext}) {
-    showUnlockModeNotification(context, umengKey: 'unlock_detective', bgImage: R.assetsImagesIcNotificationUnlockDetective, modeName: S.of(context).special_gameplay, name: S.of(context).detective,
-        onTapNotification: (ctx, index) {
-      if (index == 0) {
-        PageConfig.instance.popToHomeDetective(context);
-      } else if (index == 1) {
-        onNext?.call();
-      }
-    });
-  }
 }

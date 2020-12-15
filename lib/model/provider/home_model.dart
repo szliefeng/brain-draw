@@ -11,7 +11,7 @@ import 'package:provider/provider.dart';
 
 const int PAGE_PET = 0;
 const int PAGE_MAIN_LINE = 1;
-const int PAGE_DETECTIVE = 2;
+const int PAGE_STORY = 2;
 
 class HomeModel extends ChangeNotifier {
   BuildContext context;
@@ -48,10 +48,9 @@ class HomeModel extends ChangeNotifier {
   GlobalKey storyTabKey = GlobalKey();
   GlobalKey currentStoryKey = GlobalKey();
 
-  bool showTabDetectiveTip = false;
-  bool showTabBalTip = false;
+  bool showTabStoryTip = false;
 
-  AnimationController tabDetectiveTipController;
+  AnimationController tabStoryTipController;
 
   PetDuckAnimController petDuckAnimController;
 
@@ -82,8 +81,8 @@ class HomeModel extends ChangeNotifier {
     this.eggController = animationController;
   }
 
-  void setTabDetectiveTipController(AnimationController controller){
-    this.tabDetectiveTipController = controller;
+  void setTabStoryTipController(AnimationController controller){
+    this.tabStoryTipController = controller;
   }
 
   void setPetDuckAnimController(PetDuckAnimController controller){

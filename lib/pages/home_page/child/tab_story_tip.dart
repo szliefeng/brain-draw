@@ -9,17 +9,17 @@ import 'package:flutter_screenutil/size_extension.dart';
 import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
 
-class TabDetectiveTip extends StatelessWidget {
+class TabStoryTip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<HomeModel, bool>(
-      builder: (_, isShow, child) => isShow ? _TabDetectiveTip() : SizedBox.shrink(),
-      selector: (_, model) => model.showTabDetectiveTip,
+      builder: (_, isShow, child) => isShow ? _TabStoryTip() : SizedBox.shrink(),
+      selector: (_, model) => model.showTabStoryTip,
     );
   }
 }
 
-class _TabDetectiveTip extends StatelessWidget {
+class _TabStoryTip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<HomeModel>(context, listen: false);
@@ -49,8 +49,8 @@ class _TabDetectiveTip extends StatelessWidget {
         ),
       ),
       alignment: Alignment(0, 1.5),
-      onUpdateController: (controller) => model.setTabDetectiveTipController(controller),
-      onDismiss: () => model.logic.hideTabDetectiveTip(),
+      onUpdateController: (controller) => model.setTabStoryTipController(controller),
+      onDismiss: () => model.logic.hideTabStoryTip(),
     );
   }
 }

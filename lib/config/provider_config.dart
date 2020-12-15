@@ -2,9 +2,6 @@ import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/brush_list_model.dart';
-import 'package:bestBrain/model/provider/detective_anim_model.dart';
-import 'package:bestBrain/model/provider/detective_model.dart';
-import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
@@ -13,18 +10,15 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_story_end_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/provider/home_detective_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/internal_ad_model.dart';
-import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
-import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/pet_upgrade_no_coin_model.dart';
@@ -79,7 +73,6 @@ class ProviderConfig {
       providers: [
         ChangeNotifierProvider(create: (_) => HomeModel()),
         ChangeNotifierProvider(create: (_) => HomePetModel()),
-        ChangeNotifierProvider(create: (_) => HomeDetectiveModel()),
         ChangeNotifierProvider(create: (_) => HomeMainLineListModel()),
         ChangeNotifierProvider(create: (_) => LevelListModel()),
         ChangeNotifierProvider(create: (context) => StoryListModel(context)),
@@ -123,27 +116,6 @@ class ProviderConfig {
   getBrushListModel({Widget child}) {
     return ChangeNotifierProvider(
       create: (_) => BrushListModel(),
-      child: child,
-    );
-  }
-
-  getDetectiveModel({Widget child, int level}) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => DetectiveModel(level: level)),
-        ChangeNotifierProvider(create: (_) => PeopleChooseModel()),
-        ChangeNotifierProvider(create: (_) => DetectiveAnimModel()),
-        ChangeNotifierProvider(create: (_) => DetectivePaintBoardModel()),
-      ],
-      child: child,
-    );
-  }
-
-  getJailModel({Widget child, PeopleSvgPath peopleSvgPath, String tag}) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => JailModel(peopleSvgPath, tag)),
-      ],
       child: child,
     );
   }

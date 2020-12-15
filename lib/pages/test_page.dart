@@ -176,10 +176,6 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => NotificationConfig.instance.showPet(context),
                     child: Text("showPet"),
                   ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showTutorialDetective(context),
-                  //   child: Text("showTutorialDetective"),
-                  // ),
                   RaisedButton(
                     onPressed: () => NotificationConfig.instance.showTutorialStory(context),
                     child: Text("showTutorialStory"),
@@ -189,64 +185,16 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => NotificationConfig.instance.showRemindRescuePrincess(context),
                     child: Text("showRemindRescuePrincess"),
                   ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showRemindHelpLitterSister(context),
-                  //   child: Text("showRemindHelpLitterSister"),
-                  // ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showRemindPersonLife(context),
-                  //   child: Text("showRemindPersonLife"),
-                  // ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showRemindEscapeFromTheCastle(context),
-                  //   child: Text("showRemindEscapeFromTheCastle"),
-                  // ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showRemindDesertedIsland(context),
-                  //   child: Text("showRemindDesertedIsland"),
-                  // ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showRemindDetective(context),
-                  //   child: Text("showRemindDetective"),
-                  // ),
                   Divider(),
                   RaisedButton(
                     onPressed: () => NotificationConfig.instance.showUnlockRescuePrincess(context),
                     child: Text("showUnlockRescuePrincess"),
                   ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showUnlockHelpLitterSister(context),
-                  //   child: Text("showUnlockHelpLitterSister"),
-                  // ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showUnlockDesertedIsland(context),
-                  //   child: Text("showUnlockDesertedIsland"),
-                  // ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showUnlockPersonLife(context),
-                  //   child: Text("showUnlockPersonLife"),
-                  // ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showUnlockEscapeFromTheCastle(context),
-                  //   child: Text("showUnlockEscapeFromTheCastle"),
-                  // ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showUnlockDetective(context),
-                  //   child: Text("showUnlockDetective"),
-                  // ),
                   Divider(),
-                  // RaisedButton(
-                  //   onPressed: () => PageConfig.instance.startTestDetectivePage(context),
-                  //   child: Text("大侦探关卡"),
-                  // ),
                   RaisedButton(
                     onPressed: () => showEggBrokenDialog(context),
                     child: Text("showEggBrokenDialog"),
                   ),
-                  // RaisedButton(
-                  //   onPressed: () => NotificationConfig.instance.showUnlockRescuePrincess(context),
-                  //   child: Text("showUnlockRescuePrincess"),
-                  // ),
                   Divider(),
                   // RaisedButton(
                   //   onPressed: () async {
