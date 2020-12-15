@@ -11,8 +11,8 @@ import 'package:sqflite/sqflite.dart';
 class DataDbManager extends BaseDbManager {
   static Database _database;
 
-  ///32
-  static const DATA_DB_VER_CODE = 32;
+  ///33
+  static const DATA_DB_VER_CODE = 33;
 
   // 获取数据库中所有的表
   Future<List> getTables() async {

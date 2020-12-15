@@ -311,7 +311,7 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["rope","circle","pillow"], "rope", "assets/animations/rope_normal.png", RectScope(129, 109, 176, 176), "assets/answers/rope.png", Color(0xff542D15)),
   GameProfileBean(["mineral water","wine bottle","vase"], "mineral_water", "assets/animations/mineral_water_normal.png", RectScope(149, 116, 176, 176), "assets/answers/mineral_water.png", Color(0xff6EA2FF)),
   GameProfileBean(["wifi","rainbow"], "wifi", "assets/animations/wifi_normal.png", RectScope(74, 95, 176, 176), "assets/answers/wifi.png", Color(0xff80C4FF),rangeTextColor: Colors.black),
-  GameProfileBean(["mouth", "banana", "necklace", "canoe", "circle", 'watermelon'], "mouth_crowd", "assets/animations/mouth_crowd_normal.png", RectScope(180, 56, 176, 176), "assets/answers/mouth_crowd.png", Color(0xffFFE5E0),isScopeDetection: true, rangeTextColor: Colors.black),
+  GameProfileBean(["mouth", "banana", "necklace", "canoe", "circle", 'watermelon'], "mouth_crowd", "assets/animations/mouth_crowd_normal.png", RectScope(180, 56, 176, 176), "assets/answers/mouth_crowd.png", Color(0xffFFE5E0), rangeTextColor: Colors.black),
 
 
   // GameProfileBean(["hair dryer","mushroom"], "multiple_barbershop", "assets/animations/multiple_barbershop_normal.png", RectScope(25, 78, 176, 176), "assets/answers/multiple_barbershop.png", Color(0xff6EA2FF),
