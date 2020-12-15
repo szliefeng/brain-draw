@@ -28,8 +28,11 @@ import 'generated/l10n.dart';
 void main() async {
   if (inProduction) debugPrint = (String message, {int wrapWidth}) {};
   WidgetsFlutterBinding.ensureInitialized();
+
   if (Platform.isIOS) {
     SystemChrome.setEnabledSystemUIOverlays([]);
+  } else if (Platform.isAndroid) {
+    SystemChrome.setEnabledSystemUIOverlays([SystemUiOverlay.top]);
   }
 
   await Firebase.initializeApp();

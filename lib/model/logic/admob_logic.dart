@@ -9,6 +9,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity/connectivity.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
 
 import 'package:flutter_qxplay_plugin/flutter_qxplay_plugin.dart';
@@ -130,6 +131,8 @@ class AdMobLogic {
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           _closeInterstitialAd();
           if (_rewardedCallback != null) _rewardedSuccess();
+
+          SystemChrome.restoreSystemUIOverlays();
         } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
           if (_isRewardedState) {
             _isRewardedState = false;
@@ -145,6 +148,7 @@ class AdMobLogic {
           }
 
           _delayChangeShowRewarded();
+          SystemChrome.restoreSystemUIOverlays();
         }
 
         _updateState();
