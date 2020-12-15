@@ -38,7 +38,7 @@ class HomeModel extends ChangeNotifier {
 
   AnimationController eggController;
 
-  int page = PAGE_MAIN_LINE;
+  int page = PAGE_PET;
 
   GlobalKey petTabKey = GlobalKey();
   GlobalKey groupTabKey = GlobalKey();
