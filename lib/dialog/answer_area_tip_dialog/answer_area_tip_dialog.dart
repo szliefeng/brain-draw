@@ -25,13 +25,13 @@ class _AnswerAreaTipDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return BaseDialog(
       child: Container(
-        padding: EdgeInsets.only(top: 70.w, left: 28.w),
+        padding: EdgeInsets.only(top: 70.w, left: 43.w),
         alignment: Alignment.topLeft,
         child: Column(
           children: [
             SizedBox(
-              width: 299.tws_1_5,
-              height: 418.tws_1_5,
+              width: 275.tws_1_5,
+              height: 347.tws_1_5,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -40,7 +40,7 @@ class _AnswerAreaTipDialog extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 20.tws_1_5),
+            SizedBox(height: 12.tws_1_5),
             _Ok(),
           ],
         ),
@@ -61,7 +61,7 @@ class _Content extends StatelessWidget {
           margin: EdgeInsets.only(top: 15.tws_1_5, left: 10.tws_1_5, right: 10.tws_1_5),
           child: Text(
             S.of(context).area_limit,
-            style: TextStyle(fontSize: 18.sp_1_5, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 14.sp_1_5, fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           ),
         ),
@@ -71,7 +71,7 @@ class _Content extends StatelessWidget {
           margin: EdgeInsets.only(top: 15.tws_1_5, left: 10.tws_1_5, right: 10.tws_1_5),
           child: Text(
             S.of(context).area_not_limit,
-            style: TextStyle(fontSize: 18.sp_1_5, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 14.sp_1_5, fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           ),
         ),
