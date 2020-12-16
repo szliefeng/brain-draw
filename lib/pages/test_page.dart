@@ -176,10 +176,6 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => NotificationConfig.instance.showPet(context),
                     child: Text("showPet"),
                   ),
-                  RaisedButton(
-                    onPressed: () => NotificationConfig.instance.showTutorialStory(context),
-                    child: Text("showTutorialStory"),
-                  ),
                   Divider(),
                   RaisedButton(
                     onPressed: () => NotificationConfig.instance.showRemindRescuePrincess(context),
@@ -187,8 +183,8 @@ class _TestPageState extends State<TestPage> {
                   ),
                   Divider(),
                   RaisedButton(
-                    onPressed: () => NotificationConfig.instance.showUnlockRescuePrincess(context),
-                    child: Text("showUnlockRescuePrincess"),
+                    onPressed: () => NotificationConfig.instance.showUnlockEscapeFromTheCastle(context),
+                    child: Text("showUnlockEscapeFromTheCastle"),
                   ),
                   Divider(),
                   RaisedButton(
