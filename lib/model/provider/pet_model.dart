@@ -31,7 +31,7 @@ class PetModel with ChangeNotifier {
 
   List<String> speaks;
 
-  String get speak => speaks[speakSentence % speaks.length];
+  String speak;
 
   PetDecoration nextUpgradeDecoration;
 

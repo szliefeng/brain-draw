@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_upgrade_no_coin_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -22,11 +24,13 @@ class HomePetLogic {
 
     var spUtil = await SpUtil.instance;
     if (!(spUtil.getBool(SharedPreferencesKeys.showUpgradeGuide) ?? false)) {
-      spUtil.putBool(SharedPreferencesKeys.showUpgradeGuide, true);
+      await spUtil.putBool(SharedPreferencesKeys.showUpgradeGuide, true);
       _showUpgradeTip(PetUpgradeTip.guide, isGuide: true);
     } else if (!(spUtil.getBool(SharedPreferencesKeys.showClothesGuide) ?? false)) {
-      _showClothesTip(PetUpgradeTip.guide, isGuide: true);
+      await _showClothesTip(PetUpgradeTip.guide, isGuide: true);
     }
+
+    showSpeak(isGuide: true);
   }
 
   void onSceneUpgrade() async {
@@ -81,14 +85,21 @@ class HomePetLogic {
     _showClothesTip(PetUpgradeTip.fullLevel);
   }
 
-  void showSpeak() {
+  void showSpeak({bool isGuide = false}) {
     if(_model.showUpgradeTip || _model.showClothesTip) return;
 
     if (!_model.showSpeak) {
       umengEvent(name: "click_pet_speak", label: 'pet_page');
       _model.showSpeak = true;
       _model.refresh();
-      Provider.of<PetModel>(_model.context,listen: false).logic.changeSpeak();
+      if (isGuide) {
+        final coin = Provider.of<PlayerModel>(_model.context, listen: false).coin;
+        if (coin > _model.homeSceneModel.upgradeScene.coin || coin > _model.petModel.nextUpgradeDecoration.coin) {
+          Provider.of<PetModel>(_model.context,listen: false).logic.setSpeak(S.of(_model.context).petSpeak1);
+        }
+      } else {
+        Provider.of<PetModel>(_model.context,listen: false).logic.changeSpeak();
+      }
     }
 
     _delayCancelTip(status: 3);
@@ -111,7 +122,7 @@ class HomePetLogic {
     }
   }
 
-  void _showClothesTip(PetUpgradeTip tip, {bool isGuide = false}) async {
+  Future _showClothesTip(PetUpgradeTip tip, {bool isGuide = false}) async {
     if (!isGuide && (_model.showUpgradeTip || _model.showClothesTip || _model.showSpeak)) return;
 
     if (!_model.showClothesTip) {
@@ -131,6 +142,10 @@ class HomePetLogic {
   }
 
   void reverseTip() {
+    _model.showUpgradeTip = false;
+    _model.showClothesTip = false;
+    _model.showSpeak = false;
+    _model.refresh();
     _model.upgradeTipController?.reverse();
     _model.clothesTipController?.reverse();
     _model.speakController?.reverse();

@@ -52,6 +52,12 @@ class PetLogic {
       _model.speaks.shuffle();
     }
     _model.speakSentence++;
+    _model.speak = _model.speaks[_model.speakSentence % _model.speaks.length];
+    _model.refresh();
+  }
+
+  void setSpeak(String speak) {
+    _model.speak = speak;
     _model.refresh();
   }
 

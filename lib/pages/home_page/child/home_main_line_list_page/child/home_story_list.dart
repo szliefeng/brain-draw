@@ -35,6 +35,7 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
 
     _controller = ScrollController();
     _model = Provider.of<StoryListModel>(context, listen: false)..setScrollController(_controller);
+    Provider.of<StoryListModel>(context, listen: false).initData();
   }
 
   @override
@@ -51,8 +52,6 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
 
   @override
   Widget build(BuildContext context) {
-    Provider.of<StoryListModel>(context, listen: false).initData();
-
     return Consumer<StoryListModel>(
         builder: (context, model, child) => Container(
               width: 360.tws_1_5,

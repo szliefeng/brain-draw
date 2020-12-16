@@ -48,19 +48,16 @@ class HomeLogic {
         case EVENT_HOME_PET_EDIT:
           _model.page = PAGE_PET;
           _model.refresh();
-          _model.homePetModel.logic.showPetGuide();
           break;
         case EVENT_HOME_PET_EDIT_EGG_ROTATE:
           _model.page = PAGE_PET;
           _model.eggController?.forward(from: 0);
           _model.refresh();
-          _model.homePetModel.logic.showPetGuide();
           break;
         case EVENT_HOME_PET_EDIT_EGG_BROKEN:
           _model.page = PAGE_PET;
           _model.isShowPetContinue = true;
           _model.refresh();
-          _model.homePetModel.logic.showPetGuide();
           break;
         case EVENT_HOME_MAIN_LINE:
           _model.page = PAGE_MAIN_LINE;
@@ -203,9 +200,12 @@ class HomeLogic {
         Provider.of<PetRewardedLevelModel>(_model.context, listen: false).lookNewPet();
         break;
     }
-    _model.homePetModel.logic
-      ..upgradeFinish()
-      ..reverseTip();
+
+    if(page != PAGE_PET) {
+      _model.homePetModel.logic
+        ..upgradeFinish()
+        ..reverseTip();
+    }
 
     _model.page = page;
     _model.refresh();
