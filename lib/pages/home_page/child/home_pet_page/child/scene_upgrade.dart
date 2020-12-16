@@ -26,7 +26,7 @@ class SceneUpgrade extends StatelessWidget {
         child: Stack(
           children: <Widget>[
             Align(
-              alignment: Alignment(0, -0.5),
+              alignment: Alignment(0, -0.44),
               child: _Level(),
             ),
             Align(
@@ -61,7 +61,7 @@ class _Level extends StatelessWidget {
     return Selector<HomeSceneModel, int>(
       builder: (_, level, child) => StrokeTextWidget(
         text: '$level',
-        fontSize: 16.sp,
+        fontSize: 14.sp,
         strokeWidth: 3.w,
       ),
       selector: (_, model) => model.upgradeScene?.level,
