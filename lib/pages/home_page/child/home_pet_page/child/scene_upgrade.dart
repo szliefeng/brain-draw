@@ -110,7 +110,7 @@ class SceneMax extends StatelessWidget {
         ),
         alignment: Alignment(0.0,-0.2),
         child: StrokeTextWidget(
-          text: '10',
+          text: '20',
           fontSize: 16.sp,
           strokeWidth: 3.w,
         ),
