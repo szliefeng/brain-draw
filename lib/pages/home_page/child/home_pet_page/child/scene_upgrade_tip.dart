@@ -22,16 +22,16 @@ class _SceneUpgradeTip extends StatelessWidget {
     var model = Provider.of<HomePetModel>(context, listen: false);
     var widget;
     var offset;
-    if (model.petSceneUpgradeTip == PetSceneUpgradeTip.noCoin) {
+    if (model.petSceneUpgradeTip == PetUpgradeTip.noCoin) {
       widget = _NoTip(tip: S.of(context).not_enough_gold);
       offset = Offset(35.w, -37.w);
-    } else if (model.petSceneUpgradeTip == PetSceneUpgradeTip.fullLevel) {
+    } else if (model.petSceneUpgradeTip == PetUpgradeTip.fullLevel) {
       widget = _FullLevel();
       offset = Offset(38.w, -27.w);
-    } else if (model.petSceneUpgradeTip == PetSceneUpgradeTip.noComplete) {
+    } else if (model.petSceneUpgradeTip == PetUpgradeTip.noComplete) {
       widget = _NoTip(child: _buildNoComplete(context));
       offset = Offset(35.w, -37.w);
-    } else if (model.petSceneUpgradeTip == PetSceneUpgradeTip.upgradeGuide) {
+    } else if (model.petSceneUpgradeTip == PetUpgradeTip.guide) {
       widget = _NoTip(tip: S.of(context).petUpgradeGuideText);
       offset = Offset(35.w, -37.w);
     }

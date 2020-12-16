@@ -35,7 +35,7 @@ class PetModel with ChangeNotifier {
 
   PetDecoration nextUpgradeDecoration;
 
-  bool isMax = false;
+  bool isDecorationMax = false;
 
   PetModel() {
     logic = PetLogic(this);

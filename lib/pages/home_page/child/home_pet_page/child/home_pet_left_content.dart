@@ -3,18 +3,15 @@ import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
-import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_clothes_tip.dart';
-import 'package:bestBrain/pages/home_page/child/home_pet_page/child/pet_edit.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/clothes_upgrade_tip.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/clothes_upgrade.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/scene_upgrade.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/scene_upgrade_tip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:tuple/tuple.dart';
-
-import 'scene_lock.dart';
-import 'scene_max.dart';
-import 'scene_upgrade.dart';
 
 class HomePetLeftContent extends StatelessWidget {
   @override
@@ -34,9 +31,9 @@ class HomePetLeftContent extends StatelessWidget {
                       tuple.item2 != true ? SceneLock() : tuple.item1 ? SceneMax() : SceneUpgrade(),
                   selector: (_, sceneModel, petModel) => Tuple2(sceneModel.isMax, petModel.isComplete),
                 ),
-                Selector<PetModel, bool>(
-                  builder: (_, isLock, child) => isLock != true ? PetLockEdit() : PetEdit(),
-                  selector: (_, model) => model.isComplete,
+                Selector<PetModel, Tuple2<bool, bool>>(
+                  builder: (_, tuple, child) => tuple.item2 != true ? ClothesUpgradeLock() : tuple.item1 ? ClothesUpgradeMax() : ClothesUpgrade(),
+                  selector: (_, model) => Tuple2(model.isDecorationMax, model.isComplete,),
                 ),
               ],
             ),
@@ -48,20 +45,20 @@ class HomePetLeftContent extends StatelessWidget {
             height: 50.w,
             child: HomePetSlideAnim(
               tween: Tween<Offset>(begin: Offset.zero, end: Offset(-1, 0)),
-              child: Selector<HomePetModel, bool>(
-                builder: (_, isUpgrade, child) => GameHintChangeWidget(
-                  "-${Provider.of<HomePetModel>(context, listen: false).homeSceneModel.scene.coin}",
+              child: Selector<HomePetModel, Tuple2<bool, int>>(
+                builder: (_, tuple, child) => GameHintChangeWidget(
+                  "-${tuple.item2}",
                   width: 79.w,
-                  control: isUpgrade ? CustomAnimationControl.PLAY_FROM_START : CustomAnimationControl.STOP,
+                  control: tuple.item1 ? CustomAnimationControl.PLAY_FROM_START : CustomAnimationControl.STOP,
                   speed: 0.5,
                 ),
-                selector: (_, model) => model.isUpgrade,
+                selector: (_, model) => Tuple2(model.isUpgrade, model.upgradeCoin),
               ),
             ),
           ),
         ),
         SceneUpgradeTip(),
-        PetClothesTip(),
+        ClothesUpgradeTip(),
       ],
     );
   }

@@ -5,9 +5,12 @@ import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/pet_decoration.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/provider/pet_upgrade_no_coin_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:dio/dio.dart';
+import 'package:provider/provider.dart';
 
 class PetLogic {
   PetModel _model;
@@ -22,6 +25,13 @@ class PetLogic {
       PetDecoration(level: 1, coin: 10, hatIndex: 2, glassesIndex: 2, clothesIndex: 2),
       PetDecoration(level: 2, coin: 20, hatIndex: 3, glassesIndex: 3, clothesIndex: 3),
       PetDecoration(level: 3, coin: 30, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
+      PetDecoration(level: 4, coin: 40, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
+      PetDecoration(level: 5, coin: 50, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
+      PetDecoration(level: 6, coin: 60, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
+      PetDecoration(level: 7, coin: 70, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
+      PetDecoration(level: 8, coin: 80, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
+      PetDecoration(level: 9, coin: 90, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
+      PetDecoration(level: 10, coin: 100, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
     ];
   }
 
@@ -77,7 +87,7 @@ class PetLogic {
 
   void getNextUpgradeDecoration() {
     if (_model.decorationLevel >= _decorationList.length - 1) {
-      _model.isMax = true;
+      _model.isDecorationMax = true;
       _model.nextUpgradeDecoration = null;
       return;
     }
@@ -85,8 +95,8 @@ class PetLogic {
     _model.nextUpgradeDecoration = _decorationList[_model.decorationLevel + 1];
   }
 
-  Future<bool> onUpgradeDecoration() async {
-    if (_model.isMax) return null;
+  Future<bool> onUpgradeDecoration({VoidCallback onSuccess, VoidCallback onNoCoin}) async {
+    if (_model.isDecorationMax) return null;
 
     if (_model.playerModel.logic.useCoin(_model.nextUpgradeDecoration.coin)) {
       //升级成功
@@ -94,11 +104,16 @@ class PetLogic {
       getDecoration();
       getNextUpgradeDecoration();
       _model.refresh();
+      onSuccess?.call();
 
       _saveDecorationLevel();
       return true;
     } else {
       //金币不足
+      var isShow = await Provider.of<PetUpgradeNoCoinModel>(_model.context, listen: false).showNoCoinDialog(_model.context);
+      if(!isShow) {
+        onNoCoin?.call();
+      }
       return false;
     }
   }

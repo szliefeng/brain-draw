@@ -17,6 +17,18 @@ class HomePetLogic {
 
   HomePetLogic(this._model);
 
+  Future showPetGuide() async {
+    if(_model.petModel.isComplete != true) return;
+
+    var spUtil = await SpUtil.instance;
+    if (!(spUtil.getBool(SharedPreferencesKeys.showUpgradeGuide) ?? false)) {
+      spUtil.putBool(SharedPreferencesKeys.showUpgradeGuide, true);
+      _showUpgradeTip(PetUpgradeTip.guide, isGuide: true);
+    } else if (!(spUtil.getBool(SharedPreferencesKeys.showClothesGuide) ?? false)) {
+      _showClothesTip(PetUpgradeTip.guide, isGuide: true);
+    }
+  }
+
   void onSceneUpgrade() async {
     if (_model.isUpgrade) return;
 
@@ -26,71 +38,47 @@ class HomePetLogic {
       //金币不足
       var isShow = await Provider.of<PetUpgradeNoCoinModel>(_model.context, listen: false).showNoCoinDialog(_model.context);
       if(!isShow) {
-        _showUpgradeTip(PetSceneUpgradeTip.noCoin);
+        _showUpgradeTip(PetUpgradeTip.noCoin);
       }
     } else if (result == true) {
       //升级成功
       umengEvent(name: "pet_scene_upgrade_success", label: "${_model.homeSceneModel.scene.level}");
+      _model.upgradeCoin = _model.homeSceneModel.scene.coin;
       _model.isUpgrade = true;
       _model.refresh();
     }
   }
 
-  void onNoComplete() {
-    _showUpgradeTip(PetSceneUpgradeTip.noComplete);
+  void onSceneNoComplete() {
+    _showUpgradeTip(PetUpgradeTip.noComplete);
   }
 
   void onSceneMax() {
-    _showUpgradeTip(PetSceneUpgradeTip.fullLevel);
+    _showUpgradeTip(PetUpgradeTip.fullLevel);
   }
 
-  Future showPetGuide() async {
-    if(_model.petModel.isComplete != true) return;
+  void onDecorationUpgrade() {
+    if(_model.isUpgrade) return;
+    _model.homeModel.logic.playWave();
 
-    var spUtil = await SpUtil.instance;
-    if (!(spUtil.getBool(SharedPreferencesKeys.showUpgradeGuide) ?? false)) {
-      spUtil.putBool(SharedPreferencesKeys.showUpgradeGuide, true);
-      _showUpgradeTip(PetSceneUpgradeTip.upgradeGuide, isGuide: true);
-    } else if (!(spUtil.getBool(SharedPreferencesKeys.showClothesGuide) ?? false)) {
-      _showClothesTip();
-    }
-  }
-
-  void onPetEdit() {
-    _model.homeModel.logic.onEnterPetEdit();
-    upgradeFinish();
-    reverseTip();
-  }
-
-  void _showUpgradeTip(PetSceneUpgradeTip tip, {bool isGuide = false}) {
-    if(_model.showUpgradeTip || _model.showClothesTip || _model.showSpeak) return;
-
-    if (!_model.showUpgradeTip) {
-      _model.showUpgradeTip = true;
-      _model.petSceneUpgradeTip = tip;
+    _model.petModel.logic.onUpgradeDecoration(onSuccess : () {
+      umengEvent(name: "pet_clothes_upgrade_success", label: "${_model.petModel.decorationLevel}");
+      _model.upgradeCoin = _model.petModel.decoration.coin;
+      _model.isUpgrade = true;
       _model.refresh();
-    }
-    if (isGuide) {
-      _delayCancelTip(status: 1, time: 5, onDismiss: (){
-        _showClothesTip();
-      });
-    } else {
-      _delayCancelTip(status: 1);
-    }
+    }, onNoCoin: onClothesNoCoin);
   }
 
-  void _showClothesTip() async {
-    var spUtil = await SpUtil.instance;
-    spUtil.putBool(SharedPreferencesKeys.showClothesGuide, true);
+  void onClothesNoCoin() {
+    _showClothesTip(PetUpgradeTip.noCoin);
+  }
 
-    umengEvent(name: 'show_pet_guide');
+  void onClothesNoComplete() {
+    _showClothesTip(PetUpgradeTip.noComplete);
+  }
 
-    if (!_model.showClothesTip) {
-      _model.showClothesTip = true;
-      _model.refresh();
-    }
-
-    _delayCancelTip(status: 2, time: 5);
+  void onClothesNoMax() {
+    _showClothesTip(PetUpgradeTip.fullLevel);
   }
 
   void showSpeak() {
@@ -104,6 +92,42 @@ class HomePetLogic {
     }
 
     _delayCancelTip(status: 3);
+  }
+
+  void _showUpgradeTip(PetUpgradeTip tip, {bool isGuide = false}) {
+    if (_model.showUpgradeTip || _model.showClothesTip || _model.showSpeak) return;
+
+    if (!_model.showUpgradeTip) {
+      _model.showUpgradeTip = true;
+      _model.petSceneUpgradeTip = tip;
+      _model.refresh();
+    }
+    if (isGuide) {
+      _delayCancelTip(status: 1, time: 5, onDismiss: (){
+        _showClothesTip(PetUpgradeTip.guide, isGuide: true);
+      });
+    } else {
+      _delayCancelTip(status: 1);
+    }
+  }
+
+  void _showClothesTip(PetUpgradeTip tip, {bool isGuide = false}) async {
+    if (!isGuide && (_model.showUpgradeTip || _model.showClothesTip || _model.showSpeak)) return;
+
+    if (!_model.showClothesTip) {
+      _model.showClothesTip = true;
+      _model.petDecorationTip = tip;
+      _model.refresh();
+    }
+
+    if (isGuide) {
+      var spUtil = await SpUtil.instance;
+      spUtil.putBool(SharedPreferencesKeys.showClothesGuide, true);
+      umengEvent(name: 'show_pet_guide');
+      _delayCancelTip(status: 2, time: 5);
+    } else {
+      _delayCancelTip(status: 2);
+    }
   }
 
   void reverseTip() {
