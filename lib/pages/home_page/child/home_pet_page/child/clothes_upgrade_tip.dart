@@ -81,7 +81,7 @@ class _Tip extends StatelessWidget {
       decoration: BoxDecoration(
         image: DecorationImage(image: AssetImage(R.assetsImagesIcClothesTipBg)),
       ),
-      alignment: Alignment(0, 0.3),
+      alignment: Alignment(0.0, 0.1),
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: widget,
     );
