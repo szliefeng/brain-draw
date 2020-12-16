@@ -86,11 +86,51 @@ class SceneUpgradeCongratulation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<HomePetModel, bool>(
-      builder: (_, isUpgrade, child) => GameCongratulationsWidget(
-        isUpgrade,
+      builder: (_, isShow, child) => GameCongratulationsWidget(
+        isShow,
         onDismiss: () => Provider.of<HomePetModel>(context, listen: false).logic.upgradeFinish(),
       ),
       selector: (_, model) => model.isUpgrade,
+    );
+  }
+}
+
+class SceneMax extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      highlightColor: Colors.transparent,
+      splashColor: Colors.transparent,
+      onTap: () => Provider.of<HomePetModel>(context, listen: false).logic.onSceneMax(),
+      child: Container(
+        width: 53.w,
+        height: 52.w,
+        decoration: BoxDecoration(
+          image: DecorationImage(image: AssetImage(R.assetsImagesIcFullLevelScene)),
+        ),
+        alignment: Alignment(0.0,-0.2),
+        child: StrokeTextWidget(
+          text: '10',
+          fontSize: 16.sp,
+          strokeWidth: 3.w,
+        ),
+      ),
+    );
+  }
+}
+
+class SceneLock extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: ()=> Provider.of<HomePetModel>(context, listen: false).logic.onSceneNoComplete(),
+      child: Image.asset(
+        R.assetsImagesIcSceneLockScene,
+        width: 63.w,
+        height: 63.w,
+      ),
     );
   }
 }

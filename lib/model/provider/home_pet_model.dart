@@ -5,11 +5,11 @@ import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-enum PetSceneUpgradeTip {
+enum PetUpgradeTip {
   noCoin,
   fullLevel,
   noComplete,
-  upgradeGuide,
+  guide,
 }
 
 class HomePetModel with ChangeNotifier {
@@ -25,7 +25,9 @@ class HomePetModel with ChangeNotifier {
 
   bool showUpgradeTip = false;
 
-  PetSceneUpgradeTip petSceneUpgradeTip;
+  PetUpgradeTip petSceneUpgradeTip;
+  
+  PetUpgradeTip petDecorationTip;
 
   AnimationController upgradeTipController;
 
@@ -39,6 +41,8 @@ class HomePetModel with ChangeNotifier {
 
   ///是否升级完的标志
   bool isUpgrade = false;
+
+  int upgradeCoin;
 
   HomePetModel() {
     logic = HomePetLogic(this);
