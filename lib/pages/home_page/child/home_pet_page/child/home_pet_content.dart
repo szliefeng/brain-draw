@@ -26,14 +26,14 @@ class HomePetContent extends StatelessWidget {
             alignment: Alignment(0, -0.35),
             child: _PetOrEgg(),
           ),
-          Align(
-            alignment: Alignment.topCenter,
-            child: PetLevelProgress(),
-          ),
-          Align(
-            alignment: Alignment.topCenter,
-            child: PetContinue(),
-          ),
+          // Align(
+          //   alignment: Alignment.topCenter,
+          //   child: PetLevelProgress(),
+          // ),
+          // Align(
+          //   alignment: Alignment.topCenter,
+          //   child: PetContinue(),
+          // ),
         ],
       ),
     );

@@ -26,7 +26,7 @@ class _ClothesTip extends StatelessWidget {
     if (model.petDecorationTip == PetUpgradeTip.noCoin) {
       widget = _Tip(tip: S.of(context).not_enough_gold);
     } else if (model.petDecorationTip == PetUpgradeTip.fullLevel) {
-      widget = _Tip(tip: S.of(context).fullLevel);
+      widget = _FullTip();
     } else if (model.petDecorationTip == PetUpgradeTip.noComplete) {
       widget = _Tip(child: _buildNoComplete(context));
     } else if (model.petDecorationTip == PetUpgradeTip.guide) {
@@ -84,6 +84,26 @@ class _Tip extends StatelessWidget {
       alignment: Alignment(0.0, 0.1),
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       child: widget,
+    );
+  }
+}
+
+class _FullTip extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 112.w,
+      height: 47.w,
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage(R.assetsImagesIcClothesFullLevelBg)),
+      ),
+      alignment: Alignment(0, 0.1),
+      padding: EdgeInsets.symmetric(horizontal: 12.w),
+      child: Text(
+        S.of(context).fullLevel,
+        style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
+        textAlign: TextAlign.center,
+      ),
     );
   }
 }

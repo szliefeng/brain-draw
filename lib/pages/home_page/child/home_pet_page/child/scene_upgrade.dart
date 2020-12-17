@@ -103,8 +103,8 @@ class SceneMax extends StatelessWidget {
       splashColor: Colors.transparent,
       onTap: () => Provider.of<HomePetModel>(context, listen: false).logic.onSceneMax(),
       child: Container(
-        width: 53.w,
-        height: 52.w,
+        width: 63.w,
+        height: 63.w,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcFullLevelScene)),
         ),

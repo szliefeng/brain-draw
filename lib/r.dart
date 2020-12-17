@@ -55,6 +55,8 @@ class R {
   static final String assetsImagesBrush2 = 'assets/images/brush_2.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_notification_unlock_rescue_princess.png)
   static final String assetsImagesIcNotificationUnlockRescuePrincess = 'assets/images/ic_notification_unlock_rescue_princess.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_clothes_max_level.png)
+  static final String assetsImagesIcClothesMaxLevel = 'assets/images/ic_clothes_max_level.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_back.png)
   static final String assetsImagesGameBack = 'assets/images/game_back.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_top_bar_life_progress.png)
@@ -301,6 +303,8 @@ class R {
   static final String assetsImagesIcCoinNormalBg = 'assets/images/ic_coin_normal_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/reward_label_light.png)
   static final String assetsImagesRewardLabelLight = 'assets/images/reward_label_light.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_clothes_full_level_bg.png)
+  static final String assetsImagesIcClothesFullLevelBg = 'assets/images/ic_clothes_full_level_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/pass_all_ok.png)
   static final String assetsImagesPassAllOk = 'assets/images/pass_all_ok.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_vibration.png)

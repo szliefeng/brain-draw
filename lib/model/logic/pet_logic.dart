@@ -10,6 +10,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 
 class PetLogic {
@@ -78,11 +79,12 @@ class PetLogic {
 
   Future getDecorationLevel() async {
     var sp = await SpUtil.instance;
-    var petDecorationLevel = sp.getInt(SharedPreferencesKeys.petDecorationLevel) ?? 0;
+    _model.decorationLevel = sp.getInt(SharedPreferencesKeys.petDecorationLevel) ?? 0;
+    debugPrint('petDecorationLevel --> ${_model.decorationLevel}');
 
-    if (petDecorationLevel >= _decorationList.length - 1) {
+    if (_model.decorationLevel >= _decorationList.length - 1) {
       //最大等级
-      petDecorationLevel = _decorationList.length - 1;
+      _model.decorationLevel = _decorationList.length - 1;
       _saveDecorationLevel();
     }
   }
@@ -110,9 +112,9 @@ class PetLogic {
       getDecoration();
       getNextUpgradeDecoration();
       _model.refresh();
-      onSuccess?.call();
 
       _saveDecorationLevel();
+      onSuccess?.call();
       return true;
     } else {
       //金币不足
@@ -162,6 +164,8 @@ class PetLogic {
   }
 
   Future _saveDecorationLevel() async {
+    debugPrint('_saveDecorationLevel --> ${_model.decorationLevel}');
+
     var sp = await SpUtil.instance;
     return sp.putInt(SharedPreferencesKeys.petDecorationLevel, _model.decorationLevel);
   }

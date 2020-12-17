@@ -142,6 +142,7 @@ flutter:
     - assets/images/ic_notification_remind_escape_from_the_castle.png
     - assets/images/brush_2.png
     - assets/images/ic_notification_unlock_rescue_princess.png
+    - assets/images/ic_clothes_max_level.png
     - assets/images/game_back.png
     - assets/images/game_top_bar_life_progress.png
     - assets/images/tab_home_main_line_true.png
@@ -265,6 +266,7 @@ flutter:
     - assets/images/ic_pet_clothes_3.png
     - assets/images/ic_coin_normal_bg.png
     - assets/images/reward_label_light.png
+    - assets/images/ic_clothes_full_level_bg.png
     - assets/images/pass_all_ok.png
     - assets/images/setting_vibration.png
     - assets/images/brush_equipment_bg.png

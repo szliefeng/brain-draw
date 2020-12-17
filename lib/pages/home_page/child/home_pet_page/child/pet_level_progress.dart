@@ -16,7 +16,7 @@ class PetLevelProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector2<PetModel, HomeModel, bool>(
       builder: (_, show, child) => show == true ? _PetLevelProgress() : SizedBox.shrink(),
-      selector: (_, model, homeModel) => model.isComplete == false && homeModel.page == PAGE_PET,
+      selector: (_, model, homeModel) => (model.isComplete != true) && homeModel.page == PAGE_PET,
     );
   }
 }

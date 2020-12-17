@@ -90,6 +90,7 @@ class ClothesUpgradeLock extends StatelessWidget {
       child: Image.asset(
         R.assetsImagesIcPetEditLock,
         width: 63.w,
+        height: 63.w,
       ),
     );
   }
@@ -99,13 +100,21 @@ class ClothesUpgradeMax extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
+      splashColor: Colors.transparent,
       onTap: () => Provider.of<HomePetModel>(context, listen: false).logic.onClothesNoMax(),
       child: Container(
-        color: Colors.red,
         width: 63.w,
         height: 63.w,
+        decoration: BoxDecoration(
+          image: DecorationImage(image: AssetImage(R.assetsImagesIcClothesMaxLevel)),
+        ),
+        alignment: Alignment(0.0, 0.0),
+        child: StrokeTextWidget(
+          text: '3',
+          fontSize: 16.sp,
+          strokeWidth: 3.w,
+        ),
       ),
     );
   }

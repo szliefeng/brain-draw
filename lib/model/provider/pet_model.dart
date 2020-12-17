@@ -17,10 +17,6 @@ class PetModel with ChangeNotifier {
 
   GlobalModel globalModel;
 
-  PetDecoration decoration = PetDecoration.def();
-
-  int decorationLevel = 0;
-
   //完全体
   bool isComplete;
 
@@ -32,6 +28,10 @@ class PetModel with ChangeNotifier {
   List<String> speaks;
 
   String speak;
+
+  int decorationLevel = 0;
+
+  PetDecoration decoration = PetDecoration.def();
 
   PetDecoration nextUpgradeDecoration;
 
