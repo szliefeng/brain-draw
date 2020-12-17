@@ -42,7 +42,7 @@ class PaintBoardModel with ChangeNotifier {
 
   int _device;
 
-  bool _lock = true;
+  bool _lock = false;
 
   BuildContext context;
 
