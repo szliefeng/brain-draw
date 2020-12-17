@@ -20,9 +20,7 @@ class StoryLevelModel {
 
   StoryLevelModel(this._model);
 
-  void loadGameProfile() {
-    _model.changeTutorial(false);
-  }
+  void loadGameProfile() {}
 
   void answerCorrect() async {
     _model.paintBoardModel.lock = true;

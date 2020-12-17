@@ -24,23 +24,6 @@ class LevelShowDialogHelper {
   //教程步骤Key
   static GlobalKey hintKey = GlobalKey();
 
-  static void showTipTutorial(GameModel model, Timer timer) async {
-    var spUtil = await SpUtil.instance;
-    if (model.customsPass == 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
-      model.changeTutorial(true);
-
-      timer = Timer(Duration(milliseconds: 1000), () {
-        showTutorial(model.context, () {
-          model.hintSuccess();
-        }, () {
-          model.changeTutorial(false);
-        });
-      });
-    } else {
-      model.changeTutorial(false);
-    }
-  }
-
   ///在第二关时显示教程弹窗
   static void showTutorial(BuildContext context, VoidCallback clickTargetCall, VoidCallback finishCall) {
     TutorialCoachMark(context, opacityShadow: 0.76, paddingFocus: 20, targets: [

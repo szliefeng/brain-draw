@@ -18,9 +18,7 @@ class GamePetRewardedLevelModel {
 
   PetRewardedLevelBean petLevelBean;
 
-  void loadGameProfile() {
-    _model.changeTutorial(false);
-  }
+  void loadGameProfile() {}
 
   void answerCorrect() async {
     _model.paintBoardModel.lock = true;

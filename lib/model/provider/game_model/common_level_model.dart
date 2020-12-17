@@ -80,9 +80,6 @@ class CommonLevelModel {
   }
 
   void bottomClear(BuildContext context, FlareControls controls) {
-    if (_model.normalLevelModel.isShowTutorial) {
-      return;
-    }
     umengEvent(name: "game_Clear", label: "${_model.customsPass}");
     _model.gameDrawTipModel.cancelNoOperationTimer();
     _model.gameDrawTipModel.initStrokeNum();
