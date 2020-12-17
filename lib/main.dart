@@ -31,8 +31,6 @@ void main() async {
 
   if (Platform.isIOS) {
     SystemChrome.setEnabledSystemUIOverlays([]);
-  } else if (Platform.isAndroid) {
-    SystemChrome.setEnabledSystemUIOverlays([SystemUiOverlay.top]);
   }
 
   await Firebase.initializeApp();

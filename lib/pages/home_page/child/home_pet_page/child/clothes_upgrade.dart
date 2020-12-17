@@ -111,7 +111,7 @@ class ClothesUpgradeMax extends StatelessWidget {
         ),
         alignment: Alignment(0.0, 0.0),
         child: StrokeTextWidget(
-          text: '3',
+          text: '12',
           fontSize: 16.sp,
           strokeWidth: 3.w,
         ),

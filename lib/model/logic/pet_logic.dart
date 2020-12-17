@@ -24,27 +24,31 @@ class PetLogic {
     _decorationList = [
       PetDecoration.def(),
       PetDecoration(level: 1, coin: 10, hatIndex: 2, glassesIndex: 2, clothesIndex: 2),
-      PetDecoration(level: 2, coin: 20, hatIndex: 3, glassesIndex: 3, clothesIndex: 3),
-      PetDecoration(level: 3, coin: 30, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
-      PetDecoration(level: 4, coin: 40, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
-      PetDecoration(level: 5, coin: 50, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
-      PetDecoration(level: 6, coin: 60, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
-      PetDecoration(level: 7, coin: 70, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
-      PetDecoration(level: 8, coin: 80, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
-      PetDecoration(level: 9, coin: 90, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
-      PetDecoration(level: 10, coin: 100, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
+      PetDecoration(level: 2, coin: 30, hatIndex: 3, glassesIndex: 3, clothesIndex: 3),
+      PetDecoration(level: 3, coin: 50, hatIndex: 4, glassesIndex: 4, clothesIndex: 4),
+      PetDecoration(level: 4, coin: 70, hatIndex: 5, glassesIndex: 5, clothesIndex: 5),
+      PetDecoration(level: 5, coin: 90, hatIndex: 6, glassesIndex: 6, clothesIndex: 6),
+      PetDecoration(level: 6, coin: 110, hatIndex: 7, glassesIndex: 7, clothesIndex: 7),
+      PetDecoration(level: 7, coin: 130, hatIndex: 8, glassesIndex: 8, clothesIndex: 8),
+      PetDecoration(level: 8, coin: 150, hatIndex: 9, glassesIndex: 9, clothesIndex: 9),
+      PetDecoration(level: 9, coin: 170, hatIndex: 10, glassesIndex: 10, clothesIndex: 10),
+      PetDecoration(level: 10, coin: 190, hatIndex: 11, glassesIndex: 11, clothesIndex: 11),
+      PetDecoration(level: 11, coin: 210, hatIndex: 12, glassesIndex: 12, clothesIndex: 12),
+      PetDecoration(level: 12, coin: 230, hatIndex: 13, glassesIndex: 13, clothesIndex: 13),
     ];
   }
 
   void initSpeaks() {
     _model.speaks?.clear();
     _model.speaks = [
-      S.of(_model.context).petSpeak1,
       S.of(_model.context).petSpeak2,
       S.of(_model.context).petSpeak3,
       S.of(_model.context).petSpeak4,
       S.of(_model.context).petSpeak5,
     ];
+    if (!_model.isDecorationMax) {
+      _model.speaks.add(S.of(_model.context).petSpeak1);
+    }
   }
 
   void changeSpeak() {

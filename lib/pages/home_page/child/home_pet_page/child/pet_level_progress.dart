@@ -74,13 +74,8 @@ class __PetLevelProgressState extends State<_PetLevelProgress> with SingleTicker
     super.dispose();
   }
 
-  Future _startAnimation() async {
-    var spUtil = await SpUtil.instance;
-    var upgradeGuide = spUtil.getBool(SharedPreferencesKeys.showUpgradeGuide) ?? false;
-    var clothesGuide = spUtil.getBool(SharedPreferencesKeys.showClothesGuide) ?? false;
-    if (upgradeGuide && clothesGuide) {
-      _controller?.forward(from: 0);
-    }
+  void _startAnimation() {
+    _controller?.forward(from: 0);
   }
 
   @override
