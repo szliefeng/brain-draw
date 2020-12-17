@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/provider/home_pet_model.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_play_btn.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/scene_upgrade.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
@@ -18,8 +19,7 @@ class HomePetPage extends StatefulWidget {
   _HomePetPageState createState() => _HomePetPageState();
 }
 
-class _HomePetPageState extends State<HomePetPage> with RouteAware, RouteObserverMixin{
-
+class _HomePetPageState extends State<HomePetPage> with RouteAware, RouteObserverMixin {
   @override
   void didPopNext() {
     super.didPopNext();
@@ -62,6 +62,10 @@ class _HomePetPageState extends State<HomePetPage> with RouteAware, RouteObserve
         Align(
           alignment: Alignment.topLeft,
           child: PetEditHome(),
+        ),
+        Positioned(
+          bottom: 107.w,
+          child: HomePetPlayBtn(),
         ),
       ],
     );

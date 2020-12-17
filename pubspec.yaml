@@ -393,6 +393,7 @@ flutter:
     - assets/images/ic_notification_next.png
     - assets/images/ic_tab_ball_tip.png
     - assets/images/ic_pet_edit.png
+    - assets/images/ic_pet_play_game_bg.png
     - assets/images/scene_2.png
     - assets/images/ic_notification_unlock_escape_from_the_castle.png
     - assets/images/setting_feedback.png
