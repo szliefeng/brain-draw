@@ -7,6 +7,7 @@ import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/child/game_hand_tip.dart';
+import 'package:bestBrain/pages/game_page/game_answer_title_widget.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
@@ -191,6 +192,10 @@ class _BrainDrawMainWidget extends StatelessWidget {
                 child: isShowLabel ? GameRewardLabelWidget() : SizedBox.shrink(),
               ),
             ),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: GameAnswerTitleWidget(),
           ),
           if (TEST_DETECT)
             Align(

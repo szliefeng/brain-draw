@@ -136,7 +136,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   void drawAnswer(ui.Canvas canvas, GameModel gameModel) {
     if (tipAnswerImage != null &&
         gameModel?.gameStatus != GameStatus.correct &&
-        ((gameModel?.customsPass == 0 && gameModel.gameMode == normalMode) || (gameModel?.hintCount == 1))) {
+        ((gameModel.customsPass < 3 && gameModel.gameMode == normalMode) || (gameModel?.hintCount == 1))) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
       var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
