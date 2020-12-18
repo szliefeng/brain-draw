@@ -82,9 +82,9 @@ class LevelShowDialogHelper {
   }
 
   ///第6关显示
-  static void showNeedGuessDialog(BuildContext context, int customsPass) async {
+  static Future showNeedGuessDialog(BuildContext context, int customsPass, {VoidCallback onCloseDialog}) async {
     if (customsPass == 5 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showNeedGuessDialog)) {
-      needGuessDialog.showNeedGuessDialog(context);
+      needGuessDialog.showNeedGuessDialog(context).then((value) => onCloseDialog?.call());
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showNeedGuessDialog);
     }
   }

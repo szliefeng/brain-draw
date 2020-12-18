@@ -113,7 +113,7 @@ class _PetItem extends StatelessWidget {
           InkWell(
             onTap: () async{
               if(status == -1) {
-                var bool = await showRewarded(context);
+                var bool = await showRewarded(context, '内容_解锁每日关卡挑战');
                 if (bool) {
                   model.updatePetLevelDb(bean.petName, 0);
                   Navigator.of(context).pop(true);

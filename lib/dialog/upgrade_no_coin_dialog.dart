@@ -166,7 +166,7 @@ class _RewardedButton extends StatelessWidget {
           onTap: () async {
             umengEvent(name: 'click_no_coin_dialog_ad');
             timer?.cancel();
-            var bool = await showRewarded(context, gameMode: petRewarded);
+            var bool = await showRewarded(context, '物品_金币不足的弹框观看激励广告获得奖励', gameMode: petRewarded);
             if (bool) {
               Provider.of<PlayerModel>(context, listen: false)
                   .logic

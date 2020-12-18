@@ -190,7 +190,7 @@ class _RewardedButton extends StatelessWidget {
             umengEvent(name: 'click_pet_rewarded_level_ad');
             timer?.cancel();
             if (status == -1) {
-              var bool = await showRewarded(context);
+              var bool = await showRewarded(context, '内容_解锁鸭鸭关卡');
               if (bool) {
                 model.updatePetLevelDb(bean.petName, 0);
                 Navigator.of(context).pop(true);
