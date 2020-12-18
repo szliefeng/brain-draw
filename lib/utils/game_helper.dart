@@ -39,7 +39,6 @@ class GameHelper {
 
   static RectScope globalKeyOffsetRect(GlobalKey gameEffectKey, GlobalKey paintKey, RectScope rectScope) {
     var offsetXY = getOffset(gameEffectKey, paintKey);
-    debugPrint("offsetXy --> $offsetXY");
     return RectScope(rectScope.left + offsetXY.dx, rectScope.top + offsetXY.dy, rectScope.width, rectScope.height);
   }
 
@@ -54,7 +53,6 @@ class GameHelper {
 
   ///校验范围，以用户画出的范围中心点和初始的范围区域进行判断，避免用户画到范围之外。
   static bool checkRange(RectScope scope, Offset offset) {
-    debugPrint("check Range scope --> ${scope.toString()}");
     if (offset.dx < scope.left + scope.width &&
         offset.dx > scope.left &&
         offset.dy < scope.top + scope.height &&
@@ -124,7 +122,6 @@ class GameHelper {
     } else if (hintCount == 1) {
       animationName = "Switch";
     }
-    debugPrint("animationName --> $animationName");
     return animationName;
   }
 

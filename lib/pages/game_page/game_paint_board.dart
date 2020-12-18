@@ -1,11 +1,14 @@
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:supercharged/supercharged.dart';
 
 import 'package:provider/provider.dart';
 
 import 'package:bestBrain/model/provider/paint_board_model.dart';
+import 'package:simple_animations/simple_animations.dart';
 
 class PaintBoard extends StatelessWidget {
   @override
@@ -19,23 +22,17 @@ class PaintBoard extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Consumer<GameDrawAnswerModel>(
-                builder: (context, model, child) => RepaintBoundary(
-                  child: CustomPaint(
-                    key: model.paintKey,
-                    painter: _AnswerPaint(model, gameModel),
-                  ),
-                ),
-              ),
+              _AnswerRangeBoxWidget(gameModel),
+              _AnswerImageWidget(gameModel),
               Consumer<PaintBoardModel>(
                 builder: (context, model, child) => IgnorePointer(
                   ignoring: model.lock,
                   child: Listener(
-                    onPointerDown: (event){
-                      model.onPointerDown(event,gameModel);
+                    onPointerDown: (event) {
+                      model.onPointerDown(event, gameModel);
                     },
-                    onPointerMove: (event){
-                      model.onPointerMove(event,gameModel);
+                    onPointerMove: (event) {
+                      model.onPointerMove(event, gameModel);
                     },
                     onPointerUp: model.onPointerUp,
                     onPointerCancel: model.onPointerCancel,
@@ -72,18 +69,92 @@ class _Painter extends CustomPainter {
   }
 }
 
-class _AnswerPaint extends CustomPainter {
+class _AnswerImageWidget extends StatefulWidget {
+  const _AnswerImageWidget(this.gameModel);
+
+  final GameModel gameModel;
+
+  @override
+  __AnswerImageWidgetState createState() => __AnswerImageWidgetState();
+}
+
+class __AnswerImageWidgetState extends State<_AnswerImageWidget> with AnimationMixin {
+  Animation<double> _opacity;
+
+  @override
+  void initState() {
+    super.initState();
+    _opacity = 0.0.tweenTo(1.0).curved(Curves.easeInOutCirc).animate(controller);
+    controller.repeat(reverse: true, period: 1000.milliseconds);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<GameDrawAnswerModel>(
+      builder: (context, model, child) {
+        final paint = RepaintBoundary(
+          child: CustomPaint(
+            key: model.paintKey,
+            painter: _AnswerImagePaint(model, widget.gameModel),
+          ),
+        );
+
+        if (widget.gameModel.customsPass < 3 && widget.gameModel.gameMode == normalMode) {
+          return FadeTransition(opacity: _opacity, child: paint);
+        } else {
+          return paint;
+        }
+      },
+    );
+  }
+}
+
+class _AnswerRangeBoxWidget extends StatelessWidget {
+  const _AnswerRangeBoxWidget(this.gameModel);
+
+  final GameModel gameModel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<GameDrawAnswerModel>(
+      builder: (context, model, child) => RepaintBoundary(
+        child: CustomPaint(
+          painter: _AnswerRangeBoxPaint(model, gameModel),
+        ),
+      ),
+    );
+  }
+}
+
+class _AnswerRangeBoxPaint extends CustomPainter {
   final GameDrawAnswerModel model;
 
   final GameModel gameModel;
 
-  _AnswerPaint(this.model, this.gameModel);
+  _AnswerRangeBoxPaint(this.model, this.gameModel);
 
   @override
   void paint(Canvas canvas, Size size) {
     //第一次提示时画出当前的画框出来
     model.drawRange(canvas, gameModel);
+  }
 
+  @override
+  bool shouldRepaint(CustomPainter oldDelegate) {
+    return true;
+  }
+}
+
+
+class _AnswerImagePaint extends CustomPainter {
+  final GameDrawAnswerModel model;
+
+  final GameModel gameModel;
+
+  _AnswerImagePaint(this.model, this.gameModel);
+
+  @override
+  void paint(Canvas canvas, Size size) {
     //显示第二次提示的画的结果,当在第一关的时候直接显示。
     model.drawAnswer(canvas, gameModel);
   }
