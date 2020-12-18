@@ -201,12 +201,6 @@ class HomeLogic {
         break;
     }
 
-    if(page != PAGE_PET) {
-      _model.homePetModel.logic
-        ..upgradeFinish()
-        ..reverseTip();
-    }
-
     _model.page = page;
     _model.refresh();
   }

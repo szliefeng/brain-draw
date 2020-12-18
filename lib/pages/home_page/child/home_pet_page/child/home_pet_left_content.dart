@@ -46,12 +46,12 @@ class HomePetLeftContent extends StatelessWidget {
             child: HomePetSlideAnim(
               tween: Tween<Offset>(begin: Offset.zero, end: Offset(-1, 0)),
               child: Selector<HomePetModel, Tuple2<bool, int>>(
-                builder: (_, tuple, child) => GameHintChangeWidget(
+                builder: (_, tuple, child) => tuple.item1 ? GameHintChangeWidget(
                   "-${tuple.item2}",
                   width: 79.w,
-                  control: tuple.item1 ? CustomAnimationControl.PLAY_FROM_START : CustomAnimationControl.STOP,
+                  control: CustomAnimationControl.PLAY_FROM_START,
                   speed: 0.5,
-                ),
+                ) : SizedBox(),
                 selector: (_, model) => Tuple2(model.isUpgrade, model.upgradeCoin),
               ),
             ),

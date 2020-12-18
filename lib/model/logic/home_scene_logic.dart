@@ -17,7 +17,7 @@ class HomeSceneLogic {
     _sceneList = [
       Scene.def(),
       Scene(level: 1, coin: 10, image: R.assetsImagesScene1, showFore: false),
-      Scene(level: 2, coin: 20, image: R.assetsImagesScene2, showFore: false),
+      Scene(level: 2, coin: 20, image: R.assetsImagesScene2),
       Scene(level: 3, coin: 30, image: R.assetsImagesScene3),
       Scene(level: 4, coin: 40, image: R.assetsImagesScene4),
       Scene(level: 5, coin: 50, image: R.assetsImagesScene5),

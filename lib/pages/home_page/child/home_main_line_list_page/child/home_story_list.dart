@@ -35,7 +35,7 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
 
     _controller = ScrollController();
     _model = Provider.of<StoryListModel>(context, listen: false)..setScrollController(_controller);
-    Provider.of<StoryListModel>(context, listen: false).initData();
+    _model.initData();
   }
 
   @override
