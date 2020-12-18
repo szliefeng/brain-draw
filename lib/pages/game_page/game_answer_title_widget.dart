@@ -9,6 +9,7 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
+import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:supercharged/supercharged.dart';
 
@@ -67,16 +68,44 @@ class _NoviceTips extends StatefulWidget {
   __NoviceTipsState createState() => __NoviceTipsState();
 }
 
-class __NoviceTipsState extends State<_NoviceTips> with AnimationMixin {
+class __NoviceTipsState extends State<_NoviceTips> with AnimationMixin, RouteAware, RouteObserverMixin {
   Animation<double> _scale;
+
+  Timer _timer;
+
+  bool _isHide = false;
 
   @override
   void initState() {
     super.initState();
     _scale = 1.0.tweenTo(0.0).curved(Curves.easeIn).animate(controller);
-    Future.delayed(3.seconds, () {
+    _timer = Timer(3.seconds, () {
       controller.play(duration: 250.milliseconds);
+      _isHide = true;
     });
+  }
+
+  @override
+  void didPushNext() {
+    super.didPushNext();
+    _timer?.cancel();
+  }
+
+  @override
+  void didPopNext() {
+    super.didPopNext();
+    if(!_isHide) {
+      _timer = Timer(3.seconds, () {
+        controller.play(duration: 250.milliseconds);
+        _isHide = true;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override
