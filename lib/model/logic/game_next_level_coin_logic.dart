@@ -51,7 +51,7 @@ class GameNextLevelCoinLogic {
     FeedbackUtil.click();
     debugPrint("gameMode --> $gameMode");
 
-    var result = await showRewarded(_model.context, gameMode: gameMode);
+    var result = await showRewarded(_model.context, '物品_下一关金币翻倍', gameMode: gameMode);
 
     if (result) {
       debugPrint("result");

@@ -40,7 +40,7 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
       child: GestureDetector(
         onTap: () async {
           FeedbackUtil.click();
-          var bool = await showRewarded(context, gameMode: Provider.of<GameModel>(context, listen: false).gameMode);
+          var bool = await showRewarded(context, '道具_游戏右侧边栏激励广告奖励灯泡', gameMode: Provider.of<GameModel>(context, listen: false).gameMode);
           if (bool) {
             umengEvent(name: "get_reward_label");
             Provider.of<PlayerModel>(context, listen: false).logic.addLight(model.rewardCount);

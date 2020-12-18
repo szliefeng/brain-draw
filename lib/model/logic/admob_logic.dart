@@ -137,12 +137,12 @@ class AdMobLogic {
           if (_isRewardedState) {
             _isRewardedState = false;
 
-            umengEventLocale(name: "showRewarded_complete");
+            umengEventLocale(name: "showRewarded_complete", map: {'adPosition': _rewardedCallback?.adPosition});
             AdjustHelper.adjustTrackEvent(AdjustHelper.get_reward_id);
 
             _rewardedSuccess();
           } else {
-            umengEventLocale(name: "showRewarded_fail", map: {"fail_status": "close"});
+            umengEventLocale(name: "showRewarded_fail", map: {"fail_status": "close", 'adPosition': _rewardedCallback?.adPosition});
 
             _rewardedCancel();
           }
@@ -244,10 +244,10 @@ class AdMobLogic {
 
     _interstitialCallback = callback;
     if (await _interstitialReady()) {
-      umengEventLocale(name: "showInterstitial_success");
+      umengEventLocale(name: "showInterstitial_success", map: {'adPosition': _interstitialCallback?.adPosition});
       FlutterQxplayPlugin.showInterstitial();
     } else {
-      umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType()});
+      umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType(), 'adPosition': _interstitialCallback?.adPosition});
       _noInterstitialAd();
     }
   }
@@ -259,14 +259,15 @@ class AdMobLogic {
     }
 
     AdjustHelper.adjustTrackEvent(AdjustHelper.reawrd_num);
-    umengEvent(name: "showRewarded_all");
+    umengEvent(name: "showRewarded_all", map: {'adPosition': _rewardedCallback?.adPosition});
 
     _rewardedCallback = callback;
     if (await _rewardedReady()) {
-      umengEventLocale(name: "showRewarded_success");
+      umengEventLocale(name: "showRewarded_success", map: {'adPosition': _rewardedCallback?.adPosition});
+      _rewardedCallback?.onShowSuccess?.call("video");
       FlutterQxplayPlugin.showVideo();
     } else {
-      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType()});
+      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType(), 'adPosition': _rewardedCallback?.adPosition});
       AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_fail);
 
       _noRewardedAd();
@@ -313,17 +314,17 @@ class AdMobLogic {
     _interstitialCallback = callback;
     if (await _interstitialReady()) {
       //显示插屏
-      umengEventLocale(name: "showInterstitial_success");
-      umengEventLocale(name: "showInterstitial_compose_success", map: {'type': 'interstitial'});
+      umengEventLocale(name: "showInterstitial_success", map: {'adPosition': _interstitialCallback?.adPosition});
+      umengEventLocale(name: "showInterstitial_compose_success", map: {'type': 'interstitial', 'adPosition': _interstitialCallback?.adPosition});
       FlutterQxplayPlugin.showInterstitial();
     } else {
-      umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType()});
+      umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType(), 'adPosition': _interstitialCallback?.adPosition});
 
       if (await _interstitialInternalReady()) {
         //显示内推
         var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
         if (adDetailLocal != null) {
-          umengEventLocale(name: "showInterstitial_compose_success", map: {'type': 'internal'});
+          umengEventLocale(name: "showInterstitial_compose_success", map: {'type': 'internal', 'adPosition': _interstitialCallback?.adPosition});
           await PageConfig.instance.startInternalAdPage(_model.context, adDetailLocal: adDetailLocal);
 
           _closeInterstitialAd();
@@ -348,29 +349,29 @@ class AdMobLogic {
     _rewardedCallback = callback;
 
     AdjustHelper.adjustTrackEvent(AdjustHelper.reawrd_num);
-    umengEvent(name: "showRewarded_all");
+    umengEvent(name: "showRewarded_all", map: {'adPosition': _rewardedCallback?.adPosition});
     _rewardedCallback?.onShowReward?.call();
 
     if (await _rewardedReady()) {
       //显示激励广告
-      umengEventLocale(name: "showRewarded_success");
-      umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'video'});
+      umengEventLocale(name: "showRewarded_success", map: {'adPosition': _rewardedCallback?.adPosition});
+      umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'video', 'adPosition': _rewardedCallback?.adPosition});
       _rewardedCallback?.onShowSuccess?.call("video");
       FlutterQxplayPlugin.showVideo();
     } else {
-      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType()});
+      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType(), 'adPosition': _rewardedCallback?.adPosition});
       AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_fail);
 
       if (await _rewardedInterstitialReady()) {
         //显示插屏
-        umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'interstitial'});
+        umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'interstitial', 'adPosition': _rewardedCallback?.adPosition});
         _rewardedCallback?.onShowSuccess?.call("interstitial");
         FlutterQxplayPlugin.showInterstitial();
       } else if (await _rewardedInternalReady()) {
         //显示内推
         var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
         if (adDetailLocal != null) {
-          umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'internal'});
+          umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'internal', 'adPosition': _rewardedCallback?.adPosition});
           _rewardedCallback?.onShowSuccess?.call("internal");
           await PageConfig.instance.startInternalAdPage(_model.context, adDetailLocal: adDetailLocal, seconds: 10);
           _rewardedSuccess();
@@ -554,6 +555,8 @@ class AdMobLogic {
 typedef OnShowSuccess = void Function(String type);
 
 class RewardedCallback {
+  String adPosition;
+
   VoidCallback onNext;
   VoidCallback onCancel;
   VoidCallback onNoAd;
@@ -561,13 +564,15 @@ class RewardedCallback {
   VoidCallback onShowReward;
   OnShowSuccess onShowSuccess;
 
-  RewardedCallback({this.onNext, this.onCancel, this.onNoAd, this.onRepeat, this.onShowReward, this.onShowSuccess});
+  RewardedCallback(this.adPosition, {this.onNext, this.onCancel, this.onNoAd, this.onRepeat, this.onShowReward, this.onShowSuccess});
 }
 
 class InterstitialCallback {
+  String adPosition;
+
   VoidCallback onNoAd;
   VoidCallback onNext;
   VoidCallback onRepeat;
 
-  InterstitialCallback({this.onNoAd, this.onNext, this.onRepeat});
+  InterstitialCallback(this.adPosition, {this.onNoAd, this.onNext, this.onRepeat});
 }

@@ -448,7 +448,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///下一个关卡
   void nextLevel({bool ad = false}) async {
     //只有点击下一关按钮的时候 才考虑插屏
-    if (ad) await showInterstitial(context);
+    if (ad) await showInterstitial(context, '内容_游戏下一关');
 
     if (_startGameMode == normalMode) {
       await normalLevelModel.nextLevel();

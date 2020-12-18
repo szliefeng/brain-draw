@@ -14,7 +14,7 @@ import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 
 ////显示插屏广告
-Future<bool> showInterstitial(BuildContext context) async {
+Future<bool> showInterstitial(BuildContext context, String adPosition) async {
   //关卡等级满足条件才显示插屏
   var sp = await SpUtil.instance;
   var currentLevel = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
@@ -24,7 +24,7 @@ Future<bool> showInterstitial(BuildContext context) async {
   Completer<bool> completer = Completer();
 
   Provider.of<AdMobModel>(context, listen: false).logic.showInterstitialComposeAd(
-        callback: InterstitialCallback(
+        callback: InterstitialCallback(adPosition,
           onNext: () => completer.complete(true),
           onNoAd: () => completer.complete(false),
           onRepeat: () {
@@ -38,23 +38,23 @@ Future<bool> showInterstitial(BuildContext context) async {
 }
 
 //显示激励广告
-Future<bool> showRewarded(BuildContext context, {int gameMode}) {
+Future<bool> showRewarded(BuildContext context, String adPosition, {int gameMode}) {
   Completer<bool> completer = Completer();
 
   Provider.of<AdMobModel>(context, listen: false).logic.showRewardedComposeAd(
-      callback: RewardedCallback(
+      callback: RewardedCallback(adPosition,
         onNext: () {
           completer.complete(true);
-          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "complete"});
+          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "complete", 'adPosition': adPosition});
           StatisticalOneDayUtils.instance.addRewardCount();
           Provider.of<PetRewardedLevelModel>(context,listen: false).rewardedResetCount(gameMode);
         },
         onCancel: () {
-          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "close"});
+          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "close", 'adPosition': adPosition});
           completer.complete(false);
         },
         onNoAd: () {
-          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "noAd"});
+          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "noAd", 'adPosition': adPosition});
           showToast(S.of(context).ad_not_ready);
           completer.complete(false);
         },
@@ -64,11 +64,11 @@ Future<bool> showRewarded(BuildContext context, {int gameMode}) {
         },
         onShowReward: () {
           debugPrint("show Reward");
-          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "all"});
+          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "all", 'adPosition': adPosition});
         },
         onShowSuccess: (type) {
           debugPrint("onShowSuccess --> $type");
-          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "type" : type, "status" : "success"});
+          umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "type" : type, "status" : "success", 'adPosition': adPosition});
         }
       ));
 
