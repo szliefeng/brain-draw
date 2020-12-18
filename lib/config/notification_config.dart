@@ -2,6 +2,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/event/event_bus.dart';
 import 'package:bestBrain/model/event/home_event.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/notification/egg_split_notification/egg_split_notification.dart';
@@ -28,7 +29,7 @@ class NotificationConfig {
   NotificationConfig._internal();
 
   void showEggSplit(BuildContext context) {
-    showEggSplitNotification(context, umengKey: 'egg_split', image: R.assetsImagesIcNotificationEggSplit, level: 3);
+    showEggSplitNotification(context, umengKey: 'egg_split', image: R.assetsImagesIcNotificationEggSplit, level: petCompleteLevel - petLevelSplit);
   }
 
   void showPet(BuildContext context) {
