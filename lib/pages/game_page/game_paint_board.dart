@@ -23,7 +23,7 @@ class PaintBoard extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               _AnswerRangeBoxWidget(gameModel),
-              _AnswerImageWidget(gameModel),
+              _AnswerImage(gameModel: gameModel),
               Consumer<PaintBoardModel>(
                 builder: (context, model, child) => IgnorePointer(
                   ignoring: model.lock,
@@ -69,10 +69,37 @@ class _Painter extends CustomPainter {
   }
 }
 
-class _AnswerImageWidget extends StatefulWidget {
-  const _AnswerImageWidget(this.gameModel);
+class _AnswerImage extends StatelessWidget {
+  const _AnswerImage({this.gameModel});
 
   final GameModel gameModel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Selector<PaintBoardModel, int>(
+      selector: (_, model) => model.device,
+      builder: (_, device, child) => Consumer<GameDrawAnswerModel>(builder: (context, model, child) {
+        final paint = RepaintBoundary(
+          child: CustomPaint(
+            key: model.paintKey,
+            painter: _AnswerImagePaint(model, gameModel),
+          ),
+        );
+
+        if (gameModel.customsPass < 3 && gameModel.gameMode == normalMode && device == null) {
+          return _AnswerImageWidget(paint);
+        } else {
+          return paint;
+        }
+      }),
+    );
+  }
+}
+
+class _AnswerImageWidget extends StatefulWidget {
+  const _AnswerImageWidget(this.child);
+
+  final Widget child;
 
   @override
   __AnswerImageWidgetState createState() => __AnswerImageWidgetState();
@@ -84,28 +111,13 @@ class __AnswerImageWidgetState extends State<_AnswerImageWidget> with AnimationM
   @override
   void initState() {
     super.initState();
-    _opacity = 0.0.tweenTo(1.0).curved(Curves.easeInOutCirc).animate(controller);
+    _opacity = 1.0.tweenTo(0.0).curved(Curves.easeInOutCirc).animate(controller);
     controller.repeat(reverse: true, period: 1000.milliseconds);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<GameDrawAnswerModel>(
-      builder: (context, model, child) {
-        final paint = RepaintBoundary(
-          child: CustomPaint(
-            key: model.paintKey,
-            painter: _AnswerImagePaint(model, widget.gameModel),
-          ),
-        );
-
-        if (widget.gameModel.customsPass < 3 && widget.gameModel.gameMode == normalMode) {
-          return FadeTransition(opacity: _opacity, child: paint);
-        } else {
-          return paint;
-        }
-      },
-    );
+    return FadeTransition(opacity: _opacity, child: widget.child);
   }
 }
 

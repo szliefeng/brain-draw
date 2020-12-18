@@ -10,7 +10,7 @@ class GameHandTip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(
-      selector: (context, model) => model.customsPass == 0 && model.gameMode == normalMode && !model.isGameStatusCorrect,
+      selector: (context, model) => model.customsPass < 3 && model.gameMode == normalMode && !model.isGameStatusCorrect && !model.paintBoardModel.isPainting,
       builder: (context, isShow, child) => _GameHandTip(isShow: isShow),
     );
   }
@@ -24,20 +24,38 @@ class _GameHandTip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Visibility(
-      visible: isShow,
-      child: SafeArea(
-        child: AspectRatio(
-          aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
-          child: Container(
-            alignment: Alignment(0.8, 0.0),
-            child: DelayShowBox(
-              child: HandTipWidget(),
-              delay: Duration(milliseconds: 300),
+    final model = Provider.of<GameModel>(context, listen: false);
+    final alignment =_getAlignment(model.customsPass);
+
+    return IgnorePointer(
+      child: Visibility(
+        visible: isShow,
+        child: SafeArea(
+          child: AspectRatio(
+            aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
+            child: Container(
+              alignment: alignment,
+              child: DelayShowBox(
+                child: HandTipWidget(),
+                delay: Duration(milliseconds: 300),
+              ),
             ),
           ),
         ),
       ),
     );
   }
+
+  Alignment _getAlignment(int pass) {
+    var alignment = Alignment.center;
+    if (pass == 0) {
+        alignment = Alignment(0.8, -0.05);
+    } else if (pass == 1) {
+      alignment = Alignment(0.8, 0.0);
+    } else if (pass == 2) {
+      alignment = Alignment(0.8, 0.0);
+    }
+    return alignment;
+  }
+
 }

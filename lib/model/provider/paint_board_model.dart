@@ -48,6 +48,9 @@ class PaintBoardModel with ChangeNotifier {
 
   GamePenModel gamePenModel;
 
+  ///表示是否绘画过
+  bool isPainting = false;
+
   PaintBoardModel() {
     _init();
   }
@@ -125,6 +128,8 @@ class PaintBoardModel with ChangeNotifier {
     if (event.device != _device) return;
 
     if (_lock) return;
+
+    isPainting = true;
 
     Offset offset = event.localPosition;
 
@@ -378,6 +383,7 @@ class PaintBoardModel with ChangeNotifier {
   set lock(bool b) {
     if (b) {
       _device = null;
+      isPainting = false;
     }
     _lock = b;
     notifyListeners();

@@ -159,12 +159,12 @@ class _BrainDrawMainWidget extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           GameContainer(),
-          GameHandTip(),
           Selector<GameModel, bool>(
             selector: (context, model) => model.isGameStatusCorrect,
             builder: (context, isShow, child) => GameCongratulationsWidget(isShow),
           ),
           PaintBoard(),
+          GameHandTip(),
           operateWidget,
           Align(
             alignment: Alignment.bottomCenter,
