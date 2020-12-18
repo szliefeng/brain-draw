@@ -106,18 +106,25 @@ class _AnswerImageWidget extends StatefulWidget {
 }
 
 class __AnswerImageWidgetState extends State<_AnswerImageWidget> with AnimationMixin {
-  Animation<double> _opacity;
+  Animation<int> _opacity;
 
   @override
   void initState() {
     super.initState();
-    _opacity = 1.0.tweenTo(0.0).curved(Curves.easeInOutCirc).animate(controller);
-    controller.repeat(reverse: true, period: 1000.milliseconds);
+    _opacity = 0.tweenTo(1).curved(Curves.easeInOutCirc).animate(controller);
+    controller.repeat(reverse: true, period: 500.milliseconds);
   }
 
   @override
   Widget build(BuildContext context) {
-    return FadeTransition(opacity: _opacity, child: widget.child);
+    return AnimatedBuilder(
+      animation: _opacity,
+      builder: (_, child) => Opacity(
+        opacity: _opacity.value.toDouble(),
+        child: child,
+      ),
+      child: widget.child,
+    );
   }
 }
 
