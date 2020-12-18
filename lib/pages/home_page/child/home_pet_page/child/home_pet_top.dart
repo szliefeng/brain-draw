@@ -1,6 +1,7 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/pet_challenge_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
@@ -131,12 +132,22 @@ class _Christmas extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ClickScaleWidget(
-              onTap: () async{
+              onTap: () async {
+                var provider = StoryDbProvider();
+                var storyList = await provider.queryStoryList();
                 var selectLevel = gameStoryList.indexWhere((element) => element.title == christmasName);
-                var text = await TranslationHelper.translationTitle(context, gameStoryList[selectLevel].startTitle);
-                showTransitionAnim(context, [text], () {
+
+                var firstWhere = storyList?.firstWhere((element) => element.title == gameStoryList[selectLevel].title,
+                    orElse: () => null);
+
+                if (firstWhere == null || firstWhere.schedule == 0) {
+                  var text = await TranslationHelper.translationTitle(context, gameStoryList[selectLevel].startTitle);
+                  showTransitionAnim(context, [text], () {
+                    PageConfig.instance.startGamePage(context, selectLevel: selectLevel, gameMode: storyMode);
+                  });
+                } else {
                   PageConfig.instance.startGamePage(context, selectLevel: selectLevel, gameMode: storyMode);
-                });
+                }
               },
               scale: 0.9,
               width: 38.w,
