@@ -28,6 +28,7 @@ class HomePetPlayBtn extends StatelessWidget {
           fontSize: 28.sp,
           fontWeight: FontWeight.w900,
           strokeWidth: 3.w,
+          fontFamily: '',
         ),
       ),
     );

@@ -6,6 +6,7 @@ import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
+import 'package:bestBrain/dialog/need_guess_dialog.dart';
 import 'package:bestBrain/dialog/pet_challenge_dialog.dart';
 import 'package:bestBrain/dialog/pet_rewarded_level_dialog.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
@@ -314,6 +315,10 @@ class _TestPageState extends State<TestPage> {
                   RaisedButton(
                     onPressed: ()=> showShareDialog(context, gameProfileBean: gameNormalList[0]),
                     child: Text('showShareDialog'),
+                  ),
+                  RaisedButton(
+                    onPressed: ()=> showNeedGuessDialog(context),
+                    child: Text('showNeedGuessDialog'),
                   ),
                   RaisedButton(
                     onPressed: () async {

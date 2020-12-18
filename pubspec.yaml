@@ -134,10 +134,12 @@ flutter:
     - assets/images/reward_bag.png
     - assets/images/pet_challenge_dialog_finish.png
     - assets/images/game_setting_cartoon_on.png
+    - assets/images/game_answer_yellow_bg.png
     - assets/images/ic_notification_unlock_person_life.png
     - assets/images/sign_in_7_day_ban_bg.png
     - assets/images/ic_pet_hat_2.png
     - assets/images/home_center_top_bar_pen.png
+    - assets/images/need_guess_dialog_bg.png
     - assets/images/unlock_mode_notification_countdown.png
     - assets/images/ic_notification_remind_escape_from_the_castle.png
     - assets/images/brush_2.png
@@ -204,6 +206,7 @@ flutter:
     - assets/images/pet_challenge_title_bg.png
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
+    - assets/images/ic_btn_yellow_226.png
     - assets/images/game_add_hint.png
     - assets/images/scene_20.png
     - assets/images/christmas_guide_dialog_bg.png
@@ -408,6 +411,7 @@ flutter:
     - assets/images/home_setting.png
     - assets/images/level_list_lock.png
     - assets/images/game_light_num_pic.png
+    - assets/images/game_answer_black_bg.png
     - assets/images/game_more_than_bg.png
     - assets/images/scene_0.png
     - assets/images/game_top_bar_sister_progress.png

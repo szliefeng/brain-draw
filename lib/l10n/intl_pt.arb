@@ -205,5 +205,8 @@
   "challenge": "desafio",
   "petLevel": "Nível animal de estimação",
   "santaClausIsInTroubleHelpHim": "Papai Noel está com problemas, ajude-o !!!",
-  "petSpeak5": "Eu não gosto de ser um pato assado"
+  "petSpeak5": "Eu não gosto de ser um pato assado",
+  "nowYouNeedToGuessWhatToDraw": "Agora você precisa adivinhar o que desenhar!",
+  "noviceTips": "Dicas de principiante",
+  "painting": "pintura"
 }

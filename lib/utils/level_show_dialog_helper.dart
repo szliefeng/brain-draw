@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
-import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -16,6 +15,7 @@ import 'package:bestBrain/utils/in_app_review_help.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
+import 'package:bestBrain/dialog/need_guess_dialog.dart' as needGuessDialog;
 
 class LevelShowDialogHelper {
   ///教程遮罩层Key
@@ -76,8 +76,16 @@ class LevelShowDialogHelper {
   static void showDefaultRewardDialog(BuildContext context, int customsPass) async {
     if (customsPass == 2 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
       showRewardLightDialog(context,
-          count: Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum,isHideBag: true);
+          count: Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum, isHideBag: true);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
+    }
+  }
+
+  ///第6关显示
+  static void showNeedGuessDialog(BuildContext context, int customsPass) async {
+    if (customsPass == 5 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showNeedGuessDialog)) {
+      needGuessDialog.showNeedGuessDialog(context);
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showNeedGuessDialog);
     }
   }
 
@@ -90,7 +98,7 @@ class LevelShowDialogHelper {
     }
   }
 
-  static void level10showRatingDialog(int customPass){
+  static void level10showRatingDialog(int customPass) {
     if (customPass == 9) {
       debugPrint("show Rating");
       InAppReviewHelp.requestReview();

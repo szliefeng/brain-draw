@@ -29,6 +29,7 @@ class NormalLevelModel {
         _model.remoteConfigModel.configLevel(_model.context, _model.customsPass + 1);
       }
       LevelShowDialogHelper.showAnswerAreaDialog(_model.context, _model.customsPass);
+      LevelShowDialogHelper.showNeedGuessDialog(_model.context, _model.customsPass);
     });
   }
 

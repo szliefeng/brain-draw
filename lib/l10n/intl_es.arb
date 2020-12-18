@@ -205,5 +205,8 @@
   "challenge": "Desafío",
   "petLevel": "Nivel de mascota",
   "santaClausIsInTroubleHelpHim": "Santa está en problemas, ¡ayúdalo!",
-  "petSpeak5": "No me gusta ser pato asado"
+  "petSpeak5": "No me gusta ser pato asado",
+  "nowYouNeedToGuessWhatToDraw": "¡Ahora tienes que adivinar qué dibujar!",
+  "noviceTips": "Consejos para principiantes",
+  "painting": "pintura"
 }

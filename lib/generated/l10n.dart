@@ -2104,6 +2104,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Now you need to guess what to draw!`
+  String get nowYouNeedToGuessWhatToDraw {
+    return Intl.message(
+      'Now you need to guess what to draw!',
+      name: 'nowYouNeedToGuessWhatToDraw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Novice tips`
+  String get noviceTips {
+    return Intl.message(
+      'Novice tips',
+      name: 'noviceTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Painting`
+  String get painting {
+    return Intl.message(
+      'Painting',
+      name: 'painting',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

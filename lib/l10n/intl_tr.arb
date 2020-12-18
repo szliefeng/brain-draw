@@ -204,5 +204,8 @@
   "challenge": "meydan okuma",
   "petLevel": "Evcil hayvan seviyesi",
   "santaClausIsInTroubleHelpHim": "Noel Baba'nın başı dertte, ona yardım et !!!",
-  "petSpeak5": "Kızarmış ördek olmayı sevmiyorum"
+  "petSpeak5": "Kızarmış ördek olmayı sevmiyorum",
+  "nowYouNeedToGuessWhatToDraw": "Şimdi ne çizeceğinizi tahmin etmeniz gerekiyor!",
+  "noviceTips": "Acemi ipuçları",
+  "painting": "boyama"
 }

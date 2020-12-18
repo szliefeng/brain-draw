@@ -39,6 +39,8 @@ class R {
   static final String assetsImagesPetChallengeDialogFinish = 'assets/images/pet_challenge_dialog_finish.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_setting_cartoon_on.png)
   static final String assetsImagesGameSettingCartoonOn = 'assets/images/game_setting_cartoon_on.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_answer_yellow_bg.png)
+  static final String assetsImagesGameAnswerYellowBg = 'assets/images/game_answer_yellow_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_notification_unlock_person_life.png)
   static final String assetsImagesIcNotificationUnlockPersonLife = 'assets/images/ic_notification_unlock_person_life.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_day_ban_bg.png)
@@ -47,6 +49,8 @@ class R {
   static final String assetsImagesIcPetHat2 = 'assets/images/ic_pet_hat_2.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_center_top_bar_pen.png)
   static final String assetsImagesHomeCenterTopBarPen = 'assets/images/home_center_top_bar_pen.png';
+  /// ![](http://127.0.0.1:1060/assets/images/need_guess_dialog_bg.png)
+  static final String assetsImagesNeedGuessDialogBg = 'assets/images/need_guess_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/unlock_mode_notification_countdown.png)
   static final String assetsImagesUnlockModeNotificationCountdown = 'assets/images/unlock_mode_notification_countdown.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_notification_remind_escape_from_the_castle.png)
@@ -179,6 +183,8 @@ class R {
   static final String assetsImagesTutorialStoryNoBg = 'assets/images/tutorial_story_no_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_setting_music_off.png)
   static final String assetsImagesGameSettingMusicOff = 'assets/images/game_setting_music_off.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_btn_yellow_226.png)
+  static final String assetsImagesIcBtnYellow226 = 'assets/images/ic_btn_yellow_226.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_add_hint.png)
   static final String assetsImagesGameAddHint = 'assets/images/game_add_hint.png';
   /// ![](http://127.0.0.1:1060/assets/images/scene_20.png)
@@ -587,6 +593,8 @@ class R {
   static final String assetsImagesLevelListLock = 'assets/images/level_list_lock.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_light_num_pic.png)
   static final String assetsImagesGameLightNumPic = 'assets/images/game_light_num_pic.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_answer_black_bg.png)
+  static final String assetsImagesGameAnswerBlackBg = 'assets/images/game_answer_black_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_more_than_bg.png)
   static final String assetsImagesGameMoreThanBg = 'assets/images/game_more_than_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/scene_0.png)

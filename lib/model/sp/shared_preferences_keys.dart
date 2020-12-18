@@ -51,6 +51,8 @@ class SharedPreferencesKeys {
 
   static String showAnswerAreaTipDialog = "showAnswerAreaTipDialog";
 
+  static String showNeedGuessDialog = "showNeedGuessDialog";
+
   static String lightBulbCount = "lightBulbCount";
 
   static String brushName = "brushName";
