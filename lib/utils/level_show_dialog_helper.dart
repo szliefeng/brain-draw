@@ -72,11 +72,10 @@ class LevelShowDialogHelper {
     }
   }
 
-  ///第三关显示
-  static void showDefaultRewardDialog(BuildContext context, int customsPass) async {
-    if (customsPass == 2 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
-      showRewardLightDialog(context,
-          count: Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum, isHideBag: true);
+  static void showDefaultRewardDialog(BuildContext context) async {
+    var num = Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum;
+    if (num != 0 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
+      showRewardLightDialog(context, count: num, isHideBag: true);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
     }
   }

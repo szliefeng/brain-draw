@@ -1,5 +1,6 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_pet_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tip_anim.dart';
 import 'package:flutter/material.dart';
@@ -50,7 +51,7 @@ class _ClothesTip extends StatelessWidget {
           TextSpan(text: S.of(context).petUpgradeNoComplete, style: TextStyle(
               fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.black
           )),
-          TextSpan(text: S.of(context).afterLevels(6), style: TextStyle(
+          TextSpan(text: S.of(context).afterLevels(petCompleteLevel), style: TextStyle(
             fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.red,
           )),
         ],

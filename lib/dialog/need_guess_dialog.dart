@@ -6,6 +6,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
@@ -51,6 +52,7 @@ class _NeedGuessDialog extends StatelessWidget {
                       onTap: () {
                         umengEvent(name: 'click_need_guess_close');
                         Navigator.of(context).pop();
+                        LevelShowDialogHelper.showDefaultRewardDialog(context);
                       },
                       child: Padding(
                         padding: EdgeInsets.all(13.w),
@@ -78,6 +80,7 @@ class _NeedGuessDialog extends StatelessWidget {
               onTap: () async {
                 umengEvent(name: 'click_need_guess_ok');
                 Navigator.of(context).pop();
+                LevelShowDialogHelper.showDefaultRewardDialog(context);
               },
               child: Container(
                 width: 236.w,

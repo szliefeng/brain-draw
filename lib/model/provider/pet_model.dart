@@ -5,7 +5,7 @@ import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-const int petCompleteLevel = 6;
+const int petCompleteLevel = 7;
 const int petLevelSplit = 3;
 
 class PetModel with ChangeNotifier {

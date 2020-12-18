@@ -19,8 +19,6 @@ class NormalLevelModel {
     LevelShowDialogHelper.level1TrackEvent(_model.customsPass);
     //第一关
     LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer);
-    //第三关
-    LevelShowDialogHelper.showDefaultRewardDialog(_model.context, _model.customsPass);
     //奖励关卡送道具
     LevelShowDialogHelper.showRewardLevelListDialog(_model.context, _model.customsPass, _model.remoteConfigModel.rewardLevelList);
     Future.delayed(400.milliseconds, () {
