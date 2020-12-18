@@ -235,6 +235,8 @@ class R {
   static final String assetsImagesIcUpgradeScene = 'assets/images/ic_upgrade_scene.png';
   /// ![](http://127.0.0.1:1060/assets/images/prompt_store_bg.png)
   static final String assetsImagesPromptStoreBg = 'assets/images/prompt_store_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_answer_white_bg.png)
+  static final String assetsImagesGameAnswerWhiteBg = 'assets/images/game_answer_white_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_reward.png)
   static final String assetsImagesLevelListReward = 'assets/images/level_list_reward.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_internal_ad_tag.png)
@@ -293,6 +295,8 @@ class R {
   static final String assetsImagesImgAreaLimit = 'assets/images/img_area_limit.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_level_title_bg.png)
   static final String assetsImagesGameLevelTitleBg = 'assets/images/game_level_title_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_answer_light_bulb.png)
+  static final String assetsImagesGameAnswerLightBulb = 'assets/images/game_answer_light_bulb.png';
   /// ![](http://127.0.0.1:1060/assets/images/detective_restart.png)
   static final String assetsImagesDetectiveRestart = 'assets/images/detective_restart.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_clothes_2.png)

@@ -24,8 +24,7 @@ class _GameHandTip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final model = Provider.of<GameModel>(context, listen: false);
-    final alignment =_getAlignment(model.customsPass);
+    final alignment =_getAlignment(context.select<GameModel, int>((value) => value.customsPass));
 
     return IgnorePointer(
       child: Visibility(

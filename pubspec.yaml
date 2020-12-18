@@ -232,6 +232,7 @@ flutter:
     - assets/images/game_setting_vibration_off.png
     - assets/images/ic_upgrade_scene.png
     - assets/images/prompt_store_bg.png
+    - assets/images/game_answer_white_bg.png
     - assets/images/level_list_reward.png
     - assets/images/ic_internal_ad_tag.png
     - assets/images/game_light_num_bg.png
@@ -261,6 +262,7 @@ flutter:
     - assets/images/ic_notification_unlock_deserted_island.png
     - assets/images/img_area_limit.png
     - assets/images/game_level_title_bg.png
+    - assets/images/game_answer_light_bulb.png
     - assets/images/detective_restart.png
     - assets/images/ic_pet_clothes_2.png
     - assets/images/scene_15.png

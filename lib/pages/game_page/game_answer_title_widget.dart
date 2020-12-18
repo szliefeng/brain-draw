@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -7,6 +9,8 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
+import 'package:simple_animations/simple_animations.dart';
+import 'package:supercharged/supercharged.dart';
 
 class GameAnswerTitleWidget extends StatelessWidget {
   @override
@@ -22,23 +26,34 @@ class GameAnswerTitleWidget extends StatelessWidget {
           model.gameStatus != GameStatus.correct &&
           model.hintCount == 3,
       child: Container(
-        width: 323.w,
-        height: 77.w,
+        width: 292.w,
+        height: 44.w,
         margin: EdgeInsets.only(bottom: 110.w + bottomAdHeight),
         child: Stack(
-          fit: StackFit.expand,
           children: [
+            Align(
+              alignment: Alignment.centerRight,
+              child: Container(
+                height: 32.w,
+                width: 272.w,
+                alignment: Alignment(-0.1, 0.0),
+                decoration: BoxDecoration(
+                  color: Color(0xff28272B),
+                  borderRadius: BorderRadius.only(bottomRight: Radius.circular(16.w), topRight: Radius.circular(16.w)),
+                ),
+                child: _DrawAnswer(),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: _LightBulb(),
+            ),
             Align(
               alignment: Alignment.topLeft,
               child: Transform.translate(
-                offset: Offset(0.0, -17.w),
+                offset: Offset(12.w, -39.w),
                 child: _NoviceTips(),
               ),
-            ),
-            Container(
-              alignment: Alignment.center,
-              decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameAnswerYellowBg))),
-              child: _DrawAnswer(),
             ),
           ],
         ),
@@ -47,42 +62,62 @@ class GameAnswerTitleWidget extends StatelessWidget {
   }
 }
 
-class _NoviceTips extends StatelessWidget {
+class _NoviceTips extends StatefulWidget {
+  @override
+  __NoviceTipsState createState() => __NoviceTipsState();
+}
+
+class __NoviceTipsState extends State<_NoviceTips> with AnimationMixin {
+  Animation<double> _scale;
+
+  @override
+  void initState() {
+    super.initState();
+    _scale = 1.0.tweenTo(0.0).curved(Curves.easeIn).animate(controller);
+    Future.delayed(3.seconds, () {
+      controller.play(duration: 250.milliseconds);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return  Container(
-      width: 95.w,
-      height: 47.w,
-      alignment: Alignment(0.0, -0.5),
-      decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameAnswerBlackBg))),
-      child: Text(
-        S.of(context).noviceTips,
-        style: TextStyle(
-          fontSize: 14.sp,
-          fontWeight: FontWeight.bold,
-          color: Colors.white,
+    return ScaleTransition(
+      scale: _scale,
+      alignment: Alignment(-0.7, 1.0),
+      child: Container(
+        width: 112.w,
+        height: 45.w,
+        alignment: Alignment(0.0, -0.3),
+        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameAnswerWhiteBg))),
+        child: Text(
+          S.of(context).noviceTips,
+          style: TextStyle(
+            fontSize: 14.sp,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+          ),
         ),
       ),
     );
   }
 }
 
+class _LightBulb extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(R.assetsImagesGameAnswerLightBulb, width: 43.w, height: 44.w);
+  }
+}
 
 class _DrawAnswer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<GameDrawAnswerModel, String>(
-      builder: (_, answer, child) =>
-          Text(
-            '${S.of(context).painting}: $answer',
-            style: TextStyle(
-                color: Color(0xff28272B),
-                fontWeight: FontWeight.bold,
-                fontSize: 16.sp
-            ),
-          ),
+      builder: (_, answer, child) => Text(
+        '$answer',
+        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16.sp),
+      ),
       selector: (_, model) => model.translateAnswer,
     );
   }
 }
-
