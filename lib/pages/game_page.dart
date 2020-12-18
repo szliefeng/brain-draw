@@ -166,6 +166,10 @@ class _BrainDrawMainWidget extends StatelessWidget {
           ),
           PaintBoard(),
           operateWidget,
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: GameAnswerTitleWidget(),
+          ),
           Positioned(
             bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
             left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,
@@ -192,10 +196,6 @@ class _BrainDrawMainWidget extends StatelessWidget {
                 child: isShowLabel ? GameRewardLabelWidget() : SizedBox.shrink(),
               ),
             ),
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: GameAnswerTitleWidget(),
           ),
           if (TEST_DETECT)
             Align(

@@ -6,6 +6,7 @@ import 'package:bestBrain/utils/image_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui' as ui;
+import 'package:supercharged/supercharged.dart';
 
 import 'package:path_drawing/path_drawing.dart';
 
@@ -55,13 +56,15 @@ class GameDrawAnswerModel extends ChangeNotifier {
   void loadRangeBoxImage(GameProfileBean gameProfileBean, BuildContext context) {
     rangeBoxPath = parseSvgPathData(pathRangeBox);
     _initParagraph(gameProfileBean, context);
+    tipAnswerImage?.dispose();
+    tipAnswerImage = null;
     //加载答案
-    loadTipAnswer(gameProfileBean);
+    Future.delayed(250.milliseconds, (){
+      loadTipAnswer(gameProfileBean);
+    });
   }
 
   Future loadTipAnswer(GameProfileBean gameProfileBean) async {
-    tipAnswerImage?.dispose();
-    tipAnswerImage = null;
     tipAnswerImage = await ImageUtils.getImageAsset(gameProfileBean.tipAnswer);
     notifyListeners();
   }
