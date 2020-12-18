@@ -144,7 +144,7 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   ///重置[hideLevelTitle] 为false
-  void resetHideLevelTitle(int level,int time,{bool isRefresh = false}){
+  void resetHideLevelTitle({bool isRefresh = false}){
     hideLevelTitle = false;
     _hideLevelTitleTimer?.cancel();
     if(isRefresh){

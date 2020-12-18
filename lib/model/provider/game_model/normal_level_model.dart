@@ -29,7 +29,7 @@ class NormalLevelModel {
         _model.remoteConfigModel.configLevel(_model.context, _model.customsPass + 1);
       }
       LevelShowDialogHelper.showAnswerAreaDialog(_model.context, _model.customsPass);
-      LevelShowDialogHelper.showNeedGuessDialog(_model.context, _model.customsPass);
+      LevelShowDialogHelper.showNeedGuessDialog(_model.context, _model.customsPass, onCloseDialog: ()=> _model.gameLevelTitleModel.resetHideLevelTitle(isRefresh: true));
     });
   }
 
@@ -92,7 +92,7 @@ class NormalLevelModel {
 
   void _refusedEnterStory() {
     if(_model != null){
-      _model.gameLevelTitleModel.resetHideLevelTitle(_model.customsPass, _model.remoteConfigModel.timeLaterHideLevelTitle,isRefresh: true);
+      _model.gameLevelTitleModel.resetHideLevelTitle(isRefresh: true);
     }
   }
 
