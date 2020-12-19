@@ -64,7 +64,7 @@ class SignInModel extends ChangeNotifier {
       notifyListeners();
       Provider.of<PlayerModel>(context, listen: false)
           .logic
-          .add(light: signList[index].awardNum, coin: signList[index].coin ?? 0);
+          .add(light: signList[index].awardNum, coin: signList[index].coin ?? 0, method: '签到');
 
       await showRewardSuccessDialog(context, light: signList[index].awardNum, coin: signList[index].coin);
       Navigator.pop(context);

@@ -31,7 +31,7 @@ class GameLikeModel with ChangeNotifier {
 
     AdjustHelper.setOnlyOnceSp('like_$umTag');
     umengEvent(name: 'click_like_level', map: {'level': '$umTag', 'isLike': '$isLike'});
-    Provider.of<PlayerModel>(context, listen: false).logic.addCoin(1);
+    Provider.of<PlayerModel>(context, listen: false).logic.addCoin(1, method: '点赞');
     _showCoinTip();
   }
 

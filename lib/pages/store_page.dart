@@ -159,7 +159,7 @@ class StoreWidget extends StatelessWidget {
                 if (bool) {
                   umengEvent(name: "click_store_tip_1", label: "gameMode:${gameMode}");
                   FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
-                  Provider.of<PlayerModel>(context, listen: false).logic.addLight(1);
+                  Provider.of<PlayerModel>(context, listen: false).logic.addLight(1, method: '商店观看激励广告');
                   showRewardSuccessDialog(context, light: 1, type: TYPE_STORE);
                 }
               },

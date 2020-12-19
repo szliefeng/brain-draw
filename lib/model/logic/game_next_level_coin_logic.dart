@@ -44,7 +44,7 @@ class GameNextLevelCoinLogic {
   }
 
   void rewardCoin() {
-    _model.playerModel.logic.addCoin(_model.coin);
+    _model.playerModel.logic.addCoin(_model.coin, method: '过关时奖励');
   }
 
   void onAd({int gameMode}) async {
@@ -57,7 +57,7 @@ class GameNextLevelCoinLogic {
       debugPrint("result");
       umengEvent(name: 'game_next_level_coin_ad_complete', map: {'scale': '${_model.scale}', 'mode': 'gameMode: $gameMode'});
 
-      _model.playerModel.logic.addCoin(_model.coin * (_model.scale - 1));
+      _model.playerModel.logic.addCoin(_model.coin * (_model.scale - 1), method: '游戏过关时翻倍奖励');
 
       _model.showAdButton = false;
       _model.coin *= _model.scale;

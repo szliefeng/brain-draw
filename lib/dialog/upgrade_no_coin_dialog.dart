@@ -170,7 +170,7 @@ class _RewardedButton extends StatelessWidget {
             if (bool) {
               Provider.of<PlayerModel>(context, listen: false)
                   .logic
-                  .add(coin: 20);
+                  .addCoin(20, method: '宠物界面没有金币观看激励广告获得奖励');
               Navigator.of(context).pop();
               await showRewardSuccessDialog(context, coin: 20);
             }else {

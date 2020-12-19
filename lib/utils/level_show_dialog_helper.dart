@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -76,6 +77,7 @@ class LevelShowDialogHelper {
     var num = Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum;
     if (num != 0 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
       showRewardLightDialog(context, count: num, isHideBag: true);
+      umengEvent(name: 'game_add_light', map: {'light': '$num', 'lightLeft': '${Provider.of<PlayerModel>(context, listen: false).light}', 'method': '默认的道具奖励'});
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
     }
   }
@@ -91,8 +93,9 @@ class LevelShowDialogHelper {
   ///有奖励的关卡
   static void showRewardLevelListDialog(BuildContext context, int customsPass, List<String> levelList) async {
     if (levelList.contains("${customsPass + 1}") && !await AdjustHelper.onlyOnceSp("reward_level_${customsPass + 1}")) {
-      showRewardLightDialog(context,
-          count: Provider.of<RemoteConfigModel>(context, listen: false).levelRewardedNum, isHideBag: true);
+      final num = Provider.of<RemoteConfigModel>(context, listen: false).levelRewardedNum;
+      showRewardLightDialog(context, count: num, isHideBag: true);
+      umengEvent(name: 'game_add_light', map: {'light': '$num', 'lightLeft': '${Provider.of<PlayerModel>(context, listen: false).light}', 'method': '有奖励的关卡奖励'});
       AdjustHelper.setOnlyOnceSp("reward_level_${customsPass + 1}");
     }
   }

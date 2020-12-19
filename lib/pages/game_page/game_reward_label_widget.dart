@@ -43,7 +43,7 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
           var bool = await showRewarded(context, '道具_游戏右侧边栏激励广告奖励灯泡', gameMode: Provider.of<GameModel>(context, listen: false).gameMode);
           if (bool) {
             umengEvent(name: "get_reward_label");
-            Provider.of<PlayerModel>(context, listen: false).logic.addLight(model.rewardCount);
+            Provider.of<PlayerModel>(context, listen: false).logic.addLight(model.rewardCount, method: '右上角弹出激励广告标签奖励');
             model.cancel();
           }
         },

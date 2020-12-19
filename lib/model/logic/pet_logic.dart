@@ -110,7 +110,7 @@ class PetLogic {
   Future<bool> onUpgradeDecoration({VoidCallback onSuccess, VoidCallback onNoCoin}) async {
     if (_model.isDecorationMax) return null;
 
-    if (_model.playerModel.logic.useCoin(_model.nextUpgradeDecoration.coin)) {
+    if (_model.playerModel.logic.useCoin(_model.nextUpgradeDecoration.coin, method: '宠物装扮升级')) {
       //升级成功
       _model.decorationLevel++;
       getDecoration();

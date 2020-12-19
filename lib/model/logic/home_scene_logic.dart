@@ -67,7 +67,7 @@ class HomeSceneLogic {
   Future<bool> onUpgrade() async {
     if (_model.isMax) return null;
 
-    if (_model.playerModel.logic.useCoin(_model.upgradeScene.coin)) {
+    if (_model.playerModel.logic.useCoin(_model.upgradeScene.coin, method: '宠物场景升级')) {
       //升级成功
       _level++;
       getScene();

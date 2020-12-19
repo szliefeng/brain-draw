@@ -170,3 +170,11 @@ click_pet_rewarded_level_close,点击鸭鸭激励弹窗的关闭事件,0
 show_pet_guide,显示宠物界面的引导,0
 
 click_home_pet_challenge,点击首页每日挑战,0
+click_like_level,点赞事件,0
+click_need_guess_close,点击需要思考弹窗的关闭按钮,0
+click_need_guess_ok,点击需要思考弹窗的OK按钮,0
+game_add_coin,游戏中获得金币,0
+game_cost_coin,游戏中消耗金币,0
+game_add_light,游戏中获得道具,0
+game_cost_light,游戏中消耗道具,0
+
