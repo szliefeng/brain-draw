@@ -1,0 +1,123 @@
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/lock_mode_model.dart';
+import 'package:bestBrain/notification/base_notification.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
+import 'package:provider/provider.dart';
+
+void showPetBornNotification(
+    BuildContext context, {
+      @required String umengKey,
+      Map<String, String> umengMap,
+      @required String bgImage,
+      @required String name,
+      @required OnTapNotification onTapNotification,
+      Duration duration = const Duration(seconds: 5),
+    }) {
+  showNotification(
+    context,
+    umengKey: umengKey,
+    umengMap: umengMap,
+    onTapChildList: [_Yes(), _No()],
+    builder: (_, onTapChildList, time) => PetBornNotification(
+      tapChildList: onTapChildList,
+      bgImage: bgImage,
+      name: name,
+    ),
+    onTapNotification: onTapNotification,
+    duration: duration,
+  );
+}
+
+class PetBornNotification extends StatelessWidget {
+  final List<Widget> tapChildList;
+  final String bgImage;
+  final String name;
+
+  PetBornNotification({
+    @required this.tapChildList,
+    @required this.bgImage,
+    @required this.name,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Material(
+        type: MaterialType.transparency,
+        child: Container(
+          width: 360.w,
+          height: 119.w,
+          decoration: BoxDecoration(
+            image: DecorationImage(image: AssetImage(bgImage)),
+          ),
+          padding: EdgeInsets.only(left: 120.w, right: 30.w, top: 17.w, bottom: 13.5),
+          child: Column(
+            children: <Widget>[
+              Expanded(
+                child: Container(
+                  alignment: Alignment.center,
+                  child: RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(text: name),
+                      ],
+                      style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold, height: 1.5),
+                    ),
+                  ),
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: <Widget>[
+                  SizedBox(width: 10.w),
+                  tapChildList[0],
+                  SizedBox(width: 6.w),
+                  tapChildList[1],
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Yes extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 77.w,
+      height: 32.w,
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage(R.assetsImagesIcNotificationYes)),
+      ),
+      alignment: Alignment.center,
+      child: StrokeTextWidget(
+        text: S.of(context).yes,
+        fontSize: 14.sp,
+      ),
+    );
+  }
+}
+
+class _No extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 77.w,
+      height: 32.w,
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage(R.assetsImagesIcNotificationNo)),
+      ),
+      alignment: Alignment.center,
+      child: StrokeTextWidget(
+        text: S.of(context).no,
+        fontSize: 14.sp,
+      ),
+    );
+  }
+}

@@ -7,6 +7,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/notification/egg_split_notification/egg_split_notification.dart';
 import 'package:bestBrain/notification/normal_notification/normal_notification.dart';
+import 'package:bestBrain/notification/pet_born_notification/pet_born_notification.dart';
 import 'package:bestBrain/notification/unlock_mode_notification/unlock_mode_notification.dart';
 import 'package:bestBrain/notification/unlock_remind_notification/unlock_remind_notification.dart';
 import 'package:bestBrain/r.dart';
@@ -40,6 +41,22 @@ class NotificationConfig {
       image: R.assetsImagesIcNotificationPet,
       text: S.of(context).notification_pets,
       onTapNotification: (ctx, index) => PageConfig.instance.popToHomePet(ctx),
+    );
+  }
+
+  void showPetBrokenNotification(BuildContext context, {VoidCallback onNext}) {
+    showPetBornNotification(
+      context,
+      umengKey: 'pet_upgrade_complete',
+      bgImage: R.assetsImagesIcNotificationPetBrokenBg,
+      name: 'Your pet duck is born, go and see',
+      onTapNotification: (ctx, index) {
+        if (index == 0) {
+          PageConfig.instance.popToHomePet(context);
+        } else if (index == 1) {
+          onNext?.call();
+        }
+      },
     );
   }
 

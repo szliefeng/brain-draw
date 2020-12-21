@@ -321,6 +321,10 @@ class _TestPageState extends State<TestPage> {
                     child: Text('showNeedGuessDialog'),
                   ),
                   RaisedButton(
+                    onPressed: ()=> NotificationConfig.instance.showPetBrokenNotification(context),
+                    child: Text('showPetBrokenNotification'),
+                  ),
+                  RaisedButton(
                     onPressed: () async {
                       var sp = await SpUtil.instance;
                       await sp.putInt(SharedPreferencesKeys.sceneLevel, 0);

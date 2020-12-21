@@ -154,7 +154,7 @@ class PetLogic {
       _model.isComplete = true;
       _model.refresh();
 
-      await showEggBrokenDialog(_model.context);
+      NotificationConfig.instance.showPetBrokenNotification(_model.context);
 
       _model.globalModel.logic.updatePetComplete(_model.isComplete);
     }

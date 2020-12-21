@@ -380,6 +380,7 @@ flutter:
     - assets/images/ic_go_now_bg.png
     - assets/images/ic_notification_remind_person_life.png
     - assets/images/scene_7.png
+    - assets/images/ic_notification_pet_broken_bg.png
     - assets/images/ic_pet_hat_8.png
     - assets/images/sign_in_success_return.png
     - assets/images/correct_wrong_location.png
