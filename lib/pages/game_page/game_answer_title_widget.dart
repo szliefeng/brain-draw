@@ -6,6 +6,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
@@ -208,7 +209,9 @@ class __NeedGuessTipState extends State<_NeedGuessTip> {
 
       if(time >= 8) {
         _timer?.cancel();
-        Provider.of<GameDrawTipModel>(context, listen: false).hideNeedGuess();
+        Provider.of<GameDrawTipModel>(context, listen: false).hideNeedGuess(onHide: (){
+          Provider.of<GameLevelTitleModel>(context, listen: false).resetHideLevelTitle(isRefresh: true);
+        });
       }
       setState(() {});
     });
@@ -232,7 +235,7 @@ class __NeedGuessTipState extends State<_NeedGuessTip> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-           'Now you need to guess what to draw!',
+            S.of(context).nowYouNeedToGuessWhatToDraw,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 13.sp,
@@ -245,7 +248,9 @@ class __NeedGuessTipState extends State<_NeedGuessTip> {
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
             onTap: () {
-              Provider.of<GameDrawTipModel>(context, listen: false).hideNeedGuess();
+              Provider.of<GameDrawTipModel>(context, listen: false).hideNeedGuess(onHide: () {
+                Provider.of<GameLevelTitleModel>(context, listen: false).resetHideLevelTitle(isRefresh: true);
+              });
             },
             child: Container(
               width: 77.w,

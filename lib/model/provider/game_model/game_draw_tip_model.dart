@@ -38,8 +38,9 @@ class GameDrawTipModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void hideNeedGuess() {
+  void hideNeedGuess({VoidCallback onHide}) {
     isShowNeedGuess = false;
+    onHide?.call();
     notifyListeners();
   }
 

@@ -2134,6 +2134,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Your pet duck is born, go and see`
+  String get yourPetDuckIsBornGoAndSee {
+    return Intl.message(
+      'Your pet duck is born, go and see',
+      name: 'yourPetDuckIsBornGoAndSee',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

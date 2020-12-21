@@ -49,7 +49,7 @@ const Map<int,String> levelPlayerData = {
 };
 
 ///设置8s后隐藏
-const int delayHideLevelTime = 8;
+const int delayHideLevelTime = 9;
 
 ///计时模式为60s + 1s的缓冲
 const int gameTimingTime = 61;

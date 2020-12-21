@@ -52,11 +52,11 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
+    Provider.of<PetModel>(context, listen: false).setContext(context);
     Provider.of<PayModel>(context, listen: false).setContext(context);
     Provider.of<AdMobModel>(context, listen: false).setContext(context);
     Provider.of<AdModel>(context, listen: false).setContext(context);
     Provider.of<HomeModel>(context, listen: false).setContext(context);
-    Provider.of<PetModel>(context, listen: false).setContext(context);
     Provider.of<SettingsToolModel>(context, listen: false).setContext(context);
     Provider.of<LockModeModel>(context, listen: false).setContext(context);
     Provider.of<HomeSceneModel>(context, listen: false).setContext(context);

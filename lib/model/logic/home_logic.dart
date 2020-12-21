@@ -48,6 +48,7 @@ class HomeLogic {
       switch (event.id) {
         case EVENT_HOME_PET_EDIT:
           _model.page = PAGE_PET;
+          _model.homePetModel.logic.showPetBroken();
           _model.refresh();
           break;
         case EVENT_HOME_PET_EDIT_EGG_ROTATE:
@@ -96,6 +97,8 @@ class HomeLogic {
     if(await checkFirstEnterApp()) return;
 
     if (await showStoryTutorial()) return;
+
+    if (await _model.homePetModel.logic.showPetBroken()) return;
 
     if (await showHomeTutorial()) return;
 
@@ -286,9 +289,12 @@ class HomeLogic {
     if (!test) {
       var storyTutorial = sp.getBool(SharedPreferencesKeys.storyTutorial) ?? false;
       var customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-      if (storyTutorial || customsPass <= 8 || !isRelease) return false;
+      if (storyTutorial || customsPass <= 8 || !isRelease) {
+        await _model.homePetModel.logic.showPetBroken();
 
-      umengEvent(name: 'show_story_tutorial');
+        umengEvent(name: 'show_story_tutorial');
+        return false;
+      }
     }
 
     //显示教程的时候 先强制切到主线页面

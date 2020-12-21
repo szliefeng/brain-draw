@@ -266,6 +266,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("Вы готовы помочь утке?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Неправильный ответ!"),
     "yes" : MessageLookupByLibrary.simpleMessage("да"),
-    "youBeatLabelOfPeople" : m20
+    "youBeatLabelOfPeople" : m20,
+    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Твоя домашняя утка родилась, пойди и посмотри")
   };
 }

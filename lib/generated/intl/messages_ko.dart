@@ -272,6 +272,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("오리를 도울 의향이 있습니까?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("답이 잘못되었습니다!"),
     "yes" : MessageLookupByLibrary.simpleMessage("예"),
-    "youBeatLabelOfPeople" : m20
+    "youBeatLabelOfPeople" : m20,
+    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("당신의 애완용 오리가 태어났습니다.")
   };
 }

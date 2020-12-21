@@ -16,6 +16,11 @@ class PetEggBrokenAnim extends StatelessWidget {
         alignment: Alignment.bottomCenter,
         shouldClip: false,
         antialias: false,
+        callback: (name) {
+          if (name == '1') {
+            Navigator.of(context).pop();
+          }
+        },
       ),
     );
   }

@@ -121,4 +121,6 @@ class SharedPreferencesKeys {
 
   static String showBannerCount = 'showBannerCount';
 
+  static String showPetBroken = 'showPetBroken';
+
 }

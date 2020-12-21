@@ -2,7 +2,6 @@ import 'package:bestBrain/dialog/base_dialog.dart';
 import 'package:bestBrain/dialog/show_anim_dialog.dart';
 import 'package:flutter/material.dart';
 
-import 'child/pet_egg_bottom.dart';
 import 'child/pet_egg_broken_anim.dart';
 
 Future showEggBrokenDialog(BuildContext context) {
@@ -24,7 +23,6 @@ class _EggBrokenDialog extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 PetEggBrokenAnim(),
-                PetEggBottom(),
               ],
             ),
           ),

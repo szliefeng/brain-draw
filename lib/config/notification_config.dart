@@ -49,7 +49,7 @@ class NotificationConfig {
       context,
       umengKey: 'pet_upgrade_complete',
       bgImage: R.assetsImagesIcNotificationPetBrokenBg,
-      name: 'Your pet duck is born, go and see',
+      name: S.of(context).yourPetDuckIsBornGoAndSee,
       onTapNotification: (ctx, index) {
         if (index == 0) {
           PageConfig.instance.popToHomePet(context);

@@ -79,6 +79,15 @@ class PetLogic {
 
     _model.isComplete = _model.level >= petCompleteLevel;
     _model.globalModel.logic.updatePetComplete(_model.isComplete);
+
+    await _setPetBroken();
+  }
+
+  Future<bool> _setPetBroken() async{
+    var spUtil = await SpUtil.instance;
+    if (_model.isComplete == true && spUtil.getBool(SharedPreferencesKeys.showPetBroken) != true) {
+      spUtil.putBool(SharedPreferencesKeys.showPetBroken, true);
+    }
   }
 
   Future getDecorationLevel() async {
