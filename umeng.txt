@@ -177,4 +177,5 @@ game_add_coin,游戏中获得金币,0
 game_cost_coin,游戏中消耗金币,0
 game_add_light,游戏中获得道具,0
 game_cost_light,游戏中消耗道具,0
+pet_clothes_upgrade_success,宠物装扮升级,0
 
