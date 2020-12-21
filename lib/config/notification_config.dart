@@ -10,6 +10,7 @@ import 'package:bestBrain/notification/normal_notification/normal_notification.d
 import 'package:bestBrain/notification/unlock_mode_notification/unlock_mode_notification.dart';
 import 'package:bestBrain/notification/unlock_remind_notification/unlock_remind_notification.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:flutter/cupertino.dart';
 
 class NotificationConfig {
@@ -94,6 +95,7 @@ class NotificationConfig {
   }
 
   void showUnlockRescuePrincess(BuildContext context, {VoidCallback onNext}) {
+    BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10000, accessoryName: "救公主");
     showUnlockModeNotification(
       context,
       umengKey: 'unlock_rescue_princess',
@@ -118,6 +120,7 @@ class NotificationConfig {
   }
 
   void showUnlockHelpLitterSister(BuildContext context, {VoidCallback onNext}) {
+    BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10001, accessoryName: "帮帮小姐姐");
     showUnlockModeNotification(
       context,
       umengKey: 'unlock_help_litter_sister',
@@ -142,6 +145,7 @@ class NotificationConfig {
   }
 
   void showUnlockDesertedIsland(BuildContext context, {VoidCallback onNext}) {
+    BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10002, accessoryName: "荒岛求生");
     showUnlockModeNotification(
       context,
       umengKey: 'survival_on_a_Deserted_Island',
@@ -166,6 +170,7 @@ class NotificationConfig {
   }
 
   void showUnlockPersonLife(BuildContext context, {VoidCallback onNext}) {
+    BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10003, accessoryName: "人的一生");
     showUnlockModeNotification(
       context,
       umengKey: 'unlock_person_life',
@@ -190,6 +195,7 @@ class NotificationConfig {
   }
 
   void showUnlockEscapeFromTheCastle(BuildContext context, {VoidCallback onNext}) {
+    BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10004, accessoryName: "逃出荒岛");
     showUnlockModeNotification(
       context,
       umengKey: 'unlock_escape_from_the_castle',

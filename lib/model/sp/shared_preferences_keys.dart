@@ -115,4 +115,10 @@ class SharedPreferencesKeys {
 
   static String petDecorationLevel = 'petDecorationLevel';
 
+  static String showInterstitialCount = 'showInterstitialCount';
+
+  static String showRewardedCount = 'showRewardedCount';
+
+  static String showBannerCount = 'showBannerCount';
+
 }

@@ -13,6 +13,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
+import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flutter/material.dart';
@@ -73,11 +74,8 @@ class GameHelper {
       if (pass == defaultPasss) {
         sp.putInt(key, customsPass);
         GameHelper.restoreLightBulbCount();
+        BuriedPointUtils.instance.gtPlayLevelUp(customsPass);
       }
-    } else {
-      customsPass = defaultPasss + 1;
-      sp.putInt(key, customsPass);
-      GameHelper.restoreLightBulbCount();
     }
 
     //关卡打点

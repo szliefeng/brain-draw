@@ -21,6 +21,7 @@ import 'package:bestBrain/pages/home_page/child/home_tutorial_step2.dart';
 import 'package:bestBrain/pages/home_page/child/home_tutorial_step3.dart';
 import 'package:bestBrain/pages/home_page/child/story_tutorial.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/open_scroll_tutorial/open_scroll_tutorial.dart';
@@ -231,6 +232,7 @@ class HomeLogic {
       TargetFocus(
         keyTarget: _model.petTabKey,
         fullScreenTap: true,
+        identify: 1,
         contents: [
           ContentTarget(child: HomeTutorialStep1()),
         ],
@@ -253,11 +255,17 @@ class HomeLogic {
         ],
       ),
     ], clickTarget: (target) {
+      if(target.identify == 1) {
+        BuriedPointUtils.instance.gtGuide(1, "您的宠物会在这里孵化！");
+      }
       if (target.identify == 2) {
         onChangePage(PAGE_MAIN_LINE);
-        // _model.homeMainLineListModel.logic.updatePage(0);
+        BuriedPointUtils.instance.gtGuide(2, "可以玩二种不同的游戏");
       }
-      if (target.identify == 3) PageConfig.instance.startNormalGamePage(_model.context);
+      if (target.identify == 3) {
+        PageConfig.instance.startNormalGamePage(_model.context);
+        BuriedPointUtils.instance.gtGuide(3, "现在就加入游戏吧！");
+      }
     }, finish: () async {
       umengEvent(name: 'home_tutorial_complete');
       sp.putBool(SharedPreferencesKeys.homeTutorial, true);

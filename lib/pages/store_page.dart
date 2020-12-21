@@ -291,7 +291,7 @@ class _StoreItem extends StatelessWidget {
                 child: isReward
                     ? StrokeTextWidget(
                         text: buyText,
-                        fontSize: 20.sp_1_5,
+                        fontSize: 18.sp_1_5,
                         fontWeight: getFontWeight(context),
                         fontFamily: 'baloob',
                         strokeWidth: 2.tws_1_5,
@@ -360,7 +360,7 @@ class _RemoveAdItem extends StatelessWidget {
                 alignment: Alignment.center,
                 child: StrokeTextWidget(
                   text: buyText,
-                  fontSize: 20.sp_1_5,
+                  fontSize: 18.sp_1_5,
                   fontWeight: getFontWeight(context),
                   fontFamily: 'baloob',
                   strokeWidth: 2.tws_1_5,

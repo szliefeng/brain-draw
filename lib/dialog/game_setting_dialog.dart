@@ -11,6 +11,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -83,7 +84,10 @@ class _GameSettingDialog extends StatelessWidget {
                 Expanded(
                   flex: 3,
                   child: Center(
-                    child: _ExitGame(exitGameCall: exitGameCall),
+                    child: AdShowPointWidget(
+                        adType: '插屏',
+                        adPosition: '内容_游戏返回弹框退出',
+                        child: _ExitGame(exitGameCall: exitGameCall)),
                   ),
                 ),
                 SizedBox(height: 16.w),

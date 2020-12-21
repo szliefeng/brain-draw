@@ -2,7 +2,7 @@ import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:bestBrain/utils/special_buried_point_utils.dart';
 
 class PlayerLogic {
   PlayerModel _model;
@@ -20,7 +20,7 @@ class PlayerLogic {
   }
 
   void addCoin(int coin, {String method = ''}) async {
-    umengEvent(name: 'game_add_coin', map: {'coin' : '$coin', 'coinLeft' : '${_model.coin}', 'method' : method});
+    BuriedPointUtils.instance.gtGetCoins(method, coin, _model.coin);
 
     _model.coin += coin;
     _model.refresh();
@@ -31,7 +31,7 @@ class PlayerLogic {
   bool useCoin(int coin, {String method = ''}) {
     if (_model.coin < coin) return false;
 
-    umengEvent(name: 'game_cost_coin', map: {'coin' : '$coin', 'coinLeft' : '${_model.coin}', 'method' : method});
+    BuriedPointUtils.instance.gtCostCoins(method, coin, _model.coin);
 
     _model.coin -= coin;
     _model.refresh();
@@ -42,7 +42,7 @@ class PlayerLogic {
 
   void addLight(int light, {String method}) {
     if (method != null) {
-      umengEvent(name: 'game_add_light', map: {'light': '$light', 'lightLeft': '${_model.light}', 'method': method});
+      BuriedPointUtils.instance.gtGetItem(method, light, _model.light);
     }
 
     _model.light += light;
@@ -53,7 +53,7 @@ class PlayerLogic {
 
   bool useLight(int light, {String method = ''}) {
     if (_model.light < light) return false;
-    umengEvent(name: 'game_cost_light', map: {'light' : '$light', 'lightLeft' : '${_model.light}', 'method' : method});
+    BuriedPointUtils.instance.gtCostItem(method, light, _model.light);
 
     _model.light -= light;
     _model.refresh();
@@ -66,14 +66,14 @@ class PlayerLogic {
     if (light <= 0 && coin <= 0) return;
 
     if (light > 0) {
-      umengEvent(name: 'game_add_light', map: {'light' : '$light', 'lightLeft' : '${_model.light}', 'method' : method});
+      BuriedPointUtils.instance.gtGetItem(method, light, _model.light);
 
       _model.light += light;
       _saveLight();
     }
 
     if (coin > 0) {
-      umengEvent(name: 'game_add_coin', map: {'coin' : '$coin', 'coinLeft' : '${_model.coin}', 'method' : method});
+      BuriedPointUtils.instance.gtGetCoins(method, coin, _model.coin);
 
       _model.coin += coin;
       _saveCoin();

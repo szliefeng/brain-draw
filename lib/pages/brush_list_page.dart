@@ -6,6 +6,7 @@ import 'package:bestBrain/model/bean/brush_bean.dart';
 import 'package:bestBrain/model/provider/brush_list_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/common_top_bar.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -171,29 +172,33 @@ class _PageViewBottomWidget extends StatelessWidget {
 class _BrushBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
-      onTap: () {
-        Provider.of<BrushListModel>(context, listen: false).clickItem(context);
-      },
-      child: Container(
-        width: 220.w,
-        height: 85.w,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: _BottomBg(),
-            ),
-            Align(
-              alignment: Alignment.topCenter,
-              child: Transform.translate(
-                  offset: Offset(0.0, -20.w),
-                  child: _BottomVideo()),
-            )
-          ],
+    return AdShowPointWidget(
+      adType: '激励',
+      adPosition: '物品_笔刷解锁',
+      child: InkWell(
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        onTap: () {
+          Provider.of<BrushListModel>(context, listen: false).clickItem(context);
+        },
+        child: Container(
+          width: 220.w,
+          height: 85.w,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: _BottomBg(),
+              ),
+              Align(
+                alignment: Alignment.topCenter,
+                child: Transform.translate(
+                    offset: Offset(0.0, -20.w),
+                    child: _BottomVideo()),
+              )
+            ],
+          ),
         ),
       ),
     );

@@ -10,6 +10,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
@@ -87,52 +88,56 @@ class __PromptDialogState extends State<_PromptDialog> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        InkWell(
-                          onTap: () async {
-                            FeedbackUtil.click();
-                            var bool = await showRewarded(context, '道具_游戏中道具不足弹框观看激励广告获得灯泡道具', gameMode: widget.gameMode);
-                            debugPrint("bool showRewarded -> $bool");
-                            if (bool) {
-                              umengEvent(name: "click_prompt_reward", label: "gameMode: ${widget.gameMode}");
-                              Navigator.of(context).pop(bool);
-                            }
-                          },
-                          child: Selector<AdMobModel, bool>(
-                            selector: (context, model) => model.isRewarded,
-                            builder: (context, isRewarded, child) => Container(
-                              width: 221.w,
-                              height: 73.w,
-                              padding: EdgeInsets.all(5.w),
-                              alignment: Alignment(0.0, 0.3),
-                              decoration: BoxDecoration(
-                                  image: DecorationImage(
-                                      image: AssetImage(isRewarded
-                                          ? R.assetsImagesPromptDialogHaveAdBg
-                                          : R.assetsImagesPromptDialogNoAdBg))),
-                              child: isRewarded
-                                  ? Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Image.asset(R.assetsImagesStoreLightBulb, width: 42.w, height: 42.w),
-                                        SizedBox(width: 10.w),
-                                        StrokeTextWidget(
-                                          text: "+1",
-                                          fontSize: 26.sp,
-                                          fontFamily: "baloob",
+                        AdShowPointWidget(
+                          adType: '激励',
+                          adPosition: '道具_游戏中获得灯泡道具',
+                          child: InkWell(
+                            onTap: () async {
+                              FeedbackUtil.click();
+                              var bool = await showRewarded(context, '道具_游戏中道具不足弹框观看激励广告获得灯泡道具', gameMode: widget.gameMode);
+                              debugPrint("bool showRewarded -> $bool");
+                              if (bool) {
+                                umengEvent(name: "click_prompt_reward", label: "gameMode: ${widget.gameMode}");
+                                Navigator.of(context).pop(bool);
+                              }
+                            },
+                            child: Selector<AdMobModel, bool>(
+                              selector: (context, model) => model.isRewarded,
+                              builder: (context, isRewarded, child) => Container(
+                                width: 221.w,
+                                height: 73.w,
+                                padding: EdgeInsets.all(5.w),
+                                alignment: Alignment(0.0, 0.3),
+                                decoration: BoxDecoration(
+                                    image: DecorationImage(
+                                        image: AssetImage(isRewarded
+                                            ? R.assetsImagesPromptDialogHaveAdBg
+                                            : R.assetsImagesPromptDialogNoAdBg))),
+                                child: isRewarded
+                                    ? Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Image.asset(R.assetsImagesStoreLightBulb, width: 42.w, height: 42.w),
+                                          SizedBox(width: 10.w),
+                                          StrokeTextWidget(
+                                            text: "+1",
+                                            fontSize: 26.sp,
+                                            fontFamily: "baloob",
+                                          ),
+                                        ],
+                                      )
+                                    : Text(
+                                        S.of(context).pleaseWait,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.visible,
+                                        style: TextStyle(
+                                          fontSize: 20.sp,
+                                          color: Colors.black,
+                                          fontFamily: getFamilyName(context),
+                                          fontWeight: getFontWeight(context),
                                         ),
-                                      ],
-                                    )
-                                  : Text(
-                                      S.of(context).pleaseWait,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.visible,
-                                      style: TextStyle(
-                                        fontSize: 20.sp,
-                                        color: Colors.black,
-                                        fontFamily: getFamilyName(context),
-                                        fontWeight: getFontWeight(context),
                                       ),
-                                    ),
+                              ),
                             ),
                           ),
                         ),

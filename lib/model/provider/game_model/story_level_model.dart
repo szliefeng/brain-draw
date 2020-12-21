@@ -5,6 +5,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 
@@ -20,7 +21,9 @@ class StoryLevelModel {
 
   StoryLevelModel(this._model);
 
-  void loadGameProfile() {}
+  void loadGameProfile() {
+    BuriedPointUtils.instance.gtStartPlay(_model.gameMode, _model.isContinue, _model.customsPass);
+  }
 
   void answerCorrect() async {
     _model.paintBoardModel.lock = true;
@@ -38,6 +41,8 @@ class StoryLevelModel {
       storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
       _model.refresh();
 
+      BuriedPointUtils.instance.gtEndPlay("完成", _model.gameMode, _model.isContinue, _model.customsPass);
+
       if (storySchedule >= gameStory.profileList.length) {
         ///最后一关
         storyProvider.addMaterial(gameStory.title, 0, hintCountConfig);
@@ -52,6 +57,8 @@ class StoryLevelModel {
 
     storySchedule++;
     storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
+
+    BuriedPointUtils.instance.gtEndPlay("完成", _model.gameMode, _model.isContinue, _model.customsPass);
 
     nextLevel();
   }

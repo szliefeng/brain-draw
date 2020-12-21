@@ -12,6 +12,7 @@ import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
@@ -183,37 +184,41 @@ class _RewardedButton extends StatelessWidget {
           ),
         ),
         SizedBox(height: 12.w),
-        InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          onTap: () async {
-            umengEvent(name: 'click_pet_rewarded_level_ad');
-            timer?.cancel();
-            if (status == -1) {
-              var bool = await showRewarded(context, '内容_解锁鸭鸭关卡');
-              if (bool) {
-                model.updatePetLevelDb(bean.petName, 0);
+        AdShowPointWidget(
+          adType: '激励',
+          adPosition: '内容_解锁鸭鸭关卡',
+          child: InkWell(
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            onTap: () async {
+              umengEvent(name: 'click_pet_rewarded_level_ad');
+              timer?.cancel();
+              if (status == -1) {
+                var bool = await showRewarded(context, '内容_解锁鸭鸭关卡');
+                if (bool) {
+                  model.updatePetLevelDb(bean.petName, 0);
+                  Navigator.of(context).pop(true);
+                  PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName), replace: replace);
+                } else {
+                  Navigator.of(context).pop(false);
+                }
+              } else if (status == 0) {
                 Navigator.of(context).pop(true);
                 PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName), replace: replace);
-              } else {
-                Navigator.of(context).pop(false);
               }
-            } else if (status == 0) {
-              Navigator.of(context).pop(true);
-              PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName), replace: replace);
-            }
-          },
-          child: Container(
-            width: 236.w,
-            height: 62.w,
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(imageBg))),
-            padding: EdgeInsets.only(left: padding),
-            alignment: Alignment.center,
-            child: StrokeTextWidget(
-              text: S.of(context).challenge,
-              fontWeight: FontWeight.w900,
-              fontSize: 22.sp,
-              strokeWidth: 3.w,
+            },
+            child: Container(
+              width: 236.w,
+              height: 62.w,
+              decoration: BoxDecoration(image: DecorationImage(image: AssetImage(imageBg))),
+              padding: EdgeInsets.only(left: padding),
+              alignment: Alignment.center,
+              child: StrokeTextWidget(
+                text: S.of(context).challenge,
+                fontWeight: FontWeight.w900,
+                fontSize: 22.sp,
+                strokeWidth: 3.w,
+              ),
             ),
           ),
         )

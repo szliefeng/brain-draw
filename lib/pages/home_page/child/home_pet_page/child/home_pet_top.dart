@@ -13,6 +13,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
@@ -86,12 +87,16 @@ class HomePetTop extends StatelessWidget {
 class _Settings extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ClickScaleWidget(
-      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onSettings(),
-      scale: 0.9,
-      width: 44.w,
-      height: 44.w,
-      child: Image.asset(R.assetsImagesHomeSetting),
+    return AdShowPointWidget(
+      adType: '插屏',
+      adPosition: '内容_首页设置',
+      child: ClickScaleWidget(
+        onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onSettings(),
+        scale: 0.9,
+        width: 44.w,
+        height: 44.w,
+        child: Image.asset(R.assetsImagesHomeSetting),
+      ),
     );
   }
 }

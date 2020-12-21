@@ -26,6 +26,7 @@ import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:flare_flutter/flare_controls.dart';
@@ -110,6 +111,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   //是否是 没玩过的关卡
   bool isNewLevel = false;
 
+  ///是否继续玩 0表示是，1表示不是
+  int isContinue = 1;
+
+  bool isFailEvent = false;
+
   GameModel(this.context, {int selectLevel, int gameMode, int startGameMode}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
@@ -166,6 +172,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
       //是否是没玩过的关卡
       isNewLevel = _customsPass >= custom;
+      if(hintCount != hintCountConfig) {
+        isContinue = 0;
+      } else {
+        isContinue = 1;
+      }
 
       _gameMode = normalMode;
       _gameProfile = gameNormalList[_customsPass];
@@ -197,15 +208,21 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       }
       umentTag = _gameProfile.umentTag;
 
-      Future.delayed(Duration.zero, () {
-        _commonLevelModel.loadGameProfile();
-        storyLevelModel.loadGameProfile();
-      });
-
       //是否是没玩过的关卡
       var sp = await SpUtil.instance;
       var maximum = sp.getInt('maximum_${storyLevelModel.gameStory.title}') ?? 0;
       isNewLevel = storyLevelModel.storySchedule >= maximum;
+
+      if(hintCount != hintCountConfig) {
+        isContinue = 0;
+      } else {
+        isContinue = 1;
+      }
+
+      Future.delayed(Duration.zero, () {
+        _commonLevelModel.loadGameProfile();
+        storyLevelModel.loadGameProfile();
+      });
     } else if (_startGameMode == petRewardedLevelMode) {
       _customsPass = level;
       hintCount = hintCountConfig;
@@ -438,13 +455,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///关卡失败时进行关卡统计
   void failLevelDotEvent() {
     if (!isGameStatusCorrect) {
+      isFailEvent = true;
       FlutterUmplus.failLevel(umentTag);
+      BuriedPointUtils.instance.gtEndPlay("失败", _gameMode, isContinue, _customsPass);
     }
     remoteConfigModel.cancel();
   }
 
   ///关卡成功时进行关卡统计
   void successLevelDotEvent() {
+    isFailEvent = false;
     FlutterUmplus.finishLevel(umentTag);
     StatisticalOneDayUtils.instance.addPassLevelCount();
     gameTimingModeModel.cancelHideLevelTitleTimer(true);
@@ -482,6 +502,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     multipleAnswerModel?.dispose();
     storyLevelModel?.dispose();
     gamePetRewardedLevelModel?.dispose();
+    if(!isFailEvent) {
+      FlutterUmplus.failLevel(umentTag);
+      BuriedPointUtils.instance.gtEndPlay("失败", _gameMode, isContinue, _customsPass);
+    }
     super.dispose();
   }
 

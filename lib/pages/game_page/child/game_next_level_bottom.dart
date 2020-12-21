@@ -4,6 +4,7 @@ import 'package:bestBrain/model/provider/game_next_level_coin_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
@@ -235,16 +236,20 @@ class _Share extends StatelessWidget {
 class _Next extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
-      onTap: () {
-        FeedbackUtil.click();
-        Provider.of<GameModel>(context, listen: false).nextLevel(ad: true);
-      },
-      child: Image.asset(
-        R.assetsImagesNextLevel,
-        width: 111.tws_1_5,
+    return AdShowPointWidget(
+      adType: '插屏',
+      adPosition: '内容_游戏下一关',
+      child: InkWell(
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        onTap: () {
+          FeedbackUtil.click();
+          Provider.of<GameModel>(context, listen: false).nextLevel(ad: true);
+        },
+        child: Image.asset(
+          R.assetsImagesNextLevel,
+          width: 111.tws_1_5,
+        ),
       ),
     );
   }
@@ -305,22 +310,26 @@ class _CoinAd extends StatelessWidget {
 
         if (!showAdButton) return SizedBox.shrink();
 
-        return InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          onTap: () => Provider.of<GameNextLevelCoinModel>(context, listen: false).logic.onAd(gameMode: Provider.of<GameModel>(context,listen: false).gameMode),
-          child: Container(
-            width: 236.tws_1_5,
-            height: 62.tws_1_5,
-            decoration: BoxDecoration(
-              image: DecorationImage(image: AssetImage(R.assetsImagesIcGameAdCoinBg)),
-            ),
-            padding: EdgeInsets.only(left: 145.tws_1_5),
-            margin: EdgeInsets.only(top: 10.tws_1_5),
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'x$scale',
-              style: TextStyle(fontSize: 32.sp, fontWeight: FontWeight.bold, fontFamily: 'baloob'),
+        return AdShowPointWidget(
+          adType: '激励',
+          adPosition: '物品_下一关金币翻倍',
+          child: InkWell(
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            onTap: () => Provider.of<GameNextLevelCoinModel>(context, listen: false).logic.onAd(gameMode: Provider.of<GameModel>(context,listen: false).gameMode),
+            child: Container(
+              width: 236.tws_1_5,
+              height: 62.tws_1_5,
+              decoration: BoxDecoration(
+                image: DecorationImage(image: AssetImage(R.assetsImagesIcGameAdCoinBg)),
+              ),
+              padding: EdgeInsets.only(left: 145.tws_1_5),
+              margin: EdgeInsets.only(top: 10.tws_1_5),
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'x$scale',
+                style: TextStyle(fontSize: 32.sp, fontWeight: FontWeight.bold, fontFamily: 'baloob'),
+              ),
             ),
           ),
         );

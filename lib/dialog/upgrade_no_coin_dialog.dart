@@ -9,6 +9,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
@@ -160,33 +161,37 @@ class _RewardedButton extends StatelessWidget {
           ),
         ),
         SizedBox(height: 12.w),
-        InkWell(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          onTap: () async {
-            umengEvent(name: 'click_no_coin_dialog_ad');
-            timer?.cancel();
-            var bool = await showRewarded(context, '物品_金币不足的弹框观看激励广告获得奖励', gameMode: petRewarded);
-            if (bool) {
-              Provider.of<PlayerModel>(context, listen: false)
-                  .logic
-                  .addCoin(20, method: '宠物界面没有金币观看激励广告获得奖励');
-              Navigator.of(context).pop();
-              await showRewardSuccessDialog(context, coin: 20);
-            }else {
-              Navigator.of(context).pop();
-            }
-          },
-          child: Container(
-            width: 236.w,
-            height: 62.w,
-            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesIcGameAdCoinBg))),
-            alignment: Alignment(0.54, 0.0),
-            child: StrokeTextWidget(
-              text: "+20",
-              fontWeight: FontWeight.w900,
-              fontSize: 26.sp,
-              strokeWidth: 3.w,
+        AdShowPointWidget(
+          adType: '激励',
+          adPosition: '物品_金币不足的弹框观看激励广告获得奖励',
+          child: InkWell(
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            onTap: () async {
+              umengEvent(name: 'click_no_coin_dialog_ad');
+              timer?.cancel();
+              var bool = await showRewarded(context, '物品_金币不足的弹框观看激励广告获得奖励', gameMode: petRewarded);
+              if (bool) {
+                Provider.of<PlayerModel>(context, listen: false)
+                    .logic
+                    .addCoin(20, method: '宠物界面没有金币观看激励广告获得奖励');
+                Navigator.of(context).pop();
+                await showRewardSuccessDialog(context, coin: 20);
+              }else {
+                Navigator.of(context).pop();
+              }
+            },
+            child: Container(
+              width: 236.w,
+              height: 62.w,
+              decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesIcGameAdCoinBg))),
+              alignment: Alignment(0.54, 0.0),
+              child: StrokeTextWidget(
+                text: "+20",
+                fontWeight: FontWeight.w900,
+                fontSize: 26.sp,
+                strokeWidth: 3.w,
+              ),
             ),
           ),
         )

@@ -6,6 +6,7 @@ import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/bean/admob_bean.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity/connectivity.dart';
 import 'package:flutter/material.dart';
@@ -116,11 +117,16 @@ class AdMobLogic {
         if (type == FlutterQxplayPlugin.TYPE_BANNER) {
           _isShowBanner = true;
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_banner_id);
+          BuriedPointUtils.instance.addBannerCount();
         } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
           _isRewardedState = false;
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_id);
+          BuriedPointUtils.instance.addRewardedCount();
+          BuriedPointUtils.instance.gtAdButtonClick('激励', _rewardedCallback?.adPosition);
         } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
           AdjustHelper.adjustTrackEvent(AdjustHelper.show_interstitial_id);
+          BuriedPointUtils.instance.addInterstitialCount();
+          BuriedPointUtils.instance.gtAdButtonClick('插屏', _rewardedCallback?.adPosition);
         }
         AdjustHelper.adShowTrackEvent(type, name, id);
         _updateState();
