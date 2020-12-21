@@ -84,9 +84,9 @@ class LevelShowDialogHelper {
   }
 
   ///第6关显示
-  static Future showNeedGuessDialog(BuildContext context, int customsPass, {VoidCallback onCloseDialog}) async {
-    if (customsPass == 5 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showNeedGuessDialog)) {
-      needGuessDialog.showNeedGuessDialog(context).then((value) => onCloseDialog?.call());
+  static Future showNeedGuessDialog(BuildContext context, GameModel model, {VoidCallback onCloseDialog}) async {
+    if (model.customsPass == 5 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showNeedGuessDialog)) {
+      model.gameDrawTipModel.showNeedGuess();
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showNeedGuessDialog);
     }
   }

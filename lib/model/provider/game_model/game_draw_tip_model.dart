@@ -31,6 +31,18 @@ class GameDrawTipModel extends ChangeNotifier {
 
   int get drawStrokeNum => _drawStrokeNum;
 
+  bool isShowNeedGuess = false;
+
+  void showNeedGuess() {
+    isShowNeedGuess = true;
+    notifyListeners();
+  }
+
+  void hideNeedGuess() {
+    isShowNeedGuess = false;
+    notifyListeners();
+  }
+
   void initStrokeNum() {
     _drawStrokeNum = 0;
     notifyListeners();

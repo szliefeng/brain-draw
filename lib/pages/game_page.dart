@@ -176,6 +176,10 @@ class _BrainDrawMainWidget extends StatelessWidget {
             alignment: Alignment.bottomCenter,
             child: GameAnswerTitleWidget(),
           ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: GameNeedGuessWidget(),
+          ),
           Positioned(
             bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
             left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,

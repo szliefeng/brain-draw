@@ -22,13 +22,13 @@ class NormalLevelModel {
     LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer);
     //奖励关卡送道具
     LevelShowDialogHelper.showRewardLevelListDialog(_model.context, _model.customsPass, _model.remoteConfigModel.rewardLevelList);
+    LevelShowDialogHelper.showNeedGuessDialog(_model.context, _model, onCloseDialog: ()=> _model.gameLevelTitleModel.resetHideLevelTitle(isRefresh: true));
     Future.delayed(400.milliseconds, () {
       //配置特定关卡弹出的奖励label
       if (_model.hintCount == hintCountConfig) {
         _model.remoteConfigModel.configLevel(_model.context, _model.customsPass + 1);
       }
       LevelShowDialogHelper.showAnswerAreaDialog(_model.context, _model);
-      LevelShowDialogHelper.showNeedGuessDialog(_model.context, _model.customsPass, onCloseDialog: ()=> _model.gameLevelTitleModel.resetHideLevelTitle(isRefresh: true));
     });
 
     BuriedPointUtils.instance.gtStartPlay(_model.gameMode, _model.isContinue, _model.customsPass);

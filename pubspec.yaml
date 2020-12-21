@@ -167,6 +167,7 @@ flutter:
     - assets/images/brush_lock_dialog_ok.png
     - assets/images/task_card.png
     - assets/images/ic_like.png
+    - assets/images/game_need_guess_light_bg.png
     - assets/images/sign_in_white_light.png
     - assets/images/ic_story_tutorial_hand_1.png
     - assets/images/story_item_lock_bg.png
@@ -303,6 +304,7 @@ flutter:
     - assets/images/ic_internal_install_bg.png
     - assets/images/ic_home_christmas.png
     - assets/images/home_bottom_bar_bg.png
+    - assets/images/game_need_guess_ok_bg.png
     - assets/images/ic_pet_decoration_item_bg.png
     - assets/images/ic_pet_clothes_4.png
     - assets/images/home_store.png
@@ -368,6 +370,7 @@ flutter:
     - assets/images/ic_pet_hat_9.png
     - assets/images/ic_home_tutorial_text_left_bg.png
     - assets/images/scene_6.png
+    - assets/images/game_need_guess_tip.png
     - assets/images/setting_bg.png
     - assets/images/time_up_bg.png
     - assets/images/pet_egg.png
