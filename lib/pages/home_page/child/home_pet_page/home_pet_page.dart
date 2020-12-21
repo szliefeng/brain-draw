@@ -63,8 +63,8 @@ class _HomePetPageState extends State<HomePetPage> with RouteAware, RouteObserve
           alignment: Alignment.topLeft,
           child: PetEditHome(),
         ),
-        Positioned(
-          bottom: 107.w,
+        Align(
+          alignment: Alignment.bottomCenter,
           child: HomePetPlayBtn(),
         ),
       ],
