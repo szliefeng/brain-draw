@@ -38,6 +38,8 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   Timer _hideLevelTitleTimer;
 
+  bool showAreaTip = false;
+
   GameLevelTitleModel(this.context);
 
   void initTitleData() {
@@ -49,6 +51,7 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   ///答案正确范围错误
   void answerCorrectRangeError() {
+    showAreaTip = false;
     ///表示答案正确范围错误
     currentTipText = S.of(context).correctButWrongLocation;
     _clearPaintBoard();
@@ -68,6 +71,8 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   ///答案错误
   void answerError(List result, List allResult, GameModel gameModel) async {
+    showAreaTip = false;
+
     if (result.isEmpty) {
       currentTipText = S.of(context).HowIsThatPossible;
     } else {
@@ -85,6 +90,8 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   void showSpeak(){
+    showAreaTip = false;
+
     umengEvent(name: "click_pet_speak", label: 'game_page');
 
     final petModel = Provider.of<PetModel>(context, listen: false);
@@ -95,7 +102,24 @@ class GameLevelTitleModel extends ChangeNotifier {
     _delayHideLevelTip();
   }
 
+  void showAreaTips() {
+    if (showAreaTip) return;
+
+    showAreaTip = true;
+    currentTipText = "";
+    currentDetectAnswer = "";
+    _changeErrorAnswerTimer?.cancel();
+    notifyListeners();
+  }
+
+  void hideAreaTips() {
+    showAreaTip = false;
+    notifyListeners();
+  }
+
   void showLookNewPetTip(){
+    showAreaTip = false;
+
     final petRewardedModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
     if(petRewardedModel.isGenerateNewPet) {
       currentTipText = S.of(context).goToLookNewPet;

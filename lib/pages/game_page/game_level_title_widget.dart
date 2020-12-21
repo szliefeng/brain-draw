@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:bestBrain/generated/l10n.dart';
@@ -11,8 +12,10 @@ import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:simple_animations/simple_animations.dart';
 import 'package:tuple/tuple.dart';
 import 'package:flutter_screenutil/size_extension.dart';
+import 'package:supercharged/supercharged.dart';
 
 class GameLevelTitleWidget extends StatelessWidget {
   @override
@@ -148,23 +151,121 @@ class _CartoonMessage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(children: <TextSpan>[
             TextSpan(
-              text: tuple2.item1.isEmpty ? tuple2.item2.isEmpty ? "" : S.of(context).titleGuessIs : tuple2.item1,
-              style: TextStyle(
-                color: Color(0xff2B2B2B),
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w900
-              ),
+              text: tuple2.item1.isEmpty
+                  ? tuple2.item2.isEmpty
+                      ? ""
+                      : S.of(context).titleGuessIs
+                  : tuple2.item1,
+              style: TextStyle(color: Color(0xff2B2B2B), fontSize: 14.sp, fontWeight: FontWeight.w900),
             ),
             TextSpan(
               text: tuple2.item2.isNotEmpty && tuple2.item1.isEmpty ? tuple2.item2 : "",
-              style: TextStyle(
-                color: Colors.red,
-                fontSize: 14.sp,
-                  fontWeight: FontWeight.w900
-              ),
+              style: TextStyle(color: Colors.red, fontSize: 14.sp, fontWeight: FontWeight.w900),
             ),
           ]),
         ),
+      ),
+    );
+  }
+}
+
+class AreaTipSelector extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameLevelTitleModel, bool>(
+      builder: (_, isShow, child) => AnimatedSwitcher(
+        duration: Duration(milliseconds: 225),
+        reverseDuration: Duration(milliseconds: 150),
+        switchInCurve: Curves.ease,
+        transitionBuilder: (child, animation) => ScaleTransition(
+          scale: animation,
+          child: child,
+          alignment: Alignment.topLeft,
+        ),
+        child: isShow ? AreaTip() : SizedBox.shrink(),
+      ),
+      selector: (_, model) => model.showAreaTip,
+    );
+  }
+}
+
+class AreaTip extends StatefulWidget {
+  @override
+  _AreaTipState createState() => _AreaTipState();
+}
+
+class _AreaTipState extends State<AreaTip> {
+  Timer _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(3.seconds, () {
+      Provider.of<GameLevelTitleModel>(context, listen: false).hideAreaTips();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 284.w,
+      height: 155.w,
+      decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameAreaTipBg))),
+      child: Stack(
+        alignment: Alignment(0.0, 0.24),
+        children: [
+          Positioned(
+            left: 20.w,
+            right: 20.w,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Image.asset(R.assetsImagesImgAreaNotLimit, width: 50.w, height: 50.w),
+                    SizedBox(width: 14.w),
+                    Text(
+                      S.of(context).area_not_limit,
+                      style: TextStyle(fontSize: 14.sp, color: Colors.black, fontWeight: FontWeight.bold),
+                    )
+                  ],
+                ),
+                SizedBox(height: 14.w),
+                Row(
+                  children: [
+                    Image.asset(R.assetsImagesImgAreaLimit, width: 50.w, height: 50.w),
+                    SizedBox(width: 14.w),
+                    Text(
+                      S.of(context).area_limit,
+                      style: TextStyle(fontSize: 14.sp, color: Colors.black, fontWeight: FontWeight.bold),
+                    )
+                  ],
+                )
+              ],
+            ),
+          ),
+          Positioned(
+            right: 5.w,
+            top: 14.w,
+            child: InkWell(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              onTap: () {
+                Provider.of<GameLevelTitleModel>(context, listen: false).hideAreaTips();
+              },
+              child: Padding(
+                padding: EdgeInsets.all(7.w),
+                child: Image.asset(R.assetsImagesIcClose, width: 13.w, height: 13.w),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -487,7 +487,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   void onAnswerTip() {
     umengEvent(name: 'game_answer_tip', map: {'level': umentTag});
-    showAnswerAreaTipDialog(context);
+    gameLevelTitleModel.showAreaTips();
   }
 
   void refresh() {

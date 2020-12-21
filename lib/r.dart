@@ -301,6 +301,8 @@ class R {
   static final String assetsImagesDetectiveRestart = 'assets/images/detective_restart.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_clothes_2.png)
   static final String assetsImagesIcPetClothes2 = 'assets/images/ic_pet_clothes_2.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_area_tip_bg.png)
+  static final String assetsImagesGameAreaTipBg = 'assets/images/game_area_tip_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/scene_15.png)
   static final String assetsImagesScene15 = 'assets/images/scene_15.png';
   /// ![](http://127.0.0.1:1060/assets/images/scene_14.png)

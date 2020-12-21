@@ -27,7 +27,7 @@ class NormalLevelModel {
       if (_model.hintCount == hintCountConfig) {
         _model.remoteConfigModel.configLevel(_model.context, _model.customsPass + 1);
       }
-      LevelShowDialogHelper.showAnswerAreaDialog(_model.context, _model.customsPass);
+      LevelShowDialogHelper.showAnswerAreaDialog(_model.context, _model);
       LevelShowDialogHelper.showNeedGuessDialog(_model.context, _model.customsPass, onCloseDialog: ()=> _model.gameLevelTitleModel.resetHideLevelTitle(isRefresh: true));
     });
 

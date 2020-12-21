@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
@@ -108,9 +109,9 @@ class LevelShowDialogHelper {
   }
 
   ///第9关显示
-  static void showAnswerAreaDialog(BuildContext context, int customsPass) async {
-    if (customsPass == 8 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
-      showAnswerAreaTipDialog(context);
+  static void showAnswerAreaDialog(BuildContext context, GameModel model) async {
+    if (model.customsPass == 8 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
+      model.gameLevelTitleModel.showAreaTips();
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog);
     }
   }

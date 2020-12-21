@@ -123,6 +123,12 @@ class _BrainDrawMainWidget extends StatelessWidget {
             child: SafeArea(
               child: GameLevelTitleWidget(),
             )),
+        Positioned(
+            left: 38.w,
+            top: 58.w,
+            child: SafeArea(
+              child: AreaTipSelector(),
+            )),
         Align(
           alignment: Alignment.topCenter,
           child: GameTopBarWidget(),
