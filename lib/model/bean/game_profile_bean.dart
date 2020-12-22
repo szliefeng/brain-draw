@@ -36,14 +36,18 @@ class GameProfileBean with BaseGameNormal{
 
   //tflite返回值 取前5个
   final int tfResultCount;
+
   //tflite返回值 概率必须大于0.01
   final double tfThreshold;
+
+  ///答案的范围
+  final AnswerRectScope answerRectScope;
 
   ///多答案的另一种答案
   final List<MultipleAnswer> multiAnswers;
 
   GameProfileBean(this.answer, this.umentTag, this.animationEffect, this.rectScope, this.tipAnswer, this.drawColor,
-      {this.rangeTextColor = Colors.white,this.isDrawPointDown = true,this.isScopeDetection = false, this.tfResultCount = 5, this.tfThreshold = 0.01, this.multiAnswers});
+      {this.rangeTextColor = Colors.white,this.isDrawPointDown = true,this.isScopeDetection = false, this.tfResultCount = 5, this.tfThreshold = 0.01, this.multiAnswers, this.answerRectScope = AnswerRectScope.zero});
 
   @override
   String toString() {
@@ -57,11 +61,28 @@ class RectScope {
   final double width;
   final double height;
 
-  RectScope(this.left, this.top, this.width, this.height);
+  static const RectScope zero = RectScope(0, 0, 0, 0);
+
+  const RectScope(this.left, this.top, this.width, this.height);
 
   @override
   String toString() {
     return 'RectScope{left: $left, top: $top, width: $width, height: $height}';
+  }
+}
+
+///答案的范围配置
+class AnswerRectScope {
+  final bool isShow;
+  final RectScope rectScope;
+
+  static const AnswerRectScope zero = AnswerRectScope(isShow: false, rectScope: RectScope.zero);
+
+  const AnswerRectScope({this.isShow = false, this.rectScope = RectScope.zero});
+
+  @override
+  String toString() {
+    return 'AnswerRectScope{isShow: $isShow,  rectScope: ${rectScope.toString()}';
   }
 }
 
@@ -175,7 +196,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 ]);
 
 final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView<BaseGameNormal>([
-  GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true),
+  GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true, answerRectScope: AnswerRectScope(isShow: true, rectScope: RectScope(310, 30, 50, 80))),
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true),
   GameProfileBean(["sock", "shoe"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255), "assets/answers/sock.png", Color(0xffF2413E), tfResultCount: 15, tfThreshold: 0.001,isScopeDetection: true),
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true),

@@ -274,11 +274,16 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   bool checkRange(RectScope rectScope){
+    RectScope offsetRect = conversionRect(rectScope);
+    var checkRange = GameHelper.checkRange(offsetRect, paintBoardModel.centerOffset);
+    return checkRange;
+  }
+
+  RectScope conversionRect(RectScope rectScope) {
     var gameSize = gameEffectKey.currentContext.size;
     var conversionRect = GameHelper.conversionRect(rectScope, gameSize);
     var offsetRect = GameHelper.globalKeyOffsetRect(gameEffectKey, gameDrawAnswerModel.paintKey, conversionRect);
-    var checkRange = GameHelper.checkRange(offsetRect, paintBoardModel.centerOffset);
-    return checkRange;
+    return offsetRect;
   }
 
   ///显示识别后的结果

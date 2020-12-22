@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/pages/game_page/child/game_correct_answer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:supercharged/supercharged.dart';
@@ -44,6 +45,9 @@ class PaintBoard extends StatelessWidget {
                   ),
                 ),
               ),
+              Align(
+                  alignment: Alignment.topLeft,
+                  child: GameCorrectAnswer()),
             ],
           ),
         ),
