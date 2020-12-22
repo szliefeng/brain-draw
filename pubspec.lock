@@ -376,8 +376,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: eyewind_android_5037_ios_5021
-      resolved-ref: "3f5c91f5788f8f678361b58a433c7db4a1cf54cb"
+      ref: eyewind_android_5038_ios_5022
+      resolved-ref: "12c9876b9b2b8f4592093a268b5ec92817782799"
       url: "git@bitbucket.org:liefeng/flutter_qxplay_plugin.git"
     source: git
     version: "1.1.2"
