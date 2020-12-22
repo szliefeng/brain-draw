@@ -43,15 +43,15 @@ dependencies:
   firebase_messaging: ^7.0.3
   flutter_qxplay_plugin:
     git:
-      url: https://bitbucket.org/liefeng/flutter_qxplay_plugin.git
+      url: git@bitbucket.org:liefeng/flutter_qxplay_plugin.git
       ref: eyewind_android_5037_ios_5021
   flutter_ad_manager_plugin:
     git:
-      url: https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git
+      url: git@bitbucket.org:pengkr/flutter_ad_manager_plugin.git
       ref: 1.1.3
   flutter_umplus:
     git:
-      url: https://bitbucket.org/pengkr/flutter_umplus.git
+      url: git@bitbucket.org:pengkr/flutter_umplus.git
       ref: overseas_0.0.6
 #      ref: 1.2.0
   flutter_html: ^0.11.1
@@ -91,7 +91,7 @@ dependencies:
   flutter_screenutil: ^3.2.0
   flutter_inapp_review: #^1.0.1
     git:
-      url: https://bitbucket.org/xsw1997/flutterinappreview.git
+      url: git@bitbucket.org:xsw1997/flutterinappreview.git
       ref: 0.0.1
   supercharged: ^1.11.1
 
