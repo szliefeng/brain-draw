@@ -45,9 +45,9 @@ class PaintBoard extends StatelessWidget {
                   ),
                 ),
               ),
-              // Align(
-              //     alignment: Alignment.topLeft,
-              //     child: GameCorrectAnswer()),
+              Align(
+                  alignment: Alignment.topLeft,
+                  child: GameCorrectAnswer()),
             ],
           ),
         ),
