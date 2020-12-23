@@ -96,11 +96,11 @@ class HomeLogic {
   Future autoTask() async {
     if(await checkFirstEnterApp()) return;
 
-    if (await showStoryTutorial()) return;
+    // if (await showStoryTutorial()) return;
 
-    if (await _model.homePetModel.logic.showPetBroken()) return;
+    // if (await _model.homePetModel.logic.showPetBroken()) return;
 
-    if (await showHomeTutorial()) return;
+    // if (await showHomeTutorial()) return;
 
     if (await showChristmas()) return;
 
