@@ -179,3 +179,16 @@ game_add_light,游戏中获得道具,0
 game_cost_light,游戏中消耗道具,0
 pet_clothes_upgrade_success,宠物装扮升级,0
 
+gt_init_info,初始化信息,0
+gt_ad_button_show,广告位按钮展示,0
+gt_ad_button_click,广告位按钮点击,0
+gt_guide,新手引导,0
+gt_play_levelup,主场景升级,0
+gt_start_play,开始玩法,0
+gt_end_play,结束玩法,0
+gt_unlock_system,解锁系统,0
+gt_get_item,获得物品,0
+gt_cost_item,消耗物品,0
+gt_get_coins,获得金币,0
+gt_cost_coins,消耗金币,0
+

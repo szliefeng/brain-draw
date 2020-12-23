@@ -1,3 +1,5 @@
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
@@ -16,8 +18,10 @@ class PetEggBrokenAnim extends StatelessWidget {
         alignment: Alignment.bottomCenter,
         shouldClip: false,
         antialias: false,
-        callback: (name) {
+        callback: (name) async{
           if (name == '1') {
+            var spUtil = await SpUtil.instance;
+            spUtil.putBool(SharedPreferencesKeys.showPetBroken, true);
             Navigator.of(context).pop();
           }
         },
