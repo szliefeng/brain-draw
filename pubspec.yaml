@@ -114,7 +114,6 @@ flutter:
   assets:
     # assets-generator-begin
     # assets/images/*
-    - assets/images/ic_pet_hat_3.png
     - assets/images/tab_home_pet_true.png
     - assets/images/pet_rewarded_knife_dialog_bg.png
     - assets/images/brush_1.png
@@ -138,7 +137,6 @@ flutter:
     - assets/images/ic_notification_unlock_person_life.png
     - assets/images/sign_in_7_day_ban_bg.png
     - assets/images/detective_try_again.png
-    - assets/images/ic_pet_hat_2.png
     - assets/images/home_center_top_bar_pen.png
     - assets/images/need_guess_dialog_bg.png
     - assets/images/unlock_mode_notification_countdown.png
@@ -151,16 +149,13 @@ flutter:
     - assets/images/tab_home_main_line_true.png
     - assets/images/upgrade_no_coin_dialog_bg.png
     - assets/images/brush_3.png
-    - assets/images/ic_pet_glasses_4.png
     - assets/images/sign_in_7_day_signin_bg.png
     - assets/images/level_list_mark.png
     - assets/images/game_setting_cartoon_off.png
-    - assets/images/ic_pet_hat_1.png
     - assets/images/sign_in_obtain_tick.png
     - assets/images/ic_glasses.png
     - assets/images/ic_erase.png
     - assets/images/share_share_bg.png
-    - assets/images/ic_pet_hat_5.png
     - assets/images/brush_7.png
     - assets/images/store_back.png
     - assets/images/ic_notification_pet.png
@@ -172,27 +167,21 @@ flutter:
     - assets/images/sign_in_white_light.png
     - assets/images/ic_story_tutorial_hand_1.png
     - assets/images/story_item_lock_bg.png
-    - assets/images/ic_pet_hat_10.png
     - assets/images/brush_6.png
-    - assets/images/ic_pet_glasses_1.png
     - assets/images/ic_area_limit.png
-    - assets/images/ic_pet_hat_4.png
     - assets/images/sign_in_obtain_bg.png
     - assets/images/next_level.png
     - assets/images/ic_clip.png
     - assets/images/ic_internal_icon_bg.png
-    - assets/images/ic_pet_hat_6.png
     - assets/images/scene_9.png
     - assets/images/img_detective_bg.png
     - assets/images/answer_area_tip_dialog_bg.png
     - assets/images/brush_4.png
-    - assets/images/ic_pet_glasses_3.png
     - assets/images/tutorial_feature.png
     - assets/images/ic_story_tutorial_hand_3.png
     - assets/images/tab_home_main_line_false.png
     - assets/images/ic_close.png
     - assets/images/ic_story_tutorial_hand_2.png
-    - assets/images/ic_pet_glasses_2.png
     - assets/images/ic_area_not_limit.png
     - assets/images/brush_5.png
     - assets/images/home_brain_draw.png
@@ -201,7 +190,6 @@ flutter:
     - assets/images/scene_8.png
     - assets/images/img_area_not_limit.png
     - assets/images/setting_musice_on.png
-    - assets/images/ic_pet_hat_7.png
     - assets/images/ic_notification_remind_deserted_island.png
     - assets/images/home_top_bar_store.png
     - assets/images/game_title_bg.png
@@ -269,13 +257,11 @@ flutter:
     - assets/images/game_level_title_bg.png
     - assets/images/game_answer_light_bulb.png
     - assets/images/detective_restart.png
-    - assets/images/ic_pet_clothes_2.png
     - assets/images/game_area_tip_bg.png
     - assets/images/scene_15.png
     - assets/images/scene_14.png
     - assets/images/ic_light_bg.png
     - assets/images/ic_notification_unlock_detective.png
-    - assets/images/ic_pet_clothes_3.png
     - assets/images/ic_coin_normal_bg.png
     - assets/images/reward_label_light.png
     - assets/images/ic_clothes_full_level_bg.png
@@ -285,7 +271,6 @@ flutter:
     - assets/images/reawrd_label_tv.png
     - assets/images/tutorial_light.png
     - assets/images/setting_music_off.png
-    - assets/images/ic_pet_clothes_1.png
     - assets/images/pet_rewarded_lion_dialog_bg.png
     - assets/images/ic_question_mark.png
     - assets/images/pet_rewarded_level_dialog_tip_bg.png
@@ -311,7 +296,6 @@ flutter:
     - assets/images/home_bottom_bar_bg.png
     - assets/images/game_need_guess_ok_bg.png
     - assets/images/ic_pet_decoration_item_bg.png
-    - assets/images/ic_pet_clothes_4.png
     - assets/images/home_store.png
     - assets/images/scene_13.png
     - assets/images/scene_12.png
@@ -373,7 +357,6 @@ flutter:
     - assets/images/game_area_on_pic.png
     - assets/images/christmas_guide_go_now_bg.png
     - assets/images/again_play_bg.png
-    - assets/images/ic_pet_hat_9.png
     - assets/images/ic_home_tutorial_text_left_bg.png
     - assets/images/scene_6.png
     - assets/images/game_need_guess_tip.png
@@ -391,7 +374,6 @@ flutter:
     - assets/images/ic_notification_remind_person_life.png
     - assets/images/scene_7.png
     - assets/images/ic_notification_pet_broken_bg.png
-    - assets/images/ic_pet_hat_8.png
     - assets/images/sign_in_success_return.png
     - assets/images/correct_wrong_location.png
     - assets/images/scene_3.png
