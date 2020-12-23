@@ -60,6 +60,19 @@ class NotificationConfig {
     );
   }
 
+  void showTutorialDetective(BuildContext context) {
+    showNormalNotification(
+      context,
+      umengKey: 'tutorial_feature',
+      image: R.assetsImagesTutorialFeature,
+      text: S.of(context).new_mode_challenge,
+      onTapNotification: (ctx, index) {
+        PageConfig.instance.popToHome(ctx);
+        PageConfig.instance.popToHomeDetective(ctx);
+      },
+    );
+  }
+
   void showRemindRescuePrincess(BuildContext context) {
     showUnlockRemindNotification(
       context,
@@ -108,6 +121,16 @@ class NotificationConfig {
       bgImage: R.assetsImagesIcNotificationRemindEscapeFromTheCastle,
       modeName: S.of(context).story_mode,
       name: S.of(context).escape_from_the_castle,
+    );
+  }
+
+  void showRemindDetective(BuildContext context) {
+    showUnlockRemindNotification(
+      context,
+      umengKey: 'remind_detective',
+      bgImage: R.assetsImagesIcNotificationRemindDetective,
+      modeName: S.of(context).special_gameplay,
+      name: S.of(context).detective,
     );
   }
 
@@ -234,6 +257,17 @@ class NotificationConfig {
         }
       },
     );
+  }
+
+  void showUnlockDetective(BuildContext context, {VoidCallback onNext}) {
+    showUnlockModeNotification(context, umengKey: 'unlock_detective', bgImage: R.assetsImagesIcNotificationUnlockDetective, modeName: S.of(context).special_gameplay, name: S.of(context).detective,
+        onTapNotification: (ctx, index) {
+      if (index == 0) {
+        PageConfig.instance.popToHomeDetective(context);
+      } else if (index == 1) {
+        onNext?.call();
+      }
+    });
   }
 
 

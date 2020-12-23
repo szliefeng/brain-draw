@@ -115,11 +115,11 @@ flutter:
     # assets-generator-begin
     # assets/images/*
     - assets/images/ic_pet_hat_3.png
-    - assets/images/tab_home_story_true.png
     - assets/images/tab_home_pet_true.png
     - assets/images/pet_rewarded_knife_dialog_bg.png
     - assets/images/brush_1.png
     - assets/images/tab_home_egg_true.png
+    - assets/images/ic_tab_detective_tip.png
     - assets/images/tab_home_egg_false.png
     - assets/images/ic_pet_speak_bg.png
     - assets/images/ic_notification_no.png
@@ -137,6 +137,7 @@ flutter:
     - assets/images/game_answer_yellow_bg.png
     - assets/images/ic_notification_unlock_person_life.png
     - assets/images/sign_in_7_day_ban_bg.png
+    - assets/images/detective_try_again.png
     - assets/images/ic_pet_hat_2.png
     - assets/images/home_center_top_bar_pen.png
     - assets/images/need_guess_dialog_bg.png
@@ -182,6 +183,7 @@ flutter:
     - assets/images/ic_internal_icon_bg.png
     - assets/images/ic_pet_hat_6.png
     - assets/images/scene_9.png
+    - assets/images/img_detective_bg.png
     - assets/images/answer_area_tip_dialog_bg.png
     - assets/images/brush_4.png
     - assets/images/ic_pet_glasses_3.png
@@ -194,7 +196,6 @@ flutter:
     - assets/images/ic_area_not_limit.png
     - assets/images/brush_5.png
     - assets/images/home_brain_draw.png
-    - assets/images/tab_home_story_false.png
     - assets/images/sign_in_stay_bg.png
     - assets/images/tab_home_lock.png
     - assets/images/scene_8.png
@@ -205,6 +206,7 @@ flutter:
     - assets/images/home_top_bar_store.png
     - assets/images/game_title_bg.png
     - assets/images/pet_challenge_title_bg.png
+    - assets/images/ic_notification_remind_detective.png
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
     - assets/images/ic_btn_yellow_226.png
@@ -238,6 +240,7 @@ flutter:
     - assets/images/ic_internal_ad_tag.png
     - assets/images/game_light_num_bg.png
     - assets/images/setting_right_arrow.png
+    - assets/images/img_detective_success_bg.png
     - assets/images/game_top_bar_princess_progress.png
     - assets/images/ic_pet_edit_lock.png
     - assets/images/scene_choose_people.png
@@ -271,6 +274,7 @@ flutter:
     - assets/images/scene_15.png
     - assets/images/scene_14.png
     - assets/images/ic_light_bg.png
+    - assets/images/ic_notification_unlock_detective.png
     - assets/images/ic_pet_clothes_3.png
     - assets/images/ic_coin_normal_bg.png
     - assets/images/reward_label_light.png
@@ -358,6 +362,7 @@ flutter:
     - assets/images/setting_vibration_off.png
     - assets/images/ic_arrest.png
     - assets/images/brush_9.png
+    - assets/images/tab_home_detective_true.png
     - assets/images/game_complete_back_home.png
     - assets/images/sign_in_7_signin_gift.png
     - assets/images/scene_4.png
@@ -427,6 +432,7 @@ flutter:
     - assets/images/brush_erase.png
     - assets/images/store_ad_free.png
     - assets/images/ic_selected.png
+    - assets/images/tab_home_detective_false.png
     - assets/images/coins_not_enough_close.png
     - assets/images/store_ad_not_loading_bg.png
     - assets/images/tutorial_story.png

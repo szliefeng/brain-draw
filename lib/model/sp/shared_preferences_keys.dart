@@ -55,6 +55,8 @@ class SharedPreferencesKeys {
 
   static String lightBulbCount = "lightBulbCount";
 
+  static String detectiveCustomsPass = 'detectiveCustomsPass';
+
   static String brushName = "brushName";
 
   ///第几天上传

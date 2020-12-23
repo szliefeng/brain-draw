@@ -1,16 +1,21 @@
 import 'dart:convert';
 
 import 'package:bestBrain/config/provider_config.dart';
+import 'package:bestBrain/model/bean/people_svg_path.dart';
 import 'package:bestBrain/pages/brush_list_page.dart';
+import 'package:bestBrain/pages/detective_change_task_page/detective_change_task_page.dart';
+import 'package:bestBrain/pages/detective_page/detective_page.dart';
 import 'package:bestBrain/pages/game_complete_page.dart';
 import 'package:bestBrain/pages/game_page.dart';
 import 'package:bestBrain/pages/game_story_end_page.dart';
 import 'package:bestBrain/pages/home_page/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';
 import 'package:bestBrain/pages/internal_ad_page/internal_ad_page.dart';
+import 'package:bestBrain/pages/jail_page/jail_page.dart';
 import 'package:bestBrain/pages/sign_in_page.dart';
 import 'package:bestBrain/pages/splash_page.dart';
 import 'package:bestBrain/pages/store_page.dart';
+import 'package:bestBrain/pages/test_detective_page.dart';
 import 'package:bestBrain/pages/test_page.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
@@ -58,7 +63,36 @@ var storyEndHandle = Handler(
   ),
 );
 
+var detectiveHandler = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getDetectiveModel(
+    child: DetectivePage(),
+    level: int.tryParse(params['level']?.first),
+  ),
+);
+
+var jailHandler = Handler(
+  handlerFunc: (context, params) => ProviderConfig.instance.getJailModel(
+    child: JailPage(),
+    peopleSvgPath: PeopleSvgPath.fromJson(json.decode(params['peopleSvgPath']?.first)),
+    tag: params['tag']?.first,
+  ),
+);
+
+var detectiveChangeTaskHandler = Handler(
+  handlerFunc: (context, params) => DetectiveChangeTaskPage(
+    currentTaskTitle: params['currentTaskTitle']?.first,
+    currentTaskDesc: params['currentTaskDesc']?.first,
+    currentPeopleSvgPath: params['currentPeopleSvgPath']?.first == null ? null : PeopleSvgPath.fromJson(json.decode(params['currentPeopleSvgPath']?.first)),
+    currentPhotoImage: params['currentPhotoImage']?.first,
+    nextTaskTitle: params['nextTaskTitle']?.first,
+    nextTaskDesc: params['nextTaskDesc']?.first,
+    nextPhotoImage: params['nextPhotoImage']?.first,
+  ),
+);
+
 var brushListHandle = Handler(handlerFunc: (context, params) => ProviderConfig.instance.getBrushListModel(child: BrushListPage()));
+
+var testDetectiveHandle = Handler(handlerFunc: (context, params) => TestDetectivePage());
 
 var internalAdHandler = Handler(handlerFunc: (context, params) {
   var map = json.decode(params['adDetailLocal']?.first);

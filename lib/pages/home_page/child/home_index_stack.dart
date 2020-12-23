@@ -3,6 +3,7 @@ import 'package:bestBrain/pages/home_page/child/home_story_page/home_story_page.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'home_detective_page/home_detective_page.dart';
 import 'home_main_line_list_page/main_line_list_page.dart';
 import 'home_pet_page/home_pet_page.dart';
 

@@ -95,6 +95,40 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.brushList}');
   }
 
+  Future startDetectivePage(BuildContext context, {@required int level}) {
+    return Application.router.navigateTo(context, '${Routes.detective}?level=$level');
+  }
+
+  Future startJailPage(BuildContext context, {@required PeopleSvgPath peopleSvgPath, @required String tag, bool replace = true}) {
+    return Application.router.navigateTo(context, '${Routes.jail}?peopleSvgPath=${Uri.encodeComponent(json.encode(peopleSvgPath.toJson()))}&&tag=$tag', replace: replace);
+  }
+
+  Future startDetectiveChangeTaskPage(
+    BuildContext context, {
+    @required String currentTaskTitle,
+    @required String currentTaskDesc,
+    @required PeopleSvgPath currentPeopleSvgPath,
+    String currentPhotoImage,
+    @required String nextTaskTitle,
+    @required String nextTaskDesc,
+    String nextPhotoImage,
+  }) {
+    var params =
+        'currentTaskTitle=${Uri.encodeComponent(currentTaskTitle)}&&currentTaskDesc=${Uri.encodeComponent(currentTaskDesc)}&&currentPhotoImage=${Uri.encodeComponent(currentPhotoImage ?? '')}&&nextTaskTitle=${Uri.encodeComponent(nextTaskTitle)}&&nextTaskDesc=${Uri.encodeComponent(nextTaskDesc)}&&nextPhotoImage=${Uri.encodeComponent(nextPhotoImage ?? '')}';
+
+    if (currentPeopleSvgPath != null) params += '&&currentPeopleSvgPath=${Uri.encodeComponent(json.encode(currentPeopleSvgPath.toJson()))}';
+
+    return Application.router.navigateTo(
+      context,
+      '${Routes.detectiveChangeTask}?$params',
+      transitionDuration: const Duration(milliseconds: 500),
+    );
+  }
+
+  Future startTestDetectivePage(BuildContext context) {
+    return Application.router.navigateTo(context, '${Routes.testDetective}');
+  }
+
   Future startInternalAdPage(BuildContext context, {@required AdDetailLocal adDetailLocal, int seconds = -1}) {
     return Application.router.navigateTo(context, '${Routes.internalAd}?adDetailLocal=${Uri.encodeComponent(json.encode(adDetailLocal.toJson()))}&&seconds=$seconds');
   }
@@ -122,6 +156,11 @@ class PageConfig {
   void popToHomeMainLineStory(BuildContext context, {int index = 0}) {
     popToHome(context);
     eventBus.fire(HomeEvent(EVENT_HOME_MAIN_LINE_STORY, data: index));
+  }
+
+  void popToHomeDetective(BuildContext context) {
+    popToHome(context);
+    eventBus.fire(HomeEvent(EVENT_HOME_DETECTIVE));
   }
 
   //游戏页面 返回弹框 点击返回首页
