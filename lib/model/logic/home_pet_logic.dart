@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_upgrade_no_coin_model.dart';
@@ -52,9 +53,8 @@ class HomePetLogic {
   Future<bool> showPetBroken() async{
     var isShow = await _isShowPetBroken();
     if (isShow) {
-      var spUtil = await SpUtil.instance;
+      _model.homeModel.logic.onChangePage(PAGE_PET, isDoSomeThing: false);
       await showEggBrokenDialog(_model.context);
-      spUtil.putBool(SharedPreferencesKeys.showPetBroken, true);
     }
     return isShow;
   }

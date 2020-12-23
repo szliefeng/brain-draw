@@ -194,15 +194,17 @@ class HomeLogic {
     _model.isShowPetContinue = false;
   }
 
-  void onChangePage(int page) {
+  void onChangePage(int page, {bool isDoSomeThing = true}) {
     if (_model.page == page) return;
 
-    switch (page) {
-      case PAGE_PET:
-        playWave();
-        _model.homePetModel.logic.showPetGuide();
-        Provider.of<PetRewardedLevelModel>(_model.context, listen: false).lookNewPet();
-        break;
+    if (isDoSomeThing) {
+      switch (page) {
+        case PAGE_PET:
+          playWave();
+          _model.homePetModel.logic.showPetGuide();
+          Provider.of<PetRewardedLevelModel>(_model.context, listen: false).lookNewPet();
+          break;
+      }
     }
 
     _model.page = page;
