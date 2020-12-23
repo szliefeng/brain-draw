@@ -1,5 +1,4 @@
 import 'package:bestBrain/model/provider/home_model.dart';
-import 'package:bestBrain/pages/home_page/child/home_story_page/home_story_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,7 +15,7 @@ class HomeIndexStack extends StatelessWidget {
         children: <Widget>[
           HomePetPage(),
           HomeMainLineListPage(),
-          HomeStoryPage(),
+          HomeDetectivePage(),
         ],
       ),
       selector: (_, model) => model.page,

@@ -177,27 +177,15 @@ class _PetChallenge extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Stack(
-              children: [
-                ClickScaleWidget(
-                  onTap: () {
-                    umengEvent(name: "click_home_pet_challenge");
-                    showPetChallengeDialog(context);
-                  },
-                  scale: 0.9,
-                  width: 38.w,
-                  height: 37.w,
-                  child: Image.asset(R.assetsImagesIcPetChallenge),
-                ),
-                Positioned(
-                  right: 0,
-                  top: 0,
-                  child: Transform.translate(
-                    offset: Offset(4.w, -5.w),
-                    child: Image.asset(R.assetsImagesIcHomeChristmasTag, width: 20.w, height: 20.w),
-                  ),
-                ),
-              ],
+            ClickScaleWidget(
+              onTap: () {
+                umengEvent(name: "click_home_pet_challenge");
+                showPetChallengeDialog(context);
+              },
+              scale: 0.9,
+              width: 38.w,
+              height: 37.w,
+              child: Image.asset(R.assetsImagesIcPetChallenge),
             ),
             SizedBox(width: 11.5.w),
           ],

@@ -71,7 +71,6 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
             physics: ClampingScrollPhysics(),
             controller: _controller,
             padding: EdgeInsets.only(left: 27.tws_1_5, right: 16.tws_1_5, top: 10.tws_1_5, bottom: 80.w),
-            shrinkWrap: true,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 10.tws_1_5, mainAxisSpacing: 13.tws_1_5, childAspectRatio: 100 / 86),
             itemBuilder: (context, index) => Selector<LevelListModel, int>(
               builder: (_, customPass, child) => customPass == index ? CurrentLevelItem(index) : LevelItem(index, customPass),

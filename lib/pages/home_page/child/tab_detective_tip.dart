@@ -1,5 +1,4 @@
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/r.dart';
@@ -9,17 +8,17 @@ import 'package:flutter_screenutil/size_extension.dart';
 import 'package:native_color/native_color.dart';
 import 'package:provider/provider.dart';
 
-class TabStoryTip extends StatelessWidget {
+class TabDetectiveTip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<HomeModel, bool>(
-      builder: (_, isShow, child) => isShow ? _TabStoryTip() : SizedBox.shrink(),
-      selector: (_, model) => model.showTabStoryTip,
+      builder: (_, isShow, child) => isShow ? _TabDetectiveTip() : SizedBox.shrink(),
+      selector: (_, model) => model.showTabDetectiveTip,
     );
   }
 }
 
-class _TabStoryTip extends StatelessWidget {
+class _TabDetectiveTip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<HomeModel>(context, listen: false);
@@ -39,18 +38,18 @@ class _TabStoryTip extends StatelessWidget {
               children: [
                 TextSpan(text: S.of(context).afterLevels(level), style: TextStyle(color: HexColor('#F0504D'))),
                 TextSpan(text: ','),
-                TextSpan(text: S.of(context).startMode(S.of(context).story)),
+                TextSpan(text: S.of(context).startMode(S.of(context).detective)),
               ],
               style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold, height: 1.5),
             ),
             textAlign: TextAlign.center,
           ),
-          selector: (_, model) => model.lockModeMap[gameStoryList[0].title].level,
+          selector: (_, model) => model.lockModeMap[LOCK_DETECTIVE].level,
         ),
       ),
       alignment: Alignment(0, 1.5),
-      onUpdateController: (controller) => model.setTabStoryTipController(controller),
-      onDismiss: () => model.logic.hideTabStoryTip(),
+      onUpdateController: (controller) => model.setTabDetectiveTipController(controller),
+      onDismiss: () => model.logic.hideTabDetectiveTip(),
     );
   }
 }
