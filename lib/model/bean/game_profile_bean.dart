@@ -41,13 +41,13 @@ class GameProfileBean with BaseGameNormal{
   final double tfThreshold;
 
   ///答案的范围
-  final AnswerRectScope answerRectScope;
+  final RectScope answerRectScope;
 
   ///多答案的另一种答案
   final List<MultipleAnswer> multiAnswers;
 
   GameProfileBean(this.answer, this.umentTag, this.animationEffect, this.rectScope, this.tipAnswer, this.drawColor,
-      {this.rangeTextColor = Colors.white,this.isDrawPointDown = true,this.isScopeDetection = false, this.tfResultCount = 5, this.tfThreshold = 0.01, this.multiAnswers, this.answerRectScope = AnswerRectScope.zero});
+      {this.rangeTextColor = Colors.white,this.isDrawPointDown = true,this.isScopeDetection = false, this.tfResultCount = 5, this.tfThreshold = 0.01, this.multiAnswers, this.answerRectScope});
 
   @override
   String toString() {
@@ -68,21 +68,6 @@ class RectScope {
   @override
   String toString() {
     return 'RectScope{left: $left, top: $top, width: $width, height: $height}';
-  }
-}
-
-///答案的范围配置
-class AnswerRectScope {
-  final bool isShow;
-  final RectScope rectScope;
-
-  static const AnswerRectScope zero = AnswerRectScope(isShow: false, rectScope: RectScope.zero);
-
-  const AnswerRectScope({this.isShow = false, this.rectScope = RectScope.zero});
-
-  @override
-  String toString() {
-    return 'AnswerRectScope{isShow: $isShow,  rectScope: ${rectScope.toString()}';
   }
 }
 
@@ -196,7 +181,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 ]);
 
 final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView<BaseGameNormal>([
-  GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true, answerRectScope: AnswerRectScope(isShow: true, rectScope: RectScope(310, 30, 50, 80))),
+  GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true),
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true),
   GameProfileBean(["sock", "shoe"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255), "assets/answers/sock.png", Color(0xffF2413E), tfResultCount: 15, tfThreshold: 0.001,isScopeDetection: true),
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true),
@@ -227,7 +212,7 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["wristwatch"], "wristwatch", "assets/animations/wristwatch.flr", RectScope(105, 41, 255, 255), "assets/answers/wristwatch.png", Color(0xffFFD800)),
   GameProfileBean(["nail", "matches"], "nail", "assets/animations/nail_normal.png", RectScope(121, 110, 176, 176), "assets/answers/nail.png", Color(0xff87a09e),isDrawPointDown:false,isScopeDetection: true),
   GameProfileBean(["sword"], "sword", "assets/animations/sword.flr", RectScope(137, 60, 176, 176), "assets/answers/sword.png", Color(0xffd8f3f3), rangeTextColor: Colors.black,isScopeDetection: true),
-  GameProfileBean(["banana"], "banana", "assets/animations/banana_normal.png", RectScope(96, 134, 255, 255), "assets/answers/banana.png", Color(0xffFFB208)),
+  GameProfileBean(["banana"], "banana", "assets/animations/banana_normal.png", RectScope(96, 134, 255, 255), "assets/answers/banana.png", Color(0xffFFB208), answerRectScope: RectScope(86.5, 248.5, 47, 91.5)),
   /// 30
   GameProfileBean(["alarm clock"], "alarm_clock", "assets/animations/alarm_clock_normal.png", RectScope(185, 145, 176, 176), "assets/answers/alarm_clock.png", Color(0xffFF0000)),
   GameProfileBean(["pillow", "square", "circle"], "pillow", "assets/animations/pillow.flr", RectScope(105, 130, 255, 255), "assets/answers/pillow.png", Color(0xffFFB208),isScopeDetection: true),
