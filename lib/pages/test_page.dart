@@ -332,6 +332,10 @@ class _TestPageState extends State<TestPage> {
                     },
                     child: Text("重置场景等级，会重启app生效"),
                   ),
+                  RaisedButton(
+                    onPressed: () => PageConfig.instance.startTestDetectivePage(context),
+                    child: Text("大侦探关卡"),
+                  ),
                 ],
               ),
             ),

@@ -1465,20 +1465,20 @@ class S {
     );
   }
 
-  /// `He is still wearing blue glasses! (Draw glasses below)`
+  /// `He still wears blue glasses! (Draw glasses below)`
   String get detective_desc_1_2 {
     return Intl.message(
-      'He is still wearing blue glasses! (Draw glasses below)',
+      'He still wears blue glasses! (Draw glasses below)',
       name: 'detective_desc_1_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Puzzle troublemaker`
+  /// `Doll Thief`
   String get detective_title_2 {
     return Intl.message(
-      'Puzzle troublemaker',
+      'Doll Thief',
       name: 'detective_title_2',
       desc: '',
       args: [],
@@ -1515,20 +1515,20 @@ class S {
     );
   }
 
-  /// `Weird intruder`
+  /// `Antique Liar`
   String get detective_title_3 {
     return Intl.message(
-      'Weird intruder',
+      'Antique Liar',
       name: 'detective_title_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `The intruder has very dark skin`
+  /// `That person has very dark skin`
   String get detective_desc_3_1 {
     return Intl.message(
-      'The intruder has very dark skin',
+      'That person has very dark skin',
       name: 'detective_desc_3_1',
       desc: '',
       args: [],
@@ -1595,10 +1595,10 @@ class S {
     );
   }
 
-  /// `Her hair is light brown`
+  /// `She has long hair`
   String get detective_desc_5_1 {
     return Intl.message(
-      'Her hair is light brown',
+      'She has long hair',
       name: 'detective_desc_5_1',
       desc: '',
       args: [],
@@ -1625,10 +1625,10 @@ class S {
     );
   }
 
-  /// `The smallest robbery in history`
+  /// `Thief Robbery`
   String get detective_title_6 {
     return Intl.message(
-      'The smallest robbery in history',
+      'Thief Robbery',
       name: 'detective_title_6',
       desc: '',
       args: [],
@@ -1665,20 +1665,20 @@ class S {
     );
   }
 
-  /// `Wet Bandit`
+  /// `Swimming Bandit`
   String get detective_title_7 {
     return Intl.message(
-      'Wet Bandit',
+      'Swimming Bandit',
       name: 'detective_title_7',
       desc: '',
       args: [],
     );
   }
 
-  /// `It has been raining that day`
+  /// `The robber swims across the river`
   String get detective_desc_7_1 {
     return Intl.message(
-      'It has been raining that day',
+      'The robber swims across the river',
       name: 'detective_desc_7_1',
       desc: '',
       args: [],
@@ -1705,10 +1705,10 @@ class S {
     );
   }
 
-  /// `Small shop gangster`
+  /// `Underwear Bandit`
   String get detective_title_8 {
     return Intl.message(
-      'Small shop gangster',
+      'Underwear Bandit',
       name: 'detective_title_8',
       desc: '',
       args: [],
@@ -1765,40 +1765,40 @@ class S {
     );
   }
 
-  /// `Hair is golden`
+  /// `The skin is black`
   String get detective_desc_9_2 {
     return Intl.message(
-      'Hair is golden',
+      'The skin is black',
       name: 'detective_desc_9_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `And that person is listening to music`
+  /// `There seems to be something in the ears`
   String get detective_desc_9_3 {
     return Intl.message(
-      'And that person is listening to music',
+      'There seems to be something in the ears',
       name: 'detective_desc_9_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Disappearing Blood`
+  /// `Shrunken Corpse`
   String get detective_title_10 {
     return Intl.message(
-      'Disappearing Blood',
+      'Shrunken Corpse',
       name: 'detective_title_10',
       desc: '',
       args: [],
     );
   }
 
-  /// `The attacker is terrible! The man is wearing black clothes`
+  /// `That person is wearing black clothes`
   String get detective_desc_10_1 {
     return Intl.message(
-      'The attacker is terrible! The man is wearing black clothes',
+      'That person is wearing black clothes',
       name: 'detective_desc_10_1',
       desc: '',
       args: [],
@@ -1815,10 +1815,10 @@ class S {
     );
   }
 
-  /// `Think about it carefully, that man looks like a vampire!`
+  /// `Teeth are very special`
   String get detective_desc_10_3 {
     return Intl.message(
-      'Think about it carefully, that man looks like a vampire!',
+      'Teeth are very special',
       name: 'detective_desc_10_3',
       desc: '',
       args: [],
@@ -1865,10 +1865,10 @@ class S {
     );
   }
 
-  /// `Sandwich shop shootout`
+  /// `Bank Shootout`
   String get detective_title_12 {
     return Intl.message(
-      'Sandwich shop shootout',
+      'Bank Shootout',
       name: 'detective_title_12',
       desc: '',
       args: [],
@@ -1905,10 +1905,10 @@ class S {
     );
   }
 
-  /// `Smelly Gangster`
+  /// `Charming Gangster`
   String get detective_title_13 {
     return Intl.message(
-      'Smelly Gangster',
+      'Charming Gangster',
       name: 'detective_title_13',
       desc: '',
       args: [],
@@ -1945,10 +1945,10 @@ class S {
     );
   }
 
-  /// `Taco shop fight`
+  /// `Movie Theater Fight`
   String get detective_title_14 {
     return Intl.message(
-      'Taco shop fight',
+      'Movie Theater Fight',
       name: 'detective_title_14',
       desc: '',
       args: [],
@@ -2095,10 +2095,10 @@ class S {
     );
   }
 
-  /// `Mine Maniac`
+  /// `Bomb Lovers`
   String get detective_title_18 {
     return Intl.message(
-      'Mine Maniac',
+      'Bomb Lovers',
       name: 'detective_title_18',
       desc: '',
       args: [],
@@ -2175,10 +2175,10 @@ class S {
     );
   }
 
-  /// `Express Murder Case`
+  /// `Valentine's Day Murder`
   String get detective_title_20 {
     return Intl.message(
-      'Express Murder Case',
+      'Valentine\'s Day Murder',
       name: 'detective_title_20',
       desc: '',
       args: [],
@@ -2195,10 +2195,10 @@ class S {
     );
   }
 
-  /// `He has thick hair`
+  /// `He has a lot of hair`
   String get detective_desc_20_2 {
     return Intl.message(
-      'He has thick hair',
+      'He has a lot of hair',
       name: 'detective_desc_20_2',
       desc: '',
       args: [],
