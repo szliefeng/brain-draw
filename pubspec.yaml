@@ -257,6 +257,7 @@ flutter:
     - assets/images/store_bottom_bg.png
     - assets/images/scene_19.png
     - assets/images/scene_18.png
+    - assets/images/home_detective_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
     - assets/images/scene_temp.png
@@ -445,6 +446,7 @@ flutter:
     - assets/html/
     - assets/story/
     - assets/pet/
+    - assets/people/
     - assets/correct_answer/
 
   # To add assets to your application, add an assets section, like this:
