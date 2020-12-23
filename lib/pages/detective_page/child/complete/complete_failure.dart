@@ -4,6 +4,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
@@ -106,18 +107,22 @@ class _CompleteFailureState extends State<CompleteFailure> with SingleTickerProv
             style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
           ),
         ),
-        InkWell(
-          onTap: () => Provider.of<DetectiveModel>(context, listen: false).logic.onTryAgain(_controller),
-          child: Container(
-            width: 177.7.w,
-            height: 71.w,
-            decoration: BoxDecoration(
-              image: DecorationImage(image: AssetImage(R.assetsImagesDetectiveTryAgain)),
-            ),
-            alignment: Alignment(0, 0.1),
-            child: StrokeTextWidget(
-              text: S.of(context).try_again,
-              fontSize: 22.sp,
+        AdShowPointWidget(
+          adType: '激励',
+          adPosition: '道具_大侦探再试一次',
+          child: InkWell(
+            onTap: () => Provider.of<DetectiveModel>(context, listen: false).logic.onTryAgain(_controller),
+            child: Container(
+              width: 177.7.w,
+              height: 71.w,
+              decoration: BoxDecoration(
+                image: DecorationImage(image: AssetImage(R.assetsImagesDetectiveTryAgain)),
+              ),
+              alignment: Alignment(0, 0.1),
+              child: StrokeTextWidget(
+                text: S.of(context).try_again,
+                fontSize: 22.sp,
+              ),
             ),
           ),
         ),

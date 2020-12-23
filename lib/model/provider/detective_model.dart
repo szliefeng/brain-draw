@@ -47,6 +47,7 @@ class DetectiveModel with ChangeNotifier {
       detectivePaintBoardModel = Provider.of<DetectivePaintBoardModel>(context, listen: false);
 
       logic.getGameDetectiveBean();
+      logic.startEvent();
     }
   }
 

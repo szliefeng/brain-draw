@@ -19,6 +19,7 @@ enum SystemType {
 const Map<int, String> _playTypeMap = {
   1: '主线模式',
   2: '故事模式',
+  4: '大侦探模式',
   8: '宠物关卡模式',
 };
 

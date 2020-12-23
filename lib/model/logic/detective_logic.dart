@@ -8,6 +8,7 @@ import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:flutter/cupertino.dart';
 
 class DetectiveLogic {
@@ -21,6 +22,10 @@ class DetectiveLogic {
   bool _isComplete = false;
 
   DetectiveLogic(this._model);
+
+  void startEvent(){
+    BuriedPointUtils.instance.gtStartPlay(detectiveMode, 1, _model.level);
+  }
 
   Future getGameDetectiveBean() async {
     _model.gameDetectiveBean = gameDetectiveList[_model.level % gameDetectiveList.length];
@@ -39,7 +44,9 @@ class DetectiveLogic {
     if (_isComplete) return;
     FeedbackUtil.click();
 
-    showGameSettingDialog(_model.context);
+    showGameSettingDialog(_model.context, exitGameCall: (){
+      BuriedPointUtils.instance.gtEndPlay("失败", detectiveMode, 1, _model.level);
+    });
   }
 
   void onNext() {
@@ -64,6 +71,11 @@ class DetectiveLogic {
     _model.refresh();
 
     _model.detectiveAnimModel.logic.startMoveOutAnim();
+
+    //过关
+    if (status) {
+      BuriedPointUtils.instance.gtEndPlay("完成", detectiveMode, 1, _model.level + 1);
+    }
 
     _completeTimer?.cancel();
     _completeTimer = Timer(const Duration(milliseconds: 900), () {
