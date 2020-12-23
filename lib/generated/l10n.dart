@@ -1625,10 +1625,10 @@ class S {
     );
   }
 
-  /// `Thief Robbery`
+  /// `Toy thief case`
   String get detective_title_6 {
     return Intl.message(
-      'Thief Robbery',
+      'Toy thief case',
       name: 'detective_title_6',
       desc: '',
       args: [],

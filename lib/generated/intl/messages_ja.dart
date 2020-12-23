@@ -169,7 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_title_3" : MessageLookupByLibrary.simpleMessage("アンティーク嘘つき"),
     "detective_title_4" : MessageLookupByLibrary.simpleMessage("残酷なプリテンダー"),
     "detective_title_5" : MessageLookupByLibrary.simpleMessage("セクシーな詐欺師"),
-    "detective_title_6" : MessageLookupByLibrary.simpleMessage("泥棒強盗"),
+    "detective_title_6" : MessageLookupByLibrary.simpleMessage("おもちゃ泥棒ケース"),
     "detective_title_7" : MessageLookupByLibrary.simpleMessage("水泳盗賊"),
     "detective_title_8" : MessageLookupByLibrary.simpleMessage("下着盗賊"),
     "detective_title_9" : MessageLookupByLibrary.simpleMessage("好意的な悪役"),

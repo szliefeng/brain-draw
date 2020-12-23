@@ -169,7 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_title_3" : MessageLookupByLibrary.simpleMessage("Antik Yalancı"),
     "detective_title_4" : MessageLookupByLibrary.simpleMessage("Zalim Pretender"),
     "detective_title_5" : MessageLookupByLibrary.simpleMessage("Seksi Dolandırıcı"),
-    "detective_title_6" : MessageLookupByLibrary.simpleMessage("Hırsız Soygunu"),
+    "detective_title_6" : MessageLookupByLibrary.simpleMessage("Oyuncak hırsız çantası"),
     "detective_title_7" : MessageLookupByLibrary.simpleMessage("Yüzen Haydut"),
     "detective_title_8" : MessageLookupByLibrary.simpleMessage("İç Giyim Haydutu"),
     "detective_title_9" : MessageLookupByLibrary.simpleMessage("Erdemli kötü adam"),

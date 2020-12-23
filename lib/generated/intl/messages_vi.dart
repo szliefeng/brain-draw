@@ -167,7 +167,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_title_3" : MessageLookupByLibrary.simpleMessage("Kẻ nói dối cổ"),
     "detective_title_4" : MessageLookupByLibrary.simpleMessage("Kẻ giả vờ tàn ác"),
     "detective_title_5" : MessageLookupByLibrary.simpleMessage("Kẻ lừa đảo gợi cảm"),
-    "detective_title_6" : MessageLookupByLibrary.simpleMessage("Trộm cướp"),
+    "detective_title_6" : MessageLookupByLibrary.simpleMessage("Vụ trộm đồ chơi"),
     "detective_title_7" : MessageLookupByLibrary.simpleMessage("Kẻ cướp bơi"),
     "detective_title_8" : MessageLookupByLibrary.simpleMessage("Kẻ cướp đồ lót"),
     "detective_title_9" : MessageLookupByLibrary.simpleMessage("Kẻ ác nhân đức"),

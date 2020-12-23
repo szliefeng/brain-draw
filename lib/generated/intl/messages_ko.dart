@@ -169,7 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_title_3" : MessageLookupByLibrary.simpleMessage("거짓말 골동품"),
     "detective_title_4" : MessageLookupByLibrary.simpleMessage("잔인한 척"),
     "detective_title_5" : MessageLookupByLibrary.simpleMessage("섹시한 사기꾼"),
-    "detective_title_6" : MessageLookupByLibrary.simpleMessage("도둑 강도"),
+    "detective_title_6" : MessageLookupByLibrary.simpleMessage("장난감 도둑 케이스"),
     "detective_title_7" : MessageLookupByLibrary.simpleMessage("수영하는 산적"),
     "detective_title_8" : MessageLookupByLibrary.simpleMessage("속옷 산적"),
     "detective_title_9" : MessageLookupByLibrary.simpleMessage("유덕 한 악당"),

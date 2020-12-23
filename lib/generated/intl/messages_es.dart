@@ -169,7 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_title_3" : MessageLookupByLibrary.simpleMessage("Mentiroso antiguo"),
     "detective_title_4" : MessageLookupByLibrary.simpleMessage("Cruel Pretender"),
     "detective_title_5" : MessageLookupByLibrary.simpleMessage("Estafador sexy"),
-    "detective_title_6" : MessageLookupByLibrary.simpleMessage("Robo de ladrones"),
+    "detective_title_6" : MessageLookupByLibrary.simpleMessage("Caso de ladrón de juguete"),
     "detective_title_7" : MessageLookupByLibrary.simpleMessage("Bandido nadador"),
     "detective_title_8" : MessageLookupByLibrary.simpleMessage("Bandido de ropa interior"),
     "detective_title_9" : MessageLookupByLibrary.simpleMessage("Villano virtuoso"),

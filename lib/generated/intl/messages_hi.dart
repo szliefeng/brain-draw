@@ -169,7 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_title_3" : MessageLookupByLibrary.simpleMessage("प्राचीन झूठ"),
     "detective_title_4" : MessageLookupByLibrary.simpleMessage("क्रूर प्रिटेंडर"),
     "detective_title_5" : MessageLookupByLibrary.simpleMessage("सेक्सी स्कैमर"),
-    "detective_title_6" : MessageLookupByLibrary.simpleMessage("चोर डकैती"),
+    "detective_title_6" : MessageLookupByLibrary.simpleMessage("खिलौना चोर मामला"),
     "detective_title_7" : MessageLookupByLibrary.simpleMessage("स्विमिंग बैंडिट"),
     "detective_title_8" : MessageLookupByLibrary.simpleMessage("अंडरवीयर बैंडिट"),
     "detective_title_9" : MessageLookupByLibrary.simpleMessage("सदाचारी खलनायक"),
