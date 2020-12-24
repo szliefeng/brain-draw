@@ -27,8 +27,7 @@ class GameHelper {
   ///原素材的高
   static final double materialHeight = 430;
 
-  static final List<String> _specialLevels = ["bone","razor","hammer","eraser","sleeping bag","cursor","banknote","glove","hook",
-  "broom"];
+  static final List<String> _specialLevels = ["bone","razor","hammer","eraser","sleeping bag","cursor","banknote","glove","hook", "broom", "finger"];
 
   ///根据实际屏幕大小转换验证范围
   static RectScope conversionRect(RectScope rectScope, Size size) {
