@@ -320,6 +320,12 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["mouth", "banana", "necklace", "canoe", "circle", 'watermelon'], "mouth_crowd", "assets/animations/mouth_crowd_normal.png", RectScope(180, 56, 176, 176), "assets/answers/mouth_crowd.png", Color(0xffFFE5E0), rangeTextColor: Colors.black),
 
 
+  GameProfileBean(["bowtie"], "bowtie", "assets/animations/bowtie_normal.png", RectScope(52, 132, 255, 255), "assets/answers/bowtie.png", Color(0xffAD7544)),
+  GameProfileBean(["camel"], "camel", "assets/animations/camel_normal.png", RectScope(39, 63, 176, 176), "assets/answers/camel.png", Color(0xffDA5050),rangeTextColor: Colors.black),
+  GameProfileBean(["crown"], "crown", "assets/animations/crown_normal.png", RectScope(160, 45, 176, 176), "assets/answers/crown.png", Color(0xffFFED76),rangeTextColor: Colors.black),
+  GameProfileBean(["drums"], "drums", "assets/animations/drums_normal.png", RectScope(102, 61, 255, 255), "assets/answers/drums.png", Color(0xff47526B)),
+  GameProfileBean(["finger"], "finger", "assets/animations/finger_normal.png", RectScope(115, 52, 176, 176), "assets/answers/finger.png", Color(0xffFED9D9),rangeTextColor: Colors.black),
+
   // GameProfileBean(["hair dryer","mushroom"], "multiple_barbershop", "assets/animations/multiple_barbershop_normal.png", RectScope(25, 78, 176, 176), "assets/answers/multiple_barbershop.png", Color(0xff6EA2FF),
   //     multiAnswers: [
   //       MultipleAnswer(answer: ["mirror","door","skyscraper"], correctEffect: "assets/animations/multiple_barbershop_two_correct.png")
