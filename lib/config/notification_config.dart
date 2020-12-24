@@ -87,7 +87,7 @@ class NotificationConfig {
   void showRemindHelpLitterSister(BuildContext context) {
     showUnlockRemindNotification(
       context,
-      umengKey: 'remind_help_litter_sister',
+      umengKey: 'remind_litter_sister',
       bgImage: R.assetsImagesIcNotificationRemindHelpLitterSister,
       modeName: S.of(context).story_mode,
       name: S.of(context).help_litter_sister,
@@ -97,7 +97,7 @@ class NotificationConfig {
   void showRemindDesertedIsland(BuildContext context) {
     showUnlockRemindNotification(
       context,
-      umengKey: 'remind_survival_on_a_Deserted_Island',
+      umengKey: 'remind_deserted_island',
       bgImage: R.assetsImagesIcNotificationRemindDesertedIsland,
       modeName: S.of(context).story_mode,
       name: S.of(context).survivalonadesertedisland,
@@ -117,7 +117,7 @@ class NotificationConfig {
   void showRemindEscapeFromTheCastle(BuildContext context) {
     showUnlockRemindNotification(
       context,
-      umengKey: 'remind_escape_from_the_castle',
+      umengKey: 'remind_castle',
       bgImage: R.assetsImagesIcNotificationRemindEscapeFromTheCastle,
       modeName: S.of(context).story_mode,
       name: S.of(context).escape_from_the_castle,
@@ -163,7 +163,7 @@ class NotificationConfig {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10001, accessoryName: "帮帮小姐姐");
     showUnlockModeNotification(
       context,
-      umengKey: 'unlock_help_litter_sister',
+      umengKey: 'unlock_litter_sister',
       bgImage: R.assetsImagesIcNotificationUnlockHelpLitterSister,
       modeName: S.of(context).story_mode,
       name: S.of(context).help_litter_sister,
@@ -188,7 +188,7 @@ class NotificationConfig {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10002, accessoryName: "荒岛求生");
     showUnlockModeNotification(
       context,
-      umengKey: 'survival_on_a_Deserted_Island',
+      umengKey: 'unlock_deserted_island',
       bgImage: R.assetsImagesIcNotificationUnlockDesertedIsland,
       modeName: S.of(context).story_mode,
       name: S.of(context).survivalonadesertedisland,
@@ -238,7 +238,7 @@ class NotificationConfig {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10004, accessoryName: "逃出荒岛");
     showUnlockModeNotification(
       context,
-      umengKey: 'unlock_escape_from_the_castle',
+      umengKey: 'unlock_castle',
       bgImage: R.assetsImagesIcNotificationUnlockEscapeFromTheCastle,
       modeName: S.of(context).story_mode,
       name: S.of(context).escape_from_the_castle,
