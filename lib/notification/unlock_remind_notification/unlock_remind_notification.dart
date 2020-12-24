@@ -56,7 +56,7 @@ class UnlockRemindNotification extends StatelessWidget {
         child: Container(
           alignment: Alignment.center,
           child: RichText(
-            text: TextSpan(
+            text: level != null ? TextSpan(
               children: [
                 TextSpan(text: modeName),
                 TextSpan(text: ': '),
@@ -65,6 +65,13 @@ class UnlockRemindNotification extends StatelessWidget {
                 TextSpan(text: S.of(context).there_are),
                 TextSpan(text: S.of(context).number_levels(level), style: TextStyle(color: HexColor('#F0504D'))),
                 TextSpan(text: S.of(context).to_unlock),
+              ],
+              style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold, height: 1.5),
+            ) : TextSpan(
+              children: [
+                TextSpan(text: modeName),
+                TextSpan(text: ': '),
+                TextSpan(text: name),
               ],
               style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold, height: 1.5),
             ),

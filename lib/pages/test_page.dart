@@ -17,20 +17,14 @@ import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/dialog/upgrade_no_coin_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
-import 'package:bestBrain/model/logic/admob_logic.dart';
-import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/routers/application.dart';
 import 'package:bestBrain/routers/routers.dart';
-import 'package:bestBrain/utils/in_app_review_help.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
-import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 
 class TestPage extends StatefulWidget {
@@ -189,8 +183,8 @@ class _TestPageState extends State<TestPage> {
                   ),
                   Divider(),
                   RaisedButton(
-                    onPressed: () => showEggBrokenDialog(context),
-                    child: Text("showEggBrokenDialog"),
+                    onPressed: () => NotificationConfig.instance.showUnlockDetective(context),
+                    child: Text("showPetBrokenNotification"),
                   ),
                   Divider(),
                   // RaisedButton(

@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("विज्ञापन निकालें"),
     "Success" : MessageLookupByLibrary.simpleMessage("सफलता"),
     "Takes1PropsToSkipLevel" : m0,
+    "Unlocked" : MessageLookupByLibrary.simpleMessage("अनलॉक किया"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("विज्ञापन अभी तक तैयार नहीं है"),
     "afterLevels" : m1,
     "almostRight" : MessageLookupByLibrary.simpleMessage("यह करीब हो सकता है"),
@@ -350,6 +351,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("गलत उत्तर!"),
     "yes" : MessageLookupByLibrary.simpleMessage("हाँ"),
     "youBeatLabelOfPeople" : m20,
-    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("आपका पालतू बतख पैदा हुआ है, जाकर देखिए")
+    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("आपका पालतू बतख पैदा हुआ है")
   };
 }

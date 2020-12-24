@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("광고 할인 제거"),
     "Success" : MessageLookupByLibrary.simpleMessage("성공"),
     "Takes1PropsToSkipLevel" : m0,
+    "Unlocked" : MessageLookupByLibrary.simpleMessage("잠금 해제"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("광고가 준비되지 않았습니다"),
     "afterLevels" : m1,
     "almostRight" : MessageLookupByLibrary.simpleMessage("가까울 수 있음"),

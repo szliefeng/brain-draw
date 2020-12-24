@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("ลบโฆษณา"),
     "Success" : MessageLookupByLibrary.simpleMessage("ความสำเร็จ"),
     "Takes1PropsToSkipLevel" : m0,
+    "Unlocked" : MessageLookupByLibrary.simpleMessage("ปลดล็อกแล้ว"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("โฆษณายังไม่พร้อม"),
     "afterLevels" : m1,
     "almostRight" : MessageLookupByLibrary.simpleMessage("อาจจะใกล้เคียง"),
@@ -345,6 +346,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("คำตอบผิด!"),
     "yes" : MessageLookupByLibrary.simpleMessage("ใช่"),
     "youBeatLabelOfPeople" : m20,
-    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("สัตว์เลี้ยงของคุณเป็ดเกิดไปดู")
+    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("เป็ดเลี้ยงของคุณเกิด")
   };
 }

@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Remove Ads Discount"),
     "Success" : MessageLookupByLibrary.simpleMessage("Success"),
     "Takes1PropsToSkipLevel" : m0,
+    "Unlocked" : MessageLookupByLibrary.simpleMessage("Unlocked"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("ad not ready"),
     "afterLevels" : m1,
     "almostRight" : MessageLookupByLibrary.simpleMessage("May be close"),
@@ -350,6 +351,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Wrong answer!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Yes"),
     "youBeatLabelOfPeople" : m20,
-    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Your pet duck is born, go and see")
+    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Your pet duck is born")
   };
 }

@@ -14,6 +14,7 @@ enum ItemType {
 enum SystemType {
   pet,
   story,
+  detective,
 }
 
 const Map<int, String> _playTypeMap = {
@@ -30,6 +31,7 @@ const Map<ItemType, String> _itemTypeMap = {
 const Map<SystemType, String> _systemTypeMap = {
   SystemType.pet: '宠物玩法',
   SystemType.story: '故事玩法',
+  SystemType.detective: '大侦探',
 };
 
 const int _ITEM_CODE = 40000;

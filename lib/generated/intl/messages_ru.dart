@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Удалить скидку с рекламы"),
     "Success" : MessageLookupByLibrary.simpleMessage("Успех"),
     "Takes1PropsToSkipLevel" : m0,
+    "Unlocked" : MessageLookupByLibrary.simpleMessage("Entsperrt"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("объявление не готово"),
     "afterLevels" : m1,
     "almostRight" : MessageLookupByLibrary.simpleMessage("Может быть близко"),
@@ -344,6 +345,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Неправильный ответ!"),
     "yes" : MessageLookupByLibrary.simpleMessage("да"),
     "youBeatLabelOfPeople" : m20,
-    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Твоя домашняя утка родилась, пойди и посмотри")
+    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Твоя домашняя утка родилась")
   };
 }

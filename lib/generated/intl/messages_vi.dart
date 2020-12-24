@@ -67,6 +67,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Xóa quảng cáo giảm giá"),
     "Success" : MessageLookupByLibrary.simpleMessage("Thành công"),
     "Takes1PropsToSkipLevel" : m0,
+    "Unlocked" : MessageLookupByLibrary.simpleMessage("Đã mở khóa"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("quảng cáo chưa sẵn sàng"),
     "afterLevels" : m1,
     "almostRight" : MessageLookupByLibrary.simpleMessage("Có thể gần"),
@@ -345,6 +346,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Trả lời sai!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Đúng"),
     "youBeatLabelOfPeople" : m20,
-    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Chú vịt cưng của bạn đã ra đời, hãy đi xem")
+    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Chú vịt cưng của bạn đã ra đời")
   };
 }

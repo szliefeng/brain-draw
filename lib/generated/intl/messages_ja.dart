@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("広告割引の削除"),
     "Success" : MessageLookupByLibrary.simpleMessage("成功"),
     "Takes1PropsToSkipLevel" : m0,
+    "Unlocked" : MessageLookupByLibrary.simpleMessage("ロック解除"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("広告の準備ができていません"),
     "afterLevels" : m1,
     "almostRight" : MessageLookupByLibrary.simpleMessage("近いかもしれません"),
@@ -350,6 +351,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("間違った答えです！"),
     "yes" : MessageLookupByLibrary.simpleMessage("はい"),
     "youBeatLabelOfPeople" : m20,
-    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("あなたのペットのアヒルが生まれました、行って見てください")
+    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("あなたのペットのアヒルが生まれました")
   };
 }

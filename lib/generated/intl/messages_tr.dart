@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Reklamları Kaldır"),
     "Success" : MessageLookupByLibrary.simpleMessage("Başarılı"),
     "Takes1PropsToSkipLevel" : m0,
+    "Unlocked" : MessageLookupByLibrary.simpleMessage("Kilitli değil"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("Reklam henüz hazır değil"),
     "afterLevels" : m1,
     "almostRight" : MessageLookupByLibrary.simpleMessage("Yakın olabilir"),
@@ -348,6 +349,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Yanlış cevap!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Evet"),
     "youBeatLabelOfPeople" : m20,
-    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Evcil ördeğiniz doğdu, gidin ve görün")
+    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Evcil ördeğiniz doğdu")
   };
 }

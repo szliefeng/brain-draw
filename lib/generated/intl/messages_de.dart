@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Discs Discount entfernen"),
     "Success" : MessageLookupByLibrary.simpleMessage("Erfolg"),
     "Takes1PropsToSkipLevel" : m0,
+    "Unlocked" : MessageLookupByLibrary.simpleMessage("Entsperrt"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("Anzeige nicht bereit"),
     "afterLevels" : m1,
     "almostRight" : MessageLookupByLibrary.simpleMessage("Kann nah sein"),
@@ -349,6 +350,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("ÜBERSPRINGEN"),
     "yes" : MessageLookupByLibrary.simpleMessage("Ja"),
     "youBeatLabelOfPeople" : m20,
-    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Ihre Haustierente ist geboren, gehen Sie und sehen Sie")
+    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Ihre Haustierente ist geboren")
   };
 }

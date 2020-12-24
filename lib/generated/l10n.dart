@@ -2905,11 +2905,21 @@ class S {
     );
   }
 
-  /// `Your pet duck is born, go and see`
+  /// `Your pet duck is born`
   String get yourPetDuckIsBornGoAndSee {
     return Intl.message(
-      'Your pet duck is born, go and see',
+      'Your pet duck is born',
       name: 'yourPetDuckIsBornGoAndSee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlocked`
+  String get Unlocked {
+    return Intl.message(
+      'Unlocked',
+      name: 'Unlocked',
       desc: '',
       args: [],
     );

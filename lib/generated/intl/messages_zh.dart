@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("去除广告"),
     "Success" : MessageLookupByLibrary.simpleMessage("成功"),
     "Takes1PropsToSkipLevel" : m0,
+    "Unlocked" : MessageLookupByLibrary.simpleMessage("已解锁"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("广告还没准备好"),
     "afterLevels" : m1,
     "almostRight" : MessageLookupByLibrary.simpleMessage("可能快接近了"),
@@ -350,6 +351,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("错误的答案!"),
     "yes" : MessageLookupByLibrary.simpleMessage("是"),
     "youBeatLabelOfPeople" : m20,
-    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("您的宠物鸭出生了，去看看")
+    "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("您的宠物鸭出生了")
   };
 }
