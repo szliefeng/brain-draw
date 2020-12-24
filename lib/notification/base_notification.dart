@@ -16,7 +16,7 @@ void showNotification(
   @required OnTapNotification onTapNotification,
   Duration duration = const Duration(seconds: 5),
 }) {
-  if (umengKey != null) umengEvent(name: 'show_$umengKey\_ntf', map: umengMap);
+  if (umengKey != null) umengEvent(name: 'show_$umengKey\_notification', map: umengMap);
 
   OverlayEntry _overlayEntry;
 
@@ -32,7 +32,7 @@ void showNotification(
               if (umengMap == null) umengMap = {};
               umengMap.putIfAbsent('type', () => '$index');
             }
-            umengEvent(name: 'ntf_$umengKey', map: umengMap);
+            umengEvent(name: 'notification_$umengKey', map: umengMap);
           }
           onTapNotification?.call(ctx, index);
         },
@@ -40,7 +40,7 @@ void showNotification(
           if (umengKey != null) {
             if (umengMap == null) umengMap = {};
             umengMap.putIfAbsent('type', () => '-1');
-            umengEvent(name: 'ntf_$umengKey', map: umengMap);
+            umengEvent(name: 'notification_$umengKey', map: umengMap);
           }
         },
         onDismiss: () => _overlayEntry?.remove(),
