@@ -181,9 +181,9 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 ]);
 
 final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView<BaseGameNormal>([
+  GameProfileBean(["apple"], "apple", "assets/animations/apple.flr", RectScope(133, 32, 200, 200), "assets/answers/apple.png", Color(0xffFF0000),isScopeDetection: true),
   GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true, answerRectScope: RectScope(239, 77, 8, 165)),
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52)),
-  GameProfileBean(["sock", "shoe"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255), "assets/answers/sock.png", Color(0xffF2413E), tfResultCount: 15, tfThreshold: 0.001,isScopeDetection: true, answerRectScope: RectScope(68, 131, 205, 195)),
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true, answerRectScope: RectScope(152, 83, 162, 168)),
   GameProfileBean(["mouth", "banana", "necklace", "canoe", "circle", 'watermelon'], "mouth", "assets/animations/mouth_normal.png", RectScope(92, 127, 176, 176), "assets/answers/mouth.png", Color(0xffF2413E),isScopeDetection: true, answerRectScope: RectScope(151, 243, 53, 29)),
   GameProfileBean(["balance beam","line"],"balance_beam","assets/animations/balance_beam_normal.png",RectScope(58, 96, 246, 246),"assets/answers/balance_beam.png",Color(0xffBA4545),isDrawPointDown: false,tfThreshold: 0.15, answerRectScope: RectScope(58, 170, 243, 49)),
@@ -204,7 +204,7 @@ final UnmodifiableListView<BaseGameNormal> gameNormalList = UnmodifiableListView
   GameProfileBean(["lightning"], "lightning", "assets/animations/lightning.flr", RectScope(53, 32, 255, 255), "assets/answers/lightning.png", Color(0xffFFB100)),
   /// 20
   GameProfileBean(["nose"], "nose", "assets/animations/nose_normal.png", RectScope(92, 127, 176, 176), "assets/answers/nose.png", Color(0xffFFB616),isScopeDetection: true, answerRectScope: RectScope(158, 189, 38, 36)),
-  GameProfileBean(["apple"], "apple", "assets/animations/apple.flr", RectScope(133, 32, 200, 200), "assets/answers/apple.png", Color(0xffFF0000),isScopeDetection: true),
+  GameProfileBean(["sock", "shoe"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255), "assets/answers/sock.png", Color(0xffF2413E), tfResultCount: 15, tfThreshold: 0.001,isScopeDetection: true, answerRectScope: RectScope(68, 131, 205, 195)),
   GameProfileBean(["tooth", "square"], "tooth", "assets/animations/tooth.flr", RectScope(75, 137, 176, 176), "assets/answers/tooth.png", Color(0xffFFB100), tfResultCount: 10,isScopeDetection: true),
   GameProfileBean(["ladder"], "ladder", "assets/animations/ladder_normal.png", RectScope(105, 126, 255, 255), "assets/answers/ladder.png", Color(0xffcc9c62),isScopeDetection: true, answerRectScope: RectScope(163, 112, 130, 283)),
   GameProfileBean(["belt", 'bandage',"bench","keyboard"], "belt", "assets/animations/belt_normal.png", RectScope(104, 163, 176, 176), "assets/answers/belt.png", Color(0xffA55600), answerRectScope: RectScope(120, 265, 88, 25)),

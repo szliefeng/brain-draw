@@ -48,11 +48,11 @@ class _GameHandTip extends StatelessWidget {
   Alignment _getAlignment(int pass) {
     var alignment = Alignment.center;
     if (pass == 0) {
-        alignment = Alignment(0.8, -0.05);
+        alignment = Alignment(0.8, -0.09);
     } else if (pass == 1) {
-      alignment = Alignment(0.3, 0.05);
+      alignment = Alignment(0.8, -0.05);
     } else if (pass == 2) {
-      alignment = Alignment(0.52, 0.0);
+      alignment = Alignment(0.3, 0.05);
     }
     return alignment;
   }
