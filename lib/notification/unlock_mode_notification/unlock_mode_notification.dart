@@ -46,6 +46,7 @@ class UnlockModeNotification extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Material(
+        color: Colors.transparent,
         child: Container(
           width: 360.w,
           height: 87.w,
