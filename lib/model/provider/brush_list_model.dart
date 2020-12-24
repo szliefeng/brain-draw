@@ -1,3 +1,4 @@
+import 'package:bestBrain/dialog/show_brush_lock_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/brush_bean.dart';
 import 'package:bestBrain/model/db/provider/brush_db_provider.dart';
@@ -118,13 +119,35 @@ class BrushListModel extends ChangeNotifier {
       await setEquipmentBrushName(brushBean.brushName);
       notifyListeners();
     } else if (status == BrushStatus.lock && brushBean is VideoBrushBean) {
-      //去掉解锁顺序
-      var bool = await showRewarded(context, '物品_笔刷解锁', gameMode: brushRewarded);
-      if (bool) {
-        (_list[_currentIndex] as VideoBrushBean).videoCount--;
-        _brushDbProvider.addBrush(brushBean.brushName, (_list[_currentIndex] as VideoBrushBean).videoCount);
-        notifyListeners();
+      int pos = await _queryPreBrushStatus(_currentIndex);
+
+      ///表示上一个已解锁
+      if (pos == _currentIndex - 1) {
+        //去掉解锁顺序
+        var bool = await showRewarded(context, '物品_笔刷解锁', gameMode: brushRewarded);
+        if (bool) {
+          (_list[_currentIndex] as VideoBrushBean).videoCount--;
+          _brushDbProvider.addBrush(brushBean.brushName, (_list[_currentIndex] as VideoBrushBean).videoCount);
+          notifyListeners();
+        }
+      } else {
+        ///前一个未解锁
+        showBrushLockPreviousDialog(context, brushImage: _list[pos + 1].brushPic);
       }
+    }
+  }
+
+  ///递归查找当前位置最近的一个已解锁笔刷
+  Future<int> _queryPreBrushStatus(int index) async {
+    ///默认是有一个解锁的，此时点击第2个肯定可以解锁
+    if (index <= 0) {
+      return 0;
+    }
+    var brushStatus = await _getBrushStatus(_list[index - 1]);
+    if (brushStatus != BrushStatus.lock) {
+      return index - 1;
+    } else {
+      return await _queryPreBrushStatus(index - 1);
     }
   }
 

@@ -10,6 +10,7 @@ import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 Future showBrushLockPreviousDialog(BuildContext context, {String brushImage}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
@@ -42,64 +43,61 @@ class _BrushLockDialogState extends State<_BrushLockDialog> {
       backgroundColor: Colors.transparent,
       body: Container(
         alignment: Alignment(0.0, -0.1),
-        padding: EdgeInsets.only(left: 30, right: 25),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              constraints: BoxConstraints(maxWidth: 306 * 1.1, maxHeight: 348 * 1.1),
-              child: AspectRatio(
-                aspectRatio: 306 / 348,
-                child: Material(
-                  color: Colors.white,
-                  clipBehavior: Clip.antiAlias,
-                  shape: ClipperShapeBorder(_clipPathBg, Size(626, 1206), borderWidth: 2),
-                  child: Stack(
-                    children: <Widget>[
-                      Positioned(
-                        left: 25,
-                        right: 25,
-                        top: 25,
-                        bottom: 100,
-                        child: Transform(
-                          alignment: Alignment.center,
-                          transform: Matrix4.identity()..rotateZ(2 / pi),
-                          child: Image.asset(widget.brushImage),
-                        ),
+              width: 306.w,
+              height: 348.w,
+              child: Material(
+                color: Colors.white,
+                clipBehavior: Clip.antiAlias,
+                shape: ClipperShapeBorder(_clipPathBg, Size(626, 1206), borderWidth: 2),
+                child: Stack(
+                  children: <Widget>[
+                    Positioned(
+                      left: 25.w,
+                      right: 25.w,
+                      top: 25.w,
+                      bottom: 100.w,
+                      child: Transform(
+                        alignment: Alignment.center,
+                        transform: Matrix4.identity()..rotateZ(2 / pi),
+                        child: Image.asset(widget.brushImage),
                       ),
-                      Align(
-                        alignment: Alignment.bottomCenter,
-                        child: Container(
-                          constraints: BoxConstraints(maxHeight: 100, minHeight: 80),
-                          padding: EdgeInsets.symmetric(horizontal: 50),
-                          alignment: Alignment.center,
-                          child: Text(
-                            S.of(context).pleaseUnlockThePreviousItemFirst,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 18,
-                              color: Colors.black,
-                              fontFamily: getFamilyName(context),
-                              fontWeight: getFontWeight(context),
-                            ),
+                    ),
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Container(
+                        height: 100.w,
+                        padding: EdgeInsets.symmetric(horizontal: 50.w),
+                        alignment: Alignment.center,
+                        child: Text(
+                          S.of(context).pleaseUnlockThePreviousItemFirst,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 18.sp,
+                            color: Colors.black,
+                            fontFamily: getFamilyName(context),
+                            fontWeight: getFontWeight(context),
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
-            SizedBox(height: 24),
+            SizedBox(height: 24.w),
             GestureDetector(
               onTap: () async {
                 FeedbackUtil.click();
                 Navigator.of(context).pop();
               },
               child: Container(
-                width: 200,
-                height: 77,
+                width: 200.w,
+                height: 77.w,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                     image: DecorationImage(
@@ -109,8 +107,8 @@ class _BrushLockDialogState extends State<_BrushLockDialog> {
                   text: S.of(context).OK,
                   fontWeight: getFontWeight(context),
                   fontFamily: getFamilyName(context),
-                  strokeWidth: 4,
-                  fontSize: 24,
+                  strokeWidth: 4.w,
+                  fontSize: 24.sp,
                 ),
               ),
             ),

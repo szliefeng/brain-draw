@@ -31,7 +31,7 @@ class BrushBean {
 class VideoBrushBean extends BrushBean {
   int videoCount;
 
-  VideoBrushBean({String brushName, String brushPic, int width, int height, this.videoCount = 3})
+  VideoBrushBean({String brushName, String brushPic, int width, int height, this.videoCount = 1})
       : super(brushName: brushName, brushPic: brushPic, width: width, height: height);
 }
 
@@ -47,10 +47,10 @@ final UnmodifiableListView<BrushBean> brushList = UnmodifiableListView<BrushBean
   VideoBrushBean(brushName: "brush_1", brushPic: R.assetsImagesBrush1, width: 46, height: 224, videoCount: 0),
   VideoBrushBean(brushName: "brush_9", brushPic: R.assetsImagesBrush9, width: 57, height: 261),
   VideoBrushBean(brushName: "brush_3", brushPic: R.assetsImagesBrush3, width: 50, height: 262),
+  VideoBrushBean(brushName: "brush_8", brushPic: R.assetsImagesBrush8, width: 56, height: 266),
   VideoBrushBean(brushName: "brush_4", brushPic: R.assetsImagesBrush4, width: 55, height: 261),
   VideoBrushBean(brushName: "brush_5", brushPic: R.assetsImagesBrush5, width: 55, height: 261),
   VideoBrushBean(brushName: "brush_2", brushPic: R.assetsImagesBrush2, width: 58, height: 286),
-  VideoBrushBean(brushName: "brush_8", brushPic: R.assetsImagesBrush8, width: 56, height: 266),
   VideoBrushBean(brushName: "brush_7", brushPic: R.assetsImagesBrush7, width: 54, height: 259),
   VideoBrushBean(brushName: "brush_6", brushPic: R.assetsImagesBrush6, width: 65, height: 271),
 ]);
