@@ -41,6 +41,8 @@ umengEvent({@required String name, String label, Map<String, String> map, VoidCa
 
   debugPrint('---->   um event name:$name map: $parameters');
 
+  assert('custom_$name'.length < 40, '事件名太长，Firebase无法上传，最长40个，当前长度：${'custom_$name'.length}, name: $name');
+
   if (!isRelease) {
     debugPrint('测试版 不上传友盟事件');
     return;

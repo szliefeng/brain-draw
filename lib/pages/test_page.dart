@@ -176,7 +176,39 @@ class _TestPageState extends State<TestPage> {
                     onPressed: () => NotificationConfig.instance.showRemindRescuePrincess(context),
                     child: Text("showRemindRescuePrincess"),
                   ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showRemindHelpLitterSister(context),
+                    child: Text("showRemindHelpLitterSister"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showRemindDesertedIsland(context),
+                    child: Text("showRemindDesertedIsland"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showRemindPersonLife(context),
+                    child: Text("showRemindPersonLife"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showRemindEscapeFromTheCastle(context),
+                    child: Text("showRemindEscapeFromTheCastle"),
+                  ),
                   Divider(),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showUnlockRescuePrincess(context),
+                    child: Text("showUnlockRescuePrincess"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showUnlockHelpLitterSister(context),
+                    child: Text("showUnlockHelpLitterSister"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showUnlockDesertedIsland(context),
+                    child: Text("showUnlockDesertedIsland"),
+                  ),
+                  RaisedButton(
+                    onPressed: () => NotificationConfig.instance.showUnlockPersonLife(context),
+                    child: Text("showUnlockPersonLife"),
+                  ),
                   RaisedButton(
                     onPressed: () => NotificationConfig.instance.showUnlockEscapeFromTheCastle(context),
                     child: Text("showUnlockEscapeFromTheCastle"),
