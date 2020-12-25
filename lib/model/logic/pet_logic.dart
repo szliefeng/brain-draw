@@ -148,27 +148,28 @@ class PetLogic {
 
     _saveLevel();
 
-    bool isShowNotification = false;
-
-    if (_model.level == petLevelSplit) {
-      NotificationConfig.instance.showEggSplit(_model.context);
-      isShowNotification = true;
-    }
+    // bool isShowNotification = false;
+    //
+    // if (_model.level == petLevelSplit) {
+    //   NotificationConfig.instance.showEggSplit(_model.context);
+    //   isShowNotification = true;
+    // }
 
     //完全体
     if (_model.level >= petCompleteLevel && !_model.isComplete) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
-      isShowNotification = true;
+      // isShowNotification = true;
 
       _model.isComplete = true;
       _model.refresh();
 
-      NotificationConfig.instance.showPetBrokenNotification(_model.context);
+      // NotificationConfig.instance.showPetBrokenNotification(_model.context);
 
       _model.globalModel.logic.updatePetComplete(_model.isComplete);
     }
 
-    return isShowNotification;
+    // return isShowNotification;
+    return false;
   }
 
   Future _saveLevel() async {
