@@ -179,7 +179,11 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       }
 
       _gameMode = normalMode;
-      _gameProfile = gameNormalList[_customsPass];
+      if (remoteConfigModel.levelList != null && remoteConfigModel.levelList.isNotEmpty) {
+        _gameProfile = remoteConfigModel.levelList[_customsPass];
+      } else {
+        _gameProfile = gameNormalList[_customsPass];
+      }
       umentTag = _gameProfile.umentTag;
 
       Future.delayed(Duration.zero, () {
