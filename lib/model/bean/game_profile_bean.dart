@@ -319,7 +319,7 @@ final UnmodifiableListView<GameProfileBean> gameNormalList = UnmodifiableListVie
 
   GameProfileBean(["bowtie"], "bowtie", "assets/animations/bowtie_normal.png", RectScope(52, 132, 255, 255), "assets/answers/bowtie.png", Color(0xffAD7544)),
   GameProfileBean(["camel"], "camel", "assets/animations/camel_normal.png", RectScope(39, 63, 176, 176), "assets/answers/camel.png", Color(0xffDA5050),rangeTextColor: Colors.black),
-  GameProfileBean(["crown"], "crown", "assets/animations/crown_normal.png", RectScope(160, 45, 176, 176), "assets/answers/crown.png", Color(0xffFFED76)),
+  GameProfileBean(["crown"], "crown", "assets/animations/crown_normal.png", RectScope(160, 45, 176, 176), "assets/answers/crown.png", Color(0xffFFED76), rangeTextColor: Colors.black),
   GameProfileBean(["drums"], "drums", "assets/animations/drums_normal.png", RectScope(102, 61, 255, 255), "assets/answers/drums.png", Color(0xff47526B), tfResultCount: 8),
   GameProfileBean(["finger"], "finger", "assets/animations/finger_normal.png", RectScope(115, 52, 176, 176), "assets/answers/finger.png", Color(0xffFED9D9),rangeTextColor: Colors.black, tfResultCount: 8),
 

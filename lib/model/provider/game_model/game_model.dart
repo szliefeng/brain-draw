@@ -240,15 +240,17 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
   }
 
-  void resetGameBean() {
-    RandomLevelList.getInstance().addRecord(false, true);
+  Future resetGameBean() async{
+    await RandomLevelList.getInstance().addRecord(false, true);
     _gameProfile = RandomLevelList.getInstance().getGameProfileBean(_customsPass);
     umentTag = _gameProfile.umentTag;
+    paintBoardModel.clear();
 
     Future.delayed(Duration.zero, () {
       _commonLevelModel.loadGameProfile();
       normalLevelModel.loadGameProfile();
     });
+
   }
 
   ///检测图片

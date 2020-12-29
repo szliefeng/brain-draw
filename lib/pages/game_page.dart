@@ -90,11 +90,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver,RouteAw
       child: Scaffold(
         resizeToAvoidBottomPadding: false,
         backgroundColor: Color(0xffF1F1F1),
-        body: Selector<GameTimingModeModel, bool>(
-          selector: (context, model) => model.isTimeEnd,
-          builder: (context, isTimeEnd, child) =>
-          isTimeEnd ? _TimingModeView() : _BrainDrawMainWidget(),
-        ),
+        body: _BrainDrawMainWidget(),
       ),
     );
   }

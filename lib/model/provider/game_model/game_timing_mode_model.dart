@@ -4,7 +4,6 @@ import 'package:bestBrain/dialog/timing_up_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 class GameTimingModeModel extends ChangeNotifier {
   ///计时模式的关卡
@@ -64,17 +63,17 @@ class GameTimingModeModel extends ChangeNotifier {
     notifyListeners();
 
     _hideTimingTimer = Timer.periodic(Duration(seconds: 1), (timer) {
-      countTimer -= 1;
-      notifyListeners();
-
-      if (countTimer <= 0) {
+      if (countTimer <= 1) {
+        cancelHideLevelTitleTimer(false);
         isTimeEnd = true;
         notifyListeners();
-        cancelHideLevelTitleTimer(false);
         showTimingUpDialog(context, againClick: () {
           _startTiming(context, gameTimingTime);
           _gameModel.resetGameBean();
         });
+      } else {
+        countTimer --;
+        notifyListeners();
       }
     });
   }
