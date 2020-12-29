@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:bestBrain/model/db/base_db_manager.dart';
+import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
@@ -23,6 +24,7 @@ class UserDbManager extends BaseDbManager {
       // When creating the db, create the table
       //await db.execute("CREATE TABLE Test (id INTEGER PRIMARY KEY, name TEXT, value INTEGER, num REAL)");
     });
+    RandomLevelList.getInstance().firstInit();
   }
 
 

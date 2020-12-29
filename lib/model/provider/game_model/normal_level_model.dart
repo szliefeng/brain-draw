@@ -7,6 +7,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
+import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:supercharged/supercharged.dart';
 
@@ -48,6 +49,7 @@ class NormalLevelModel {
 
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
     BuriedPointUtils.instance.gtEndPlay("完成", _model.gameMode, _model.isContinue, _model.customsPass);
+    RandomLevelList.getInstance().addRecord(true, _model.isNewLevel);
   }
 
   void skipSuccess() async {
@@ -58,6 +60,7 @@ class NormalLevelModel {
 
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
     BuriedPointUtils.instance.gtEndPlay("完成", _model.gameMode, _model.isContinue, _model.customsPass);
+    RandomLevelList.getInstance().addRecord(true, _model.isNewLevel);
 
     nextLevel();
   }

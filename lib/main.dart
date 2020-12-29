@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:adjust_sdk/adjust.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/provider_config.dart';
+import 'package:bestBrain/model/db/data_db_manager.dart';
+import 'package:bestBrain/model/db/user_db_manager.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -41,6 +43,9 @@ void main() async {
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
 
   initUmeng();
+  DataDbManager().init();
+  UserDbManager().init();
+
   runZoned(() {
     runApp(ProviderConfig.instance.getGlobal(
       child: MyApp(),

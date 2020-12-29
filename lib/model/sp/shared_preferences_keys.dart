@@ -125,4 +125,7 @@ class SharedPreferencesKeys {
 
   static String showPetBroken = 'showPetBroken';
 
+  static String leftOrderLevelList = 'leftOrderLevelList';
+
+  static String rightOrderLevelList = 'rightOrderLevelList';
 }

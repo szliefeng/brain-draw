@@ -26,6 +26,7 @@ import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
@@ -123,7 +124,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
     this.gameTestModeModel = Provider.of<GameTestModeModel>(context, listen: false);
     this.gameLevelTitleModel = Provider.of<GameLevelTitleModel>(context, listen: false);
-    this.gameTimingModeModel = Provider.of<GameTimingModeModel>(context, listen: false);
+    this.gameTimingModeModel = Provider.of<GameTimingModeModel>(context, listen: false)..setGameModel(this);
     this.petModel = Provider.of<PetModel>(context, listen: false);
     this.lockModeModel = Provider.of<LockModeModel>(context, listen: false);
     this.petRewardedLevelModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
@@ -179,11 +180,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       }
 
       _gameMode = normalMode;
-      if (remoteConfigModel.levelList != null && remoteConfigModel.levelList.isNotEmpty) {
-        _gameProfile = remoteConfigModel.levelList[_customsPass];
-      } else {
-        _gameProfile = gameNormalList[_customsPass];
-      }
+      // _gameProfile = gameNormalList[_customsPass];
+      _gameProfile = RandomLevelList.getInstance().getGameProfileBean(_customsPass);
       umentTag = _gameProfile.umentTag;
 
       Future.delayed(Duration.zero, () {
@@ -240,6 +238,17 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         gamePetRewardedLevelModel.loadGameProfile();
       });
     }
+  }
+
+  void resetGameBean() {
+    RandomLevelList.getInstance().addRecord(false, true);
+    _gameProfile = RandomLevelList.getInstance().getGameProfileBean(_customsPass);
+    umentTag = _gameProfile.umentTag;
+
+    Future.delayed(Duration.zero, () {
+      _commonLevelModel.loadGameProfile();
+      normalLevelModel.loadGameProfile();
+    });
   }
 
   ///检测图片

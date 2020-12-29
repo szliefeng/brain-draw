@@ -10,6 +10,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/firebase_message_helper.dart';
+import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
@@ -37,8 +38,6 @@ class _SplashPageState extends State<SplashPage> {
     super.initState();
     umengEvent(name: "splash_init");
     AdjustHelper.initAdJust();
-    DataDbManager().init();
-    UserDbManager().init();
 
     ///初始化firebase通知
     FirebaseMessageHelper.instance;

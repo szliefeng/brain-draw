@@ -53,7 +53,6 @@ class GameTimingTime extends StatelessWidget {
       builder: (context, model, child) => Visibility(
         visible: model.showTiming && isShow,
         child: Container(
-          margin: EdgeInsets.only(left: 7.w, right: 5.w),
           width: 42.w,
           height: 45.w,
           alignment: Alignment(0.0, 0.2),
