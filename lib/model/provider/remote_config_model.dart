@@ -177,8 +177,6 @@ class RemoteConfigModel extends ChangeNotifier {
     } catch (e) {
       _levelList.clear();
       _levelList = gameNormalList.toList();
-    } finally {
-      UmengLevelHelper.generateLevel(_levelList);
     }
   }
 
