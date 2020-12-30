@@ -21,6 +21,7 @@ import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/widgets/game_pen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
@@ -199,7 +200,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
             ),
             Positioned(
               right: 0,
-              top: 65.5.w,
+              top: 65.5.w + 55.w,
               child: Selector<RemoteConfigModel, bool>(
                 selector: (context, model) => model.isShowLabel,
                 builder: (context, isShowLabel, child) => SafeArea(

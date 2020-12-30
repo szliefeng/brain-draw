@@ -83,9 +83,7 @@ class _AnswerImage extends StatelessWidget {
     return Selector<PaintBoardModel, int>(
       selector: (_, model) => model.device,
       builder: (_, device, child) => Consumer<GameDrawAnswerModel>(builder: (context, model, child) {
-        if (gameModel.normalLevelModel.isShowTutorial) {
-            return SizedBox.shrink();
-        }
+
 
         final paint = RepaintBoundary(
           child: CustomPaint(
@@ -93,6 +91,10 @@ class _AnswerImage extends StatelessWidget {
             painter: _AnswerImagePaint(model, gameModel),
           ),
         );
+
+        if (gameModel.normalLevelModel.isShowTutorial) {
+          return paint;
+        }
 
         if (gameModel.customsPass < 3 && gameModel.gameMode == normalMode && device == null) {
           return _AnswerImageWidget(paint);

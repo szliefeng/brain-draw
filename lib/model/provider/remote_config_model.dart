@@ -100,7 +100,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "show_christmas_entrance": false,
       "recognition_number": 5,
       "remote_level_order": "apple,line_swing,traffic_light,jail,mouth,balance_beam,carrot,warning_sign,balloon,matches,wheel,television,shower_curtain,rain,scissors_nose_hair,line_parking,soccer_ball,tennis_racquet,coffee_cup,lightning,nose,sock,tooth,ladder,belt,skull,wristwatch,nail,sword,banana,alarm_clock,pillow,basketball,birthday_cake,spider,shovel,vase,scissors,suitcase,megaphone,tornado,stethoscope,washing_machine,hot_air_balloon,toilet_plug,bone,razor,lid,sun,campfire,eyeglasses,play_key,skirt,flashlight,light_bulb,mountain,traffic_light_old_lady,circle_archery,fish,ice_cream,microphone,mosquito,spoon,sun_flower,tooth_people,pliers,cloud,dishwasher,eraser,lightning_rob,mouse_computer,rain_ball,sun_vampire,picture_frame,key,cat,power_outlet,fire_hydrant,leaf,eye,saxophone,umbrella,penguin,hammer,water,lattice,remote_control,parachute,hot_dog,barn,sleeping_bag,lighthouse,magnifier,moon,snorkel,telescope,hook,toothpaste,cursor,safety_helmet,light_bulb_edison,banknote,scissors_parachute,snowman,hamburger,mosquito_swatter,rollerskates,syringe,submarine,keyboard,broom,flip_flops,grass,axe,mushroom,screwdriver,glove,multiple_barbershop,multiple_crow_drinks_water,hour_hand,knife,rope,mineral_water,wifi,mouth_crowd,bowtie,camel,crown,drums,finger,cello,hoop,dog,envelope,flower",
-      "timing_level_list": "10,11",
+      "timing_level_list": "",
     });
 
     Provider.of<GlobalModel>(context, listen: false).logic.getIsNotQuietCartoon();
