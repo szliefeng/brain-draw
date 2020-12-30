@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:bestBrain/dialog/answer_area_tip_dialog/answer_area_tip_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
@@ -17,7 +16,6 @@ import 'package:bestBrain/utils/in_app_review_help.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
-import 'package:bestBrain/dialog/need_guess_dialog.dart' as needGuessDialog;
 
 class LevelShowDialogHelper {
   ///教程遮罩层Key
@@ -74,20 +72,14 @@ class LevelShowDialogHelper {
     }
   }
 
-  static void showDefaultRewardDialog(BuildContext context) async {
-    var num = Provider.of<RemoteConfigModel>(context, listen: false).defaultsRewardedNum;
-    if (num != 0 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
-      showRewardLightDialog(context, count: num, isHideBag: true);
+  static void showDefaultRewardDialog(BuildContext context, GameModel model) async {
+    var num = model.remoteConfigModel.defaultsRewardedNum;
+    if (model.customsPass == 5 && num != 0 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
+      showRewardLightDialog(context, count: num, isHideBag: true, onNext: () {
+        model.gameDrawTipModel.showNeedGuess();
+      });
       umengEvent(name: 'game_add_light', map: {'light': '$num', 'lightLeft': '${Provider.of<PlayerModel>(context, listen: false).light}', 'method': '默认的道具奖励'});
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
-    }
-  }
-
-  ///第6关显示
-  static Future showNeedGuessDialog(BuildContext context, GameModel model, {VoidCallback onCloseDialog}) async {
-    if (model.customsPass == 5 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showNeedGuessDialog)) {
-      model.gameDrawTipModel.showNeedGuess();
-      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showNeedGuessDialog);
     }
   }
 

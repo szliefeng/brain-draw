@@ -23,7 +23,7 @@ class NormalLevelModel {
     LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer);
     //奖励关卡送道具
     LevelShowDialogHelper.showRewardLevelListDialog(_model.context, _model.customsPass, _model.remoteConfigModel.rewardLevelList);
-    LevelShowDialogHelper.showNeedGuessDialog(_model.context, _model, onCloseDialog: ()=> _model.gameLevelTitleModel.resetHideLevelTitle(isRefresh: true));
+    LevelShowDialogHelper.showDefaultRewardDialog(_model.context, _model);
     Future.delayed(400.milliseconds, () {
       //配置特定关卡弹出的奖励label
       if (_model.hintCount == hintCountConfig) {

@@ -251,7 +251,6 @@ class __NeedGuessTipState extends State<_NeedGuessTip> {
             onTap: () {
               Provider.of<GameDrawTipModel>(context, listen: false).hideNeedGuess(onHide: () {
                 Provider.of<GameLevelTitleModel>(context, listen: false).resetHideLevelTitle(isRefresh: true);
-                LevelShowDialogHelper.showDefaultRewardDialog(context);
               });
             },
             child: Container(
