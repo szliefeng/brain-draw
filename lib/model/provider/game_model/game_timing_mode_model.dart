@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/dialog/timing_up_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:flutter/material.dart';
 
 class GameTimingModeModel extends ChangeNotifier {
@@ -40,11 +41,11 @@ class GameTimingModeModel extends ChangeNotifier {
   }
 
   ///重置[showTiming] 为false
-  void resetTimingLevelTitle(BuildContext context, int level) {
+  void resetTimingLevelTitle(BuildContext context, int level, bool isNewLevel) async{
     showTiming = false;
     _hideTimingTimer?.cancel();
 
-    if (timingList.contains(level + 1)) {
+    if (timingList.contains(level + 1) && isNewLevel) {
       _isTimingMode = true;
       _startTiming(context, gameTimingTime);
     } else {
@@ -67,7 +68,9 @@ class GameTimingModeModel extends ChangeNotifier {
         cancelHideLevelTitleTimer(false);
         isTimeEnd = true;
         notifyListeners();
-        showTimingUpDialog(context, againClick: () {
+
+        _gameModel.gameLevelTitleModel.showSwitchLevel();
+        Future.delayed(Duration(seconds: 2), () {
           _startTiming(context, gameTimingTime);
           _gameModel.resetGameBean();
         });

@@ -40,7 +40,7 @@ class OrderListDbProvider extends BaseDbProvider {
 
   @override
   String toString() {
-    return 'OrderListDbProvider{id: $id, tag: $umentTag}';
+    return 'OrderListDbProvider{id: $id, tag: $umentTag orderIndex: $order}';
   }
 
   Map<String, dynamic> toMap(String umentTag, int order) {

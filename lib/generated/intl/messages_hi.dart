@@ -247,7 +247,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_pass" : MessageLookupByLibrary.simpleMessage("पास"),
     "notification_pets" : MessageLookupByLibrary.simpleMessage("पालतू जानवरों के लिए बहुत सी पोशाकें हैं, जाओ और देखो"),
     "noviceTips" : MessageLookupByLibrary.simpleMessage("नौसिखिए टिप्स"),
-    "nowYouNeedToGuessWhatToDraw" : MessageLookupByLibrary.simpleMessage("अब आपको यह अनुमान लगाने की आवश्यकता है कि क्या आकर्षित करना है?"),
+    "nowYouNeedToGuessWhatToDraw" : MessageLookupByLibrary.simpleMessage("अब आपको सोचना है कि क्या पेंट करना है!"),
     "number_levels" : m9,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("सोने के सिक्के दिए जाएंगे"),
     "open" : MessageLookupByLibrary.simpleMessage("ओपन"),

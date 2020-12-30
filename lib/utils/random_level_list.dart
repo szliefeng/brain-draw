@@ -1,8 +1,12 @@
+import 'dart:math';
+
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/provider/order_list_db_provider.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:flutter/cupertino.dart';
+
+import 'dart:developer' as developer;
 
 class RandomLevelList {
   static RandomLevelList _instance;
@@ -21,6 +25,8 @@ class RandomLevelList {
   List<OrderListDbProvider> _afterList = [];
 
   OrderListDbProvider _db;
+
+  Random _random;
 
   ///第一次进入，此时需要判断是否是已经玩过的人，如果是，则需要记录当前的关卡顺序，若不是，则置为空集合
   Future firstInit() async {
@@ -46,6 +52,7 @@ class RandomLevelList {
       for (var bean in gameNormalList) {
         await _db.addOrder(bean.umentTag);
       }
+      sp.putBool(SharedPreferencesKeys.rightOrderLevelList, true);
     }
     _preList = orderList.toList();
     _afterList = await _db.queryOrderList();
@@ -55,12 +62,14 @@ class RandomLevelList {
       _afterList.removeWhere((element) => element.umentTag == s);
     }
 
-    debugPrint('order_list 1111--> ${_preList.length}');
+    developer.log('order_list 1111--> ${_preList.length}  ---  ${_preList.toString()}');
 
-    debugPrint('order_list 2222--> ${_afterList.length}');
+    developer.log('order_list 2222--> ${_afterList.length} --- ${_afterList.toString()}');
 
     //排序
     _sort();
+
+    _random = Random();
   }
 
   ///添加一条顺序到记录中
@@ -71,8 +80,9 @@ class RandomLevelList {
       var provider = _afterList.removeAt(0);
       _preList.add(provider.umentTag);
     } else {
-      //先删除第一个作为新的关卡，然后将替换下来的重新加进列表，优先级+2
-      var provider = _afterList.removeAt(0);
+      //先删除随机的关卡作为新的关卡，然后将替换下来的重新加进列表，优先级+2
+      var nextInt = _random.nextInt(_afterList.length);
+      var provider = _afterList.removeAt(nextInt);
       var last = _preList.last;
       await _db.addOrder(last, order: 2);
       var queryOrder = await _db.queryOrder(last);
@@ -85,7 +95,8 @@ class RandomLevelList {
 
   ///按照优先级排序， order大的排后面。
   void _sort() {
-    _afterList.sort((left, right) => left.order.compareTo(right.order));
+    _insertionSort(_afterList);
+    developer.log('order_list sort --> ${_afterList.toString()}');
   }
 
   ///保存顺序列表
@@ -101,9 +112,24 @@ class RandomLevelList {
     }
 
     try {
-      return gameNormalList.firstWhere((element) => element.umentTag == _preList[level], orElse: () => gameNormalList[level]);
+      return gameNormalList.firstWhere((element) => element.umentTag == _preList[level],
+          orElse: () => gameNormalList[level]);
     } catch (e) {
       return gameNormalList[level];
     }
+  }
+
+  ///插入排序
+  List<OrderListDbProvider> _insertionSort(List<OrderListDbProvider> arr) {
+    for (var i = 1; i < arr.length; i++) {
+      var temp = arr[i];
+      int j = i - 1;
+      while ((j >= 0) && (temp.order < arr[j].order)) {
+        arr[j + 1] = arr[j];
+        --j;
+      }
+      arr[j + 1] = temp;
+    }
+    return arr;
   }
 }

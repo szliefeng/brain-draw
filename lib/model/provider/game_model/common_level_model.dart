@@ -14,7 +14,7 @@ class CommonLevelModel {
 
   void loadGameProfile() {
     if (_model.gameMode == normalMode) {
-      _model.gameTimingModeModel.resetTimingLevelTitle(_model.context, _model.customsPass);
+      _model.gameTimingModeModel.resetTimingLevelTitle(_model.context, _model.customsPass, _model.isNewLevel);
       _model.gameLevelTitleModel.resetHideLevelTitle();
     }
     _model.gameLevelTitleModel.initTitleData();

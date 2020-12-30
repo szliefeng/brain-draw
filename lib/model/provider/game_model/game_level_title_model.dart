@@ -129,6 +129,14 @@ class GameLevelTitleModel extends ChangeNotifier {
     }
   }
 
+  void showSwitchLevel() {
+    showAreaTip = false;
+
+    currentTipText = '时间到,切换新的关卡';
+    notifyListeners();
+    _delayHideLevelTip();
+  }
+
   void _delayHideLevelTip() {
     _changeErrorAnswerTimer?.cancel();
     _changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {
