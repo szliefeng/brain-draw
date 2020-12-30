@@ -14,6 +14,8 @@ import 'package:supercharged/supercharged.dart';
 class NormalLevelModel {
   GameModel _model;
 
+  bool isShowTutorial = false;
+
   NormalLevelModel(this._model);
 
   void loadGameProfile() {
@@ -21,6 +23,8 @@ class NormalLevelModel {
     LevelShowDialogHelper.level1TrackEvent(_model.customsPass);
     //第一关
     LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer);
+    //显示提示引导教程，第二关
+    LevelShowDialogHelper.showTipTutorial(_model, _model.timer);
     //奖励关卡送道具
     LevelShowDialogHelper.showRewardLevelListDialog(_model.context, _model.customsPass, _model.remoteConfigModel.rewardLevelList);
     LevelShowDialogHelper.showDefaultRewardDialog(_model.context, _model);

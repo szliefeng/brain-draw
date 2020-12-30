@@ -20,6 +20,9 @@ class GameCoinNumWidget extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: () {
         if (isClick) {
+          if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
+            return;
+          }
           umengEvent(name: "game_click_store");
           FeedbackUtil.click();
           Provider.of<GlobalModel>(context, listen: false)

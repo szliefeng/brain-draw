@@ -156,59 +156,64 @@ class _BrainDrawMainWidget extends StatelessWidget {
         )
       ],
     );
-    return GamePen(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          GameContainer(),
-          Selector<GameModel, bool>(
-            selector: (context, model) => model.isGameStatusCorrect,
-            builder: (context, isShow, child) => GameCongratulationsWidget(isShow),
-          ),
-          PaintBoard(),
-          GameHandTip(),
-          operateWidget,
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: GameAnswerTitleWidget(),
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: GameNeedGuessWidget(),
-          ),
-          Positioned(
-            bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
-            left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,
-            child: GameDrawTipWidget(),
-          ),
-          Positioned(
-            bottom: 80.w + (bottomAdHeight).toDouble(),
-            right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
-            child: Selector<GameModel, int>(
-              builder: (_, hintCount, child) => GameHintChangeWidget(
-                "-1",
-                width: 79.w,
-                control: hintCount == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
-              ),
-              selector: (_, model) => model.hintRecordCount,
+    return Selector<GameModel, bool>(
+      selector: (context, model) => model.normalLevelModel.isShowTutorial,
+      builder: (_, isShowTutorial, child) => GamePen(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            GameContainer(),
+            Selector<GameModel, bool>(
+              selector: (context, model) => model.isGameStatusCorrect,
+              builder: (context, isShow, child) => GameCongratulationsWidget(isShow),
             ),
-          ),
-          Positioned(
-            right: 0,
-            top: 65.5.w,
-            child: Selector<RemoteConfigModel, bool>(
-              selector: (context, model) => model.isShowLabel,
-              builder: (context, isShowLabel, child) => SafeArea(
-                child: isShowLabel ? GameRewardLabelWidget() : SizedBox.shrink(),
-              ),
-            ),
-          ),
-          if (TEST_DETECT)
+            if (isShowTutorial) operateWidget,
+            if (isShowTutorial) Overlay(key: LevelShowDialogHelper.overlayKey),
+            PaintBoard(),
+            GameHandTip(),
+            if (!isShowTutorial) operateWidget,
             Align(
-              alignment: Alignment.topCenter,
-              child: _Test(),
+              alignment: Alignment.bottomCenter,
+              child: GameAnswerTitleWidget(),
             ),
-        ],
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: GameNeedGuessWidget(),
+            ),
+            Positioned(
+              bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
+              left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,
+              child: GameDrawTipWidget(),
+            ),
+            Positioned(
+              bottom: 80.w + (bottomAdHeight).toDouble(),
+              right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
+              child: Selector<GameModel, int>(
+                builder: (_, hintCount, child) => GameHintChangeWidget(
+                  "-1",
+                  width: 79.w,
+                  control: hintCount == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+                ),
+                selector: (_, model) => model.hintRecordCount,
+              ),
+            ),
+            Positioned(
+              right: 0,
+              top: 65.5.w,
+              child: Selector<RemoteConfigModel, bool>(
+                selector: (context, model) => model.isShowLabel,
+                builder: (context, isShowLabel, child) => SafeArea(
+                  child: isShowLabel ? GameRewardLabelWidget() : SizedBox.shrink(),
+                ),
+              ),
+            ),
+            if (TEST_DETECT)
+              Align(
+                alignment: Alignment.topCenter,
+                child: _Test(),
+              ),
+          ],
+        ),
       ),
     );
   }

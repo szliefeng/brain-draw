@@ -13,12 +13,13 @@ class CommonLevelModel {
   CommonLevelModel(this._model);
 
   void loadGameProfile() {
+    _model.gameLevelTitleModel.initTitleData();
+    _model.gameDrawTipModel.initStrokeNum();
+
     if (_model.gameMode == normalMode) {
       _model.gameTimingModeModel.resetTimingLevelTitle(_model.context, _model.customsPass, _model.isNewLevel);
       _model.gameLevelTitleModel.resetHideLevelTitle();
     }
-    _model.gameLevelTitleModel.initTitleData();
-    _model.gameDrawTipModel.initStrokeNum();
 
     //设置画笔颜色
     _model.paintBoardModel.color = _model.gameProfile.drawColor;
@@ -80,6 +81,10 @@ class CommonLevelModel {
   }
 
   void bottomClear(BuildContext context, FlareControls controls) {
+    if (_model.normalLevelModel.isShowTutorial) {
+      return;
+    }
+
     umengEvent(name: "game_Clear", label: "${_model.customsPass}");
     _model.gameDrawTipModel.cancelNoOperationTimer();
     _model.gameDrawTipModel.initStrokeNum();

@@ -360,6 +360,9 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     FeedbackUtil.click();
 
     if (_gameMode == normalMode || _gameMode == storyMode || _gameMode == petRewardedLevelMode) {
+      if (normalLevelModel.isShowTutorial) {
+        return;
+      }
       failLevelDotEvent();
     }
   }
@@ -488,6 +491,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     StatisticalOneDayUtils.instance.addPassLevelCount();
     gameTimingModeModel.cancelHideLevelTitleTimer(true);
     remoteConfigModel.cancel();
+  }
+
+  ///引导时改变当前状态
+  void changeTutorial(bool b) {
+    paintBoardModel.lock = b;
+    normalLevelModel.isShowTutorial = b;
+    notifyListeners();
   }
 
   ///下一个关卡

@@ -8,17 +8,13 @@ import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart'
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/utils/adjust_helper.dart';
-import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:supercharged/supercharged.dart';
-import 'package:tuple/tuple.dart';
 
 class GameAnswerTitleWidget extends StatelessWidget {
   @override
@@ -29,7 +25,7 @@ class GameAnswerTitleWidget extends StatelessWidget {
         child: child,
       ),
       selector: (_, model) =>
-      model.customsPass < 5 &&
+      (model.customsPass < 5 && model.customsPass != 1) &&
           model.gameMode == normalMode &&
           model.gameStatus != GameStatus.correct &&
           model.hintCount == 3,
