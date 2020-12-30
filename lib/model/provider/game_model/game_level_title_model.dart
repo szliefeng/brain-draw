@@ -137,6 +137,16 @@ class GameLevelTitleModel extends ChangeNotifier {
     _delayHideLevelTip();
   }
 
+  void showTimingTip() {
+    if (showAreaTip) return;
+
+    showAreaTip = false;
+
+    currentTipText = '这关是限时关卡';
+    notifyListeners();
+    _delayHideLevelTip();
+  }
+
   void _delayHideLevelTip() {
     _changeErrorAnswerTimer?.cancel();
     _changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {

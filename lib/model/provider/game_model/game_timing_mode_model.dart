@@ -42,6 +42,9 @@ class GameTimingModeModel extends ChangeNotifier {
 
     if (_gameModel.remoteConfigModel.timingLevelList.contains('${level + 1}') && isNewLevel) {
       _isTimingMode = true;
+      Future.delayed(Duration(seconds: 1), () {
+        _gameModel.gameLevelTitleModel.showTimingTip();
+      });
       _startTiming(context, gameTimingTime);
     } else {
       _isTimingMode = false;
