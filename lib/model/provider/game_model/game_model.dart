@@ -180,8 +180,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       }
 
       _gameMode = normalMode;
-      // _gameProfile = gameNormalList[_customsPass];
-      _gameProfile = RandomLevelList.getInstance().getGameProfileBean(_customsPass);
+      _gameProfile = RandomLevelList.getInstance().getGameProfileBean(_customsPass, remoteConfigModel);
       umentTag = _gameProfile.umentTag;
 
       Future.delayed(Duration.zero, () {
@@ -242,7 +241,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   Future resetGameBean() async{
     await RandomLevelList.getInstance().addRecord(false, true);
-    _gameProfile = RandomLevelList.getInstance().getGameProfileBean(_customsPass);
+    _gameProfile = RandomLevelList.getInstance().getGameProfileBean(_customsPass, remoteConfigModel);
     umentTag = _gameProfile.umentTag;
     paintBoardModel.clear();
 

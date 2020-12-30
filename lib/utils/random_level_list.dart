@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/provider/order_list_db_provider.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:flutter/cupertino.dart';
@@ -29,27 +30,27 @@ class RandomLevelList {
   Random _random;
 
   ///第一次进入，此时需要判断是否是已经玩过的人，如果是，则需要记录当前的关卡顺序，若不是，则置为空集合
-  Future firstInit() async {
+  Future firstInit(RemoteConfigModel model) async {
     var sp = await SpUtil.instance;
     var level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     var orderList = sp.getStringList(SharedPreferencesKeys.leftOrderLevelList) ?? [];
 
     //老用户第一次进入的时候， 会记录当前已通关的顺序。
     if (level > 0 && orderList.isEmpty) {
-      gameNormalList.getRange(0, level + 1).forEach((element) {
+      model.levelList.getRange(0, level + 1).forEach((element) {
         orderList.add(element.umentTag);
       });
       sp.putStringList(SharedPreferencesKeys.leftOrderLevelList, orderList);
     } else if (level == 0 && orderList.isEmpty) {
       //新用户进入,默认设置一个顺序
-      orderList.add(gameNormalList.first.umentTag);
+      orderList.add(model.levelList.first.umentTag);
     }
 
     _db = OrderListDbProvider();
     //默认初始化数据库
     var isInit = sp.getBool(SharedPreferencesKeys.rightOrderLevelList) ?? false;
     if (!isInit) {
-      for (var bean in gameNormalList) {
+      for (var bean in model.levelList) {
         await _db.addOrder(bean.umentTag);
       }
       sp.putBool(SharedPreferencesKeys.rightOrderLevelList, true);
@@ -105,17 +106,17 @@ class RandomLevelList {
     sp.putStringList(SharedPreferencesKeys.leftOrderLevelList, _preList);
   }
 
-  GameProfileBean getGameProfileBean(int level) {
+  GameProfileBean getGameProfileBean(int level, RemoteConfigModel model) {
     debugPrint('order_list 3333--> ${_preList.length}');
     if (level < 3) {
-      return gameNormalList[level];
+      return model.levelList[level];
     }
 
     try {
-      return gameNormalList.firstWhere((element) => element.umentTag == _preList[level],
-          orElse: () => gameNormalList[level]);
+      return model.levelList.firstWhere((element) => element.umentTag == _preList[level],
+          orElse: () => model.levelList[level]);
     } catch (e) {
-      return gameNormalList[level];
+      return model.levelList[level];
     }
   }
 

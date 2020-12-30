@@ -1,15 +1,10 @@
 import 'dart:async';
 
-import 'package:bestBrain/dialog/timing_up_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:flutter/material.dart';
 
 class GameTimingModeModel extends ChangeNotifier {
-  ///计时模式的关卡
-  List<int> timingList = [9];
-
   ///是否显示计时器
   bool showTiming = false;
 
@@ -45,7 +40,7 @@ class GameTimingModeModel extends ChangeNotifier {
     showTiming = false;
     _hideTimingTimer?.cancel();
 
-    if (timingList.contains(level + 1) && isNewLevel) {
+    if (_gameModel.remoteConfigModel.timingLevelList.contains('${level + 1}') && isNewLevel) {
       _isTimingMode = true;
       _startTiming(context, gameTimingTime);
     } else {

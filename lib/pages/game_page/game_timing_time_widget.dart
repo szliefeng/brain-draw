@@ -31,27 +31,22 @@ class GameFollowTopBarWidget extends StatelessWidget {
 class _RightWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector2<GameModel, GlobalModel, Tuple2<bool, bool>>(
-      builder: (context, tuple, child) => AnimatedSwitcher(
+    return Selector2<GameModel, GlobalModel, bool>(
+      builder: (context, isCorrect, child) => AnimatedSwitcher(
         duration: Duration(milliseconds: 50),
-        child: tuple.item1 ? GameCoinNumWidget(isClick: true) : GameTimingTime(tuple.item2),
+        child: isCorrect ? GameCoinNumWidget(isClick: true) : GameTimingTime(),
       ),
-      selector: (context, model, globalModel) => Tuple2(model.isGameStatusCorrect, globalModel.isNotQuietCartoon),
+      selector: (context, model, globalModel) => model.isGameStatusCorrect,
     );
   }
 }
 
 class GameTimingTime extends StatelessWidget {
-
-  final bool isShow;
-
-  const GameTimingTime(this.isShow);
-
   @override
   Widget build(BuildContext context) {
     return Consumer<GameTimingModeModel>(
       builder: (context, model, child) => Visibility(
-        visible: model.showTiming && isShow,
+        visible: model.showTiming,
         child: Container(
           width: 42.w,
           height: 45.w,

@@ -24,7 +24,6 @@ class UserDbManager extends BaseDbManager {
       // When creating the db, create the table
       //await db.execute("CREATE TABLE Test (id INTEGER PRIMARY KEY, name TEXT, value INTEGER, num REAL)");
     });
-    RandomLevelList.getInstance().firstInit();
   }
 
 

@@ -27,7 +27,7 @@ class GameHelper {
   ///原素材的高
   static final double materialHeight = 430;
 
-  static final List<String> _specialLevels = ["bone","razor","hammer","eraser","sleeping bag","cursor","banknote","glove","hook", "broom", "finger"];
+  static final List<String> _specialLevels = ["bone","razor","hammer","eraser","sleeping bag","cursor","banknote","glove","hook", "broom", "finger", "carrot"];
 
   ///根据实际屏幕大小转换验证范围
   static RectScope conversionRect(RectScope rectScope, Size size) {
@@ -131,7 +131,7 @@ class GameHelper {
       List result = recognitions.item1.map((result) => result['label']).toList().cast();
 
       //针对特殊关卡做180度旋转处理。
-      if ((gameProfileBean.answer[0] == "carrot" || gameProfileBean.answer[0] == "light bulb") &&
+      if ((gameProfileBean.answer[0] == "light bulb") &&
           !isContainsAnswer(result, gameProfileBean.answer)) {
         rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
         recognitionList = await tfliteUtils?.detectImage(
