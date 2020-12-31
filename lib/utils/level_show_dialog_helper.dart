@@ -128,7 +128,15 @@ class LevelShowDialogHelper {
   static Future level1TrackEvent(int customPass) async {
     if (customPass == 0 && !await AdjustHelper.onlyOnceSp(AdjustHelper.open_level_1)) {
       AdjustHelper.adjustTrackEvent(AdjustHelper.open_level_1);
+      analyticsEvent(name: 'tutorial_begin');
       AdjustHelper.setOnlyOnceSp(AdjustHelper.open_level_1);
+    }
+  }
+
+  static Future level5TrackEvent(int customPass) async {
+    if (customPass == 4 && !await AdjustHelper.onlyOnceSp('tutorial_complete')) {
+      analyticsEvent(name: 'tutorial_complete');
+      AdjustHelper.setOnlyOnceSp('tutorial_complete');
     }
   }
 }

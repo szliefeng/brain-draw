@@ -480,6 +480,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       isFailEvent = true;
       FlutterUmplus.failLevel(umentTag);
       BuriedPointUtils.instance.gtEndPlay("失败", _gameMode, isContinue, _customsPass);
+      analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success' : 'fail'});
     }
     remoteConfigModel.cancel();
   }
@@ -534,6 +535,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     if(!isFailEvent) {
       FlutterUmplus.failLevel(umentTag);
       BuriedPointUtils.instance.gtEndPlay("失败", _gameMode, isContinue, _customsPass);
+      analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success' : 'fail'});
     }
     super.dispose();
   }

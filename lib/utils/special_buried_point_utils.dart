@@ -199,6 +199,7 @@ class BuriedPointUtils {
     map['item_num'] = itemNum.toString();
     map['item_left'] = itemLeft.toString();
     umengEvent(name: 'gt_get_item', map: map);
+    analyticsEvent(name: 'earn_virtual_currency', map: {'virtual_currency_name': _itemTypeMap[itemType], 'value' : '$itemNum'});
     debugPrintLog("gtGetItem", map);
   }
 
@@ -213,6 +214,7 @@ class BuriedPointUtils {
     map['item_num'] = itemNum.toString();
     map['item_left'] = itemLeft.toString();
     umengEvent(name: 'gt_cost_item', map: map);
+    analyticsEvent(name: 'spend_virtual_currency', map: {'item_name': method, 'virtual_currency_name': _itemTypeMap[itemType], 'value' : '$itemNum'});
     debugPrintLog("gtCostItem", map);
   }
 
@@ -226,6 +228,7 @@ class BuriedPointUtils {
     map['coin_num'] = coinNum.toString();
     map['coin_left'] = coinLeft.toString();
     umengEvent(name: 'gt_get_coins', map: map);
+    analyticsEvent(name: 'earn_virtual_currency', map: {'virtual_currency_name': coinType, 'value' : '$coinNum'});
     debugPrintLog("gtGetCoins", map);
   }
 
@@ -238,6 +241,7 @@ class BuriedPointUtils {
     map['coin_num'] = coinNum.toString();
     map['coin_left'] = coinLeft.toString();
     umengEvent(name: 'gt_cost_coins', map: map);
+    analyticsEvent(name: 'spend_virtual_currency', map: {'item_name': method, 'virtual_currency_name': coinType, 'value' : '$coinNum'});
     debugPrintLog("gtCostCoins", map);
   }
 

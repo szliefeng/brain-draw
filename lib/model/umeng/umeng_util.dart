@@ -56,6 +56,23 @@ umengEvent({@required String name, String label, Map<String, String> map, VoidCa
   if (onNext != null) onNext();
 }
 
+analyticsEvent({@required String name, String label, Map<String, String> map}) {
+  assert(name != null);
+
+  var parameters;
+
+  if (map != null) {
+    parameters = map;
+  } else if (label != null) {
+    parameters = {'lable': label};
+  }
+
+  debugPrint('---->   analyticsEvent:$name map: $parameters');
+
+  assert('custom_$name'.length < 40, '事件名太长，Firebase无法上传，最长40个，当前长度：${'custom_$name'.length}, name: $name');
+  Analytics.analytics.logEvent(name: '$name', parameters: parameters);
+}
+
 class UmengFlag {
   ///游戏里第一次激励广告
   static final String rewardRangeItem = "rewardRangeItem";

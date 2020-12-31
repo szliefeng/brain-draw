@@ -21,6 +21,7 @@ class NormalLevelModel {
   void loadGameProfile() {
     ///打点开启第一关
     LevelShowDialogHelper.level1TrackEvent(_model.customsPass);
+    LevelShowDialogHelper.level5TrackEvent(_model.customsPass);
     //第一关
     LevelShowDialogHelper.firstShowTutorialDialog(_model.context, _model.customsPass, _model.timer);
     //显示提示引导教程，第二关
@@ -37,6 +38,7 @@ class NormalLevelModel {
     });
 
     BuriedPointUtils.instance.gtStartPlay(_model.gameMode, _model.isContinue, _model.customsPass);
+    analyticsEvent(name: 'level_start', map: {'level_name' : _model.umentTag});
   }
 
   void answerCorrect() async {
@@ -53,6 +55,7 @@ class NormalLevelModel {
 
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
     BuriedPointUtils.instance.gtEndPlay("完成", _model.gameMode, _model.isContinue, _model.customsPass);
+    analyticsEvent(name: 'level_end', map: {'level_name': _model.umentTag, 'success' : 'success'});
     RandomLevelList.getInstance().addRecord(true, _model.isNewLevel);
   }
 
@@ -64,6 +67,7 @@ class NormalLevelModel {
 
     GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: _model.customsPass);
     BuriedPointUtils.instance.gtEndPlay("完成", _model.gameMode, _model.isContinue, _model.customsPass);
+    analyticsEvent(name: 'level_end', map: {'level_name': _model.umentTag, 'success' : 'success'});
     RandomLevelList.getInstance().addRecord(true, _model.isNewLevel);
 
     nextLevel();
