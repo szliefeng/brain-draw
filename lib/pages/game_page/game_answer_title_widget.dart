@@ -19,47 +19,49 @@ import 'package:supercharged/supercharged.dart';
 class GameAnswerTitleWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<GameModel, bool>(
-      builder: (_, isShow, child) => Visibility(
-        visible: isShow,
-        child: child,
-      ),
-      selector: (_, model) =>
-      (model.customsPass < 5 && model.customsPass != 1) &&
-          model.gameMode == normalMode &&
-          model.gameStatus != GameStatus.correct &&
-          model.hintCount == 3,
-      child: Container(
-        width: 292.w,
-        height: 44.w,
-        margin: EdgeInsets.only(bottom: 110.w + bottomAdHeight),
-        child: Stack(
-          children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: Container(
-                height: 32.w,
-                width: 272.w,
-                alignment: Alignment(-0.1, 0.0),
-                decoration: BoxDecoration(
-                  color: Color(0xff28272B),
-                  borderRadius: BorderRadius.only(bottomRight: Radius.circular(16.w), topRight: Radius.circular(16.w)),
+    return SafeArea(
+      child: Selector<GameModel, bool>(
+        builder: (_, isShow, child) => Visibility(
+          visible: isShow,
+          child: child,
+        ),
+        selector: (_, model) =>
+        (model.customsPass < 5 && model.customsPass != 1) &&
+            model.gameMode == normalMode &&
+            model.gameStatus != GameStatus.correct &&
+            model.hintCount == 3,
+        child: Container(
+          width: 292.w,
+          height: 44.w,
+          margin: EdgeInsets.only(bottom: 105.w + bottomAdHeight),
+          child: Stack(
+            children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: Container(
+                  height: 32.w,
+                  width: 272.w,
+                  alignment: Alignment(-0.1, 0.0),
+                  decoration: BoxDecoration(
+                    color: Color(0xff28272B),
+                    borderRadius: BorderRadius.only(bottomRight: Radius.circular(16.w), topRight: Radius.circular(16.w)),
+                  ),
+                  child: _DrawAnswer(),
                 ),
-                child: _DrawAnswer(),
               ),
-            ),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: _LightBulb(),
-            ),
-            Align(
-              alignment: Alignment.topLeft,
-              child: Transform.translate(
-                offset: Offset(12.w, -39.w),
-                child: _NoviceTips(),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: _LightBulb(),
               ),
-            ),
-          ],
+              Align(
+                alignment: Alignment.topLeft,
+                child: Transform.translate(
+                  offset: Offset(12.w, -39.w),
+                  child: _NoviceTips(),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -157,29 +159,31 @@ class _DrawAnswer extends StatelessWidget {
 class GameNeedGuessWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector2<GameModel, GameDrawTipModel, bool>(
-      builder: (_, isShow, child) => Visibility(
-          visible: isShow,
-          child: child,
-      ),
-      selector: (_, model, gameDrawTipModel) => model.customsPass == 5 && model.gameStatus != GameStatus.correct && gameDrawTipModel.isShowNeedGuess,
-      child: Container(
-        width: 292.w,
-        height: 86.w,
-        margin: EdgeInsets.only(bottom: 110.w + bottomAdHeight),
-        child: Stack(
-          children: [
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Image.asset(R.assetsImagesGameNeedGuessLightBg, width: 292.w, height: 44.w),
-            ),
-            Align(
-              alignment: Alignment.topLeft,
-              child: Transform.translate(
-                  offset: Offset(12.w, -40.w),
-                  child: _NeedGuessTip()),
-            )
-          ],
+    return SafeArea(
+      child: Selector2<GameModel, GameDrawTipModel, bool>(
+        builder: (_, isShow, child) => Visibility(
+            visible: isShow,
+            child: child,
+        ),
+        selector: (_, model, gameDrawTipModel) => model.customsPass == 5 && model.gameStatus != GameStatus.correct && gameDrawTipModel.isShowNeedGuess,
+        child: Container(
+          width: 292.w,
+          height: 86.w,
+          margin: EdgeInsets.only(bottom: 110.w + bottomAdHeight),
+          child: Stack(
+            children: [
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Image.asset(R.assetsImagesGameNeedGuessLightBg, width: 292.w, height: 44.w),
+              ),
+              Align(
+                alignment: Alignment.topLeft,
+                child: Transform.translate(
+                    offset: Offset(12.w, -40.w),
+                    child: _NeedGuessTip()),
+              )
+            ],
+          ),
         ),
       ),
     );

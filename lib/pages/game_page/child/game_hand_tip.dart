@@ -52,7 +52,7 @@ class _GameHandTip extends StatelessWidget {
     } else if (pass == 1) {
       alignment = Alignment(0.8, -0.05);
     } else if (pass == 2) {
-      alignment = Alignment(0.6, 0.3);
+      alignment = Alignment(0.55, 0.15);
     }
     return alignment;
   }
