@@ -245,6 +245,7 @@ class PetRewardedLevelModel with ChangeNotifier {
       var spUtil = await SpUtil.instance;
       spUtil.putStringList(SharedPreferencesKeys.petRewardedLevelList, _petLevelList);
     }
+    notifyListeners();
   }
 
   ///随机抽取一道题目

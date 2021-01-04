@@ -7,16 +7,36 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
+import 'package:route_observer_mixin/route_observer_mixin.dart';
 
-import 'red_point.dart';
+import 'mark_tag.dart';
 
-class SceneUpgrade extends StatelessWidget {
+class SceneUpgrade extends StatefulWidget {
+  @override
+  _SceneUpgradeState createState() => _SceneUpgradeState();
+}
+
+class _SceneUpgradeState extends State<SceneUpgrade> with RouteAware, RouteObserverMixin {
+
+  bool _isClick = false;
+
+  @override
+  void didPopNext() {
+    super.didPopNext();
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
-      onTap: () => Provider.of<HomePetModel>(context, listen: false).logic.onSceneUpgrade(),
+      onTap: (){
+        Provider.of<HomePetModel>(context, listen: false).logic.onSceneUpgrade();
+        setState(() {
+          _isClick = true;
+        });
+      },
       child: Container(
         width: 63.w,
         height: 63.w,
@@ -33,10 +53,13 @@ class SceneUpgrade extends StatelessWidget {
               alignment: Alignment(0, 0.68),
               child: _Coin(),
             ),
-            Positioned(
-              top: 3.w,
-              right: 7.w,
-              child: _RedPoint(),
+            Visibility(
+              visible: !_isClick,
+              child: Positioned(
+                top: 0,
+                right: 3.w,
+                child: _RedPoint(),
+              ),
             ),
           ],
         ),
@@ -49,7 +72,7 @@ class _RedPoint extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector2<PlayerModel, HomeSceneModel, bool>(
-      builder: (_, isShow, child) => isShow ? RedPoint() : SizedBox.shrink(),
+      builder: (_, isShow, child) => isShow ? MarkTag() : SizedBox.shrink(),
       selector: (_, playerModel, homeSceneModel) => homeSceneModel.upgradeScene != null && playerModel.coin >= homeSceneModel.upgradeScene.coin,
     );
   }

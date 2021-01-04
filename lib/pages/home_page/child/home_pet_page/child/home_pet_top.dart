@@ -11,6 +11,7 @@ import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/mark_tag.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
@@ -168,7 +169,15 @@ class _Christmas extends StatelessWidget {
   }
 }
 
-class _PetChallenge extends StatelessWidget {
+class _PetChallenge extends StatefulWidget {
+  @override
+  __PetChallengeState createState() => __PetChallengeState();
+}
+
+class __PetChallengeState extends State<_PetChallenge> {
+
+  bool _isClick = false;
+
   @override
   Widget build(BuildContext context) {
     return Selector2<PetRewardedLevelModel, PetModel, bool>(
@@ -177,15 +186,32 @@ class _PetChallenge extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ClickScaleWidget(
-              onTap: () {
-                umengEvent(name: "click_home_pet_challenge");
-                showPetChallengeDialog(context);
-              },
-              scale: 0.9,
-              width: 38.w,
-              height: 37.w,
-              child: Image.asset(R.assetsImagesIcPetChallenge),
+            Stack(
+              children: [
+                ClickScaleWidget(
+                  onTap: () {
+                    umengEvent(name: "click_home_pet_challenge");
+                    showPetChallengeDialog(context);
+                    setState(() {
+                      _isClick = true;
+                    });
+                  },
+                  scale: 0.9,
+                  width: 38.w,
+                  height: 37.w,
+                  child: Image.asset(R.assetsImagesIcPetChallenge),
+                ),
+                Visibility(
+                  visible: !_isClick,
+                  child: Positioned(
+                    top: 0,
+                    right: 0,
+                    child: Transform.translate(
+                        offset: Offset(6.0.w, -6.w),
+                        child: MarkTag()),
+                  ),
+                )
+              ],
             ),
             SizedBox(width: 11.5.w),
           ],
