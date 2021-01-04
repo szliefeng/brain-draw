@@ -13,6 +13,7 @@ import 'package:bestBrain/pages/game_page/game_tutorial_step2.dart';
 import 'package:bestBrain/pages/game_page/game_tutorial_step2_light.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/in_app_review_help.dart';
+import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
@@ -95,7 +96,7 @@ class LevelShowDialogHelper {
       showRewardLightDialog(context, count: num, isHideBag: true, onNext: () {
         model.gameDrawTipModel.showNeedGuess();
       });
-      umengEvent(name: 'game_add_light', map: {'light': '$num', 'lightLeft': '${Provider.of<PlayerModel>(context, listen: false).light}', 'method': '默认的道具奖励'});
+      BuriedPointUtils.instance.gtGetItem("默认的道具奖励", num, Provider.of<PlayerModel>(context, listen: false).light);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
     }
   }
@@ -105,7 +106,7 @@ class LevelShowDialogHelper {
     if (levelList.contains("${customsPass + 1}") && !await AdjustHelper.onlyOnceSp("reward_level_${customsPass + 1}")) {
       final num = Provider.of<RemoteConfigModel>(context, listen: false).levelRewardedNum;
       showRewardLightDialog(context, count: num, isHideBag: true);
-      umengEvent(name: 'game_add_light', map: {'light': '$num', 'lightLeft': '${Provider.of<PlayerModel>(context, listen: false).light}', 'method': '有奖励的关卡奖励'});
+      BuriedPointUtils.instance.gtGetItem("有奖励的关卡奖励", num, Provider.of<PlayerModel>(context, listen: false).light);
       AdjustHelper.setOnlyOnceSp("reward_level_${customsPass + 1}");
     }
   }

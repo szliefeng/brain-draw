@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:bestBrain/config/notification_config.dart';
-import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/pet_decoration.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -148,28 +147,27 @@ class PetLogic {
 
     _saveLevel();
 
-    // bool isShowNotification = false;
-    //
-    // if (_model.level == petLevelSplit) {
-    //   NotificationConfig.instance.showEggSplit(_model.context);
-    //   isShowNotification = true;
-    // }
+    bool isShowNotification = false;
+
+    if (_model.level == petLevelSplit) {
+      NotificationConfig.instance.showEggSplit(_model.context);
+      isShowNotification = true;
+    }
 
     //完全体
     if (_model.level >= petCompleteLevel && !_model.isComplete) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
-      // isShowNotification = true;
+      isShowNotification = true;
 
       _model.isComplete = true;
       _model.refresh();
 
-      // NotificationConfig.instance.showPetBrokenNotification(_model.context);
+      NotificationConfig.instance.showPetBrokenNotification(_model.context);
 
       _model.globalModel.logic.updatePetComplete(_model.isComplete);
     }
 
-    // return isShowNotification;
-    return false;
+    return isShowNotification;
   }
 
   Future _saveLevel() async {
