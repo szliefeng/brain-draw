@@ -121,8 +121,9 @@ class HomeLogic {
 
   //从游戏页面返回到首页
   void popFromGame() async {
-    if (await showStoryTutorial()) return;
+    // if (await showStoryTutorial()) return;
     //返回首页时只弹剧情引导 不弹首页引导
+    if (await _model.homePetModel.logic.showPetBroken()) return;
   }
 
   Future<bool> checkFirstEnterApp() async {
