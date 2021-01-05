@@ -126,6 +126,7 @@ class BrushListModel extends ChangeNotifier {
         //去掉解锁顺序
         var bool = await showRewarded(context, '物品_笔刷解锁', gameMode: brushRewarded);
         if (bool) {
+          umengEvent(name: 'unlock_brush', label:brushBean.brushName);
           (_list[_currentIndex] as VideoBrushBean).videoCount--;
           _brushDbProvider.addBrush(brushBean.brushName, (_list[_currentIndex] as VideoBrushBean).videoCount);
           notifyListeners();

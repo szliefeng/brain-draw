@@ -51,7 +51,7 @@ class NotificationConfig {
   void showRemindRescuePrincess(BuildContext context) {
     showUnlockRemindNotification(
       context,
-      umengKey: 'remind_rescue_princess',
+      umengKey: 'remind_princess',
       bgImage: R.assetsImagesIcNotificationRemindRescuePrincess,
       modeName: S.of(context).story_mode,
       name: S.of(context).rescue_princess,
@@ -62,7 +62,7 @@ class NotificationConfig {
   void showRemindHelpLitterSister(BuildContext context) {
     showUnlockRemindNotification(
       context,
-      umengKey: 'remind_litter_sister',
+      umengKey: 'remind_sister',
       bgImage: R.assetsImagesIcNotificationRemindHelpLitterSister,
       modeName: S.of(context).story_mode,
       name: S.of(context).help_litter_sister,
@@ -72,7 +72,7 @@ class NotificationConfig {
   void showRemindDesertedIsland(BuildContext context) {
     showUnlockRemindNotification(
       context,
-      umengKey: 'remind_Deserted_Island',
+      umengKey: 'remind_island',
       bgImage: R.assetsImagesIcNotificationRemindDesertedIsland,
       modeName: S.of(context).story_mode,
       name: S.of(context).survivalonadesertedisland,
@@ -82,7 +82,7 @@ class NotificationConfig {
   void showRemindPersonLife(BuildContext context) {
     showUnlockRemindNotification(
       context,
-      umengKey: 'remind_person_life',
+      umengKey: 'remind_life',
       bgImage: R.assetsImagesIcNotificationRemindPersonLife,
       modeName: S.of(context).story_mode,
       name: S.of(context).person_life,
@@ -113,7 +113,7 @@ class NotificationConfig {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10000, accessoryName: "救公主");
     showUnlockModeNotification(
       context,
-      umengKey: 'unlock_rescue_princess',
+      umengKey: 'unlock_princess',
       bgImage: R.assetsImagesIcNotificationRemindRescuePrincess,
       text:  S.of(context).story_mode + ': ' + S.of(context).rescue_princess + S.of(context).Unlocked,
     );
@@ -123,7 +123,7 @@ class NotificationConfig {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10001, accessoryName: "帮帮小姐姐");
     showUnlockModeNotification(
         context,
-        umengKey: 'unlock_litter_sister',
+        umengKey: 'unlock_sister',
         bgImage: R.assetsImagesIcNotificationRemindHelpLitterSister,
         text: S.of(context).story_mode + ': ' + S.of(context).help_litter_sister + S.of(context).Unlocked,
     );
@@ -133,7 +133,7 @@ class NotificationConfig {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10002, accessoryName: "荒岛求生");
     showUnlockModeNotification(
         context,
-        umengKey: 'unlock_Deserted_Island',
+        umengKey: 'unlock_island',
         bgImage: R.assetsImagesIcNotificationRemindDesertedIsland,
         text: S.of(context).story_mode + ': ' + S.of(context).survivalonadesertedisland + S.of(context).Unlocked,
     );
@@ -143,7 +143,7 @@ class NotificationConfig {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10003, accessoryName: "人的一生");
     showUnlockModeNotification(
         context,
-        umengKey: 'unlock_person_life',
+        umengKey: 'unlock_life',
         bgImage: R.assetsImagesIcNotificationRemindPersonLife,
         text: S.of(context).story_mode + ': ' + S.of(context).person_life + S.of(context).Unlocked,
     );

@@ -103,6 +103,7 @@ class PayLogic {
       } else {
         if (purchasedItem.productId == SKU_REMOVE_AD) {
           AdjustHelper.adjustTrackEvent(AdjustHelper.remove_ad_id);
+          umengEvent(name: "remove_ad");
         }
       }
 
@@ -136,12 +137,15 @@ class PayLogic {
   void _rewardConsumableState(PurchasedItem details) {
     if (details.productId == TIP_10) {
       Provider.of<PlayerModel>(_model.context, listen: false).logic.add(light: 10, coin: 100, method: '商店购买1.99');
+      umengEvent(name: "buy_tip_10");
       showRewardSuccessDialog(_model.context, light: 10, coin: 100, type: TYPE_STORE);
     } else if (details.productId == TIP_20) {
       Provider.of<PlayerModel>(_model.context, listen: false).logic.add(light: 20, coin: 200, method: '商店购买2.99');
+      umengEvent(name: "buy_tip_20");
       showRewardSuccessDialog(_model.context, light: 20, coin: 200, type: TYPE_STORE);
     } else if (details.productId == TIP_40) {
       Provider.of<PlayerModel>(_model.context, listen: false).logic.add(light: 40, coin: 400, method: '商店购买4.99');
+      umengEvent(name: "buy_tip_40");
       showRewardSuccessDialog(_model.context, light: 40, coin: 400, type: TYPE_STORE);
     }
   }

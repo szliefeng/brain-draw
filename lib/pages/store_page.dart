@@ -91,6 +91,7 @@ class _StorePageState extends State<StorePage> {
                             splashColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () {
+                              umengEvent(name: 'vip_restore_purchase');
                               Provider.of<PayModel>(context, listen: false).logic.restorePurchase();
                             },
                             child: Container(
