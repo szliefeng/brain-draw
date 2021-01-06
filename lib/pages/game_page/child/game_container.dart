@@ -47,6 +47,7 @@ class GameContainer extends StatelessWidget {
               }
 
               return AnimatedSwitcher(
+                key: model.gameEffectKey,
                 transitionBuilder: (child, transitions) {
                   return MySlideTransition(
                     child: child,
@@ -58,7 +59,7 @@ class GameContainer extends StatelessWidget {
                 child: child,
               );
             },
-            selector: (_, model) => Tuple3(model.customsPass, model.gameProfile, model.isGameStatusCorrect)),
+            selector: (_, model) => Tuple3(model.customsPass, model.gameProfile, model.baseDraw.isCorrect)),
       ),
     );
   }

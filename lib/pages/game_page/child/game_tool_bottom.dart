@@ -52,8 +52,10 @@ class _ClearWidgetState extends State<_ClearWidget> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
+      onTap: () async {
+        FeedbackUtil.click();
         Provider.of<GameModel>(context, listen: false).onBottomClear(context, _controls);
+        _controls.play("xiangpica", mixSeconds: 0.0);
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -116,7 +118,7 @@ class _HintWidgetState extends State<_HintWidget> {
     var model = Provider.of<GameModel>(context, listen: false);
     var tipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，且当前画笔次数大于规定的画笔次数，此时可以摇动提示用户错误。
-    if (model.gameStatus == GameStatus.error &&
+    if (model.baseDraw?.gameStatus == GameStatus.error &&
         (model.customsPass != 0 || (model.customsPass == 0 && model.gameMode == storyMode)) &&
         model.hintCount != 1 &&
         (tipModel.drawStrokeNum >= fewStrokesBeganToWobble || tipModel.isNoOperation)) {

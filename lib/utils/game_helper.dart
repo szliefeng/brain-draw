@@ -63,7 +63,7 @@ class GameHelper {
   }
 
   ///保存当前关卡数据
-  static void saveCustomsPass({String key, int pass}) async {
+  static Future saveCustomsPass({String key, int pass}) async {
     var sp = await SpUtil.instance;
     var customsPass;
     var defaultPasss = sp.get(key) ?? 0;

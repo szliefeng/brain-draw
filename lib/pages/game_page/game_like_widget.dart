@@ -43,7 +43,7 @@ class GameLikeWidget extends StatelessWidget {
           ),
         ),
       ),
-      selector: (_, model, gameModel) => model.isVisible && gameModel.gameStatus == GameStatus.correct,
+      selector: (_, model, gameModel) => model.isVisible && gameModel.baseDraw.isCorrect,
     );
   }
 }

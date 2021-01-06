@@ -6,7 +6,6 @@ import 'package:bestBrain/widgets/game_coin_num_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
-import 'package:tuple/tuple.dart';
 
 class GameFollowTopBarWidget extends StatelessWidget {
   @override
@@ -36,7 +35,7 @@ class _RightWidget extends StatelessWidget {
         duration: Duration(milliseconds: 50),
         child: isCorrect ? GameCoinNumWidget(isClick: true) : GameTimingTime(),
       ),
-      selector: (context, model, globalModel) => model.isGameStatusCorrect,
+      selector: (context, model, globalModel) => model.baseDraw?.isCorrect,
     );
   }
 }

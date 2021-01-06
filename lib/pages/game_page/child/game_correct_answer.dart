@@ -1,5 +1,4 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +9,7 @@ class GameCorrectAnswer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(
       builder: (_, isShow, child) => isShow ? _GameCorrect() : SizedBox.shrink(),
-      selector: (_, model) => model.gameStatus == GameStatus.correct && model.gameProfile.answerRectScope != null,
+      selector: (_, model) => model.baseDraw.isCorrect && model.gameProfile.answerRectScope != null,
     );
   }
 }

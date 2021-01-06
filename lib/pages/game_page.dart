@@ -96,7 +96,6 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver,RouteAw
 }
 
 class _BrainDrawMainWidget extends StatelessWidget {
-
   final _globalKey = GlobalKey();
 
   @override
@@ -127,7 +126,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
           child: GameTopCartoon(getBrandIndex: (){
             final model = Provider.of<GameModel>(context, listen: false);
             var index = 0;
-            if (model.isGameStatusCorrect || model.gameProfile == null) {
+            if (model.baseDraw.isCorrect || model.gameProfile == null) {
               index = 0;
             } else {
               index = model.gameProfile.isScopeDetection ? 3 : 2;
@@ -156,14 +155,14 @@ class _BrainDrawMainWidget extends StatelessWidget {
       ],
     );
     return Selector<GameModel, bool>(
-      selector: (context, model) => model.normalLevelModel.isShowTutorial,
+      selector: (context, model) => false,
       builder: (_, isShowTutorial, child) => GamePen(
         child: Stack(
           fit: StackFit.expand,
           children: [
             GameContainer(),
             Selector<GameModel, bool>(
-              selector: (context, model) => model.isGameStatusCorrect,
+              selector: (context, model) => model.baseDraw.isCorrect,
               builder: (context, isShow, child) => GameCongratulationsWidget(isShow),
             ),
             if (isShowTutorial) operateWidget,

@@ -137,7 +137,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   void drawAnswer(ui.Canvas canvas, GameModel gameModel) {
     if (tipAnswerImage != null &&
-        gameModel?.gameStatus != GameStatus.correct && !gameModel.normalLevelModel.isShowTutorial &&
+        gameModel.baseDraw?.gameStatus != GameStatus.correct && !gameModel.normalLevelModel.isShowTutorial &&
         ((gameModel.customsPass < 3 && gameModel.gameMode == normalMode) || (gameModel?.hintCount == 1))) {
       var gameSize = gameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);

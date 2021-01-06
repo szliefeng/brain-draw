@@ -8,6 +8,9 @@ import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/db/provider/story_db_provider.dart';
+import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
+import 'package:bestBrain/model/provider/game_model/base_game_interface.dart';
+import 'package:bestBrain/model/provider/game_model/base_normal_draw.dart';
 import 'package:bestBrain/model/provider/game_model/common_level_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
@@ -117,6 +120,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   bool isFailEvent = false;
 
+  BaseDrawGame baseDraw;
+
   GameModel(this.context, {int selectLevel, int gameMode, int startGameMode}) {
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
@@ -141,7 +146,10 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _gameMode = gameMode;
     _startGameMode = startGameMode;
 
-    loadGameProfile(level: selectLevel);
+    baseDraw = BaseNormalDraw()..initContext(context)..setGameModel(this);
+    baseDraw.startGame(selectLevel);
+
+    // loadGameProfile(level: selectLevel);
   }
 
   void _loadTflite() {
@@ -240,7 +248,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     }
   }
 
-  Future resetGameBean() async{
+  Future resetGameBean() async {
     await RandomLevelList.getInstance().addRecord(false, true);
     _gameProfile = RandomLevelList.getInstance().getGameProfileBean(_customsPass, remoteConfigModel);
     umentTag = _gameProfile.umentTag;
@@ -256,26 +264,27 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   ///检测图片
   @override
   void onDetectImage(int paintIndex) async {
-    if (!(_tfliteUtils?.isDetectAvailable ?? false)) return;
-
-    gameLevelTitleModel.cancelErrorAnswerTimer();
-    gameDrawTipModel.cancelNoOperationTimer();
-    gameDrawTipModel.addStrokeNum();
-
-    ui.Image image = await paintBoardModel.getDetectImage();
-
-    gameTestModeModel.testDetectImage(image);
-
-    int resultCount = _gameProfile.tfResultCount > remoteConfigModel.recognitionNumber ? _gameProfile.tfResultCount : remoteConfigModel.recognitionNumber;
-
-    var recognitions = await _tfliteUtils?.detectImage(image, paintIndex, resultCount, _gameProfile.tfThreshold);
-    recognitions = await GameHelper.specialLevel(recognitions, _gameProfile, paintIndex, image, _tfliteUtils);
-
-    image.dispose();
-
-    if (recognitions.item1 != null) {
-      _checkResult(recognitions);
-    }
+    // if (!(_tfliteUtils?.isDetectAvailable ?? false)) return;
+    //
+    // gameLevelTitleModel.cancelErrorAnswerTimer();
+    // gameDrawTipModel.cancelNoOperationTimer();
+    // gameDrawTipModel.addStrokeNum();
+    //
+    // ui.Image image = await paintBoardModel.getDetectImage();
+    //
+    // gameTestModeModel.testDetectImage(image);
+    //
+    // int resultCount = _gameProfile.tfResultCount > remoteConfigModel.recognitionNumber ? _gameProfile.tfResultCount : remoteConfigModel.recognitionNumber;
+    //
+    // var recognitions = await _tfliteUtils?.detectImage(image, paintIndex, resultCount, _gameProfile.tfThreshold);
+    // recognitions = await GameHelper.specialLevel(recognitions, _gameProfile, paintIndex, image, _tfliteUtils);
+    //
+    // image.dispose();
+    //
+    // if (recognitions.item1 != null) {
+    //   _checkResult(recognitions);
+    // }
+    baseDraw.onDetectImage(paintIndex);
   }
 
   ///检查结果
@@ -318,16 +327,17 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
         if (_gameProfile.isScopeDetection && !isRange) {
           _commonLevelModel.answerCorrectLocationError();
         } else {
-          //表示答案正确
-          successLevelDotEvent();
-          if (_gameMode == storyMode) {
-            //故事模式并且进度没有满
-            storyLevelModel.answerCorrect();
-          } else if(_gameMode == normalMode) {
-            normalLevelModel.answerCorrect();
-          } else if(_gameMode == petRewardedLevelMode) {
-            gamePetRewardedLevelModel.answerCorrect();
-          }
+          // //表示答案正确
+          // successLevelDotEvent();
+          // if (_gameMode == storyMode) {
+          //   //故事模式并且进度没有满
+          //   storyLevelModel.answerCorrect();
+          // } else if(_gameMode == normalMode) {
+          //   normalLevelModel.answerCorrect();
+          // } else if(_gameMode == petRewardedLevelMode) {
+          //   gamePetRewardedLevelModel.answerCorrect();
+          // }
+          baseDraw.answerCorrect();
         }
       } else {
         _commonLevelModel.answerError(result, allResult);
@@ -372,78 +382,79 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///使用提示
   Future<bool> usingTips(BuildContext context) async {
-    gameDrawTipModel.cancelNoOperationTimer();
-
-    //关卡等于0，此时不需要提示
-    if ((_customsPass == 0 && _gameMode == normalMode)) {
-      return false;
-    }
-
-    //防抖功能，防止用户快速点击
-    if (_lassPressedAt != null && DateTime.now().difference(_lassPressedAt) < Duration(milliseconds: 500)) {
-      return false;
-    }
-    _lassPressedAt = DateTime.now();
-
-    //能否使用提示，当提示还剩一次时显示跳过。跳过不需要扣除道具。
-    var isSkip;
-    if (hintCount == 1) {
-      isSkip = true;
-      FlutterUmplus.use(UmengFlag.skipItem, 1, 0);
-    } else {
-      String method;
-      if (hintCount == 3) {
-        method = '第一次提示';
-      } else if (hintCount == 2) {
-        method = '第二次提示';
-      }
-      isSkip = Provider.of<PlayerModel>(context, listen: false).logic.useLight(1, method: method);
-
-      if (isSkip && hintCount == 3) {
-        FlutterUmplus.use(UmengFlag.showRangeItem, 1, 1);
-
-        if (_gameMode == normalMode) {
-          GameHelper.saveLightBulbCount(2, customsPass: _customsPass);
-        } else if (_gameMode == storyMode) {
-          storyLevelModel.storyProvider.addMaterial(storyLevelModel.gameStory.title, storyLevelModel.storySchedule, 2);
-        }
-      } else if (isSkip && hintCount == 2) {
-        FlutterUmplus.use(UmengFlag.showAnswerItem, 1, 1);
-
-        if (_gameMode == normalMode) {
-          GameHelper.saveLightBulbCount(1, customsPass: _customsPass);
-        } else if (_gameMode == storyMode) {
-          storyLevelModel.storyProvider.addMaterial(storyLevelModel.gameStory.title, storyLevelModel.storySchedule, 1);
-        }
-      }
-    }
-
-    if (isSkip) {
-      //表示可以使用tip提示
-      _recordHintCount();
-      return hintSuccess();
-    } else {
-      var bool = await checkSignInToday();
-      var sp = await SpUtil.instance;
-      var isShow = sp.getBool(SharedPreferencesKeys.isShowSignIn) ?? false;
-      if (bool && remoteConfigModel.tipToSignInPage && !isShow) {
-        PageConfig.instance.startSignInPage(context);
-        sp.putBool(SharedPreferencesKeys.isShowSignIn, true);
-      } else {
-        //是否成功看完激励广告。
-        var isReward = await showPromptDialog(context, _gameMode);
-        if (isReward) {
-          if (hintCount == 3) {
-            FlutterUmplus.use(UmengFlag.rewardRangeItem, 1, 0);
-          } else if (hintCount == 2) {
-            FlutterUmplus.use(UmengFlag.rewardAnswerItem, 1, 0);
-          }
-          return hintSuccess();
-        }
-      }
-    }
-
-    return false;
+    return baseDraw.usingTips(context);
+    // gameDrawTipModel.cancelNoOperationTimer();
+    //
+    // //关卡等于0，此时不需要提示
+    // if ((_customsPass == 0 && _gameMode == normalMode)) {
+    //   return false;
+    // }
+    //
+    // //防抖功能，防止用户快速点击
+    // if (_lassPressedAt != null && DateTime.now().difference(_lassPressedAt) < Duration(milliseconds: 500)) {
+    //   return false;
+    // }
+    // _lassPressedAt = DateTime.now();
+    //
+    // //能否使用提示，当提示还剩一次时显示跳过。跳过不需要扣除道具。
+    // var isSkip;
+    // if (hintCount == 1) {
+    //   isSkip = true;
+    //   FlutterUmplus.use(UmengFlag.skipItem, 1, 0);
+    // } else {
+    //   String method;
+    //   if (hintCount == 3) {
+    //     method = '第一次提示';
+    //   } else if (hintCount == 2) {
+    //     method = '第二次提示';
+    //   }
+    //   isSkip = Provider.of<PlayerModel>(context, listen: false).logic.useLight(1, method: method);
+    //
+    //   if (isSkip && hintCount == 3) {
+    //     FlutterUmplus.use(UmengFlag.showRangeItem, 1, 1);
+    //
+    //     if (_gameMode == normalMode) {
+    //       GameHelper.saveLightBulbCount(2, customsPass: _customsPass);
+    //     } else if (_gameMode == storyMode) {
+    //       storyLevelModel.storyProvider.addMaterial(storyLevelModel.gameStory.title, storyLevelModel.storySchedule, 2);
+    //     }
+    //   } else if (isSkip && hintCount == 2) {
+    //     FlutterUmplus.use(UmengFlag.showAnswerItem, 1, 1);
+    //
+    //     if (_gameMode == normalMode) {
+    //       GameHelper.saveLightBulbCount(1, customsPass: _customsPass);
+    //     } else if (_gameMode == storyMode) {
+    //       storyLevelModel.storyProvider.addMaterial(storyLevelModel.gameStory.title, storyLevelModel.storySchedule, 1);
+    //     }
+    //   }
+    // }
+    //
+    // if (isSkip) {
+    //   //表示可以使用tip提示
+    //   _recordHintCount();
+    //   return hintSuccess();
+    // } else {
+    //   var bool = await checkSignInToday();
+    //   var sp = await SpUtil.instance;
+    //   var isShow = sp.getBool(SharedPreferencesKeys.isShowSignIn) ?? false;
+    //   if (bool && remoteConfigModel.tipToSignInPage && !isShow) {
+    //     PageConfig.instance.startSignInPage(context);
+    //     sp.putBool(SharedPreferencesKeys.isShowSignIn, true);
+    //   } else {
+    //     //是否成功看完激励广告。
+    //     var isReward = await showPromptDialog(context, _gameMode);
+    //     if (isReward) {
+    //       if (hintCount == 3) {
+    //         FlutterUmplus.use(UmengFlag.rewardRangeItem, 1, 0);
+    //       } else if (hintCount == 2) {
+    //         FlutterUmplus.use(UmengFlag.rewardAnswerItem, 1, 0);
+    //       }
+    //       return hintSuccess();
+    //     }
+    //   }
+    // }
+    //
+    // return false;
   }
 
   /// 提示答案
@@ -477,7 +488,7 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///关卡失败时进行关卡统计
   void failLevelDotEvent() {
-    if (!isGameStatusCorrect) {
+    if (!baseDraw.isCorrect) {
       isFailEvent = true;
       FlutterUmplus.failLevel(umentTag);
       BuriedPointUtils.instance.gtEndPlay("失败", _gameMode, isContinue, _customsPass);
@@ -504,16 +515,17 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
 
   ///下一个关卡
   void nextLevel({bool ad = false}) async {
-    //只有点击下一关按钮的时候 才考虑插屏
-    if (ad) await showInterstitial(context, '内容_游戏下一关');
-
-    if (_startGameMode == normalMode) {
-      await normalLevelModel.nextLevel();
-    } else if (_startGameMode == storyMode) {
-      await storyLevelModel.nextLevel();
-    } else if(_startGameMode == petRewardedLevelMode) {
-      gamePetRewardedLevelModel.nextLevel();
-    }
+    // //只有点击下一关按钮的时候 才考虑插屏
+    // if (ad) await showInterstitial(context, '内容_游戏下一关');
+    //
+    // if (_startGameMode == normalMode) {
+    //   await normalLevelModel.nextLevel();
+    // } else if (_startGameMode == storyMode) {
+    //   await storyLevelModel.nextLevel();
+    // } else if(_startGameMode == petRewardedLevelMode) {
+    //   gamePetRewardedLevelModel.nextLevel();
+    // }
+    baseDraw.nextLevel();
   }
 
   void onAnswerTip() {
@@ -542,13 +554,13 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
   }
 
   ///游戏状态是否成功
-  bool get isGameStatusCorrect => _gameStatus == GameStatus.correct;
+  // bool get isGameStatusCorrect => _gameStatus == GameStatus.correct;
 
-  int get customsPass => _customsPass;
+  int get customsPass => baseDraw.level;
 
-  GameProfileBean get gameProfile => _gameProfile;
+  GameProfileBean get gameProfile => baseDraw.gameProfile;
 
-  GameStatus get gameStatus => _gameStatus;
+  // GameStatus get gameStatus => _gameStatus;
 
   set gameStatus(GameStatus status) {
     this._gameStatus = status;

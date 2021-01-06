@@ -1,0 +1,184 @@
+import 'dart:async';
+
+import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/lock_mode_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/utils/level_show_dialog_helper.dart';
+import 'package:bestBrain/utils/random_level_list.dart';
+import 'package:bestBrain/utils/special_buried_point_utils.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:supercharged/supercharged.dart';
+
+class BaseNormalDraw extends BaseDrawGame {
+  PetModel petModel;
+
+  LockModeModel lockModeModel;
+
+  PetRewardedLevelModel petRewardedLevelModel;
+
+  Timer timer;
+
+  @override
+  void initContext(BuildContext context) {
+    super.initContext(context);
+    this.petModel = Provider.of<PetModel>(context, listen: false);
+    this.lockModeModel = Provider.of<LockModeModel>(context, listen: false);
+    this.petRewardedLevelModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
+  }
+
+  @override
+  void startGame(int level) {
+    super.startGame(level);
+    loadGameResources();
+  }
+
+  @override
+  void loadGameResources() async {
+    var sp = await SpUtil.instance;
+    var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+
+    if (level == custom) {
+      hintCount = await GameHelper.getLightBulbCount();
+    } else {
+      hintCount = hintCountConfig;
+    }
+
+    isNewLevel = level >= custom;
+
+    gameProfile = gameNormalList[level];
+    umentTag = gameProfile.umentTag;
+
+    super.loadGameResources();
+
+    ///打点开启第一关
+    LevelShowDialogHelper.level1TrackEvent(level);
+    LevelShowDialogHelper.level5TrackEvent(level);
+    //第一关
+    LevelShowDialogHelper.firstShowTutorialDialog(context, level, timer);
+    //显示提示引导教程，第二关
+    LevelShowDialogHelper.showTipTutorial(model, timer);
+    //奖励关卡送道具
+    LevelShowDialogHelper.showRewardLevelListDialog(context, level, remoteConfigModel.rewardLevelList);
+    LevelShowDialogHelper.showDefaultRewardDialog(context, model);
+    Future.delayed(400.milliseconds, () {
+      //配置特定关卡弹出的奖励label
+      if (hintCount == hintCountConfig) {
+        remoteConfigModel.configLevel(context, level + 1);
+      }
+      LevelShowDialogHelper.showAnswerAreaDialog(context, model);
+    });
+
+    BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
+    analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
+  }
+
+  @override
+  void showResult(List result, List allResult) {
+    bool isContains = GameHelper.isContainsAnswer(result, gameProfile.answer);
+
+    if (TEST_DETECT) {
+      gameTestModeModel.testShowResult(isContains);
+    } else {
+      if (isContains) {
+        var isRange = checkRange(gameProfile.rectScope);
+        if (gameProfile.isScopeDetection && !isRange) {
+          answerCorrectLocationError();
+        } else {
+          //表示答案正确
+          successLevelDotEvent();
+          answerCorrect();
+        }
+      } else {
+        answerError(result, allResult);
+      }
+    }
+  }
+
+  @override
+  void answerCorrect() async {
+    paintBoardModel.lock = true;
+    hintCount = hintCountConfig;
+    gameStatus = GameStatus.correct;
+
+    clearPaintBoard();
+    gameDrawAnswerModel.clearTitleExplain();
+    model.refresh();
+
+    LevelShowDialogHelper.level10showRatingDialog(level);
+    await _showNotification();
+
+    await GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);
+    BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
+    analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
+    RandomLevelList.getInstance().addRecord(true, isNewLevel);
+
+    level++;
+  }
+
+  @override
+  void hintSuccess() async {
+    super.hintSuccess();
+    //打点
+    umengEvent(name: "game_skip_success", label: "${level + 1}_${umentTag}_${3 - hintCount}");
+
+    await _showNotification();
+
+    GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);
+    BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
+    analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
+    RandomLevelList.getInstance().addRecord(true, isNewLevel);
+
+    nextLevel();
+  }
+
+  @override
+  void nextLevel() async {
+    super.nextLevel();
+    if (isAllPassCustoms) {
+      PageConfig.instance.startGameCompletePage(context, replace: true);
+      return;
+    }
+
+    var isShow = await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
+
+    if (!isShow) {
+      //恢复默认配置，并且加载下一关的数据
+      hintCount = hintCountConfig;
+      gameStatus = GameStatus.normal;
+      clearPaintBoard();
+      paintBoardModel.lock = false;
+      loadGameResources();
+      model.refresh();
+    }
+  }
+
+  @override
+  void saveHintRecord(int hintRecord) {
+    GameHelper.saveLightBulbCount(hintRecord, customsPass: level);
+  }
+
+  Future _showNotification() async {
+    //过关时，刷新宠物等级
+    if (await petModel.logic.updateLevel(level + 1)) return;
+
+    if (await model.lockModeModel.logic.passLevel(level + 1, onNext: () => gameLevelTitleModel.resetHideLevelTitle(isRefresh: true))) return;
+
+    //显示超过多少的标签
+    if (await gameLevelTitleModel.showMoreThanLabel(model.customsPass)) return;
+  }
+
+  @override
+  bool get isAllPassCustoms => level >= gameNormalList.length - 1;
+
+  @override
+  int get gameMode => normalMode;
+}

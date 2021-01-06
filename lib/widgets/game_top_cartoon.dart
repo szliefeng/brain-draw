@@ -129,7 +129,7 @@ class __PetState extends State<_Pet> {
                           ),
                         ),
                       ),
-                      selector: (_, model) => model.isGameStatusCorrect,
+                      selector: (_, model) => model.baseDraw.isCorrect,
                     ),
                   )
                 ],

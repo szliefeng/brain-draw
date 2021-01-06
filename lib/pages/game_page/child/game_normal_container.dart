@@ -18,7 +18,7 @@ class GameNormalContainer extends StatelessWidget {
       aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
       child: Container(
         alignment: Alignment.center,
-        child: MaterialView(gameProfileBean, isGameStatusCorrect,model: model, key: model.gameEffectKey),
+        child: MaterialView(gameProfileBean, isGameStatusCorrect,model: model),
       ),
     );
   }
