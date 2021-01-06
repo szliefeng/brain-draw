@@ -11,7 +11,9 @@ class MaterialView extends StatelessWidget {
 
   final GameModel model;
 
-  MaterialView(this._gameProfileBean, this.isGameCorrect, {this.model});
+  final Key key;
+
+  MaterialView(this._gameProfileBean, this.isGameCorrect, {this.model, this.key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

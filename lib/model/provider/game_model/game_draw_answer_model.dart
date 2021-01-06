@@ -69,7 +69,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future _loadTitleExplain(GameProfileBean gameProfileBean, BuildContext context) async {
+  Future loadTitleExplain(GameProfileBean gameProfileBean, BuildContext context) async {
     titleExplain = await TranslationHelper.translationTitle(context, gameProfileBean.umentTag);
     notifyListeners();
   }
@@ -81,7 +81,6 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   Future _initParagraph(GameProfileBean gameProfileBean, BuildContext context) async {
     translateAnswer = await TranslationHelper.translationAnswer(context, gameProfileBean.answer[0]);
-    await _loadTitleExplain(gameProfileBean, context);
     textLength = getTextLength(context);
     ui.ParagraphBuilder pb = ui.ParagraphBuilder(ui.ParagraphStyle(
       textAlign: TextAlign.center,

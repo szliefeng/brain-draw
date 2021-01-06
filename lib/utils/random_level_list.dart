@@ -107,7 +107,6 @@ class RandomLevelList {
   }
 
   GameProfileBean getGameProfileBean(int level, RemoteConfigModel model) {
-    debugPrint('order_list 3333--> ${_preList.length}');
     if (level < 3) {
       return model.levelList[level];
     }

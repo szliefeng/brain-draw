@@ -43,8 +43,14 @@ class GameProfileBean{
   ///多答案的另一种答案
   final List<MultipleAnswer> multiAnswers;
 
+  ///是否是擦涂模式
+  final bool isErase;
+
+  List<List<int>> originPixes;
+
   GameProfileBean(this.answer, this.umentTag, this.animationEffect, this.rectScope, this.tipAnswer, this.drawColor,
-      {this.rangeTextColor = Colors.white,this.isDrawPointDown = true,this.isScopeDetection = false, this.tfResultCount = 5, this.tfThreshold = 0.01, this.multiAnswers, this.answerRectScope});
+      {this.rangeTextColor = Colors.white,this.isDrawPointDown = true,this.isScopeDetection = false, this.tfResultCount = 5,
+        this.tfThreshold = 0.01, this.multiAnswers, this.answerRectScope, this.isErase = false});
 
   @override
   String toString() {
@@ -53,6 +59,8 @@ class GameProfileBean{
 }
 
 class RectScope {
+  const RectScope(this.left, this.top, this.width, this.height);
+
   final double left;
   final double top;
   final double width;
@@ -60,7 +68,13 @@ class RectScope {
 
   static const RectScope zero = RectScope(0, 0, 0, 0);
 
-  const RectScope(this.left, this.top, this.width, this.height);
+  static Rect toRect(RectScope scope) {
+    return Rect.fromLTWH(scope.left, scope.top, scope.width, scope.height);
+  }
+
+  operator *(double ratio) {
+    return RectScope(this.left * ratio, this.top * ratio, this.width * ratio, this.height * ratio);
+  }
 
   @override
   String toString() {
@@ -185,6 +199,7 @@ final UnmodifiableListView<GameProfileBean> gameNormalList = UnmodifiableListVie
   GameProfileBean(["mouth", "banana", "necklace", "canoe", "circle", 'watermelon'], "mouth", "assets/animations/mouth_normal.png", RectScope(92, 127, 176, 176), "assets/answers/mouth.png", Color(0xffF2413E),isScopeDetection: true, answerRectScope: RectScope(151, 243, 53, 29)),
   GameProfileBean(["balance beam","line"],"balance_beam","assets/animations/balance_beam_normal.png",RectScope(58, 96, 246, 246),"assets/answers/balance_beam.png",Color(0xffBA4545),isDrawPointDown: false,tfThreshold: 0.15, answerRectScope: RectScope(58, 170, 243, 49)),
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52)),
+  GameProfileBean(null, "erase","assets/animations/jail_normal.png",RectScope(181, 301, 72, 73), 'assets/animations/soccer_ball_normal.png', null, isErase: true),
   GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true, answerRectScope: RectScope(59, 323, 110, 94)),
   GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E)),
   GameProfileBean(["matches", "popsicle", "lollipop", 'candle'], "matches", "assets/animations/matches.flr", RectScope(116, 107, 176, 176), "assets/answers/matches.png", Color(0xffFFB208),isScopeDetection: true),

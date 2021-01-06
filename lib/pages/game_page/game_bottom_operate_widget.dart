@@ -11,9 +11,13 @@ class GameBottomOperateWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector<GameModel, Tuple2>(
-        selector: (context, model) => Tuple2(model.gameStatus, model.isNewLevel),
-        builder: (context, tuple, child) => tuple.item1 == GameStatus.correct ? GameNextLevelBottom(tuple.item2) : GameToolBottom(),
+      child: Selector<GameModel, Tuple3>(
+        selector: (context, model) => Tuple3(model.gameStatus, model.isNewLevel, model.gameProfile?.isErase),
+        builder: (context, tuple, child) => tuple.item1 == GameStatus.correct
+            ? GameNextLevelBottom(tuple.item2)
+            : tuple.item3 == true
+                ? Container(width: 45, height: 60, color: Colors.red)
+                : GameToolBottom(),
       ),
     );
   }

@@ -22,13 +22,11 @@ import 'package:bestBrain/widgets/game_pen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:tuple/tuple.dart';
 import 'package:bestBrain/widgets/game_top_cartoon.dart';
-import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 
 import '../model/provider/game_model/game_model.dart';
 import 'game_page/child/game_container.dart';
@@ -170,7 +168,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
             ),
             if (isShowTutorial) operateWidget,
             if (isShowTutorial) Overlay(key: LevelShowDialogHelper.overlayKey),
-            PaintBoard(),
+            PaintBoardSelector(),
             GameHandTip(),
             if (!isShowTutorial) operateWidget,
             Align(
@@ -216,34 +214,6 @@ class _BrainDrawMainWidget extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _TimingModeView extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: <Widget>[
-        GameContainer(),
-        Align(
-          alignment: Alignment.topCenter,
-          child: SafeArea(
-            child: Container(
-              height: 66.w,
-              child: Stack(
-                children: <Widget>[
-                  Align(
-                    alignment: Alignment(0.0, -0.1),
-                    child: GameLevelTitle(),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

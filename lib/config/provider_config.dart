@@ -33,6 +33,8 @@ import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/provider/settings_tool_model.dart';
 import 'package:bestBrain/model/provider/sign_in_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
+import 'package:bestBrain/pages/erase_page/erase_identify_model.dart';
+import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
 import 'package:provider/provider.dart';
@@ -101,6 +103,13 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => GameTimingModeModel()),
         ChangeNotifierProvider(create: (_) => GameLikeModel()),
         ChangeNotifierProvider(create: (context) => GameModel(context, selectLevel: level, gameMode: gameMode, startGameMode: startGameMode)),
+        ChangeNotifierProvider(create: (_) => ErasePainterModel()),
+        ChangeNotifierProxyProvider2<ErasePainterModel, GameModel, EraseIdentifyModel>(
+          create: (_) => EraseIdentifyModel(),
+          update: (_, paintModel, gameModel, identifyModel) => identifyModel
+            ..setErasePainterModel(paintModel)
+            ..setEraseGameModel(gameModel),
+        )
       ],
       child: child,
     );

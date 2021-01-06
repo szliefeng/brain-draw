@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/pages/erase_page/erase_painter.dart';
 import 'package:bestBrain/pages/game_page/child/game_correct_answer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -10,6 +11,15 @@ import 'package:provider/provider.dart';
 
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:simple_animations/simple_animations.dart';
+
+class PaintBoardSelector extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameModel, bool>(
+        builder: (_, isErase, child) => isErase == true ? ErasePaint() : PaintBoard(),
+        selector: (_, model) => model.gameProfile?.isErase);
+  }
+}
 
 class PaintBoard extends StatelessWidget {
   @override
@@ -45,9 +55,7 @@ class PaintBoard extends StatelessWidget {
                   ),
                 ),
               ),
-              Align(
-                  alignment: Alignment.topLeft,
-                  child: GameCorrectAnswer()),
+              Align(alignment: Alignment.topLeft, child: GameCorrectAnswer()),
             ],
           ),
         ),
@@ -83,8 +91,6 @@ class _AnswerImage extends StatelessWidget {
     return Selector<PaintBoardModel, int>(
       selector: (_, model) => model.device,
       builder: (_, device, child) => Consumer<GameDrawAnswerModel>(builder: (context, model, child) {
-
-
         final paint = RepaintBoundary(
           child: CustomPaint(
             key: model.paintKey,
@@ -173,7 +179,6 @@ class _AnswerRangeBoxPaint extends CustomPainter {
     return true;
   }
 }
-
 
 class _AnswerImagePaint extends CustomPainter {
   final GameDrawAnswerModel model;

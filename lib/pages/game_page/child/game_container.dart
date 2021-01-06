@@ -26,6 +26,7 @@ class GameContainer extends StatelessWidget {
               int customsPass = tuple.item1;
               GameProfileBean gameProfileBean = tuple.item2;
               String animationEffect = gameProfileBean?.animationEffect;
+              final bool isErase = gameProfileBean?.isErase;
               bool isGameStatusCorrect = tuple.item3;
 
               Widget child;
@@ -41,8 +42,11 @@ class GameContainer extends StatelessWidget {
                 return SizedBox.shrink();
               }
 
+              if (isErase == true) {
+                return child;
+              }
+
               return AnimatedSwitcher(
-                key: model.gameEffectKey,
                 transitionBuilder: (child, transitions) {
                   return MySlideTransition(
                     child: child,

@@ -11,6 +11,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:share/share.dart';
+import 'package:image/image.dart' as img;
 
 class ImageUtils {
   static Future<ui.Image> loadImage(var path, bool isUrl) async {
@@ -165,6 +166,29 @@ class ImageUtils {
     await file.writeAsBytes(byteData.buffer.asUint8List());
     await Share.shareFiles([file.path],text: "share image");
     Navigator.of(context).pop();
+  }
+
+  static Future<img.Image> decodeAssetImage(String asset) async {
+    ByteData data = await rootBundle.load(asset);
+    return img.decodePng(data.buffer.asUint8List());
+  }
+
+  ///获取像素值
+  static Future<List<List<int>>> getPixes(img.Image image, {ui.Rect rect}) async {
+    var pixels = <List<int>>[];
+    final int left = rect?.left?.toInt() ?? 0;
+    final int width = rect?.width?.toInt() ?? image.width;
+    final int top = rect?.top?.toInt() ?? 0;
+    final int height = rect?.height?.toInt() ?? image.height;
+
+    for (var i = top; i < top + height; i++) {
+      var row = <int>[];
+      for (var j = left; j < left + width; j++) {
+        row.add(image.getPixel(j, i));
+      }
+      pixels.add(row);
+    }
+    return pixels;
   }
 
 }

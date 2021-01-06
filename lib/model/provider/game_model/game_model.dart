@@ -180,7 +180,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
       }
 
       _gameMode = normalMode;
-      _gameProfile = RandomLevelList.getInstance().getGameProfileBean(_customsPass, remoteConfigModel);
+      // _gameProfile = RandomLevelList.getInstance().getGameProfileBean(_customsPass, remoteConfigModel);
+      _gameProfile = gameNormalList[_customsPass];
       umentTag = _gameProfile.umentTag;
 
       Future.delayed(Duration.zero, () {

@@ -21,25 +21,27 @@ class CommonLevelModel {
       _model.gameLevelTitleModel.resetHideLevelTitle();
     }
 
-    //设置画笔颜色
-    _model.paintBoardModel.color = _model.gameProfile.drawColor;
-    _model.refresh();
+    if (!_model.gameProfile.isErase) {
+      //设置画笔颜色
+      _model.paintBoardModel.color = _model.gameProfile.drawColor;
+      _model.refresh();
+
+      _model.gameDrawTipModel.noOperationShake(onNext: () {
+        _model.gameLevelTitleModel.showLookNewPetTip();
+
+        _model.gameStatus = GameStatus.error;
+        _model.refresh();
+      });
+
+      //加载范围框
+      _model.gameDrawAnswerModel.loadRangeBoxImage(_model.gameProfile, _model.context);
+    }
+    _model.gameDrawAnswerModel.loadTitleExplain(_model.gameProfile, _model.context);
 
     //事件
     FlutterUmplus.startLevel("${_model.umentTag}");
 
-    //加载范围框
-    _model.gameDrawAnswerModel.loadRangeBoxImage(_model.gameProfile, _model.context);
-
     _model.gameLikeModel.hasLike(_model.umentTag);
-
-    _model.gameDrawTipModel.noOperationShake(onNext: () {
-      _model.gameLevelTitleModel.showLookNewPetTip();
-
-      _model.gameStatus = GameStatus.error;
-      _model.refresh();
-    });
-
   }
 
   void answerCorrectLocationError() {
@@ -95,8 +97,7 @@ class CommonLevelModel {
     controls.play("xiangpica", mixSeconds: 0.0);
   }
 
-  void dispose(){
+  void dispose() {
     _model = null;
   }
-
 }
