@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/game_pen_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_identify_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
 import 'package:bestBrain/utils/image_util.dart';
@@ -20,10 +21,15 @@ class _ErasePaintState extends State<ErasePaint> {
 
   GameModel _gameModel;
 
+  GamePenModel _penModel;
+
   @override
   void initState() {
     super.initState();
     _gameModel = Provider.of<GameModel>(context, listen: false);
+    _penModel = Provider.of<GamePenModel>(context, listen: false);
+
+    _penModel.logic.eraseMode();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       Provider.of<EraseIdentifyModel>(context, listen: false).getEraseEffectivePixes();
@@ -60,9 +66,11 @@ class _ErasePaintState extends State<ErasePaint> {
             Listener(
               onPointerDown: (event) {
                 model.onPointDown(event.localPosition);
+                _penModel.logic.updateOffset(event.localPosition);
               },
               onPointerMove: (event) {
                 model.onPointMove(event.localPosition);
+                _penModel.logic.updateOffset(event.localPosition);
               },
               onPointerUp: (event) async {
                 if (await identifyModel.getIdentifyPixes()) {
