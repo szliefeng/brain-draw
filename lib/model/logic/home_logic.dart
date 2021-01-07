@@ -135,7 +135,7 @@ class HomeLogic {
     umengEvent(name: "click_setting");
     FeedbackUtil.click();
 
-    await showInterstitial(_model.context, '内容_首页打开设置');
+    // await showInterstitial(_model.context, '内容_首页打开设置');
     showSettingDialog(_model.context);
   }
 

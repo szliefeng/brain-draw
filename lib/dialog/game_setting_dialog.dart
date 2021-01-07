@@ -113,7 +113,7 @@ class _ExitGame extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () async {
-        await showInterstitial(context, '内容_首页关闭设置');
+        // await showInterstitial(context, '内容_首页关闭设置');
 
         Navigator.pop(context);
         exitGameCall?.call();
