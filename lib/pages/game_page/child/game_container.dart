@@ -6,7 +6,6 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/game_page/child/game_normal_container.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
@@ -26,7 +25,7 @@ class GameContainer extends StatelessWidget {
               int customsPass = tuple.item1;
               GameProfileBean gameProfileBean = tuple.item2;
               String animationEffect = gameProfileBean?.animationEffect;
-              final bool isErase = gameProfileBean?.isErase;
+              final bool isErase = model.isEraseMode;
               bool isGameStatusCorrect = tuple.item3;
 
               Widget child;
@@ -59,7 +58,7 @@ class GameContainer extends StatelessWidget {
                 child: child,
               );
             },
-            selector: (_, model) => Tuple3(model.customsPass, model.gameProfile, model.baseDraw.isCorrect)),
+            selector: (_, model) => Tuple3(model.customsPass, model.gameProfile, model.baseGame.isCorrect)),
       ),
     );
   }

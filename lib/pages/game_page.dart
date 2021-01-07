@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:bestBrain/config/screen_config.dart';
-import 'package:bestBrain/model/provider/game_model/base_normal_draw.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
@@ -130,7 +129,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
             getBrandIndex: () {
               final model = Provider.of<GameModel>(context, listen: false);
               var index = 0;
-              if (model.baseDraw.isCorrect || model.gameProfile == null) {
+              if (model.baseGame.isCorrect || model.gameProfile == null) {
                 index = 0;
               } else {
                 index = model.gameProfile.isScopeDetection ? 3 : 2;
@@ -172,7 +171,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
           children: [
             GameContainer(),
             Selector<GameModel, bool>(
-              selector: (context, model) => model.baseDraw.isCorrect,
+              selector: (context, model) => model.baseGame.isCorrect,
               builder: (context, isShow, child) => GameCongratulationsWidget(isShow),
             ),
             if (isShowTutorial) operateWidget,
@@ -202,7 +201,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
                   width: 79.w,
                   control: hintCount == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
                 ),
-                selector: (_, model) => model.baseDraw.hintRecordCount,
+                selector: (_, model) => model.baseDraw().hintRecordCount,
               ),
             ),
             Positioned(

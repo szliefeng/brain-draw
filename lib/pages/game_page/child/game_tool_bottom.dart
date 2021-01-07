@@ -119,7 +119,7 @@ class _HintWidgetState extends State<_HintWidget> {
     var model = Provider.of<GameModel>(context, listen: false);
     var tipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，且当前画笔次数大于规定的画笔次数，此时可以摇动提示用户错误。
-    if (model.baseDraw?.gameStatus == GameStatus.error &&
+    if (model.baseGame?.gameStatus == GameStatus.error &&
         (model.customsPass != 0 || (model.customsPass == 0 && model.gameMode == storyMode)) &&
         model.hintCount != 1 &&
         (tipModel.drawStrokeNum >= fewStrokesBeganToWobble || tipModel.isNoOperation)) {
@@ -133,7 +133,7 @@ class _HintWidgetState extends State<_HintWidget> {
         model.usingTips(context);
       },
       child: Selector<GameModel, int>(
-        selector: (context, model) => model.baseDraw.hintCount,
+        selector: (context, model) => model.baseGame.hintCount,
         builder: (context, hintCount, child) => Opacity(
           opacity: model.customsPass == 0 && model.gameMode == normalMode ? 0.5 : 1.0,
           child: Stack(

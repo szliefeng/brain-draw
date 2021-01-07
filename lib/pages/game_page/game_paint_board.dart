@@ -17,7 +17,7 @@ class PaintBoardSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(
         builder: (_, isErase, child) => isErase == true ? ErasePaint() : PaintBoard(),
-        selector: (_, model) => model.gameProfile?.isErase);
+        selector: (_, model) => model.isEraseMode);
   }
 }
 

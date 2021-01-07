@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
-import 'package:bestBrain/model/provider/game_model/base_normal_draw.dart';
+import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -30,7 +30,7 @@ class LevelShowDialogHelper {
   static void showTipTutorial(GameModel model, Timer timer) async {
     var draw;
     if (model.gameMode == normalMode) {
-      draw = (model.baseDraw) as BaseNormalDraw;
+      draw = (model.baseGame) as BaseNormalDraw;
     }
     var spUtil = await SpUtil.instance;
     if (model.customsPass == 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
@@ -97,10 +97,10 @@ class LevelShowDialogHelper {
   }
 
   static void showDefaultRewardDialog(BuildContext context, GameModel model) async {
-    var num = model.baseDraw.remoteConfigModel.defaultsRewardedNum;
+    var num = model.baseGame.remoteConfigModel.defaultsRewardedNum;
     if (model.customsPass == 5 && num != 0 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
       showRewardLightDialog(context, count: num, isHideBag: true, onNext: () {
-        model.baseDraw.gameDrawTipModel.showNeedGuess();
+        model.baseGame.gameDrawTipModel.showNeedGuess();
       });
       BuriedPointUtils.instance.gtGetItem("默认的道具奖励", num, Provider.of<PlayerModel>(context, listen: false).light);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
@@ -127,7 +127,7 @@ class LevelShowDialogHelper {
   ///第9关显示
   static void showAnswerAreaDialog(BuildContext context, GameModel model) async {
     if (model.customsPass == 8 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
-      model.baseDraw.gameLevelTitleModel.showAreaTips();
+      model.baseGame.gameLevelTitleModel.showAreaTips();
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog);
     }
   }

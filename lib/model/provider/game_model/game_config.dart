@@ -8,13 +8,15 @@ const int storyMode = 2;
 
 const int detectiveMode = 4;
 
+const int petRewardedLevelMode = 8;
+
+const int eraseMode = 9;
+
 const int brushRewarded = 5;
 
 const int petRewarded = 6;
 
 const int storeRewarded = 7;
-
-const int petRewardedLevelMode = 8;
 
 ///答案框路径
 const String pathRangeBox =

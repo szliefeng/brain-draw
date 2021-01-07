@@ -7,7 +7,6 @@ import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/random_level_list.dart';
-import 'package:bestBrain/utils/umeng_level_helper.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -62,9 +61,9 @@ class RemoteConfigModel extends ChangeNotifier {
 
   List<String> get timingLevelList => _remoteConfig.getString("timing_level_list").trim().split(",");
 
-  List<GameProfileBean> _levelList;
+  List<BaseGameBean> _levelList;
 
-  List<GameProfileBean> get levelList => _levelList;
+  List<BaseGameBean> get levelList => _levelList;
 
   Timer _timer;
 

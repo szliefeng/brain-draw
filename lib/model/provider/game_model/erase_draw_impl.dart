@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
+import 'package:bestBrain/model/provider/game_model/base_game.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
@@ -17,10 +17,12 @@ import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
 import 'package:supercharged/supercharged.dart';
 
-class BaseNormalDraw extends BaseDrawGame {
+class BaseEraseDraw extends BaseGame {
+
   PetModel petModel;
 
   LockModeModel lockModeModel;
@@ -32,6 +34,8 @@ class BaseNormalDraw extends BaseDrawGame {
   Timer timer;
 
   bool isShowTutorial = false;
+
+  EraseBean get eraseBean => baseBean as EraseBean;
 
   @override
   void initContext(BuildContext context) {
@@ -46,6 +50,7 @@ class BaseNormalDraw extends BaseDrawGame {
     super.setGameModel(model);
     this.gameTimingModeModel.setGameModel(model);
   }
+
 
   @override
   void loadGameResources() async {
@@ -63,10 +68,23 @@ class BaseNormalDraw extends BaseDrawGame {
 
     isNewLevel = level >= custom;
 
-    gameProfile = gameNormalList[level];
-    umentTag = gameProfile.umentTag;
+    baseBean = gameNormalList[level];
+    umentTag = eraseBean.umentTag;
 
-    super.loadGameResources();
+    gameLevelTitleModel.initTitleData();
+    gameDrawTipModel.initStrokeNum();
+
+    gameDrawTipModel.noOperationShake(onNext: () {
+      gameLevelTitleModel.showLookNewPetTip();
+
+      gameStatus = GameStatus.error;
+      model.refresh();
+    });
+
+    //事件
+    FlutterUmplus.startLevel("${umentTag}");
+
+    gameLikeModel.hasLike(umentTag);
 
     ///打点开启第一关
     LevelShowDialogHelper.level1TrackEvent(level);
@@ -90,18 +108,19 @@ class BaseNormalDraw extends BaseDrawGame {
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
   }
 
+  ///使用提示
   @override
-  void answerCorrect() async {
-    paintBoardModel.lock = true;
-    hintCount = hintCountConfig;
-    gameStatus = GameStatus.correct;
+  Future<bool> usingTips() async {
+    return false;
+  }
 
-    clearPaintBoard();
-    gameDrawAnswerModel.clearTitleExplain();
+  @override
+  Future<void> answerCorrect() async {
+    gameStatus = GameStatus.correct;
     model.refresh();
 
-    LevelShowDialogHelper.level10showRatingDialog(level);
-    await _showNotification();
+    // LevelShowDialogHelper.level10showRatingDialog(level);
+    // await _showNotification();
 
     await GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);
     BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
@@ -112,22 +131,6 @@ class BaseNormalDraw extends BaseDrawGame {
   }
 
   @override
-  void skipSuccess() async{
-    //打点
-    umengEvent(name: "game_skip_success", label: "${level + 1}_${umentTag}_${3 - hintCount}");
-
-    await _showNotification();
-
-    GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);
-    BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
-    analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
-    RandomLevelList.getInstance().addRecord(true, isNewLevel);
-
-    level++;
-    nextLevel();
-  }
-
-  @override
   void nextLevel() async {
     super.nextLevel();
     if (isAllPassCustoms) {
@@ -135,15 +138,13 @@ class BaseNormalDraw extends BaseDrawGame {
       return;
     }
 
-    var isShow =
-        await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
+    var isShow = await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
 
     if (!isShow) {
       //恢复默认配置，并且加载下一关的数据
       hintCount = hintCountConfig;
       gameStatus = GameStatus.normal;
-      clearPaintBoard();
-      paintBoardModel.lock = false;
+
       loadGameResources();
       model.refresh();
     }
@@ -153,39 +154,11 @@ class BaseNormalDraw extends BaseDrawGame {
   void restartGame() async {
     super.restartGame();
     await RandomLevelList.getInstance().addRecord(false, true);
-    gameProfile = RandomLevelList.getInstance().getGameProfileBean(level, remoteConfigModel);
-    umentTag = gameProfile.umentTag;
-    paintBoardModel.clear();
+    baseBean = RandomLevelList.getInstance().getGameProfileBean(level, remoteConfigModel);
 
     loadGameResources();
   }
 
   @override
-  void saveHintRecord(int hintRecord) {
-    GameHelper.saveLightBulbCount(hintRecord, customsPass: level);
-  }
-
-  ///引导时改变当前状态
-  void changeTutorial(bool b) {
-    paintBoardModel.lock = b;
-    isShowTutorial = b;
-    model.refresh();
-  }
-
-  Future _showNotification() async {
-    //过关时，刷新宠物等级
-    if (await petModel.logic.updateLevel(level + 1)) return;
-
-    if (await lockModeModel.logic
-        .passLevel(level + 1, onNext: () => gameLevelTitleModel.resetHideLevelTitle(isRefresh: true))) return;
-
-    //显示超过多少的标签
-    if (await gameLevelTitleModel.showMoreThanLabel(model.customsPass)) return;
-  }
-
-  @override
-  bool get isAllPassCustoms => level >= gameNormalList.length - 1;
-
-  @override
-  int get gameMode => normalMode;
+  int get gameMode => eraseMode;
 }

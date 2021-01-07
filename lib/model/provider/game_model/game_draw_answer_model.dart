@@ -1,5 +1,5 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/game_model/base_normal_draw.dart';
+import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/utils/game_helper.dart';
@@ -142,7 +142,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
     }
 
     if (tipAnswerImage != null &&
-        gameModel.baseDraw?.gameStatus != GameStatus.correct &&
+        gameModel.baseGame?.gameStatus != GameStatus.correct &&
         ((gameModel.customsPass < 3 && gameModel.gameMode == normalMode) || (gameModel?.hintCount == 1))) {
       var gameSize = GameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);

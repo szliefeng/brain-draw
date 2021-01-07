@@ -93,7 +93,7 @@ class _ErasePaintState extends State<ErasePaint> {
                   builder: (_, isCorrect, child) => CustomPaint(
                     painter: _ErasePainter(image: snap.data, drawRect: _drawRect, model: model, isCorrect: isCorrect),
                   ),
-                  selector: (_, model) => model.baseDraw?.isCorrect,
+                  selector: (_, model) => model.baseGame?.isCorrect,
                 ),
               ),
             ),

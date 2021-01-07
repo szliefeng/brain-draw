@@ -35,7 +35,7 @@ class _RightWidget extends StatelessWidget {
         duration: Duration(milliseconds: 50),
         child: isCorrect ? GameCoinNumWidget(isClick: true) : GameTimingTime(),
       ),
-      selector: (context, model, globalModel) => model.baseDraw?.isCorrect,
+      selector: (context, model, globalModel) => model.baseGame?.isCorrect,
     );
   }
 }

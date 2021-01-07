@@ -1,0 +1,108 @@
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/base_game_interface.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/special_buried_point_utils.dart';
+import 'package:bestBrain/utils/statistical_one_day_utils.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter_umplus/flutter_umplus.dart';
+
+abstract class BaseGame implements BaseGameInterface {
+  GameDrawTipModel gameDrawTipModel;
+
+  RemoteConfigModel remoteConfigModel;
+
+  GameLevelTitleModel gameLevelTitleModel;
+
+  GameLikeModel gameLikeModel;
+
+  GameModel model;
+
+  ///关卡
+  int level = 0;
+
+  ///提示次数。
+  int hintCount;
+
+  BaseGameBean baseBean;
+
+  String umentTag = "";
+
+  GameStatus gameStatus = GameStatus.normal;
+
+  BuildContext context;
+
+  ///当前游戏模式
+  int get gameMode;
+
+  //是否是 没玩过的关卡
+  bool isNewLevel = false;
+
+  ///是否继续玩 0表示是，1表示不是
+  int get isContinue => isNewLevel ? 1 : 0;
+
+  ///游戏状态是否成功
+  bool get isCorrect => gameStatus == GameStatus.correct;
+
+  bool get isAllPassCustoms => false;
+
+  @override
+  void initContext(BuildContext context) {
+    this.context = context;
+    this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
+    this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
+    this.gameLevelTitleModel = Provider.of<GameLevelTitleModel>(context, listen: false);
+    this.gameLikeModel = Provider.of<GameLikeModel>(context, listen: false);
+  }
+
+  setGameModel(GameModel model) {
+    this.model = model;
+  }
+  
+  ///下一个关卡
+  @override
+  void nextLevel() async {}
+
+  @override
+  void endGame() {}
+
+  @override
+  void restartGame() async {}
+
+  @override
+  void startGame(int level) {
+    this.level = level;
+  }
+
+  @override
+  void loadGameResources() {}
+
+  void answerCorrect();
+  
+  void usingTips();
+
+  ///关卡失败时进行关卡统计
+  void failLevelDotEvent() {
+    if (!isCorrect) {
+      FlutterUmplus.failLevel(umentTag);
+      BuriedPointUtils.instance.gtEndPlay("失败", gameMode, isContinue, level);
+      analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'fail'});
+    }
+    remoteConfigModel.cancel();
+  }
+
+  ///关卡成功时进行关卡统计
+  void successLevelDotEvent() {
+    FlutterUmplus.finishLevel(umentTag);
+    StatisticalOneDayUtils.instance.addPassLevelCount();
+    remoteConfigModel.cancel();
+  }
+
+}

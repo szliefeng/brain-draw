@@ -3,8 +3,28 @@ import 'dart:collection';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+class BaseGameBean {
+  final String umentTag;
+
+  const BaseGameBean(this.umentTag);
+}
+
+class EraseBean extends BaseGameBean {
+  final String umentTag;
+
+  final String animationEffect;
+
+  final String maskImage;
+
+  final RectScope scope;
+
+  List<List<int>> originPixes;
+
+  EraseBean(this.umentTag, this.animationEffect, this.maskImage, this.scope) : super(umentTag);
+}
+
 ///游戏配置文件
-class GameProfileBean{
+class GameProfileBean extends BaseGameBean{
   ///该题的答案
   final List<String> answer;
 
@@ -43,14 +63,9 @@ class GameProfileBean{
   ///多答案的另一种答案
   final List<MultipleAnswer> multiAnswers;
 
-  ///是否是擦涂模式
-  final bool isErase;
-
-  List<List<int>> originPixes;
-
   GameProfileBean(this.answer, this.umentTag, this.animationEffect, this.rectScope, this.tipAnswer, this.drawColor,
       {this.rangeTextColor = Colors.white,this.isDrawPointDown = true,this.isScopeDetection = false, this.tfResultCount = 5,
-        this.tfThreshold = 0.01, this.multiAnswers, this.answerRectScope, this.isErase = false});
+        this.tfThreshold = 0.01, this.multiAnswers, this.answerRectScope}) : super(umentTag);
 
   @override
   String toString() {
@@ -191,7 +206,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 
 ]);
 
-final UnmodifiableListView<GameProfileBean> gameNormalList = UnmodifiableListView<GameProfileBean>([
+final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<BaseGameBean>([
   GameProfileBean(["apple"], "apple", "assets/animations/apple.flr", RectScope(133, 32, 200, 200), "assets/answers/apple.png", Color(0xffFF0000),isScopeDetection: true),
   GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(101, 83, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true, answerRectScope: RectScope(239, 77, 8, 165)),
   GameProfileBean(["leaf",],"leaf","assets/animations/leaf.flr",RectScope(92, 196, 176, 176),"assets/answers/leaf.png",Color(0xff72BF71),isScopeDetection: true),

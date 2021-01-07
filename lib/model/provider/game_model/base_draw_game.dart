@@ -1,27 +1,21 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/game_model/base_game_interface.dart';
-import 'package:bestBrain/model/provider/game_model/base_normal_draw.dart';
-import 'package:bestBrain/model/provider/game_model/base_pet_rewared_draw.dart';
-import 'package:bestBrain/model/provider/game_model/base_story_draw.dart';
+import 'package:bestBrain/model/provider/game_model/base_game.dart';
+import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
+import 'package:bestBrain/model/provider/game_model/pet_rewared_draw_impl.dart';
+import 'package:bestBrain/model/provider/game_model/story_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
-import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
-import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
-import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/multiple_answer_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
-import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/game_helper.dart';
-import 'package:bestBrain/utils/special_buried_point_utils.dart';
-import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -31,57 +25,21 @@ import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'dart:ui' as ui;
 
-abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
+abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
   TfliteUtils tfliteUtils;
 
   PaintBoardModel paintBoardModel;
 
-  GameDrawTipModel gameDrawTipModel;
-
   GameDrawAnswerModel gameDrawAnswerModel;
-
-  RemoteConfigModel remoteConfigModel;
-
-  GameLevelTitleModel gameLevelTitleModel;
-
-  GameLikeModel gameLikeModel;
 
   GameTestModeModel gameTestModeModel;
 
   MultipleAnswerModel multipleAnswerModel;
 
-  GameModel model;
-
-  ///关卡
-  int level = 0;
-
-  ///提示次数。
-  int hintCount;
-
   ///记录使用提示的次数
   int hintRecordCount = 0;
 
-  GameProfileBean gameProfile;
-
-  String umentTag = "";
-
-  GameStatus gameStatus = GameStatus.normal;
-
-  BuildContext context;
-
-  ///当前游戏模式
-  int get gameMode;
-
-  //是否是 没玩过的关卡
-  bool isNewLevel = false;
-
-  ///是否继续玩 0表示是，1表示不是
-  int get isContinue => isNewLevel ? 1 : 0;
-
-  ///游戏状态是否成功
-  bool get isCorrect => gameStatus == GameStatus.correct;
-
-  bool get isAllPassCustoms => false;
+  GameProfileBean get gameProfile => baseBean as GameProfileBean;
 
   static BaseDrawGame createFactory(int gameMode) {
     switch (gameMode) {
@@ -101,20 +59,16 @@ abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
 
   @override
   void initContext(BuildContext context) {
-    this.context = context;
+    super.initContext(context);
     this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
-    this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     this.gameDrawAnswerModel = Provider.of<GameDrawAnswerModel>(context, listen: false);
-    this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
-    this.gameLevelTitleModel = Provider.of<GameLevelTitleModel>(context, listen: false);
-    this.gameLikeModel = Provider.of<GameLikeModel>(context, listen: false);
     this.gameTestModeModel = Provider.of<GameTestModeModel>(context, listen: false);
 
     _loadTflite();
   }
 
   setGameModel(GameModel model) {
-    this.model = model;
+    super.setGameModel(model);
     this.multipleAnswerModel = MultipleAnswerModel(model);
   }
 
@@ -155,7 +109,7 @@ abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
   }
 
   ///显示识别后的结果
-  void showResult(List result, List allResult){
+  void showResult(List result, List allResult) {
     bool isContains = GameHelper.isContainsAnswer(result, gameProfile.answer);
     isContains = multipleAnswerModel.checkMultipleAnswer(isContains, result);
 
@@ -165,7 +119,7 @@ abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
       if (isContains) {
         var isRange = checkRange(gameProfile.rectScope);
         //多答案不检查范围
-        if(multipleAnswerModel.multipleAnswer != null){
+        if (multipleAnswerModel.multipleAnswer != null) {
           isRange = true;
         }
         if (gameProfile.isScopeDetection && !isRange) {
@@ -184,21 +138,6 @@ abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
   void clearPaintBoard() {
     paintBoardModel.clear();
     gameDrawTipModel.drawTipStatus = DrawTipStatus.noTip;
-  }
-
-  ///下一个关卡
-  @override
-  void nextLevel() async {}
-
-  @override
-  void endGame() {}
-
-  @override
-  void restartGame() async {}
-
-  @override
-  void startGame(int level) {
-    this.level = level;
   }
 
   @override
@@ -236,8 +175,6 @@ abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
     gameStatus = GameStatus.error;
   }
 
-  void answerCorrect();
-
   void answerError(List result, List allResult) {
     gameLevelTitleModel.answerError(result, allResult, model);
     if (!Provider.of<GlobalModel>(context, listen: false).isNotQuietCartoon) {
@@ -249,7 +186,8 @@ abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
   DateTime _lassPressedAt;
 
   ///使用提示
-  Future<bool> usingTips(BuildContext context) async {
+  @override
+  Future<bool> usingTips() async {
     gameDrawTipModel.cancelNoOperationTimer();
 
     //关卡等于0，此时不需要提示
@@ -337,7 +275,7 @@ abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
     }
   }
 
-  void skipSuccess();
+  void skipSuccess() {}
 
   void saveHintRecord(int hintRecord) {}
 
@@ -351,23 +289,6 @@ abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
     model.refresh();
   }
 
-  ///关卡失败时进行关卡统计
-  void failLevelDotEvent() {
-    if (!isCorrect) {
-      FlutterUmplus.failLevel(umentTag);
-      BuriedPointUtils.instance.gtEndPlay("失败", gameMode, isContinue, level);
-      analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'fail'});
-    }
-    remoteConfigModel.cancel();
-  }
-
-  ///关卡成功时进行关卡统计
-  void successLevelDotEvent() {
-    FlutterUmplus.finishLevel(umentTag);
-    StatisticalOneDayUtils.instance.addPassLevelCount();
-    remoteConfigModel.cancel();
-  }
-
   bool checkRange(RectScope rectScope) {
     RectScope offsetRect = conversionRect(rectScope);
     var checkRange = GameHelper.checkRange(offsetRect, paintBoardModel.centerOffset);
@@ -377,7 +298,8 @@ abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
   RectScope conversionRect(RectScope rectScope) {
     var gameSize = GameModel.gameEffectKey.currentContext.size;
     var conversionRect = GameHelper.conversionRect(rectScope, gameSize);
-    var offsetRect = GameHelper.globalKeyOffsetRect(GameModel.gameEffectKey, gameDrawAnswerModel.paintKey, conversionRect);
+    var offsetRect =
+        GameHelper.globalKeyOffsetRect(GameModel.gameEffectKey, gameDrawAnswerModel.paintKey, conversionRect);
     return offsetRect;
   }
 }

@@ -33,7 +33,7 @@ class BaseStoryDraw extends BaseDrawGame {
       storySchedule = storyDb.schedule;
       hintCount = storyDb.lightBulbNum;
     }
-    gameProfile = gameStory.profileList[storySchedule];
+    baseBean = gameStory.profileList[storySchedule];
 
     umentTag = gameProfile.umentTag;
 

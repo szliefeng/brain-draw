@@ -144,7 +144,7 @@ class PaintBoardModel with ChangeNotifier {
 
     _pointList.add(PointData(offset, _getOffsetTime()));
 
-    gameModel.baseDraw.gameLevelTitleModel.cancelErrorAnswerTimer();
+    gameModel.baseGame.gameLevelTitleModel.cancelErrorAnswerTimer();
 
     notifyListeners();
   }

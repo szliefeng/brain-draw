@@ -1,7 +1,7 @@
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/game_model/base_story_draw.dart';
+import 'package:bestBrain/model/provider/game_model/story_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -80,7 +80,7 @@ class _GameTopBarProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
-    var storyDraw = model.baseDraw as BaseStoryDraw;
+    var storyDraw = model.baseGame as BaseStoryDraw;
 
     return Selector<GameModel, int>(
       selector: (context, model) => storyDraw.storySchedule,

@@ -9,7 +9,7 @@ class GameCorrectAnswer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(
       builder: (_, isShow, child) => isShow ? _GameCorrect() : SizedBox.shrink(),
-      selector: (_, model) => model.baseDraw.isCorrect && model.gameProfile.answerRectScope != null,
+      selector: (_, model) => model.baseGame.isCorrect && model.gameProfile.answerRectScope != null,
     );
   }
 }
@@ -51,7 +51,7 @@ class __GameCorrectState extends State<_GameCorrect> with SingleTickerProviderSt
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       setState(() {
-        _rect = _model.baseDraw.conversionRect(_model.gameProfile.answerRectScope);
+        _rect = _model.baseDraw().conversionRect(_model.gameProfile.answerRectScope);
       });
     });
   }

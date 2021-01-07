@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/utils/game_helper.dart';
 import 'package:flare_flutter/flare_actor.dart';
@@ -46,8 +47,8 @@ class MaterialView extends StatelessWidget {
   }
 
   String _getEffectName() {
-    if (model != null && isGameCorrect && model.baseDraw.multipleAnswerModel.multipleAnswer != null) {
-      return model.baseDraw.multipleAnswerModel.multipleAnswer.correctEffect;
+    if (model != null && isGameCorrect && !model.isEraseMode && model.normalDraw().multipleAnswerModel.multipleAnswer != null) {
+      return (model.baseDraw as BaseDrawGame).multipleAnswerModel.multipleAnswer.correctEffect;
     } else {
       return isGameCorrect
           ? GameHelper.replaceEffect(_gameProfileBean?.animationEffect)

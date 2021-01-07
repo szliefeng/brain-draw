@@ -24,14 +24,14 @@ class EraseIdentifyModel with ChangeNotifier {
 
   ///判断验证
   Future<bool> getIdentifyPixes() async {
-    if (_gameModel.gameProfile.originPixes == null) {
+    if (_gameModel.eraseBean.originPixes == null) {
       return false;
     }
 
     var image = await getEraseImage();
 
     var drawPixes = await ImageUtils.getPixes(image, rect: RectScope.toRect(_gameModel.gameProfile.rectScope));
-    var ratio = await _getRatio(_gameModel.gameProfile.originPixes, drawPixes);
+    var ratio = await _getRatio(_gameModel.eraseBean.originPixes, drawPixes);
     debugPrint('ratio --> $ratio');
     return ratio > 0.8;
   }
@@ -75,7 +75,7 @@ class EraseIdentifyModel with ChangeNotifier {
     var image = await ImageUtils.decodeAssetImage(_gameModel.gameProfile.tipAnswer);
     var size = GameModel.gameEffectKey.currentContext.size;
     var resize = img.copyResize(image, width: size.width.toInt(), height: size.height.toInt());
-    _gameModel.gameProfile.originPixes =
+    _gameModel.eraseBean.originPixes =
         await ImageUtils.getPixes(resize, rect: RectScope.toRect(_gameModel.gameProfile.rectScope));
   }
 

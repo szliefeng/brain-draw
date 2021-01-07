@@ -1,6 +1,6 @@
 import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
-import 'package:bestBrain/model/provider/game_model/base_normal_draw.dart';
+import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
@@ -25,7 +25,7 @@ class BasePetRewardedDraw extends BaseDrawGame {
     hintCount = hintCountConfig;
 
     petLevelBean = petRewardedList[level];
-    gameProfile = petRewardedList[level].profileBean;
+    baseBean = petRewardedList[level].profileBean;
     umentTag = gameProfile.umentTag;
     super.loadGameResources();
   }
@@ -70,7 +70,7 @@ class BasePetRewardedDraw extends BaseDrawGame {
     paintBoardModel.lock = false;
     multipleAnswerModel.clearMultipleAnswer();
 
-    model.baseDraw = BaseNormalDraw()
+    model.baseGame = BaseNormalDraw()
       ..initContext(context)
       ..setGameModel(model)
       ..startGame(custom)

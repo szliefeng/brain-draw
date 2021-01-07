@@ -40,10 +40,10 @@ class GameTimingModeModel extends ChangeNotifier {
     showTiming = false;
     _hideTimingTimer?.cancel();
 
-    if (_gameModel.baseDraw.remoteConfigModel.timingLevelList.contains('${level + 1}') && isNewLevel) {
+    if (_gameModel.baseGame.remoteConfigModel.timingLevelList.contains('${level + 1}') && isNewLevel) {
       _isTimingMode = true;
       Future.delayed(Duration(seconds: 1), () {
-        _gameModel.baseDraw.gameLevelTitleModel.showTimingTip();
+        _gameModel.baseGame.gameLevelTitleModel.showTimingTip();
       });
       _startTiming(context, gameTimingTime);
     } else {
@@ -66,10 +66,10 @@ class GameTimingModeModel extends ChangeNotifier {
         isTimeEnd = true;
         notifyListeners();
 
-        _gameModel.baseDraw.gameLevelTitleModel.showSwitchLevel();
+        _gameModel.baseGame.gameLevelTitleModel.showSwitchLevel();
         Future.delayed(Duration(seconds: 2), () {
           _startTiming(context, gameTimingTime);
-          _gameModel.baseDraw.restartGame();
+          _gameModel.baseGame.restartGame();
         });
       } else {
         countTimer --;
