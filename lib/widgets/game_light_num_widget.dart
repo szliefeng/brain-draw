@@ -1,4 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/provider/game_model/base_normal_draw.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -22,7 +24,8 @@ class GameLightNumWidget extends StatelessWidget {
         if (isClick) {
           umengEvent(name: "game_click_store");
           FeedbackUtil.click();
-          if (Provider.of<GameModel>(context, listen: false).normalLevelModel.isShowTutorial) {
+          var gameModel = Provider.of<GameModel>(context, listen: false);
+          if (gameModel.gameMode == normalMode && (gameModel.baseDraw as BaseNormalDraw).isShowTutorial) {
             return;
           }
           Provider.of<GlobalModel>(context, listen: false)

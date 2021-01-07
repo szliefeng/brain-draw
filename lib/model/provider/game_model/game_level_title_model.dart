@@ -46,7 +46,6 @@ class GameLevelTitleModel extends ChangeNotifier {
     currentTipText = "";
     currentDetectAnswer = "";
     minErrorIndex = null;
-    notifyListeners();
   }
 
   ///答案正确范围错误
@@ -76,7 +75,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     if (result.isEmpty) {
       currentTipText = S.of(context).HowIsThatPossible;
     } else {
-      if (gameModel.remoteConfigModel.titleTipMode == 1) {
+      if (gameModel.baseDraw.remoteConfigModel.titleTipMode == 1) {
         //0.9.0版本
         currentDetectAnswer = await TranslationHelper.translationAnswer(context, result[0]);
       } else {

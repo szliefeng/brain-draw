@@ -1,6 +1,7 @@
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/base_story_draw.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -79,12 +80,13 @@ class _GameTopBarProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
+    var storyDraw = model.baseDraw as BaseStoryDraw;
 
     return Selector<GameModel, int>(
-      selector: (context, model) => model.storyLevelModel.storySchedule,
+      selector: (context, model) => storyDraw.storySchedule,
       builder: (context, schedule, child) => LayoutBuilder(
         builder: (context, constraints) {
-          double value = model.storyLevelModel.calculateProgressLength(constraints.maxWidth - 6.w);
+          double value = storyDraw.calculateProgressLength(constraints.maxWidth - 6.w);
           return Container(
             child: Stack(
               children: [

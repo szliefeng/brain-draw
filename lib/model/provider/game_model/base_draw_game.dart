@@ -29,10 +29,9 @@ import 'package:provider/provider.dart';
 import 'package:bestBrain/model/provider/paint_board_model.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
-import 'package:tuple/tuple.dart';
 import 'dart:ui' as ui;
 
-abstract class BaseDrawGame implements BaseGameInterface {
+abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
   TfliteUtils tfliteUtils;
 
   PaintBoardModel paintBoardModel;
@@ -103,7 +102,7 @@ abstract class BaseDrawGame implements BaseGameInterface {
   @override
   void initContext(BuildContext context) {
     this.context = context;
-    this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false);
+    this.paintBoardModel = Provider.of<PaintBoardModel>(context, listen: false)..listener = this;
     this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
     this.gameDrawAnswerModel = Provider.of<GameDrawAnswerModel>(context, listen: false);
     this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
@@ -124,6 +123,7 @@ abstract class BaseDrawGame implements BaseGameInterface {
   }
 
   ///检测图片
+  @override
   void onDetectImage(int paintIndex) async {
     if (!(tfliteUtils?.isDetectAvailable ?? false)) return;
 
@@ -148,14 +148,10 @@ abstract class BaseDrawGame implements BaseGameInterface {
       gameTestModeModel.testCheckResult(context, gameProfile, recognitions.item1);
 
       List list = recognitions.item1.map((result) => result['label']).toList().cast();
+      debugPrint('list --> ${list.toString()}');
+
       showResult(list, recognitions.item2);
     }
-  }
-
-  ///检查结果
-  void checkResult(Tuple2<List, List> recognitions) async {
-    List list = recognitions.item1.map((result) => result['label']).toList().cast();
-    showResult(list, recognitions.item2);
   }
 
   ///显示识别后的结果
@@ -243,7 +239,7 @@ abstract class BaseDrawGame implements BaseGameInterface {
   void answerCorrect();
 
   void answerError(List result, List allResult) {
-    // gameLevelTitleModel.answerError(result, allResult, _model);
+    gameLevelTitleModel.answerError(result, allResult, model);
     if (!Provider.of<GlobalModel>(context, listen: false).isNotQuietCartoon) {
       gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
     }

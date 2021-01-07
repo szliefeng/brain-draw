@@ -110,7 +110,7 @@ class GameHelper {
     Overlay.of(context).insert(addLightOverlayEntry);
   }
 
-  static String lightAnimationName(int hintCount, int storyMode) {
+  static String lightAnimationName(int hintCount) {
     var animationName;
     if (hintCount == 3) {
       animationName = "static";
@@ -262,7 +262,7 @@ class GameHelper {
     ///先判断所有选项是否包含答案
     var isAllContain = isContainsAnswer(filterResult, model.gameProfile.answer);
     //是否是乱涂乱画
-    var isSquiggle = isContainsAnswer(result, ['squiggle']) && model.gameDrawTipModel.drawStrokeNum > 3;
+    var isSquiggle = isContainsAnswer(result, ['squiggle']) && model.baseDraw.gameDrawTipModel.drawStrokeNum > 3;
     if (isSquiggle) {
       errorText = S.of(context).iDontUnderstandPleaseClearIt;
     } else {

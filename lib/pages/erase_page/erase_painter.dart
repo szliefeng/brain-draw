@@ -45,9 +45,9 @@ class _ErasePaintState extends State<ErasePaint> {
   }
 
   _gameSuccess() {
-    _gameModel.gameStatus = GameStatus.correct;
-    _gameModel.successLevelDotEvent();
-    _gameModel.normalLevelModel.answerCorrect();
+    // _gameModel.gameStatus = GameStatus.correct;
+    // _gameModel.successLevelDotEvent();
+    // _gameModel.normalLevelModel.answerCorrect();
   }
 
   @override

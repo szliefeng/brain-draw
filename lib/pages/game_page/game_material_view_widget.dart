@@ -46,8 +46,8 @@ class MaterialView extends StatelessWidget {
   }
 
   String _getEffectName() {
-    if (model != null && isGameCorrect && model.multipleAnswerModel.multipleAnswer != null) {
-      return model.multipleAnswerModel.multipleAnswer.correctEffect;
+    if (model != null && isGameCorrect && model.baseDraw.multipleAnswerModel.multipleAnswer != null) {
+      return model.baseDraw.multipleAnswerModel.multipleAnswer.correctEffect;
     } else {
       return isGameCorrect
           ? GameHelper.replaceEffect(_gameProfileBean?.animationEffect)

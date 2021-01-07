@@ -36,20 +36,19 @@ class GameTimingModeModel extends ChangeNotifier {
   }
 
   ///重置[showTiming] 为false
-  void resetTimingLevelTitle(BuildContext context, int level, bool isNewLevel) async{
+  void resetTimingLevelTitle(BuildContext context, int level, bool isNewLevel) {
     showTiming = false;
     _hideTimingTimer?.cancel();
 
-    if (_gameModel.remoteConfigModel.timingLevelList.contains('${level + 1}') && isNewLevel) {
+    if (_gameModel.baseDraw.remoteConfigModel.timingLevelList.contains('${level + 1}') && isNewLevel) {
       _isTimingMode = true;
       Future.delayed(Duration(seconds: 1), () {
-        _gameModel.gameLevelTitleModel.showTimingTip();
+        _gameModel.baseDraw.gameLevelTitleModel.showTimingTip();
       });
       _startTiming(context, gameTimingTime);
     } else {
       _isTimingMode = false;
     }
-    notifyListeners();
   }
 
   void _startTiming(BuildContext context, int time) {
@@ -67,10 +66,10 @@ class GameTimingModeModel extends ChangeNotifier {
         isTimeEnd = true;
         notifyListeners();
 
-        _gameModel.gameLevelTitleModel.showSwitchLevel();
+        _gameModel.baseDraw.gameLevelTitleModel.showSwitchLevel();
         Future.delayed(Duration(seconds: 2), () {
           _startTiming(context, gameTimingTime);
-          _gameModel.resetGameBean();
+          _gameModel.baseDraw.restartGame();
         });
       } else {
         countTimer --;

@@ -1,14 +1,15 @@
 import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
+import 'package:bestBrain/model/provider/game_model/base_normal_draw.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class BasePetRewardedDraw extends BaseDrawGame {
-
   PetRewardedLevelBean petLevelBean;
 
   PetRewardedLevelModel petRewardedLevelModel;
@@ -16,7 +17,7 @@ class BasePetRewardedDraw extends BaseDrawGame {
   @override
   void initContext(BuildContext context) {
     super.initContext(context);
-    this.petRewardedLevelModel = petRewardedLevelModel;
+    this.petRewardedLevelModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
   }
 
   @override
@@ -43,7 +44,10 @@ class BasePetRewardedDraw extends BaseDrawGame {
   }
 
   @override
-  int get gameMode => petRewarded;
+  int get gameMode => petRewardedLevelMode;
+
+  @override
+  bool get isNewLevel => true;
 
   @override
   void hintSuccess() {
@@ -67,7 +71,10 @@ class BasePetRewardedDraw extends BaseDrawGame {
     paintBoardModel.lock = false;
     multipleAnswerModel.clearMultipleAnswer();
 
-    ///TODO
+    model.baseDraw = BaseNormalDraw()
+      ..initContext(context)
+      ..setGameModel(model)
+      ..startGame(custom)
+      ..loadGameResources();
   }
-
 }

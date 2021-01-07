@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:bestBrain/config/screen_config.dart';
+import 'package:bestBrain/model/provider/game_model/base_normal_draw.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
@@ -36,18 +37,20 @@ import 'game_page/game_level_title_widget.dart';
 import 'game_page/game_timing_time_widget.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 
-
 class GamePage extends StatefulWidget {
   @override
   _GamePageState createState() => _GamePageState();
 }
 
-class _GamePageState extends State<GamePage> with WidgetsBindingObserver,RouteAware,RouteObserverMixin {
+class _GamePageState extends State<GamePage> with WidgetsBindingObserver, RouteAware, RouteObserverMixin {
+  GameModel _gameModel;
+
   @override
   void initState() {
     super.initState();
     umengEvent(name: "enter_game_page");
     WidgetsBinding.instance.addObserver(this);
+    _gameModel = Provider.of<GameModel>(context, listen: false);
   }
 
   @override
@@ -60,23 +63,23 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver,RouteAw
   void didPushNext() {
     super.didPushNext();
     debugPrint("didPushNext");
-    Provider.of<GameModel>(context, listen: false).gameTimingModeModel.pause();
+    _gameModel.normalDraw()?.gameTimingModeModel?.pause();
   }
 
   @override
   void didPopNext() {
     super.didPopNext();
     debugPrint("didPopNext");
-    Provider.of<GameModel>(context, listen: false).gameTimingModeModel.start(context);
+    _gameModel.normalDraw()?.gameTimingModeModel?.start(context);
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
-    if(state == AppLifecycleState.inactive || state == AppLifecycleState.paused){
-      Provider.of<GameModel>(context, listen: false).gameTimingModeModel.pause();
-    }else if(state == AppLifecycleState.resumed){
-      Provider.of<GameModel>(context, listen: false).gameTimingModeModel.start(context);
+    if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
+      _gameModel.normalDraw()?.gameTimingModeModel?.pause();
+    } else if (state == AppLifecycleState.resumed) {
+      _gameModel.normalDraw()?.gameTimingModeModel?.start(context);
     }
   }
 
@@ -123,18 +126,25 @@ class _BrainDrawMainWidget extends StatelessWidget {
         ),
         Align(
           alignment: Alignment.topLeft,
-          child: GameTopCartoon(getBrandIndex: (){
-            final model = Provider.of<GameModel>(context, listen: false);
-            var index = 0;
-            if (model.baseDraw.isCorrect || model.gameProfile == null) {
-              index = 0;
-            } else {
-              index = model.gameProfile.isScopeDetection ? 3 : 2;
-            }
-            return index;
-          }, isGamePage: true,),
+          child: GameTopCartoon(
+            getBrandIndex: () {
+              final model = Provider.of<GameModel>(context, listen: false);
+              var index = 0;
+              if (model.baseDraw.isCorrect || model.gameProfile == null) {
+                index = 0;
+              } else {
+                index = model.gameProfile.isScopeDetection ? 3 : 2;
+              }
+              return index;
+            },
+            isGamePage: true,
+          ),
         ),
-        Positioned(left: 45.w, right: MediaQuery.of(context).size.width / 4, top: 65.w, child: SafeArea(child: GameCartoonWidget())),
+        Positioned(
+            left: 45.w,
+            right: MediaQuery.of(context).size.width / 4,
+            top: 65.w,
+            child: SafeArea(child: GameCartoonWidget())),
         Positioned(
             left: 38.w,
             top: 58.w,
@@ -155,7 +165,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
       ],
     );
     return Selector<GameModel, bool>(
-      selector: (context, model) => false,
+      selector: (context, model) => model.normalDraw()?.isShowTutorial ?? false,
       builder: (_, isShowTutorial, child) => GamePen(
         child: Stack(
           fit: StackFit.expand,
@@ -192,7 +202,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
                   width: 79.w,
                   control: hintCount == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
                 ),
-                selector: (_, model) => model.hintRecordCount,
+                selector: (_, model) => model.baseDraw.hintRecordCount,
               ),
             ),
             Positioned(
@@ -257,9 +267,9 @@ class _Test extends StatelessWidget {
                     Selector<GameTestModeModel, bool>(
                       builder: (_, isContains, child) => isContains != null
                           ? Text(
-                        'isContains: $isContains',
-                        style: TextStyle(color: isContains ? Colors.green : Colors.red),
-                      )
+                              'isContains: $isContains',
+                              style: TextStyle(color: isContains ? Colors.green : Colors.red),
+                            )
                           : Container(),
                       selector: (_, model) => model.isContains,
                     ),

@@ -4,6 +4,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -30,6 +31,8 @@ class BaseNormalDraw extends BaseDrawGame {
 
   Timer timer;
 
+  bool isShowTutorial = false;
+
   @override
   void initContext(BuildContext context) {
     super.initContext(context);
@@ -37,6 +40,11 @@ class BaseNormalDraw extends BaseDrawGame {
     this.lockModeModel = Provider.of<LockModeModel>(context, listen: false);
     this.petRewardedLevelModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
     this.gameTimingModeModel = Provider.of<GameTimingModeModel>(context, listen: false);
+  }
+
+  setGameModel(GameModel model) {
+    super.setGameModel(model);
+    this.gameTimingModeModel.setGameModel(model);
   }
 
   @override
@@ -127,7 +135,8 @@ class BaseNormalDraw extends BaseDrawGame {
       return;
     }
 
-    var isShow = await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
+    var isShow =
+        await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
 
     if (!isShow) {
       //恢复默认配置，并且加载下一关的数据
@@ -141,15 +150,34 @@ class BaseNormalDraw extends BaseDrawGame {
   }
 
   @override
+  void restartGame() async {
+    super.restartGame();
+    await RandomLevelList.getInstance().addRecord(false, true);
+    gameProfile = RandomLevelList.getInstance().getGameProfileBean(level, remoteConfigModel);
+    umentTag = gameProfile.umentTag;
+    paintBoardModel.clear();
+
+    loadGameResources();
+  }
+
+  @override
   void saveHintRecord(int hintRecord) {
     GameHelper.saveLightBulbCount(hintRecord, customsPass: level);
+  }
+
+  ///引导时改变当前状态
+  void changeTutorial(bool b) {
+    paintBoardModel.lock = b;
+    isShowTutorial = b;
+    model.refresh();
   }
 
   Future _showNotification() async {
     //过关时，刷新宠物等级
     if (await petModel.logic.updateLevel(level + 1)) return;
 
-    if (await model.lockModeModel.logic.passLevel(level + 1, onNext: () => gameLevelTitleModel.resetHideLevelTitle(isRefresh: true))) return;
+    if (await lockModeModel.logic
+        .passLevel(level + 1, onNext: () => gameLevelTitleModel.resetHideLevelTitle(isRefresh: true))) return;
 
     //显示超过多少的标签
     if (await gameLevelTitleModel.showMoreThanLabel(model.customsPass)) return;

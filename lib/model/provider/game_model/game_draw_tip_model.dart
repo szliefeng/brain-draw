@@ -46,7 +46,6 @@ class GameDrawTipModel extends ChangeNotifier {
 
   void initStrokeNum() {
     _drawStrokeNum = 0;
-    notifyListeners();
   }
 
   void addStrokeNum() {

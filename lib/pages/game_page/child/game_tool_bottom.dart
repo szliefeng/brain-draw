@@ -7,6 +7,7 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
@@ -131,10 +132,10 @@ class _HintWidgetState extends State<_HintWidget> {
         FeedbackUtil.click();
         await model.usingTips(context);
       },
-      child: Selector<GameModel, Tuple3<int, int, String>>(
-        selector: (context, model) => Tuple3(model.customsPass, model.gameMode, model.lightAnimationName),
-        builder: (context, tuple2, child) => Opacity(
-          opacity: tuple2.item1 == 0 && tuple2.item2 == normalMode ? 0.5 : 1.0,
+      child: Selector<GameModel, int>(
+        selector: (context, model) => model.baseDraw.hintCount,
+        builder: (context, hintCount, child) => Opacity(
+          opacity: model.customsPass == 0 && model.gameMode == normalMode ? 0.5 : 1.0,
           child: Stack(
             children: [
               Column(
@@ -167,7 +168,7 @@ class _HintWidgetState extends State<_HintWidget> {
                               "assets/animations/light_bulb.flr",
                               fit: BoxFit.contain,
                               controller: _controls,
-                              animation: model.lightAnimationName,
+                              animation: GameHelper.lightAnimationName(hintCount),
                               antialias: false,
                             ),
                             Positioned.fill(
@@ -179,7 +180,7 @@ class _HintWidgetState extends State<_HintWidget> {
                     ),
                   ),
                   Text(
-                    model.lightAnimationName == "Switch" ? S.of(context).skip : S.of(context).game_hint,
+                      GameHelper.lightAnimationName(hintCount) == "Switch" ? S.of(context).skip : S.of(context).game_hint,
                     style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
                   )
                 ],
@@ -202,7 +203,7 @@ class _GameBottomAddHint extends StatelessWidget {
         heightFactor: 0.35,
         child: Selector2<PlayerModel, GameModel, bool>(
           selector: (context, model1, model2) =>
-          model1.light == 0 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && model2.hintCount != 1 && !model2.normalLevelModel.isShowTutorial,
+          model1.light == 0 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && model2.hintCount != 1 && !(model2.normalDraw()?.isShowTutorial ?? false),
           builder: (context, isShow, child) => AnimatedOpacity(opacity: isShow ? 1.0 : 0.0, duration: Duration(milliseconds: 300), child: Image.asset(R.assetsImagesGameAddHint)),
         ),
       ),
