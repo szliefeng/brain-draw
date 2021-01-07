@@ -29,9 +29,8 @@ class _ErasePaintState extends State<ErasePaint> {
     _gameModel = Provider.of<GameModel>(context, listen: false);
     _penModel = Provider.of<GamePenModel>(context, listen: false);
 
-    _penModel.logic.eraseMode();
-
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _penModel.logic.eraseMode();
       Provider.of<EraseIdentifyModel>(context, listen: false).getEraseEffectivePixes();
 
       Future.delayed(250.milliseconds, () {
@@ -45,9 +44,7 @@ class _ErasePaintState extends State<ErasePaint> {
   }
 
   _gameSuccess() {
-    // _gameModel.gameStatus = GameStatus.correct;
-    // _gameModel.successLevelDotEvent();
-    // _gameModel.normalLevelModel.answerCorrect();
+    _gameModel.eraseDrawImpl().answerCorrect();
   }
 
   @override
@@ -56,7 +53,7 @@ class _ErasePaintState extends State<ErasePaint> {
     final identifyModel = Provider.of<EraseIdentifyModel>(context, listen: false);
 
     return FutureBuilder<ui.Image>(
-      future: ImageUtils.getImageAsset(_gameModel.gameProfile.tipAnswer),
+      future: ImageUtils.getImageAsset(_gameModel.eraseBean.maskImage),
       initialData: null,
       builder: (context, snap) => Visibility(
         visible: snap.data != null,
@@ -73,6 +70,7 @@ class _ErasePaintState extends State<ErasePaint> {
                 _penModel.logic.updateOffset(event.localPosition);
               },
               onPointerUp: (event) async {
+                _penModel.logic.hide();
                 if (await identifyModel.getIdentifyPixes()) {
                   //过关
                   _gameSuccess();
@@ -81,6 +79,7 @@ class _ErasePaintState extends State<ErasePaint> {
                 model.onPointUp();
               },
               onPointerCancel: (event) async {
+                _penModel.logic.hide();
                 if (await identifyModel.getIdentifyPixes()) {
                   //过关
                   _gameSuccess();
@@ -93,7 +92,7 @@ class _ErasePaintState extends State<ErasePaint> {
                   builder: (_, isCorrect, child) => CustomPaint(
                     painter: _ErasePainter(image: snap.data, drawRect: _drawRect, model: model, isCorrect: isCorrect),
                   ),
-                  selector: (_, model) => model.baseGame?.isCorrect,
+                  selector: (_, model) => model.eraseDrawImpl()?.isCorrect,
                 ),
               ),
             ),

@@ -30,7 +30,7 @@ class EraseIdentifyModel with ChangeNotifier {
 
     var image = await getEraseImage();
 
-    var drawPixes = await ImageUtils.getPixes(image, rect: RectScope.toRect(_gameModel.gameProfile.rectScope));
+    var drawPixes = await ImageUtils.getPixes(image, rect: RectScope.toRect(_gameModel.eraseBean.scope));
     var ratio = await _getRatio(_gameModel.eraseBean.originPixes, drawPixes);
     debugPrint('ratio --> $ratio');
     return ratio > 0.8;
@@ -72,11 +72,11 @@ class EraseIdentifyModel with ChangeNotifier {
 
   ///获取原素材的有效像素点
   Future getEraseEffectivePixes() async {
-    var image = await ImageUtils.decodeAssetImage(_gameModel.gameProfile.tipAnswer);
+    var image = await ImageUtils.decodeAssetImage(_gameModel.eraseBean.maskImage);
     var size = GameModel.gameEffectKey.currentContext.size;
     var resize = img.copyResize(image, width: size.width.toInt(), height: size.height.toInt());
     _gameModel.eraseBean.originPixes =
-        await ImageUtils.getPixes(resize, rect: RectScope.toRect(_gameModel.gameProfile.rectScope));
+        await ImageUtils.getPixes(resize, rect: RectScope.toRect(_gameModel.eraseBean.scope));
   }
 
   ///获取比例

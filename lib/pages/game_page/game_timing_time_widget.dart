@@ -1,6 +1,5 @@
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
-import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/game_coin_num_widget.dart';
 import 'package:flutter/material.dart';
@@ -10,18 +9,16 @@ import 'package:provider/provider.dart';
 class GameFollowTopBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Container(
-        width: 103.w,
-        height: 48.w,
-        alignment: Alignment.centerRight,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            SizedBox(width: 9.w),
-            _RightWidget(),
-          ],
-        ),
+    return Container(
+      width: 103.w,
+      height: 48.w,
+      alignment: Alignment.centerRight,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          SizedBox(width: 9.w),
+          _RightWidget(),
+        ],
       ),
     );
   }
@@ -30,12 +27,12 @@ class GameFollowTopBarWidget extends StatelessWidget {
 class _RightWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector2<GameModel, GlobalModel, bool>(
+    return Selector<GameModel, bool>(
       builder: (context, isCorrect, child) => AnimatedSwitcher(
         duration: Duration(milliseconds: 50),
         child: isCorrect ? GameCoinNumWidget(isClick: true) : GameTimingTime(),
       ),
-      selector: (context, model, globalModel) => model.baseGame?.isCorrect,
+      selector: (context, model) => model.baseGame?.isCorrect,
     );
   }
 }

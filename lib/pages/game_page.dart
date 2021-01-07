@@ -1,16 +1,13 @@
-import 'dart:typed_data';
-
 import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/child/game_hand_tip.dart';
+import 'package:bestBrain/pages/game_page/child/test_detect.dart';
 import 'package:bestBrain/pages/game_page/game_answer_title_widget.dart';
 import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
-import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:bestBrain/pages/game_page/game_level_title_widget.dart';
 import 'package:bestBrain/pages/game_page/game_like_widget.dart';
 import 'package:bestBrain/pages/game_page/game_more_than_people_widget.dart';
@@ -62,23 +59,23 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver, RouteA
   void didPushNext() {
     super.didPushNext();
     debugPrint("didPushNext");
-    _gameModel.normalDraw()?.gameTimingModeModel?.pause();
+    _gameModel.normalDrawImpl()?.gameTimingModeModel?.pause();
   }
 
   @override
   void didPopNext() {
     super.didPopNext();
     debugPrint("didPopNext");
-    _gameModel.normalDraw()?.gameTimingModeModel?.start(context);
+    _gameModel.normalDrawImpl()?.gameTimingModeModel?.start(context);
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
     if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
-      _gameModel.normalDraw()?.gameTimingModeModel?.pause();
+      _gameModel.normalDrawImpl()?.gameTimingModeModel?.pause();
     } else if (state == AppLifecycleState.resumed) {
-      _gameModel.normalDraw()?.gameTimingModeModel?.start(context);
+      _gameModel.normalDrawImpl()?.gameTimingModeModel?.start(context);
     }
   }
 
@@ -102,69 +99,85 @@ class _BrainDrawMainWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final operateWidget = Stack(
+    final operateWidget = SafeArea(
       key: _globalKey,
-      children: <Widget>[
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 15.0.w + (bottomAdHeight),
-          child: GameBottomOperateWidget(),
-        ),
-        Positioned(right: 14.w, top: 56.w, child: GameFollowTopBarWidget()),
-        Positioned(
-            left: 40.w,
-            right: 40.w,
-            top: 58.w,
-            child: SafeArea(
-              child: GameLevelTitleWidget(),
-            )),
-        Align(
-          alignment: Alignment.topCenter,
-          child: GameTopBarWidget(),
-        ),
-        Align(
-          alignment: Alignment.topLeft,
-          child: GameTopCartoon(
-            getBrandIndex: () {
-              final model = Provider.of<GameModel>(context, listen: false);
-              var index = 0;
-              if (model.baseGame.isCorrect || model.gameProfile == null) {
-                index = 0;
-              } else {
-                index = model.gameProfile.isScopeDetection ? 3 : 2;
-              }
-              return index;
-            },
-            isGamePage: true,
+      child: Stack(
+        children: <Widget>[
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 15.0.w + (bottomAdHeight),
+            child: GameBottomOperateWidget(),
           ),
-        ),
-        Positioned(
-            left: 45.w,
-            right: MediaQuery.of(context).size.width / 4,
-            top: 65.w,
-            child: SafeArea(child: GameCartoonWidget())),
-        Positioned(
-            left: 38.w,
-            top: 58.w,
-            child: SafeArea(
-              child: AreaTipSelector(),
-            )),
-        Align(
-          alignment: Alignment.topCenter,
-          child: Padding(
-            padding: EdgeInsets.only(top: 49.w),
-            child: GameMoreThanPeopleWidget(),
+          Positioned(right: 14.w, top: 56.w, child: GameFollowTopBarWidget()),
+          Positioned(left: 40.w, right: 40.w, top: 58.w, child: GameLevelTitleWidget()),
+          Align(
+            alignment: Alignment.topCenter,
+            child: GameTopBarWidget(),
           ),
-        ),
-        Align(
-          alignment: Alignment(1.0, -0.1),
-          child: GameLikeWidget(),
-        )
-      ],
+          Align(
+            alignment: Alignment.topLeft,
+            child: GameTopCartoon(
+              getBrandIndex: () {
+                final model = Provider.of<GameModel>(context, listen: false);
+                if (!model.isEraseMode) {
+                  var index = 0;
+                  if (model.baseGame.isCorrect || model.gameProfile == null) {
+                    index = 0;
+                  } else {
+                    index = model.gameProfile.isScopeDetection ? 3 : 2;
+                  }
+                  return index;
+                }
+                return 0;
+              },
+              isGamePage: true,
+            ),
+          ),
+          Positioned(left: 45.w, right: MediaQuery.of(context).size.width / 4, top: 65.w, child: GameCartoonWidget()),
+          Positioned(left: 38.w, top: 58.w, child: AreaTipSelector()),
+          Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: EdgeInsets.only(top: 49.w),
+              child: GameMoreThanPeopleWidget(),
+            ),
+          ),
+          Align(
+            alignment: Alignment(1.0, -0.1),
+            child: GameLikeWidget(),
+          ),
+          Positioned(
+            bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
+            left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,
+            child: GameDrawTipWidget(),
+          ),
+          Positioned(
+            right: 0,
+            top: 65.5.w + 55.w,
+            child: Selector<RemoteConfigModel, bool>(
+              selector: (context, model) => model.isShowLabel,
+              builder: (context, isShowLabel, child) => isShowLabel ? GameRewardLabelWidget() : SizedBox.shrink(),
+            ),
+          ),
+          Positioned(
+            bottom: 80.w + (bottomAdHeight).toDouble(),
+            right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
+            child: Selector<GameModel, Tuple2<bool, int>>(
+              builder: (_, tuple, child) => tuple.item1 ? SizedBox.shrink() : GameHintChangeWidget(
+                "-1",
+                width: 79.w,
+                control: tuple.item2 == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+              ),
+              selector: (_, model) => Tuple2(model.isEraseMode, model.baseDrawGame()?.hintRecordCount),
+            ),
+          ),
+        ],
+      ),
     );
+
     return Selector<GameModel, bool>(
-      selector: (context, model) => model.normalDraw()?.isShowTutorial ?? false,
+      selector: (context, model) => model.normalDrawImpl()?.isShowTutorial ?? false,
       builder: (_, isShowTutorial, child) => GamePen(
         child: Stack(
           fit: StackFit.expand,
@@ -187,102 +200,11 @@ class _BrainDrawMainWidget extends StatelessWidget {
               alignment: Alignment.bottomCenter,
               child: GameNeedGuessWidget(),
             ),
-            Positioned(
-              bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
-              left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,
-              child: GameDrawTipWidget(),
-            ),
-            Positioned(
-              bottom: 80.w + (bottomAdHeight).toDouble(),
-              right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
-              child: Selector<GameModel, int>(
-                builder: (_, hintCount, child) => GameHintChangeWidget(
-                  "-1",
-                  width: 79.w,
-                  control: hintCount == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
-                ),
-                selector: (_, model) => model.baseDraw().hintRecordCount,
-              ),
-            ),
-            Positioned(
-              right: 0,
-              top: 65.5.w + 55.w,
-              child: Selector<RemoteConfigModel, bool>(
-                selector: (context, model) => model.isShowLabel,
-                builder: (context, isShowLabel, child) => SafeArea(
-                  child: isShowLabel ? GameRewardLabelWidget() : SizedBox.shrink(),
-                ),
-              ),
-            ),
             if (TEST_DETECT)
               Align(
                 alignment: Alignment.topCenter,
-                child: _Test(),
+                child: TestDetect(),
               ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Test extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Container(
-        child: Stack(
-          children: <Widget>[
-            IgnorePointer(
-              child: Container(
-                color: Colors.white.withOpacity(0.6),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Selector<GameTestModeModel, Uint8List>(
-                      builder: (_, bytes, child) => bytes != null ? Image.memory(bytes) : Container(),
-                      selector: (_, model) => model.detectImage,
-                    ),
-                    SizedBox(height: 10.w),
-                    Selector<GameTestModeModel, Tuple2>(
-                      builder: (_, tuple, child) => Text('answer: ${tuple.item1}'),
-                      selector: (_, model) => Tuple2(model.answer, model.answer?.length),
-                    ),
-                    Selector<GameTestModeModel, Tuple2>(
-                      builder: (_, tuple2, child) => ListView.separated(
-                        itemBuilder: (_, index) => Row(
-                          children: <Widget>[
-                            Text(' ${index + 1} - '),
-                            Expanded(child: Text('${tuple2.item1[index]['label']}')),
-                            Expanded(child: Text('${tuple2.item1[index]['confidence']}')),
-                          ],
-                        ),
-                        separatorBuilder: (_, index) => Divider(),
-                        itemCount: tuple2.item1?.length ?? 0,
-                        shrinkWrap: true,
-                      ),
-                      selector: (_, model) => Tuple2(model.resultList, model.resultList?.length),
-                    ),
-                    Selector<GameTestModeModel, bool>(
-                      builder: (_, isContains, child) => isContains != null
-                          ? Text(
-                              'isContains: $isContains',
-                              style: TextStyle(color: isContains ? Colors.green : Colors.red),
-                            )
-                          : Container(),
-                      selector: (_, model) => model.isContains,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            //          Align(
-            //            alignment: Alignment.topRight,
-            //            child: RaisedButton(
-            //              onPressed: () => Provider.of<GameModel>(context, listen: false).onDetectImage(3),
-            //              child: Text('onDetect'),
-            //            ),
-            //          ),
           ],
         ),
       ),

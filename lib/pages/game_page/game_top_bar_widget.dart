@@ -17,43 +17,41 @@ class GameTopBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
-    return SafeArea(
-      child: Container(
-        height: 66.w,
-        child: Stack(
-          children: [
-            Selector<PetModel,bool>(
-              builder: (_, isComplete, child) => Row(
-                children: [
-                  if (isComplete) _GameTopBarEmpty(),
-                  if (!isComplete)
-                    Align(
-                      alignment: Alignment(0.0, -0.28),
-                      child: _GameTopBarSetting(),
-                    ),
-                  SizedBox(
-                    width: 16.w,
+    return Container(
+      height: 66.w,
+      child: Stack(
+        children: [
+          Selector<PetModel,bool>(
+            builder: (_, isComplete, child) => Row(
+              children: [
+                if (isComplete) _GameTopBarEmpty(),
+                if (!isComplete)
+                  Align(
+                    alignment: Alignment(0.0, -0.28),
+                    child: _GameTopBarSetting(),
                   ),
-                  Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : Container()),
-                  if (isComplete)
-                    Align(
-                      alignment: Alignment(0.0, -0.28),
-                      child: _GameTopBarSetting(),
-                    ),
-                  SizedBox(width: 16.w),
-                  Align(alignment: Alignment(0.0, -0.55), child: GameLightNumWidget(isClick: true)),
-                  SizedBox(width: 14.w),
-                ],
-              ),
-              selector: (_, model) => model.isComplete ?? false,
+                SizedBox(
+                  width: 16.w,
+                ),
+                Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : SizedBox()),
+                if (isComplete)
+                  Align(
+                    alignment: Alignment(0.0, -0.28),
+                    child: _GameTopBarSetting(),
+                  ),
+                SizedBox(width: 16.w),
+                Align(alignment: Alignment(0.0, -0.55), child: GameLightNumWidget(isClick: true)),
+                SizedBox(width: 14.w),
+              ],
             ),
-            if (model.gameMode != storyMode)
-              Align(
-                alignment: Alignment(0.0, -0.1),
-                child: GameLevelTitle(),
-              ),
-          ],
-        ),
+            selector: (_, model) => model.isComplete ?? false,
+          ),
+          if (model.gameMode != storyMode)
+            Align(
+              alignment: Alignment(0.0, -0.1),
+              child: GameLevelTitle(),
+            ),
+        ],
       ),
     );
   }
@@ -76,11 +74,10 @@ class GameLevelTitle extends StatelessWidget {
 }
 
 class _GameTopBarProgress extends StatelessWidget {
-
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
-    var storyDraw = model.baseGame as BaseStoryDraw;
+    var storyDraw = model.baseGame as StoryDrawImpl;
 
     return Selector<GameModel, int>(
       selector: (context, model) => storyDraw.storySchedule,

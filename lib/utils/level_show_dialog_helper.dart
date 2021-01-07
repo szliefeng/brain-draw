@@ -30,7 +30,7 @@ class LevelShowDialogHelper {
   static void showTipTutorial(GameModel model, Timer timer) async {
     var draw;
     if (model.gameMode == normalMode) {
-      draw = (model.baseGame) as BaseNormalDraw;
+      draw = (model.baseGame) as NormalDrawImpl;
     }
     var spUtil = await SpUtil.instance;
     if (model.customsPass == 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
@@ -43,9 +43,11 @@ class LevelShowDialogHelper {
           draw.changeTutorial(false);
         });
       });
-    } else {
-      draw.changeTutorial(false);
     }
+    //TODO
+    // else {
+    //   draw.changeTutorial(false);
+    // }
   }
 
   ///在第二关时显示教程弹窗

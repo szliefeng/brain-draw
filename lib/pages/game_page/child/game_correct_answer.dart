@@ -51,7 +51,7 @@ class __GameCorrectState extends State<_GameCorrect> with SingleTickerProviderSt
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       setState(() {
-        _rect = _model.baseDraw().conversionRect(_model.gameProfile.answerRectScope);
+        _rect = _model.baseDrawGame().conversionRect(_model.gameProfile.answerRectScope);
       });
     });
   }

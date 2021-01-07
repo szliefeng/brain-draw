@@ -18,8 +18,6 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   String currentTipText = "";
 
-  String currentDetectAnswer = "";
-
   dynamic minErrorIndex;
 
   Timer _changeErrorAnswerTimer;
@@ -44,7 +42,6 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   void initTitleData() {
     currentTipText = "";
-    currentDetectAnswer = "";
     minErrorIndex = null;
   }
 
@@ -102,7 +99,6 @@ class GameLevelTitleModel extends ChangeNotifier {
 
     showAreaTip = true;
     currentTipText = "";
-    currentDetectAnswer = "";
     _changeErrorAnswerTimer?.cancel();
     notifyListeners();
   }
@@ -146,7 +142,6 @@ class GameLevelTitleModel extends ChangeNotifier {
     _changeErrorAnswerTimer?.cancel();
     _changeErrorAnswerTimer = Timer(Duration(seconds: 2), () {
       currentTipText = "";
-      currentDetectAnswer = "";
       notifyListeners();
     });
   }

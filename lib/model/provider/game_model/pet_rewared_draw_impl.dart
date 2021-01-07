@@ -9,7 +9,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class BasePetRewardedDraw extends BaseDrawGame {
+class PetRewardedDrawImpl extends BaseDrawGame {
   PetRewardedLevelBean petLevelBean;
 
   PetRewardedLevelModel petRewardedLevelModel;
@@ -70,10 +70,6 @@ class BasePetRewardedDraw extends BaseDrawGame {
     paintBoardModel.lock = false;
     multipleAnswerModel.clearMultipleAnswer();
 
-    model.baseGame = BaseNormalDraw()
-      ..initContext(context)
-      ..setGameModel(model)
-      ..startGame(custom)
-      ..loadGameResources();
+    model.switchBaseGame(normalMode, custom);
   }
 }

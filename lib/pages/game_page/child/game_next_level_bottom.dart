@@ -244,7 +244,7 @@ class _Next extends StatelessWidget {
         highlightColor: Colors.transparent,
         onTap: () {
           FeedbackUtil.click();
-          Provider.of<GameModel>(context, listen: false).nextLevel(ad: true);
+          Provider.of<GameModel>(context, listen: false).nextLevel();
         },
         child: Image.asset(
           R.assetsImagesNextLevel,

@@ -6,7 +6,7 @@ import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
 
 class MaterialView extends StatelessWidget {
-  final GameProfileBean _gameProfileBean;
+  final BaseGameBean _baseBean;
 
   final bool isGameCorrect;
 
@@ -14,13 +14,13 @@ class MaterialView extends StatelessWidget {
 
   final Key key;
 
-  MaterialView(this._gameProfileBean, this.isGameCorrect, {this.model, this.key}) : super(key: key);
+  MaterialView(this._baseBean, this.isGameCorrect, {this.model, this.key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return GameHelper.isFlrAnimation(_gameProfileBean?.animationEffect)
+    return GameHelper.isFlrAnimation(_baseBean?.animationEffect)
         ? FlareActor(
-            _gameProfileBean?.animationEffect,
+            _baseBean?.animationEffect,
             alignment: Alignment.center,
             fit: BoxFit.cover,
             animation: isGameCorrect ? "2" : "1",
@@ -47,12 +47,12 @@ class MaterialView extends StatelessWidget {
   }
 
   String _getEffectName() {
-    if (model != null && isGameCorrect && !model.isEraseMode && model.normalDraw().multipleAnswerModel.multipleAnswer != null) {
-      return (model.baseDraw as BaseDrawGame).multipleAnswerModel.multipleAnswer.correctEffect;
+    if (model != null && isGameCorrect && !model.isEraseMode && model.normalDrawImpl().multipleAnswerModel.multipleAnswer != null) {
+      return (model.baseDrawGame as BaseDrawGame).multipleAnswerModel.multipleAnswer.correctEffect;
     } else {
       return isGameCorrect
-          ? GameHelper.replaceEffect(_gameProfileBean?.animationEffect)
-          : _gameProfileBean?.animationEffect;
+          ? GameHelper.replaceEffect(_baseBean?.animationEffect)
+          : _baseBean?.animationEffect;
     }
   }
 }

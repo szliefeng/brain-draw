@@ -1,10 +1,14 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_game_interface.dart';
+import 'package:bestBrain/model/provider/game_model/erase_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
+import 'package:bestBrain/model/provider/game_model/pet_rewared_draw_impl.dart';
+import 'package:bestBrain/model/provider/game_model/story_draw_impl.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
@@ -52,6 +56,25 @@ abstract class BaseGame implements BaseGameInterface {
   bool get isCorrect => gameStatus == GameStatus.correct;
 
   bool get isAllPassCustoms => false;
+
+  static BaseGame createFactory(int gameMode) {
+    switch (gameMode) {
+      case normalMode:
+        return NormalDrawImpl();
+        break;
+      case storyMode:
+        return StoryDrawImpl();
+        break;
+      case petRewardedLevelMode:
+        return PetRewardedDrawImpl();
+        break;
+      case eraseMode:
+        return EraseDrawImpl();
+        break;
+      default:
+        return NormalDrawImpl();
+    }
+  }
 
   @override
   void initContext(BuildContext context) {

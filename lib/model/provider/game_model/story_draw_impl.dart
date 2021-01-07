@@ -9,7 +9,7 @@ import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 
-class BaseStoryDraw extends BaseDrawGame {
+class StoryDrawImpl extends BaseDrawGame {
   ///故事进度
   int storySchedule = 0;
 

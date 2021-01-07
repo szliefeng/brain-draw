@@ -137,7 +137,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   }
 
   void drawAnswer(ui.Canvas canvas, GameModel gameModel) {
-    if (gameModel.baseDraw is BaseNormalDraw && (gameModel.baseDraw as BaseNormalDraw).isShowTutorial) {
+    if (gameModel.baseDrawGame is NormalDrawImpl && (gameModel.baseDrawGame as NormalDrawImpl).isShowTutorial) {
       return;
     }
 

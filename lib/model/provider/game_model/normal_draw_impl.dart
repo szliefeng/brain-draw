@@ -20,7 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:supercharged/supercharged.dart';
 
-class BaseNormalDraw extends BaseDrawGame {
+class NormalDrawImpl extends BaseDrawGame {
   PetModel petModel;
 
   LockModeModel lockModeModel;
@@ -49,6 +49,14 @@ class BaseNormalDraw extends BaseDrawGame {
 
   @override
   void loadGameResources() async {
+    debugPrint('level --> $level');
+    baseBean = gameNormalList[level];
+
+    if (baseBean is EraseBean) {
+      model.switchBaseGame(eraseMode, level);
+      return;
+    }
+
     gameTimingModeModel.resetTimingLevelTitle(context, level, isNewLevel);
     gameLevelTitleModel.resetHideLevelTitle();
 
@@ -63,7 +71,6 @@ class BaseNormalDraw extends BaseDrawGame {
 
     isNewLevel = level >= custom;
 
-    baseBean = gameNormalList[level];
     umentTag = gameProfile.umentTag;
 
     super.loadGameResources();
@@ -107,8 +114,6 @@ class BaseNormalDraw extends BaseDrawGame {
     BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
     analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
     RandomLevelList.getInstance().addRecord(true, isNewLevel);
-
-    level++;
   }
 
   @override
@@ -123,20 +128,20 @@ class BaseNormalDraw extends BaseDrawGame {
     analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
     RandomLevelList.getInstance().addRecord(true, isNewLevel);
 
-    level++;
     nextLevel();
   }
 
   @override
   void nextLevel() async {
     super.nextLevel();
+    level++;
+
     if (isAllPassCustoms) {
       PageConfig.instance.startGameCompletePage(context, replace: true);
       return;
     }
 
-    var isShow =
-        await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
+    var isShow = await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
 
     if (!isShow) {
       //恢复默认配置，并且加载下一关的数据
@@ -153,7 +158,7 @@ class BaseNormalDraw extends BaseDrawGame {
   void restartGame() async {
     super.restartGame();
     await RandomLevelList.getInstance().addRecord(false, true);
-    baseBean = RandomLevelList.getInstance().getGameProfileBean(level, remoteConfigModel);
+    baseBean = RandomLevelList.getInstance().getGameBean(level, remoteConfigModel);
     umentTag = gameProfile.umentTag;
     paintBoardModel.clear();
 

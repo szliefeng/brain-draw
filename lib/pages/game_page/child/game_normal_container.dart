@@ -6,11 +6,11 @@ import 'package:bestBrain/utils/game_helper.dart';
 import 'package:flutter/material.dart';
 
 class GameNormalContainer extends StatelessWidget {
-  final GameProfileBean gameProfileBean;
+  final BaseGameBean baseBean;
   final bool isGameStatusCorrect;
   final GameModel model;
 
-  GameNormalContainer({@required this.gameProfileBean, @required this.isGameStatusCorrect,this.model, Key key}): super(key: key);
+  GameNormalContainer({@required this.baseBean, @required this.isGameStatusCorrect,this.model, Key key}): super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class GameNormalContainer extends StatelessWidget {
       aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
       child: Container(
         alignment: Alignment.center,
-        child: MaterialView(gameProfileBean, isGameStatusCorrect, model: model),
+        child: MaterialView(baseBean, isGameStatusCorrect, model: model),
       ),
     );
   }

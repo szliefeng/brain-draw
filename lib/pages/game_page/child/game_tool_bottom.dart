@@ -53,9 +53,9 @@ class _ClearWidgetState extends State<_ClearWidget> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () async {
+      onTap: () {
         FeedbackUtil.click();
-        Provider.of<GameModel>(context, listen: false).onBottomClear(context, _controls);
+        Provider.of<GameModel>(context, listen: false).onBottomClear();
         _controls.play("xiangpica", mixSeconds: 0.0);
       },
       child: Column(
@@ -203,7 +203,7 @@ class _GameBottomAddHint extends StatelessWidget {
         heightFactor: 0.35,
         child: Selector2<PlayerModel, GameModel, bool>(
           selector: (context, model1, model2) =>
-          model1.light == 0 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && model2.hintCount != 1 && !(model2.normalDraw()?.isShowTutorial ?? false),
+          model1.light == 0 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && model2.hintCount != 1 && !(model2.normalDrawImpl()?.isShowTutorial ?? false),
           builder: (context, isShow, child) => AnimatedOpacity(opacity: isShow ? 1.0 : 0.0, duration: Duration(milliseconds: 300), child: Image.asset(R.assetsImagesGameAddHint)),
         ),
       ),

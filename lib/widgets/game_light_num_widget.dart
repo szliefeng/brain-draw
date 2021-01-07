@@ -25,7 +25,7 @@ class GameLightNumWidget extends StatelessWidget {
           umengEvent(name: "game_click_store");
           FeedbackUtil.click();
           var gameModel = Provider.of<GameModel>(context, listen: false);
-          if (gameModel.gameMode == normalMode && (gameModel.baseDraw as BaseNormalDraw).isShowTutorial) {
+          if (gameModel.gameMode == normalMode && (gameModel.baseDrawGame as NormalDrawImpl).isShowTutorial) {
             return;
           }
           Provider.of<GlobalModel>(context, listen: false)

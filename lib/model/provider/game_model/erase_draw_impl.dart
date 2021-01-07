@@ -21,7 +21,7 @@ import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
 import 'package:supercharged/supercharged.dart';
 
-class BaseEraseDraw extends BaseGame {
+class EraseDrawImpl extends BaseGame {
 
   PetModel petModel;
 
@@ -51,9 +51,15 @@ class BaseEraseDraw extends BaseGame {
     this.gameTimingModeModel.setGameModel(model);
   }
 
-
   @override
   void loadGameResources() async {
+    baseBean = gameNormalList[level];
+
+    if (baseBean is GameProfileBean) {
+      model.switchBaseGame(normalMode, level);
+      return;
+    }
+
     gameTimingModeModel.resetTimingLevelTitle(context, level, isNewLevel);
     gameLevelTitleModel.resetHideLevelTitle();
 
@@ -67,19 +73,10 @@ class BaseEraseDraw extends BaseGame {
     }
 
     isNewLevel = level >= custom;
-
-    baseBean = gameNormalList[level];
     umentTag = eraseBean.umentTag;
 
     gameLevelTitleModel.initTitleData();
     gameDrawTipModel.initStrokeNum();
-
-    gameDrawTipModel.noOperationShake(onNext: () {
-      gameLevelTitleModel.showLookNewPetTip();
-
-      gameStatus = GameStatus.error;
-      model.refresh();
-    });
 
     //事件
     FlutterUmplus.startLevel("${umentTag}");
@@ -115,7 +112,7 @@ class BaseEraseDraw extends BaseGame {
   }
 
   @override
-  Future<void> answerCorrect() async {
+  void answerCorrect() async {
     gameStatus = GameStatus.correct;
     model.refresh();
 
@@ -126,13 +123,14 @@ class BaseEraseDraw extends BaseGame {
     BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
     analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
     RandomLevelList.getInstance().addRecord(true, isNewLevel);
-
-    level++;
   }
 
   @override
   void nextLevel() async {
     super.nextLevel();
+    debugPrint('nextLevel');
+    level++;
+
     if (isAllPassCustoms) {
       PageConfig.instance.startGameCompletePage(context, replace: true);
       return;
@@ -154,7 +152,7 @@ class BaseEraseDraw extends BaseGame {
   void restartGame() async {
     super.restartGame();
     await RandomLevelList.getInstance().addRecord(false, true);
-    baseBean = RandomLevelList.getInstance().getGameProfileBean(level, remoteConfigModel);
+    baseBean = RandomLevelList.getInstance().getGameBean(level, remoteConfigModel);
 
     loadGameResources();
   }

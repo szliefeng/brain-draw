@@ -5,7 +5,6 @@ import 'package:bestBrain/model/db/provider/order_list_db_provider.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
-import 'package:flutter/cupertino.dart';
 
 import 'dart:developer' as developer;
 
@@ -106,7 +105,7 @@ class RandomLevelList {
     sp.putStringList(SharedPreferencesKeys.leftOrderLevelList, _preList);
   }
 
-  GameProfileBean getGameProfileBean(int level, RemoteConfigModel model) {
+  BaseGameBean getGameBean(int level, RemoteConfigModel model) {
     if (level < 3) {
       return model.levelList[level];
     }

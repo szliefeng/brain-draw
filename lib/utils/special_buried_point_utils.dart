@@ -22,6 +22,7 @@ const Map<int, String> _playTypeMap = {
   2: '故事模式',
   4: '大侦探模式',
   8: '宠物关卡模式',
+  9: '擦一擦',
 };
 
 const Map<ItemType, String> _itemTypeMap = {

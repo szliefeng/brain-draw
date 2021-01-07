@@ -23,7 +23,7 @@ class GameCoinNumWidget extends StatelessWidget {
       onTap: () {
         if (isClick) {
           var gameModel = Provider.of<GameModel>(context, listen: false);
-          if (gameModel.gameMode == normalMode && (gameModel.baseDraw as BaseNormalDraw).isShowTutorial) {
+          if (gameModel.gameMode == normalMode && (gameModel.baseDrawGame as NormalDrawImpl).isShowTutorial) {
             return;
           }
           umengEvent(name: "game_click_store");

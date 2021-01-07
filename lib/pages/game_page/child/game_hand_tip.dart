@@ -10,7 +10,7 @@ class GameHandTip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(
-      selector: (context, model) => model.customsPass < 3 && model.gameMode == normalMode && !model.baseGame.isCorrect && !model.baseDraw().paintBoardModel.isPainting && !(model.normalDraw()?.isShowTutorial ?? false),
+      selector: (context, model) => model.customsPass < 3 && model.gameMode == normalMode && !model.baseGame.isCorrect && !model.baseDrawGame().paintBoardModel.isPainting && !(model.normalDrawImpl()?.isShowTutorial ?? false),
       builder: (context, isShow, child) => _GameHandTip(isShow: isShow),
     );
   }

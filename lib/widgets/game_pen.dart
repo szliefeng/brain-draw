@@ -28,7 +28,7 @@ class _GamePen extends StatelessWidget {
 
     return Stack(
       children: <Widget>[
-        child,
+        SafeArea(child: child),
         _BrushWidget(),
       ],
     );

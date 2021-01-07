@@ -41,22 +41,6 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
 
   GameProfileBean get gameProfile => baseBean as GameProfileBean;
 
-  static BaseDrawGame createFactory(int gameMode) {
-    switch (gameMode) {
-      case normalMode:
-        return BaseNormalDraw();
-        break;
-      case storyMode:
-        return BaseStoryDraw();
-        break;
-      case petRewardedLevelMode:
-        return BasePetRewardedDraw();
-        break;
-      default:
-        return BaseNormalDraw();
-    }
-  }
-
   @override
   void initContext(BuildContext context) {
     super.initContext(context);
@@ -254,6 +238,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
   }
 
   void hintSuccess() {
+    hintRecordCount ++;
     hintCount--;
     umengEvent(name: "game_using_tips_v4", label: "${level + 1}_${umentTag}_${3 - hintCount}");
 

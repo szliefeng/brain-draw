@@ -98,7 +98,7 @@ class _AnswerImage extends StatelessWidget {
           ),
         );
 
-        if (gameModel.normalDraw()?.isShowTutorial ?? false) {
+        if (gameModel.normalDrawImpl()?.isShowTutorial ?? false) {
           return paint;
         }
 

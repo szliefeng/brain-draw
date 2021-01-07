@@ -19,9 +19,9 @@ class GameModel with ChangeNotifier {
   ///提示次数。
   int get hintCount => baseGame.hintCount;
 
-  GameProfileBean get gameProfile => baseDraw().gameProfile;
+  GameProfileBean get gameProfile => baseDrawGame().gameProfile;
 
-  EraseBean get eraseBean => eraseDraw().eraseBean;
+  EraseBean get eraseBean => eraseDrawImpl().eraseBean;
 
   String get umentTag => baseGame.umentTag;
 
@@ -41,40 +41,45 @@ class GameModel with ChangeNotifier {
 
   BaseGame baseGame;
 
-  BaseDrawGame baseDraw() {
+  BaseDrawGame baseDrawGame() {
     if (baseGame is BaseDrawGame) {
       return baseGame as BaseDrawGame;
     }
     return null;
   }
 
-  BaseNormalDraw normalDraw() {
-    if (baseGame is BaseNormalDraw) {
-      return baseGame as BaseNormalDraw;
+  NormalDrawImpl normalDrawImpl() {
+    if (baseGame is NormalDrawImpl) {
+      return baseGame as NormalDrawImpl;
     }
     return null;
   }
 
-  BaseEraseDraw eraseDraw() {
-    if (baseGame is BaseEraseDraw) {
-      return baseGame as BaseEraseDraw;
+  EraseDrawImpl eraseDrawImpl() {
+    if (baseGame is EraseDrawImpl) {
+      return baseGame as EraseDrawImpl;
     }
+    debugPrint('sssssss');
     return null;
   }
 
   GameModel(this.context, {int selectLevel, int gameMode, int startGameMode}) {
-    baseGame = BaseDrawGame.createFactory(gameMode);
+    switchBaseGame(gameMode, selectLevel);
+  }
+
+  void switchBaseGame(int gameMode, int level) {
+    baseGame = BaseGame.createFactory(gameMode);
     baseGame
       ..initContext(context)
       ..setGameModel(this)
-      ..startGame(selectLevel)
+      ..startGame(level)
       ..loadGameResources();
   }
 
   ///底部清除按钮
-  void onBottomClear(BuildContext context, FlareControls controls) {
+  void onBottomClear() {
     FeedbackUtil.click();
-    baseDraw().clear();
+    baseDrawGame().clear();
   }
 
   void onShare(BuildContext context) {
@@ -95,14 +100,16 @@ class GameModel with ChangeNotifier {
   }
 
   ///下一个关卡
-  void nextLevel({bool ad = false}) async {
-    if (ad) await showInterstitial(context, '下一个关卡');
+  void nextLevel() async {
+    await showInterstitial(context, '下一个关卡');
     baseGame.nextLevel();
   }
 
   void onAnswerTip() {
-    umengEvent(name: 'game_answer_tip', map: {'level': umentTag});
-    baseGame.gameLevelTitleModel.showAreaTips();
+    if (!isEraseMode) {
+      umengEvent(name: 'game_answer_tip', map: {'level': umentTag});
+      baseGame.gameLevelTitleModel.showAreaTips();
+    }
   }
 
   void refresh() {
