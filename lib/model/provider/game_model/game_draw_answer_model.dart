@@ -100,9 +100,9 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   void drawRange(ui.Canvas canvas, GameModel gameModel) {
     if (gameModel?.gameProfile != null && gameModel?.hintCount == 2) {
-      var gameSize = gameModel.gameEffectKey.currentContext.size;
+      var gameSize = GameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
-      var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
+      var offsetRect = GameHelper.globalKeyOffsetRect(GameModel.gameEffectKey, paintKey, conversionRect);
 
       var textWidth = translateAnswer.replaceAll(" ", "").length * textLength;
 
@@ -144,9 +144,9 @@ class GameDrawAnswerModel extends ChangeNotifier {
     if (tipAnswerImage != null &&
         gameModel.baseDraw?.gameStatus != GameStatus.correct &&
         ((gameModel.customsPass < 3 && gameModel.gameMode == normalMode) || (gameModel?.hintCount == 1))) {
-      var gameSize = gameModel.gameEffectKey.currentContext.size;
+      var gameSize = GameModel.gameEffectKey.currentContext.size;
       var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
-      var offsetRect = GameHelper.globalKeyOffsetRect(gameModel.gameEffectKey, paintKey, conversionRect);
+      var offsetRect = GameHelper.globalKeyOffsetRect(GameModel.gameEffectKey, paintKey, conversionRect);
       Rect dstRect;
       if (offsetRect.width > offsetRect.height) {
         dstRect = Rect.fromLTWH(offsetRect.left + (offsetRect.width - offsetRect.height) / 2, offsetRect.top,

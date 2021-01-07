@@ -51,6 +51,7 @@ class GameLevelTitleModel extends ChangeNotifier {
   ///答案正确范围错误
   void answerCorrectRangeError() {
     showAreaTip = false;
+
     ///表示答案正确范围错误
     currentTipText = S.of(context).correctButWrongLocation;
     _clearPaintBoard();
@@ -61,9 +62,9 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   ///清除画板
-  void _clearPaintBoard(){
-    var strokeNum = Provider.of<GameDrawTipModel>(context,listen: false).drawStrokeNum;
-    if((strokeNum + 1) % 6 == 0){
+  void _clearPaintBoard() {
+    var strokeNum = Provider.of<GameDrawTipModel>(context, listen: false).drawStrokeNum;
+    if ((strokeNum + 1) % 6 == 0) {
       currentTipText = S.of(context).iDontUnderstandPleaseClearIt;
     }
   }
@@ -75,12 +76,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     if (result.isEmpty) {
       currentTipText = S.of(context).HowIsThatPossible;
     } else {
-      if (gameModel.baseDraw.remoteConfigModel.titleTipMode == 1) {
-        //0.9.0版本
-        currentDetectAnswer = await TranslationHelper.translationAnswer(context, result[0]);
-      } else {
-        currentTipText = GameHelper.getErrorHitText2(result, allResult, gameModel, this, context);
-      }
+      currentTipText = GameHelper.getErrorHitText2(result, allResult, gameModel, this, context);
     }
     _clearPaintBoard();
     notifyListeners();
@@ -88,7 +84,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     _delayHideLevelTip();
   }
 
-  void showSpeak(){
+  void showSpeak() {
     showAreaTip = false;
 
     umengEvent(name: "click_pet_speak", label: 'game_page');
@@ -116,11 +112,11 @@ class GameLevelTitleModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void showLookNewPetTip(){
+  void showLookNewPetTip() {
     showAreaTip = false;
 
     final petRewardedModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
-    if(petRewardedModel.isGenerateNewPet) {
+    if (petRewardedModel.isGenerateNewPet) {
       currentTipText = S.of(context).goToLookNewPet;
       notifyListeners();
       _delayHideLevelTip();
@@ -185,27 +181,27 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   ///重置[hideLevelTitle] 为false
-  void resetHideLevelTitle({bool isRefresh = false}){
+  void resetHideLevelTitle({bool isRefresh = false}) {
     hideLevelTitle = false;
     _hideLevelTitleTimer?.cancel();
-    if(isRefresh){
+    if (isRefresh) {
       notifyListeners();
     }
 
     // if (hideList.contains(level + 1)) {
-      countTimer = delayHideLevelTime;
+    countTimer = delayHideLevelTime;
 
-      //8s后隐藏
-      _hideLevelTitleTimer = Timer.periodic(Duration(seconds: 1), (timer) {
-        countTimer -= 1;
+    //8s后隐藏
+    _hideLevelTitleTimer = Timer.periodic(Duration(seconds: 1), (timer) {
+      countTimer -= 1;
+      notifyListeners();
+      if (countTimer == 0) {
+        hideLevelTitle = true;
+        countTimer = null;
+        _hideLevelTitleTimer?.cancel();
         notifyListeners();
-        if (countTimer == 0) {
-          hideLevelTitle = true;
-          countTimer = null;
-          _hideLevelTitleTimer?.cancel();
-          notifyListeners();
-        }
-      });
+      }
+    });
     // }
   }
 

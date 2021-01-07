@@ -190,63 +190,6 @@ class GameHelper {
     }
   }
 
-  static String getErrorHitText(
-      List result, List allResult, GameModel model, GameLevelTitleModel levelTitleModel, BuildContext context) {
-    //最接近区间的起点
-    int i = result.length;
-
-    double minIndex;
-
-    String errorText;
-    debugPrint("pre allResult --> ${allResult.length} result --> $allResult");
-
-    ///先判断所有选项是否包含答案
-//    var filterList = allResult.where((value) => value['confidence'] > 0.001).toList();
-
-    var filterResult = allResult.map((result) => result['label']).toList().cast();
-
-    debugPrint("next allResult --> ${filterResult.length} result --> $allResult");
-
-    //最接近区间的终点
-    int j = i + (filterResult.length ~/ 6);
-
-    var isAllContain = isContainsAnswer(filterResult, model.gameProfile.answer);
-
-    debugPrint("isAllContain --> $isAllContain");
-
-    if (isAllContain) {
-      ///找到答案里最接近的位置
-      var index = findResultMinIndex(filterResult, model.gameProfile.answer);
-      var minResult = allResult.firstWhere((element) => element['label'] == filterResult[index]);
-      minIndex = minResult['confidence'];
-
-      var isContain = index >= i && index < j;
-
-      debugPrint("isContain --> $isContain");
-
-      if (isContain && minIndex > 0.03) {
-        errorText = S.of(context).PoorLittle;
-      } else {
-        if (levelTitleModel.minErrorIndex == null) {
-          errorText = S.of(context).almostRight;
-        } else if (minIndex < 0.001) {
-          errorText = S.of(context).furtherAwayFromTheAnswer;
-        } else {
-          if (minIndex < levelTitleModel.minErrorIndex) {
-            errorText = S.of(context).furtherAwayFromTheAnswer;
-          } else {
-            errorText = S.of(context).almostRight;
-          }
-        }
-        debugPrint("index --> $index minIndex --> $minIndex  model index --> ${levelTitleModel.minErrorIndex}");
-      }
-      levelTitleModel.minErrorIndex = minIndex;
-    } else {
-      errorText = S.of(context).HowIsThatPossible;
-    }
-    return errorText;
-  }
-
   static String getErrorHitText2(
       List result, List allResult, GameModel model, GameLevelTitleModel levelTitleModel, BuildContext context) {
     //最接近区间的起点
@@ -288,48 +231,6 @@ class GameHelper {
       } else {
         errorText = S.of(context).HowIsThatPossible;
       }
-    }
-    return errorText;
-  }
-
-  static String getErrorHitText3(
-      List result, List allResult, GameModel model, GameLevelTitleModel levelTitleModel, BuildContext context) {
-    //最接近区间的起点
-    int i = result.length;
-
-    double minIndex;
-
-    String errorText;
-    debugPrint("pre allResult --> ${allResult.length} result --> $allResult");
-
-    var filterResult = allResult.map((result) => result['label']).toList().cast();
-
-    debugPrint("next allResult --> ${filterResult.length} result --> $allResult");
-
-    //最接近区间的终点
-    int j = i + (filterResult.length ~/ 3);
-
-    var isAllContain = isContainsAnswer(filterResult, model.gameProfile.answer);
-
-    debugPrint("isAllContain --> $isAllContain");
-
-    if (isAllContain) {
-      ///找到答案里最接近的位置
-      var index = findResultMinIndex(filterResult, model.gameProfile.answer);
-      var minResult = allResult.firstWhere((element) => element['label'] == filterResult[index]);
-      minIndex = minResult['confidence'];
-
-      var isContain = index >= i && index < j;
-
-      debugPrint("isContain --> $isContain");
-      if (isContain) {
-        errorText = S.of(context).PoorLittle;
-      } else {
-        errorText = S.of(context).HowIsThatPossible;
-      }
-      levelTitleModel.minErrorIndex = minIndex;
-    } else {
-      errorText = S.of(context).HowIsThatPossible;
     }
     return errorText;
   }

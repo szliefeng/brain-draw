@@ -112,8 +112,7 @@ class BaseNormalDraw extends BaseDrawGame {
   }
 
   @override
-  void hintSuccess() async {
-    super.hintSuccess();
+  void skipSuccess() async{
     //打点
     umengEvent(name: "game_skip_success", label: "${level + 1}_${umentTag}_${3 - hintCount}");
 
@@ -124,6 +123,7 @@ class BaseNormalDraw extends BaseDrawGame {
     analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
     RandomLevelList.getInstance().addRecord(true, isNewLevel);
 
+    level++;
     nextLevel();
   }
 

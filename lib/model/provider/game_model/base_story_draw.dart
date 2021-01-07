@@ -74,8 +74,7 @@ class BaseStoryDraw extends BaseDrawGame {
   }
 
   @override
-  void hintSuccess() async {
-    super.hintSuccess();
+  void skipSuccess() async {
     //保存最大值 判断是否是新关卡需要
     await _saveMaximum();
 

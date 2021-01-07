@@ -332,10 +332,12 @@ abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
     if (hintCount == 0) {
       clearPaintBoard();
       //跳过下一关
-      debugPrint("跳过下一关");
+      skipSuccess();
       successLevelDotEvent();
     }
   }
+
+  void skipSuccess();
 
   void saveHintRecord(int hintRecord) {}
 
@@ -373,9 +375,9 @@ abstract class BaseDrawGame implements BaseGameInterface, PaintBoardListener {
   }
 
   RectScope conversionRect(RectScope rectScope) {
-    var gameSize = model.gameEffectKey.currentContext.size;
+    var gameSize = GameModel.gameEffectKey.currentContext.size;
     var conversionRect = GameHelper.conversionRect(rectScope, gameSize);
-    var offsetRect = GameHelper.globalKeyOffsetRect(model.gameEffectKey, gameDrawAnswerModel.paintKey, conversionRect);
+    var offsetRect = GameHelper.globalKeyOffsetRect(GameModel.gameEffectKey, gameDrawAnswerModel.paintKey, conversionRect);
     return offsetRect;
   }
 }

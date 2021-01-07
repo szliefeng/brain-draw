@@ -46,7 +46,7 @@ class EraseIdentifyModel with ChangeNotifier {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    RenderBox object = _gameModel.gameEffectKey.currentContext.findRenderObject();
+    RenderBox object = GameModel.gameEffectKey.currentContext.findRenderObject();
     var offset = object.localToGlobal(Offset.zero);
     var drawSize = object.size;
 
@@ -73,7 +73,7 @@ class EraseIdentifyModel with ChangeNotifier {
   ///获取原素材的有效像素点
   Future getEraseEffectivePixes() async {
     var image = await ImageUtils.decodeAssetImage(_gameModel.gameProfile.tipAnswer);
-    var size = _gameModel.gameEffectKey.currentContext.size;
+    var size = GameModel.gameEffectKey.currentContext.size;
     var resize = img.copyResize(image, width: size.width.toInt(), height: size.height.toInt());
     _gameModel.gameProfile.originPixes =
         await ImageUtils.getPixes(resize, rect: RectScope.toRect(_gameModel.gameProfile.rectScope));

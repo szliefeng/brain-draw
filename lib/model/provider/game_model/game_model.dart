@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
@@ -12,14 +11,14 @@ import 'package:flutter/material.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 
 class GameModel with ChangeNotifier {
+  static final GlobalKey gameEffectKey = GlobalKey();
+
   ///提示次数。
   int get hintCount => baseDraw.hintCount;
 
   GameProfileBean get gameProfile => baseDraw.gameProfile;
 
   String get umentTag => baseDraw.umentTag;
-
-  final GlobalKey gameEffectKey = GlobalKey();
 
   BuildContext context;
 
@@ -71,8 +70,8 @@ class GameModel with ChangeNotifier {
   }
 
   ///使用提示
-  Future<bool> usingTips(BuildContext context) async {
-    return baseDraw.usingTips(context);
+  void usingTips(BuildContext context) {
+    baseDraw.usingTips(context);
   }
 
   ///下一个关卡

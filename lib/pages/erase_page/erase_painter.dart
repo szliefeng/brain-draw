@@ -36,7 +36,7 @@ class _ErasePaintState extends State<ErasePaint> {
 
       Future.delayed(250.milliseconds, () {
         setState(() {
-          RenderBox box = _gameModel.gameEffectKey.currentContext.findRenderObject();
+          RenderBox box = GameModel.gameEffectKey.currentContext.findRenderObject();
           var offset = box.localToGlobal(Offset.zero);
           _drawRect = Rect.fromLTWH(offset.dx, offset.dy, box.size.width, box.size.height);
         });

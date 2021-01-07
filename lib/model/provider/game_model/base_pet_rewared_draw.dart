@@ -50,8 +50,7 @@ class BasePetRewardedDraw extends BaseDrawGame {
   bool get isNewLevel => true;
 
   @override
-  void hintSuccess() {
-    super.hintSuccess();
+  void skipSuccess() {
     umengEvent(name: "game_skip_success", label: "${level + 1}_${umentTag}_${3 - hintCount}");
 
     petRewardedLevelModel.passPetLevel(petLevelBean.petName);

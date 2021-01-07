@@ -47,7 +47,7 @@ class GameContainer extends StatelessWidget {
               }
 
               return AnimatedSwitcher(
-                key: model.gameEffectKey,
+                key: GameModel.gameEffectKey,
                 transitionBuilder: (child, transitions) {
                   return MySlideTransition(
                     child: child,
