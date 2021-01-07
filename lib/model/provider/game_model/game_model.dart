@@ -146,8 +146,8 @@ class GameModel with ChangeNotifier implements PaintBoardListener {
     _gameMode = gameMode;
     _startGameMode = startGameMode;
 
-    baseDraw = BaseNormalDraw()..initContext(context)..setGameModel(this);
-    baseDraw.startGame(selectLevel);
+    baseDraw = BaseDrawGame.createFactory(gameMode);
+    baseDraw..initContext(context)..setGameModel(this)..startGame(selectLevel)..loadGameResources();
 
     // loadGameProfile(level: selectLevel);
   }

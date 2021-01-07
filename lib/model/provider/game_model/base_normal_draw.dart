@@ -4,6 +4,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
@@ -25,6 +26,8 @@ class BaseNormalDraw extends BaseDrawGame {
 
   PetRewardedLevelModel petRewardedLevelModel;
 
+  GameTimingModeModel gameTimingModeModel;
+
   Timer timer;
 
   @override
@@ -33,16 +36,14 @@ class BaseNormalDraw extends BaseDrawGame {
     this.petModel = Provider.of<PetModel>(context, listen: false);
     this.lockModeModel = Provider.of<LockModeModel>(context, listen: false);
     this.petRewardedLevelModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
-  }
-
-  @override
-  void startGame(int level) {
-    super.startGame(level);
-    loadGameResources();
+    this.gameTimingModeModel = Provider.of<GameTimingModeModel>(context, listen: false);
   }
 
   @override
   void loadGameResources() async {
+    gameTimingModeModel.resetTimingLevelTitle(context, level, isNewLevel);
+    gameLevelTitleModel.resetHideLevelTitle();
+
     var sp = await SpUtil.instance;
     var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
 
@@ -79,28 +80,6 @@ class BaseNormalDraw extends BaseDrawGame {
 
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
-  }
-
-  @override
-  void showResult(List result, List allResult) {
-    bool isContains = GameHelper.isContainsAnswer(result, gameProfile.answer);
-
-    if (TEST_DETECT) {
-      gameTestModeModel.testShowResult(isContains);
-    } else {
-      if (isContains) {
-        var isRange = checkRange(gameProfile.rectScope);
-        if (gameProfile.isScopeDetection && !isRange) {
-          answerCorrectLocationError();
-        } else {
-          //表示答案正确
-          successLevelDotEvent();
-          answerCorrect();
-        }
-      } else {
-        answerError(result, allResult);
-      }
-    }
   }
 
   @override

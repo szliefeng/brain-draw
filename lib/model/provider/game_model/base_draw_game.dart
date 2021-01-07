@@ -2,6 +2,9 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_game_interface.dart';
+import 'package:bestBrain/model/provider/game_model/base_normal_draw.dart';
+import 'package:bestBrain/model/provider/game_model/base_pet_rewared_draw.dart';
+import 'package:bestBrain/model/provider/game_model/base_story_draw.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
@@ -9,7 +12,7 @@ import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart'
 import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
-import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
+import 'package:bestBrain/model/provider/game_model/multiple_answer_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
@@ -46,7 +49,7 @@ abstract class BaseDrawGame implements BaseGameInterface {
 
   GameTestModeModel gameTestModeModel;
 
-  GameTimingModeModel gameTimingModeModel;
+  MultipleAnswerModel multipleAnswerModel;
 
   GameModel model;
 
@@ -79,7 +82,23 @@ abstract class BaseDrawGame implements BaseGameInterface {
   ///游戏状态是否成功
   bool get isCorrect => gameStatus == GameStatus.correct;
 
-  bool get isAllPassCustoms;
+  bool get isAllPassCustoms => false;
+
+  static BaseDrawGame createFactory(int gameMode) {
+    switch (gameMode) {
+      case normalMode:
+        return BaseNormalDraw();
+        break;
+      case storyMode:
+        return BaseStoryDraw();
+        break;
+      case petRewardedLevelMode:
+        return BasePetRewardedDraw();
+        break;
+      default:
+        return BaseNormalDraw();
+    }
+  }
 
   @override
   void initContext(BuildContext context) {
@@ -91,13 +110,13 @@ abstract class BaseDrawGame implements BaseGameInterface {
     this.gameLevelTitleModel = Provider.of<GameLevelTitleModel>(context, listen: false);
     this.gameLikeModel = Provider.of<GameLikeModel>(context, listen: false);
     this.gameTestModeModel = Provider.of<GameTestModeModel>(context, listen: false);
-    this.gameTimingModeModel = Provider.of<GameTimingModeModel>(context, listen: false);
 
     _loadTflite();
   }
 
   setGameModel(GameModel model) {
     this.model = model;
+    this.multipleAnswerModel = MultipleAnswerModel(model);
   }
 
   void _loadTflite() {
@@ -140,7 +159,30 @@ abstract class BaseDrawGame implements BaseGameInterface {
   }
 
   ///显示识别后的结果
-  void showResult(List result, List allResult);
+  void showResult(List result, List allResult){
+    bool isContains = GameHelper.isContainsAnswer(result, gameProfile.answer);
+    isContains = multipleAnswerModel.checkMultipleAnswer(isContains, result);
+
+    if (TEST_DETECT) {
+      gameTestModeModel.testShowResult(isContains);
+    } else {
+      if (isContains) {
+        var isRange = checkRange(gameProfile.rectScope);
+        //多答案不检查范围
+        if(multipleAnswerModel.multipleAnswer != null){
+          isRange = true;
+        }
+        if (gameProfile.isScopeDetection && !isRange) {
+          answerCorrectLocationError();
+        } else {
+          successLevelDotEvent();
+          answerCorrect();
+        }
+      } else {
+        answerError(result, allResult);
+      }
+    }
+  }
 
   ///清除画板
   void clearPaintBoard() {
@@ -151,16 +193,6 @@ abstract class BaseDrawGame implements BaseGameInterface {
   ///下一个关卡
   @override
   void nextLevel() async {}
-
-  @override
-  void passLevelSuccess() {
-    successLevelDotEvent();
-  }
-
-  @override
-  void passLevelFail() {
-    failLevelDotEvent();
-  }
 
   @override
   void endGame() {}
@@ -177,11 +209,6 @@ abstract class BaseDrawGame implements BaseGameInterface {
   void loadGameResources() {
     gameLevelTitleModel.initTitleData();
     gameDrawTipModel.initStrokeNum();
-
-    if (gameMode == normalMode) {
-      gameTimingModeModel.resetTimingLevelTitle(context, level, isNewLevel);
-      gameLevelTitleModel.resetHideLevelTitle();
-    }
 
     //设置画笔颜色
     paintBoardModel.color = gameProfile.drawColor;
@@ -314,7 +341,7 @@ abstract class BaseDrawGame implements BaseGameInterface {
     }
   }
 
-  void saveHintRecord(int hintRecord);
+  void saveHintRecord(int hintRecord) {}
 
   void clear() {
     umengEvent(name: "game_Clear", label: "$level");

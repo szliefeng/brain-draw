@@ -16,12 +16,6 @@ abstract class BaseGameInterface {
   ///重新开始游戏
   void restartGame();
 
-  ///闯关成功
-  void passLevelSuccess();
-
-  ///闯关失败
-  void passLevelFail();
-
   ///下一关
   void nextLevel();
 }
