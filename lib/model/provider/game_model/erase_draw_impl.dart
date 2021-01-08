@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_game.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -9,6 +10,7 @@ import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart'
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
+import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -16,13 +18,13 @@ import 'package:bestBrain/utils/game_helper.dart';
 import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
+import 'package:bestBrain/utils/time_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
 import 'package:supercharged/supercharged.dart';
 
 class EraseDrawImpl extends BaseGame {
-
   PetModel petModel;
 
   LockModeModel lockModeModel;
@@ -36,6 +38,15 @@ class EraseDrawImpl extends BaseGame {
   bool isShowTutorial = false;
 
   EraseBean get eraseBean => baseBean as EraseBean;
+
+  bool _isShowTip = false;
+
+  bool get isShowTip => _isShowTip;
+
+  set isShowTip(bool isShow) {
+    this._isShowTip = isShow;
+    model.refresh();
+  }
 
   @override
   void initContext(BuildContext context) {
@@ -65,42 +76,17 @@ class EraseDrawImpl extends BaseGame {
 
     var sp = await SpUtil.instance;
     var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-
-    if (level == custom) {
-      hintCount = await GameHelper.getLightBulbCount();
-    } else {
-      hintCount = hintCountConfig;
-    }
+    hintCount = eraseTipCount;
+    _isShowTip = false;
 
     isNewLevel = level >= custom;
     umentTag = eraseBean.umentTag;
 
     gameLevelTitleModel.initTitleData();
-    gameDrawTipModel.initStrokeNum();
+    gameLikeModel.hasLike(umentTag);
 
     //事件
     FlutterUmplus.startLevel("${umentTag}");
-
-    gameLikeModel.hasLike(umentTag);
-
-    ///打点开启第一关
-    LevelShowDialogHelper.level1TrackEvent(level);
-    LevelShowDialogHelper.level5TrackEvent(level);
-    //第一关
-    LevelShowDialogHelper.firstShowTutorialDialog(context, level, timer);
-    //显示提示引导教程，第二关
-    LevelShowDialogHelper.showTipTutorial(model, timer);
-    //奖励关卡送道具
-    LevelShowDialogHelper.showRewardLevelListDialog(context, level, remoteConfigModel.rewardLevelList);
-    LevelShowDialogHelper.showDefaultRewardDialog(context, model);
-    Future.delayed(400.milliseconds, () {
-      //配置特定关卡弹出的奖励label
-      if (hintCount == hintCountConfig) {
-        remoteConfigModel.configLevel(context, level + 1);
-      }
-      LevelShowDialogHelper.showAnswerAreaDialog(context, model);
-    });
-
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
   }
@@ -108,7 +94,33 @@ class EraseDrawImpl extends BaseGame {
   ///使用提示
   @override
   Future<bool> usingTips() async {
-    return false;
+    var method = '第一次提示';
+
+    var isSkip = Provider.of<PlayerModel>(context, listen: false).logic.useLight(1, method: method);
+
+    if (isSkip) {
+      //表示可以使用tip提示
+      hintRecordCount++;
+
+      hintSuccess();
+      return true;
+    } else {
+      var bool = await checkSignInToday();
+      var sp = await SpUtil.instance;
+      var isShow = sp.getBool(SharedPreferencesKeys.isShowSignIn) ?? false;
+      if (bool && remoteConfigModel.tipToSignInPage && !isShow) {
+        PageConfig.instance.startSignInPage(context);
+        sp.putBool(SharedPreferencesKeys.isShowSignIn, true);
+      } else {
+        //是否成功看完激励广告。
+        var isReward = await showPromptDialog(context, gameMode);
+        if (isReward) {
+          _isShowTip = true;
+          hintSuccess();
+        }
+        return true;
+      }
+    }
   }
 
   @override
@@ -140,7 +152,8 @@ class EraseDrawImpl extends BaseGame {
 
     if (!isShow) {
       //恢复默认配置，并且加载下一关的数据
-      hintCount = hintCountConfig;
+      hintCount = eraseTipCount;
+      _isShowTip = false;
       gameStatus = GameStatus.normal;
 
       loadGameResources();
@@ -159,4 +172,13 @@ class EraseDrawImpl extends BaseGame {
 
   @override
   int get gameMode => eraseMode;
+
+  void hintSuccess() {
+    hintCount--;
+    umengEvent(name: "game_using_tips_v4", label: "${level + 1}_${umentTag}_${3 - hintCount}");
+
+    ///去掉奖励label的显示
+    remoteConfigModel.cancel();
+    model.refresh();
+  }
 }

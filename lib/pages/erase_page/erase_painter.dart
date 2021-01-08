@@ -9,6 +9,7 @@ import 'package:bestBrain/utils/image_util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:simple_animations/simple_animations.dart';
 import 'package:supercharged/supercharged.dart';
 
 class ErasePaint extends StatefulWidget {
@@ -30,15 +31,12 @@ class _ErasePaintState extends State<ErasePaint> {
     _penModel = Provider.of<GamePenModel>(context, listen: false);
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      _penModel.logic.eraseMode();
       Provider.of<EraseIdentifyModel>(context, listen: false).getEraseEffectivePixes();
 
-      Future.delayed(250.milliseconds, () {
-        setState(() {
-          RenderBox box = GameModel.gameEffectKey.currentContext.findRenderObject();
-          var offset = box.localToGlobal(Offset.zero);
-          _drawRect = Rect.fromLTWH(offset.dx, offset.dy, box.size.width, box.size.height);
-        });
+      setState(() {
+        RenderBox box = GameModel.gameEffectKey.currentContext.findRenderObject();
+        var offset = box.localToGlobal(Offset.zero);
+        _drawRect = Rect.fromLTWH(0, offset.dy, box.size.width, box.size.height);
       });
     });
   }
@@ -62,11 +60,13 @@ class _ErasePaintState extends State<ErasePaint> {
           children: [
             Listener(
               onPointerDown: (event) {
-                model.onPointDown(event.localPosition);
+                _penModel.logic.eraseMode();
+
+                model.onPointDown(event);
                 _penModel.logic.updateOffset(event.localPosition);
               },
               onPointerMove: (event) {
-                model.onPointMove(event.localPosition);
+                model.onPointMove(event);
                 _penModel.logic.updateOffset(event.localPosition);
               },
               onPointerUp: (event) async {
@@ -76,7 +76,7 @@ class _ErasePaintState extends State<ErasePaint> {
                   _gameSuccess();
                   return;
                 }
-                model.onPointUp();
+                model.onPointUp(event);
               },
               onPointerCancel: (event) async {
                 _penModel.logic.hide();
@@ -85,20 +85,67 @@ class _ErasePaintState extends State<ErasePaint> {
                   _gameSuccess();
                   return;
                 }
-                model.onPointCancel();
+                model.onPointCancel(event);
               },
-              child: RepaintBoundary(
-                child: Selector<GameModel, bool>(
-                  builder: (_, isCorrect, child) => CustomPaint(
-                    painter: _ErasePainter(image: snap.data, drawRect: _drawRect, model: model, isCorrect: isCorrect),
-                  ),
-                  selector: (_, model) => model.eraseDrawImpl()?.isCorrect,
-                ),
+              child: Selector2<GameModel, ErasePainterModel, bool>(
+                builder: (_, isShowTip, child) {
+                  final child = RepaintBoundary(
+                    child: Selector<GameModel, bool>(
+                      builder: (_, isCorrect, child) => CustomPaint(
+                        painter:
+                            _ErasePainter(image: snap.data, drawRect: _drawRect, model: model, isCorrect: isCorrect),
+                      ),
+                      selector: (_, model) => model.eraseDrawImpl().isCorrect,
+                    ),
+                  );
+
+                  if (!isShowTip) return child;
+
+                  return ErasePaintAnimation(
+                    child: child,
+                  );
+                },
+                selector: (_, model, paintModel) => model.eraseDrawImpl().isShowTip && !paintModel.isPainting,
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class ErasePaintAnimation extends StatefulWidget {
+  const ErasePaintAnimation({this.child});
+
+  final Widget child;
+
+  @override
+  _ErasePaintAnimationState createState() => _ErasePaintAnimationState();
+}
+
+class _ErasePaintAnimationState extends State<ErasePaintAnimation> with AnimationMixin {
+  Animation _animation;
+
+  @override
+  void initState() {
+    super.initState();
+    _animation = CurvedAnimation(parent: controller, curve: Curves.ease);
+    _animation.addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        controller.reverse();
+      } else if (status == AnimationStatus.dismissed) {
+        controller.forward();
+      }
+    });
+    controller.forward(from: 1.0);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: _animation,
+      child: widget.child,
     );
   }
 }
@@ -135,8 +182,9 @@ class _ErasePainter extends CustomPainter {
     canvas.saveLayer(null, Paint());
 
     if (image != null && drawRect != null && !isCorrect) {
-      canvas.drawImageRect(
-          image, Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()), drawRect, _imagePaint);
+      final left = (size.width - drawRect.width) / 2;
+      canvas.drawImageRect(image, Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+          Rect.fromLTWH(left, drawRect.top, drawRect.width, drawRect.height), _imagePaint);
     }
 
     //画线

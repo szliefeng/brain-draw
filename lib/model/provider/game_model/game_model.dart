@@ -95,7 +95,7 @@ class GameModel with ChangeNotifier {
   }
 
   ///使用提示
-  void usingTips(BuildContext context) {
+  void usingTips() {
     baseGame.usingTips();
   }
 

@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:image/image.dart' as img;
 import 'dart:ui' as ui;
 
+import 'package:tuple/tuple.dart';
+
 class EraseIdentifyModel with ChangeNotifier {
   GameModel _gameModel;
 
@@ -30,10 +32,11 @@ class EraseIdentifyModel with ChangeNotifier {
 
     var image = await getEraseImage();
 
-    var drawPixes = await ImageUtils.getPixes(image, rect: RectScope.toRect(_gameModel.eraseBean.scope));
-    var ratio = await _getRatio(_gameModel.eraseBean.originPixes, drawPixes);
+    var drawPixes = await ImageUtils.getPixes(image);
+    var ratio =
+        await _getRatio(_gameModel.eraseBean.originPixes, drawPixes, RectScope.toRect(_gameModel.eraseBean.scope));
     debugPrint('ratio --> $ratio');
-    return ratio > 0.8;
+    return ratio.item1 > 0.8 && ratio.item2 < 0.3;
   }
 
   ///获取画的图片
@@ -75,20 +78,23 @@ class EraseIdentifyModel with ChangeNotifier {
     var image = await ImageUtils.decodeAssetImage(_gameModel.eraseBean.maskImage);
     var size = GameModel.gameEffectKey.currentContext.size;
     var resize = img.copyResize(image, width: size.width.toInt(), height: size.height.toInt());
-    _gameModel.eraseBean.originPixes =
-        await ImageUtils.getPixes(resize, rect: RectScope.toRect(_gameModel.eraseBean.scope));
+    _gameModel.eraseBean.originPixes = await ImageUtils.getPixes(resize);
   }
 
   ///获取比例
-  Future<double> _getRatio(List<List<int>> origin, List<List<int>> draw) async {
+  Future<Tuple2<double, double>> _getRatio(List<List<int>> origin, List<List<int>> draw, Rect rect) async {
     assert(origin.length == draw.length);
 
     var originRow;
     var drawRow;
     var originPixes;
     var drawPixes;
-    int count = 0;
-    int allCount = 0;
+
+    int correctCount = 0;
+    int correctAllCount = 0;
+
+    int failCount = 0;
+    int failAllCount = 0;
 
     for (int i = 0; i < origin.length; i++) {
       originRow = origin[i];
@@ -96,15 +102,27 @@ class EraseIdentifyModel with ChangeNotifier {
       for (int j = 0; j < originRow.length; j++) {
         originPixes = originRow[j];
         drawPixes = drawRow[j];
-        if (originPixes != 0) {
-          allCount++;
-          if (drawPixes != 0) {
-            count++;
+
+        if (i >= rect.top && i <= (rect.top + rect.height) && j >= rect.left && j <= (rect.left + rect.width)) {
+          //表示正确区域中的像素点计算
+          if (originPixes != 0) {
+            correctAllCount++;
+            if (drawPixes != 0) {
+              correctCount++;
+            }
+          }
+        } else {
+          //表示错误区域中的像素点计算
+          if (originPixes != 0) {
+            failAllCount++;
+            if (drawPixes != 0) {
+              failCount++;
+            }
           }
         }
       }
     }
 
-    return count.toDouble() / allCount;
+    return Tuple2(correctCount.toDouble() / correctAllCount, failCount.toDouble() / failAllCount);
   }
 }

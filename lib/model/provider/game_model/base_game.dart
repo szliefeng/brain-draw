@@ -9,6 +9,7 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/pet_rewared_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/story_draw_impl.dart';
+import 'package:bestBrain/model/provider/game_pen_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
@@ -34,6 +35,9 @@ abstract class BaseGame implements BaseGameInterface {
 
   ///提示次数。
   int hintCount;
+
+  ///记录使用提示的次数
+  int hintRecordCount = 0;
 
   BaseGameBean baseBean;
 

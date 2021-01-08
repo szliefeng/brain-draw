@@ -130,7 +130,7 @@ class _HintWidgetState extends State<_HintWidget> {
     return GestureDetector(
       onTap: () async {
         FeedbackUtil.click();
-        model.usingTips(context);
+        model.usingTips();
       },
       child: Selector<GameModel, int>(
         selector: (context, model) => model.baseGame.hintCount,

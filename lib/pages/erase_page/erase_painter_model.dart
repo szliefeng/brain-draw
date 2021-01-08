@@ -1,30 +1,55 @@
 import 'package:flutter/material.dart';
 
-
 const double strokeWidth = 24;
-
 
 class ErasePainterModel with ChangeNotifier {
   Path _path = Path();
 
   Path get path => _path;
+  
+  bool _isPainting = false;
+  
+  bool get isPainting => _isPainting;
 
-  void onPointDown(Offset offset) {
+  int _device;
+
+  void onPointDown(PointerDownEvent event) {
+    if (this._device != null) return;
+
+    this._device = event.device;
+
+    _isPainting = true;
+    
+    final offset = event.localPosition;
     _path.moveTo(offset.dx, offset.dy);
     notifyListeners();
   }
 
-  void onPointMove(Offset offset) {
+  void onPointMove(PointerMoveEvent event) {
+    if (event.device != _device) return;
+    _isPainting = true;
+
+    final offset = event.localPosition;
     _path.lineTo(offset.dx, offset.dy);
     notifyListeners();
   }
 
-  void onPointUp() async {
-    _path.reset();
-    notifyListeners();
+  void onPointUp(PointerUpEvent event) async {
+    if (event.device != _device) return;
+
+    cancel();
   }
 
-  void onPointCancel() async {
+  void onPointCancel(PointerCancelEvent event) async {
+    if (event.device != _device) return;
+
+    cancel();
+  }
+
+  void cancel() {
+    _isPainting = false;
+    _device = null;
+    
     _path.reset();
     notifyListeners();
   }

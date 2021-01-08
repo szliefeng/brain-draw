@@ -164,12 +164,34 @@ class _BrainDrawMainWidget extends StatelessWidget {
             bottom: 80.w + (bottomAdHeight).toDouble(),
             right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
             child: Selector<GameModel, Tuple2<bool, int>>(
-              builder: (_, tuple, child) => tuple.item1 ? SizedBox.shrink() : GameHintChangeWidget(
-                "-1",
-                width: 79.w,
-                control: tuple.item2 == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
-              ),
-              selector: (_, model) => Tuple2(model.isEraseMode, model.baseDrawGame()?.hintRecordCount),
+              builder: (_, tuple, child) => tuple.item1
+                  ? SizedBox.shrink()
+                  : GameHintChangeWidget(
+                      "-1",
+                      width: 79.w,
+                      control: tuple.item2 == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+                    ),
+              selector: (_, model) => Tuple2(model.isEraseMode, model.baseGame.hintRecordCount),
+            ),
+          ),
+          Positioned(
+            bottom: 70.w + (bottomAdHeight).toDouble(),
+            left: 0,
+            right: 0,
+            child: Selector<GameModel, Tuple2<bool, int>>(
+              builder: (_, tuple, child) => tuple.item1
+                  ? GameHintChangeWidget(
+                      "-1",
+                      width: 79.w,
+                      speed: 0.8,
+                      control: tuple.item2 == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+                      onDismiss: () {
+                        final model = Provider.of<GameModel>(context, listen: false);
+                        model.eraseDrawImpl().isShowTip = true;
+                      },
+                    )
+                  : SizedBox.shrink(),
+              selector: (_, model) => Tuple2(model.isEraseMode, model.baseGame.hintRecordCount),
             ),
           ),
         ],

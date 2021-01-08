@@ -25,6 +25,8 @@ const String pathRangeBox =
 ///表示brainDraw 模式提示次数
 const int hintCountConfig = 3;
 
+const int eraseTipCount = 1;
+
 //测试识别
 const bool TEST_DETECT = false;
 

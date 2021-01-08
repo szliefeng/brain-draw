@@ -50,10 +50,9 @@ class GameLevelTitleWidget extends StatelessWidget {
 class GameCartoonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector4<GameDrawAnswerModel, GameLevelTitleModel, GameDrawTipModel, GlobalModel,
-            Tuple4<String, String, int, bool>>(
-        selector: (context, answerModel, levelTitleModel, gameDrawTipModel, globalModel) => Tuple4(
-            answerModel.titleExplain,
+    return Selector3<GameLevelTitleModel, GameDrawTipModel, GlobalModel,
+            Tuple3<String, int, bool>>(
+        selector: (context, levelTitleModel, gameDrawTipModel, globalModel) => Tuple3(
             levelTitleModel.currentTipText,
             gameDrawTipModel.drawStrokeNum,
             globalModel.isNotQuietCartoon),
@@ -66,13 +65,13 @@ class GameCartoonWidget extends StatelessWidget {
                   child: child,
                   alignment: Alignment.topLeft,
                 ),
-            child: tuple.item2.isEmpty || tuple.item1.isEmpty || !tuple.item4
+            child: tuple.item1.isEmpty || !tuple.item3
                 ? SizedBox.shrink()
                 : Container(
                     alignment: Alignment.topLeft,
                     key: ValueKey("$tuple"),
                     child: _CartoonMessage(
-                      tuple.item2,
+                      tuple.item1,
                     ),
                   )));
   }

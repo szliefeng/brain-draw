@@ -36,9 +36,6 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
 
   MultipleAnswerModel multipleAnswerModel;
 
-  ///记录使用提示的次数
-  int hintRecordCount = 0;
-
   GameProfileBean get gameProfile => baseBean as GameProfileBean;
 
   @override
@@ -210,6 +207,8 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
 
     if (isSkip) {
       //表示可以使用tip提示
+      hintRecordCount ++;
+
       hintSuccess();
       return true;
     } else {
@@ -238,7 +237,6 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
   }
 
   void hintSuccess() {
-    hintRecordCount ++;
     hintCount--;
     umengEvent(name: "game_using_tips_v4", label: "${level + 1}_${umentTag}_${3 - hintCount}");
 

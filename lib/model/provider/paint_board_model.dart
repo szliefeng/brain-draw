@@ -58,6 +58,7 @@ class PaintBoardModel with ChangeNotifier {
   void setContext(BuildContext context){
     this.context = context;
     gamePenModel = Provider.of<GamePenModel>(context, listen: false);
+    gamePenModel.logic.brushMode();
   }
 
   void _init() async {
