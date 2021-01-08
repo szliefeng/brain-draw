@@ -5,10 +5,10 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
+import 'package:bestBrain/pages/game_page/game_helper.dart';
+import 'package:bestBrain/pages/game_page/level_show_dialog_helper.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
-import 'package:bestBrain/utils/game_helper.dart';
-import 'package:bestBrain/utils/level_show_dialog_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/flare_view.dart';
 import 'package:flare_flutter/flare_actor.dart';
@@ -19,7 +19,7 @@ import 'package:simple_animations/simple_animations.dart';
 import 'package:tuple/tuple.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 
-class GameToolBottom extends StatelessWidget {
+class GameDrawBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -34,7 +34,6 @@ class GameToolBottom extends StatelessWidget {
     );
   }
 }
-
 
 class _ClearWidget extends StatefulWidget {
   @override

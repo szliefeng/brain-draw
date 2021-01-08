@@ -4,22 +4,22 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class GameCorrectAnswer extends StatelessWidget {
+class GameAnswerFlashing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(
-      builder: (_, isShow, child) => isShow ? _GameCorrect() : SizedBox.shrink(),
+      builder: (_, isShow, child) => isShow ? _AnswerFlashing() : SizedBox.shrink(),
       selector: (_, model) => model.baseGame.isCorrect && model.gameProfile.answerRectScope != null,
     );
   }
 }
 
-class _GameCorrect extends StatefulWidget {
+class _AnswerFlashing extends StatefulWidget {
   @override
-  __GameCorrectState createState() => __GameCorrectState();
+  _AnswerFlashingState createState() => _AnswerFlashingState();
 }
 
-class __GameCorrectState extends State<_GameCorrect> with SingleTickerProviderStateMixin {
+class _AnswerFlashingState extends State<_AnswerFlashing> with SingleTickerProviderStateMixin {
   AnimationController _controller;
   Animation _animation;
 

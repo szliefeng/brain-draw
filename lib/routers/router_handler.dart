@@ -6,7 +6,7 @@ import 'package:bestBrain/pages/brush_list_page.dart';
 import 'package:bestBrain/pages/detective_change_task_page/detective_change_task_page.dart';
 import 'package:bestBrain/pages/detective_page/detective_page.dart';
 import 'package:bestBrain/pages/game_complete_page.dart';
-import 'package:bestBrain/pages/game_page.dart';
+import 'package:bestBrain/pages/game_page/game_page.dart';
 import 'package:bestBrain/pages/game_story_end_page.dart';
 import 'package:bestBrain/pages/home_page/home_page.dart';
 import 'package:bestBrain/pages/html_page.dart';

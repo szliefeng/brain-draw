@@ -7,37 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 
-class GameHintTipWidget extends StatefulWidget {
-  @override
-  _GameHintTipWidgetState createState() => _GameHintTipWidgetState();
-}
-
-class _GameHintTipWidgetState extends State<GameHintTipWidget> {
-  @override
-  Widget build(BuildContext context) {
-    return Selector<GameDrawTipModel, bool>(
-      selector: (context, model) => model.isNoMoreTip,
-      builder: (context, isNoTip, child) => Visibility(
-        visible: isNoTip,
-        child: Container(
-          width: 141.w,
-          height: 60.w,
-          alignment: Alignment(0, -0.2),
-          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesNoMoreTips))),
-          child: Text(
-            S.of(context).noMoreTips,
-            style: TextStyle(
-                fontWeight: getFontWeight(context),
-                fontFamily: getFamilyName(context),
-                fontSize: 16.sp,
-                color: Colors.black),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class GameDrawTipWidget extends StatefulWidget {
   @override
   _GameDrawTipWidgetState createState() => _GameDrawTipWidgetState();

@@ -14,15 +14,13 @@ import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/game_helper.dart';
-import 'package:bestBrain/utils/level_show_dialog_helper.dart';
+import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
-import 'package:supercharged/supercharged.dart';
 
 class EraseDrawImpl extends BaseGame {
   PetModel petModel;

@@ -16,7 +16,7 @@ import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:supercharged/supercharged.dart';
 
-class GameAnswerTitleWidget extends StatelessWidget {
+class GameBottomGuideWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(

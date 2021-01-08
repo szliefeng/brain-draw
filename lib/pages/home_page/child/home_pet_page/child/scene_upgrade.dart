@@ -1,7 +1,7 @@
 import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
-import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
+import 'package:bestBrain/pages/game_page/child/game_congratulations_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';

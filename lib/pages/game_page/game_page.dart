@@ -3,18 +3,18 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/game_page/child/game_hand_tip.dart';
+import 'package:bestBrain/pages/game_page/child/game_hand.dart';
 import 'package:bestBrain/pages/game_page/child/test_detect.dart';
-import 'package:bestBrain/pages/game_page/game_answer_title_widget.dart';
-import 'package:bestBrain/pages/game_page/game_bottom_operate_widget.dart';
-import 'package:bestBrain/pages/game_page/game_congratulations_widget.dart';
-import 'package:bestBrain/pages/game_page/game_level_title_widget.dart';
-import 'package:bestBrain/pages/game_page/game_like_widget.dart';
-import 'package:bestBrain/pages/game_page/game_more_than_people_widget.dart';
+import 'package:bestBrain/pages/game_page/child/game_bottom_guide_widget.dart';
+import 'package:bestBrain/pages/game_page/child/game_bottom/game_bottom_operate_widget.dart';
+import 'package:bestBrain/pages/game_page/child/game_congratulations_widget.dart';
+import 'package:bestBrain/pages/game_page/child/game_top_tip.dart';
+import 'package:bestBrain/pages/game_page/child/game_like_widget.dart';
+import 'package:bestBrain/pages/game_page/child/game_more_than_people_widget.dart';
 import 'package:bestBrain/pages/game_page/game_paint_board.dart';
-import 'package:bestBrain/pages/game_page/game_reward_label_widget.dart';
-import 'package:bestBrain/pages/game_page/game_top_bar_widget.dart';
-import 'package:bestBrain/utils/level_show_dialog_helper.dart';
+import 'package:bestBrain/pages/game_page/child/game_reward_label_widget.dart';
+import 'package:bestBrain/pages/game_page/child/game_top_bar_widget.dart';
+import 'package:bestBrain/pages/game_page/level_show_dialog_helper.dart';
 import 'package:bestBrain/widgets/game_pen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -25,12 +25,12 @@ import 'package:simple_animations/simple_animations.dart';
 import 'package:tuple/tuple.dart';
 import 'package:bestBrain/widgets/game_top_cartoon.dart';
 
-import '../model/provider/game_model/game_model.dart';
-import 'game_page/child/game_container.dart';
-import 'game_page/game_draw_tip_widget.dart';
-import 'game_page/game_hint_change_widget.dart';
-import 'game_page/game_level_title_widget.dart';
-import 'game_page/game_timing_time_widget.dart';
+import '../../model/provider/game_model/game_model.dart';
+import 'child/game_main_container.dart';
+import 'child/game_draw_tip_widget.dart';
+import 'game_hint_change_widget.dart';
+import 'child/game_top_tip.dart';
+import 'child/game_timing_time_widget.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 
 class GamePage extends StatefulWidget {
@@ -204,7 +204,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            GameContainer(),
+            GameMainContainer(),
             Selector<GameModel, bool>(
               selector: (context, model) => model.baseGame.isCorrect,
               builder: (context, isShow, child) => GameCongratulationsWidget(isShow),
@@ -212,11 +212,11 @@ class _BrainDrawMainWidget extends StatelessWidget {
             if (isShowTutorial) operateWidget,
             if (isShowTutorial) Overlay(key: LevelShowDialogHelper.overlayKey),
             PaintBoardSelector(),
-            GameHandTip(),
+            GameHand(),
             if (!isShowTutorial) operateWidget,
             Align(
               alignment: Alignment.bottomCenter,
-              child: GameAnswerTitleWidget(),
+              child: GameBottomGuideWidget(),
             ),
             Align(
               alignment: Alignment.bottomCenter,

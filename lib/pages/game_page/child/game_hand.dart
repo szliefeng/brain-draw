@@ -1,12 +1,12 @@
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/utils/game_helper.dart';
+import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:bestBrain/widgets/hand_tip_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class GameHandTip extends StatelessWidget {
+class GameHand extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(

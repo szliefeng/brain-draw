@@ -3,15 +3,15 @@ import 'dart:math';
 import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/pages/game_page/child/game_normal_container.dart';
+import 'package:bestBrain/pages/game_page/game_helper.dart';
+import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
-
 import 'package:flutter_screenutil/size_extension.dart';
 
-class GameContainer extends StatelessWidget {
+class GameMainContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
@@ -59,6 +59,25 @@ class GameContainer extends StatelessWidget {
             );
           },
           selector: (_, model) => Tuple3(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBean)),
+    );
+  }
+}
+
+class GameNormalContainer extends StatelessWidget {
+  final BaseGameBean baseBean;
+  final bool isGameStatusCorrect;
+  final GameModel model;
+
+  GameNormalContainer({@required this.baseBean, @required this.isGameStatusCorrect,this.model, Key key}): super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return AspectRatio(
+      aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
+      child: Container(
+        alignment: Alignment.center,
+        child: MaterialView(baseBean, isGameStatusCorrect, model: model),
+      ),
     );
   }
 }

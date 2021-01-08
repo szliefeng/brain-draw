@@ -7,9 +7,8 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
+import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
-import 'package:bestBrain/utils/game_helper.dart';
-import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 
