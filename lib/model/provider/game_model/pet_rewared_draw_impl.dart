@@ -37,7 +37,7 @@ class PetRewardedDrawImpl extends BaseDrawGame {
     gameStatus = GameStatus.correct;
 
     clearPaintBoard();
-    gameDrawAnswerModel.clearTitleExplain();
+    gameLevelTitleModel.clearLevelTitle();
     model.refresh();
 
     petRewardedLevelModel.passPetLevel(petLevelBean.petName);

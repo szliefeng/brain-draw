@@ -2,11 +2,11 @@ import 'dart:math';
 
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
-import 'package:bestBrain/pages/game_page/level_show_dialog_helper.dart';
+import 'package:bestBrain/pages/game_page/main_line_show_helper.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -116,12 +116,12 @@ class _HintWidgetState extends State<_HintWidget> {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
-    var tipModel = Provider.of<GameDrawTipModel>(context, listen: false);
+    var tipModel = Provider.of<GameHelpModel>(context, listen: false);
     //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，且当前画笔次数大于规定的画笔次数，此时可以摇动提示用户错误。
     if (model.baseGame?.gameStatus == GameStatus.error &&
         (model.customsPass != 0 || (model.customsPass == 0 && model.gameMode == storyMode)) &&
         model.hintCount != 1 &&
-        (tipModel.drawStrokeNum >= fewStrokesBeganToWobble || tipModel.isNoOperation)) {
+        (tipModel.detectNum >= fewStrokesBeganToWobble || tipModel.isNoOperation)) {
       control = CustomAnimationControl.LOOP;
     } else {
       control = CustomAnimationControl.STOP;
@@ -156,7 +156,7 @@ class _HintWidgetState extends State<_HintWidget> {
                           children: [
                             //控制提示框的范围
                             Positioned(
-                              key: LevelShowDialogHelper.hintKey,
+                              key: GameHelpModel.hintKey,
                               top: 30.w,
                               bottom: 0,
                               left: 10.w,
@@ -202,7 +202,7 @@ class _GameBottomAddHint extends StatelessWidget {
         heightFactor: 0.35,
         child: Selector2<PlayerModel, GameModel, bool>(
           selector: (context, model1, model2) =>
-          model1.light == 0 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && model2.hintCount != 1 && !(model2.normalDrawImpl()?.isShowTutorial ?? false),
+          model1.light == 0 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && model2.hintCount != 1 && !model2.baseGame.gameHelpModel.isShowTutorial,
           builder: (context, isShow, child) => AnimatedOpacity(opacity: isShow ? 1.0 : 0.0, duration: Duration(milliseconds: 300), child: Image.asset(R.assetsImagesGameAddHint)),
         ),
       ),

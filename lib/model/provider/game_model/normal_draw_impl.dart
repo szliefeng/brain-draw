@@ -13,12 +13,11 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
-import 'package:bestBrain/pages/game_page/level_show_dialog_helper.dart';
+import 'package:bestBrain/pages/game_page/main_line_show_helper.dart';
 import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:supercharged/supercharged.dart';
 
 class NormalDrawImpl extends BaseDrawGame {
   PetModel petModel;
@@ -30,8 +29,6 @@ class NormalDrawImpl extends BaseDrawGame {
   GameTimingModeModel gameTimingModeModel;
 
   Timer timer;
-
-  bool isShowTutorial = false;
 
   @override
   void initContext(BuildContext context) {
@@ -49,8 +46,7 @@ class NormalDrawImpl extends BaseDrawGame {
 
   @override
   void loadGameResources() async {
-    debugPrint('level --> $level');
-    baseBean = gameNormalList[level];
+    baseBean = RandomLevelList.getInstance().getGameBean(level, remoteConfigModel);
 
     if (baseBean is EraseBean) {
       model.switchBaseGame(eraseMode, level);
@@ -75,23 +71,7 @@ class NormalDrawImpl extends BaseDrawGame {
 
     super.loadGameResources();
 
-    ///打点开启第一关
-    LevelShowDialogHelper.level1TrackEvent(level);
-    LevelShowDialogHelper.level5TrackEvent(level);
-    //第一关
-    LevelShowDialogHelper.firstShowTutorialDialog(context, level, timer);
-    //显示提示引导教程，第二关
-    LevelShowDialogHelper.showTipTutorial(model, timer);
-    //奖励关卡送道具
-    LevelShowDialogHelper.showRewardLevelListDialog(context, level, remoteConfigModel.rewardLevelList);
-    LevelShowDialogHelper.showDefaultRewardDialog(context, model);
-    Future.delayed(400.milliseconds, () {
-      //配置特定关卡弹出的奖励label
-      if (hintCount == hintCountConfig) {
-        remoteConfigModel.configLevel(context, level + 1);
-      }
-      LevelShowDialogHelper.showAnswerAreaDialog(context, model);
-    });
+    MainLineShowHelper.startMainLineShow(model, timer);
 
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
@@ -104,31 +84,30 @@ class NormalDrawImpl extends BaseDrawGame {
     gameStatus = GameStatus.correct;
 
     clearPaintBoard();
-    gameDrawAnswerModel.clearTitleExplain();
+    gameLevelTitleModel.clearLevelTitle();
     model.refresh();
 
-    LevelShowDialogHelper.level10showRatingDialog(level);
-    await _showNotification();
+    MainLineShowHelper.showRating(level);
 
-    await GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);
-    BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
-    analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
-    RandomLevelList.getInstance().addRecord(true, isNewLevel);
+    endGame();
   }
 
   @override
   void skipSuccess() async {
     //打点
     umengEvent(name: "game_skip_success", label: "${level + 1}_${umentTag}_${3 - hintCount}");
+    endGame();
+    nextLevel();
+  }
 
-    await _showNotification();
-
-    GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);
+  @override
+  void endGame() async {
+    super.endGame();
+    await MainLineShowHelper.showNotification(petModel, lockModeModel, model);
+    await GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);
     BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
     analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
     RandomLevelList.getInstance().addRecord(true, isNewLevel);
-
-    nextLevel();
   }
 
   @override
@@ -168,24 +147,6 @@ class NormalDrawImpl extends BaseDrawGame {
   @override
   void saveHintRecord(int hintRecord) {
     GameHelper.saveLightBulbCount(hintRecord, customsPass: level);
-  }
-
-  ///引导时改变当前状态
-  void changeTutorial(bool b) {
-    paintBoardModel.lock = b;
-    isShowTutorial = b;
-    model.refresh();
-  }
-
-  Future _showNotification() async {
-    //过关时，刷新宠物等级
-    if (await petModel.logic.updateLevel(level + 1)) return;
-
-    if (await lockModeModel.logic
-        .passLevel(level + 1, onNext: () => gameLevelTitleModel.resetHideLevelTitle(isRefresh: true))) return;
-
-    //显示超过多少的标签
-    if (await gameLevelTitleModel.showMoreThanLabel(model.customsPass)) return;
   }
 
   @override

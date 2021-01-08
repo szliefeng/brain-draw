@@ -17,7 +17,7 @@ import 'package:bestBrain/utils/time_util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:bestBrain/model/provider/paint_board_model.dart';
+import 'package:bestBrain/model/provider/game_model/paint_board_model.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'dart:ui' as ui;
@@ -59,9 +59,9 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
   void onDetectImage(int paintIndex) async {
     if (!(tfliteUtils?.isDetectAvailable ?? false)) return;
 
-    gameLevelTitleModel.cancelErrorAnswerTimer();
-    gameDrawTipModel.cancelNoOperationTimer();
-    gameDrawTipModel.addStrokeNum();
+    gameLevelTitleModel.hidePetTip();
+    gameHelpModel.cancelNoOperationTimer();
+    gameHelpModel.addDetectNum();
 
     ui.Image image = await paintBoardModel.getDetectImage();
 
@@ -72,7 +72,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
         : remoteConfigModel.recognitionNumber;
 
     var recognitions = await tfliteUtils?.detectImage(image, paintIndex, resultCount, gameProfile.tfThreshold);
-    recognitions = await GameHelper.specialLevel(recognitions, gameProfile, paintIndex, image, tfliteUtils);
+    recognitions = await GameHelper.detectDifficultLevel(recognitions, gameProfile, paintIndex, image, tfliteUtils);
 
     image.dispose();
 
@@ -115,19 +115,18 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
   ///清除画板
   void clearPaintBoard() {
     paintBoardModel.clear();
-    gameDrawTipModel.drawTipStatus = DrawTipStatus.noTip;
+    gameHelpModel.drawTipStatus = DrawTipStatus.noTip;
   }
 
   @override
   void loadGameResources() {
-    gameLevelTitleModel.initTitleData();
-    gameDrawTipModel.initStrokeNum();
+    gameHelpModel.resetDetectNum();
 
     //设置画笔颜色
     paintBoardModel.color = gameProfile.drawColor;
     model.refresh();
 
-    gameDrawTipModel.noOperationShake(onNext: () {
+    gameHelpModel.noOperationShake(onNext: () {
       gameLevelTitleModel.showLookNewPetTip();
 
       gameStatus = GameStatus.error;
@@ -136,7 +135,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
 
     //加载范围框
     gameDrawAnswerModel.loadRangeBoxImage(gameProfile, context);
-    gameDrawAnswerModel.loadTitleExplain(gameProfile, context);
+    gameLevelTitleModel.loadLevelTitle(umentTag, context);
 
     //事件
     FlutterUmplus.startLevel("${umentTag}");
@@ -148,7 +147,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
     umengEvent(name: "answer_correct_but_range_error", label: umentTag);
     gameLevelTitleModel.answerCorrectRangeError();
     if (!Provider.of<GlobalModel>(context, listen: false).isNotQuietCartoon) {
-      gameDrawTipModel.showDrawTip(DrawTipStatus.correctButLocationWrong);
+      gameHelpModel.showDrawTip(DrawTipStatus.correctButLocationWrong);
     }
     gameStatus = GameStatus.error;
   }
@@ -156,7 +155,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
   void answerError(List result, List allResult) {
     gameLevelTitleModel.answerError(result, allResult, model);
     if (!Provider.of<GlobalModel>(context, listen: false).isNotQuietCartoon) {
-      gameDrawTipModel.showDrawTip(DrawTipStatus.wrong);
+      gameHelpModel.showDrawTip(DrawTipStatus.wrong);
     }
     gameStatus = GameStatus.error;
   }
@@ -166,7 +165,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
   ///使用提示
   @override
   Future<bool> usingTips() async {
-    gameDrawTipModel.cancelNoOperationTimer();
+    gameHelpModel.cancelNoOperationTimer();
 
     //关卡等于0，此时不需要提示
     if ((level == 0 && gameMode == normalMode)) {
@@ -261,9 +260,9 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
 
   void clear() {
     umengEvent(name: "game_Clear", label: "$level");
-    gameDrawTipModel.cancelNoOperationTimer();
-    gameDrawTipModel.initStrokeNum();
-    gameLevelTitleModel.initTitleData();
+    gameHelpModel.cancelNoOperationTimer();
+    gameHelpModel.resetDetectNum();
+    gameLevelTitleModel.hidePetTip();
     gameStatus = GameStatus.normal;
     clearPaintBoard();
     model.refresh();
@@ -271,7 +270,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
 
   bool checkRange(RectScope rectScope) {
     RectScope offsetRect = conversionRect(rectScope);
-    var checkRange = GameHelper.checkRange(offsetRect, paintBoardModel.centerOffset);
+    var checkRange = GameHelper.checkPointInScope(offsetRect, paintBoardModel.centerOffset);
     return checkRange;
   }
 
@@ -279,7 +278,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
     var gameSize = GameModel.gameEffectKey.currentContext.size;
     var conversionRect = GameHelper.conversionRect(rectScope, gameSize);
     var offsetRect =
-        GameHelper.globalKeyOffsetRect(GameModel.gameEffectKey, gameDrawAnswerModel.paintKey, conversionRect);
+        GameHelper.standardPosition(GameModel.gameEffectKey, GameDrawAnswerModel.paintKey, conversionRect);
     return offsetRect;
   }
 }

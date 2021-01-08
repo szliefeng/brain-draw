@@ -5,9 +5,9 @@ import 'dart:ui' as ui;
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -15,9 +15,7 @@ import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
-import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
 class GameHelper {
@@ -27,7 +25,8 @@ class GameHelper {
   ///原素材的高
   static final double materialHeight = 430;
 
-  static final List<String> _specialLevels = ["bone","razor","hammer","eraser","sleeping bag","cursor","banknote","glove","hook", "broom", "finger", "carrot"];
+  ///具备一些困难的关卡
+  static final List<String> _difficultLevels = ["bone","razor","hammer","eraser","sleeping bag","cursor","banknote","glove","hook", "broom", "finger", "carrot", "light bulb"];
 
   ///根据实际屏幕大小转换验证范围
   static RectScope conversionRect(RectScope rectScope, Size size) {
@@ -36,13 +35,13 @@ class GameHelper {
     return RectScope(
         rectScope.left * scaleX, rectScope.top * scaleY, rectScope.width * scaleX, rectScope.height * scaleY);
   }
-
-  static RectScope globalKeyOffsetRect(GlobalKey gameEffectKey, GlobalKey paintKey, RectScope rectScope) {
-    var offsetXY = getOffset(gameEffectKey, paintKey);
+  
+  static RectScope standardPosition(GlobalKey gameEffectKey, GlobalKey paintKey, RectScope rectScope) {
+    var offsetXY = getOffsetXY(gameEffectKey, paintKey);
     return RectScope(rectScope.left + offsetXY.dx, rectScope.top + offsetXY.dy, rectScope.width, rectScope.height);
   }
 
-  static Offset getOffset(GlobalKey gameEffectKey, GlobalKey paintKey) {
+  static Offset getOffsetXY(GlobalKey gameEffectKey, GlobalKey paintKey) {
     RenderBox gameRender = gameEffectKey.currentContext.findRenderObject();
     var gameOffset = gameRender.localToGlobal(Offset.zero);
     RenderBox paintRender = paintKey.currentContext.findRenderObject();
@@ -52,7 +51,7 @@ class GameHelper {
   }
 
   ///校验范围，以用户画出的范围中心点和初始的范围区域进行判断，避免用户画到范围之外。
-  static bool checkRange(RectScope scope, Offset offset) {
+  static bool checkPointInScope(RectScope scope, Offset offset) {
     if (offset.dx < scope.left + scope.width &&
         offset.dx > scope.left &&
         offset.dy < scope.top + scope.height &&
@@ -72,7 +71,7 @@ class GameHelper {
       customsPass = pass + 1;
       if (pass == defaultPasss) {
         sp.putInt(key, customsPass);
-        GameHelper.restoreLightBulbCount();
+        GameHelper._restoreLightBulbCount();
         BuriedPointUtils.instance.gtPlayLevelUp(customsPass);
       }
     }
@@ -90,26 +89,6 @@ class GameHelper {
     }
   }
 
-  static void showAddLight(BuildContext context, VoidCallback onNext, {int count = 2}) {
-    OverlayEntry addLightOverlayEntry;
-
-    addLightOverlayEntry = OverlayEntry(
-      builder: (_) => Center(
-        child: RewardLightAnimGroup(
-          count: count,
-          onUpdate: () => Provider.of<PlayerModel>(context, listen: false).logic.addLight(1),
-          onComplete: () {
-            debugPrint("onComplete");
-            addLightOverlayEntry?.remove();
-            onNext();
-          },
-        ),
-      ),
-    );
-
-    Overlay.of(context).insert(addLightOverlayEntry);
-  }
-
   static String lightAnimationName(int hintCount) {
     var animationName;
     if (hintCount == 3) {
@@ -122,7 +101,7 @@ class GameHelper {
     return animationName;
   }
 
-  static Future<Tuple2<List, List>> specialLevel(Tuple2<List, List> recognitions, GameProfileBean gameProfileBean,
+  static Future<Tuple2<List, List>> detectDifficultLevel(Tuple2<List, List> recognitions, GameProfileBean gameProfileBean,
       int paintIndex, ui.Image image, TfliteUtils tfliteUtils) async {
     ui.Image rotatedImage;
     Tuple2<List, List> recognitionList;
@@ -131,14 +110,7 @@ class GameHelper {
       List result = recognitions.item1.map((result) => result['label']).toList().cast();
 
       //针对特殊关卡做180度旋转处理。
-      if ((gameProfileBean.answer[0] == "light bulb") &&
-          !isContainsAnswer(result, gameProfileBean.answer)) {
-        rotatedImage = await ImageUtils.rotatedImage(image: image, angle: pi);
-        recognitionList = await tfliteUtils?.detectImage(
-            rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
-        rotatedImage.dispose();
-      } else if (_specialLevels.contains(gameProfileBean.answer[0]) &&
-          !isContainsAnswer(result, gameProfileBean.answer)) {
+     if (_difficultLevels.contains(gameProfileBean.answer[0]) && !isContainsAnswer(result, gameProfileBean.answer)) {
         //针对特殊关卡作30度旋转处理
         for (var i = 1; i < 7; i++) {
           rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 6);
@@ -173,25 +145,8 @@ class GameHelper {
     return isContains;
   }
 
-  ///是否是故事关卡
-  static GameStoryBean isStoryLevel(dynamic bean) {
-    if (bean is GameStoryBean) {
-      return bean;
-    } else {
-      return null;
-    }
-  }
-
-  static GameProfileBean getGameProfileBean(dynamic bean) {
-    if (bean is GameProfileBean) {
-      return bean;
-    } else if (bean is GameStoryBean) {
-      return bean.profileList[0];
-    }
-  }
-
-  static String getErrorHitText2(
-      List result, List allResult, GameModel model, GameLevelTitleModel levelTitleModel, BuildContext context) {
+  static String getErrorHitText(
+      List result, List allResult, GameModel model, GameHelpModel helpModel, BuildContext context) {
     //最接近区间的起点
     int i = result.length;
     //最接近区间的终点
@@ -205,49 +160,34 @@ class GameHelper {
     ///先判断所有选项是否包含答案
     var isAllContain = isContainsAnswer(filterResult, model.gameProfile.answer);
     //是否是乱涂乱画
-    var isSquiggle = isContainsAnswer(result, ['squiggle']) && model.baseGame.gameDrawTipModel.drawStrokeNum > 3;
+    var isSquiggle = isContainsAnswer(result, ['squiggle']) && model.baseGame.gameHelpModel.detectNum > 3;
     if (isSquiggle) {
       errorText = S.of(context).iDontUnderstandPleaseClearIt;
     } else {
       if (isAllContain) {
         ///找到答案里最接近的位置
-        minIndex = findResultMinIndex(filterResult, model.gameProfile.answer);
+        minIndex = _findResultMinIndex(filterResult, model.gameProfile.answer);
 
         var isContain = isContainsAnswer(filterResult.sublist(i, j), model.gameProfile.answer);
         if (isContain) {
           errorText = S.of(context).PoorLittle;
         } else {
-          if (levelTitleModel.minErrorIndex == null) {
+          if (helpModel.minErrorIndex == null) {
             errorText = S.of(context).almostRight;
           } else {
-            if (minIndex > levelTitleModel.minErrorIndex) {
+            if (minIndex > helpModel.minErrorIndex) {
               errorText = S.of(context).furtherAwayFromTheAnswer;
             } else {
               errorText = S.of(context).almostRight;
             }
           }
-          levelTitleModel.minErrorIndex = minIndex;
+          helpModel.minErrorIndex = minIndex;
         }
       } else {
         errorText = S.of(context).HowIsThatPossible;
       }
     }
     return errorText;
-  }
-
-  static int findResultMinIndex(List result, List answer) {
-    int minIndex;
-    for (int i = 0; i < result.length; i++) {
-      if (answer.contains(result[i])) {
-        minIndex = i;
-      }
-    }
-    return minIndex;
-  }
-
-  static void restoreLightBulbCount() {
-    debugPrint("restoreLightBulbCount");
-    saveLightBulbCount(hintCountConfig);
   }
 
   static void saveLightBulbCount(int count, {int customsPass}) async {
@@ -277,5 +217,20 @@ class GameHelper {
 
   static String replaceEffect(String effect) {
     return effect.replaceAll("normal", "correct");
+  }
+
+  static int _findResultMinIndex(List result, List answer) {
+    int minIndex;
+    for (int i = 0; i < result.length; i++) {
+      if (answer.contains(result[i])) {
+        minIndex = i;
+      }
+    }
+    return minIndex;
+  }
+
+  static void _restoreLightBulbCount() {
+    debugPrint("restoreLightBulbCount");
+    saveLightBulbCount(hintCountConfig);
   }
 }

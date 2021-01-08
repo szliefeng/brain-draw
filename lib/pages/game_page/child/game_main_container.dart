@@ -16,49 +16,51 @@ class GameMainContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     var model = Provider.of<GameModel>(context, listen: false);
 
-    return Container(
-      alignment: Alignment.center,
-      margin: EdgeInsets.only(top: 90.w, bottom: min(100.0.w, MediaQuery.of(context).size.height / 7) + 10.0.w + (bottomAdHeight)),
-      child: Selector<GameModel, Tuple3>(
-          key: GameModel.gameEffectKey,
-          builder: (_, tuple, child) {
-            int customsPass = tuple.item1;
-            BaseGameBean baseBean = tuple.item3;
-            final animationEffect = baseBean?.animationEffect;
+    return SafeArea(
+      child: Container(
+        alignment: Alignment.center,
+        margin: EdgeInsets.only(top: 90.w, bottom: min(100.0.w, MediaQuery.of(context).size.height / 7) + 10.0.w + (bottomAdHeight)),
+        child: Selector<GameModel, Tuple3>(
+            key: GameModel.gameEffectKey,
+            builder: (_, tuple, child) {
+              int customsPass = tuple.item1;
+              BaseGameBean baseBean = tuple.item3;
+              final animationEffect = baseBean?.animationEffect;
 
-            final bool isErase = model.isEraseMode;
-            bool isGameStatusCorrect = tuple.item2;
+              final bool isErase = model.isEraseMode;
+              bool isGameStatusCorrect = tuple.item2;
 
-            Widget child;
+              Widget child;
 
-            if (animationEffect != null) {
-              child = GameNormalContainer(
-                key: ValueKey("${customsPass}_${baseBean.umentTag}"),
-                baseBean: baseBean,
-                isGameStatusCorrect: isGameStatusCorrect,
-                model: model,
-              );
-            } else {
-              return SizedBox.shrink();
-            }
-
-            if (isErase == true) {
-              return child;
-            }
-
-            return AnimatedSwitcher(
-              transitionBuilder: (child, transitions) {
-                return MySlideTransition(
-                  child: child,
-                  direction: AxisDirection.left,
-                  position: transitions,
+              if (animationEffect != null) {
+                child = GameNormalContainer(
+                  key: ValueKey("${customsPass}_${baseBean.umentTag}"),
+                  baseBean: baseBean,
+                  isGameStatusCorrect: isGameStatusCorrect,
+                  model: model,
                 );
-              },
-              duration: Duration(milliseconds: 250),
-              child: child,
-            );
-          },
-          selector: (_, model) => Tuple3(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBean)),
+              } else {
+                return SizedBox.shrink();
+              }
+
+              if (isErase == true) {
+                return child;
+              }
+
+              return AnimatedSwitcher(
+                transitionBuilder: (child, transitions) {
+                  return MySlideTransition(
+                    child: child,
+                    direction: AxisDirection.left,
+                    position: transitions,
+                  );
+                },
+                duration: Duration(milliseconds: 250),
+                child: child,
+              );
+            },
+            selector: (_, model) => Tuple3(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBean)),
+      ),
     );
   }
 }

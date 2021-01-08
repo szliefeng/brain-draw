@@ -1,6 +1,6 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
@@ -42,36 +42,38 @@ class _GameDrawTipWidgetState extends State<GameDrawTipWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Selector<GameDrawTipModel, DrawTipStatus>(
-      selector: (context, model) => model.drawTipStatus,
-      builder: (context, drawTipStatus, child) => AnimatedSwitcher(
-        duration: const Duration(milliseconds: 400),
-        reverseDuration: const Duration(milliseconds: 200),
-        switchInCurve: const ElasticOutCurve(0.6),
-        switchOutCurve: Curves.ease,
-        transitionBuilder: (child, anim) => ScaleTransition(
-          scale: anim,
-          child: child,
-          alignment: Alignment(-0.7, 1.0),
-        ),
-        child: drawTipStatus != DrawTipStatus.noTip
-            ? SafeArea(
-                child: Container(
-                  width: _getTipWidth(drawTipStatus),
-                  height: 60.w,
-                  alignment: Alignment(0, -0.2),
-                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(_getTipImage(drawTipStatus)))),
-                  child: Text(
-                    _getTip(drawTipStatus),
-                    style: TextStyle(
-                        fontWeight: getFontWeight(context),
-                        fontFamily: getFamilyName(context),
-                        fontSize: 15.sp,
-                        color: Colors.black),
+    return SafeArea(
+      child: Selector<GameHelpModel, DrawTipStatus>(
+        selector: (context, model) => model.drawTipStatus,
+        builder: (context, drawTipStatus, child) => AnimatedSwitcher(
+          duration: const Duration(milliseconds: 400),
+          reverseDuration: const Duration(milliseconds: 200),
+          switchInCurve: const ElasticOutCurve(0.6),
+          switchOutCurve: Curves.ease,
+          transitionBuilder: (child, anim) => ScaleTransition(
+            scale: anim,
+            child: child,
+            alignment: Alignment(-0.7, 1.0),
+          ),
+          child: drawTipStatus != DrawTipStatus.noTip
+              ? SafeArea(
+                  child: Container(
+                    width: _getTipWidth(drawTipStatus),
+                    height: 60.w,
+                    alignment: Alignment(0, -0.2),
+                    decoration: BoxDecoration(image: DecorationImage(image: AssetImage(_getTipImage(drawTipStatus)))),
+                    child: Text(
+                      _getTip(drawTipStatus),
+                      style: TextStyle(
+                          fontWeight: getFontWeight(context),
+                          fontFamily: getFamilyName(context),
+                          fontSize: 15.sp,
+                          color: Colors.black),
+                    ),
                   ),
-                ),
-              )
-            : SizedBox.shrink(),
+                )
+              : SizedBox.shrink(),
+        ),
       ),
     );
   }

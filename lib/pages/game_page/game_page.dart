@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -14,7 +15,7 @@ import 'package:bestBrain/pages/game_page/child/game_more_than_people_widget.dar
 import 'package:bestBrain/pages/game_page/game_paint_board.dart';
 import 'package:bestBrain/pages/game_page/child/game_reward_label_widget.dart';
 import 'package:bestBrain/pages/game_page/child/game_top_bar_widget.dart';
-import 'package:bestBrain/pages/game_page/level_show_dialog_helper.dart';
+import 'package:bestBrain/pages/game_page/main_line_show_helper.dart';
 import 'package:bestBrain/widgets/game_pen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -100,8 +101,8 @@ class _BrainDrawMainWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final operateWidget = SafeArea(
-      key: _globalKey,
       child: Stack(
+        key: _globalKey,
         children: <Widget>[
           Positioned(
             left: 0,
@@ -147,59 +148,12 @@ class _BrainDrawMainWidget extends StatelessWidget {
             alignment: Alignment(1.0, -0.1),
             child: GameLikeWidget(),
           ),
-          Positioned(
-            bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
-            left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,
-            child: GameDrawTipWidget(),
-          ),
-          Positioned(
-            right: 0,
-            top: 65.5.w + 55.w,
-            child: Selector<RemoteConfigModel, bool>(
-              selector: (context, model) => model.isShowLabel,
-              builder: (context, isShowLabel, child) => isShowLabel ? GameRewardLabelWidget() : SizedBox.shrink(),
-            ),
-          ),
-          Positioned(
-            bottom: 80.w + (bottomAdHeight).toDouble(),
-            right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
-            child: Selector<GameModel, Tuple2<bool, int>>(
-              builder: (_, tuple, child) => tuple.item1
-                  ? SizedBox.shrink()
-                  : GameHintChangeWidget(
-                      "-1",
-                      width: 79.w,
-                      control: tuple.item2 == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
-                    ),
-              selector: (_, model) => Tuple2(model.isEraseMode, model.baseGame.hintRecordCount),
-            ),
-          ),
-          Positioned(
-            bottom: 70.w + (bottomAdHeight).toDouble(),
-            left: 0,
-            right: 0,
-            child: Selector<GameModel, Tuple2<bool, int>>(
-              builder: (_, tuple, child) => tuple.item1
-                  ? GameHintChangeWidget(
-                      "-1",
-                      width: 79.w,
-                      speed: 0.8,
-                      control: tuple.item2 == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
-                      onDismiss: () {
-                        final model = Provider.of<GameModel>(context, listen: false);
-                        model.eraseDrawImpl().isShowTip = true;
-                      },
-                    )
-                  : SizedBox.shrink(),
-              selector: (_, model) => Tuple2(model.isEraseMode, model.baseGame.hintRecordCount),
-            ),
-          ),
         ],
       ),
     );
 
-    return Selector<GameModel, bool>(
-      selector: (context, model) => model.normalDrawImpl()?.isShowTutorial ?? false,
+    return Selector<GameHelpModel, bool>(
+      selector: (context, model) => model.isShowTutorial,
       builder: (_, isShowTutorial, child) => GamePen(
         child: Stack(
           fit: StackFit.expand,
@@ -210,7 +164,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
               builder: (context, isShow, child) => GameCongratulationsWidget(isShow),
             ),
             if (isShowTutorial) operateWidget,
-            if (isShowTutorial) Overlay(key: LevelShowDialogHelper.overlayKey),
+            if (isShowTutorial) Overlay(key: GameHelpModel.overlayKey),
             PaintBoardSelector(),
             GameHand(),
             if (!isShowTutorial) operateWidget,
@@ -221,6 +175,55 @@ class _BrainDrawMainWidget extends StatelessWidget {
             Align(
               alignment: Alignment.bottomCenter,
               child: GameNeedGuessWidget(),
+            ),
+            Positioned(
+              bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
+              left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,
+              child: GameDrawTipWidget(),
+            ),
+            Positioned(
+              bottom: 80.w + (bottomAdHeight).toDouble(),
+              right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
+              child: Selector<GameModel, Tuple2<bool, int>>(
+                builder: (_, tuple, child) => tuple.item1
+                    ? SizedBox.shrink()
+                    : GameHintChangeWidget(
+                  "-1",
+                  width: 79.w,
+                  control: tuple.item2 == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+                ),
+                selector: (_, model) => Tuple2(model.isEraseMode, model.baseGame.hintRecordCount),
+              ),
+            ),
+            Positioned(
+              bottom: 70.w + (bottomAdHeight).toDouble(),
+              left: 0,
+              right: 0,
+              child: Selector<GameModel, Tuple2<bool, int>>(
+                builder: (_, tuple, child) => tuple.item1
+                    ? GameHintChangeWidget(
+                  "-1",
+                  width: 79.w,
+                  speed: 0.8,
+                  control: tuple.item2 == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+                  onDismiss: () {
+                    final model = Provider.of<GameModel>(context, listen: false);
+                    model.eraseDrawImpl().isShowTip = true;
+                  },
+                )
+                    : SizedBox.shrink(),
+                selector: (_, model) => Tuple2(model.isEraseMode, model.baseGame.hintRecordCount),
+              ),
+            ),
+            Positioned(
+              right: 0,
+              top: 65.5.w,
+              child: Selector<RemoteConfigModel, bool>(
+                selector: (context, model) => model.isShowLabel,
+                builder: (context, isShowLabel, child) => SafeArea(
+                  child: isShowLabel ? GameRewardLabelWidget() : SizedBox.shrink(),
+                ),
+              ),
             ),
             if (TEST_DETECT)
               Align(

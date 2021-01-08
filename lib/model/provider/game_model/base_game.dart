@@ -2,7 +2,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_game_interface.dart';
 import 'package:bestBrain/model/provider/game_model/erase_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
@@ -20,7 +20,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 
 abstract class BaseGame implements BaseGameInterface {
-  GameDrawTipModel gameDrawTipModel;
+  GameHelpModel gameHelpModel;
 
   RemoteConfigModel remoteConfigModel;
 
@@ -83,7 +83,7 @@ abstract class BaseGame implements BaseGameInterface {
   @override
   void initContext(BuildContext context) {
     this.context = context;
-    this.gameDrawTipModel = Provider.of<GameDrawTipModel>(context, listen: false);
+    this.gameHelpModel = Provider.of<GameHelpModel>(context, listen: false);
     this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
     this.gameLevelTitleModel = Provider.of<GameLevelTitleModel>(context, listen: false);
     this.gameLikeModel = Provider.of<GameLikeModel>(context, listen: false);

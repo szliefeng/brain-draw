@@ -215,7 +215,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["mouth", "banana", "necklace", "canoe", "circle", 'watermelon'], "mouth", "assets/animations/mouth_normal.png", RectScope(92, 127, 176, 176), "assets/answers/mouth.png", Color(0xffF2413E),isScopeDetection: true, answerRectScope: RectScope(151, 243, 53, 29)),
   GameProfileBean(["balance beam","line"],"balance_beam","assets/animations/balance_beam_normal.png",RectScope(58, 96, 246, 246),"assets/answers/balance_beam.png",Color(0xffBA4545),isDrawPointDown: false,tfThreshold: 0.15, answerRectScope: RectScope(58, 170, 243, 49)),
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52)),
-  EraseBean("erase", "assets/erase/num_4_normal.png", 'assets/erase/num_4_mask.png', RectScope(130, 185, 14, 28)),
+  EraseBean("erase_num_4", "assets/erase/num_4_normal.png", 'assets/erase/num_4_mask.png', RectScope(130, 185, 14, 28)),
   GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true, answerRectScope: RectScope(59, 323, 110, 94)),
   GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E)),
   GameProfileBean(["matches", "popsicle", "lollipop", 'candle'], "matches", "assets/animations/matches.flr", RectScope(116, 107, 176, 176), "assets/answers/matches.png", Color(0xffFFB208),isScopeDetection: true),

@@ -2,8 +2,6 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
-import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/r.dart';
@@ -18,44 +16,37 @@ import 'package:supercharged/supercharged.dart';
 class GameLevelTitleWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector3<GameDrawAnswerModel, GameLevelTitleModel, GameDrawTipModel,
-        Tuple4<String, String, int, bool>>(
-        selector: (context, answerModel, levelTitleModel, gameDrawTipModel) => Tuple4(
-            answerModel.titleExplain,
-            levelTitleModel.currentTipText,
-            gameDrawTipModel.drawStrokeNum,
-            levelTitleModel.hideLevelTitle),
+    return Selector<GameLevelTitleModel, Tuple3<String, bool, bool>>(
+        selector: (context, levelTitleModel) =>
+            Tuple3(levelTitleModel.levelTitle, levelTitleModel.showPetTip, levelTitleModel.hideLevelTitle),
         builder: (context, tuple, child) => tuple.item1.isEmpty
             ? SizedBox.shrink()
             : AnimatedSwitcher(
-            duration: Duration(milliseconds: 350),
-            reverseDuration: Duration(milliseconds: 250),
-            switchInCurve: Curves.easeOutBack,
-            switchOutCurve: Curves.easeOut,
-            transitionBuilder: (child, animation) => ScaleTransition(
-              scale: animation,
-              child: child,
-            ),
-            child: tuple.item2.isEmpty && !tuple.item4
-                ? Container(
-              alignment: Alignment.center,
-              child: _LevelTitle(
-                tuple.item1,
-              ),
-            )
-                : SizedBox.shrink()));
+                duration: Duration(milliseconds: 350),
+                reverseDuration: Duration(milliseconds: 250),
+                switchInCurve: Curves.easeOutBack,
+                switchOutCurve: Curves.easeOut,
+                transitionBuilder: (child, animation) => ScaleTransition(
+                      scale: animation,
+                      child: child,
+                    ),
+                child: !tuple.item2 && !tuple.item3
+                    ? Container(
+                        alignment: Alignment.center,
+                        child: _LevelTitle(
+                          tuple.item1,
+                        ),
+                      )
+                    : SizedBox.shrink()));
   }
 }
 
 class GameCartoonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector3<GameLevelTitleModel, GameDrawTipModel, GlobalModel,
-            Tuple3<String, int, bool>>(
-        selector: (context, levelTitleModel, gameDrawTipModel, globalModel) => Tuple3(
-            levelTitleModel.currentTipText,
-            gameDrawTipModel.drawStrokeNum,
-            globalModel.isNotQuietCartoon),
+    return Selector2<GameLevelTitleModel, GlobalModel, Tuple2<bool, bool>>(
+        selector: (context, levelTitleModel, globalModel) =>
+            Tuple2(levelTitleModel.showPetTip, globalModel.isNotQuietCartoon),
         builder: (context, tuple, child) => AnimatedSwitcher(
             duration: Duration(milliseconds: 225),
             reverseDuration: Duration(milliseconds: 150),
@@ -65,13 +56,13 @@ class GameCartoonWidget extends StatelessWidget {
                   child: child,
                   alignment: Alignment.topLeft,
                 ),
-            child: tuple.item1.isEmpty || !tuple.item3
+            child: !tuple.item1 || !tuple.item2
                 ? SizedBox.shrink()
                 : Container(
                     alignment: Alignment.topLeft,
                     key: ValueKey("$tuple"),
                     child: _CartoonMessage(
-                      tuple.item1,
+                      Provider.of<GameLevelTitleModel>(context, listen: false).currentTipText,
                     ),
                   )));
   }

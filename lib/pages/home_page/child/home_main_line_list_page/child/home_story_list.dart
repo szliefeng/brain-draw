@@ -172,7 +172,7 @@ class _StoryItemStatus extends StatelessWidget {
         children: [
           ColorFiltered(
               colorFilter: ColorFilter.mode(Colors.grey, status ? BlendMode.dst : BlendMode.saturation),
-              child: MaterialView(GameHelper.getGameProfileBean(model.getScheduleAnimation(index)), false)),
+              child: MaterialView(model.getScheduleAnimation(index), false)),
           Visibility(
             visible: !status,
             child: Align(

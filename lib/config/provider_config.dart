@@ -6,7 +6,7 @@ import 'package:bestBrain/model/provider/detective_anim_model.dart';
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
-import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
@@ -22,7 +22,7 @@ import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
-import 'package:bestBrain/model/provider/paint_board_model.dart';
+import 'package:bestBrain/model/provider/game_model/paint_board_model.dart';
 import 'package:bestBrain/model/provider/pay_model.dart';
 import 'package:bestBrain/model/provider/people_choose_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -95,7 +95,7 @@ class ProviderConfig {
   getGame({Widget child, int level, int gameMode, int startGameMode}) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => GameDrawTipModel()),
+        ChangeNotifierProvider(create: (_) => GameHelpModel()),
         ChangeNotifierProvider(create: (_) => GameDrawAnswerModel()),
         ChangeNotifierProvider(create: (_) => GameTestModeModel()),
         ChangeNotifierProvider(create: (_) => PaintBoardModel()),

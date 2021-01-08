@@ -63,11 +63,15 @@ class _ErasePaintState extends State<ErasePaint> {
                 _penModel.logic.eraseMode();
 
                 model.onPointDown(event);
-                _penModel.logic.updateOffset(event.localPosition);
+                if (!_gameModel.baseGame.isCorrect) {
+                  _penModel.logic.updateOffset(event.localPosition);
+                }
               },
               onPointerMove: (event) {
                 model.onPointMove(event);
+                if (!_gameModel.baseGame.isCorrect) {
                 _penModel.logic.updateOffset(event.localPosition);
+                }
               },
               onPointerUp: (event) async {
                 _penModel.logic.hide();

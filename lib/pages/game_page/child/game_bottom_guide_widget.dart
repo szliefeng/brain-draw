@@ -5,7 +5,7 @@ import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
-import 'package:bestBrain/model/provider/game_model/game_draw_tip_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/r.dart';
@@ -160,7 +160,7 @@ class GameNeedGuessWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector2<GameModel, GameDrawTipModel, bool>(
+      child: Selector2<GameModel, GameHelpModel, bool>(
         builder: (_, isShow, child) => Visibility(
             visible: isShow,
             child: child,
@@ -210,7 +210,7 @@ class __NeedGuessTipState extends State<_NeedGuessTip> {
 
       if(time >= 8) {
         _timer?.cancel();
-        Provider.of<GameDrawTipModel>(context, listen: false).hideNeedGuess(onHide: (){
+        Provider.of<GameHelpModel>(context, listen: false).hideNeedGuess(onHide: (){
           Provider.of<GameLevelTitleModel>(context, listen: false).resetHideLevelTitle(isRefresh: true);
         });
       }
@@ -249,7 +249,7 @@ class __NeedGuessTipState extends State<_NeedGuessTip> {
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
             onTap: () {
-              Provider.of<GameDrawTipModel>(context, listen: false).hideNeedGuess(onHide: () {
+              Provider.of<GameHelpModel>(context, listen: false).hideNeedGuess(onHide: () {
                 Provider.of<GameLevelTitleModel>(context, listen: false).resetHideLevelTitle(isRefresh: true);
               });
             },

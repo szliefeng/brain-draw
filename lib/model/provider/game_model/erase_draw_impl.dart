@@ -15,6 +15,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
+import 'package:bestBrain/pages/game_page/main_line_show_helper.dart';
 import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
@@ -37,12 +38,13 @@ class EraseDrawImpl extends BaseGame {
 
   EraseBean get eraseBean => baseBean as EraseBean;
 
-  bool _isShowTip = false;
+  ///是否显示提示按钮
+  bool _isShowTipBtn = false;
 
-  bool get isShowTip => _isShowTip;
+  bool get isShowTip => _isShowTipBtn;
 
   set isShowTip(bool isShow) {
-    this._isShowTip = isShow;
+    this._isShowTipBtn = isShow;
     model.refresh();
   }
 
@@ -62,7 +64,7 @@ class EraseDrawImpl extends BaseGame {
 
   @override
   void loadGameResources() async {
-    baseBean = gameNormalList[level];
+    baseBean = RandomLevelList.getInstance().getGameBean(level, remoteConfigModel);
 
     if (baseBean is GameProfileBean) {
       model.switchBaseGame(normalMode, level);
@@ -75,14 +77,15 @@ class EraseDrawImpl extends BaseGame {
     var sp = await SpUtil.instance;
     var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     hintCount = eraseTipCount;
-    _isShowTip = false;
+    _isShowTipBtn = false;
 
     isNewLevel = level >= custom;
     umentTag = eraseBean.umentTag;
 
-    gameLevelTitleModel.initTitleData();
     gameLikeModel.hasLike(umentTag);
-
+    gameLevelTitleModel.loadLevelTitle(umentTag, context);
+    MainLineShowHelper.startMainLineShow(model, timer);
+    
     //事件
     FlutterUmplus.startLevel("${umentTag}");
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
@@ -113,7 +116,7 @@ class EraseDrawImpl extends BaseGame {
         //是否成功看完激励广告。
         var isReward = await showPromptDialog(context, gameMode);
         if (isReward) {
-          _isShowTip = true;
+          _isShowTipBtn = true;
           hintSuccess();
         }
         return true;
@@ -124,21 +127,16 @@ class EraseDrawImpl extends BaseGame {
   @override
   void answerCorrect() async {
     gameStatus = GameStatus.correct;
+    gameLevelTitleModel.clearLevelTitle();
     model.refresh();
 
-    // LevelShowDialogHelper.level10showRatingDialog(level);
-    // await _showNotification();
-
-    await GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);
-    BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
-    analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
-    RandomLevelList.getInstance().addRecord(true, isNewLevel);
+    MainLineShowHelper.showRating(level);
+    endGame();
   }
 
   @override
   void nextLevel() async {
     super.nextLevel();
-    debugPrint('nextLevel');
     level++;
 
     if (isAllPassCustoms) {
@@ -151,12 +149,22 @@ class EraseDrawImpl extends BaseGame {
     if (!isShow) {
       //恢复默认配置，并且加载下一关的数据
       hintCount = eraseTipCount;
-      _isShowTip = false;
+      _isShowTipBtn = false;
       gameStatus = GameStatus.normal;
 
       loadGameResources();
       model.refresh();
     }
+  }
+  
+  @override
+  void endGame() async {
+    super.endGame();
+    await MainLineShowHelper.showNotification(petModel, lockModeModel, model);
+    await GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);
+    BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
+    analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
+    RandomLevelList.getInstance().addRecord(true, isNewLevel);
   }
 
   @override

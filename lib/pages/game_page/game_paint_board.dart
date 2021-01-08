@@ -9,7 +9,7 @@ import 'package:supercharged/supercharged.dart';
 
 import 'package:provider/provider.dart';
 
-import 'package:bestBrain/model/provider/paint_board_model.dart';
+import 'package:bestBrain/model/provider/game_model/paint_board_model.dart';
 import 'package:simple_animations/simple_animations.dart';
 
 class PaintBoardSelector extends StatelessWidget {
@@ -93,12 +93,12 @@ class _AnswerImage extends StatelessWidget {
       builder: (_, device, child) => Consumer<GameDrawAnswerModel>(builder: (context, model, child) {
         final paint = RepaintBoundary(
           child: CustomPaint(
-            key: model.paintKey,
+            key: GameDrawAnswerModel.paintKey,
             painter: _AnswerImagePaint(model, gameModel),
           ),
         );
 
-        if (gameModel.normalDrawImpl()?.isShowTutorial ?? false) {
+        if (gameModel.baseGame.gameHelpModel.isShowTutorial) {
           return paint;
         }
 
