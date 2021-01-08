@@ -1,6 +1,7 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
+import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:flutter/material.dart';
 
@@ -32,9 +33,11 @@ class EraseIdentifyModel with ChangeNotifier {
 
     var image = await getEraseImage();
 
+    final size = GameModel.gameEffectKey.currentContext.size;
+
     var drawPixes = await ImageUtils.getPixes(image);
-    var ratio =
-        await _getRatio(_gameModel.eraseBean.originPixes, drawPixes, RectScope.toRect(_gameModel.eraseBean.scope));
+    var ratio = await _getRatio(_gameModel.eraseBean.originPixes, drawPixes,
+        RectScope.toRect(_gameModel.eraseBean.scope * (size.width / GameHelper.materialWidth)));
     debugPrint('ratio --> $ratio');
     return ratio.item1 > 0.8 && ratio.item2 < 0.3;
   }

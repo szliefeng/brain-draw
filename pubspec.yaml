@@ -437,6 +437,7 @@ flutter:
     - assets/pet/
     - assets/people/
     - assets/correct_answer/
+    - assets/erase/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
