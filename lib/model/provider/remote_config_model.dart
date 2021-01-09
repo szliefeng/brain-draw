@@ -90,7 +90,7 @@ class RemoteConfigModel extends ChangeNotifier {
       "title_tip_mode": 2,
       "reward_level_list": "",
       "level_rewarded_num": 1,
-      "show_interstitial_after_level": 8,
+      "show_interstitial_after_level": 10,
       "quiet_cartoon": true,
       "tip_to_signin_page": true,
       "time_later_hide_level_title": 8,

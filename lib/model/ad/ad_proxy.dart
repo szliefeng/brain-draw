@@ -18,7 +18,7 @@ Future<bool> showInterstitial(BuildContext context, String adPosition) async {
   //关卡等级满足条件才显示插屏
   var sp = await SpUtil.instance;
   var currentLevel = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-  var showAdLevel = Provider.of<RemoteConfigModel>(context, listen: false).showInterstitialAfterLevel - 1;
+  var showAdLevel = Provider.of<RemoteConfigModel>(context, listen: false).showInterstitialAfterLevel;
   if (currentLevel < showAdLevel) return false;
 
   Completer<bool> completer = Completer();
