@@ -71,4 +71,12 @@ class GlobalLogic {
     _model.petComplete = isComplete;
     _model.refresh();
   }
+
+  void addInterstitialLevelCount(int limit) async {
+    var sp = await SpUtil.instance;
+    var level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+    if (level > limit) {
+      _model.interstitialLevelCount ++;
+    }
+  }
 }

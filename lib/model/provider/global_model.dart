@@ -1,8 +1,6 @@
 import 'package:bestBrain/model/logic/global_logic.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 class GlobalModel with ChangeNotifier {
   BuildContext context;
@@ -33,6 +31,8 @@ class GlobalModel with ChangeNotifier {
 
   ///当前正在玩的游戏模式
   int curPlayGameMode = normalMode;
+
+  int interstitialLevelCount = 0;
 
   GlobalModel() {
     logic = GlobalLogic(this);

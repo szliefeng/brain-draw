@@ -10,6 +10,7 @@ import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/pet_rewared_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/story_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_pen_model.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
@@ -130,6 +131,7 @@ abstract class BaseGame implements BaseGameInterface {
     FlutterUmplus.finishLevel(umentTag);
     StatisticalOneDayUtils.instance.addPassLevelCount();
     remoteConfigModel.cancel();
+    Provider.of<GlobalModel>(context, listen: false).logic.addInterstitialLevelCount(remoteConfigModel.showInterstitialAfterLevel);
   }
 
 }

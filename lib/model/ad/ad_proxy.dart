@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/logic/admob_logic.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
@@ -21,11 +22,20 @@ Future<bool> showInterstitial(BuildContext context, String adPosition) async {
   var showAdLevel = Provider.of<RemoteConfigModel>(context, listen: false).showInterstitialAfterLevel;
   if (currentLevel < showAdLevel) return false;
 
+  var globalModel = Provider.of<GlobalModel>(context, listen: false);
+  if (globalModel.interstitialLevelCount < 3) {
+    debugPrint('globalModel.interstitialLevelCount');
+    return false;
+  }
+
   Completer<bool> completer = Completer();
 
   Provider.of<AdMobModel>(context, listen: false).logic.showInterstitialComposeAd(
         callback: InterstitialCallback(adPosition,
-          onNext: () => completer.complete(true),
+          onNext: () {
+            globalModel.interstitialLevelCount = 0;
+            completer.complete(true);
+          },
           onNoAd: () => completer.complete(false),
           onRepeat: () {
             debugPrint('InterstitialCallback  onRepeat');
