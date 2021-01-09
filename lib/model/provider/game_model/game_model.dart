@@ -63,7 +63,7 @@ class GameModel with ChangeNotifier {
     return null;
   }
 
-  GameModel(this.context, {int selectLevel, int gameMode, int startGameMode}) {
+  GameModel(this.context, {int selectLevel, int gameMode}) {
     switchBaseGame(gameMode, selectLevel);
   }
 

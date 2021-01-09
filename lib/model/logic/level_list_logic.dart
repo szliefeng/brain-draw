@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
@@ -10,7 +9,6 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
-import 'package:dio/dio.dart';
 import 'package:provider/provider.dart';
 
 class LevelListLogic {
@@ -49,7 +47,7 @@ class LevelListLogic {
 
         umengEvent(name: "play_game_mode", map: {"normal": "normal", "type": "Home"});
 
-        PageConfig.instance.startGamePage(_model.context, selectLevel: index, gameMode: gameMode, startGameMode: normalMode);
+        PageConfig.instance.startGamePage(_model.context, selectLevel: index, gameMode: gameMode);
       }
     }
   }

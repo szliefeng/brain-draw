@@ -33,7 +33,6 @@ var gameHandler = Handler(
     child: GamePage(),
     level: int.tryParse(params['level']?.first),
     gameMode: int.tryParse(params['gameMode']?.first),
-    startGameMode: int.tryParse(params['startGameMode']?.first),
   ),
 );
 

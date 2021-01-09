@@ -34,11 +34,10 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.home}', replace: replace);
   }
 
-  Future startGamePage(BuildContext context, {int selectLevel, int startGameMode, int gameMode = normalMode, bool replace = false}) {
-    startGameMode ??= gameMode;
+  Future startGamePage(BuildContext context, {int selectLevel, int gameMode = normalMode, bool replace = false}) {
     return Application.router.navigateTo(
       context,
-      '${Routes.game}?level=${Uri.encodeComponent('$selectLevel')}&&startGameMode=$startGameMode&&gameMode=${Uri.encodeComponent('$gameMode')}',
+      '${Routes.game}?level=${Uri.encodeComponent('$selectLevel')}&&gameMode=${Uri.encodeComponent('$gameMode')}',
       replace: replace,
     );
   }
