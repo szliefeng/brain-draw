@@ -1,6 +1,5 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
@@ -11,6 +10,7 @@ import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/mark_tag.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/story_helper.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
@@ -27,8 +27,7 @@ class HomeStoryList extends StatefulWidget {
   _HomeStoryListState createState() => _HomeStoryListState();
 }
 
-class _HomeStoryListState extends State<HomeStoryList>
-    with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
+class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObserverMixin {
   ScrollController _controller;
   StoryListModel _model;
 
@@ -57,48 +56,26 @@ class _HomeStoryListState extends State<HomeStoryList>
   @override
   Widget build(BuildContext context) {
     return Consumer<StoryListModel>(
-        builder: (context, model, child) => Container(
-              width: 360.tws_1_5,
-              child: NotificationListener<ScrollNotification>(
-                onNotification: (scrollNotification) {
-                  if (scrollNotification.runtimeType == ScrollUpdateNotification) {
-                    var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
-                    if (delta < 0 && delta.abs() > 1) {
-                      Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
-                    } else if (delta > 0 && delta.abs() > 1) {
-                      Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(true);
-                    }
-                  } else if (scrollNotification.runtimeType == OverscrollNotification) {
-                    var overscroll = (scrollNotification as OverscrollNotification).overscroll;
-                    if (overscroll < 0 && overscroll.abs() > 1) {
-                      Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
-                    }
-                  }
-                  return true;
+      builder: (context, model, child) => Container(
+        width: 360.tws_1_5,
+        child: OverScroll(
+          child: ListView.builder(
+            itemCount: gameStoryList.length,
+            physics: ClampingScrollPhysics(),
+            controller: _controller,
+            padding: EdgeInsets.only(left: 29.w, right: 29.w, bottom: 80.w),
+            itemBuilder: (context, index) => InkWell(
+                splashColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                onTap: () {
+                  Provider.of<StoryListModel>(context, listen: false).clickStoryItem(index);
                 },
-                child: OverScroll(
-                  child: ListView.builder(
-                    itemCount: gameStoryList.length,
-                    physics: ClampingScrollPhysics(),
-                    controller: _controller,
-                    padding: EdgeInsets.only(left: 29.w, right: 29.w, bottom: 30.w),
-                    itemBuilder: (context, index) => InkWell(
-                        splashColor: Colors.transparent,
-                        highlightColor: Colors.transparent,
-                        onTap: () {
-                          Provider.of<StoryListModel>(context, listen: false).clickStoryItem(index);
-                        },
-                        child: index == 0
-                            ? StoryItem(index, key: Provider.of<HomeModel>(context, listen: false).currentStoryKey)
-                            : StoryItem(index)),
-                  ),
-                ),
-              ),
-            ));
+                child: index == 0 ? StoryItem(index, key: Provider.of<HomeModel>(context, listen: false).currentStoryKey) : StoryItem(index)),
+          ),
+        ),
+      ),
+    );
   }
-
-  @override
-  bool get wantKeepAlive => true;
 }
 
 const String _storyPath =
@@ -210,9 +187,7 @@ class _StoryItemStatus extends StatelessWidget {
       selector: (_, model) => model.lockModeMap[lockKey].status,
       builder: (_, status, child) => Stack(
         children: [
-          ColorFiltered(
-              colorFilter: ColorFilter.mode(Colors.grey, status ? BlendMode.dst : BlendMode.saturation),
-              child: MaterialView(model.getScheduleAnimation(index), false)),
+          ColorFiltered(colorFilter: ColorFilter.mode(Colors.grey, status ? BlendMode.dst : BlendMode.saturation), child: MaterialView(model.getScheduleAnimation(index), false)),
           Visibility(
             visible: !status,
             child: Align(

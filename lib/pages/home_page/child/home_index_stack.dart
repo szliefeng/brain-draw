@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'home_detective_page/home_detective_page.dart';
 import 'home_main_line_list_page/main_line_list_page.dart';
 import 'home_pet_page/home_pet_page.dart';
+import 'home_story_list_page/home_story_list_page.dart';
 
 class HomeIndexStack extends StatelessWidget {
   @override
@@ -15,6 +16,7 @@ class HomeIndexStack extends StatelessWidget {
         children: <Widget>[
           HomePetPage(),
           HomeMainLineListPage(),
+          HomeStoryListPage(),
           HomeDetectivePage(),
         ],
       ),

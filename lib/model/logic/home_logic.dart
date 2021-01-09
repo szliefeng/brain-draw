@@ -63,13 +63,11 @@ class HomeLogic {
           break;
         case EVENT_HOME_MAIN_LINE:
           _model.page = PAGE_MAIN_LINE;
-          _model.homeMainLineListModel.logic.updatePage(0);
           _exitPetEdit();
           _model.refresh();
           break;
         case EVENT_HOME_MAIN_LINE_STORY:
-          _model.page = PAGE_MAIN_LINE;
-          _model.homeMainLineListModel.logic.updatePage(1);
+          _model.page = PAGE_STORY;
           if (event.data != null) _model.storyListModel.scrollToIndex(event.data);
           _exitPetEdit();
           _model.refresh();
@@ -351,7 +349,7 @@ class HomeLogic {
     ], clickTarget: (target) async {
       // if(target.identify == 1) onChangePage(PAGE_MAIN_LINE);
       if (target.identify == 2) {
-        _model.homeMainLineListModel.logic.updatePage(1);
+        onChangePage(PAGE_STORY);
       }
       if (target.identify == 3) {
         var gameStart = await TranslationHelper.translationTitle(_model.context, gameStoryList[0].startTitle);
@@ -370,15 +368,33 @@ class HomeLogic {
     return completer.future;
   }
 
+  void onLockStory(){
+    if(!_model.showTabStoryTip){
+      _model.showTabStoryTip = true;
+      _model.refresh();
+    }
+
+    _model.tabDetectiveTipController?.reset();
+    _model.tabStoryTipController?.forward();
+
+    _delayCancelTip();
+  }
+
   void onLockDetective() {
     if (!_model.showTabDetectiveTip) {
       _model.showTabDetectiveTip = true;
       _model.refresh();
     }
 
+    _model.tabStoryTipController?.reset();
     _model.tabDetectiveTipController?.forward();
 
     _delayCancelTip();
+  }
+
+  void hideTabStoryTip() {
+    _model.showTabStoryTip = false;
+    _model.refresh();
   }
 
   void hideTabDetectiveTip() {
@@ -389,6 +405,7 @@ class HomeLogic {
   void _delayCancelTip() {
     _tabTipTimer?.cancel();
     _tabTipTimer = Timer(const Duration(seconds: 3), () {
+      _model.tabStoryTipController?.reverse();
       _model.tabDetectiveTipController?.reverse();
     });
   }
