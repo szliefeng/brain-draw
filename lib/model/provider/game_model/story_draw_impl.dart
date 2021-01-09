@@ -6,6 +6,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
+import 'package:bestBrain/utils/story_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 
@@ -64,12 +65,6 @@ class StoryDrawImpl extends BaseDrawGame {
       model.refresh();
 
       BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
-
-      if (storySchedule >= gameStory.profileList.length) {
-        ///最后一关
-        storyProvider.addMaterial(gameStory.title, 0, hintCountConfig);
-        _saveCustomsPass(level);
-      }
     });
   }
 
@@ -90,13 +85,20 @@ class StoryDrawImpl extends BaseDrawGame {
   void nextLevel() async {
     super.nextLevel();
     if (isAllPassCustoms) {
-      ///最后一关
-      storyProvider.addMaterial(gameStory.title, 0, hintCountConfig);
-      _saveCustomsPass(level);
-
       var gameEnd = await TranslationHelper.translationTitle(context, gameStory.endTitle);
-      showTransitionAnim(context, [gameEnd], () {
-        PageConfig.instance.startStoryEndPage(context, level, replace: true);
+      showTransitionAnim(context, [gameEnd], () async {
+        if (gameStory.isStoryOver) {
+          //故事已完结,判断是否看过结尾
+          final isFinish = await StoryHelper.isFinishAllStory(gameStory.title);
+          if (isFinish) {
+            PageConfig.instance.startStoryEndPage(context, level, page: 4);
+          } else {
+            PageConfig.instance.startStoryEndPage(context, level, page: 3);
+          }
+        } else {
+          //故事未完结，有续集
+          PageConfig.instance.startStoryEndPage(context, level, page: 1, replace: true);
+        }
       });
       return;
     }
@@ -117,15 +119,6 @@ class StoryDrawImpl extends BaseDrawGame {
   @override
   void saveHintRecord(int hintRecord) {
     storyProvider.addMaterial(gameStory.title, storySchedule, hintRecord);
-  }
-
-  void _saveCustomsPass(int pass) async {
-    var sp = await SpUtil.instance;
-    var defaultPasss = sp.get(SharedPreferencesKeys.storyCustomsPass) ?? 0;
-
-    if (pass == defaultPasss) {
-      sp.putInt(SharedPreferencesKeys.storyCustomsPass, pass + 1);
-    }
   }
 
   Future _saveMaximum() async {

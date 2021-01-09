@@ -7,6 +7,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/story_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
@@ -42,28 +43,37 @@ class StoryListModel extends ChangeNotifier {
 
   GameProfileBean getScheduleAnimation(int index) {
     var story = gameStoryList[index];
-
-    if (_storyList == null) {
-      return story.profileList[0];
+    var schedule = getSchedule(index);
+    if (schedule >= story.profileList.length) {
+      schedule = story.profileList.length - 1;
     }
+    return story.profileList[schedule];
+  }
+
+  int getSchedule(int index) {
+    if (_storyList == null) {
+      return 0;
+    }
+    var story = gameStoryList[index];
 
     var firstWhere = _storyList.firstWhere((element) => element.title == story.title, orElse: () => null);
     if (firstWhere == null) {
-      return story.profileList[0];
+      return 0;
     } else {
-      return story.profileList[firstWhere.schedule];
+      return firstWhere.schedule;
     }
   }
 
   void clickStoryItem(int index) async {
     FeedbackUtil.click();
-
     umengEvent(name: "story_list_click_index", label: "${gameStoryList[index].title}");
 
-    var lockModeModel = Provider.of<LockModeModel>(_context,listen: false);
-    if(lockModeModel.lockModeMap[gameStoryList[index].title].level < _customPass + 1) {
-      var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title,
-          orElse: () => null);
+    var storyBean = gameStoryList[index];
+    StoryHelper.updateSequelCode(storyBean.levelVersionCode, storyBean.title);
+
+    var lockModeModel = Provider.of<LockModeModel>(_context, listen: false);
+    if (lockModeModel.lockModeMap[storyBean.title].level < _customPass + 1) {
+      var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title, orElse: () => null);
       if (firstWhere == null || firstWhere.schedule == 0) {
         var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle);
 
@@ -71,6 +81,20 @@ class StoryListModel extends ChangeNotifier {
           umengEvent(name: "play_game_mode", map: {"normal": "story", "type": "Home"});
           PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
         });
+      } else if (firstWhere.schedule >= storyBean.profileList.length) {
+        //表示当前已完成所有关卡
+        if (storyBean.isStoryOver) {
+          //故事已完结,判断是否看过结尾
+          final isFinish = await StoryHelper.isFinishAllStory(storyBean.title);
+          if (isFinish) {
+            PageConfig.instance.startStoryEndPage(_context, index, page: 4, replace: false);
+          } else {
+            PageConfig.instance.startStoryEndPage(_context, index, page: 3, replace: false);
+          }
+        } else {
+          //故事未完结，有续集
+          PageConfig.instance.startStoryEndPage(_context, index, page: 2, replace: false);
+        }
       } else {
         umengEvent(name: "play_game_mode", map: {"normal": "story", "type": "Home"});
         PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);

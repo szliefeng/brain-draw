@@ -233,6 +233,8 @@ class R {
   static final String assetsImagesImgDetectiveSuccessBg = 'assets/images/img_detective_success_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_top_bar_princess_progress.png)
   static final String assetsImagesGameTopBarPrincessProgress = 'assets/images/game_top_bar_princess_progress.png';
+  /// ![](http://127.0.0.1:1060/assets/images/story_end_watch_video.png)
+  static final String assetsImagesStoryEndWatchVideo = 'assets/images/story_end_watch_video.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_edit_lock.png)
   static final String assetsImagesIcPetEditLock = 'assets/images/ic_pet_edit_lock.png';
   /// ![](http://127.0.0.1:1060/assets/images/scene_choose_people.png)
@@ -269,6 +271,8 @@ class R {
   static final String assetsImagesScene19 = 'assets/images/scene_19.png';
   /// ![](http://127.0.0.1:1060/assets/images/scene_18.png)
   static final String assetsImagesScene18 = 'assets/images/scene_18.png';
+  /// ![](http://127.0.0.1:1060/assets/images/story_end_return.png)
+  static final String assetsImagesStoryEndReturn = 'assets/images/story_end_return.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_detective_bg.png)
   static final String assetsImagesHomeDetectiveBg = 'assets/images/home_detective_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_ad_bg.png)
@@ -307,6 +311,8 @@ class R {
   static final String assetsImagesPassAllOk = 'assets/images/pass_all_ok.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_vibration.png)
   static final String assetsImagesSettingVibration = 'assets/images/setting_vibration.png';
+  /// ![](http://127.0.0.1:1060/assets/images/story_all_past.png)
+  static final String assetsImagesStoryAllPast = 'assets/images/story_all_past.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_equipment_bg.png)
   static final String assetsImagesBrushEquipmentBg = 'assets/images/brush_equipment_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/reawrd_label_tv.png)

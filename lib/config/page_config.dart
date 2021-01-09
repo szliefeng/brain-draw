@@ -86,8 +86,8 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.test}');
   }
 
-  Future startStoryEndPage(BuildContext context, int index, {bool replace = true}) {
-    return Application.router.navigateTo(context, '${Routes.storyEnd}?index=${Uri.encodeComponent('$index')}', replace: replace);
+  Future startStoryEndPage(BuildContext context, int index, {int page = 1, bool replace = true}) {
+    return Application.router.navigateTo(context, '${Routes.storyEnd}?index=${Uri.encodeComponent('$index')}&&page=${Uri.encodeComponent('$page')}', replace: replace);
   }
 
   Future startBrushListPage(BuildContext context) {

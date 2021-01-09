@@ -120,23 +120,24 @@ class GameStoryBean{
 
   final String endTitle;
 
-  bool isStoryOver;
+  final bool isStoryOver;
 
   final String progressImage;
 
-  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver, this.progressImage});
+  final int levelVersionCode;
+
+  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver, this.progressImage, this.levelVersionCode = 0});
 }
 
 const String christmasName = 'christmas';
 
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
-  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end",isStoryOver: false, progressImage: 'assets/images/game_top_bar_princess_progress.png',
+  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end",isStoryOver: true, progressImage: 'assets/images/game_top_bar_princess_progress.png',
       profileList: [
         GameProfileBean(["sword",],"princess_sword","assets/story/princess_sword_normal.png",RectScope(0, 132, 254, 254),"assets/story/princess_sword.png",Color(0xffDAF9FF),rangeTextColor: Colors.black),
         GameProfileBean(["bridge",],"princess_bridge","assets/story/princess_bridge_normal.png",RectScope(104, 115, 254, 254),"assets/story/princess_bridge.png",Color(0xffA17F55)),
         GameProfileBean(["cannon",],"princess_cannon","assets/story/princess_cannon_normal.png",RectScope(66, 215, 176, 176),"assets/story/princess_cannon.png",Color(0xff4E5061)),
         GameProfileBean(["ladder",],"princess_ladder","assets/story/princess_ladder_normal.png",RectScope(104, 151, 254, 254),"assets/story/princess_ladder.png",Color(0xffCC9C62)),
-
         GameProfileBean(["bow", 'harp', 'triangle',"leaf"],"princess_bow","assets/story/princess_bow_normal.png",RectScope(134, 142, 176, 176),"assets/story/princess_bow.png",Color(0xff976B56),tfResultCount: 15,tfThreshold: 0.001),
         GameProfileBean(["horse",],"princess_horse","assets/story/princess_horse_normal.png",RectScope(71, 136, 254, 254),"assets/story/princess_horse.png",Color(0xffA1654C)),
         GameProfileBean(["rabbit",],"princess_rabbit","assets/story/princess_rabbit_normal.png",RectScope(44, 224, 176, 176),"assets/story/princess_rabbit.png",Color(0xffFFFEEC),rangeTextColor: Colors.black),

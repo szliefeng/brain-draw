@@ -5,9 +5,12 @@ import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/game_page/child/game_story_progress.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/mark_tag.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/story_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
@@ -17,13 +20,15 @@ import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
+import 'package:tuple/tuple.dart';
 
 class HomeStoryList extends StatefulWidget {
   @override
   _HomeStoryListState createState() => _HomeStoryListState();
 }
 
-class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
+class _HomeStoryListState extends State<HomeStoryList>
+    with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
   ScrollController _controller;
   StoryListModel _model;
 
@@ -104,11 +109,20 @@ class StoryItem extends StatelessWidget {
 
   const StoryItem(this.index, {Key key}) : super(key: key);
 
+  Future<Tuple2<bool, bool>>_getStoryConfig(int index) async {
+    var storyBean = gameStoryList[index];
+
+    var isAll = await StoryHelper.isFinishAllStory(storyBean.title);
+    var isUpdate = await StoryHelper.isUpdateSequel(storyBean.levelVersionCode, storyBean.title);
+    return Tuple2(isAll, isUpdate);
+  }
+
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<StoryListModel>(context, listen: false);
+    final model = Provider.of<StoryListModel>(context, listen: false);
+    final lockModel = Provider.of<LockModeModel>(context, listen: false);
 
-    if(gameStoryList[index].title == christmasName) return SizedBox.shrink();
+    if (gameStoryList[index].title == christmasName) return SizedBox.shrink();
 
     return Padding(
       padding: EdgeInsets.only(top: 25.tws_1_5, bottom: 25.tws_1_5),
@@ -126,7 +140,11 @@ class StoryItem extends StatelessWidget {
                   color: Color(0xffefefef),
                   clipBehavior: Clip.antiAlias,
                   shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4.tws_1_5),
-                  child : _StoryItemStatus(lockKey: gameStoryList[index].title, model: model, index: index,),
+                  child: _StoryItemStatus(
+                    lockKey: gameStoryList[index].title,
+                    model: model,
+                    index: index,
+                  ),
                 ),
               ),
             ),
@@ -140,14 +158,36 @@ class StoryItem extends StatelessWidget {
                   future: TranslationHelper.translationTitle(context, gameStoryList[index].title),
                   initialData: "",
                   builder: (context, builder) => StrokeTextWidget(
-                    text: builder.hasData ? builder.data : "",
-                    fontSize: 18.sp_1_5,
-                    secondColor: Color(0xffFFCB20),
-                    strokeWidth: 3.tws_1_5
-                  ),
+                      text: builder.hasData ? builder.data : "",
+                      fontSize: 18.sp_1_5,
+                      secondColor: Color(0xffFFCB20),
+                      strokeWidth: 3.tws_1_5),
                 ),
               ),
             ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: FutureBuilder<Tuple2<bool, bool>>(
+                future: _getStoryConfig(index),
+                initialData: null,
+                builder: (_, snap) {
+                  final data = snap.data;
+
+                  if (data == null || !lockModel.lockModeMap[gameStoryList[index].title].status) {
+                    return SizedBox.shrink();
+                  }
+                  if (data.item1) {
+                    return _AllPassed();
+                  }
+
+                  return _BottomProgress(
+                    schedule: model.getSchedule(index),
+                    gameStoryBean: gameStoryList[index],
+                    isUpdate: data.item2,
+                  );
+                },
+              ),
+            )
           ],
         ),
       ),
@@ -157,16 +197,16 @@ class StoryItem extends StatelessWidget {
 
 class _StoryItemStatus extends StatelessWidget {
   final String lockKey;
-  
+
   final StoryListModel model;
-  
+
   final int index;
 
-  _StoryItemStatus({@required this.lockKey,this.model,this.index});
+  _StoryItemStatus({@required this.lockKey, this.model, this.index});
 
   @override
   Widget build(BuildContext context) {
-    return Selector<LockModeModel,bool>(
+    return Selector<LockModeModel, bool>(
       selector: (_, model) => model.lockModeMap[lockKey].status,
       builder: (_, status, child) => Stack(
         children: [
@@ -180,10 +220,14 @@ class _StoryItemStatus extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Image.asset(R.assetsImagesStoryListLock,width: 65.tws_1_5, height: 78.tws_1_5,),
+                  Image.asset(
+                    R.assetsImagesStoryListLock,
+                    width: 65.tws_1_5,
+                    height: 78.tws_1_5,
+                  ),
                   SizedBox(height: 10.w),
                   StrokeTextWidget(
-                    text: S.of(context).levelUnlocked(Provider.of<LockModeModel>(context,listen: false).lockModeMap[lockKey].level),
+                    text: S.of(context).levelUnlocked(Provider.of<LockModeModel>(context, listen: false).lockModeMap[lockKey].level),
                     fontSize: 18.sp_1_5,
                     fontWeight: FontWeight.w900,
                     fontFamily: "",
@@ -198,5 +242,82 @@ class _StoryItemStatus extends StatelessWidget {
   }
 }
 
+class _BottomProgress extends StatefulWidget {
+  const _BottomProgress({this.schedule, this.gameStoryBean, this.isUpdate = false});
 
+  final int schedule;
+
+  final GameStoryBean gameStoryBean;
+
+  final bool isUpdate;
+
+  @override
+  __BottomProgressState createState() => __BottomProgressState();
+}
+
+class __BottomProgressState extends State<_BottomProgress> {
+  double _width = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      setState(() {});
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Transform.translate(
+      offset: Offset(0.0, 6.w),
+      child: Container(
+        height: 66.w,
+        margin: EdgeInsets.symmetric(horizontal: 60.w),
+        child: Stack(
+          children: [
+            GameStoryProgress(
+                schedule: widget.schedule,
+                gameStoryBean: widget.gameStoryBean,
+                isAnimation: false,
+                onSchedule: (width) {
+                  _width = width;
+                }),
+            Visibility(
+              visible: widget.isUpdate,
+              child: Positioned(
+                top: 0,
+                left: _width + 24.w,
+                child: Transform.translate(
+                  offset: Offset(0.0, -12.w),
+                  child: MarkTag(),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AllPassed extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 176.w,
+      height: 84.w,
+      margin: EdgeInsets.only(bottom: 18.w),
+      alignment: Alignment(0.0, 0.44),
+      decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoryAllPast))),
+      child: Text(
+        S.of(context).passAll,
+        style: TextStyle(
+          fontSize: 16.sp,
+          color: Colors.black,
+          fontWeight: FontWeight.bold
+        ),
+      ),
+    );
+  }
+}
 

@@ -137,7 +137,7 @@ class _TestPageState extends State<TestPage> {
                   ),
                   RaisedButton(
                     onPressed: () async {
-                      PageConfig.instance.startStoryEndPage(context, 0, replace: true);
+                      PageConfig.instance.startStoryEndPage(context, 0, page: 4, replace: true);
                     },
                     child: Text("game story end"),
                   ),

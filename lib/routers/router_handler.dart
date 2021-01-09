@@ -58,7 +58,7 @@ var testHandle = Handler(handlerFunc: (context, params) => TestPage());
 
 var storyEndHandle = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getGameStoryEnd(
-    child: GameStoryEndPage(int.tryParse(params['index']?.first)),
+    child: GameStoryEndPage(int.tryParse(params['index']?.first), int.tryParse(params['page']?.first)),
   ),
 );
 

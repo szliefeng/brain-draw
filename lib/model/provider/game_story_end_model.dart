@@ -1,28 +1,38 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/story_helper.dart';
 import 'package:flutter/cupertino.dart';
 
 class GameStoryEndModel extends ChangeNotifier {
-  bool isEvaluation = false;
-
   int storyIndex;
+
+  int page;
+
+  initPage(int page) {
+    this.page = page;
+    notifyListeners();
+  }
 
   void haveEvaluation(BuildContext context, String evaluation) {
     FeedbackUtil.click();
     umengEvent(
         name: "story_evaluation",
         map: {"storyEvaluation": "${gameStoryList[storyIndex].title}/$evaluation"});
-    isEvaluation = true;
+    page = 2;
     notifyListeners();
   }
 
-  void playAgain(BuildContext context) {
+  void playAgain(BuildContext context) async {
     FeedbackUtil.click();
     umengEvent(name: "story_end_play_again", label: gameStoryList[storyIndex].title);
     umengEvent(name: "play_game_mode", map: {"mode": "story", "type": "GameComplete"});
+    StoryDbProvider db = StoryDbProvider();
+    await db.addMaterial(gameStoryList[storyIndex].title, 0, hintCountConfig);
+
     PageConfig.instance.startGamePage(context, selectLevel: storyIndex, gameMode: storyMode, replace: true);
   }
 
@@ -30,5 +40,11 @@ class GameStoryEndModel extends ChangeNotifier {
     FeedbackUtil.click();
     umengEvent(name: "story_end_return", label: gameStoryList[storyIndex].title);
     Navigator.of(context).pop();
+  }
+
+  void seeEnding(BuildContext context) {
+    page = 2;
+    notifyListeners();
+    StoryHelper.finishAllStory(gameStoryList[storyIndex].title);
   }
 }

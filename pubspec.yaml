@@ -231,6 +231,7 @@ flutter:
     - assets/images/setting_right_arrow.png
     - assets/images/img_detective_success_bg.png
     - assets/images/game_top_bar_princess_progress.png
+    - assets/images/story_end_watch_video.png
     - assets/images/ic_pet_edit_lock.png
     - assets/images/scene_choose_people.png
     - assets/images/reward_label_bg.png
@@ -249,6 +250,7 @@ flutter:
     - assets/images/store_bottom_bg.png
     - assets/images/scene_19.png
     - assets/images/scene_18.png
+    - assets/images/story_end_return.png
     - assets/images/home_detective_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
@@ -268,6 +270,7 @@ flutter:
     - assets/images/ic_clothes_full_level_bg.png
     - assets/images/pass_all_ok.png
     - assets/images/setting_vibration.png
+    - assets/images/story_all_past.png
     - assets/images/brush_equipment_bg.png
     - assets/images/reawrd_label_tv.png
     - assets/images/tutorial_light.png
