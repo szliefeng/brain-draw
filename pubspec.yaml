@@ -114,6 +114,7 @@ flutter:
   assets:
     # assets-generator-begin
     # assets/images/*
+    - assets/images/tab_home_story_true.png
     - assets/images/tab_home_pet_true.png
     - assets/images/pet_rewarded_knife_dialog_bg.png
     - assets/images/brush_1.png
@@ -186,6 +187,7 @@ flutter:
     - assets/images/ic_area_not_limit.png
     - assets/images/brush_5.png
     - assets/images/home_brain_draw.png
+    - assets/images/tab_home_story_false.png
     - assets/images/sign_in_stay_bg.png
     - assets/images/tab_home_lock.png
     - assets/images/scene_8.png
@@ -249,6 +251,7 @@ flutter:
     - assets/images/store_bottom_bg.png
     - assets/images/scene_19.png
     - assets/images/scene_18.png
+    - assets/images/ic_tab_story_tip.png
     - assets/images/home_detective_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
@@ -390,7 +393,6 @@ flutter:
     - assets/images/people_mask.png
     - assets/images/ic_notification_egg_split.png
     - assets/images/ic_notification_next.png
-    - assets/images/ic_tab_ball_tip.png
     - assets/images/ic_pet_edit.png
     - assets/images/ic_pet_play_game_bg.png
     - assets/images/scene_2.png

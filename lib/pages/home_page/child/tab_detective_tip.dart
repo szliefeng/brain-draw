@@ -28,7 +28,7 @@ class _TabDetectiveTip extends StatelessWidget {
         width: 180.w,
         height: 68.w,
         decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(R.assetsImagesIcTabBallTip)),
+          image: DecorationImage(image: AssetImage(R.assetsImagesIcTabDetectiveTip)),
         ),
         alignment: Alignment(0, -0.3),
         padding: EdgeInsets.symmetric(horizontal: 10.w),
@@ -47,7 +47,7 @@ class _TabDetectiveTip extends StatelessWidget {
           selector: (_, model) => model.lockModeMap[LOCK_DETECTIVE].level,
         ),
       ),
-      alignment: Alignment(0, 1.5),
+      alignment: Alignment(0.5, 1.5),
       onUpdateController: (controller) => model.setTabDetectiveTipController(controller),
       onDismiss: () => model.logic.hideTabDetectiveTip(),
     );

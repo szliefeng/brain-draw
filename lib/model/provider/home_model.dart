@@ -1,7 +1,6 @@
 import 'package:bestBrain/model/logic/home_logic.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
-import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
@@ -11,7 +10,8 @@ import 'package:provider/provider.dart';
 
 const int PAGE_PET = 0;
 const int PAGE_MAIN_LINE = 1;
-const int PAGE_DETECTIVE = 2;
+const int PAGE_STORY = 2;
+const int PAGE_DETECTIVE = 3;
 
 class HomeModel extends ChangeNotifier {
   BuildContext context;
@@ -19,8 +19,6 @@ class HomeModel extends ChangeNotifier {
   HomeLogic logic;
 
   GlobalModel globalModel;
-
-  HomeMainLineListModel homeMainLineListModel;
 
   PlayerModel playerModel;
 
@@ -48,9 +46,10 @@ class HomeModel extends ChangeNotifier {
   GlobalKey storyTabKey = GlobalKey();
   GlobalKey currentStoryKey = GlobalKey();
 
+  bool showTabStoryTip = false;
   bool showTabDetectiveTip = false;
-  bool showTabBalTip = false;
 
+  AnimationController tabStoryTipController;
   AnimationController tabDetectiveTipController;
 
   PetDuckAnimController petDuckAnimController;
@@ -63,7 +62,6 @@ class HomeModel extends ChangeNotifier {
     if (this.context == null) {
       this.context = context;
       this.globalModel = Provider.of<GlobalModel>(context, listen: false);
-      this.homeMainLineListModel = Provider.of<HomeMainLineListModel>(context, listen: false);
       this.playerModel = Provider.of<PlayerModel>(context, listen: false);
       this.storyListModel = Provider.of<StoryListModel>(context, listen: false);
       this.homePetModel = Provider.of<HomePetModel>(context, listen: false);
@@ -80,6 +78,10 @@ class HomeModel extends ChangeNotifier {
 
   void setEggController(AnimationController animationController) {
     this.eggController = animationController;
+  }
+
+  void setTabStoryTipController(AnimationController controller){
+    this.tabStoryTipController = controller;
   }
 
   void setTabDetectiveTipController(AnimationController controller){

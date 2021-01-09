@@ -1,13 +1,12 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
@@ -16,14 +15,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
-import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class HomeStoryList extends StatefulWidget {
   @override
   _HomeStoryListState createState() => _HomeStoryListState();
 }
 
-class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
+class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObserverMixin {
   ScrollController _controller;
   StoryListModel _model;
 
@@ -52,48 +50,26 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
   @override
   Widget build(BuildContext context) {
     return Consumer<StoryListModel>(
-        builder: (context, model, child) => Container(
-              width: 360.tws_1_5,
-              child: NotificationListener<ScrollNotification>(
-                onNotification: (scrollNotification) {
-                  if (scrollNotification.runtimeType == ScrollUpdateNotification) {
-                    var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
-                    if (delta < 0 && delta.abs() > 1) {
-                      Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
-                    } else if (delta > 0 && delta.abs() > 1) {
-                      Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(true);
-                    }
-                  } else if (scrollNotification.runtimeType == OverscrollNotification) {
-                    var overscroll = (scrollNotification as OverscrollNotification).overscroll;
-                    if (overscroll < 0 && overscroll.abs() > 1) {
-                      Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
-                    }
-                  }
-                  return true;
+      builder: (context, model, child) => Container(
+        width: 360.tws_1_5,
+        child: OverScroll(
+          child: ListView.builder(
+            itemCount: gameStoryList.length,
+            physics: ClampingScrollPhysics(),
+            controller: _controller,
+            padding: EdgeInsets.only(left: 29.w, right: 29.w, bottom: 80.w),
+            itemBuilder: (context, index) => InkWell(
+                splashColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                onTap: () {
+                  Provider.of<StoryListModel>(context, listen: false).clickStoryItem(index);
                 },
-                child: OverScroll(
-                  child: ListView.builder(
-                    itemCount: gameStoryList.length,
-                    physics: ClampingScrollPhysics(),
-                    controller: _controller,
-                    padding: EdgeInsets.only(left: 29.w, right: 29.w, bottom: 30.w),
-                    itemBuilder: (context, index) => InkWell(
-                        splashColor: Colors.transparent,
-                        highlightColor: Colors.transparent,
-                        onTap: () {
-                          Provider.of<StoryListModel>(context, listen: false).clickStoryItem(index);
-                        },
-                        child: index == 0
-                            ? StoryItem(index, key: Provider.of<HomeModel>(context, listen: false).currentStoryKey)
-                            : StoryItem(index)),
-                  ),
-                ),
-              ),
-            ));
+                child: index == 0 ? StoryItem(index, key: Provider.of<HomeModel>(context, listen: false).currentStoryKey) : StoryItem(index)),
+          ),
+        ),
+      ),
+    );
   }
-
-  @override
-  bool get wantKeepAlive => true;
 }
 
 const String _storyPath =
@@ -108,7 +84,7 @@ class StoryItem extends StatelessWidget {
   Widget build(BuildContext context) {
     var model = Provider.of<StoryListModel>(context, listen: false);
 
-    if(gameStoryList[index].title == christmasName) return SizedBox.shrink();
+    if (gameStoryList[index].title == christmasName) return SizedBox.shrink();
 
     return Padding(
       padding: EdgeInsets.only(top: 25.tws_1_5, bottom: 25.tws_1_5),
@@ -126,7 +102,11 @@ class StoryItem extends StatelessWidget {
                   color: Color(0xffefefef),
                   clipBehavior: Clip.antiAlias,
                   shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4.tws_1_5),
-                  child : _StoryItemStatus(lockKey: gameStoryList[index].title, model: model, index: index,),
+                  child: _StoryItemStatus(
+                    lockKey: gameStoryList[index].title,
+                    model: model,
+                    index: index,
+                  ),
                 ),
               ),
             ),
@@ -139,12 +119,7 @@ class StoryItem extends StatelessWidget {
                 child: FutureBuilder(
                   future: TranslationHelper.translationTitle(context, gameStoryList[index].title),
                   initialData: "",
-                  builder: (context, builder) => StrokeTextWidget(
-                    text: builder.hasData ? builder.data : "",
-                    fontSize: 18.sp_1_5,
-                    secondColor: Color(0xffFFCB20),
-                    strokeWidth: 3.tws_1_5
-                  ),
+                  builder: (context, builder) => StrokeTextWidget(text: builder.hasData ? builder.data : "", fontSize: 18.sp_1_5, secondColor: Color(0xffFFCB20), strokeWidth: 3.tws_1_5),
                 ),
               ),
             ),
@@ -157,22 +132,20 @@ class StoryItem extends StatelessWidget {
 
 class _StoryItemStatus extends StatelessWidget {
   final String lockKey;
-  
+
   final StoryListModel model;
-  
+
   final int index;
 
-  _StoryItemStatus({@required this.lockKey,this.model,this.index});
+  _StoryItemStatus({@required this.lockKey, this.model, this.index});
 
   @override
   Widget build(BuildContext context) {
-    return Selector<LockModeModel,bool>(
+    return Selector<LockModeModel, bool>(
       selector: (_, model) => model.lockModeMap[lockKey].status,
       builder: (_, status, child) => Stack(
         children: [
-          ColorFiltered(
-              colorFilter: ColorFilter.mode(Colors.grey, status ? BlendMode.dst : BlendMode.saturation),
-              child: MaterialView(model.getScheduleAnimation(index), false)),
+          ColorFiltered(colorFilter: ColorFilter.mode(Colors.grey, status ? BlendMode.dst : BlendMode.saturation), child: MaterialView(model.getScheduleAnimation(index), false)),
           Visibility(
             visible: !status,
             child: Align(
@@ -180,10 +153,14 @@ class _StoryItemStatus extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Image.asset(R.assetsImagesStoryListLock,width: 65.tws_1_5, height: 78.tws_1_5,),
+                  Image.asset(
+                    R.assetsImagesStoryListLock,
+                    width: 65.tws_1_5,
+                    height: 78.tws_1_5,
+                  ),
                   SizedBox(height: 10.w),
                   StrokeTextWidget(
-                    text: S.of(context).levelUnlocked(Provider.of<LockModeModel>(context,listen: false).lockModeMap[lockKey].level),
+                    text: S.of(context).levelUnlocked(Provider.of<LockModeModel>(context, listen: false).lockModeMap[lockKey].level),
                     fontSize: 18.sp_1_5,
                     fontWeight: FontWeight.w900,
                     fontFamily: "",
@@ -197,6 +174,3 @@ class _StoryItemStatus extends StatelessWidget {
     );
   }
 }
-
-
-

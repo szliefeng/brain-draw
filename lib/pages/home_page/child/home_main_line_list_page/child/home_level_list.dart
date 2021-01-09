@@ -1,7 +1,6 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/level_list_model.dart';
-import 'package:bestBrain/model/provider/home_main_line_list_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
@@ -15,7 +14,7 @@ class LevelListWidget extends StatefulWidget {
   _LevelListWidgetState createState() => _LevelListWidgetState();
 }
 
-class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, RouteObserverMixin, AutomaticKeepAliveClientMixin {
+class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, RouteObserverMixin {
   ScrollController _controller;
   LevelListModel _model;
 
@@ -41,49 +40,26 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
 
   @override
   Widget build(BuildContext context) {
-    super.build(context);
-
     var model = Provider.of<LevelListModel>(context, listen: false)..setContext(context);
 
     return Container(
       key: model.globalKey,
       width: 360.tws_1_5,
-      child: NotificationListener<ScrollNotification>(
-        onNotification: (scrollNotification) {
-          if (scrollNotification.runtimeType == ScrollUpdateNotification) {
-            var delta = (scrollNotification as ScrollUpdateNotification).scrollDelta;
-            if (delta < 0 && delta.abs() > 1 && model.isGoJump) {
-              Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
-            } else if (delta > 0 && delta.abs() > 1 && model.isGoJump) {
-              Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(true);
-            }
-          } else if (scrollNotification.runtimeType == OverscrollNotification) {
-            var overscroll = (scrollNotification as OverscrollNotification).overscroll;
-            if (overscroll < 0 && overscroll.abs() > 1) {
-              Provider.of<HomeMainLineListModel>(context, listen: false).logic.setShrinkageTopBar(false);
-            }
-          }
-          return true;
-        },
-        child: OverScroll(
-          child: GridView.builder(
-            itemCount: gameNormalList.length,
-            physics: ClampingScrollPhysics(),
-            controller: _controller,
-            padding: EdgeInsets.only(left: 27.tws_1_5, right: 16.tws_1_5, top: 10.tws_1_5, bottom: 80.w),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 10.tws_1_5, mainAxisSpacing: 13.tws_1_5, childAspectRatio: 100 / 86),
-            itemBuilder: (context, index) => Selector<LevelListModel, int>(
-              builder: (_, customPass, child) => customPass == index ? CurrentLevelItem(index) : LevelItem(index, customPass),
-              selector: (_, model) => model.customPass,
-            ),
+      child: OverScroll(
+        child: GridView.builder(
+          itemCount: gameNormalList.length,
+          physics: ClampingScrollPhysics(),
+          controller: _controller,
+          padding: EdgeInsets.only(left: 27.tws_1_5, right: 16.tws_1_5, top: 10.tws_1_5, bottom: 100.w),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 10.tws_1_5, mainAxisSpacing: 13.tws_1_5, childAspectRatio: 100 / 86),
+          itemBuilder: (context, index) => Selector<LevelListModel, int>(
+            builder: (_, customPass, child) => customPass == index ? CurrentLevelItem(index) : LevelItem(index, customPass),
+            selector: (_, model) => model.customPass,
           ),
         ),
       ),
     );
   }
-
-  @override
-  bool get wantKeepAlive => true;
 }
 
 class LevelItem extends StatelessWidget {
