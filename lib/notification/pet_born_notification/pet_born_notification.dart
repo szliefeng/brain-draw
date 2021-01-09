@@ -12,111 +12,52 @@ void showPetBornNotification(
       @required String umengKey,
       Map<String, String> umengMap,
       @required String bgImage,
-      @required String name,
-      @required OnTapNotification onTapNotification,
+      @required String text,
       Duration duration = const Duration(seconds: 5),
     }) {
   showNotification(
     context,
     umengKey: umengKey,
     umengMap: umengMap,
-    onTapChildList: [_Yes(), _No()],
-    builder: (_, onTapChildList, time) => PetBornNotification(
-      tapChildList: onTapChildList,
+    onTapChildList: [],
+    builder: (_, onTapChildList, timeStream) => PetBornNotification(
       bgImage: bgImage,
-      name: name,
+      text: text,
     ),
-    onTapNotification: onTapNotification,
+    onTapNotification: null,
     duration: duration,
   );
 }
 
 class PetBornNotification extends StatelessWidget {
-  final List<Widget> tapChildList;
   final String bgImage;
-  final String name;
+  final String text;
 
   PetBornNotification({
-    @required this.tapChildList,
     @required this.bgImage,
-    @required this.name,
+    @required this.text,
   });
 
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Material(
-        type: MaterialType.transparency,
+        color: Colors.transparent,
         child: Container(
           width: 360.w,
-          height: 119.w,
+          height: 87.w,
           decoration: BoxDecoration(
             image: DecorationImage(image: AssetImage(bgImage)),
           ),
-          padding: EdgeInsets.only(left: 120.w, right: 30.w, top: 17.w, bottom: 13.5),
-          child: Column(
-            children: <Widget>[
-              Expanded(
-                child: Container(
-                  alignment: Alignment.center,
-                  child: RichText(
-                    text: TextSpan(
-                      children: [
-                        TextSpan(text: name),
-                      ],
-                      style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold, height: 1.5),
-                    ),
-                  ),
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: <Widget>[
-                  SizedBox(width: 10.w),
-                  tapChildList[0],
-                  SizedBox(width: 6.w),
-                  tapChildList[1],
-                ],
-              ),
-            ],
+          padding: EdgeInsets.only(left: 100.w, right: 30.w, top: 17.w),
+          child: Container(
+              alignment: Alignment.center,
+              child: Text(
+                text,
+                style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold, height: 1.5),
+              )
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _Yes extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 77.w,
-      height: 32.w,
-      decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(R.assetsImagesIcNotificationYes)),
-      ),
-      alignment: Alignment.center,
-      child: StrokeTextWidget(
-        text: S.of(context).yes,
-        fontSize: 14.sp,
-      ),
-    );
-  }
-}
-
-class _No extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 77.w,
-      height: 32.w,
-      decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(R.assetsImagesIcNotificationNo)),
-      ),
-      alignment: Alignment.center,
-      child: StrokeTextWidget(
-        text: S.of(context).no,
-        fontSize: 14.sp,
       ),
     );
   }
