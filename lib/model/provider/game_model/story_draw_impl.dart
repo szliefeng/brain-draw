@@ -119,10 +119,6 @@ class StoryDrawImpl extends BaseDrawGame {
     storyProvider.addMaterial(gameStory.title, storySchedule, hintRecord);
   }
 
-  double calculateProgressLength(double width) {
-    return (width / gameStory.profileList.length) * storySchedule;
-  }
-
   void _saveCustomsPass(int pass) async {
     var sp = await SpUtil.instance;
     var defaultPasss = sp.get(SharedPreferencesKeys.storyCustomsPass) ?? 0;

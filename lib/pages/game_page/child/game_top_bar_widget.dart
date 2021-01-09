@@ -1,10 +1,10 @@
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/story_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/pages/game_page/child/game_story_progress.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/game_light_num_widget.dart';
 import 'package:flutter/cupertino.dart';
@@ -33,7 +33,12 @@ class GameTopBarWidget extends StatelessWidget {
                 SizedBox(
                   width: 16.w,
                 ),
-                Expanded(child: model.gameMode == storyMode ? _GameTopBarProgress() : SizedBox()),
+                Expanded(
+                    child: model.gameMode == storyMode
+                        ? Selector<GameModel, int>(
+                      selector: (context, model) => (model.baseGame as StoryDrawImpl).storySchedule,
+                      builder: (context, schedule, child) => GameStoryProgress(schedule: schedule, gameStoryBean: (model.baseGame as StoryDrawImpl).gameStory))
+                        : SizedBox()),
                 if (isComplete)
                   Align(
                     alignment: Alignment(0.0, -0.28),
@@ -73,64 +78,7 @@ class GameLevelTitle extends StatelessWidget {
   }
 }
 
-class _GameTopBarProgress extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    var model = Provider.of<GameModel>(context, listen: false);
-    var storyDraw = model.baseGame as StoryDrawImpl;
 
-    return Selector<GameModel, int>(
-      selector: (context, model) => storyDraw.storySchedule,
-      builder: (context, schedule, child) => LayoutBuilder(
-        builder: (context, constraints) {
-          double value = storyDraw.calculateProgressLength(constraints.maxWidth - 6.w);
-          return Container(
-            child: Stack(
-              children: [
-                Align(
-                  alignment: Alignment(-1.0, 0.1),
-                  child: Container(
-                    margin: EdgeInsets.only(right: 6.w),
-                    height: 13.w,
-                    decoration: BoxDecoration(
-                      color: Color(0xff9B7700),
-                      borderRadius: BorderRadius.all(Radius.circular(12.w)),
-                      border: Border.all(),
-                    ),
-                  ),
-                ),
-                Align(
-                  alignment: Alignment(-1.0, 0.1),
-                  child: AnimatedContainer(
-                    height: 13.w,
-                    width: value,
-                    margin: EdgeInsets.only(right: 6.w),
-                    duration: Duration(milliseconds: 1500),
-                    decoration: BoxDecoration(
-                      color: Color(0xffFFCB20),
-                      borderRadius: BorderRadius.all(Radius.circular(12.w)),
-                      border: Border.all(),
-                    ),
-                  ),
-                ),
-                AnimatedPositioned(
-                  left: value - 18.w < 0 ? 0 : value - 18.w,
-                  top: 6.w,
-                  duration: Duration(milliseconds: 1500),
-                  child: Image.asset(
-                    gameStoryList[model.customsPass].progressImage,
-                    width: 24.w,
-                    height: 40.w,
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
 
 class _GameTopBarEmpty extends StatelessWidget {
   @override
