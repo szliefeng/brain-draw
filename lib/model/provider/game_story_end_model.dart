@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -46,5 +47,17 @@ class GameStoryEndModel extends ChangeNotifier {
     page = 2;
     notifyListeners();
     StoryHelper.finishAllStory(gameStoryList[storyIndex].title);
+  }
+
+  String getSeeEndingText(BuildContext context) {
+      var text;
+      switch (storyIndex) {
+        case 0:
+          text = S.of(context).princeEndTitle + S.of(context).doYouWantToCheckTheEnding;
+          break;
+        default:
+          text = S.of(context).doYouWantToCheckTheEnding;
+      }
+      return text;
   }
 }

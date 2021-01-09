@@ -287,5 +287,11 @@
   "noviceTips": "Consejos para principiantes",
   "painting": "pintura",
   "yourPetDuckIsBornGoAndSee": "Tu pato mascota ha nacido",
-  "Unlocked": "Desbloqueado"
+  "Unlocked": "Desbloqueado",
+  "seeEnding": "Ver final",
+  "play": "tocar",
+  "timeOutChangeNewLevel": "Se acabó el tiempo, cambia a un nuevo nivel",
+  "thisIsALimitedTimeLevel": "Este es un nivel de tiempo limitado",
+  "doYouWantToCheckTheEnding": "¿Quieres ver el final?",
+  "princeEndTitle": "La princesa y el príncipe viven felices juntos"
 }

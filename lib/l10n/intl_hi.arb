@@ -287,5 +287,11 @@
   "noviceTips": "नौसिखिए टिप्स",
   "painting": "पेंटिंग",
   "yourPetDuckIsBornGoAndSee": "आपका पालतू बतख पैदा हुआ है",
-  "Unlocked": "अनलॉक किया"
+  "Unlocked": "अनलॉक किया",
+  "SeeEnding": "एंडिंग देखें",
+  "play": "खेल",
+  "timeOutChangeNewLevel": "समय समाप्त हो गया है, एक नए स्तर पर स्विच करें",
+  "thisIsALimitedTimeLevel": "यह एक सीमित समय स्तर है",
+  "doYouWantToCheckTheEnding": "क्या आप अंत देखना चाहते हैं?",
+  "princeEndTitle": "राजकुमारी और राजकुमार एक साथ खुशी से रहते हैं।"
 }

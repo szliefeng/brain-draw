@@ -287,5 +287,11 @@
   "noviceTips": "เคล็ดลับมือใหม่",
   "painting": "จิตรกรรม",
   "yourPetDuckIsBornGoAndSee": "เป็ดเลี้ยงของคุณเกิด",
-  "Unlocked": "ปลดล็อกแล้ว"
+  "Unlocked": "ปลดล็อกแล้ว",
+  "seeEnding": "ดูตอนจบ",
+  "play": "เล่น",
+  "timeOutChangeNewLevel": "หมดเวลาแล้วเปลี่ยนเป็นระดับใหม่",
+  "thisIsALimitedTimeLevel": "นี่คือระดับเวลาที่ จำกัด ",
+  "doYouWantToCheckTheEnding": "คุณต้องการดูตอนจบหรือไม่",
+  "princeEndTitle": "เจ้าหญิงและเจ้าชายอยู่ด้วยกันอย่างมีความสุข."
 }

@@ -287,5 +287,11 @@
   "noviceTips": "Советы новичкам",
   "painting": "картина",
   "yourPetDuckIsBornGoAndSee": "Твоя домашняя утка родилась",
-  "Unlocked": "Entsperrt"
+  "Unlocked": "Entsperrt",
+  "seeEnding": "Увидеть окончание",
+  "play": "играть в",
+  "timeOutChangeNewLevel": "Время вышло, переходи на новый уровень",
+  "thisIsALimitedTimeLevel": "Это ограниченный временной уровень",
+  "doYouWantToCheckTheEnding": "Хотите увидеть финал?",
+  "princeEndTitle": "Принцесса и принц счастливо живут вместе."
 }

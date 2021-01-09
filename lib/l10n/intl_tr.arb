@@ -286,5 +286,11 @@
   "noviceTips": "Acemi ipuçları",
   "painting": "boyama",
   "yourPetDuckIsBornGoAndSee": "Evcil ördeğiniz doğdu",
-  "Unlocked": "Kilitli değil"
+  "Unlocked": "Kilitli değil",
+  "seeEnding": "Bitene bakın",
+  "play": "Oyna",
+  "timeOutChangeNewLevel": "Zaman doldu, yeni bir seviyeye geç",
+  "thisIsALimitedTimeLevel": "Bu sınırlı bir zaman seviyesidir",
+  "doYouWantToCheckTheEnding": "Sonunu görmek istiyor musunuz?",
+  "princeEndTitle": "Prenses ve prens birlikte mutlu yaşarlar."
 }

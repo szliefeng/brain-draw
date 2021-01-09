@@ -103,11 +103,11 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   void showSwitchLevel() {
-    showPetTipText('时间到,切换新的关卡');
+    showPetTipText(S.of(context).timeOutChangeNewLevel);
   }
 
   void showTimingTip() {
-    showPetTipText('这关是限时关卡');
+    showPetTipText(S.of(context).thisIsALimitedTimeLevel);
   }
 
   void _delayHideLevelTip() {

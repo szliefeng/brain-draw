@@ -287,5 +287,11 @@
   "noviceTips": "初心者のヒント",
   "painting": "「絵画」",
   "yourPetDuckIsBornGoAndSee": "あなたのペットのアヒルが生まれました",
-  "Unlocked": "ロック解除"
+  "Unlocked": "ロック解除",
+  "seeEnding": "エンディングを見る",
+  "play": "演奏する",
+  "timeOutChangeNewLevel":"時間切れです、新しいレベルに切り替えてください",
+  "thisIsALimitedTimeLevel":"これは限られた時間レベルです",
+  "doYouWantToCheckTheEnding":"エンディングを見たいですか？",
+  "princeEndTitle": "王女と王子は一緒に幸せに暮らしています。"
 }

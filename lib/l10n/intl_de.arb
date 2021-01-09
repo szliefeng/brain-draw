@@ -288,5 +288,11 @@
   "noviceTips": "Novice Tips",
   "painting": "Malen",
   "yourPetDuckIsBornGoAndSee": "Ihre Haustierente ist geboren",
-  "Unlocked": "Entsperrt"
+  "Unlocked": "Entsperrt",
+  "seeEnding": "See Ending",
+  "play": "spielen",
+  "timeOutChangeNewLevel": "Die Zeit ist abgelaufen, wechseln Sie auf eine neue Ebene",
+  "thisIsALimitedTimeLevel": "Dies ist eine begrenzte Zeitstufe",
+  "doYouWantToCheckTheEnding": "Möchten Sie das Ende sehen?",
+  "princeEndTitle": "Die Prinzessin und der Prinz leben glücklich zusammen."
 }

@@ -236,7 +236,7 @@ class _StoryEndPage3 extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 31.tws_1_5),
               child: Text(
-                'The princess and the prince lived happily together. Do you want to check the ending?',
+                Provider.of<GameStoryEndModel>(context, listen: false).getSeeEndingText(context),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 16.sp_1_5, fontWeight: FontWeight.bold, color: Colors.black),
               ),
@@ -258,7 +258,7 @@ class _StoryEndPage3 extends StatelessWidget {
                     decoration:
                         BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesStoryEndWatchVideo))),
                     child: StrokeTextWidget(
-                      text: 'See ending',
+                      text: S.of(context).seeEnding,
                       fontSize: 22.sp_1_5,
                       fontFamily: getFamilyName(context),
                       fontWeight: getFontWeight(context),
@@ -306,7 +306,7 @@ class _StoryEndPage4 extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 31.tws_1_5),
               child: Text(
-                'The princess and the prince lived happily together. Do you want to check the ending?',
+                Provider.of<GameStoryEndModel>(context, listen: false).getSeeEndingText(context),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 16.sp_1_5, fontWeight: FontWeight.bold, color: Colors.black),
               ),
@@ -315,7 +315,7 @@ class _StoryEndPage4 extends StatelessWidget {
             Expanded(
               flex: 1,
               child: StoryGameItem(
-                text: 'Play',
+                text: S.of(context).play,
                 imageBg: R.assetsImagesStoryEndSelectGreenBg,
                 onNext: () {
                   Provider.of<GameStoryEndModel>(context, listen: false).playAgain(context);
@@ -325,7 +325,7 @@ class _StoryEndPage4 extends StatelessWidget {
             Expanded(
                 flex: 1,
                 child: StoryGameItem(
-                  text: 'See ending',
+                  text: S.of(context).seeEnding,
                   imageBg: R.assetsImagesStoryEndSelectBg,
                   onNext: () {
                     Provider.of<GameStoryEndModel>(context, listen: false).seeEnding(context);

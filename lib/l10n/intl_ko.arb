@@ -287,5 +287,11 @@
   "noviceTips": "초보자 팁",
   "painting": "페인트 등",
   "yourPetDuckIsBornGoAndSee": "당신의 애완용 오리가 태어났습니다.",
-  "Unlocked": "잠금 해제"
+  "Unlocked": "잠금 해제",
+  "seeEnding": "결말보기",
+  "play": "플레이",
+  "timeOutChangeNewLevel": "시간이 다되었습니다. 새 레벨로 전환",
+  "thisIsALimitedTimeLevel": "제한된 시간 수준입니다.",
+  "doYouWantToCheckTheEnding": "엔딩을보고 싶습니까?",
+  "princeEndTitle": "공주와 왕자는 함께 행복하게 산다."
 }

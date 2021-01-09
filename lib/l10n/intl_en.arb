@@ -60,7 +60,7 @@
   "invitationLetter": "INVITATION LETTER",
   "rating_dialog_text": "if you like our app,please take a \nmoment to rate it.",
   "ratingGoNow": "GO NOW",
-  "passAll": "Pass All",
+  "passAll": "All passed",
   "game_complete_stay_tuned": "“More exciting is being\n developed, so stay tuned”",
   "backHome": "BACK HOME",
   "startAgain": "START AGAIN",
@@ -287,5 +287,11 @@
   "noviceTips": "Novice tips",
   "painting": "Painting",
   "yourPetDuckIsBornGoAndSee": "Your pet duck is born",
-  "Unlocked": "Unlocked"
+  "Unlocked": "Unlocked",
+  "seeEnding": "See Ending",
+  "play": "play",
+  "timeOutChangeNewLevel": "Time is up, switch to a new level",
+  "thisIsALimitedTimeLevel": "This is a limited time level",
+  "doYouWantToCheckTheEnding": "Do you want to see the ending?",
+  "princeEndTitle": "The princess and the prince live happily together."
 }

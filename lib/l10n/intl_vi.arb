@@ -287,5 +287,11 @@
   "noviceTips": "Mẹo cho người mới",
   "painting": "bức vẽ",
   "yourPetDuckIsBornGoAndSee": "Chú vịt cưng của bạn đã ra đời",
-  "Unlocked": "Đã mở khóa"
+  "Unlocked": "Đã mở khóa",
+  "seeEnding": "Xem phần kết",
+  "play": "chơi",
+  "timeOutChangeNewLevel": "Hết giờ, chuyển sang cấp độ mới",
+  "thisIsALimitedTimeLevel": "Đây là mức thời gian giới hạn",
+  "doYouWantToCheckTheEnding": "Bạn có muốn xem đoạn kết không?",
+  "princeEndTitle": "Công chúa và hoàng tử sống hạnh phúc bên nhau."
 }

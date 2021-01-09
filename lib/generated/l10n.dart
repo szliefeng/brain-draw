@@ -645,10 +645,10 @@ class S {
     );
   }
 
-  /// `Pass All`
+  /// `All passed`
   String get passAll {
     return Intl.message(
-      'Pass All',
+      'All passed',
       name: 'passAll',
       desc: '',
       args: [],
@@ -2920,6 +2920,66 @@ class S {
     return Intl.message(
       'Unlocked',
       name: 'Unlocked',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `See Ending`
+  String get seeEnding {
+    return Intl.message(
+      'See Ending',
+      name: 'seeEnding',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `play`
+  String get play {
+    return Intl.message(
+      'play',
+      name: 'play',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Time is up, switch to a new level`
+  String get timeOutChangeNewLevel {
+    return Intl.message(
+      'Time is up, switch to a new level',
+      name: 'timeOutChangeNewLevel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This is a limited time level`
+  String get thisIsALimitedTimeLevel {
+    return Intl.message(
+      'This is a limited time level',
+      name: 'thisIsALimitedTimeLevel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Do you want to see the ending?`
+  String get doYouWantToCheckTheEnding {
+    return Intl.message(
+      'Do you want to see the ending?',
+      name: 'doYouWantToCheckTheEnding',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The princess and the prince live happily together.`
+  String get princeEndTitle {
+    return Intl.message(
+      'The princess and the prince live happily together.',
+      name: 'princeEndTitle',
       desc: '',
       args: [],
     );

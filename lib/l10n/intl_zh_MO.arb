@@ -287,5 +287,11 @@
   "noviceTips": "新手提示",
   "painting": "繪畫",
   "yourPetDuckIsBornGoAndSee": "您的寵物鴨出生了",
-  "Unlocked": "已解鎖"
+  "Unlocked": "已解鎖",
+  "seeEnding": "看結局",
+  "play": "玩",
+  "timeOutChangeNewLevel": "時間到,切換新的關卡",
+  "thisIsALimitedTimeLevel": "這是一個限時關卡",
+  "doYouWantToCheckTheEnding": "你要看結局嗎？",
+  "princeEndTitle": "公主和王子幸福地生活在一起。"
 }
