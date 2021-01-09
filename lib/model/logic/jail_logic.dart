@@ -1,4 +1,5 @@
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/cupertino.dart';
@@ -14,9 +15,10 @@ class JailLogic {
     showGameSettingDialog(_model.context);
   }
 
-  void onNextCase() {
+  void onNextCase() async {
     FeedbackUtil.click();
 
+    await showInterstitial(_model.context, '大侦探下一个案件');
     Navigator.pop(_model.context);
   }
 }
