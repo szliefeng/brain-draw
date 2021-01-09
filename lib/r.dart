@@ -1,4 +1,6 @@
 class R {
+  /// ![](http://127.0.0.1:1060/assets/images/tab_home_story_true.png)
+  static final String assetsImagesTabHomeStoryTrue = 'assets/images/tab_home_story_true.png';
   /// ![](http://127.0.0.1:1060/assets/images/tab_home_pet_true.png)
   static final String assetsImagesTabHomePetTrue = 'assets/images/tab_home_pet_true.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_rewarded_knife_dialog_bg.png)
@@ -143,6 +145,8 @@ class R {
   static final String assetsImagesBrush5 = 'assets/images/brush_5.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_brain_draw.png)
   static final String assetsImagesHomeBrainDraw = 'assets/images/home_brain_draw.png';
+  /// ![](http://127.0.0.1:1060/assets/images/tab_home_story_false.png)
+  static final String assetsImagesTabHomeStoryFalse = 'assets/images/tab_home_story_false.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_stay_bg.png)
   static final String assetsImagesSignInStayBg = 'assets/images/sign_in_stay_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/tab_home_lock.png)
@@ -271,6 +275,8 @@ class R {
   static final String assetsImagesScene19 = 'assets/images/scene_19.png';
   /// ![](http://127.0.0.1:1060/assets/images/scene_18.png)
   static final String assetsImagesScene18 = 'assets/images/scene_18.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_tab_story_tip.png)
+  static final String assetsImagesIcTabStoryTip = 'assets/images/ic_tab_story_tip.png';
   /// ![](http://127.0.0.1:1060/assets/images/story_end_return.png)
   static final String assetsImagesStoryEndReturn = 'assets/images/story_end_return.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_detective_bg.png)
@@ -557,8 +563,6 @@ class R {
   static final String assetsImagesIcNotificationEggSplit = 'assets/images/ic_notification_egg_split.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_notification_next.png)
   static final String assetsImagesIcNotificationNext = 'assets/images/ic_notification_next.png';
-  /// ![](http://127.0.0.1:1060/assets/images/ic_tab_ball_tip.png)
-  static final String assetsImagesIcTabBallTip = 'assets/images/ic_tab_ball_tip.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_edit.png)
   static final String assetsImagesIcPetEdit = 'assets/images/ic_pet_edit.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_play_game_bg.png)
