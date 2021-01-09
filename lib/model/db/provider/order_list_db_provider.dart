@@ -83,7 +83,7 @@ class OrderListDbProvider extends BaseDbProvider {
     if (provider != null) {
       return await db.update(myTableName, provider.toMap(umentTag, provider.order + order), where: "$columnUmentTag = ?", whereArgs: [umentTag]);
     } else {
-      return await db.insert(myTableName, toMap(umentTag, order));
+      return await db.insert(myTableName, toMap(umentTag, 1));
     }
   }
 }

@@ -46,14 +46,11 @@ class RandomLevelList {
     }
 
     _db = OrderListDbProvider();
-    //默认初始化数据库
-    var isInit = sp.getBool(SharedPreferencesKeys.rightOrderLevelList) ?? false;
-    if (!isInit) {
-      for (var bean in model.levelList) {
-        await _db.addOrder(bean.umentTag);
-      }
-      sp.putBool(SharedPreferencesKeys.rightOrderLevelList, true);
+    //初始化数据库
+    for (var bean in model.levelList) {
+      await _db.addOrder(bean.umentTag, order: 0);
     }
+
     _preList = orderList.toList();
     _afterList = await _db.queryOrderList();
 
