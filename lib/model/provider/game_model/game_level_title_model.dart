@@ -42,7 +42,6 @@ class GameLevelTitleModel extends ChangeNotifier {
     showAreaTip = false;
 
     currentTipText = text;
-    _understandDraw();
 
     notifyListeners();
     _delayHideLevelTip(time: time);
@@ -62,14 +61,6 @@ class GameLevelTitleModel extends ChangeNotifier {
       text = GameHelper.getErrorHitText(result, allResult, gameModel, gameModel.baseGame.gameHelpModel, context);
     }
     showPetTipText(text);
-  }
-
-  ///清除画板
-  void _understandDraw() {
-    var detectNum = Provider.of<GameHelpModel>(context, listen: false).detectNum;
-    if ((detectNum + 1) % 6 == 0) {
-      currentTipText = S.of(context).iDontUnderstandPleaseClearIt;
-    }
   }
 
   void showSpeak() {
