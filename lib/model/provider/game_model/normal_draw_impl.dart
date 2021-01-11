@@ -89,6 +89,7 @@ class NormalDrawImpl extends BaseDrawGame {
     model.refresh();
 
     MainLineShowHelper.showRating(level);
+    MainLineShowHelper.showLikeTip(level, gameLevelTitleModel);
 
     endGame();
   }

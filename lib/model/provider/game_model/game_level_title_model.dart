@@ -37,7 +37,7 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   GameLevelTitleModel(this.context);
 
-  void showPetTipText(String text) {
+  void showPetTipText(String text, {int time = 2}) {
     showPetTip = true;
     showAreaTip = false;
 
@@ -45,7 +45,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     _understandDraw();
 
     notifyListeners();
-    _delayHideLevelTip();
+    _delayHideLevelTip(time: time);
   }
 
   ///答案正确范围错误
@@ -110,9 +110,9 @@ class GameLevelTitleModel extends ChangeNotifier {
     showPetTipText(S.of(context).thisIsALimitedTimeLevel);
   }
 
-  void _delayHideLevelTip() {
+  void _delayHideLevelTip({int time = 2}) {
     _petTipTimer?.cancel();
-    _petTipTimer = Timer(Duration(seconds: 2), () {
+    _petTipTimer = Timer(Duration(seconds: time), () {
       showPetTip = false;
       notifyListeners();
     });

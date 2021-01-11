@@ -1,5 +1,4 @@
 import 'package:bestBrain/dialog/share_dialog.dart';
-import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
 import 'package:bestBrain/model/provider/game_model/base_game.dart';
 import 'package:bestBrain/model/provider/game_model/erase_draw_impl.dart';
@@ -7,7 +6,6 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
-import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

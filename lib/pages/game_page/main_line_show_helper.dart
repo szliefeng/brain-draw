@@ -4,6 +4,7 @@ import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -51,7 +52,8 @@ class MainLineShowHelper {
     //过关时，刷新宠物等级
     if (await petModel.logic.updateLevel(model.customsPass + 1)) return;
 
-    if (await lockModeModel.logic.passLevel(model.customsPass + 1, onNext: () => model.baseGame.gameLevelTitleModel.resetHideLevelTitle(isRefresh: true))) return;
+    if (await lockModeModel.logic.passLevel(model.customsPass + 1,
+        onNext: () => model.baseGame.gameLevelTitleModel.resetHideLevelTitle(isRefresh: true))) return;
 
     //显示超过多少的标签
     if (await model.baseGame.gameHelpModel.showMoreThanLabel(model.customsPass)) return;
@@ -175,6 +177,14 @@ class MainLineShowHelper {
     if (customPass == 4 && !await AdjustHelper.onlyOnceSp('tutorial_complete')) {
       analyticsEvent(name: 'tutorial_complete');
       AdjustHelper.setOnlyOnceSp('tutorial_complete');
+    }
+  }
+
+  static Future showLikeTip(int customPass, GameLevelTitleModel model) async {
+    if (customPass == 7 && !await AdjustHelper.onlyOnceSp('show_like_tip')) {
+      model.showPetTipText("您现在可以在每关结束的时候对我们关卡进行评价哦", time: 4);
+      umengEvent(name: 'show_like_tip');
+      AdjustHelper.setOnlyOnceSp('show_like_tip');
     }
   }
 }

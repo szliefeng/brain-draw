@@ -132,6 +132,8 @@ class EraseDrawImpl extends BaseGame {
     model.refresh();
 
     MainLineShowHelper.showRating(level);
+    MainLineShowHelper.showLikeTip(level, gameLevelTitleModel);
+
     endGame();
   }
 

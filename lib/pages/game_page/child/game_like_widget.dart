@@ -1,4 +1,3 @@
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +42,7 @@ class GameLikeWidget extends StatelessWidget {
           ),
         ),
       ),
-      selector: (_, model, gameModel) => model.isVisible && gameModel.baseGame.isCorrect,
+      selector: (_, model, gameModel) => model.isVisible && gameModel.baseGame.isCorrect && gameModel.customsPass >= 7,
     );
   }
 }
