@@ -151,10 +151,17 @@ class _AnswerRangeBoxWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<GameDrawAnswerModel>(
-      builder: (context, model, child) => RepaintBoundary(
-        child: CustomPaint(
-          painter: _AnswerRangeBoxPaint(model, gameModel),
+    return Selector<PaintBoardModel, bool>(
+      builder: (_, isTouch, child) => Opacity(
+        opacity: isTouch ? 0.5 : 1.0,
+        child: child,
+      ),
+      selector: (_, model) => model.device != null && gameModel?.gameProfile != null && gameModel?.hintCount == 2,
+      child: Consumer<GameDrawAnswerModel>(
+        builder: (_, model, child) => RepaintBoundary(
+          child: CustomPaint(
+            painter: _AnswerRangeBoxPaint(model, gameModel),
+          ),
         ),
       ),
     );
