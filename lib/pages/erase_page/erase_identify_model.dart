@@ -39,7 +39,8 @@ class EraseIdentifyModel with ChangeNotifier {
     var ratio = await _getRatio(_gameModel.eraseBean.originPixes, drawPixes,
         RectScope.toRect(_gameModel.eraseBean.scope * (size.width / GameHelper.materialWidth)));
     debugPrint('ratio --> $ratio');
-    return ratio.item1 > 0.8 && ratio.item2 < 0.3;
+
+    return ratio.item1 > 0.8 && (ratio.item2 < 0.3 || ratio.item2.isNaN);
   }
 
   ///获取画的图片
@@ -125,7 +126,6 @@ class EraseIdentifyModel with ChangeNotifier {
         }
       }
     }
-
     return Tuple2(correctCount.toDouble() / correctAllCount, failCount.toDouble() / failAllCount);
   }
 }
