@@ -126,4 +126,6 @@ class SharedPreferencesKeys {
   static String leftOrderLevelList = 'leftOrderLevelList';
 
   static String rightOrderLevelList = 'rightOrderLevelList';
+
+  static String petWelcomeCount = 'petWelcomeCount';
 }

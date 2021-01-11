@@ -293,5 +293,9 @@
   "timeOutChangeNewLevel": "시간이 다되었습니다. 새 레벨로 전환",
   "thisIsALimitedTimeLevel": "제한된 시간 수준입니다.",
   "doYouWantToCheckTheEnding": "엔딩을보고 싶습니까?",
-  "princeEndTitle": "공주와 왕자는 함께 행복하게 산다."
+  "princeEndTitle": "공주와 왕자는 함께 행복하게 산다.",
+  "pet_welcome1": "어디로 갔는지 생각하고 있었어",
+  "pet_welcome2": "왜 그렇게 오래 돌아 오지 않았나요?",
+  "pet_welcome3": "다시 오신 것을 환영합니다. 할 일이 많습니다.",
+  "welcome_back": "다시 오신 것을 환영합니다"
 }

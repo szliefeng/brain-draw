@@ -109,6 +109,13 @@ class HomeLogic {
     if (await showChristmas()) return;
 
     if (await checkSignInToday()) await PageConfig.instance.startSignInPage(_model.context);
+
+    lastAutoTask();
+  }
+
+  //在autoTask之后执行   出了别的引导则不弹（圣诞弹框）
+  Future lastAutoTask() async {
+    _model.homePetModel.logic.showPetWelcome();
   }
 
   Future<bool> showChristmas() async{

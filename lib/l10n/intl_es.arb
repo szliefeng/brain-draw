@@ -293,5 +293,9 @@
   "timeOutChangeNewLevel": "Se acabó el tiempo, cambia a un nuevo nivel",
   "thisIsALimitedTimeLevel": "Este es un nivel de tiempo limitado",
   "doYouWantToCheckTheEnding": "¿Quieres ver el final?",
-  "princeEndTitle": "La princesa y el príncipe viven felices juntos"
+  "princeEndTitle": "La princesa y el príncipe viven felices juntos",
+  "pet_welcome1": "Estaba pensando a dónde fuiste",
+  "pet_welcome2": "¿Por qué no has vuelto en tanto tiempo?",
+  "pet_welcome3": "Bienvenido de nuevo, hay muchas cosas que hacer",
+  "welcome_back": "Bienvenido de nuevo"
 }

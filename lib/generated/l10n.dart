@@ -2984,6 +2984,46 @@ class S {
       args: [],
     );
   }
+
+  /// `I was thinking where did you go`
+  String get pet_welcome1 {
+    return Intl.message(
+      'I was thinking where did you go',
+      name: 'pet_welcome1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Why haven't you come back for so long`
+  String get pet_welcome2 {
+    return Intl.message(
+      'Why haven\'t you come back for so long',
+      name: 'pet_welcome2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome back, there are many things to do`
+  String get pet_welcome3 {
+    return Intl.message(
+      'Welcome back, there are many things to do',
+      name: 'pet_welcome3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome back`
+  String get welcome_back {
+    return Intl.message(
+      'Welcome back',
+      name: 'welcome_back',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

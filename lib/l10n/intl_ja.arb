@@ -293,5 +293,9 @@
   "timeOutChangeNewLevel":"時間切れです、新しいレベルに切り替えてください",
   "thisIsALimitedTimeLevel":"これは限られた時間レベルです",
   "doYouWantToCheckTheEnding":"エンディングを見たいですか？",
-  "princeEndTitle": "王女と王子は一緒に幸せに暮らしています。"
+  "princeEndTitle": "王女と王子は一緒に幸せに暮らしています。",
+  "pet_welcome1": "どこに行ったのか考えていた",
+  "pet_welcome2": "なぜそんなに長く戻ってこないのか",
+  "pet_welcome3": "おかえりなさい、やることはたくさんあります",
+  "welcome_back": "おかえりなさい"
 }
