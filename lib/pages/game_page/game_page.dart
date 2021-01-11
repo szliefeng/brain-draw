@@ -185,10 +185,13 @@ class _BrainDrawMainWidget extends StatelessWidget {
               bottom: 80.w + (bottomAdHeight).toDouble(),
               right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
               child: Selector<GameModel, int>(
-                builder: (_, count, child) => GameHintChangeWidget(
-                  "-1",
-                  width: 79.w,
-                  control: (count == 0 || count == null) ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+                builder: (_, count, child) => Visibility(
+                  visible: !(count == 0 || count == null),
+                  child: GameHintChangeWidget(
+                    "-1",
+                    width: 79.w,
+                    control: CustomAnimationControl.PLAY_FROM_START,
+                  ),
                 ),
                 selector: (_, model) => model.baseDrawGame()?.hintRecordCount,
               ),
@@ -198,15 +201,18 @@ class _BrainDrawMainWidget extends StatelessWidget {
               left: 0,
               right: 0,
               child: Selector<GameModel, int>(
-                builder: (_, count, child) => GameHintChangeWidget(
-                  "-1",
-                  width: 79.w,
-                  speed: 0.8,
-                  control: (count == 0 || count == null) ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
-                  onDismiss: () {
-                    final model = Provider.of<GameModel>(context, listen: false);
-                    model.eraseDrawImpl().isShowTip = true;
-                  },
+                builder: (_, count, child) => Visibility(
+                  visible: !(count == 0 || count == null),
+                  child: GameHintChangeWidget(
+                    "-1",
+                    width: 79.w,
+                    speed: 0.8,
+                    control: CustomAnimationControl.PLAY_FROM_START,
+                    onDismiss: () {
+                      final model = Provider.of<GameModel>(context, listen: false);
+                      model.eraseDrawImpl().isShowTip = true;
+                    },
+                  ),
                 ),
                 selector: (_, model) => model.eraseDrawImpl()?.hintRecordCount,
               ),
