@@ -37,9 +37,6 @@ abstract class BaseGame implements BaseGameInterface {
   ///提示次数。
   int hintCount;
 
-  ///记录使用提示的次数
-  int hintRecordCount = 0;
-
   BaseGameBean baseBean;
 
   String umentTag = "";

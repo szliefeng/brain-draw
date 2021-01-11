@@ -184,35 +184,31 @@ class _BrainDrawMainWidget extends StatelessWidget {
             Positioned(
               bottom: 80.w + (bottomAdHeight).toDouble(),
               right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
-              child: Selector<GameModel, Tuple2<bool, int>>(
-                builder: (_, tuple, child) => tuple.item1
-                    ? SizedBox.shrink()
-                    : GameHintChangeWidget(
+              child: Selector<GameModel, int>(
+                builder: (_, count, child) => GameHintChangeWidget(
                   "-1",
                   width: 79.w,
-                  control: tuple.item2 == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+                  control: count == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
                 ),
-                selector: (_, model) => Tuple2(model.isEraseMode, model.baseGame.hintRecordCount),
+                selector: (_, model) => model.baseDrawGame().hintRecordCount,
               ),
             ),
             Positioned(
               bottom: 70.w + (bottomAdHeight).toDouble(),
               left: 0,
               right: 0,
-              child: Selector<GameModel, Tuple2<bool, int>>(
-                builder: (_, tuple, child) => tuple.item1
-                    ? GameHintChangeWidget(
+              child: Selector<GameModel, int>(
+                builder: (_, count, child) => GameHintChangeWidget(
                   "-1",
                   width: 79.w,
                   speed: 0.8,
-                  control: tuple.item2 == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+                  control: count == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
                   onDismiss: () {
                     final model = Provider.of<GameModel>(context, listen: false);
                     model.eraseDrawImpl().isShowTip = true;
                   },
-                )
-                    : SizedBox.shrink(),
-                selector: (_, model) => Tuple2(model.isEraseMode, model.baseGame.hintRecordCount),
+                ),
+                selector: (_, model) => model.eraseDrawImpl().hintRecordCount,
               ),
             ),
             Positioned(

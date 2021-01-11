@@ -40,6 +40,8 @@ class EraseDrawImpl extends BaseGame {
 
   EraseBean get eraseBean => baseBean as EraseBean;
 
+  int hintRecordCount = 0;
+
   ///是否显示提示按钮
   bool _isShowTipBtn = false;
 

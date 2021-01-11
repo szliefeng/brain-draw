@@ -35,6 +35,9 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
 
   GameProfileBean get gameProfile => baseBean as GameProfileBean;
 
+  ///记录使用提示的次数
+  int hintRecordCount = 0;
+
   @override
   void initContext(BuildContext context) {
     super.initContext(context);

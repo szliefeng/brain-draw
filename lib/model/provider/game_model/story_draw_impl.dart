@@ -59,9 +59,9 @@ class StoryDrawImpl extends BaseDrawGame {
     //保存最大值 判断是否是新关卡需要
     await _saveMaximum();
 
-    Future.delayed(Duration.zero, () {
+    Future.delayed(Duration.zero, () async {
       storySchedule++;
-      storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
+      await storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
       model.refresh();
 
       BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
@@ -74,7 +74,7 @@ class StoryDrawImpl extends BaseDrawGame {
     await _saveMaximum();
 
     storySchedule++;
-    storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
+    await storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
 
     BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
 

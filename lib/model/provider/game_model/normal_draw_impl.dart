@@ -91,19 +91,19 @@ class NormalDrawImpl extends BaseDrawGame {
     MainLineShowHelper.showRating(level);
     MainLineShowHelper.showLikeTip(level, gameLevelTitleModel);
 
-    endGame();
+    await endGame();
   }
 
   @override
   void skipSuccess() async {
     //打点
     umengEvent(name: "game_skip_success", label: "${level + 1}_${umentTag}_${3 - hintCount}");
-    endGame();
+    await endGame();
     nextLevel();
   }
 
   @override
-  void endGame() async {
+  Future endGame() async {
     super.endGame();
     await MainLineShowHelper.showNotification(petModel, lockModeModel, model);
     await GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);
