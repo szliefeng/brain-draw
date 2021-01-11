@@ -117,7 +117,6 @@ class _ExitGame extends StatelessWidget {
 
         Navigator.pop(context);
         exitGameCall?.call();
-        PageConfig.instance.popToHomeFromGame(context);
       },
       child: Container(
         width: 250.w,

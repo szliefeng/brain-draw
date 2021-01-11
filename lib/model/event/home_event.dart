@@ -6,6 +6,7 @@ const int EVENT_HOME_MAIN_LINE_STORY = 4;
 const int EVENT_HOME_DETECTIVE = 6;
 const int EVENT_HOME_SHOW_STORY_TUTORIAL = 7;
 const int EVENT_HOME_FROM_GAME= 8;
+const int EVENT_HOME_SHOW_UNLOCK_PET_LOCATION = 9;
 
 class HomeEvent {
   int id;

@@ -167,6 +167,12 @@ class PageConfig {
     popToHome(context);
     eventBus.fire(HomeEvent(EVENT_HOME_FROM_GAME));
   }
+  
+  ///鸭鸭关卡返回后显示位置
+  void popToHomeUnLockPetLocation(BuildContext context) {
+    popToHome(context);
+    eventBus.fire(HomeEvent(EVENT_HOME_SHOW_UNLOCK_PET_LOCATION));
+  }
 
   void popToHome(BuildContext context) {
     Navigator.popUntil(context, ModalRoute.withName(Routes.home));

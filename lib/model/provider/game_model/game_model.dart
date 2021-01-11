@@ -1,3 +1,4 @@
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
 import 'package:bestBrain/model/provider/game_model/base_game.dart';
@@ -90,6 +91,11 @@ class GameModel with ChangeNotifier {
     umengEvent(name: "game_back");
     FeedbackUtil.click();
     baseGame.failLevelDotEvent();
+    if (gameMode == petRewardedLevelMode && baseGame.isCorrect) {
+      PageConfig.instance.popToHomeUnLockPetLocation(context);
+    } else {
+      PageConfig.instance.popToHomeFromGame(context);
+    }
   }
 
   ///使用提示

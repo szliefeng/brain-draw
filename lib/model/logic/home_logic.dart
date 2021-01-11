@@ -27,6 +27,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/open_scroll_tutorial/open_scroll_tutorial.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/animated_focus_light.dart';
 import 'package:tutorial_coach_mark/target_position.dart';
@@ -85,6 +86,11 @@ class HomeLogic {
         case EVENT_HOME_FROM_GAME:
           popFromGame();
           _exitPetEdit();
+          _model.refresh();
+          break;
+        case EVENT_HOME_SHOW_UNLOCK_PET_LOCATION:
+          _model.page = PAGE_PET;
+          debugPrint('显示鸭子位置');
           _model.refresh();
           break;
       }

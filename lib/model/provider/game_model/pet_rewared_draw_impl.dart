@@ -1,3 +1,4 @@
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
 import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
@@ -60,16 +61,6 @@ class PetRewardedDrawImpl extends BaseDrawGame {
   @override
   void nextLevel() async {
     super.nextLevel();
-    var sp = await SpUtil.instance;
-    var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-
-    //恢复默认配置，并且加载下一关的数据
-    hintCount = hintCountConfig;
-    gameStatus = GameStatus.normal;
-    clearPaintBoard();
-    paintBoardModel.lock = false;
-    multipleAnswerModel.clearMultipleAnswer();
-
-    model.switchBaseGame(normalMode, custom);
+    PageConfig.instance.popToHomeUnLockPetLocation(context);
   }
 }
