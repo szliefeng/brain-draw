@@ -61,10 +61,6 @@ class RemoteConfigModel extends ChangeNotifier {
 
   List<String> get timingLevelList => _remoteConfig.getString("timing_level_list").trim().split(",");
 
-  // List<BaseGameBean> _levelList;
-  //
-  // List<BaseGameBean> get levelList => _levelList;
-
   Timer _timer;
 
   Random _random = Random();
@@ -103,7 +99,6 @@ class RemoteConfigModel extends ChangeNotifier {
     });
 
     Provider.of<GlobalModel>(context, listen: false).logic.getIsNotQuietCartoon();
-    // generateRemoteLevelList();
     RandomLevelList.getInstance().firstInit();
 
     try {
@@ -161,28 +156,6 @@ class RemoteConfigModel extends ChangeNotifier {
     isShowLabel = false;
     notifyListeners();
   }
-
-  // void generateRemoteLevelList() {
-  //   _levelList = [];
-  //   try {
-  //     var list = _remoteConfig.getString("remote_level_order").trim().split(",");
-  //     var origin = gameNormalList.toList();
-  //
-  //     for (var tag in list) {
-  //       var first = origin.firstWhere((element) => element.umentTag == tag, orElse: () => null);
-  //       if (first != null) {
-  //         _levelList.add(first);
-  //         origin.remove(first);
-  //       }
-  //     }
-  //     if (origin.isNotEmpty) {
-  //       _levelList.addAll(origin);
-  //     }
-  //   } catch (e) {
-  //     _levelList.clear();
-  //     _levelList = gameNormalList.toList();
-  //   }
-  // }
 
   @override
   void dispose() {

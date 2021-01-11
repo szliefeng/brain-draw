@@ -68,7 +68,7 @@ class EraseDrawImpl extends BaseGame {
 
   @override
   void loadGameResources() async {
-    baseBean = RandomLevelList.getInstance().getGameBean(level, remoteConfigModel);
+    baseBean = RandomLevelList.getInstance().getGameBean(level);
 
     if (baseBean is GameProfileBean) {
       model.switchBaseGame(normalMode, level);
@@ -179,7 +179,7 @@ class EraseDrawImpl extends BaseGame {
   void restartGame() async {
     super.restartGame();
     await RandomLevelList.getInstance().addRecord(false, true);
-    baseBean = RandomLevelList.getInstance().getGameBean(level, remoteConfigModel);
+    baseBean = RandomLevelList.getInstance().getGameBean(level);
 
     loadGameResources();
   }

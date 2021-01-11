@@ -47,8 +47,8 @@ class RandomLevelList {
 
     _db = OrderListDbProvider();
     //初始化数据库
-    for (var bean in gameNormalList) {
-      await _db.addOrder(bean.umentTag, order: 0);
+    for (var i = 0; i < gameNormalList.length; i++) {
+      await _db.addOrder(gameNormalList[i].umentTag, level: i, order: 0);
     }
 
     _preList = orderList.toList();
@@ -102,7 +102,7 @@ class RandomLevelList {
     sp.putStringList(SharedPreferencesKeys.leftOrderLevelList, _preList);
   }
 
-  BaseGameBean getGameBean(int level, RemoteConfigModel model) {
+  BaseGameBean getGameBean(int level) {
     if (level < 3) {
       return gameNormalList[level];
     }

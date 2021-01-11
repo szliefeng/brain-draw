@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'package:bestBrain/model/db/base_db_manager.dart';
-import 'package:bestBrain/utils/random_level_list.dart';
+import 'package:bestBrain/model/db/provider/order_list_db_provider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 class UserDbManager extends BaseDbManager {
-  static const _VERSION = 1;
+  static const _VERSION = 2;
 
   static const _NAME = "user.db";
 
@@ -23,9 +23,19 @@ class UserDbManager extends BaseDbManager {
       debugPrint("创建dataBase成功");
       // When creating the db, create the table
       //await db.execute("CREATE TABLE Test (id INTEGER PRIMARY KEY, name TEXT, value INTEGER, num REAL)");
-    });
+    }, onUpgrade: (Database db, int oldVersion, int newVersion) async {
+          var batch = db.batch();
+          if (oldVersion == 1) {
+            _updateTableCompanyV1toV2(batch);
+          }
+          await batch.commit();
+        });
   }
 
+  ///更新数据库Version: 1->2.
+  void _updateTableCompanyV1toV2(Batch batch) {
+    batch.execute('ALTER TABLE ${OrderListDbProvider.myTableName} ADD ${OrderListDbProvider.columnLevel} INTEGER');
+  }
 
    ///表是否存在
   @override
