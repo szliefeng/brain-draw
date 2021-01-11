@@ -4,6 +4,8 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
@@ -145,6 +147,16 @@ class GameLevelTitleModel extends ChangeNotifier {
   void clearLevelTitle() {
     levelTitle = "";
     notifyListeners();
+  }
+
+  void showMoreThanAnswerTip() async {
+    var spUtil = await SpUtil.instance;
+    var count = spUtil.getInt(SharedPreferencesKeys.showMoreThanAnswerTip) ?? 0;
+    if (count < 3) {
+      showPetTipText('有多个答案，只列出一种');
+      count++;
+      spUtil.putInt(SharedPreferencesKeys.showMoreThanAnswerTip, count);
+    }
   }
 
   @override

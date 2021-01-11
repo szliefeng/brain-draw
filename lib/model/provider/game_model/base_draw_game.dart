@@ -197,17 +197,16 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
 
       if (isSkip && hintCount == 3) {
         FlutterUmplus.use(UmengFlag.showRangeItem, 1, 1);
+        hintRecordCount ++;
         saveHintRecord(2);
       } else if (isSkip && hintCount == 2) {
         FlutterUmplus.use(UmengFlag.showAnswerItem, 1, 1);
+        hintRecordCount ++;
         saveHintRecord(1);
       }
     }
 
     if (isSkip) {
-      //表示可以使用tip提示
-      hintRecordCount ++;
-
       hintSuccess();
       return true;
     } else {
@@ -254,6 +253,11 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
       //跳过下一关
       skipSuccess();
       successLevelDotEvent();
+    }
+
+    ///记录当前次数，需要提醒用户
+    if (hintCount == 1) {
+      gameLevelTitleModel.showMoreThanAnswerTip();
     }
   }
 

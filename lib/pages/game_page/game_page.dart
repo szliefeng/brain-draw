@@ -188,9 +188,9 @@ class _BrainDrawMainWidget extends StatelessWidget {
                 builder: (_, count, child) => GameHintChangeWidget(
                   "-1",
                   width: 79.w,
-                  control: count == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+                  control: (count == 0 || count == null) ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
                 ),
-                selector: (_, model) => model.baseDrawGame().hintRecordCount,
+                selector: (_, model) => model.baseDrawGame()?.hintRecordCount,
               ),
             ),
             Positioned(
@@ -202,13 +202,13 @@ class _BrainDrawMainWidget extends StatelessWidget {
                   "-1",
                   width: 79.w,
                   speed: 0.8,
-                  control: count == 0 ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
+                  control: (count == 0 || count == null) ? CustomAnimationControl.STOP : CustomAnimationControl.PLAY_FROM_START,
                   onDismiss: () {
                     final model = Provider.of<GameModel>(context, listen: false);
                     model.eraseDrawImpl().isShowTip = true;
                   },
                 ),
-                selector: (_, model) => model.eraseDrawImpl().hintRecordCount,
+                selector: (_, model) => model.eraseDrawImpl()?.hintRecordCount,
               ),
             ),
             Positioned(
