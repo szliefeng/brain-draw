@@ -122,8 +122,7 @@ class HomePetLogic {
       final coin = Provider.of<PlayerModel>(_model.context, listen: false).coin;
       final bool isMax = _model.homeSceneModel.isMax && _model.petModel.isDecorationMax;
       final int sceneCoin = _model.homeSceneModel.upgradeScene?.coin ?? 0;
-      final int decorationCoin = _model.petModel.nextUpgradeDecoration?.coin ?? 0;
-      final bool isCostCoin = (coin > sceneCoin || coin > decorationCoin);
+      final bool isCostCoin = (coin > sceneCoin);
       if (isGuide && !isMax && isCostCoin) {
         Provider.of<PetModel>(_model.context,listen: false).logic.setSpeak(S.of(_model.context).petSpeak1);
         _delayCancelTip(status: 3, time: 2);
