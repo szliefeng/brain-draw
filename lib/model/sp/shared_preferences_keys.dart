@@ -128,4 +128,6 @@ class SharedPreferencesKeys {
   static String rightOrderLevelList = 'rightOrderLevelList';
 
   static String showMoreThanAnswerTip = 'showMoreThanAnswerTip';
+
+  static String showLikeTip = 'showLikeTip';
 }

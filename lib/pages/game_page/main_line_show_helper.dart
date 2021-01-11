@@ -5,6 +5,7 @@ import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -180,11 +181,14 @@ class MainLineShowHelper {
     }
   }
 
-  static Future showLikeTip(int customPass, GameLevelTitleModel model) async {
-    if (customPass == 7 && !await AdjustHelper.onlyOnceSp('show_like_tip')) {
-      model.showPetTipText("您现在可以在每关结束的时候对我们关卡进行评价哦", time: 4);
+  static Future showLikeTip(int customPass, GameLikeModel model) async {
+    var spUtil = await SpUtil.instance;
+    var count = spUtil.getInt(SharedPreferencesKeys.showLikeTip) ?? 0;
+    if (true && (customPass == 7 || customPass == 8)) {
+      count++;
+      spUtil.putInt(SharedPreferencesKeys.showLikeTip, count);
+      model.showGoodAndBadTip();
       umengEvent(name: 'show_like_tip');
-      AdjustHelper.setOnlyOnceSp('show_like_tip');
     }
   }
 }

@@ -362,6 +362,7 @@ flutter:
     - assets/images/ic_bingo_bg.png
     - assets/images/home_ad_tag.png
     - assets/images/game_area_on_pic.png
+    - assets/images/like_bad_tip_bg.png
     - assets/images/christmas_guide_go_now_bg.png
     - assets/images/again_play_bg.png
     - assets/images/ic_home_tutorial_text_left_bg.png
@@ -430,6 +431,7 @@ flutter:
     - assets/images/skip_button.png
     - assets/images/game_viewport_bg.png
     - assets/images/brush_unlock_pic.png
+    - assets/images/like_good_tip_bg.png
     # assets-generator-end
     - assets/happy.tflite
     - assets/labels.txt

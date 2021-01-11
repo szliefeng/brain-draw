@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supercharged/supercharged.dart';
 
 class GameLikeModel with ChangeNotifier {
   ///是否显示点赞控件
@@ -15,8 +18,15 @@ class GameLikeModel with ChangeNotifier {
 
   bool get isClick => _isClick;
 
+  bool _showTip = false;
+
+  bool get showTip => _showTip;
+
+  Timer _timer;
+
   Future<void> hasLike(String umTag) async {
     _isClick = false;
+    _showTip = false;
 
     if (await AdjustHelper.onlyOnceSp('like_$umTag')) {
       _isVisible = false;
@@ -45,5 +55,20 @@ class GameLikeModel with ChangeNotifier {
   void _showCoinTip() {
     _isClick = true;
     notifyListeners();
+  }
+
+  ///显示冒泡提示
+  void showGoodAndBadTip() {
+    _timer = Timer(500.milliseconds, () {
+      _showTip = true;
+      notifyListeners();
+
+      _timer?.cancel();
+      _timer = null;
+      _timer = Timer(3.seconds, () {
+        _showTip = false;
+        notifyListeners();
+      });
+    });
   }
 }
