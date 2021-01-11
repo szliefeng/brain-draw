@@ -56,6 +56,9 @@ class StatisticalOneDayUtils {
     var check = await _checkToday();
     if (check) {
       await _pushData();
+
+      //新的一天归零
+      sp.putInt(SharedPreferencesKeys.petWelcomeCount, 0);
     }
   }
 

@@ -293,5 +293,9 @@
   "timeOutChangeNewLevel": "時間到,切換新的關卡",
   "thisIsALimitedTimeLevel": "這是一個限時關卡",
   "doYouWantToCheckTheEnding": "你要看結局嗎？",
-  "princeEndTitle": "公主和王子幸福地生活在一起。"
+  "princeEndTitle": "公主和王子幸福地生活在一起。",
+  "pet_welcome1": "我正在想你去了哪裡了",
+  "pet_welcome2": "你怎麼那麼久沒回來",
+  "pet_welcome3": "歡迎回來，要做的事情很多",
+  "welcome_back": "歡迎回來"
 }

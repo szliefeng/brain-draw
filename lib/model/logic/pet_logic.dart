@@ -2,15 +2,13 @@ import 'dart:async';
 
 import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/bean/pet_decoration.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
-import 'package:bestBrain/model/provider/pet_upgrade_no_coin_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:provider/provider.dart';
 
 class PetLogic {
   PetModel _model;
@@ -82,7 +80,7 @@ class PetLogic {
     await _setPetBroken();
   }
 
-  Future<bool> _setPetBroken() async{
+  Future<bool> _setPetBroken() async {
     var spUtil = await SpUtil.instance;
     if (_model.isComplete == true && spUtil.getBool(SharedPreferencesKeys.showPetBroken) != true) {
       spUtil.putBool(SharedPreferencesKeys.showPetBroken, true);
@@ -90,14 +88,27 @@ class PetLogic {
   }
 
   Future getDecorationLevel() async {
-    var sp = await SpUtil.instance;
-    _model.decorationLevel = sp.getInt(SharedPreferencesKeys.petDecorationLevel) ?? 0;
-    debugPrint('petDecorationLevel --> ${_model.decorationLevel}');
+    // var sp = await SpUtil.instance;
+    // _model.decorationLevel = sp.getInt(SharedPreferencesKeys.petDecorationLevel) ?? 0;
+    // debugPrint('petDecorationLevel --> ${_model.decorationLevel}');
+
+    var step = (gameNormalList.length - petCompleteLevel) / _decorationList.length;
+
+    _model.decorationLevel = (_model.level - petCompleteLevel) ~/ step;
+
+    // 打印出对应关系
+    // var map = {};
+    // for (int i = 0; i < gameNormalList.length - petCompleteLevel; i++) {
+    //   var decorationLevel = i ~/ step;
+    //   if(!map.containsKey(decorationLevel)) map.putIfAbsent(decorationLevel, () => i + petCompleteLevel);
+    // }
+    // debugPrint('decorationLevel map: $map');
 
     if (_model.decorationLevel >= _decorationList.length - 1) {
       //最大等级
+      _model.isDecorationMax = true;
       _model.decorationLevel = _decorationList.length - 1;
-      _saveDecorationLevel();
+      // _saveDecorationLevel();
     }
   }
 
@@ -105,44 +116,12 @@ class PetLogic {
     _model.decoration = _decorationList[_model.decorationLevel];
   }
 
-  void getNextUpgradeDecoration() {
-    if (_model.decorationLevel >= _decorationList.length - 1) {
-      _model.isDecorationMax = true;
-      _model.nextUpgradeDecoration = null;
-      return;
-    }
-
-    _model.nextUpgradeDecoration = _decorationList[_model.decorationLevel + 1];
-  }
-
-  Future<bool> onUpgradeDecoration({VoidCallback onSuccess, VoidCallback onNoCoin}) async {
-    if (_model.isDecorationMax) return null;
-
-    if (_model.playerModel.logic.useCoin(_model.nextUpgradeDecoration.coin, method: '宠物装扮升级')) {
-      //升级成功
-      _model.decorationLevel++;
-      getDecoration();
-      getNextUpgradeDecoration();
-      _model.refresh();
-
-      _saveDecorationLevel();
-      onSuccess?.call();
-      return true;
-    } else {
-      //金币不足
-      var isShow = await Provider.of<PetUpgradeNoCoinModel>(_model.context, listen: false).showNoCoinDialog(_model.context);
-      if(!isShow) {
-        onNoCoin?.call();
-      }
-      return false;
-    }
-  }
-
   ///返回 true 表示显示通知， 返回false表示未显示
   Future<bool> updateLevel(int passLevel) async {
     if (passLevel <= _model.level) return false;
 
     _model.level = passLevel;
+    _updateDecoration();
     _model.refresh();
 
     _saveLevel();
@@ -168,6 +147,11 @@ class PetLogic {
     }
 
     return isShowNotification;
+  }
+
+  void _updateDecoration() {
+    getDecorationLevel();
+    getDecoration();
   }
 
   Future _saveLevel() async {

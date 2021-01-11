@@ -293,5 +293,9 @@
   "timeOutChangeNewLevel": "Hết giờ, chuyển sang cấp độ mới",
   "thisIsALimitedTimeLevel": "Đây là mức thời gian giới hạn",
   "doYouWantToCheckTheEnding": "Bạn có muốn xem đoạn kết không?",
-  "princeEndTitle": "Công chúa và hoàng tử sống hạnh phúc bên nhau."
+  "princeEndTitle": "Công chúa và hoàng tử sống hạnh phúc bên nhau.",
+  "pet_welcome1": "Tôi đang nghĩ bạn đã đi đâu",
+  "pet_welcome2": "Sao lâu quá bạn chưa về",
+  "pet_welcome3": "Chào mừng bạn trở lại, có nhiều việc phải làm",
+  "welcome_back": "Chào mừng bạn trở lại"
 }

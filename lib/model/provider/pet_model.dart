@@ -33,8 +33,6 @@ class PetModel with ChangeNotifier {
 
   PetDecoration decoration = PetDecoration.def();
 
-  PetDecoration nextUpgradeDecoration;
-
   bool isDecorationMax = false;
 
   PetModel() {
@@ -53,7 +51,6 @@ class PetModel with ChangeNotifier {
       await logic.getLevel();
       await logic.getDecorationLevel();
       logic.getDecoration();
-      logic.getNextUpgradeDecoration();
 
       refresh();
     }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
@@ -20,6 +21,32 @@ class HomePetLogic {
   Timer _tipTimer;
 
   HomePetLogic(this._model);
+
+  Future showPetWelcome() async {
+    if (_model.petModel.isComplete != true) return;
+
+    var sp = await SpUtil.instance;
+
+    var petWelcomeCount = sp.getInt(SharedPreferencesKeys.petWelcomeCount) ?? 0;
+    sp.putInt(SharedPreferencesKeys.petWelcomeCount, petWelcomeCount + 1);
+
+    String text;
+    if (petWelcomeCount == 0) {
+      text = Random().nextInt(2) == 0 ? S.of(_model.context).pet_welcome1 : S.of(_model.context).pet_welcome2;
+    } else if (petWelcomeCount == 1) {
+      text = S.of(_model.context).pet_welcome3;
+    } else {
+      text = S.of(_model.context).welcome_back;
+    }
+
+    _model.homeModel.logic.playWave();
+    _model.petModel.logic.setSpeak(text);
+
+    _model.showSpeak = true;
+    _model.refresh();
+
+    _delayCancelTip(status: 3);
+  }
 
   Future showPetGuide() async {
     if(_model.petModel.isComplete != true) return;
@@ -95,8 +122,7 @@ class HomePetLogic {
       final coin = Provider.of<PlayerModel>(_model.context, listen: false).coin;
       final bool isMax = _model.homeSceneModel.isMax && _model.petModel.isDecorationMax;
       final int sceneCoin = _model.homeSceneModel.upgradeScene?.coin ?? 0;
-      final int decorationCoin = _model.petModel.nextUpgradeDecoration?.coin ?? 0;
-      final bool isCostCoin = (coin > sceneCoin || coin > decorationCoin);
+      final bool isCostCoin = (coin > sceneCoin);
       if (isGuide && !isMax && isCostCoin) {
         Provider.of<PetModel>(_model.context,listen: false).logic.setSpeak(S.of(_model.context).petSpeak1);
         _delayCancelTip(status: 3, time: 2);
