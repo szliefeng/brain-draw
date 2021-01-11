@@ -29,25 +29,25 @@ class RandomLevelList {
   Random _random;
 
   ///第一次进入，此时需要判断是否是已经玩过的人，如果是，则需要记录当前的关卡顺序，若不是，则置为空集合
-  Future firstInit(RemoteConfigModel model) async {
+  Future firstInit() async {
     var sp = await SpUtil.instance;
     var level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     var orderList = sp.getStringList(SharedPreferencesKeys.leftOrderLevelList) ?? [];
 
     //老用户第一次进入的时候， 会记录当前已通关的顺序。
     if (level > 0 && orderList.isEmpty) {
-      model.levelList.getRange(0, level + 1).forEach((element) {
+      gameNormalList.getRange(0, level + 1).forEach((element) {
         orderList.add(element.umentTag);
       });
       sp.putStringList(SharedPreferencesKeys.leftOrderLevelList, orderList);
     } else if (level == 0 && orderList.isEmpty) {
       //新用户进入,默认设置一个顺序
-      orderList.add(model.levelList.first.umentTag);
+      orderList.add(gameNormalList.first.umentTag);
     }
 
     _db = OrderListDbProvider();
     //初始化数据库
-    for (var bean in model.levelList) {
+    for (var bean in gameNormalList) {
       await _db.addOrder(bean.umentTag, order: 0);
     }
 
@@ -104,14 +104,14 @@ class RandomLevelList {
 
   BaseGameBean getGameBean(int level, RemoteConfigModel model) {
     if (level < 3) {
-      return model.levelList[level];
+      return gameNormalList[level];
     }
 
     try {
-      return model.levelList.firstWhere((element) => element.umentTag == _preList[level],
-          orElse: () => model.levelList[level]);
+      return gameNormalList.firstWhere((element) => element.umentTag == _preList[level],
+          orElse: () => gameNormalList[level]);
     } catch (e) {
-      return model.levelList[level];
+      return gameNormalList[level];
     }
   }
 

@@ -1,6 +1,5 @@
 import 'dart:ui' as ui;
 
-import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_pen_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_identify_model.dart';
@@ -10,7 +9,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
-import 'package:supercharged/supercharged.dart';
+
+
+class EraseSelector extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameModel, int>(
+      selector: (_, model) => model.customsPass,
+      builder: (_, level, child) => ErasePaint(),
+    );
+  }
+}
 
 class ErasePaint extends StatefulWidget {
   @override
@@ -31,8 +40,6 @@ class _ErasePaintState extends State<ErasePaint> {
     _penModel = Provider.of<GamePenModel>(context, listen: false);
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      Provider.of<EraseIdentifyModel>(context, listen: false).getEraseEffectivePixes();
-
       setState(() {
         RenderBox box = GameModel.gameEffectKey.currentContext.findRenderObject();
         var offset = box.localToGlobal(Offset.zero);
@@ -49,6 +56,8 @@ class _ErasePaintState extends State<ErasePaint> {
   Widget build(BuildContext context) {
     final model = Provider.of<ErasePainterModel>(context, listen: false);
     final identifyModel = Provider.of<EraseIdentifyModel>(context, listen: false);
+
+    Provider.of<EraseIdentifyModel>(context, listen: false).getEraseEffectivePixes();
 
     return FutureBuilder<ui.Image>(
       future: ImageUtils.getImageAsset(_gameModel.eraseBean.maskImage),

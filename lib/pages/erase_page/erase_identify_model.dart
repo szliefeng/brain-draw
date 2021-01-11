@@ -1,7 +1,5 @@
-import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
-import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:flutter/material.dart';
 
@@ -33,14 +31,11 @@ class EraseIdentifyModel with ChangeNotifier {
 
     var image = await getEraseImage();
 
-    final size = GameModel.gameEffectKey.currentContext.size;
-
     var drawPixes = await ImageUtils.getPixes(image);
-    var ratio = await _getRatio(_gameModel.eraseBean.originPixes, drawPixes,
-        RectScope.toRect(_gameModel.eraseBean.scope * (size.width / GameHelper.materialWidth)));
+    var ratio = await _getRatio(_gameModel.eraseBean.originPixes, drawPixes);
     debugPrint('ratio --> $ratio');
 
-    return ratio.item1 > 0.8 && (ratio.item2 < 0.3 || ratio.item2.isNaN);
+    return ratio.item1 > 0.8 && ratio.item2 < 0.3;
   }
 
   ///获取画的图片
@@ -86,7 +81,7 @@ class EraseIdentifyModel with ChangeNotifier {
   }
 
   ///获取比例
-  Future<Tuple2<double, double>> _getRatio(List<List<int>> origin, List<List<int>> draw, Rect rect) async {
+  Future<Tuple2<double, double>> _getRatio(List<List<int>> origin, List<List<int>> draw) async {
     assert(origin.length == draw.length);
 
     var originRow;
@@ -97,9 +92,6 @@ class EraseIdentifyModel with ChangeNotifier {
     int correctCount = 0;
     int correctAllCount = 0;
 
-    int failCount = 0;
-    int failAllCount = 0;
-
     for (int i = 0; i < origin.length; i++) {
       originRow = origin[i];
       drawRow = draw[i];
@@ -107,7 +99,6 @@ class EraseIdentifyModel with ChangeNotifier {
         originPixes = originRow[j];
         drawPixes = drawRow[j];
 
-        if (i >= rect.top && i <= (rect.top + rect.height) && j >= rect.left && j <= (rect.left + rect.width)) {
           //表示正确区域中的像素点计算
           if (originPixes != 0) {
             correctAllCount++;
@@ -115,17 +106,8 @@ class EraseIdentifyModel with ChangeNotifier {
               correctCount++;
             }
           }
-        } else {
-          //表示错误区域中的像素点计算
-          if (originPixes != 0) {
-            failAllCount++;
-            if (drawPixes != 0) {
-              failCount++;
-            }
-          }
-        }
       }
     }
-    return Tuple2(correctCount.toDouble() / correctAllCount, failCount.toDouble() / failAllCount);
+    return Tuple2(correctCount.toDouble() / correctAllCount, 0.0);
   }
 }

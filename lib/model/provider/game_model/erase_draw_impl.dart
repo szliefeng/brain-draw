@@ -15,6 +15,7 @@ import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/erase_page/erase_identify_model.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/pages/game_page/main_line_show_helper.dart';
 import 'package:bestBrain/utils/random_level_list.dart';
