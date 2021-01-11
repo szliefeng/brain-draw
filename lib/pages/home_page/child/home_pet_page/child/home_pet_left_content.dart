@@ -3,8 +3,6 @@ import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
-import 'package:bestBrain/pages/home_page/child/home_pet_page/child/clothes_upgrade_tip.dart';
-import 'package:bestBrain/pages/home_page/child/home_pet_page/child/clothes_upgrade.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/scene_upgrade.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/scene_upgrade_tip.dart';
 import 'package:flutter/material.dart';
@@ -31,10 +29,6 @@ class HomePetLeftContent extends StatelessWidget {
                       tuple.item2 != true ? SceneLock() : tuple.item1 ? SceneMax() : SceneUpgrade(),
                   selector: (_, sceneModel, petModel) => Tuple2(sceneModel.isMax, petModel.isComplete),
                 ),
-                Selector<PetModel, Tuple2<bool, bool>>(
-                  builder: (_, tuple, child) => tuple.item2 != true ? ClothesUpgradeLock() : tuple.item1 ? ClothesUpgradeMax() : ClothesUpgrade(),
-                  selector: (_, model) => Tuple2(model.isDecorationMax, model.isComplete,),
-                ),
               ],
             ),
           ),
@@ -58,7 +52,6 @@ class HomePetLeftContent extends StatelessWidget {
           ),
         ),
         SceneUpgradeTip(),
-        ClothesUpgradeTip(),
       ],
     );
   }

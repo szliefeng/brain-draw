@@ -34,10 +34,7 @@ class HomePetLogic {
     if (!(spUtil.getBool(SharedPreferencesKeys.showUpgradeGuide) ?? false)) {
       await spUtil.putBool(SharedPreferencesKeys.showUpgradeGuide, true);
       _showUpgradeTip(PetUpgradeTip.guide, isGuide: true);
-    } else if (!(spUtil.getBool(SharedPreferencesKeys.showClothesGuide) ?? false)) {
-      await _showClothesTip(PetUpgradeTip.guide, isGuide: true);
     }
-
     showSpeak(isGuide: true);
   }
 
@@ -87,32 +84,8 @@ class HomePetLogic {
     _showUpgradeTip(PetUpgradeTip.fullLevel);
   }
 
-  void onDecorationUpgrade() {
-    if(_model.isUpgrade) return;
-    _model.homeModel.logic.playWave();
-
-    _model.petModel.logic.onUpgradeDecoration(onSuccess : () {
-      umengEvent(name: "pet_clothes_upgrade_success", label: "${_model.petModel.decorationLevel}");
-      _model.upgradeCoin = _model.petModel.decoration.coin;
-      _model.isUpgrade = true;
-      _model.refresh();
-    }, onNoCoin: onClothesNoCoin);
-  }
-
-  void onClothesNoCoin() {
-    _showClothesTip(PetUpgradeTip.noCoin);
-  }
-
-  void onClothesNoComplete() {
-    _showClothesTip(PetUpgradeTip.noComplete);
-  }
-
-  void onClothesNoMax() {
-    _showClothesTip(PetUpgradeTip.fullLevel);
-  }
-
   void showSpeak({bool isGuide = false}) {
-    if(_model.showUpgradeTip || _model.showClothesTip) return;
+    if(_model.showUpgradeTip) return;
 
     if (!_model.showSpeak) {
       umengEvent(name: "click_pet_speak", label: 'pet_page');
@@ -135,7 +108,7 @@ class HomePetLogic {
   }
 
   void _showUpgradeTip(PetUpgradeTip tip, {bool isGuide = false}) {
-    if (_model.showUpgradeTip || _model.showClothesTip || _model.showSpeak) return;
+    if (_model.showUpgradeTip || _model.showSpeak) return;
 
     if (!_model.showUpgradeTip) {
       _model.showUpgradeTip = true;
@@ -143,50 +116,22 @@ class HomePetLogic {
       _model.refresh();
     }
     if (isGuide) {
-      _delayCancelTip(status: 1, time: 5, onDismiss: (){
-        _showClothesTip(PetUpgradeTip.guide, isGuide: true);
-      });
+      _delayCancelTip(status: 1, time: 5);
     } else {
       _delayCancelTip(status: 1);
     }
   }
 
-  Future _showClothesTip(PetUpgradeTip tip, {bool isGuide = false}) async {
-    if (!isGuide && (_model.showUpgradeTip || _model.showClothesTip || _model.showSpeak)) return;
-
-    if (!_model.showClothesTip) {
-      _model.showClothesTip = true;
-      _model.petDecorationTip = tip;
-      _model.refresh();
-    }
-
-    if (isGuide) {
-      var spUtil = await SpUtil.instance;
-      spUtil.putBool(SharedPreferencesKeys.showClothesGuide, true);
-      umengEvent(name: 'show_pet_guide');
-      _delayCancelTip(status: 2, time: 5);
-    } else {
-      _delayCancelTip(status: 2);
-    }
-  }
-
   void reverseTip() {
     _model.showUpgradeTip = false;
-    _model.showClothesTip = false;
     _model.showSpeak = false;
     _model.refresh();
     _model.upgradeTipController?.reverse();
-    _model.clothesTipController?.reverse();
     _model.speakController?.reverse();
   }
 
   void hideUpgradeTip() {
     _model.showUpgradeTip = false;
-    _model.refresh();
-  }
-
-  void hideClothesTip() {
-    _model.showClothesTip = false;
     _model.refresh();
   }
 
@@ -200,8 +145,6 @@ class HomePetLogic {
     _tipTimer = Timer(Duration(seconds: time), () {
       if (status == 1) {
         _model.upgradeTipController?.reverse();
-      } else if (status == 2) {
-        _model.clothesTipController?.reverse();
       } else if (status == 3) {
         _model.speakController?.reverse();
       }

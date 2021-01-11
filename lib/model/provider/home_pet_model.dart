@@ -27,13 +27,7 @@ class HomePetModel with ChangeNotifier {
 
   PetUpgradeTip petSceneUpgradeTip;
   
-  PetUpgradeTip petDecorationTip;
-
   AnimationController upgradeTipController;
-
-  AnimationController clothesTipController;
-
-  bool showClothesTip = false;
 
   AnimationController speakController;
 
@@ -59,10 +53,6 @@ class HomePetModel with ChangeNotifier {
 
   void setUpgradeTipController(AnimationController controller) {
     this.upgradeTipController = controller;
-  }
-
-  void setClothesTipController(AnimationController controller) {
-    this.clothesTipController = controller;
   }
 
   void setSpeakController(AnimationController controller){
