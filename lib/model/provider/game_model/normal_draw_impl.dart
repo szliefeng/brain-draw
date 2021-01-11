@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -113,6 +114,8 @@ class NormalDrawImpl extends BaseDrawGame {
   @override
   void nextLevel() async {
     super.nextLevel();
+    await showInterstitial(context, '下一个关卡');
+
     level++;
 
     if (isAllPassCustoms) {

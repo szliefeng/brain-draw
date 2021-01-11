@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_game.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -137,6 +138,8 @@ class EraseDrawImpl extends BaseGame {
   @override
   void nextLevel() async {
     super.nextLevel();
+    await showInterstitial(context, '下一个关卡');
+
     level++;
 
     if (isAllPassCustoms) {

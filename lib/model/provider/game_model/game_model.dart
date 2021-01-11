@@ -101,7 +101,6 @@ class GameModel with ChangeNotifier {
 
   ///下一个关卡
   void nextLevel() async {
-    await showInterstitial(context, '下一个关卡');
     baseGame.nextLevel();
   }
 
