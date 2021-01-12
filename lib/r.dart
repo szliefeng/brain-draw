@@ -465,6 +465,8 @@ class R {
   static final String assetsImagesHomeAdTag = 'assets/images/home_ad_tag.png';
   /// ![](http://127.0.0.1:1080/assets/images/game_area_on_pic.png)
   static final String assetsImagesGameAreaOnPic = 'assets/images/game_area_on_pic.png';
+  /// ![](http://127.0.0.1:1080/assets/images/like_bad_tip_bg.png)
+  static final String assetsImagesLikeBadTipBg = 'assets/images/like_bad_tip_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/christmas_guide_go_now_bg.png)
   static final String assetsImagesChristmasGuideGoNowBg = 'assets/images/christmas_guide_go_now_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/again_play_bg.png)
@@ -589,4 +591,6 @@ class R {
   static final String assetsImagesGameViewportBg = 'assets/images/game_viewport_bg.png';
   /// ![](http://127.0.0.1:1080/assets/images/brush_unlock_pic.png)
   static final String assetsImagesBrushUnlockPic = 'assets/images/brush_unlock_pic.png';
+  /// ![](http://127.0.0.1:1080/assets/images/like_good_tip_bg.png)
+  static final String assetsImagesLikeGoodTipBg = 'assets/images/like_good_tip_bg.png';
 }
