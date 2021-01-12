@@ -50,6 +50,7 @@ class PetModel with ChangeNotifier {
 
       await logic.getLevel();
       await logic.getDecorationLevel();
+      logic.petLevel2DecorationLevel();
       logic.getDecoration();
 
       refresh();
