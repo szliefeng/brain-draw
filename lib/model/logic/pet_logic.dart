@@ -88,28 +88,39 @@ class PetLogic {
   }
 
   Future getDecorationLevel() async {
-    // var sp = await SpUtil.instance;
-    // _model.decorationLevel = sp.getInt(SharedPreferencesKeys.petDecorationLevel) ?? 0;
-    // debugPrint('petDecorationLevel --> ${_model.decorationLevel}');
+    var sp = await SpUtil.instance;
+    _model.decorationLevel = sp.getInt(SharedPreferencesKeys.petDecorationLevel) ?? 0;
 
+    // 当前是否满级
+    _model.isDecorationMax = _model.decorationLevel >= _decorationList.last.level;
+
+    // 超出 使用最大等级
+    if (_model.decorationLevel > _decorationList.last.level) {
+      _model.decorationLevel = _decorationList.last.level;
+      _saveDecorationLevel();
+    }
+  }
+
+  // 宠物等级转成装扮等级
+  void petLevel2DecorationLevel() {
     var step = (gameNormalList.length - petCompleteLevel) / _decorationList.length;
 
-    _model.decorationLevel = (_model.level - petCompleteLevel) ~/ step;
+    var level = (_model.level - petCompleteLevel) ~/ step;
 
-    // 打印出对应关系
-    // var map = {};
-    // for (int i = 0; i < gameNormalList.length - petCompleteLevel; i++) {
-    //   var decorationLevel = i ~/ step;
-    //   if(!map.containsKey(decorationLevel)) map.putIfAbsent(decorationLevel, () => i + petCompleteLevel);
-    // }
-    // debugPrint('decorationLevel map: $map');
+    if (level <= _model.decorationLevel) return;
 
-    if (_model.decorationLevel >= _decorationList.length - 1) {
+    // 使用宠物等级转换来的装扮等级
+    _model.decorationLevel = level;
+
+    if (_model.decorationLevel >= _decorationList.last.level) {
       //最大等级
       _model.isDecorationMax = true;
-      _model.decorationLevel = _decorationList.length - 1;
-      // _saveDecorationLevel();
+      _model.decorationLevel = _decorationList.last.level;
     }
+
+    getDecoration();
+
+    _saveDecorationLevel();
   }
 
   void getDecoration() {
@@ -121,7 +132,7 @@ class PetLogic {
     if (passLevel <= _model.level) return false;
 
     _model.level = passLevel;
-    _updateDecoration();
+    petLevel2DecorationLevel();
     _model.refresh();
 
     _saveLevel();
@@ -147,11 +158,6 @@ class PetLogic {
     }
 
     return isShowNotification;
-  }
-
-  void _updateDecoration() {
-    getDecorationLevel();
-    getDecoration();
   }
 
   Future _saveLevel() async {
