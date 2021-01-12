@@ -176,12 +176,11 @@ class _StoryEndPage2 extends StatelessWidget {
             children: <Widget>[
               SizedBox(height: 27.tws_1_5),
               Text(
-                S.of(context).toBeContinued,
+                S.of(context).passAll,
                 style: TextStyle(
                     color: Colors.black,
                     fontSize: 21.sp_1_5,
-                    fontWeight: getFontWeight(context),
-                    fontFamily: getFamilyName(context)),
+                    fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 8.tws_1_5),
               Expanded(
@@ -260,8 +259,8 @@ class _StoryEndPage3 extends StatelessWidget {
                     child: StrokeTextWidget(
                       text: S.of(context).seeEnding,
                       fontSize: 22.sp_1_5,
-                      fontFamily: getFamilyName(context),
-                      fontWeight: getFontWeight(context),
+                      fontFamily: '',
+                      fontWeight: FontWeight.w900,
                     ),
                   ),
                 )),
@@ -362,8 +361,8 @@ class StoryGameItem extends StatelessWidget {
         child: StrokeTextWidget(
           text: text,
           fontSize: 22.sp_1_5,
-          fontFamily: getFamilyName(context),
-          fontWeight: getFontWeight(context),
+          fontFamily: '',
+          fontWeight: FontWeight.w900,
         ),
       ),
     );
