@@ -297,5 +297,9 @@
   "pet_welcome1": "ฉันคิดว่าคุณไปไหน",
   "pet_welcome2": "ทำไมไม่กลับมานานขนาดนี้",
   "pet_welcome3": "ยินดีต้อนรับกลับมามีหลายสิ่งที่ต้องทำ",
-  "welcome_back": "ยินดีต้อนรับกลับ"
+  "welcome_back": "ยินดีต้อนรับกลับ",
+  "pet_challenge_lock_tip": "โปรดอัปเกรดฉากเป็นระดับ {level} ก่อน",
+  "mainSceneLevelLevelsCanBeChallenged": "ฉากหลัก {level} สามารถท้าทายได้",
+  "mainSceneNotEnough": "ระดับฉากหลักไม่เพียงพอ",
+  "thereAreMultipleAnswersListOnlyOne": "มีคำตอบหลายคำตอบเพียงรายการเดียว"
 }

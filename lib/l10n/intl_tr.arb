@@ -296,5 +296,9 @@
   "pet_welcome1": "Nereye gittin diye düşünüyordum",
   "pet_welcome2": "Neden bu kadar uzun süredir dönmedin",
   "pet_welcome3": "Tekrar hoş geldiniz, yapılacak çok şey var",
-  "welcome_back": "Tekrar hoş geldiniz"
+  "welcome_back": "Tekrar hoş geldiniz",
+  "pet_challenge_lock_tip": "Lütfen önce sahneyi {level} seviyesine yükseltin",
+  "mainSceneLevelLevelsCanBeChallenged": "Ana sahne {level} seviyelerine meydan okunabilir",
+  "mainSceneNotEnough": "Ana sahne seviyesi yeterli değil",
+  "thereAreMultipleAnswersListOnlyOne": "Birden fazla yanıt var, yalnızca birini listeleyin"
 }

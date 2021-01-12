@@ -152,7 +152,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     var spUtil = await SpUtil.instance;
     var count = spUtil.getInt(SharedPreferencesKeys.showMoreThanAnswerTip) ?? 0;
     if (count < 3) {
-      showPetTipText('有多个答案，只列出一种');
+      showPetTipText(S.of(context).thereAreMultipleAnswersListOnlyOne);
       count++;
       spUtil.putInt(SharedPreferencesKeys.showMoreThanAnswerTip, count);
     }

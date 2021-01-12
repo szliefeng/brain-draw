@@ -3024,6 +3024,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Please upgrade the scene to level {level} first`
+  String pet_challenge_lock_tip(Object level) {
+    return Intl.message(
+      'Please upgrade the scene to level $level first',
+      name: 'pet_challenge_lock_tip',
+      desc: '',
+      args: [level],
+    );
+  }
+
+  /// `Main scene {level} levels can be challenged`
+  String mainSceneLevelLevelsCanBeChallenged(Object level) {
+    return Intl.message(
+      'Main scene $level levels can be challenged',
+      name: 'mainSceneLevelLevelsCanBeChallenged',
+      desc: '',
+      args: [level],
+    );
+  }
+
+  /// `The main scene level is not enough`
+  String get mainSceneNotEnough {
+    return Intl.message(
+      'The main scene level is not enough',
+      name: 'mainSceneNotEnough',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `There are multiple answers, list only one`
+  String get thereAreMultipleAnswersListOnlyOne {
+    return Intl.message(
+      'There are multiple answers, list only one',
+      name: 'thereAreMultipleAnswersListOnlyOne',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

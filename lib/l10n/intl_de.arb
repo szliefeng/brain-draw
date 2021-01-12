@@ -298,5 +298,9 @@
   "pet_welcome1": "Ich habe darüber nachgedacht, wohin du gegangen bist",
   "pet_welcome2": "Warum bist du nicht so lange zurückgekommen",
   "pet_welcome3": "Willkommen zurück, es gibt viele Dinge zu tun",
-  "welcome_back": "Willkommen zurück"
+  "welcome_back": "Willkommen zurück",
+  "pet_challenge_lock_tip": "Bitte aktualisiere die Szene zuerst auf Level {Level}",
+  "mainSceneLevelLevelsCanBeChallenged": "Levels der Hauptszene {level} können herausgefordert werden",
+  "mainSceneNotEnough": "Die Ebene der Hauptszene reicht nicht aus",
+  "thereAreMultipleAnswersListOnlyOne": "Es gibt mehrere Antworten, nur eine auflisten"
 }

@@ -297,5 +297,9 @@
   "pet_welcome1": "我正在想你去了哪裡了",
   "pet_welcome2": "你怎麼那麼久沒回來",
   "pet_welcome3": "歡迎回來，要做的事情很多",
-  "welcome_back": "歡迎回來"
+  "welcome_back": "歡迎回來",
+  "pet_challenge_lock_tip": "Please upgrade the scene to level {level} first",
+  "mainSceneLevelLevelsCanBeChallenged": "Main scene {level} levels can be challenged",
+  "mainSceneNotEnough": "主场景等级不够哦",
+  "thereAreMultipleAnswersListOnlyOne": "There are multiple answers, list only one"
 }

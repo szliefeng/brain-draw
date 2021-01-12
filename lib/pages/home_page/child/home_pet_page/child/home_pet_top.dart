@@ -1,5 +1,6 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/pet_challenge_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -394,7 +395,7 @@ class NotAllLockTip extends StatelessWidget {
                 decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetChallengeTipBg))),
                 alignment: Alignment(0.0, 0.2),
                 child: Text(
-                  'Please upgrade the scene to level ${Provider.of<PetRewardedLevelModel>(context, listen: false).dbList.first.sceneLevel} first',
+                  S.of(context).pet_challenge_lock_tip('${Provider.of<PetRewardedLevelModel>(context, listen: false).dbList.first.sceneLevel}'),
                   style: TextStyle(fontSize: 13.sp, color: Colors.black, fontWeight: FontWeight.bold),
                 ),
               )

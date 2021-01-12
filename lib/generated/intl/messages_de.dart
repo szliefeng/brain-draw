@@ -37,29 +37,33 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3 Tage frei, dann ${price}/Jahr können\nSie sich jederzeit anmelden.";
 
-  static m9(level) => "  ${level} Ebenen ";
+  static m9(level) => "Levels der Hauptszene ${level} können herausgefordert werden";
 
-  static m10(level) => "Es kann nach ${level} Levels herauswachsen!";
+  static m10(level) => "  ${level} Ebenen ";
 
-  static m11(index) => "${index} Tag";
+  static m11(level) => "Bitte aktualisiere die Szene zuerst auf Level ${level}";
 
-  static m12(mode) => "Starten Sie den ${mode}-Modus";
+  static m12(level) => "Es kann nach ${level} Levels herauswachsen!";
 
-  static m13(price) => "1 MONAT ${price}";
+  static m13(index) => "${index} Tag";
 
-  static m14(price) => "3 Tage frei, dann 1 Monat ${price}";
+  static m14(mode) => "Starten Sie den ${mode}-Modus";
 
-  static m15(price) => "${price}";
+  static m15(price) => "1 MONAT ${price}";
 
-  static m16(price) => "1 WOCHE ${price}";
+  static m16(price) => "3 Tage frei, dann 1 Monat ${price}";
 
-  static m17(price) => "3 Tage frei, dann ${price} pro Woche";
+  static m17(price) => "${price}";
 
-  static m18(price) => "1 JAHRE ${price}";
+  static m18(price) => "1 WOCHE ${price}";
 
-  static m19(price) => "3 Tage frei, dann 1 Jahre ${price}";
+  static m19(price) => "3 Tage frei, dann ${price} pro Woche";
 
-  static m20(label) => "Sie haben ${label} der Nutzer geschlagen!";
+  static m20(price) => "1 JAHRE ${price}";
+
+  static m21(price) => "3 Tage frei, dann 1 Jahre ${price}";
+
+  static m22(label) => "Sie haben ${label} der Nutzer geschlagen!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -225,6 +229,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "loading" : MessageLookupByLibrary.simpleMessage("Laden ..."),
     "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("Mainline"),
+    "mainSceneLevelLevelsCanBeChallenged" : m9,
+    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("Die Ebene der Hauptszene reicht nicht aus"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Mehrspielermodus"),
     "need" : MessageLookupByLibrary.simpleMessage("brauchen"),
     "needBoth" : MessageLookupByLibrary.simpleMessage("Brauche beides"),
@@ -248,7 +254,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_pets" : MessageLookupByLibrary.simpleMessage("Haustiere haben viele Kostüme, gehen Sie und sehen Sie"),
     "noviceTips" : MessageLookupByLibrary.simpleMessage("Novice Tips"),
     "nowYouNeedToGuessWhatToDraw" : MessageLookupByLibrary.simpleMessage("Jetzt müssen Sie raten, was Sie zeichnen sollen!"),
-    "number_levels" : m9,
+    "number_levels" : m10,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("Goldmünzen werden verschenkt"),
     "open" : MessageLookupByLibrary.simpleMessage("anschalten"),
     "others" : MessageLookupByLibrary.simpleMessage("andere"),
@@ -268,10 +274,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "petSpeak5" : MessageLookupByLibrary.simpleMessage("Ich mag es nicht, eine gebratene Ente zu sein"),
     "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("Hier können Sie den Hintergrund aktualisieren"),
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("Bitte lassen Sie das Haustier zuerst geboren werden"),
+    "pet_challenge_lock_tip" : m11,
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Willst du weiter herausfordern?"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("Haustier Ente"),
     "pet_level" : MessageLookupByLibrary.simpleMessage("Pet level"),
-    "pet_level_progress" : m10,
+    "pet_level_progress" : m12,
     "pet_welcome1" : MessageLookupByLibrary.simpleMessage("Ich habe darüber nachgedacht, wohin du gegangen bist"),
     "pet_welcome2" : MessageLookupByLibrary.simpleMessage("Warum bist du nicht so lange zurückgekommen"),
     "pet_welcome3" : MessageLookupByLibrary.simpleMessage("Willkommen zurück, es gibt viele Dinge zu tun"),
@@ -309,14 +316,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Der abonnierte Benutzer hat uneingeschränkten Zugriff auf die Dienste. \n* Die Zahlung wird bei Kaufbestätigung dem Google Play-Konto belastet. \n* Das Abonnement verlängert sich automatisch innerhalb von 24 Stunden vor Ablauf des aktuellen Abonnementzeitraums. \n* Sie können Abonnements in den Google Play-Kontoeinstellungen verwalten und kündigen. \n* Das Abonnement kann verwaltet und die automatische Verlängerung deaktiviert werden, indem Sie nach dem Kauf zu den Kontoeinstellungen des Benutzers wechseln. \n* Jeder nicht verwendete Teil eines kostenlosen Testzeitraums, falls angeboten, verfällt, wenn der Benutzer gegebenenfalls ein Abonnement für diese Veröffentlichung erwirbt. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Der abonnierte Benutzer hat uneingeschränkten Zugriff auf die Dienste. \n* Die Zahlung wird dem iTunes-Konto bei der Bestätigung des Kaufs belastet. \n* Das Abonnement verlängert sich automatisch innerhalb von 24 Stunden vor Ablauf des aktuellen Abonnementzeitraums. \n* Sie können Abonnements in den App Store-Kontoeinstellungen verwalten und kündigen. \n* Das Abonnement kann verwaltet und die automatische Verlängerung deaktiviert werden, indem Sie nach dem Kauf zu den Kontoeinstellungen des Benutzers wechseln. \n* Jeder nicht verwendete Teil eines kostenlosen Testzeitraums, falls angeboten , verfällt, wenn der Benutzer gegebenenfalls ein Abonnement für diese Veröffentlichung erwirbt. "),
     "signIn" : MessageLookupByLibrary.simpleMessage("Einloggen"),
-    "signInIndexDay" : m11,
+    "signInIndexDay" : m13,
     "skip" : MessageLookupByLibrary.simpleMessage("Überspringen"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Manchmal habe ich recht und manchmal irre ich mich"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("Spezielles Gameplay"),
     "special_level" : MessageLookupByLibrary.simpleMessage("Special level"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Du öffnest die Welt mit dem Hirnloch"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("WIEDER STARTEN"),
-    "startMode" : m12,
+    "startMode" : m14,
     "store" : MessageLookupByLibrary.simpleMessage("Geschäft"),
     "story" : MessageLookupByLibrary.simpleMessage("Geschichte"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("Geschichtsmodus"),
@@ -328,6 +335,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("Nutzungsbedingungen"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Vielen Dank für Ihre Wahl, wir haben Ihren Vorschlag erhalten"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("Das Umrechnungsverhältnis von Goldmünzen ist"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Es gibt mehrere Antworten, nur eine auflisten"),
     "there_are" : MessageLookupByLibrary.simpleMessage("there are"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("Dies ist eine begrenzte Zeitstufe"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("Die Zeit ist abgelaufen, wechseln Sie auf eine neue Ebene"),
@@ -343,14 +351,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("sehr notwendig"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Zugriff auf alle Funktionen \nEntfernen Sie alle Anzeigen"),
-    "vip_month" : m13,
-    "vip_month_desc" : m14,
-    "vip_remove_ad" : m15,
+    "vip_month" : m15,
+    "vip_month_desc" : m16,
+    "vip_remove_ad" : m17,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Sie sind VIP-Benutzer geworden."),
-    "vip_week" : m16,
-    "vip_week_desc" : m17,
-    "vip_year" : m18,
-    "vip_year_desc" : m19,
+    "vip_week" : m18,
+    "vip_week_desc" : m19,
+    "vip_year" : m20,
+    "vip_year_desc" : m21,
     "welcome_back" : MessageLookupByLibrary.simpleMessage("Willkommen zurück"),
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Ob der Story-Modus geöffnet werden soll?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Welches Bild gefällt dir besser?"),
@@ -359,7 +367,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("Möchten Sie Duck helfen?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("ÜBERSPRINGEN"),
     "yes" : MessageLookupByLibrary.simpleMessage("Ja"),
-    "youBeatLabelOfPeople" : m20,
+    "youBeatLabelOfPeople" : m22,
     "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Ihre Haustierente ist geboren")
   };
 }

@@ -297,5 +297,9 @@
   "pet_welcome1": "Tôi đang nghĩ bạn đã đi đâu",
   "pet_welcome2": "Sao lâu quá bạn chưa về",
   "pet_welcome3": "Chào mừng bạn trở lại, có nhiều việc phải làm",
-  "welcome_back": "Chào mừng bạn trở lại"
+  "welcome_back": "Chào mừng bạn trở lại",
+  "pet_challenge_lock_tip": "Trước tiên hãy nâng cấp cảnh lên cấp {level}",
+  "mainSceneLevelLevelsCanBeChallenged": "Các cấp độ {level} của cảnh chính có thể được thử thách",
+  "mainSceneNotEnough": "Mức độ cảnh chính là không đủ",
+  "thereAreMultipleAnswersListOnlyOne": "Có nhiều câu trả lời, chỉ liệt kê một câu"
 }

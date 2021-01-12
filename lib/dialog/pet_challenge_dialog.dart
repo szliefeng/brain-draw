@@ -174,7 +174,7 @@ class _PetItem extends StatelessWidget {
                 Navigator.of(context).pop(true);
                 PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName));
               } else if (petStatus == 2) {
-                showToast('您需要去升级宠物场景');
+                showToast(S.of(context).mainSceneNotEnough);
               }
             },
             child: Container(
@@ -270,7 +270,7 @@ class _Mask extends StatelessWidget {
           ),
           SizedBox(height: 10.w),
           Text(
-            'Main scene $level levels can be challenged',
+            S.of(context).mainSceneLevelLevelsCanBeChallenged('$level'),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white,

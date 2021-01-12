@@ -297,5 +297,9 @@
   "pet_welcome1": "मैं सोच रहा था कि तुम कहाँ गए थे",
   "pet_welcome2": "आप इतने लंबे समय तक वापस क्यों नहीं आए",
   "pet_welcome3": "वेलकम बैक, करने के लिए कई चीजें हैं",
-  "welcome_back": "आपका स्वागत है"
+  "welcome_back": "आपका स्वागत है",
+  "pet_challenge_lock_tip": "कृपया दृश्य को स्तर {level} पहले में अपग्रेड करें",
+  "mainSceneLevelLevelsCanBeChallenged": "मुख्य दृश्य {level} स्तरों को चुनौती दी जा सकती है",
+  "mainSceneNotEnough": "मुख्य दृश्य स्तर पर्याप्त नहीं है",
+  "thereAreMultipleAnswersListOnlyOne": "कई उत्तर हैं, केवल एक सूची"
 }
