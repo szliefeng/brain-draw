@@ -11,6 +11,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
+import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 
@@ -43,7 +44,10 @@ class _PetChallengeDialog extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration:
                     BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetChallengeDialogBg))),
-                child: _PetLevelList(),
+                child: FutureBuilder(
+                    future: Provider.of<PetRewardedLevelModel>(context, listen: false).getSceneLevel(),
+                    initialData: null,
+                    builder: (child, snap) => snap.data != null ? _PetLevelList(snap.data) : SizedBox.shrink()),
               ),
               Align(alignment: Alignment.topCenter, child: _Title()),
               Positioned(top: 4.tws_1_5, right: 4.tws_1_5, child: _Close()),
@@ -56,6 +60,11 @@ class _PetChallengeDialog extends StatelessWidget {
 }
 
 class _PetLevelList extends StatelessWidget {
+
+  const _PetLevelList(this.unLockSceneLevel);
+
+  final int unLockSceneLevel;
+
   @override
   Widget build(BuildContext context) {
     final model = Provider.of<PetRewardedLevelModel>(context, listen: false);
@@ -63,34 +72,63 @@ class _PetLevelList extends StatelessWidget {
 
     debugPrint('provider--> ${list.toString()}');
     return ListView.builder(
-      scrollDirection: Axis.horizontal,
-      shrinkWrap: true,
-      itemExtent: 108.tws_1_5,
-      itemCount: list.length,
-      itemBuilder: (context, index) => _PetItem(
-        status: list[index].petStatus,
-        bean: model.getPetBean(list[index].petName),
-      ),
+        scrollDirection: Axis.horizontal,
+        shrinkWrap: true,
+        itemExtent: 108.tws_1_5,
+        itemCount: list.length,
+        itemBuilder: (context, index) => _PetItem(
+          status: list[index].petStatus,
+          bean: model.getPetBean(list[index].petName),
+          unLockSceneLevel: unLockSceneLevel,
+          unLockLevel: list[index].sceneLevel,
+        ),
     );
   }
 }
 
 class _PetItem extends StatelessWidget {
-  const _PetItem({this.status, this.bean});
+  const _PetItem({this.status, this.bean, this.unLockSceneLevel, this.unLockLevel});
 
   final int status;
 
   final PetRewardedLevelBean bean;
 
+  ///最近一次需要的解锁等级
+  final int unLockSceneLevel;
+
+  ///需要解锁的等级
+  final int unLockLevel;
+
   @override
   Widget build(BuildContext context) {
-    final btnImage = status == -1
-        ? Image.asset(R.assetsImagesPetChallengeWatchVideo, width: 87.tws_1_5, height: 40.tws_1_5)
-        : status == 0
-            ? Image.asset(R.assetsImagesPetChallengeDialogGoOn, width: 86.tws_1_5, height: 33.tws_1_5)
-            : Image.asset(R.assetsImagesPetChallengeDialogFinish, width: 86.tws_1_5, height: 33.tws_1_5);
+    int petStatus;
 
-    final text = status == 1 ? S.of(context).cleared : S.of(context).challenge;
+    var btnImage;
+    var text;
+
+    if (status == -1) {
+      if (unLockSceneLevel >= unLockLevel) {
+        //表示可以去玩，但是要看广告
+        petStatus = 1;
+        btnImage = Image.asset(R.assetsImagesPetChallengeWatchVideo, width: 87.tws_1_5, height: 40.tws_1_5);
+        text = S.of(context).ratingGoNow;
+      } else {
+        //表示场景等级未达到
+        petStatus = 2;
+        btnImage = Image.asset(R.assetsImagesPetChallengeDialogFinish, width: 86.tws_1_5, height: 33.tws_1_5);
+        text = S.of(context).ratingGoNow;
+      }
+    } else if (status == 0) {
+      //表示已看过广告，可以直接去玩
+      petStatus = 3;
+      btnImage = Image.asset(R.assetsImagesPetChallengeDialogGoOn, width: 86.tws_1_5, height: 33.tws_1_5);
+      text = S.of(context).ratingGoNow;
+    } else if (status == 1) {
+      //表示已过关
+      petStatus = 4;
+      btnImage = Image.asset(R.assetsImagesPetChallengeDialogFinish, width: 86.tws_1_5, height: 33.tws_1_5);
+      text = S.of(context).cleared;
+    }
 
     final model = Provider.of<PetRewardedLevelModel>(context, listen: false);
 
@@ -102,31 +140,41 @@ class _PetItem extends StatelessWidget {
           SizedBox(
             height: 22.tws_1_5,
           ),
-          Container(
+          SizedBox(
             width: 100.tws_1_5,
             height: 126.tws_1_5,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.all(Radius.circular(22.tws_1_5)),
-              border: Border.all(color: Colors.black, width: 2.tws_1_5),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.all(Radius.circular(22.tws_1_5)),
+                    border: Border.all(color: Colors.black, width: 2.tws_1_5),
+                  ),
+                  child: Image.asset(bean.profileBean.animationEffect),
+                ),
+                Visibility(
+                    visible: petStatus == 2,
+                    child: _Mask(unLockLevel))
+              ],
             ),
-            child: Image.asset(bean.profileBean.animationEffect),
           ),
           SizedBox(height: 13.tws_1_5),
           InkWell(
-            onTap: () async{
-              if(status == -1) {
+            onTap: () async {
+              if (petStatus == 1) {
                 var bool = await showRewarded(context, '内容_解锁每日关卡挑战');
                 if (bool) {
                   model.updatePetLevelDb(bean.petName, 0);
                   Navigator.of(context).pop(true);
                   PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName));
-                } else {
-                  Navigator.of(context).pop(false);
                 }
-              } else if (status == 0) {
+              } else if (petStatus == 3) {
                 Navigator.of(context).pop(true);
                 PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName));
+              } else if (petStatus == 2) {
+                showToast('您需要去升级宠物场景');
               }
             },
             child: Container(
@@ -185,6 +233,52 @@ class _Close extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.all(13.w),
         child: Image.asset(R.assetsImagesIcClose, width: 12.tws_1_5, height: 12.tws_1_5),
+      ),
+    );
+  }
+}
+
+class _Mask extends StatelessWidget {
+  const _Mask(this.level);
+
+  final int level;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.7),
+        borderRadius: BorderRadius.all(Radius.circular(22.tws_1_5)),
+        border: Border.all(color: Colors.black, width: 2.tws_1_5),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 44.w,
+            height: 41.w,
+            decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetChallengeUpLevel))),
+            alignment: Alignment.center,
+            child: StrokeTextWidget(
+              text: '$level',
+              fontSize: 20.sp,
+              fontFamily: '',
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          SizedBox(height: 10.w),
+          Text(
+            'Main scene $level levels can be challenged',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 11.sp,
+              fontWeight: FontWeight.bold
+            ),
+          )
+        ],
       ),
     );
   }

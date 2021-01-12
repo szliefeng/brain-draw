@@ -356,6 +356,7 @@ flutter:
     - assets/images/time_up_bg.png
     - assets/images/pet_egg.png
     - assets/images/ic_light_reward.png
+    - assets/images/pet_challenge_up_level.png
     - assets/images/pet_challenge_dialog_go_on.png
     - assets/images/level_list_tick.png
     - assets/images/game_brush.png

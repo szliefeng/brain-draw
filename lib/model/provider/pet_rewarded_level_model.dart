@@ -304,7 +304,7 @@ class PetRewardedLevelModel with ChangeNotifier {
   }
 
   ///获取场景等级
-  Future<int> _getSceneLevel() async {
+  Future<int> getSceneLevel() async {
     var sp = await SpUtil.instance;
     return sp.getInt(SharedPreferencesKeys.sceneLevel) ?? 0;
   }
@@ -312,7 +312,9 @@ class PetRewardedLevelModel with ChangeNotifier {
   ///当前显示最近一个关卡需要的场景等级。 场景是20关， 关卡是10关，
   ///表示场景为2级时解锁第1个关卡，场景为4级时解锁第2个关卡
   Future<int> _getUnlockSceneLevel() async {
-    return min((await _getUnlockLevel()) * 2 + 2, 20);
+    var level = min((await _getUnlockLevel()) * 2 + 2, 20);
+    debugPrint('getUnlockSceneLevel --> $level');
+    return level;
   }
 
   ///获取当前已解锁的等级
@@ -324,7 +326,7 @@ class PetRewardedLevelModel with ChangeNotifier {
   ///表示该关卡是否达到解锁条件
   ///解锁条件为 场景 > 关卡数 * 2 + 2
   Future<bool> isLock() async {
-    var sceneLevel = await _getSceneLevel();
+    var sceneLevel = await getSceneLevel();
     var unlockSceneLevel = await _getUnlockSceneLevel();
     return  sceneLevel >= unlockSceneLevel;
   }
