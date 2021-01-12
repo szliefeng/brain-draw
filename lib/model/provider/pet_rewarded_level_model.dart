@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bestBrain/dialog/pet_rewarded_level_dialog.dart';
 import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/db/provider/pet_rewarded_db_provider.dart';
@@ -64,9 +66,10 @@ class PetRewardedLevelModel with ChangeNotifier {
 
   List<String> _petLevelList = [];
 
+  ///表示今日操作的宠物关卡
   List<PetRewardedDbProvider> _dbList = [];
 
-  List<PetRewardedDbProvider> get dbList => _dbList;
+  List<PetRewardedDbProvider> get dbList => _dbList..sort((left, right) => left.sceneLevel.compareTo(right.sceneLevel));
 
   Future<void> initData() async {
     _dbProvider = PetRewardedDbProvider();
@@ -113,14 +116,14 @@ class PetRewardedLevelModel with ChangeNotifier {
     int count;
 
     if (type == PetRewardedPopType.levelList) {
-      canPop = _canPopUpInLevelList();
+      canPop = await _canPopUpInLevelList();
       if (canPop) {
         count = _maxLevelPopUpCount - _listCount - _passCount;
         await _saveLevelListConfiguration();
       }
     } else if (type == PetRewardedPopType.passLevel) {
       _continuousLevel++;
-      canPop = _canPopUpInPassLevel();
+      canPop = await _canPopUpInPassLevel();
       if (canPop) {
         count = _maxLevelPopUpCount - _listCount - _passCount;
         await _savePassLevelConfiguration();
@@ -164,21 +167,23 @@ class PetRewardedLevelModel with ChangeNotifier {
   }
 
   ///能否在关卡列表弹出
-  bool _canPopUpInLevelList() {
+  Future<bool> _canPopUpInLevelList() async {
     return (_listCount + _passCount < _maxLevelPopUpCount) &&
         _isNotInterval() &&
         _level <= petRewardedList.length &&
         _adModel.isRewarded &&
-        _petModel.isComplete && _getPetLevelBean() != null;
+        _petModel.isComplete && _getPetLevelBean() != null &&
+        await isLock();
   }
 
   ///能否在通过关卡时弹出
-  bool _canPopUpInPassLevel() {
+  Future<bool> _canPopUpInPassLevel() async {
     return (_passCount + _listCount < _maxLevelPopUpCount) &&
         _continuousLevel >= _passLevelInterval &&
         _level <= petRewardedList.length &&
         _adModel.isRewarded &&
-        _petModel.isComplete && _getPetLevelBean() != null;
+        _petModel.isComplete && _getPetLevelBean() != null &&
+        await isLock();
   }
 
   Future<void> _saveLevelListConfiguration() async {
@@ -223,25 +228,39 @@ class PetRewardedLevelModel with ChangeNotifier {
     spUtil.putInt(SharedPreferencesKeys.petRewardPassLevelCount, _continuousLevel);
   }
 
+  ///获取今天的关卡列表
   void _generateTodayLevelList() async {
+    //如果今天已经生成关卡列表，就继续今天的。
     if (_petLevelList.isNotEmpty) {
-      for(var name in _petLevelList) {
-        _dbList.add(await _dbProvider.queryPetLevel(name));
+      final unlockCount = await _getUnlockLevel();
+      for (var i = 0; i < _petLevelList.length; i++) {
+        var provider = await _dbProvider.queryPetLevel(_petLevelList[i]);
+        if (provider.petStatus != 1) {
+          provider.sceneLevel = (unlockCount * 2) + (i + 1) * 2;
+        }
+        _dbList.add(provider);
       }
     } else {
+      //从数据库中重新拿
       List<PetRewardedDbProvider> filterList = [];
       List<PetRewardedDbProvider> list = await _dbProvider.queryPetLevelList();
       filterList = list.where((element) => element.petStatus != 1).toList();
+
+      ///获取已解锁数量
+      final unlockCount = await _getUnlockLevel();
+
       if (filterList.length >= 3) {
         _dbList = filterList.take(3).toList();
       } else {
         _dbList = filterList;
       }
       if (_dbList.isNotEmpty) {
-        for (var dbBean in _dbList) {
-          _petLevelList.add(dbBean.petName);
+        for (var i = 0; i < _dbList.length; i++) {
+          _dbList[i].sceneLevel = (unlockCount * 2) + (i + 1) * 2;
+          _petLevelList.add(_dbList[i].petName);
         }
       }
+      //拿到后保存起来
       var spUtil = await SpUtil.instance;
       spUtil.putStringList(SharedPreferencesKeys.petRewardedLevelList, _petLevelList);
     }
@@ -258,10 +277,6 @@ class PetRewardedLevelModel with ChangeNotifier {
       }
     }
     return null;
-  }
-
-  PetRewardedLevelBean shows(){
-    return _getPetLevelBean();
   }
 
   void updatePetLevelDb(String petName, int status) async{
@@ -286,6 +301,32 @@ class PetRewardedLevelModel with ChangeNotifier {
     for (var petLevel in petRewardedList) {
       await _dbProvider.addPetLevel(petLevel.petName, -1);
     }
+  }
+
+  ///获取场景等级
+  Future<int> _getSceneLevel() async {
+    var sp = await SpUtil.instance;
+    return sp.getInt(SharedPreferencesKeys.sceneLevel) ?? 0;
+  }
+
+  ///当前显示最近一个关卡需要的场景等级。 场景是20关， 关卡是10关，
+  ///表示场景为2级时解锁第1个关卡，场景为4级时解锁第2个关卡
+  Future<int> _getUnlockSceneLevel() async {
+    return min((await _getUnlockLevel()) * 2 + 2, 20);
+  }
+
+  ///获取当前已解锁的等级
+  Future<int> _getUnlockLevel() async {
+    List<PetRewardedDbProvider> list = await _dbProvider.queryPetLevelList();
+    return list.where((element) => element.petStatus == 1).length;
+  }
+
+  ///表示该关卡是否达到解锁条件
+  ///解锁条件为 场景 > 关卡数 * 2 + 2
+  Future<bool> isLock() async {
+    var sceneLevel = await _getSceneLevel();
+    var unlockSceneLevel = await _getUnlockSceneLevel();
+    return  sceneLevel >= unlockSceneLevel;
   }
 
   bool get isAllChallengePass => _dbList.isEmpty;

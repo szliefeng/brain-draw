@@ -60,6 +60,8 @@ class _PetLevelList extends StatelessWidget {
   Widget build(BuildContext context) {
     final model = Provider.of<PetRewardedLevelModel>(context, listen: false);
     List<PetRewardedDbProvider> list = model.dbList;
+
+    debugPrint('provider--> ${list.toString()}');
     return ListView.builder(
       scrollDirection: Axis.horizontal,
       shrinkWrap: true,
@@ -87,6 +89,7 @@ class _PetItem extends StatelessWidget {
         : status == 0
             ? Image.asset(R.assetsImagesPetChallengeDialogGoOn, width: 86.tws_1_5, height: 33.tws_1_5)
             : Image.asset(R.assetsImagesPetChallengeDialogFinish, width: 86.tws_1_5, height: 33.tws_1_5);
+
     final text = status == 1 ? S.of(context).cleared : S.of(context).challenge;
 
     final model = Provider.of<PetRewardedLevelModel>(context, listen: false);

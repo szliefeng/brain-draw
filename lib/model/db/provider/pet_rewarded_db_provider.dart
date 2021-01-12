@@ -17,6 +17,8 @@ class PetRewardedDbProvider extends BaseDbProvider {
   ///表示当前关卡的状态 1表示已解锁 0表示已看广告 -1表示未看广告
   int petStatus;
 
+  int sceneLevel = 0;
+
   PetRewardedDbProvider();
 
   @override
@@ -40,7 +42,7 @@ class PetRewardedDbProvider extends BaseDbProvider {
 
   @override
   String toString() {
-    return 'PetRewardedDbProvider{id: $id, petName: $petName petStatus: $petStatus}';
+    return 'PetRewardedDbProvider{id: $id, petName: $petName petStatus: $petStatus, sceneLevel: $sceneLevel}';
   }
 
   Map<String, dynamic> toMap(String petName, int petStatus) {
