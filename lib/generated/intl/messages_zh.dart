@@ -37,11 +37,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3天免费, 然后${price}/1年,你可以\n任何时间取消订阅.";
 
-  static m9(level) => "Main scene ${level} levels can be challenged";
+  static m9(level) => "主场景${level}后可以挑战";
 
   static m10(level) => "${level}级";
 
-  static m11(level) => "Please upgrade the scene to level ${level} first";
+  static m11(level) => "请先将场景升级到${level}级";
 
   static m12(level) => "它可以在${level}个级别后长出来！";
 
@@ -336,7 +336,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("服务条款"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("感谢您的选择，我们已收到了您的建议"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("金币的兑换率为"),
-    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("有多个答案，仅列出一个"),
     "there_are" : MessageLookupByLibrary.simpleMessage("还需要"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("这是一个限时关卡"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("时间到,切换新的关卡"),

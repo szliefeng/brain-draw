@@ -298,7 +298,7 @@
   "pet_welcome2": "¿Por qué no has vuelto en tanto tiempo?",
   "pet_welcome3": "Bienvenido de nuevo, hay muchas cosas que hacer",
   "welcome_back": "Bienvenido de nuevo",
-  "pet_challenge_lock_tip": "Primero actualiza la escena al nivel {nivel}",
+  "pet_challenge_lock_tip": "Primero actualiza la escena al nivel {level}",
   "mainSceneLevelLevelsCanBeChallenged": "Se pueden desafiar los niveles de la escena principal {level}",
   "mainSceneNotEnough": "El nivel de la escena principal no es suficiente",
   "thereAreMultipleAnswersListOnlyOne": "Hay varias respuestas, enumere solo una"

@@ -37,11 +37,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3 дня бесплатно, затем ${price}/год, вы можете \nunsubscribe в любое время.";
 
-  static m9(level) => "Main scene ${level} levels can be challenged";
+  static m9(level) => "Уровни главной сцены ${level} могут быть оспорены";
 
   static m10(level) => " ${level} уровней ";
 
-  static m11(level) => "Please upgrade the scene to level ${level} first";
+  static m11(level) => "Сначала улучшите сцену до уровня ${level}";
 
   static m12(level) => "Он может вырасти после ${level} уровней!";
 
@@ -229,7 +229,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("основной"),
     "mainSceneLevelLevelsCanBeChallenged" : m9,
-    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("主场景等级不够哦"),
+    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("Недостаточно уровня основной сцены"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Многопользовательский режим"),
     "need" : MessageLookupByLibrary.simpleMessage("необходимость"),
     "needBoth" : MessageLookupByLibrary.simpleMessage("Нужны оба"),
@@ -331,7 +331,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("Условия предоставления услуг"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Спасибо за ваш выбор, мы получили ваше предложение"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("Коэффициент конверсии золотых монет составляет"),
-    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Есть несколько ответов, перечислить только один"),
     "there_are" : MessageLookupByLibrary.simpleMessage("есть"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("Это ограниченный временной уровень"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("Время вышло, переходи на новый уровень"),

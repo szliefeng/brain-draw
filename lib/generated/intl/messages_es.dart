@@ -37,11 +37,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3 días gratis, luego ${price}/año, puede \ninscribirse en cualquier momento";
 
-  static m9(level) => "Main scene ${level} levels can be challenged";
+  static m9(level) => "Se pueden desafiar los niveles de la escena principal ${level}";
 
   static m10(level) => " ${level} niveles ";
 
-  static m11(level) => "Please upgrade the scene to level ${level} first";
+  static m11(level) => "Primero actualiza la escena al nivel ${level}";
 
   static m12(level) => "¡Puede crecer después de ${level} niveles!";
 
@@ -230,7 +230,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("El Señor"),
     "mainSceneLevelLevelsCanBeChallenged" : m9,
-    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("主场景等级不够哦"),
+    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("El nivel de la escena principal no es suficiente"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Modo multijugador"),
     "need" : MessageLookupByLibrary.simpleMessage("Need"),
     "needBoth" : MessageLookupByLibrary.simpleMessage("Necesito ambos"),
@@ -335,7 +335,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("Términos de servicio"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Gracias por su elección, hemos recibido su sugerencia."),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("La tasa de conversión de monedas de oro es"),
-    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Hay varias respuestas, enumere solo una"),
     "there_are" : MessageLookupByLibrary.simpleMessage("hay"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("Este es un nivel de tiempo limitado"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("Se acabó el tiempo, cambia a un nuevo nivel"),

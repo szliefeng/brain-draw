@@ -233,10 +233,12 @@ class PetRewardedLevelModel with ChangeNotifier {
   void _generateTodayLevelList() async {
     //如果今天已经生成关卡列表，就继续今天的。
     if (_petLevelList.isNotEmpty) {
+      var count = 0;
       for (var i = 0; i < _petLevelList.length; i++) {
         var provider = await _dbProvider.queryPetLevel(_petLevelList[i]);
         if (provider.petStatus != 1) {
-          provider.sceneLevel = (_level * 2) + (i + 1) * 2;
+          count ++;
+          provider.sceneLevel = (_level * 2) + count * 2;
         }
         _dbList.add(provider);
       }

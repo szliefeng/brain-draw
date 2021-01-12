@@ -35,11 +35,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3 ngày miễn phí, sau đó ${price} / năm, bạn có thể đăng ký bất cứ lúc nào.";
 
-  static m9(level) => "Main scene ${level} levels can be challenged";
+  static m9(level) => "Các cấp độ ${level} của cảnh chính có thể được thử thách";
 
   static m10(level) => " ${level} cấp độ";
 
-  static m11(level) => "Please upgrade the scene to level ${level} first";
+  static m11(level) => "Trước tiên hãy nâng cấp cảnh lên cấp ${level}";
 
   static m12(level) => "Nó có thể lớn dần lên sau ${level} cấp!";
 
@@ -227,7 +227,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("chủ yếu"),
     "mainSceneLevelLevelsCanBeChallenged" : m9,
-    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("主场景等级不够哦"),
+    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("Mức độ cảnh chính là không đủ"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Chế độ nhiều người chơi"),
     "need" : MessageLookupByLibrary.simpleMessage("nhu cầu"),
     "needBoth" : MessageLookupByLibrary.simpleMessage("Cần cả hai"),
@@ -331,7 +331,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("Điều khoản dịch vụ"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Cảm ơn bạn đã lựa chọn, chúng tôi đã nhận được đề xuất của bạn"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("Tỷ lệ chuyển đổi của tiền vàng là"),
-    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Có nhiều câu trả lời, chỉ liệt kê một câu"),
     "there_are" : MessageLookupByLibrary.simpleMessage("có"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("Đây là mức thời gian giới hạn"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("Hết giờ, chuyển sang cấp độ mới"),

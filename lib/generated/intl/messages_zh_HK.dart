@@ -37,11 +37,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3天免費, 然後${price}/1年,你可以\n任何時間取消訂閱.";
 
-  static m9(level) => "Main scene ${level} levels can be challenged";
+  static m9(level) => "主場景${level}後可以挑戰";
 
   static m10(level) => "${level}級";
 
-  static m11(level) => "Please upgrade the scene to level ${level} first";
+  static m11(level) => "請先將場景升級到${level}級";
 
   static m12(level) => "它可以在${level}個級別後長出來！";
 
@@ -231,7 +231,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("主要"),
     "mainSceneLevelLevelsCanBeChallenged" : m9,
-    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("主场景等级不够哦"),
+    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("主場景等級不夠哦"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("多人遊戲模式"),
     "need" : MessageLookupByLibrary.simpleMessage("需要"),
     "needBoth" : MessageLookupByLibrary.simpleMessage("同時需要"),
@@ -336,7 +336,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("服務條款"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("感謝您的選擇，我們已收到了您的建議"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("金幣的兌換率為"),
-    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("有多個答案，僅列出一個"),
     "there_are" : MessageLookupByLibrary.simpleMessage("還需要"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("這是一個限時關卡"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("時間到,切換新的關卡"),

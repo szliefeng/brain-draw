@@ -37,11 +37,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "ฟรี 3 วันจากนั้น ${price} / 1 ปีคุณสามารถยกเลิกการสมัครได้ตลอดเวลา \n.";
 
-  static m9(level) => "Main scene ${level} levels can be challenged";
+  static m9(level) => "ฉากหลัก ${level} สามารถท้าทายได้";
 
   static m10(level) => " ${level} ระดับ";
 
-  static m11(level) => "Please upgrade the scene to level ${level} first";
+  static m11(level) => "โปรดอัปเกรดฉากเป็นระดับ ${level} ก่อน";
 
   static m12(level) => "สามารถเติบโตได้หลังจาก {ระดับ} เลเวล!";
 
@@ -229,7 +229,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("สายหลัก"),
     "mainSceneLevelLevelsCanBeChallenged" : m9,
-    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("主场景等级不够哦"),
+    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("ระดับฉากหลักไม่เพียงพอ"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("โหมดผู้เล่นหลายคน"),
     "need" : MessageLookupByLibrary.simpleMessage("ต้องการ"),
     "needBoth" : MessageLookupByLibrary.simpleMessage("NeedBoth"),
@@ -290,7 +290,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "prompt" : MessageLookupByLibrary.simpleMessage("พรอมต์"),
     "query_store_error_android" : MessageLookupByLibrary.simpleMessage("การสืบค้นล้มเหลวโปรดลงชื่อเข้าใช้ Google Play Store ก่อน"),
     "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("การสืบค้นล้มเหลวโปรดลงชื่อเข้าใช้ iTunes store ก่อน"),
-    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("ratingGoNow"),
+    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("GoNow"),
     "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("หากคุณชอบแอปของเรา \n โปรดใช้เวลาสักครู่เพื่อให้คะแนน"),
     "receive" : MessageLookupByLibrary.simpleMessage("รับ"),
     "remove_ads" : MessageLookupByLibrary.simpleMessage("ลบโฆษณา"),
@@ -331,7 +331,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "task" : MessageLookupByLibrary.simpleMessage("Case"),
     "terms" : MessageLookupByLibrary.simpleMessage("ข้อกำหนดในการให้บริการ"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("อัตราแลกเปลี่ยนของเหรียญทองคือ"),
-    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("มีคำตอบหลายคำตอบเพียงรายการเดียว"),
     "there_are" : MessageLookupByLibrary.simpleMessage("มี"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("นี่คือระดับเวลาที่ จำกัด "),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("หมดเวลาแล้วเปลี่ยนเป็นระดับใหม่"),

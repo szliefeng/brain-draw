@@ -37,11 +37,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3 jours gratuits, puis ${price}/an, vous pouvez \ndésinscrire à tout moment.";
 
-  static m9(level) => "Main scene ${level} levels can be challenged";
+  static m9(level) => "Les niveaux de ${level} de la scène principale peuvent être contestés";
 
   static m10(level) => " ${level} niveaux ";
 
-  static m11(level) => "Please upgrade the scene to level ${level} first";
+  static m11(level) => "Veuillez d\'abord mettre à niveau la scène au niveau ${level}";
 
   static m12(level) => "Il peut pousser après ${level} niveaux!";
 
@@ -231,7 +231,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("le Seigneur"),
     "mainSceneLevelLevelsCanBeChallenged" : m9,
-    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("主场景等级不够哦"),
+    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("Le niveau de la scène principale ne suffit pas"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Mode multijoueur"),
     "need" : MessageLookupByLibrary.simpleMessage("Besoin"),
     "needBoth" : MessageLookupByLibrary.simpleMessage("Besoin des deux"),
@@ -336,7 +336,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("Conditions d\'utilisation"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Merci pour votre choix, nous avons bien reçu votre suggestion"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("Le taux de conversion des pièces d\'or est"),
-    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Il y a plusieurs réponses, n\'en listez qu\'une"),
     "there_are" : MessageLookupByLibrary.simpleMessage("il y a"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("Il s\'agit d\'un niveau de temps limité"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("Le temps est écoulé, passez à un nouveau niveau"),

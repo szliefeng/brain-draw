@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/provider/home_scene_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/home_scene_anim_controller.dart';
@@ -24,7 +25,10 @@ class HomeSceneBg extends StatelessWidget {
               'assets/animations/home_scene.flr',
               controller: HomeSceneAnimController(
                 getSceneLevel: () => Provider.of<HomeSceneModel>(context, listen: false).scene.level + 1,
-                getPetRewardCount: () => 0,
+                getPetRewardCount: () {
+                  var count = Provider.of<PetRewardedLevelModel>(context, listen: false).level ?? 0 ~/ 2;
+                  return count;
+                },
               ),
               animation: '水动画',
               fit: BoxFit.fill,

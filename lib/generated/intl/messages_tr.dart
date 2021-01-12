@@ -37,11 +37,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3 gün ücretsiz, ardından ${price} / 1 yıl, aboneliği istediğiniz zaman iptal edebilirsiniz \n.";
 
-  static m9(level) => "Main scene ${level} levels can be challenged";
+  static m9(level) => "Ana sahne ${level} seviyelerine meydan okunabilir";
 
   static m10(level) => "${level} level";
 
-  static m11(level) => "Please upgrade the scene to level ${level} first";
+  static m11(level) => "Lütfen önce sahneyi ${level} seviyesine yükseltin";
 
   static m12(level) => "${level} seviyeden sonra büyüyebilir!";
 
@@ -230,7 +230,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("Ana Hat"),
     "mainSceneLevelLevelsCanBeChallenged" : m9,
-    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("主场景等级不够哦"),
+    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("Ana sahne seviyesi yeterli değil"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Çok Oyunculu Mod"),
     "need" : MessageLookupByLibrary.simpleMessage("İhtiyaç"),
     "needBoth" : MessageLookupByLibrary.simpleMessage("NeedBoth"),
@@ -290,7 +290,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "prompt" : MessageLookupByLibrary.simpleMessage("Sor"),
     "query_store_error_android" : MessageLookupByLibrary.simpleMessage("Sorgu başarısız oldu, lütfen önce Google Play Store\'a giriş yapın."),
     "query_store_error_ios" : MessageLookupByLibrary.simpleMessage("Sorgu başarısız oldu, lütfen önce iTunes mağazasına giriş yapın."),
-    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("ratingGoNow"),
+    "ratingGoNow" : MessageLookupByLibrary.simpleMessage("GoNow"),
     "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("Uygulamamızı beğendiyseniz, \nlütfen bir dakikanızı ayırıp oy verin."),
     "receive" : MessageLookupByLibrary.simpleMessage("Receive"),
     "remove_ads" : MessageLookupByLibrary.simpleMessage("Reklamları Kaldır"),
@@ -334,7 +334,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("Hizmet Şartları"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Seçiminiz için teşekkürler, önerinizi aldık"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("Altın sikkelerin dönüşüm oranı"),
-    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Birden fazla yanıt var, yalnızca birini listeleyin"),
     "there_are" : MessageLookupByLibrary.simpleMessage("Daha fazlasına ihtiyacım var"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("Bu sınırlı bir zaman seviyesidir"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("Zaman doldu, yeni bir seviyeye geç"),

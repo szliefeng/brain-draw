@@ -37,11 +37,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3日間無料,その後${price}/年,いつでも退会できます。";
 
-  static m9(level) => "Main scene ${level} levels can be challenged";
+  static m9(level) => "メインシーンの${level}レベルに挑戦できます";
 
   static m10(level) => "${level}レベル";
 
-  static m11(level) => "Please upgrade the scene to level ${level} first";
+  static m11(level) => "最初にシーンをレベル${level}にアップグレードしてください";
 
   static m12(level) => "${level}レベルの後に成長する可能性があります！";
 
@@ -231,7 +231,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("本線"),
     "mainSceneLevelLevelsCanBeChallenged" : m9,
-    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("主场景等级不够哦"),
+    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("メインシーンのレベルが十分ではありません"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("マルチプレイヤーモード"),
     "need" : MessageLookupByLibrary.simpleMessage("必要"),
     "needBoth" : MessageLookupByLibrary.simpleMessage("両方が必要"),
@@ -336,7 +336,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("利用規約"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("あなたの選択をありがとう、私たちはあなたの提案を受け取りました"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("金貨の換算率は"),
-    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("複数の回答があり、1つだけリストしてください"),
     "there_are" : MessageLookupByLibrary.simpleMessage("there are"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("これは限られた時間レベルです"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("時間切れです、新しいレベルに切り替えてください"),

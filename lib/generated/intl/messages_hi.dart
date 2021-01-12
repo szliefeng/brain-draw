@@ -37,11 +37,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3 दिन मुफ्त, फिर ${price} / 1 वर्ष, आप किसी भी समय सदस्यता रद्द कर सकते हैं";
 
-  static m9(level) => "Main scene ${level} levels can be challenged";
+  static m9(level) => "मुख्य दृश्य ${level} स्तरों को चुनौती दी जा सकती है";
 
   static m10(level) => " ${level} लेवल ";
 
-  static m11(level) => "Please upgrade the scene to level ${level} first";
+  static m11(level) => "कृपया दृश्य को स्तर ${level} पहले में अपग्रेड करें";
 
   static m12(level) => "यह ${level} स्तरों के बाद बढ़ सकता है!";
 
@@ -231,7 +231,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("मेन लाइन"),
     "mainSceneLevelLevelsCanBeChallenged" : m9,
-    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("主场景等级不够哦"),
+    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("मुख्य दृश्य स्तर पर्याप्त नहीं है"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("मल्टीप्लेयर मोड"),
     "need" : MessageLookupByLibrary.simpleMessage("आवश्यकता"),
     "needBoth" : MessageLookupByLibrary.simpleMessage("नीडबॉथ"),
@@ -335,7 +335,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("सेवा की शर्तें"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("आपकी पसंद के लिए धन्यवाद, हमें आपका सुझाव मिला है"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("सोने के सिक्कों का रूपांतरण अनुपात"),
-    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("कई उत्तर हैं, केवल एक सूची"),
     "there_are" : MessageLookupByLibrary.simpleMessage("वहाँ हैं"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("यह एक सीमित समय स्तर है"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("समय समाप्त हो गया है, एक नए स्तर पर स्विच करें"),

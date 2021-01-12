@@ -37,11 +37,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3 일 무료, 그 다음에 ${price} / 년, 언제든지 구독 취소 할 수 있습니다.";
 
-  static m9(level) => "Main scene ${level} levels can be challenged";
+  static m9(level) => "주 장면 ${level} 레벨에 도전 할 수 있습니다.";
 
   static m10(level) => " ${level} 개 수준";
 
-  static m11(level) => "Please upgrade the scene to level ${level} first";
+  static m11(level) => "먼저 장면을 ${level} 레벨로 업그레이드하십시오";
 
   static m12(level) => "${level} 레벨 이후에 성장할 수 있습니다!";
 
@@ -231,7 +231,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lock_tip" : m8,
     "mainLine" : MessageLookupByLibrary.simpleMessage("메인 라인"),
     "mainSceneLevelLevelsCanBeChallenged" : m9,
-    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("主场景等级不够哦"),
+    "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("주 장면 레벨이 충분하지 않습니다."),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("멀티 플레이어 모드"),
     "need" : MessageLookupByLibrary.simpleMessage("Need"),
     "needBoth" : MessageLookupByLibrary.simpleMessage("둘 다 필요"),
@@ -336,7 +336,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("서비스 약관"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("선택해 주셔서 감사합니다. 제안을 받았습니다."),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("금화의 전환율은"),
-    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
+    "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("여러 답변이 있습니다. 하나만 나열하세요."),
     "there_are" : MessageLookupByLibrary.simpleMessage("있다"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("제한된 시간 수준입니다."),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("시간이 다되었습니다. 새 레벨로 전환"),

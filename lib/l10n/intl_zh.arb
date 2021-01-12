@@ -298,8 +298,8 @@
   "pet_welcome2": "你怎么那么久没回来",
   "pet_welcome3": "欢迎回来，要做的事情很多",
   "welcome_back": "欢迎回来",
-  "pet_challenge_lock_tip": "請先將場景升級到{level}級",
-  "mainSceneLevelLevelsCanBeChallenged": "主場景{level}後可以挑戰",
-  "mainSceneNotEnough": "主場景等級不夠哦",
-  "thereAreMultipleAnswersListOnlyOne": "有多個答案，僅列出一個"
+  "pet_challenge_lock_tip": "请先将场景升级到{level}级",
+  "mainSceneLevelLevelsCanBeChallenged": "主场景{level}后可以挑战",
+  "mainSceneNotEnough": "主场景等级不够哦",
+  "thereAreMultipleAnswersListOnlyOne": "有多个答案，仅列出一个"
 }

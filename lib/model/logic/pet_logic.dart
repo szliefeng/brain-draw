@@ -43,9 +43,6 @@ class PetLogic {
       S.of(_model.context).petSpeak4,
       S.of(_model.context).petSpeak5,
     ];
-    if (!_model.isDecorationMax) {
-      _model.speaks.add(S.of(_model.context).petSpeak1);
-    }
   }
 
   void changeSpeak() {
