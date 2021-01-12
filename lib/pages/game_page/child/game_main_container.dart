@@ -25,7 +25,13 @@ class GameMainContainer extends StatelessWidget {
             builder: (_, tuple, child) {
               int customsPass = tuple.item1;
               BaseGameBean baseBean = tuple.item3;
-              final animationEffect = baseBean?.animationEffect;
+
+              var animationEffect;
+              if (baseBean is GameProfileBean) {
+                animationEffect = baseBean.animationEffect;
+              } else if (baseBean is EraseBean) {
+                animationEffect = baseBean.animationEffect;
+              }
 
               final bool isErase = model.isEraseMode;
               bool isGameStatusCorrect = tuple.item2;

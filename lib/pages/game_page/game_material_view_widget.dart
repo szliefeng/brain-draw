@@ -18,9 +18,18 @@ class MaterialView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GameHelper.isFlrAnimation(_baseBean?.animationEffect)
+
+    var animationEffect;
+
+    if (_baseBean is GameProfileBean) {
+      animationEffect = (_baseBean as GameProfileBean).animationEffect;
+    } else if (_baseBean is EraseBean) {
+      animationEffect = (_baseBean as EraseBean).animationEffect;
+    }
+
+    return GameHelper.isFlrAnimation(animationEffect)
         ? FlareActor(
-            _baseBean?.animationEffect,
+            animationEffect,
             alignment: Alignment.center,
             fit: BoxFit.cover,
             animation: isGameCorrect ? "2" : "1",
@@ -35,9 +44,9 @@ class MaterialView extends StatelessWidget {
               );
             },
             child: SizedBox.expand(
-              key: ValueKey(_getEffectName()),
+              key: ValueKey(_getEffectName(animationEffect)),
               child: Image.asset(
-                _getEffectName(),
+                _getEffectName(animationEffect),
                 fit: BoxFit.cover,
                 gaplessPlayback: true,
                 alignment: Alignment.center,
@@ -46,13 +55,13 @@ class MaterialView extends StatelessWidget {
           );
   }
 
-  String _getEffectName() {
+  String _getEffectName(String animationEffect) {
     if (model != null && isGameCorrect && !model.isEraseMode && model.baseDrawGame().multipleAnswerModel.multipleAnswer != null) {
       return (model.baseDrawGame as BaseDrawGame).multipleAnswerModel.multipleAnswer.correctEffect;
     } else {
       return isGameCorrect
-          ? GameHelper.replaceEffect(_baseBean?.animationEffect)
-          : _baseBean?.animationEffect;
+          ? GameHelper.replaceEffect(animationEffect)
+          : animationEffect;
     }
   }
 }

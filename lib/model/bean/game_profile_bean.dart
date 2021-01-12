@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 class BaseGameBean {
   final String umentTag;
 
-  final String animationEffect;
-
-  const BaseGameBean(this.umentTag, this.animationEffect);
+  const BaseGameBean(this.umentTag);
 }
 
 class EraseBean extends BaseGameBean {
@@ -20,7 +18,7 @@ class EraseBean extends BaseGameBean {
 
   List<List<int>> originPixes;
 
-  EraseBean(this.umentTag, this.animationEffect, this.maskImage) : super(umentTag, animationEffect);
+  EraseBean(this.umentTag, this.animationEffect, this.maskImage) : super(umentTag);
 }
 
 ///游戏配置文件
@@ -65,7 +63,7 @@ class GameProfileBean extends BaseGameBean{
 
   GameProfileBean(this.answer, this.umentTag, this.animationEffect, this.rectScope, this.tipAnswer, this.drawColor,
       {this.rangeTextColor = Colors.white,this.isDrawPointDown = true,this.isScopeDetection = false, this.tfResultCount = 5,
-        this.tfThreshold = 0.01, this.multiAnswers, this.answerRectScope}) : super(umentTag, animationEffect);
+        this.tfThreshold = 0.01, this.multiAnswers, this.answerRectScope}) : super(umentTag);
 
   @override
   String toString() {
@@ -106,6 +104,13 @@ class MultipleAnswer{
   const MultipleAnswer({this.answer,this.correctEffect});
 }
 
+class GameMultiModeBean extends BaseGameBean{
+  final List<BaseGameBean> list;
+
+  final String umentTag;
+
+  const GameMultiModeBean(this.umentTag, this.list) : super(umentTag);
+}
 
 ///故事模式
 class GameStoryBean{
