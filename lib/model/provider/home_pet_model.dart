@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bestBrain/model/logic/home_pet_logic.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
@@ -37,6 +39,8 @@ class HomePetModel with ChangeNotifier {
   bool isUpgrade = false;
 
   int upgradeCoin;
+
+  bool showAllLockPetChallengeTip = false;
 
   HomePetModel() {
     logic = HomePetLogic(this);

@@ -361,6 +361,8 @@ class R {
   static final String assetsImagesIcPetDecorationItemBg = 'assets/images/ic_pet_decoration_item_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_store.png)
   static final String assetsImagesHomeStore = 'assets/images/home_store.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_challenge_tip_bg.png)
+  static final String assetsImagesPetChallengeTipBg = 'assets/images/pet_challenge_tip_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_has_equipment_bg.png)
   static final String assetsImagesBrushHasEquipmentBg = 'assets/images/brush_has_equipment_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_game_coin.png)
@@ -535,6 +537,8 @@ class R {
   static final String assetsImagesIcPetEdit = 'assets/images/ic_pet_edit.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_play_game_bg.png)
   static final String assetsImagesIcPetPlayGameBg = 'assets/images/ic_pet_play_game_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_challenge_lock.png)
+  static final String assetsImagesPetChallengeLock = 'assets/images/pet_challenge_lock.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_notification_unlock_escape_from_the_castle.png)
   static final String assetsImagesIcNotificationUnlockEscapeFromTheCastle = 'assets/images/ic_notification_unlock_escape_from_the_castle.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_feedback.png)

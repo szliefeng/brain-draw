@@ -295,6 +295,7 @@ flutter:
     - assets/images/game_need_guess_ok_bg.png
     - assets/images/ic_pet_decoration_item_bg.png
     - assets/images/home_store.png
+    - assets/images/pet_challenge_tip_bg.png
     - assets/images/brush_has_equipment_bg.png
     - assets/images/ic_game_coin.png
     - assets/images/game_top_bar_setting.png
@@ -382,6 +383,7 @@ flutter:
     - assets/images/ic_notification_next.png
     - assets/images/ic_pet_edit.png
     - assets/images/ic_pet_play_game_bg.png
+    - assets/images/pet_challenge_lock.png
     - assets/images/ic_notification_unlock_escape_from_the_castle.png
     - assets/images/setting_feedback.png
     - assets/images/setting_close.png

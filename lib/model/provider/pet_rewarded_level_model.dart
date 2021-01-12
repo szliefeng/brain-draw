@@ -5,6 +5,7 @@ import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/db/provider/pet_rewarded_db_provider.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
+import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -232,11 +233,10 @@ class PetRewardedLevelModel with ChangeNotifier {
   void _generateTodayLevelList() async {
     //如果今天已经生成关卡列表，就继续今天的。
     if (_petLevelList.isNotEmpty) {
-      final unlockCount = await _getUnlockLevel();
       for (var i = 0; i < _petLevelList.length; i++) {
         var provider = await _dbProvider.queryPetLevel(_petLevelList[i]);
         if (provider.petStatus != 1) {
-          provider.sceneLevel = (unlockCount * 2) + (i + 1) * 2;
+          provider.sceneLevel = (_level * 2) + (i + 1) * 2;
         }
         _dbList.add(provider);
       }
@@ -246,9 +246,6 @@ class PetRewardedLevelModel with ChangeNotifier {
       List<PetRewardedDbProvider> list = await _dbProvider.queryPetLevelList();
       filterList = list.where((element) => element.petStatus != 1).toList();
 
-      ///获取已解锁数量
-      final unlockCount = await _getUnlockLevel();
-
       if (filterList.length >= 3) {
         _dbList = filterList.take(3).toList();
       } else {
@@ -256,7 +253,7 @@ class PetRewardedLevelModel with ChangeNotifier {
       }
       if (_dbList.isNotEmpty) {
         for (var i = 0; i < _dbList.length; i++) {
-          _dbList[i].sceneLevel = (unlockCount * 2) + (i + 1) * 2;
+          _dbList[i].sceneLevel = (_level * 2) + (i + 1) * 2;
           _petLevelList.add(_dbList[i].petName);
         }
       }
@@ -312,15 +309,9 @@ class PetRewardedLevelModel with ChangeNotifier {
   ///当前显示最近一个关卡需要的场景等级。 场景是20关， 关卡是10关，
   ///表示场景为2级时解锁第1个关卡，场景为4级时解锁第2个关卡
   Future<int> _getUnlockSceneLevel() async {
-    var level = min((await _getUnlockLevel()) * 2 + 2, 20);
+    var level = min((_level) * 2 + 2, 20);
     debugPrint('getUnlockSceneLevel --> $level');
     return level;
-  }
-
-  ///获取当前已解锁的等级
-  Future<int> _getUnlockLevel() async {
-    List<PetRewardedDbProvider> list = await _dbProvider.queryPetLevelList();
-    return list.where((element) => element.petStatus == 1).length;
   }
 
   ///表示该关卡是否达到解锁条件

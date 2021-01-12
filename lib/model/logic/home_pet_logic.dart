@@ -14,6 +14,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
+import 'package:supercharged/supercharged.dart';
 
 class HomePetLogic {
   HomePetModel _model;
@@ -187,5 +188,16 @@ class HomePetLogic {
 
   void dispose() {
     _tipTimer?.cancel();
+  }
+
+  ///显示冒泡提示
+  void showPetChallengeAllLockTip() {
+      _model.showAllLockPetChallengeTip = true;
+      _model.refresh();
+
+      Timer(3.seconds, () {
+        _model.showAllLockPetChallengeTip = false;
+        _model.refresh();
+      });
   }
 }

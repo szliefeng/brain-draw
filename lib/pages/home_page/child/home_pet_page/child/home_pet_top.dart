@@ -5,6 +5,8 @@ import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/model/provider/home_pet_model.dart';
+import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -20,6 +22,8 @@ import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/size_extension.dart';
+import 'package:tuple/tuple.dart';
+import 'package:supercharged/supercharged.dart';
 
 class HomePetTop extends StatelessWidget {
   @override
@@ -180,44 +184,65 @@ class __PetChallengeState extends State<_PetChallenge> {
 
   @override
   Widget build(BuildContext context) {
-    return Selector2<PetRewardedLevelModel, PetModel, bool>(
-      builder: (_, isShow, child) => Visibility(
-        visible: isShow,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Stack(
+    final levelModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
+
+    return Selector3<PetRewardedLevelModel, PetModel, HomeSceneModel, Tuple4<bool, bool, int, int>>(
+      builder: (_, tuple, child) =>tuple.item4 == 0 ?
+          SizedBox.shrink() :
+          Visibility(
+            visible: tuple.item1,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                ClickScaleWidget(
-                  onTap: () {
-                    umengEvent(name: "click_home_pet_challenge");
-                    showPetChallengeDialog(context);
-                    setState(() {
-                      _isClick = true;
-                    });
-                  },
-                  scale: 0.9,
-                  width: 38.w,
-                  height: 37.w,
-                  child: Image.asset(R.assetsImagesIcPetChallenge),
+                Stack(
+                  children: [
+                    Visibility(
+                      visible: tuple.item2 && levelModel.dbList.first.sceneLevel <= tuple.item3,
+                      child: ClickScaleWidget(
+                        onTap: () {
+                          umengEvent(name: "click_home_pet_challenge");
+                          showPetChallengeDialog(context);
+                          setState(() {
+                            _isClick = true;
+                          });
+                        },
+                        scale: 0.9,
+                        width: 38.w,
+                        height: 37.w,
+                        child: Image.asset(R.assetsImagesIcPetChallenge),
+                      ),
+                    ),
+                    Visibility(
+                      visible: !tuple.item2 || levelModel.dbList.first.sceneLevel > tuple.item3,
+                      child: ClickScaleWidget(
+                        onTap: () {
+                          if (tuple.item2) {
+                            Provider.of<HomePetModel>(context, listen: false).logic.showPetChallengeAllLockTip();
+                          }
+                        },
+                        scale: 0.9,
+                        width: 38.w,
+                        height: 37.w,
+                        child: Image.asset(R.assetsImagesPetChallengeLock),
+                      ),
+                    ),
+                    Visibility(
+                      visible: !_isClick && tuple.item2 && levelModel.dbList.first.sceneLevel <= tuple.item3,
+                      child: Positioned(
+                        top: 0,
+                        right: 0,
+                        child: Transform.translate(
+                            offset: Offset(6.0.w, -6.w),
+                            child: MarkTag()),
+                      ),
+                    ),
+                  ],
                 ),
-                Visibility(
-                  visible: !_isClick,
-                  child: Positioned(
-                    top: 0,
-                    right: 0,
-                    child: Transform.translate(
-                        offset: Offset(6.0.w, -6.w),
-                        child: MarkTag()),
-                  ),
-                )
+                SizedBox(width: 11.5.w),
               ],
             ),
-            SizedBox(width: 11.5.w),
-          ],
-        ),
-      ),
-      selector: (_, model, petModel) => !model.isAllChallengePass && petModel.isComplete == true,
+          ),
+      selector: (_, model, petModel, sceneModel) => Tuple4(!model.isAllChallengePass, petModel.isComplete == true, sceneModel.scene.level, model.dbList.length),
     );
   }
 }
@@ -345,6 +370,37 @@ class CoinNormal extends StatelessWidget {
         ),
         selector: (_, model) => model.coin,
       ),
+    );
+  }
+}
+
+class NotAllLockTip extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector2<HomePetModel, PetRewardedLevelModel, Tuple2<bool, int>>(
+      builder: (_, tuple, child) => AnimatedSwitcher(
+        duration: 250.milliseconds,
+        reverseDuration: 250.milliseconds,
+        transitionBuilder: (child, animation) => ScaleTransition(
+          scale: animation,
+          alignment: Alignment(0.3, -1.0),
+          child: child,
+        ),
+        child: tuple.item1 && tuple.item2 != 0
+            ? Container(
+                width: 173.w,
+                height: 60.w,
+                padding: EdgeInsets.symmetric(horizontal: 10.w),
+                decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetChallengeTipBg))),
+                alignment: Alignment(0.0, 0.2),
+                child: Text(
+                  'Please upgrade the scene to level ${Provider.of<PetRewardedLevelModel>(context, listen: false).dbList.first.sceneLevel} first',
+                  style: TextStyle(fontSize: 13.sp, color: Colors.black, fontWeight: FontWeight.bold),
+                ),
+              )
+            : SizedBox.shrink(),
+      ),
+      selector: (_, model, petLevelModel) => Tuple2(model.showAllLockPetChallengeTip, petLevelModel.dbList.length),
     );
   }
 }
