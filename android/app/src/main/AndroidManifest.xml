@@ -53,10 +53,6 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@string/ads_key" />
 
-        <meta-data
-            android:name="LOAD_ADS_PLATFORM"
-            android:value="admob,vungle,ironsrc,inmobi" />
-
         <!--Facebook追踪统计（默认不添加则开启facebook统计,如果要关闭faceboo统计请添加以下配置,不关闭则不添加）
         <meta-data android:name="com.facebook.sdk.AutoInitEnabled"
             android:value="false"/>
