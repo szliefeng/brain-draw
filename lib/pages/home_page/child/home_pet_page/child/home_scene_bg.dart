@@ -24,6 +24,7 @@ class HomeSceneBg extends StatelessWidget {
               'assets/animations/home_scene.flr',
               controller: HomeSceneAnimController(
                 getSceneLevel: () => Provider.of<HomeSceneModel>(context, listen: false).scene.level + 1,
+                getPetRewardCount: () => 0,
               ),
               animation: '水动画',
               fit: BoxFit.fill,
