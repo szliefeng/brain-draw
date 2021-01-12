@@ -27,6 +27,8 @@ class StoryDrawImpl extends BaseDrawGame {
 
   @override
   void loadGameResources() async{
+    gameLevelTitleModel.resetHideLevelTitle();
+
     hintCount = hintCountConfig;
 
     var storyDb = await storyProvider.queryStory(gameStory.title);
