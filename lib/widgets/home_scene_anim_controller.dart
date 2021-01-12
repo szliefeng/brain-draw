@@ -4,17 +4,21 @@ import 'package:flare_flutter/flare.dart';
 import 'package:flare_flutter/flare_controls.dart';
 
 typedef GetSceneLevel = int Function();
+typedef GetPetRewardCount = int Function();
 
 class HomeSceneAnimController extends FlareControls {
-  ActorNodeSolo _sceneLevelNode;
-
   final GetSceneLevel getSceneLevel;
+  final GetPetRewardCount getPetRewardCount;
 
-  HomeSceneAnimController({this.getSceneLevel});
+  ActorNodeSolo _sceneLevelNode;
+  List<ActorNodeSolo> _petRewardNodeList;
+
+  HomeSceneAnimController({this.getSceneLevel, this.getPetRewardCount});
 
   @override
   bool advance(FlutterActorArtboard artboard, double elapsed) {
     _setSceneLevelIndex(getSceneLevel?.call() ?? 0);
+    _setPetRewardCount(getPetRewardCount?.call() ?? 0);
 
     return super.advance(artboard, elapsed);
   }
@@ -24,6 +28,14 @@ class HomeSceneAnimController extends FlareControls {
     super.initialize(artboard);
 
     _sceneLevelNode = artboard.getNode('场景等级');
+
+    _petRewardNodeList = [
+      artboard.getNode('01'),
+      artboard.getNode('02'),
+      artboard.getNode('03'),
+      artboard.getNode('04'),
+      artboard.getNode('05'),
+    ];
   }
 
   void _setSceneLevelIndex(int index) {
@@ -31,6 +43,18 @@ class HomeSceneAnimController extends FlareControls {
 
     if (index <= _sceneLevelNode.children.length && _sceneLevelNode.activeChildIndex != index) {
       _sceneLevelNode.setActiveChildIndex(index);
+    }
+  }
+
+  void _setPetRewardCount(int count) {
+    if (_petRewardNodeList == null) return;
+
+    for (int i = 0; i < _petRewardNodeList.length; i++) {
+      var index = i < count ? 1 : 0;
+
+      if (index <= _petRewardNodeList[i].children.length && _petRewardNodeList[i].activeChildIndex != index) {
+        _petRewardNodeList[i].setActiveChildIndex(index);
+      }
     }
   }
 }
