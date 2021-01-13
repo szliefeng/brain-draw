@@ -333,6 +333,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("Bilinmiyor"),
     "task" : MessageLookupByLibrary.simpleMessage("Durum"),
     "terms" : MessageLookupByLibrary.simpleMessage("Hizmet Şartları"),
+    "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("Beni kurtardığın için teşekkürler!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Seçiminiz için teşekkürler, önerinizi aldık"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("Altın sikkelerin dönüşüm oranı"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Birden fazla yanıt var, yalnızca birini listeleyin"),

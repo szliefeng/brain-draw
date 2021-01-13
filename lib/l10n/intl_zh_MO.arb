@@ -302,5 +302,6 @@
   "mainSceneLevelLevelsCanBeChallenged": "主場景{level}級後可以挑戰",
   "mainSceneNotEnough": "主場景等級不夠哦",
   "thereAreMultipleAnswersListOnlyOne": "有多個答案，僅列出一個",
-  "removeSomeOfTheSparkle": "Remove some of the sparkle"
+  "removeSomeOfTheSparkle": "Remove some of the sparkle",
+  "thank_you_for_saving_me": "謝謝你救了我！"
 }

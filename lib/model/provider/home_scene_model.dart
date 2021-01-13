@@ -18,6 +18,9 @@ class HomeSceneModel with ChangeNotifier {
 
   bool isMax = false;
 
+  // 提示新获得的鸭子  1~5
+  int petRewardedTipIndex = 0;
+
   HomeSceneModel() {
     logic = HomeSceneLogic(this);
   }

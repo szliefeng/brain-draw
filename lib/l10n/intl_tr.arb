@@ -301,5 +301,6 @@
   "mainSceneLevelLevelsCanBeChallenged": "Ana sahne {level} seviyelerine meydan okunabilir",
   "mainSceneNotEnough": "Ana sahne seviyesi yeterli değil",
   "thereAreMultipleAnswersListOnlyOne": "Birden fazla yanıt var, yalnızca birini listeleyin",
-  "removeSomeOfTheSparkle": "Remove some of the sparkle"
+  "removeSomeOfTheSparkle": "Remove some of the sparkle",
+  "thank_you_for_saving_me": "Beni kurtardığın için teşekkürler!"
 }

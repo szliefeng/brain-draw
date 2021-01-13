@@ -302,5 +302,6 @@
   "mainSceneLevelLevelsCanBeChallenged": "Các cấp độ {level} của cảnh chính có thể được thử thách",
   "mainSceneNotEnough": "Mức độ cảnh chính là không đủ",
   "thereAreMultipleAnswersListOnlyOne": "Có nhiều câu trả lời, chỉ liệt kê một câu",
-  "removeSomeOfTheSparkle": "Remove some of the sparkle"
+  "removeSomeOfTheSparkle": "Remove some of the sparkle",
+  "thank_you_for_saving_me": "Cảm ơn bạn đã cứu tôi!"
 }

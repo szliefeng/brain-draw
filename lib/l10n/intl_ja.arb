@@ -302,5 +302,6 @@
   "mainSceneLevelLevelsCanBeChallenged" : "メインシーンの{level}レベルに挑戦できます",
   "mainSceneNotEnough": "メインシーンのレベルが十分ではありません",
   "thereAreMultipleAnswersListOnlyOne": "複数の回答があり、1つだけリストしてください",
-  "removeSomeOfTheSparkle": "Remove some of the sparkle"
+  "removeSomeOfTheSparkle": "Remove some of the sparkle",
+  "thank_you_for_saving_me": "私を救ってくれてありがとう！"
 }

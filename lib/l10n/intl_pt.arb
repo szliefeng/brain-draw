@@ -302,5 +302,6 @@
   "mainSceneLevelLevelsCanBeChallenged": "Os níveis da cena principal {level} podem ser desafiados",
   "mainSceneNotEnough": "O nível da cena principal não é suficiente",
   "thereAreMultipleAnswersListOnlyOne": "Existem várias respostas, liste apenas uma",
-  "removeSomeOfTheSparkle": "Remove some of the sparkle"
+  "removeSomeOfTheSparkle": "Remove some of the sparkle",
+  "thank_you_for_saving_me": "Obrigado por me salvar!"
 }

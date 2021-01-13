@@ -5,6 +5,7 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/widgets/clothes_upgrade_effect.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:bestBrain/widgets/pet_anim_widget.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +16,6 @@ import 'package:supercharged/supercharged.dart';
 import 'pet_anim_controller.dart';
 
 class GameTopCartoon extends StatelessWidget {
-
   const GameTopCartoon({this.getBrandIndex, this.isGamePage = false});
 
   final GetBrandIndex getBrandIndex;
@@ -30,7 +30,10 @@ class GameTopCartoon extends StatelessWidget {
           if (isComplete != true) {
             return SizedBox.shrink();
           } else {
-            return _Pet(getBrandIndex: getBrandIndex, isGamePage: isGamePage,);
+            return _Pet(
+              getBrandIndex: getBrandIndex,
+              isGamePage: isGamePage,
+            );
           }
         },
         selector: (_, model) => model.isComplete,
@@ -40,7 +43,6 @@ class GameTopCartoon extends StatelessWidget {
 }
 
 class _Pet extends StatefulWidget {
-
   const _Pet({this.getBrandIndex, this.isGamePage = false});
 
   final GetBrandIndex getBrandIndex;
@@ -52,7 +54,6 @@ class _Pet extends StatefulWidget {
 }
 
 class __PetState extends State<_Pet> {
-
   bool _isShowPet = false;
   Timer _timer;
 
@@ -77,67 +78,80 @@ class __PetState extends State<_Pet> {
     return AnimatedSwitcher(
       duration: 500.milliseconds,
       transitionBuilder: (child, builder) => MySlideTransition(position: builder, direction: AxisDirection.right, child: child),
-      child: _isShowPet ? ClipRect(
-        child: Transform.translate(
-          offset: Offset(-40.w, 0.w),
-          child: Transform.rotate(
-            angle: pi / 5,
-            child: Container(
-              width: 120.w,
-              height: 130.w,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: InkWell(
-                      splashColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () {
-                        if (widget.isGamePage) {
-                          Provider.of<GameLevelTitleModel>(context, listen: false).showSpeak();
-                        } else {
-                          PageConfig.instance.popToHomePet(context);
-                        }
-                      },
-                      child: SizedBox(
-                        width: 100.w,
-                        child: PetAnimWidget(
-                          controller: PetDuckAnimController(
-                            Provider.of<PetModel>(context, listen: false),
-                            getBrandIndex: widget.getBrandIndex ?? null,
-                          ),
+      child: _isShowPet
+          ? Stack(
+              overflow: Overflow.visible,
+              children: [
+                ClipRect(
+                  child: Transform.translate(
+                    offset: Offset(-40.w, 0.w),
+                    child: Transform.rotate(
+                      angle: pi / 5,
+                      child: Container(
+                        width: 120.w,
+                        height: 130.w,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: InkWell(
+                                splashColor: Colors.transparent,
+                                highlightColor: Colors.transparent,
+                                onTap: () {
+                                  if (widget.isGamePage) {
+                                    Provider.of<GameLevelTitleModel>(context, listen: false).showSpeak();
+                                  } else {
+                                    PageConfig.instance.popToHomePet(context);
+                                  }
+                                },
+                                child: SizedBox(
+                                  width: 100.w,
+                                  child: PetAnimWidget(
+                                    controller: PetDuckAnimController(
+                                      Provider.of<PetModel>(context, listen: false),
+                                      getBrandIndex: widget.getBrandIndex ?? null,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            if (widget.isGamePage)
+                              Align(
+                                alignment: Alignment.topRight,
+                                child: Selector<GameModel, bool>(
+                                  builder: (_, isCorrect, child) => Visibility(
+                                    visible: !isCorrect,
+                                    child: InkWell(
+                                      splashColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () {
+                                        Provider.of<GameModel>(context, listen: false).onAnswerTip();
+                                      },
+                                      child: Container(
+                                        width: 55.w,
+                                        height: 75.w,
+                                      ),
+                                    ),
+                                  ),
+                                  selector: (_, model) => model.baseGame.isCorrect,
+                                ),
+                              ),
+                          ],
                         ),
                       ),
                     ),
                   ),
-                  if(widget.isGamePage)
-                  Align(
-                    alignment: Alignment.topRight,
-                    child: Selector<GameModel, bool>(
-                      builder: (_, isCorrect, child) => Visibility(
-                        visible: !isCorrect,
-                        child: InkWell(
-                          splashColor: Colors.transparent,
-                          highlightColor: Colors.transparent,
-                          onTap: () {
-                            Provider.of<GameModel>(context, listen: false).onAnswerTip();
-                          },
-                          child: Container(
-                            width: 55.w,
-                            height: 75.w,
-                          ),
-                        ),
-                      ),
-                      selector: (_, model) => model.baseGame.isCorrect,
-                    ),
-                  )
-                ],
-              ),
-            ),
-          ),
-        ),
-      ) : SizedBox.shrink(),
+                ),
+                // 衣服升级效果
+                Positioned(
+                  left: -30.w,
+                  top: 12.w,
+                  child: ClothesUpgradeEffect(),
+                ),
+              ],
+            )
+          : SizedBox.shrink(),
     );
   }
 }

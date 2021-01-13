@@ -302,5 +302,6 @@
   "mainSceneLevelLevelsCanBeChallenged": "주 장면 {level} 레벨에 도전 할 수 있습니다.",
   "mainSceneNotEnough": "주 장면 레벨이 충분하지 않습니다.",
   "thereAreMultipleAnswersListOnlyOne": "여러 답변이 있습니다. 하나만 나열하세요.",
+  "thank_you_for_saving_me": "구 해주셔서 감사합니다!",
   "removeSomeOfTheSparkle": "Remove some of the sparkle"
 }

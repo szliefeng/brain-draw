@@ -335,6 +335,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("알 수 없음"),
     "task" : MessageLookupByLibrary.simpleMessage("작업"),
     "terms" : MessageLookupByLibrary.simpleMessage("서비스 약관"),
+    "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("구 해주셔서 감사합니다!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("선택해 주셔서 감사합니다. 제안을 받았습니다."),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("금화의 전환율은"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("여러 답변이 있습니다. 하나만 나열하세요."),

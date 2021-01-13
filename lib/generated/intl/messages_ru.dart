@@ -330,6 +330,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("неизвестно"),
     "task" : MessageLookupByLibrary.simpleMessage("ЗАДАЧА"),
     "terms" : MessageLookupByLibrary.simpleMessage("Условия предоставления услуг"),
+    "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("Спасибо, что спасли меня!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Спасибо за ваш выбор, мы получили ваше предложение"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("Коэффициент конверсии золотых монет составляет"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Есть несколько ответов, перечислить только один"),
