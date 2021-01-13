@@ -17,7 +17,6 @@ class HomeSceneBg extends StatelessWidget {
         fit: Device.get().isTablet ? BoxFit.fitHeight : BoxFit.fitWidth,
         child: Transform.scale(
           scale: Device.get().isTablet ? 21 / 16 : 4 / 3,
-          // child: Image.asset(image),
           child: Container(
             width: 480.tws_2,
             height: 840.tws_2,
