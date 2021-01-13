@@ -74,6 +74,9 @@ class EraseIdentifyModel with ChangeNotifier {
 
   ///获取原素材的有效像素点
   Future getEraseEffectivePixes() async {
+    if (_gameModel.eraseBean.originPixes != null) {
+      return;
+    }
     var image = await ImageUtils.decodeAssetImage(_gameModel.eraseBean.maskImage);
     var size = GameModel.gameEffectKey.currentContext.size;
     var resize = img.copyResize(image, width: size.width.toInt(), height: size.height.toInt());

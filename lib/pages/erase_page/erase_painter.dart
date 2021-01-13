@@ -57,8 +57,6 @@ class _ErasePaintState extends State<ErasePaint> {
     final model = Provider.of<ErasePainterModel>(context, listen: false);
     final identifyModel = Provider.of<EraseIdentifyModel>(context, listen: false);
 
-    Provider.of<EraseIdentifyModel>(context, listen: false).getEraseEffectivePixes();
-
     return FutureBuilder<ui.Image>(
       future: ImageUtils.getImageAsset(_gameModel.eraseBean.maskImage),
       initialData: null,
@@ -70,6 +68,7 @@ class _ErasePaintState extends State<ErasePaint> {
             Listener(
               onPointerDown: (event) {
                 _penModel.logic.eraseMode();
+                identifyModel.getEraseEffectivePixes();
 
                 model.onPointDown(event);
                 if (!_gameModel.baseGame.isCorrect) {
