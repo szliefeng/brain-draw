@@ -3074,6 +3074,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Thank you for saving me!`
+  String get thank_you_for_saving_me {
+    return Intl.message(
+      'Thank you for saving me!',
+      name: 'thank_you_for_saving_me',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
