@@ -16,6 +16,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/mark_tag.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/story_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
@@ -146,16 +147,36 @@ class _Christmas extends StatelessWidget {
               onTap: () async {
                 var provider = StoryDbProvider();
                 var storyList = await provider.queryStoryList();
-                var selectLevel = gameStoryList.indexWhere((element) => element.title == christmasName);
 
-                var firstWhere = storyList?.firstWhere((element) => element.title == gameStoryList[selectLevel].title,
+                var selectLevel = gameStoryList.indexWhere((element) => element.title == christmasName);
+                var storyBean = gameStoryList[selectLevel];
+
+                var firstWhere = storyList?.firstWhere((element) => element.title == storyBean.title,
                     orElse: () => null);
 
                 if (firstWhere == null || firstWhere.schedule == 0) {
-                  var text = await TranslationHelper.translationTitle(context, gameStoryList[selectLevel].startTitle);
+                  var text = await TranslationHelper.translationTitle(context, storyBean.startTitle);
                   showTransitionAnim(context, [text], () {
                     PageConfig.instance.startGamePage(context, selectLevel: selectLevel, gameMode: storyMode);
                   });
+                } else if (firstWhere.schedule >= storyBean.profileList.length) {
+                  //表示当前已完成所有关卡
+                  if (storyBean.isStoryOver) {
+                    if (storyBean.endImages == null) {
+                      PageConfig.instance.startStoryEndPage(context, selectLevel, page: 2, replace: false);
+                    } else {
+                      //故事已完结,判断是否看过结尾
+                      final isFinish = await StoryHelper.isFinishAllStory(storyBean.title);
+                      if (isFinish) {
+                        PageConfig.instance.startStoryEndPage(context, selectLevel, page: 4, replace: false);
+                      } else {
+                        PageConfig.instance.startStoryEndPage(context, selectLevel, page: 3, replace: false);
+                      }
+                    }
+                  } else {
+                    //故事未完结，有续集
+                    PageConfig.instance.startStoryEndPage(context, selectLevel, page: 2, replace: false);
+                  }
                 } else {
                   PageConfig.instance.startGamePage(context, selectLevel: selectLevel, gameMode: storyMode);
                 }

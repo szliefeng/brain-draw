@@ -72,7 +72,7 @@ class _GameStoryEndPageState extends State<GameStoryEndPage> {
               child: AspectRatio(
                 aspectRatio: 360 / 430,
                 child: Selector<GameStoryEndModel, bool>(
-                  builder: (_, isWatchEnd, child) => MaterialView(isWatchEnd ? gameStoryList[widget.storyIndex].profileList.last : gameStoryList[widget.storyIndex].endImages.last, true),
+                  builder: (_, isWatchEnd, child) => isWatchEnd ? Image.asset(gameStoryList[widget.storyIndex].endImages.last) : MaterialView(gameStoryList[widget.storyIndex].profileList.last, true),
                   selector: (_, model) => model.watchEnd,
                 ),
               ),
