@@ -86,7 +86,6 @@ class _ErasePaintState extends State<ErasePaint> {
                 if (await identifyModel.getIdentifyPixes()) {
                   //过关
                   _gameSuccess();
-                  return;
                 }
                 model.onPointUp(event);
               },
@@ -95,7 +94,6 @@ class _ErasePaintState extends State<ErasePaint> {
                 if (await identifyModel.getIdentifyPixes()) {
                   //过关
                   _gameSuccess();
-                  return;
                 }
                 model.onPointCancel(event);
               },
