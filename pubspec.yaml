@@ -176,6 +176,7 @@ flutter:
     - assets/images/ic_internal_icon_bg.png
     - assets/images/img_detective_bg.png
     - assets/images/answer_area_tip_dialog_bg.png
+    - assets/images/clothes_upgrade_effect_icon.png
     - assets/images/brush_4.png
     - assets/images/tutorial_feature.png
     - assets/images/ic_story_tutorial_hand_3.png
@@ -308,6 +309,7 @@ flutter:
     - assets/images/ic_upgrade_no_coin_tip_bg.png
     - assets/images/ic_approved.png
     - assets/images/story_end_select_bg.png
+    - assets/images/clothes_upgrade_effect_bg.png
     - assets/images/sign_in_ban_bg.png
     - assets/images/setting_language_pic.png
     - assets/images/ic_back.png

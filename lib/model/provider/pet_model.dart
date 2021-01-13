@@ -35,6 +35,10 @@ class PetModel with ChangeNotifier {
 
   bool isDecorationMax = false;
 
+  // 衣服升级特效
+  bool isShowClothesUpgradeEffect = false;
+  int upgradeClothesLevel;
+
   PetModel() {
     logic = PetLogic(this);
   }
@@ -50,7 +54,6 @@ class PetModel with ChangeNotifier {
 
       await logic.getLevel();
       await logic.getDecorationLevel();
-      logic.petLevel2DecorationLevel();
       logic.getDecoration();
 
       refresh();
@@ -59,5 +62,11 @@ class PetModel with ChangeNotifier {
 
   void refresh() {
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    logic.dispose();
+    super.dispose();
   }
 }

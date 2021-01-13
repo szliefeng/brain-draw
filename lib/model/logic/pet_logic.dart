@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
@@ -14,6 +15,8 @@ class PetLogic {
   PetModel _model;
 
   List<PetDecoration> _decorationList;
+
+  Timer _clothesUpgradeEffectTimer;
 
   PetLogic(this._model);
 
@@ -86,10 +89,11 @@ class PetLogic {
 
   Future getDecorationLevel() async {
     var sp = await SpUtil.instance;
-    _model.decorationLevel = sp.getInt(SharedPreferencesKeys.petDecorationLevel) ?? 0;
+    var petDecorationLevel = sp.getInt(SharedPreferencesKeys.petDecorationLevel) ?? 0;
 
-    // 当前是否满级
-    _model.isDecorationMax = _model.decorationLevel >= _decorationList.last.level;
+    var level = petLevel2DecorationLevel();
+
+    _model.decorationLevel = max(petDecorationLevel, level);
 
     // 超出 使用最大等级
     if (_model.decorationLevel > _decorationList.last.level) {
@@ -99,28 +103,32 @@ class PetLogic {
   }
 
   // 宠物等级转成装扮等级
-  void petLevel2DecorationLevel() {
+  int petLevel2DecorationLevel() {
     var step = (gameNormalList.length - petCompleteLevel) / _decorationList.length;
 
     var level = (_model.level - petCompleteLevel) ~/ step;
 
-    if (level <= _model.decorationLevel) return;
+    if (level > _decorationList.last.level) {
+      level = _decorationList.last.level;
+    }
 
-    // 使用宠物等级转换来的装扮等级
-    _model.decorationLevel = level;
+    // 打印升级等级对应关系
+    // var map = {};
+    // for (int i = petCompleteLevel; i < gameNormalList.length; i++) {
+    //   var level = (i - petCompleteLevel) ~/ step;
+    //   if (!map.containsKey(level)) map.putIfAbsent(level, () => i);
+    // }
+    // debugPrint('map: $map');
 
+    return level;
+  }
+
+  void getDecoration() {
     if (_model.decorationLevel >= _decorationList.last.level) {
-      //最大等级
       _model.isDecorationMax = true;
       _model.decorationLevel = _decorationList.last.level;
     }
 
-    getDecoration();
-
-    _saveDecorationLevel();
-  }
-
-  void getDecoration() {
     _model.decoration = _decorationList[_model.decorationLevel];
   }
 
@@ -129,7 +137,7 @@ class PetLogic {
     if (passLevel <= _model.level) return false;
 
     _model.level = passLevel;
-    petLevel2DecorationLevel();
+    _checkClothesUpgrade();
     _model.refresh();
 
     _saveLevel();
@@ -157,6 +165,35 @@ class PetLogic {
     return isShowNotification;
   }
 
+  void _checkClothesUpgrade() {
+    var level = petLevel2DecorationLevel();
+
+    if (level <= _model.decorationLevel) return;
+
+    // 装扮升级
+
+    if (level > _decorationList.last.level) {
+      level = _decorationList.last.level;
+    }
+
+    _model.upgradeClothesLevel = level;
+    _model.isShowClothesUpgradeEffect = true;
+
+    _clothesUpgradeEffectTimer = Timer(const Duration(milliseconds: 500), () {
+      _model.decorationLevel = _model.upgradeClothesLevel;
+
+      getDecoration();
+      _model.refresh();
+
+      _saveDecorationLevel();
+    });
+  }
+
+  void clothesUpgradeEffectComplete() {
+    _model.isShowClothesUpgradeEffect = false;
+    _model.refresh();
+  }
+
   Future _saveLevel() async {
     var sp = await SpUtil.instance;
     return sp.putInt(SharedPreferencesKeys.petLevel, _model.level);
@@ -167,5 +204,9 @@ class PetLogic {
 
     var sp = await SpUtil.instance;
     return sp.putInt(SharedPreferencesKeys.petDecorationLevel, _model.decorationLevel);
+  }
+
+  void dispose() {
+    _clothesUpgradeEffectTimer?.cancel();
   }
 }
