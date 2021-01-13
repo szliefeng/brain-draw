@@ -299,7 +299,7 @@
   "pet_welcome3": "欢迎回来，要做的事情很多",
   "welcome_back": "欢迎回来",
   "pet_challenge_lock_tip": "请先将场景升级到{level}级",
-  "mainSceneLevelLevelsCanBeChallenged": "主场景{level}后可以挑战",
+  "mainSceneLevelLevelsCanBeChallenged": "主场景{level}级后去挑战",
   "mainSceneNotEnough": "主场景等级不够哦",
   "thereAreMultipleAnswersListOnlyOne": "有多个答案，仅列出一个"
 }

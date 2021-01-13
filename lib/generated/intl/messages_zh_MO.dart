@@ -37,7 +37,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m8(price) => "3天免費, 然後${price}/1年,你可以\n任何時間取消訂閱.";
 
-  static m9(level) => "主場景${level}後可以挑戰";
+  static m9(level) => "主場景${level}級後可以挑戰";
 
   static m10(level) => "${level}級";
 
