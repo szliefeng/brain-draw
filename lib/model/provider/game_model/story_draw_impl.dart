@@ -90,12 +90,16 @@ class StoryDrawImpl extends BaseDrawGame {
       var gameEnd = await TranslationHelper.translationTitle(context, gameStory.endTitle);
       showTransitionAnim(context, [gameEnd], () async {
         if (gameStory.isStoryOver) {
-          //故事已完结,判断是否看过结尾
-          final isFinish = await StoryHelper.isFinishAllStory(gameStory.title);
-          if (isFinish) {
-            PageConfig.instance.startStoryEndPage(context, level, page: 4);
+          if (gameStory.endImages == null) {
+            PageConfig.instance.startStoryEndPage(context, level, page: 2);
           } else {
-            PageConfig.instance.startStoryEndPage(context, level, page: 3);
+            //故事已完结,判断是否看过结尾
+            final isFinish = await StoryHelper.isFinishAllStory(gameStory.title);
+            if (isFinish) {
+              PageConfig.instance.startStoryEndPage(context, level, page: 4);
+            } else {
+              PageConfig.instance.startStoryEndPage(context, level, page: 3);
+            }
           }
         } else {
           //故事未完结，有续集

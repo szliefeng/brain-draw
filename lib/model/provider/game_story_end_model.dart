@@ -6,6 +6,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/story_helper.dart';
+import 'package:bestBrain/widgets/story_end_anim.dart';
 import 'package:flutter/cupertino.dart';
 
 class GameStoryEndModel extends ChangeNotifier {
@@ -13,8 +14,11 @@ class GameStoryEndModel extends ChangeNotifier {
 
   int page;
 
-  initPage(int page) {
+  bool watchEnd = false;
+
+  initPage(int page) async {
     this.page = page;
+    this.watchEnd = await StoryHelper.isFinishAllStory(gameStoryList[storyIndex].title);
     notifyListeners();
   }
 
@@ -44,9 +48,13 @@ class GameStoryEndModel extends ChangeNotifier {
   }
 
   void seeEnding(BuildContext context) {
-    page = 2;
-    notifyListeners();
-    StoryHelper.finishAllStory(gameStoryList[storyIndex].title);
+    umengEvent(name: 'see_ending', label: '${gameStoryList[storyIndex].title}');
+    showStoryEndAnim(context, gameStoryList[storyIndex].endImages, () {
+      page = 2;
+      watchEnd = true;
+      notifyListeners();
+      StoryHelper.finishAllStory(gameStoryList[storyIndex].title);
+    });
   }
 
   String getSeeEndingText(BuildContext context) {

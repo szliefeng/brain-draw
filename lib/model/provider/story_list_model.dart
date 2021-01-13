@@ -84,12 +84,16 @@ class StoryListModel extends ChangeNotifier {
       } else if (firstWhere.schedule >= storyBean.profileList.length) {
         //表示当前已完成所有关卡
         if (storyBean.isStoryOver) {
-          //故事已完结,判断是否看过结尾
-          final isFinish = await StoryHelper.isFinishAllStory(storyBean.title);
-          if (isFinish) {
-            PageConfig.instance.startStoryEndPage(_context, index, page: 4, replace: false);
+          if (storyBean.endImages == null) {
+            PageConfig.instance.startStoryEndPage(_context, index, page: 2, replace: false);
           } else {
-            PageConfig.instance.startStoryEndPage(_context, index, page: 3, replace: false);
+            //故事已完结,判断是否看过结尾
+            final isFinish = await StoryHelper.isFinishAllStory(storyBean.title);
+            if (isFinish) {
+              PageConfig.instance.startStoryEndPage(_context, index, page: 4, replace: false);
+            } else {
+              PageConfig.instance.startStoryEndPage(_context, index, page: 3, replace: false);
+            }
           }
         } else {
           //故事未完结，有续集

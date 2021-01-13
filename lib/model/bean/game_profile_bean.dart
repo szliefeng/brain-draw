@@ -129,13 +129,16 @@ class GameStoryBean{
 
   final int levelVersionCode;
 
-  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver, this.progressImage, this.levelVersionCode = 0});
+  final List<String> endImages;
+
+  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver, this.progressImage, this.levelVersionCode = 0, this.endImages});
 }
 
 const String christmasName = 'christmas';
 
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
-  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end",isStoryOver: true, progressImage: 'assets/images/game_top_bar_princess_progress.png',
+  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_princess_progress.png',
+      endImages: ["assets/story/princess_end_1.png", "assets/story/princess_end_2.png", "assets/story/princess_end_3.png"],
       profileList: [
         GameProfileBean(["sword",],"princess_sword","assets/story/princess_sword_normal.png",RectScope(0, 132, 254, 254),"assets/story/princess_sword.png",Color(0xffDAF9FF),rangeTextColor: Colors.black),
         GameProfileBean(["bridge",],"princess_bridge","assets/story/princess_bridge_normal.png",RectScope(104, 115, 254, 254),"assets/story/princess_bridge.png",Color(0xffA17F55)),

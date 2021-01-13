@@ -21,6 +21,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/routers/application.dart';
 import 'package:bestBrain/routers/routers.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/widgets/story_end_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -116,6 +117,14 @@ class _TestPageState extends State<TestPage> {
                       Navigator.pop(context);
                     },
                     child: Text("确定"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      showStoryEndAnim(context, gameStoryList[0].endImages, () {
+                        debugPrint('完成');
+                      });
+                    },
+                    child: Text("showStoryEndAnim"),
                   ),
                   RaisedButton(
                     onPressed: () async {

@@ -1,5 +1,7 @@
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_story_end_model.dart';
 import 'package:bestBrain/pages/game_page/game_material_view_widget.dart';
 import 'package:bestBrain/r.dart';
@@ -68,7 +70,12 @@ class _GameStoryEndPageState extends State<GameStoryEndPage> {
             Align(
               alignment: Alignment.topCenter,
               child: AspectRatio(
-                  aspectRatio: 360 / 430, child: MaterialView(gameStoryList[widget.storyIndex].profileList.last, true)),
+                aspectRatio: 360 / 430,
+                child: Selector<GameStoryEndModel, bool>(
+                  builder: (_, isWatchEnd, child) => MaterialView(isWatchEnd ? gameStoryList[widget.storyIndex].profileList.last : gameStoryList[widget.storyIndex].endImages.last, true),
+                  selector: (_, model) => model.watchEnd,
+                ),
+              ),
             ),
             Align(
               alignment: Alignment(0.0, 0.5),
@@ -85,7 +92,7 @@ class _GameStoryEndPageState extends State<GameStoryEndPage> {
                 ),
               ),
             ),
-            Positioned(left: 11.tws_1_5, top: 6.tws_1_5, child: _back()),
+            Positioned(left: 11.tws_1_5, top: 6.tws_1_5, child: _Back()),
           ],
         ),
       ),
@@ -246,9 +253,12 @@ class _StoryEndPage3 extends StatelessWidget {
                 child: InkWell(
                   splashColor: Colors.transparent,
                   highlightColor: Colors.transparent,
-                  onTap: () {
+                  onTap: () async {
                     ///观看结局
-                    Provider.of<GameStoryEndModel>(context, listen: false).seeEnding(context);
+                    var bool = await showRewarded(context, '故事模式观看结局', gameMode: storyMode);
+                    if (bool) {
+                      Provider.of<GameStoryEndModel>(context, listen: false).seeEnding(context);
+                    }
                   },
                   child: Container(
                     width: 260.tws_1_5,
@@ -369,7 +379,7 @@ class StoryGameItem extends StatelessWidget {
   }
 }
 
-class _back extends StatelessWidget {
+class _Back extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
