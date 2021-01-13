@@ -148,7 +148,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
         GameProfileBean(["horse",],"princess_horse","assets/story/princess_horse_normal.png",RectScope(71, 136, 254, 254),"assets/story/princess_horse.png",Color(0xffA1654C)),
         GameProfileBean(["rabbit",],"princess_rabbit","assets/story/princess_rabbit_normal.png",RectScope(44, 224, 176, 176),"assets/story/princess_rabbit.png",Color(0xffFFFEEC),rangeTextColor: Colors.black),
         GameProfileBean(['campfire',"bonfire"],"princess_bonfire","assets/story/princess_bonfire_normal.png",RectScope(25, 229, 180, 180),"assets/story/princess_bonfire.png",Color(0xffFF963B)),
-        GameProfileBean(['canoe'],"princess_canoe","assets/story/princess_canoe_normal.png",RectScope(59, 63, 255, 255),"assets/story/princess_canoe.png",Color(0xffBA9577)),
+        GameProfileBean(['canoe','monkey','tractor'],"princess_canoe","assets/story/princess_canoe_normal.png",RectScope(59, 63, 255, 255),"assets/story/princess_canoe.png",Color(0xffBA9577)),
         GameProfileBean(['shark'],"princess_shark","assets/story/princess_shark_normal.png",RectScope(0, 95, 255, 255),"assets/story/princess_shark.png",Color(0xff4D618A)),
         GameProfileBean(['meat','bread','potato','steak'],"princess_meat","assets/story/princess_meat_normal.png",RectScope(57, 128, 176, 176),"assets/story/princess_meat.png",Color(0xffE07070)),
         GameProfileBean(['lighthouse'],"princess_lighthouse","assets/story/princess_lighthouse_normal.png",RectScope(0, 39, 255, 255),"assets/story/princess_lighthouse.png",Color(0xff84A1B5), answerRectScope: RectScope(44, 90, 316, 194)),
