@@ -293,6 +293,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingGoNow" : MessageLookupByLibrary.simpleMessage("GoNow"),
     "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("Uygulamamızı beğendiyseniz, \nlütfen bir dakikanızı ayırıp oy verin."),
     "receive" : MessageLookupByLibrary.simpleMessage("Receive"),
+    "removeSomeOfTheSparkle" : MessageLookupByLibrary.simpleMessage("Remove some of the sparkle"),
     "remove_ads" : MessageLookupByLibrary.simpleMessage("Reklamları Kaldır"),
     "rescue_princess" : MessageLookupByLibrary.simpleMessage("Kurtarma Prensesi"),
     "restart" : MessageLookupByLibrary.simpleMessage("Yeniden Başlat"),

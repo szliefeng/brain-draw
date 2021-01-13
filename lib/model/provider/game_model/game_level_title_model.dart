@@ -51,7 +51,7 @@ class GameLevelTitleModel extends ChangeNotifier {
   void showModeTip(int gameMode) {
     if (gameMode == eraseMode) {
       Future.delayed(Duration(seconds: 1), () {
-        showPetTipText('去掉部分闪闪');
+        showPetTipText(S.of(context).removeSomeOfTheSparkle);
       });
     }
   }

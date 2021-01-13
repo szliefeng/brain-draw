@@ -3064,6 +3064,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Remove some of the sparkle`
+  String get removeSomeOfTheSparkle {
+    return Intl.message(
+      'Remove some of the sparkle',
+      name: 'removeSomeOfTheSparkle',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

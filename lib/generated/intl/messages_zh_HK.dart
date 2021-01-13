@@ -295,6 +295,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingGoNow" : MessageLookupByLibrary.simpleMessage("現在就去"),
     "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("如果您喜歡我們的應用程序，\n請花點時間對其進行評分。"),
     "receive" : MessageLookupByLibrary.simpleMessage("領取"),
+    "removeSomeOfTheSparkle" : MessageLookupByLibrary.simpleMessage("Remove some of the sparkle"),
     "remove_ads" : MessageLookupByLibrary.simpleMessage("去除廣告"),
     "rescue_princess" : MessageLookupByLibrary.simpleMessage("救援公主"),
     "restart" : MessageLookupByLibrary.simpleMessage("重新開始"),

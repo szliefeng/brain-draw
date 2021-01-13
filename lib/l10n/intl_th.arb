@@ -301,5 +301,6 @@
   "pet_challenge_lock_tip": "โปรดอัปเกรดฉากเป็นระดับ {level} ก่อน",
   "mainSceneLevelLevelsCanBeChallenged": "ฉากหลัก {level} สามารถท้าทายได้",
   "mainSceneNotEnough": "ระดับฉากหลักไม่เพียงพอ",
-  "thereAreMultipleAnswersListOnlyOne": "มีคำตอบหลายคำตอบเพียงรายการเดียว"
+  "thereAreMultipleAnswersListOnlyOne": "มีคำตอบหลายคำตอบเพียงรายการเดียว",
+  "removeSomeOfTheSparkle": "Remove some of the sparkle"
 }

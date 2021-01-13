@@ -301,5 +301,6 @@
   "pet_challenge_lock_tip" : "最初にシーンをレベル{level}にアップグレードしてください",
   "mainSceneLevelLevelsCanBeChallenged" : "メインシーンの{level}レベルに挑戦できます",
   "mainSceneNotEnough": "メインシーンのレベルが十分ではありません",
-  "thereAreMultipleAnswersListOnlyOne": "複数の回答があり、1つだけリストしてください"
+  "thereAreMultipleAnswersListOnlyOne": "複数の回答があり、1つだけリストしてください",
+  "removeSomeOfTheSparkle": "Remove some of the sparkle"
 }

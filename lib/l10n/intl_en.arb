@@ -301,5 +301,6 @@
   "pet_challenge_lock_tip": "Please upgrade the scene to level {level} first",
   "mainSceneLevelLevelsCanBeChallenged": "Main scene {level} levels can be challenged",
   "mainSceneNotEnough": "The main scene level is not enough",
-  "thereAreMultipleAnswersListOnlyOne": "There are multiple answers, list only one"
+  "thereAreMultipleAnswersListOnlyOne": "There are multiple answers, list only one",
+  "removeSomeOfTheSparkle": "Remove some of the sparkle"
 }

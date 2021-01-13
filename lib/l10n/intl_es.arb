@@ -301,5 +301,6 @@
   "pet_challenge_lock_tip": "Primero actualiza la escena al nivel {level}",
   "mainSceneLevelLevelsCanBeChallenged": "Se pueden desafiar los niveles de la escena principal {level}",
   "mainSceneNotEnough": "El nivel de la escena principal no es suficiente",
-  "thereAreMultipleAnswersListOnlyOne": "Hay varias respuestas, enumere solo una"
+  "thereAreMultipleAnswersListOnlyOne": "Hay varias respuestas, enumere solo una",
+  "removeSomeOfTheSparkle": "Remove some of the sparkle"
 }

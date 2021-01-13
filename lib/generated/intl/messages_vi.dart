@@ -291,6 +291,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingGoNow" : MessageLookupByLibrary.simpleMessage("ĐI NGAY"),
     "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("nếu bạn thích ứng dụng của chúng tôi, xin vui\nlòng dành chút thời gian để đánh giá nó."),
     "receive" : MessageLookupByLibrary.simpleMessage("nhận được"),
+    "removeSomeOfTheSparkle" : MessageLookupByLibrary.simpleMessage("Remove some of the sparkle"),
     "remove_ads" : MessageLookupByLibrary.simpleMessage("XÓA QUẢNG CÁO"),
     "restart" : MessageLookupByLibrary.simpleMessage("Khởi động lại"),
     "restore_error" : MessageLookupByLibrary.simpleMessage("Không tìm thấy giao dịch mua mới"),

@@ -293,6 +293,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingGoNow" : MessageLookupByLibrary.simpleMessage("GoNow"),
     "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("หากคุณชอบแอปของเรา \n โปรดใช้เวลาสักครู่เพื่อให้คะแนน"),
     "receive" : MessageLookupByLibrary.simpleMessage("รับ"),
+    "removeSomeOfTheSparkle" : MessageLookupByLibrary.simpleMessage("Remove some of the sparkle"),
     "remove_ads" : MessageLookupByLibrary.simpleMessage("ลบโฆษณา"),
     "rescue_princess" : MessageLookupByLibrary.simpleMessage("เจ้าหญิงกู้ภัย"),
     "restart" : MessageLookupByLibrary.simpleMessage("รีสตาร์ท"),

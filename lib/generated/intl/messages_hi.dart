@@ -295,6 +295,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingGoNow" : MessageLookupByLibrary.simpleMessage("रेटिंगहाउसनॉ"),
     "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("यदि आप हमारे ऐप को पसंद करते हैं, तो \n कृपया इसे रेट करने के लिए एक क्षण लें।"),
     "receive" : MessageLookupByLibrary.simpleMessage("प्राप्त करें"),
+    "removeSomeOfTheSparkle" : MessageLookupByLibrary.simpleMessage("Remove some of the sparkle"),
     "remove_ads" : MessageLookupByLibrary.simpleMessage("विज्ञापन निकालें"),
     "rescue_princess" : MessageLookupByLibrary.simpleMessage("बचाव राजकुमारी"),
     "restart" : MessageLookupByLibrary.simpleMessage("पुनर्प्रारंभ करें"),

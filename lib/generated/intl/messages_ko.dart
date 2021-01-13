@@ -295,6 +295,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingGoNow" : MessageLookupByLibrary.simpleMessage("지금 이동"),
     "rating_dialog_text" : MessageLookupByLibrary.simpleMessage("당신이 우리의 응용 프로그램을 좋아한다면,\n그것을 평가하기 위해 잠시 시간을 내십시오."),
     "receive" : MessageLookupByLibrary.simpleMessage("받다"),
+    "removeSomeOfTheSparkle" : MessageLookupByLibrary.simpleMessage("Remove some of the sparkle"),
     "remove_ads" : MessageLookupByLibrary.simpleMessage("ADM 제거"),
     "rescue_princess" : MessageLookupByLibrary.simpleMessage("공주 구출"),
     "restart" : MessageLookupByLibrary.simpleMessage("다시 시작"),

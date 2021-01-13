@@ -137,7 +137,7 @@ class GameStoryBean{
 const String christmasName = 'christmas';
 
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
-  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_princess_progress.png',
+  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_princess_progress.png', levelVersionCode: 1,
       endImages: ["assets/story/princess_end_1.png", "assets/story/princess_end_2.png", "assets/story/princess_end_3.png"],
       profileList: [
         GameProfileBean(["sword",],"princess_sword","assets/story/princess_sword_normal.png",RectScope(0, 132, 254, 254),"assets/story/princess_sword.png",Color(0xffDAF9FF),rangeTextColor: Colors.black),
@@ -151,6 +151,9 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
         GameProfileBean(['canoe'],"princess_canoe","assets/story/princess_canoe_normal.png",RectScope(59, 63, 255, 255),"assets/story/princess_canoe.png",Color(0xffBA9577)),
         GameProfileBean(['shark'],"princess_shark","assets/story/princess_shark_normal.png",RectScope(0, 95, 255, 255),"assets/story/princess_shark.png",Color(0xff4D618A)),
         GameProfileBean(['meat','bread','potato','steak'],"princess_meat","assets/story/princess_meat_normal.png",RectScope(57, 128, 176, 176),"assets/story/princess_meat.png",Color(0xffE07070)),
+        GameProfileBean(['lighthouse'],"princess_lighthouse","assets/story/princess_lighthouse_normal.png",RectScope(0, 39, 255, 255),"assets/story/princess_lighthouse.png",Color(0xff84A1B5), answerRectScope: RectScope(44, 90, 316, 194)),
+        GameProfileBean(["diamond","apple","snowman","triangle"],"princess_diamond","assets/story/princess_diamond_normal.png",RectScope(5, 133, 176, 176),"assets/story/princess_diamond.png",Color(0xff78D9FF), answerRectScope: RectScope(29, 190, 96, 71)),
+        GameProfileBean(['flower'],"princess_flowers","assets/story/princess_flowers_normal.png",RectScope(92, 99, 176, 176),"assets/story/princess_flowers.png",Color(0xffFC6B6B), answerRectScope: RectScope(183, 188, 30, 36)),
       ]),
 
   GameStoryBean(title: "help_little_sister",startTitle: "sister_start",endTitle: "sister_end", isStoryOver: false, progressImage: 'assets/images/game_top_bar_sister_progress.png',
