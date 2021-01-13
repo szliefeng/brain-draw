@@ -1,12 +1,16 @@
 import 'dart:ui';
 
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/pet_rewarded_tip_anim.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 
 class HomeSceneFore extends StatelessWidget {
   @override
@@ -32,27 +36,52 @@ class HomeSceneFore extends StatelessWidget {
                 _ScenePositioned(
                   left: 194.tws_2,
                   top: 142.tws_2,
-                  child: _TempContainer(),
-                ),
-                _ScenePositioned(
-                  left: 18.tws_2,
-                  top: 284.tws_2,
-                  child: _TempContainer(),
-                ),
-                _ScenePositioned(
-                  left: 205.tws_2,
-                  top: 294.tws_2,
-                  child: _TempContainer(),
+                  child: _PetRewardedTip(
+                    index: 1,
+                    image: R.assetsImagesPetRewardedTip1,
+                    textAlignmentY: 0.2,
+                    animAlignment: Alignment(-0.2, -1.0),
+                  ),
                 ),
                 _ScenePositioned(
                   left: 8.tws_2,
                   top: 413.tws_2,
-                  child: _TempContainer(),
+                  child: _PetRewardedTip(
+                    index: 2,
+                    image: R.assetsImagesPetRewardedTip2,
+                    textAlignmentY: -0.2,
+                    animAlignment: Alignment(-0.4, 1.0),
+                  ),
+                ),
+                _ScenePositioned(
+                  left: 205.tws_2,
+                  top: 294.tws_2,
+                  child: _PetRewardedTip(
+                    index: 3,
+                    image: R.assetsImagesPetRewardedTip3,
+                    textAlignmentY: -0.2,
+                    animAlignment: Alignment(0.2, 1.0),
+                  ),
                 ),
                 _ScenePositioned(
                   left: 200.tws_2,
                   top: 395.tws_2,
-                  child: _TempContainer(),
+                  child: _PetRewardedTip(
+                    index: 4,
+                    image: R.assetsImagesPetRewardedTip4,
+                    textAlignmentY: -0.2,
+                    animAlignment: Alignment(-0.1, 1.0),
+                  ),
+                ),
+                _ScenePositioned(
+                  left: 18.tws_2,
+                  top: 284.tws_2,
+                  child: _PetRewardedTip(
+                    index: 5,
+                    image: R.assetsImagesPetRewardedTip5,
+                    textAlignmentY: -0.2,
+                    animAlignment: Alignment(-0.1, 1.0),
+                  ),
                 ),
               ],
             ),
@@ -102,13 +131,36 @@ class _Fish extends StatelessWidget {
   }
 }
 
-class _TempContainer extends StatelessWidget {
+class _PetRewardedTip extends StatelessWidget {
+  final int index;
+  final String image;
+  final double textAlignmentY;
+  final Alignment animAlignment;
+
+  _PetRewardedTip({@required this.index, @required this.image, @required this.textAlignmentY, @required this.animAlignment});
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 149.tws_2,
-      height: 51.tws_2,
-      color: Colors.red.withOpacity(0.5),
+    return Selector<HomeSceneModel, int>(
+      builder: (_, tipIndex, child) => tipIndex == index
+          ? PetRewardedTipAnim(
+              child: Container(
+                width: 149.tws_2,
+                height: 52.tws_2,
+                decoration: BoxDecoration(
+                  image: DecorationImage(image: AssetImage(image)),
+                ),
+                alignment: Alignment(0, textAlignmentY),
+                child: Text(
+                  S.of(context).thank_you_for_saving_me,
+                  style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold),
+                ),
+              ),
+              alignment: animAlignment,
+              onDismiss: () => Provider.of<HomeSceneModel>(context, listen: false).logic.petRewardedTipComplete(),
+            )
+          : SizedBox.shrink(),
+      selector: (_, model) => model.petRewardedTipIndex,
     );
   }
 }

@@ -2,6 +2,8 @@ import 'package:bestBrain/model/logic/home_logic.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/home_pet_model.dart';
+import 'package:bestBrain/model/provider/home_scene_model.dart';
+import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/provider/story_list_model.dart';
 import 'package:bestBrain/widgets/pet_anim_controller.dart';
@@ -27,6 +29,10 @@ class HomeModel extends ChangeNotifier {
   HomePetModel homePetModel;
 
   AdMobModel adMobModel;
+
+  PetRewardedLevelModel petRewardedLevelModel;
+
+  HomeSceneModel homeSceneModel;
 
   bool isPetEditPage = false;
 
@@ -66,6 +72,8 @@ class HomeModel extends ChangeNotifier {
       this.storyListModel = Provider.of<StoryListModel>(context, listen: false);
       this.homePetModel = Provider.of<HomePetModel>(context, listen: false);
       this.adMobModel = Provider.of<AdMobModel>(context, listen: false);
+      this.petRewardedLevelModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
+      this.homeSceneModel = Provider.of<HomeSceneModel>(context, listen: false);
 
       logic.autoTask();
       logic.initEventBus();

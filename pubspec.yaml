@@ -210,6 +210,7 @@ flutter:
     - assets/images/prompt_dialog_have_ad_bg.png
     - assets/images/sign_in_success_go_play.png
     - assets/images/prompt_dialog_bg.png
+    - assets/images/pet_rewarded_tip5.png
     - assets/images/ic_pass_all.png
     - assets/images/ic_light_normal_bg.png
     - assets/images/setting_language_bg_pic.png
@@ -219,6 +220,7 @@ flutter:
     - assets/images/store_buy.png
     - assets/images/sign_in_7_ban_gift.png
     - assets/images/game_top_bar_castle_progress.png
+    - assets/images/pet_rewarded_tip4.png
     - assets/images/share_image_bg.png
     - assets/images/setting_language_close.png
     - assets/images/game_setting_vibration_off.png
@@ -235,10 +237,12 @@ flutter:
     - assets/images/ic_pet_edit_lock.png
     - assets/images/scene_choose_people.png
     - assets/images/reward_label_bg.png
+    - assets/images/pet_rewarded_tip1.png
     - assets/images/pet_rewarded_passport_dialog_bg.png
     - assets/images/ic_full_level_scene.png
     - assets/images/game_complete_under_development.png
     - assets/images/ic_notification_remind_help_litter_sister.png
+    - assets/images/pet_rewarded_tip3.png
     - assets/images/pet_challenge_dialog_bg.png
     - assets/images/ic_coin_bg.png
     - assets/images/ic_home_christmas_tag.png
@@ -254,6 +258,7 @@ flutter:
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
     - assets/images/scene_temp.png
+    - assets/images/pet_rewarded_tip2.png
     - assets/images/ic_notification_unlock_deserted_island.png
     - assets/images/img_area_limit.png
     - assets/images/game_level_title_bg.png

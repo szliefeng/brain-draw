@@ -91,6 +91,14 @@ class HomeLogic {
         case EVENT_HOME_SHOW_UNLOCK_PET_LOCATION:
           _model.page = PAGE_PET;
           debugPrint('显示鸭子位置');
+
+          var level = _model.petRewardedLevelModel.level ?? 0;
+
+          if(level % 2 == 0){
+            var count = level ~/ 2;
+            _model.homeSceneModel.logic.showPetRewardedTip(count);
+          }
+
           _model.refresh();
           break;
       }

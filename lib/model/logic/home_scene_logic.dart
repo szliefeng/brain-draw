@@ -86,4 +86,14 @@ class HomeSceneLogic {
     var sp = await SpUtil.instance;
     sp.putInt(SharedPreferencesKeys.sceneLevel, _level);
   }
+
+  void showPetRewardedTip(int index){
+    _model.petRewardedTipIndex = index;
+    _model.refresh();
+  }
+
+  void petRewardedTipComplete() {
+    _model.petRewardedTipIndex = 0;
+    _model.refresh();
+  }
 }
