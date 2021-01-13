@@ -5,6 +5,6 @@ double get safetyHeight => ScreenUtil().screenHeight - ScreenUtil().statusBarHei
 
 double get safeWidth => ScreenUtil().screenWidth;
 
-double get bottomAdHeight => Device.get().isTablet ? 100 : 55;
+double get bottomAdHeight => Device.get().isTablet ? 100 : 58;
 
 double get safeTopHeight => ScreenUtil().statusBarHeight;
