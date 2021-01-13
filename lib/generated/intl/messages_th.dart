@@ -330,6 +330,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("ไม่ทราบ"),
     "task" : MessageLookupByLibrary.simpleMessage("Case"),
     "terms" : MessageLookupByLibrary.simpleMessage("ข้อกำหนดในการให้บริการ"),
+    "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("ขอบคุณที่ช่วยฉัน!"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("อัตราแลกเปลี่ยนของเหรียญทองคือ"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("มีคำตอบหลายคำตอบเพียงรายการเดียว"),
     "there_are" : MessageLookupByLibrary.simpleMessage("มี"),

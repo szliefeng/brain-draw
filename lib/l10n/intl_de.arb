@@ -302,5 +302,6 @@
   "pet_challenge_lock_tip": "Bitte aktualisiere die Szene zuerst auf Level {Level}",
   "mainSceneLevelLevelsCanBeChallenged": "Levels der Hauptszene {level} können herausgefordert werden",
   "mainSceneNotEnough": "Die Ebene der Hauptszene reicht nicht aus",
-  "thereAreMultipleAnswersListOnlyOne": "Es gibt mehrere Antworten, nur eine auflisten"
+  "thereAreMultipleAnswersListOnlyOne": "Es gibt mehrere Antworten, nur eine auflisten",
+  "thank_you_for_saving_me": "Danke, dass du mich gerettet hast!"
 }

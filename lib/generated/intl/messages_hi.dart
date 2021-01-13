@@ -333,6 +333,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("अज्ञात"),
     "task" : MessageLookupByLibrary.simpleMessage("केस"),
     "terms" : MessageLookupByLibrary.simpleMessage("सेवा की शर्तें"),
+    "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("मुझे बचाने के लिए धन्यवाद!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("आपकी पसंद के लिए धन्यवाद, हमें आपका सुझाव मिला है"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("सोने के सिक्कों का रूपांतरण अनुपात"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("कई उत्तर हैं, केवल एक सूची"),

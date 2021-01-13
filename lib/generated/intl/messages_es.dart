@@ -333,6 +333,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("desconocido"),
     "task" : MessageLookupByLibrary.simpleMessage("TAREA"),
     "terms" : MessageLookupByLibrary.simpleMessage("Términos de servicio"),
+    "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("¡Gracias por salvarme!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Gracias por su elección, hemos recibido su sugerencia."),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("La tasa de conversión de monedas de oro es"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Hay varias respuestas, enumere solo una"),

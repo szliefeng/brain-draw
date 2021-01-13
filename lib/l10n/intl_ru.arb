@@ -301,5 +301,6 @@
   "pet_challenge_lock_tip": "Сначала улучшите сцену до уровня {level}",
   "mainSceneLevelLevelsCanBeChallenged": "Уровни главной сцены {level} могут быть оспорены",
   "mainSceneNotEnough": "Недостаточно уровня основной сцены",
-  "thereAreMultipleAnswersListOnlyOne": "Есть несколько ответов, перечислить только один"
+  "thereAreMultipleAnswersListOnlyOne": "Есть несколько ответов, перечислить только один",
+  "thank_you_for_saving_me": "Спасибо, что спасли меня!"
 }

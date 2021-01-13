@@ -334,6 +334,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("不明"),
     "task" : MessageLookupByLibrary.simpleMessage("タスク"),
     "terms" : MessageLookupByLibrary.simpleMessage("利用規約"),
+    "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("私を救ってくれてありがとう！"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("あなたの選択をありがとう、私たちはあなたの提案を受け取りました"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("金貨の換算率は"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("複数の回答があり、1つだけリストしてください"),

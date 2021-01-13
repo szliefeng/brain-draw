@@ -300,5 +300,6 @@
   "pet_challenge_lock_tip": "Lütfen önce sahneyi {level} seviyesine yükseltin",
   "mainSceneLevelLevelsCanBeChallenged": "Ana sahne {level} seviyelerine meydan okunabilir",
   "mainSceneNotEnough": "Ana sahne seviyesi yeterli değil",
-  "thereAreMultipleAnswersListOnlyOne": "Birden fazla yanıt var, yalnızca birini listeleyin"
+  "thereAreMultipleAnswersListOnlyOne": "Birden fazla yanıt var, yalnızca birini listeleyin",
+  "thank_you_for_saving_me": "Beni kurtardığın için teşekkürler!"
 }

@@ -301,5 +301,6 @@
   "pet_challenge_lock_tip": "कृपया दृश्य को स्तर {level} पहले में अपग्रेड करें",
   "mainSceneLevelLevelsCanBeChallenged": "मुख्य दृश्य {level} स्तरों को चुनौती दी जा सकती है",
   "mainSceneNotEnough": "मुख्य दृश्य स्तर पर्याप्त नहीं है",
-  "thereAreMultipleAnswersListOnlyOne": "कई उत्तर हैं, केवल एक सूची"
+  "thereAreMultipleAnswersListOnlyOne": "कई उत्तर हैं, केवल एक सूची",
+  "thank_you_for_saving_me": "मुझे बचाने के लिए धन्यवाद!"
 }

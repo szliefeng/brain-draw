@@ -334,6 +334,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("未知"),
     "task" : MessageLookupByLibrary.simpleMessage("案件"),
     "terms" : MessageLookupByLibrary.simpleMessage("服务条款"),
+    "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("谢谢你救了我！"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("感谢您的选择，我们已收到了您的建议"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("金币的兑换率为"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("有多个答案，仅列出一个"),
