@@ -28,7 +28,7 @@ class UserDbManager extends BaseDbManager {
           if (oldVersion == 1) {
             _updateTableCompanyV1toV2(batch);
           }
-          await batch.commit();
+          await batch.commit(continueOnError : true);
         });
   }
 
