@@ -44,7 +44,7 @@ dependencies:
   flutter_qxplay_plugin:
     git:
       url: git@bitbucket.org:liefeng/flutter_qxplay_plugin.git
-      ref: eyewind_android_5038_ios_5022
+      ref: eyewind_android_5038_ios_5022_2
   flutter_ad_manager_plugin:
     git:
       url: git@bitbucket.org:pengkr/flutter_ad_manager_plugin.git
