@@ -91,6 +91,8 @@ class EraseDrawImpl extends BaseGame {
     FlutterUmplus.startLevel("${umentTag}");
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
+
+    gameLevelTitleModel.showModeTip(eraseMode);
   }
 
   ///使用提示

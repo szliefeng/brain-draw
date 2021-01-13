@@ -48,6 +48,14 @@ class GameLevelTitleModel extends ChangeNotifier {
     _delayHideLevelTip(time: time);
   }
 
+  void showModeTip(int gameMode) {
+    if (gameMode == eraseMode) {
+      Future.delayed(Duration(seconds: 1), () {
+        showPetTipText('去掉部分闪闪');
+      });
+    }
+  }
+
   ///答案正确范围错误
   void answerCorrectRangeError() {
     showPetTipText(S.of(context).correctButWrongLocation);
