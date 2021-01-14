@@ -70,7 +70,7 @@ class RandomLevelList {
   }
 
   ///添加一条顺序到记录中
-  Future addRecord(bool isPass, bool isNewLevel) async {
+  Future addRecord(bool isPass, bool isNewLevel, {int level}) async {
     if (!isNewLevel) return;
 
     if (isPass) {
@@ -80,11 +80,11 @@ class RandomLevelList {
       //先删除随机的关卡作为新的关卡，然后将替换下来的重新加进列表，优先级+2
       var nextInt = _random.nextInt(_afterList.length);
       var provider = _afterList.removeAt(nextInt);
-      var last = _preList.last;
+      var last = _preList[level];
       await _db.addOrder(last, order: 2);
       var queryOrder = await _db.queryOrder(last);
       _afterList.add(queryOrder);
-      _preList.last = provider.umentTag;
+      _preList[level] = provider.umentTag;
       _sort();
     }
     _saveOrderList();

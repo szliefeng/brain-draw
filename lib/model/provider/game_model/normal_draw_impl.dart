@@ -48,32 +48,25 @@ class NormalDrawImpl extends BaseDrawGame {
   @override
   void loadGameResources() async {
     baseBean = RandomLevelList.getInstance().getGameBean(level);
-
     if (baseBean is EraseBean) {
       model.switchBaseGame(eraseMode, level);
       return;
     }
 
-    gameTimingModeModel.resetTimingLevelTitle(context, level, isNewLevel);
-    gameLevelTitleModel.resetHideLevelTitle();
-
     var sp = await SpUtil.instance;
     var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-
     if (level == custom) {
       hintCount = await GameHelper.getLightBulbCount();
     } else {
       hintCount = hintCountConfig;
     }
-
     isNewLevel = level >= custom;
-
     umentTag = gameProfile.umentTag;
 
+    gameTimingModeModel.resetTimingLevelTitle(context, level, isNewLevel);
+    gameLevelTitleModel.resetHideLevelTitle();
     super.loadGameResources();
-
     MainLineShowHelper.startMainLineShow(model, timer);
-
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
   }
@@ -140,9 +133,10 @@ class NormalDrawImpl extends BaseDrawGame {
   @override
   void restartGame() async {
     super.restartGame();
-    await RandomLevelList.getInstance().addRecord(false, true);
+    await RandomLevelList.getInstance().addRecord(false, true, level: level);
     baseBean = RandomLevelList.getInstance().getGameBean(level);
     umentTag = gameProfile.umentTag;
+    debugPrint('umentTag --> $umentTag');
     paintBoardModel.clear();
 
     loadGameResources();

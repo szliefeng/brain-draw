@@ -72,9 +72,6 @@ class EraseDrawImpl extends BaseGame {
       return;
     }
 
-    gameTimingModeModel.resetTimingLevelTitle(context, level, isNewLevel);
-    gameLevelTitleModel.resetHideLevelTitle();
-
     var sp = await SpUtil.instance;
     var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     hintCount = eraseTipCount;
@@ -82,15 +79,17 @@ class EraseDrawImpl extends BaseGame {
 
     isNewLevel = level >= custom;
     umentTag = eraseBean.umentTag;
-
-    gameLikeModel.hasLike(umentTag);
-    gameLevelTitleModel.loadLevelTitle(umentTag, context);
-    MainLineShowHelper.startMainLineShow(model, timer);
     
     //事件
     FlutterUmplus.startLevel("${umentTag}");
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
+
+    gameTimingModeModel.resetTimingLevelTitle(context, level, isNewLevel);
+    gameLevelTitleModel.resetHideLevelTitle();
+    gameLikeModel.hasLike(umentTag);
+    gameLevelTitleModel.loadLevelTitle(umentTag, context);
+    MainLineShowHelper.startMainLineShow(model, timer);
   }
 
   ///使用提示
@@ -177,7 +176,7 @@ class EraseDrawImpl extends BaseGame {
   @override
   void restartGame() async {
     super.restartGame();
-    await RandomLevelList.getInstance().addRecord(false, true);
+    await RandomLevelList.getInstance().addRecord(false, true, level: level);
     baseBean = RandomLevelList.getInstance().getGameBean(level);
 
     loadGameResources();
