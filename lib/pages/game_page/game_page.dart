@@ -4,6 +4,7 @@ import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/game_page/child/game_bottom/game_draw_bottom.dart';
 import 'package:bestBrain/pages/game_page/child/game_bottom/game_scene_pet_hand.dart';
 import 'package:bestBrain/pages/game_page/child/game_hand.dart';
 import 'package:bestBrain/pages/game_page/child/test_detect.dart';
@@ -148,9 +149,11 @@ class _BrainDrawMainWidget extends StatelessWidget {
             alignment: Alignment(1.0, -0.1),
             child: GameLikeWidget(),
           ),
-          Positioned(
-            left: 4.w,
-            bottom: -40.w,
+          Align(
+              alignment: Alignment.bottomCenter,
+              child: EraseSwitchTip()),
+          Align(
+            alignment: Alignment(-0.6, 1.1),
             child: GameScenePetSelector(),
           )
         ],

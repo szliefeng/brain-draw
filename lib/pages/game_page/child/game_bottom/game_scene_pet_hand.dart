@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:supercharged/supercharged.dart';
+import 'dart:math';
 
 class GameScenePetSelector extends StatelessWidget {
   @override
@@ -23,12 +24,14 @@ class GameScenePetHand extends StatefulWidget {
 class _GameScenePetHandState extends State<GameScenePetHand> {
   CustomAnimationControl _control;
   Curve _curve;
+  Duration _duration;
 
   @override
   void initState() {
     super.initState();
     _control = CustomAnimationControl.PLAY;
     _curve = Curves.ease;
+    _duration = 1.5.seconds;
   }
 
   @override
@@ -36,31 +39,30 @@ class _GameScenePetHandState extends State<GameScenePetHand> {
     final model = Provider.of<GameSceneSwitchModel>(context, listen: false);
 
     return CustomAnimation<double>(
-        tween: (200.w).tweenTo(0.0),
+        tween: (-3/4 * pi).tweenTo(0.0),
         curve: _curve,
-        duration: 2.seconds,
+        duration: _duration,
         control: _control,
         animationStatusListener: (status) {
-          debugPrint('status --> ${status}');
           if (status == AnimationStatus.completed) {
             setState(() {
               _control = CustomAnimationControl.PLAY_REVERSE_FROM_END;
-              _curve = Curves.easeIn;
+              _curve = Curves.easeInOut;
+              _duration = 1.seconds;
             });
-            if (model.type == 1) {
+            if (model.status == SwitchSceneStatus.drawToErase) {
               model.showErase = false;
-            } else if (model.type == 2) {
+            } else if (model.status == SwitchSceneStatus.eraseToDraw) {
               model.showErase = true;
             }
           } else if (status == AnimationStatus.dismissed) {
-            if (model.type == 1) {
+            model.endPetHandAnim();
+            if (model.status == SwitchSceneStatus.drawToErase) {
               model.startHintAnim();
-            } else if (model.type == 2) {
-              model.animEnd = true;
             }
           }
         },
-        builder: (_, child, value) => Transform.translate(offset: Offset(0.0, value), child: child),
-        child: Image.asset(R.assetsImagesGameSceneSwitchPetHand, width: 196.w, height: 197.w));
+        builder: (_, child, value) => Transform.rotate(angle: value, alignment: Alignment(2.0, 1.5), child: child),
+        child: Image.asset(R.assetsImagesGameSceneSwitchPetHand, width: 235.w, height: 240.w));
   }
 }

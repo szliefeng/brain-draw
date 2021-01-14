@@ -1,5 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:simple_animations/simple_animations.dart';
+import 'dart:async';
+import 'package:supercharged/supercharged.dart';
+
+enum SwitchSceneStatus{
+  none,
+  drawToErase,
+  eraseToDraw,
+}
 
 class GameSceneSwitchModel with ChangeNotifier {
   ///显示宠物的手的动画
@@ -19,29 +27,26 @@ class GameSceneSwitchModel with ChangeNotifier {
     notifyListeners();
   }
 
-  ///表示场景转换类型， 1 表示 draw->erase  2表示 erase->draw
-  int type;
+  ///表示场景转换类型
+  SwitchSceneStatus status;
 
-  bool animEnd = true;
+  bool showEraseTip = false;
 
-  void initSwitchAnim(int type) {
+  void initSwitchAnim(SwitchSceneStatus status) {
     debugPrint('initSwitchAnim');
-    animEnd = false;
-    this.type = type;
-    if (type == 1) {
+    this.status = status;
+    if (status == SwitchSceneStatus.drawToErase) {
       _showPetHandAnim = true;
       _showErase = true;
-    } else if (type == 2) {
+    } else if (status == SwitchSceneStatus.eraseToDraw) {
       _showErase = false;
       control = CustomAnimationControl.PLAY_REVERSE_FROM_END;
     }
     notifyListeners();
   }
 
-  void endSwitchAnim() {
-    animEnd = true;
-    type = null;
-    _showPetHandAnim = false;
+  void reset() {
+    this.status = SwitchSceneStatus.none;
   }
 
   void startPetHandAnim() {
@@ -49,8 +54,30 @@ class GameSceneSwitchModel with ChangeNotifier {
     notifyListeners();
   }
 
+  void endPetHandAnim() {
+    _showPetHandAnim = false;
+    notifyListeners();
+  }
+
   void startHintAnim() {
     control = CustomAnimationControl.PLAY;
+    notifyListeners();
+  }
+
+  void endHintAnim() {
+    control = CustomAnimationControl.STOP;
+  }
+
+  void startShowEraseTip() {
+    showEraseTip = true;
+    notifyListeners();
+    Timer(3.seconds, () {
+      hideEraseTip();
+    });
+  }
+
+  void hideEraseTip() {
+    showEraseTip = false;
     notifyListeners();
   }
 

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
@@ -26,16 +27,14 @@ class GameDrawBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    return Selector2<GameModel, GameSceneSwitchModel, Tuple3<bool, int, bool>>(
-      selector: (_, gameModel, model) => Tuple3(model.showErase, model.type, gameModel.isEraseMode),
+    return Selector2<GameModel, GameSceneSwitchModel, Tuple3<bool, SwitchSceneStatus, bool>>(
+      selector: (_, gameModel, model) => Tuple3(model.showErase, model.status, gameModel.isEraseMode),
       builder: (_, tuple, child) {
-        final type = tuple.item2;
+        final status = tuple.item2;
 
-        if (type == null) {
-          debugPrint('_NormalBottom');
+        if (status == SwitchSceneStatus.none) {
           return _NormalBottom(!tuple.item3);
         } else {
-          debugPrint('_AnimBottom');
           return _AnimBottom(tuple.item1);
         }
       },
@@ -43,48 +42,34 @@ class GameDrawBottom extends StatelessWidget {
   }
 }
 
-class _AnimBottom extends StatefulWidget {
+class _AnimBottom extends StatelessWidget {
 
   const _AnimBottom(this.showClear);
 
   final bool showClear;
 
   @override
-  __AnimBottomState createState() => __AnimBottomState();
-}
-
-class __AnimBottomState extends State<_AnimBottom> {
-
-  var alignment;
-
-  @override
-  void initState() {
-    super.initState();
-    alignment = Alignment(0.6, 0.0);
-  }
-
-  @override
   Widget build(BuildContext context) {
     final model = Provider.of<GameSceneSwitchModel>(context, listen: false);
-
-    debugPrint('clear --> ${widget.showClear}');
-
     return Container(
       constraints: BoxConstraints(maxHeight: min(100.w, (MediaQuery.of(context).size.height / 7))),
       child: Stack(
         children: [
-          Align(alignment: Alignment(-0.6, 0.0), child: Visibility(visible: widget.showClear, child: _ClearWidget())),
+          Align(alignment: Alignment(-0.6, 0.0), child: Visibility(visible: showClear, child: _ClearWidget())),
           Selector<GameSceneSwitchModel, CustomAnimationControl>(
             selector: (_, model) => model.control,
             builder: (_, control, child) => CustomAnimation<Alignment>(
               tween: Tween(begin: Alignment(0.6, 0.0), end: Alignment.center),
-              duration: 2.seconds,
+              duration: 1.seconds,
               control: control,
+              curve: Curves.easeIn,
               animationStatusListener: (status) {
-                if (status == AnimationStatus.completed) {
-                  model.animEnd = true;
-                } else if (status == AnimationStatus.dismissed) {
+                debugPrint('status --> $status');
+                if (status == AnimationStatus.dismissed) {
                   model.startPetHandAnim();
+                  model.endHintAnim();
+                } else if (status == AnimationStatus.completed){
+                  model.startShowEraseTip();
                 }
               },
               builder: (_, child, value) => Align(alignment: value, child: child),
@@ -299,6 +284,39 @@ class _GameBottomAddHint extends StatelessWidget {
           selector: (context, model1, model2) =>
           model1.light == 0 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && model2.hintCount != 1 && !model2.baseGame.gameHelpModel.isShowTutorial,
           builder: (context, isShow, child) => AnimatedOpacity(opacity: isShow ? 1.0 : 0.0, duration: Duration(milliseconds: 300), child: Image.asset(R.assetsImagesGameAddHint)),
+        ),
+      ),
+    );
+  }
+}
+
+class EraseSwitchTip extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector2<GameSceneSwitchModel, GameModel, bool>(
+      selector: (_, model, gameModel) => model.status == SwitchSceneStatus.drawToErase && model.showEraseTip && !gameModel.baseGame.isCorrect,
+      builder: (_, isShow, child) => Visibility(visible: isShow, child: child),
+      child: Container(
+        width: 332.w,
+        height: 68.w,
+        margin: EdgeInsets.only(bottom: 15.0.w + bottomAdHeight + 100.w),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameSwitchEraseTipBg))),
+        child: Row(
+          children: [
+            SizedBox(width: 10.w),
+            Image.asset(R.assetsImagesGameSwitchEraseTip, width: 63.w, height: 63.w),
+            SizedBox(width: 10.w),
+            Expanded(child: Text(
+              'Use an eraser to erase the correct answer！',
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: Colors.black,
+                fontWeight: FontWeight.bold
+              ),
+            )),
+            SizedBox(width: 10.w),
+          ],
         ),
       ),
     );

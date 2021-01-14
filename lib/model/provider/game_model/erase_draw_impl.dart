@@ -7,6 +7,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_game.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -44,8 +45,6 @@ class EraseDrawImpl extends BaseGame {
 
   bool get isShowTip => _isShowTipBtn;
 
-  bool isNextLevel = false;
-
   set isShowTip(bool isShow) {
     this._isShowTipBtn = isShow;
     model.refresh();
@@ -71,10 +70,10 @@ class EraseDrawImpl extends BaseGame {
 
     if (baseBean is GameProfileBean) {
       model.switchBaseGame(normalMode, level);
-      if (isNextLevel) {
-        gameSceneSwitchModel.initSwitchAnim(2);
-      }
+      model.switchModel.initSwitchAnim(SwitchSceneStatus.eraseToDraw);
       return;
+    } else {
+      model.switchModel.reset();
     }
 
     var sp = await SpUtil.instance;
@@ -146,8 +145,6 @@ class EraseDrawImpl extends BaseGame {
   @override
   void nextLevel() async {
     super.nextLevel();
-    isNextLevel = true;
-
     await showInterstitial(context, '下一个关卡');
 
     level++;

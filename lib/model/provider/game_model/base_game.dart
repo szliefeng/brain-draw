@@ -30,8 +30,6 @@ abstract class BaseGame implements BaseGameInterface {
 
   GameLikeModel gameLikeModel;
 
-  GameSceneSwitchModel gameSceneSwitchModel;
-
   GameModel model;
 
   ///关卡
@@ -88,7 +86,6 @@ abstract class BaseGame implements BaseGameInterface {
     this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
     this.gameLevelTitleModel = Provider.of<GameLevelTitleModel>(context, listen: false);
     this.gameLikeModel = Provider.of<GameLikeModel>(context, listen: false);
-    this.gameSceneSwitchModel = Provider.of<GameSceneSwitchModel>(context, listen: false);
   }
 
   setGameModel(GameModel model) {

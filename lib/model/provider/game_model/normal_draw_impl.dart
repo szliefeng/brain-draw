@@ -6,6 +6,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -31,8 +32,6 @@ class NormalDrawImpl extends BaseDrawGame {
 
   Timer timer;
 
-  bool isNextLevel = false;
-
   @override
   void initContext(BuildContext context) {
     super.initContext(context);
@@ -52,10 +51,10 @@ class NormalDrawImpl extends BaseDrawGame {
     baseBean = RandomLevelList.getInstance().getGameBean(level);
     if (baseBean is EraseBean) {
       model.switchBaseGame(eraseMode, level);
-      if (isNextLevel) {
-        gameSceneSwitchModel.initSwitchAnim(1);
-      }
+      model.switchModel.initSwitchAnim(SwitchSceneStatus.drawToErase);
       return;
+    } else {
+      model.switchModel.reset();
     }
 
     var sp = await SpUtil.instance;
@@ -113,8 +112,6 @@ class NormalDrawImpl extends BaseDrawGame {
   @override
   void nextLevel() async {
     super.nextLevel();
-    isNextLevel = true;
-
     await showInterstitial(context, '下一个关卡');
 
     level++;
