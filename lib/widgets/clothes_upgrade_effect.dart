@@ -43,10 +43,45 @@ class __ClothesUpgradeEffectState extends State<_ClothesUpgradeEffect> with Sing
           animatable: Tween<double>(begin: 0, end: 1.0),
           from: Duration.zero,
           to: Duration(milliseconds: time + 250),
-          tag: 'scale_icon',
+          tag: 'opacity_icon',
+        )
+        .addAnimatable(
+          animatable: Tween<Offset>(begin: Offset(0, 10.w), end: Offset.zero),
+          from: Duration.zero,
+          to: Duration(milliseconds: time + 750),
+          tag: 'offset_icon',
+          curve: Curves.elasticOut,
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: 1.0, end: 1.0),
+          from: Duration.zero,
+          to: Duration(milliseconds: time + 250),
+          tag: 'opacity_text_before',
         );
 
     time += 250;
+
+    sequence
+        .addAnimatable(
+          animatable: Tween<double>(begin: 1.0, end: 0),
+          from: Duration(milliseconds: time + 500),
+          to: Duration(milliseconds: time + 1000),
+          tag: 'opacity_text_before',
+        );
+
+    sequence
+        .addAnimatable(
+          animatable: Tween<double>(begin: 0, end: 1.0),
+          from: Duration(milliseconds: time + 1250),
+          to: Duration(milliseconds: time + 1500),
+          tag: 'opacity_text',
+        )
+        .addAnimatable(
+          animatable: Tween<double>(begin: 2, end: 1.0),
+          from: Duration(milliseconds: time + 1250),
+          to: Duration(milliseconds: time + 1500),
+          tag: 'scale_text',
+        );
 
     for (int i = 0; i < 4; i++) {
       sequence.addAnimatable(
@@ -79,7 +114,7 @@ class __ClothesUpgradeEffectState extends State<_ClothesUpgradeEffect> with Sing
           animatable: Tween<double>(begin: 1.0, end: 0),
           from: Duration(milliseconds: time),
           to: Duration(milliseconds: time + 250),
-          tag: 'scale_icon',
+          tag: 'opacity_icon',
         );
 
     _sequenceAnimation = sequence.animate(_controller);
@@ -113,6 +148,7 @@ class __ClothesUpgradeEffectState extends State<_ClothesUpgradeEffect> with Sing
             animation: _controller,
             builder: (_, child) => Transform.scale(
               scale: _sequenceAnimation['scale'].value,
+              alignment: Alignment(-0.15, -0.1),
               child: child,
             ),
             child: _Bg(),
@@ -121,11 +157,35 @@ class __ClothesUpgradeEffectState extends State<_ClothesUpgradeEffect> with Sing
             alignment: Alignment(-0.15, -0.1),
             child: AnimatedBuilder(
               animation: _controller,
-              builder: (_, child) => Transform.scale(
-                scale: _sequenceAnimation['scale_icon'].value,
-                child: child,
+              builder: (_, child) => Opacity(
+                opacity: _sequenceAnimation['opacity_icon'].value,
+                child: Transform.translate(
+                  offset: _sequenceAnimation['offset_icon'].value,
+                  child: Container(
+                    width: 32.w,
+                    height: 29.w,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(image: AssetImage(R.assetsImagesClothesUpgradeEffectIcon)),
+                    ),
+                    alignment: Alignment(0, 0.5),
+                    child: Stack(
+                      children: [
+                        Opacity(
+                          opacity: _sequenceAnimation['opacity_text_before'].value,
+                          child: _TextBefore(),
+                        ),
+                        Opacity(
+                          opacity: _sequenceAnimation['opacity_text'].value,
+                          child: Transform.scale(
+                            scale: _sequenceAnimation['scale_text'].value,
+                            child: _Text(),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-              child: _Icon(),
             ),
           ),
         ],
@@ -145,24 +205,30 @@ class _Bg extends StatelessWidget {
   }
 }
 
-class _Icon extends StatelessWidget {
+class _TextBefore extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 32.w,
-      height: 29.w,
-      decoration: BoxDecoration(
-        image: DecorationImage(image: AssetImage(R.assetsImagesClothesUpgradeEffectIcon)),
+    return Selector<PetModel, int>(
+      builder: (_, level, child) => StrokeTextWidget(
+        text: '$level',
+        fontSize: 14.sp,
+        strokeWidth: 3.w,
       ),
-      alignment: Alignment(0, 0.5),
-      child: Selector<PetModel, int>(
-        builder: (_, level, child) => StrokeTextWidget(
-          text: '$level',
-          fontSize: 14.sp,
-          strokeWidth: 3.w,
-        ),
-        selector: (_, model) => model.upgradeClothesLevel,
+      selector: (_, model) => model.upgradeClothesLevel - 1,
+    );
+  }
+}
+
+class _Text extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<PetModel, int>(
+      builder: (_, level, child) => StrokeTextWidget(
+        text: '$level',
+        fontSize: 14.sp,
+        strokeWidth: 3.w,
       ),
+      selector: (_, model) => model.upgradeClothesLevel,
     );
   }
 }
