@@ -101,8 +101,8 @@ class _BrainDrawMainWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final operateWidget = SafeArea(
+      key: _globalKey,
       child: Stack(
-        key: _globalKey,
         children: <Widget>[
           Positioned(
             left: 0,
