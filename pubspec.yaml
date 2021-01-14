@@ -114,6 +114,7 @@ flutter:
   assets:
     # assets-generator-begin
     # assets/images/*
+    - assets/images/story_list_mark_tag.png
     - assets/images/tab_home_story_true.png
     - assets/images/tab_home_pet_true.png
     - assets/images/pet_rewarded_knife_dialog_bg.png

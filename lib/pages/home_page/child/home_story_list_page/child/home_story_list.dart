@@ -86,12 +86,14 @@ class StoryItem extends StatelessWidget {
 
   const StoryItem(this.index, {Key key}) : super(key: key);
 
-  Future<Tuple2<bool, bool>>_getStoryConfig(int index) async {
+  Future<bool> _getStoryConfig(int index) async {
     var storyBean = gameStoryList[index];
+    return await StoryHelper.isFinishAllStory(storyBean.title);
+  }
 
-    var isAll = await StoryHelper.isFinishAllStory(storyBean.title);
-    var isUpdate = await StoryHelper.isUpdateSequel(storyBean.levelVersionCode, storyBean.title);
-    return Tuple2(isAll, isUpdate);
+  Future<bool> _isStoryUpdate(int index) async {
+    var storyBean = gameStoryList[index];
+    return await StoryHelper.isUpdateSequel(storyBean.levelVersionCode, storyBean.title);
   }
 
   @override
@@ -144,7 +146,7 @@ class StoryItem extends StatelessWidget {
             ),
             Align(
               alignment: Alignment.bottomCenter,
-              child: FutureBuilder<Tuple2<bool, bool>>(
+              child: FutureBuilder<bool>(
                 future: _getStoryConfig(index),
                 initialData: null,
                 builder: (_, snap) {
@@ -153,16 +155,37 @@ class StoryItem extends StatelessWidget {
                   if (data == null || !lockModel.lockModeMap[gameStoryList[index].title].status) {
                     return SizedBox.shrink();
                   }
-                  if (data.item1) {
+                  if (data) {
                     return _AllPassed();
                   }
 
                   return _BottomProgress(
                     schedule: model.getSchedule(index),
                     gameStoryBean: gameStoryList[index],
-                    isUpdate: data.item2,
                   );
                 },
+              ),
+            ),
+            Align(
+              alignment: Alignment.topRight,
+              child: Transform.translate(
+                offset: Offset(-22.w, -16.w),
+                child: FutureBuilder(
+                  future: _isStoryUpdate(index),
+                  initialData: null,
+                  builder: (_, snap) {
+                    final data = snap.data;
+
+                    if (data == null || !lockModel.lockModeMap[gameStoryList[index].title].status) {
+                      return SizedBox.shrink();
+                    }
+
+                    return Visibility(
+                        visible: data,
+                        child: MarkTag(child: Image.asset(R.assetsImagesStoryListMarkTag, width: 42.w, height: 42.w))
+                    );
+                  },
+                ),
               ),
             )
           ],
@@ -217,29 +240,12 @@ class _StoryItemStatus extends StatelessWidget {
   }
 }
 
-class _BottomProgress extends StatefulWidget {
-  const _BottomProgress({this.schedule, this.gameStoryBean, this.isUpdate = false});
+class _BottomProgress extends StatelessWidget {
+  const _BottomProgress({this.schedule, this.gameStoryBean});
 
   final int schedule;
 
   final GameStoryBean gameStoryBean;
-
-  final bool isUpdate;
-
-  @override
-  __BottomProgressState createState() => __BottomProgressState();
-}
-
-class __BottomProgressState extends State<_BottomProgress> {
-  double _width = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      setState(() {});
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -248,28 +254,10 @@ class __BottomProgressState extends State<_BottomProgress> {
       child: Container(
         height: 66.w,
         margin: EdgeInsets.symmetric(horizontal: 60.w),
-        child: Stack(
-          children: [
-            GameStoryProgress(
-                schedule: widget.schedule,
-                gameStoryBean: widget.gameStoryBean,
-                isAnimation: false,
-                onSchedule: (width) {
-                  _width = width;
-                }),
-            Visibility(
-              visible: widget.isUpdate,
-              child: Positioned(
-                top: 0,
-                left: _width + 24.w,
-                child: Transform.translate(
-                  offset: Offset(0.0, -12.w),
-                  child: MarkTag(),
-                ),
-              ),
-            ),
-          ],
-        ),
+        child: GameStoryProgress(
+            schedule: schedule,
+            gameStoryBean: gameStoryBean,
+            isAnimation: false),
       ),
     );
   }

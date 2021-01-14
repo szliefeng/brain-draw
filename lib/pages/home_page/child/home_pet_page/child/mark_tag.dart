@@ -5,6 +5,10 @@ import 'package:simple_animations/simple_animations.dart';
 import 'package:supercharged/supercharged.dart';
 
 class MarkTag extends StatelessWidget {
+  const MarkTag({this.child});
+
+  final Widget child;
+
   Widget build(BuildContext context) {
     return IgnorePointer(
       child: CustomAnimation<double>(
@@ -12,7 +16,7 @@ class MarkTag extends StatelessWidget {
         duration: 1.seconds,
         control: CustomAnimationControl.MIRROR,
         builder: (_, child, data) => Transform.translate(offset: Offset(0.0, data), child: child),
-        child: Image.asset(R.assetsImagesIcHomeChristmasTag, width: 20.w, height: 20.w),
+        child: child,
       ),
     );
   }

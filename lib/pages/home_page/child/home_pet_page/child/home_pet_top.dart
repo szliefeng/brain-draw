@@ -255,7 +255,7 @@ class __PetChallengeState extends State<_PetChallenge> {
                         right: 0,
                         child: Transform.translate(
                             offset: Offset(6.0.w, -6.w),
-                            child: MarkTag()),
+                            child: MarkTag(child: Image.asset(R.assetsImagesIcHomeChristmasTag, width: 20.w, height: 20.w))),
                       ),
                     ),
                   ],

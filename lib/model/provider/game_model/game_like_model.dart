@@ -71,4 +71,10 @@ class GameLikeModel with ChangeNotifier {
       });
     });
   }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 }
