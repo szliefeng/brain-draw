@@ -549,6 +549,8 @@ class R {
   static final String assetsImagesHomeBallListGoBg = 'assets/images/home_ball_list_go_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/img_pet_not_upgrade.png)
   static final String assetsImagesImgPetNotUpgrade = 'assets/images/img_pet_not_upgrade.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_scene_switch_pet_hand.png)
+  static final String assetsImagesGameSceneSwitchPetHand = 'assets/images/game_scene_switch_pet_hand.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_rewarded_phone_dialog_bg.png)
   static final String assetsImagesPetRewardedPhoneDialogBg = 'assets/images/pet_rewarded_phone_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_dialog_bg.png)

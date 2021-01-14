@@ -10,6 +10,7 @@ import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:bestBrain/model/provider/game_story_end_model.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -93,6 +94,7 @@ class ProviderConfig {
   getGame({Widget child, int level, int gameMode}) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => GameSceneSwitchModel()),
         ChangeNotifierProvider(create: (_) => GameHelpModel()),
         ChangeNotifierProvider(create: (_) => GameDrawAnswerModel()),
         ChangeNotifierProvider(create: (_) => GameTestModeModel()),

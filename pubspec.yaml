@@ -389,6 +389,7 @@ flutter:
     - assets/images/brush_video_pic.png
     - assets/images/home_ball_list_go_bg.png
     - assets/images/img_pet_not_upgrade.png
+    - assets/images/game_scene_switch_pet_hand.png
     - assets/images/pet_rewarded_phone_dialog_bg.png
     - assets/images/store_dialog_bg.png
     - assets/images/people_mask.png

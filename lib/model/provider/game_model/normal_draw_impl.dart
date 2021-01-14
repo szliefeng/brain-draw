@@ -31,6 +31,8 @@ class NormalDrawImpl extends BaseDrawGame {
 
   Timer timer;
 
+  bool isNextLevel = false;
+
   @override
   void initContext(BuildContext context) {
     super.initContext(context);
@@ -50,6 +52,9 @@ class NormalDrawImpl extends BaseDrawGame {
     baseBean = RandomLevelList.getInstance().getGameBean(level);
     if (baseBean is EraseBean) {
       model.switchBaseGame(eraseMode, level);
+      if (isNextLevel) {
+        gameSceneSwitchModel.initSwitchAnim(1);
+      }
       return;
     }
 
@@ -108,6 +113,8 @@ class NormalDrawImpl extends BaseDrawGame {
   @override
   void nextLevel() async {
     super.nextLevel();
+    isNextLevel = true;
+
     await showInterstitial(context, '下一个关卡');
 
     level++;

@@ -6,6 +6,7 @@ import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
 import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/pet_rewared_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/story_draw_impl.dart';
@@ -28,6 +29,8 @@ abstract class BaseGame implements BaseGameInterface {
   GameLevelTitleModel gameLevelTitleModel;
 
   GameLikeModel gameLikeModel;
+
+  GameSceneSwitchModel gameSceneSwitchModel;
 
   GameModel model;
 
@@ -85,6 +88,7 @@ abstract class BaseGame implements BaseGameInterface {
     this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
     this.gameLevelTitleModel = Provider.of<GameLevelTitleModel>(context, listen: false);
     this.gameLikeModel = Provider.of<GameLikeModel>(context, listen: false);
+    this.gameSceneSwitchModel = Provider.of<GameSceneSwitchModel>(context, listen: false);
   }
 
   setGameModel(GameModel model) {

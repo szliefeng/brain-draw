@@ -4,9 +4,10 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
-import 'package:bestBrain/pages/game_page/main_line_show_helper.dart';
+import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -18,22 +19,107 @@ import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:tuple/tuple.dart';
 import 'package:flutter_screenutil/size_extension.dart';
+import 'package:supercharged/supercharged.dart';
+import 'package:supercharged/supercharged.dart';
 
 class GameDrawBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+
+    return Selector2<GameModel, GameSceneSwitchModel, Tuple3<bool, int, bool>>(
+      selector: (_, gameModel, model) => Tuple3(model.showErase, model.type, gameModel.isEraseMode),
+      builder: (_, tuple, child) {
+        final type = tuple.item2;
+
+        if (type == null) {
+          debugPrint('_NormalBottom');
+          return _NormalBottom(!tuple.item3);
+        } else {
+          debugPrint('_AnimBottom');
+          return _AnimBottom(tuple.item1);
+        }
+      },
+    );
+  }
+}
+
+class _AnimBottom extends StatefulWidget {
+
+  const _AnimBottom(this.showClear);
+
+  final bool showClear;
+
+  @override
+  __AnimBottomState createState() => __AnimBottomState();
+}
+
+class __AnimBottomState extends State<_AnimBottom> {
+
+  var alignment;
+
+  @override
+  void initState() {
+    super.initState();
+    alignment = Alignment(0.6, 0.0);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final model = Provider.of<GameSceneSwitchModel>(context, listen: false);
+
+    debugPrint('clear --> ${widget.showClear}');
+
     return Container(
       constraints: BoxConstraints(maxHeight: min(100.w, (MediaQuery.of(context).size.height / 7))),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
+      child: Stack(
         children: [
-          _ClearWidget(),
-          _HintWidget(),
+          Align(alignment: Alignment(-0.6, 0.0), child: Visibility(visible: widget.showClear, child: _ClearWidget())),
+          Selector<GameSceneSwitchModel, CustomAnimationControl>(
+            selector: (_, model) => model.control,
+            builder: (_, control, child) => CustomAnimation<Alignment>(
+              tween: Tween(begin: Alignment(0.6, 0.0), end: Alignment.center),
+              duration: 2.seconds,
+              control: control,
+              animationStatusListener: (status) {
+                if (status == AnimationStatus.completed) {
+                  model.animEnd = true;
+                } else if (status == AnimationStatus.dismissed) {
+                  model.startPetHandAnim();
+                }
+              },
+              builder: (_, child, value) => Align(alignment: value, child: child),
+              child: _HintWidget(),
+            ),
+          ),
         ],
       ),
     );
   }
 }
+
+
+class _NormalBottom extends StatelessWidget {
+  const _NormalBottom(this.showClear);
+
+  final bool showClear;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: BoxConstraints(maxHeight: min(100.w, (MediaQuery.of(context).size.height / 7))),
+      child: Stack(
+        children: [
+          Align(alignment: Alignment(-0.6, 0.0), child: Visibility(visible: showClear, child: _ClearWidget())),
+          Align(
+            alignment: showClear ? Alignment(0.6, 0.0) : Alignment.center,
+            child: _HintWidget(),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 
 class _ClearWidget extends StatefulWidget {
   @override
@@ -57,140 +143,149 @@ class _ClearWidgetState extends State<_ClearWidget> {
         Provider.of<GameModel>(context, listen: false).onBottomClear();
         _controls.play("xiangpica", mixSeconds: 0.0);
       },
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Expanded(
-            flex: 1,
-            child: AspectRatio(
-              aspectRatio: 1,
-              child: FlareView(
-                "assets/animations/xiangpica.flr",
-                controls: _controls,
+      child: Container(
+        width: 78.w,
+        child: Column(
+          children: [
+            Expanded(
+              flex: 1,
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: FlareView(
+                  "assets/animations/xiangpica.flr",
+                  controls: _controls,
+                ),
               ),
             ),
+            Text(
+              S.of(context).game_clear,
+              style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HintWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    var model = Provider.of<GameModel>(context, listen: false);
+
+    return GestureDetector(
+      onTap: () async {
+        FeedbackUtil.click();
+        model.usingTips();
+      },
+      child: Selector<GameModel, Tuple3<int, bool, bool>>(
+        selector: (context, model) => Tuple3(model.baseGame.hintCount, model.isEraseMode, model.eraseDrawImpl()?.isShowTip ?? false),
+        builder: (context, tuple, child) {
+          var hintCount = tuple.item1;
+          if (tuple.item2) {
+            hintCount = 3;
+
+            return IgnorePointer(
+              ignoring: tuple.item3,
+              child: AnimatedOpacity(opacity: tuple.item3 ? 0.0 : 1.0, duration: 250.milliseconds, child: _HintCount(hintCount)));
+          }
+
+          return Opacity(
+              opacity: model.customsPass == 0 && model.gameMode == normalMode ? 0.5 : 1.0,
+              child: _HintCount(hintCount),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _HintCount extends StatelessWidget {
+  const _HintCount(this.hintCount);
+
+  final int hintCount;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 78.w,
+      child: Stack(
+        children: [
+          Column(
+            children: [
+              Expanded(
+                flex: 1,
+                child: AspectRatio(
+                  aspectRatio: 1,
+                  child: Stack(
+                    children: [
+                      //控制提示框的范围
+                      Positioned(
+                        key: GameHelpModel.hintKey,
+                        top: 30.w,
+                        bottom: 0,
+                        left: 10.w,
+                        right: 10.w,
+                        child: Container(),
+                      ),
+                      FlareActor(
+                        "assets/animations/light_bulb.flr",
+                        fit: BoxFit.contain,
+                        animation: GameHelper.lightAnimationName(hintCount),
+                        antialias: false,
+                      ),
+                      Positioned.fill(
+                        child: _GameBottomAddHint(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Text(
+                GameHelper.lightAnimationName(hintCount) == "Switch" ? S.of(context).skip : S.of(context).game_hint,
+                style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+              )
+            ],
           ),
-          Text(
-            S.of(context).game_clear,
-            style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
-          )
+          Transform.translate(
+            offset: Offset(0.0, -30.w),
+            child: Selector<GameModel, int>(
+              builder: (_, count, child) => Visibility(
+                visible: !(count == 0 || count == null),
+                child: GameHintChangeWidget(
+                  "-1",
+                  width: 78.w,
+                  control: CustomAnimationControl.PLAY_FROM_START,
+                ),
+              ),
+              selector: (_, model) => model.baseDrawGame()?.hintRecordCount,
+            ),
+          ),
+          Transform.translate(
+            offset: Offset(0.0, -30.w),
+            child: Selector<GameModel, int>(
+              builder: (_, count, child) => Visibility(
+                visible: !(count == 0 || count == null),
+                child: GameHintChangeWidget(
+                  "-1",
+                  width: 78.w,
+                  speed: 0.5,
+                  control: CustomAnimationControl.PLAY_FROM_START,
+                  onDismiss: () {
+                    final model = Provider.of<GameModel>(context, listen: false);
+                    model.eraseDrawImpl().isShowTip = true;
+                  },
+                ),
+              ),
+              selector: (_, model) => model.eraseDrawImpl()?.hintRecordCount,
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-enum HintTween { offset }
-
-class _HintWidget extends StatefulWidget {
-  @override
-  _HintWidgetState createState() => _HintWidgetState();
-}
-
-class _HintWidgetState extends State<_HintWidget> {
-  FlareControls _controls;
-
-  final _tween = MultiTween<HintTween>();
-
-  CustomAnimationControl control = CustomAnimationControl.STOP;
-
-  @override
-  void initState() {
-    super.initState();
-    _controls = FlareControls();
-
-    var left = Offset(-5.w, 0);
-    var right = Offset(5.w, 0);
-    var offsetDuration = const Duration(milliseconds: 20);
-
-    _tween.add(HintTween.offset, Tween(begin: Offset.zero, end: left), offsetDuration);
-    for (int i = 0; i < 6; i++) {
-      _tween.add(HintTween.offset, Tween(begin: left, end: right), offsetDuration);
-      _tween.add(HintTween.offset, Tween(begin: right, end: left), offsetDuration);
-    }
-    _tween.add(HintTween.offset, Tween(begin: left, end: right), offsetDuration);
-    _tween.add(HintTween.offset, Tween(begin: right, end: Offset.zero), offsetDuration);
-    _tween.add(HintTween.offset, Tween(begin: Offset.zero, end: Offset.zero), Duration(milliseconds: 1000));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    var model = Provider.of<GameModel>(context, listen: false);
-    var tipModel = Provider.of<GameHelpModel>(context, listen: false);
-    //表示当前状态为错误状态，且关卡不等于第一关，且不为跳过按钮时，且当前画笔次数大于规定的画笔次数，此时可以摇动提示用户错误。
-    if (model.baseGame?.gameStatus == GameStatus.error &&
-        (model.customsPass != 0 || (model.customsPass == 0 && model.gameMode == storyMode)) &&
-        model.hintCount != 1 &&
-        (tipModel.detectNum >= fewStrokesBeganToWobble || tipModel.isNoOperation)) {
-      control = CustomAnimationControl.LOOP;
-    } else {
-      control = CustomAnimationControl.STOP;
-    }
-    return GestureDetector(
-      onTap: () async {
-        FeedbackUtil.click();
-        model.usingTips();
-      },
-      child: Selector<GameModel, int>(
-        selector: (context, model) => model.baseGame.hintCount,
-        builder: (context, hintCount, child) => Opacity(
-          opacity: model.customsPass == 0 && model.gameMode == normalMode ? 0.5 : 1.0,
-          child: Stack(
-            children: [
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Expanded(
-                    flex: 1,
-                    child: AspectRatio(
-                      aspectRatio: 1,
-                      child: CustomAnimation<MultiTweenValues<HintTween>>(
-                        control: control,
-                        duration: _tween.duration,
-                        tween: _tween,
-                        builder: (context, child, value) => Transform.translate(
-                          offset: value.get(HintTween.offset),
-                          child: child,
-                        ),
-                        child: Stack(
-                          children: [
-                            //控制提示框的范围
-                            Positioned(
-                              key: GameHelpModel.hintKey,
-                              top: 30.w,
-                              bottom: 0,
-                              left: 10.w,
-                              right: 10.w,
-                              child: Container(),
-                            ),
-                            FlareActor(
-                              "assets/animations/light_bulb.flr",
-                              fit: BoxFit.contain,
-                              controller: _controls,
-                              animation: GameHelper.lightAnimationName(hintCount),
-                              antialias: false,
-                            ),
-                            Positioned.fill(
-                              child: _GameBottomAddHint(),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  Text(
-                      GameHelper.lightAnimationName(hintCount) == "Switch" ? S.of(context).skip : S.of(context).game_hint,
-                    style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
-                  )
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 class _GameBottomAddHint extends StatelessWidget {
   @override

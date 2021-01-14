@@ -4,6 +4,7 @@ import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/game_page/child/game_bottom/game_scene_pet_hand.dart';
 import 'package:bestBrain/pages/game_page/child/game_hand.dart';
 import 'package:bestBrain/pages/game_page/child/test_detect.dart';
 import 'package:bestBrain/pages/game_page/child/game_bottom_guide_widget.dart';
@@ -15,7 +16,6 @@ import 'package:bestBrain/pages/game_page/child/game_more_than_people_widget.dar
 import 'package:bestBrain/pages/game_page/game_paint_board.dart';
 import 'package:bestBrain/pages/game_page/child/game_reward_label_widget.dart';
 import 'package:bestBrain/pages/game_page/child/game_top_bar_widget.dart';
-import 'package:bestBrain/pages/game_page/main_line_show_helper.dart';
 import 'package:bestBrain/widgets/game_pen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +23,6 @@ import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:simple_animations/simple_animations.dart';
-import 'package:tuple/tuple.dart';
 import 'package:bestBrain/widgets/game_top_cartoon.dart';
 
 import '../../model/provider/game_model/game_model.dart';
@@ -33,6 +32,7 @@ import 'game_hint_change_widget.dart';
 import 'child/game_top_tip.dart';
 import 'child/game_timing_time_widget.dart';
 import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class GamePage extends StatefulWidget {
   @override
@@ -148,6 +148,11 @@ class _BrainDrawMainWidget extends StatelessWidget {
             alignment: Alignment(1.0, -0.1),
             child: GameLikeWidget(),
           ),
+          Positioned(
+            left: 4.w,
+            bottom: -40.w,
+            child: GameScenePetSelector(),
+          )
         ],
       ),
     );
@@ -180,42 +185,6 @@ class _BrainDrawMainWidget extends StatelessWidget {
               bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
               left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,
               child: GameDrawTipWidget(),
-            ),
-            Positioned(
-              bottom: 80.w + (bottomAdHeight).toDouble(),
-              right: (MediaQuery.of(context).size.width - 79.w * 2) / 4,
-              child: Selector<GameModel, int>(
-                builder: (_, count, child) => Visibility(
-                  visible: !(count == 0 || count == null),
-                  child: GameHintChangeWidget(
-                    "-1",
-                    width: 79.w,
-                    control: CustomAnimationControl.PLAY_FROM_START,
-                  ),
-                ),
-                selector: (_, model) => model.baseDrawGame()?.hintRecordCount,
-              ),
-            ),
-            Positioned(
-              bottom: 70.w + (bottomAdHeight).toDouble(),
-              left: 0,
-              right: 0,
-              child: Selector<GameModel, int>(
-                builder: (_, count, child) => Visibility(
-                  visible: !(count == 0 || count == null),
-                  child: GameHintChangeWidget(
-                    "-1",
-                    width: 79.w,
-                    speed: 0.5,
-                    control: CustomAnimationControl.PLAY_FROM_START,
-                    onDismiss: () {
-                      final model = Provider.of<GameModel>(context, listen: false);
-                      model.eraseDrawImpl().isShowTip = true;
-                    },
-                  ),
-                ),
-                selector: (_, model) => model.eraseDrawImpl()?.hintRecordCount,
-              ),
             ),
             Positioned(
               right: 0,

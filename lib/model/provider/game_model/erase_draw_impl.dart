@@ -44,6 +44,8 @@ class EraseDrawImpl extends BaseGame {
 
   bool get isShowTip => _isShowTipBtn;
 
+  bool isNextLevel = false;
+
   set isShowTip(bool isShow) {
     this._isShowTipBtn = isShow;
     model.refresh();
@@ -69,6 +71,9 @@ class EraseDrawImpl extends BaseGame {
 
     if (baseBean is GameProfileBean) {
       model.switchBaseGame(normalMode, level);
+      if (isNextLevel) {
+        gameSceneSwitchModel.initSwitchAnim(2);
+      }
       return;
     }
 
@@ -141,6 +146,8 @@ class EraseDrawImpl extends BaseGame {
   @override
   void nextLevel() async {
     super.nextLevel();
+    isNextLevel = true;
+
     await showInterstitial(context, '下一个关卡');
 
     level++;
