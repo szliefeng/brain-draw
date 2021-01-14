@@ -25,8 +25,8 @@ class HomeSceneBg extends StatelessWidget {
               controller: HomeSceneAnimController(
                 getSceneLevel: () => Provider.of<HomeSceneModel>(context, listen: false).scene.level + 1,
                 getPetRewardCount: () {
-                  var count = (Provider.of<PetRewardedLevelModel>(context, listen: false).level ?? 0) / 2;
-                  return count.floor();
+                  var count = (Provider.of<PetRewardedLevelModel>(context, listen: false).level ?? 0);
+                  return count;
                 },
               ),
               animation: '水动画',

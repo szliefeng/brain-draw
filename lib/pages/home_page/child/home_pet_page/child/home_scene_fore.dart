@@ -83,6 +83,56 @@ class HomeSceneFore extends StatelessWidget {
                     animAlignment: Alignment(-0.1, 1.0),
                   ),
                 ),
+                _ScenePositioned(
+                  left: 32.tws_2,
+                  top: 157.tws_2,
+                  child: _PetRewardedTip(
+                    index: 6,
+                    image: R.assetsImagesPetRewardedTip6,
+                    textAlignmentY: 0.2,
+                    animAlignment: Alignment(-0.1, -1.0),
+                  ),
+                ),
+                _ScenePositioned(
+                  left: 51.tws_2,
+                  top: 374.tws_2,
+                  child: _PetRewardedTip(
+                    index: 7,
+                    image: R.assetsImagesPetRewardedTip7,
+                    textAlignmentY: -0.2,
+                    animAlignment: Alignment(-0.1, 1.0),
+                  ),
+                ),
+                _ScenePositioned(
+                  left: 206.tws_2,
+                  top: 172.tws_2,
+                  child: _PetRewardedTip(
+                    index: 8,
+                    image: R.assetsImagesPetRewardedTip8,
+                    textAlignmentY: -0.2,
+                    animAlignment: Alignment(0.4, 1.0),
+                  ),
+                ),
+                _ScenePositioned(
+                  left: 190.tws_2,
+                  top: 438.tws_2,
+                  child: _PetRewardedTip(
+                    index: 9,
+                    image: R.assetsImagesPetRewardedTip9,
+                    textAlignmentY: -0.2,
+                    animAlignment: Alignment(0.1, 1.0),
+                  ),
+                ),
+                _ScenePositioned(
+                  left: 133.tws_2,
+                  top: 160.tws_2,
+                  child: _PetRewardedTip(
+                    index: 10,
+                    image: R.assetsImagesPetRewardedTip10,
+                    textAlignmentY: -0.2,
+                    animAlignment: Alignment(-0.1, 1.0),
+                  ),
+                ),
               ],
             ),
           ),

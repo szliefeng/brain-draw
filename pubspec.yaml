@@ -200,6 +200,7 @@ flutter:
     - assets/images/ic_notification_remind_detective.png
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
+    - assets/images/pet_rewarded_tip6.png
     - assets/images/ic_btn_yellow_226.png
     - assets/images/game_add_hint.png
     - assets/images/christmas_guide_dialog_bg.png
@@ -208,6 +209,7 @@ flutter:
     - assets/images/pass_all_dialog_bg.png
     - assets/images/draw_error_tips.png
     - assets/images/setting_music.png
+    - assets/images/pet_rewarded_tip7.png
     - assets/images/prompt_dialog_have_ad_bg.png
     - assets/images/sign_in_success_go_play.png
     - assets/images/prompt_dialog_bg.png
@@ -299,9 +301,11 @@ flutter:
     - assets/images/ic_internal_install_bg.png
     - assets/images/ic_home_christmas.png
     - assets/images/home_bottom_bar_bg.png
+    - assets/images/pet_rewarded_tip9.png
     - assets/images/game_need_guess_ok_bg.png
     - assets/images/ic_pet_decoration_item_bg.png
     - assets/images/home_store.png
+    - assets/images/pet_rewarded_tip10.png
     - assets/images/pet_challenge_tip_bg.png
     - assets/images/brush_has_equipment_bg.png
     - assets/images/ic_game_coin.png
@@ -311,6 +315,7 @@ flutter:
     - assets/images/sign_in_7_stay_gift.png
     - assets/images/game_setting_vibration_on.png
     - assets/images/store_light_pic.png
+    - assets/images/pet_rewarded_tip8.png
     - assets/images/ic_pet_level_progress_bg.png
     - assets/images/ic_upgrade_no_coin_tip_bg.png
     - assets/images/ic_approved.png

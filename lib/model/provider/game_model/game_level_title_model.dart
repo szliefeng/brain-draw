@@ -95,11 +95,9 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   void showLookNewPetTip() {
-    final petRewardedModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
-    if (petRewardedModel.isGenerateNewPet) {
-      showPetTipText(S.of(context).goToLookNewPet);
-      petRewardedModel.lookNewPet();
-    }
+    Future.delayed(Duration(milliseconds: 500), () {
+      showPetTipText(S.of(context).goToLookNewPet, time: 4);
+    });
   }
 
   void showSwitchLevel() {

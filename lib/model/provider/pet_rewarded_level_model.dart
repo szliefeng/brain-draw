@@ -60,11 +60,6 @@ class PetRewardedLevelModel with ChangeNotifier {
 
   int get level => _level;
 
-  ///是否查看解锁的鸭子
-  bool _isGenerateNewPet = false;
-
-  bool get isGenerateNewPet => _isGenerateNewPet;
-
   List<String> _petLevelList = [];
 
   ///表示今日操作的宠物关卡
@@ -145,15 +140,8 @@ class PetRewardedLevelModel with ChangeNotifier {
     var spUtil = await SpUtil.instance;
     _level++;
     spUtil.putInt(SharedPreferencesKeys.petRewardedLevel, _level);
-    _isGenerateNewPet = true;
 
     updatePetLevelDb(petName, 1);
-  }
-
-  void lookNewPet() {
-    if (_isGenerateNewPet) {
-      _isGenerateNewPet = false;
-    }
   }
 
   Future _uploadStatisticsData(bool isUpload) async {

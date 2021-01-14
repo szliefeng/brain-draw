@@ -42,6 +42,7 @@ class PetRewardedDrawImpl extends BaseDrawGame {
     model.refresh();
 
     petRewardedLevelModel.passPetLevel(petLevelBean.petName);
+    gameLevelTitleModel.showLookNewPetTip();
   }
 
   @override

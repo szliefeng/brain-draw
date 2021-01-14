@@ -93,12 +93,8 @@ class HomeLogic {
           debugPrint('显示鸭子位置');
 
           var level = _model.petRewardedLevelModel.level ?? 0;
-
-          if(level % 2 == 0){
-            var count = level ~/ 2;
-            _model.homeSceneModel.logic.showPetRewardedTip(count);
-          }
-
+          umengEvent(name: 'unlock_pet_num', label: '$level');
+          _model.homeSceneModel.logic.showPetRewardedTip(level);
           _model.refresh();
           break;
       }
@@ -222,7 +218,6 @@ class HomeLogic {
         case PAGE_PET:
           playWave();
           _model.homePetModel.logic.showPetGuide();
-          Provider.of<PetRewardedLevelModel>(_model.context, listen: false).lookNewPet();
           break;
       }
     }

@@ -35,6 +35,11 @@ class HomeSceneAnimController extends FlareControls {
       artboard.getNode('03'),
       artboard.getNode('04'),
       artboard.getNode('05'),
+      artboard.getNode('06'),
+      artboard.getNode('07'),
+      artboard.getNode('08'),
+      artboard.getNode('09'),
+      artboard.getNode('010'),
     ];
   }
 

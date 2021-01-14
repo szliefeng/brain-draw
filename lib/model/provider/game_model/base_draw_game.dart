@@ -130,8 +130,6 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
     model.refresh();
 
     gameHelpModel.noOperationShake(onNext: () {
-      gameLevelTitleModel.showLookNewPetTip();
-
       gameStatus = GameStatus.error;
       model.refresh();
     });
