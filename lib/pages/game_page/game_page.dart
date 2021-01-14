@@ -206,7 +206,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
                   child: GameHintChangeWidget(
                     "-1",
                     width: 79.w,
-                    speed: 0.8,
+                    speed: 0.5,
                     control: CustomAnimationControl.PLAY_FROM_START,
                     onDismiss: () {
                       final model = Provider.of<GameModel>(context, listen: false);

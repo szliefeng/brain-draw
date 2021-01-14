@@ -96,6 +96,8 @@ class EraseDrawImpl extends BaseGame {
   ///使用提示
   @override
   Future<bool> usingTips() async {
+    if(hintCount == 0) return false;
+
     var method = '第一次提示';
 
     var isSkip = Provider.of<PlayerModel>(context, listen: false).logic.useLight(1, method: method);
