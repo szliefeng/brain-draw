@@ -165,11 +165,14 @@ class StoryItem extends StatelessWidget {
               alignment: Alignment.topRight,
               child: Transform.translate(
                 offset: Offset(-22.w, -16.w),
-                child: Builder(
-                  builder: (_) {
+                child: FutureBuilder<bool>(
+                  future: _getStoryConfig(index),
+                  initialData: null,
+                  builder: (_, snap) {
+                    final data = snap.data ?? true;
                     final isShow = gameStoryList[index].showTag;
 
-                    if (!isShow || !lockModel.lockModeMap[gameStoryList[index].title].status) {
+                    if (!isShow || data || !lockModel.lockModeMap[gameStoryList[index].title].status) {
                       return SizedBox.shrink();
                     }
 
