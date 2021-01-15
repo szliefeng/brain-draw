@@ -8,6 +8,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
+import 'package:bestBrain/model/provider/game_model/switch_mode_interface.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
@@ -21,7 +22,7 @@ import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class NormalDrawImpl extends BaseDrawGame {
+class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
   PetModel petModel;
 
   LockModeModel lockModeModel;
@@ -48,14 +49,13 @@ class NormalDrawImpl extends BaseDrawGame {
 
   @override
   void loadGameResources() async {
-    baseBean = RandomLevelList.getInstance().getGameBean(level);
-    if (baseBean is EraseBean) {
-      model.switchBaseGame(eraseMode, level);
-      model.switchModel.initSwitchAnim(SwitchSceneStatus.drawToErase);
-      return;
+    if (model.multiModeHelper.isMultiMode) {
+      baseBean = model.multiModeHelper.baseBean;
     } else {
-      model.switchModel.reset();
+      baseBean = RandomLevelList.getInstance().getGameBean(level);
     }
+
+    model.switchModel.reset();
 
     var sp = await SpUtil.instance;
     var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
@@ -77,6 +77,9 @@ class NormalDrawImpl extends BaseDrawGame {
 
   @override
   void answerCorrect() async {
+    if (model.multiModeHelper.addSchedule(this)) return;
+    model.multiModeHelper.initData(false);
+
     paintBoardModel.lock = true;
     hintCount = hintCountConfig;
     gameStatus = GameStatus.correct;
@@ -93,6 +96,9 @@ class NormalDrawImpl extends BaseDrawGame {
 
   @override
   void skipSuccess() async {
+    if (model.multiModeHelper.addSchedule(this)) return;
+    model.multiModeHelper.initData(false);
+
     //打点
     umengEvent(name: "game_skip_success", label: "${level + 1}_${umentTag}_${3 - hintCount}");
     await endGame();
@@ -124,13 +130,8 @@ class NormalDrawImpl extends BaseDrawGame {
     var isShow = await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
 
     if (!isShow) {
-      //恢复默认配置，并且加载下一关的数据
-      hintCount = hintCountConfig;
-      gameStatus = GameStatus.normal;
-      clearPaintBoard();
-      paintBoardModel.lock = false;
-      loadGameResources();
-      model.refresh();
+      final baseBean = RandomLevelList.getInstance().getGameBean(level);
+      switchMode(baseBean);
     }
   }
 
@@ -138,17 +139,35 @@ class NormalDrawImpl extends BaseDrawGame {
   void restartGame() async {
     super.restartGame();
     await RandomLevelList.getInstance().addRecord(false, true, level: level);
-    baseBean = RandomLevelList.getInstance().getGameBean(level);
-    umentTag = gameProfile.umentTag;
-    debugPrint('umentTag --> $umentTag');
-    paintBoardModel.clear();
-
-    loadGameResources();
+    final baseBean = RandomLevelList.getInstance().getGameBean(level);
+    switchMode(baseBean);
   }
 
   @override
   void saveHintRecord(int hintRecord) {
     GameHelper.saveLightBulbCount(hintRecord, customsPass: level);
+  }
+
+  @override
+  void switchMode(BaseGameBean bean) {
+    debugPrint('switchMode');
+    var baseGame = bean;
+    if (baseGame is GameMultiModeBean) {
+      model.multiModeHelper.initData(true, bean: bean);
+      baseGame = (baseGame as GameMultiModeBean).list[0];
+    }
+    if (baseGame is EraseBean) {
+      clearPaintBoard();
+      model.switchBaseGame(eraseMode, level);
+      model.switchModel.initSwitchAnim(SwitchSceneStatus.drawToErase);
+    } else if (baseGame is GameProfileBean) {
+      hintCount = hintCountConfig;
+      gameStatus = GameStatus.normal;
+      clearPaintBoard();
+      paintBoardModel.lock = false;
+      model.refresh();
+      loadGameResources();
+    }
   }
 
   @override

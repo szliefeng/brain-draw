@@ -9,6 +9,7 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
+import 'package:bestBrain/model/provider/game_model/switch_mode_interface.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
@@ -25,7 +26,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
 
-class EraseDrawImpl extends BaseGame {
+class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
   PetModel petModel;
 
   LockModeModel lockModeModel;
@@ -39,16 +40,6 @@ class EraseDrawImpl extends BaseGame {
   EraseBean get eraseBean => baseBean as EraseBean;
 
   int hintRecordCount = 0;
-
-  ///是否显示提示按钮
-  bool _isShowTipBtn = false;
-
-  bool get isShowTip => _isShowTipBtn;
-
-  set isShowTip(bool isShow) {
-    this._isShowTipBtn = isShow;
-    model.refresh();
-  }
 
   @override
   void initContext(BuildContext context) {
@@ -66,23 +57,21 @@ class EraseDrawImpl extends BaseGame {
 
   @override
   void loadGameResources() async {
-    baseBean = RandomLevelList.getInstance().getGameBean(level);
-
-    if (baseBean is GameProfileBean) {
-      model.switchBaseGame(normalMode, level);
-      model.switchModel.initSwitchAnim(SwitchSceneStatus.eraseToDraw);
-      return;
+    if (model.multiModeHelper.isMultiMode) {
+      baseBean = model.multiModeHelper.baseBean;
     } else {
-      model.switchModel.reset();
+      baseBean = RandomLevelList.getInstance().getGameBean(level);
     }
+
+    model.switchModel.reset();
 
     var sp = await SpUtil.instance;
     var custom = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     hintCount = eraseTipCount;
-    _isShowTipBtn = false;
 
     isNewLevel = level >= custom;
     umentTag = eraseBean.umentTag;
+    model.refresh();
     
     //事件
     FlutterUmplus.startLevel("${umentTag}");
@@ -122,7 +111,6 @@ class EraseDrawImpl extends BaseGame {
         //是否成功看完激励广告。
         var isReward = await showPromptDialog(context, gameMode);
         if (isReward) {
-          _isShowTipBtn = true;
           hintSuccess();
         }
         return true;
@@ -130,8 +118,20 @@ class EraseDrawImpl extends BaseGame {
     }
   }
 
+  void hintSuccess() {
+    hintCount--;
+    umengEvent(name: "game_using_tips_v4", label: "${level + 1}_${umentTag}_${3 - hintCount}");
+
+    ///去掉奖励label的显示
+    remoteConfigModel.cancel();
+    model.refresh();
+  }
+
   @override
   void answerCorrect() async {
+    if (model.multiModeHelper.addSchedule(this)) return;
+    model.multiModeHelper.initData(false);
+
     gameStatus = GameStatus.correct;
     gameLevelTitleModel.clearLevelTitle();
     model.refresh();
@@ -157,13 +157,8 @@ class EraseDrawImpl extends BaseGame {
     var isShow = await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
 
     if (!isShow) {
-      //恢复默认配置，并且加载下一关的数据
-      hintCount = eraseTipCount;
-      _isShowTipBtn = false;
-      gameStatus = GameStatus.normal;
-
-      loadGameResources();
-      model.refresh();
+      final baseBean = RandomLevelList.getInstance().getGameBean(level);
+      switchMode(baseBean);
     }
   }
   
@@ -181,20 +176,28 @@ class EraseDrawImpl extends BaseGame {
   void restartGame() async {
     super.restartGame();
     await RandomLevelList.getInstance().addRecord(false, true, level: level);
-    baseBean = RandomLevelList.getInstance().getGameBean(level);
+    final baseBean = RandomLevelList.getInstance().getGameBean(level);
+    switchMode(baseBean);
+  }
 
-    loadGameResources();
+  @override
+  void switchMode(BaseGameBean bean) {
+    var baseGame = bean;
+    if (baseGame is GameMultiModeBean) {
+      model.multiModeHelper.initData(true, bean: bean);
+      baseGame = (baseGame as GameMultiModeBean).list[0];
+    }
+    if (baseGame is GameProfileBean) {
+      model.switchBaseGame(normalMode, level);
+      model.switchModel.initSwitchAnim(SwitchSceneStatus.eraseToDraw);
+    } else if (baseGame is EraseBean) {
+      hintCount = eraseTipCount;
+      gameStatus = GameStatus.normal;
+      model.refresh();
+      loadGameResources();
+    }
   }
 
   @override
   int get gameMode => eraseMode;
-
-  void hintSuccess() {
-    hintCount--;
-    umengEvent(name: "game_using_tips_v4", label: "${level + 1}_${umentTag}_${3 - hintCount}");
-
-    ///去掉奖励label的显示
-    remoteConfigModel.cancel();
-    model.refresh();
-  }
 }

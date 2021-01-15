@@ -5,6 +5,7 @@ import 'package:bestBrain/model/provider/game_model/base_game.dart';
 import 'package:bestBrain/model/provider/game_model/erase_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
+import 'package:bestBrain/model/provider/game_model/multi_mode_helper.dart';
 import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
@@ -42,9 +43,7 @@ class GameModel with ChangeNotifier {
   bool get isEraseMode => gameMode == eraseMode;
 
   BaseGame baseGame;
-
-  GameSceneSwitchModel switchModel;
-
+  
   BaseDrawGame baseDrawGame() {
     if (baseGame is BaseDrawGame) {
       return baseGame as BaseDrawGame;
@@ -63,17 +62,26 @@ class GameModel with ChangeNotifier {
     if (baseGame is EraseDrawImpl) {
       return baseGame as EraseDrawImpl;
     }
-    debugPrint('sssssss');
     return null;
   }
+
+  GameSceneSwitchModel switchModel;
+  
+  MultiModeHelper multiModeHelper;
 
   GameModel(this.context, {int selectLevel, int gameMode}) {
     switchModel = Provider.of<GameSceneSwitchModel>(context, listen: false);
     switchModel.status = SwitchSceneStatus.none;
+    multiModeHelper = MultiModeHelper();
+
     var mode = gameMode;
 
     if (gameMode == normalMode) {
       var bean = RandomLevelList.getInstance().getGameBean(selectLevel);
+      if (bean is GameMultiModeBean) {
+        multiModeHelper.initData(true, bean: bean);
+        bean = (bean as GameMultiModeBean).list[0];
+      }
       if (bean is EraseBean) {
         mode = eraseMode;
       }
