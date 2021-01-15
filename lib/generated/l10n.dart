@@ -3084,6 +3084,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Draw the answer`
+  String get drawTheAnswer {
+    return Intl.message(
+      'Draw the answer',
+      name: 'drawTheAnswer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Erase the answer`
+  String get eraseTheAnswer {
+    return Intl.message(
+      'Erase the answer',
+      name: 'eraseTheAnswer',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

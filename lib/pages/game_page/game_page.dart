@@ -5,6 +5,7 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/child/game_bottom/game_draw_bottom.dart';
+import 'package:bestBrain/pages/game_page/child/game_bottom/game_erase_switch_tip.dart';
 import 'package:bestBrain/pages/game_page/child/game_bottom/game_scene_pet_hand.dart';
 import 'package:bestBrain/pages/game_page/child/game_hand.dart';
 import 'package:bestBrain/pages/game_page/child/test_detect.dart';
@@ -17,10 +18,12 @@ import 'package:bestBrain/pages/game_page/child/game_more_than_people_widget.dar
 import 'package:bestBrain/pages/game_page/game_paint_board.dart';
 import 'package:bestBrain/pages/game_page/child/game_reward_label_widget.dart';
 import 'package:bestBrain/pages/game_page/child/game_top_bar_widget.dart';
+import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/game_pen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:simple_animations/simple_animations.dart';
@@ -152,8 +155,9 @@ class _BrainDrawMainWidget extends StatelessWidget {
           Align(
               alignment: Alignment.bottomCenter,
               child: EraseSwitchTip()),
-          Align(
-            alignment: Alignment(-0.6, 1.1),
+          Positioned(
+            left: 48.w - ((ScreenUtil().screenWidth / 2) * 0.4 - 39.w),
+            bottom: - (15.0.w + (bottomAdHeight)),
             child: GameScenePetSelector(),
           )
         ],

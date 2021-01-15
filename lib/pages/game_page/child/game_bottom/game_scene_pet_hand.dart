@@ -31,7 +31,7 @@ class _GameScenePetHandState extends State<GameScenePetHand> {
     super.initState();
     _control = CustomAnimationControl.PLAY;
     _curve = Curves.ease;
-    _duration = 1.5.seconds;
+    _duration = 1.25.seconds;
   }
 
   @override
@@ -48,12 +48,13 @@ class _GameScenePetHandState extends State<GameScenePetHand> {
             setState(() {
               _control = CustomAnimationControl.PLAY_REVERSE_FROM_END;
               _curve = Curves.easeInOut;
-              _duration = 1.seconds;
+              _duration = 850.milliseconds;
             });
             if (model.status == SwitchSceneStatus.drawToErase) {
               model.showErase = false;
             } else if (model.status == SwitchSceneStatus.eraseToDraw) {
               model.showErase = true;
+              model.startShowTip();
             }
           } else if (status == AnimationStatus.dismissed) {
             model.endPetHandAnim();
@@ -62,7 +63,7 @@ class _GameScenePetHandState extends State<GameScenePetHand> {
             }
           }
         },
-        builder: (_, child, value) => Transform.rotate(angle: value, alignment: Alignment(2.0, 1.5), child: child),
-        child: Image.asset(R.assetsImagesGameSceneSwitchPetHand, width: 235.w, height: 240.w));
+        builder: (_, child, value) => Transform.rotate(angle: value, alignment: Alignment(4.0, -1), child: child),
+        child: Image.asset(R.assetsImagesGameSceneSwitchPetHand, width: 257.w, height: 267.w));
   }
 }

@@ -38,7 +38,7 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
 
     _controller = ScrollController();
     _model = Provider.of<StoryListModel>(context, listen: false)..setScrollController(_controller);
-    _model.initData();
+    _model.initData(init: true);
   }
 
   @override
@@ -89,11 +89,6 @@ class StoryItem extends StatelessWidget {
   Future<bool> _getStoryConfig(int index) async {
     var storyBean = gameStoryList[index];
     return await StoryHelper.isFinishAllStory(storyBean.title);
-  }
-
-  Future<bool> _isStoryUpdate(int index) async {
-    var storyBean = gameStoryList[index];
-    return await StoryHelper.isUpdateSequel(storyBean.levelVersionCode, storyBean.title);
   }
 
   @override
@@ -170,20 +165,15 @@ class StoryItem extends StatelessWidget {
               alignment: Alignment.topRight,
               child: Transform.translate(
                 offset: Offset(-22.w, -16.w),
-                child: FutureBuilder(
-                  future: _isStoryUpdate(index),
-                  initialData: null,
-                  builder: (_, snap) {
-                    final data = snap.data;
+                child: Builder(
+                  builder: (_) {
+                    final isShow = gameStoryList[index].showTag;
 
-                    if (data == null || !lockModel.lockModeMap[gameStoryList[index].title].status) {
+                    if (!isShow || !lockModel.lockModeMap[gameStoryList[index].title].status) {
                       return SizedBox.shrink();
                     }
 
-                    return Visibility(
-                        visible: data,
-                        child: MarkTag(child: Image.asset(R.assetsImagesStoryListMarkTag, width: 42.w, height: 42.w))
-                    );
+                    return MarkTag(child: Image.asset(R.assetsImagesStoryListMarkTag, width: 42.w, height: 42.w));
                   },
                 ),
               ),

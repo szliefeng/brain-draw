@@ -32,6 +32,8 @@ class GameSceneSwitchModel with ChangeNotifier {
 
   bool showEraseTip = false;
 
+  Timer _timer;
+
   void initSwitchAnim(SwitchSceneStatus status) {
     debugPrint('initSwitchAnim');
     this.status = status;
@@ -68,17 +70,24 @@ class GameSceneSwitchModel with ChangeNotifier {
     control = CustomAnimationControl.STOP;
   }
 
-  void startShowEraseTip() {
+  void startShowTip() {
+    debugPrint('startShowTip');
     showEraseTip = true;
     notifyListeners();
-    Timer(3.seconds, () {
-      hideEraseTip();
+    _timer = Timer(3.seconds, () {
+      hideTip();
     });
   }
 
-  void hideEraseTip() {
+  void hideTip() {
     showEraseTip = false;
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
 }

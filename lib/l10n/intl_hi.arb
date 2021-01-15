@@ -303,5 +303,7 @@
   "mainSceneNotEnough": "मुख्य दृश्य स्तर पर्याप्त नहीं है",
   "thereAreMultipleAnswersListOnlyOne": "कई उत्तर हैं, केवल एक सूची",
   "removeSomeOfTheSparkle": "Remove some of the sparkle",
-  "thank_you_for_saving_me": "मुझे बचाने के लिए धन्यवाद!"
+  "thank_you_for_saving_me": "मुझे बचाने के लिए धन्यवाद!",
+  "drawTheAnswer": "उत्तर खींचना",
+  "eraseTheAnswer": "उत्तर मिटा दो"
 }

@@ -303,5 +303,7 @@
   "mainSceneNotEnough": "ระดับฉากหลักไม่เพียงพอ",
   "thereAreMultipleAnswersListOnlyOne": "มีคำตอบหลายคำตอบเพียงรายการเดียว",
   "removeSomeOfTheSparkle": "Remove some of the sparkle",
-  "thank_you_for_saving_me": "ขอบคุณที่ช่วยฉัน!"
+  "thank_you_for_saving_me": "ขอบคุณที่ช่วยฉัน!",
+  "drawTheAnswer": "วาดคำตอบ",
+  "eraseTheAnswer": "ลบคำตอบ"
 }

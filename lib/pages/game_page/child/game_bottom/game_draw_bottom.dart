@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
@@ -21,21 +20,18 @@ import 'package:simple_animations/simple_animations.dart';
 import 'package:tuple/tuple.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:supercharged/supercharged.dart';
-import 'package:supercharged/supercharged.dart';
 
 class GameDrawBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    return Selector2<GameModel, GameSceneSwitchModel, Tuple3<bool, SwitchSceneStatus, bool>>(
-      selector: (_, gameModel, model) => Tuple3(model.showErase, model.status, gameModel.isEraseMode),
-      builder: (_, tuple, child) {
-        final status = tuple.item2;
-
+    return Selector<GameSceneSwitchModel, SwitchSceneStatus>(
+      selector: (_, model) => model.status,
+      builder: (_, status, child) {
         if (status == SwitchSceneStatus.none) {
-          return _NormalBottom(!tuple.item3);
+          return _NormalBottom();
         } else {
-          return _AnimBottom(tuple.item1);
+          return _AnimBottom();
         }
       },
     );
@@ -43,11 +39,6 @@ class GameDrawBottom extends StatelessWidget {
 }
 
 class _AnimBottom extends StatelessWidget {
-
-  const _AnimBottom(this.showClear);
-
-  final bool showClear;
-
   @override
   Widget build(BuildContext context) {
     final model = Provider.of<GameSceneSwitchModel>(context, listen: false);
@@ -55,21 +46,23 @@ class _AnimBottom extends StatelessWidget {
       constraints: BoxConstraints(maxHeight: min(100.w, (MediaQuery.of(context).size.height / 7))),
       child: Stack(
         children: [
-          Align(alignment: Alignment(-0.6, 0.0), child: Visibility(visible: showClear, child: _ClearWidget())),
+          Align(alignment: Alignment(-0.6, 0.0), child: Selector<GameSceneSwitchModel, bool>(
+              selector: (_, model) => model.showErase,
+              builder: (_, isShow, child) => Visibility(visible: isShow, child: child),
+              child: _ClearWidget())),
           Selector<GameSceneSwitchModel, CustomAnimationControl>(
             selector: (_, model) => model.control,
             builder: (_, control, child) => CustomAnimation<Alignment>(
               tween: Tween(begin: Alignment(0.6, 0.0), end: Alignment.center),
-              duration: 1.seconds,
+              duration: 850.milliseconds,
               control: control,
               curve: Curves.easeIn,
               animationStatusListener: (status) {
-                debugPrint('status --> $status');
-                if (status == AnimationStatus.dismissed) {
+                if (status == AnimationStatus.dismissed && model.status == SwitchSceneStatus.eraseToDraw) {
                   model.startPetHandAnim();
                   model.endHintAnim();
-                } else if (status == AnimationStatus.completed){
-                  model.startShowEraseTip();
+                } else if (status == AnimationStatus.completed && model.status == SwitchSceneStatus.drawToErase){
+                  model.startShowTip();
                 }
               },
               builder: (_, child, value) => Align(alignment: value, child: child),
@@ -84,22 +77,21 @@ class _AnimBottom extends StatelessWidget {
 
 
 class _NormalBottom extends StatelessWidget {
-  const _NormalBottom(this.showClear);
-
-  final bool showClear;
-
   @override
   Widget build(BuildContext context) {
-    return Container(
-      constraints: BoxConstraints(maxHeight: min(100.w, (MediaQuery.of(context).size.height / 7))),
-      child: Stack(
-        children: [
-          Align(alignment: Alignment(-0.6, 0.0), child: Visibility(visible: showClear, child: _ClearWidget())),
-          Align(
-            alignment: showClear ? Alignment(0.6, 0.0) : Alignment.center,
-            child: _HintWidget(),
-          ),
-        ],
+    return Selector<GameModel, bool>(
+      selector: (_, model) => model.isEraseMode,
+      builder: (_, isErase, child) => Container(
+        constraints: BoxConstraints(maxHeight: min(100.w, (MediaQuery.of(context).size.height / 7))),
+        child: Stack(
+          children: [
+            Align(alignment: Alignment(-0.6, 0.0), child: Visibility(visible: !isErase, child: _ClearWidget())),
+            Align(
+              alignment: !isErase ? Alignment(0.6, 0.0) : Alignment.center,
+              child: _HintWidget(),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -163,16 +155,15 @@ class _HintWidget extends StatelessWidget {
         FeedbackUtil.click();
         model.usingTips();
       },
-      child: Selector<GameModel, Tuple3<int, bool, bool>>(
-        selector: (context, model) => Tuple3(model.baseGame.hintCount, model.isEraseMode, model.eraseDrawImpl()?.isShowTip ?? false),
+      child: Selector<GameModel, Tuple2<int, bool>>(
+        selector: (context, model) => Tuple2(model.baseGame.hintCount, model.isEraseMode),
         builder: (context, tuple, child) {
           var hintCount = tuple.item1;
           if (tuple.item2) {
-            hintCount = 3;
-
+            final isShow = hintCount == 0;
             return IgnorePointer(
-              ignoring: tuple.item3,
-              child: AnimatedOpacity(opacity: tuple.item3 ? 0.0 : 1.0, duration: 250.milliseconds, child: _HintCount(hintCount)));
+              ignoring: isShow,
+              child: _HintCount(3));
           }
 
           return Opacity(
@@ -185,10 +176,18 @@ class _HintWidget extends StatelessWidget {
   }
 }
 
-class _HintCount extends StatelessWidget {
+class _HintCount extends StatefulWidget {
   const _HintCount(this.hintCount);
 
   final int hintCount;
+
+  @override
+  __HintCountState createState() => __HintCountState();
+}
+
+class __HintCountState extends State<_HintCount> {
+
+  var _opacity = 1.0;
 
   @override
   Widget build(BuildContext context) {
@@ -196,41 +195,45 @@ class _HintCount extends StatelessWidget {
       width: 78.w,
       child: Stack(
         children: [
-          Column(
-            children: [
-              Expanded(
-                flex: 1,
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: Stack(
-                    children: [
-                      //控制提示框的范围
-                      Positioned(
-                        key: GameHelpModel.hintKey,
-                        top: 30.w,
-                        bottom: 0,
-                        left: 10.w,
-                        right: 10.w,
-                        child: Container(),
-                      ),
-                      FlareActor(
-                        "assets/animations/light_bulb.flr",
-                        fit: BoxFit.contain,
-                        animation: GameHelper.lightAnimationName(hintCount),
-                        antialias: false,
-                      ),
-                      Positioned.fill(
-                        child: _GameBottomAddHint(),
-                      ),
-                    ],
+          AnimatedOpacity(
+            opacity: _opacity,
+            duration: 250.milliseconds,
+            child: Column(
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: Stack(
+                      children: [
+                        //控制提示框的范围
+                        Positioned(
+                          key: GameHelpModel.hintKey,
+                          top: 30.w,
+                          bottom: 0,
+                          left: 10.w,
+                          right: 10.w,
+                          child: Container(),
+                        ),
+                        FlareActor(
+                          "assets/animations/light_bulb.flr",
+                          fit: BoxFit.contain,
+                          animation: GameHelper.lightAnimationName(widget.hintCount),
+                          antialias: false,
+                        ),
+                        Positioned.fill(
+                          child: _GameBottomAddHint(),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              Text(
-                GameHelper.lightAnimationName(hintCount) == "Switch" ? S.of(context).skip : S.of(context).game_hint,
-                style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
-              )
-            ],
+                Text(
+                  GameHelper.lightAnimationName(widget.hintCount) == "Switch" ? S.of(context).skip : S.of(context).game_hint,
+                  style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+                )
+              ],
+            ),
           ),
           Transform.translate(
             offset: Offset(0.0, -30.w),
@@ -250,15 +253,16 @@ class _HintCount extends StatelessWidget {
             offset: Offset(0.0, -30.w),
             child: Selector<GameModel, int>(
               builder: (_, count, child) => Visibility(
-                visible: !(count == 0 || count == null),
+                visible: !(count == 0 || count == null) && _opacity != 0.0,
                 child: GameHintChangeWidget(
                   "-1",
                   width: 78.w,
                   speed: 0.5,
                   control: CustomAnimationControl.PLAY_FROM_START,
                   onDismiss: () {
-                    final model = Provider.of<GameModel>(context, listen: false);
-                    model.eraseDrawImpl().isShowTip = true;
+                    setState(() {
+                      _opacity = 0.0;
+                    });
                   },
                 ),
               ),
@@ -284,39 +288,6 @@ class _GameBottomAddHint extends StatelessWidget {
           selector: (context, model1, model2) =>
           model1.light == 0 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && model2.hintCount != 1 && !model2.baseGame.gameHelpModel.isShowTutorial,
           builder: (context, isShow, child) => AnimatedOpacity(opacity: isShow ? 1.0 : 0.0, duration: Duration(milliseconds: 300), child: Image.asset(R.assetsImagesGameAddHint)),
-        ),
-      ),
-    );
-  }
-}
-
-class EraseSwitchTip extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Selector2<GameSceneSwitchModel, GameModel, bool>(
-      selector: (_, model, gameModel) => model.status == SwitchSceneStatus.drawToErase && model.showEraseTip && !gameModel.baseGame.isCorrect,
-      builder: (_, isShow, child) => Visibility(visible: isShow, child: child),
-      child: Container(
-        width: 332.w,
-        height: 68.w,
-        margin: EdgeInsets.only(bottom: 15.0.w + bottomAdHeight + 100.w),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameSwitchEraseTipBg))),
-        child: Row(
-          children: [
-            SizedBox(width: 10.w),
-            Image.asset(R.assetsImagesGameSwitchEraseTip, width: 63.w, height: 63.w),
-            SizedBox(width: 10.w),
-            Expanded(child: Text(
-              'Use an eraser to erase the correct answer！',
-              style: TextStyle(
-                fontSize: 14.sp,
-                color: Colors.black,
-                fontWeight: FontWeight.bold
-              ),
-            )),
-            SizedBox(width: 10.w),
-          ],
         ),
       ),
     );

@@ -14,22 +14,4 @@ class StoryHelper {
     return isFinish;
   }
 
-  ///是否更新故事关卡版本
-  static Future<bool> isUpdateSequel(int code, String title) async {
-    var spUtil = await SpUtil.instance;
-    var oldCode = spUtil.getInt('story_version_code_$title') ?? 0;
-    if (oldCode < code) {
-      //表示有新的续集关卡
-      return true;
-    }
-    return false;
-  }
-
-  ///更新故事版本code
-  static void updateSequelCode(int code, String title) async {
-    var spUtil = await SpUtil.instance;
-    spUtil.putInt('story_version_code_$title', code);
-  }
-
-
 }

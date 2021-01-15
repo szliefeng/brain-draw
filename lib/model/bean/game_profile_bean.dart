@@ -127,17 +127,17 @@ class GameStoryBean{
 
   final String progressImage;
 
-  final int levelVersionCode;
+  bool showTag = true;
 
   final List<String> endImages;
 
-  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver, this.progressImage, this.levelVersionCode = 0, this.endImages});
+  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver, this.progressImage, this.endImages});
 }
 
 const String christmasName = 'christmas';
 
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
-  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_princess_progress.png', levelVersionCode: 1,
+  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_princess_progress.png',
       endImages: ["assets/story/princess_end_1.png", "assets/story/princess_end_2.png", "assets/story/princess_end_3.png"],
       profileList: [
         GameProfileBean(["sword",],"princess_sword","assets/story/princess_sword_normal.png",RectScope(0, 132, 254, 254),"assets/story/princess_sword.png",Color(0xffDAF9FF),rangeTextColor: Colors.black),
@@ -156,7 +156,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
         GameProfileBean(['flower'],"princess_flowers","assets/story/princess_flowers_normal.png",RectScope(92, 99, 176, 176),"assets/story/princess_flowers.png",Color(0xffFC6B6B), answerRectScope: RectScope(183, 188, 30, 36)),
       ]),
 
-  GameStoryBean(title: "help_little_sister",startTitle: "sister_start",endTitle: "sister_end", isStoryOver: false, progressImage: 'assets/images/game_top_bar_sister_progress.png',levelVersionCode: 1,
+  GameStoryBean(title: "help_little_sister",startTitle: "sister_start",endTitle: "sister_end", isStoryOver: false, progressImage: 'assets/images/game_top_bar_sister_progress.png',
       profileList: [
         GameProfileBean(["scissors"],"sister_scissors","assets/story/sister_scissors_normal.png",RectScope(68, 203, 180, 180),"assets/story/sister_scissors.png",Color(0xffF0504D)),
         GameProfileBean(["axe"],"sister_axe","assets/story/sister_axe_normal.png",RectScope(173, 173, 176, 176),"assets/story/sister_axe.png",Color(0xffD6AC82)),
@@ -167,7 +167,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
       ]),
 
   GameStoryBean(
-      title: 'survival_on_a_Deserted_Island', startTitle: 'island_start', endTitle: 'island_end', isStoryOver: false, progressImage: 'assets/images/game_top_bar_island_progress.png',levelVersionCode: 1,
+      title: 'survival_on_a_Deserted_Island', startTitle: 'island_start', endTitle: 'island_end', isStoryOver: false, progressImage: 'assets/images/game_top_bar_island_progress.png',
       profileList: [
         GameProfileBean(["shorts"],"island_shorts","assets/story/island_shorts_normal.png",RectScope(34, 117, 255, 255),"assets/story/island_shorts.png",Color(0xff544932)),
         GameProfileBean(["fishing rod", 'mountain', 'boomerang'],"island_fishing_rod","assets/story/island_fishing_rod_normal.png",RectScope(70, 103, 255, 255),"assets/story/island_fishing_rod.png",Color(0xffBA9577)),
@@ -176,7 +176,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
       ]
   ),
 
-  GameStoryBean(title: "person_life",startTitle: "life_start",endTitle: "life_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_life_progress.png', levelVersionCode: 1,
+  GameStoryBean(title: "person_life",startTitle: "life_start",endTitle: "life_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_life_progress.png',
       profileList: [
         GameProfileBean(["bottle", 'candle','marker',"birthday cake","cake"],"life_bottle","assets/story/life_bottle_normal.png",RectScope(53, 78, 254, 254),"assets/story/life_bottle.png",Color(0xffF8EDD9),rangeTextColor: Colors.black,tfResultCount : 10 ,tfThreshold: 0.001),
         GameProfileBean(["circle",],"life_circle","assets/story/life_circle_normal.png",RectScope(136, 200, 176, 176),"assets/story/life_circle.png",Color(0xffF0504D)),
@@ -191,7 +191,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
       ]),
 
   GameStoryBean(
-    title: "escape_from_the_castle",startTitle: "castle_start",endTitle: "castle_end",isStoryOver: true, progressImage: 'assets/images/game_top_bar_castle_progress.png', levelVersionCode: 1,
+    title: "escape_from_the_castle",startTitle: "castle_start",endTitle: "castle_end",isStoryOver: true, progressImage: 'assets/images/game_top_bar_castle_progress.png',
     profileList: [
       GameProfileBean(["axe"],"castle_axe","assets/story/castle_axe_normal.png",RectScope(92, 168, 176, 176),"assets/story/castle_axe.png",Color(0xffB8D3EC),rangeTextColor: Colors.black),
       GameProfileBean(["head","face","smiley face"],"castle_head","assets/story/castle_head_normal.png",RectScope(11, 77, 176, 176),"assets/story/castle_head.png",Color(0xffFFDFDF),rangeTextColor: Colors.black),

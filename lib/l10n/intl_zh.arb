@@ -303,5 +303,7 @@
   "mainSceneNotEnough": "主场景等级不够哦",
   "thereAreMultipleAnswersListOnlyOne": "有多个答案，仅列出一个",
   "removeSomeOfTheSparkle": "Remove some of the sparkle",
-  "thank_you_for_saving_me": "谢谢你救了我！"
+  "thank_you_for_saving_me": "谢谢你救了我！",
+  "drawTheAnswer": "画出答案",
+  "eraseTheAnswer": "擦除答案"
 }

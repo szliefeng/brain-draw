@@ -30,7 +30,7 @@ class StoryListModel extends ChangeNotifier {
 
   StoryListModel(this._context);
 
-  void initData() async {
+  void initData({bool init = false}) async {
     debugPrint("story --> initData");
     var sp = await SpUtil.instance;
     _customPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
@@ -38,6 +38,14 @@ class StoryListModel extends ChangeNotifier {
     _provider = StoryDbProvider();
     _storyList = await _provider.queryStoryList();
 
+    if (init && _storyList != null) {
+      for (var i = 0; i < _storyList.length; i++) {
+        var storyBean = gameStoryList[i];
+        if (_storyList[i].schedule < storyBean.profileList.length) {
+          storyBean.showTag = true;
+        }
+      }
+    }
     notifyListeners();
   }
 
@@ -69,7 +77,7 @@ class StoryListModel extends ChangeNotifier {
     umengEvent(name: "story_list_click_index", label: "${gameStoryList[index].title}");
 
     var storyBean = gameStoryList[index];
-    StoryHelper.updateSequelCode(storyBean.levelVersionCode, storyBean.title);
+    storyBean.showTag = false;
 
     var lockModeModel = Provider.of<LockModeModel>(_context, listen: false);
     if (lockModeModel.lockModeMap[storyBean.title].level < _customPass + 1) {

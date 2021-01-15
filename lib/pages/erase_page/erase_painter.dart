@@ -115,7 +115,7 @@ class _ErasePaintState extends State<ErasePaint> {
                     child: child,
                   );
                 },
-                selector: (_, model, paintModel) => model.eraseDrawImpl().isShowTip && !paintModel.isPainting,
+                selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
               ),
             ),
           ],
