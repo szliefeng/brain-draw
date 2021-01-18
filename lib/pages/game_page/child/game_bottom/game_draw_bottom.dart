@@ -160,10 +160,7 @@ class _HintWidget extends StatelessWidget {
         builder: (context, tuple, child) {
           var hintCount = tuple.item1;
           if (tuple.item2) {
-            final isShow = hintCount == 0;
-            return IgnorePointer(
-              ignoring: isShow,
-              child: _HintCount(3));
+            return _HintCount(hintCount == 0 ? 1 : 3);
           }
 
           return Opacity(
@@ -187,53 +184,47 @@ class _HintCount extends StatefulWidget {
 
 class __HintCountState extends State<_HintCount> {
 
-  var _opacity = 1.0;
-
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 78.w,
       child: Stack(
         children: [
-          AnimatedOpacity(
-            opacity: _opacity,
-            duration: 250.milliseconds,
-            child: Column(
-              children: [
-                Expanded(
-                  flex: 1,
-                  child: AspectRatio(
-                    aspectRatio: 1,
-                    child: Stack(
-                      children: [
-                        //控制提示框的范围
-                        Positioned(
-                          key: GameHelpModel.hintKey,
-                          top: 30.w,
-                          bottom: 0,
-                          left: 10.w,
-                          right: 10.w,
-                          child: Container(),
-                        ),
-                        FlareActor(
-                          "assets/animations/light_bulb.flr",
-                          fit: BoxFit.contain,
-                          animation: GameHelper.lightAnimationName(widget.hintCount),
-                          antialias: false,
-                        ),
-                        Positioned.fill(
-                          child: _GameBottomAddHint(),
-                        ),
-                      ],
-                    ),
+          Column(
+            children: [
+              Expanded(
+                flex: 1,
+                child: AspectRatio(
+                  aspectRatio: 1,
+                  child: Stack(
+                    children: [
+                      //控制提示框的范围
+                      Positioned(
+                        key: GameHelpModel.hintKey,
+                        top: 30.w,
+                        bottom: 0,
+                        left: 10.w,
+                        right: 10.w,
+                        child: Container(),
+                      ),
+                      FlareActor(
+                        "assets/animations/light_bulb.flr",
+                        fit: BoxFit.contain,
+                        animation: GameHelper.lightAnimationName(widget.hintCount),
+                        antialias: false,
+                      ),
+                      Positioned.fill(
+                        child: _GameBottomAddHint(),
+                      ),
+                    ],
                   ),
                 ),
-                Text(
-                  GameHelper.lightAnimationName(widget.hintCount) == "Switch" ? S.of(context).skip : S.of(context).game_hint,
-                  style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
-                )
-              ],
-            ),
+              ),
+              Text(
+                GameHelper.lightAnimationName(widget.hintCount) == "Switch" ? S.of(context).skip : S.of(context).game_hint,
+                style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+              )
+            ],
           ),
           Transform.translate(
             offset: Offset(0.0, -30.w),
@@ -253,17 +244,12 @@ class __HintCountState extends State<_HintCount> {
             offset: Offset(0.0, -30.w),
             child: Selector<GameModel, int>(
               builder: (_, count, child) => Visibility(
-                visible: !(count == 0 || count == null) && _opacity != 0.0,
+                visible: !(count == 0 || count == null) && widget.hintCount == 1,
                 child: GameHintChangeWidget(
                   "-1",
                   width: 78.w,
                   speed: 0.5,
                   control: CustomAnimationControl.PLAY_FROM_START,
-                  onDismiss: () {
-                    setState(() {
-                      _opacity = 0.0;
-                    });
-                  },
                 ),
               ),
               selector: (_, model) => model.eraseDrawImpl()?.hintRecordCount,
@@ -286,7 +272,7 @@ class _GameBottomAddHint extends StatelessWidget {
         heightFactor: 0.35,
         child: Selector2<PlayerModel, GameModel, bool>(
           selector: (context, model1, model2) =>
-          model1.light == 0 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && model2.hintCount != 1 && !model2.baseGame.gameHelpModel.isShowTutorial,
+          model1.light == 0 && (model2.customsPass != 0 || (model2.customsPass == 0 && model2.gameMode != normalMode)) && (model2.hintCount != 1 || model2.hintCount != 0) && !model2.baseGame.gameHelpModel.isShowTutorial,
           builder: (context, isShow, child) => AnimatedOpacity(opacity: isShow ? 1.0 : 0.0, duration: Duration(milliseconds: 300), child: Image.asset(R.assetsImagesGameAddHint)),
         ),
       ),

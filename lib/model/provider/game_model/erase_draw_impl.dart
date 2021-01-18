@@ -88,7 +88,10 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
   ///使用提示
   @override
   Future<bool> usingTips() async {
-    if(hintCount == 0) return false;
+    if (hintCount == 0) {
+      skipSuccess();
+      return true;
+    }
 
     var method = '第一次提示';
 
@@ -125,6 +128,16 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
     ///去掉奖励label的显示
     remoteConfigModel.cancel();
     model.refresh();
+  }
+
+  void skipSuccess() async {
+    if (model.multiModeHelper.addSchedule(this)) return;
+    model.multiModeHelper.initData(false);
+
+    //打点
+    umengEvent(name: "game_skip_success", label: "${level + 1}_${umentTag}_${3 - hintCount}");
+    endGame();
+    nextLevel();
   }
 
   @override
