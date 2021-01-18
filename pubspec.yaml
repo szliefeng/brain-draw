@@ -114,6 +114,7 @@ flutter:
   assets:
     # assets-generator-begin
     # assets/images/*
+    - assets/images/task_tour.png
     - assets/images/story_list_mark_tag.png
     - assets/images/tab_home_story_true.png
     - assets/images/tab_home_pet_true.png
@@ -137,6 +138,7 @@ flutter:
     - assets/images/game_setting_cartoon_on.png
     - assets/images/game_answer_yellow_bg.png
     - assets/images/ic_notification_unlock_person_life.png
+    - assets/images/task_find_clothes.png
     - assets/images/sign_in_7_day_ban_bg.png
     - assets/images/detective_try_again.png
     - assets/images/home_center_top_bar_pen.png
@@ -189,6 +191,8 @@ flutter:
     - assets/images/ic_area_not_limit.png
     - assets/images/brush_5.png
     - assets/images/home_brain_draw.png
+    - assets/images/task_games.png
+    - assets/images/task_dinner.png
     - assets/images/tab_home_story_false.png
     - assets/images/sign_in_stay_bg.png
     - assets/images/tab_home_lock.png
@@ -198,6 +202,7 @@ flutter:
     - assets/images/home_top_bar_store.png
     - assets/images/game_title_bg.png
     - assets/images/pet_challenge_title_bg.png
+    - assets/images/task_exercise.png
     - assets/images/ic_notification_remind_detective.png
     - assets/images/tutorial_story_no_bg.png
     - assets/images/game_setting_music_off.png
@@ -224,7 +229,9 @@ flutter:
     - assets/images/store_buy.png
     - assets/images/sign_in_7_ban_gift.png
     - assets/images/game_top_bar_castle_progress.png
+    - assets/images/pet_task_top_title_bg.png
     - assets/images/pet_rewarded_tip4.png
+    - assets/images/task_clothes.png
     - assets/images/share_image_bg.png
     - assets/images/setting_language_close.png
     - assets/images/game_setting_vibration_off.png
@@ -262,6 +269,7 @@ flutter:
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
     - assets/images/scene_temp.png
+    - assets/images/task_bathtub.png
     - assets/images/pet_rewarded_tip2.png
     - assets/images/ic_notification_unlock_deserted_island.png
     - assets/images/img_area_limit.png
@@ -281,6 +289,7 @@ flutter:
     - assets/images/reawrd_label_tv.png
     - assets/images/tutorial_light.png
     - assets/images/setting_music_off.png
+    - assets/images/task_toilet.png
     - assets/images/pet_rewarded_lion_dialog_bg.png
     - assets/images/ic_question_mark.png
     - assets/images/pet_rewarded_level_dialog_tip_bg.png
@@ -348,6 +357,7 @@ flutter:
     - assets/images/pet_rewarded_hospital_dialog_bg.png
     - assets/images/home_top_bar_signin.png
     - assets/images/store_coin_pic.png
+    - assets/images/task_learn.png
     - assets/images/ic_clothes.png
     - assets/images/ic_home_tutorial_text_right_bg.png
     - assets/images/setting_language_back.png
@@ -387,6 +397,7 @@ flutter:
     - assets/images/reward_light.png
     - assets/images/ic_clothes_tip_bg.png
     - assets/images/game_setting_music_on.png
+    - assets/images/task_clean.png
     - assets/images/hand_left.png
     - assets/images/brush_video_pic.png
     - assets/images/home_ball_list_go_bg.png
@@ -407,6 +418,7 @@ flutter:
     - assets/images/ic_dislike.png
     - assets/images/store_light_bulb.png
     - assets/images/game_level_count_down_bg.png
+    - assets/images/task_buy_broom.png
     - assets/images/game_top_bar_christmas_progress.png
     - assets/images/home_story_list_unlock_bg.png
     - assets/images/ic_upgrade_full_level_tip_bg.png

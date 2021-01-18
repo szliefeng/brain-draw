@@ -6,6 +6,7 @@ import 'package:bestBrain/dialog/coins_not_enough_dialog.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/dialog/light_convert_coin_dialog.dart';
 import 'package:bestBrain/dialog/pet_challenge_dialog.dart';
+import 'package:bestBrain/dialog/pet_task_dialog/pet_family_task_dialog.dart';
 import 'package:bestBrain/dialog/prompt_dialog.dart';
 import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
@@ -137,6 +138,12 @@ class _TestPageState extends State<TestPage> {
                       showRewardLightDialog(context, isHideBag: true);
                     },
                     child: Text("show Reward Light"),
+                  ),
+                  RaisedButton(
+                    onPressed: () async {
+                      showPetFamilyTaskDialog(context);
+                    },
+                    child: Text("showPetFamilyTaskDialog"),
                   ),
                   RaisedButton(
                     onPressed: () async {
