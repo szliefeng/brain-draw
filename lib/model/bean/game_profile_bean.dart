@@ -231,12 +231,12 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // EraseBean("erase_leaves", "assets/erase/leaves_normal.png", 'assets/erase/leaves_mask.png'),
   // EraseBean("erase_stone", "assets/erase/stone_normal.png", 'assets/erase/stone_mask.png'),
   // EraseBean("erase_water", "assets/erase/water_normal.png", 'assets/erase/water_mask.png'),
-  GameMultiModeBean('ssss', [
+  GameMultiModeBean('erase_thief', [
     // EraseBean("erase_bucket", "assets/erase/bucket_normal.png", 'assets/erase/bucket_mask.png'),
     // EraseBean("erase_bucket", "assets/erase/bucket_normal.png", 'assets/erase/bucket_mask.png'),
     // GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true, answerRectScope: RectScope(59, 323, 110, 94)),
-    GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E)),
-    EraseBean("erase_bucket", "assets/erase/bucket_normal.png", 'assets/erase/bucket_mask.png'),
+    EraseBean("erase_ladder", "assets/erase/ladder_normal.png", 'assets/erase/ladder_mask.png'),
+    GameProfileBean(["ambulance"],"ambulance","assets/animations/ambulance_normal.png",RectScope(47, 102, 255, 255),"assets/answers/balloon.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
   ]),
   GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true, answerRectScope: RectScope(59, 323, 110, 94)),
   GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E)),
