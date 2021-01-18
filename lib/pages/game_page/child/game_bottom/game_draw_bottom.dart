@@ -230,7 +230,7 @@ class __HintCountState extends State<_HintCount> {
             offset: Offset(0.0, -30.w),
             child: Selector<GameModel, int>(
               builder: (_, count, child) => Visibility(
-                visible: !(count == 0 || count == null),
+                visible: !(count == 0 || count == null) && widget.hintCount != 3,
                 child: GameHintChangeWidget(
                   "-1",
                   width: 78.w,

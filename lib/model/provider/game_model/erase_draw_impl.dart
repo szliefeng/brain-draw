@@ -85,17 +85,24 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
     MainLineShowHelper.startMainLineShow(model, timer);
   }
 
+
+  DateTime _lassPressedAt;
+
   ///使用提示
   @override
   Future<bool> usingTips() async {
+    //防抖功能，防止用户快速点击
+    if (_lassPressedAt != null && DateTime.now().difference(_lassPressedAt) < Duration(milliseconds: 500)) {
+      return false;
+    }
+    _lassPressedAt = DateTime.now();
+    
     if (hintCount == 0) {
       skipSuccess();
       return true;
     }
 
-    var method = '第一次提示';
-
-    var isSkip = Provider.of<PlayerModel>(context, listen: false).logic.useLight(1, method: method);
+    var isSkip = Provider.of<PlayerModel>(context, listen: false).logic.useLight(1, method: '第一次提示');
 
     if (isSkip) {
       //表示可以使用tip提示

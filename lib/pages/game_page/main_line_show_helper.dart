@@ -160,7 +160,7 @@ class MainLineShowHelper {
 
   ///第9关显示
   static void showAnswerAreaTip(BuildContext context, GameModel model) async {
-    if (model.customsPass == 8 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
+    if (model.customsPass == 10 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
       model.baseGame.gameLevelTitleModel.showAreaTips();
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog);
     }
