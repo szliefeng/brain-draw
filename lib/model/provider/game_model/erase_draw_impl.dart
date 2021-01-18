@@ -96,7 +96,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
       return false;
     }
     _lassPressedAt = DateTime.now();
-    
+
     if (hintCount == 0) {
       skipSuccess();
       return true;
@@ -143,7 +143,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
 
     //打点
     umengEvent(name: "game_skip_success", label: "${level + 1}_${umentTag}_${3 - hintCount}");
-    endGame();
+    await endGame();
     nextLevel();
   }
 
@@ -159,7 +159,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
     MainLineShowHelper.showRating(level);
     MainLineShowHelper.showLikeTip(level, gameLikeModel);
 
-    endGame();
+    await endGame();
   }
 
   @override
@@ -183,7 +183,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
   }
   
   @override
-  void endGame() async {
+  Future endGame() async {
     super.endGame();
     await MainLineShowHelper.showNotification(petModel, lockModeModel, model);
     await GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);

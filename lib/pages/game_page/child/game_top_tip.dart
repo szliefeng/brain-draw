@@ -100,8 +100,7 @@ class _LevelTitle extends StatelessWidget {
                   color: Color(0xff2B2B2B),
                   fontSize: 14.sp,
                   height: 0.9.w,
-                  fontWeight: getTitleFontWeight(context),
-                  fontFamily: getTitleFamilyName(context),
+                  fontWeight: FontWeight.w900
                 ),
               ),
             ),
