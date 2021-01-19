@@ -187,7 +187,7 @@ class MainLineShowHelper {
     if (true && (customPass == 7 || customPass == 8)) {
       count++;
       spUtil.putInt(SharedPreferencesKeys.showLikeTip, count);
-      model.showGoodAndBadTip();
+      model.showGoodTip();
       umengEvent(name: 'show_like_tip');
     }
   }

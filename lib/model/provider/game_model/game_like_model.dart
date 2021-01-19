@@ -18,15 +18,20 @@ class GameLikeModel with ChangeNotifier {
 
   bool get isClick => _isClick;
 
-  bool _showTip = false;
+  bool _goodTip = false;
 
-  bool get showTip => _showTip;
+  bool get goodTip => _goodTip;
+
+  bool _badTip = false;
+
+  bool get badTip => _badTip;
 
   Timer _timer;
 
   Future<void> hasLike(String umTag) async {
     _isClick = false;
-    _showTip = false;
+    _goodTip = false;
+    _badTip = false;
 
     if (await AdjustHelper.onlyOnceSp('like_$umTag')) {
       _isVisible = false;
@@ -58,17 +63,29 @@ class GameLikeModel with ChangeNotifier {
   }
 
   ///显示冒泡提示
-  void showGoodAndBadTip() {
+  void showGoodTip() {
     _timer = Timer(500.milliseconds, () {
-      _showTip = true;
+      _goodTip = true;
       notifyListeners();
-
-      _timer?.cancel();
-      _timer = null;
-      _timer = Timer(3.seconds, () {
-        _showTip = false;
-        notifyListeners();
+      Future.delayed(Duration(milliseconds: 750), () {
+        showBadTip();
       });
+    });
+  }
+
+  void showBadTip() {
+    _badTip = true;
+    notifyListeners();
+    hideGoodAndBadTip();
+  }
+
+  void hideGoodAndBadTip() {
+    _timer?.cancel();
+    _timer = null;
+    _timer = Timer(3.seconds, () {
+      _goodTip = false;
+      _badTip = false;
+      notifyListeners();
     });
   }
 

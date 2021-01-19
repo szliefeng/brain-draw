@@ -88,7 +88,7 @@ class _GoodTip extends StatelessWidget {
               )
             : SizedBox.shrink(),
       ),
-      selector: (_, model) => model.showTip,
+      selector: (_, model) => model.goodTip,
     );
   }
 }
@@ -118,7 +118,7 @@ class _BadTip extends StatelessWidget {
               )
             : SizedBox.shrink(),
       ),
-      selector: (_, model) => model.showTip,
+      selector: (_, model) => model.badTip,
     );
   }
 }
