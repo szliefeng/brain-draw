@@ -226,7 +226,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["balance beam","line"],"balance_beam","assets/animations/balance_beam_normal.png",RectScope(58, 96, 246, 246),"assets/answers/balance_beam.png",Color(0xffBA4545),isDrawPointDown: false,tfThreshold: 0.15, answerRectScope: RectScope(58, 170, 243, 49)),
   EraseBean("erase_bucket", "assets/erase/bucket_normal.png", 'assets/erase/bucket_mask.png'),
   EraseBean("erase_num_4", "assets/erase/num_4_normal.png", 'assets/erase/num_4_mask.png'),
-  EraseBean("erase_glass", "assets/erase/glass_normal.png", 'assets/erase/glass_mask.png'),
+  // EraseBean("erase_glass", "assets/erase/glass_normal.png", 'assets/erase/glass_mask.png'),
   // EraseBean("erase_leaves", "assets/erase/leaves_normal.png", 'assets/erase/leaves_mask.png'),
   // EraseBean("erase_stone", "assets/erase/stone_normal.png", 'assets/erase/stone_mask.png'),
   // EraseBean("erase_water", "assets/erase/water_normal.png", 'assets/erase/water_mask.png'),
