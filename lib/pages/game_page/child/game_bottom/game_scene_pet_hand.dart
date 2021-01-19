@@ -1,3 +1,4 @@
+import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
@@ -55,6 +56,7 @@ class _GameScenePetHandState extends State<GameScenePetHand> {
             } else if (model.status == SwitchSceneStatus.eraseToDraw) {
               model.showErase = true;
               model.startShowTip();
+              Provider.of<GameLevelTitleModel>(context, listen: false).resetHideLevelTitle();
             }
           } else if (status == AnimationStatus.dismissed) {
             model.endPetHandAnim();

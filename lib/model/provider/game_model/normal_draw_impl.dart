@@ -78,7 +78,6 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
   @override
   void answerCorrect() async {
     if (model.multiModeHelper.addSchedule(this)) return;
-    model.multiModeHelper.initData(false);
 
     paintBoardModel.lock = true;
     hintCount = hintCountConfig;
@@ -118,6 +117,7 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
   @override
   void nextLevel() async {
     super.nextLevel();
+    model.multiModeHelper.initData(false);
     await showInterstitial(context, '下一个关卡');
 
     level++;

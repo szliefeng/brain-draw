@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 const double strokeWidth = 24;
 
 class ErasePainterModel with ChangeNotifier {
+  static final GlobalKey paintKey = GlobalKey();
+
   Path _path = Path();
 
   Path get path => _path;

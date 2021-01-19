@@ -1,7 +1,9 @@
 import 'dart:ui' as ui;
 
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_pen_model.dart';
+import 'package:bestBrain/pages/erase_page/erase_hook.dart';
 import 'package:bestBrain/pages/erase_page/erase_identify_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
 import 'package:bestBrain/utils/image_util.dart';
@@ -9,7 +11,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
-
 
 class EraseSelector extends StatelessWidget {
   @override
@@ -63,6 +64,7 @@ class _ErasePaintState extends State<ErasePaint> {
       builder: (context, snap) => Visibility(
         visible: snap.data != null,
         child: Stack(
+          key: ErasePainterModel.paintKey,
           fit: StackFit.expand,
           children: [
             Listener(
@@ -78,7 +80,7 @@ class _ErasePaintState extends State<ErasePaint> {
               onPointerMove: (event) {
                 model.onPointMove(event);
                 if (!_gameModel.baseGame.isCorrect) {
-                _penModel.logic.updateOffset(event.localPosition);
+                  _penModel.logic.updateOffset(event.localPosition);
                 }
               },
               onPointerUp: (event) async {
@@ -101,11 +103,11 @@ class _ErasePaintState extends State<ErasePaint> {
                 builder: (_, isShowTip, child) {
                   final child = RepaintBoundary(
                     child: Selector<GameModel, bool>(
-                      builder: (_, isCorrect, child) => CustomPaint(
+                      builder: (_, showMask, child) => CustomPaint(
                         painter:
-                            _ErasePainter(image: snap.data, drawRect: _drawRect, model: model, isCorrect: isCorrect),
+                            _ErasePainter(image: snap.data, drawRect: _drawRect, model: model, isCorrect: showMask),
                       ),
-                      selector: (_, model) => model.eraseDrawImpl().isCorrect,
+                      selector: (_, model) => model.eraseDrawImpl()?.showMask,
                     ),
                   );
 
@@ -118,6 +120,14 @@ class _ErasePaintState extends State<ErasePaint> {
                 selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
               ),
             ),
+            Selector<GameModel, RectScope>(
+              builder: (_, rect, child) => Positioned(
+                left: rect?.left ?? 0,
+                top: rect?.top ?? 0,
+                child: EraseHook(),
+              ),
+              selector: (_, model) => model.eraseBean.hookScope,
+            )
           ],
         ),
       ),
@@ -191,7 +201,7 @@ class _ErasePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.saveLayer(null, Paint());
 
-    if (image != null && drawRect != null && !isCorrect) {
+    if (image != null && drawRect != null && isCorrect) {
       final left = (size.width - drawRect.width) / 2;
       canvas.drawImageRect(image, Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
           Rect.fromLTWH(left, drawRect.top, drawRect.width, drawRect.height), _imagePaint);

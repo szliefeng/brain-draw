@@ -25,6 +25,7 @@ import 'package:bestBrain/utils/time_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
+import 'package:simple_animations/simple_animations.dart';
 
 class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
   PetModel petModel;
@@ -40,6 +41,8 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
   EraseBean get eraseBean => baseBean as EraseBean;
 
   int hintRecordCount = 0;
+
+  bool showMask = true;
 
   @override
   void initContext(BuildContext context) {
@@ -71,6 +74,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
 
     isNewLevel = level >= custom;
     umentTag = eraseBean.umentTag;
+    showMask = true;
     model.refresh();
     
     //事件
@@ -149,9 +153,14 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
 
   @override
   void answerCorrect() async {
+    if (model.multiModeHelper.isMultiMode) {
+      showMask = false;
+      model.refresh();
+      model.switchModel.showHook();
+    }
     if (model.multiModeHelper.addSchedule(this)) return;
-    model.multiModeHelper.initData(false);
 
+    showMask = false;
     gameStatus = GameStatus.correct;
     gameLevelTitleModel.clearLevelTitle();
     model.refresh();
@@ -165,6 +174,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
   @override
   void nextLevel() async {
     super.nextLevel();
+    model.multiModeHelper.initData(false);
     await showInterstitial(context, '下一个关卡');
 
     level++;

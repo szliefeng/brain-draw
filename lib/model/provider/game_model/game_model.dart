@@ -142,4 +142,10 @@ class GameModel with ChangeNotifier {
   void refresh() {
     notifyListeners();
   }
+
+  @override
+  void dispose() {
+    multiModeHelper.dispose();
+    super.dispose();
+  }
 }

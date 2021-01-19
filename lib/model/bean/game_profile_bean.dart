@@ -16,9 +16,11 @@ class EraseBean extends BaseGameBean {
 
   final String maskImage;
 
+  RectScope hookScope;
+
   List<List<int>> originPixes;
 
-  EraseBean(this.umentTag, this.animationEffect, this.maskImage) : super(umentTag);
+  EraseBean(this.umentTag, this.animationEffect, this.maskImage, {this.hookScope}) : super(umentTag);
 }
 
 ///游戏配置文件
@@ -231,8 +233,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // EraseBean("erase_stone", "assets/erase/stone_normal.png", 'assets/erase/stone_mask.png'),
   // EraseBean("erase_water", "assets/erase/water_normal.png", 'assets/erase/water_mask.png'),
   GameMultiModeBean('erase_thief', [
-    EraseBean("erase_ladder", "assets/erase/ladder_normal.png", 'assets/erase/ladder_mask.png'),
-    GameProfileBean(["ambulance"],"ambulance","assets/animations/ambulance_normal.png",RectScope(47, 102, 255, 255),"assets/answers/balloon.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
+    EraseBean("erase_ladder", "assets/erase/erase_thief.flr", 'assets/erase/ladder_mask.png', hookScope: RectScope(84, 105, 57, 57)),
+    GameProfileBean(["ambulance"],"ambulance","assets/erase/erase_thief.flr",RectScope(47, 102, 255, 255),"assets/answers/balloon.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
   ]),
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52)),
   GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true, answerRectScope: RectScope(59, 323, 110, 94)),

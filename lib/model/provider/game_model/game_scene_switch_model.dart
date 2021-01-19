@@ -17,6 +17,10 @@ class GameSceneSwitchModel with ChangeNotifier {
 
   CustomAnimationControl control = CustomAnimationControl.STOP;
 
+  bool showHookAnim;
+
+  Timer _hookTimer;
+
   ///是否显示clear
   bool _showErase;
 
@@ -35,7 +39,6 @@ class GameSceneSwitchModel with ChangeNotifier {
   Timer _timer;
 
   void initSwitchAnim(SwitchSceneStatus status) {
-    debugPrint('initSwitchAnim');
     this.status = status;
     if (status == SwitchSceneStatus.drawToErase) {
       _showPetHandAnim = true;
@@ -49,6 +52,7 @@ class GameSceneSwitchModel with ChangeNotifier {
 
   void reset() {
     this.status = SwitchSceneStatus.none;
+    this.showHookAnim = null;
   }
 
   void startPetHandAnim() {
@@ -71,7 +75,6 @@ class GameSceneSwitchModel with ChangeNotifier {
   }
 
   void startShowTip() {
-    debugPrint('startShowTip');
     showEraseTip = true;
     notifyListeners();
     _timer = Timer(3.seconds, () {
@@ -84,9 +87,19 @@ class GameSceneSwitchModel with ChangeNotifier {
     notifyListeners();
   }
 
+  void showHook() {
+    showHookAnim = true;
+    notifyListeners();
+    _hookTimer = Timer(1000.milliseconds, () {
+      showHookAnim = false;
+      notifyListeners();
+    });
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
+    _hookTimer?.cancel();
     super.dispose();
   }
 

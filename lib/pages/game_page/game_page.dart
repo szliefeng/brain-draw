@@ -4,7 +4,6 @@ import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/pages/game_page/child/game_bottom/game_draw_bottom.dart';
 import 'package:bestBrain/pages/game_page/child/game_bottom/game_erase_switch_tip.dart';
 import 'package:bestBrain/pages/game_page/child/game_bottom/game_scene_pet_hand.dart';
 import 'package:bestBrain/pages/game_page/child/game_hand.dart';
@@ -18,7 +17,6 @@ import 'package:bestBrain/pages/game_page/child/game_more_than_people_widget.dar
 import 'package:bestBrain/pages/game_page/game_paint_board.dart';
 import 'package:bestBrain/pages/game_page/child/game_reward_label_widget.dart';
 import 'package:bestBrain/pages/game_page/child/game_top_bar_widget.dart';
-import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/game_pen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -26,17 +24,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
-import 'package:simple_animations/simple_animations.dart';
 import 'package:bestBrain/widgets/game_top_cartoon.dart';
 
 import '../../model/provider/game_model/game_model.dart';
 import 'child/game_main_container.dart';
 import 'child/game_draw_tip_widget.dart';
-import 'game_hint_change_widget.dart';
 import 'child/game_top_tip.dart';
 import 'child/game_timing_time_widget.dart';
 import 'package:flutter_screenutil/size_extension.dart';
-import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class GamePage extends StatefulWidget {
   @override
@@ -159,7 +154,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
             left: 48.w - ((ScreenUtil().screenWidth / 2) * 0.4 - 39.w),
             bottom: - (15.0.w + (bottomAdHeight)),
             child: GameScenePetSelector(),
-          )
+          ),
         ],
       ),
     );

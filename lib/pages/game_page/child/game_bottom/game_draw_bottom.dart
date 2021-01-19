@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -63,6 +64,7 @@ class _AnimBottom extends StatelessWidget {
                   model.endHintAnim();
                 } else if (status == AnimationStatus.completed && model.status == SwitchSceneStatus.drawToErase){
                   model.startShowTip();
+                  Provider.of<GameLevelTitleModel>(context, listen: false).resetHideLevelTitle();
                 }
               },
               builder: (_, child, value) => Align(alignment: value, child: child),

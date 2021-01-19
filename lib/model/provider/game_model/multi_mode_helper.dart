@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/provider/game_model/erase_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/switch_mode_interface.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:supercharged/supercharged.dart';
 
 class MultiModeHelper {
   ///是否是多种模式混合
@@ -11,6 +14,8 @@ class MultiModeHelper {
   ///进度条
   int _schedule = 0;
 
+  int get schedule => _schedule;
+
   ///多模式Bean
   GameMultiModeBean gameMultiBean;
 
@@ -18,14 +23,24 @@ class MultiModeHelper {
 
   BaseGameBean get baseBean => gameMultiBean.list[_schedule];
 
+  Timer _timer;
+
   bool addSchedule(SwitchModeInterface modeImpl) {
     if (!_isMultiMode || isPassAll) {
       return false;
     }
-
-    _schedule ++;
-    final bean = gameMultiBean.list[_schedule];
-    modeImpl.switchMode(bean);
+    if (modeImpl is EraseDrawImpl) {
+      _timer = Timer(1700.milliseconds, () {
+        _schedule ++;
+        final bean = gameMultiBean.list[_schedule];
+        modeImpl.switchMode(bean);
+      });
+    } else {
+      _schedule ++;
+      final bean = gameMultiBean.list[_schedule];
+      modeImpl.switchMode(bean);
+    }
+    
     return true;
   }
   
@@ -39,5 +54,9 @@ class MultiModeHelper {
       _schedule = 0;
       _isMultiMode = false;
     }
+  }
+
+  void dispose() {
+    _timer?.cancel();
   }
 }

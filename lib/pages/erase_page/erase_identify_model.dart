@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
+import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:flutter/material.dart';
 
@@ -81,6 +82,12 @@ class EraseIdentifyModel with ChangeNotifier {
     var size = GameModel.gameEffectKey.currentContext.size;
     var resize = img.copyResize(image, width: size.width.toInt(), height: size.height.toInt());
     _gameModel.eraseBean.originPixes = await ImageUtils.getPixes(resize);
+
+    if (_gameModel.eraseBean.hookScope != null) {
+      final conversionRect = GameHelper.conversionRect(_gameModel.eraseBean.hookScope, size);
+      _gameModel.eraseBean.hookScope = GameHelper.standardPosition(GameModel.gameEffectKey, ErasePainterModel.paintKey, conversionRect);
+      debugPrint('hookScope --> ${_gameModel.eraseBean.hookScope.toString()}');
+    }
   }
 
   ///获取比例
