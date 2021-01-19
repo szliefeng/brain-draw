@@ -25,11 +25,11 @@ class MultiModeHelper {
 
   Timer _timer;
 
-  bool addSchedule(SwitchModeInterface modeImpl) {
+  bool addSchedule(SwitchModeInterface modeImpl, {bool isDelay = false}) {
     if (!_isMultiMode || isPassAll) {
       return false;
     }
-    if (modeImpl is EraseDrawImpl) {
+    if (isDelay) {
       _timer = Timer(1700.milliseconds, () {
         _schedule ++;
         final bean = gameMultiBean.list[_schedule];

@@ -158,7 +158,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
       model.refresh();
       model.switchModel.showHook();
     }
-    if (model.multiModeHelper.addSchedule(this)) return;
+    if (model.multiModeHelper.addSchedule(this, isDelay: true)) return;
 
     showMask = false;
     gameStatus = GameStatus.correct;
