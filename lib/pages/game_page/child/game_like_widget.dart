@@ -37,6 +37,7 @@ class GameLikeWidget extends StatelessWidget {
               ),
               Positioned(
                 top: 0,
+                right: 0,
                 child: Transform.translate(
                   offset: Offset(0.0, -30.w),
                   child: _Tip(),

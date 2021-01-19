@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -34,6 +36,8 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   double textLength = 0.0;
 
+  Timer _timer;
+
   GameDrawAnswerModel() {
     _rangeBoxPaint = Paint()
       ..isAntiAlias = true
@@ -59,7 +63,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
     tipAnswerImage?.dispose();
     tipAnswerImage = null;
     //加载答案
-    Future.delayed(250.milliseconds, (){
+    _timer = Timer(250.milliseconds, () {
       _loadTipAnswer(gameProfileBean);
     });
   }
@@ -154,5 +158,11 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   void refresh() {
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 }
