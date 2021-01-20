@@ -37,7 +37,7 @@ class LocalNotificationsUtils {
       if (payload != null) {
         debugPrint('notification payload: $payload');
       }
-      await PageConfig.instance.startHomePage(context);
+      PageConfig.instance.popToHome(context);
       showPetFamilyTaskDialog(context);
       return;
     });

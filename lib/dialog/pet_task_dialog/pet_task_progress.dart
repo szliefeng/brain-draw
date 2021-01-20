@@ -36,8 +36,7 @@ class _ProgressTimeState extends State<ProgressTime> {
   @override
   void initState() {
     super.initState();
-    // final totalTime = int.tryParse(widget.db.intervalTime);
-    final totalTime = 10 * 1000;
+    final totalTime = int.tryParse(widget.db.intervalTime);
     _endTime = int.tryParse(widget.db.time) + totalTime;
     final now = DateTime.now().millisecondsSinceEpoch;
     _unitProgress = (1.0 / totalTime) * 1000;
