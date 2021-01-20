@@ -1,4 +1,6 @@
+import 'package:bestBrain/dialog/pet_task_dialog/pet_task_model.dart';
 import 'package:bestBrain/model/bean/people_svg_path.dart';
+import 'package:bestBrain/model/db/provider/pet_task_db_provider.dart';
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/provider/brush_list_model.dart';
@@ -71,6 +73,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => SettingsToolModel()),
         ChangeNotifierProvider(create: (_) => LockModeModel()),
         ChangeNotifierProvider(create: (context) => PetRewardedLevelModel(context)),
+        ChangeNotifierProvider(create: (context) => PetTaskModel(context)),
       ],
       child: child,
     );

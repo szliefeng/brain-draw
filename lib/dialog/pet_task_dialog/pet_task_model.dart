@@ -45,6 +45,7 @@ class PetTaskModel with ChangeNotifier {
     _db = PetTaskDbProvider();
 
     await _initDb(_taskList);
+    await _startCountdownNotice();
   }
 
   Future _initDb(List<PetTaskBean> taskList) async {
@@ -54,6 +55,7 @@ class PetTaskModel with ChangeNotifier {
       for (var task in taskList) {
         await _db.addTaskRecord(task.taskName, 0, task.type, "", 0, task.time.inMilliseconds.toString());
       }
+      sp.putBool('init_pet_task', true);
     }
     await _updateList();
   }
@@ -70,12 +72,14 @@ class PetTaskModel with ChangeNotifier {
     var nowData = DateTime.now().millisecondsSinceEpoch;
     await _db.addTaskRecord(bean.taskName, 0, bean.type, nowData.toString(), 1, intervalTime.toString());
     await _updateList();
+    await _startCountdownNotice();
   }
 
   ///结束一个任务
   Future endTask(PetTaskDbProvider bean) async {
     await _db.addTaskRecord(bean.taskName, 1, bean.type, "", 0, "");
     await _updateList();
+    await _startCountdownNotice();
   }
 
   PetTaskBean getPetTaskBean(String taskName) {
@@ -103,6 +107,23 @@ class PetTaskModel with ChangeNotifier {
         break;
       default:
         return 1.hours.inMilliseconds;
+    }
+  }
+
+  ///开始倒计时通知
+  Future _startCountdownNotice() async {
+    //开始前取消所有的通知
+
+    var list = await _db.queryTaskList();
+    var nowData = DateTime.now().millisecondsSinceEpoch;
+    for (var bean in list) {
+      if (bean.status == 1) {
+        //表示当前正在倒计时
+        final endTime = int.tryParse(bean.time) + int.tryParse(bean.intervalTime);
+        if (endTime - nowData > 0) {
+          //表示倒计时未结束，此时倒计时创建通知。
+        }
+      }
     }
   }
 }

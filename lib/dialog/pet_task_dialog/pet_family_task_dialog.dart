@@ -12,12 +12,9 @@ Future showPetFamilyTaskDialog(BuildContext context) async {
   return await showScaleReboundDialog(
     routeName: "dialog_pet_family_task",
     context: context,
-    builder: (context) => ChangeNotifierProvider(
-      create: (_) => PetTaskModel(context),
-      builder: (_, child) => WillPopScope(
+    builder: (context) => WillPopScope(
         child: _PetFamilyTask(),
-        onWillPop: () async => true,
-      ),
+        onWillPop: () async => false,
     ),
   );
 }

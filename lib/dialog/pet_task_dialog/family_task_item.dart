@@ -1,4 +1,5 @@
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_button.dart';
+import 'package:bestBrain/dialog/pet_task_dialog/pet_task_double_receive.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_model.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_progress.dart';
 import 'package:bestBrain/model/bean/pet_task_bean.dart';
@@ -38,12 +39,13 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
       children: [
         Image.asset(R.assetsImagesIcGameCoin, width: 20.w, height: 20.w),
         SizedBox(width: 3.w),
-        StrokeTextWidget(
-          text: '+${widget.bean.rewardCoin}',
-          secondColor: Color(0xffFFCB20),
-          strokeWidth: 2.w,
-          fontWeight: FontWeight.w900,
-          fontFamily: '',
+        Text(
+          '+${widget.bean.rewardCoin}',
+          style: TextStyle(
+            fontWeight: FontWeight.w900,
+            fontSize: 20.sp,
+            color: Colors.black
+          ),
         )
       ],
     );
@@ -93,10 +95,14 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
                     width: 134.w,
                     height: 17.w,
                     db: widget.db,
-                    onEnd: () {
-                      setState(() {
+                    onEnd: (isRefresh) {
+                      if (isRefresh && mounted) {
+                        setState(() {
+                          _onEnd = true;
+                        });
+                      } else {
                         _onEnd = true;
-                      });
+                      }
                     },
                   )),
               Positioned(top: 6.w, right: 10.w, child: coinRow),
@@ -111,7 +117,9 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
                     bg: _onEnd ? Color(0xff8AD850) : Color(0xffD6D6D6),
                     onTap: () {
                       if (_onEnd) {
-                        model.endTask(widget.db);
+                        Navigator.of(context).pop();
+                        showPetTaskDoubleReceiveDialog(context, light: widget.bean.rewardLight,
+                            coin: widget.bean.rewardCoin, taskName: widget.bean.taskName, db: widget.db);
                       }
                     },
                   )),

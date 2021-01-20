@@ -376,12 +376,14 @@ flutter:
     - assets/images/home_ad_tag.png
     - assets/images/game_area_on_pic.png
     - assets/images/like_bad_tip_bg.png
+    - assets/images/pet_task_receive_tip_bg.png
     - assets/images/christmas_guide_go_now_bg.png
     - assets/images/again_play_bg.png
     - assets/images/ic_home_tutorial_text_left_bg.png
     - assets/images/game_need_guess_tip.png
     - assets/images/setting_bg.png
     - assets/images/time_up_bg.png
+    - assets/images/pet_task_receive_image.png
     - assets/images/pet_egg.png
     - assets/images/ic_light_reward.png
     - assets/images/pet_challenge_up_level.png

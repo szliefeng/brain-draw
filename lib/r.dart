@@ -521,6 +521,8 @@ class R {
   static final String assetsImagesGameAreaOnPic = 'assets/images/game_area_on_pic.png';
   /// ![](http://127.0.0.1:1060/assets/images/like_bad_tip_bg.png)
   static final String assetsImagesLikeBadTipBg = 'assets/images/like_bad_tip_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_task_receive_tip_bg.png)
+  static final String assetsImagesPetTaskReceiveTipBg = 'assets/images/pet_task_receive_tip_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/christmas_guide_go_now_bg.png)
   static final String assetsImagesChristmasGuideGoNowBg = 'assets/images/christmas_guide_go_now_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/again_play_bg.png)
@@ -533,6 +535,8 @@ class R {
   static final String assetsImagesSettingBg = 'assets/images/setting_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/time_up_bg.png)
   static final String assetsImagesTimeUpBg = 'assets/images/time_up_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_task_receive_image.png)
+  static final String assetsImagesPetTaskReceiveImage = 'assets/images/pet_task_receive_image.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_egg.png)
   static final String assetsImagesPetEgg = 'assets/images/pet_egg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_light_reward.png)
