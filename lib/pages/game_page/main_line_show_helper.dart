@@ -4,7 +4,6 @@ import 'package:bestBrain/dialog/reward_light_dialog/reward_light_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
-import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
@@ -41,6 +40,7 @@ class MainLineShowHelper {
         }
         showAnswerAreaTip(context, model);
       });
+      showNeedGuess(context, model);
     }
 
     level1TrackEvent(level);
@@ -132,12 +132,19 @@ class MainLineShowHelper {
 
   static void showDefaultReward(BuildContext context, GameModel model) async {
     var num = model.baseGame.remoteConfigModel.defaultsRewardedNum;
-    if (model.customsPass == 5 && num != 0 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
+    if (model.customsPass == 2 && num != 0 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
       showRewardLightDialog(context, count: num, isHideBag: true, onNext: () {
-        model.baseGame.gameHelpModel.showNeedGuess();
+        model.baseGame.gameLevelTitleModel.resetHideLevelTitle();
       });
       BuriedPointUtils.instance.gtGetItem("默认的道具奖励", num, Provider.of<PlayerModel>(context, listen: false).light);
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showDefaultReward);
+    }
+  }
+
+  static void showNeedGuess(BuildContext context, GameModel model) async {
+    if (model.customsPass == 5 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showNeedGuessDialog)) {
+      model.baseGame.gameHelpModel.showNeedGuess();
+      AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showNeedGuessDialog);
     }
   }
 
