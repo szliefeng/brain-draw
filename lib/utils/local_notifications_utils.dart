@@ -1,0 +1,68 @@
+import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/dialog/pet_task_dialog/pet_family_task_dialog.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_native_timezone/flutter_native_timezone.dart';
+import 'package:timezone/data/latest.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
+
+class LocalNotificationsUtils {
+  static LocalNotificationsUtils get instance => _getInstance();
+
+  static LocalNotificationsUtils _instance;
+
+  static LocalNotificationsUtils _getInstance() {
+    if (_instance == null) {
+      _instance = LocalNotificationsUtils._();
+    }
+    return _instance;
+  }
+
+  LocalNotificationsUtils._();
+
+  AndroidInitializationSettings _initializationSettingsAndroid;
+  IOSInitializationSettings _initializationSettingsIOS;
+  InitializationSettings _initializationSettings;
+  FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
+
+  Future initNotifications(BuildContext context) async {
+    await _configureLocalTimeZone();
+
+    _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+    _initializationSettingsAndroid = AndroidInitializationSettings('app_icon');
+    _initializationSettings = InitializationSettings(android: _initializationSettingsAndroid);
+    _flutterLocalNotificationsPlugin.initialize(_initializationSettings, onSelectNotification: (payload) async {
+      if (payload != null) {
+        debugPrint('notification payload: $payload');
+      }
+      await PageConfig.instance.startHomePage(context);
+      showPetFamilyTaskDialog(context);
+      return;
+    });
+  }
+
+  Future<void> _configureLocalTimeZone() async {
+    tz.initializeTimeZones();
+    final String timeZoneName = await FlutterNativeTimezone.getLocalTimezone();
+    tz.setLocalLocation(tz.getLocation(timeZoneName));
+  }
+
+  Future<void> showZonedScheduleNotification(int id, int time, BuildContext context) async {
+    await _flutterLocalNotificationsPlugin.zonedSchedule(
+        id,
+        '鸭鸭任务完成',
+        '快去看看吧！',
+        tz.TZDateTime.now(tz.local).add(Duration(seconds: (time/1000).ceil())),
+        const NotificationDetails(android: AndroidNotificationDetails('Brain_draw_id', 'Brain draw', 'Best brain game')),
+        androidAllowWhileIdle: true,
+        uiLocalNotificationDateInterpretation:
+        UILocalNotificationDateInterpretation.absoluteTime);
+  }
+
+  Future<void> cancelAllNotifications() async {
+    await _flutterLocalNotificationsPlugin.cancelAll();
+  }
+
+}

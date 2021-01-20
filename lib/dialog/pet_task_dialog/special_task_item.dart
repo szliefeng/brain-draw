@@ -25,6 +25,14 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
   bool _onEnd = false;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      setState(() {});
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     debugPrint('bean : ${widget.bean.toString()} db: ${widget.db.toString()}');
     final model = Provider.of<PetTaskModel>(context, listen: false);

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/model/bean/pet_task_bean.dart';
 import 'package:bestBrain/model/db/provider/pet_task_db_provider.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/utils/local_notifications_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:supercharged/supercharged.dart';
@@ -21,6 +22,8 @@ class PetTaskModel with ChangeNotifier {
   BuildContext _context;
 
   List<PetTaskBean> _taskList;
+
+  int _notfiId = 0;
 
   PetTaskModel(BuildContext context) {
     this._context = context;
@@ -43,6 +46,7 @@ class PetTaskModel with ChangeNotifier {
       PetTaskBean(taskName: "tour", taskTitle: "Organize duck tour", taskImage: "assets/images/task_tour.png", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 15, type: 2),
     ];
     _db = PetTaskDbProvider();
+    await LocalNotificationsUtils.instance.initNotifications(_context);
 
     await _initDb(_taskList);
     await _startCountdownNotice();
@@ -55,7 +59,7 @@ class PetTaskModel with ChangeNotifier {
       for (var task in taskList) {
         await _db.addTaskRecord(task.taskName, 0, task.type, "", 0, task.time.inMilliseconds.toString());
       }
-      sp.putBool('init_pet_task', true);
+      // sp.putBool('init_pet_task', true);
     }
     await _updateList();
   }
@@ -113,6 +117,7 @@ class PetTaskModel with ChangeNotifier {
   ///开始倒计时通知
   Future _startCountdownNotice() async {
     //开始前取消所有的通知
+    await LocalNotificationsUtils.instance.cancelAllNotifications();
 
     var list = await _db.queryTaskList();
     var nowData = DateTime.now().millisecondsSinceEpoch;
@@ -120,8 +125,13 @@ class PetTaskModel with ChangeNotifier {
       if (bean.status == 1) {
         //表示当前正在倒计时
         final endTime = int.tryParse(bean.time) + int.tryParse(bean.intervalTime);
-        if (endTime - nowData > 0) {
+        final difference = endTime - nowData;
+        debugPrint('difference: $difference');
+        if (difference > 0) {
           //表示倒计时未结束，此时倒计时创建通知。
+          debugPrint('show');
+          LocalNotificationsUtils.instance.showZonedScheduleNotification(_notfiId, 5000, _context);
+          _notfiId ++;
         }
       }
     }

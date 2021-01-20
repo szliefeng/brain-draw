@@ -26,6 +26,14 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
   bool _onEnd = false;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      setState(() {});
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     debugPrint('bean : ${widget.bean.toString()} db: ${widget.db.toString()}');
     final model = Provider.of<PetTaskModel>(context, listen: false);
@@ -131,7 +139,7 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
     }
     return Container(
         width: 293.w,
-        height: 66.w,
+        height: 68.w,
         margin: EdgeInsets.symmetric(vertical: 5.w, horizontal: 19.w),
         decoration: BoxDecoration(
           color: Colors.white,
