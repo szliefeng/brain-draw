@@ -5,16 +5,22 @@ import 'package:bestBrain/model/db/provider/pet_task_db_provider.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:supercharged/supercharged.dart';
 
 class PetTaskModel with ChangeNotifier {
-
   List<PetTaskDbProvider> _familyTask;
 
+  List<PetTaskDbProvider> get familyTask => _familyTask;
+
   List<PetTaskDbProvider> _specialTask;
+
+  List<PetTaskDbProvider> get specialTask => _specialTask;
 
   PetTaskDbProvider _db;
 
   BuildContext _context;
+
+  List<PetTaskBean> _taskList;
 
   PetTaskModel(BuildContext context) {
     this._context = context;
@@ -22,7 +28,7 @@ class PetTaskModel with ChangeNotifier {
   }
 
   void _initData() async {
-    final taskList = [
+    _taskList = [
       PetTaskBean(taskName: "clean", taskTitle: "Clean up", taskImage: "assets/images/task_clean.png", time: Duration(hours: 2), rewardCoin: 10, type: 1),
       PetTaskBean(taskName: "pack_clothes", taskTitle: "Pack clothes", taskImage: "assets/images/task_clothes.png", time: Duration(minutes: 30), rewardCoin: 5, type: 1),
       PetTaskBean(taskName: "bathtub", taskTitle: "Clean the bathtub", taskImage: "assets/images/task_bathtub.png", time: Duration(hours: 1), rewardCoin: 10, type: 1),
@@ -30,16 +36,15 @@ class PetTaskModel with ChangeNotifier {
       PetTaskBean(taskName: "toilet", taskTitle: "Wash the toilet", taskImage: "assets/images/task_toilet.png", time: Duration(hours: 6), rewardCoin: 10, type: 1),
       PetTaskBean(taskName: "buy_broom", taskTitle: "Buy broom", taskImage: "assets/images/task_buy_broom.png", time: Duration(hours: 8), rewardCoin: 10, type: 1),
 
-      PetTaskBean(taskName: "learn", taskTitle: "Guide the duckling to learn", taskImage: "assets/image/task_learn", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 15, type: 2),
-      PetTaskBean(taskName: "exercise", taskTitle: "Guide the duckling exercise", taskImage: "assets/image/task_exercise", time: Duration(hours: 10), rewardLight: 1, rewardCoin: 10, type: 2),
-      PetTaskBean(taskName: "games", taskTitle: "Organize Duck Games", taskImage: "assets/image/task_games", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 20, type: 2),
-      PetTaskBean(taskName: "dinner", taskTitle: "Organize a duck dinner", taskImage: "assets/image/task_dinner", time: Duration(hours: 10), rewardLight: 1, rewardCoin: 10, type: 2),
-      PetTaskBean(taskName: "tour", taskTitle: "Organize duck tour", taskImage: "assets/image/task_tour", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 15, type: 2),
+      PetTaskBean(taskName: "learn", taskTitle: "Guide the duckling to learn", taskImage: "assets/images/task_learn.png", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 15, type: 2),
+      PetTaskBean(taskName: "exercise", taskTitle: "Guide the duckling exercise", taskImage: "assets/images/task_exercise.png", time: Duration(hours: 10), rewardLight: 1, rewardCoin: 10, type: 2),
+      PetTaskBean(taskName: "games", taskTitle: "Organize Duck Games", taskImage: "assets/images/task_games.png", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 20, type: 2),
+      PetTaskBean(taskName: "dinner", taskTitle: "Organize a duck dinner", taskImage: "assets/images/task_dinner.png", time: Duration(hours: 10), rewardLight: 1, rewardCoin: 10, type: 2),
+      PetTaskBean(taskName: "tour", taskTitle: "Organize duck tour", taskImage: "assets/images/task_tour.png", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 15, type: 2),
     ];
     _db = PetTaskDbProvider();
 
-    await _initDb(taskList);
-
+    await _initDb(_taskList);
   }
 
   Future _initDb(List<PetTaskBean> taskList) async {
@@ -47,22 +52,57 @@ class PetTaskModel with ChangeNotifier {
     var isInit = sp.getBool('init_pet_task') ?? false;
     if (!isInit) {
       for (var task in taskList) {
-        await _db.addTaskRecord(task.taskName, 0, task.type, null, 0);
+        await _db.addTaskRecord(task.taskName, 0, task.type, "", 0, task.time.inMilliseconds.toString());
       }
     }
-    final dbList = await _db.queryTaskList();
-    _familyTask = dbList.where((element) => element.type == 1).toList();
-    _specialTask = dbList.where((element) => element.type == 2).toList();
+    await _updateList();
   }
 
   ///开始一个任务
-  void startTask(PetTaskDbProvider bean) {
-    var nowData = DateTime.now().millisecond;
-    _db.addTaskRecord(bean.taskName, 0, bean.type, nowData.toString(), 1);
+  Future startTask(PetTaskDbProvider bean, {int defaultIntervalTime}) async {
+    var intervalTime;
+    if (bean.finishCount == 0) {
+      intervalTime = defaultIntervalTime;
+    } else {
+      intervalTime = _getIntervalTime(bean.finishCount);
+    }
+
+    var nowData = DateTime.now().millisecondsSinceEpoch;
+    await _db.addTaskRecord(bean.taskName, 0, bean.type, nowData.toString(), 1, intervalTime.toString());
+    await _updateList();
   }
 
   ///结束一个任务
-  void endTask(PetTaskDbProvider bean) {
-    _db.addTaskRecord(bean.taskName, 1, bean.type, null, 0);
+  Future endTask(PetTaskDbProvider bean) async {
+    await _db.addTaskRecord(bean.taskName, 1, bean.type, "", 0, "");
+    await _updateList();
+  }
+
+  PetTaskBean getPetTaskBean(String taskName) {
+    return _taskList.firstWhere((element) => element.taskName == taskName, orElse: () => _taskList[0]);
+  }
+
+  ///刷新列表
+  Future _updateList() async {
+    final dbList = await _db.queryTaskList();
+    _familyTask = dbList.where((element) => element.type == 1).take(3).toList();
+    _specialTask = dbList.where((element) => element.type == 2).take(3).toList();
+    notifyListeners();
+  }
+
+  int _getIntervalTime(int finishCount) {
+    switch (finishCount % 3) {
+      case 1:
+        return 30.minutes.inMilliseconds;
+        break;
+      case 2:
+        return 1.hours.inMilliseconds;
+        break;
+      case 0:
+        return 6.hours.inMilliseconds;
+        break;
+      default:
+        return 1.hours.inMilliseconds;
+    }
   }
 }

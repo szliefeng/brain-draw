@@ -330,6 +330,13 @@ packages:
       url: "https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git"
     source: git
     version: "1.0.0"
+  flutter_countdown_timer:
+    dependency: "direct main"
+    description:
+      name: flutter_countdown_timer
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "3.0.0"
   flutter_device_locale:
     dependency: "direct main"
     description:
@@ -376,11 +383,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: eyewind_android_5038_ios_5022_4
-      resolved-ref: "53a0f14ec294829786b87924af53eba198c7ff7e"
+      ref: eyewind_android_5038_ios_5023_1
+      resolved-ref: b3e7a1c8d1e2f4b10706084ebe54d37d2a93c2aa
       url: "https://bitbucket.org/liefeng/flutter_qxplay_plugin.git"
     source: git
-    version: "1.1.2"
+    version: "5038.5023.0"
   flutter_screenutil:
     dependency: "direct main"
     description:

@@ -1,0 +1,166 @@
+import 'package:bestBrain/dialog/pet_task_dialog/pet_task_button.dart';
+import 'package:bestBrain/dialog/pet_task_dialog/pet_task_model.dart';
+import 'package:bestBrain/dialog/pet_task_dialog/pet_task_progress.dart';
+import 'package:bestBrain/model/bean/pet_task_bean.dart';
+import 'package:bestBrain/model/db/provider/pet_task_db_provider.dart';
+import 'package:bestBrain/r.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
+
+class SpecialTaskItem extends StatefulWidget {
+  const SpecialTaskItem({this.bean, this.db});
+
+  final PetTaskBean bean;
+
+  final PetTaskDbProvider db;
+
+  @override
+  _SpecialTaskItemState createState() => _SpecialTaskItemState();
+}
+
+class _SpecialTaskItemState extends State<SpecialTaskItem> {
+  bool _onEnd = false;
+
+  @override
+  Widget build(BuildContext context) {
+    debugPrint('bean : ${widget.bean.toString()} db: ${widget.db.toString()}');
+    final model = Provider.of<PetTaskModel>(context, listen: false);
+
+    final title = Text(
+      widget.bean.taskTitle,
+      style: TextStyle(color: Colors.black, fontSize: 13.sp, fontWeight: FontWeight.bold),
+    );
+
+    final coinRow = Row(
+      children: [
+        Image.asset(R.assetsImagesStoreLightBulb, width: 24.w, height: 24.w),
+        SizedBox(width: 3.w),
+        StrokeTextWidget(
+          text: '+${widget.bean.rewardLight}',
+          secondColor: Color(0xffFFCB20),
+          strokeWidth: 2.w,
+          fontWeight: FontWeight.w900,
+          fontFamily: '',
+        ),
+        SizedBox(width: 10.w),
+        Image.asset(R.assetsImagesIcGameCoin, width: 20.w, height: 20.w),
+        SizedBox(width: 3.w),
+        StrokeTextWidget(
+          text: '+${widget.bean.rewardCoin}',
+          secondColor: Color(0xffFFCB20),
+          strokeWidth: 2.w,
+          fontWeight: FontWeight.w900,
+          fontFamily: '',
+        )
+      ],
+    );
+
+    var child;
+    if (widget.db.status == 0) {
+      child = Stack(
+        children: [
+          Container(
+            height: 73.w,
+            alignment: Alignment.center,
+            child: Row(
+              children: [
+                SizedBox(width: 13.w),
+                Image.asset(widget.bean.taskImage, width: 53.w, height: 53.w),
+                SizedBox(width: 10.w),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    title,
+                    SizedBox(height: 4.w),
+                    coinRow,
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Positioned(
+              right: 13.w,
+              bottom: 12.w,
+              child: TaskButton(
+                width: 66.w,
+                height: 32.w,
+                bg: Color(0xff8AD850),
+                text: 'start',
+                markTag: Image.asset(R.assetsImagesPetTaskDialogWatchVideo, width: 20.w, height: 20.w),
+                onTap: () => model.startTask(widget.db, defaultIntervalTime: widget.bean.time.inMilliseconds),
+              )),
+        ],
+      );
+    } else {
+      child = Stack(
+        children: [
+          Container(
+            height: 73.w,
+            alignment: Alignment.center,
+            child: Row(
+              children: [
+                SizedBox(width: 13.w),
+                Image.asset(widget.bean.taskImage, width: 53.w, height: 53.w),
+                SizedBox(width: 10.w),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: 10.w),
+                    title,
+                    SizedBox(height: 4.w),
+                    ProgressTime(
+                      width: 175.w,
+                      height: 17.w,
+                      db: widget.db,
+                      onEnd: () {
+                        setState(() {
+                          _onEnd = true;
+                        });
+                      },
+                    )
+                  ],
+                ),
+                SizedBox(width: 14.w)
+              ],
+            ),
+          ),
+          Positioned(
+            right: 13.w,
+            bottom: 12.w,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                coinRow,
+                SizedBox(width: 38.w),
+                TaskButton(
+                  width: 66.w,
+                  height: 28.w,
+                  text: 'Receive',
+                  bg: _onEnd ? Color(0xff8AD850) : Color(0xffD6D6D6),
+                  onTap: () {
+                    if (_onEnd) {
+                      model.endTask(widget.db);
+                    }
+                  },
+                )
+              ],
+            ),
+          )
+        ],
+      );
+    }
+    return Container(
+        width: 293.w,
+        height: 102.w,
+        margin: EdgeInsets.symmetric(vertical: 5.w, horizontal: 19.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.all(Radius.circular(15.w)),
+          border: Border.all(color: Colors.black, width: 2.w),
+        ),
+        child: child);
+  }
+}

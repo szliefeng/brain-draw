@@ -1,10 +1,9 @@
+import 'package:bestBrain/dialog/pet_task_dialog/family_task_item.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_model.dart';
+import 'package:bestBrain/dialog/pet_task_dialog/special_task_item.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
-import 'package:bestBrain/model/bean/pet_task_bean.dart';
 import 'package:bestBrain/model/db/provider/pet_task_db_provider.dart';
-import 'package:bestBrain/pages/home_page/child/home_pet_page/child/mark_tag.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
@@ -17,7 +16,7 @@ Future showPetFamilyTaskDialog(BuildContext context) async {
       create: (_) => PetTaskModel(context),
       builder: (_, child) => WillPopScope(
         child: _PetFamilyTask(),
-        onWillPop: () async => false,
+        onWillPop: () async => true,
       ),
     ),
   );
@@ -31,6 +30,8 @@ class _PetFamilyTask extends StatefulWidget {
 class __PetFamilyTaskState extends State<_PetFamilyTask> {
   @override
   Widget build(BuildContext context) {
+    final model = Provider.of<PetTaskModel>(context, listen: false);
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Center(
@@ -44,9 +45,49 @@ class __PetFamilyTaskState extends State<_PetFamilyTask> {
           ),
           child: Stack(
             children: [
+              Padding(
+                padding: EdgeInsets.only(top: 30.w, bottom: 10.w),
+                child: CustomScrollView(
+                  shrinkWrap: true,
+                  physics: BouncingScrollPhysics(),
+                  slivers: [
+                    Selector<PetTaskModel, List<PetTaskDbProvider>>(
+                      selector: (_, model) => model.familyTask,
+                      builder: (_, list, child) => list != null
+                          ? SliverList(
+                              delegate: SliverChildBuilderDelegate((_, index) {
+                                final petTaskDb = list[index];
+                                final petTaskBean = model.getPetTaskBean(petTaskDb.taskName);
+                                return FamilyTaskItem(bean: petTaskBean, db: petTaskDb);
+                              }, childCount: 3),
+                            )
+                          : SliverToBoxAdapter(child: SizedBox.shrink()),
+                    ),
+                    SliverToBoxAdapter(
+                      child: Padding(padding: EdgeInsets.symmetric(vertical: 12.w), child: _SpecialTaskTitle()),
+                    ),
+                    Selector<PetTaskModel, List<PetTaskDbProvider>>(
+                      selector: (_, model) => model.specialTask,
+                      builder: (_, list, child) => list != null
+                          ? SliverList(
+                              delegate: SliverChildBuilderDelegate((_, index) {
+                                final petTaskDb = list[index];
+                                final petTaskBean = model.getPetTaskBean(petTaskDb.taskName);
+                                return SpecialTaskItem(bean: petTaskBean, db: petTaskDb);
+                              }, childCount: 3),
+                            )
+                          : SliverToBoxAdapter(child: SizedBox.shrink()),
+                    ),
+                  ],
+                ),
+              ),
               Align(
                 alignment: Alignment.topCenter,
                 child: Transform.translate(offset: Offset(0.0, -17.w), child: _TopTitle()),
+              ),
+              Align(
+                alignment: Alignment.topRight,
+                child: Transform.translate(offset: Offset(2.w, -26.w), child: _Close()),
               ),
             ],
           ),
@@ -72,152 +113,40 @@ class _TopTitle extends StatelessWidget {
   }
 }
 
-class _FamilyTaskItem extends StatelessWidget {
-  const _FamilyTaskItem({this.bean, this.db});
-
-  final PetTaskBean bean;
-
-  final PetTaskDbProvider db;
-
+class _SpecialTaskTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final title = Text(
-      bean.taskTitle,
-      style: TextStyle(color: Colors.black, fontSize: 13.sp, fontWeight: FontWeight.bold),
-    );
-
-    final coinRow = Row(
-      children: [
-        Image.asset(R.assetsImagesIcCoin, width: 20.w, height: 20.w),
-        StrokeTextWidget(
-          text: '+${bean.rewardCoin}',
-          secondColor: Color(0xffFFCB20),
-          strokeWidth: 1.w,
-          fontWeight: FontWeight.w900,
-          fontFamily: '',
-        )
-      ],
-    );
-
-    var widget;
-    if (db.status == 0) {
-      widget = Row(
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 16.w),
+      height: 25.w,
+      child: Row(
         children: [
-          SizedBox(width: 14.w),
-          Image.asset(bean.taskImage, width: 42.w, height: 42.w),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              title,
-              coinRow,
-            ],
-          ),
-          Spacer(),
-          _TaskButton(
-            width: 66.w,
-            height: 32.w,
-            bg: Color(0xff8AD850),
-            text: 'start',
-            showMark: true,
-          ),
-          SizedBox(width: 14.w),
-        ],
-      );
-    } else {
-      widget = Row(
-        children: [
-          SizedBox(width: 14.w),
-          Image.asset(bean.taskImage, width: 42.w, height: 42.w),
-          SizedBox(width: 5.w),
+          Container(height: 2.w, color: Colors.black, width: 84.w),
           Expanded(
-              child: Stack(
-            children: [
-              Positioned(left: 0, top: 11.w, child: title),
-              Positioned(
-                  left: 0,
-                  top: 30.w,
-                  child: _ProgressTime(
-                    width: 134.w,
-                    height: 17.w,
-                  )),
-              Positioned(top: 6.w, right: 0, child: coinRow),
-              Positioned(
-                  right: 0,
-                  bottom: 8.w,
-                  child: _TaskButton(width: 66, height: 26, showMark: false, text: 'Receive', bg: Color(0xffD6D6D6))),
-            ],
-          )),
-          SizedBox(width: 14.w)
-        ],
-      );
-    }
-    return Container(
-        width: 293.w,
-        height: 66.w,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.all(Radius.circular(15.w)),
-          border: Border.all(color: Colors.black, width: 2.w),
-        ),
-        child: widget);
-  }
-}
-
-class _ProgressTime extends StatefulWidget {
-  const _ProgressTime({this.width, this.height});
-
-  final double width;
-
-  final double height;
-
-  @override
-  __ProgressTimeState createState() => __ProgressTimeState();
-}
-
-class __ProgressTimeState extends State<_ProgressTime> {
-  @override
-  Widget build(BuildContext context) {
-    return Container();
-  }
-}
-
-class _TaskButton extends StatelessWidget {
-  const _TaskButton({this.width, this.height, this.showMark, this.offset = Offset.zero, this.text, this.bg});
-
-  final double width;
-  final double height;
-  final bool showMark;
-  final Offset offset;
-  final String text;
-  final Color bg;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.all(Radius.circular(16.w)),
-        border: Border.all(color: Colors.black, width: 2.w),
-      ),
-      child: Stack(
-        children: [
-          Align(
-            alignment: Alignment.center,
+              child: Center(
             child: Text(
-              text,
-              style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.w400),
+              'Special task',
+              style: TextStyle(fontSize: 16.sp, color: Colors.black, fontWeight: FontWeight.w900),
             ),
-          ),
-          Align(
-            alignment: Alignment.topRight,
-            child: Visibility(
-                visible: showMark,
-                child: MarkTag(child: Image.asset(R.assetsImagesIcHomeChristmasTag, width: 20.w, height: 20.w))),
-          )
+          )),
+          Container(height: 2.w, color: Colors.black, width: 84.w),
         ],
       ),
+    );
+  }
+}
+
+class _Close extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Listener(
+      onPointerDown: (event) {
+        debugPrint('返回');
+        Navigator.of(context).pop();
+      },
+      child: Container(
+          margin: EdgeInsets.all(10.w),
+          child: Image.asset(R.assetsImagesPetTaskDialogClose, width: 34.w, height: 34.w)),
     );
   }
 }

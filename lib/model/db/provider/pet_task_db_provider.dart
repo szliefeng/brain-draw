@@ -11,6 +11,7 @@ class PetTaskDbProvider extends BaseDbProvider {
   final String columnType = "type";
   final String columnTime = "time";
   final String columnStatus = "status";
+  final String columnIntervalTime = "intervalTime";
 
   int id;
 
@@ -20,7 +21,11 @@ class PetTaskDbProvider extends BaseDbProvider {
 
   int type;
 
+  ///表示开始时间的时间戳
   String time;
+
+  ///表示间隔时间
+  String intervalTime;
 
   ///1表示进行中，0表示未开始
   int status;
@@ -44,6 +49,7 @@ class PetTaskDbProvider extends BaseDbProvider {
     $columnTaskName TEXT not null,
     $columnFinishCount INTEGER not null,
     $columnTime TEXT not null,
+    $columnIntervalTime TEXT not null,
     $columnStatus INTEGER not null,
     $columnType INTEGER not null)
     ''';
@@ -51,11 +57,11 @@ class PetTaskDbProvider extends BaseDbProvider {
 
   @override
   String toString() {
-    return 'PetTaskDbProvider{id: $id, taskName: $taskName count: $finishCount type: $type status: $status}';
+    return 'PetTaskDbProvider{id: $id, taskName: $taskName count: $finishCount type: $type status: $status time : $time intervalTime : $intervalTime';
   }
 
-  Map<String, dynamic> toMap(String taskName, int finishCount, int type, String time, int status) {
-    Map<String, dynamic> map = {columnTaskName: taskName, columnFinishCount: finishCount, columnType: type, columnTime: time, columnStatus: status};
+  Map<String, dynamic> toMap(String taskName, int finishCount, int type, String time, int status, String intervalTime) {
+    Map<String, dynamic> map = {columnTaskName: taskName, columnFinishCount: finishCount, columnType: type, columnTime: time, columnStatus: status, columnIntervalTime: intervalTime};
     if (id != null) {
       map[columnId] = id;
     }
@@ -68,6 +74,8 @@ class PetTaskDbProvider extends BaseDbProvider {
     finishCount = map[columnFinishCount];
     type = map[columnType];
     time = map[columnTime];
+    status = map[columnStatus];
+    intervalTime = map[columnIntervalTime];
   }
 
   Future<PetTaskDbProvider> queryTask(String taskName) async {
@@ -90,14 +98,14 @@ class PetTaskDbProvider extends BaseDbProvider {
     return null;
   }
 
-  Future<int> addTaskRecord(String taskName, int finishCount, int type, String time, int status) async {
+  Future<int> addTaskRecord(String taskName, int finishCount, int type, String time, int status, String intervalTime) async {
     var db = await getDataBase();
     var provider = await queryTask(taskName);
     if (provider != null) {
-      return await db.update(myTableName, provider.toMap(taskName, provider.finishCount + finishCount, type, time, status),
+      return await db.update(myTableName, provider.toMap(taskName, provider.finishCount + finishCount, type, time, status, intervalTime),
           where: "$columnTaskName = ?", whereArgs: [taskName]);
     } else {
-      return await db.insert(myTableName, toMap(taskName, finishCount, type, time, status));
+      return await db.insert(myTableName, toMap(taskName, finishCount, type, time, status, intervalTime));
     }
   }
 }

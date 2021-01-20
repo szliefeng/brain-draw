@@ -44,7 +44,7 @@ dependencies:
   flutter_qxplay_plugin:
     git:
       url: https://bitbucket.org/liefeng/flutter_qxplay_plugin.git
-      ref: eyewind_android_5038_ios_5022_4
+      ref: eyewind_android_5038_ios_5023_1
   flutter_ad_manager_plugin:
     git:
       url: https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git
@@ -94,6 +94,7 @@ dependencies:
       url: https://bitbucket.org/xsw1997/flutterinappreview.git
       ref: 0.0.1
   supercharged: ^1.11.1
+  flutter_countdown_timer: ^3.0.0
 
 dev_dependencies:
   flutter_test:
@@ -143,6 +144,7 @@ flutter:
     - assets/images/detective_try_again.png
     - assets/images/home_center_top_bar_pen.png
     - assets/images/need_guess_dialog_bg.png
+    - assets/images/pet_task_dialog_watch_video.png
     - assets/images/game_switch_erase_tip.png
     - assets/images/unlock_mode_notification_countdown.png
     - assets/images/ic_notification_remind_escape_from_the_castle.png
@@ -399,6 +401,7 @@ flutter:
     - assets/images/ic_clothes_tip_bg.png
     - assets/images/game_setting_music_on.png
     - assets/images/task_clean.png
+    - assets/images/pet_task_dialog_close.png
     - assets/images/hand_left.png
     - assets/images/brush_video_pic.png
     - assets/images/home_ball_list_go_bg.png

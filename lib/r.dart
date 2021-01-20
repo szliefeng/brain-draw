@@ -57,6 +57,8 @@ class R {
   static final String assetsImagesHomeCenterTopBarPen = 'assets/images/home_center_top_bar_pen.png';
   /// ![](http://127.0.0.1:1060/assets/images/need_guess_dialog_bg.png)
   static final String assetsImagesNeedGuessDialogBg = 'assets/images/need_guess_dialog_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_task_dialog_watch_video.png)
+  static final String assetsImagesPetTaskDialogWatchVideo = 'assets/images/pet_task_dialog_watch_video.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_switch_erase_tip.png)
   static final String assetsImagesGameSwitchEraseTip = 'assets/images/game_switch_erase_tip.png';
   /// ![](http://127.0.0.1:1060/assets/images/unlock_mode_notification_countdown.png)
@@ -569,6 +571,8 @@ class R {
   static final String assetsImagesGameSettingMusicOn = 'assets/images/game_setting_music_on.png';
   /// ![](http://127.0.0.1:1060/assets/images/task_clean.png)
   static final String assetsImagesTaskClean = 'assets/images/task_clean.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_task_dialog_close.png)
+  static final String assetsImagesPetTaskDialogClose = 'assets/images/pet_task_dialog_close.png';
   /// ![](http://127.0.0.1:1060/assets/images/hand_left.png)
   static final String assetsImagesHandLeft = 'assets/images/hand_left.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_video_pic.png)
