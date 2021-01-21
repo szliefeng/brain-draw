@@ -7,8 +7,6 @@ import 'package:flutter_countdown_timer/current_remaining_time.dart';
 import 'package:flutter_countdown_timer/flutter_countdown_timer.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 
-typedef OnEnd = void Function(bool isRefresh);
-
 class ProgressTime extends StatefulWidget {
   const ProgressTime({this.width, this.height, this.db, this.onEnd});
 
@@ -18,7 +16,7 @@ class ProgressTime extends StatefulWidget {
 
   final PetTaskDbProvider db;
 
-  final OnEnd onEnd;
+  final VoidCallback onEnd;
 
   @override
   _ProgressTimeState createState() => _ProgressTimeState();
@@ -83,7 +81,6 @@ class _ProgressTimeState extends State<ProgressTime> {
       child: CountdownTimer(
         endTime: _endTime > 0 ? _endTime : 0,
         widgetBuilder: (_, time) {
-          debugPrint('time: ${time.toString()}');
           var text;
           if (time == null) {
             text = '00:00:00';
@@ -115,7 +112,7 @@ class _ProgressTimeState extends State<ProgressTime> {
           );
         },
         onEnd: () {
-          widget.onEnd?.call(_endTime - DateTime.now().millisecondsSinceEpoch > 0);
+          widget.onEnd?.call();
         },
       ),
     );

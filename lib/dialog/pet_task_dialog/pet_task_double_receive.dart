@@ -1,6 +1,7 @@
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_model.dart';
 import 'package:bestBrain/dialog/reward_success_dialog/reward_light_coin_dialog.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/db/provider/pet_task_db_provider.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -63,7 +64,7 @@ class _PetTaskDoubleReceive extends StatelessWidget {
                   SizedBox(height: 30.w),
                   Image.asset(R.assetsImagesPetTaskReceiveImage, width: 234.w, height: 207.w),
                   Text(
-                    'This reward:',
+                    S.of(context).thisReward,
                     style: TextStyle(
                       fontSize: 18.sp,
                       color: Colors.black,
@@ -141,7 +142,7 @@ class _PetTaskDoubleReceive extends StatelessWidget {
                             decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesCoinsNotEnoughClose))),
                             alignment: Alignment.center,
                             child: StrokeTextWidget(
-                              text: 'Receive',
+                              text: S.of(context).receive,
                               fontSize: 22.sp,
                               fontFamily: '',
                               fontWeight: FontWeight.w900,
@@ -216,7 +217,7 @@ class _Tip extends StatelessWidget {
       decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetTaskReceiveTipBg))),
       alignment: Alignment(0.0, -0.2),
       child: Text(
-        'Thank you very much',
+        S.of(context).thankYouVeryMuch,
         style: TextStyle(fontSize: 13.sp, color: Colors.black, fontWeight: FontWeight.bold),
       ),
     );

@@ -3104,6 +3104,186 @@ class S {
       args: [],
     );
   }
+
+  /// `FAMILY TASKS`
+  String get familyTasks {
+    return Intl.message(
+      'FAMILY TASKS',
+      name: 'familyTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Special task`
+  String get specialTask {
+    return Intl.message(
+      'Special task',
+      name: 'specialTask',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start`
+  String get start {
+    return Intl.message(
+      'Start',
+      name: 'start',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This reward:`
+  String get thisReward {
+    return Intl.message(
+      'This reward:',
+      name: 'thisReward',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thank you very much`
+  String get thankYouVeryMuch {
+    return Intl.message(
+      'Thank you very much',
+      name: 'thankYouVeryMuch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{taskName} task completed`
+  String TaskToComplete(Object taskName) {
+    return Intl.message(
+      '$taskName task completed',
+      name: 'TaskToComplete',
+      desc: '',
+      args: [taskName],
+    );
+  }
+
+  /// `Go and have a look!`
+  String get GoAndHaveALook {
+    return Intl.message(
+      'Go and have a look!',
+      name: 'GoAndHaveALook',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clean Up`
+  String get cleanUp {
+    return Intl.message(
+      'Clean Up',
+      name: 'cleanUp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pack the clothes`
+  String get packClothes {
+    return Intl.message(
+      'Pack the clothes',
+      name: 'packClothes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clean the bathtub`
+  String get cleanTheBathtub {
+    return Intl.message(
+      'Clean the bathtub',
+      name: 'cleanTheBathtub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Find clothes`
+  String get findClothes {
+    return Intl.message(
+      'Find clothes',
+      name: 'findClothes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wash the toilet`
+  String get washTheToilet {
+    return Intl.message(
+      'Wash the toilet',
+      name: 'washTheToilet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy a broom`
+  String get buyBroom {
+    return Intl.message(
+      'Buy a broom',
+      name: 'buyBroom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Guide the Duckling ToLearn`
+  String get guideTheDucklingToLearn {
+    return Intl.message(
+      'Guide the Duckling ToLearn',
+      name: 'guideTheDucklingToLearn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Guide the duckling exercise`
+  String get guideTheDucklingExercise {
+    return Intl.message(
+      'Guide the duckling exercise',
+      name: 'guideTheDucklingExercise',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Organize Duck Games`
+  String get organizeDuckGames {
+    return Intl.message(
+      'Organize Duck Games',
+      name: 'organizeDuckGames',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Organize a duck dinner`
+  String get organizeADuckDinner {
+    return Intl.message(
+      'Organize a duck dinner',
+      name: 'organizeADuckDinner',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Organize duck Tours`
+  String get organizeDuckTour {
+    return Intl.message(
+      'Organize duck Tours',
+      name: 'organizeDuckTour',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

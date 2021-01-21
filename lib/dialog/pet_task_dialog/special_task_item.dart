@@ -2,6 +2,8 @@ import 'package:bestBrain/dialog/pet_task_dialog/pet_task_button.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_double_receive.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_model.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_progress.dart';
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/pet_task_bean.dart';
 import 'package:bestBrain/model/db/provider/pet_task_db_provider.dart';
 import 'package:bestBrain/r.dart';
@@ -27,9 +29,14 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      setState(() {});
-    });
+    if (widget.db.status == 1) {
+      final endTime = int.tryParse(widget.db.time) + int.tryParse(widget.db.intervalTime);
+      final now = DateTime.now().millisecondsSinceEpoch;
+      final difference = endTime - now;
+      if (difference <= 0) {
+        _onEnd = true;
+      }
+    }
   }
 
   @override
@@ -48,22 +55,14 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
         SizedBox(width: 3.w),
         Text(
           '+${widget.bean.rewardLight}',
-          style: TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 20.sp,
-              color: Colors.black
-          ),
+          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20.sp, color: Colors.black),
         ),
         SizedBox(width: 10.w),
         Image.asset(R.assetsImagesIcGameCoin, width: 20.w, height: 20.w),
         SizedBox(width: 3.w),
         Text(
           '+${widget.bean.rewardCoin}',
-          style: TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 20.sp,
-              color: Colors.black
-          ),
+          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20.sp, color: Colors.black),
         )
       ],
     );
@@ -94,14 +93,21 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
           ),
           Positioned(
               right: 13.w,
-              bottom: 12.w,
+              bottom: 10.w,
               child: TaskButton(
                 width: 66.w,
                 height: 32.w,
                 bg: Color(0xff8AD850),
-                text: 'start',
-                markTag: Image.asset(R.assetsImagesPetTaskDialogWatchVideo, width: 20.w, height: 20.w),
-                onTap: () => model.startTask(widget.db, defaultIntervalTime: widget.bean.time.inMilliseconds),
+                text: S.of(context).start,
+                markTag: Transform.translate(
+                    offset: Offset(8.w, -10.w),
+                    child: Image.asset(R.assetsImagesPetTaskDialogWatchVideo, width: 20.w, height: 20.w)),
+                onTap: () async {
+                  bool isReward = await showRewarded(context, '开始宠物特别任务');
+                  if (isReward) {
+                    model.startTask(widget.db, defaultIntervalTime: widget.bean.time.inMilliseconds);
+                  }
+                },
               )),
         ],
       );
@@ -126,13 +132,11 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
                       width: 175.w,
                       height: 17.w,
                       db: widget.db,
-                      onEnd: (isRefresh) {
-                        if (isRefresh && mounted) {
+                      onEnd: () {
+                        if (!_onEnd && mounted) {
                           setState(() {
                             _onEnd = true;
                           });
-                        } else {
-                          _onEnd = true;
                         }
                       },
                     )
@@ -144,22 +148,25 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
           ),
           Positioned(
             right: 13.w,
-            bottom: 12.w,
+            bottom: 10.w,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 coinRow,
-                SizedBox(width: 38.w),
+                SizedBox(width: 30.w),
                 TaskButton(
                   width: 66.w,
                   height: 28.w,
-                  text: 'Receive',
+                  text: S.of(context).receive,
                   bg: _onEnd ? Color(0xff8AD850) : Color(0xffD6D6D6),
                   onTap: () {
                     if (_onEnd) {
                       Navigator.of(context).pop();
-                      showPetTaskDoubleReceiveDialog(context, light: widget.bean.rewardLight,
-                          coin: widget.bean.rewardCoin, taskName: widget.bean.taskName, db: widget.db);
+                      showPetTaskDoubleReceiveDialog(context,
+                          light: widget.bean.rewardLight,
+                          coin: widget.bean.rewardCoin,
+                          taskName: widget.bean.taskName,
+                          db: widget.db);
                     }
                   },
                 )

@@ -73,7 +73,7 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => SettingsToolModel()),
         ChangeNotifierProvider(create: (_) => LockModeModel()),
         ChangeNotifierProvider(create: (context) => PetRewardedLevelModel(context)),
-        // ChangeNotifierProvider(create: (context) => PetTaskModel(context)),
+        ChangeNotifierProvider(create: (_) => PetTaskModel()),
       ],
       child: child,
     );

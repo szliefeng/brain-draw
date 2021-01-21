@@ -21,61 +21,65 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m0(count) => "Bu seviyeyi atlamak ${count} sahne alır";
 
-  static m1(level) => "${level} AfterLevels";
+  static m1(taskName) => "${taskName} görevi tamamlandı";
 
-  static m2(count) => "Bugün ${count} kez kaldı";
+  static m2(level) => "${level} AfterLevels";
 
-  static m3(app_name, permission_name) => "Telefon ayarlarında \"${app_name}\",öğesini bulun ve ${permission_name} öğesini açın";
+  static m3(count) => "Bugün ${count} kez kaldı";
 
-  static m4(permission_name) => "Bu özellik, ${permission_name} gerektirir";
+  static m4(app_name, permission_name) => "Telefon ayarlarında \"${app_name}\",öğesini bulun ve ${permission_name} öğesini açın";
 
-  static m5(level) => "Seviye ${level}";
+  static m5(permission_name) => "Bu özellik, ${permission_name} gerektirir";
 
-  static m6(level) => "${level} seviyeden sonra büyüyebilir! Hayvanın büyümesine izin verin";
+  static m6(level) => "Seviye ${level}";
 
-  static m7(level) => "${level} seviye kilidi açıldı";
+  static m7(level) => "${level} seviyeden sonra büyüyebilir! Hayvanın büyümesine izin verin";
 
-  static m8(price) => "3 gün ücretsiz, ardından ${price} / 1 yıl, aboneliği istediğiniz zaman iptal edebilirsiniz \n.";
+  static m8(level) => "${level} seviye kilidi açıldı";
 
-  static m9(level) => "Ana sahne ${level} seviyelerine meydan okunabilir";
+  static m9(price) => "3 gün ücretsiz, ardından ${price} / 1 yıl, aboneliği istediğiniz zaman iptal edebilirsiniz \n.";
 
-  static m10(level) => "${level} level";
+  static m10(level) => "Ana sahne ${level} seviyelerine meydan okunabilir";
 
-  static m11(level) => "Lütfen önce sahneyi ${level} seviyesine yükseltin";
+  static m11(level) => "${level} level";
 
-  static m12(level) => "${level} seviyeden sonra büyüyebilir!";
+  static m12(level) => "Lütfen önce sahneyi ${level} seviyesine yükseltin";
 
-  static m13(index) => "${index} gün";
+  static m13(level) => "${level} seviyeden sonra büyüyebilir!";
 
-  static m14(mode) => "${mode} modunu başlat";
+  static m14(index) => "${index} gün";
 
-  static m15(price) => "1 ay ${price}";
+  static m15(mode) => "${mode} modunu başlat";
 
-  static m16(price) => "3 gün ücretsiz, 1 aydan sonra ${price}";
+  static m16(price) => "1 ay ${price}";
 
-  static m17(price) => "${price}";
+  static m17(price) => "3 gün ücretsiz, 1 aydan sonra ${price}";
 
-  static m18(price) => "1 hafta ${price}";
+  static m18(price) => "${price}";
 
-  static m19(price) => "3 gün ücretsiz, ardından her hafta ${price}";
+  static m19(price) => "1 hafta ${price}";
 
-  static m20(price) => "1 yıl ${price}";
+  static m20(price) => "3 gün ücretsiz, ardından her hafta ${price}";
 
-  static m21(price) => "3 gün ücretsiz, 1 yıldan sonra ${price}";
+  static m21(price) => "1 yıl ${price}";
 
-  static m22(label) => "${label} kullanıcısını yendin!";
+  static m22(price) => "3 gün ücretsiz, 1 yıldan sonra ${price}";
+
+  static m23(label) => "${label} kullanıcısını yendin!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
+    "GoAndHaveALook" : MessageLookupByLibrary.simpleMessage("Gidin ve bir göz atın!"),
     "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Yanlış olabilir"),
     "OK" : MessageLookupByLibrary.simpleMessage("Tamam"),
     "PoorLittle" : MessageLookupByLibrary.simpleMessage("PoorLittle"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Reklamları Kaldır"),
     "Success" : MessageLookupByLibrary.simpleMessage("Başarılı"),
     "Takes1PropsToSkipLevel" : m0,
+    "TaskToComplete" : m1,
     "Unlocked" : MessageLookupByLibrary.simpleMessage("Kilitli değil"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("Reklam henüz hazır değil"),
-    "afterLevels" : m1,
+    "afterLevels" : m2,
     "almostRight" : MessageLookupByLibrary.simpleMessage("Yakın olabilir"),
     "already_owned" : MessageLookupByLibrary.simpleMessage(" Zaten sahip olunan "),
     "and_an_additional" : MessageLookupByLibrary.simpleMessage("ve diğerleri"),
@@ -87,10 +91,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "ball" : MessageLookupByLibrary.simpleMessage("球"),
     "bingo" : MessageLookupByLibrary.simpleMessage("Doğru!"),
     "buy" : MessageLookupByLibrary.simpleMessage("satın al"),
+    "buyBroom" : MessageLookupByLibrary.simpleMessage("Bir süpürge al"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("Can PassABarrier"),
     "cant_wear" : MessageLookupByLibrary.simpleMessage("Giyilemez"),
     "cartoon" : MessageLookupByLibrary.simpleMessage("Çizgi Film"),
     "challenge" : MessageLookupByLibrary.simpleMessage("meydan okuma"),
+    "cleanTheBathtub" : MessageLookupByLibrary.simpleMessage("Küveti temizleyin"),
+    "cleanUp" : MessageLookupByLibrary.simpleMessage("Temizle"),
     "clear" : MessageLookupByLibrary.simpleMessage("Temiz"),
     "cleared" : MessageLookupByLibrary.simpleMessage("gerçekleştirmek"),
     "close" : MessageLookupByLibrary.simpleMessage("Kapat"),
@@ -98,7 +105,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("iTunes mağazasına bağlanılamıyor"),
     "continueToPlay" : MessageLookupByLibrary.simpleMessage("Oyuna devam edin"),
     "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("Doğru, ancak konum yanlış!"),
-    "countTimesLeftToday" : m2,
+    "countTimesLeftToday" : m3,
     "deficiency" : MessageLookupByLibrary.simpleMessage("Eksik"),
     "detective" : MessageLookupByLibrary.simpleMessage("Dedektif"),
     "detective_desc_10_1" : MessageLookupByLibrary.simpleMessage("Bu kişi siyah giysiler giyiyor"),
@@ -178,10 +185,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_title_7" : MessageLookupByLibrary.simpleMessage("Yüzen Haydut"),
     "detective_title_8" : MessageLookupByLibrary.simpleMessage("İç Giyim Haydutu"),
     "detective_title_9" : MessageLookupByLibrary.simpleMessage("Erdemli kötü adam"),
-    "dialog_permission_content" : m3,
+    "dialog_permission_content" : m4,
     "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("Şimdi değil"),
     "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("Ayarları Aç"),
-    "dialog_permission_title" : m4,
+    "dialog_permission_title" : m5,
     "doYouLikeStoriesLikeThisWeNeedToDo" : MessageLookupByLibrary.simpleMessage("Bir devam filmine ihtiyacımız var mı?"),
     "doYouWantToCheckTheEnding" : MessageLookupByLibrary.simpleMessage("Sonunu görmek istiyor musunuz?"),
     "done" : MessageLookupByLibrary.simpleMessage("Bitti"),
@@ -198,18 +205,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Bir seviyeyi her geçtiğinizde 5 altın para kazanacaksınız"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Oyundan çık"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "familyTasks" : MessageLookupByLibrary.simpleMessage("AİLE GÖREVLERİ"),
+    "findClothes" : MessageLookupByLibrary.simpleMessage("Kıyafet bul"),
     "fullLevel" : MessageLookupByLibrary.simpleMessage("Tam seviye"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Belki de yanıttan gitgide daha da uzaklaşıyorsunuzdur"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("Temizle"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Daha heyecan verici içerik geliştiriliyor, \n bizi izlemeye devam edin”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("İpucu"),
-    "game_level" : m5,
+    "game_level" : m6,
     "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("Sessiz"),
     "go" : MessageLookupByLibrary.simpleMessage("Başlat"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("Git Oyna"),
     "goToLookNewPet" : MessageLookupByLibrary.simpleMessage("Küçük ördek kurtarıldı, hadi bir bakalım."),
     "go_see" : MessageLookupByLibrary.simpleMessage("Git ve gör"),
     "got_the_wrong_man" : MessageLookupByLibrary.simpleMessage("Yanlış kişi yakalandı!"),
+    "guideTheDucklingExercise" : MessageLookupByLibrary.simpleMessage("Ördek yavrusu egzersizine rehberlik edin"),
+    "guideTheDucklingToLearn" : MessageLookupByLibrary.simpleMessage("Ördek Yavrusu Öğrenmek İçin Rehberlik Edin"),
     "guilty" : MessageLookupByLibrary.simpleMessage("Suçlu"),
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("İnsanların Dövme Yapmasına Yardım Edin"),
     "help_litter_sister" : MessageLookupByLibrary.simpleMessage("Kız kardeşimi kurtar"),
@@ -223,15 +234,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("Davet Mektubu"),
     "is_unlocked_you_want_to_play_it" : MessageLookupByLibrary.simpleMessage("Kilitli değil, oynamak ister misin?"),
-    "it_can_grow_out_after" : m6,
+    "it_can_grow_out_after" : m7,
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Geçmek için eksik (kırmızı ile işaretli) kısmı çizin!"),
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("Bırakın birlikte olsunlar"),
     "level" : MessageLookupByLibrary.simpleMessage("Seviye"),
-    "levelUnlocked" : m7,
+    "levelUnlocked" : m8,
     "loading" : MessageLookupByLibrary.simpleMessage("Yükleniyor ..."),
-    "lock_tip" : m8,
+    "lock_tip" : m9,
     "mainLine" : MessageLookupByLibrary.simpleMessage("Ana Hat"),
-    "mainSceneLevelLevelsCanBeChallenged" : m9,
+    "mainSceneLevelLevelsCanBeChallenged" : m10,
     "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("Ana sahne seviyesi yeterli değil"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Çok Oyunculu Mod"),
     "need" : MessageLookupByLibrary.simpleMessage("İhtiyaç"),
@@ -255,10 +266,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_pets" : MessageLookupByLibrary.simpleMessage("Evcil hayvanların pek çok kostümü var, git ve gör"),
     "noviceTips" : MessageLookupByLibrary.simpleMessage("Acemi ipuçları"),
     "nowYouNeedToGuessWhatToDraw" : MessageLookupByLibrary.simpleMessage("Şimdi ne çizeceğinizi tahmin etmeniz gerekiyor!"),
-    "number_levels" : m10,
+    "number_levels" : m11,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("Altın paralar verilecek"),
     "open" : MessageLookupByLibrary.simpleMessage("Aç"),
+    "organizeADuckDinner" : MessageLookupByLibrary.simpleMessage("Ördek yemeği düzenleyin"),
+    "organizeDuckGames" : MessageLookupByLibrary.simpleMessage("Ördek Oyunlarını Düzenleyin"),
+    "organizeDuckTour" : MessageLookupByLibrary.simpleMessage("Ördek Turunu Düzenleyin"),
     "others" : MessageLookupByLibrary.simpleMessage("Diğerleri"),
+    "packClothes" : MessageLookupByLibrary.simpleMessage("Giysileri topla"),
     "painting" : MessageLookupByLibrary.simpleMessage("boyama"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Tümünü Geç"),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("Kamera"),
@@ -275,11 +290,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "petSpeak5" : MessageLookupByLibrary.simpleMessage("Kızarmış ördek olmayı sevmiyorum"),
     "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("Arka planı buradan yükseltebilirsiniz"),
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("Lütfen önce evcil hayvanın doğmasına izin verin,"),
-    "pet_challenge_lock_tip" : m11,
+    "pet_challenge_lock_tip" : m12,
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Meydan okumaya devam etmek istiyor musunuz?"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("Evcil Ördek"),
     "pet_level" : MessageLookupByLibrary.simpleMessage("Evcil hayvan seviyesi"),
-    "pet_level_progress" : m12,
+    "pet_level_progress" : m13,
     "pet_welcome1" : MessageLookupByLibrary.simpleMessage("Nereye gittin diye düşünüyordum"),
     "pet_welcome2" : MessageLookupByLibrary.simpleMessage("Neden bu kadar uzun süredir dönmedin"),
     "pet_welcome3" : MessageLookupByLibrary.simpleMessage("Tekrar hoş geldiniz, yapılacak çok şey var"),
@@ -318,14 +333,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Abonelerin hizmete sınırsız erişimi vardır. \n * Ödeme, satın alma onayından sonra Google Play hesabına aktarılacaktır. \n * Abonelik, mevcut abonelik süresinin bitiminden 24 saat önce otomatik olarak yenilenecektir. \n * Siz Abonelikleri Google Play hesap ayarlarından yönetebilir ve iptal edebilirsiniz \n * Abonelikler, kullanıcının hesap ayarlarına girilip ardından satın alınarak yönetilebilir ve otomatik olarak yenilenebilir. \n * Sağlanmışsa, ücretsiz deneme süresi boyunca kullanılmayan herhangi bir bölüm kullanıcı tarafından kullanılabilir. Bu yayının aboneliğine satın alındığında el konuldu. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Abonelerin hizmete sınırsız erişimi vardır. \n * Satın alma onaylandıktan sonra ödeme iTunes hesabına aktarılacaktır. \n * Abonelik, mevcut abonelik süresinin bitiminden 24 saat önce otomatik olarak yenilenecektir. \n * Abonelikleri App Store hesap ayarlarından yönetebilir ve iptal edebilirsiniz \n * Satın alma işleminden sonra kullanıcının hesap ayarlarına girilerek abonelikler yönetilebilir ve otomatik yenilenme kapatılabilir. \n * Sağlanmışsa, ücretsiz deneme süresi boyunca kullanılmayan herhangi bir bölüm Yayın aboneliğine, kullanıcı tarafından satın alındığında el konulmuştur. "),
     "signIn" : MessageLookupByLibrary.simpleMessage("Oturum Açın"),
-    "signInIndexDay" : m13,
+    "signInIndexDay" : m14,
     "skip" : MessageLookupByLibrary.simpleMessage("Atla"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Bazen haklıyım, bazen yanılıyorum"),
+    "specialTask" : MessageLookupByLibrary.simpleMessage("Özel görev"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("Özel Oyun"),
     "special_level" : MessageLookupByLibrary.simpleMessage("Özel düzey"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Dünyayı açmak için beyninizi kullanacaksınız."),
+    "start" : MessageLookupByLibrary.simpleMessage("Başlat"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("Yeniden Başlat"),
-    "startMode" : m14,
+    "startMode" : m15,
     "store" : MessageLookupByLibrary.simpleMessage("Mağaza"),
     "story" : MessageLookupByLibrary.simpleMessage("Hikaye"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("Hikaye Modu"),
@@ -335,12 +352,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("Bilinmiyor"),
     "task" : MessageLookupByLibrary.simpleMessage("Durum"),
     "terms" : MessageLookupByLibrary.simpleMessage("Hizmet Şartları"),
+    "thankYouVeryMuch" : MessageLookupByLibrary.simpleMessage("Çok teşekkür ederim"),
     "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("Beni kurtardığın için teşekkürler!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Seçiminiz için teşekkürler, önerinizi aldık"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("Altın sikkelerin dönüşüm oranı"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Birden fazla yanıt var, yalnızca birini listeleyin"),
     "there_are" : MessageLookupByLibrary.simpleMessage("Daha fazlasına ihtiyacım var"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("Bu sınırlı bir zaman seviyesidir"),
+    "thisReward" : MessageLookupByLibrary.simpleMessage("Ödül:"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("Zaman doldu, yeni bir seviyeye geç"),
     "timeUp" : MessageLookupByLibrary.simpleMessage("Time Up"),
     "titleGuessIs" : MessageLookupByLibrary.simpleMessage("Cevap yanlış, sanırım öyle"),
@@ -354,14 +373,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("VeryNecessary"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Tüm özelliklere erişin \nTüm reklamları kaldırın"),
-    "vip_month" : m15,
-    "vip_month_desc" : m16,
-    "vip_remove_ad" : m17,
+    "vip_month" : m16,
+    "vip_month_desc" : m17,
+    "vip_remove_ad" : m18,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("VIP kullanıcı oldunuz."),
-    "vip_week" : m18,
-    "vip_week_desc" : m19,
-    "vip_year" : m20,
-    "vip_year_desc" : m21,
+    "vip_week" : m19,
+    "vip_week_desc" : m20,
+    "vip_year" : m21,
+    "vip_year_desc" : m22,
+    "washTheToilet" : MessageLookupByLibrary.simpleMessage("Tuvaleti yıka"),
     "welcome_back" : MessageLookupByLibrary.simpleMessage("Tekrar hoş geldiniz"),
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Hikaye modunu açmak istiyor musunuz?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Hangi resmi daha çok seviyorsunuz?"),
@@ -370,7 +390,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("Ördeğe yardım etmeye istekli misin?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Yanlış cevap!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Evet"),
-    "youBeatLabelOfPeople" : m22,
+    "youBeatLabelOfPeople" : m23,
     "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Evcil ördeğiniz doğdu")
   };
 }

@@ -21,61 +21,65 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m0(count) => "इस स्तर को छोड़ने के लिए {गिनती} सहारा लेता है";
 
-  static m1(level) => "${level} स्तरों के बाद";
+  static m1(taskName) => "${taskName} कार्य पूरा हुआ";
 
-  static m2(count) => "${count} बार बचे आज";
+  static m2(level) => "${level} स्तरों के बाद";
 
-  static m3(app_name, permission_name) => "फ़ोन सेटिंग में \"${app_name}\" ढूंढें और ${permission_name} खोलें";
+  static m3(count) => "${count} बार बचे आज";
 
-  static m4(permission_name) => "इस सुविधा के लिए ${permission_name} की आवश्यकता है";
+  static m4(app_name, permission_name) => "फ़ोन सेटिंग में \"${app_name}\" ढूंढें और ${permission_name} खोलें";
 
-  static m5(level) => "स्तर ${level}";
+  static m5(permission_name) => "इस सुविधा के लिए ${permission_name} की आवश्यकता है";
 
-  static m6(level) => "यह ${level} स्तरों के बाद बाहर बढ़ सकता है! पालतू को ऊपर जाने दें";
+  static m6(level) => "स्तर ${level}";
 
-  static m7(level) => "स्तर ${level} खुला";
+  static m7(level) => "यह ${level} स्तरों के बाद बाहर बढ़ सकता है! पालतू को ऊपर जाने दें";
 
-  static m8(price) => "3 दिन मुफ्त, फिर ${price} / 1 वर्ष, आप किसी भी समय सदस्यता रद्द कर सकते हैं";
+  static m8(level) => "स्तर ${level} खुला";
 
-  static m9(level) => "मुख्य दृश्य ${level} स्तरों को चुनौती दी जा सकती है";
+  static m9(price) => "3 दिन मुफ्त, फिर ${price} / 1 वर्ष, आप किसी भी समय सदस्यता रद्द कर सकते हैं";
 
-  static m10(level) => " ${level} लेवल ";
+  static m10(level) => "मुख्य दृश्य ${level} स्तरों को चुनौती दी जा सकती है";
 
-  static m11(level) => "कृपया दृश्य को स्तर ${level} पहले में अपग्रेड करें";
+  static m11(level) => " ${level} लेवल ";
 
-  static m12(level) => "यह ${level} स्तरों के बाद बढ़ सकता है!";
+  static m12(level) => "कृपया दृश्य को स्तर ${level} पहले में अपग्रेड करें";
 
-  static m13(index) => "${index} दिन";
+  static m13(level) => "यह ${level} स्तरों के बाद बढ़ सकता है!";
 
-  static m14(mode) => "प्रारंभ ${mode} मोड";
+  static m14(index) => "${index} दिन";
 
-  static m15(price) => "1 महीने {मूल्य}";
+  static m15(mode) => "प्रारंभ ${mode} मोड";
 
-  static m16(price) => "3 दिन मुफ्त, 1 महीने के बाद ${price}";
+  static m16(price) => "1 महीने {मूल्य}";
 
-  static m17(price) => "${price}";
+  static m17(price) => "3 दिन मुफ्त, 1 महीने के बाद ${price}";
 
-  static m18(price) => "1 सप्ताह {मूल्य}";
+  static m18(price) => "${price}";
 
-  static m19(price) => "3 दिन मुफ़्त, फिर ${price} हर हफ्ते";
+  static m19(price) => "1 सप्ताह {मूल्य}";
 
-  static m20(price) => "1 वर्ष ${price}";
+  static m20(price) => "3 दिन मुफ़्त, फिर ${price} हर हफ्ते";
 
-  static m21(price) => "3 दिन मुफ्त, 1 साल के बाद ${price}";
+  static m21(price) => "1 वर्ष ${price}";
 
-  static m22(label) => "आपने ${label} के उपयोगकर्ता को हराया!";
+  static m22(price) => "3 दिन मुफ्त, 1 साल के बाद ${price}";
+
+  static m23(label) => "आपने ${label} के उपयोगकर्ता को हराया!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
+    "GoAndHaveALook" : MessageLookupByLibrary.simpleMessage("जाओ और देखो!"),
     "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("यह गलत हो सकता है"),
     "OK" : MessageLookupByLibrary.simpleMessage("ठीक"),
     "PoorLittle" : MessageLookupByLibrary.simpleMessage("गरीब"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("विज्ञापन निकालें"),
     "Success" : MessageLookupByLibrary.simpleMessage("सफलता"),
     "Takes1PropsToSkipLevel" : m0,
+    "TaskToComplete" : m1,
     "Unlocked" : MessageLookupByLibrary.simpleMessage("अनलॉक किया"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("विज्ञापन अभी तक तैयार नहीं है"),
-    "afterLevels" : m1,
+    "afterLevels" : m2,
     "almostRight" : MessageLookupByLibrary.simpleMessage("यह करीब हो सकता है"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("पहले से ही स्वामित्व में"),
     "and_an_additional" : MessageLookupByLibrary.simpleMessage(", और एक अतिरिक्त"),
@@ -87,10 +91,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "ball" : MessageLookupByLibrary.simpleMessage("गेंद"),
     "bingo" : MessageLookupByLibrary.simpleMessage("यह सही है!"),
     "buy" : MessageLookupByLibrary.simpleMessage("खरीदें"),
+    "buyBroom" : MessageLookupByLibrary.simpleMessage("झाड़ू खरीदें"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("कैन पासबैरियर"),
     "cant_wear" : MessageLookupByLibrary.simpleMessage("पहन सकते हैं"),
     "cartoon" : MessageLookupByLibrary.simpleMessage("कार्टून"),
     "challenge" : MessageLookupByLibrary.simpleMessage("चुनौती"),
+    "cleanUp" : MessageLookupByLibrary.simpleMessage("क्लीन अप"),
     "clear" : MessageLookupByLibrary.simpleMessage("स्पष्ट"),
     "cleared" : MessageLookupByLibrary.simpleMessage("पूरा कर लिया है"),
     "close" : MessageLookupByLibrary.simpleMessage("बंद करे"),
@@ -98,7 +104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("iTunes स्टोर से कनेक्ट करने में असमर्थ"),
     "continueToPlay" : MessageLookupByLibrary.simpleMessage("गेम जारी रखें"),
     "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("सही है, लेकिन स्थान गलत है!"),
-    "countTimesLeftToday" : m2,
+    "countTimesLeftToday" : m3,
     "deficiency" : MessageLookupByLibrary.simpleMessage("गुम"),
     "detective" : MessageLookupByLibrary.simpleMessage("जासूस"),
     "detective_desc_10_1" : MessageLookupByLibrary.simpleMessage("वह व्यक्ति काले कपड़े पहने हुए है"),
@@ -179,10 +185,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_title_8" : MessageLookupByLibrary.simpleMessage("अंडरवीयर बैंडिट"),
     "detective_title_9" : MessageLookupByLibrary.simpleMessage("सदाचारी खलनायक"),
     "developing" : MessageLookupByLibrary.simpleMessage("विकास"),
-    "dialog_permission_content" : m3,
+    "dialog_permission_content" : m4,
     "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("अभी नहीं"),
     "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("सेटिंग खोलें"),
-    "dialog_permission_title" : m4,
+    "dialog_permission_title" : m5,
     "doYouLikeStoriesLikeThisWeNeedToDo" : MessageLookupByLibrary.simpleMessage("क्या हमें एक अगली कड़ी की आवश्यकता है?"),
     "doYouWantToCheckTheEnding" : MessageLookupByLibrary.simpleMessage("क्या आप अंत देखना चाहते हैं?"),
     "done" : MessageLookupByLibrary.simpleMessage("किया"),
@@ -199,18 +205,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("हर बार जब आप एक स्तर पास करते हैं, तो आपको 5 स्वर्ण मिलेंगे"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("गेम से बाहर निकलें"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "familyTasks" : MessageLookupByLibrary.simpleMessage("परिवार का काम"),
+    "findClothes" : MessageLookupByLibrary.simpleMessage("कपड़े ढूंढें"),
     "fullLevel" : MessageLookupByLibrary.simpleMessage("पूर्ण स्तर"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("हो सकता है कि आप आगे और आगे उत्तर से दूर हो रहे हों"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("साफ़ करें"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“अधिक रोमांचक सामग्री विकसित की जा रही है, \n बने रहें“"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("संकेत"),
-    "game_level" : m5,
+    "game_level" : m6,
     "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("चुप"),
     "go" : MessageLookupByLibrary.simpleMessage("प्रारंभ"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("गो प्ले"),
     "goToLookNewPet" : MessageLookupByLibrary.simpleMessage("छोटी बतख को बचाया गया है, आइए एक नज़र डालें।"),
     "go_see" : MessageLookupByLibrary.simpleMessage("जाओ देखो"),
     "got_the_wrong_man" : MessageLookupByLibrary.simpleMessage("गलत व्यक्ति पकड़ा गया था!"),
+    "guideTheDucklingExercise" : MessageLookupByLibrary.simpleMessage("गाइड डैकलिंग एक्सरसाइज"),
+    "guideTheDucklingToLearn" : MessageLookupByLibrary.simpleMessage("गाइड डकलिंग टनलर"),
     "guilty" : MessageLookupByLibrary.simpleMessage("दोषी"),
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("हेल्प पीपल टैटू"),
     "help_litter_sister" : MessageLookupByLibrary.simpleMessage("लिट्टी बहन की मदद करें"),
@@ -224,15 +234,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("निमंत्रण पत्र"),
     "is_unlocked_you_want_to_play_it" : MessageLookupByLibrary.simpleMessage("अनलॉक किया गया है, आप इसे खेलना चाहते हैं?"),
-    "it_can_grow_out_after" : m6,
+    "it_can_grow_out_after" : m7,
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("लापता (चिह्नित लाल) भाग को पास करने के लिए ड्रा करें!"),
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("उन्हें एक साथ रहने दें"),
     "level" : MessageLookupByLibrary.simpleMessage("स्तर"),
-    "levelUnlocked" : m7,
+    "levelUnlocked" : m8,
     "loading" : MessageLookupByLibrary.simpleMessage("लोड हो रहा है ..."),
-    "lock_tip" : m8,
+    "lock_tip" : m9,
     "mainLine" : MessageLookupByLibrary.simpleMessage("मेन लाइन"),
-    "mainSceneLevelLevelsCanBeChallenged" : m9,
+    "mainSceneLevelLevelsCanBeChallenged" : m10,
     "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("मुख्य दृश्य स्तर पर्याप्त नहीं है"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("मल्टीप्लेयर मोड"),
     "need" : MessageLookupByLibrary.simpleMessage("आवश्यकता"),
@@ -257,10 +267,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_pets" : MessageLookupByLibrary.simpleMessage("पालतू जानवरों के लिए बहुत सी पोशाकें हैं, जाओ और देखो"),
     "noviceTips" : MessageLookupByLibrary.simpleMessage("नौसिखिए टिप्स"),
     "nowYouNeedToGuessWhatToDraw" : MessageLookupByLibrary.simpleMessage("अब आपको सोचना है कि क्या पेंट करना है!"),
-    "number_levels" : m10,
+    "number_levels" : m11,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("सोने के सिक्के दिए जाएंगे"),
     "open" : MessageLookupByLibrary.simpleMessage("ओपन"),
+    "organizeADuckDinner" : MessageLookupByLibrary.simpleMessage("एक बत्तख का भोजन व्यवस्थित करें"),
+    "organizeDuckGames" : MessageLookupByLibrary.simpleMessage("डक गेम्स आयोजित करें"),
+    "organizeDuckTour" : MessageLookupByLibrary.simpleMessage("डक टूर को व्यवस्थित करें"),
     "others" : MessageLookupByLibrary.simpleMessage("अन्य"),
+    "packClothes" : MessageLookupByLibrary.simpleMessage("कपड़े पैक करें"),
     "painting" : MessageLookupByLibrary.simpleMessage("पेंटिंग"),
     "passAll" : MessageLookupByLibrary.simpleMessage("सभी पास करें"),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("कैमरा"),
@@ -277,11 +291,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "petSpeak5" : MessageLookupByLibrary.simpleMessage("मुझे भुना हुआ बत्तख बनना पसंद नहीं है"),
     "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("आप यहां पृष्ठभूमि को अपग्रेड कर सकते हैं"),
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("कृपया पालतू को पहले जन्म दें,"),
-    "pet_challenge_lock_tip" : m11,
+    "pet_challenge_lock_tip" : m12,
     "pet_continue" : MessageLookupByLibrary.simpleMessage("क्या आप चुनौती जारी रखना चाहते हैं?"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("पालतू बत्तख"),
     "pet_level" : MessageLookupByLibrary.simpleMessage("पालतू स्तर"),
-    "pet_level_progress" : m12,
+    "pet_level_progress" : m13,
     "pet_welcome1" : MessageLookupByLibrary.simpleMessage("मैं सोच रहा था कि तुम कहाँ गए थे"),
     "pet_welcome2" : MessageLookupByLibrary.simpleMessage("आप इतने लंबे समय तक वापस क्यों नहीं आए"),
     "pet_welcome3" : MessageLookupByLibrary.simpleMessage("वेलकम बैक, करने के लिए कई चीजें हैं"),
@@ -319,14 +333,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* सब्सक्राइबर्स के पास सेवा तक असीमित पहुंच होती है। \n * खरीदारी की पुष्टि के बाद भुगतान Google Play खाते में क्रेडिट किया जाएगा। \n * सदस्यता वर्तमान सदस्यता अवधि के अंत से 24 घंटे पहले स्वचालित रूप से नवीनीकृत हो जाएगी। \n * आप आप Google Play खाता सेटिंग में सदस्यताएँ प्रबंधित और रद्द कर सकते हैं \n * सदस्यता को प्रबंधित किया जा सकता है और स्वचालित रूप से नवीनीकृत किया जा सकता है उपयोगकर्ता की खाता सेटिंग्स दर्ज करके और फिर खरीद की जा सकती है। \n * यदि नि: शुल्क परीक्षण अवधि के दौरान कोई अप्रयुक्त भाग, उपयोगकर्ता को उपलब्ध होगा। इस प्रकाशन की सदस्यता तब खरीदी गई थी जब इसे खरीदा गया था। "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* सब्सक्राइबर्स के पास सेवा तक असीमित पहुंच होती है। \n * खरीद की पुष्टि होने के बाद, भुगतान को iTunes खाते में जमा किया जाएगा। \n * वर्तमान सदस्यता अवधि समाप्त होने के 24 घंटे पहले सदस्यता स्वचालित रूप से नवीनीकृत हो जाएगी। \n * आप ऐप स्टोर खाता सेटिंग्स में सदस्यता को प्रबंधित और रद्द कर सकते हैं \n * सदस्यता प्रबंधित की जा सकती है और खरीद के बाद उपयोगकर्ता की खाता सेटिंग्स में प्रवेश करके ऑटो-नवीनीकरण बंद किया जा सकता है। नि: शुल्क परीक्षण अवधि के दौरान कोई अप्रयुक्त भाग, यदि प्रदान किया गया हो, तो। इस प्रकाशन के लिए उपयोगकर्ता की सदस्यता जब्त कर ली गई थी। "),
     "signIn" : MessageLookupByLibrary.simpleMessage("साइन इन"),
-    "signInIndexDay" : m13,
+    "signInIndexDay" : m14,
     "skip" : MessageLookupByLibrary.simpleMessage("छोड़ें"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("कभी-कभी मैं सही हूं, कभी-कभी मैं गलत हूं,"),
+    "specialTask" : MessageLookupByLibrary.simpleMessage("विशेष कार्य"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("स्पेशल गेमप्ले"),
     "special_level" : MessageLookupByLibrary.simpleMessage("विशेष स्तर"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("आप अपने मस्तिष्क का उपयोग दुनिया को खोलने के लिए करेंगे।"),
+    "start" : MessageLookupByLibrary.simpleMessage("शुरू"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("पुनरारंभ करें"),
-    "startMode" : m14,
+    "startMode" : m15,
     "store" : MessageLookupByLibrary.simpleMessage("स्टोर"),
     "story" : MessageLookupByLibrary.simpleMessage("कहानी"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("स्टोरी मोड"),
@@ -336,12 +352,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("अज्ञात"),
     "task" : MessageLookupByLibrary.simpleMessage("केस"),
     "terms" : MessageLookupByLibrary.simpleMessage("सेवा की शर्तें"),
+    "thankYouVeryMuch" : MessageLookupByLibrary.simpleMessage("आपका बहुत बहुत धन्यवाद"),
     "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("मुझे बचाने के लिए धन्यवाद!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("आपकी पसंद के लिए धन्यवाद, हमें आपका सुझाव मिला है"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("सोने के सिक्कों का रूपांतरण अनुपात"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("कई उत्तर हैं, केवल एक सूची"),
     "there_are" : MessageLookupByLibrary.simpleMessage("वहाँ हैं"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("यह एक सीमित समय स्तर है"),
+    "thisReward" : MessageLookupByLibrary.simpleMessage("इनाम:"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("समय समाप्त हो गया है, एक नए स्तर पर स्विच करें"),
     "timeUp" : MessageLookupByLibrary.simpleMessage("समय समाप्त"),
     "titleGuessIs" : MessageLookupByLibrary.simpleMessage("उत्तर गलत है, मुझे लगता है कि यह है"),
@@ -355,14 +373,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("बहुत जरूरी"),
     "vip" : MessageLookupByLibrary.simpleMessage("वीआईपी"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("सभी सुविधाओं तक पहुँचें \n सभी विज्ञापनों को हटाएं"),
-    "vip_month" : m15,
-    "vip_month_desc" : m16,
-    "vip_remove_ad" : m17,
+    "vip_month" : m16,
+    "vip_month_desc" : m17,
+    "vip_remove_ad" : m18,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("आप एक वीआईपी उपयोगकर्ता बन गए हैं।"),
-    "vip_week" : m18,
-    "vip_week_desc" : m19,
-    "vip_year" : m20,
-    "vip_year_desc" : m21,
+    "vip_week" : m19,
+    "vip_week_desc" : m20,
+    "vip_year" : m21,
+    "vip_year_desc" : m22,
+    "washTheToilet" : MessageLookupByLibrary.simpleMessage("शौचालय धो लें"),
     "welcome_back" : MessageLookupByLibrary.simpleMessage("आपका स्वागत है"),
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("क्या आप कहानी मोड खोलना चाहते हैं?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("आपको कौन सी छवि बेहतर लगी?"),
@@ -371,7 +390,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("क्या आप बत्तख की मदद करना चाहेंगे?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("गलत उत्तर!"),
     "yes" : MessageLookupByLibrary.simpleMessage("हाँ"),
-    "youBeatLabelOfPeople" : m22,
+    "youBeatLabelOfPeople" : m23,
     "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("आपका पालतू बतख पैदा हुआ है")
   };
 }

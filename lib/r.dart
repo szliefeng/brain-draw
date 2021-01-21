@@ -309,6 +309,8 @@ class R {
   static final String assetsImagesHomeAdBg = 'assets/images/home_ad_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_top_bar_pen.png)
   static final String assetsImagesHomeTopBarPen = 'assets/images/home_top_bar_pen.png';
+  /// ![](http://127.0.0.1:1060/assets/images/home_pet_task.png)
+  static final String assetsImagesHomePetTask = 'assets/images/home_pet_task.png';
   /// ![](http://127.0.0.1:1060/assets/images/scene_temp.png)
   static final String assetsImagesSceneTemp = 'assets/images/scene_temp.png';
   /// ![](http://127.0.0.1:1060/assets/images/task_bathtub.png)

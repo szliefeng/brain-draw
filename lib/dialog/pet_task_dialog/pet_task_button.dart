@@ -38,9 +38,7 @@ class TaskButton extends StatelessWidget {
             if (markTag != null)
             Align(
               alignment: Alignment.topRight,
-              child: Transform.translate(
-                offset: Offset(8.w, -14.w),
-                child: markTag),
+              child: markTag,
               ),
           ],
         ),

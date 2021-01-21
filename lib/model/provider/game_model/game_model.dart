@@ -101,7 +101,6 @@ class GameModel with ChangeNotifier {
 
   ///底部清除按钮
   void onBottomClear() {
-    FeedbackUtil.click();
     baseDrawGame().clear();
   }
 

@@ -73,6 +73,8 @@ class HomePetTop extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
+                  _PetTask(),
+                  SizedBox(width: 11.5.w),
                   _Pen(),
                   SizedBox(width: 11.5.w),
                   _Christmas(),
@@ -133,6 +135,20 @@ class _SignIn extends StatelessWidget {
     );
   }
 }
+
+class _PetTask extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return ClickScaleWidget(
+      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onPetTask(),
+      scale: 0.9,
+      width: 38.w,
+      height: 37.w,
+      child: Image.asset(R.assetsImagesHomePetTask),
+    );
+  }
+}
+
 
 class _Christmas extends StatelessWidget {
   @override

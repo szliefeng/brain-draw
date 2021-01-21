@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/christmas_guide_dialog.dart';
+import 'package:bestBrain/dialog/pet_task_dialog/pet_family_task_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
 import 'package:bestBrain/dialog/upgrade_no_coin_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
@@ -166,6 +167,13 @@ class HomeLogic {
     FeedbackUtil.click();
 
     PageConfig.instance.startSignInPage(_model.context);
+  }
+
+  void onPetTask() {
+    umengEvent(name: "home_click_pet_task");
+    FeedbackUtil.click();
+
+    showPetFamilyTaskDialog(_model.context);
   }
 
   void onStore() {

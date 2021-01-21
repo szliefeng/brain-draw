@@ -2,11 +2,11 @@ import 'package:bestBrain/dialog/pet_task_dialog/pet_task_button.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_double_receive.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_model.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_progress.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/pet_task_bean.dart';
 import 'package:bestBrain/model/db/provider/pet_task_db_provider.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/mark_tag.dart';
 import 'package:bestBrain/r.dart';
-import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/size_extension.dart';
@@ -28,9 +28,14 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      setState(() {});
-    });
+    if (widget.db.status == 1) {
+      final endTime = int.tryParse(widget.db.time) + int.tryParse(widget.db.intervalTime);
+      final now = DateTime.now().millisecondsSinceEpoch;
+      final difference = endTime - now;
+      if (difference <= 0) {
+        _onEnd = true;
+      }
+    }
   }
 
   @override
@@ -49,11 +54,7 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
         SizedBox(width: 3.w),
         Text(
           '+${widget.bean.rewardCoin}',
-          style: TextStyle(
-            fontWeight: FontWeight.w900,
-            fontSize: 20.sp,
-            color: Colors.black
-          ),
+          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20.sp, color: Colors.black),
         )
       ],
     );
@@ -79,8 +80,10 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
             width: 66.w,
             height: 32.w,
             bg: Color(0xff8AD850),
-            text: 'start',
-            markTag: MarkTag(child: Image.asset(R.assetsImagesIcHomeChristmasTag, width: 20.w, height: 20.w)),
+            text: S.of(context).start,
+            markTag: Transform.translate(
+                offset: Offset(8.w, -14.w),
+                child: MarkTag(child: Image.asset(R.assetsImagesIcHomeChristmasTag, width: 20.w, height: 20.w))),
             onTap: () => model.startTask(widget.db, defaultIntervalTime: widget.bean.time.inMilliseconds),
           ),
           SizedBox(width: 14.w),
@@ -103,13 +106,11 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
                     width: 134.w,
                     height: 17.w,
                     db: widget.db,
-                    onEnd: (isRefresh) {
-                      if (isRefresh && mounted) {
+                    onEnd: () {
+                      if (!_onEnd && mounted) {
                         setState(() {
                           _onEnd = true;
                         });
-                      } else {
-                        _onEnd = true;
                       }
                     },
                   )),
@@ -120,14 +121,22 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
                   child: TaskButton(
                     width: 66.w,
                     height: 26.w,
-                    markTag: _onEnd ? MarkTag(child: Image.asset(R.assetsImagesIcHomeChristmasTag, width: 20.w, height: 20.w)) : null,
-                    text: 'Receive',
+                    markTag: _onEnd
+                        ? Transform.translate(
+                            offset: Offset(8.w, -14.w),
+                            child: MarkTag(
+                                child: Image.asset(R.assetsImagesIcHomeChristmasTag, width: 20.w, height: 20.w)))
+                        : null,
+                    text: S.of(context).receive,
                     bg: _onEnd ? Color(0xff8AD850) : Color(0xffD6D6D6),
                     onTap: () {
                       if (_onEnd) {
                         Navigator.of(context).pop();
-                        showPetTaskDoubleReceiveDialog(context, light: widget.bean.rewardLight,
-                            coin: widget.bean.rewardCoin, taskName: widget.bean.taskName, db: widget.db);
+                        showPetTaskDoubleReceiveDialog(context,
+                            light: widget.bean.rewardLight,
+                            coin: widget.bean.rewardCoin,
+                            taskName: widget.bean.taskName,
+                            db: widget.db);
                       }
                     },
                   )),

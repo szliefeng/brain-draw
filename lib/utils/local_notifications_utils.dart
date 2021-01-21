@@ -1,5 +1,7 @@
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_family_task_dialog.dart';
+import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -34,6 +36,7 @@ class LocalNotificationsUtils {
     _initializationSettingsAndroid = AndroidInitializationSettings('app_icon');
     _initializationSettings = InitializationSettings(android: _initializationSettingsAndroid);
     _flutterLocalNotificationsPlugin.initialize(_initializationSettings, onSelectNotification: (payload) async {
+      umengEvent(name: 'click_task_ntf');
       if (payload != null) {
         debugPrint('notification payload: $payload');
       }
@@ -49,11 +52,11 @@ class LocalNotificationsUtils {
     tz.setLocalLocation(tz.getLocation(timeZoneName));
   }
 
-  Future<void> showZonedScheduleNotification(int id, int time, BuildContext context) async {
+  Future<void> showZonedScheduleNotification(int id, int time, BuildContext context, String taskName) async {
     await _flutterLocalNotificationsPlugin.zonedSchedule(
         id,
-        '鸭鸭任务完成',
-        '快去看看吧！',
+        S.of(context).TaskToComplete(taskName),
+        S.of(context).GoAndHaveALook,
         tz.TZDateTime.now(tz.local).add(Duration(seconds: (time/1000).ceil())),
         const NotificationDetails(android: AndroidNotificationDetails('Brain_draw_id', 'Brain draw', 'Best brain game')),
         androidAllowWhileIdle: true,

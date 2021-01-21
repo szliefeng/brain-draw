@@ -272,6 +272,7 @@ flutter:
     - assets/images/home_detective_bg.png
     - assets/images/home_ad_bg.png
     - assets/images/home_top_bar_pen.png
+    - assets/images/home_pet_task.png
     - assets/images/scene_temp.png
     - assets/images/task_bathtub.png
     - assets/images/pet_rewarded_tip2.png

@@ -21,61 +21,65 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m0(count) => "Чтобы пропустить \nthe уровень, требуется ${count} реквизит";
 
-  static m1(level) => "После ${level} уровней";
+  static m1(taskName) => "${taskName} задача завершена";
 
-  static m2(count) => "Сегодня осталось ${count} раз";
+  static m2(level) => "После ${level} уровней";
 
-  static m3(app_name, permission_name) => "в настройках телефона нажмите \"${app_name}\"и включите ${permission_name}";
+  static m3(count) => "Сегодня осталось ${count} раз";
 
-  static m4(permission_name) => "Эта функция требует доступа ${permission_name}";
+  static m4(app_name, permission_name) => "в настройках телефона нажмите \"${app_name}\"и включите ${permission_name}";
 
-  static m5(level) => "УРОВЕНЬ ${level}";
+  static m5(permission_name) => "Эта функция требует доступа ${permission_name}";
 
-  static m6(level) => "Он может вырасти после ${level} уровня! Пусть питомец вырастет";
+  static m6(level) => "УРОВЕНЬ ${level}";
 
-  static m7(level) => "Уровень ${level} разблокирован";
+  static m7(level) => "Он может вырасти после ${level} уровня! Пусть питомец вырастет";
 
-  static m8(price) => "3 дня бесплатно, затем ${price}/год, вы можете \nunsubscribe в любое время.";
+  static m8(level) => "Уровень ${level} разблокирован";
 
-  static m9(level) => "Уровни главной сцены ${level} могут быть оспорены";
+  static m9(price) => "3 дня бесплатно, затем ${price}/год, вы можете \nunsubscribe в любое время.";
 
-  static m10(level) => " ${level} уровней ";
+  static m10(level) => "Уровни главной сцены ${level} могут быть оспорены";
 
-  static m11(level) => "Сначала улучшите сцену до уровня ${level}";
+  static m11(level) => " ${level} уровней ";
 
-  static m12(level) => "Он может вырасти после ${level} уровней!";
+  static m12(level) => "Сначала улучшите сцену до уровня ${level}";
 
-  static m13(index) => "${index} день";
+  static m13(level) => "Он может вырасти после ${level} уровней!";
 
-  static m14(mode) => "Запустить режим ${mode}";
+  static m14(index) => "${index} день";
 
-  static m15(price) => "1 МЕСЯЦ ${price}";
+  static m15(mode) => "Запустить режим ${mode}";
 
-  static m16(price) => "3 дня бесплатно, затем 1 месяц ${price}";
+  static m16(price) => "1 МЕСЯЦ ${price}";
 
-  static m17(price) => "${price}";
+  static m17(price) => "3 дня бесплатно, затем 1 месяц ${price}";
 
-  static m18(price) => "1 НЕДЕЛЯ ${price}";
+  static m18(price) => "${price}";
 
-  static m19(price) => "3 дня бесплатно, затем ${price} в неделю";
+  static m19(price) => "1 НЕДЕЛЯ ${price}";
 
-  static m20(price) => "1 ГОДА ${price}";
+  static m20(price) => "3 дня бесплатно, затем ${price} в неделю";
 
-  static m21(price) => "3 дня бесплатно, затем 1 год ${price}";
+  static m21(price) => "1 ГОДА ${price}";
 
-  static m22(label) => "Вы обыграли ${label} пользователей!";
+  static m22(price) => "3 дня бесплатно, затем 1 год ${price}";
+
+  static m23(label) => "Вы обыграли ${label} пользователей!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
+    "GoAndHaveALook" : MessageLookupByLibrary.simpleMessage("Иди и посмотри!"),
     "HowIsThatPossible" : MessageLookupByLibrary.simpleMessage("Может ошибаться"),
     "OK" : MessageLookupByLibrary.simpleMessage("ЛАДНО"),
     "PoorLittle" : MessageLookupByLibrary.simpleMessage("Может немного"),
     "Remove_Ads_Discount" : MessageLookupByLibrary.simpleMessage("Удалить скидку с рекламы"),
     "Success" : MessageLookupByLibrary.simpleMessage("Успех"),
     "Takes1PropsToSkipLevel" : m0,
+    "TaskToComplete" : m1,
     "Unlocked" : MessageLookupByLibrary.simpleMessage("Entsperrt"),
     "ad_not_ready" : MessageLookupByLibrary.simpleMessage("объявление не готово"),
-    "afterLevels" : m1,
+    "afterLevels" : m2,
     "almostRight" : MessageLookupByLibrary.simpleMessage("Может быть близко"),
     "and_an_additional" : MessageLookupByLibrary.simpleMessage("и дополнительный"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
@@ -86,10 +90,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "ball" : MessageLookupByLibrary.simpleMessage("Мяч"),
     "bingo" : MessageLookupByLibrary.simpleMessage("BINGO!"),
     "buy" : MessageLookupByLibrary.simpleMessage("пока"),
+    "buyBroom" : MessageLookupByLibrary.simpleMessage("Купи веник"),
     "canPassABarrier" : MessageLookupByLibrary.simpleMessage("Частично можно пройти"),
     "cant_wear" : MessageLookupByLibrary.simpleMessage("НЕ МОЖЕТ НОСИТЬ"),
     "cartoon" : MessageLookupByLibrary.simpleMessage("картина"),
     "challenge" : MessageLookupByLibrary.simpleMessage("вызов"),
+    "cleanTheBathtub" : MessageLookupByLibrary.simpleMessage("Очистить ванну"),
+    "cleanUp" : MessageLookupByLibrary.simpleMessage("Очистить"),
     "clear" : MessageLookupByLibrary.simpleMessage("Очистить"),
     "cleared" : MessageLookupByLibrary.simpleMessage("осуществлять"),
     "close" : MessageLookupByLibrary.simpleMessage("Закрыть"),
@@ -97,7 +104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "connect_store_error_ios" : MessageLookupByLibrary.simpleMessage("Не удается подключиться к iTunes Store"),
     "continueToPlay" : MessageLookupByLibrary.simpleMessage("Продолжить игру"),
     "correctButWrongLocation" : MessageLookupByLibrary.simpleMessage("Правильное, но неправильное местоположение!"),
-    "countTimesLeftToday" : m2,
+    "countTimesLeftToday" : m3,
     "deficiency" : MessageLookupByLibrary.simpleMessage("Отсутствует "),
     "detective" : MessageLookupByLibrary.simpleMessage("Детектив"),
     "detective_desc_10_1" : MessageLookupByLibrary.simpleMessage("Этот человек одет в черную одежду"),
@@ -178,10 +185,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "detective_title_8" : MessageLookupByLibrary.simpleMessage("Бандит в нижнем белье"),
     "detective_title_9" : MessageLookupByLibrary.simpleMessage("Мудрый злодей"),
     "developing" : MessageLookupByLibrary.simpleMessage("Развитие"),
-    "dialog_permission_content" : m3,
+    "dialog_permission_content" : m4,
     "dialog_permission_not_now" : MessageLookupByLibrary.simpleMessage("Не сейчас"),
     "dialog_permission_open_settings" : MessageLookupByLibrary.simpleMessage("Открыть настройки"),
-    "dialog_permission_title" : m4,
+    "dialog_permission_title" : m5,
     "doYouLikeStoriesLikeThisWeNeedToDo" : MessageLookupByLibrary.simpleMessage("Нам нужно сделать продолжение?"),
     "doYouWantToCheckTheEnding" : MessageLookupByLibrary.simpleMessage("Хотите увидеть финал?"),
     "done" : MessageLookupByLibrary.simpleMessage("сделано"),
@@ -198,18 +205,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Каждый раз, когда вы проходите уровень, вы получаете 5 золотых"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Выйти из игры"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
+    "familyTasks" : MessageLookupByLibrary.simpleMessage("СЕМЕЙНЫЕ ЗАДАЧИ"),
+    "findClothes" : MessageLookupByLibrary.simpleMessage("Найди одежду"),
     "fullLevel" : MessageLookupByLibrary.simpleMessage("Полный уровень"),
     "furtherAwayFromTheAnswer" : MessageLookupByLibrary.simpleMessage("Может быть, вы все дальше и дальше уходите от ответа"),
     "game_clear" : MessageLookupByLibrary.simpleMessage("ЧИСТО"),
     "game_complete_stay_tuned" : MessageLookupByLibrary.simpleMessage("“Более захватывающе разрабатывается,\nтак что следите за обновлениями”"),
     "game_hint" : MessageLookupByLibrary.simpleMessage("ПОДСКАЗКА"),
-    "game_level" : m5,
+    "game_level" : m6,
     "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("Тихо"),
     "go" : MessageLookupByLibrary.simpleMessage("Начало"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("Иди играть"),
     "goToLookNewPet" : MessageLookupByLibrary.simpleMessage("Маленькая утка спасена, давайте посмотрим"),
     "go_see" : MessageLookupByLibrary.simpleMessage("Иди и посмотри"),
     "got_the_wrong_man" : MessageLookupByLibrary.simpleMessage("Не того человека!"),
+    "guideTheDucklingExercise" : MessageLookupByLibrary.simpleMessage("Упражнение с утенком"),
+    "guideTheDucklingToLearn" : MessageLookupByLibrary.simpleMessage("Направляйте утенка учиться"),
     "guilty" : MessageLookupByLibrary.simpleMessage("ВИНОВАТ"),
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("Помогите людям татуировать"),
     "help_litter_sister" : MessageLookupByLibrary.simpleMessage("Помогите помет сестре"),
@@ -222,15 +233,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("Я прошел, ты можешь пройти?"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "is_unlocked_you_want_to_play_it" : MessageLookupByLibrary.simpleMessage("разблокирован, вы хотите сыграть в него?"),
-    "it_can_grow_out_after" : m6,
+    "it_can_grow_out_after" : m7,
     "justDrawMissing" : MessageLookupByLibrary.simpleMessage("Нарисуйте недостающую (отмеченную красным) часть, чтобы пройти!"),
     "letThemTogether" : MessageLookupByLibrary.simpleMessage("Пусть вместе"),
     "level" : MessageLookupByLibrary.simpleMessage("оценка"),
-    "levelUnlocked" : m7,
+    "levelUnlocked" : m8,
     "loading" : MessageLookupByLibrary.simpleMessage("загрузка ..."),
-    "lock_tip" : m8,
+    "lock_tip" : m9,
     "mainLine" : MessageLookupByLibrary.simpleMessage("основной"),
-    "mainSceneLevelLevelsCanBeChallenged" : m9,
+    "mainSceneLevelLevelsCanBeChallenged" : m10,
     "mainSceneNotEnough" : MessageLookupByLibrary.simpleMessage("Недостаточно уровня основной сцены"),
     "multiplayerMode" : MessageLookupByLibrary.simpleMessage("Многопользовательский режим"),
     "need" : MessageLookupByLibrary.simpleMessage("необходимость"),
@@ -255,10 +266,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_pets" : MessageLookupByLibrary.simpleMessage("У питомцев много костюмов, сходите и посмотрите"),
     "noviceTips" : MessageLookupByLibrary.simpleMessage("Советы новичкам"),
     "nowYouNeedToGuessWhatToDraw" : MessageLookupByLibrary.simpleMessage("Теперь нужно угадать, что рисовать!"),
-    "number_levels" : m10,
+    "number_levels" : m11,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("золотых монет будет отдано"),
     "open" : MessageLookupByLibrary.simpleMessage("открыто"),
     "others" : MessageLookupByLibrary.simpleMessage("другие"),
+    "packClothes" : MessageLookupByLibrary.simpleMessage("Собираем одежду"),
     "painting" : MessageLookupByLibrary.simpleMessage("картина"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Пройти все"),
     "person_life" : MessageLookupByLibrary.simpleMessage("Жизнь человека"),
@@ -272,11 +284,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "petSpeak5" : MessageLookupByLibrary.simpleMessage("Я не люблю быть жареной уткой"),
     "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("Здесь вы можете обновить фон"),
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("Пожалуйста, позвольте питомцу родиться первым"),
-    "pet_challenge_lock_tip" : m11,
+    "pet_challenge_lock_tip" : m12,
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Хотите продолжить вызов?"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("Домашняя утка"),
     "pet_level" : MessageLookupByLibrary.simpleMessage("Уровень питомца"),
-    "pet_level_progress" : m12,
+    "pet_level_progress" : m13,
     "pet_welcome1" : MessageLookupByLibrary.simpleMessage("Я думал, куда ты пошел"),
     "pet_welcome2" : MessageLookupByLibrary.simpleMessage("Почему ты так долго не возвращался"),
     "pet_welcome3" : MessageLookupByLibrary.simpleMessage("С возвращением, у нас много дел"),
@@ -315,14 +327,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Подписанный пользователь имеет неограниченный доступ к сервисам. \n* Оплата будет списана с аккаунта Google Play при подтверждении покупки. \n* Подписка автоматически продлевается в течение 24 часов до окончания текущего периода подписки. \n* вы можете управлять подписками и отменять их в настройках учетной записи Google Play \n* Подпиской можно управлять, а автоматическое продление можно отключить, перейдя в настройки учетной записи пользователя после покупки. \n* Любая неиспользованная часть бесплатного пробного периода, если предлагается, будет аннулирован, когда пользователь приобретает подписку на эту публикацию, где это применимо. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Подписанный пользователь имеет неограниченный доступ к услугам. \n* Оплата будет списана с учетной записи iTunes при подтверждении покупки. \n* Подписка автоматически продлевается в течение 24 часов до окончания текущего периода подписки. \n* вы можете управлять подписками и отменять их в настройках учетной записи магазина приложений \n* Подпиской можно управлять, а автоматическое продление можно отключить, перейдя в настройки учетной записи пользователя после покупки. \n* Любая неиспользованная часть бесплатного пробного периода, если предлагается , будет аннулирован, когда пользователь приобретает подписку на эту публикацию, где это применимо. "),
     "signIn" : MessageLookupByLibrary.simpleMessage("подписать"),
-    "signInIndexDay" : m13,
+    "signInIndexDay" : m14,
     "skip" : MessageLookupByLibrary.simpleMessage("Пропустить"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Иногда я прав, а иногда ошибаюсь"),
+    "specialTask" : MessageLookupByLibrary.simpleMessage("Специальная задача"),
     "special_gameplay" : MessageLookupByLibrary.simpleMessage("Особый игровой процесс"),
     "special_level" : MessageLookupByLibrary.simpleMessage("Особый уровень"),
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Вы открываете мир с дырой в мозгу"),
+    "start" : MessageLookupByLibrary.simpleMessage("Начало"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("НАЧАТЬ СНОВА"),
-    "startMode" : m14,
+    "startMode" : m15,
     "store" : MessageLookupByLibrary.simpleMessage("МАГАЗИН"),
     "story" : MessageLookupByLibrary.simpleMessage("история"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("Режим истории"),
@@ -332,12 +346,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab_lock_unknown" : MessageLookupByLibrary.simpleMessage("неизвестно"),
     "task" : MessageLookupByLibrary.simpleMessage("ЗАДАЧА"),
     "terms" : MessageLookupByLibrary.simpleMessage("Условия предоставления услуг"),
+    "thankYouVeryMuch" : MessageLookupByLibrary.simpleMessage("большое спасибо"),
     "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("Спасибо, что спасли меня!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Спасибо за ваш выбор, мы получили ваше предложение"),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("Коэффициент конверсии золотых монет составляет"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Есть несколько ответов, перечислить только один"),
     "there_are" : MessageLookupByLibrary.simpleMessage("есть"),
     "thisIsALimitedTimeLevel" : MessageLookupByLibrary.simpleMessage("Это ограниченный временной уровень"),
+    "thisReward" : MessageLookupByLibrary.simpleMessage("Награда:"),
     "timeOutChangeNewLevel" : MessageLookupByLibrary.simpleMessage("Время вышло, переходи на новый уровень"),
     "timeUp" : MessageLookupByLibrary.simpleMessage("время вышло"),
     "titleGuessIs" : MessageLookupByLibrary.simpleMessage("Неправильный ответ,Я думаю это "),
@@ -350,14 +366,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "upgrade" : MessageLookupByLibrary.simpleMessage("ОБНОВИТЬ"),
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("Очень необходимо"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Доступ ко всем функциям\nУдалить все объявления"),
-    "vip_month" : m15,
-    "vip_month_desc" : m16,
-    "vip_remove_ad" : m17,
+    "vip_month" : m16,
+    "vip_month_desc" : m17,
+    "vip_remove_ad" : m18,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Вы стали VIP-пользователем."),
-    "vip_week" : m18,
-    "vip_week_desc" : m19,
-    "vip_year" : m20,
-    "vip_year_desc" : m21,
+    "vip_week" : m19,
+    "vip_week_desc" : m20,
+    "vip_year" : m21,
+    "vip_year_desc" : m22,
+    "washTheToilet" : MessageLookupByLibrary.simpleMessage("Помыть унитаз"),
     "welcome_back" : MessageLookupByLibrary.simpleMessage("С возвращением"),
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Стоит ли открывать режим истории?"),
     "whichImageDoYouLikeBetter" : MessageLookupByLibrary.simpleMessage("Какое изображение вам больше нравится?"),
@@ -366,7 +383,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("Вы готовы помочь утке?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Неправильный ответ!"),
     "yes" : MessageLookupByLibrary.simpleMessage("да"),
-    "youBeatLabelOfPeople" : m22,
+    "youBeatLabelOfPeople" : m23,
     "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Твоя домашняя утка родилась")
   };
 }
