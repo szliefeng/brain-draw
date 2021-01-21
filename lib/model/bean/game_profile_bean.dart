@@ -233,17 +233,14 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
 
   GameProfileBean(["soccer ball", 'wheel',"circle"], "soccer_ball", "assets/animations/soccer_ball_normal.png", RectScope(125, 246, 176, 176), "assets/answers/soccer_ball.png", Color(0xff7B8890),isScopeDetection: true, answerRectScope: RectScope(181, 301, 72, 73)),
   GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E)),
-  GameProfileBean(["matches", "popsicle", "lollipop", 'candle'], "matches", "assets/animations/matches.flr", RectScope(116, 107, 176, 176), "assets/answers/matches.png", Color(0xffFFB208),isScopeDetection: true),
+  GameProfileBean(["tooth", "square"], "tooth", "assets/animations/tooth.flr", RectScope(75, 137, 176, 176), "assets/answers/tooth.png", Color(0xffFFB100), tfResultCount: 10,isScopeDetection: true),
   GameProfileBean(["wheel", "soccer ball", 'donut', 'circle'], "wheel", "assets/animations/wheel.flr", RectScope(22, 215, 176, 176), "assets/answers/wheel.png", Color(0xff908485),isScopeDetection: true),
   GameProfileBean(["television", "square"], "television", "assets/animations/television_normal.png", RectScope(53, 28, 255, 255), "assets/answers/television.png", Color(0xff5373AD),isScopeDetection: true, answerRectScope: RectScope(95, 15, 181, 115)),
   GameProfileBean(["shower curtain","square","jail"],"shower_curtain","assets/animations/shower_curtain_normal.png",RectScope(38, 65, 255, 255),"assets/answers/shower_curtain.png",Color(0xffD98755),isScopeDetection: true, answerRectScope: RectScope(26, 67, 278, 323)),
   GameProfileBean(["rain"], "rain", "assets/animations/rain.flr", RectScope(53, 30, 255, 255), "assets/answers/rain.png", Color(0xff0089FF),isDrawPointDown: false),
   EraseBean("erase_num_4", "assets/erase/num_4_normal.png", 'assets/erase/num_4_mask.png'),
   EraseBean("erase_glass", "assets/erase/glass_normal.png", 'assets/erase/glass_mask.png'),
-  GameMultiModeBean('erase_thief', [
-    EraseBean("erase_ladder", "assets/erase/erase_thief.flr", 'assets/erase/ladder_mask.png', hookScope: RectScope(84, 105, 57, 57)),
-    GameProfileBean(["ambulance"],"ambulance","assets/erase/erase_thief.flr",RectScope(47, 102, 255, 255),"assets/answers/balloon.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
-  ]),
+  GameProfileBean(["sock", "shoe"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255), "assets/answers/sock.png", Color(0xffF2413E), tfResultCount: 15, tfThreshold: 0.001,isScopeDetection: true, answerRectScope: RectScope(68, 131, 205, 195)),
   //20
   GameProfileBean(["scissors",],"scissors_nose_hair","assets/animations/scissors_nose_hair_normal.png",RectScope(92, 104, 176, 176),"assets/answers/scissors_nose_hair.png",Color(0xff00BAFF), answerRectScope: RectScope(39, 346, 112, 60)),
   GameProfileBean(["parking line","line"],"line_parking","assets/animations/line_parking.flr",RectScope(180, 228, 176, 176),"assets/answers/line_parking.png",Color(0xffFF0000),tfResultCount: 1,tfThreshold:0.15,isDrawPointDown: false,isScopeDetection: true),
@@ -254,9 +251,12 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["nose"], "nose", "assets/animations/nose_normal.png", RectScope(92, 127, 176, 176), "assets/answers/nose.png", Color(0xffFFB616),isScopeDetection: true, answerRectScope: RectScope(158, 189, 38, 36)),
   EraseBean("erase_leaves", "assets/erase/leaves_normal.png", 'assets/erase/leaves_mask.png'),
   EraseBean("erase_water", "assets/erase/water_normal.png", 'assets/erase/water_mask.png'),
-  GameProfileBean(["sock", "shoe"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255), "assets/answers/sock.png", Color(0xffF2413E), tfResultCount: 15, tfThreshold: 0.001,isScopeDetection: true, answerRectScope: RectScope(68, 131, 205, 195)),
+  GameMultiModeBean('erase_thief', [
+    EraseBean("erase_ladder", "assets/erase/erase_thief.flr", 'assets/erase/ladder_mask.png', hookScope: RectScope(84, 105, 57, 57)),
+    GameProfileBean(["ambulance"],"ambulance","assets/erase/erase_thief.flr",RectScope(47, 102, 255, 255),"assets/answers/balloon.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
+  ]),
 
-  GameProfileBean(["tooth", "square"], "tooth", "assets/animations/tooth.flr", RectScope(75, 137, 176, 176), "assets/answers/tooth.png", Color(0xffFFB100), tfResultCount: 10,isScopeDetection: true),
+  GameProfileBean(["matches", "popsicle", "lollipop", 'candle'], "matches", "assets/animations/matches.flr", RectScope(116, 107, 176, 176), "assets/answers/matches.png", Color(0xffFFB208),isScopeDetection: true),
   GameProfileBean(["belt", 'bandage',"bench","keyboard"], "belt", "assets/animations/belt_normal.png", RectScope(104, 163, 176, 176), "assets/answers/belt.png", Color(0xffA55600), answerRectScope: RectScope(120, 265, 88, 25)),
   GameProfileBean(["skull"], "skull", "assets/animations/skull_normal.png", RectScope(185, 27, 176, 176), "assets/answers/skull.png", Color(0xffFFB208),isScopeDetection: true, answerRectScope: RectScope(254, 100, 63, 61)),
   GameProfileBean(["wristwatch"], "wristwatch", "assets/animations/wristwatch.flr", RectScope(105, 41, 255, 255), "assets/answers/wristwatch.png", Color(0xffFFD800)),
