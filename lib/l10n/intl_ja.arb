@@ -323,5 +323,17 @@
   "guideTheDucklingExercise": "アヒルの子の練習をガイドする",
   "organizeDuckGames": "アヒルの運動会を催す",
   "organizeADuckDinner": "アヒルのディナーを整理する",
-  "organizeDuckTour": "アヒル旅行を企画する"
+  "organizeDuckTour": "アヒル旅行を企画する",
+  "baby": "赤ちゃん",
+  "kid": "キッド",
+  "apprentice": "見習い",
+  "juvenile": "少年",
+  "youth": "若者",
+  "talent": "才能",
+  "bachelor": "学士",
+  "mastersDegree": "修士号",
+  "phd": "博士号",
+  "postdoc": "博士号后",
+  "professor": "教授",
+  "superman": "スーパーマン"
 }

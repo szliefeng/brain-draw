@@ -323,5 +323,17 @@
   "guideTheDucklingExercise": "Hướng dẫn bài tập Vịt con",
   "OrganisationDuckGames": "Tổ chức trò chơi vịt",
   "OrganisationADuckDinner": "Tổ chức một bữa tối vịt",
-  "organizationDuckTour": "Tổ chức Chuyến tham quan Vịt"
+  "organizationDuckTour": "Tổ chức Chuyến tham quan Vịt",
+  "baby": "đứa bé",
+  "kid": "Đứa trẻ",
+  "apprentice": "học nghề",
+  "juvenile": "vị thành niên",
+  "youth": "thiếu niên",
+  "talent": "năng lực",
+  "bachelor": "Cử nhân",
+  "mastersDegree": "bằng thạc sĩ",
+  "phd": "Bằng tiến sĩ",
+  "postdoc": "Postdoc",
+  "professor": "Giáo sư",
+  "superman": "Siêu nhân"
 }

@@ -324,5 +324,17 @@
   "guideTheDucklingExercise": "Guide the Duckling Exercise",
   "organizeDuckGames": "Organize Duck Games",
   "organisiere ADuckDinner": "Organisiere ein Entendinner",
-  "organisiereDuckTour": "Organisiere DuckTour"
+  "organisiereDuckTour": "Organisiere DuckTour",
+  "baby": "Baby",
+  "kid": "Kind",
+  "apprentice": "Lehrling",
+  "juvenile": "jugendlich",
+  "youth": "Jugend",
+  "talent": "Talent",
+  "bachelor": "Bachelor",
+  "mastersDegree": "Master-Studium",
+  "phd": "PhD",
+  "postdoc": "Postdoc",
+  "professor": "Professor",
+  "superman": "Übermensch"
 }

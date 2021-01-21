@@ -323,5 +323,17 @@
   "guideTheDucklingExercise": "Guidez l'exercice du canard",
   "organiserDuckGames": "Organiser des jeux de canard",
   "organiserADuckDinner": "Organiser un dîner de canard",
-  "organiserDuckTour": "Organiser un tour de canard"
+  "organiserDuckTour": "Organiser un tour de canard",
+  "baby": "bébé",
+  "kid": "Enfant",
+  "apprentice": "apprenti",
+  "juvenile": "juvénile",
+  "youth": "jeunesse",
+  "talent": "Talent",
+  "bachelor": "Bachelier",
+  "mastersDegree": "une maîtrise",
+  "phd": "Doctorat",
+  "postdoc": "Postdoctorant",
+  "professor": "professeur",
+  "superman": "Superman"
 }

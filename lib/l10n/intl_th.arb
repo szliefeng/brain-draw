@@ -323,5 +323,17 @@
   "guideTheDucklingExercise": "แนะนำการออกกำลังกายลูกเป็ด",
   "organizeDuckGames": "จัดระเบียบเกมเป็ด",
   "organizeADuckDinner": "จัดเลี้ยงเป็ด",
-  "organizeDuckTour": "จัดทัวร์เป็ด"
+  "organizeDuckTour": "จัดทัวร์เป็ด",
+  "baby": "ทารก",
+  "kid": "เด็ก",
+  "apprentice": "เด็กฝึกงาน",
+  "juvenile": "เด็กและเยาวชน",
+  "youth": "เยาวชน",
+  "talent": "พรสวรรค์",
+  "bachelor": "ปริญญาตรี",
+  "mastersDegree": "ปริญญาโท",
+  "phd": "ปริญญาเอก",
+  "postdoc": "Postdoc",
+  "professor": "ศาสตราจารย์",
+  "superman": "ซูเปอร์แมน"
 }

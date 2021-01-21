@@ -323,5 +323,17 @@
   "guideTheDucklingExercise": "오리 새끼 운동 안내",
   "organizeDuckGames": "덕 게임 정리",
   "organizeADuckDinner": "오리 저녁 식사 준비",
-  "organizeDuckTour": "덕 투어 구성"
+  "organizeDuckTour": "덕 투어 구성",
+  "baby": "아가",
+  "kid": "아이",
+  "apprentice": "도제",
+  "juvenile": "소년",
+  "youth": "청소년",
+  "talent": "재능",
+  "bachelor": "미혼 남자",
+  "mastersDegree": "석사 학위",
+  "phd": "박사",
+  "postdoc": "Postdoc",
+  "professor": "교수",
+  "superman": "슈퍼맨"
 }

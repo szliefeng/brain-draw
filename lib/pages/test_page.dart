@@ -141,9 +141,9 @@ class _TestPageState extends State<TestPage> {
                   ),
                   RaisedButton(
                     onPressed: () async {
-                      showPetFamilyTaskDialog(context);
+                      PageConfig.instance.startDuckGradePage(context);
                     },
-                    child: Text("showPetFamilyTaskDialog"),
+                    child: Text("startDuckGradePage"),
                   ),
                   RaisedButton(
                     onPressed: () async {

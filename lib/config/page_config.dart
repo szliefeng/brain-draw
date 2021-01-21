@@ -102,6 +102,10 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.jail}?peopleSvgPath=${Uri.encodeComponent(json.encode(peopleSvgPath.toJson()))}&&tag=$tag', replace: replace);
   }
 
+  Future startDuckGradePage(BuildContext context) {
+    return Application.router.navigateTo(context, '${Routes.duckGrade}');
+  }
+
   Future startDetectiveChangeTaskPage(
     BuildContext context, {
     @required String currentTaskTitle,

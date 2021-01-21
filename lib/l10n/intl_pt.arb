@@ -323,5 +323,17 @@
   "guideTheDucklingExercise": "Guie o exercício do patinho",
   "organizeDuckGames": "Jogos de Pato",
   "organizeADuckDinner": "Organize um jantar de pato",
-  "organizeDuckTour": "Organizar passeio de pato"
+  "organizeDuckTour": "Organizar passeio de pato",
+  "baby": "bebê",
+  "kid": "Criança",
+  "apprentice": "Aprendiz",
+  "juvenile": "juvenil",
+  "youth": "juventude",
+  "talent": "talento",
+  "bachelor": "Bacharel",
+  "mastersDegree": "mestrado",
+  "phd": "PhD",
+  "postdoc": "Pós-doutorado",
+  "professor": "professor",
+  "superman": "Super homen"
 }

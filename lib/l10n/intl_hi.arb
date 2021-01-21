@@ -323,5 +323,17 @@
   "guideTheDucklingExercise": "गाइड डैकलिंग एक्सरसाइज",
   "organizeDuckGames": "डक गेम्स आयोजित करें",
   "organizeADuckDinner": "एक बत्तख का भोजन व्यवस्थित करें",
-  "organizeDuckTour": "डक टूर को व्यवस्थित करें"
+  "organizeDuckTour": "डक टूर को व्यवस्थित करें",
+  "baby": "बेबी",
+  "kid": "बच्चा",
+  "apprentice": "शिक्षु",
+  "juvenile": "किशोर",
+  "youth": "जवानी",
+  "talent": "प्रतिभा",
+  "bachelor": "अविवाहित",
+  "mastersDegree": "स्नातकोत्तर उपाधि",
+  "phd": "पीएचडी",
+  "postdoc": "पोस्टडोक",
+  "professor": "प्रोफ़ेसर",
+  "superman": "अतिमानव"
 }

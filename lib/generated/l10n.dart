@@ -3284,6 +3284,126 @@ class S {
       args: [],
     );
   }
+
+  /// `baby`
+  String get baby {
+    return Intl.message(
+      'baby',
+      name: 'baby',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Kid`
+  String get kid {
+    return Intl.message(
+      'Kid',
+      name: 'kid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `apprentice`
+  String get apprentice {
+    return Intl.message(
+      'apprentice',
+      name: 'apprentice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `juvenile`
+  String get juvenile {
+    return Intl.message(
+      'juvenile',
+      name: 'juvenile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `youth`
+  String get youth {
+    return Intl.message(
+      'youth',
+      name: 'youth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `talent`
+  String get talent {
+    return Intl.message(
+      'talent',
+      name: 'talent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bachelor`
+  String get bachelor {
+    return Intl.message(
+      'Bachelor',
+      name: 'bachelor',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `master's degree`
+  String get mastersDegree {
+    return Intl.message(
+      'master\'s degree',
+      name: 'mastersDegree',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `PhD`
+  String get phd {
+    return Intl.message(
+      'PhD',
+      name: 'phd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Postdoc`
+  String get postdoc {
+    return Intl.message(
+      'Postdoc',
+      name: 'postdoc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `professor`
+  String get professor {
+    return Intl.message(
+      'professor',
+      name: 'professor',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Superman`
+  String get superman {
+    return Intl.message(
+      'Superman',
+      name: 'superman',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

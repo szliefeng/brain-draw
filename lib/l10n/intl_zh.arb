@@ -323,5 +323,17 @@
   "guideTheDucklingExercise": "指导小鸭鸭运动",
   "organizeDuckGames": "举办鸭子运动会",
   "organizeADuckDinner": "组织鸭子聚餐",
-  "organizeDuckTour": "组织鸭子旅游"
+  "organizeDuckTour": "组织鸭子旅游",
+  "baby": "宝宝",
+  "kid": "小鬼",
+  "apprentice": "学徒",
+  "juvenile": "少年",
+  "youth": "青年",
+  "talent": "达人",
+  "bachelor": "学士",
+  "mastersDegree": "硕士",
+  "phd": "博士",
+  "postdoc": "博士后",
+  "professor": "教授",
+  "superman": "超人"
 }

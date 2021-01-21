@@ -191,8 +191,12 @@ class R {
   static final String assetsImagesIcBtnYellow226 = 'assets/images/ic_btn_yellow_226.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_add_hint.png)
   static final String assetsImagesGameAddHint = 'assets/images/game_add_hint.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_8.png)
+  static final String assetsImagesPetGrade8 = 'assets/images/pet_grade_8.png';
   /// ![](http://127.0.0.1:1060/assets/images/christmas_guide_dialog_bg.png)
   static final String assetsImagesChristmasGuideDialogBg = 'assets/images/christmas_guide_dialog_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_9.png)
+  static final String assetsImagesPetGrade9 = 'assets/images/pet_grade_9.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_notification_unlock_help_litter_sister.png)
   static final String assetsImagesIcNotificationUnlockHelpLitterSister = 'assets/images/ic_notification_unlock_help_litter_sister.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_challenge_watch_video.png)
@@ -269,6 +273,8 @@ class R {
   static final String assetsImagesSceneChoosePeople = 'assets/images/scene_choose_people.png';
   /// ![](http://127.0.0.1:1060/assets/images/reward_label_bg.png)
   static final String assetsImagesRewardLabelBg = 'assets/images/reward_label_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_unlock_title.png)
+  static final String assetsImagesPetGradeUnlockTitle = 'assets/images/pet_grade_unlock_title.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_rewarded_tip1.png)
   static final String assetsImagesPetRewardedTip1 = 'assets/images/pet_rewarded_tip1.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_rewarded_passport_dialog_bg.png)
@@ -329,6 +335,8 @@ class R {
   static final String assetsImagesDetectiveRestart = 'assets/images/detective_restart.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_area_tip_bg.png)
   static final String assetsImagesGameAreaTipBg = 'assets/images/game_area_tip_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_1.png)
+  static final String assetsImagesPetGrade1 = 'assets/images/pet_grade_1.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_light_bg.png)
   static final String assetsImagesIcLightBg = 'assets/images/ic_light_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_notification_unlock_detective.png)
@@ -361,6 +369,10 @@ class R {
   static final String assetsImagesIcQuestionMark = 'assets/images/ic_question_mark.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_rewarded_level_dialog_tip_bg.png)
   static final String assetsImagesPetRewardedLevelDialogTipBg = 'assets/images/pet_rewarded_level_dialog_tip_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_2.png)
+  static final String assetsImagesPetGrade2 = 'assets/images/pet_grade_2.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_3.png)
+  static final String assetsImagesPetGrade3 = 'assets/images/pet_grade_3.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_notification_yes.png)
   static final String assetsImagesIcNotificationYes = 'assets/images/ic_notification_yes.png';
   /// ![](http://127.0.0.1:1060/assets/images/setting_vibration_on.png)
@@ -407,10 +419,14 @@ class R {
   static final String assetsImagesIcPetDecorationItemBg = 'assets/images/ic_pet_decoration_item_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_store.png)
   static final String assetsImagesHomeStore = 'assets/images/home_store.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_7.png)
+  static final String assetsImagesPetGrade7 = 'assets/images/pet_grade_7.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_rewarded_tip10.png)
   static final String assetsImagesPetRewardedTip10 = 'assets/images/pet_rewarded_tip10.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_challenge_tip_bg.png)
   static final String assetsImagesPetChallengeTipBg = 'assets/images/pet_challenge_tip_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_6.png)
+  static final String assetsImagesPetGrade6 = 'assets/images/pet_grade_6.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_has_equipment_bg.png)
   static final String assetsImagesBrushHasEquipmentBg = 'assets/images/brush_has_equipment_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_game_coin.png)
@@ -431,6 +447,8 @@ class R {
   static final String assetsImagesPetRewardedTip8 = 'assets/images/pet_rewarded_tip8.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_level_progress_bg.png)
   static final String assetsImagesIcPetLevelProgressBg = 'assets/images/ic_pet_level_progress_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_12.png)
+  static final String assetsImagesPetGrade12 = 'assets/images/pet_grade_12.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_upgrade_no_coin_tip_bg.png)
   static final String assetsImagesIcUpgradeNoCoinTipBg = 'assets/images/ic_upgrade_no_coin_tip_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_approved.png)
@@ -453,12 +471,20 @@ class R {
   static final String assetsImagesStoreBg = 'assets/images/store_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_top_bar_island_progress.png)
   static final String assetsImagesGameTopBarIslandProgress = 'assets/images/game_top_bar_island_progress.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_10.png)
+  static final String assetsImagesPetGrade10 = 'assets/images/pet_grade_10.png';
   /// ![](http://127.0.0.1:1060/assets/images/story_list_lock.png)
   static final String assetsImagesStoryListLock = 'assets/images/story_list_lock.png';
   /// ![](http://127.0.0.1:1060/assets/images/img_jail_bg.png)
   static final String assetsImagesImgJailBg = 'assets/images/img_jail_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_empty.png)
+  static final String assetsImagesPetGradeEmpty = 'assets/images/pet_grade_empty.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_rewarded_kangaroo_dialog_bg.png)
   static final String assetsImagesPetRewardedKangarooDialogBg = 'assets/images/pet_rewarded_kangaroo_dialog_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_4.png)
+  static final String assetsImagesPetGrade4 = 'assets/images/pet_grade_4.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_5.png)
+  static final String assetsImagesPetGrade5 = 'assets/images/pet_grade_5.png';
   /// ![](http://127.0.0.1:1060/assets/images/home_tutorial_hand.png)
   static final String assetsImagesHomeTutorialHand = 'assets/images/home_tutorial_hand.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_challenge.png)
@@ -469,6 +495,8 @@ class R {
   static final String assetsImagesNoMoreTips = 'assets/images/no_more_tips.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_video_bg.png)
   static final String assetsImagesBrushVideoBg = 'assets/images/brush_video_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_11.png)
+  static final String assetsImagesPetGrade11 = 'assets/images/pet_grade_11.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_rewarded_screwdriver_dialog_bg.png)
   static final String assetsImagesPetRewardedScrewdriverDialogBg = 'assets/images/pet_rewarded_screwdriver_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_red_point.png)
@@ -553,6 +581,8 @@ class R {
   static final String assetsImagesGameBrush = 'assets/images/game_brush.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_shadow.png)
   static final String assetsImagesIcPetShadow = 'assets/images/ic_pet_shadow.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_level_bg.png)
+  static final String assetsImagesPetGradeLevelBg = 'assets/images/pet_grade_level_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/story_end_select_green_bg.png)
   static final String assetsImagesStoryEndSelectGreenBg = 'assets/images/story_end_select_green_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/share_app_icon.png)
@@ -579,6 +609,8 @@ class R {
   static final String assetsImagesTaskClean = 'assets/images/task_clean.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_task_dialog_close.png)
   static final String assetsImagesPetTaskDialogClose = 'assets/images/pet_task_dialog_close.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_grade_lock_title.png)
+  static final String assetsImagesPetGradeLockTitle = 'assets/images/pet_grade_lock_title.png';
   /// ![](http://127.0.0.1:1060/assets/images/hand_left.png)
   static final String assetsImagesHandLeft = 'assets/images/hand_left.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_video_pic.png)

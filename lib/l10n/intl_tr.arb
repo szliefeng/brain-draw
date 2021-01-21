@@ -322,5 +322,17 @@
   "guideTheDucklingExercise": "Ördek yavrusu egzersizine rehberlik edin",
   "organizeDuckGames": "Ördek Oyunlarını Düzenleyin",
   "organizeADuckDinner": "Ördek yemeği düzenleyin",
-  "organizeDuckTour": "Ördek Turunu Düzenleyin"
+  "organizeDuckTour": "Ördek Turunu Düzenleyin",
+  "baby": "bebek",
+  "kid": "Çocuk",
+  "apprentice": "Çırak",
+  "juvenile": "çocuk",
+  "youth": "gençlik",
+  "talent": "yetenek",
+  "bachelor": "Lisans",
+  "mastersDegree": "Yüksek lisans",
+  "phd": "Doktora",
+  "postdoc": "Doktora sonrası",
+  "professor": "profesör",
+  "superman": "Süpermen"
 }
