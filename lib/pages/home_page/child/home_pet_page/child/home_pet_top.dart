@@ -16,6 +16,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/mark_tag.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/story_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
@@ -139,12 +140,20 @@ class _SignIn extends StatelessWidget {
 class _PetTask extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ClickScaleWidget(
-      onTap: () => Provider.of<HomeModel>(context, listen: false).logic.onPetTask(),
-      scale: 0.9,
-      width: 38.w,
-      height: 37.w,
-      child: Image.asset(R.assetsImagesHomePetTask),
+    return Selector<PetModel, bool>(
+      selector: (_, model) => model.isComplete == true,
+      builder: (_, isComplete, child) => ClickScaleWidget(
+        onTap: () {
+          if (isComplete) {
+            FeedbackUtil.click();
+            Provider.of<HomeModel>(context, listen: false).logic.onPetTask();
+          }
+        },
+        scale: 0.9,
+        width: 38.w,
+        height: 37.w,
+        child: Image.asset(R.assetsImagesHomePetTask),
+      ),
     );
   }
 }

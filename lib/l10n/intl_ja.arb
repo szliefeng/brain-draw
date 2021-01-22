@@ -337,5 +337,7 @@
   "professor": "教授",
   "superman": "スーパーマン",
   "rescueBabyDuck": "アヒルの赤ちゃんを救出する",
-  "everyTimeYouPassALevelYouCanSaveA": "レベルを通過するたびに、アヒルの赤ちゃんを救うことができます"
+  "everyTimeYouPassALevelYouCanSaveA": "レベルを通過するたびに、アヒルの赤ちゃんを救うことができます",
+  "duckGrade": "DUCK GRADE",
+  "userAnswer": "USER ANSWER"
 }

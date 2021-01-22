@@ -337,5 +337,7 @@
   "professor": "professeur",
   "superman": "Superman",
   "rescueBabyDuck": "Rescue baby canard",
-  "everyTimeYouPassALevelYouCanSaveA": "Chaque fois que vous passez un niveau, vous pouvez sauver un bébé canard"
+  "everyTimeYouPassALevelYouCanSaveA": "Chaque fois que vous passez un niveau, vous pouvez sauver un bébé canard",
+  "duckGrade": "DUCK GRADE",
+  "userAnswer": "USER ANSWER"
 }

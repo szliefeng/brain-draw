@@ -337,5 +337,7 @@
   "professor": "profesor",
   "superman": "Superhombre",
   "rescueBabyDuck": "Rescate de pato bebé",
-  "everyTimeYouPassALevelYouCanSaveA": "Cada vez que pases un nivel puedes salvar a un patito"
+  "everyTimeYouPassALevelYouCanSaveA": "Cada vez que pases un nivel puedes salvar a un patito",
+  "duckGrade": "DUCK GRADE",
+  "userAnswer": "USER ANSWER"
 }

@@ -18,6 +18,7 @@ import 'package:bestBrain/pages/splash_page.dart';
 import 'package:bestBrain/pages/store_page.dart';
 import 'package:bestBrain/pages/test_detective_page.dart';
 import 'package:bestBrain/pages/test_page.dart';
+import 'package:bestBrain/pages/user_answer_page.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
 
@@ -95,6 +96,8 @@ var brushListHandle = Handler(handlerFunc: (context, params) => ProviderConfig.i
 var testDetectiveHandle = Handler(handlerFunc: (context, params) => TestDetectivePage());
 
 var duckGradeHandle = Handler(handlerFunc: (_, params) => PetGradePage());
+
+var userAnswerHandle = Handler(handlerFunc: (_, params) => UserAnswerPage(level: int.tryParse(params['level']?.first)));
 
 var internalAdHandler = Handler(handlerFunc: (context, params) {
   var map = json.decode(params['adDetailLocal']?.first);

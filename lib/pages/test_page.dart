@@ -22,6 +22,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/routers/application.dart';
 import 'package:bestBrain/routers/routers.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:bestBrain/utils/umeng_level_helper.dart';
 import 'package:bestBrain/widgets/story_end_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -129,9 +130,9 @@ class _TestPageState extends State<TestPage> {
                   ),
                   RaisedButton(
                     onPressed: () async {
-                      showGameSettingDialog(context);
+                      UmengLevelHelper.generateLevel(gameNormalList);
                     },
-                    child: Text("game Setting dialog"),
+                    child: Text("generateLevel"),
                   ),
                   RaisedButton(
                     onPressed: () async {
@@ -141,9 +142,9 @@ class _TestPageState extends State<TestPage> {
                   ),
                   RaisedButton(
                     onPressed: () async {
-                      PageConfig.instance.startDuckGradePage(context);
+                      PageConfig.instance.startUserAnswerPage(context, level: 3);
                     },
-                    child: Text("startDuckGradePage"),
+                    child: Text("startUserAnswerPage"),
                   ),
                   RaisedButton(
                     onPressed: () async {

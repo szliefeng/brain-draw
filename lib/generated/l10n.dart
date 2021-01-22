@@ -3424,6 +3424,26 @@ class S {
       args: [],
     );
   }
+
+  /// `DUCK GRADE`
+  String get duckGrade {
+    return Intl.message(
+      'DUCK GRADE',
+      name: 'duckGrade',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `USER ANSWER`
+  String get userAnswer {
+    return Intl.message(
+      'USER ANSWER',
+      name: 'userAnswer',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

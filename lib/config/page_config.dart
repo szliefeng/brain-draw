@@ -106,6 +106,10 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.duckGrade}');
   }
 
+  Future startUserAnswerPage(BuildContext context, {@required int level}) {
+    return Application.router.navigateTo(context, '${Routes.userAnswer}?level=$level');
+  }
+
   Future startDetectiveChangeTaskPage(
     BuildContext context, {
     @required String currentTaskTitle,
@@ -171,7 +175,7 @@ class PageConfig {
     popToHome(context);
     eventBus.fire(HomeEvent(EVENT_HOME_FROM_GAME));
   }
-  
+
   ///鸭鸭关卡返回后显示位置
   void popToHomeUnLockPetLocation(BuildContext context) {
     popToHome(context);

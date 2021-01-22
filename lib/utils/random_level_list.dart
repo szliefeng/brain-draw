@@ -28,6 +28,8 @@ class RandomLevelList {
 
   Random _random;
 
+  int get level => _preList.length;
+
   ///第一次进入，此时需要判断是否是已经玩过的人，如果是，则需要记录当前的关卡顺序，若不是，则置为空集合
   Future firstInit() async {
     var sp = await SpUtil.instance;

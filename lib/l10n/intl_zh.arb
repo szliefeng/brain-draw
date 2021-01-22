@@ -337,5 +337,7 @@
   "professor": "教授",
   "superman": "超人",
   "rescueBabyDuck": "营救小鸭子",
-  "everyTimeYouPassALevelYouCanSaveA": "每次通过一个关卡，您就可以救一只鸭子"
+  "everyTimeYouPassALevelYouCanSaveA": "每次通过一个关卡，您就可以救一只鸭子",
+  "duckGrade": "DUCK GRADE",
+  "userAnswer": "USER ANSWER"
 }

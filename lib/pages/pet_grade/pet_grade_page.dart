@@ -89,7 +89,7 @@ class _Top extends StatelessWidget {
           Align(
             alignment: Alignment.center,
             child: Text(
-              'DUCK GRADE',
+              S.of(context).duckGrade,
               style: TextStyle(fontSize: 23.sp, fontWeight: FontWeight.w900, color: Colors.black),
             ),
           )

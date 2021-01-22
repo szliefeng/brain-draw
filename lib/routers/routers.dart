@@ -20,6 +20,7 @@ class Routes {
   static String testDetective = "page_test_detective";
   static String internalAd = 'page_internal_ad';
   static String duckGrade = 'page_duck_grade';
+  static String userAnswer = 'user_answer_page';
 
   static void configureRoutes(fluro.Router router) {
     router.notFoundHandler = fluro.Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
@@ -43,5 +44,6 @@ class Routes {
     router.define(testDetective, handler: testDetectiveHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(internalAd, handler: internalAdHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(duckGrade, handler: duckGradeHandle, transitionType: fluro.TransitionType.cupertino);
+    router.define(userAnswer, handler: userAnswerHandle, transitionType: fluro.TransitionType.cupertino);
   }
 }

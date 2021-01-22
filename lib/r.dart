@@ -679,6 +679,8 @@ class R {
   static final String assetsImagesBrushErase = 'assets/images/brush_erase.png';
   /// ![](http://127.0.0.1:1060/assets/images/store_ad_free.png)
   static final String assetsImagesStoreAdFree = 'assets/images/store_ad_free.png';
+  /// ![](http://127.0.0.1:1060/assets/images/test_answer.png)
+  static final String assetsImagesTestAnswer = 'assets/images/test_answer.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_selected.png)
   static final String assetsImagesIcSelected = 'assets/images/ic_selected.png';
   /// ![](http://127.0.0.1:1060/assets/images/tab_home_detective_false.png)
