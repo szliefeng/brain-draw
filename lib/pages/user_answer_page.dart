@@ -1,10 +1,13 @@
 import 'dart:ui';
 
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/random_level_list.dart';
+import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
@@ -22,19 +25,19 @@ class _UserAnswerPageState extends State<UserAnswerPage> {
 
   var _count = 0;
 
-  ScrollController controller;
+  ScrollController _controller;
 
   @override
   void initState() {
     super.initState();
-    controller = ScrollController();
+    _controller = ScrollController();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
       var sp = await SpUtil.instance;
       final level = sp.getInt(SharedPreferencesKeys.customsPass);
       setState(() {
         _count = level;
       });
-      controller.animateTo(widget.level.toDouble() * 280.tws_2, duration: Duration(milliseconds: 250), curve: Curves.easeIn);
+      _controller.jumpTo(widget.level.toDouble() * 280.tws_2);
     });
   }
 
@@ -61,8 +64,9 @@ class _UserAnswerPageState extends State<UserAnswerPage> {
                 itemCount: _count,
                 itemExtent: 280.tws_2,
                 physics: BouncingScrollPhysics(),
+                controller: _controller,
                 itemBuilder: (_, index) {
-                  return _AnswerItem();
+                  return _AnswerItem(index: index);
                 },
               ),
             ),
@@ -108,70 +112,105 @@ class _Top extends StatelessWidget {
 }
 
 class _AnswerItem extends StatelessWidget {
+
+  final int index;
+
+  const _AnswerItem({Key key, this.index}) : super(key: key);
+
+  String _getNumberAddZero(int number) {
+    assert(number != null);
+    if (number < 10) {
+      return "0" + number.toString();
+    }
+    return number.toString();
+  }
+
+  String _getAnswer(BaseGameBean bean) {
+    var answer;
+    if (bean is GameProfileBean) {
+      if (bean.userAnswer == null) {
+        answer = bean.answer[0];
+      } else {
+        answer = bean.userAnswer;
+      }
+    }
+    return answer;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 233.tws_2,
-      margin: EdgeInsets.only(bottom: 28.tws_2),
-      child: Column(
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: LimitedBox(
-              maxHeight: 26.tws_2,
-              maxWidth: 200.tws_2,
-              child: Stack(
-                children: [
-                  Container(
-                    height: 26.tws_2,
-                    padding: EdgeInsets.only(left: 30.tws_2, right: 6.tws_2),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(10.tws_2)),
-                      border: Border.all(color: Colors.black, width: 2.tws_2),
-                    ),
-                    child: Text(
-                      'Rainssssssss',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17.sp, color: Color(0xff2b2b2b)),
-                    ),
-                  ),
-                  Container(
-                    height: 26.tws_2,
-                    width: 28.tws_2,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: Color(0xff9ed564),
+    final bean = RandomLevelList.getInstance().getGameBean(index);
+
+    if (!(bean is GameProfileBean)) {
+      return SizedBox.shrink();
+    }
+
+    return FutureBuilder(
+      future: TranslationHelper.translationAnswer(context, _getAnswer(bean)),
+      initialData: "",
+      builder: (_, snap) => Container(
+        height: 233.tws_2,
+        margin: EdgeInsets.only(bottom: 28.tws_2),
+        child: Column(
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: LimitedBox(
+                maxHeight: 26.tws_2,
+                maxWidth: 200.tws_2,
+                child: Stack(
+                  children: [
+                    Container(
+                      height: 26.tws_2,
+                      padding: EdgeInsets.only(left: 30.tws_2, right: 6.tws_2),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
                         borderRadius: BorderRadius.all(Radius.circular(10.tws_2)),
-                        border: Border.all(color: Colors.black, width: 2.tws_2)),
-                    child: Text(
-                      '01',
-                      style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w900, color: Color(0xff2b2b2b)),
+                        border: Border.all(color: Colors.black, width: 2.tws_2),
+                      ),
+                      child: Text(
+                        '${snap.data}',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16.sp, color: Color(0xff2b2b2b)),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SizedBox(height: 10.tws_2),
-          Expanded(
-            child: GridView.builder(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3, crossAxisSpacing: 8.tws_2, mainAxisSpacing: 8.tws_2, childAspectRatio: 1),
-              itemCount: 6,
-              physics: NeverScrollableScrollPhysics(),
-              itemBuilder: (_, index) => Container(
-                padding: EdgeInsets.all(5.tws_2),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: Colors.black, width: 2.tws_2),
-                  borderRadius: BorderRadius.all(Radius.circular(15.tws_2)),
+                    Container(
+                      height: 26.tws_2,
+                      width: 28.tws_2,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                          color: Color(0xff9ed564),
+                          borderRadius: BorderRadius.all(Radius.circular(10.tws_2)),
+                          border: Border.all(color: Colors.black, width: 2.tws_2)),
+                      child: Text(
+                        '${_getNumberAddZero(index + 1)}',
+                        style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w900, color: Color(0xff2b2b2b)),
+                      ),
+                    ),
+                  ],
                 ),
-                child: Image.asset(R.assetsImagesTestAnswer),
               ),
             ),
-          )
-        ],
+            SizedBox(height: 10.tws_2),
+            Expanded(
+              child: GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3, crossAxisSpacing: 8.tws_2, mainAxisSpacing: 8.tws_2, childAspectRatio: 1),
+                itemCount: 6,
+                physics: NeverScrollableScrollPhysics(),
+                itemBuilder: (_, index) => Container(
+                  padding: EdgeInsets.all(5.tws_2),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(color: Colors.black, width: 2.tws_2),
+                    borderRadius: BorderRadius.all(Radius.circular(15.tws_2)),
+                  ),
+                  child: Image.asset(R.assetsImagesTestAnswer),
+                ),
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
