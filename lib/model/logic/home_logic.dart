@@ -5,14 +5,11 @@ import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/christmas_guide_dialog.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_family_task_dialog.dart';
 import 'package:bestBrain/dialog/setting_dialog.dart';
-import 'package:bestBrain/dialog/upgrade_no_coin_dialog.dart';
-import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/event/event_bus.dart';
 import 'package:bestBrain/model/event/home_event.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
-import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -28,13 +25,12 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/open_scroll_tutorial/open_scroll_tutorial.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:oktoast/oktoast.dart';
+import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/animated_focus_light.dart';
 import 'package:tutorial_coach_mark/target_position.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark_widget.dart';
-import 'package:flutter_screenutil/size_extension.dart';
 
 class HomeLogic {
   HomeModel _model;
@@ -220,17 +216,16 @@ class HomeLogic {
 
   void onChangePage(int page, {bool isDoSomeThing = true}) {
     if (_model.page == page) return;
+    _model.page = page;
 
     if (isDoSomeThing) {
       switch (page) {
         case PAGE_PET:
-          playWave();
-          _model.homePetModel.logic.showPetGuide();
+          _model.homePetModel.logic.onResume();
           break;
       }
     }
 
-    _model.page = page;
     _model.refresh();
   }
 

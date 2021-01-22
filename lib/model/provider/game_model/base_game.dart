@@ -10,6 +10,7 @@ import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/pet_rewared_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/story_draw_impl.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
@@ -29,6 +30,8 @@ abstract class BaseGame implements BaseGameInterface {
   GameLikeModel gameLikeModel;
 
   GameModel model;
+
+  PetModel petModel;
 
   ///关卡
   int level = 0;
@@ -84,6 +87,7 @@ abstract class BaseGame implements BaseGameInterface {
     this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
     this.gameLevelTitleModel = Provider.of<GameLevelTitleModel>(context, listen: false);
     this.gameLikeModel = Provider.of<GameLikeModel>(context, listen: false);
+    this.petModel = Provider.of<PetModel>(context, listen: false);
   }
 
   setGameModel(GameModel model) {
@@ -130,4 +134,17 @@ abstract class BaseGame implements BaseGameInterface {
     Provider.of<GlobalModel>(context, listen: false).logic.addInterstitialLevelCount(remoteConfigModel.showInterstitialAfterLevel);
   }
 
+  // 判断宠物下次升级
+  void checkPetDecorationNextUpgrade(){
+    if(petModel.isDecorationMax) return;
+
+    var nextUpgradeLevel = petModel.logic.decorationLevel2PetLevel(petModel.decorationLevel + 1);
+    if(nextUpgradeLevel <= 0) return;
+
+    debugPrint('_checkPetDecorationNextUpgrade  level: $level  nextUpgradeLevel: $nextUpgradeLevel');
+
+    if(level == nextUpgradeLevel - 5){
+      gameLevelTitleModel.showPetTipText('5关后升级装扮');
+    }
+  }
 }

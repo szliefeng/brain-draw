@@ -39,6 +39,9 @@ class PetModel with ChangeNotifier {
   bool isShowClothesUpgradeEffect = false;
   int upgradeClothesLevel;
 
+  // 装扮等级 关卡等级的映射关系
+  Map<int, int> decorationLevelMap;
+
   PetModel() {
     logic = PetLogic(this);
   }
@@ -50,6 +53,7 @@ class PetModel with ChangeNotifier {
       this.globalModel = Provider.of<GlobalModel>(context, listen: false);
 
       logic.getPetDecorationList();
+      logic.getDecorationLevelMap();
       logic.initSpeaks();
 
       await logic.getLevel();
