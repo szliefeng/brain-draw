@@ -149,6 +149,8 @@ class R {
   static final String assetsImagesIcClose = 'assets/images/ic_close.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_story_tutorial_hand_2.png)
   static final String assetsImagesIcStoryTutorialHand2 = 'assets/images/ic_story_tutorial_hand_2.png';
+  /// ![](http://127.0.0.1:1060/assets/images/pet_task_home_lock.png)
+  static final String assetsImagesPetTaskHomeLock = 'assets/images/pet_task_home_lock.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_area_not_limit.png)
   static final String assetsImagesIcAreaNotLimit = 'assets/images/ic_area_not_limit.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_5.png)

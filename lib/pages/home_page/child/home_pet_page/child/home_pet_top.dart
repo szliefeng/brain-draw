@@ -158,7 +158,7 @@ class _PetTask extends StatelessWidget {
         width: 38.w,
         height: 37.w,
         child: ShadowImage(
-          image: R.assetsImagesHomePetTask,
+          image: isComplete ? R.assetsImagesHomePetTask : R.assetsImagesPetTaskHomeLock,
         ),
       ),
     );
