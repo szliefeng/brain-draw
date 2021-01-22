@@ -3404,6 +3404,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Rescue baby duck`
+  String get rescueBabyDuck {
+    return Intl.message(
+      'Rescue baby duck',
+      name: 'rescueBabyDuck',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Every time you pass a level you can save a baby duck`
+  String get everyTimeYouPassALevelYouCanSaveA {
+    return Intl.message(
+      'Every time you pass a level you can save a baby duck',
+      name: 'everyTimeYouPassALevelYouCanSaveA',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

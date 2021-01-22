@@ -32,25 +32,26 @@ class _PetChallengeDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Center(
-        child: SizedBox(
+      body: Align(
+        alignment: Alignment(0.0, -0.1),
+        child: Container(
           width: 342.tws_1_5,
-          height: 251.tws_1_5,
+          height: 383.tws_1_5,
+          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetChallengeDialogBg))),
           child: Stack(
             children: [
-              Container(
-                width: 342.tws_1_5,
-                height: 251.tws_1_5,
-                alignment: Alignment.center,
-                decoration:
-                    BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetChallengeDialogBg))),
-                child: FutureBuilder(
-                    future: Provider.of<PetRewardedLevelModel>(context, listen: false).getSceneLevel(),
-                    initialData: null,
-                    builder: (child, snap) => snap.data != null ? _PetLevelList(snap.data) : SizedBox.shrink()),
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: SizedBox(
+                  height: 251.tws_1_5,
+                  child: FutureBuilder(
+                      future: Provider.of<PetRewardedLevelModel>(context, listen: false).getSceneLevel(),
+                      initialData: null,
+                      builder: (child, snap) => snap.data != null ? _PetLevelList(snap.data) : SizedBox.shrink()),
+                ),
               ),
-              Align(alignment: Alignment.topCenter, child: _Title()),
-              Positioned(top: 4.tws_1_5, right: 4.tws_1_5, child: _Close()),
+              Positioned(top: 38.tws_1_5, right: 4.tws_1_5, child: _Close()),
+              Positioned(top: 65.tws_1_5, right: 50.tws_1_5, child: _Title()),
             ],
           ),
         ),
@@ -60,7 +61,6 @@ class _PetChallengeDialog extends StatelessWidget {
 }
 
 class _PetLevelList extends StatelessWidget {
-
   const _PetLevelList(this.unLockSceneLevel);
 
   final int unLockSceneLevel;
@@ -70,18 +70,17 @@ class _PetLevelList extends StatelessWidget {
     final model = Provider.of<PetRewardedLevelModel>(context, listen: false);
     List<PetRewardedDbProvider> list = model.dbList;
 
-    debugPrint('provider--> ${list.toString()}');
     return ListView.builder(
-        scrollDirection: Axis.horizontal,
-        shrinkWrap: true,
-        itemExtent: 108.tws_1_5,
-        itemCount: list.length,
-        itemBuilder: (context, index) => _PetItem(
-          status: list[index].petStatus,
-          bean: model.getPetBean(list[index].petName),
-          unLockSceneLevel: unLockSceneLevel,
-          unLockLevel: list[index].sceneLevel,
-        ),
+      scrollDirection: Axis.horizontal,
+      shrinkWrap: true,
+      itemExtent: 108.tws_1_5,
+      itemCount: list.length,
+      itemBuilder: (context, index) => _PetItem(
+        status: list[index].petStatus,
+        bean: model.getPetBean(list[index].petName),
+        unLockSceneLevel: unLockSceneLevel,
+        unLockLevel: list[index].sceneLevel,
+      ),
     );
   }
 }
@@ -144,19 +143,31 @@ class _PetItem extends StatelessWidget {
             width: 100.tws_1_5,
             height: 126.tws_1_5,
             child: Stack(
-              fit: StackFit.expand,
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.all(Radius.circular(22.tws_1_5)),
-                    border: Border.all(color: Colors.black, width: 2.tws_1_5),
+                Positioned.fill(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.all(Radius.circular(22.tws_1_5)),
+                      border: Border.all(color: Colors.black, width: 2.tws_1_5),
+                    ),
+                    child: Image.asset(bean.profileBean.animationEffect),
                   ),
-                  child: Image.asset(bean.profileBean.animationEffect),
                 ),
-                Visibility(
-                    visible: petStatus == 2,
-                    child: _Mask(unLockLevel))
+                Visibility(visible: petStatus == 2, child: _Mask(unLockLevel)),
+                Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Transform.translate(
+                      offset: Offset(0.0, 10.tws_1_5),
+                      child: Visibility(
+                        visible: petStatus == 4,
+                        child: Image.asset(
+                          R.assetsImagesEraseHook,
+                          width: 39.tws_1_5,
+                          height: 39.tws_1_5,
+                        ),
+                      ),
+                    ))
               ],
             ),
           ),
@@ -168,7 +179,8 @@ class _PetItem extends StatelessWidget {
                 if (bool) {
                   model.updatePetLevelDb(bean.petName, 0);
                   Navigator.of(context).pop(true);
-                  PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName));
+                  PageConfig.instance
+                      .startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName));
                 }
               } else if (petStatus == 3) {
                 Navigator.of(context).pop(true);
@@ -205,17 +217,24 @@ class _PetItem extends StatelessWidget {
 class _Title extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Transform.translate(
-      offset: Offset(0.0, -18.tws_1_5),
-      child: Container(
-        width: 132.tws_1_5,
-        height: 41.tws_1_5,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetChallengeTitleBg))),
-        child: Text(
-          S.of(context).petLevel,
-          style: TextStyle(color: Colors.black, fontSize: 18.sp, fontWeight: FontWeight.w700),
-        ),
+    return SizedBox(
+      width: 171.tws_1_5,
+      child: Column(
+        children: [
+          Text(
+            S.of(context).rescueBabyDuck,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 21.sp, color: Colors.black, fontWeight: FontWeight.w900),
+          ),
+          SizedBox(height: 7.w),
+          Text(
+            S.of(context).everyTimeYouPassALevelYouCanSaveA,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.bold),
+          ),
+        ],
       ),
     );
   }
@@ -231,7 +250,7 @@ class _Close extends StatelessWidget {
         Navigator.of(context).pop();
       },
       child: Padding(
-        padding: EdgeInsets.all(13.w),
+        padding: EdgeInsets.all(13.tws_1_5),
         child: Image.asset(R.assetsImagesIcClose, width: 12.tws_1_5, height: 12.tws_1_5),
       ),
     );
@@ -268,15 +287,11 @@ class _Mask extends StatelessWidget {
               fontWeight: FontWeight.w900,
             ),
           ),
-          SizedBox(height: 10.w),
+          SizedBox(height: 10.tws_1_5),
           Text(
             S.of(context).mainSceneLevelLevelsCanBeChallenged('$level'),
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 11.sp,
-              fontWeight: FontWeight.bold
-            ),
+            style: TextStyle(color: Colors.white, fontSize: 11.sp, fontWeight: FontWeight.bold),
           )
         ],
       ),

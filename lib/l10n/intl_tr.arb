@@ -334,5 +334,7 @@
   "phd": "Doktora",
   "postdoc": "Doktora sonrası",
   "professor": "profesör",
-  "superman": "Süpermen"
+  "superman": "Süpermen",
+  "rescueBabyDuck": "Kurtarma yavru ördek",
+  "everyTimeYouPassALevelYouCanSaveA": "Bir seviyeyi her geçtiğinizde bir yavru ördek kurtarabilirsiniz"
 }

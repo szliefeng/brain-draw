@@ -335,5 +335,7 @@
   "phd": "博士号",
   "postdoc": "博士号后",
   "professor": "教授",
-  "superman": "スーパーマン"
+  "superman": "スーパーマン",
+  "rescueBabyDuck": "アヒルの赤ちゃんを救出する",
+  "everyTimeYouPassALevelYouCanSaveA": "レベルを通過するたびに、アヒルの赤ちゃんを救うことができます"
 }

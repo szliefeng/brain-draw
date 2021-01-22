@@ -335,5 +335,7 @@
   "phd": "Doctor",
   "postdoc": "Postdoctorado",
   "professor": "profesor",
-  "superman": "Superhombre"
+  "superman": "Superhombre",
+  "rescueBabyDuck": "Rescate de pato bebé",
+  "everyTimeYouPassALevelYouCanSaveA": "Cada vez que pases un nivel puedes salvar a un patito"
 }
