@@ -17,6 +17,7 @@ import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_cha
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/mark_tag.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/shadow_image_widget.dart';
 import 'package:bestBrain/utils/story_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
@@ -119,7 +120,9 @@ class _Pen extends StatelessWidget {
       scale: 0.9,
       width: 38.w,
       height: 37.w,
-      child: Image.asset(R.assetsImagesHomeTopBarPen),
+      child: ShadowImage(
+        image: R.assetsImagesHomeTopBarPen,
+      ),
     );
   }
 }
@@ -132,7 +135,9 @@ class _SignIn extends StatelessWidget {
       scale: 0.9,
       width: 38.w,
       height: 37.w,
-      child: Image.asset(R.assetsImagesHomeTopBarSignin),
+      child: ShadowImage(
+        image: R.assetsImagesHomeTopBarSignin,
+      ),
     );
   }
 }
@@ -152,7 +157,9 @@ class _PetTask extends StatelessWidget {
         scale: 0.9,
         width: 38.w,
         height: 37.w,
-        child: Image.asset(R.assetsImagesHomePetTask),
+        child: ShadowImage(
+          image: R.assetsImagesHomePetTask,
+        ),
       ),
     );
   }
@@ -209,7 +216,7 @@ class _Christmas extends StatelessWidget {
               scale: 0.9,
               width: 38.w,
               height: 37.w,
-              child: Image.asset(R.assetsImagesIcHomeChristmas),
+              child: ShadowImage(image: R.assetsImagesIcHomeChristmas),
             ),
             SizedBox(width: 11.5.w),
           ],
@@ -256,7 +263,9 @@ class __PetChallengeState extends State<_PetChallenge> {
                         scale: 0.9,
                         width: 38.w,
                         height: 37.w,
-                        child: Image.asset(R.assetsImagesIcPetChallenge),
+                        child: ShadowImage(
+                          image: R.assetsImagesIcPetChallenge,
+                        ),
                       ),
                     ),
                     Visibility(
@@ -270,7 +279,9 @@ class __PetChallengeState extends State<_PetChallenge> {
                         scale: 0.9,
                         width: 38.w,
                         height: 37.w,
-                        child: Image.asset(R.assetsImagesPetChallengeLock),
+                        child: ShadowImage(
+                          image: R.assetsImagesPetChallengeLock,
+                        ),
                       ),
                     ),
                     Visibility(
@@ -302,7 +313,9 @@ class _Store extends StatelessWidget {
       scale: 0.9,
       width: 38.w,
       height: 37.w,
-      child: Image.asset(R.assetsImagesHomeTopBarStore),
+      child: ShadowImage(
+        image: R.assetsImagesHomeTopBarStore,
+      ),
     );
   }
 }

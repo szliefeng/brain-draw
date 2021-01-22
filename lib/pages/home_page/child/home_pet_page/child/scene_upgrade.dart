@@ -3,6 +3,7 @@ import 'package:bestBrain/model/provider/home_scene_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/pages/game_page/child/game_congratulations_widget.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/shadow_image_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
@@ -42,6 +43,7 @@ class _SceneUpgradeState extends State<SceneUpgrade> with RouteAware, RouteObser
         height: 63.w,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcUpgradeScene)),
+            boxShadow: [BoxShadow(color: Color(0x4D515D74), offset: Offset(0.0, 10), blurRadius: 15, spreadRadius: 1)]
         ),
         child: Stack(
           children: <Widget>[
@@ -130,6 +132,7 @@ class SceneMax extends StatelessWidget {
         height: 63.w,
         decoration: BoxDecoration(
           image: DecorationImage(image: AssetImage(R.assetsImagesIcFullLevelScene)),
+            boxShadow: [BoxShadow(color: Color(0x4D515D74), offset: Offset(0.0, 10), blurRadius: 15, spreadRadius: 1)]
         ),
         alignment: Alignment(0.0,-0.2),
         child: StrokeTextWidget(
@@ -149,10 +152,12 @@ class SceneLock extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: ()=> Provider.of<HomePetModel>(context, listen: false).logic.onSceneNoComplete(),
-      child: Image.asset(
-        R.assetsImagesIcSceneLockScene,
+      child: Container(
         width: 63.w,
         height: 63.w,
+        child: ShadowImage(
+          image: R.assetsImagesIcSceneLockScene,
+        ),
       ),
     );
   }
