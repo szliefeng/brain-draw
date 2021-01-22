@@ -338,8 +338,8 @@
   "superman": "Супермен",
   "rescueBabyDuck": "Спасательная утка",
   "everyTimeYouPassALevelYouCanSaveA": "Каждый раз, когда вы проходите уровень, вы можете спасти утенка",
-  "duckGrade": "DUCK GRADE",
-  "userAnswer": "USER ANSWER",
+  "duckGrade": "Ранг утки",
+  "userAnswer": "Ответ пользователя",
   "pass_level_new_clothes_tip_before": "У меня новая одежда после прохождения ",
   "pass_level_new_clothes_tip_after": ""
 }

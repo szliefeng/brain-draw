@@ -338,8 +338,8 @@
   "superman": "Superman",
   "rescueBabyDuck": "Rescue baby duck",
   "everyTimeYouPassALevelYouCanSaveA": "Every time you pass a level you can save a baby duck",
-  "duckGrade": "DUCK GRADE",
-  "userAnswer": "USER ANSWER",
+  "duckGrade": "Duck rank",
+  "userAnswer": "User answer",
   "pass_level_new_clothes_tip_before": "I have new clothes after passing ",
   "pass_level_new_clothes_tip_after": ""
 }

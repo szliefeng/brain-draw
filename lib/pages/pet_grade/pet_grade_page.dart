@@ -1,8 +1,11 @@
+import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/pages/pet_grade/pet_grade_bean.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/widgets/tmp_admob_banner.dart';
+import 'package:bestBrain/widgets/tmp_safe_bottom.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/size_extension.dart';
@@ -57,7 +60,12 @@ class _PetGradePageState extends State<PetGradePage> {
               alignment: Alignment.topCenter,
               child: _Top(),
             ),
-            _GradeList(list: _list, petLevel: _petLevel)
+            Column(children: [
+              Expanded(child: _GradeList(list: _list, petLevel: _petLevel)),
+              SizedBox(height: 15.w),
+              TmpAdMobBanner(),
+              TmpSafeBottom(),
+            ])
           ],
         ),
       ),
@@ -110,7 +118,6 @@ class _GradeList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.center,
-      padding: EdgeInsets.only(bottom: 30.tws_2),
       margin: EdgeInsets.only(top: 63.w, left: 15.tws_2, right: 15.tws_2),
       child: GridView.builder(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

@@ -3425,20 +3425,20 @@ class S {
     );
   }
 
-  /// `DUCK GRADE`
+  /// `Duck rank`
   String get duckGrade {
     return Intl.message(
-      'DUCK GRADE',
+      'Duck rank',
       name: 'duckGrade',
       desc: '',
       args: [],
     );
   }
 
-  /// `USER ANSWER`
+  /// `User answer`
   String get userAnswer {
     return Intl.message(
-      'USER ANSWER',
+      'User answer',
       name: 'userAnswer',
       desc: '',
       args: [],
