@@ -339,5 +339,7 @@
   "rescueBabyDuck": "रेस्क्यू बेबी डकk",
   "everyTimeYouPassALevelYouCanSaveA": "हर बार जब आप एक स्तर पास करते हैं तो आप एक शिशु बतख को बचा सकते हैं",
   "duckGrade": "DUCK GRADE",
-  "userAnswer": "USER ANSWER"
+  "userAnswer": "USER ANSWER",
+  "pass_level_new_clothes_tip_before": "मेरे पास ",
+  "pass_level_new_clothes_tip_after": "स े गुजरने के बाद नए कपड़े हैं"
 }

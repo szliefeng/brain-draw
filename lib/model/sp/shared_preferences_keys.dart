@@ -132,4 +132,6 @@ class SharedPreferencesKeys {
   static String showLikeTip = 'showLikeTip';
 
   static String petWelcomeCount = 'petWelcomeCount';
+
+  static String homePetDecorationNextUpgradeTip = 'homePetDecorationNextUpgradeTip';
 }

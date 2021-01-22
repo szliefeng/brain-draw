@@ -281,6 +281,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "packClothes" : MessageLookupByLibrary.simpleMessage("Собираем одежду"),
     "painting" : MessageLookupByLibrary.simpleMessage("картина"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Пройти все"),
+    "pass_level_new_clothes_tip_after" : MessageLookupByLibrary.simpleMessage(""),
+    "pass_level_new_clothes_tip_before" : MessageLookupByLibrary.simpleMessage("У меня новая одежда после прохождения "),
     "person_life" : MessageLookupByLibrary.simpleMessage("Жизнь человека"),
     "pet" : MessageLookupByLibrary.simpleMessage("Домашнее животное"),
     "petClothesGuideTip" : MessageLookupByLibrary.simpleMessage("Здесь вы можете переодеть своего питомца"),

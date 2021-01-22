@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:bestBrain/dialog/egg_broken_dialog/egg_broken_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/rich_text_data.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
@@ -13,6 +14,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:supercharged/supercharged.dart';
 
@@ -40,33 +42,10 @@ class HomePetLogic {
       text = S.of(_model.context).welcome_back;
     }
 
-    _model.homeModel.logic.playWave();
-    _model.petModel.logic.setSpeak(text);
-
-    _model.showSpeak = true;
-    _model.refresh();
-
-    _delayCancelTip(status: 3);
+    speak([RichTextData(text)]);
   }
 
-  Future showPetGuide() async {
-    if(_model.petModel.isComplete != true) return;
-
-    if(await _isShowPetBroken()) return;
-
-    debugPrint('showPetGuide');
-    upgradeFinish();
-    reverseTip();
-
-    var spUtil = await SpUtil.instance;
-    if (!(spUtil.getBool(SharedPreferencesKeys.showUpgradeGuide) ?? false)) {
-      await spUtil.putBool(SharedPreferencesKeys.showUpgradeGuide, true);
-      _showUpgradeTip(PetUpgradeTip.guide, isGuide: true);
-    }
-    showSpeak(isGuide: true);
-  }
-
-  Future<bool> _isShowPetBroken() async{
+  Future<bool> _isShowPetBroken() async {
     var spUtil = await SpUtil.instance;
     var showPetBroken = spUtil.getBool(SharedPreferencesKeys.showPetBroken) ?? false;
     if (showPetBroken || !_model.petModel.isComplete) {
@@ -75,7 +54,7 @@ class HomePetLogic {
     return true;
   }
 
-  Future<bool> showPetBroken() async{
+  Future<bool> showPetBroken() async {
     var isShow = await _isShowPetBroken();
     if (isShow) {
       _model.homeModel.logic.onChangePage(PAGE_PET, isDoSomeThing: false);
@@ -92,7 +71,7 @@ class HomePetLogic {
     if (result == false) {
       //金币不足
       var isShow = await Provider.of<PetUpgradeNoCoinModel>(_model.context, listen: false).showNoCoinDialog(_model.context);
-      if(!isShow) {
+      if (!isShow) {
         _showUpgradeTip(PetUpgradeTip.noCoin);
       }
     } else if (result == true) {
@@ -112,15 +91,15 @@ class HomePetLogic {
     _showUpgradeTip(PetUpgradeTip.fullLevel);
   }
 
-  void showSpeak({bool isGuide = false}) {
-    if(_model.showUpgradeTip) return;
+  void showSpeak() {
+    if (_model.showUpgradeTip) return;
 
     if (!_model.showSpeak) {
       umengEvent(name: "click_pet_speak", label: 'pet_page');
       _model.showSpeak = true;
       _model.refresh();
 
-      Provider.of<PetModel>(_model.context,listen: false).logic.changeSpeak();
+      Provider.of<PetModel>(_model.context, listen: false).logic.changeSpeak();
       _delayCancelTip(status: 3);
     }
   }
@@ -153,7 +132,7 @@ class HomePetLogic {
     _model.refresh();
   }
 
-  void hideSpeak(){
+  void hideSpeak() {
     _model.showSpeak = false;
     _model.refresh();
   }
@@ -183,12 +162,67 @@ class HomePetLogic {
 
   ///显示冒泡提示
   void showPetChallengeAllLockTip() {
-      _model.showAllLockPetChallengeTip = true;
-      _model.refresh();
+    _model.showAllLockPetChallengeTip = true;
+    _model.refresh();
 
-      Timer(3.seconds, () {
-        _model.showAllLockPetChallengeTip = false;
-        _model.refresh();
-      });
+    Timer(3.seconds, () {
+      _model.showAllLockPetChallengeTip = false;
+      _model.refresh();
+    });
+  }
+
+  // 下一次装扮升级等级 提示
+  Future<bool> _showNextDecorationUpgradeTip() async {
+    if (_model.petModel.isDecorationMax || _model.petModel.decorationLevel <= 0) return false;
+
+    var sp = await SpUtil.instance;
+    var isTip = sp.getBool(SharedPreferencesKeys.homePetDecorationNextUpgradeTip) ?? false;
+    if (isTip) return false;
+
+    var nextUpgradeLevel = _model.petModel.logic.decorationLevel2PetLevel(_model.petModel.decorationLevel + 1);
+    if (nextUpgradeLevel <= 0) return false;
+
+    var afterLevel = nextUpgradeLevel - _model.petModel.level;
+    speak([
+      RichTextData(S.of(_model.context).pass_level_new_clothes_tip_before),
+      RichTextData(S.of(_model.context).number_levels(afterLevel), color: Colors.red),
+      RichTextData(S.of(_model.context).pass_level_new_clothes_tip_after),
+    ]);
+
+    sp.putBool(SharedPreferencesKeys.homePetDecorationNextUpgradeTip, true);
+
+    return true;
+  }
+
+  void speak(List<RichTextData> dataList) {
+    _model.homeModel.logic.playWave();
+    _model.petModel.logic.setSpeak(dataList);
+
+    _model.showSpeak = true;
+    _model.speakController?.forward(from: 0);
+    _model.refresh();
+
+    _delayCancelTip(status: 3);
+  }
+
+  void onResume() async {
+    if (_model.homeModel.page != PAGE_PET) return;
+
+    if (_model.petModel.isComplete != true) return;
+    if (await _isShowPetBroken()) return;
+
+    reverseTip();
+    upgradeFinish();
+
+    var spUtil = await SpUtil.instance;
+    if (!(spUtil.getBool(SharedPreferencesKeys.showUpgradeGuide) ?? false)) {
+      await spUtil.putBool(SharedPreferencesKeys.showUpgradeGuide, true);
+      _showUpgradeTip(PetUpgradeTip.guide, isGuide: true);
+      return;
+    }
+
+    if (await _showNextDecorationUpgradeTip()) return;
+
+    showSpeak();
   }
 }

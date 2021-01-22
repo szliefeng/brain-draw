@@ -5,6 +5,7 @@ import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/bean/pet_decoration.dart';
+import 'package:bestBrain/model/bean/rich_text_data.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -38,6 +39,26 @@ class PetLogic {
     ];
   }
 
+  // 装扮等级 关卡等级的映射关系
+  void getDecorationLevelMap() {
+    var step = (gameNormalList.length - petCompleteLevel) / _decorationList.length;
+
+    Map<int, int> map = {};
+    for (int i = petCompleteLevel; i < gameNormalList.length; i++) {
+      var level = (i - petCompleteLevel) ~/ step;
+
+      if (level > _decorationList.last.level) {
+        level = _decorationList.last.level;
+      }
+
+      if (!map.containsKey(level)) map.putIfAbsent(level, () => i);
+    }
+
+    _model.decorationLevelMap = map;
+
+    debugPrint('装扮等级 关卡等级的映射关系:  ${_model.decorationLevelMap}');
+  }
+
   void initSpeaks() {
     _model.speaks?.clear();
     _model.speaks = [
@@ -54,11 +75,12 @@ class PetLogic {
       _model.speaks.shuffle();
     }
     _model.speakSentence++;
-    _model.speak = _model.speaks[_model.speakSentence % _model.speaks.length];
+    var text = _model.speaks[_model.speakSentence % _model.speaks.length];
+    _model.speak = [RichTextData(text)];
     _model.refresh();
   }
 
-  void setSpeak(String speak) {
+  void setSpeak(List<RichTextData> speak) {
     _model.speak = speak;
     _model.refresh();
   }
@@ -102,25 +124,27 @@ class PetLogic {
     }
   }
 
-  // 宠物等级转成装扮等级
-  int petLevel2DecorationLevel() {
-    var step = (gameNormalList.length - petCompleteLevel) / _decorationList.length;
+  // 宠物等级 -> 装扮等级
+  int petLevel2DecorationLevel({int petLevel}) {
+    petLevel ??= _model.level;
 
-    var level = (_model.level - petCompleteLevel) ~/ step;
+    int decorationLevel = 0;
+    _model.decorationLevelMap.forEach((_decorationLevel, _petLevel) {
+      if (petLevel >= _petLevel) {
+        decorationLevel = _decorationLevel;
+        return;
+      }
+    });
+    return decorationLevel;
+  }
 
-    if (level > _decorationList.last.level) {
-      level = _decorationList.last.level;
+  // 装扮等级 -> 宠物等级
+  int decorationLevel2PetLevel(int decorationLevel) {
+    if (_model.decorationLevelMap.containsKey(decorationLevel)) {
+      return _model.decorationLevelMap[decorationLevel];
+    } else {
+      return -1;
     }
-
-    // 打印升级等级对应关系
-    // var map = {};
-    // for (int i = petCompleteLevel; i < gameNormalList.length; i++) {
-    //   var level = (i - petCompleteLevel) ~/ step;
-    //   if (!map.containsKey(level)) map.putIfAbsent(level, () => i);
-    // }
-    // debugPrint('map: $map');
-
-    return level;
   }
 
   void getDecoration() {

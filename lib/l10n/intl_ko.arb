@@ -339,5 +339,7 @@
   "rescueBabyDuck": "구조 아기 오리",
   "everyTimeYouPassALevelYouCanSaveA": "레벨을 통과 할 때마다 아기 오리를 구할 수 있습니다.",
   "duckGrade": "DUCK GRADE",
-  "userAnswer": "USER ANSWER"
+  "userAnswer": "USER ANSWER",
+  "pass_level_new_clothes_tip_before": "",
+  "pass_level_new_clothes_tip_after": " 합격 후 새 옷이 생겼습니다"
 }

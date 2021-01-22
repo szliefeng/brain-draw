@@ -286,6 +286,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "packClothes" : MessageLookupByLibrary.simpleMessage("옷 포장"),
     "painting" : MessageLookupByLibrary.simpleMessage("페인트 등"),
     "passAll" : MessageLookupByLibrary.simpleMessage("모두 전달"),
+    "pass_level_new_clothes_tip_after" : MessageLookupByLibrary.simpleMessage(" 합격 후 새 옷이 생겼습니다"),
+    "pass_level_new_clothes_tip_before" : MessageLookupByLibrary.simpleMessage(""),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("카메라"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("사진"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("저장"),

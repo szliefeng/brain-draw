@@ -339,5 +339,7 @@
   "rescueBabyDuck": "营救小鸭子",
   "everyTimeYouPassALevelYouCanSaveA": "每次通过一个关卡，您就可以救一只鸭子",
   "duckGrade": "DUCK GRADE",
-  "userAnswer": "USER ANSWER"
+  "userAnswer": "USER ANSWER",
+  "pass_level_new_clothes_tip_before": "通过",
+  "pass_level_new_clothes_tip_after": "后，我会获得新衣服"
 }

@@ -23,7 +23,7 @@ class _HomePetPageState extends State<HomePetPage> with RouteAware, RouteObserve
   @override
   void didPopNext() {
     super.didPopNext();
-    Provider.of<HomePetModel>(context, listen: false).logic.showPetGuide();
+    Provider.of<HomePetModel>(context, listen: false).logic.onResume();
   }
 
   @override

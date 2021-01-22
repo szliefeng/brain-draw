@@ -10,7 +10,6 @@ import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart
 import 'package:bestBrain/model/provider/game_model/game_timing_mode_model.dart';
 import 'package:bestBrain/model/provider/game_model/switch_mode_interface.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
-import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -23,8 +22,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
-  PetModel petModel;
-
   LockModeModel lockModeModel;
 
   PetRewardedLevelModel petRewardedLevelModel;
@@ -36,7 +33,6 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
   @override
   void initContext(BuildContext context) {
     super.initContext(context);
-    this.petModel = Provider.of<PetModel>(context, listen: false);
     this.lockModeModel = Provider.of<LockModeModel>(context, listen: false);
     this.petRewardedLevelModel = Provider.of<PetRewardedLevelModel>(context, listen: false);
     this.gameTimingModeModel = Provider.of<GameTimingModeModel>(context, listen: false);
@@ -73,6 +69,8 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
     MainLineShowHelper.startMainLineShow(model, timer);
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
+
+    checkPetDecorationNextUpgrade();
   }
 
   @override

@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/bean/pet_decoration.dart';
+import 'package:bestBrain/model/bean/rich_text_data.dart';
 import 'package:bestBrain/model/logic/pet_logic.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -27,7 +28,7 @@ class PetModel with ChangeNotifier {
 
   List<String> speaks;
 
-  String speak;
+  List<RichTextData> speak;
 
   int decorationLevel = 0;
 
@@ -38,6 +39,9 @@ class PetModel with ChangeNotifier {
   // 衣服升级特效
   bool isShowClothesUpgradeEffect = false;
   int upgradeClothesLevel;
+
+  // 装扮等级 关卡等级的映射关系
+  Map<int, int> decorationLevelMap;
 
   PetModel() {
     logic = PetLogic(this);
@@ -50,6 +54,7 @@ class PetModel with ChangeNotifier {
       this.globalModel = Provider.of<GlobalModel>(context, listen: false);
 
       logic.getPetDecorationList();
+      logic.getDecorationLevelMap();
       logic.initSpeaks();
 
       await logic.getLevel();

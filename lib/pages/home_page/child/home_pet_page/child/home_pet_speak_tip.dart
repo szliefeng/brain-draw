@@ -1,3 +1,4 @@
+import 'package:bestBrain/model/bean/rich_text_data.dart';
 import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
@@ -14,8 +15,8 @@ class HomePetSpeakTip extends StatelessWidget {
     return Selector<HomePetModel, bool>(
       builder: (_, showSpeak, child) => showSpeak
           ? Transform.translate(
-        offset: Offset(45.tws_1_5, -202.tws_1_5),
-            child: TipAnim(
+              offset: Offset(45.tws_1_5, -202.tws_1_5),
+              child: TipAnim(
                 alignment: Alignment.bottomCenter,
                 onUpdateController: (controller) {
                   petModel.setSpeakController(controller);
@@ -23,7 +24,7 @@ class HomePetSpeakTip extends StatelessWidget {
                 onDismiss: () => petModel.logic.hideSpeak(),
                 child: _SpeakTip(),
               ),
-          )
+            )
           : SizedBox.shrink(),
       selector: (_, model) => model.showSpeak,
     );
@@ -40,11 +41,13 @@ class _SpeakTip extends StatelessWidget {
         image: DecorationImage(image: AssetImage(R.assetsImagesIcPetSpeakBg)),
       ),
       alignment: Alignment(0.0, -0.3),
-      padding: EdgeInsets.symmetric(horizontal: 12.w),
-      child: Selector<PetModel, String>(
-        builder: (_, speak, child) => Text(
-          "$speak",
-          style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
+      padding: EdgeInsets.symmetric(horizontal: 8.w),
+      child: Selector<PetModel, List<RichTextData>>(
+        builder: (_, speak, child) => RichText(
+          text: TextSpan(
+            children: speak.map((data) => TextSpan(text: data.text, style: TextStyle(color: data.color))).toList(),
+            style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
+          ),
           textAlign: TextAlign.center,
         ),
         selector: (_, model) => model.speak,

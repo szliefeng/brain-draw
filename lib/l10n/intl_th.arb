@@ -339,5 +339,7 @@
   "rescueBabyDuck": "Спасательная утка",
   "everyTimeYouPassALevelYouCanSaveA": "Каждый раз, когда вы проходите уровень, вы можете спасти утенка",
   "duckGrade": "DUCK GRADE",
-  "userAnswer": "USER ANSWER"
+  "userAnswer": "USER ANSWER",
+  "pass_level_new_clothes_tip_before": "ฉันมีเสื้อผ้าใหม่หลังจากผ่าน ",
+  "pass_level_new_clothes_tip_after": ""
 }
