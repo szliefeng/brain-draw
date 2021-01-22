@@ -335,5 +335,7 @@
   "phd": "博士号",
   "postdoc": "博士号后",
   "professor": "教授",
-  "superman": "スーパーマン"
+  "superman": "スーパーマン",
+  "pass_level_new_clothes_tip_before": "",
+  "pass_level_new_clothes_tip_after": " を過ぎたら新しい服を着ます"
 }

@@ -99,7 +99,7 @@ class HomePetLogic {
       _model.showSpeak = true;
       _model.refresh();
 
-      Provider.of<PetModel>(_model.context,listen: false).logic.changeSpeak();
+      Provider.of<PetModel>(_model.context, listen: false).logic.changeSpeak();
       _delayCancelTip(status: 3);
     }
   }
@@ -183,7 +183,11 @@ class HomePetLogic {
     if (nextUpgradeLevel <= 0) return false;
 
     var afterLevel = nextUpgradeLevel - _model.petModel.level;
-    speak([RichTextData('I have new clothes after passing'), RichTextData(' '), RichTextData('$afterLevel levels', color: Colors.red)]);
+    speak([
+      RichTextData(S.of(_model.context).pass_level_new_clothes_tip_before),
+      RichTextData(S.of(_model.context).number_levels(afterLevel), color: Colors.red),
+      RichTextData(S.of(_model.context).pass_level_new_clothes_tip_after),
+    ]);
 
     sp.putBool(SharedPreferencesKeys.homePetDecorationNextUpgradeTip, true);
 

@@ -336,5 +336,7 @@
   "phd": "PhD",
   "postdoc": "Postdoc",
   "professor": "Professor",
-  "superman": "Übermensch"
+  "superman": "Übermensch",
+  "pass_level_new_clothes_tip_before": "Ich habe neue Kleider nach ",
+  "pass_level_new_clothes_tip_after": ""
 }

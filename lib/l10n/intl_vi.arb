@@ -335,5 +335,7 @@
   "phd": "Bằng tiến sĩ",
   "postdoc": "Postdoc",
   "professor": "Giáo sư",
-  "superman": "Siêu nhân"
+  "superman": "Siêu nhân",
+  "pass_level_new_clothes_tip_before": "Tôi có quần áo mới sau khi vượt qua ",
+  "pass_level_new_clothes_tip_after": ""
 }

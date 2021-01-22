@@ -335,5 +335,7 @@
   "phd": "кандидат наук",
   "postdoc": "Постдок",
   "professor": "профессор",
-  "superman": "Супермен"
+  "superman": "Супермен",
+  "pass_level_new_clothes_tip_before": "У меня новая одежда после прохождения ",
+  "pass_level_new_clothes_tip_after": ""
 }

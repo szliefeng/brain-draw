@@ -283,6 +283,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "packClothes" : MessageLookupByLibrary.simpleMessage("कपड़े पैक करें"),
     "painting" : MessageLookupByLibrary.simpleMessage("पेंटिंग"),
     "passAll" : MessageLookupByLibrary.simpleMessage("सभी पास करें"),
+    "pass_level_new_clothes_tip_after" : MessageLookupByLibrary.simpleMessage("स े गुजरने के बाद नए कपड़े हैं"),
+    "pass_level_new_clothes_tip_before" : MessageLookupByLibrary.simpleMessage("मेरे पास "),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("कैमरा"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("एल्बम"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("संग्रहण"),

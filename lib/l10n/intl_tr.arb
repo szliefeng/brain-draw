@@ -334,5 +334,7 @@
   "phd": "Doktora",
   "postdoc": "Doktora sonrası",
   "professor": "profesör",
-  "superman": "Süpermen"
+  "superman": "Süpermen",
+  "pass_level_new_clothes_tip_before": "",
+  "pass_level_new_clothes_tip_after": " geçtikten sonra yeni kıyafetlerim var"
 }

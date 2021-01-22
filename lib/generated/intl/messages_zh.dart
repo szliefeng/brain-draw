@@ -284,6 +284,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "packClothes" : MessageLookupByLibrary.simpleMessage("收拾衣服"),
     "painting" : MessageLookupByLibrary.simpleMessage("绘画"),
     "passAll" : MessageLookupByLibrary.simpleMessage("全部通过"),
+    "pass_level_new_clothes_tip_after" : MessageLookupByLibrary.simpleMessage("后，我会获得新衣服"),
+    "pass_level_new_clothes_tip_before" : MessageLookupByLibrary.simpleMessage("通过"),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("相机"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("相册"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("存储"),

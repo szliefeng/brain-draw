@@ -335,5 +335,7 @@
   "phd": "박사",
   "postdoc": "Postdoc",
   "professor": "교수",
-  "superman": "슈퍼맨"
+  "superman": "슈퍼맨",
+  "pass_level_new_clothes_tip_before": "",
+  "pass_level_new_clothes_tip_after": " 합격 후 새 옷이 생겼습니다"
 }

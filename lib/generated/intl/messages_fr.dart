@@ -281,6 +281,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "packClothes" : MessageLookupByLibrary.simpleMessage("Emballez les vêtements"),
     "painting" : MessageLookupByLibrary.simpleMessage("peinture"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Passer tout"),
+    "pass_level_new_clothes_tip_after" : MessageLookupByLibrary.simpleMessage(""),
+    "pass_level_new_clothes_tip_before" : MessageLookupByLibrary.simpleMessage("J\'ai de nouveaux vêtements après avoir passé "),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("camera"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("photos"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("stockage"),

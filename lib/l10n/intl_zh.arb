@@ -335,5 +335,7 @@
   "phd": "博士",
   "postdoc": "博士后",
   "professor": "教授",
-  "superman": "超人"
+  "superman": "超人",
+  "pass_level_new_clothes_tip_before": "通过",
+  "pass_level_new_clothes_tip_after": "后，我会获得新衣服"
 }

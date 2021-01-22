@@ -284,6 +284,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "packClothes" : MessageLookupByLibrary.simpleMessage("服を詰める"),
     "painting" : MessageLookupByLibrary.simpleMessage("「絵画」"),
     "passAll" : MessageLookupByLibrary.simpleMessage("すべて渡す"),
+    "pass_level_new_clothes_tip_after" : MessageLookupByLibrary.simpleMessage(" を過ぎたら新しい服を着ます"),
+    "pass_level_new_clothes_tip_before" : MessageLookupByLibrary.simpleMessage(""),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("カメラ"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("写真"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("ストレージ"),

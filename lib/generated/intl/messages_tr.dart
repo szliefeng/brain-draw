@@ -282,6 +282,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "packClothes" : MessageLookupByLibrary.simpleMessage("Giysileri topla"),
     "painting" : MessageLookupByLibrary.simpleMessage("boyama"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Tümünü Geç"),
+    "pass_level_new_clothes_tip_after" : MessageLookupByLibrary.simpleMessage(" geçtikten sonra yeni kıyafetlerim var"),
+    "pass_level_new_clothes_tip_before" : MessageLookupByLibrary.simpleMessage(""),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("Kamera"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("Albüm"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("Depolama"),

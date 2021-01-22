@@ -277,6 +277,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "packClothes" : MessageLookupByLibrary.simpleMessage("Đóng gói quần áo"),
     "painting" : MessageLookupByLibrary.simpleMessage("bức vẽ"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Vượt qua tất cả"),
+    "pass_level_new_clothes_tip_after" : MessageLookupByLibrary.simpleMessage(""),
+    "pass_level_new_clothes_tip_before" : MessageLookupByLibrary.simpleMessage("Tôi có quần áo mới sau khi vượt qua "),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("máy ảnh"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("ảnh"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("lưu trữ"),
