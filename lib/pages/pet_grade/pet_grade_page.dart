@@ -138,6 +138,7 @@ class _GradeItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final petModel = Provider.of<PetModel>(context, listen: false);
     return Stack(
       children: [
         Positioned.fill(
@@ -153,7 +154,7 @@ class _GradeItem extends StatelessWidget {
                 image: DecorationImage(
                     image: AssetImage(isLock ? R.assetsImagesPetGradeUnlockTitle : R.assetsImagesPetGradeLockTitle))),
             child: Text(
-              isLock ? '${bean.title}' : 'N0.${index + 1} ${S.of(context).unlock}',
+              isLock ? '${bean.title}' : 'N0.${petModel.logic.decorationLevel2PetLevel(index + 1)} ${S.of(context).unlock}',
               style: TextStyle(fontSize: 13.sp, color: Colors.black, fontWeight: FontWeight.bold),
             ),
           ),

@@ -3444,6 +3444,26 @@ class S {
       args: [],
     );
   }
+
+  /// `I have new clothes after passing `
+  String get pass_level_new_clothes_tip_before {
+    return Intl.message(
+      'I have new clothes after passing ',
+      name: 'pass_level_new_clothes_tip_before',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// ``
+  String get pass_level_new_clothes_tip_after {
+    return Intl.message(
+      '',
+      name: 'pass_level_new_clothes_tip_after',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

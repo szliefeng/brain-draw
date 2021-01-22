@@ -1,3 +1,4 @@
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/model/provider/home_model.dart';
 import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/model/provider/home_scene_model.dart';
@@ -46,7 +47,7 @@ class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
       highlightColor: Colors.transparent,
       onTap: () {
         _controller?.playWave();
-        Provider.of<HomePetModel>(context,listen: false).logic.showSpeak();
+        PageConfig.instance.startDuckGradePage(context);
       },
       child: Container(
         width: 360.tws_1_5,
