@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/bean/pet_decoration.dart';
+import 'package:bestBrain/model/bean/rich_text_data.dart';
 import 'package:bestBrain/model/logic/pet_logic.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
@@ -27,7 +28,7 @@ class PetModel with ChangeNotifier {
 
   List<String> speaks;
 
-  String speak;
+  List<RichTextData> speak;
 
   int decorationLevel = 0;
 

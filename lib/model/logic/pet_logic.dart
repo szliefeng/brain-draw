@@ -5,6 +5,7 @@ import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/bean/pet_decoration.dart';
+import 'package:bestBrain/model/bean/rich_text_data.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -74,11 +75,12 @@ class PetLogic {
       _model.speaks.shuffle();
     }
     _model.speakSentence++;
-    _model.speak = _model.speaks[_model.speakSentence % _model.speaks.length];
+    var text = _model.speaks[_model.speakSentence % _model.speaks.length];
+    _model.speak = [RichTextData(text)];
     _model.refresh();
   }
 
-  void setSpeak(String speak) {
+  void setSpeak(List<RichTextData> speak) {
     _model.speak = speak;
     _model.refresh();
   }

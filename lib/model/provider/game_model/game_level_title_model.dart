@@ -77,7 +77,7 @@ class GameLevelTitleModel extends ChangeNotifier {
 
     final petModel = Provider.of<PetModel>(context, listen: false);
     petModel.logic.changeSpeak();
-    showPetTipText(petModel.speak);
+    showPetTipText(petModel.speak.first.text);
   }
 
   void showAreaTips() {
