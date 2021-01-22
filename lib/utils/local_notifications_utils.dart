@@ -57,15 +57,22 @@ class LocalNotificationsUtils {
         id,
         S.of(context).TaskToComplete(taskName),
         S.of(context).GoAndHaveALook,
-        tz.TZDateTime.now(tz.local).add(Duration(seconds: (time/1000).ceil())),
-        const NotificationDetails(android: AndroidNotificationDetails('Brain_draw_id', 'Brain draw', 'Best brain game')),
+        tz.TZDateTime.now(tz.local).add(Duration(seconds: (time / 1000).ceil())),
+        const NotificationDetails(
+            android: AndroidNotificationDetails('Brain_draw_id', 'Brain draw', 'Best brain game',
+                importance: Importance.max, priority: Priority.high)),
         androidAllowWhileIdle: true,
-        uiLocalNotificationDateInterpretation:
-        UILocalNotificationDateInterpretation.absoluteTime);
+        uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime);
+  }
+
+  Future<void> showNotification(int id, String taskName, BuildContext context) async {
+    final notificationDetails = const NotificationDetails(android: AndroidNotificationDetails('Brain_draw_id', 'Brain draw', 'Best brain game',
+            importance: Importance.max, priority: Priority.high));
+    await _flutterLocalNotificationsPlugin.show(
+        id, S.of(context).TaskToComplete(taskName), S.of(context).GoAndHaveALook, notificationDetails);
   }
 
   Future<void> cancelAllNotifications() async {
     await _flutterLocalNotificationsPlugin.cancelAll();
   }
-
 }
