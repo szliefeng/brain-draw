@@ -204,13 +204,14 @@ class MainLineShowHelper {
 
   static void showPetLeavingTip(int custom, GameModel model) async {
     debugPrint('xsw level: $custom}');
-    if ((custom - 6) % 10 == 0) {
+    if (custom > 6 && (custom - 6) % 10 == 0) {
       var sp = await SpUtil.instance;
       var sceneLevel = sp.getInt(SharedPreferencesKeys.sceneLevel) ?? 0;
       var scene = Provider.of<PetModel>(model.context, listen: false).logic.level2SceneLevel(custom);
 
       debugPrint('xsw sceneLevel: $sceneLevel scene: $scene');
-      if (sceneLevel < scene) {
+      if (sceneLevel < scene && !(sp.getBool('showPetLeavingLevel$custom') ?? false)) {
+        sp.putBool('showPetLeavingLevel$custom', true);
         model.baseGame.gameLevelTitleModel.showUpgradeSceneTips(onEnd: () {
           model.petLeaving();
         });

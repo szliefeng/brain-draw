@@ -243,10 +243,10 @@ class PetLogic {
     var sceneLevel = 0;
     for (var i = 10; i <= 200; i += 10) {
       num += i;
-      sceneLevel ++;
-      if (num > coin) {
+      if (coin < num) {
         break;
       }
+      sceneLevel ++;
     }
     return sceneLevel;
   }

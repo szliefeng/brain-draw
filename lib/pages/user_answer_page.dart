@@ -27,17 +27,41 @@ class _UserAnswerPageState extends State<UserAnswerPage> {
 
   ScrollController _controller;
 
+  List<String> _list;
+
+  String _getAnswer(GameProfileBean bean) {
+    var answer;
+    if (bean.userAnswer == null) {
+      answer = bean.answer[0];
+    } else {
+      answer = bean.userAnswer;
+    }
+    return answer;
+  }
+
   @override
   void initState() {
     super.initState();
+    _list = [];
     _controller = ScrollController();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
       var sp = await SpUtil.instance;
       final level = sp.getInt(SharedPreferencesKeys.customsPass);
+
+      for (var i = 0; i < level; i++) {
+        var bean = RandomLevelList.getInstance().getGameBean(i);
+        if (bean is GameProfileBean) {
+          _list.add(_getAnswer(bean));
+        }
+      }
+
       setState(() {
-        _count = level;
+        _count = _list.length;
       });
-      _controller.jumpTo(widget.level.toDouble() * 280.tws_2);
+
+      String currentAnswer = _getAnswer(RandomLevelList.getInstance().getGameBean(widget.level));
+      var indexWhere = _list.indexWhere((element) => element == currentAnswer);
+      _controller.jumpTo(indexWhere.toDouble() * 280.tws_2);
     });
   }
 
@@ -66,7 +90,7 @@ class _UserAnswerPageState extends State<UserAnswerPage> {
                 physics: BouncingScrollPhysics(),
                 controller: _controller,
                 itemBuilder: (_, index) {
-                  return _AnswerItem(index: index);
+                  return _AnswerItem(index: index, answer: _list[index]);
                 },
               ),
             ),
@@ -113,9 +137,11 @@ class _Top extends StatelessWidget {
 
 class _AnswerItem extends StatelessWidget {
 
+  final String answer;
+
   final int index;
 
-  const _AnswerItem({Key key, this.index}) : super(key: key);
+  const _AnswerItem({Key key, this.index, this.answer}) : super(key: key);
 
   String _getNumberAddZero(int number) {
     assert(number != null);
@@ -125,28 +151,11 @@ class _AnswerItem extends StatelessWidget {
     return number.toString();
   }
 
-  String _getAnswer(BaseGameBean bean) {
-    var answer;
-    if (bean is GameProfileBean) {
-      if (bean.userAnswer == null) {
-        answer = bean.answer[0];
-      } else {
-        answer = bean.userAnswer;
-      }
-    }
-    return answer;
-  }
-
   @override
   Widget build(BuildContext context) {
-    final bean = RandomLevelList.getInstance().getGameBean(index);
-
-    if (!(bean is GameProfileBean)) {
-      return SizedBox.shrink();
-    }
 
     return FutureBuilder(
-      future: TranslationHelper.translationAnswer(context, _getAnswer(bean)),
+      future: TranslationHelper.translationAnswer(context, answer),
       initialData: "",
       builder: (_, snap) => Container(
         height: 233.tws_2,

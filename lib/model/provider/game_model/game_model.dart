@@ -149,10 +149,10 @@ class GameModel with ChangeNotifier {
   ///检查宠物是否离开
   void checkPetLeaving() async {
     var sp = await SpUtil.instance;
-    var level = sp.getInt(SharedPreferencesKeys.customsPass);
+    var level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     var sceneLevel = sp.getInt(SharedPreferencesKeys.sceneLevel) ?? 0;
-    //从第18关开始
-    if (level > 16) {
+    //从第17关开始
+    if (level >= 16 && (sp.getBool('showPetLeavingLevel$level') ?? false)) {
        var scene = Provider.of<PetModel>(context, listen: false).logic.level2SceneLevel(level);
        if (sceneLevel < scene) {
          isPetLeaving = true;
