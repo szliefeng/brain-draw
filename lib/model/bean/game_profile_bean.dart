@@ -234,7 +234,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52), userAnswer: 'circle'),
 
   GameProfileBean(["soccer ball", 'wheel',"circle"], "soccer_ball", "assets/animations/soccer_ball_normal.png", RectScope(125, 246, 176, 176), "assets/answers/soccer_ball.png", Color(0xff7B8890),isScopeDetection: true, answerRectScope: RectScope(181, 301, 72, 73)),
-  GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E)),
+  GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E), userAnswer: 'lollipop'),
   GameProfileBean(["tooth", "square"], "tooth", "assets/animations/tooth.flr", RectScope(75, 137, 176, 176), "assets/answers/tooth.png", Color(0xffFFB100), tfResultCount: 10,isScopeDetection: true),
   GameProfileBean(["wheel", "soccer ball", 'donut', 'circle'], "wheel", "assets/animations/wheel.flr", RectScope(22, 215, 176, 176), "assets/answers/wheel.png", Color(0xff908485),isScopeDetection: true, userAnswer: 'circle'),
   GameProfileBean(["television", "square"], "television", "assets/animations/television_normal.png", RectScope(53, 28, 255, 255), "assets/answers/television.png", Color(0xff5373AD),isScopeDetection: true, answerRectScope: RectScope(95, 15, 181, 115)),

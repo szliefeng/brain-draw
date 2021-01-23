@@ -27,17 +27,7 @@ class _UserAnswerPageState extends State<UserAnswerPage> {
 
   ScrollController _controller;
 
-  List<String> _list;
-
-  String _getAnswer(GameProfileBean bean) {
-    var answer;
-    if (bean.userAnswer == null) {
-      answer = bean.answer[0];
-    } else {
-      answer = bean.userAnswer;
-    }
-    return answer;
-  }
+  List<GameProfileBean> _list;
 
   @override
   void initState() {
@@ -51,7 +41,7 @@ class _UserAnswerPageState extends State<UserAnswerPage> {
       for (var i = 0; i < level; i++) {
         var bean = RandomLevelList.getInstance().getGameBean(i);
         if (bean is GameProfileBean) {
-          _list.add(_getAnswer(bean));
+          _list.add(bean);
         }
       }
 
@@ -59,8 +49,8 @@ class _UserAnswerPageState extends State<UserAnswerPage> {
         _count = _list.length;
       });
 
-      String currentAnswer = _getAnswer(RandomLevelList.getInstance().getGameBean(widget.level));
-      var indexWhere = _list.indexWhere((element) => element == currentAnswer);
+      var currentBean = RandomLevelList.getInstance().getGameBean(widget.level);
+      var indexWhere = _list.indexWhere((element) => element.umentTag == currentBean.umentTag);
       _controller.jumpTo(indexWhere.toDouble() * 280.tws_2);
     });
   }
@@ -137,7 +127,7 @@ class _Top extends StatelessWidget {
 
 class _AnswerItem extends StatelessWidget {
 
-  final String answer;
+  final GameProfileBean answer;
 
   final int index;
 
@@ -151,11 +141,22 @@ class _AnswerItem extends StatelessWidget {
     return number.toString();
   }
 
+  String _getAnswer(GameProfileBean bean) {
+    String answer;
+    if (bean.userAnswer == null) {
+      answer = bean.answer[0];
+    } else {
+      answer = bean.userAnswer;
+    }
+    return answer.replaceAll(' ', '_');
+  }
+
   @override
   Widget build(BuildContext context) {
+    final answerImage = _getAnswer(answer);
 
     return FutureBuilder(
-      future: TranslationHelper.translationAnswer(context, answer),
+      future: TranslationHelper.translationAnswer(context, answer.answer[0]),
       initialData: "",
       builder: (_, snap) => Container(
         height: 233.tws_2,
@@ -214,7 +215,7 @@ class _AnswerItem extends StatelessWidget {
                     border: Border.all(color: Colors.black, width: 2.tws_2),
                     borderRadius: BorderRadius.all(Radius.circular(15.tws_2)),
                   ),
-                  child: Image.asset(R.assetsImagesTestAnswer),
+                  child: Image.asset('assets/user_answer/$answerImage${_getNumberAddZero(index + 1)}.png'),
                 ),
               ),
             )
