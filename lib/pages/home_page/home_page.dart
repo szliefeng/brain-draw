@@ -61,7 +61,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     Provider.of<SettingsToolModel>(context, listen: false).setContext(context);
     Provider.of<LockModeModel>(context, listen: false).setContext(context);
     Provider.of<HomeSceneModel>(context, listen: false).setContext(context);
-    // Provider.of<PetTaskModel>(context, listen: false).initData(context);
+    Provider.of<PetTaskModel>(context, listen: false).initData(context);
 
     return WillPopScope(
       child: DoubleBackToCloseApp(

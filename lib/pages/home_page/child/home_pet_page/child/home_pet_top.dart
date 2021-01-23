@@ -75,8 +75,8 @@ class HomePetTop extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  // _PetTask(),
-                  // SizedBox(width: 11.5.w),
+                  _PetTask(),
+                  SizedBox(width: 11.5.w),
                   _Pen(),
                   SizedBox(width: 11.5.w),
                   _Christmas(),
