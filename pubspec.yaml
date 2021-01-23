@@ -410,6 +410,7 @@ flutter:
     - assets/images/pet_task_receive_image.png
     - assets/images/pet_egg.png
     - assets/images/ic_light_reward.png
+    - assets/images/game_user_answer_yellow_bg.png
     - assets/images/pet_challenge_up_level.png
     - assets/images/pet_challenge_dialog_go_on.png
     - assets/images/level_list_tick.png
@@ -464,6 +465,7 @@ flutter:
     - assets/images/ic_light_convert_coin_convert.png
     - assets/images/brush_erase.png
     - assets/images/store_ad_free.png
+    - assets/images/game_user_answer.png
     - assets/images/test_answer.png
     - assets/images/ic_selected.png
     - assets/images/tab_home_detective_false.png
