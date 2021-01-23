@@ -21,6 +21,8 @@ class HomeSceneModel with ChangeNotifier {
   // 提示新获得的鸭子  1~5
   int petRewardedTipIndex = 0;
 
+  static final GlobalKey upgradeKey = GlobalKey();
+
   HomeSceneModel() {
     logic = HomeSceneLogic(this);
   }

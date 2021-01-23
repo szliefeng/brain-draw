@@ -12,6 +12,8 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/cupertino.dart';
 
+typedef UpgradeClothesTip = void Function(int level);
+
 class PetLogic {
   PetModel _model;
 
@@ -157,11 +159,11 @@ class PetLogic {
   }
 
   ///返回 true 表示显示通知， 返回false表示未显示
-  Future<bool> updateLevel(int passLevel) async {
+  Future<bool> updateLevel(int passLevel, {bool isLeaving = false, UpgradeClothesTip showUpgradeTip}) async {
     if (passLevel <= _model.level) return false;
 
     _model.level = passLevel;
-    _checkClothesUpgrade();
+    _checkClothesUpgrade(isLeaving: isLeaving, showUpgradeTip: showUpgradeTip);
     _model.refresh();
 
     _saveLevel();
@@ -189,7 +191,7 @@ class PetLogic {
     return isShowNotification;
   }
 
-  void _checkClothesUpgrade() {
+  void _checkClothesUpgrade({bool isLeaving = false, UpgradeClothesTip showUpgradeTip}) {
     var level = petLevel2DecorationLevel();
 
     if (level <= _model.decorationLevel) return;
@@ -201,7 +203,11 @@ class PetLogic {
     }
 
     _model.upgradeClothesLevel = level;
-    _model.isShowClothesUpgradeEffect = true;
+    if (isLeaving) {
+      showUpgradeTip?.call(level);
+    } else {
+      _model.isShowClothesUpgradeEffect = true;
+    }
 
     _clothesUpgradeEffectTimer = Timer(const Duration(milliseconds: 500), () {
       _model.decorationLevel = _model.upgradeClothesLevel;
@@ -228,6 +234,21 @@ class PetLogic {
 
     var sp = await SpUtil.instance;
     return sp.putInt(SharedPreferencesKeys.petDecorationLevel, _model.decorationLevel);
+  }
+
+  ///关卡数对应场景等级关系
+  int level2SceneLevel(int level) {
+    int coin = (level + 1) * 5;
+    var num = 0;
+    var sceneLevel = 0;
+    for (var i = 10; i <= 200; i += 10) {
+      num += i;
+      sceneLevel ++;
+      if (num > coin) {
+        break;
+      }
+    }
+    return sceneLevel;
   }
 
   void dispose() {

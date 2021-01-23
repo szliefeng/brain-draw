@@ -21,14 +21,19 @@ class GameTopBarWidget extends StatelessWidget {
       height: 66.w,
       child: Stack(
         children: [
-          Selector<PetModel,bool>(
-            builder: (_, isComplete, child) => Row(
+          Selector2<PetModel, GameModel, Tuple2<bool, bool>>(
+            builder: (_, tuple, child) => Row(
               children: [
-                if (isComplete) _GameTopBarEmpty(),
-                if (!isComplete)
+                if (tuple.item1 && !tuple.item2) _GameTopBarEmpty(),
+                if (!tuple.item1)
                   Align(
                     alignment: Alignment(0.0, -0.28),
                     child: _GameTopBarSetting(),
+                  ),
+                if (tuple.item1 && tuple.item2)
+                  Align(
+                    alignment: Alignment(0.0, -0.28),
+                    child: _GameTopArea(),
                   ),
                 SizedBox(
                   width: 16.w,
@@ -36,10 +41,11 @@ class GameTopBarWidget extends StatelessWidget {
                 Expanded(
                     child: model.gameMode == storyMode
                         ? Selector<GameModel, int>(
-                      selector: (context, model) => (model.baseGame as StoryDrawImpl).storySchedule,
-                      builder: (context, schedule, child) => GameStoryProgress(schedule: schedule, gameStoryBean: (model.baseGame as StoryDrawImpl).gameStory))
+                            selector: (context, model) => (model.baseGame as StoryDrawImpl).storySchedule,
+                            builder: (context, schedule, child) => GameStoryProgress(
+                                schedule: schedule, gameStoryBean: (model.baseGame as StoryDrawImpl).gameStory))
                         : SizedBox()),
-                if (isComplete)
+                if (tuple.item1)
                   Align(
                     alignment: Alignment(0.0, -0.28),
                     child: _GameTopBarSetting(),
@@ -49,7 +55,7 @@ class GameTopBarWidget extends StatelessWidget {
                 SizedBox(width: 14.w),
               ],
             ),
-            selector: (_, model) => model.isComplete ?? false,
+            selector: (_, model, gameModel) => Tuple2(model.isComplete ?? false, gameModel.isPetLeaving),
           ),
           if (model.gameMode != storyMode)
             Align(
@@ -69,16 +75,11 @@ class GameLevelTitle extends StatelessWidget {
       selector: (context, model) => Tuple2(model.customsPass, model.gameMode),
       builder: (context, tuple, child) => Text(
         tuple.item2 == petRewardedLevelMode ? S.of(context).pet_level : S.of(context).game_level(tuple.item1 + 1),
-        style: TextStyle(
-            fontSize: 22.sp,
-            color: Color(0xff2b2b2b),
-            fontWeight: FontWeight.w900),
+        style: TextStyle(fontSize: 22.sp, color: Color(0xff2b2b2b), fontWeight: FontWeight.w900),
       ),
     );
   }
 }
-
-
 
 class _GameTopBarEmpty extends StatelessWidget {
   @override
@@ -108,6 +109,22 @@ class _GameTopBarSetting extends StatelessWidget {
           height: 42.w,
         ),
       ),
+    );
+  }
+}
+
+class _GameTopArea extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Selector<GameModel, bool>(
+      selector: (_, model) => !model.isEraseMode,
+      builder: (_, isScope, child) => isScope
+          ? Padding(
+              padding: EdgeInsets.only(left: 16.w),
+              child: Image.asset(Provider.of<GameModel>(context, listen: false).gameProfile.isScopeDetection ? R.assetsImagesHomeTopRedArea : R.assetsImagesHomeTopYellowArea,
+                  width: 40.w, height: 40.w),
+            )
+          : SizedBox.shrink(),
     );
   }
 }

@@ -7,6 +7,10 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
 import 'package:bestBrain/model/provider/game_model/multi_mode_helper.dart';
 import 'package:bestBrain/model/provider/game_model/normal_draw_impl.dart';
+import 'package:bestBrain/model/provider/home_pet_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/random_level_list.dart';
@@ -69,6 +73,9 @@ class GameModel with ChangeNotifier {
   
   MultiModeHelper multiModeHelper;
 
+  ///宠物是否离开
+  bool isPetLeaving = false;
+
   GameModel(this.context, {int selectLevel, int gameMode}) {
     switchModel = Provider.of<GameSceneSwitchModel>(context, listen: false);
     switchModel.status = SwitchSceneStatus.none;
@@ -88,6 +95,7 @@ class GameModel with ChangeNotifier {
     }
 
     switchBaseGame(mode, selectLevel);
+    checkPetLeaving();
   }
 
   void switchBaseGame(int gameMode, int level) {
@@ -136,6 +144,26 @@ class GameModel with ChangeNotifier {
       umengEvent(name: 'game_answer_tip', map: {'level': umentTag});
       baseGame.gameLevelTitleModel.showAreaTips();
     }
+  }
+
+  ///检查宠物是否离开
+  void checkPetLeaving() async {
+    var sp = await SpUtil.instance;
+    var level = sp.getInt(SharedPreferencesKeys.customsPass);
+    var sceneLevel = sp.getInt(SharedPreferencesKeys.sceneLevel) ?? 0;
+    //从第18关开始
+    if (level > 16) {
+       var scene = Provider.of<PetModel>(context, listen: false).logic.level2SceneLevel(level);
+       if (sceneLevel < scene) {
+         isPetLeaving = true;
+         notifyListeners();
+       }
+    }
+  }
+
+  void petLeaving() {
+    isPetLeaving = true;
+    notifyListeners();
   }
 
   void refresh() {

@@ -16,11 +16,13 @@ import 'package:supercharged/supercharged.dart';
 import 'pet_anim_controller.dart';
 
 class GameTopCartoon extends StatelessWidget {
-  const GameTopCartoon({this.getBrandIndex, this.isGamePage = false});
+  const GameTopCartoon({this.getBrandIndex, this.isGamePage = false, this.isLeaving = false});
 
   final GetBrandIndex getBrandIndex;
 
   final bool isGamePage;
+
+  final bool isLeaving;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +35,7 @@ class GameTopCartoon extends StatelessWidget {
             return _Pet(
               getBrandIndex: getBrandIndex,
               isGamePage: isGamePage,
+              isLeaving: isLeaving,
             );
           }
         },
@@ -43,11 +46,13 @@ class GameTopCartoon extends StatelessWidget {
 }
 
 class _Pet extends StatefulWidget {
-  const _Pet({this.getBrandIndex, this.isGamePage = false});
+  const _Pet({this.getBrandIndex, this.isGamePage = false, this.isLeaving});
 
   final GetBrandIndex getBrandIndex;
 
   final bool isGamePage;
+
+  final bool isLeaving;
 
   @override
   __PetState createState() => __PetState();
@@ -75,10 +80,12 @@ class __PetState extends State<_Pet> {
 
   @override
   Widget build(BuildContext context) {
+    final isShow = _isShowPet && !widget.isLeaving;
+
     return AnimatedSwitcher(
       duration: 500.milliseconds,
-      transitionBuilder: (child, builder) => MySlideTransition(position: builder, direction: AxisDirection.right, child: child),
-      child: _isShowPet
+      transitionBuilder: (child, builder) => MySlideTransition(position: builder, direction: isShow ? AxisDirection.right : AxisDirection.left, child: child),
+      child: isShow
           ? Stack(
               overflow: Overflow.visible,
               children: [

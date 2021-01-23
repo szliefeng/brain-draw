@@ -146,16 +146,20 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
 
   void answerCorrectLocationError() {
     umengEvent(name: "answer_correct_but_range_error", label: umentTag);
-    gameLevelTitleModel.answerCorrectRangeError();
-    if (!Provider.of<GlobalModel>(context, listen: false).isNotQuietCartoon) {
+    var isNotQuietCartoon = Provider.of<GlobalModel>(context, listen: false).isNotQuietCartoon;
+    if (isNotQuietCartoon && !model.isPetLeaving) {
+      gameLevelTitleModel.answerCorrectRangeError();
+    } else {
       gameHelpModel.showDrawTip(DrawTipStatus.correctButLocationWrong);
     }
     gameStatus = GameStatus.error;
   }
 
   void answerError(List result, List allResult) {
-    gameLevelTitleModel.answerError(result, allResult, model);
-    if (!Provider.of<GlobalModel>(context, listen: false).isNotQuietCartoon) {
+    var isNotQuietCartoon = Provider.of<GlobalModel>(context, listen: false).isNotQuietCartoon;
+    if (isNotQuietCartoon && !model.isPetLeaving) {
+      gameLevelTitleModel.answerError(result, allResult, model);
+    } else {
       gameHelpModel.showDrawTip(DrawTipStatus.wrong);
     }
     gameStatus = GameStatus.error;

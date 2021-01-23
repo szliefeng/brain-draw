@@ -104,6 +104,34 @@ class HomePetLogic {
     }
   }
 
+  void showSceneTutorialSpeak() async {
+    if (_model.showUpgradeTip) return;
+
+    if (!_model.showSpeak) {
+      _model.showSpeak = true;
+      _model.refresh();
+
+      var sp = await SpUtil.instance;
+      var level = sp.getInt(SharedPreferencesKeys.customsPass);
+      var scene = Provider.of<PetModel>(_model.context, listen: false).logic.level2SceneLevel(level);
+
+      Provider.of<PetModel>(_model.context, listen: false).logic.setSpeak([RichTextData('升到$scene级后鸭鸭就会回来哦')]);
+      _delayCancelTip(status: 3);
+    }
+  }
+
+  void showPetComeBack() {
+    if (_model.showUpgradeTip) return;
+
+    if (!_model.showSpeak) {
+      _model.showSpeak = true;
+      _model.refresh();
+
+      Provider.of<PetModel>(_model.context, listen: false).logic.setSpeak([RichTextData('鸭鸭重新回来帮助你啦')]);
+      _delayCancelTip(status: 3);
+    }
+  }
+
   void _showUpgradeTip(PetUpgradeTip tip, {bool isGuide = false}) {
     if (_model.showUpgradeTip || _model.showSpeak) return;
 

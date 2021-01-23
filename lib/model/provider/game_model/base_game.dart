@@ -1,5 +1,6 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/bean/rich_text_data.dart';
 import 'package:bestBrain/model/provider/game_model/base_game_interface.dart';
 import 'package:bestBrain/model/provider/game_model/erase_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
@@ -145,7 +146,7 @@ abstract class BaseGame implements BaseGameInterface {
     debugPrint('_checkPetDecorationNextUpgrade  level: $level  nextUpgradeLevel: $nextUpgradeLevel');
 
     if(level == nextUpgradeLevel - 5){
-      gameLevelTitleModel.showPetTipText(S.of(context).pass_level_new_clothes_tip_before + S.of(context).number_levels(5) + S.of(context).pass_level_new_clothes_tip_after);
+      gameLevelTitleModel.showPetTipText([RichTextData(S.of(context).pass_level_new_clothes_tip_before), RichTextData(S.of(context).afterLevels(5)), RichTextData(S.of(context).pass_level_new_clothes_tip_after)]);
     }
   }
 }

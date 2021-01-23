@@ -75,11 +75,6 @@ class HomeLogic {
           _exitPetEdit();
           _model.refresh();
           break;
-        case EVENT_HOME_SHOW_STORY_TUTORIAL:
-          showStoryTutorial();
-          _exitPetEdit();
-          _model.refresh();
-          break;
         case EVENT_HOME_FROM_GAME:
           popFromGame();
           _exitPetEdit();
@@ -92,6 +87,11 @@ class HomeLogic {
           var level = _model.petRewardedLevelModel.level ?? 0;
           umengEvent(name: 'unlock_pet_num', label: '$level');
           _model.homeSceneModel.logic.showPetRewardedTip(level);
+          _model.refresh();
+          break;
+        case EVENT_HOME_SHOW_UPGRADE_SCENE_TIP:
+          _model.page = PAGE_PET;
+          _model.homeSceneModel.logic.showUpgradeTutorial();
           _model.refresh();
           break;
       }

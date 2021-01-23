@@ -93,23 +93,23 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                     child: Text("Test"),
                   ),
                 ),
-              // if (!isRelease)
-              //   Align(
-              //     alignment: Alignment.centerRight,
-              //     child: Column(
-              //       mainAxisSize: MainAxisSize.min,
-              //       children: [
-              //         RaisedButton(
-              //           onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showHomeTutorial(test: true),
-              //           child: Text("tutorial"),
-              //         ),
-              //         RaisedButton(
-              //           onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showStoryTutorial(test: true),
-              //           child: Text("story tutorial"),
-              //         ),
-              //       ],
-              //     ),
-              //   ),
+              if (!isRelease)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      RaisedButton(
+                        onPressed: () => Provider.of<HomeSceneModel>(context, listen: false).logic.showUpgradeTutorial(),
+                        child: Text("showUpgradeTutorial"),
+                      ),
+                      // RaisedButton(
+                      //   onPressed: () => Provider.of<HomeModel>(context, listen: false).logic.showStoryTutorial(test: true),
+                      //   child: Text("story tutorial"),
+                      // ),
+                    ],
+                  ),
+                ),
             ],
           ),
         ),

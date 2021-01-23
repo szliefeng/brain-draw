@@ -45,13 +45,16 @@ class MainLineShowHelper {
 
     level1TrackEvent(level);
     level5TrackEvent(level);
+    showPetLeavingTip(level, model);
     MainLineShowHelper.showRewardLevel(context, level, remoteConfigModel.rewardLevelList);
     MainLineShowHelper.showDefaultReward(context, model);
   }
 
   static Future showNotification(PetModel petModel, LockModeModel lockModeModel, GameModel model) async {
     //过关时，刷新宠物等级
-    if (await petModel.logic.updateLevel(model.customsPass + 1)) return;
+    if (await petModel.logic.updateLevel(model.customsPass + 1, isLeaving: model.isPetLeaving, showUpgradeTip: (level) {
+      model.baseGame.gameLevelTitleModel.showPetClothesUpgradeTips(level);
+    })) return;
 
     if (await lockModeModel.logic.passLevel(model.customsPass + 1,
         onNext: () => model.baseGame.gameLevelTitleModel.resetHideLevelTitle(isRefresh: true))) return;
@@ -196,6 +199,22 @@ class MainLineShowHelper {
       spUtil.putInt(SharedPreferencesKeys.showLikeTip, count);
       model.showGoodTip();
       umengEvent(name: 'show_like_tip');
+    }
+  }
+
+  static void showPetLeavingTip(int custom, GameModel model) async {
+    debugPrint('xsw level: $custom}');
+    if ((custom - 6) % 10 == 0) {
+      var sp = await SpUtil.instance;
+      var sceneLevel = sp.getInt(SharedPreferencesKeys.sceneLevel) ?? 0;
+      var scene = Provider.of<PetModel>(model.context, listen: false).logic.level2SceneLevel(custom);
+
+      debugPrint('xsw sceneLevel: $sceneLevel scene: $scene');
+      if (sceneLevel < scene) {
+        model.baseGame.gameLevelTitleModel.showUpgradeSceneTips(onEnd: () {
+          model.petLeaving();
+        });
+      }
     }
   }
 }

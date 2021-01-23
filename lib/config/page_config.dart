@@ -182,6 +182,11 @@ class PageConfig {
     eventBus.fire(HomeEvent(EVENT_HOME_SHOW_UNLOCK_PET_LOCATION));
   }
 
+  void popToHomeShowUpgradeScene(BuildContext context){
+    popToHome(context);
+    eventBus.fire(HomeEvent(EVENT_HOME_SHOW_UPGRADE_SCENE_TIP));
+  }
+
   void popToHome(BuildContext context) {
     Navigator.popUntil(context, ModalRoute.withName(Routes.home));
   }

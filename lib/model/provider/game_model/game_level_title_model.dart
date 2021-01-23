@@ -1,22 +1,25 @@
 import 'dart:async';
 
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/rich_text_data.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
-import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class GameLevelTitleModel extends ChangeNotifier {
   BuildContext context;
 
-  String currentTipText = "";
+  List<RichTextData> currentTipText = [];
 
   ///是否显示宠物话术
   bool showPetTip = false;
@@ -36,29 +39,35 @@ class GameLevelTitleModel extends ChangeNotifier {
   ///标题
   String levelTitle = "";
 
+  bool showUpgradeSceneTip = false;
+
+  Timer _upgradeSceneTipTimer;
+
   GameLevelTitleModel(this.context);
 
-  void showPetTipText(String text, {int time = 2}) {
+  void showPetTipText(List<RichTextData> text, {int time = 2, VoidCallback onEnd}) {
     showPetTip = true;
     showAreaTip = false;
+    showUpgradeSceneTip = false;
 
-    currentTipText = text;
+    currentTipText.clear();
+    currentTipText = text.toList();
 
     notifyListeners();
-    _delayHideLevelTip(time: time);
+    _delayHideLevelTip(time: time, onEnd: onEnd);
   }
 
   void showModeTip(int gameMode) {
     if (gameMode == eraseMode) {
       Future.delayed(Duration(seconds: 1), () {
-        showPetTipText(S.of(context).removeSomeOfTheSparkle);
+        showPetTipText([RichTextData(S.of(context).removeSomeOfTheSparkle)]);
       });
     }
   }
 
   ///答案正确范围错误
   void answerCorrectRangeError() {
-    showPetTipText(S.of(context).correctButWrongLocation);
+    showPetTipText([RichTextData(S.of(context).correctButWrongLocation)]);
   }
 
   ///答案错误
@@ -69,7 +78,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     } else {
       text = GameHelper.getErrorHitText(result, allResult, gameModel, gameModel.baseGame.gameHelpModel, context);
     }
-    showPetTipText(text);
+    showPetTipText([RichTextData(text)]);
   }
 
   void showSpeak() {
@@ -77,7 +86,7 @@ class GameLevelTitleModel extends ChangeNotifier {
 
     final petModel = Provider.of<PetModel>(context, listen: false);
     petModel.logic.changeSpeak();
-    showPetTipText(petModel.speak.first.text);
+    showPetTipText([RichTextData(petModel.speak.first.text)]);
   }
 
   void showAreaTips() {
@@ -96,21 +105,22 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   void showLookNewPetTip() {
     Future.delayed(Duration(milliseconds: 500), () {
-      showPetTipText(S.of(context).goToLookNewPet, time: 4);
+      showPetTipText([RichTextData(S.of(context).goToLookNewPet)], time: 4);
     });
   }
 
   void showSwitchLevel() {
-    showPetTipText(S.of(context).timeOutChangeNewLevel);
+    showPetTipText([RichTextData(S.of(context).timeOutChangeNewLevel)]);
   }
 
   void showTimingTip() {
-    showPetTipText(S.of(context).thisIsALimitedTimeLevel);
+    showPetTipText([RichTextData(S.of(context).thisIsALimitedTimeLevel)]);
   }
 
-  void _delayHideLevelTip({int time = 2}) {
+  void _delayHideLevelTip({int time = 2, VoidCallback onEnd}) {
     _petTipTimer?.cancel();
     _petTipTimer = Timer(Duration(seconds: time), () {
+      onEnd?.call();
       showPetTip = false;
       notifyListeners();
     });
@@ -158,10 +168,43 @@ class GameLevelTitleModel extends ChangeNotifier {
     var spUtil = await SpUtil.instance;
     var count = spUtil.getInt(SharedPreferencesKeys.showMoreThanAnswerTip) ?? 0;
     if (count < 3) {
-      showPetTipText(S.of(context).thereAreMultipleAnswersListOnlyOne);
+      showPetTipText([RichTextData(S.of(context).thereAreMultipleAnswersListOnlyOne)]);
       count++;
       spUtil.putInt(SharedPreferencesKeys.showMoreThanAnswerTip, count);
     }
+  }
+
+  void showPetClothesUpgradeTips(int clothesLevel) {
+    showPetTipText([RichTextData('您的宠物已升到$clothesLevel级')]);
+  }
+
+  void showUpgradeSceneTips({VoidCallback onEnd}) {
+    showPetTip = false;
+    showAreaTip = false;
+    showUpgradeSceneTip = true;
+
+    notifyListeners();
+    _upgradeSceneTipTimer?.cancel();
+    _upgradeSceneTipTimer = Timer(Duration(seconds: 5), () {
+      refuseUpgradeSceneTips(onEnd: onEnd);
+    });
+  }
+
+  void refuseUpgradeSceneTips({VoidCallback onEnd}) async {
+    var sp = await SpUtil.instance;
+    var customsPass = sp.getInt(SharedPreferencesKeys.customsPass);
+    var scene = Provider.of<PetModel>(context, listen: false).logic.level2SceneLevel(customsPass);
+
+    _upgradeSceneTipTimer?.cancel();
+    showPetTipText([RichTextData('哼！我要走了，'), RichTextData('$scene级', color: Colors.red), RichTextData('再回来')], time: 3);
+    resetHideLevelTitle();
+    Future.delayed(Duration(milliseconds: 3000), () {
+      onEnd?.call();
+    });
+  }
+
+  void agreeUpgradeSceneTips() {
+    PageConfig.instance.popToHomeShowUpgradeScene(context);
   }
 
   @override
@@ -169,5 +212,6 @@ class GameLevelTitleModel extends ChangeNotifier {
     super.dispose();
     _petTipTimer?.cancel();
     _hideLevelTitleTimer?.cancel();
+    _upgradeSceneTipTimer?.cancel();
   }
 }

@@ -117,25 +117,30 @@ class _BrainDrawMainWidget extends StatelessWidget {
           ),
           Align(
             alignment: Alignment.topLeft,
-            child: GameTopCartoon(
-              getBrandIndex: () {
-                final model = Provider.of<GameModel>(context, listen: false);
-                if (!model.isEraseMode) {
-                  var index = 0;
-                  if (model.baseGame.isCorrect || model.gameProfile == null) {
-                    index = 0;
-                  } else {
-                    index = model.gameProfile.isScopeDetection ? 3 : 2;
+            child: Selector<GameModel, bool>(
+              selector: (_, model) => model.isPetLeaving,
+              builder: (_, isLeaving, child) => GameTopCartoon(
+                getBrandIndex: () {
+                  final model = Provider.of<GameModel>(context, listen: false);
+                  if (!model.isEraseMode) {
+                    var index = 0;
+                    if (model.baseGame.isCorrect || model.gameProfile == null) {
+                      index = 0;
+                    } else {
+                      index = model.gameProfile.isScopeDetection ? 3 : 2;
+                    }
+                    return index;
                   }
-                  return index;
-                }
-                return 0;
-              },
-              isGamePage: true,
+                  return 0;
+                },
+                isGamePage: true,
+                isLeaving: isLeaving,
+              ),
             ),
           ),
           Positioned(left: 45.w, right: MediaQuery.of(context).size.width / 4, top: 65.w, child: GameCartoonWidget()),
           Positioned(left: 38.w, top: 58.w, child: AreaTipSelector()),
+          Positioned(left: 40.w, top: 61.w, child: PetLeavingTipSelector()),
           Align(
             alignment: Alignment.topCenter,
             child: Padding(
