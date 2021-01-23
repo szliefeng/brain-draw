@@ -196,10 +196,12 @@ class GameLevelTitleModel extends ChangeNotifier {
     var scene = Provider.of<PetModel>(context, listen: false).logic.level2SceneLevel(customsPass);
 
     _upgradeSceneTipTimer?.cancel();
-    showPetTipText([RichTextData('哼！我要走了，'), RichTextData('$scene级', color: Colors.red), RichTextData('再回来')], time: 3);
-    resetHideLevelTitle();
-    Future.delayed(Duration(milliseconds: 3000), () {
-      onEnd?.call();
+    Future.delayed(Duration(milliseconds: 1000), () {
+      showPetTipText([RichTextData('哼！我要走了，'), RichTextData('$scene级', color: Colors.red), RichTextData('再回来')], time: 3);
+      resetHideLevelTitle();
+      Future.delayed(Duration(milliseconds: 3000), () {
+        onEnd?.call();
+      });
     });
   }
 

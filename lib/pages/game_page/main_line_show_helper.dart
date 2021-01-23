@@ -52,9 +52,7 @@ class MainLineShowHelper {
 
   static Future showNotification(PetModel petModel, LockModeModel lockModeModel, GameModel model) async {
     //过关时，刷新宠物等级
-    if (await petModel.logic.updateLevel(model.customsPass + 1, isLeaving: model.isPetLeaving, showUpgradeTip: (level) {
-      model.baseGame.gameLevelTitleModel.showPetClothesUpgradeTips(level);
-    })) return;
+    if (await petModel.logic.updateLevel(model.customsPass + 1)) return;
 
     if (await lockModeModel.logic.passLevel(model.customsPass + 1,
         onNext: () => model.baseGame.gameLevelTitleModel.resetHideLevelTitle(isRefresh: true))) return;
