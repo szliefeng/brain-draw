@@ -137,40 +137,63 @@ class StoreWidget extends StatelessWidget {
       builder: (context, model, child) => Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Selector<AdMobModel, bool>(
-            selector: (context, model) => model.isRewarded,
-            builder: (context, isReward, child) => _StoreItem(
-              bulbNum: "+1",
-              coinNum: null,
-              buyText: "",
-              buyImage: isReward ? R.assetsImagesStoreAdFree : R.assetsImagesStoreAdNotLoadingBg,
-              isReward: isReward,
-              click: () async {
-                if (!isReward) return;
-                FeedbackUtil.click();
-                var globalModel = Provider.of<GlobalModel>(context, listen: false);
-                var gameMode;
-                if (globalModel.isGameToStore) {
-                  gameMode = globalModel.curPlayGameMode;
-                } else {
-                  gameMode = storeRewarded;
-                }
+          Row(
+              children: [
+                Expanded(
+                  child: _RewardItem(
+                    num: "+1",
+                    type: 1,
+                    click: () async {
+                      FeedbackUtil.click();
+                      var globalModel = Provider.of<GlobalModel>(context, listen: false);
+                      var gameMode;
+                      if (globalModel.isGameToStore) {
+                        gameMode = globalModel.curPlayGameMode;
+                      } else {
+                        gameMode = storeRewarded;
+                      }
 
-                var bool = await showRewarded(context, '道具_商店页面激励广告奖励灯泡', gameMode: gameMode);
-                if (bool) {
-                  umengEvent(name: "click_store_tip_1", label: "gameMode:${gameMode}");
-                  FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
-                  Provider.of<PlayerModel>(context, listen: false).logic.addLight(1, method: '商店观看激励广告');
-                  showRewardSuccessDialog(context, light: 1, type: TYPE_STORE);
-                }
-              },
-            ),
+                      var bool = await showRewarded(context, '道具_商店页面激励广告奖励灯泡', gameMode: gameMode);
+                      if (bool) {
+                        umengEvent(name: "click_store_tip_1", label: "gameMode:${gameMode}");
+                        FlutterUmplus.bonus(1.0, UmengFlag.rewardItem);
+                        Provider.of<PlayerModel>(context, listen: false).logic.addLight(1, method: '商店观看激励广告');
+                        showRewardSuccessDialog(context, light: 1, type: TYPE_STORE);
+                      }
+                    },
+                  ),
+                ),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: _RewardItem(
+                    num: "+20",
+                    type: 2,
+                    click: () async {
+                      FeedbackUtil.click();
+                      var globalModel = Provider.of<GlobalModel>(context, listen: false);
+                      var gameMode;
+                      if (globalModel.isGameToStore) {
+                        gameMode = globalModel.curPlayGameMode;
+                      } else {
+                        gameMode = storeRewarded;
+                      }
+
+                      var bool = await showRewarded(context, '道具_商店页面激励广告奖励金币', gameMode: gameMode);
+                      if (bool) {
+                        umengEvent(name: "click_store_coin_20", label: "gameMode:${gameMode}");
+                        Provider.of<PlayerModel>(context, listen: false).logic.addCoin(20, method: '商店观看激励广告');
+                        showRewardSuccessDialog(context, coin: 20, type: TYPE_STORE);
+                      }
+                    },
+                  ),
+                ),
+              ],
           ),
           SizedBox(height: intervalHeight),
           _StoreItem(
             bulbNum: "+10",
             coinNum: "+100",
-            buyText: model.priceTip10.isEmpty ? S.of(context).buy : model.priceTip10,
+            buyText: model.priceTip10.isEmpty ? 'BUY' : model.priceTip10,
             buyImage: R.assetsImagesStoreBuy,
             click: () {
               FeedbackUtil.click();
@@ -181,7 +204,7 @@ class StoreWidget extends StatelessWidget {
           _StoreItem(
             bulbNum: "+20",
             coinNum: "+200",
-            buyText: model.priceTip20.isEmpty ? S.of(context).buy : model.priceTip20,
+            buyText: model.priceTip20.isEmpty ? 'BUY' : model.priceTip20,
             buyImage: R.assetsImagesStoreBuy,
             click: () {
               FeedbackUtil.click();
@@ -192,7 +215,7 @@ class StoreWidget extends StatelessWidget {
           _StoreItem(
             bulbNum: "+40",
             coinNum: "+400",
-            buyText: model.priceTip40.isEmpty ? S.of(context).buy : model.priceTip40,
+            buyText: model.priceTip40.isEmpty ? 'BUY' : model.priceTip40,
             buyImage: R.assetsImagesStoreBuy,
             click: () {
               FeedbackUtil.click();
@@ -205,7 +228,7 @@ class StoreWidget extends StatelessWidget {
             builder: (context, isPayRemoveAd, child) => Visibility(
               visible: !isPayRemoveAd,
               child: _RemoveAdItem(
-                buyText: model.priceRemoveAd.isEmpty ? S.of(context).buy : model.priceRemoveAd,
+                buyText: model.priceRemoveAd.isEmpty ? 'BUY' : model.priceRemoveAd,
                 buyImage: R.assetsImagesStoreBuy,
                 click: () {
                   umengEvent(name: "click_store_remove_ad");
@@ -365,6 +388,65 @@ class _RemoveAdItem extends StatelessWidget {
                   fontWeight: getFontWeight(context),
                   fontFamily: 'baloob',
                   strokeWidth: 2.tws_1_5,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RewardItem extends StatelessWidget {
+  final String num;
+
+  final int type;
+
+  final VoidCallback click;
+
+  const _RewardItem({this.num, this.type = 1, this.click});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 41.tws_1_5,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: <Widget>[
+          Image.asset(type == 1 ? R.assetsImagesStoreLightPic : R.assetsImagesStoreCoinPic, width: 31.tws_1_5, height: 31.tws_1_5, fit: BoxFit.contain),
+          Text(
+            num,
+            style: TextStyle(fontSize: 18.sp_1_5, color: Colors.black, fontFamily: 'baloob'),
+          ),
+          Expanded(
+            child: Selector<AdMobModel, bool>(
+              selector: (_, model) => model.isRewarded,
+              builder: (_, isReward, child) => GestureDetector(
+                onTap: () {
+                  if (!isReward) return;
+                  click?.call();
+                },
+                child: Container(
+                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(isReward ? R.assetsImagesStoreAdFree : R.assetsImagesStoreAdNotLoadingBg,))),
+                  alignment: Alignment(0.0, 0.3),
+                  child: isReward
+                      ? StrokeTextWidget(
+                    text: 'GET',
+                    fontSize: 18.sp_1_5,
+                    fontWeight: getFontWeight(context),
+                    fontFamily: 'baloob',
+                    strokeWidth: 2.tws_1_5,
+                  )
+                      : Text(
+                    S.of(context).loading,
+                    maxLines: 1,
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 16.sp_1_5,
+                        fontWeight: getFontWeight(context),
+                        fontFamily: 'baloob'),
+                  ),
                 ),
               ),
             ),
