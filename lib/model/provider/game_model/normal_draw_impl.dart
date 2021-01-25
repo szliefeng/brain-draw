@@ -70,7 +70,9 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
 
-    checkPetDecorationNextUpgrade();
+    if (!model.isPetLeaving) {
+      checkPetDecorationNextUpgrade();
+    }
   }
 
   @override

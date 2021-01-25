@@ -84,7 +84,9 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
     gameLevelTitleModel.loadLevelTitle(umentTag, context);
     MainLineShowHelper.startMainLineShow(model, timer);
 
-    checkPetDecorationNextUpgrade();
+    if (!model.isPetLeaving) {
+      checkPetDecorationNextUpgrade();
+    }
   }
 
 
