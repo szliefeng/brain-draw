@@ -14,7 +14,7 @@ import 'package:tuple/tuple.dart';
 class GameLikeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector2<GameLikeModel, GameModel, Tuple3<bool, bool, bool>>(
+    return Selector2<GameLikeModel, GameModel, Tuple3<bool, bool, int>>(
       builder: (_, tuple, child) => Padding(
         padding: EdgeInsets.only(right: 8.w),
         child: Column(
@@ -22,7 +22,7 @@ class GameLikeWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Visibility(
-              visible: tuple.item1 && tuple.item2 && tuple.item3,
+              visible: tuple.item1 && tuple.item2 && tuple.item3 >= 7,
               child: Container(
                 width: 65.w,
                 height: 102.w,
@@ -65,12 +65,12 @@ class GameLikeWidget extends StatelessWidget {
             ),
             SizedBox(height: 17.w),
             Visibility(
-                visible: tuple.item2,
+                visible: tuple.item2 && tuple.item3 >= 2,
                 child: _UserAnswer())
           ],
         ),
       ),
-      selector: (_, model, gameModel) => Tuple3(model.isVisible, gameModel.baseGame.isCorrect, gameModel.customsPass >= 7),
+      selector: (_, model, gameModel) => Tuple3(model.isVisible, gameModel.baseGame.isCorrect, gameModel.customsPass),
     );
   }
 }
@@ -223,7 +223,7 @@ class _UserAnswer extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (Provider.of<GameModel>(context, listen: false).customsPass < 2)
+                if (Provider.of<GameModel>(context, listen: false).customsPass == 2 || Provider.of<GameModel>(context, listen: false).customsPass == 3)
                 Align(
                   alignment: Alignment.topLeft,
                   child: Transform.translate(
