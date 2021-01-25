@@ -15,6 +15,7 @@ import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_change_anim.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/mark_tag.dart';
+import 'package:bestBrain/pages/home_page/child/home_top.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/shadow_image_widget.dart';
@@ -37,34 +38,10 @@ class HomePetTop extends StatelessWidget {
       child: Stack(
         children: <Widget>[
           Align(
-            alignment: Alignment.topLeft,
-            child: HomePetSlideAnim(
-              tween: Tween<Offset>(begin: Offset.zero, end: Offset(-1, 0)),
-              child: Container(
-                margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6.w, left: 10.5.w),
-                child: _Settings(),
-              ),
-            ),
-          ),
-          Positioned(
-            top: 0,
-            right: 9.5.w,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                HomePetSlideAnim(
-                  tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, -1)),
-                  child: Container(
-                    margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 9.5.w),
-                    child: Light(),
-                  ),
-                ),
-                SizedBox(width: 7.5.w),
-                Container(
-                  margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 9.5.w),
-                  child: Coin(),
-                ),
-              ],
+            alignment: Alignment.topCenter,
+            child: Container(
+              margin: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 6.w),
+              child: HomeTop(),
             ),
           ),
           Positioned(

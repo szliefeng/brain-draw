@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/provider/home_model.dart';
+import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_top.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
@@ -16,12 +17,10 @@ class HomeTop extends StatelessWidget {
           SizedBox(width: 10.5.w),
           _Settings(),
           Expanded(child: Container()),
-          _Pen(),
-          SizedBox(width: 11.5.w),
-          _SignIn(),
-          SizedBox(width: 11.5.w),
-          _Store(),
-          SizedBox(width: 13.5.w),
+          Light(),
+          SizedBox(width: 7.5.w),
+          Coin(),
+          SizedBox(width: 9.5.w)
         ],
       ),
     );
