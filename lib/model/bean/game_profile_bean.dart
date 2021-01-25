@@ -384,6 +384,12 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["envelope"], "envelope", "assets/animations/envelope_normal.png", RectScope(61, 109, 176, 176), "assets/answers/envelope.png", Color(0xffD4F3FF),rangeTextColor: Colors.black),
   GameProfileBean(["flower"], "flower", "assets/animations/flower_normal.png", RectScope(77, 50, 176, 176), "assets/answers/flower.png", Color(0xffFB7F7F)),
 
+  GameProfileBean(["helicopter"], "helicopter", "assets/animations/helicopter_normal.png", RectScope(97, 8, 255, 255), "assets/answers/helicopter.png", Color(0xff84A1B5), answerRectScope: RectScope(112, 40, 217, 378)),
+  GameProfileBean(["mailbox"], "mailbox", "assets/animations/mailbox_normal.png", RectScope(102, 155, 255, 255), "assets/answers/mailbox.png", Color(0xffF79999), answerRectScope: RectScope(98, 177, 59, 50)),
+  GameProfileBean(["onion"], "onion", "assets/animations/onion_normal.png", RectScope(124, 180, 176, 176), "assets/answers/onion.png", Color(0xffA68BD1), answerRectScope: RectScope(181, 259, 131, 46)),
+  GameProfileBean(["hockey puck"], "hockey_puck", "assets/animations/hockey_puck_normal.png", RectScope(12, 255, 176, 176), "assets/answers/hockey_puck.png", Color(0xff333438), answerRectScope: RectScope(56, 352, 56, 36)),
+  GameProfileBean(["rake"], "rake", "assets/animations/rake_normal.png", RectScope(100, 142, 246, 246), "assets/answers/rake.png", Color(0xffA1B3D4), answerRectScope: RectScope(120, 146, 203, 257)),
+
   // GameProfileBean(["hair dryer","mushroom"], "multiple_barbershop", "assets/animations/multiple_barbershop_normal.png", RectScope(25, 78, 176, 176), "assets/answers/multiple_barbershop.png", Color(0xff6EA2FF),
   //     multiAnswers: [
   //       MultipleAnswer(answer: ["mirror","door","skyscraper"], correctEffect: "assets/animations/multiple_barbershop_two_correct.png")
