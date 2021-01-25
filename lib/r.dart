@@ -355,6 +355,8 @@ class R {
   static final String assetsImagesIcNotificationUnlockDetective = 'assets/images/ic_notification_unlock_detective.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_coin_normal_bg.png)
   static final String assetsImagesIcCoinNormalBg = 'assets/images/ic_coin_normal_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/user_answer_tip_bg.png)
+  static final String assetsImagesUserAnswerTipBg = 'assets/images/user_answer_tip_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/reward_label_light.png)
   static final String assetsImagesRewardLabelLight = 'assets/images/reward_label_light.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_clothes_full_level_bg.png)

@@ -295,6 +295,7 @@ flutter:
     - assets/images/pet_leaving_tip_bg.png
     - assets/images/ic_notification_unlock_detective.png
     - assets/images/ic_coin_normal_bg.png
+    - assets/images/user_answer_tip_bg.png
     - assets/images/reward_label_light.png
     - assets/images/ic_clothes_full_level_bg.png
     - assets/images/pass_all_ok.png

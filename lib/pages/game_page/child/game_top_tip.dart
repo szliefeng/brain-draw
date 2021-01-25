@@ -278,7 +278,7 @@ class _LeavingTip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Help me upgrade my home, or I will quit！',
+            '帮我升级我的家，不然我就不干了!',
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,

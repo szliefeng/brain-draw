@@ -3445,20 +3445,20 @@ class S {
     );
   }
 
-  /// ``
+  /// `I have new clothes after`
   String get pass_level_new_clothes_tip_before {
     return Intl.message(
-      '',
+      'I have new clothes after',
       name: 'pass_level_new_clothes_tip_before',
       desc: '',
       args: [],
     );
   }
 
-  /// `,I will get new clothes`
+  /// ``
   String get pass_level_new_clothes_tip_after {
     return Intl.message(
-      ',I will get new clothes',
+      '',
       name: 'pass_level_new_clothes_tip_after',
       desc: '',
       args: [],
@@ -3482,6 +3482,16 @@ class S {
       name: 'petleavingcomebackafter',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `{level} levels`
+  String numberPass(Object level) {
+    return Intl.message(
+      '$level levels',
+      name: 'numberPass',
+      desc: '',
+      args: [level],
     );
   }
 }

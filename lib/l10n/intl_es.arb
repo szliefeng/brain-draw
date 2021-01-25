@@ -340,8 +340,9 @@
   "everyTimeYouPassALevelYouCanSaveA": "Cada vez que pases de nivel, podrás conseguir un patito.",
   "duckGrade": "Rango de pato",
   "userAnswer": "Respuesta del Usuario",
-  "pass_level_new_clothes_tip_before": "Tengo ropa nueva después de pasar ",
+  "pass_level_new_clothes_tip_before": "Tengo ropa nueva después de ",
   "pass_level_new_clothes_tip_after": "",
   "petleavingcomebackleft": "Me voy, volveré después del",
-  "petleavingcomebackafter": "de la escena principal"
+  "petleavingcomebackafter": "de la escena principal",
+  "numberPass": "{level} niveles"
 }

@@ -146,7 +146,7 @@ abstract class BaseGame implements BaseGameInterface {
     debugPrint('_checkPetDecorationNextUpgrade  level: $level  nextUpgradeLevel: $nextUpgradeLevel');
 
     if(level == nextUpgradeLevel - 5){
-      gameLevelTitleModel.showPetTipText([RichTextData(S.of(context).pass_level_new_clothes_tip_before), RichTextData(S.of(context).afterLevels(5)), RichTextData(S.of(context).pass_level_new_clothes_tip_after)]);
+      gameLevelTitleModel.showPetTipText([RichTextData(S.of(context).pass_level_new_clothes_tip_before), RichTextData(S.of(context).numberPass(5)), RichTextData(S.of(context).pass_level_new_clothes_tip_after)]);
     }
   }
 }

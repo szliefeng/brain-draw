@@ -340,8 +340,9 @@
   "everyTimeYouPassALevelYouCanSaveA": "每次通過一個關卡,您就可以獲得一隻小鴨子.",
   "duckGrade": "鴨子等級",
   "userAnswer": "用戶答案",
-  "pass_level_new_clothes_tip_before": "通過",
-  "pass_level_new_clothes_tip_after": "，我會獲得新衣服",
+  "pass_level_new_clothes_tip_before": "再過",
+  "pass_level_new_clothes_tip_after": "我就有新衣服啦",
   "petleavingcomebackleft": "我要走了，主場景",
-  "petleavingcomebackafter": "後再回來"
+  "petleavingcomebackafter": "後再回來",
+  "numberPass": "{level}關"
 }

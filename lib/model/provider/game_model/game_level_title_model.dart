@@ -186,17 +186,13 @@ class GameLevelTitleModel extends ChangeNotifier {
     });
   }
 
-  void refuseUpgradeSceneTips({VoidCallback onEnd}) async {
-    var sp = await SpUtil.instance;
-    var customsPass = sp.getInt(SharedPreferencesKeys.customsPass);
-    var scene = Provider.of<PetModel>(context, listen: false).logic.level2SceneLevel(customsPass);
-
+  void refuseUpgradeSceneTips({VoidCallback onEnd}) {
     _upgradeSceneTipTimer?.cancel();
     showUpgradeSceneTip = false;
     notifyListeners();
 
     Future.delayed(Duration(milliseconds: 1000), () {
-      showPetTipText([RichTextData(S.of(context).petleavingcomebackleft), RichTextData(S.of(context).number_levels(scene), color: Colors.red), RichTextData(S.of(context).petleavingcomebackafter)], time: 3);
+      showPetTipText([RichTextData('帮我把家升级好我再回来')], time: 3);
       resetHideLevelTitle();
       Future.delayed(Duration(milliseconds: 3000), () {
         onEnd?.call();

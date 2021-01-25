@@ -39,31 +39,33 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m10(level) => "Các cấp độ ${level} của cảnh chính có thể được thử thách";
 
-  static m11(level) => " ${level} cấp độ";
+  static m11(level) => "${level} cấp độ";
 
-  static m12(level) => "Trước tiên hãy nâng cấp cảnh lên cấp ${level}";
+  static m12(level) => " ${level} cấp độ";
 
-  static m13(level) => "Nó có thể lớn dần lên sau ${level} cấp!";
+  static m13(level) => "Trước tiên hãy nâng cấp cảnh lên cấp ${level}";
 
-  static m14(index) => "${index} ngày";
+  static m14(level) => "Nó có thể lớn dần lên sau ${level} cấp!";
 
-  static m15(mode) => "Bắt đầu chế độ ${mode}";
+  static m15(index) => "${index} ngày";
 
-  static m16(price) => "1 THÁNG ${price}";
+  static m16(mode) => "Bắt đầu chế độ ${mode}";
 
-  static m17(price) => "3 ngày miễn phí, sau đó 1 tháng ${price}";
+  static m17(price) => "1 THÁNG ${price}";
 
-  static m18(price) => "${price}";
+  static m18(price) => "3 ngày miễn phí, sau đó 1 tháng ${price}";
 
-  static m19(price) => "1 TUẦN ${price}";
+  static m19(price) => "${price}";
 
-  static m20(price) => "3 ngày miễn phí, sau đó ${price} mỗi tuần";
+  static m20(price) => "1 TUẦN ${price}";
 
-  static m21(price) => "1 NĂM ${price}";
+  static m21(price) => "3 ngày miễn phí, sau đó ${price} mỗi tuần";
 
-  static m22(price) => "3 ngày miễn phí, sau đó 1 năm ${price}";
+  static m22(price) => "1 NĂM ${price}";
 
-  static m23(label) => "Bạn đánh bại ${label} người dùng!";
+  static m23(price) => "3 ngày miễn phí, sau đó 1 năm ${price}";
+
+  static m24(label) => "Bạn đánh bại ${label} người dùng!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -272,7 +274,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "notification_pets" : MessageLookupByLibrary.simpleMessage("Thú cưng có rất nhiều trang phục, hãy vào xem"),
     "noviceTips" : MessageLookupByLibrary.simpleMessage("Mẹo cho người mới"),
     "nowYouNeedToGuessWhatToDraw" : MessageLookupByLibrary.simpleMessage("Bây giờ bạn cần phải đoán những gì để vẽ!"),
-    "number_levels" : m11,
+    "numberPass" : m11,
+    "number_levels" : m12,
     "of_gold_coins" : MessageLookupByLibrary.simpleMessage("số tiền vàng sẽ được tặng"),
     "open" : MessageLookupByLibrary.simpleMessage("mở"),
     "others" : MessageLookupByLibrary.simpleMessage("Những người khác"),
@@ -280,7 +283,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "painting" : MessageLookupByLibrary.simpleMessage("bức vẽ"),
     "passAll" : MessageLookupByLibrary.simpleMessage("Vượt qua tất cả"),
     "pass_level_new_clothes_tip_after" : MessageLookupByLibrary.simpleMessage(""),
-    "pass_level_new_clothes_tip_before" : MessageLookupByLibrary.simpleMessage("Tôi có quần áo mới sau khi vượt qua "),
+    "pass_level_new_clothes_tip_before" : MessageLookupByLibrary.simpleMessage("Tôi có quần áo mới sau"),
     "permission_camera" : MessageLookupByLibrary.simpleMessage("máy ảnh"),
     "permission_photos" : MessageLookupByLibrary.simpleMessage("ảnh"),
     "permission_storage" : MessageLookupByLibrary.simpleMessage("lưu trữ"),
@@ -295,11 +298,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "petSpeak5" : MessageLookupByLibrary.simpleMessage("Tôi không thích trở thành một con vịt quay"),
     "petUpgradeGuideText" : MessageLookupByLibrary.simpleMessage("Bạn có thể nâng cấp nền tại đây"),
     "petUpgradeNoComplete" : MessageLookupByLibrary.simpleMessage("Vui lòng để thú cưng được sinh trước"),
-    "pet_challenge_lock_tip" : m12,
+    "pet_challenge_lock_tip" : m13,
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Bạn có muốn tiếp tục thử thách không?"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("Con vịt cưng"),
     "pet_level" : MessageLookupByLibrary.simpleMessage("Cấp độ thú cưng"),
-    "pet_level_progress" : m13,
+    "pet_level_progress" : m14,
     "pet_welcome1" : MessageLookupByLibrary.simpleMessage("Tôi đang nghĩ bạn đã đi đâu"),
     "pet_welcome2" : MessageLookupByLibrary.simpleMessage("Sao lâu quá bạn chưa về"),
     "pet_welcome3" : MessageLookupByLibrary.simpleMessage("Chào mừng bạn trở lại, có nhiều việc phải làm"),
@@ -343,7 +346,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Người dùng đã đăng ký có quyền truy cập không giới hạn vào các dịch vụ. \n* Thanh toán sẽ được tính vào Tài khoản Google Play khi mua hàng xác nhận. \n* Đăng ký tự động gia hạn trong vòng 24 giờ trước thời hạn đăng ký hiện tại. \n* bạn có thể quản lý và hủy đăng ký tại cài đặt tài khoản Google Play \n* Đăng ký có thể được quản lý và tự động gia hạn có thể được tắt bằng cách truy cập Cài đặt tài khoản của người dùng sau khi mua. \n* Bất kỳ phần nào không được sử dụng trong thời gian dùng thử miễn phí, nếu được cung cấp, sẽ bị mất khi người dùng mua đăng ký cho ấn phẩm đó, nếu có. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Người dùng đã đăng ký có quyền truy cập không giới hạn vào các dịch vụ. \n* Thanh toán sẽ được tính vào Tài khoản iTunes khi mua hàng xác nhận. \n* Đăng ký tự động gia hạn trong vòng 24 giờ trước thời hạn đăng ký hiện tại. \n* bạn có thể quản lý và hủy đăng ký tại cài đặt tài khoản của cửa hàng ứng dụng \n* Đăng ký có thể được quản lý và tự động gia hạn có thể được tắt bằng cách truy cập Cài đặt tài khoản của người dùng sau khi mua. \n* Bất kỳ phần nào chưa sử dụng trong thời gian dùng thử miễn phí, nếu được cung cấp , sẽ bị mất khi người dùng mua đăng ký cho ấn phẩm đó, nếu có. "),
     "signIn" : MessageLookupByLibrary.simpleMessage("ký tên"),
-    "signInIndexDay" : m14,
+    "signInIndexDay" : m15,
     "skip" : MessageLookupByLibrary.simpleMessage("NHẢY"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Đôi khi tôi đúng và đôi khi tôi sai"),
     "specialTask" : MessageLookupByLibrary.simpleMessage("Nhiệm vụ đặc biệt"),
@@ -352,7 +355,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("Bạn mở thế giới với lỗ não"),
     "start" : MessageLookupByLibrary.simpleMessage("khởi đầu"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("BẮT ĐẦU LẠI"),
-    "startMode" : m15,
+    "startMode" : m16,
     "store" : MessageLookupByLibrary.simpleMessage("CỬA HÀNG"),
     "story" : MessageLookupByLibrary.simpleMessage("câu chuyện"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("Chế độ câu chuyện"),
@@ -386,14 +389,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("Rất cần thiết"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Truy cập tất cả các tính năng \nXóa tất cả quảng cáo"),
-    "vip_month" : m16,
-    "vip_month_desc" : m17,
-    "vip_remove_ad" : m18,
+    "vip_month" : m17,
+    "vip_month_desc" : m18,
+    "vip_remove_ad" : m19,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("Bạn đã trở thành người dùng VIP."),
-    "vip_week" : m19,
-    "vip_week_desc" : m20,
-    "vip_year" : m21,
-    "vip_year_desc" : m22,
+    "vip_week" : m20,
+    "vip_week_desc" : m21,
+    "vip_year" : m22,
+    "vip_year_desc" : m23,
     "washTheToilet" : MessageLookupByLibrary.simpleMessage("Rửa nhà vệ sinh"),
     "welcome_back" : MessageLookupByLibrary.simpleMessage("Chào mừng bạn trở lại"),
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Có mở chế độ câu chuyện không?"),
@@ -403,7 +406,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("Bạn có sẵn sàng giúp đỡ con vịt không?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Trả lời sai!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Đúng"),
-    "youBeatLabelOfPeople" : m23,
+    "youBeatLabelOfPeople" : m24,
     "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Chú vịt cưng của bạn đã ra đời"),
     "youth" : MessageLookupByLibrary.simpleMessage("thiếu niên")
   };

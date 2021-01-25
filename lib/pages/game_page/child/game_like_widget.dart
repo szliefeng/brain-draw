@@ -14,22 +14,22 @@ import 'package:tuple/tuple.dart';
 class GameLikeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector2<GameLikeModel, GameModel, Tuple2<bool, bool>>(
+    return Selector2<GameLikeModel, GameModel, Tuple3<bool, bool, bool>>(
       builder: (_, tuple, child) => Padding(
         padding: EdgeInsets.only(right: 8.w),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Visibility(
-              visible: tuple.item1 && tuple.item2,
+              visible: tuple.item1 && tuple.item2 && tuple.item3,
               child: Container(
                 width: 65.w,
                 height: 102.w,
                 child: Stack(
                   children: [
                     Align(
-                      alignment: Alignment.center,
+                      alignment: Alignment(0.5, 0.0),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -43,20 +43,20 @@ class GameLikeWidget extends StatelessWidget {
                       top: 0,
                       right: 15.w,
                       child: Transform.translate(
-                        offset: Offset(0.0, -20.w),
+                        offset: Offset(5.0.w, -20.w),
                         child: _Tip(),
                       ),
                     ),
                     Align(
                         alignment: Alignment.topLeft,
                         child: Transform.translate(
-                          offset: Offset(-30.w, -40.w),
+                          offset: Offset(-25.w, -40.w),
                           child: _GoodTip(),
                         )),
                     Align(
                         alignment: Alignment.bottomLeft,
                         child: Transform.translate(
-                          offset: Offset(-60.w, 0.w),
+                          offset: Offset(-55.w, 0.w),
                           child: _BadTip(),
                         )),
                   ],
@@ -70,7 +70,7 @@ class GameLikeWidget extends StatelessWidget {
           ],
         ),
       ),
-      selector: (_, model, gameModel) => Tuple2(model.isVisible, gameModel.baseGame.isCorrect && gameModel.customsPass >= 7),
+      selector: (_, model, gameModel) => Tuple3(model.isVisible, gameModel.baseGame.isCorrect, gameModel.customsPass >= 7),
     );
   }
 }
@@ -200,16 +200,17 @@ class _UserAnswer extends StatelessWidget {
             }
           },
           child: Container(
-            width: 51.w,
+            width: 127.w,
             height: 57.w,
             child: Stack(
               children: [
-                Align(
-                  alignment: Alignment.topCenter,
+                Positioned(
+                  top: 0,
+                  right: 2.w,
                   child: Image.asset(R.assetsImagesGameUserAnswer, width: 46.w, height: 43.w),
                 ),
                 Align(
-                  alignment: Alignment.bottomCenter,
+                  alignment: Alignment.bottomRight,
                   child: Container(
                     width: 51.w,
                     height: 23.w,
@@ -221,11 +222,62 @@ class _UserAnswer extends StatelessWidget {
                       style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: Colors.black),
                     ),
                   ),
-                )
+                ),
+                if (Provider.of<GameModel>(context, listen: false).customsPass < 2)
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: Transform.translate(
+                    offset: Offset(-10.w, -40.w),
+                    child: _AnswerTip(),
+                  ),
+                ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+
+class _AnswerTip extends StatefulWidget {
+  @override
+  __AnswerTipState createState() => __AnswerTipState();
+}
+
+class __AnswerTipState extends State<_AnswerTip> with AnimationMixin {
+
+  Animation<double> scale;
+
+  @override
+  void initState() {
+    super.initState();
+    scale = 0.0.tweenTo(1.0).curved(Curves.easeIn).animate(controller);
+    controller.play(duration: 250.milliseconds);
+    controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        Future.delayed(3.seconds, () {
+          controller.playReverse(duration: 250.milliseconds);
+        });
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleTransition(
+      scale: scale,
+      alignment: Alignment(0.2, 1.0),
+      child: Container(
+          width: 127.w,
+          height: 45.w,
+          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesUserAnswerTipBg))),
+          alignment: Alignment(0.0, -0.2),
+          child: Text(
+            '其他用户画的答案',
+            style: TextStyle(fontSize: 12.sp, color: Colors.black, fontWeight: FontWeight.bold),
+          ),
       ),
     );
   }

@@ -2,8 +2,6 @@ import 'dart:ui';
 
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/sp/shared_preferences.dart';
-import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/random_level_list.dart';
@@ -23,36 +21,12 @@ class UserAnswerPage extends StatefulWidget {
 
 class _UserAnswerPageState extends State<UserAnswerPage> {
 
-  var _count = 0;
-
-  ScrollController _controller;
-
-  List<GameProfileBean> _list;
+  var _currentBean;
 
   @override
   void initState() {
     super.initState();
-    _list = [];
-    _controller = ScrollController();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
-      var sp = await SpUtil.instance;
-      final level = sp.getInt(SharedPreferencesKeys.customsPass);
-
-      for (var i = 0; i < level; i++) {
-        var bean = RandomLevelList.getInstance().getGameBean(i);
-        if (bean is GameProfileBean) {
-          _list.add(bean);
-        }
-      }
-
-      setState(() {
-        _count = _list.length;
-      });
-
-      var currentBean = RandomLevelList.getInstance().getGameBean(widget.level);
-      var indexWhere = _list.indexWhere((element) => element.umentTag == currentBean.umentTag);
-      _controller.jumpTo(indexWhere.toDouble() * 280.tws_2);
-    });
+    _currentBean = RandomLevelList.getInstance().getGameBean(widget.level);
   }
 
   @override
@@ -74,15 +48,7 @@ class _UserAnswerPageState extends State<UserAnswerPage> {
               left: 30.tws_2,
               right: 30.tws_2,
               bottom: 0,
-              child: ListView.builder(
-                itemCount: _count,
-                itemExtent: 280.tws_2,
-                physics: BouncingScrollPhysics(),
-                controller: _controller,
-                itemBuilder: (_, index) {
-                  return _AnswerItem(index: index, answer: _list[index]);
-                },
-              ),
+              child: _AnswerItem(index: widget.level, answer: _currentBean),
             ),
           ],
         ),

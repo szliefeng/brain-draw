@@ -340,7 +340,8 @@
   "duckGrade": "Ördek sıralaması",
   "userAnswer": "Kullanıcı cevabı",
   "pass_level_new_clothes_tip_before": "",
-  "pass_level_new_clothes_tip_after": " geçtikten sonra yeni kıyafetlerim var",
+  "pass_level_new_clothes_tip_after": "sonra yeni kıyafetlerim var",
   "petleavingcomebackleft": "Ayrılıyorum, ana sahne",
-  "petleavingcomebackafter": "sonra tekrar gel"
+  "petleavingcomebackafter": "sonra tekrar gel",
+  "numberPass": "{level} seviye"
 }

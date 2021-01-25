@@ -340,8 +340,9 @@
   "everyTimeYouPassALevelYouCanSaveA": "每次通过一个关卡,您就可以获得一只小鸭子.",
   "duckGrade": "鸭子等级",
   "userAnswer": "用户答案",
-  "pass_level_new_clothes_tip_before": "通过",
-  "pass_level_new_clothes_tip_after": "，我会获得新衣服",
+  "pass_level_new_clothes_tip_before": "再过",
+  "pass_level_new_clothes_tip_after": "我就有新衣服啦",
   "petleavingcomebackleft": "我要走了，主场景",
-  "petleavingcomebackafter": "后再回来"
+  "petleavingcomebackafter": "后再回来",
+  "numberPass": "{level}关"
 }

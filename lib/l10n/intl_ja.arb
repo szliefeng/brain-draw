@@ -340,8 +340,9 @@
   "everyTimeYouPassALevelYouCanSaveA": "レベルを通過するたびに、あなたは小さなアヒルを得ることができます。",
   "duckGrade": "ダックランク",
   "userAnswer": "ユーザーの回答",
-  "pass_level_new_clothes_tip_before": "",
-  "pass_level_new_clothes_tip_after": " を過ぎたら新しい服を着ます",
+  "pass_level_new_clothes_tip_before": "次々と",
+  "pass_level_new_clothes_tip_after": "私は新しい服を持っています",
   "petleavingcomebackleft": "私は去ります、メインシーン",
-  "petleavingcomebackafter": "後で戻ってきます"
+  "petleavingcomebackafter": "後で戻ってきます",
+  "numberPass": "{level} レベル"
 }

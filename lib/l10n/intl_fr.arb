@@ -340,8 +340,9 @@
   "everyTimeYouPassALevelYouCanSaveA": "Chaque fois que vous passez un niveau, vous pouvez obtenir un petit canard.",
   "duckGrade": "Rang de canard",
   "userAnswer": "Réponse de l'utilisateur",
-  "pass_level_new_clothes_tip_before": "J'ai de nouveaux vêtements après avoir passé ",
+  "pass_level_new_clothes_tip_before": "J'ai de nouveaux vêtements après ",
   "pass_level_new_clothes_tip_after": "",
   "petleavingcomebackleft": "Je pars, je reviendrai après le",
-  "petleavingcomebackafter": "de la scène principale"
+  "petleavingcomebackafter": "de la scène principale",
+  "numberPass": "{level} niveaux"
 }
