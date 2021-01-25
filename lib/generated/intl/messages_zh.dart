@@ -310,6 +310,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "pet_welcome1" : MessageLookupByLibrary.simpleMessage("我正在想你去了哪里了"),
     "pet_welcome2" : MessageLookupByLibrary.simpleMessage("你怎么那么久没回来"),
     "pet_welcome3" : MessageLookupByLibrary.simpleMessage("欢迎回来，要做的事情很多"),
+    "petleavingcomebackafter" : MessageLookupByLibrary.simpleMessage("后再回来"),
+    "petleavingcomebackleft" : MessageLookupByLibrary.simpleMessage("我要走了，主场景"),
     "phd" : MessageLookupByLibrary.simpleMessage("博士"),
     "play" : MessageLookupByLibrary.simpleMessage("玩"),
     "playAgain" : MessageLookupByLibrary.simpleMessage("再玩一次"),

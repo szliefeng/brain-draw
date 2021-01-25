@@ -309,6 +309,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "pet_welcome1" : MessageLookupByLibrary.simpleMessage("Estava pensando aonde você foi"),
     "pet_welcome2" : MessageLookupByLibrary.simpleMessage("Por que você não voltou há tanto tempo"),
     "pet_welcome3" : MessageLookupByLibrary.simpleMessage("Bem-vindo de volta, há muitas coisas a fazer"),
+    "petleavingcomebackafter" : MessageLookupByLibrary.simpleMessage("volto mais tarde"),
+    "petleavingcomebackleft" : MessageLookupByLibrary.simpleMessage("Estou saindo, cena principal"),
     "phd" : MessageLookupByLibrary.simpleMessage("PhD"),
     "play" : MessageLookupByLibrary.simpleMessage("Toque"),
     "playAgain" : MessageLookupByLibrary.simpleMessage("Jogue novamente"),

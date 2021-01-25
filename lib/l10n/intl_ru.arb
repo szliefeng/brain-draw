@@ -341,5 +341,7 @@
   "duckGrade": "Ранг утки",
   "userAnswer": "Ответ пользователя",
   "pass_level_new_clothes_tip_before": "У меня новая одежда после прохождения ",
-  "pass_level_new_clothes_tip_after": ""
+  "pass_level_new_clothes_tip_after": "",
+  "petleavingcomebackleft": "Я ухожу, главная сцена",
+  "petleavingcomebackafter": "вернусь позже"
 }

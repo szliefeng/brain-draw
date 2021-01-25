@@ -342,5 +342,7 @@
   "duckGrade": "Entenrang",
   "userAnswer": "Benutzerantwort",
   "pass_level_new_clothes_tip_before": "Ich habe neue Kleider nach ",
-  "pass_level_new_clothes_tip_after": ""
+  "pass_level_new_clothes_tip_after": "",
+  "petleavingcomebackleft": "Ich gehe, ich komme nach",
+  "petleavingcomebackafter": "der Hauptszene zurück"
 }

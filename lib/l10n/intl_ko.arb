@@ -341,5 +341,7 @@
   "duckGrade": "닥 크랭크",
   "userAnswer": "사용자 답변",
   "pass_level_new_clothes_tip_before": "",
-  "pass_level_new_clothes_tip_after": " 합격 후 새 옷이 생겼습니다"
+  "pass_level_new_clothes_tip_after": " 합격 후 새 옷이 생겼습니다",
+  "petleavingcomebackleft": "떠날거야 메인 씬",
+  "petleavingcomebackafter": "나중에 돌아와"
 }

@@ -3464,6 +3464,26 @@ class S {
       args: [],
     );
   }
+
+  /// `I'm leaving, I'll come back after the main scene`
+  String get petleavingcomebackleft {
+    return Intl.message(
+      'I\'m leaving, I\'ll come back after the main scene',
+      name: 'petleavingcomebackleft',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// ``
+  String get petleavingcomebackafter {
+    return Intl.message(
+      '',
+      name: 'petleavingcomebackafter',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

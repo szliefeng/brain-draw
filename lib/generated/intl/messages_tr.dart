@@ -308,6 +308,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "pet_welcome1" : MessageLookupByLibrary.simpleMessage("Nereye gittin diye düşünüyordum"),
     "pet_welcome2" : MessageLookupByLibrary.simpleMessage("Neden bu kadar uzun süredir dönmedin"),
     "pet_welcome3" : MessageLookupByLibrary.simpleMessage("Tekrar hoş geldiniz, yapılacak çok şey var"),
+    "petleavingcomebackafter" : MessageLookupByLibrary.simpleMessage("sonra tekrar gel"),
+    "petleavingcomebackleft" : MessageLookupByLibrary.simpleMessage("Ayrılıyorum, ana sahne"),
     "phd" : MessageLookupByLibrary.simpleMessage("Doktora"),
     "play" : MessageLookupByLibrary.simpleMessage("Oyna"),
     "playAgain" : MessageLookupByLibrary.simpleMessage("Tekrar oynat"),

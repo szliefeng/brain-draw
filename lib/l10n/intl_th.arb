@@ -341,5 +341,7 @@
   "duckGrade": "อันดับเป็ด",
   "userAnswer": "คำตอบของผู้ใช้",
   "pass_level_new_clothes_tip_before": "ฉันมีเสื้อผ้าใหม่หลังจากผ่าน ",
-  "pass_level_new_clothes_tip_after": ""
+  "pass_level_new_clothes_tip_after": "",
+  "petleavingcomebackleft": "ฉันกำลังจะไปฉากหลัก",
+  "petleavingcomebackafter": "กลับมาใหม่ในภายหลัง"
 }

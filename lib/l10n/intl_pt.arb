@@ -341,5 +341,7 @@
   "duckGrade": "Patente de pato",
   "userAnswer": "Resposta do usuário",
   "pass_level_new_clothes_tip_before": "Eu tenho roupas novas depois de passar ",
-  "pass_level_new_clothes_tip_after": ""
+  "pass_level_new_clothes_tip_after": "",
+  "petleavingcomebackleft": "Estou saindo, cena principal",
+  "petleavingcomebackafter": "volto mais tarde"
 }

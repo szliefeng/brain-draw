@@ -341,5 +341,7 @@
   "duckGrade": "鴨子等級",
   "userAnswer": "用戶答案",
   "pass_level_new_clothes_tip_before": "通過",
-  "pass_level_new_clothes_tip_after": "，我會獲得新衣服"
+  "pass_level_new_clothes_tip_after": "，我會獲得新衣服",
+  "petleavingcomebackleft": "我要走了，主場景",
+  "petleavingcomebackafter": "後再回來"
 }

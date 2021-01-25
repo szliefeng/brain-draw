@@ -196,7 +196,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     notifyListeners();
 
     Future.delayed(Duration(milliseconds: 1000), () {
-      showPetTipText([RichTextData('哼！我要走了，'), RichTextData('$scene级', color: Colors.red), RichTextData('再回来')], time: 3);
+      showPetTipText([RichTextData(S.of(context).petleavingcomebackleft), RichTextData(S.of(context).number_levels(scene), color: Colors.red), RichTextData(S.of(context).petleavingcomebackafter)], time: 3);
       resetHideLevelTitle();
       Future.delayed(Duration(milliseconds: 3000), () {
         onEnd?.call();

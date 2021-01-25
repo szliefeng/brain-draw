@@ -310,6 +310,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "pet_welcome1" : MessageLookupByLibrary.simpleMessage("どこに行ったのか考えていた"),
     "pet_welcome2" : MessageLookupByLibrary.simpleMessage("なぜそんなに長く戻ってこないのか"),
     "pet_welcome3" : MessageLookupByLibrary.simpleMessage("おかえりなさい、やることはたくさんあります"),
+    "petleavingcomebackafter" : MessageLookupByLibrary.simpleMessage("後で戻ってきます"),
+    "petleavingcomebackleft" : MessageLookupByLibrary.simpleMessage("私は去ります、メインシーン"),
     "phd" : MessageLookupByLibrary.simpleMessage("博士号"),
     "play" : MessageLookupByLibrary.simpleMessage("演奏する"),
     "playAgain" : MessageLookupByLibrary.simpleMessage("もう一度再生"),

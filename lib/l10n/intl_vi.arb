@@ -341,5 +341,7 @@
   "duckGrade": "Hạng vịt",
   "userAnswer": "Câu trả lời của người dùng",
   "pass_level_new_clothes_tip_before": "Tôi có quần áo mới sau khi vượt qua ",
-  "pass_level_new_clothes_tip_after": ""
+  "pass_level_new_clothes_tip_after": "",
+  "petleavingcomebackleft": "Tôi đi đây, cảnh chính",
+  "petleavingcomebackafter": "quay lại sau"
 }

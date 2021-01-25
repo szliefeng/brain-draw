@@ -341,5 +341,7 @@
   "duckGrade": "बतख की रैंक",
   "userAnswer": "प्रयोक्ता का उत्तर",
   "pass_level_new_clothes_tip_before": "मेरे पास ",
-  "pass_level_new_clothes_tip_after": "स े गुजरने के बाद नए कपड़े हैं"
+  "pass_level_new_clothes_tip_after": "स े गुजरने के बाद नए कपड़े हैं",
+  "petleavingcomebackleft": "मैं जा रहा हूं, मुख्य दृश्य",
+  "petleavingcomebackafter": "बाद में वापस आता हूं"
 }

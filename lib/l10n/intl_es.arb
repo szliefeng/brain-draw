@@ -341,5 +341,7 @@
   "duckGrade": "Rango de pato",
   "userAnswer": "Respuesta del Usuario",
   "pass_level_new_clothes_tip_before": "Tengo ropa nueva después de pasar ",
-  "pass_level_new_clothes_tip_after": ""
+  "pass_level_new_clothes_tip_after": "",
+  "petleavingcomebackleft": "Me voy, volveré después del",
+  "petleavingcomebackafter": "de la escena principal"
 }

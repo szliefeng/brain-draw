@@ -341,5 +341,7 @@
   "duckGrade": "ダックランク",
   "userAnswer": "ユーザーの回答",
   "pass_level_new_clothes_tip_before": "",
-  "pass_level_new_clothes_tip_after": " を過ぎたら新しい服を着ます"
+  "pass_level_new_clothes_tip_after": " を過ぎたら新しい服を着ます",
+  "petleavingcomebackleft": "私は去ります、メインシーン",
+  "petleavingcomebackafter": "後で戻ってきます"
 }
