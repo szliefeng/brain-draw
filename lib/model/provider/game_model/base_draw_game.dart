@@ -258,9 +258,9 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
     }
 
     ///记录当前次数，需要提醒用户
-    if (hintCount == 1) {
-      gameLevelTitleModel.showMoreThanAnswerTip();
-    }
+    // if (hintCount == 1) {
+    //   gameLevelTitleModel.showMoreThanAnswerTip();
+    // }
   }
 
   void skipSuccess() {}
