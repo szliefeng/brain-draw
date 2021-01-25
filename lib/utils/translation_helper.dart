@@ -184,19 +184,6 @@ FontWeight getFontWeight(BuildContext context) {
   return null;
 }
 
-String getTitleFamilyName(BuildContext context) {
-  Locale locale = getLocale(context);
-  var language = locale.toString();
-
-  if (language.contains("ja") || isTraditional(language)) {
-    return "yuanTW";
-  } else if (language.contains("ru") || language.contains("ko") || language.contains("vi") || isSmallFont(language)) {
-    return "";
-  } else {
-    return "yuan";
-  }
-}
-
 Locale getLocale(BuildContext context) {
   Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
   if (locale == null) {

@@ -78,8 +78,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
     textLength = getTextLength(context);
     ui.ParagraphBuilder pb = ui.ParagraphBuilder(ui.ParagraphStyle(
       textAlign: TextAlign.center,
-      fontWeight: getFontWeight(context),
-      fontFamily: getFamilyName(context),
+      fontWeight: FontWeight.bold,
       maxLines: 1,
       fontSize: 18,
     ))

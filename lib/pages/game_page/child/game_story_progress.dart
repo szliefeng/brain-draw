@@ -17,7 +17,6 @@ class GameStoryProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    debugPrint('schedule --> ${schedule}');
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth - 6.w;
