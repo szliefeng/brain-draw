@@ -6,6 +6,7 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/pages/game_page/child/game_story_progress.dart';
 import 'package:bestBrain/r.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/game_light_num_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -119,10 +120,20 @@ class _GameTopArea extends StatelessWidget {
     return Selector<GameModel, bool>(
       selector: (_, model) => !model.isEraseMode,
       builder: (_, isScope, child) => isScope
-          ? Padding(
-              padding: EdgeInsets.only(left: 16.w),
-              child: Image.asset(Provider.of<GameModel>(context, listen: false).gameProfile.isScopeDetection ? R.assetsImagesHomeTopRedArea : R.assetsImagesHomeTopYellowArea,
-                  width: 40.w, height: 40.w),
+          ? GestureDetector(
+              onTap: () {
+                FeedbackUtil.click();
+                Provider.of<GameModel>(context, listen: false).onAnswerTip();
+              },
+              child: Padding(
+                padding: EdgeInsets.only(left: 16.w),
+                child: Image.asset(
+                    Provider.of<GameModel>(context, listen: false).gameProfile.isScopeDetection
+                        ? R.assetsImagesHomeTopRedArea
+                        : R.assetsImagesHomeTopYellowArea,
+                    width: 40.w,
+                    height: 40.w),
+              ),
             )
           : SizedBox.shrink(),
     );

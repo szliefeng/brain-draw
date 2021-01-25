@@ -9,66 +9,68 @@ import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:supercharged/supercharged.dart';
+import 'package:tuple/tuple.dart';
 
 class GameLikeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector2<GameLikeModel, GameModel, bool>(
-      builder: (_, isVisible, child) => Visibility(
-        child: child,
-        visible: isVisible,
-      ),
-      child: Padding(
+    return Selector2<GameLikeModel, GameModel, Tuple2<bool, bool>>(
+      builder: (_, tuple, child) => Padding(
         padding: EdgeInsets.only(right: 8.w),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Container(
-              width: 65.w,
-              height: 102.w,
-              child: Stack(
-                children: [
-                  Align(
-                    alignment: Alignment.center,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _LikeButton(true),
-                        SizedBox(height: 14.w),
-                        _LikeButton(false),
-                      ],
+            Visibility(
+              visible: tuple.item1 && tuple.item2,
+              child: Container(
+                width: 65.w,
+                height: 102.w,
+                child: Stack(
+                  children: [
+                    Align(
+                      alignment: Alignment.center,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _LikeButton(true),
+                          SizedBox(height: 14.w),
+                          _LikeButton(false),
+                        ],
+                      ),
                     ),
-                  ),
-                  Positioned(
-                    top: 0,
-                    right: 15.w,
-                    child: Transform.translate(
-                      offset: Offset(0.0, -20.w),
-                      child: _Tip(),
+                    Positioned(
+                      top: 0,
+                      right: 15.w,
+                      child: Transform.translate(
+                        offset: Offset(0.0, -20.w),
+                        child: _Tip(),
+                      ),
                     ),
-                  ),
-                  Align(
-                      alignment: Alignment.topLeft,
-                      child: Transform.translate(
-                        offset: Offset(-30.w, -40.w),
-                        child: _GoodTip(),
-                      )),
-                  Align(
-                      alignment: Alignment.bottomLeft,
-                      child: Transform.translate(
-                        offset: Offset(-60.w, 0.w),
-                        child: _BadTip(),
-                      )),
-                ],
+                    Align(
+                        alignment: Alignment.topLeft,
+                        child: Transform.translate(
+                          offset: Offset(-30.w, -40.w),
+                          child: _GoodTip(),
+                        )),
+                    Align(
+                        alignment: Alignment.bottomLeft,
+                        child: Transform.translate(
+                          offset: Offset(-60.w, 0.w),
+                          child: _BadTip(),
+                        )),
+                  ],
+                ),
               ),
             ),
             SizedBox(height: 17.w),
-            _UserAnswer()
+            Visibility(
+                visible: tuple.item2,
+                child: _UserAnswer())
           ],
         ),
       ),
-      selector: (_, model, gameModel) => model.isVisible && gameModel.baseGame.isCorrect && gameModel.customsPass >= 7,
+      selector: (_, model, gameModel) => Tuple2(model.isVisible, gameModel.baseGame.isCorrect && gameModel.customsPass >= 7),
     );
   }
 }

@@ -154,6 +154,7 @@ class GameModel with ChangeNotifier {
     //从第17关开始
     if (level >= 16 && (sp.getBool('showPetLeavingLevel$level') ?? false)) {
        var scene = Provider.of<PetModel>(context, listen: false).logic.level2SceneLevel(level);
+       debugPrint('scene: $scene  sceneLevel: $sceneLevel');
        if (sceneLevel < scene) {
          isPetLeaving = true;
          notifyListeners();

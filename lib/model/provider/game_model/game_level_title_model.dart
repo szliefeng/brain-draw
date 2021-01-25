@@ -174,10 +174,6 @@ class GameLevelTitleModel extends ChangeNotifier {
     }
   }
 
-  void showPetClothesUpgradeTips(int clothesLevel) {
-    showPetTipText([RichTextData('您的宠物已升到$clothesLevel级')]);
-  }
-
   void showUpgradeSceneTips({VoidCallback onEnd}) {
     showPetTip = false;
     showAreaTip = false;
@@ -196,6 +192,9 @@ class GameLevelTitleModel extends ChangeNotifier {
     var scene = Provider.of<PetModel>(context, listen: false).logic.level2SceneLevel(customsPass);
 
     _upgradeSceneTipTimer?.cancel();
+    showUpgradeSceneTip = false;
+    notifyListeners();
+
     Future.delayed(Duration(milliseconds: 1000), () {
       showPetTipText([RichTextData('哼！我要走了，'), RichTextData('$scene级', color: Colors.red), RichTextData('再回来')], time: 3);
       resetHideLevelTitle();
