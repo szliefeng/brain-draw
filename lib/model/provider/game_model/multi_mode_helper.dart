@@ -30,7 +30,7 @@ class MultiModeHelper {
       return false;
     }
     if (isDelay) {
-      _timer = Timer(1700.milliseconds, () {
+      _timer = Timer(1400.milliseconds, () {
         _schedule ++;
         final bean = gameMultiBean.list[_schedule];
         modeImpl.switchMode(bean);

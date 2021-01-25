@@ -55,7 +55,7 @@ class _AnimBottom extends StatelessWidget {
             selector: (_, model) => model.control,
             builder: (_, control, child) => CustomAnimation<Alignment>(
               tween: Tween(begin: Alignment(0.6, 0.0), end: Alignment.center),
-              duration: 850.milliseconds,
+              duration: 550.milliseconds,
               control: control,
               curve: Curves.easeIn,
               animationStatusListener: (status) {

@@ -32,7 +32,7 @@ class _GameScenePetHandState extends State<GameScenePetHand> {
     super.initState();
     _control = CustomAnimationControl.PLAY;
     _curve = Curves.ease;
-    _duration = 1.25.seconds;
+    _duration = 900.milliseconds;
   }
 
   @override
@@ -49,7 +49,7 @@ class _GameScenePetHandState extends State<GameScenePetHand> {
             setState(() {
               _control = CustomAnimationControl.PLAY_REVERSE_FROM_END;
               _curve = Curves.easeInOut;
-              _duration = 850.milliseconds;
+              _duration = 550.milliseconds;
             });
             if (model.status == SwitchSceneStatus.drawToErase) {
               model.showErase = false;
