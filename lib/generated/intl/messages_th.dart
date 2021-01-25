@@ -206,7 +206,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "equipped" : MessageLookupByLibrary.simpleMessage("พร้อม"),
     "eraseTheAnswer" : MessageLookupByLibrary.simpleMessage("ลบคำตอบ"),
     "escape_from_the_castle" : MessageLookupByLibrary.simpleMessage("หนีออกจากปราสาท"),
-    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("Каждый раз, когда вы проходите уровень, вы можете спасти утенка"),
+    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("ทุกครั้งที่คุณผ่านระดับคุณจะได้รับเป็ดน้อย"),
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("ทุกครั้งที่คุณผ่านระดับคุณจะได้รับ 5 เหรียญทอง"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("ออกจากเกม"),
     "facebook" : MessageLookupByLibrary.simpleMessage("facebook"),

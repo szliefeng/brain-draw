@@ -207,7 +207,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "equipped" : MessageLookupByLibrary.simpleMessage("已装备"),
     "eraseTheAnswer" : MessageLookupByLibrary.simpleMessage("擦除答案"),
     "escape_from_the_castle" : MessageLookupByLibrary.simpleMessage("逃出古堡"),
-    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("每次通过一个关卡，您就可以救一只鸭子"),
+    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("每次通过一个关卡,您就可以获得一只小鸭子."),
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("每次通过一个关卡，您将获得5金币"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("退出游戏"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),

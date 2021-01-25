@@ -206,7 +206,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "equipped" : MessageLookupByLibrary.simpleMessage("Donanımlı"),
     "eraseTheAnswer" : MessageLookupByLibrary.simpleMessage("Cevabı sil"),
     "escape_from_the_castle" : MessageLookupByLibrary.simpleMessage("Kaleden kaçış"),
-    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("Bir seviyeyi her geçtiğinizde bir yavru ördek kurtarabilirsiniz"),
+    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("Bir seviyeyi her geçtiğinizde, küçük bir ördek alabilirsiniz."),
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Bir seviyeyi her geçtiğinizde 5 altın para kazanacaksınız"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Oyundan çık"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),

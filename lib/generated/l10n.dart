@@ -3415,10 +3415,10 @@ class S {
     );
   }
 
-  /// `Every time you pass a level you can save a baby duck`
+  /// `Every time you pass a level, you can get a little duck.`
   String get everyTimeYouPassALevelYouCanSaveA {
     return Intl.message(
-      'Every time you pass a level you can save a baby duck',
+      'Every time you pass a level, you can get a little duck.',
       name: 'everyTimeYouPassALevelYouCanSaveA',
       desc: '',
       args: [],

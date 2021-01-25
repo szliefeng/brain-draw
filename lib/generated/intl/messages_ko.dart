@@ -207,7 +207,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "equipped" : MessageLookupByLibrary.simpleMessage("갖추어 준"),
     "eraseTheAnswer" : MessageLookupByLibrary.simpleMessage("대답 지우기"),
     "escape_from_the_castle" : MessageLookupByLibrary.simpleMessage("성에서 탈출"),
-    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("레벨을 통과 할 때마다 아기 오리를 구할 수 있습니다."),
+    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("레벨을 통과 할 때마다 작은 오리를 얻을 수 있습니다."),
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("레벨을 통과 할 때마다 5 골드를받습니다."),
     "exitGame" : MessageLookupByLibrary.simpleMessage("게임 종료"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),

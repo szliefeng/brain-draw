@@ -206,7 +206,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "equipped" : MessageLookupByLibrary.simpleMessage("Оборудован"),
     "eraseTheAnswer" : MessageLookupByLibrary.simpleMessage("Стереть ответ"),
     "escape_from_the_castle" : MessageLookupByLibrary.simpleMessage("Побег из замка"),
-    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("Каждый раз, когда вы проходите уровень, вы можете спасти утенка"),
+    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("Каждый раз, когда вы проходите уровень, вы можете получить маленькую утку."),
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Каждый раз, когда вы проходите уровень, вы получаете 5 золотых"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Выйти из игры"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),

@@ -207,7 +207,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "equipped" : MessageLookupByLibrary.simpleMessage("Équipé"),
     "eraseTheAnswer" : MessageLookupByLibrary.simpleMessage("Effacez la réponse"),
     "escape_from_the_castle" : MessageLookupByLibrary.simpleMessage("S\'échapper du château"),
-    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("Chaque fois que vous passez un niveau, vous pouvez sauver un bébé canard"),
+    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("Chaque fois que vous passez un niveau, vous pouvez obtenir un petit canard."),
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Chaque fois que vous passez un niveau, vous obtiendrez 5 médailles d\'or"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Quitter le jeu"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),

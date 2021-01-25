@@ -204,7 +204,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "equipment" : MessageLookupByLibrary.simpleMessage("Trang thiết bị"),
     "equipped" : MessageLookupByLibrary.simpleMessage("Đã trang bị"),
     "eraseTheAnswer" : MessageLookupByLibrary.simpleMessage("Xóa câu trả lời"),
-    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("Mỗi khi bạn vượt qua một cấp độ, bạn có thể cứu một chú vịt con"),
+    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("Mỗi khi bạn vượt qua một cấp độ, bạn có thể nhận được một ít vịt."),
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("Mỗi khi bạn vượt qua một cấp độ, bạn sẽ nhận được 5 vàng"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("Thoát trò chơi"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),

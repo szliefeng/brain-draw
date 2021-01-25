@@ -207,7 +207,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "equipped" : MessageLookupByLibrary.simpleMessage("装備"),
     "eraseTheAnswer" : MessageLookupByLibrary.simpleMessage("答えを消す"),
     "escape_from_the_castle" : MessageLookupByLibrary.simpleMessage("城からの脱出"),
-    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("レベルを通過するたびに、アヒルの赤ちゃんを救うことができます"),
+    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("レベルを通過するたびに、あなたは小さなアヒルを得ることができます。"),
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("レベルを通過するたびに、5つのゴールドを獲得します"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("ゲームを終了"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),

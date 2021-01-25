@@ -206,7 +206,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "equipped" : MessageLookupByLibrary.simpleMessage("सुसज्जित"),
     "eraseTheAnswer" : MessageLookupByLibrary.simpleMessage("उत्तर मिटा दो"),
     "escape_from_the_castle" : MessageLookupByLibrary.simpleMessage("महल से बच"),
-    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("हर बार जब आप एक स्तर पास करते हैं तो आप एक शिशु बतख को बचा सकते हैं"),
+    "everyTimeYouPassALevelYouCanSaveA" : MessageLookupByLibrary.simpleMessage("हर बार जब आप एक स्तर पास करते हैं, तो आप थोड़ा बतख प्राप्त कर सकते हैं।"),
     "everyTimeYouPassALevelYouWillGet5" : MessageLookupByLibrary.simpleMessage("हर बार जब आप एक स्तर पास करते हैं, तो आपको 5 स्वर्ण मिलेंगे"),
     "exitGame" : MessageLookupByLibrary.simpleMessage("गेम से बाहर निकलें"),
     "facebook" : MessageLookupByLibrary.simpleMessage("Facebook"),
