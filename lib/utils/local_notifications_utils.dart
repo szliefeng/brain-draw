@@ -34,7 +34,8 @@ class LocalNotificationsUtils {
 
     _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
     _initializationSettingsAndroid = AndroidInitializationSettings('app_icon');
-    _initializationSettings = InitializationSettings(android: _initializationSettingsAndroid);
+    _initializationSettingsIOS = IOSInitializationSettings(requestAlertPermission: false, requestBadgePermission: false, requestSoundPermission: false);
+    _initializationSettings = InitializationSettings(android: _initializationSettingsAndroid, iOS: _initializationSettingsIOS);
     _flutterLocalNotificationsPlugin.initialize(_initializationSettings, onSelectNotification: (payload) async {
       umengEvent(name: 'click_task_ntf');
       if (payload != null) {
@@ -74,5 +75,15 @@ class LocalNotificationsUtils {
 
   Future<void> cancelAllNotifications() async {
     await _flutterLocalNotificationsPlugin.cancelAll();
+  }
+
+  Future<bool> iosRequestPermission() async {
+    return await _flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
+        ?.requestPermissions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
   }
 }

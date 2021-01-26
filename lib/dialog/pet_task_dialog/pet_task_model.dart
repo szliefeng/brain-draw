@@ -31,34 +31,34 @@ class PetTaskModel with ChangeNotifier {
   void initData(BuildContext context) async {
     if (this._context == null) {
       this._context = context;
-      _taskList = [
-        PetTaskBean(taskName: "clean", taskTitle: S.of(context).cleanUp, taskImage: "assets/images/task_clean.png", time: Duration(hours: 2), rewardCoin: 10, type: 1),
-        PetTaskBean(taskName: "pack_clothes", taskTitle: S.of(context).packClothes, taskImage: "assets/images/task_clothes.png", time: Duration(minutes: 30), rewardCoin: 5, type: 1),
-        PetTaskBean(taskName: "bathtub", taskTitle: S.of(context).cleanTheBathtub, taskImage: "assets/images/task_bathtub.png", time: Duration(hours: 1), rewardCoin: 10, type: 1),
-        PetTaskBean(taskName: "find_clothes", taskTitle: S.of(context).findClothes, taskImage: "assets/images/task_find_clothes.png", time: Duration(minutes: 15), rewardCoin: 5, type: 1),
-        PetTaskBean(taskName: "toilet", taskTitle: S.of(context).washTheToilet, taskImage: "assets/images/task_toilet.png", time: Duration(hours: 6), rewardCoin: 10, type: 1),
-        PetTaskBean(taskName: "buy_broom", taskTitle: S.of(context).buyBroom, taskImage: "assets/images/task_buy_broom.png", time: Duration(hours: 8), rewardCoin: 10, type: 1),
-
-        PetTaskBean(taskName: "learn", taskTitle: S.of(context).guideTheDucklingToLearn, taskImage: "assets/images/task_learn.png", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 15, type: 2),
-        PetTaskBean(taskName: "exercise", taskTitle: S.of(context).guideTheDucklingExercise, taskImage: "assets/images/task_exercise.png", time: Duration(hours: 10), rewardLight: 1, rewardCoin: 10, type: 2),
-        PetTaskBean(taskName: "games", taskTitle: S.of(context).organizeDuckGames, taskImage: "assets/images/task_games.png", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 20, type: 2),
-        PetTaskBean(taskName: "dinner", taskTitle: S.of(context).organizeADuckDinner, taskImage: "assets/images/task_dinner.png", time: Duration(hours: 10), rewardLight: 1, rewardCoin: 10, type: 2),
-        PetTaskBean(taskName: "tour", taskTitle: S.of(context).organizeDuckTour, taskImage: "assets/images/task_tour.png", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 15, type: 2),
-      ];
       // _taskList = [
-      //   PetTaskBean(taskName: "clean", taskTitle: S.of(context).cleanUp, taskImage: "assets/images/task_clean.png", time: 10.seconds, rewardCoin: 10, type: 1),
-      //   PetTaskBean(taskName: "pack_clothes", taskTitle: S.of(context).packClothes, taskImage: "assets/images/task_clothes.png", time: 10.seconds, rewardCoin: 5, type: 1),
-      //   PetTaskBean(taskName: "bathtub", taskTitle: S.of(context).cleanTheBathtub, taskImage: "assets/images/task_bathtub.png", time: 10.seconds, rewardCoin: 10, type: 1),
-      //   PetTaskBean(taskName: "find_clothes", taskTitle: S.of(context).findClothes, taskImage: "assets/images/task_find_clothes.png", time: 10.seconds, rewardCoin: 5, type: 1),
-      //   PetTaskBean(taskName: "toilet", taskTitle: S.of(context).washTheToilet, taskImage: "assets/images/task_toilet.png", time: 10.seconds, rewardCoin: 10, type: 1),
-      //   PetTaskBean(taskName: "buy_broom", taskTitle: S.of(context).buyBroom, taskImage: "assets/images/task_buy_broom.png", time: 10.seconds, rewardCoin: 10, type: 1),
+      //   PetTaskBean(taskName: "clean", taskTitle: S.of(context).cleanUp, taskImage: "assets/images/task_clean.png", time: Duration(hours: 2), rewardCoin: 10, type: 1),
+      //   PetTaskBean(taskName: "pack_clothes", taskTitle: S.of(context).packClothes, taskImage: "assets/images/task_clothes.png", time: Duration(minutes: 30), rewardCoin: 5, type: 1),
+      //   PetTaskBean(taskName: "bathtub", taskTitle: S.of(context).cleanTheBathtub, taskImage: "assets/images/task_bathtub.png", time: Duration(hours: 1), rewardCoin: 10, type: 1),
+      //   PetTaskBean(taskName: "find_clothes", taskTitle: S.of(context).findClothes, taskImage: "assets/images/task_find_clothes.png", time: Duration(minutes: 15), rewardCoin: 5, type: 1),
+      //   PetTaskBean(taskName: "toilet", taskTitle: S.of(context).washTheToilet, taskImage: "assets/images/task_toilet.png", time: Duration(hours: 6), rewardCoin: 10, type: 1),
+      //   PetTaskBean(taskName: "buy_broom", taskTitle: S.of(context).buyBroom, taskImage: "assets/images/task_buy_broom.png", time: Duration(hours: 8), rewardCoin: 10, type: 1),
       //
-      //   PetTaskBean(taskName: "learn", taskTitle: S.of(context).guideTheDucklingToLearn, taskImage: "assets/images/task_learn.png", time: 10.seconds, rewardLight: 1, rewardCoin: 15, type: 2),
-      //   PetTaskBean(taskName: "exercise", taskTitle: S.of(context).guideTheDucklingExercise, taskImage: "assets/images/task_exercise.png", time: 10.seconds, rewardLight: 1, rewardCoin: 10, type: 2),
-      //   PetTaskBean(taskName: "games", taskTitle: S.of(context).organizeDuckGames, taskImage: "assets/images/task_games.png", time: 10.seconds, rewardLight: 1, rewardCoin: 20, type: 2),
-      //   PetTaskBean(taskName: "dinner", taskTitle: S.of(context).organizeADuckDinner, taskImage: "assets/images/task_dinner.png", time: 10.seconds, rewardLight: 1, rewardCoin: 10, type: 2),
-      //   PetTaskBean(taskName: "tour", taskTitle: S.of(context).organizeDuckTour, taskImage: "assets/images/task_tour.png", time: 10.seconds, rewardLight: 1, rewardCoin: 15, type: 2),
+      //   PetTaskBean(taskName: "learn", taskTitle: S.of(context).guideTheDucklingToLearn, taskImage: "assets/images/task_learn.png", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 15, type: 2),
+      //   PetTaskBean(taskName: "exercise", taskTitle: S.of(context).guideTheDucklingExercise, taskImage: "assets/images/task_exercise.png", time: Duration(hours: 10), rewardLight: 1, rewardCoin: 10, type: 2),
+      //   PetTaskBean(taskName: "games", taskTitle: S.of(context).organizeDuckGames, taskImage: "assets/images/task_games.png", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 20, type: 2),
+      //   PetTaskBean(taskName: "dinner", taskTitle: S.of(context).organizeADuckDinner, taskImage: "assets/images/task_dinner.png", time: Duration(hours: 10), rewardLight: 1, rewardCoin: 10, type: 2),
+      //   PetTaskBean(taskName: "tour", taskTitle: S.of(context).organizeDuckTour, taskImage: "assets/images/task_tour.png", time: Duration(hours: 24), rewardLight: 1, rewardCoin: 15, type: 2),
       // ];
+      _taskList = [
+        PetTaskBean(taskName: "clean", taskTitle: S.of(context).cleanUp, taskImage: "assets/images/task_clean.png", time: 10.seconds, rewardCoin: 10, type: 1),
+        PetTaskBean(taskName: "pack_clothes", taskTitle: S.of(context).packClothes, taskImage: "assets/images/task_clothes.png", time: 10.seconds, rewardCoin: 5, type: 1),
+        PetTaskBean(taskName: "bathtub", taskTitle: S.of(context).cleanTheBathtub, taskImage: "assets/images/task_bathtub.png", time: 10.seconds, rewardCoin: 10, type: 1),
+        PetTaskBean(taskName: "find_clothes", taskTitle: S.of(context).findClothes, taskImage: "assets/images/task_find_clothes.png", time: 10.seconds, rewardCoin: 5, type: 1),
+        PetTaskBean(taskName: "toilet", taskTitle: S.of(context).washTheToilet, taskImage: "assets/images/task_toilet.png", time: 10.seconds, rewardCoin: 10, type: 1),
+        PetTaskBean(taskName: "buy_broom", taskTitle: S.of(context).buyBroom, taskImage: "assets/images/task_buy_broom.png", time: 10.seconds, rewardCoin: 10, type: 1),
+
+        PetTaskBean(taskName: "learn", taskTitle: S.of(context).guideTheDucklingToLearn, taskImage: "assets/images/task_learn.png", time: 10.seconds, rewardLight: 1, rewardCoin: 15, type: 2),
+        PetTaskBean(taskName: "exercise", taskTitle: S.of(context).guideTheDucklingExercise, taskImage: "assets/images/task_exercise.png", time: 10.seconds, rewardLight: 1, rewardCoin: 10, type: 2),
+        PetTaskBean(taskName: "games", taskTitle: S.of(context).organizeDuckGames, taskImage: "assets/images/task_games.png", time: 10.seconds, rewardLight: 1, rewardCoin: 20, type: 2),
+        PetTaskBean(taskName: "dinner", taskTitle: S.of(context).organizeADuckDinner, taskImage: "assets/images/task_dinner.png", time: 10.seconds, rewardLight: 1, rewardCoin: 10, type: 2),
+        PetTaskBean(taskName: "tour", taskTitle: S.of(context).organizeDuckTour, taskImage: "assets/images/task_tour.png", time: 10.seconds, rewardLight: 1, rewardCoin: 15, type: 2),
+      ];
       _db = PetTaskDbProvider();
       await LocalNotificationsUtils.instance.initNotifications(_context);
 
@@ -82,6 +82,9 @@ class PetTaskModel with ChangeNotifier {
 
   ///开始一个任务
   Future startTask(PetTaskDbProvider bean, {int defaultIntervalTime}) async {
+    if (Platform.isIOS) {
+      await LocalNotificationsUtils.instance.iosRequestPermission();
+    }
     umengEvent(name: 'start_pet_task', label: '${bean.taskName}');
     var intervalTime;
     if (bean.finishCount == 0) {
@@ -126,7 +129,7 @@ class PetTaskModel with ChangeNotifier {
   }
 
   int _getIntervalTime(int finishCount) {
-    // return 10000;
+    return 10000;
     switch (finishCount % 3) {
       case 1:
         return 30.minutes.inMilliseconds;
