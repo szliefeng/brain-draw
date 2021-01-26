@@ -260,7 +260,7 @@ class PetLeavingTipSelector extends StatelessWidget {
         ),
         child: isShow ? _LeavingTip() : SizedBox.shrink(),
       ),
-      selector: (_, model, gameModel) => model.showUpgradeSceneTip && gameModel.baseGame.isCorrect,
+      selector: (_, model, gameModel) => model.showUpgradeSceneTip && !gameModel.baseGame.isCorrect,
     );
   }
 }

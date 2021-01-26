@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
@@ -45,7 +46,8 @@ class DetectiveLogic {
     FeedbackUtil.click();
 
     showGameSettingDialog(_model.context, exitGameCall: (){
-      BuriedPointUtils.instance.gtEndPlay("失败", detectiveMode, 1, _model.level);
+      BuriedPointModel.instance.gtEndPlay("失败", _model.globalModel.buriedCommonAttr);
+      PageConfig.instance.popToHomeDetective(_model.context);
     });
   }
 

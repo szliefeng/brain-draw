@@ -173,11 +173,11 @@ class PetLogic {
   }
 
   ///返回 true 表示显示通知， 返回false表示未显示
-  Future<bool> updateLevel(int passLevel) async {
+  Future<bool> updateLevel(int passLevel, {bool petLeaving = false}) async {
     if (passLevel <= _model.level) return false;
 
     _model.level = passLevel;
-    _checkClothesUpgrade();
+    _checkClothesUpgrade(petLeaving);
     _model.refresh();
 
     _saveLevel();
@@ -205,7 +205,7 @@ class PetLogic {
     return isShowNotification;
   }
 
-  void _checkClothesUpgrade() {
+  void _checkClothesUpgrade(bool petLeaving) {
     var level = petLevel2DecorationLevel();
 
     if (level <= _model.decorationLevel) return;
@@ -217,7 +217,9 @@ class PetLogic {
     }
 
     _model.upgradeClothesLevel = level;
-    _model.isShowClothesUpgradeEffect = true;
+    if (!petLeaving) {
+      _model.isShowClothesUpgradeEffect = true;
+    }
 
     _clothesUpgradeEffectTimer = Timer(const Duration(milliseconds: 500), () {
       _model.decorationLevel = _model.upgradeClothesLevel;

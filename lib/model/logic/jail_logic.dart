@@ -1,3 +1,4 @@
+import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/model/ad/ad_proxy.dart';
 import 'package:bestBrain/model/provider/jail_model.dart';
@@ -12,7 +13,9 @@ class JailLogic {
   void onHome() {
     FeedbackUtil.click();
 
-    showGameSettingDialog(_model.context);
+    showGameSettingDialog(_model.context, exitGameCall: (){
+      PageConfig.instance.popToHomeDetective(_model.context);
+    });
   }
 
   void onNextCase() async {

@@ -158,7 +158,7 @@ class GameModel with ChangeNotifier {
       if (sceneLevel < scene) {
         if (selectLevel == level && selectLevel > 6 && (selectLevel - 6) % 10 == 0) {
           var preScene = Provider.of<PetModel>(context, listen: false).logic.level2SceneLevel(level - 10);
-          if (preScene < scene) {
+          if (sceneLevel < preScene) {
             isPetLeaving = true;
             notifyListeners();
           } else {
