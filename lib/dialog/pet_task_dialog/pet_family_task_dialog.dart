@@ -4,6 +4,7 @@ import 'package:bestBrain/dialog/pet_task_dialog/special_task_item.dart';
 import 'package:bestBrain/dialog/show_scale_rebound_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/r.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
@@ -25,6 +26,13 @@ class _PetFamilyTask extends StatefulWidget {
 }
 
 class __PetFamilyTaskState extends State<_PetFamilyTask> {
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    Provider.of<PetTaskModel>(context, listen: false).initData(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -109,6 +117,8 @@ class _TopTitle extends StatelessWidget {
       decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetTaskTopTitleBg))),
       child: Text(
         S.of(context).familyTasks,
+        maxLines: 1,
+        overflow: TextOverflow.fade,
         style: TextStyle(fontSize: 18.sp, color: Colors.black, fontWeight: FontWeight.w900),
       ),
     );
