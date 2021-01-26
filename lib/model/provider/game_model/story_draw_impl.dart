@@ -26,9 +26,7 @@ class StoryDrawImpl extends BaseDrawGame {
   }
 
   @override
-  void loadGameResources() async{
-    gameLevelTitleModel.resetHideLevelTitle();
-
+  void loadGameResources() async {
     hintCount = hintCountConfig;
 
     var storyDb = await storyProvider.queryStory(gameStory.title);
@@ -47,6 +45,12 @@ class StoryDrawImpl extends BaseDrawGame {
 
     super.loadGameResources();
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
+    gameLevelTitleModel.resetHideLevelTitle();
+    if (storySchedule == 0) {
+      Future.delayed(Duration(seconds: 4), () {
+        gameLevelTitleModel.resetHideLevelTitle();
+      });
+    }
   }
 
   @override
