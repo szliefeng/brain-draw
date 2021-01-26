@@ -246,7 +246,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   //20
   GameProfileBean(["wristwatch"], "wristwatch", "assets/animations/wristwatch.flr", RectScope(105, 41, 255, 255), "assets/answers/wristwatch.png", Color(0xffFFD800)),
   GameProfileBean(["parking line","line"],"line_parking","assets/animations/line_parking.flr",RectScope(180, 228, 176, 176),"assets/answers/line_parking.png",Color(0xffFF0000),tfResultCount: 1,tfThreshold:0.15,isDrawPointDown: false,isScopeDetection: true, userAnswer: 'line'),
-  GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true, answerRectScope: RectScope(59, 323, 110, 94), userAnswer: 'triangle'),
+  GameProfileBean(["circle",],"circle_archery","assets/animations/circle_archery.flr",RectScope(185, 67, 176, 176),"assets/answers/circle_archery.png",Color(0xffEB6854)),
   GameProfileBean(["tennis racquet","lollipop"], "tennis_racquet", "assets/animations/tennis_racquet_normal.png", RectScope(102, 28, 255, 255), "assets/answers/tennis_racquet.png", Color(0xff3F8DD6),isScopeDetection: true, answerRectScope: RectScope(213, 74, 104, 180)),
   GameProfileBean(["coffee cup", "mug"], "coffee_cup", "assets/animations/coffee_cup_normal.png", RectScope(114, 92, 176, 176), "assets/answers/coffee_cup.png", Color(0xffdbe6e5), rangeTextColor: Colors.black, answerRectScope: RectScope(184, 190, 46, 35)),
   GameProfileBean(["lightning"], "lightning", "assets/animations/lightning.flr", RectScope(53, 32, 255, 255), "assets/answers/lightning.png", Color(0xffFFB100)),
@@ -295,7 +295,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["light bulb",],"light_bulb","assets/animations/game_light_bulb.flr",RectScope(90, 50, 180, 180),"assets/answers/light_bulb.png",Color(0xffFFEB00),tfResultCount: 10,rangeTextColor: Colors.black),
   GameProfileBean(["mountain",],"mountain","assets/animations/mountain_normal.png",RectScope(53, 70, 255, 255),"assets/answers/mountain.png",Color(0xffA7D6AA)),
   GameProfileBean(["traffic light",],"traffic_light_old_lady","assets/animations/traffic_light_old_lady_normal.png",RectScope(105, 32, 255, 255),"assets/answers/traffic_light_old_lady.png",Color(0xffFF0000)),
-  GameProfileBean(["circle",],"circle_archery","assets/animations/circle_archery.flr",RectScope(185, 67, 176, 176),"assets/answers/circle_archery.png",Color(0xffEB6854)),
+  GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true, answerRectScope: RectScope(59, 323, 110, 94), userAnswer: 'triangle'),
   GameProfileBean(["fish",],"fish","assets/animations/fish_normal.png",RectScope(24, 170, 255, 255),"assets/answers/fish.png",Color(0xff92BDE8),isScopeDetection: true),
   GameProfileBean(["ice cream",],"ice_cream","assets/animations/ice_cream_normal.png",RectScope(137, 107, 176, 176),"assets/answers/ice_cream.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
   GameProfileBean(["microphone","lollipop"],"microphone","assets/animations/microphone.flr",RectScope(30, 95, 176, 176),"assets/answers/microphone.png",Color(0xff6991EA),isScopeDetection: true),
