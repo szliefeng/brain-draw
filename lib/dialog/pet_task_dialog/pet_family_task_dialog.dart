@@ -26,15 +26,10 @@ class _PetFamilyTask extends StatefulWidget {
 }
 
 class __PetFamilyTaskState extends State<_PetFamilyTask> {
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    Provider.of<PetTaskModel>(context, listen: false).initData(context);
-  }
-
   @override
   Widget build(BuildContext context) {
+    Provider.of<PetTaskModel>(context, listen: false).initData(context);
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Center(

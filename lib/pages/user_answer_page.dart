@@ -26,7 +26,12 @@ class _UserAnswerPageState extends State<UserAnswerPage> {
   @override
   void initState() {
     super.initState();
-    _currentBean = RandomLevelList.getInstance().getGameBean(widget.level);
+    final bean = RandomLevelList.getInstance().getGameBean(widget.level);
+    if (bean is GameProfileBean) {
+      _currentBean = bean;
+    } else if (bean is GameMultiModeBean && bean.list.last is GameProfileBean) {
+      _currentBean = bean.list.last;
+    }
   }
 
   @override

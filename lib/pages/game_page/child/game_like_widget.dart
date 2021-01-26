@@ -189,7 +189,7 @@ class _UserAnswer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(
-      selector: (_, model) => !model.isEraseMode && model.normalDrawImpl() != null && !model.multiModeHelper.isMultiMode,
+      selector: (_, model) => !model.isEraseMode && model.normalDrawImpl() != null,
       builder: (_, isShow, child) => Visibility(
         visible: isShow,
         child: GestureDetector(
