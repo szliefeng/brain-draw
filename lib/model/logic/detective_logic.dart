@@ -46,7 +46,7 @@ class DetectiveLogic {
     FeedbackUtil.click();
 
     showGameSettingDialog(_model.context, exitGameCall: (){
-      BuriedPointModel.instance.gtEndPlay("失败", _model.globalModel.buriedCommonAttr);
+      BuriedPointUtils.instance.gtEndPlay("失败", detectiveMode, 1, _model.level);
       PageConfig.instance.popToHomeDetective(_model.context);
     });
   }
