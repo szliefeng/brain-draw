@@ -79,6 +79,12 @@ class PetLogic {
 
     initSpeaks();
     if (sceneLevel < scene && level > 16) {
+      if (!_model.isShowPetLeaving) {
+        _model.speak = [RichTextData('需要场景$scene级，我才回去')];
+        _model.refresh();
+        _model.isShowPetLeaving = true;
+        return;
+      }
       _model.speaks.add('需要场景$scene级，我才回去');
     }
     if (_model.speakSentence % _model.speaks.length == 0) {

@@ -43,6 +43,8 @@ class PetModel with ChangeNotifier {
   // 装扮等级 关卡等级的映射关系
   Map<int, int> decorationLevelMap;
 
+  bool isShowPetLeaving = false;
+
   PetModel() {
     logic = PetLogic(this);
   }
