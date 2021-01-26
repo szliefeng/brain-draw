@@ -192,7 +192,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     notifyListeners();
 
     Future.delayed(Duration(milliseconds: 1000), () {
-      showPetTipText([RichTextData('升级了我才回来.')], time: 3);
+      showPetTipText([RichTextData('升级了我才回来.')], time: 2);
       resetHideLevelTitle();
       Future.delayed(Duration(milliseconds: 3000), () {
         onEnd?.call();

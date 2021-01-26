@@ -71,8 +71,16 @@ class PetLogic {
     ];
   }
 
-  void changeSpeak() {
+  void changeSpeak() async {
+    var sp = await SpUtil.instance;
+    var level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
+    var sceneLevel = sp.getInt(SharedPreferencesKeys.sceneLevel) ?? 0;
+    var scene = level2SceneLevel(level);
+
     initSpeaks();
+    if (sceneLevel < scene && level > 16) {
+      _model.speaks.add('需要场景$scene级，我才回去');
+    }
     if (_model.speakSentence % _model.speaks.length == 0) {
       _model.speaks.shuffle();
     }
@@ -234,15 +242,22 @@ class PetLogic {
 
   ///关卡数对应场景等级关系
   int level2SceneLevel(int level) {
-    int coin = (level + 1) * 5;
-    var num = 0;
+    var list1 = [16, 26, 36, 46, 56, 66, 76, 86, 96, 106, 116, 126, 136];
+    var list2 = [3, 4, 5, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11];
     var sceneLevel = 0;
-    for (var i = 10; i <= 200; i += 10) {
-      num += i;
-      if (coin < num) {
-        break;
+
+    for (var i = 0; i < list1.length; i++) {
+      if (level == list1[i]) {
+        sceneLevel = list2[i];
       }
-      sceneLevel ++;
+      if (level < list1[i]) {
+        if (i == 0) {
+          sceneLevel = 3;
+        } else {
+          sceneLevel = list2[i - 1];
+          break;
+        }
+      }
     }
     return sceneLevel;
   }

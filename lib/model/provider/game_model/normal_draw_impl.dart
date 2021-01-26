@@ -44,7 +44,7 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
   }
 
   @override
-  void loadGameResources() async {
+  Future loadGameResources() async {
     if (model.multiModeHelper.isMultiMode) {
       baseBean = model.multiModeHelper.baseBean;
     } else {
@@ -69,10 +69,6 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
     MainLineShowHelper.startMainLineShow(model, timer);
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
-
-    if (!model.isPetLeaving) {
-      checkPetDecorationNextUpgrade();
-    }
   }
 
   @override

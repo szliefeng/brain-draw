@@ -45,9 +45,12 @@ class MainLineShowHelper {
 
     level1TrackEvent(level);
     level5TrackEvent(level);
-    showPetLeavingTip(level, model);
     MainLineShowHelper.showRewardLevel(context, level, remoteConfigModel.rewardLevelList);
     MainLineShowHelper.showDefaultReward(context, model);
+    Future.delayed(1.seconds, () {
+      model.baseGame.checkPetDecorationNextUpgrade();
+      showPetLeavingTip(level, model);
+    });
   }
 
   static Future showNotification(PetModel petModel, LockModeModel lockModeModel, GameModel model) async {
@@ -208,8 +211,7 @@ class MainLineShowHelper {
       var scene = Provider.of<PetModel>(model.context, listen: false).logic.level2SceneLevel(custom);
 
       debugPrint('xsw sceneLevel: $sceneLevel scene: $scene');
-      if (sceneLevel < scene && !(sp.getBool('showPetLeavingLevel$custom') ?? false)) {
-        sp.putBool('showPetLeavingLevel$custom', true);
+      if (sceneLevel < scene && !model.isPetLeaving) {
         model.baseGame.gameLevelTitleModel.showUpgradeSceneTips(onEnd: () {
           model.petLeaving();
         });

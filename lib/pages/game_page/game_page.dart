@@ -2,6 +2,7 @@ import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/child/game_bottom/game_erase_switch_tip.dart';
@@ -25,6 +26,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:bestBrain/widgets/game_top_cartoon.dart';
+import 'package:tuple/tuple.dart';
 
 import '../../model/provider/game_model/game_model.dart';
 import 'child/game_main_container.dart';
@@ -137,6 +139,10 @@ class _BrainDrawMainWidget extends StatelessWidget {
                 isLeaving: isLeaving,
               ),
             ),
+          ),
+          Align(
+            alignment: Alignment.topLeft,
+            child: GameTopArea(),
           ),
           Positioned(left: 45.w, right: MediaQuery.of(context).size.width / 4, top: 65.w, child: GameCartoonWidget()),
           Positioned(left: 38.w, top: 58.w, child: AreaTipSelector()),

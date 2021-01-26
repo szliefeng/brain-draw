@@ -55,7 +55,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
   }
 
   @override
-  void loadGameResources() async {
+  Future loadGameResources() async {
     if (model.multiModeHelper.isMultiMode) {
       baseBean = model.multiModeHelper.baseBean;
     } else {
@@ -83,10 +83,6 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
     gameLikeModel.hasLike(umentTag);
     gameLevelTitleModel.loadLevelTitle(umentTag, context);
     MainLineShowHelper.startMainLineShow(model, timer);
-
-    if (!model.isPetLeaving) {
-      checkPetDecorationNextUpgrade();
-    }
   }
 
 

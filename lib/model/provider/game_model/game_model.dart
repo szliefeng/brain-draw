@@ -26,7 +26,7 @@ class GameModel with ChangeNotifier {
   ///提示次数。
   int get hintCount => baseGame.hintCount;
 
-  GameProfileBean get gameProfile => baseDrawGame().gameProfile;
+  GameProfileBean get gameProfile => baseDrawGame()?.gameProfile;
 
   EraseBean get eraseBean => eraseDrawImpl().eraseBean;
 
@@ -47,7 +47,7 @@ class GameModel with ChangeNotifier {
   bool get isEraseMode => gameMode == eraseMode;
 
   BaseGame baseGame;
-  
+
   BaseDrawGame baseDrawGame() {
     if (baseGame is BaseDrawGame) {
       return baseGame as BaseDrawGame;
@@ -70,7 +70,7 @@ class GameModel with ChangeNotifier {
   }
 
   GameSceneSwitchModel switchModel;
-  
+
   MultiModeHelper multiModeHelper;
 
   ///宠物是否离开
@@ -93,9 +93,8 @@ class GameModel with ChangeNotifier {
         mode = eraseMode;
       }
     }
-
     switchBaseGame(mode, selectLevel);
-    checkPetLeaving();
+    checkPetLeaving(selectLevel);
   }
 
   void switchBaseGame(int gameMode, int level) {
@@ -147,18 +146,29 @@ class GameModel with ChangeNotifier {
   }
 
   ///检查宠物是否离开
-  void checkPetLeaving() async {
+  Future checkPetLeaving(int selectLevel) async {
     var sp = await SpUtil.instance;
     var level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     var sceneLevel = sp.getInt(SharedPreferencesKeys.sceneLevel) ?? 0;
     //从第17关开始
-    if (level >= 16 && (sp.getBool('showPetLeavingLevel$level') ?? false)) {
-       var scene = Provider.of<PetModel>(context, listen: false).logic.level2SceneLevel(level);
-       debugPrint('scene: $scene  sceneLevel: $sceneLevel');
-       if (sceneLevel < scene) {
-         isPetLeaving = true;
-         notifyListeners();
-       }
+    if (level > 16) {
+      var scene = Provider.of<PetModel>(context, listen: false).logic.level2SceneLevel(level);
+
+      debugPrint('scene: $scene  sceneLevel: $sceneLevel level: $level selectLevel: $selectLevel');
+      if (sceneLevel < scene) {
+        if (selectLevel == level && selectLevel > 6 && (selectLevel - 6) % 10 == 0) {
+          var preScene = Provider.of<PetModel>(context, listen: false).logic.level2SceneLevel(level - 10);
+          if (preScene < scene) {
+            isPetLeaving = true;
+            notifyListeners();
+          } else {
+            isPetLeaving = false;
+          }
+        } else {
+          isPetLeaving = true;
+          notifyListeners();
+        }
+      }
     }
   }
 

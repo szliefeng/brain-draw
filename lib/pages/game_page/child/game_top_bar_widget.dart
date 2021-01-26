@@ -1,16 +1,21 @@
 import 'package:bestBrain/dialog/game_setting_dialog.dart';
 import 'package:bestBrain/generated/l10n.dart';
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/story_draw_impl.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/model/provider/pet_model.dart';
+import 'package:bestBrain/model/sp/shared_preferences.dart';
+import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/pages/game_page/child/game_story_progress.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/game_light_num_widget.dart';
+import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
+import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
@@ -30,11 +35,6 @@ class GameTopBarWidget extends StatelessWidget {
                   Align(
                     alignment: Alignment(0.0, -0.28),
                     child: _GameTopBarSetting(),
-                  ),
-                if (tuple.item1 && tuple.item2)
-                  Align(
-                    alignment: Alignment(0.0, -0.28),
-                    child: _GameTopArea(),
                   ),
                 SizedBox(
                   width: 16.w,
@@ -114,28 +114,53 @@ class _GameTopBarSetting extends StatelessWidget {
   }
 }
 
-class _GameTopArea extends StatelessWidget {
+class GameTopArea extends StatefulWidget {
+  @override
+  _GameTopAreaState createState() => _GameTopAreaState();
+}
+
+class _GameTopAreaState extends State<GameTopArea> {
+
+  var sceneLevel = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
+      var spUtil = await SpUtil.instance;
+      setState(() {
+        sceneLevel = spUtil.getInt(SharedPreferencesKeys.sceneLevel) ?? 0;
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Selector<GameModel, bool>(
-      selector: (_, model) => !model.isEraseMode,
-      builder: (_, isScope, child) => isScope
-          ? GestureDetector(
-              onTap: () {
-                FeedbackUtil.click();
-                Provider.of<GameModel>(context, listen: false).onAnswerTip();
-              },
-              child: Padding(
-                padding: EdgeInsets.only(left: 16.w),
-                child: Image.asset(
-                    Provider.of<GameModel>(context, listen: false).gameProfile.isScopeDetection
-                        ? R.assetsImagesHomeTopRedArea
-                        : R.assetsImagesHomeTopYellowArea,
-                    width: 40.w,
-                    height: 40.w),
-              ),
-            )
-          : SizedBox.shrink(),
+    return Selector2<PetModel, GameModel, Tuple2<bool, GameProfileBean>>(
+      selector: (_, petModel, model) => Tuple2((petModel.isComplete ?? false) && !model.isEraseMode && model.isPetLeaving, model.gameProfile),
+      builder: (_, tuple, child) => AnimatedSwitcher(
+            duration: Duration(milliseconds: 500),
+            child: tuple.item1 && tuple.item2 != null ? GestureDetector(
+                onTap: () {
+                  FeedbackUtil.click();
+                  Provider.of<GameModel>(context, listen: false).onAnswerTip();
+                },
+                child: Container(
+                  padding: EdgeInsets.only(left: 2.w),
+                  width: 79.w,
+                  height: 84.w,
+                  alignment: Alignment(-0.2, 0.5),
+                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(tuple.item2.isScopeDetection ?R.assetsImagesHomeTopRedArea
+                    : R.assetsImagesHomeTopYellowArea,))),
+                  child: StrokeTextWidget(
+                    text: '$sceneLevel',
+                    fontSize: 14.sp,
+                    fontFamily: '',
+                    fontWeight: FontWeight.w900,
+                  )
+                ),
+              ) : SizedBox.shrink(),
+          )
     );
   }
 }
