@@ -36,6 +36,11 @@ class GameTopBarWidget extends StatelessWidget {
                     alignment: Alignment(0.0, -0.28),
                     child: _GameTopBarSetting(),
                   ),
+                if (tuple.item1 && tuple.item2)
+                  Align(
+                    alignment: Alignment(0.0, -0.28),
+                    child: GameTopArea(),
+                  ),
                 SizedBox(
                   width: 16.w,
                 ),
@@ -146,7 +151,7 @@ class _GameTopAreaState extends State<GameTopArea> {
                   Provider.of<GameModel>(context, listen: false).onAnswerTip();
                 },
                 child: Container(
-                  margin: EdgeInsets.only(left: 16.w, top: 13.w),
+                  margin: EdgeInsets.only(left: 16.w),
                   width: 40.w,
                   height: 40.w,
                   decoration: BoxDecoration(image: DecorationImage(image: AssetImage(tuple.item2.isScopeDetection ?R.assetsImagesHomeTopRedArea

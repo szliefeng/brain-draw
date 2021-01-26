@@ -248,7 +248,7 @@ class _AreaTipState extends State<AreaTip> {
 class PetLeavingTipSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<GameLevelTitleModel, bool>(
+    return Selector2<GameLevelTitleModel, GameModel, bool>(
       builder: (_, isShow, child) => AnimatedSwitcher(
         duration: Duration(milliseconds: 225),
         reverseDuration: Duration(milliseconds: 150),
@@ -260,7 +260,7 @@ class PetLeavingTipSelector extends StatelessWidget {
         ),
         child: isShow ? _LeavingTip() : SizedBox.shrink(),
       ),
-      selector: (_, model) => model.showUpgradeSceneTip,
+      selector: (_, model, gameModel) => model.showUpgradeSceneTip && gameModel.baseGame.isCorrect,
     );
   }
 }

@@ -140,10 +140,6 @@ class _BrainDrawMainWidget extends StatelessWidget {
               ),
             ),
           ),
-          Align(
-            alignment: Alignment.topLeft,
-            child: GameTopArea(),
-          ),
           Positioned(left: 45.w, right: MediaQuery.of(context).size.width / 4, top: 65.w, child: GameCartoonWidget()),
           Positioned(left: 38.w, top: 58.w, child: AreaTipSelector()),
           Positioned(left: 40.w, top: 61.w, child: PetLeavingTipSelector()),
