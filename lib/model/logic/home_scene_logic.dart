@@ -78,7 +78,7 @@ class HomeSceneLogic {
 
     if (_model.playerModel.logic.useCoin(_model.upgradeScene.coin, method: '宠物场景升级')) {
       var sp = await SpUtil.instance;
-      var customsPass = sp.getInt(SharedPreferencesKeys.customsPass);
+      var customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
       var scene = Provider.of<PetModel>(_model.context, listen: false).logic.level2SceneLevel(customsPass);
       //升级成功
       _level++;

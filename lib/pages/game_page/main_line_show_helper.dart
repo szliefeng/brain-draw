@@ -48,7 +48,9 @@ class MainLineShowHelper {
     MainLineShowHelper.showRewardLevel(context, level, remoteConfigModel.rewardLevelList);
     MainLineShowHelper.showDefaultReward(context, model);
     Future.delayed(1.seconds, () {
-      model.baseGame.checkPetDecorationNextUpgrade();
+      if (!model.isPetLeaving) {
+        model.baseGame.checkPetDecorationNextUpgrade();
+      }
       showPetLeavingTip(level, model);
     });
   }
