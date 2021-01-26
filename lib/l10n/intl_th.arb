@@ -342,7 +342,12 @@
   "userAnswer": "คำตอบของผู้ใช้",
   "pass_level_new_clothes_tip_before": "ฉันมีเสื้อผ้าใหม่หลังจาก",
   "pass_level_new_clothes_tip_after": "",
-  "petleavingcomebackleft": "ฉันกำลังจะไปฉากหลัก",
-  "petleavingcomebackafter": "กลับมาใหม่ในภายหลัง",
-  "numberPass": "{level} ระดับ"
+  "numberPass": "{level} ระดับ",
+  "answer": "คำตอบ",
+  "get": "รับ",
+  "im_back_after_upgrading": "ฉันกลับมาแล้วหลังจากอัปเกรด",
+  "duck_is_back_to_help_you": "เป็ดกลับมาช่วยคุณ",
+  "help_me_upgrade_my_home": "ช่วยฉันอัปเกรดบ้านไหม",
+  "pet_leaving_comeback": "ฉันต้องการฉากระดับ {level} ก่อนที่จะกลับไป",
+  "answer_draw_by_other_users": "คำตอบที่วาดโดยผู้ใช้รายอื่น"
 }

@@ -342,7 +342,12 @@
   "userAnswer": "User answer",
   "pass_level_new_clothes_tip_before": "I have new clothes after",
   "pass_level_new_clothes_tip_after": "",
-  "petleavingcomebackleft": "I'm leaving, I'll come back after the main scene",
-  "petleavingcomebackafter": "",
-  "numberPass": "{level} levels"
+  "numberPass": "{level} levels",
+  "answer": "Answer",
+  "get": "GET",
+  "im_back_after_upgrading": "I'm back after upgrading",
+  "duck_is_back_to_help_you": "Duck is back to help you",
+  "help_me_upgrade_my_home": "Help me upgrade my home?",
+  "pet_leaving_comeback": "I need a scene {level} level before I go back",
+  "answers_draw_by_other_users": "Answers drawn by other users"
 }

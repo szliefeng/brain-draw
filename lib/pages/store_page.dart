@@ -432,7 +432,7 @@ class _RewardItem extends StatelessWidget {
                   alignment: Alignment(0.0, 0.3),
                   child: isReward
                       ? StrokeTextWidget(
-                    text: 'GET',
+                    text: S.of(context).get,
                     fontSize: 18.sp_1_5,
                     fontWeight: getFontWeight(context),
                     fontFamily: 'baloob',

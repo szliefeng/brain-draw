@@ -80,12 +80,12 @@ class PetLogic {
     initSpeaks();
     if (sceneLevel < scene && level > 16) {
       if (!_model.isShowPetLeaving) {
-        _model.speak = [RichTextData('需要场景$scene级，我才回去')];
+        _model.speak = [RichTextData(S.of(_model.context).pet_leaving_comeback(scene))];
         _model.refresh();
         _model.isShowPetLeaving = true;
         return;
       }
-      _model.speaks.add('需要场景$scene级，我才回去');
+      _model.speaks.add(S.of(_model.context).pet_leaving_comeback(scene));
     }
     if (_model.speakSentence % _model.speaks.length == 0) {
       _model.speaks.shuffle();

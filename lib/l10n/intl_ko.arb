@@ -342,7 +342,12 @@
   "userAnswer": "사용자 답변",
   "pass_level_new_clothes_tip_before": "다음으로",
   "pass_level_new_clothes_tip_after": "새 옷이 생겼어요",
-  "petleavingcomebackleft": "떠날거야 메인 씬",
-  "petleavingcomebackafter": "나중에 돌아와",
-  "numberPass": "{level} 단계"
+  "numberPass": "{level} 단계",
+  "answer": "답변",
+  "get": "GET",
+  "im_back_after_upgrading": "업그레이드 후 돌아 왔습니다",
+  "duck_is_back_to_help_you": "덕이 돌아 왔습니다.",
+  "help_me_upgrade_my_home": "집 업그레이드 도와 줄까요?",
+  "pet_leaving_comeback": "돌아 가기 전에 {level} 수준의 장면이 필요합니다.",
+  "answers_draw_by_other_users": "다른 사용자가 작성한 답변"
 }

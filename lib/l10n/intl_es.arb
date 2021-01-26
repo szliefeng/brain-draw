@@ -342,7 +342,12 @@
   "userAnswer": "Respuesta del Usuario",
   "pass_level_new_clothes_tip_before": "Tengo ropa nueva después de ",
   "pass_level_new_clothes_tip_after": "",
-  "petleavingcomebackleft": "Me voy, volveré después del",
-  "petleavingcomebackafter": "de la escena principal",
-  "numberPass": "{level} niveles"
+  "numberPass": "{level} niveles",
+  "answer": "Respuesta",
+  "get": "GET",
+  "im_back_after_upgrading": "Regresé después de actualizar",
+  "duck_is_back_to_help_you": "Duck ha vuelto para ayudarte",
+  "help_me_upgrade_my_home": "¿Ayudarme a mejorar mi casa?",
+  "pet_leaving_comeback": "Necesito un nivel de escena {level} antes de volver",
+  "answers_draw_by_other_users": "Respuestas extraídas por otros usuarios"
 }

@@ -47,27 +47,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m13(level) => "Please upgrade the scene to level ${level} first";
 
-  static m14(level) => "It can grow out after ${level} levels!";
+  static m14(level) => "I need a scene ${level} level before I go back";
 
-  static m15(index) => "${index} DAY";
+  static m15(level) => "It can grow out after ${level} levels!";
 
-  static m16(mode) => "Start ${mode} mode";
+  static m16(index) => "${index} DAY";
 
-  static m17(price) => "1 MONTH ${price}";
+  static m17(mode) => "Start ${mode} mode";
 
-  static m18(price) => "3 days free, then 1 month ${price}";
+  static m18(price) => "1 MONTH ${price}";
 
-  static m19(price) => "${price}";
+  static m19(price) => "3 days free, then 1 month ${price}";
 
-  static m20(price) => "1 WEEK ${price}";
+  static m20(price) => "${price}";
 
-  static m21(price) => "3 days free, then ${price} per week";
+  static m21(price) => "1 WEEK ${price}";
 
-  static m22(price) => "1 YEARS ${price}";
+  static m22(price) => "3 days free, then ${price} per week";
 
-  static m23(price) => "3 days free, then 1 years ${price}";
+  static m23(price) => "1 YEARS ${price}";
 
-  static m24(label) => "You beat ${label} of users!";
+  static m24(price) => "3 days free, then 1 years ${price}";
+
+  static m25(label) => "You beat ${label} of users!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -85,6 +87,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "almostRight" : MessageLookupByLibrary.simpleMessage("May be close"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("Already owned"),
     "and_an_additional" : MessageLookupByLibrary.simpleMessage(", and an additional"),
+    "answer" : MessageLookupByLibrary.simpleMessage("Answer"),
+    "answers_draw_by_other_users" : MessageLookupByLibrary.simpleMessage("Answers drawn by other users"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "apprentice" : MessageLookupByLibrary.simpleMessage("apprentice"),
     "area_limit" : MessageLookupByLibrary.simpleMessage("Answer restricted area"),
@@ -204,6 +208,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "drawTheAnswer" : MessageLookupByLibrary.simpleMessage("Draw the answer"),
     "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("Draw the suspect"),
     "duckGrade" : MessageLookupByLibrary.simpleMessage("Duck rank"),
+    "duck_is_back_to_help_you" : MessageLookupByLibrary.simpleMessage("Duck is back to help you"),
     "egg_broken_no" : MessageLookupByLibrary.simpleMessage("No"),
     "equipment" : MessageLookupByLibrary.simpleMessage("Equipment"),
     "equipped" : MessageLookupByLibrary.simpleMessage("Equipped"),
@@ -222,6 +227,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_hint" : MessageLookupByLibrary.simpleMessage("HINT"),
     "game_level" : m6,
     "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("Quiet"),
+    "get" : MessageLookupByLibrary.simpleMessage("GET"),
     "go" : MessageLookupByLibrary.simpleMessage("GO"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("Go Play"),
     "goToLookNewPet" : MessageLookupByLibrary.simpleMessage("The little duck has been rescued, let\'s take a look."),
@@ -232,6 +238,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "guilty" : MessageLookupByLibrary.simpleMessage("GUILTY"),
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("Help people tattoo"),
     "help_litter_sister" : MessageLookupByLibrary.simpleMessage("Help litter sister"),
+    "help_me_upgrade_my_home" : MessageLookupByLibrary.simpleMessage("Help me upgrade my home?"),
     "home_tutorial_step1" : MessageLookupByLibrary.simpleMessage("Your pet will hatch in here!"),
     "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("You can play in two different modes"),
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("Let’s get into the game now!"),
@@ -239,6 +246,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("I can help you after birth"),
     "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("A bit messy, please clear it"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("I have passed, can you pass?"),
+    "im_back_after_upgrading" : MessageLookupByLibrary.simpleMessage("I\'m back after upgrading"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("INVITATION LETTER"),
     "is_unlocked_you_want_to_play_it" : MessageLookupByLibrary.simpleMessage("is unlocked, you want to play it?"),
@@ -308,13 +316,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "pet_challenge_lock_tip" : m13,
     "pet_continue" : MessageLookupByLibrary.simpleMessage("Do you want to continue to challenge?"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("Pet duck"),
+    "pet_leaving_comeback" : m14,
     "pet_level" : MessageLookupByLibrary.simpleMessage("Pet level"),
-    "pet_level_progress" : m14,
+    "pet_level_progress" : m15,
     "pet_welcome1" : MessageLookupByLibrary.simpleMessage("I was thinking where did you go"),
     "pet_welcome2" : MessageLookupByLibrary.simpleMessage("Why haven\'t you come back for so long"),
     "pet_welcome3" : MessageLookupByLibrary.simpleMessage("Welcome back, there are many things to do"),
-    "petleavingcomebackafter" : MessageLookupByLibrary.simpleMessage(""),
-    "petleavingcomebackleft" : MessageLookupByLibrary.simpleMessage("I\'m leaving, I\'ll come back after the main scene"),
     "phd" : MessageLookupByLibrary.simpleMessage("PhD"),
     "play" : MessageLookupByLibrary.simpleMessage("play"),
     "playAgain" : MessageLookupByLibrary.simpleMessage("Play again"),
@@ -354,7 +361,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* Subscribed user has unlimited access to the services. \n* Payment will be charged to Google Play Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the Google Play account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable."),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* Subscribed user has unlimited access to the services. \n* Payment will be charged to iTunes Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the app store account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable."),
     "signIn" : MessageLookupByLibrary.simpleMessage("Sign in"),
-    "signInIndexDay" : m15,
+    "signInIndexDay" : m16,
     "skip" : MessageLookupByLibrary.simpleMessage("Skip"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("Sometimes I\'m right and sometimes I\'m wrong"),
     "specialTask" : MessageLookupByLibrary.simpleMessage("Special task"),
@@ -363,7 +370,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("You open world with brain-hole"),
     "start" : MessageLookupByLibrary.simpleMessage("Start"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("START AGAIN"),
-    "startMode" : m16,
+    "startMode" : m17,
     "store" : MessageLookupByLibrary.simpleMessage("STORE"),
     "story" : MessageLookupByLibrary.simpleMessage("story"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("Story mode"),
@@ -397,14 +404,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("Very necessary"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("Access all features\nRemove all ads"),
-    "vip_month" : m17,
-    "vip_month_desc" : m18,
-    "vip_remove_ad" : m19,
+    "vip_month" : m18,
+    "vip_month_desc" : m19,
+    "vip_remove_ad" : m20,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("You have become a VIP user."),
-    "vip_week" : m20,
-    "vip_week_desc" : m21,
-    "vip_year" : m22,
-    "vip_year_desc" : m23,
+    "vip_week" : m21,
+    "vip_week_desc" : m22,
+    "vip_year" : m23,
+    "vip_year_desc" : m24,
     "washTheToilet" : MessageLookupByLibrary.simpleMessage("Wash the toilet"),
     "welcome_back" : MessageLookupByLibrary.simpleMessage("Welcome back"),
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("Whether to open the story mode?"),
@@ -414,7 +421,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("Would you like to help Duck?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("Wrong answer!"),
     "yes" : MessageLookupByLibrary.simpleMessage("Yes"),
-    "youBeatLabelOfPeople" : m24,
+    "youBeatLabelOfPeople" : m25,
     "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("Your pet duck is born"),
     "youth" : MessageLookupByLibrary.simpleMessage("youth")
   };

@@ -144,7 +144,6 @@ class GameLevelTitleModel extends ChangeNotifier {
     //8s后隐藏
     _hideLevelTitleTimer = Timer.periodic(Duration(seconds: 1), (timer) {
       countTimer -= 1;
-      notifyListeners();
       if (countTimer == 0) {
         hideLevelTitle = true;
         countTimer = null;
@@ -192,7 +191,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     notifyListeners();
 
     Future.delayed(Duration(milliseconds: 1000), () {
-      showPetTipText([RichTextData('升级了我才回来.')], time: 2);
+      showPetTipText([RichTextData(S.of(context).im_back_after_upgrading)], time: 2);
       resetHideLevelTitle();
       Future.delayed(Duration(milliseconds: 3000), () {
         onEnd?.call();

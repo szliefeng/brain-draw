@@ -47,27 +47,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static m13(level) => "먼저 장면을 ${level} 레벨로 업그레이드하십시오";
 
-  static m14(level) => "${level} 레벨 이후에 성장할 수 있습니다!";
+  static m14(level) => "돌아 가기 전에 ${level} 수준의 장면이 필요합니다.";
 
-  static m15(index) => "${index} 일";
+  static m15(level) => "${level} 레벨 이후에 성장할 수 있습니다!";
 
-  static m16(mode) => "${mode} 모드 시작";
+  static m16(index) => "${index} 일";
 
-  static m17(price) => "1 개월 ${price}";
+  static m17(mode) => "${mode} 모드 시작";
 
-  static m18(price) => "3 일 무료, 1 개월 ${price}";
+  static m18(price) => "1 개월 ${price}";
 
-  static m19(price) => "${price}";
+  static m19(price) => "3 일 무료, 1 개월 ${price}";
 
-  static m20(price) => "1 WEEK ${price}";
+  static m20(price) => "${price}";
 
-  static m21(price) => "3 일 무료, 주당 ${price}";
+  static m21(price) => "1 WEEK ${price}";
 
-  static m22(price) => "1 년 ${price}";
+  static m22(price) => "3 일 무료, 주당 ${price}";
 
-  static m23(price) => "3 일 무료, 1 년 ${price}";
+  static m23(price) => "1 년 ${price}";
 
-  static m24(label) => "사용자의 ${label}를 이겼습니다!";
+  static m24(price) => "3 일 무료, 1 년 ${price}";
+
+  static m25(label) => "사용자의 ${label}를 이겼습니다!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static _notInlinedMessages(_) => <String, Function> {
@@ -85,6 +87,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "almostRight" : MessageLookupByLibrary.simpleMessage("가까울 수 있음"),
     "already_owned" : MessageLookupByLibrary.simpleMessage("이미 소유"),
     "and_an_additional" : MessageLookupByLibrary.simpleMessage("및 추가"),
+    "answer" : MessageLookupByLibrary.simpleMessage("답변"),
+    "answers_draw_by_other_users" : MessageLookupByLibrary.simpleMessage("다른 사용자가 작성한 답변"),
     "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "apprentice" : MessageLookupByLibrary.simpleMessage("도제"),
     "area_limit" : MessageLookupByLibrary.simpleMessage("제한 구역 답변"),
@@ -204,6 +208,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "drawTheAnswer" : MessageLookupByLibrary.simpleMessage("답을 그려라"),
     "drawTheSuspect" : MessageLookupByLibrary.simpleMessage("용의자 그리기"),
     "duckGrade" : MessageLookupByLibrary.simpleMessage("닥 크랭크"),
+    "duck_is_back_to_help_you" : MessageLookupByLibrary.simpleMessage("덕이 돌아 왔습니다."),
     "egg_broken_no" : MessageLookupByLibrary.simpleMessage("아니요"),
     "equipment" : MessageLookupByLibrary.simpleMessage("장비"),
     "equipped" : MessageLookupByLibrary.simpleMessage("갖추어 준"),
@@ -222,6 +227,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "game_hint" : MessageLookupByLibrary.simpleMessage("힌트"),
     "game_level" : m6,
     "game_setting_quiet" : MessageLookupByLibrary.simpleMessage("조용한"),
+    "get" : MessageLookupByLibrary.simpleMessage("GET"),
     "go" : MessageLookupByLibrary.simpleMessage("스타트"),
     "goPlay" : MessageLookupByLibrary.simpleMessage("가자"),
     "goToLookNewPet" : MessageLookupByLibrary.simpleMessage("작은 오리가 구출되었습니다. 살펴 보겠습니다."),
@@ -232,6 +238,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "guilty" : MessageLookupByLibrary.simpleMessage("유죄"),
     "helpPeopleTattoo" : MessageLookupByLibrary.simpleMessage("사람들의 문신을 도와주세요"),
     "help_litter_sister" : MessageLookupByLibrary.simpleMessage("쓰레기 누나를 도와주세요"),
+    "help_me_upgrade_my_home" : MessageLookupByLibrary.simpleMessage("집 업그레이드 도와 줄까요?"),
     "home_tutorial_step1" : MessageLookupByLibrary.simpleMessage("당신의 애완 동물이 여기에서 부화합니다!"),
     "home_tutorial_step2" : MessageLookupByLibrary.simpleMessage("두 가지 모드로 플레이 할 수 있습니다"),
     "home_tutorial_step3" : MessageLookupByLibrary.simpleMessage("지금 게임을 시작합시다!"),
@@ -239,6 +246,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "iCanHelpYouAfterBirth" : MessageLookupByLibrary.simpleMessage("출산 후 도와 드릴 수 있습니다"),
     "iDontUnderstandPleaseClearIt" : MessageLookupByLibrary.simpleMessage("좀 지저분하니 정리 해주세요"),
     "iHavePassedTheLevelSeeWhoIsSmarter" : MessageLookupByLibrary.simpleMessage("나는 통과했습니다. 통과 할 수 있습니까?"),
+    "im_back_after_upgrading" : MessageLookupByLibrary.simpleMessage("업그레이드 후 돌아 왔습니다"),
     "instagram" : MessageLookupByLibrary.simpleMessage("Instagram"),
     "invitationLetter" : MessageLookupByLibrary.simpleMessage("초대 편지"),
     "is_unlocked_you_want_to_play_it" : MessageLookupByLibrary.simpleMessage("잠금 해제되었습니다. 재생 하시겠습니까?"),
@@ -308,13 +316,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "pet_challenge_lock_tip" : m13,
     "pet_continue" : MessageLookupByLibrary.simpleMessage("계속 도전 하시겠습니까?"),
     "pet_duck" : MessageLookupByLibrary.simpleMessage("애완 오리"),
+    "pet_leaving_comeback" : m14,
     "pet_level" : MessageLookupByLibrary.simpleMessage("애완 동물 수준"),
-    "pet_level_progress" : m14,
+    "pet_level_progress" : m15,
     "pet_welcome1" : MessageLookupByLibrary.simpleMessage("어디로 갔는지 생각하고 있었어"),
     "pet_welcome2" : MessageLookupByLibrary.simpleMessage("왜 그렇게 오래 돌아 오지 않았나요?"),
     "pet_welcome3" : MessageLookupByLibrary.simpleMessage("다시 오신 것을 환영합니다. 할 일이 많습니다."),
-    "petleavingcomebackafter" : MessageLookupByLibrary.simpleMessage("나중에 돌아와"),
-    "petleavingcomebackleft" : MessageLookupByLibrary.simpleMessage("떠날거야 메인 씬"),
     "phd" : MessageLookupByLibrary.simpleMessage("박사"),
     "play" : MessageLookupByLibrary.simpleMessage("플레이"),
     "playAgain" : MessageLookupByLibrary.simpleMessage("다시 재생"),
@@ -354,7 +361,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_tip_android" : MessageLookupByLibrary.simpleMessage("* 가입 한 사용자는 서비스에 무제한으로 액세스 할 수 있습니다. \n* 구매 확인시 Google Play 계정으로 요금이 청구됩니다. \n* 현재 가입 기간이 끝나기 24 시간 이내에 가입이 자동 갱신됩니다. \n* Google Play 계정 설정에서 구독을 관리하고 취소 할 수 있습니다. \n* 구입 후 사용자의 계정 설정으로 이동하여 구독을 관리하고 자동 갱신을 해제 할 수 있습니다. \n* 무료 평가판 기간 중 사용하지 않은 부분은 제공되는 경우 사용자가 해당 게시에 대한 구독을 구매할 경우 효력을 상실합니다. "),
     "shop_tip_ios" : MessageLookupByLibrary.simpleMessage("* 가입 한 사용자는 서비스에 무제한 액세스 할 수 있습니다. \n* 구매 확인시 iTunes 계정으로 요금이 청구됩니다. \n* 현재 가입 기간이 끝나기 24 시간 이내에 가입이 자동 갱신됩니다. \n* 앱 스토어 계정 설정에서 구독을 관리하고 취소 할 수 있습니다. \n* 구입 후 사용자의 계정 설정으로 이동하여 구독을 관리하고 자동 갱신을 해제 할 수 있습니다. \n* 무료 평가판 기간 중 사용하지 않은 부분은 제공되는 경우 , 사용자가 해당 출판물에 대한 구독을 구매하면 효력을 상실합니다. "),
     "signIn" : MessageLookupByLibrary.simpleMessage("로그인"),
-    "signInIndexDay" : m15,
+    "signInIndexDay" : m16,
     "skip" : MessageLookupByLibrary.simpleMessage("건너 뛰기"),
     "sometimesImRightAndSometimesImWrong" : MessageLookupByLibrary.simpleMessage("때로는 내가 옳고 때로는 내가 틀렸어"),
     "specialTask" : MessageLookupByLibrary.simpleMessage("특별 임무"),
@@ -363,7 +370,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_bottom_text" : MessageLookupByLibrary.simpleMessage("당신은 두뇌 구멍으로 세상을 엽니 다"),
     "start" : MessageLookupByLibrary.simpleMessage("스타트"),
     "startAgain" : MessageLookupByLibrary.simpleMessage("다시 시작"),
-    "startMode" : m16,
+    "startMode" : m17,
     "store" : MessageLookupByLibrary.simpleMessage("저장"),
     "story" : MessageLookupByLibrary.simpleMessage("이야기"),
     "storyMode" : MessageLookupByLibrary.simpleMessage("스토리 모드"),
@@ -397,14 +404,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "veryNecessary" : MessageLookupByLibrary.simpleMessage("매우 필요함"),
     "vip" : MessageLookupByLibrary.simpleMessage("VIP"),
     "vip_features" : MessageLookupByLibrary.simpleMessage("모든 기능에 액세스 \n 모든 광고 제거"),
-    "vip_month" : m17,
-    "vip_month_desc" : m18,
-    "vip_remove_ad" : m19,
+    "vip_month" : m18,
+    "vip_month_desc" : m19,
+    "vip_remove_ad" : m20,
     "vip_user_tip" : MessageLookupByLibrary.simpleMessage("VIP 사용자가되었습니다."),
-    "vip_week" : m20,
-    "vip_week_desc" : m21,
-    "vip_year" : m22,
-    "vip_year_desc" : m23,
+    "vip_week" : m21,
+    "vip_week_desc" : m22,
+    "vip_year" : m23,
+    "vip_year_desc" : m24,
     "washTheToilet" : MessageLookupByLibrary.simpleMessage("화장실 세척"),
     "welcome_back" : MessageLookupByLibrary.simpleMessage("다시 오신 것을 환영합니다"),
     "whetherToOpenTheStoryMode" : MessageLookupByLibrary.simpleMessage("스토리 모드를 열지?"),
@@ -414,7 +421,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wouldYouLikeToHelpDuck" : MessageLookupByLibrary.simpleMessage("오리를 도울 의향이 있습니까?"),
     "wrongAnswer" : MessageLookupByLibrary.simpleMessage("답이 잘못되었습니다!"),
     "yes" : MessageLookupByLibrary.simpleMessage("예"),
-    "youBeatLabelOfPeople" : m24,
+    "youBeatLabelOfPeople" : m25,
     "yourPetDuckIsBornGoAndSee" : MessageLookupByLibrary.simpleMessage("당신의 애완용 오리가 태어났습니다."),
     "youth" : MessageLookupByLibrary.simpleMessage("청소년")
   };

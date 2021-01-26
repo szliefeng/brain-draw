@@ -342,7 +342,12 @@
   "userAnswer": "Câu trả lời của người dùng",
   "pass_level_new_clothes_tip_before": "Tôi có quần áo mới sau",
   "pass_level_new_clothes_tip_after": "",
-  "petleavingcomebackleft": "Tôi đi đây, cảnh chính",
-  "petleavingcomebackafter": "quay lại sau",
-  "numberPass": "{level} cấp độ"
+  "numberPass": "{level} cấp độ",
+  "answer": "Trả lời",
+  "get": "được",
+  "im_back_ after_upgrading": "Tôi đã trở lại sau khi nâng cấp",
+  "duck_is_back_to_help_you": "Vịt quay lại để giúp bạn",
+  "help_me_upgrade_my_home": "Giúp tôi nâng cấp nhà của mình?",
+  "pet_leaving_comeback": "Tôi cần một cảnh {level} trước khi quay lại",
+  "answers_draw_by_other_users": "Các câu trả lời do người dùng khác vẽ"
 }

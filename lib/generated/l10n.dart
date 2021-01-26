@@ -3465,26 +3465,6 @@ class S {
     );
   }
 
-  /// `I'm leaving, I'll come back after the main scene`
-  String get petleavingcomebackleft {
-    return Intl.message(
-      'I\'m leaving, I\'ll come back after the main scene',
-      name: 'petleavingcomebackleft',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// ``
-  String get petleavingcomebackafter {
-    return Intl.message(
-      '',
-      name: 'petleavingcomebackafter',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `{level} levels`
   String numberPass(Object level) {
     return Intl.message(
@@ -3492,6 +3472,76 @@ class S {
       name: 'numberPass',
       desc: '',
       args: [level],
+    );
+  }
+
+  /// `Answer`
+  String get answer {
+    return Intl.message(
+      'Answer',
+      name: 'answer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `GET`
+  String get get {
+    return Intl.message(
+      'GET',
+      name: 'get',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I'm back after upgrading`
+  String get im_back_after_upgrading {
+    return Intl.message(
+      'I\'m back after upgrading',
+      name: 'im_back_after_upgrading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Duck is back to help you`
+  String get duck_is_back_to_help_you {
+    return Intl.message(
+      'Duck is back to help you',
+      name: 'duck_is_back_to_help_you',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Help me upgrade my home?`
+  String get help_me_upgrade_my_home {
+    return Intl.message(
+      'Help me upgrade my home?',
+      name: 'help_me_upgrade_my_home',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I need a scene {level} level before I go back`
+  String pet_leaving_comeback(Object level) {
+    return Intl.message(
+      'I need a scene $level level before I go back',
+      name: 'pet_leaving_comeback',
+      desc: '',
+      args: [level],
+    );
+  }
+
+  /// `Answers drawn by other users`
+  String get answers_draw_by_other_users {
+    return Intl.message(
+      'Answers drawn by other users',
+      name: 'answers_draw_by_other_users',
+      desc: '',
+      args: [],
     );
   }
 }

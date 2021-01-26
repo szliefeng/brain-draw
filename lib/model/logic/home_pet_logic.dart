@@ -130,7 +130,7 @@ class HomePetLogic {
       _model.showSpeak = true;
       _model.refresh();
 
-      Provider.of<PetModel>(_model.context, listen: false).logic.setSpeak([RichTextData('鸭鸭重新回来帮助你啦')]);
+      Provider.of<PetModel>(_model.context, listen: false).logic.setSpeak([RichTextData(S.of(_model.context).duck_is_back_to_help_you)]);
       _delayCancelTip(status: 3);
     }
   }

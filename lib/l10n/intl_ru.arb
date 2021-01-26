@@ -342,7 +342,12 @@
   "userAnswer": "Ответ пользователя",
   "pass_level_new_clothes_tip_before": "У меня новая одежда после",
   "pass_level_new_clothes_tip_after": "",
-  "petleavingcomebackleft": "Я ухожу, главная сцена",
-  "petleavingcomebackafter": "вернусь позже",
-  "numberPass": "{level} уровней"
+  "numberPass": "{level} уровней",
+  "answer": "Ответить",
+  "get": "ПОЛУЧИТЬ",
+  "im_back_after_upgrading": "Я вернулся после обновления",
+  "duck_is_back_to_help_you": "Утка возвращается, чтобы помочь вам",
+  "help_me_upgrade_my_home": "Помогите мне обновить мой дом?",
+  "pet_leaving_comeback": "Мне нужен уровень сцены {level}, прежде чем я вернусь",
+  "answers_draw_by_other_users": "Ответы, нарисованные другими пользователями"
 }

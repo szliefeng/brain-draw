@@ -342,7 +342,12 @@
   "userAnswer": "用戶答案",
   "pass_level_new_clothes_tip_before": "再過",
   "pass_level_new_clothes_tip_after": "我就有新衣服啦",
-  "petleavingcomebackleft": "我要走了，主場景",
-  "petleavingcomebackafter": "後再回來",
-  "numberPass": "{level}關"
+  "numberPass": "{level}關",
+  "answer": "答案",
+  "get": "獲得",
+  "im_back_after_upgrading": "升級了我才回來",
+  "duck_is_back_to_help_you": "鴨鴨重新回來幫你啦",
+  "help_me_upgrade_my_home": "幫我升級一下我家？",
+  "pet_leaving_comeback": "需要場景{level}級，我才回去",
+  "answers_draw_by_other_users": "其他用戶畫的答案"
 }

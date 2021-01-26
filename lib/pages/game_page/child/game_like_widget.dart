@@ -1,4 +1,5 @@
 import 'package:bestBrain/config/page_config.dart';
+import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:flutter/material.dart';
@@ -218,7 +219,7 @@ class _UserAnswer extends StatelessWidget {
                     decoration:
                         BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesGameUserAnswerYellowBg))),
                     child: Text(
-                      'answer',
+                      S.of(context).answer,
                       style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: Colors.black),
                     ),
                   ),
@@ -275,7 +276,7 @@ class __AnswerTipState extends State<_AnswerTip> with AnimationMixin {
           decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesUserAnswerTipBg))),
           alignment: Alignment(0.0, -0.2),
           child: Text(
-            '其他用户画的答案',
+            S.of(context).answers_draw_by_other_users,
             style: TextStyle(fontSize: 12.sp, color: Colors.black, fontWeight: FontWeight.bold),
           ),
       ),

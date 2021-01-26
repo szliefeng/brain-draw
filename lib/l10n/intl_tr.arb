@@ -341,7 +341,12 @@
   "userAnswer": "Kullanıcı cevabı",
   "pass_level_new_clothes_tip_before": "",
   "pass_level_new_clothes_tip_after": "sonra yeni kıyafetlerim var",
-  "petleavingcomebackleft": "Ayrılıyorum, ana sahne",
-  "petleavingcomebackafter": "sonra tekrar gel",
-  "numberPass": "{level} seviye"
+  "numberPass": "{level} seviye",
+  "answer": "Cevap",
+  "get": "GET",
+  "im_back_after_upgrading": "Yükseltmeden sonra geri döndüm",
+  "duck_is_back_to_help_you": "Duck size yardım etmek için geri döndü",
+  "help_me_upgrade_my_home": "Evimi yükseltmeme yardım et?",
+  "pet_leaving_comeback": "Geri dönmeden önce sahne {level} seviyesinde ihtiyacım var",
+  "Answers_draw_by_other_users": "Diğer kullanıcılar tarafından alınan cevaplar"
 }
