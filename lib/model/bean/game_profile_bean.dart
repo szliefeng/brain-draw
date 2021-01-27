@@ -231,10 +231,10 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true, answerRectScope: RectScope(152, 83, 162, 168), userAnswer: 'jail'),
   EraseBean("erase_stone", "assets/erase/stone_normal.png", 'assets/erase/stone_mask.png'),
   EraseBean("erase_bucket", "assets/erase/bucket_normal.png", 'assets/erase/bucket_mask.png'),
-  GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52), userAnswer: 'circle'),
+  GameProfileBean(["microphone","lollipop"],"microphone","assets/animations/microphone.flr",RectScope(30, 95, 176, 176),"assets/answers/microphone.png",Color(0xff6991EA),isScopeDetection: true),
 
   GameProfileBean(["soccer ball", 'wheel',"circle"], "soccer_ball", "assets/animations/soccer_ball_normal.png", RectScope(125, 246, 176, 176), "assets/answers/soccer_ball.png", Color(0xff7B8890),isScopeDetection: true, answerRectScope: RectScope(181, 301, 72, 73)),
-  GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E), userAnswer: 'lollipop'),
+  GameProfileBean(["pillow", "square", "circle"], "pillow", "assets/animations/pillow.flr", RectScope(105, 130, 255, 255), "assets/answers/pillow.png", Color(0xffFFB208),isScopeDetection: true),
   GameProfileBean(["tooth", "square"], "tooth", "assets/animations/tooth.flr", RectScope(75, 137, 176, 176), "assets/answers/tooth.png", Color(0xffFFB100), tfResultCount: 10,isScopeDetection: true),
   GameProfileBean(["wheel", "soccer ball", 'donut', 'circle'], "wheel", "assets/animations/wheel.flr", RectScope(22, 215, 176, 176), "assets/answers/wheel.png", Color(0xff908485),isScopeDetection: true, userAnswer: 'circle'),
   GameProfileBean(["television", "square"], "television", "assets/animations/television_normal.png", RectScope(53, 28, 255, 255), "assets/answers/television.png", Color(0xff5373AD),isScopeDetection: true, answerRectScope: RectScope(95, 15, 181, 115)),
@@ -244,11 +244,11 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   EraseBean("erase_glass", "assets/erase/glass_normal.png", 'assets/erase/glass_mask.png'),
   GameProfileBean(["sock", "shoe"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255), "assets/answers/sock.png", Color(0xffF2413E), tfResultCount: 15, tfThreshold: 0.001,isScopeDetection: true, answerRectScope: RectScope(68, 131, 205, 195)),
   //20
-  GameProfileBean(["wristwatch"], "wristwatch", "assets/animations/wristwatch.flr", RectScope(105, 41, 255, 255), "assets/answers/wristwatch.png", Color(0xffFFD800)),
+  GameProfileBean(["spider"], "spider", "assets/animations/spider_normal.png", RectScope(51, 146, 176, 176), "assets/answers/spider.png", Color(0xff6f3636)),
   GameProfileBean(["parking line","line"],"line_parking","assets/animations/line_parking.flr",RectScope(180, 228, 176, 176),"assets/answers/line_parking.png",Color(0xffFF0000),tfResultCount: 1,tfThreshold:0.15,isDrawPointDown: false,isScopeDetection: true, userAnswer: 'line'),
   GameProfileBean(["circle",],"circle_archery","assets/animations/circle_archery.flr",RectScope(185, 67, 176, 176),"assets/answers/circle_archery.png",Color(0xffEB6854)),
   GameProfileBean(["tennis racquet","lollipop"], "tennis_racquet", "assets/animations/tennis_racquet_normal.png", RectScope(102, 28, 255, 255), "assets/answers/tennis_racquet.png", Color(0xff3F8DD6),isScopeDetection: true, answerRectScope: RectScope(213, 74, 104, 180)),
-  GameProfileBean(["coffee cup", "mug"], "coffee_cup", "assets/animations/coffee_cup_normal.png", RectScope(114, 92, 176, 176), "assets/answers/coffee_cup.png", Color(0xffdbe6e5), rangeTextColor: Colors.black, answerRectScope: RectScope(184, 190, 46, 35)),
+  GameProfileBean(["banana"], "banana", "assets/animations/banana_normal.png", RectScope(96, 134, 255, 255), "assets/answers/banana.png", Color(0xffFFB208), answerRectScope: RectScope(86.5, 248.5, 47, 91.5)),
   GameProfileBean(["lightning"], "lightning", "assets/animations/lightning.flr", RectScope(53, 32, 255, 255), "assets/answers/lightning.png", Color(0xffFFB100)),
   GameProfileBean(["nose"], "nose", "assets/animations/nose_normal.png", RectScope(92, 127, 176, 176), "assets/answers/nose.png", Color(0xffFFB616),isScopeDetection: true, answerRectScope: RectScope(158, 189, 38, 36)),
   EraseBean("erase_leaves", "assets/erase/leaves_normal.png", 'assets/erase/leaves_mask.png'),
@@ -264,13 +264,13 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["scissors",],"scissors_nose_hair","assets/animations/scissors_nose_hair_normal.png",RectScope(92, 104, 176, 176),"assets/answers/scissors_nose_hair.png",Color(0xff00BAFF), answerRectScope: RectScope(39, 346, 112, 60)),
   GameProfileBean(["nail", "matches"], "nail", "assets/animations/nail_normal.png", RectScope(120, 110, 176, 176), "assets/answers/nail.png", Color(0xff87a09e),isDrawPointDown:false,isScopeDetection: true, answerRectScope: RectScope(208, 170, 17, 18)),
   GameProfileBean(["sword"], "sword", "assets/animations/sword.flr", RectScope(137, 60, 176, 176), "assets/answers/sword.png", Color(0xffd8f3f3), rangeTextColor: Colors.black,isScopeDetection: true),
-  GameProfileBean(["banana"], "banana", "assets/animations/banana_normal.png", RectScope(96, 134, 255, 255), "assets/answers/banana.png", Color(0xffFFB208), answerRectScope: RectScope(86.5, 248.5, 47, 91.5)),
+  GameProfileBean(["coffee cup", "mug"], "coffee_cup", "assets/animations/coffee_cup_normal.png", RectScope(114, 92, 176, 176), "assets/answers/coffee_cup.png", Color(0xffdbe6e5), rangeTextColor: Colors.black, answerRectScope: RectScope(184, 190, 46, 35)),
   GameProfileBean(["alarm clock"], "alarm_clock", "assets/animations/alarm_clock_normal.png", RectScope(185, 145, 176, 176), "assets/answers/alarm_clock.png", Color(0xffFF0000)),
-  GameProfileBean(["pillow", "square", "circle"], "pillow", "assets/animations/pillow.flr", RectScope(105, 130, 255, 255), "assets/answers/pillow.png", Color(0xffFFB208),isScopeDetection: true),
+  GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E), userAnswer: 'lollipop'),
   GameProfileBean(["basketball","circle"], "basketball", "assets/animations/basketball.flr", RectScope(53, 78, 255, 255), "assets/answers/basketball.png", Color(0xffD90000),isScopeDetection: true),
   //40
   GameProfileBean(["birthday cake"], "birthday_cake", "assets/animations/birthday_cake.flr", RectScope(53, 127, 255, 255), "assets/answers/birthday_cake.png", Color(0xff925717),isScopeDetection: true),
-  GameProfileBean(["spider"], "spider", "assets/animations/spider_normal.png", RectScope(51, 146, 176, 176), "assets/answers/spider.png", Color(0xff6f3636)),
+  GameProfileBean(["wristwatch"], "wristwatch", "assets/animations/wristwatch.flr", RectScope(105, 41, 255, 255), "assets/answers/wristwatch.png", Color(0xffFFD800)),
   GameProfileBean(["shovel"], "shovel", "assets/animations/shovel_normal.png", RectScope(82, 88, 255, 255), "assets/answers/shovel.png", Color(0xffffb208)),
   GameProfileBean(["vase","wine bottle","wine glass"], "vase", "assets/animations/vase_normal.png", RectScope(53, 79, 255, 255), "assets/answers/vase.png", Color(0xfff8ff99), rangeTextColor: Colors.black),
   GameProfileBean(["scissors"], "scissors", "assets/animations/scissors_normal.png", RectScope(27, 36, 176, 176), "assets/answers/scissors.png", Color(0xffFF0000)),
@@ -298,7 +298,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true, answerRectScope: RectScope(59, 323, 110, 94), userAnswer: 'triangle'),
   GameProfileBean(["fish",],"fish","assets/animations/fish_normal.png",RectScope(24, 170, 255, 255),"assets/answers/fish.png",Color(0xff92BDE8),isScopeDetection: true),
   GameProfileBean(["ice cream",],"ice_cream","assets/animations/ice_cream_normal.png",RectScope(137, 107, 176, 176),"assets/answers/ice_cream.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
-  GameProfileBean(["microphone","lollipop"],"microphone","assets/animations/microphone.flr",RectScope(30, 95, 176, 176),"assets/answers/microphone.png",Color(0xff6991EA),isScopeDetection: true),
+  GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52), userAnswer: 'circle'),
   GameProfileBean(["mosquito",],"mosquito","assets/animations/mosquito_normal.png",RectScope(105, 65, 255, 255),"assets/answers/mosquito.png",Color(0xffB4B4B4)),
   GameProfileBean(["spoon", "peanut"], "spoon", "assets/animations/spoon_normal.png", RectScope(59, 143, 176, 176), "assets/answers/spoon.png", Color(0xffffb208)),
 
@@ -384,13 +384,16 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["envelope"], "envelope", "assets/animations/envelope_normal.png", RectScope(61, 109, 176, 176), "assets/answers/envelope.png", Color(0xffD4F3FF),rangeTextColor: Colors.black),
   GameProfileBean(["flower"], "flower", "assets/animations/flower_normal.png", RectScope(77, 50, 176, 176), "assets/answers/flower.png", Color(0xffFB7F7F)),
 
-  GameProfileBean(["helicopter"], "helicopter", "assets/animations/helicopter_normal.png", RectScope(97, 8, 255, 255), "assets/answers/helicopter.png", Color(0xff84A1B5), answerRectScope: RectScope(112, 40, 217, 378)),
-  GameProfileBean(["mailbox"], "mailbox", "assets/animations/mailbox_normal.png", RectScope(102, 155, 255, 255), "assets/answers/mailbox.png", Color(0xffF79999), answerRectScope: RectScope(98, 177, 59, 50)),
+  GameProfileBean(["helicopter"], "helicopter", "assets/animations/helicopter_normal.png", RectScope(97, 8, 255, 255), "assets/answers/helicopter.png", Color(0xff84A1B5), answerRectScope: RectScope(89, 3, 239, 416)),
+  GameProfileBean(["mailbox"], "mailbox", "assets/animations/mailbox_normal.png", RectScope(102, 155, 255, 255), "assets/answers/mailbox.png", Color(0xffF79999), answerRectScope: RectScope(36, 143, 126, 246)),
   GameProfileBean(["onion"], "onion", "assets/animations/onion_normal.png", RectScope(124, 180, 176, 176), "assets/answers/onion.png", Color(0xffA68BD1), answerRectScope: RectScope(181, 259, 131, 46)),
   GameProfileBean(["hockey puck"], "hockey_puck", "assets/animations/hockey_puck_normal.png", RectScope(12, 255, 176, 176), "assets/answers/hockey_puck.png", Color(0xff333438), answerRectScope: RectScope(56, 352, 56, 36)),
   GameProfileBean(["rake"], "rake", "assets/animations/rake_normal.png", RectScope(100, 142, 246, 246), "assets/answers/rake.png", Color(0xffA1B3D4), answerRectScope: RectScope(120, 146, 203, 257)),
 
-  
+  GameMultiModeBean('erase_peeping', [
+    EraseBean("erase_frame", "assets/erase/erase_peeping.flr", 'assets/erase/frame_mask.png', hookScope: RectScope(36, 160, 57, 57)),
+    GameProfileBean(["cell phone"],"erase_cell_phone","assets/erase/erase_peeping.flr",RectScope(56, 127, 255, 255),"assets/answers/erase_cell_phone.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
+  ]),
   // GameProfileBean(["hair dryer","mushroom"], "multiple_barbershop", "assets/animations/multiple_barbershop_normal.png", RectScope(25, 78, 176, 176), "assets/answers/multiple_barbershop.png", Color(0xff6EA2FF),
   //     multiAnswers: [
   //       MultipleAnswer(answer: ["mirror","door","skyscraper"], correctEffect: "assets/animations/multiple_barbershop_two_correct.png")
