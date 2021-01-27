@@ -349,5 +349,7 @@
   "duck_is_back_to_help_you": "Duck est de retour pour vous aider",
   "help_me_upgrade_my_home": "Aidez-moi à améliorer ma maison?",
   "pet_leaving_comeback": "J'ai besoin d'un niveau de scène {level} avant de revenir en arrière",
-  "answers_draw_by_other_users": "Réponses tirées par d'autres utilisateurs"
+  "answers_draw_by_other_users": "Réponses tirées par d'autres utilisateurs",
+  "buyGroceries": "Achetez des articles divers",
+  "cookAMeal": "cuisinier"
 }

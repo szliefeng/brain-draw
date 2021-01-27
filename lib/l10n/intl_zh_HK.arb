@@ -349,5 +349,7 @@
   "duck_is_back_to_help_you": "鴨鴨重新回來幫你啦",
   "help_me_upgrade_my_home": "幫我升級一下我家？",
   "pet_leaving_comeback": "需要場景{level}級，我才回去",
-  "answers_draw_by_other_users": "其他用戶畫的答案"
+  "answers_draw_by_other_users": "其他用戶畫的答案",
+  "buyGroceries": "買生活用品",
+  "cookAMeal": "做飯"
 }

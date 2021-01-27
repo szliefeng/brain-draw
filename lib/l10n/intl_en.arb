@@ -349,5 +349,7 @@
   "duck_is_back_to_help_you": "Duck is back to help you",
   "help_me_upgrade_my_home": "Help me upgrade my home?",
   "pet_leaving_comeback": "I need a scene {level} level before I go back",
-  "answers_draw_by_other_users": "Answers drawn by other users"
+  "answers_draw_by_other_users": "Answers drawn by other users",
+  "buyGroceries": "Buy daily necessities",
+  "cookAMeal": "Cook"
 }

@@ -3,6 +3,8 @@ class R {
   static final String assetsImagesTaskTour = 'assets/images/task_tour.png';
   /// ![](http://127.0.0.1:1060/assets/images/story_list_mark_tag.png)
   static final String assetsImagesStoryListMarkTag = 'assets/images/story_list_mark_tag.png';
+  /// ![](http://127.0.0.1:1060/assets/images/task_buy_groceries.png)
+  static final String assetsImagesTaskBuyGroceries = 'assets/images/task_buy_groceries.png';
   /// ![](http://127.0.0.1:1060/assets/images/tab_home_story_true.png)
   static final String assetsImagesTabHomeStoryTrue = 'assets/images/tab_home_story_true.png';
   /// ![](http://127.0.0.1:1060/assets/images/tab_home_pet_true.png)
@@ -427,6 +429,8 @@ class R {
   static final String assetsImagesHomeBottomBarBg = 'assets/images/home_bottom_bar_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/pet_rewarded_tip9.png)
   static final String assetsImagesPetRewardedTip9 = 'assets/images/pet_rewarded_tip9.png';
+  /// ![](http://127.0.0.1:1060/assets/images/task_cook.png)
+  static final String assetsImagesTaskCook = 'assets/images/task_cook.png';
   /// ![](http://127.0.0.1:1060/assets/images/game_need_guess_ok_bg.png)
   static final String assetsImagesGameNeedGuessOkBg = 'assets/images/game_need_guess_ok_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_pet_decoration_item_bg.png)

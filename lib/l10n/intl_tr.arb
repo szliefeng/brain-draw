@@ -348,5 +348,7 @@
   "duck_is_back_to_help_you": "Duck size yardım etmek için geri döndü",
   "help_me_upgrade_my_home": "Evimi yükseltmeme yardım et?",
   "pet_leaving_comeback": "Geri dönmeden önce sahne {level} seviyesinde ihtiyacım var",
-  "Answers_draw_by_other_users": "Diğer kullanıcılar tarafından alınan cevaplar"
+  "Answers_draw_by_other_users": "Diğer kullanıcılar tarafından alınan cevaplar",
+  "buyGroceries": "Çeşitli eşyalar satın alın",
+  "cookAMeal": "pişirmek"
 }

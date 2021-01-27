@@ -349,5 +349,7 @@
   "duck_is_back_to_help_you": "Утка возвращается, чтобы помочь вам",
   "help_me_upgrade_my_home": "Помогите мне обновить мой дом?",
   "pet_leaving_comeback": "Мне нужен уровень сцены {level}, прежде чем я вернусь",
-  "answers_draw_by_other_users": "Ответы, нарисованные другими пользователями"
+  "answers_draw_by_other_users": "Ответы, нарисованные другими пользователями",
+  "buyGroceries": "Купить всякую всячину",
+  "cookAMeal": "готовить"
 }

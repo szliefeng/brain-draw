@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_button.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_double_receive.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_model.dart';
@@ -37,6 +39,14 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
         _onEnd = true;
       }
     }
+  }
+
+  Timer _timer;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override
@@ -134,8 +144,10 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
                       db: widget.db,
                       onEnd: () {
                         if (!_onEnd && mounted) {
-                          setState(() {
-                            _onEnd = true;
+                          _timer = Timer(Duration(milliseconds: 300), () {
+                            setState(() {
+                              _onEnd = true;
+                            });
                           });
                         }
                       },

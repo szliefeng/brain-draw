@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_button.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_double_receive.dart';
 import 'package:bestBrain/dialog/pet_task_dialog/pet_task_model.dart';
@@ -38,6 +40,14 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
     }
   }
 
+  Timer _timer;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     debugPrint('bean : ${widget.bean.toString()} db: ${widget.db.toString()}');
@@ -45,17 +55,31 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
 
     final title = Text(
       widget.bean.taskTitle,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
       style: TextStyle(color: Colors.black, fontSize: 13.sp, fontWeight: FontWeight.bold),
     );
 
     final coinRow = Row(
       children: [
+        if(widget.bean.rewardLight != null)
+          Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(R.assetsImagesStoreLightBulb, width: 24.w, height: 24.w),
+            Text(
+              '+${widget.bean.rewardLight}',
+              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20.sp, color: Colors.black),
+            ),
+            SizedBox(width: 5.w),
+          ],
+        ),
         Image.asset(R.assetsImagesIcGameCoin, width: 20.w, height: 20.w),
         SizedBox(width: 3.w),
         Text(
           '+${widget.bean.rewardCoin}',
           style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20.sp, color: Colors.black),
-        )
+        ),
       ],
     );
 
@@ -98,7 +122,10 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
           Expanded(
               child: Stack(
             children: [
-              Positioned(left: 0, top: 11.w, child: title),
+              Positioned(left: 0, top: 11.w, child: SizedBox(
+                  width: 134.w,
+                  child: title
+              )),
               Positioned(
                   left: 0,
                   top: 30.w,
@@ -108,13 +135,15 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
                     db: widget.db,
                     onEnd: () {
                       if (!_onEnd && mounted) {
-                        setState(() {
-                          _onEnd = true;
+                        _timer = Timer(Duration(milliseconds: 300), () {
+                          setState(() {
+                            _onEnd = true;
+                          });
                         });
                       }
                     },
                   )),
-              Positioned(top: 6.w, right: 10.w, child: coinRow),
+              Positioned(top: 6.w, right: 5.w, child: coinRow),
               Positioned(
                   right: 0,
                   bottom: 6.w,

@@ -119,6 +119,7 @@ flutter:
     # assets/images/*
     - assets/images/task_tour.png
     - assets/images/story_list_mark_tag.png
+    - assets/images/task_buy_groceries.png
     - assets/images/tab_home_story_true.png
     - assets/images/tab_home_pet_true.png
     - assets/images/pet_rewarded_knife_dialog_bg.png
@@ -331,6 +332,7 @@ flutter:
     - assets/images/ic_home_christmas.png
     - assets/images/home_bottom_bar_bg.png
     - assets/images/pet_rewarded_tip9.png
+    - assets/images/task_cook.png
     - assets/images/game_need_guess_ok_bg.png
     - assets/images/ic_pet_decoration_item_bg.png
     - assets/images/home_store.png

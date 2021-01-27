@@ -350,5 +350,7 @@
   "duck_is_back_to_help_you": "Duck ist zurück, um dir zu helfen",
   "help_me_upgrade_my_home": "Hilf mir, mein Zuhause zu aktualisieren?",
   "pet_leaving_comeback": "Ich brauche ein Szenenlevel {level}, bevor ich zurückgehe",
-  "answers_draw_by_other_users": "Antworten anderer Benutzer"
+  "answers_draw_by_other_users": "Antworten anderer Benutzer",
+  "buyGroceries": "Kleinigkeiten kaufen",
+  "cookAMeal": "Koch"
 }

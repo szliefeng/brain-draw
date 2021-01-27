@@ -349,5 +349,7 @@
   "duck_is_back_to_help_you": "เป็ดกลับมาช่วยคุณ",
   "help_me_upgrade_my_home": "ช่วยฉันอัปเกรดบ้านไหม",
   "pet_leaving_comeback": "ฉันต้องการฉากระดับ {level} ก่อนที่จะกลับไป",
-  "answer_draw_by_other_users": "คำตอบที่วาดโดยผู้ใช้รายอื่น"
+  "answer_draw_by_other_users": "คำตอบที่วาดโดยผู้ใช้รายอื่น",
+  "buyGroceries": "ซื้อของใช้จิปาถะ",
+  "cookAMeal": "ปรุงอาหาร"
 }

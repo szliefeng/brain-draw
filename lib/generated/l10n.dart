@@ -3544,6 +3544,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Buy daily necessities`
+  String get buyGroceries {
+    return Intl.message(
+      'Buy daily necessities',
+      name: 'buyGroceries',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cook`
+  String get cookAMeal {
+    return Intl.message(
+      'Cook',
+      name: 'cookAMeal',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

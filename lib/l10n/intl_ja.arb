@@ -349,5 +349,7 @@
   "duck_is_back_to_help_you": "アヒルが戻ってきました",
   "help_me_upgrade_my_home": "家のアップグレードを手伝ってくれませんか？",
   "pet_leaving_comeback": "戻る前にシーン{level}レベルが必要です",
-  "answers_draw_by_other_users": "他のユーザーが描いた回答"
+  "answers_draw_by_other_users": "他のユーザーが描いた回答",
+  "buyGroceries": "雑貨を買う",
+  "cookAMeal": "クック"
 }

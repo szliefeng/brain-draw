@@ -349,5 +349,7 @@
   "duck_is_back_to_help_you": "डक इज बैक टू हेल्प यू",
   "help_me_upgrade_my_home": "मुझे अपना घर अपग्रेड करने में मदद करें?",
   "pet_leaving_comeback": "मुझे वापस जाने से पहले एक दृश्य {level} स्तर की आवश्यकता है",
-  "answer_draw_by_other_users": "अन्य उपयोगकर्ताओं द्वारा तैयार किए गए उत्तर"
+  "answer_draw_by_other_users": "अन्य उपयोगकर्ताओं द्वारा तैयार किए गए उत्तर",
+  "buyGroceries": "Acquista articoli vari",
+  "cookAMeal": "cucinare"
 }
