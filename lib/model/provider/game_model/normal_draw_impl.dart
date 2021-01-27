@@ -167,7 +167,7 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
   }
 
   @override
-  bool get isAllPassCustoms => level >= gameNormalList.length - 1;
+  bool get isAllPassCustoms => level > gameNormalList.length - 1;
 
   @override
   int get gameMode => normalMode;

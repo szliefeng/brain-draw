@@ -225,5 +225,8 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
   }
 
   @override
+  bool get isAllPassCustoms => level > gameNormalList.length - 1;
+
+  @override
   int get gameMode => eraseMode;
 }

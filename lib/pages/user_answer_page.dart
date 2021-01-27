@@ -143,7 +143,7 @@ class _AnswerItem extends StatelessWidget {
                   children: [
                     Container(
                       height: 26.tws_2,
-                      padding: EdgeInsets.only(left: 30.tws_2, right: 6.tws_2),
+                      padding: EdgeInsets.only(left: 44.tws_2, right: 6.tws_2),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.all(Radius.circular(10.tws_2)),
@@ -157,7 +157,7 @@ class _AnswerItem extends StatelessWidget {
                     ),
                     Container(
                       height: 26.tws_2,
-                      width: 28.tws_2,
+                      width: 40.tws_2,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                           color: Color(0xff9ed564),
