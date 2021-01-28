@@ -61,6 +61,10 @@ class RemoteConfigModel extends ChangeNotifier {
 
   List<String> get timingLevelList => _remoteConfig.getString("timing_level_list").trim().split(",");
 
+  List<BaseGameBean> _levelList;
+
+  List<BaseGameBean> get levelList => _levelList;
+
   Timer _timer;
 
   Random _random = Random();
@@ -94,12 +98,13 @@ class RemoteConfigModel extends ChangeNotifier {
       "internal_within_rewarded_ad_offset_time": 10,
       "show_christmas_entrance": false,
       "recognition_number": 5,
-      "remote_level_order": "apple,line_swing,leaf,jail,mouth,balance_beam,traffic_light,erase_num_4,warning_sign,balloon,matches,wheel,television,shower_curtain,rain,scissors_nose_hair,line_parking,soccer_ball,tennis_racquet,coffee_cup,lightning,nose,sock,tooth,ladder,belt,skull,wristwatch,nail,sword,banana,alarm_clock,pillow,basketball,birthday_cake,spider,shovel,vase,scissors,suitcase,megaphone,tornado,stethoscope,washing_machine,hot_air_balloon,toilet_plug,bone,razor,lid,sun,campfire,eyeglasses,play_key,skirt,flashlight,light_bulb,mountain,traffic_light_old_lady,circle_archery,fish,ice_cream,microphone,mosquito,spoon,sun_flower,tooth_people,pliers,cloud,dishwasher,eraser,lightning_rob,mouse_computer,rain_ball,sun_vampire,picture_frame,key,cat,power_outlet,fire_hydrant,carrot,eye,saxophone,umbrella,penguin,hammer,water,lattice,remote_control,parachute,hot_dog,barn,sleeping_bag,lighthouse,magnifier,moon,snorkel,telescope,hook,toothpaste,cursor,safety_helmet,light_bulb_edison,banknote,scissors_parachute,snowman,hamburger,mosquito_swatter,rollerskates,syringe,submarine,keyboard,broom,flip_flops,grass,axe,mushroom,screwdriver,glove,multiple_barbershop,multiple_crow_drinks_water,hour_hand,knife,rope,mineral_water,wifi,mouth_crowd,bowtie,camel,crown,drums,finger,cello,hoop,dog,envelope,flower",
+      "remote_level_order": "apple,rope,line,leaf,mouth,banana,necklace,canoe,circle,watermelon,ladder,balance beam,cage,jail,traffic light,soccer ball,wheel,pillow,square,tooth,donut,television,shower curtain,rain,sock,shoe,nail,matches,parking line,tennis racquet,lollipop,sword,nose,popsicle,candle,belt,bandage,bench,keyboard,skull,scissors,spider,lightning,coffee cup,mug,alarm clock,balloon,basketball,birthday cake,wristwatch,shovel,vase,wine bottle,wine glass,suitcase,megaphone,tornado,stethoscope,washing machine,paint can,barn,passport,hot air balloon,toilet plug,broom,bone,dumbbell,whale,crocodile,razor,mailbox,frying pan,spoon,lid,flying saucer,purse,sun,lion,campfire,eyeglasses,play key,harp,triangle,clock,skirt,tent,flashlight,sleeping bag,light bulb,mountain,warning sign,fish,ice cream,microphone,mosquito,peanut,pliers,cloud,pond,dishwasher,power outlet,eraser,door,computer mouse,mouse,picture frame,key,cat,fire hydrant,carrot,string bean,eye,saxophone,umbrella,penguin,hammer,water,river,ocean,lattice,fence,stitches,remote control,parachute,hot dog,lighthouse,magnifier,moon,snorkel,telescope,hook,ear,leg,toothpaste,marker,pencil,cursor,axe,safety helmet,hat,helmet,banknote,snowman,hamburger,mosquito swatter,rollerskates,syringe,submarine,flip flops,grass,mushroom,screwdriver,glove,blueberry,hair dryer,hour hand,knife,mineral water,wifi,rainbow,bowtie,camel,crown,drums,finger,cello,pear,hoop,dog,envelope,flower,helicopter,onion,hockey puck,rake",
       "timing_level_list": "",
     });
 
     Provider.of<GlobalModel>(context, listen: false).logic.getIsNotQuietCartoon();
-    RandomLevelList.getInstance().firstInit();
+    generateRemoteLevelList();
+    RandomLevelList.getInstance().firstInit(this);
 
     try {
       await _remoteConfig.fetch();
@@ -138,6 +143,28 @@ class RemoteConfigModel extends ChangeNotifier {
           notifyListeners();
         }
       });
+    }
+  }
+
+  void generateRemoteLevelList() {
+    _levelList = [];
+    try {
+      var list = _remoteConfig.getString("remote_level_order").trim().split(",");
+      var origin = gameNormalList.toList();
+
+      for (var tag in list) {
+        var first = origin.firstWhere((element) => element.umentTag == tag, orElse: () => null);
+        if (first != null) {
+          _levelList.add(first);
+          origin.remove(first);
+        }
+      }
+      if (origin.isNotEmpty) {
+        _levelList.addAll(origin);
+      }
+    } catch (e) {
+      _levelList.clear();
+      _levelList = gameNormalList.toList();
     }
   }
 

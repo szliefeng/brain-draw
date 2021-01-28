@@ -30,27 +30,31 @@ class RandomLevelList {
 
   int get level => _preList.length;
 
+  RemoteConfigModel _remoteConfigModel;
+
   ///第一次进入，此时需要判断是否是已经玩过的人，如果是，则需要记录当前的关卡顺序，若不是，则置为空集合
-  Future firstInit() async {
+  Future firstInit(RemoteConfigModel model) async {
+    this._remoteConfigModel = model;
+
     var sp = await SpUtil.instance;
     var level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     var orderList = sp.getStringList(SharedPreferencesKeys.leftOrderLevelList) ?? [];
 
     //老用户第一次进入的时候， 会记录当前已通关的顺序。
     if (level > 0 && orderList.isEmpty) {
-      gameNormalList.getRange(0, level + 1).forEach((element) {
+      _remoteConfigModel.levelList.getRange(0, level + 1).forEach((element) {
         orderList.add(element.umentTag);
       });
       sp.putStringList(SharedPreferencesKeys.leftOrderLevelList, orderList);
     } else if (level == 0 && orderList.isEmpty) {
       //新用户进入,默认设置一个顺序
-      orderList.add(gameNormalList.first.umentTag);
+      orderList.add(_remoteConfigModel.levelList.first.umentTag);
     }
 
     _db = OrderListDbProvider();
     //初始化数据库
-    for (var i = 0; i < gameNormalList.length; i++) {
-      await _db.addOrder(gameNormalList[i].umentTag, level: i, order: 0);
+    for (var i = 0; i < _remoteConfigModel.levelList.length; i++) {
+      await _db.addOrder(_remoteConfigModel.levelList[i].umentTag, level: i, order: 0);
     }
 
     _preList = orderList.toList();
@@ -106,14 +110,14 @@ class RandomLevelList {
 
   BaseGameBean getGameBean(int level) {
     if (level < 3) {
-      return gameNormalList[level];
+      return _remoteConfigModel.levelList[level];
     }
 
     try {
-      return gameNormalList.firstWhere((element) => element.umentTag == _preList[level],
-          orElse: () => gameNormalList[level]);
+      return _remoteConfigModel.levelList.firstWhere((element) => element.umentTag == _preList[level],
+          orElse: () => _remoteConfigModel.levelList[level]);
     } catch (e) {
-      return gameNormalList[level];
+      return _remoteConfigModel.levelList[level];
     }
   }
 
