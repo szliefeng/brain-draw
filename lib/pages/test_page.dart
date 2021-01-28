@@ -130,7 +130,7 @@ class _TestPageState extends State<TestPage> {
                   ),
                   RaisedButton(
                     onPressed: () async {
-                      UmengLevelHelper.generateLevel(gameNormalList);
+                      UmengLevelHelper.generateRemoteLevel(gameNormalList);
                     },
                     child: Text("generateLevel"),
                   ),
@@ -353,7 +353,7 @@ class _TestPageState extends State<TestPage> {
                     child: Text('showPromptDialog'),
                   ),
                   RaisedButton(
-                    onPressed: ()=> showShareDialog(context, gameProfileBean: gameNormalList[0]),
+                    onPressed: ()=> showShareDialog(context, gameBean: gameNormalList[0]),
                     child: Text('showShareDialog'),
                   ),
                   RaisedButton(

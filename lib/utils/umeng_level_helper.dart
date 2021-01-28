@@ -2,7 +2,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'dart:developer' as developer;
 
 class UmengLevelHelper {
-  static void generateLevel(List<BaseGameBean> gameNormalList) async {
+  static void generateUserAnswer(List<BaseGameBean> gameNormalList) async {
     StringBuffer sb = StringBuffer();
 
     var set = Set.identity();
@@ -16,7 +16,23 @@ class UmengLevelHelper {
       }
     }
 
-    for(var s in set) {
+    for (var s in set) {
+      sb.write('$s,');
+    }
+    developer.log("level --> ${sb.toString()}");
+  }
+
+  static void generateRemoteLevel(List<BaseGameBean> gameNormalList) async {
+    StringBuffer sb = StringBuffer();
+
+    var set = Set.identity();
+    for (int i = 0; i < gameNormalList.length; i++) {
+      var gameBean = gameNormalList[i];
+      final umengTag = gameBean.umentTag;
+      set.add(umengTag);
+    }
+
+    for (var s in set) {
       sb.write('$s,');
     }
     developer.log("level --> ${sb.toString()}");

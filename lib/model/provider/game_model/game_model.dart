@@ -113,7 +113,14 @@ class GameModel with ChangeNotifier {
 
   void onShare(BuildContext context) {
     FeedbackUtil.click();
-    showShareDialog(context, gameProfileBean: gameProfile, umentTag: umentTag);
+    final baseBean = baseGame.baseBean;
+    var bean;
+    if (baseBean is GameMultiModeBean) {
+      bean = baseBean.list[0];
+    } else {
+      bean = baseBean;
+    }
+    showShareDialog(context, gameBean: bean, umentTag: umentTag);
   }
 
   ///返回按钮

@@ -16,14 +16,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 
-Future showShareDialog(BuildContext context, {GameProfileBean gameProfileBean, String umentTag}) async {
+Future showShareDialog(BuildContext context, {BaseGameBean gameBean, String umentTag}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return await showScaleReboundDialog(
     routeName: "dialog_share",
     context: context,
     builder: (context) => WillPopScope(
       child: _ShareDialog(
-        gameProfileBean,
+        gameBean,
         umentTag: umentTag,
       ),
       onWillPop: () async => false,
@@ -32,11 +32,11 @@ Future showShareDialog(BuildContext context, {GameProfileBean gameProfileBean, S
 }
 
 class _ShareDialog extends StatelessWidget {
-  final GameProfileBean gameProfileBean;
+  final BaseGameBean gameBean;
 
   final String umentTag;
 
-  _ShareDialog(this.gameProfileBean, {this.umentTag});
+  _ShareDialog(this.gameBean, {this.umentTag});
 
   final GlobalKey _paintKey = GlobalKey();
 
@@ -67,8 +67,8 @@ class _ShareDialog extends StatelessWidget {
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: <Widget>[
-                                  if (gameProfileBean != null)
-                                    Padding(padding: EdgeInsets.all(10.tws_1_5), child: MaterialView(gameProfileBean, false)),
+                                  if (gameBean != null)
+                                    Padding(padding: EdgeInsets.all(10.tws_1_5), child: MaterialView(gameBean, false)),
                                   Positioned(
                                     left: 14.tws_1_5,
                                     top: 12.tws_1_5,
