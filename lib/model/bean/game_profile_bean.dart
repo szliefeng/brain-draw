@@ -231,7 +231,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true, answerRectScope: RectScope(152, 83, 162, 168), userAnswer: 'jail'),
   EraseBean("erase_stone", "assets/erase/stone_normal.png", 'assets/erase/stone_mask.png'),
   EraseBean("erase_bucket", "assets/erase/bucket_normal.png", 'assets/erase/bucket_mask.png'),
-  GameProfileBean(["microphone","lollipop"],"microphone","assets/animations/microphone.flr",RectScope(30, 95, 176, 176),"assets/answers/microphone.png",Color(0xff6991EA),isScopeDetection: true),
+  GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52), userAnswer: 'circle'),
 
   GameProfileBean(["soccer ball", 'wheel',"circle"], "soccer_ball", "assets/animations/soccer_ball_normal.png", RectScope(125, 246, 176, 176), "assets/answers/soccer_ball.png", Color(0xff7B8890),isScopeDetection: true, answerRectScope: RectScope(181, 301, 72, 73)),
   GameProfileBean(["pillow", "square", "circle"], "pillow", "assets/animations/pillow.flr", RectScope(105, 130, 255, 255), "assets/answers/pillow.png", Color(0xffFFB208),isScopeDetection: true),
@@ -302,7 +302,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["warning sign","triangle"],"warning_sign","assets/animations/warning_sign_normal.png",RectScope(52, 235, 176, 176),"assets/answers/warning_sign.png",Color(0xffE94A4A),isScopeDetection: true, answerRectScope: RectScope(59, 323, 110, 94), userAnswer: 'triangle'),
   GameProfileBean(["fish",],"fish","assets/animations/fish_normal.png",RectScope(24, 170, 255, 255),"assets/answers/fish.png",Color(0xff92BDE8),isScopeDetection: true),
   GameProfileBean(["ice cream",],"ice_cream","assets/animations/ice_cream_normal.png",RectScope(137, 107, 176, 176),"assets/answers/ice_cream.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
-  GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52), userAnswer: 'circle'),
+  GameProfileBean(["microphone","lollipop"],"microphone","assets/animations/microphone.flr",RectScope(30, 95, 176, 176),"assets/answers/microphone.png",Color(0xff6991EA),isScopeDetection: true),
   GameProfileBean(["mosquito",],"mosquito","assets/animations/mosquito_normal.png",RectScope(105, 65, 255, 255),"assets/answers/mosquito.png",Color(0xffB4B4B4)),
 
   GameProfileBean(["spoon", "peanut"], "spoon", "assets/animations/spoon_normal.png", RectScope(59, 143, 176, 176), "assets/answers/spoon.png", Color(0xffffb208)),
