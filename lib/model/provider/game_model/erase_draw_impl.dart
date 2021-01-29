@@ -163,6 +163,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
 
     MainLineShowHelper.showRating(level);
     MainLineShowHelper.showLikeTip(level, gameLikeModel);
+    MainLineShowHelper.showPetLeavingTip(level, model);
 
     await endGame();
   }

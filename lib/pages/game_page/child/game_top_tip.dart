@@ -260,7 +260,7 @@ class PetLeavingTipSelector extends StatelessWidget {
         ),
         child: isShow ? _LeavingTip() : SizedBox.shrink(),
       ),
-      selector: (_, model, gameModel) => model.showUpgradeSceneTip && !gameModel.baseGame.isCorrect,
+      selector: (_, model, gameModel) => model.showUpgradeSceneTip && gameModel.baseGame.isCorrect,
     );
   }
 }
@@ -278,7 +278,7 @@ class _LeavingTip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            '帮我升级一下我家?',
+            S.of(context).help_me_upgrade_my_home,
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,

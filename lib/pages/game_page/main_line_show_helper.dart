@@ -51,7 +51,6 @@ class MainLineShowHelper {
       if (!model.isPetLeaving) {
         model.baseGame.checkPetDecorationNextUpgrade();
       }
-      showPetLeavingTip(level, model);
     });
   }
 
