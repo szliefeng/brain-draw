@@ -98,17 +98,21 @@ class RemoteConfigModel extends ChangeNotifier {
       "internal_within_rewarded_ad_offset_time": 10,
       "show_christmas_entrance": false,
       "recognition_number": 5,
-      "remote_level_order": "apple,line_swing,leaf,mouth,ladder,balance_beam,jail,erase_stone,erase_bucket,traffic_light,soccer_ball,pillow,tooth,wheel,television,shower_curtain,rain,erase_num_4,erase_glass,sock,nail,line_parking,circle_archery,tennis_racquet,banana,sword,nose,erase_leaves,erase_water,erase_thief,matches,belt,skull,scissors_nose_hair,spider,lightning,coffee_cup,alarm_clock,balloon,erase_peeping,basketball,birthday_cake,wristwatch,shovel,vase,scissors,suitcase,megaphone,tornado,stethoscope,washing_machine,hot_air_balloon,toilet_plug,bone,razor,lid,sun,campfire,eyeglasses,play_key,skirt,flashlight,light_bulb,mountain,traffic_light_old_lady,warning_sign,fish,ice_cream,microphone,mosquito,spoon,sun_flower,tooth_people,pliers,cloud,dishwasher,eraser,lightning_rob,mouse_computer,rain_ball,sun_vampire,picture_frame,key,cat,power_outlet,fire_hydrant,carrot,eye,saxophone,umbrella,penguin,hammer,water,lattice,remote_control,parachute,hot_dog,barn,sleeping_bag,lighthouse,magnifier,moon,snorkel,telescope,hook,toothpaste,cursor,safety_helmet,light_bulb_edison,banknote,scissors_parachute,snowman,hamburger,mosquito_swatter,rollerskates,syringe,submarine,keyboard,broom,flip_flops,grass,axe,mushroom,screwdriver,glove,multiple_barbershop,multiple_crow_drinks_water,hour_hand,knife,rope,mineral_water,wifi,mouth_crowd,bowtie,camel,crown,drums,finger,cello,hoop,dog,envelope,flower,helicopter,mailbox,onion,hockey_puck,rake",
+      "remote_level_order": "apple,line_swing,leaf,mouth,ladder,balance_beam,jail,erase_stone,erase_bucket,traffic_light,soccer_ball,pillow,tooth,wheel,television,shower_curtain,rain,erase_num_4,erase_glass,sock,nail,line_parking,circle_archery,safety_helmet,banana,sword,nose,erase_leaves,erase_water,erase_thief,matches,belt,skull,scissors_nose_hair,spider,lightning,coffee_cup,alarm_clock,balloon,erase_peeping,basketball,birthday_cake,wristwatch,shovel,vase,scissors,suitcase,megaphone,tornado,stethoscope,washing_machine,hot_air_balloon,toilet_plug,bone,razor,lid,sun,campfire,eyeglasses,play_key,skirt,flashlight,light_bulb,mountain,traffic_light_old_lady,warning_sign,fish,ice_cream,microphone,mosquito,spoon,sun_flower,tooth_people,pliers,cloud,dishwasher,eraser,lightning_rob,mouse_computer,rain_ball,sun_vampire,picture_frame,key,cat,power_outlet,fire_hydrant,carrot,eye,saxophone,umbrella,penguin,hammer,water,lattice,remote_control,parachute,hot_dog,barn,sleeping_bag,lighthouse,magnifier,moon,snorkel,telescope,hook,toothpaste,cursor,tennis_racquet,light_bulb_edison,banknote,scissors_parachute,snowman,hamburger,mosquito_swatter,rollerskates,syringe,submarine,keyboard,broom,flip_flops,grass,axe,mushroom,screwdriver,glove,multiple_barbershop,multiple_crow_drinks_water,hour_hand,knife,rope,mineral_water,wifi,mouth_crowd,bowtie,camel,crown,drums,finger,cello,hoop,dog,envelope,flower,helicopter,mailbox,onion,hockey_puck,rake",
       "timing_level_list": "",
     });
 
     Provider.of<GlobalModel>(context, listen: false).logic.getIsNotQuietCartoon();
     generateRemoteLevelList();
-    RandomLevelList.getInstance().firstInit(this);
+    await RandomLevelList.getInstance().firstInit(this);
 
     try {
       await _remoteConfig.fetch();
-      await _remoteConfig.activateFetched();
+      var bool = await _remoteConfig.activateFetched();
+      if (bool) {
+        generateRemoteLevelList();
+        await RandomLevelList.getInstance().firstInit(this);
+      }
     } on FetchThrottledException catch (exception) {
       debugPrint(exception.toString());
     } catch (e) {
@@ -147,6 +151,7 @@ class RemoteConfigModel extends ChangeNotifier {
   }
 
   void generateRemoteLevelList() {
+    debugPrint('generateRemoteLevelList');
     _levelList = [];
     try {
       var list = _remoteConfig.getString("remote_level_order").trim().split(",");
