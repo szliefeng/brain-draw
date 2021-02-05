@@ -381,6 +381,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "terms" : MessageLookupByLibrary.simpleMessage("ข้อกำหนดในการให้บริการ"),
     "thankYouVeryMuch" : MessageLookupByLibrary.simpleMessage("ขอบคุณมาก"),
     "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("ขอบคุณที่ช่วยฉัน!"),
+    "theChildWantsToSetOffFirecrackersAndHelpHer" : MessageLookupByLibrary.simpleMessage("เด็กอยากจุดประทัดช่วยแม่ !!! "),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("อัตราแลกเปลี่ยนของเหรียญทองคือ"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("มีคำตอบหลายคำตอบเพียงรายการเดียว"),
     "there_are" : MessageLookupByLibrary.simpleMessage("มี"),

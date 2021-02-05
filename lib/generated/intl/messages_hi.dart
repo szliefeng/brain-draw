@@ -383,6 +383,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "thankYouVeryMuch" : MessageLookupByLibrary.simpleMessage("आपका बहुत बहुत धन्यवाद"),
     "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("मुझे बचाने के लिए धन्यवाद!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("आपकी पसंद के लिए धन्यवाद, हमें आपका सुझाव मिला है"),
+    "theChildWantsToSetOffFirecrackersAndHelpHer" : MessageLookupByLibrary.simpleMessage("बच्चा पटाखे बंद करना चाहता है और उसकी मदद करना चाहता है !!! "),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("सोने के सिक्कों का रूपांतरण अनुपात"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("कई उत्तर हैं, केवल एक सूची"),
     "there_are" : MessageLookupByLibrary.simpleMessage("वहाँ हैं"),

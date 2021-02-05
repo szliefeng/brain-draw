@@ -64,7 +64,7 @@ class _ChristmasGuideDialog extends StatelessWidget {
                     right: 50.w,
                     bottom: 29.w,
                     child: Text(
-                      S.of(context).santaClausIsInTroubleHelpHim,
+                      S.of(context).theChildWantsToSetOffFirecrackersAndHelpHer,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.sp, color: Colors.black),
                     ),

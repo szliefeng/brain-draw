@@ -378,6 +378,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "thankYouVeryMuch" : MessageLookupByLibrary.simpleMessage("Cảm ơn rât nhiều"),
     "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("Cảm ơn bạn đã cứu tôi!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Cảm ơn bạn đã lựa chọn, chúng tôi đã nhận được đề xuất của bạn"),
+    "theChildWantsToSetOffFirecrackersAndHelpHer" : MessageLookupByLibrary.simpleMessage("Đứa trẻ muốn đốt pháo giúp cô !!! "),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("Tỷ lệ chuyển đổi của tiền vàng là"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("Có nhiều câu trả lời, chỉ liệt kê một câu"),
     "there_are" : MessageLookupByLibrary.simpleMessage("có"),

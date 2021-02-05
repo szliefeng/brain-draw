@@ -387,6 +387,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "thankYouVeryMuch" : MessageLookupByLibrary.simpleMessage("Thank you very much"),
     "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("Thank you for saving me!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("Thank you for your choice, we have received your suggestion"),
+    "theChildWantsToSetOffFirecrackersAndHelpHer" : MessageLookupByLibrary.simpleMessage("The child wants to set off firecrackers and help her!!! "),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("The conversion ratio of gold coins is"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("There are multiple answers, list only one"),
     "there_are" : MessageLookupByLibrary.simpleMessage("there are"),

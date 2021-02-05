@@ -3564,6 +3564,16 @@ class S {
       args: [],
     );
   }
+
+  /// `The child wants to set off firecrackers and help her!!! `
+  String get theChildWantsToSetOffFirecrackersAndHelpHer {
+    return Intl.message(
+      'The child wants to set off firecrackers and help her!!! ',
+      name: 'theChildWantsToSetOffFirecrackersAndHelpHer',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

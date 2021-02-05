@@ -387,6 +387,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "thankYouVeryMuch" : MessageLookupByLibrary.simpleMessage("非常感谢你"),
     "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("谢谢你救了我！"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("感谢您的选择，我们已收到了您的建议"),
+    "theChildWantsToSetOffFirecrackersAndHelpHer" : MessageLookupByLibrary.simpleMessage("孩子想放鞭炮，帮助她!!! "),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("金币的兑换率为"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("有多个答案，仅列出一个"),
     "there_are" : MessageLookupByLibrary.simpleMessage("还需要"),

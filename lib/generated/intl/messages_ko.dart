@@ -387,6 +387,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "thankYouVeryMuch" : MessageLookupByLibrary.simpleMessage("감사합니다"),
     "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("구 해주셔서 감사합니다!"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("선택해 주셔서 감사합니다. 제안을 받았습니다."),
+    "theChildWantsToSetOffFirecrackersAndHelpHer" : MessageLookupByLibrary.simpleMessage("아이가 폭죽을 터 뜨리고 도와주고 싶어요 !!! "),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("금화의 전환율은"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("여러 답변이 있습니다. 하나만 나열하세요."),
     "there_are" : MessageLookupByLibrary.simpleMessage("있다"),

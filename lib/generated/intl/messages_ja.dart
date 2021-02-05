@@ -387,6 +387,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "thankYouVeryMuch" : MessageLookupByLibrary.simpleMessage("どうもありがとうございました"),
     "thank_you_for_saving_me" : MessageLookupByLibrary.simpleMessage("私を救ってくれてありがとう！"),
     "thanksAdvice" : MessageLookupByLibrary.simpleMessage("あなたの選択をありがとう、私たちはあなたの提案を受け取りました"),
+    "theChildWantsToSetOffFirecrackersAndHelpHer" : MessageLookupByLibrary.simpleMessage("子供は爆竹を鳴らして彼女を助けたいと思っています!!! "),
     "the_conversion" : MessageLookupByLibrary.simpleMessage("金貨の換算率は"),
     "thereAreMultipleAnswersListOnlyOne" : MessageLookupByLibrary.simpleMessage("複数の回答があり、1つだけリストしてください"),
     "there_are" : MessageLookupByLibrary.simpleMessage("there are"),
