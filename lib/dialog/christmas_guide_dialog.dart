@@ -7,6 +7,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/provider/story_db_provider.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/utils/story_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
@@ -19,7 +20,7 @@ import '../r.dart';
 Future showChristmasGuideDialog(BuildContext context) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return await showScaleReboundDialog(
-    routeName: "dialog_christmas_guide",
+    routeName: "dialog_spring_guide",
     context: context,
     builder: (context) => WillPopScope(
       child: _ChristmasGuideDialog(),
@@ -50,7 +51,7 @@ class _ChristmasGuideDialog extends StatelessWidget {
                       splashColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () {
-                        umengEvent(name: 'click_christmas_guide_close');
+                        umengEvent(name: 'click_spring_guide_close');
                         Navigator.of(context).pop();
                       },
                       child: Padding(
@@ -77,18 +78,41 @@ class _ChristmasGuideDialog extends StatelessWidget {
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
               onTap: () async {
+                umengEvent(name: 'click_spring_guide_start');
+                Navigator.of(context).pop();
+
                 var provider = StoryDbProvider();
                 var storyList = await provider.queryStoryList();
-                var selectLevel = gameStoryList.indexWhere((element) => element.title == springName);
 
-                var firstWhere = storyList?.firstWhere((element) => element.title == gameStoryList[selectLevel].title,
+                var selectLevel = gameStoryList.indexWhere((element) => element.title == springName);
+                var storyBean = gameStoryList[selectLevel];
+
+                var firstWhere = storyList?.firstWhere((element) => element.title == storyBean.title,
                     orElse: () => null);
 
                 if (firstWhere == null || firstWhere.schedule == 0) {
-                  var text = await TranslationHelper.translationTitle(context, gameStoryList[selectLevel].startTitle);
+                  var text = await TranslationHelper.translationTitle(context, storyBean.startTitle);
                   showTransitionAnim(context, [text], () {
                     PageConfig.instance.startGamePage(context, selectLevel: selectLevel, gameMode: storyMode);
                   });
+                } else if (firstWhere.schedule >= storyBean.profileList.length) {
+                  //表示当前已完成所有关卡
+                  if (storyBean.isStoryOver) {
+                    if (storyBean.endImages == null) {
+                      PageConfig.instance.startStoryEndPage(context, selectLevel, page: 2, replace: false);
+                    } else {
+                      //故事已完结,判断是否看过结尾
+                      final isFinish = await StoryHelper.isFinishAllStory(storyBean.title);
+                      if (isFinish) {
+                        PageConfig.instance.startStoryEndPage(context, selectLevel, page: 4, replace: false);
+                      } else {
+                        PageConfig.instance.startStoryEndPage(context, selectLevel, page: 3, replace: false);
+                      }
+                    }
+                  } else {
+                    //故事未完结，有续集
+                    PageConfig.instance.startStoryEndPage(context, selectLevel, page: 2, replace: false);
+                  }
                 } else {
                   PageConfig.instance.startGamePage(context, selectLevel: selectLevel, gameMode: storyMode);
                 }

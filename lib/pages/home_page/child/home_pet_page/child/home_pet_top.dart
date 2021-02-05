@@ -148,12 +148,13 @@ class _Spring extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector<RemoteConfigModel, bool>(
       builder: (_, isShow, child) => Visibility(
-        visible: true,
+        visible: isShow,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             ClickScaleWidget(
               onTap: () async {
+                umengEvent(name: 'click_home_spring');
                 var provider = StoryDbProvider();
                 var storyList = await provider.queryStoryList();
 

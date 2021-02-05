@@ -121,11 +121,11 @@ class HomeLogic {
 
   Future<bool> showSpring() async{
     var spUtil = await SpUtil.instance;
-    var isShow = spUtil.getBool(SharedPreferencesKeys.isShowChristmas) ?? false;
+    var isShow = spUtil.getBool(SharedPreferencesKeys.isShowSpring) ?? false;
     if(!isShow && Provider.of<RemoteConfigModel>(_model.context, listen: false).showSpringEntrance) {
       umengEvent(name: 'home_show_spring_guide');
       await showChristmasGuideDialog(_model.context);
-      spUtil.putBool(SharedPreferencesKeys.isShowChristmas, true);
+      spUtil.putBool(SharedPreferencesKeys.isShowSpring, true);
       return true;
     }
     return false;
