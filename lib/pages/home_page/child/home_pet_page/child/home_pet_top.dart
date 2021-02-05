@@ -46,7 +46,7 @@ class HomePetTop extends StatelessWidget {
           ),
           Positioned(
             right: 0,
-            top: 57.w + MediaQuery.of(context).padding.top,
+            top: 51.w + MediaQuery.of(context).padding.top,
             child: HomePetSlideAnim(
               tween: Tween<Offset>(begin: Offset.zero, end: Offset(1, 0)),
               child: Row(
@@ -56,7 +56,7 @@ class HomePetTop extends StatelessWidget {
                   SizedBox(width: 11.5.w),
                   _Pen(),
                   SizedBox(width: 11.5.w),
-                  _Christmas(),
+                  _Spring(),
                   _PetChallenge(),
                   _SignIn(),
                   SizedBox(width: 11.5.w),
@@ -143,12 +143,12 @@ class _PetTask extends StatelessWidget {
 }
 
 
-class _Christmas extends StatelessWidget {
+class _Spring extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<RemoteConfigModel, bool>(
       builder: (_, isShow, child) => Visibility(
-        visible: isShow,
+        visible: true,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -157,7 +157,7 @@ class _Christmas extends StatelessWidget {
                 var provider = StoryDbProvider();
                 var storyList = await provider.queryStoryList();
 
-                var selectLevel = gameStoryList.indexWhere((element) => element.title == christmasName);
+                var selectLevel = gameStoryList.indexWhere((element) => element.title == springName);
                 var storyBean = gameStoryList[selectLevel];
 
                 var firstWhere = storyList?.firstWhere((element) => element.title == storyBean.title,
@@ -191,15 +191,15 @@ class _Christmas extends StatelessWidget {
                 }
               },
               scale: 0.9,
-              width: 38.w,
-              height: 37.w,
-              child: ShadowImage(image: R.assetsImagesIcHomeChristmas),
+              width: 48.w,
+              height: 49.w,
+              child: ShadowImage(image: R.assetsImagesIcHomeSpring),
             ),
             SizedBox(width: 11.5.w),
           ],
         ),
       ),
-      selector: (_, model) => model.showChristmasEntrance,
+      selector: (_, model) => model.showSpringEntrance,
     );
   }
 }

@@ -138,9 +138,20 @@ class GameStoryBean{
   GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver, this.progressImage, this.endImages});
 }
 
-const String christmasName = 'christmas';
+const String springName = 'Spring';
 
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
+  GameStoryBean(
+      title: 'the_christmas_festival', startTitle: 'christmas_start', endTitle: 'christmas_end', isStoryOver: true, progressImage: 'assets/images/game_top_bar_christmas_progress.png',
+      profileList: [
+        GameProfileBean(["hat", 'triangle', 'pear'],"christmas_hat","assets/story/christmas_hat_normal.png",RectScope(85, 33, 176, 176),"assets/story/christmas_hat.png",Color(0xffE05555), tfResultCount: 8),
+        GameProfileBean(["sled", 'mouth', 'seesaw'],"christmas_sled","assets/story/christmas_sled_normal.png",RectScope(64, 163, 255, 255),"assets/story/christmas_sled.png",Color(0xffC69E84), tfResultCount: 10),
+        GameProfileBean(["gift bag", 'potato', 'alarm clock', 'pear'],"christmas_gift_bag","assets/story/christmas_gift_bag_normal.png",RectScope(53, 100, 255, 255),"assets/story/christmas_gift_bag.png",Color(0xff647F8C)),
+        GameProfileBean(["chimney", 'door', 'square'],"christmas_chimney","assets/story/christmas_chimney_normal.png",RectScope(131, 115, 176, 176),"assets/story/christmas_chimney.png",Color(0xff54637A)),
+        GameProfileBean(["sock", "shoe"],"christmas_socks","assets/story/christmas_socks_normal.png",RectScope(45, 182, 176, 176),"assets/story/christmas_socks.png",Color(0xffDA4342)),
+      ]
+  ),
+
   GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_princess_progress.png',
       endImages: ["assets/story/princess_end_1.png", "assets/story/princess_end_2.png", "assets/story/princess_end_3.png"],
       profileList: [
@@ -208,17 +219,17 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
       GameProfileBean(["alarm clock"],"castle_alarm_clock","assets/story/castle_alarm_clock_normal.png",RectScope(178, 171, 180, 180),"assets/story/castle_alarm_clock.png",Color(0xffE0544F)),
     ]
   ),
-
+  
   GameStoryBean(
-      title: christmasName, startTitle: 'christmas_start', endTitle: 'christmas_end', isStoryOver: true, progressImage: 'assets/images/game_top_bar_christmas_progress.png',
-      profileList: [
-        GameProfileBean(["hat", 'triangle', 'pear'],"christmas_hat","assets/story/christmas_hat_normal.png",RectScope(85, 33, 176, 176),"assets/story/christmas_hat.png",Color(0xffE05555), tfResultCount: 8),
-        GameProfileBean(["sled", 'mouth', 'seesaw'],"christmas_sled","assets/story/christmas_sled_normal.png",RectScope(64, 163, 255, 255),"assets/story/christmas_sled.png",Color(0xffC69E84), tfResultCount: 10),
-        GameProfileBean(["gift bag", 'potato', 'alarm clock', 'pear'],"christmas_gift_bag","assets/story/christmas_gift_bag_normal.png",RectScope(53, 100, 255, 255),"assets/story/christmas_gift_bag.png",Color(0xff647F8C)),
-        GameProfileBean(["chimney", 'door', 'square'],"christmas_chimney","assets/story/christmas_chimney_normal.png",RectScope(131, 115, 176, 176),"assets/story/christmas_chimney.png",Color(0xff54637A)),
-        GameProfileBean(["sock", "shoe"],"christmas_socks","assets/story/christmas_socks_normal.png",RectScope(45, 182, 176, 176),"assets/story/christmas_socks.png",Color(0xffDA4342)),
-      ]
-  ),
+    title: springName, startTitle: 'spring_start', endTitle: 'spring_end', isStoryOver: true, progressImage: 'assets/images/game_top_bar_spring_progress.png',
+    profileList: [
+      GameProfileBean(["matches", "popsicle", "lollipop", 'candle'], "spring_matches", "assets/story/spring_matches_normal.png", RectScope(116, 215, 176, 176), "assets/story/spring_matches.png", Color(0xffFC7373), answerRectScope: RectScope(190, 325, 28, 18)),
+      GameProfileBean(["brush", 'paintbrush', 'pencil', 'golf club'], "spring_brush", "assets/story/spring_brush_normal.png", RectScope(7, 164, 176, 176), "assets/story/spring_brush.png", Color(0xffC28D5B), answerRectScope: RectScope(81, 206, 14, 62), userAnswer: 'paintbrush'),
+      GameProfileBean(["ladder"], "spring_ladder", "assets/story/spring_ladder_normal.png", RectScope(53, 99, 255, 255), "assets/story/spring_ladder.png", Color(0xffA17147), answerRectScope: RectScope(139, 107, 83, 227)),
+      GameProfileBean(["red envelope", 'paint can', 'cup'], "spring_red_envelope", "assets/story/spring_red_envelope_normal.png", RectScope(107, 162, 176, 176), "assets/story/spring_red_envelope.png", Color(0xffFC5E4F), answerRectScope: RectScope(184, 227, 22, 26), userAnswer: 'cup'),
+      GameProfileBean(["power outlet"], "spring_power_outlet", "assets/story/spring_power_outlet_normal.png", RectScope(56, 80, 176, 176), "assets/story/spring_power_outlet.png", Color(0xffE5F1FF), rangeTextColor: Colors.black, answerRectScope: RectScope(119, 152, 50, 34)),
+    ]
+  )
 ]);
 
 final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<BaseGameBean>([

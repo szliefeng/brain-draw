@@ -147,7 +147,7 @@ class GameLevelTitleModel extends ChangeNotifier {
       if (countTimer == 0) {
         hideLevelTitle = true;
         countTimer = null;
-        _hideLevelTitleTimer?.cancel();
+        timer?.cancel();
         notifyListeners();
       }
     });
@@ -205,9 +205,9 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   @override
   void dispose() {
-    super.dispose();
     _petTipTimer?.cancel();
     _hideLevelTitleTimer?.cancel();
     _upgradeSceneTipTimer?.cancel();
+    super.dispose();
   }
 }

@@ -79,7 +79,7 @@ class _ChristmasGuideDialog extends StatelessWidget {
               onTap: () async {
                 var provider = StoryDbProvider();
                 var storyList = await provider.queryStoryList();
-                var selectLevel = gameStoryList.indexWhere((element) => element.title == christmasName);
+                var selectLevel = gameStoryList.indexWhere((element) => element.title == springName);
 
                 var firstWhere = storyList?.firstWhere((element) => element.title == gameStoryList[selectLevel].title,
                     orElse: () => null);

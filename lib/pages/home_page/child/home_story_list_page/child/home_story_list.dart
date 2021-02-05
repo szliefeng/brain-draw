@@ -96,7 +96,7 @@ class StoryItem extends StatelessWidget {
     final model = Provider.of<StoryListModel>(context, listen: false);
     final lockModel = Provider.of<LockModeModel>(context, listen: false);
 
-    if (gameStoryList[index].title == christmasName) return SizedBox.shrink();
+    if (gameStoryList[index].title == springName) return SizedBox.shrink();
 
     return Padding(
       padding: EdgeInsets.only(top: 25.tws_1_5, bottom: 25.tws_1_5),

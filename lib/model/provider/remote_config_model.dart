@@ -54,8 +54,7 @@ class RemoteConfigModel extends ChangeNotifier {
   //激励里面的内推 间隔时间
   int get internalWithinRewardedAdOffsetTime => _remoteConfig.getInt("internal_within_rewarded_ad_offset_time");
 
-  //是否显示圣诞关卡的入口
-  bool get showChristmasEntrance => _remoteConfig.getBool('show_christmas_entrance');
+  bool get showSpringEntrance => _remoteConfig.getBool('show_spring_entrance');
 
   int get recognitionNumber => _remoteConfig.getInt('recognition_number');
 
@@ -96,10 +95,10 @@ class RemoteConfigModel extends ChangeNotifier {
       "time_later_hide_level_title": 8,
       "pet_egg_broken_go_see_type": 1,
       "internal_within_rewarded_ad_offset_time": 10,
-      "show_christmas_entrance": false,
       "recognition_number": 5,
       "remote_level_order": "apple,line_swing,leaf,mouth,ladder,balance_beam,jail,erase_stone,erase_bucket,traffic_light,soccer_ball,pillow,tooth,wheel,television,shower_curtain,rain,erase_num_4,erase_glass,sock,nail,line_parking,circle_archery,safety_helmet,banana,sword,nose,erase_leaves,erase_water,erase_thief,matches,belt,skull,scissors_nose_hair,spider,lightning,coffee_cup,alarm_clock,balloon,erase_peeping,basketball,birthday_cake,wristwatch,shovel,vase,scissors,suitcase,megaphone,tornado,stethoscope,washing_machine,hot_air_balloon,toilet_plug,bone,razor,lid,sun,campfire,eyeglasses,play_key,skirt,flashlight,light_bulb,mountain,traffic_light_old_lady,warning_sign,fish,ice_cream,microphone,mosquito,spoon,sun_flower,tooth_people,pliers,cloud,dishwasher,eraser,lightning_rob,mouse_computer,rain_ball,sun_vampire,picture_frame,key,cat,power_outlet,fire_hydrant,carrot,eye,saxophone,umbrella,penguin,hammer,water,lattice,remote_control,parachute,hot_dog,barn,sleeping_bag,lighthouse,magnifier,moon,snorkel,telescope,hook,toothpaste,cursor,tennis_racquet,light_bulb_edison,banknote,scissors_parachute,snowman,hamburger,mosquito_swatter,rollerskates,syringe,submarine,keyboard,broom,flip_flops,grass,axe,mushroom,screwdriver,glove,multiple_barbershop,multiple_crow_drinks_water,hour_hand,knife,rope,mineral_water,wifi,mouth_crowd,bowtie,camel,crown,drums,finger,cello,hoop,dog,envelope,flower,helicopter,mailbox,onion,hockey_puck,rake",
       "timing_level_list": "",
+      "show_spring_entrance": false,
     });
 
     Provider.of<GlobalModel>(context, listen: false).logic.getIsNotQuietCartoon();

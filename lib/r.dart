@@ -87,6 +87,8 @@ class R {
   static final String assetsImagesUpgradeNoCoinDialogBg = 'assets/images/upgrade_no_coin_dialog_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/brush_3.png)
   static final String assetsImagesBrush3 = 'assets/images/brush_3.png';
+  /// ![](http://127.0.0.1:1060/assets/images/game_top_bar_spring_progress.png)
+  static final String assetsImagesGameTopBarSpringProgress = 'assets/images/game_top_bar_spring_progress.png';
   /// ![](http://127.0.0.1:1060/assets/images/sign_in_7_day_signin_bg.png)
   static final String assetsImagesSignIn7DaySigninBg = 'assets/images/sign_in_7_day_signin_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/level_list_mark.png)
@@ -359,6 +361,8 @@ class R {
   static final String assetsImagesIcCoinNormalBg = 'assets/images/ic_coin_normal_bg.png';
   /// ![](http://127.0.0.1:1060/assets/images/user_answer_tip_bg.png)
   static final String assetsImagesUserAnswerTipBg = 'assets/images/user_answer_tip_bg.png';
+  /// ![](http://127.0.0.1:1060/assets/images/ic_home_spring.png)
+  static final String assetsImagesIcHomeSpring = 'assets/images/ic_home_spring.png';
   /// ![](http://127.0.0.1:1060/assets/images/reward_label_light.png)
   static final String assetsImagesRewardLabelLight = 'assets/images/reward_label_light.png';
   /// ![](http://127.0.0.1:1060/assets/images/ic_clothes_full_level_bg.png)

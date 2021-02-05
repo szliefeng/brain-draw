@@ -107,7 +107,7 @@ class HomeLogic {
 
     // if (await showHomeTutorial()) return;
 
-    if (await showChristmas()) return;
+    if (await showSpring()) return;
 
     if (await checkSignInToday()) await PageConfig.instance.startSignInPage(_model.context);
 
@@ -119,11 +119,11 @@ class HomeLogic {
     _model.homePetModel.logic.showPetWelcome();
   }
 
-  Future<bool> showChristmas() async{
+  Future<bool> showSpring() async{
     var spUtil = await SpUtil.instance;
     var isShow = spUtil.getBool(SharedPreferencesKeys.isShowChristmas) ?? false;
-    if(!isShow && Provider.of<RemoteConfigModel>(_model.context, listen: false).showChristmasEntrance) {
-      umengEvent(name: 'home_show_christmas_guide');
+    if(!isShow && Provider.of<RemoteConfigModel>(_model.context, listen: false).showSpringEntrance) {
+      umengEvent(name: 'home_show_spring_guide');
       await showChristmasGuideDialog(_model.context);
       spUtil.putBool(SharedPreferencesKeys.isShowChristmas, true);
       return true;
