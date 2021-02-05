@@ -121,7 +121,7 @@ class NotificationConfig {
       name: S.of(context).rescue_princess,
       onTapNotification: (ctx, index) async {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context, index: 0);
+          PageConfig.instance.popToHomeMainLineStory(context, index: 1);
         } else if (index == 1) {
           onNext?.call();
         }
@@ -139,7 +139,7 @@ class NotificationConfig {
       name: S.of(context).help_litter_sister,
       onTapNotification: (ctx, index) async {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context, index: 1);
+          PageConfig.instance.popToHomeMainLineStory(context, index: 2);
         } else if (index == 1) {
           onNext?.call();
         }
@@ -157,7 +157,7 @@ class NotificationConfig {
       name: S.of(context).survivalonadesertedisland,
       onTapNotification: (ctx, index) async {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context, index: 2);
+          PageConfig.instance.popToHomeMainLineStory(context, index: 3);
         } else if (index == 1) {
           onNext?.call();
         }
@@ -175,7 +175,7 @@ class NotificationConfig {
       name: S.of(context).person_life,
       onTapNotification: (ctx, index) async {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context, index: 3);
+          PageConfig.instance.popToHomeMainLineStory(context, index: 4);
         } else if (index == 1) {
           onNext?.call();
         }
@@ -193,7 +193,7 @@ class NotificationConfig {
       name: S.of(context).escape_from_the_castle,
       onTapNotification: (ctx, index) async {
         if (index == 0) {
-          PageConfig.instance.popToHomeMainLineStory(context, index: 4);
+          PageConfig.instance.popToHomeMainLineStory(context, index: 5);
         } else if (index == 1) {
           onNext?.call();
         }
