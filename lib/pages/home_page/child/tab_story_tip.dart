@@ -45,7 +45,7 @@ class _TabStoryTip extends StatelessWidget {
             ),
             textAlign: TextAlign.center,
           ),
-          selector: (_, model) => model.lockModeMap[gameStoryList[0].title].level,
+          selector: (_, model) => model.lockModeMap['rescue_princess'].level,
         ),
       ),
       alignment: Alignment(0, 1.5),

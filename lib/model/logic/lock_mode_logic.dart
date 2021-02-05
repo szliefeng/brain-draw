@@ -15,19 +15,19 @@ class LockModeLogic {
 
   void initLockModeMap() {
     var _list = [
-      LockModeBean(key: 'remind_' + gameStoryList[0].title, level: 5, showNotification: (onNext) => NotificationConfig.instance.showRemindRescuePrincess(_model.context)),
-      LockModeBean(key: gameStoryList[0].title, level: 9, showNotification: (onNext) => NotificationConfig.instance.showUnlockRescuePrincess(_model.context,onNext: onNext)),
-      LockModeBean(key: 'remind_' + gameStoryList[1].title, level: 11, showNotification: (onNext) => NotificationConfig.instance.showRemindHelpLitterSister(_model.context)),
-      LockModeBean(key: gameStoryList[1].title, level: 16, showNotification: (onNext) => NotificationConfig.instance.showUnlockHelpLitterSister(_model.context,onNext: onNext)),
-      LockModeBean(key: 'remind_' + gameStoryList[2].title, level: 21, showNotification: (onNext) => NotificationConfig.instance.showRemindDesertedIsland(_model.context)),
-      LockModeBean(key: gameStoryList[2].title, level: 26, showNotification: (onNext) => NotificationConfig.instance.showUnlockDesertedIsland(_model.context,onNext: onNext)),
-      LockModeBean(key: 'remind_' + gameStoryList[3].title, level: 31, showNotification: (onNext) => NotificationConfig.instance.showRemindPersonLife(_model.context)),
-      LockModeBean(key: gameStoryList[3].title, level: 36, showNotification: (onNext) => NotificationConfig.instance.showUnlockPersonLife(_model.context,onNext: onNext)),
-      LockModeBean(key: 'remind_' + gameStoryList[4].title, level: 41, showNotification: (onNext) => NotificationConfig.instance.showRemindEscapeFromTheCastle(_model.context)),
-      LockModeBean(key: gameStoryList[4].title, level: 46, showNotification: (onNext) => NotificationConfig.instance.showUnlockEscapeFromTheCastle(_model.context,onNext: onNext)),
+      LockModeBean(key: 'the_christmas_festival', level: 0, status: true),
+      LockModeBean(key: 'remind_' + 'rescue_princess', level: 5, showNotification: (onNext) => NotificationConfig.instance.showRemindRescuePrincess(_model.context)),
+      LockModeBean(key: 'rescue_princess', level: 9, showNotification: (onNext) => NotificationConfig.instance.showUnlockRescuePrincess(_model.context,onNext: onNext)),
+      LockModeBean(key: 'remind_' + 'help_little_sister', level: 11, showNotification: (onNext) => NotificationConfig.instance.showRemindHelpLitterSister(_model.context)),
+      LockModeBean(key: 'help_little_sister', level: 16, showNotification: (onNext) => NotificationConfig.instance.showUnlockHelpLitterSister(_model.context,onNext: onNext)),
+      LockModeBean(key: 'remind_' + 'survival_on_a_Deserted_Island', level: 21, showNotification: (onNext) => NotificationConfig.instance.showRemindDesertedIsland(_model.context)),
+      LockModeBean(key: 'survival_on_a_Deserted_Island', level: 26, showNotification: (onNext) => NotificationConfig.instance.showUnlockDesertedIsland(_model.context,onNext: onNext)),
+      LockModeBean(key: 'remind_' + 'person_life', level: 31, showNotification: (onNext) => NotificationConfig.instance.showRemindPersonLife(_model.context)),
+      LockModeBean(key: 'person_life', level: 36, showNotification: (onNext) => NotificationConfig.instance.showUnlockPersonLife(_model.context,onNext: onNext)),
+      LockModeBean(key: 'remind_' + 'escape_from_the_castle', level: 41, showNotification: (onNext) => NotificationConfig.instance.showRemindEscapeFromTheCastle(_model.context)),
+      LockModeBean(key: 'escape_from_the_castle', level: 46, showNotification: (onNext) => NotificationConfig.instance.showUnlockEscapeFromTheCastle(_model.context,onNext: onNext)),
       LockModeBean(key: 'remind_' + LOCK_DETECTIVE, level: 51, showNotification: (onNext) => NotificationConfig.instance.showRemindDetective(_model.context)),
       LockModeBean(key: LOCK_DETECTIVE, level: 56, showNotification: (onNext) => NotificationConfig.instance.showUnlockDetective(_model.context,onNext: onNext)),
-      LockModeBean(key: gameStoryList[5].title, level: 12, showNotification: (onNext){}),
     ];
 
     _model.lockModeMap = {};

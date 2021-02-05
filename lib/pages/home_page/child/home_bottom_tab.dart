@@ -33,7 +33,7 @@ class HomeBottomTab extends StatelessWidget {
                     _FirstTab(),
                     _TabMainLine(),
                     _TabLockStatus(
-                      lockKey: gameStoryList[0].title,
+                      lockKey: 'rescue_princess',
                       child: _TabStory(),
                       onLockTap: () => Provider.of<HomeModel>(context, listen: false).logic.onLockStory(),
                     ),

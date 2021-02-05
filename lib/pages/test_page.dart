@@ -122,14 +122,6 @@ class _TestPageState extends State<TestPage> {
                   ),
                   RaisedButton(
                     onPressed: () async {
-                      showStoryEndAnim(context, gameStoryList[0].endImages, () {
-                        debugPrint('完成');
-                      });
-                    },
-                    child: Text("showStoryEndAnim"),
-                  ),
-                  RaisedButton(
-                    onPressed: () async {
                       UmengLevelHelper.generateRemoteLevel(gameNormalList);
                     },
                     child: Text("generateLevel"),
