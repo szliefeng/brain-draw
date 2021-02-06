@@ -36,7 +36,7 @@ class EraseIdentifyModel with ChangeNotifier {
     var ratio = await _getRatio(_gameModel.eraseBean.originPixes, drawPixes);
     debugPrint('ratio --> $ratio');
 
-    return ratio.item1 > 0.8 && ratio.item2 < 0.3;
+    return ratio.item1 > 0.7 && ratio.item2 < 0.3;
   }
 
   ///获取画的图片

@@ -79,7 +79,6 @@ class _ChristmasGuideDialog extends StatelessWidget {
               highlightColor: Colors.transparent,
               onTap: () async {
                 umengEvent(name: 'click_spring_guide_start');
-                Navigator.of(context).pop();
 
                 var provider = StoryDbProvider();
                 var storyList = await provider.queryStoryList();
