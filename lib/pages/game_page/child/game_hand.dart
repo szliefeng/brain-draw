@@ -2,15 +2,17 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/widgets/delay_show_box.dart';
-import 'package:bestBrain/widgets/hand_tip_widget.dart';
+import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/model/provider/game_model/paint_board_model.dart';
 
 class GameHand extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<GameModel, bool>(
-      selector: (context, model) => model.customsPass < 3 && model.gameMode == normalMode && !model.baseGame.isCorrect && !model.baseDrawGame().paintBoardModel.isPainting && !model.baseGame.gameHelpModel.isShowTutorial,
+    return Selector2<GameModel, PaintBoardModel, bool>(
+      selector: (context, model, painModel) => model.customsPass < 3 && model.gameMode == normalMode && !model.baseGame.isCorrect && !painModel.isPainting && !model.baseGame.gameHelpModel.isShowTutorial,
       builder: (context, isShow, child) => SafeArea(child: _GameHandTip(isShow: isShow)),
     );
   }
@@ -24,7 +26,8 @@ class _GameHandTip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final alignment =_getAlignment(context.select<GameModel, int>((value) => value.customsPass));
+    var pass = context.select<GameModel, int>((value) => value.customsPass);
+    final alignment =_getAlignment(pass);
 
     return IgnorePointer(
       child: Visibility(
@@ -34,9 +37,22 @@ class _GameHandTip extends StatelessWidget {
             aspectRatio: GameHelper.materialWidth / GameHelper.materialHeight,
             child: Container(
               alignment: alignment,
-              child: DelayShowBox(
-                child: HandTipWidget(),
-                delay: Duration(milliseconds: 300),
+              child: Transform.translate(
+                offset: pass == 1 ? Offset(32.w, 0.0) : Offset.zero,
+                child: DelayShowBox(
+                  child: Container(
+                    width: pass == 1 ? 300.w : 200.w,
+                    height: pass == 1 ? 300.w : 200.w,
+                    child: FlareActor(
+                      getAnim(pass),
+                      fit: BoxFit.contain,
+                      alignment: Alignment.center,
+                      animation: pass == 1 ? "1" : "Painting path",
+                      antialias: false,
+                    ),
+                  ),
+                  delay: Duration(milliseconds: 300),
+                ),
               ),
             ),
           ),
@@ -48,13 +64,25 @@ class _GameHandTip extends StatelessWidget {
   Alignment _getAlignment(int pass) {
     var alignment = Alignment.center;
     if (pass == 0) {
-        alignment = Alignment(0.8, -0.09);
+        alignment = Alignment(0.8, -0.5);
     } else if (pass == 1) {
-      alignment = Alignment(0.8, -0.05);
+      alignment = Alignment(1.0, -0.4);
     } else if (pass == 2) {
-      alignment = Alignment(0.55, 0.15);
+      alignment = Alignment(0.05, 0.15);
     }
     return alignment;
+  }
+
+  String getAnim(int pass){
+    var path = "";
+    if (pass == 0) {
+      path = "assets/animations/Painting_path.flr";
+    } else if (pass == 1) {
+      path = "assets/animations/line_path.flr";
+    } else if (pass == 2) {
+      path = "assets/animations/leaf_path.flr";
+    }
+    return path;
   }
 
 }

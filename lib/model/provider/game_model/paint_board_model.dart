@@ -171,6 +171,8 @@ class PaintBoardModel with ChangeNotifier {
   void _cancel() {
     if (_device == null) return;
 
+    isPainting = false;
+
     ui.PictureRecorder recorder = ui.PictureRecorder();
     Canvas canvas = Canvas(recorder);
 
@@ -384,7 +386,6 @@ class PaintBoardModel with ChangeNotifier {
   set lock(bool b) {
     if (b) {
       _device = null;
-      isPainting = false;
     }
     _lock = b;
     notifyListeners();
