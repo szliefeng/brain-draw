@@ -76,7 +76,7 @@ class RemoteConfigModel extends ChangeNotifier {
 
     _remoteConfig = await RemoteConfig.instance;
 
-    _remoteConfig.setConfigSettings(RemoteConfigSettings(debugMode: inProduction ? false : true));
+    _remoteConfig.setConfigSettings(RemoteConfigSettings());
     _remoteConfig.setDefaults(<String, dynamic>{
       //指定关卡,右上角
       "specified_level": "10,20,30,40,50,60,70,80,90",

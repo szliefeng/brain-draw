@@ -2,15 +2,11 @@ import 'dart:async';
 
 import 'package:bestBrain/config/page_config.dart';
 import 'package:bestBrain/generated/l10n.dart';
-import 'package:bestBrain/model/db/data_db_manager.dart';
-import 'package:bestBrain/model/db/user_db_manager.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
-import 'package:bestBrain/utils/firebase_message_helper.dart';
-import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
@@ -38,9 +34,6 @@ class _SplashPageState extends State<SplashPage> {
     super.initState();
     umengEvent(name: "splash_init");
     AdjustHelper.initAdJust();
-
-    ///初始化firebase通知
-    FirebaseMessageHelper.instance;
 
     _timer = Timer(const Duration(milliseconds: 2500), () async {
       await _recordUserSplash();
