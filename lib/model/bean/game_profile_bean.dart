@@ -12,15 +12,30 @@ class BaseGameBean {
 class EraseBean extends BaseGameBean {
   final String umentTag;
 
+  /// 背景层  图片或动效文件  不能擦
+  ///
+  /// 图片  设置normal   正确后通过replace替换名字
+  ///   过关前：xxx_normal.png
+  ///   过关后：xxx_correct.png
+  ///
+  /// 动效文件  同一个动效文件 不同的动画名
+  ///   过关前： animation: 1
+  ///   过关后： animation: 2
   final String animationEffect;
 
-  final String maskImage;
+  /// 可以擦的图片 错误内容
+  final String errorMaskImage;
 
+  /// 可以擦的图片 正确内容
+  final String correctMaskImage;
+
+  /// 组合提示的时候，答对后显示勾的位置
   RectScope hookScope;
 
-  List<List<int>> originPixes;
+  List<List<int>> correctMaskPixes;
+  List<List<int>> errorMaskPixes;
 
-  EraseBean(this.umentTag, this.animationEffect, this.maskImage, {this.hookScope}) : super(umentTag);
+  EraseBean(this.umentTag, this.animationEffect, this.correctMaskImage, {this.errorMaskImage, this.hookScope}) : super(umentTag);
 }
 
 ///游戏配置文件
@@ -240,6 +255,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["ladder"], "ladder", "assets/animations/ladder_normal.png", RectScope(105, 126, 255, 255), "assets/answers/ladder.png", Color(0xffcc9c62),isScopeDetection: true, answerRectScope: RectScope(163, 112, 130, 283)),
   GameProfileBean(["balance beam","line"],"balance_beam","assets/animations/balance_beam_normal.png",RectScope(58, 96, 246, 246),"assets/answers/balance_beam.png",Color(0xffBA4545),isDrawPointDown: false,tfThreshold: 0.15, answerRectScope: RectScope(58, 170, 243, 49), userAnswer: 'line'),
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true, answerRectScope: RectScope(152, 83, 162, 168), userAnswer: 'jail'),
+  /// 测试关卡
+  EraseBean("erase_stone", "assets/erase/test_normal.png", 'assets/erase/test_mask_correct.png', errorMaskImage: "assets/erase/test_mask_error.png"),
   EraseBean("erase_stone", "assets/erase/stone_normal.png", 'assets/erase/stone_mask.png'),
   EraseBean("erase_bucket", "assets/erase/bucket_normal.png", 'assets/erase/bucket_mask.png'),
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52), userAnswer: 'circle'),

@@ -7,8 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:image/image.dart' as img;
 import 'dart:ui' as ui;
 
-import 'package:tuple/tuple.dart';
-
 class EraseIdentifyModel with ChangeNotifier {
   GameModel _gameModel;
 
@@ -26,17 +24,30 @@ class EraseIdentifyModel with ChangeNotifier {
 
   ///判断验证
   Future<bool> getIdentifyPixes() async {
-    if (_gameModel.eraseBean.originPixes == null) {
-      return false;
-    }
+    /// 有图片 但是还没有获取到像素数据时  直接false
+    if (_gameModel.eraseBean.correctMaskImage != null && _gameModel.eraseBean.correctMaskPixes == null) return false;
+    if (_gameModel.eraseBean.errorMaskImage != null && _gameModel.eraseBean.errorMaskPixes == null) return false;
 
     var image = await getEraseImage();
-
     var drawPixes = await ImageUtils.getPixes(image);
-    var ratio = await _getRatio(_gameModel.eraseBean.originPixes, drawPixes);
-    debugPrint('ratio --> $ratio');
 
-    return ratio.item1 > 0.7 && ratio.item2 < 0.3;
+    if (_gameModel.eraseBean.errorMaskPixes != null) {
+      var errorRatio = await _getRatio(_gameModel.eraseBean.errorMaskPixes, drawPixes);
+      debugPrint('错误区域比例：$errorRatio');
+
+      /// 错误区域 超过0.2 false
+      if (errorRatio > 0.2) return false;
+    }
+
+    if (_gameModel.eraseBean.correctMaskPixes != null) {
+      var correctRatio = await _getRatio(_gameModel.eraseBean.correctMaskPixes, drawPixes);
+      debugPrint('正确区域比例：$correctRatio');
+
+      /// 正确区域 超过0.8 true
+      if (correctRatio > 0.8) return true;
+    }
+
+    return false;
   }
 
   ///获取画的图片
@@ -75,23 +86,37 @@ class EraseIdentifyModel with ChangeNotifier {
 
   ///获取原素材的有效像素点
   Future getEraseEffectivePixes() async {
-    if (_gameModel.eraseBean.originPixes != null) {
-      return;
-    }
-    var image = await ImageUtils.decodeAssetImage(_gameModel.eraseBean.maskImage);
-    var size = GameModel.gameEffectKey.currentContext.size;
-    var resize = img.copyResize(image, width: size.width.toInt(), height: size.height.toInt());
-    _gameModel.eraseBean.originPixes = await ImageUtils.getPixes(resize);
+    var loadCorrectMaskPixes = _gameModel.eraseBean.correctMaskImage != null && _gameModel.eraseBean.correctMaskPixes == null;
+    var loadErrorMaskPixes = _gameModel.eraseBean.errorMaskImage != null && _gameModel.eraseBean.errorMaskPixes == null;
 
-    if (_gameModel.eraseBean.hookScope != null) {
-      final conversionRect = GameHelper.conversionRect(_gameModel.eraseBean.hookScope, size);
-      _gameModel.eraseBean.hookScope = GameHelper.standardPosition(GameModel.gameEffectKey, ErasePainterModel.paintKey, conversionRect);
-      debugPrint('hookScope --> ${_gameModel.eraseBean.hookScope.toString()}');
+    if (loadCorrectMaskPixes || loadErrorMaskPixes) {
+      if (loadCorrectMaskPixes) {
+        _gameModel.eraseBean.correctMaskPixes = await _getPixes(_gameModel.eraseBean.correctMaskImage);
+      }
+
+      if (loadErrorMaskPixes) {
+        _gameModel.eraseBean.errorMaskPixes = await _getPixes(_gameModel.eraseBean.errorMaskImage);
+      }
+
+      /// 只转换一次
+      if (_gameModel.eraseBean.hookScope != null) {
+        var size = GameModel.gameEffectKey.currentContext.size;
+        final conversionRect = GameHelper.conversionRect(_gameModel.eraseBean.hookScope, size);
+        _gameModel.eraseBean.hookScope = GameHelper.standardPosition(GameModel.gameEffectKey, ErasePainterModel.paintKey, conversionRect);
+        debugPrint('hookScope --> ${_gameModel.eraseBean.hookScope.toString()}');
+      }
     }
   }
 
+  Future<List<List<int>>> _getPixes(String assetsImagePath) async{
+    var image = await ImageUtils.decodeAssetImage(assetsImagePath);
+    var size = GameModel.gameEffectKey.currentContext.size;
+    var resize = img.copyResize(image, width: size.width.toInt(), height: size.height.toInt());
+    return await ImageUtils.getPixes(resize);
+  }
+
   ///获取比例
-  Future<Tuple2<double, double>> _getRatio(List<List<int>> origin, List<List<int>> draw) async {
+  Future<double> _getRatio(List<List<int>> origin, List<List<int>> draw) async {
     assert(origin.length == draw.length);
 
     var originRow;
@@ -118,6 +143,6 @@ class EraseIdentifyModel with ChangeNotifier {
           }
       }
     }
-    return Tuple2(correctCount.toDouble() / correctAllCount, 0.0);
+    return correctCount.toDouble() / correctAllCount;
   }
 }
