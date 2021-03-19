@@ -253,14 +253,22 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 ]);
 
 final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<BaseGameBean>([
-  // 1.如花擦胡子  帮如花剃胡子！
+  // 1.擦如花的胡子  帮如花剃胡子！
   EraseBean.normalImage('ruhua_beard'),
-  // 2.蜜蜂 我快憋不住了
+  // 2.擦蜜蜂 我快憋不住了
   EraseBean.normalImage('bee'),
+  // 3.擦警示牌 好想上厕所！
+  EraseBean.normalImage('warning_sign'),
   // 5.擦限速牌  不可以超速！
   EraseBean.normalImage('speed_limit'),
   // 6.擦井盖  帮帮盲人！
   EraseBean.normalImage('manhole_cover'),
+  // 7.擦老鼠  让女孩不再害怕！
+  EraseBean.normalImage('mouse'),
+  // 8.擦红色内衣  小心别让白衣染色！
+  EraseBean.normalImage('red_underwear'),
+  // 9.擦腿毛  该刮腿毛了！
+  EraseBean.normalImage('leg_hair'),
   // 10.擦电视屏幕  妈妈回来了！
   EraseBean.normalImage('tv_screen'),
 
