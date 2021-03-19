@@ -79,8 +79,6 @@ class EraseIdentifyModel with ChangeNotifier {
     final uint8list = byteData.buffer.asUint8List();
     var decodePng = img.decodePng(uint8list);
 
-    ImageUtils.saveImageBytes(uint8list);
-
     return decodePng;
   }
 

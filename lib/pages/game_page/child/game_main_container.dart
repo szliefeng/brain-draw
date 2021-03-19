@@ -27,7 +27,10 @@ class GameMainContainer extends StatelessWidget {
           child: Selector<GameModel, Tuple3>(
               key: GameModel.gameEffectKey,
               builder: (_, tuple, child) {
+                int customsPass = tuple.item1;
+                bool isGameStatusCorrect = tuple.item2;
                 BaseGameBean baseBean = tuple.item3;
+
                 var animationEffect;
                 if (baseBean is GameProfileBean) {
                   animationEffect = baseBean.animationEffect;
@@ -40,7 +43,6 @@ class GameMainContainer extends StatelessWidget {
                   return SizedBox.shrink();
                 }
 
-                final isGameStatusCorrect = tuple.item2;
                 //是多模式混合时
                 if (model.multiModeHelper.isMultiMode) {
                   var animationName = isGameStatusCorrect ? '${model.multiModeHelper.schedule + 2}' : '${model.multiModeHelper.schedule + 1}';
@@ -49,9 +51,12 @@ class GameMainContainer extends StatelessWidget {
 
                 debugPrint('不是多模式混合');
 
-                final int customsPass = tuple.item1;
+                /// EraseMode  isCorrect切换的时候需要刷新
+                /// 其他模式  有左右转场效果  isCorrect切换的时候不需要刷新
+                var key = model.isEraseMode ? ValueKey(tuple) : ValueKey('${customsPass}_${baseBean.umentTag}');
+
                 final child = GameNormalContainer(
-                  key: ValueKey("${customsPass}_${baseBean.umentTag}"),
+                  key: key,
                   baseBean: baseBean,
                   isGameStatusCorrect: isGameStatusCorrect,
                   model: model,
@@ -85,7 +90,7 @@ class GameNormalContainer extends StatelessWidget {
   final bool isGameStatusCorrect;
   final GameModel model;
 
-  GameNormalContainer({@required this.baseBean, @required this.isGameStatusCorrect,this.model, Key key}): super(key: key);
+  GameNormalContainer({@required this.baseBean, @required this.isGameStatusCorrect, this.model, Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +115,6 @@ class MultiModeMaterialView extends StatefulWidget {
 }
 
 class _MultiModeMaterialViewState extends State<MultiModeMaterialView> {
-
   FlareControls _controller;
 
   @override
@@ -138,4 +142,3 @@ class _MultiModeMaterialViewState extends State<MultiModeMaterialView> {
     );
   }
 }
-
