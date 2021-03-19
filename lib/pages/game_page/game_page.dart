@@ -182,14 +182,16 @@ class _BrainDrawMainWidget extends StatelessWidget {
             PaintBoardSelector(),
             GameHand(),
             if (!isShowTutorial) operateWidget,
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: GameBottomGuideWidget(),
-            ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: GameNeedGuessWidget(),
-            ),
+            /// 前5关底部的教程
+            // Align(
+            //   alignment: Alignment.bottomCenter,
+            //   child: GameBottomGuideWidget(),
+            // ),
+            /// 第6关的教程
+            // Align(
+            //   alignment: Alignment.bottomCenter,
+            //   child: GameNeedGuessWidget(),
+            // ),
             Positioned(
               bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
               left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,

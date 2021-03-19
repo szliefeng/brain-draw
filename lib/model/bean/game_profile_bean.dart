@@ -36,6 +36,11 @@ class EraseBean extends BaseGameBean {
   List<List<int>> errorMaskPixes;
 
   EraseBean(this.umentTag, this.animationEffect, this.correctMaskImage, {this.errorMaskImage, this.hookScope}) : super(umentTag);
+
+  /// 图片关卡 正确 错误 各一个
+  factory EraseBean.normalImage(String levelName){
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', 'assets/erase/$levelName\_mask_correct.png', errorMaskImage: 'assets/erase/$levelName\_mask_error.png');
+  }
 }
 
 ///游戏配置文件
@@ -248,6 +253,19 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 ]);
 
 final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<BaseGameBean>([
+  // 1.如花擦胡子  帮如花剃胡子！
+  EraseBean.normalImage('ruhua_beard'),
+  // 2.蜜蜂 我快憋不住了
+  EraseBean.normalImage('bee'),
+  // 5.擦限速牌  不可以超速！
+  EraseBean.normalImage('speed_limit'),
+  // 6.擦井盖  帮帮盲人！
+  EraseBean.normalImage('manhole_cover'),
+  // 10.擦电视屏幕  妈妈回来了！
+  EraseBean.normalImage('tv_screen'),
+
+
+
   GameProfileBean(["apple"], "apple", "assets/animations/apple.flr", RectScope(133, 32, 200, 200), "assets/answers/apple.png", Color(0xffFF0000),isScopeDetection: true),
   GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(87, 68, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true, answerRectScope: RectScope(239, 77, 8, 165), userAnswer: 'line'),
   GameProfileBean(["leaf",],"leaf","assets/animations/leaf.flr",RectScope(92, 196, 176, 176),"assets/answers/leaf.png",Color(0xff72BF71),isScopeDetection: true),
@@ -255,8 +273,6 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["ladder"], "ladder", "assets/animations/ladder_normal.png", RectScope(105, 126, 255, 255), "assets/answers/ladder.png", Color(0xffcc9c62),isScopeDetection: true, answerRectScope: RectScope(163, 112, 130, 283)),
   GameProfileBean(["balance beam","line"],"balance_beam","assets/animations/balance_beam_normal.png",RectScope(58, 96, 246, 246),"assets/answers/balance_beam.png",Color(0xffBA4545),isDrawPointDown: false,tfThreshold: 0.15, answerRectScope: RectScope(58, 170, 243, 49), userAnswer: 'line'),
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true, answerRectScope: RectScope(152, 83, 162, 168), userAnswer: 'jail'),
-  /// 测试关卡
-  EraseBean("erase_stone", "assets/erase/test_normal.png", 'assets/erase/test_mask_correct.png', errorMaskImage: "assets/erase/test_mask_error.png"),
   EraseBean("erase_stone", "assets/erase/stone_normal.png", 'assets/erase/stone_mask.png'),
   EraseBean("erase_bucket", "assets/erase/bucket_normal.png", 'assets/erase/bucket_mask.png'),
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52), userAnswer: 'circle'),

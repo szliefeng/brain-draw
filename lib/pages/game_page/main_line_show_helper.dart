@@ -31,8 +31,9 @@ class MainLineShowHelper {
     final remoteConfigModel = model.baseGame.remoteConfigModel;
 
     if (!model.isEraseMode) {
-      showPlayTutorial(model.context, level, timer);
-      showTipTutorial(model, timer);
+      /// 先屏蔽第一关和第二关的教程
+      // showPlayTutorial(model.context, level, timer);
+      // showTipTutorial(model, timer);
       Future.delayed(400.milliseconds, () {
         //配置特定关卡弹出的奖励label
         if (model.baseGame.hintCount == hintCountConfig) {
@@ -65,6 +66,7 @@ class MainLineShowHelper {
     if (await model.baseGame.gameHelpModel.showMoreThanLabel(model.customsPass)) return;
   }
 
+  /// 第二关的提示教程
   static void showTipTutorial(GameModel model, Timer timer) async {
     final gameHelpModel = model.baseGame.gameHelpModel;
     final paintModel = model.normalDrawImpl().paintBoardModel;
