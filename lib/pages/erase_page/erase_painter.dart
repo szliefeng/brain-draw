@@ -66,46 +66,51 @@ class _EraseSelectorState extends State<EraseSelector> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    return Selector<GameModel, Tuple4>(
-      selector: (_, model) => Tuple4(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBean, model.eraseDrawImpl()?.showMask ?? false),
-      builder: (_, tuple, child) {
-        bool isCorrect = tuple.item2;
-        EraseBean eraseBean = tuple.item3;
-        bool showMask = tuple.item4;
+    return Stack(
+      children: [
+        Selector<GameModel, Tuple4>(
+          selector: (_, model) => Tuple4(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBean, model.eraseDrawImpl()?.showMask ?? false),
+          builder: (_, tuple, child) {
+            bool isCorrect = tuple.item2;
+            EraseBean eraseBean = tuple.item3;
+            bool showMask = tuple.item4;
 
-        if (isCorrect || !showMask)
-          return Visibility(
-            visible: false,
-            child: SizedBox.shrink(),
-          );
+            if (isCorrect || !showMask) return SizedBox.shrink();
 
-        return FutureBuilder(
-          future: _getMaskImageTuple2(eraseBean),
-          initialData: null,
-          builder: (context, snap) {
-            if (snap.data == null || _drawRect == null)
-              return Visibility(
-                visible: false,
-                child: SizedBox.shrink(),
-              );
+            return FutureBuilder(
+              future: _getMaskImageTuple2(eraseBean),
+              initialData: null,
+              builder: (context, snap) {
+                if (snap.data == null || _drawRect == null) return SizedBox.shrink();
 
-            return Selector2<GameModel, ErasePainterModel, bool>(
-              builder: (_, isShowTip, child) {
-                // 提示的时候 没有播动画 就开始播动画
-                if (isShowTip && !_controller.isAnimating) _controller.forward();
-                // 在播动画 并且不提示 先复位 再停止动画
-                if (_controller.isAnimating && !isShowTip) {
-                  _controller.reset();
-                  _controller.stop();
-                }
+                return Selector2<GameModel, ErasePainterModel, bool>(
+                  builder: (_, isShowTip, child) {
+                    // 提示的时候 没有播动画 就开始播动画
+                    if (isShowTip && !_controller.isAnimating) _controller.forward();
+                    // 在播动画 并且不提示 先复位 再停止动画
+                    if (_controller.isAnimating && !isShowTip) {
+                      _controller.reset();
+                      _controller.stop();
+                    }
 
-                return ErasePaint(_drawRect, snap.data, _animation);
+                    return ErasePaint(_drawRect, snap.data, _animation);
+                  },
+                  selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
+                );
               },
-              selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
             );
           },
-        );
-      },
+        ),
+        /// 组合关卡的时候 显示对勾
+        Selector<GameModel, RectScope>(
+          builder: (_, rect, child) => Positioned(
+            left: rect?.left ?? 0,
+            top: rect?.top ?? 0,
+            child: EraseHook(),
+          ),
+          selector: (_, model) => model.eraseBean.hookScope,
+        ),
+      ],
     );
   }
 }
@@ -166,14 +171,6 @@ class ErasePaint extends StatelessWidget {
             ),
           ),
         ),
-        Selector<GameModel, RectScope>(
-          builder: (_, rect, child) => Positioned(
-            left: rect?.left ?? 0,
-            top: rect?.top ?? 0,
-            child: EraseHook(),
-          ),
-          selector: (_, model) => model.eraseBean.hookScope,
-        )
       ],
     );
   }
