@@ -1,5 +1,4 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
-import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:flare_flutter/flare_actor.dart';
@@ -18,7 +17,6 @@ class MaterialView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     var animationEffect;
 
     if (_baseBean is GameProfileBean) {
@@ -35,33 +33,25 @@ class MaterialView extends StatelessWidget {
             animation: isGameCorrect ? "2" : "1",
             antialias: false,
           )
-        : AnimatedSwitcher(
-            duration: Duration(milliseconds: 150),
-            transitionBuilder: (child, transitions) {
-              return FadeTransition(
-                opacity: transitions,
-                child: child,
-              );
-            },
-            child: SizedBox.expand(
-              key: ValueKey(_getEffectName(animationEffect)),
-              child: Image.asset(
-                _getEffectName(animationEffect),
-                fit: BoxFit.cover,
-                gaplessPlayback: true,
-                alignment: Alignment.center,
-              ),
+        : SizedBox.expand(
+            child: Image.asset(
+              _getEffectName(context, animationEffect),
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
             ),
           );
   }
 
-  String _getEffectName(String animationEffect) {
+  String _getEffectName(BuildContext context, String animationEffect) {
     if (model != null && isGameCorrect && !model.isEraseMode && model.baseDrawGame().multipleAnswerModel.multipleAnswer != null) {
-      return (model.baseDrawGame as BaseDrawGame).multipleAnswerModel.multipleAnswer.correctEffect;
+      return model.baseDrawGame().multipleAnswerModel.multipleAnswer.correctEffect;
     } else {
-      return isGameCorrect
-          ? GameHelper.replaceEffect(animationEffect)
-          : animationEffect;
+      if (!isGameCorrect) {
+        // 预加载正确的图
+        precacheImage(AssetImage(GameHelper.replaceEffect(animationEffect)), context);
+      }
+
+      return isGameCorrect ? GameHelper.replaceEffect(animationEffect) : animationEffect;
     }
   }
 }

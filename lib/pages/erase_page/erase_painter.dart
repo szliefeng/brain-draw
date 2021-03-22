@@ -104,6 +104,7 @@ class _EraseSelectorState extends State<EraseSelector> with SingleTickerProvider
             );
           },
         ),
+
         /// 组合关卡的时候 显示对勾
         Selector<GameModel, RectScope>(
           builder: (_, rect, child) => Positioned(
@@ -136,48 +137,54 @@ class ErasePaint extends StatelessWidget {
       key: ErasePainterModel.paintKey,
       fit: StackFit.expand,
       children: [
-        Listener(
-          onPointerDown: (event) {
-            penModel.logic.eraseMode();
+        Selector<EraseIdentifyModel, bool>(
+          builder: (_, lock, child) => IgnorePointer(
+            ignoring: lock,
+            child: Listener(
+              onPointerDown: (event) {
+                penModel.logic.eraseMode();
 
-            model.onPointDown(event);
-            if (!gameModel.baseGame.isCorrect) {
-              penModel.logic.updateOffset(event.localPosition);
-            }
-          },
-          onPointerMove: (event) {
-            model.onPointMove(event);
-            if (!gameModel.baseGame.isCorrect) {
-              penModel.logic.updateOffset(event.localPosition);
-            }
-          },
-          onPointerUp: (event) async {
-            penModel.logic.hide();
-            model.onPointUp(event);
+                model.onPointDown(event);
+                if (!gameModel.baseGame.isCorrect) {
+                  penModel.logic.updateOffset(event.localPosition);
+                }
+              },
+              onPointerMove: (event) {
+                model.onPointMove(event);
+                if (!gameModel.baseGame.isCorrect) {
+                  penModel.logic.updateOffset(event.localPosition);
+                }
+              },
+              onPointerUp: (event) async {
+                penModel.logic.hide();
+                model.onPointUp(event);
 
-            if (await identifyModel.getIdentifyPixes()) {
-              //过关
-              gameModel.eraseDrawImpl().answerCorrect();
-            }
+                if (await identifyModel.getIdentifyPixes()) {
+                  //过关
+                  gameModel.eraseDrawImpl().answerCorrect();
+                }
 
-            model.cancel();
-          },
-          onPointerCancel: (event) async {
-            penModel.logic.hide();
-            model.onPointCancel(event);
+                model.cancel();
+              },
+              onPointerCancel: (event) async {
+                penModel.logic.hide();
+                model.onPointCancel(event);
 
-            if (await identifyModel.getIdentifyPixes()) {
-              //过关
-              gameModel.eraseDrawImpl().answerCorrect();
-            }
+                if (await identifyModel.getIdentifyPixes()) {
+                  //过关
+                  gameModel.eraseDrawImpl().answerCorrect();
+                }
 
-            model.cancel();
-          },
-          child: RepaintBoundary(
-            child: CustomPaint(
-              painter: _ErasePainter(imageTuple: imageTuple2, drawRect: drawRect, model: model, animation: animation),
+                model.cancel();
+              },
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  painter: _ErasePainter(imageTuple: imageTuple2, drawRect: drawRect, model: model, animation: animation),
+                ),
+              ),
             ),
           ),
+          selector: (_, model) => model.lock,
         ),
       ],
     );

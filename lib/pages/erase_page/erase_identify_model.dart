@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
@@ -17,13 +19,23 @@ class EraseIdentifyModel with ChangeNotifier {
   List<List<int>> _correctMaskPixes;
   List<List<int>> _errorMaskPixes;
 
-  Future setContext(BuildContext context, ErasePainterModel painterModel, GameModel gameModel)async{
-    if(this.context == null){
+  bool lock = true;
+
+  Timer _timer;
+
+  Future setContext(BuildContext context, ErasePainterModel painterModel, GameModel gameModel) async {
+    if (this.context == null) {
       this.context = context;
       this._gameModel = gameModel;
       this._paintModel = painterModel;
 
-      _getEraseEffectivePixes();
+      // 等页面切换动效完成后 再去计算
+      _timer = Timer(const Duration(milliseconds: 300), () async {
+        lock = false;
+        notifyListeners();
+
+        await _getEraseEffectivePixes();
+      });
     }
   }
 
@@ -147,5 +159,11 @@ class EraseIdentifyModel with ChangeNotifier {
       }
     }
     return correctCount.toDouble() / correctAllCount;
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 }
