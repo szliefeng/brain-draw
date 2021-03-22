@@ -7,17 +7,40 @@ import 'package:bestBrain/pages/erase_page/erase_hook.dart';
 import 'package:bestBrain/pages/erase_page/erase_identify_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
 import 'package:bestBrain/utils/image_util.dart';
+import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
-class EraseSelector extends StatefulWidget {
+class EraseSelector extends StatelessWidget {
   @override
-  _EraseSelectorState createState() => _EraseSelectorState();
+  Widget build(BuildContext context) {
+    return Stack(
+      key: ErasePainterModel.paintKey,
+      fit: StackFit.expand,
+      children: [
+        _EraseContainer(),
+        /// 组合关卡的时候 显示对勾
+        Selector<GameModel, RectScope>(
+          builder: (_, rect, child) => Positioned(
+            left: rect?.left ?? 0,
+            top: rect?.top ?? 0,
+            child: EraseHook(),
+          ),
+          selector: (_, model) => model.eraseBean?.hookScope,
+        ),
+      ],
+    );
+  }
 }
 
-class _EraseSelectorState extends State<EraseSelector> with SingleTickerProviderStateMixin {
+class _EraseContainer extends StatefulWidget {
+  @override
+  __EraseContainerState createState() => __EraseContainerState();
+}
+
+class __EraseContainerState extends State<_EraseContainer> with SingleTickerProviderStateMixin {
   Rect _drawRect;
   AnimationController _controller;
   Animation _animation;
@@ -66,55 +89,65 @@ class _EraseSelectorState extends State<EraseSelector> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Selector<GameModel, Tuple4>(
-          selector: (_, model) => Tuple4(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBean, model.eraseDrawImpl()?.showMask ?? false),
-          builder: (_, tuple, child) {
-            bool isCorrect = tuple.item2;
-            EraseBean eraseBean = tuple.item3;
-            bool showMask = tuple.item4;
+    return Selector<GameModel, Tuple5>(
+      selector: (_, model) => Tuple5(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBean, model.eraseDrawImpl()?.showMask ?? false, model.isEraseMode),
+      builder: (_, tuple, child) {
+        int customsPass = tuple.item1;
+        bool isCorrect = tuple.item2;
+        BaseGameBean gameBean = tuple.item3;
+        bool showMask = tuple.item4;
+        bool isEraseMode = tuple.item5;
 
-            if (isCorrect || !showMask) return SizedBox.shrink();
+        bool isEmpty = isCorrect || !showMask || !isEraseMode;
+        if (isEmpty) {
+          child = SizedBox.shrink();
+        } else {
+          child = FutureBuilder(
+            future: _getMaskImageTuple2(gameBean as EraseBean),
+            initialData: null,
+            builder: (context, snap) {
+              if (snap.data == null || _drawRect == null) return SizedBox.shrink();
 
-            return FutureBuilder(
-              future: _getMaskImageTuple2(eraseBean),
-              initialData: null,
-              builder: (context, snap) {
-                if (snap.data == null || _drawRect == null) return SizedBox.shrink();
+              return Selector2<GameModel, ErasePainterModel, bool>(
+                builder: (_, isShowTip, child) {
+                  // 提示的时候 没有播动画 就开始播动画
+                  if (isShowTip && !_controller.isAnimating) _controller.forward();
+                  // 在播动画 并且不提示 先复位 再停止动画
+                  if (_controller.isAnimating && !isShowTip) {
+                    _controller.reset();
+                    _controller.stop();
+                  }
 
-                return Selector2<GameModel, ErasePainterModel, bool>(
-                  builder: (_, isShowTip, child) {
-                    // 提示的时候 没有播动画 就开始播动画
-                    if (isShowTip && !_controller.isAnimating) _controller.forward();
-                    // 在播动画 并且不提示 先复位 再停止动画
-                    if (_controller.isAnimating && !isShowTip) {
-                      _controller.reset();
-                      _controller.stop();
-                    }
+                  return ChangeNotifierProvider(
+                    create: (_) => EraseIdentifyModel(),
+                    child: ErasePaint(_drawRect, snap.data, _animation),
+                  );
+                },
+                selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
+              );
+            },
+          );
+        }
 
-                    return ChangeNotifierProvider(
-                      create: (_) => EraseIdentifyModel(),
-                      child: ErasePaint(_drawRect, snap.data, _animation),
-                    );
-                  },
-                  selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
-                );
-              },
+        child = Container(
+          key: ValueKey(
+            '${customsPass}_${gameBean?.umentTag}',
+          ),
+          child: child,
+        );
+
+        return AnimatedSwitcher(
+          transitionBuilder: (child, transitions) {
+            return MySlideTransition(
+              child: child,
+              direction: AxisDirection.left,
+              position: transitions,
             );
           },
-        ),
-
-        /// 组合关卡的时候 显示对勾
-        Selector<GameModel, RectScope>(
-          builder: (_, rect, child) => Positioned(
-            left: rect?.left ?? 0,
-            top: rect?.top ?? 0,
-            child: EraseHook(),
-          ),
-          selector: (_, model) => model.eraseBean.hookScope,
-        ),
-      ],
+          duration: Duration(milliseconds: isEmpty ? 0 : 250),
+          child: child,
+        );
+      },
     );
   }
 }
@@ -134,7 +167,6 @@ class ErasePaint extends StatelessWidget {
     var identifyModel = Provider.of<EraseIdentifyModel>(context, listen: false)..setContext(context, model, gameModel);
 
     return Stack(
-      key: ErasePainterModel.paintKey,
       fit: StackFit.expand,
       children: [
         Selector<EraseIdentifyModel, bool>(

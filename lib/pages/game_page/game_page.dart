@@ -2,14 +2,13 @@ import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_help_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
+import 'package:bestBrain/pages/erase_page/erase_painter.dart';
 import 'package:bestBrain/pages/game_page/child/game_bottom/game_erase_switch_tip.dart';
 import 'package:bestBrain/pages/game_page/child/game_bottom/game_scene_pet_hand.dart';
 import 'package:bestBrain/pages/game_page/child/game_hand.dart';
 import 'package:bestBrain/pages/game_page/child/test_detect.dart';
-import 'package:bestBrain/pages/game_page/child/game_bottom_guide_widget.dart';
 import 'package:bestBrain/pages/game_page/child/game_bottom/game_bottom_operate_widget.dart';
 import 'package:bestBrain/pages/game_page/child/game_congratulations_widget.dart';
 import 'package:bestBrain/pages/game_page/child/game_top_tip.dart';
@@ -180,6 +179,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
             if (isShowTutorial) operateWidget,
             if (isShowTutorial) Overlay(key: GameHelpModel.overlayKey),
             PaintBoardSelector(),
+            EraseSelector(),
             GameHand(),
             if (!isShowTutorial) operateWidget,
             /// 前5关底部的教程

@@ -38,10 +38,11 @@ class _SplashPageState extends State<SplashPage> {
     _timer = Timer(const Duration(milliseconds: 2500), () async {
       await _recordUserSplash();
       await StatisticalOneDayUtils.instance.enterApp();
+      var firstEnterApp = await checkFirstEnterApp();
 
       PageConfig.instance.startHomePage(context, replace: true);
-      if (await checkFirstEnterApp()) {
-        await PageConfig.instance.startNormalGamePage(context);
+      if (firstEnterApp) {
+        PageConfig.instance.startNormalGamePage(context);
       }
     });
   }
@@ -66,38 +67,45 @@ class _SplashPageState extends State<SplashPage> {
     }
 
     return WillPopScope(
-        onWillPop: () async {
-          return false;
-        },
-        child: Scaffold(
-          resizeToAvoidBottomPadding: false,
-          backgroundColor: Color(0xfff1f1f1),
-          body: Stack(
-            children: [
-              Align(
-                alignment: Alignment(0.0, -0.4),
-                child: Image.asset(R.assetsImagesHomeBrainDraw, width: 300.tws_1_5, height: 190.tws_1_5),
-              ),
-              Align(
-                alignment: Alignment(0.0, 0.8),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      S.of(context).app_name,
-                      style: TextStyle(fontSize: 20.sp, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+      onWillPop: () async {
+        return false;
+      },
+      child: Scaffold(
+        resizeToAvoidBottomPadding: false,
+        backgroundColor: Colors.white,
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(R.assetsImagesSignInBg, fit: BoxFit.cover),
+            Align(
+              alignment: Alignment(0.0, -0.3),
+              child: Image.asset(R.assetsImagesHomeBrainDraw, width: 302, height: 143),
+            ),
+            Align(
+              alignment: Alignment(0.0, 0.9),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    S.of(context).app_name,
+                    style: TextStyle(
+                      fontSize: 20.sp,
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
                     ),
-                    SizedBox(height: 5.w),
-                    Text(
-                      S.of(context).splash_bottom_text,
-                      style: TextStyle(fontSize: 14.sp, color: Colors.grey),
-                    )
-                  ],
-                ),
+                  ),
+                  SizedBox(height: 5.w),
+                  Text(
+                    S.of(context).splash_bottom_text,
+                    style: TextStyle(fontSize: 14.sp, color: Colors.grey),
+                  )
+                ],
               ),
-            ],
-          ),
-        ));
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

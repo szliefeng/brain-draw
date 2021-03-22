@@ -1,7 +1,6 @@
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_draw_answer_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
-import 'package:bestBrain/pages/erase_page/erase_painter.dart';
 import 'package:bestBrain/pages/game_page/child/game_answer_flashing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -16,7 +15,7 @@ class PaintBoardSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(
-        builder: (_, isErase, child) => isErase == true ? EraseSelector() : PaintBoard(),
+        builder: (_, isErase, child) => isErase == true ? SizedBox.shrink() : PaintBoard(),
         selector: (_, model) => model.isEraseMode);
   }
 }

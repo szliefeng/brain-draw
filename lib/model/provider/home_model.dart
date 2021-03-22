@@ -88,15 +88,15 @@ class HomeModel extends ChangeNotifier {
     this.eggController = animationController;
   }
 
-  void setTabStoryTipController(AnimationController controller){
+  void setTabStoryTipController(AnimationController controller) {
     this.tabStoryTipController = controller;
   }
 
-  void setTabDetectiveTipController(AnimationController controller){
+  void setTabDetectiveTipController(AnimationController controller) {
     this.tabDetectiveTipController = controller;
   }
 
-  void setPetDuckAnimController(PetDuckAnimController controller){
+  void setPetDuckAnimController(PetDuckAnimController controller) {
     this.petDuckAnimController = controller;
   }
 

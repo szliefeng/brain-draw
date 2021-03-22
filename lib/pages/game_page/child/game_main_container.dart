@@ -43,27 +43,20 @@ class GameMainContainer extends StatelessWidget {
                   return SizedBox.shrink();
                 }
 
-                //是多模式混合时
+                var key = ValueKey('${customsPass}_${baseBean.umentTag}');
+
                 if (model.multiModeHelper.isMultiMode) {
+                  //是多模式混合时
                   var animationName = isGameStatusCorrect ? '${model.multiModeHelper.schedule + 2}' : '${model.multiModeHelper.schedule + 1}';
-                  return MultiModeMaterialView(imageName: animationEffect, animationName: '$animationName');
-                }
-
-                debugPrint('不是多模式混合');
-
-                /// EraseMode  isCorrect切换的时候需要刷新
-                /// 其他模式  有左右转场效果  isCorrect切换的时候不需要刷新
-                var key = model.isEraseMode ? ValueKey(tuple) : ValueKey('${customsPass}_${baseBean.umentTag}');
-
-                final child = GameNormalContainer(
-                  key: key,
-                  baseBean: baseBean,
-                  isGameStatusCorrect: isGameStatusCorrect,
-                  model: model,
-                );
-
-                if (model.isEraseMode) {
-                  return child;
+                  child = MultiModeMaterialView(imageName: animationEffect, animationName: '$animationName');
+                } else {
+                  // 不是多模式混合
+                  child = GameNormalContainer(
+                    key: key,
+                    baseBean: baseBean,
+                    isGameStatusCorrect: isGameStatusCorrect,
+                    model: model,
+                  );
                 }
 
                 return AnimatedSwitcher(
@@ -105,7 +98,7 @@ class GameNormalContainer extends StatelessWidget {
 }
 
 class MultiModeMaterialView extends StatefulWidget {
-  const MultiModeMaterialView({this.imageName, this.animationName});
+  const MultiModeMaterialView({this.imageName, this.animationName, Key key}) : super(key: key);
 
   final String imageName;
   final String animationName;

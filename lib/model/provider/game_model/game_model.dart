@@ -28,7 +28,7 @@ class GameModel with ChangeNotifier {
 
   GameProfileBean get gameProfile => baseDrawGame()?.gameProfile;
 
-  EraseBean get eraseBean => eraseDrawImpl().eraseBean;
+  EraseBean get eraseBean => eraseDrawImpl()?.eraseBean;
 
   String get umentTag => baseGame.umentTag;
 
