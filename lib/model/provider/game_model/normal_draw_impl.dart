@@ -69,6 +69,9 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
     MainLineShowHelper.startMainLineShow(model, timer);
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
+
+    // 开始游戏的时候解锁画板
+    paintBoardModel.lock = false;
   }
 
   @override
