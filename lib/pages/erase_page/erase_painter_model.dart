@@ -39,13 +39,25 @@ class ErasePainterModel with ChangeNotifier {
   void onPointUp(PointerUpEvent event) async {
     if (event.device != _device) return;
 
-    cancel();
+    final offset = event.localPosition;
+    _path.lineTo(offset.dx, offset.dy);
+
+    _isPainting = false;
+    _device = null;
+
+    notifyListeners();
   }
 
   void onPointCancel(PointerCancelEvent event) async {
     if (event.device != _device) return;
 
-    cancel();
+    final offset = event.localPosition;
+    _path.lineTo(offset.dx, offset.dy);
+
+    _isPainting = false;
+    _device = null;
+
+    notifyListeners();
   }
 
   void cancel() {

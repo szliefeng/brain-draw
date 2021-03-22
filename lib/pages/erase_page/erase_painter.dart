@@ -151,19 +151,25 @@ class ErasePaint extends StatelessWidget {
           },
           onPointerUp: (event) async {
             penModel.logic.hide();
+            model.onPointUp(event);
+
             if (await identifyModel.getIdentifyPixes()) {
               //过关
               gameModel.eraseDrawImpl().answerCorrect();
             }
-            model.onPointUp(event);
+
+            model.cancel();
           },
           onPointerCancel: (event) async {
             penModel.logic.hide();
+            model.onPointCancel(event);
+
             if (await identifyModel.getIdentifyPixes()) {
               //过关
               gameModel.eraseDrawImpl().answerCorrect();
             }
-            model.onPointCancel(event);
+
+            model.cancel();
           },
           child: RepaintBoundary(
             child: CustomPaint(
