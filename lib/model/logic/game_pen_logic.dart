@@ -33,7 +33,7 @@ class GamePenLogic {
     debugPrint('eraseMode');
 
     _model.eraseMode = true;
-    _model.brushBean = BrushBean(brushName: "brush_erase", brushPic: R.assetsImagesBrushErase, width: 76, height: 116);
+    _model.brushBean = BrushBean(brushName: "brush_erase", brushPic: R.assetsImagesBrushErase, width: (76 * 0.6).toInt(), height: (116 * 0.6).toInt());
     _model.refresh();
   }
 

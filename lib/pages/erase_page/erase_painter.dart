@@ -144,6 +144,8 @@ class ErasePaint extends StatelessWidget {
               onPointerDown: (event) {
                 penModel.logic.eraseMode();
 
+                model.setPaintOffset(Offset(penModel.brushBean.width * 0.2, -penModel.brushBean.height * 0.4));
+
                 model.onPointDown(event);
                 if (!gameModel.baseGame.isCorrect) {
                   penModel.logic.updateOffset(event.localPosition);
@@ -164,7 +166,7 @@ class ErasePaint extends StatelessWidget {
                   gameModel.eraseDrawImpl().answerCorrect();
                 }
 
-                model.cancel();
+                model.reset();
               },
               onPointerCancel: (event) async {
                 penModel.logic.hide();
@@ -175,7 +177,7 @@ class ErasePaint extends StatelessWidget {
                   gameModel.eraseDrawImpl().answerCorrect();
                 }
 
-                model.cancel();
+                model.reset();
               },
               child: RepaintBoundary(
                 child: CustomPaint(

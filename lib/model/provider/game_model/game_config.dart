@@ -12,11 +12,11 @@ const int petRewardedLevelMode = 8;
 
 const int eraseMode = 9;
 
-const int brushRewarded = 5;
-
-const int petRewarded = 6;
-
-const int storeRewarded = 7;
+// const int brushRewarded = 5;
+//
+// const int petRewarded = 6;
+//
+// const int storeRewarded = 7;
 
 ///答案框路径
 const String pathRangeBox =
@@ -39,6 +39,7 @@ const int noOperationShowPetNotificationTime = 20;
 ///从第二笔开始抖动
 const int fewStrokesBeganToWobble = 2;
 
+/// 显示超过多少比例的标签
 const Map<int,String> levelPlayerData = {
   7 : "9",
   14 : "21",

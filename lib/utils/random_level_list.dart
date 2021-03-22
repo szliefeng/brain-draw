@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/provider/order_list_db_provider.dart';
-import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 
@@ -80,8 +79,11 @@ class RandomLevelList {
     if (!isNewLevel) return;
 
     if (isPass) {
-      var provider = _afterList.removeAt(0);
-      _preList.add(provider.umentTag);
+      /// 过关后 把右边的关卡 放一个到左边来  作为下一关
+      if(_afterList.length > 0){
+        var provider = _afterList.removeAt(0);
+        _preList.add(provider.umentTag);
+      }
     } else {
       //先删除随机的关卡作为新的关卡，然后将替换下来的重新加进列表，优先级+2
       var nextInt = _random.nextInt(_afterList.length);

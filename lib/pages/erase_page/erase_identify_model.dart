@@ -30,7 +30,7 @@ class EraseIdentifyModel with ChangeNotifier {
       this._paintModel = painterModel;
 
       // 等页面切换动效完成后 再去计算
-      _timer = Timer(const Duration(milliseconds: 300), () async {
+      _timer = Timer(const Duration(milliseconds: 250), () async {
         lock = false;
         notifyListeners();
 

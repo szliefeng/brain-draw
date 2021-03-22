@@ -34,9 +34,14 @@ class EraseBean extends BaseGameBean {
 
   EraseBean(this.umentTag, this.animationEffect, this.correctMaskImage, {this.errorMaskImage, this.hookScope}) : super(umentTag);
 
-  /// 图片关卡 正确 错误 各一个
+  /// 背景图片 擦的内容 正确/错误 各一个
   factory EraseBean.normalImage(String levelName){
     return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', 'assets/erase/$levelName\_mask_correct.png', errorMaskImage: 'assets/erase/$levelName\_mask_error.png');
+  }
+
+  /// 背景动效 擦的内容 正确/错误 各一个
+  factory EraseBean.flr(String levelName){
+    return EraseBean('erase_$levelName', 'assets/erase/erase_$levelName.flr', 'assets/erase/$levelName\_mask_correct.png', errorMaskImage: 'assets/erase/$levelName\_mask_error.png');
   }
 }
 
@@ -252,22 +257,31 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<BaseGameBean>([
   // 1.擦如花的胡子  帮如花剃胡子！
   EraseBean.normalImage('ruhua_beard'),
-  // 2.擦蜜蜂 我快憋不住了
-  EraseBean.normalImage('bee'),
-  // 3.擦警示牌 好想上厕所！
+  // 2.擦警示牌 好想上厕所！
   EraseBean.normalImage('warning_sign'),
-  // 5.擦限速牌  不可以超速！
+  // 3.擦蛀虫  让河马不伤心！
+  EraseBean.flr('moth'),
+  // 4.擦限速牌  不可以超速！
   EraseBean.normalImage('speed_limit'),
-  // 6.擦井盖  帮帮盲人！
+  // 动效有点问题
+  // EraseBean.flr('speed_limit'),
+  // 5.擦井盖  帮帮盲人！
   EraseBean.normalImage('manhole_cover'),
-  // 7.擦老鼠  让女孩不再害怕！
+  // 6.擦老鼠  让女孩不再害怕！
   EraseBean.normalImage('mouse'),
-  // 8.擦红色内衣  小心别让白衣染色！
+  // 7.擦红色内衣  小心别让白衣染色！
   EraseBean.normalImage('red_underwear'),
-  // 9.擦腿毛  该刮腿毛了！
+  // 8.擦腿毛  该刮腿毛了！
   EraseBean.normalImage('leg_hair'),
-  // 10.擦电视屏幕  妈妈回来了！
+  // 9.擦电视屏幕  妈妈回来了！
   EraseBean.normalImage('tv_screen'),
+  // 10.擦蜜蜂  我快憋不住了
+  EraseBean.normalImage('bee'),
+  // 13.擦404  解决社畜的烦恼！
+  EraseBean.normalImage('404'),
+  // 19.擦井号  怎么让老师不生气
+  EraseBean.normalImage('well_number'),
+
 
 
 

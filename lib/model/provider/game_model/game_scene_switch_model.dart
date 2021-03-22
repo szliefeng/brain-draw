@@ -15,6 +15,7 @@ class GameSceneSwitchModel with ChangeNotifier {
 
   bool get showPetHandAnim => _showPetHandAnim;
 
+  /// 底部 提示按钮   中间/靠右  动效控制
   CustomAnimationControl control = CustomAnimationControl.STOP;
 
   bool showHookAnim;
@@ -34,6 +35,7 @@ class GameSceneSwitchModel with ChangeNotifier {
   ///表示场景转换类型
   SwitchSceneStatus status;
 
+  /// 底部 画出答案/擦除答案 的提示
   bool showEraseTip = false;
 
   Timer _timer;
