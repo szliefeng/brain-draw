@@ -32,9 +32,6 @@ class EraseBean extends BaseGameBean {
   /// 组合提示的时候，答对后显示勾的位置
   RectScope hookScope;
 
-  List<List<int>> correctMaskPixes;
-  List<List<int>> errorMaskPixes;
-
   EraseBean(this.umentTag, this.animationEffect, this.correctMaskImage, {this.errorMaskImage, this.hookScope}) : super(umentTag);
 
   /// 图片关卡 正确 错误 各一个

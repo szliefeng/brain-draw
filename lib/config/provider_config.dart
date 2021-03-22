@@ -107,12 +107,6 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => GameLikeModel()),
         ChangeNotifierProvider(create: (context) => GameModel(context, selectLevel: level, gameMode: gameMode)),
         ChangeNotifierProvider(create: (_) => ErasePainterModel()),
-        ChangeNotifierProxyProvider2<ErasePainterModel, GameModel, EraseIdentifyModel>(
-          create: (_) => EraseIdentifyModel(),
-          update: (_, paintModel, gameModel, identifyModel) => identifyModel
-            ..setErasePainterModel(paintModel)
-            ..setEraseGameModel(gameModel),
-        )
       ],
       child: child,
     );

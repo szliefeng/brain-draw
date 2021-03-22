@@ -93,7 +93,10 @@ class _EraseSelectorState extends State<EraseSelector> with SingleTickerProvider
                       _controller.stop();
                     }
 
-                    return ErasePaint(_drawRect, snap.data, _animation);
+                    return ChangeNotifierProvider(
+                      create: (_) => EraseIdentifyModel(),
+                      child: ErasePaint(_drawRect, snap.data, _animation),
+                    );
                   },
                   selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
                 );
@@ -124,10 +127,10 @@ class ErasePaint extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final model = Provider.of<ErasePainterModel>(context, listen: false);
-    final identifyModel = Provider.of<EraseIdentifyModel>(context, listen: false);
+    var model = Provider.of<ErasePainterModel>(context, listen: false);
     var penModel = Provider.of<GamePenModel>(context, listen: false);
     var gameModel = Provider.of<GameModel>(context, listen: false);
+    var identifyModel = Provider.of<EraseIdentifyModel>(context, listen: false)..setContext(context, model, gameModel);
 
     return Stack(
       key: ErasePainterModel.paintKey,
@@ -136,7 +139,6 @@ class ErasePaint extends StatelessWidget {
         Listener(
           onPointerDown: (event) {
             penModel.logic.eraseMode();
-            identifyModel.getEraseEffectivePixes();
 
             model.onPointDown(event);
             if (!gameModel.baseGame.isCorrect) {

@@ -8,39 +8,44 @@ import 'package:image/image.dart' as img;
 import 'dart:ui' as ui;
 
 class EraseIdentifyModel with ChangeNotifier {
-  GameModel _gameModel;
+  BuildContext context;
 
+  GameModel _gameModel;
   ErasePainterModel _paintModel;
 
-  void setErasePainterModel(ErasePainterModel painterModel) {
-    this._paintModel = painterModel;
-    notifyListeners();
-  }
+  // 原mask图的像素点
+  List<List<int>> _correctMaskPixes;
+  List<List<int>> _errorMaskPixes;
 
-  void setEraseGameModel(GameModel gameModel) {
-    this._gameModel = gameModel;
-    notifyListeners();
+  Future setContext(BuildContext context, ErasePainterModel painterModel, GameModel gameModel)async{
+    if(this.context == null){
+      this.context = context;
+      this._gameModel = gameModel;
+      this._paintModel = painterModel;
+
+      _getEraseEffectivePixes();
+    }
   }
 
   ///判断验证
   Future<bool> getIdentifyPixes() async {
     /// 有图片 但是还没有获取到像素数据时  直接false
-    if (_gameModel.eraseBean.correctMaskImage != null && _gameModel.eraseBean.correctMaskPixes == null) return false;
-    if (_gameModel.eraseBean.errorMaskImage != null && _gameModel.eraseBean.errorMaskPixes == null) return false;
+    if (_gameModel.eraseBean.correctMaskImage != null && _correctMaskPixes == null) return false;
+    if (_gameModel.eraseBean.errorMaskImage != null && _errorMaskPixes == null) return false;
 
     var image = await getEraseImage();
     var drawPixes = await ImageUtils.getPixes(image);
 
-    if (_gameModel.eraseBean.errorMaskPixes != null) {
-      var errorRatio = await _getRatio(_gameModel.eraseBean.errorMaskPixes, drawPixes);
+    if (_errorMaskPixes != null) {
+      var errorRatio = await _getRatio(_errorMaskPixes, drawPixes);
       debugPrint('错误区域比例：$errorRatio');
 
       /// 错误区域 超过0.2 false
       if (errorRatio > 0.2) return false;
     }
 
-    if (_gameModel.eraseBean.correctMaskPixes != null) {
-      var correctRatio = await _getRatio(_gameModel.eraseBean.correctMaskPixes, drawPixes);
+    if (_correctMaskPixes != null) {
+      var correctRatio = await _getRatio(_correctMaskPixes, drawPixes);
       debugPrint('正确区域比例：$correctRatio');
 
       /// 正确区域 超过0.8 true
@@ -83,17 +88,17 @@ class EraseIdentifyModel with ChangeNotifier {
   }
 
   ///获取原素材的有效像素点
-  Future getEraseEffectivePixes() async {
-    var loadCorrectMaskPixes = _gameModel.eraseBean.correctMaskImage != null && _gameModel.eraseBean.correctMaskPixes == null;
-    var loadErrorMaskPixes = _gameModel.eraseBean.errorMaskImage != null && _gameModel.eraseBean.errorMaskPixes == null;
+  Future _getEraseEffectivePixes() async {
+    var loadCorrectMaskPixes = _gameModel.eraseBean.correctMaskImage != null && _correctMaskPixes == null;
+    var loadErrorMaskPixes = _gameModel.eraseBean.errorMaskImage != null && _errorMaskPixes == null;
 
     if (loadCorrectMaskPixes || loadErrorMaskPixes) {
       if (loadCorrectMaskPixes) {
-        _gameModel.eraseBean.correctMaskPixes = await _getPixes(_gameModel.eraseBean.correctMaskImage);
+        _correctMaskPixes = await _getPixes(_gameModel.eraseBean.correctMaskImage);
       }
 
       if (loadErrorMaskPixes) {
-        _gameModel.eraseBean.errorMaskPixes = await _getPixes(_gameModel.eraseBean.errorMaskImage);
+        _errorMaskPixes = await _getPixes(_gameModel.eraseBean.errorMaskImage);
       }
 
       /// 只转换一次
