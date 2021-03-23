@@ -41,7 +41,7 @@ class EraseBean extends BaseGameBean {
 
   /// 背景动效 擦的内容 正确/错误 各一个
   factory EraseBean.flr(String levelName){
-    return EraseBean('erase_$levelName', 'assets/erase/erase_$levelName.flr', 'assets/erase/$levelName\_mask_correct.png', errorMaskImage: 'assets/erase/$levelName\_mask_error.png');
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', 'assets/erase/$levelName\_mask_correct.png', errorMaskImage: 'assets/erase/$levelName\_mask_error.png');
   }
 }
 
@@ -249,7 +249,7 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
       GameProfileBean(["alarm clock"],"castle_alarm_clock","assets/story/castle_alarm_clock_normal.png",RectScope(178, 171, 180, 180),"assets/story/castle_alarm_clock.png",Color(0xffE0544F)),
     ]
   ),
-  
+
   GameStoryBean(
     title: springName, startTitle: 'spring_start', endTitle: 'spring_end', isStoryOver: true, progressImage: 'assets/images/game_top_bar_spring_progress.png',
     profileList: [
@@ -264,17 +264,15 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 
 final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<BaseGameBean>([
   // 1.擦如花的胡子  帮如花剃胡子！
-  EraseBean.normalImage('ruhua_beard'),
+  EraseBean.flr('ruhua_beard'),
   // 2.擦警示牌 好想上厕所！
-  EraseBean.normalImage('warning_sign'),
+  EraseBean.flr('warning_sign'),
   // 3.擦蛀虫  让河马不伤心！
   EraseBean.flr('moth'),
   // 4.擦限速牌  不可以超速！
-  EraseBean.normalImage('speed_limit'),
-  // 动效有点问题
-  // EraseBean.flr('speed_limit'),
+  EraseBean.flr('speed_limit'),
   // 5.擦井盖  帮帮盲人！
-  EraseBean.normalImage('manhole_cover'),
+  EraseBean.flr('manhole_cover'),
   // 6.擦老鼠  让女孩不再害怕！
   EraseBean.normalImage('mouse'),
   // 7.擦红色内衣  小心别让白衣染色！
@@ -336,8 +334,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["alarm clock"], "alarm_clock", "assets/animations/alarm_clock_normal.png", RectScope(185, 145, 176, 176), "assets/answers/alarm_clock.png", Color(0xffFF0000)),
   GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E), userAnswer: 'lollipop'),
   GameMultiModeBean('erase_peeping', [
-    EraseBean("erase_frame", "assets/erase/erase_peeping.flr", 'assets/erase/frame_mask.png', hookScope: RectScope(36, 160, 57, 57)),
-    GameProfileBean(["cell phone"],"erase_cell_phone","assets/erase/erase_peeping.flr",RectScope(56, 127, 255, 255),"assets/answers/erase_cell_phone.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
+    EraseBean("erase_frame", "assets/erase/peeping.flr", 'assets/erase/frame_mask.png', hookScope: RectScope(36, 160, 57, 57)),
+    GameProfileBean(["cell phone"],"erase_cell_phone","assets/erase/peeping.flr",RectScope(56, 127, 255, 255),"assets/answers/erase_cell_phone.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
   ]),
   //40
   GameProfileBean(["skull"], "skull", "assets/animations/skull_normal.png", RectScope(185, 27, 176, 176), "assets/answers/skull.png", Color(0xffFFB208),isScopeDetection: true, answerRectScope: RectScope(254, 100, 63, 61)),
@@ -350,8 +348,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["megaphone"], "megaphone", "assets/animations/megaphone_normal.png", RectScope(46, 74, 176, 176), "assets/answers/megaphone.png", Color(0xffff0000),isScopeDetection: true),
   GameProfileBean(["tornado"], "tornado", "assets/animations/tornado_normal.png", RectScope(105, 37, 255, 255), "assets/answers/tornado.png", Color(0xffffb208)),
   GameMultiModeBean('erase_thief', [
-    EraseBean("erase_ladder", "assets/erase/erase_thief.flr", 'assets/erase/ladder_mask.png', hookScope: RectScope(84, 105, 57, 57)),
-    GameProfileBean(["ambulance"],"ambulance","assets/erase/erase_thief.flr",RectScope(47, 102, 255, 255),"assets/answers/balloon.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
+    EraseBean("erase_ladder", "assets/erase/thief.flr", 'assets/erase/ladder_mask.png', hookScope: RectScope(84, 105, 57, 57)),
+    GameProfileBean(["ambulance"],"ambulance","assets/erase/thief.flr",RectScope(47, 102, 255, 255),"assets/answers/balloon.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
   ]),
 
   GameProfileBean(["washing machine", 'paint can', 'barn', 'passport'], "washing_machine", "assets/animations/washing_machine_normal.png", RectScope(18, 76, 255, 255), "assets/answers/washing_machine.png", Color(0xffeaf2e3), rangeTextColor: Colors.black),

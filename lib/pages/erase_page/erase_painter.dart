@@ -258,17 +258,18 @@ class _ErasePainter extends CustomPainter {
     canvas.saveLayer(null, Paint());
     if (imageTuple != null && drawRect != null) {
       final left = (size.width - drawRect.width) / 2;
-      // 正确内容
-      if (imageTuple.item1 != null) {
-        _imagePaint.color = _imagePaint.color.withOpacity(animation.value);
-        canvas.drawImageRect(imageTuple.item1, Rect.fromLTWH(0, 0, imageTuple.item1.width.toDouble(), imageTuple.item1.height.toDouble()),
-            Rect.fromLTWH(left, drawRect.top, drawRect.width, drawRect.height), _imagePaint);
-      }
 
       // 错误内容
       if (imageTuple.item2 != null) {
         _imagePaint.color = _imagePaint.color.withOpacity(1);
         canvas.drawImageRect(imageTuple.item2, Rect.fromLTWH(0, 0, imageTuple.item2.width.toDouble(), imageTuple.item2.height.toDouble()),
+            Rect.fromLTWH(left, drawRect.top, drawRect.width, drawRect.height), _imagePaint);
+      }
+
+      // 正确内容
+      if (imageTuple.item1 != null) {
+        _imagePaint.color = _imagePaint.color.withOpacity(animation.value);
+        canvas.drawImageRect(imageTuple.item1, Rect.fromLTWH(0, 0, imageTuple.item1.width.toDouble(), imageTuple.item1.height.toDouble()),
             Rect.fromLTWH(left, drawRect.top, drawRect.width, drawRect.height), _imagePaint);
       }
     }
