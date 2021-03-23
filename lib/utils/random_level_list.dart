@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/db/provider/order_list_db_provider.dart';
+import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 

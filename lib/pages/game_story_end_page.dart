@@ -31,15 +31,27 @@ class _GameStoryEndPageState extends State<GameStoryEndPage> {
     var widget;
     switch (page) {
       case 1:
+        /// 没有完结的剧情，打开这个
+        ///
+        /// 需要续集吗  （非常需要/需要/不需要）
         widget = _StoryEndPage1();
         break;
       case 2:
+        /// 已完结，但是没有配置结局的图，打开这个
+        ///
+        /// 全部通过   （再玩一次/返回）
         widget = _StoryEndPage2();
         break;
       case 3:
+        /// 已完结，有结局图，还没有看过，第一次看结局需要广告
+        ///
+        /// 全部通过   （广告看结局/返回）
         widget = _StoryEndPage3();
         break;
       case 4:
+        /// 已完结，有结局图，重复看，就需要看广告了
+        ///
+        /// 全部通过   （玩/看结局）
         widget = _StoryEndPage4();
         break;
       default:

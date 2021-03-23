@@ -97,7 +97,7 @@ class StoryDrawImpl extends BaseDrawGame {
           if (gameStory.endImages == null) {
             PageConfig.instance.startStoryEndPage(context, level, page: 2);
           } else {
-            //故事已完结,判断是否看过结尾
+            /// 故事已完结,判断是否看过结尾
             final isFinish = await StoryHelper.isFinishAllStory(gameStory.title);
             if (isFinish) {
               PageConfig.instance.startStoryEndPage(context, level, page: 4);
@@ -106,7 +106,7 @@ class StoryDrawImpl extends BaseDrawGame {
             }
           }
         } else {
-          //故事未完结，有续集
+          /// 故事未完结，有续集
           PageConfig.instance.startStoryEndPage(context, level, page: 1, replace: true);
         }
       });

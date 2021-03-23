@@ -165,17 +165,18 @@ class _Spring extends StatelessWidget {
                     orElse: () => null);
 
                 if (firstWhere == null || firstWhere.schedule == 0) {
+                  /// 剧情第一关开始 播放进入的过渡页面
                   var text = await TranslationHelper.translationTitle(context, storyBean.startTitle);
                   showTransitionAnim(context, [text], () {
                     PageConfig.instance.startGamePage(context, selectLevel: selectLevel, gameMode: storyMode);
                   });
                 } else if (firstWhere.schedule >= storyBean.profileList.length) {
-                  //表示当前已完成所有关卡
+                  /// 表示当前已完成所有关卡
                   if (storyBean.isStoryOver) {
                     if (storyBean.endImages == null) {
                       PageConfig.instance.startStoryEndPage(context, selectLevel, page: 2, replace: false);
                     } else {
-                      //故事已完结,判断是否看过结尾
+                      /// 故事已完结,判断是否看过结尾
                       final isFinish = await StoryHelper.isFinishAllStory(storyBean.title);
                       if (isFinish) {
                         PageConfig.instance.startStoryEndPage(context, selectLevel, page: 4, replace: false);
@@ -184,7 +185,7 @@ class _Spring extends StatelessWidget {
                       }
                     }
                   } else {
-                    //故事未完结，有续集
+                    /// 故事未完结，有续集
                     PageConfig.instance.startStoryEndPage(context, selectLevel, page: 2, replace: false);
                   }
                 } else {

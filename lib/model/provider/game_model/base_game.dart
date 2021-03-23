@@ -41,6 +41,7 @@ abstract class BaseGame implements BaseGameInterface {
   ///提示次数。
   int hintCount;
 
+  /// 当前玩的这一关的bean
   BaseGameBean baseBean;
 
   String umentTag = "";

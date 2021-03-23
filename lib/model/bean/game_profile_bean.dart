@@ -67,6 +67,7 @@ class GameProfileBean extends BaseGameBean{
   ///这一关的友盟标识
   final String umentTag;
 
+  /// 过关页面查看答案 优先用这个参数去找图片 没有就取answer[0]
   final String userAnswer;
 
   ///设置按下是否画出
@@ -75,16 +76,16 @@ class GameProfileBean extends BaseGameBean{
   ///是否限制范围
   final bool isScopeDetection;
 
-  //tflite返回值 取前5个
+  /// tflite返回值 取前5个
   final int tfResultCount;
 
-  //tflite返回值 概率必须大于0.01
+  /// tflite返回值 概率必须大于0.01
   final double tfThreshold;
 
   ///答案的范围
   final RectScope answerRectScope;
 
-  ///多答案的另一种答案
+  ///多答案的另一种答案   未用到
   final List<MultipleAnswer> multiAnswers;
 
   GameProfileBean(this.answer, this.umentTag, this.animationEffect, this.rectScope, this.tipAnswer, this.drawColor,
@@ -140,21 +141,28 @@ class GameMultiModeBean extends BaseGameBean{
 
 ///故事模式
 class GameStoryBean{
-  //故事模式下的关卡集合
+  /// 故事模式下的关卡集合
   final List<GameProfileBean> profileList;
 
+  /// 剧情名
   final String title;
 
+  /// 开始剧情的描述文字
   final String startTitle;
 
+  /// 剧情全部完成后的描述文字
   final String endTitle;
 
+  /// 剧情是否完结
   final bool isStoryOver;
 
+  /// 游戏页面 进度条上一个剧情相关的icon
   final String progressImage;
 
+  /// 剧情列表 item右上角的小红点标识 是否显示
   bool showTag = true;
 
+  /// 剧情结局图  支持不配置
   final List<String> endImages;
 
   GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver, this.progressImage, this.endImages});

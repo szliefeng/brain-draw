@@ -90,12 +90,12 @@ class StoryListModel extends ChangeNotifier {
           PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
         });
       } else if (firstWhere.schedule >= storyBean.profileList.length) {
-        //表示当前已完成所有关卡
+        /// 表示当前已完成所有关卡
         if (storyBean.isStoryOver) {
           if (storyBean.endImages == null) {
             PageConfig.instance.startStoryEndPage(_context, index, page: 2, replace: false);
           } else {
-            //故事已完结,判断是否看过结尾
+            /// 故事已完结,判断是否看过结尾
             final isFinish = await StoryHelper.isFinishAllStory(storyBean.title);
             if (isFinish) {
               PageConfig.instance.startStoryEndPage(_context, index, page: 4, replace: false);
@@ -104,7 +104,7 @@ class StoryListModel extends ChangeNotifier {
             }
           }
         } else {
-          //故事未完结，有续集
+          /// 故事未完结，有续集
           PageConfig.instance.startStoryEndPage(_context, index, page: 2, replace: false);
         }
       } else {

@@ -29,8 +29,8 @@ class EraseIdentifyModel with ChangeNotifier {
       this._gameModel = gameModel;
       this._paintModel = painterModel;
 
-      // 等页面切换动效完成后 再去计算
-      _timer = Timer(const Duration(milliseconds: 250), () async {
+      // 等页面切换动效完成后 再去计算   250 + 30  动效最后好像会卡一帧  多等30ms
+      _timer = Timer(const Duration(milliseconds: 280), () async {
         lock = false;
         notifyListeners();
 
