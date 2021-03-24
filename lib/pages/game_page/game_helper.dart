@@ -208,7 +208,6 @@ class GameHelper {
   }
 
   static bool isFlrAnimation(String name) {
-    debugPrint('isFlr: $name');
     var last = name.split(".").last;
     if (last == "flr") {
       return true;
