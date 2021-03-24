@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/erase_item_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
+import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:flutter/material.dart';
 
 class EraseIdentifyModel with ChangeNotifier {
@@ -40,7 +41,7 @@ class EraseIdentifyModel with ChangeNotifier {
   void bindAnimItemModel(EraseItemModel itemModel) {
     if (!_animItemModelList.contains(itemModel)) _animItemModelList.add(itemModel);
 
-    _bindItemDone = _animItemModelList.length == eraseBean.eraseItemList.length;
+    _bindItemDone = _animItemModelList.length == eraseBean.eraseItemList.where((item) => item.isErase && !GameHelper.isFlrAnimation(item.animationEffect)).length;
     _initItem();
   }
 
@@ -78,17 +79,21 @@ class EraseIdentifyModel with ChangeNotifier {
       }
     }
 
-    var errorRatio = errorCount.toDouble() / errorAllCount.toDouble();
-    debugPrint('错误区域比例：$errorRatio');
+    if(errorAllCount > 0){
+      var errorRatio = errorCount.toDouble() / errorAllCount.toDouble();
+      debugPrint('错误区域比例：$errorRatio');
 
-    /// 错误区域 超过0.2 false
-    if (errorRatio > 0.2) return false;
+      /// 错误区域 超过0.2 false
+      if (errorRatio > 0.2) return false;
+    }
 
-    var correctRatio = correctCount.toDouble() / correctAllCount.toDouble();
-    debugPrint('正确区域比例：$correctRatio');
+    if(correctAllCount > 0){
+      var correctRatio = correctCount.toDouble() / correctAllCount.toDouble();
+      debugPrint('正确区域比例：$correctRatio');
 
-    /// 正确区域 超过0.8 true
-    if (correctRatio > 0.8) return true;
+      /// 正确区域 超过0.8 true
+      if (correctRatio > 0.8) return true;
+    }
 
     return false;
   }

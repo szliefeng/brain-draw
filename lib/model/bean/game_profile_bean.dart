@@ -109,17 +109,22 @@ class EraseBean extends BaseGameBean {
 
   /// 背景动效
   factory EraseBean.flr(String levelName, List<EraseItem> eraseItemList) {
-    return EraseBean('erase_$levelName', 'assets/erase/erase_$levelName.flr', eraseItemList);
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', eraseItemList);
   }
 
   /// 背景动效  正确 错误  一样的一个  正确的在上面
   factory EraseBean.flrOneBFT(String levelName) {
-    return EraseBean('erase_$levelName', 'assets/erase/erase_$levelName.flr', [EraseItem.eraseMaskImage(levelName, false), EraseItem.eraseMaskImage(levelName, true)]);
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', [EraseItem.eraseMaskImage(levelName, false), EraseItem.eraseMaskImage(levelName, true)]);
   }
 
   /// 背景动效  正确 错误  一样的一个  错误的在上面
   factory EraseBean.flrOneBTF(String levelName) {
-    return EraseBean('erase_$levelName', 'assets/erase/erase_$levelName.flr', [EraseItem.eraseMaskImage(levelName, true), EraseItem.eraseMaskImage(levelName, false)]);
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', [EraseItem.eraseMaskImage(levelName, true), EraseItem.eraseMaskImage(levelName, false)]);
+  }
+
+  /// 背景动效  正确 一个
+  factory EraseBean.flrOneBT(String levelName, {RectScope hookScope}) {
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', [EraseItem.eraseMaskImage(levelName, true)], hookScope: hookScope);
   }
 }
 
@@ -250,131 +255,114 @@ class GameStoryBean {
   /// 剧情结局图  支持不配置
   final List<String> endImages;
 
-  GameStoryBean({this.profileList,this.title,this.startTitle,this.endTitle,this.isStoryOver, this.progressImage, this.endImages});
+  GameStoryBean({this.profileList, this.title, this.startTitle, this.endTitle, this.isStoryOver, this.progressImage, this.endImages});
 }
 
 const String springName = 'Spring';
 
 final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<GameStoryBean>([
-  GameStoryBean(
-      title: 'the_christmas_festival', startTitle: 'christmas_start', endTitle: 'christmas_end', isStoryOver: true, progressImage: 'assets/images/game_top_bar_christmas_progress.png',
-      profileList: [
-        GameProfileBean(["hat", 'triangle', 'pear'],"christmas_hat","assets/story/christmas_hat_normal.png",RectScope(85, 33, 176, 176),"assets/story/christmas_hat.png",Color(0xffE05555), tfResultCount: 8),
-        GameProfileBean(["sled", 'mouth', 'seesaw'],"christmas_sled","assets/story/christmas_sled_normal.png",RectScope(64, 163, 255, 255),"assets/story/christmas_sled.png",Color(0xffC69E84), tfResultCount: 10),
-        GameProfileBean(["gift bag", 'potato', 'alarm clock', 'pear'],"christmas_gift_bag","assets/story/christmas_gift_bag_normal.png",RectScope(53, 100, 255, 255),"assets/story/christmas_gift_bag.png",Color(0xff647F8C)),
-        GameProfileBean(["chimney", 'door', 'square'],"christmas_chimney","assets/story/christmas_chimney_normal.png",RectScope(131, 115, 176, 176),"assets/story/christmas_chimney.png",Color(0xff54637A)),
-        GameProfileBean(["sock", "shoe"],"christmas_socks","assets/story/christmas_socks_normal.png",RectScope(45, 182, 176, 176),"assets/story/christmas_socks.png",Color(0xffDA4342)),
-      ]
-  ),
-
-  GameStoryBean(title: "rescue_princess", startTitle: "princess_start",endTitle: "princess_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_princess_progress.png',
-      endImages: ["assets/story/princess_end_1.png", "assets/story/princess_end_2.png", "assets/story/princess_end_3.png"],
-      profileList: [
-        GameProfileBean(["sword",],"princess_sword","assets/story/princess_sword_normal.png",RectScope(0, 132, 254, 254),"assets/story/princess_sword.png",Color(0xffDAF9FF),rangeTextColor: Colors.black),
-        GameProfileBean(["bridge",],"princess_bridge","assets/story/princess_bridge_normal.png",RectScope(104, 115, 254, 254),"assets/story/princess_bridge.png",Color(0xffA17F55)),
-        GameProfileBean(["cannon",],"princess_cannon","assets/story/princess_cannon_normal.png",RectScope(66, 215, 176, 176),"assets/story/princess_cannon.png",Color(0xff4E5061)),
-        GameProfileBean(["ladder",],"princess_ladder","assets/story/princess_ladder_normal.png",RectScope(104, 151, 254, 254),"assets/story/princess_ladder.png",Color(0xffCC9C62)),
-        GameProfileBean(["bow", 'harp', 'triangle',"leaf"],"princess_bow","assets/story/princess_bow_normal.png",RectScope(134, 142, 176, 176),"assets/story/princess_bow.png",Color(0xff976B56),tfResultCount: 15,tfThreshold: 0.001),
-        GameProfileBean(["horse",],"princess_horse","assets/story/princess_horse_normal.png",RectScope(71, 136, 254, 254),"assets/story/princess_horse.png",Color(0xffA1654C)),
-        GameProfileBean(["rabbit",],"princess_rabbit","assets/story/princess_rabbit_normal.png",RectScope(44, 224, 176, 176),"assets/story/princess_rabbit.png",Color(0xffFFFEEC),rangeTextColor: Colors.black),
-        GameProfileBean(['campfire',"bonfire"],"princess_bonfire","assets/story/princess_bonfire_normal.png",RectScope(25, 229, 180, 180),"assets/story/princess_bonfire.png",Color(0xffFF963B)),
-        GameProfileBean(['canoe','monkey','tractor'],"princess_canoe","assets/story/princess_canoe_normal.png",RectScope(59, 63, 255, 255),"assets/story/princess_canoe.png",Color(0xffBA9577)),
-        GameProfileBean(['shark'],"princess_shark","assets/story/princess_shark_normal.png",RectScope(0, 95, 255, 255),"assets/story/princess_shark.png",Color(0xff4D618A)),
-        GameProfileBean(['meat','bread','potato','steak'],"princess_meat","assets/story/princess_meat_normal.png",RectScope(57, 128, 176, 176),"assets/story/princess_meat.png",Color(0xffE07070)),
-        GameProfileBean(['lighthouse'],"princess_lighthouse","assets/story/princess_lighthouse_normal.png",RectScope(0, 39, 255, 255),"assets/story/princess_lighthouse.png",Color(0xff84A1B5), answerRectScope: RectScope(44, 90, 316, 194)),
-        GameProfileBean(["diamond","apple","snowman","triangle"],"princess_diamond","assets/story/princess_diamond_normal.png",RectScope(5, 133, 176, 176),"assets/story/princess_diamond.png",Color(0xff78D9FF), answerRectScope: RectScope(29, 190, 96, 71)),
-        GameProfileBean(['flower'],"princess_flowers","assets/story/princess_flowers_normal.png",RectScope(92, 99, 176, 176),"assets/story/princess_flowers.png",Color(0xffFC6B6B), answerRectScope: RectScope(183, 188, 30, 36)),
+  GameStoryBean(title: 'the_christmas_festival', startTitle: 'christmas_start', endTitle: 'christmas_end', isStoryOver: true, progressImage: 'assets/images/game_top_bar_christmas_progress.png', profileList: [
+        GameProfileBean(["hat", 'triangle', 'pear'], "christmas_hat", "assets/story/christmas_hat_normal.png", RectScope(85, 33, 176, 176), "assets/story/christmas_hat.png", Color(0xffE05555), tfResultCount: 8),
+        GameProfileBean(["sled", 'mouth', 'seesaw'], "christmas_sled", "assets/story/christmas_sled_normal.png", RectScope(64, 163, 255, 255), "assets/story/christmas_sled.png", Color(0xffC69E84), tfResultCount: 10),
+        GameProfileBean(["gift bag", 'potato', 'alarm clock', 'pear'], "christmas_gift_bag", "assets/story/christmas_gift_bag_normal.png", RectScope(53, 100, 255, 255), "assets/story/christmas_gift_bag.png", Color(0xff647F8C)),
+        GameProfileBean(["chimney", 'door', 'square'], "christmas_chimney", "assets/story/christmas_chimney_normal.png", RectScope(131, 115, 176, 176), "assets/story/christmas_chimney.png", Color(0xff54637A)),
+        GameProfileBean(["sock", "shoe"], "christmas_socks", "assets/story/christmas_socks_normal.png", RectScope(45, 182, 176, 176), "assets/story/christmas_socks.png", Color(0xffDA4342)),
       ]),
-
-  GameStoryBean(title: "help_little_sister",startTitle: "sister_start",endTitle: "sister_end", isStoryOver: false, progressImage: 'assets/images/game_top_bar_sister_progress.png',
-      profileList: [
-        GameProfileBean(["scissors"],"sister_scissors","assets/story/sister_scissors_normal.png",RectScope(68, 203, 180, 180),"assets/story/sister_scissors.png",Color(0xffF0504D)),
-        GameProfileBean(["axe"],"sister_axe","assets/story/sister_axe_normal.png",RectScope(173, 173, 176, 176),"assets/story/sister_axe.png",Color(0xffD6AC82)),
-        GameProfileBean(["light bulb"],"sister_light_bulb","assets/story/sister_light_bulb_normal.png",RectScope(45, 108, 180, 180),"assets/story/sister_light_bulb.png",Color(0xffFFEB00),rangeTextColor: Colors.black,tfResultCount: 10),
-        GameProfileBean(["ladder"],"sister_ladder","assets/story/sister_ladder_normal.png",RectScope(102, 97, 254, 254),"assets/story/sister_ladder.png",Color(0xff946441)),
-        GameProfileBean(["wooden stick","baseball bat","marker"],"sister_wooden_stick","assets/story/sister_wooden_stick_normal.png",RectScope(59, 142, 176, 176),"assets/story/sister_wooden_stick.png",Color(0xff916B52)),
-        GameProfileBean(["bone","dumbbell","pillow","whale","crocodile"],"sister_bone","assets/story/sister_bone_normal.png",RectScope(122, 188, 176, 176),"assets/story/sister_bone.png",Color(0xffFFF395),rangeTextColor: Colors.black),
+  GameStoryBean(title: "rescue_princess", startTitle: "princess_start", endTitle: "princess_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_princess_progress.png', endImages: ["assets/story/princess_end_1.png", "assets/story/princess_end_2.png", "assets/story/princess_end_3.png"], profileList: [
+    GameProfileBean(["sword",], "princess_sword", "assets/story/princess_sword_normal.png", RectScope(0, 132, 254, 254), "assets/story/princess_sword.png", Color(0xffDAF9FF), rangeTextColor: Colors.black),
+    GameProfileBean(["bridge",], "princess_bridge", "assets/story/princess_bridge_normal.png", RectScope(104, 115, 254, 254), "assets/story/princess_bridge.png", Color(0xffA17F55)),
+    GameProfileBean(["cannon",], "princess_cannon", "assets/story/princess_cannon_normal.png", RectScope(66, 215, 176, 176), "assets/story/princess_cannon.png", Color(0xff4E5061)),
+    GameProfileBean(["ladder",], "princess_ladder", "assets/story/princess_ladder_normal.png", RectScope(104, 151, 254, 254), "assets/story/princess_ladder.png", Color(0xffCC9C62)),
+    GameProfileBean(["bow", 'harp', 'triangle', "leaf"], "princess_bow", "assets/story/princess_bow_normal.png", RectScope(134, 142, 176, 176), "assets/story/princess_bow.png", Color(0xff976B56), tfResultCount: 15, tfThreshold: 0.001),
+    GameProfileBean(["horse",], "princess_horse", "assets/story/princess_horse_normal.png", RectScope(71, 136, 254, 254), "assets/story/princess_horse.png", Color(0xffA1654C)),
+    GameProfileBean(["rabbit",], "princess_rabbit", "assets/story/princess_rabbit_normal.png", RectScope(44, 224, 176, 176), "assets/story/princess_rabbit.png", Color(0xffFFFEEC), rangeTextColor: Colors.black),
+    GameProfileBean(['campfire', "bonfire"], "princess_bonfire", "assets/story/princess_bonfire_normal.png", RectScope(25, 229, 180, 180), "assets/story/princess_bonfire.png", Color(0xffFF963B)),
+    GameProfileBean(['canoe', 'monkey', 'tractor'], "princess_canoe", "assets/story/princess_canoe_normal.png", RectScope(59, 63, 255, 255), "assets/story/princess_canoe.png", Color(0xffBA9577)),
+    GameProfileBean(['shark'], "princess_shark", "assets/story/princess_shark_normal.png", RectScope(0, 95, 255, 255), "assets/story/princess_shark.png", Color(0xff4D618A)),
+    GameProfileBean(['meat', 'bread', 'potato', 'steak'], "princess_meat", "assets/story/princess_meat_normal.png", RectScope(57, 128, 176, 176), "assets/story/princess_meat.png", Color(0xffE07070)),
+    GameProfileBean(['lighthouse'], "princess_lighthouse", "assets/story/princess_lighthouse_normal.png", RectScope(0, 39, 255, 255), "assets/story/princess_lighthouse.png", Color(0xff84A1B5), answerRectScope: RectScope(44, 90, 316, 194)),
+    GameProfileBean(["diamond", "apple", "snowman", "triangle"], "princess_diamond", "assets/story/princess_diamond_normal.png", RectScope(5, 133, 176, 176), "assets/story/princess_diamond.png", Color(0xff78D9FF), answerRectScope: RectScope(29, 190, 96, 71)),
+    GameProfileBean(['flower'], "princess_flowers", "assets/story/princess_flowers_normal.png", RectScope(92, 99, 176, 176), "assets/story/princess_flowers.png", Color(0xffFC6B6B), answerRectScope: RectScope(183, 188, 30, 36)),
+  ]),
+  GameStoryBean(title: "help_little_sister", startTitle: "sister_start", endTitle: "sister_end", isStoryOver: false, progressImage: 'assets/images/game_top_bar_sister_progress.png', profileList: [
+    GameProfileBean(["scissors"], "sister_scissors", "assets/story/sister_scissors_normal.png", RectScope(68, 203, 180, 180), "assets/story/sister_scissors.png", Color(0xffF0504D)),
+    GameProfileBean(["axe"], "sister_axe", "assets/story/sister_axe_normal.png", RectScope(173, 173, 176, 176), "assets/story/sister_axe.png", Color(0xffD6AC82)),
+    GameProfileBean(["light bulb"], "sister_light_bulb", "assets/story/sister_light_bulb_normal.png", RectScope(45, 108, 180, 180), "assets/story/sister_light_bulb.png", Color(0xffFFEB00), rangeTextColor: Colors.black, tfResultCount: 10),
+    GameProfileBean(["ladder"], "sister_ladder", "assets/story/sister_ladder_normal.png", RectScope(102, 97, 254, 254), "assets/story/sister_ladder.png", Color(0xff946441)),
+    GameProfileBean(["wooden stick", "baseball bat", "marker"], "sister_wooden_stick", "assets/story/sister_wooden_stick_normal.png", RectScope(59, 142, 176, 176), "assets/story/sister_wooden_stick.png", Color(0xff916B52)),
+    GameProfileBean(["bone", "dumbbell", "pillow", "whale", "crocodile"], "sister_bone", "assets/story/sister_bone_normal.png", RectScope(122, 188, 176, 176), "assets/story/sister_bone.png", Color(0xffFFF395), rangeTextColor: Colors.black),
+  ]),
+  GameStoryBean(title: 'survival_on_a_Deserted_Island', startTitle: 'island_start', endTitle: 'island_end', isStoryOver: false, progressImage: 'assets/images/game_top_bar_island_progress.png', profileList: [
+        GameProfileBean(["shorts"], "island_shorts", "assets/story/island_shorts_normal.png", RectScope(34, 117, 255, 255), "assets/story/island_shorts.png", Color(0xff544932)),
+        GameProfileBean(["fishing rod", 'mountain', 'boomerang'], "island_fishing_rod", "assets/story/island_fishing_rod_normal.png", RectScope(70, 103, 255, 255), "assets/story/island_fishing_rod.png", Color(0xffBA9577)),
+        GameProfileBean(["campfire"], "island_campfire", "assets/story/island_campfire_normal.png", RectScope(140, 142, 180, 180), "assets/story/island_campfire.png", Color(0xffFF8000)),
+        GameProfileBean(["canoe"], "island_canoe", "assets/story/island_canoe_normal.png", RectScope(74, 142, 255, 255), "assets/story/island_canoe.png", Color(0xffBA9577)),
       ]),
-
-  GameStoryBean(
-      title: 'survival_on_a_Deserted_Island', startTitle: 'island_start', endTitle: 'island_end', isStoryOver: false, progressImage: 'assets/images/game_top_bar_island_progress.png',
-      profileList: [
-        GameProfileBean(["shorts"],"island_shorts","assets/story/island_shorts_normal.png",RectScope(34, 117, 255, 255),"assets/story/island_shorts.png",Color(0xff544932)),
-        GameProfileBean(["fishing rod", 'mountain', 'boomerang'],"island_fishing_rod","assets/story/island_fishing_rod_normal.png",RectScope(70, 103, 255, 255),"assets/story/island_fishing_rod.png",Color(0xffBA9577)),
-        GameProfileBean(["campfire"],"island_campfire","assets/story/island_campfire_normal.png",RectScope(140, 142, 180, 180),"assets/story/island_campfire.png",Color(0xffFF8000)),
-        GameProfileBean(["canoe"],"island_canoe","assets/story/island_canoe_normal.png",RectScope(74, 142, 255, 255),"assets/story/island_canoe.png",Color(0xffBA9577)),
-      ]
-  ),
-
-  GameStoryBean(title: "person_life",startTitle: "life_start",endTitle: "life_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_life_progress.png',
-      profileList: [
-        GameProfileBean(["bottle", 'candle','marker',"birthday cake","cake"],"life_bottle","assets/story/life_bottle_normal.png",RectScope(53, 78, 254, 254),"assets/story/life_bottle.png",Color(0xffF8EDD9),rangeTextColor: Colors.black,tfResultCount : 10 ,tfThreshold: 0.001),
-        GameProfileBean(["circle",],"life_circle","assets/story/life_circle_normal.png",RectScope(136, 200, 176, 176),"assets/story/life_circle.png",Color(0xffF0504D)),
-        GameProfileBean(["book",],"life_book","assets/story/life_book_normal.png",RectScope(180, 137, 176, 176),"assets/story/life_book.png",Color(0xffE0EFFF),rangeTextColor: Colors.black),
-        GameProfileBean(["eyeglasses",],"life_eyeglasses","assets/story/life_eyeglasses_normal.png",RectScope(185, 28, 176, 176),"assets/story/life_eyeglasses.png",Color(0xffFFEB00),rangeTextColor: Colors.black),
-        GameProfileBean(["pants",],"life_pants","assets/story/life_pants_normal.png",RectScope(185, 193, 176, 176),"assets/story/life_pants.png",Color(0xff826844)),
-        GameProfileBean(["diamond","apple","snowman"],"life_ring","assets/story/life_ring_normal.png",RectScope(93, 128, 176, 176),"assets/story/life_ring.png",Color(0xffBFEFFF),rangeTextColor: Colors.black,tfResultCount: 10),
-        GameProfileBean(["hair","grass","helmet"],"life_hair","assets/story/life_hair_normal.png",RectScope(100, 53, 176, 176),"assets/story/life_hair.png",Color(0xff615439)),
-        GameProfileBean(["family","yoga"],"life_family","assets/story/life_family_normal.png",RectScope(53,114, 255, 255),"assets/story/life_family.png",Color(0xffFFE4E0),rangeTextColor: Colors.black,tfResultCount: 10),
-        GameProfileBean(["wheelchair","tractor","toilet"],"life_wheelchair","assets/story/life_wheelchair_normal.png",RectScope(145, 210, 176, 176),"assets/story/life_wheelchair.png",Color(0xffCCE4EC),rangeTextColor: Colors.black),
-        GameProfileBean(["alarm clock"],"life_alarm_clock","assets/story/life_alarm_clock_normal.png",RectScope(173, 96, 176, 176),"assets/story/life_alarm_clock.png",Color(0xffF0504D)),
-      ]),
-
-  GameStoryBean(
-    title: "escape_from_the_castle",startTitle: "castle_start",endTitle: "castle_end",isStoryOver: true, progressImage: 'assets/images/game_top_bar_castle_progress.png',
-    profileList: [
-      GameProfileBean(["axe"],"castle_axe","assets/story/castle_axe_normal.png",RectScope(92, 168, 176, 176),"assets/story/castle_axe.png",Color(0xffB8D3EC),rangeTextColor: Colors.black),
-      GameProfileBean(["head","face","smiley face"],"castle_head","assets/story/castle_head_normal.png",RectScope(11, 77, 176, 176),"assets/story/castle_head.png",Color(0xffFFDFDF),rangeTextColor: Colors.black),
-      GameProfileBean(["cross","church","nail"],"castle_cross","assets/story/castle_cross_normal.png",RectScope(86, 147, 176, 176),"assets/story/castle_cross.png",Color(0xff4F5169)),
-      GameProfileBean(["remote control"],"castle_remote_control","assets/story/castle_remote_control_normal.png",RectScope(30, 114, 246, 246),"assets/story/castle_remote_control.png",Color(0xff404977)),
-      GameProfileBean(["dog"],"castle_dog","assets/story/castle_dog_normal.png",RectScope(46, 129, 246, 246),"assets/story/castle_dog.png",Color(0xffFFA347),tfResultCount: 10),
-      GameProfileBean(["mirror","door","skyscraper"],"castle_mirror","assets/story/castle_mirror_normal.png",RectScope(115, 125, 246, 246),"assets/story/castle_mirror.png",Color(0xff8AC4EB)),
-      GameProfileBean(["coffin","door","skyscraper"],"castle_coffin","assets/story/castle_coffin_normal.png",RectScope(105, 107, 255, 255),"assets/story/castle_coffin.png",Color(0xffF7C265)),
-      GameProfileBean(["cloud","pond"],"castle_cloud","assets/story/castle_cloud_normal.png",RectScope(185, 68, 176, 176),"assets/story/castle_cloud.png",Color(0xff6779A3)),
-      GameProfileBean(["alarm clock"],"castle_alarm_clock","assets/story/castle_alarm_clock_normal.png",RectScope(178, 171, 180, 180),"assets/story/castle_alarm_clock.png",Color(0xffE0544F)),
-    ]
-  ),
-
-  GameStoryBean(
-    title: springName, startTitle: 'spring_start', endTitle: 'spring_end', isStoryOver: true, progressImage: 'assets/images/game_top_bar_spring_progress.png',
-    profileList: [
-      GameProfileBean(["matches", "popsicle", "lollipop", 'candle'], "spring_matches", "assets/story/spring_matches_normal.png", RectScope(116, 215, 176, 176), "assets/story/spring_matches.png", Color(0xffFC7373), answerRectScope: RectScope(190, 325, 28, 18)),
-      GameProfileBean(["brush", 'paintbrush', 'pencil', 'golf club'], "spring_brush", "assets/story/spring_brush_normal.png", RectScope(7, 164, 176, 176), "assets/story/spring_brush.png", Color(0xffC28D5B), answerRectScope: RectScope(81, 206, 14, 62), userAnswer: 'paintbrush'),
-      GameProfileBean(["ladder"], "spring_ladder", "assets/story/spring_ladder_normal.png", RectScope(53, 99, 255, 255), "assets/story/spring_ladder.png", Color(0xffA17147), answerRectScope: RectScope(139, 107, 83, 227)),
-      GameProfileBean(["red envelope", 'paint can', 'cup'], "spring_red_envelope", "assets/story/spring_red_envelope_normal.png", RectScope(107, 162, 176, 176), "assets/story/spring_red_envelope.png", Color(0xffFC5E4F), answerRectScope: RectScope(184, 227, 22, 26), userAnswer: 'cup'),
-      GameProfileBean(["power outlet"], "spring_power_outlet", "assets/story/spring_power_outlet_normal.png", RectScope(56, 80, 176, 176), "assets/story/spring_power_outlet.png", Color(0xffE5F1FF), rangeTextColor: Colors.black, answerRectScope: RectScope(119, 152, 50, 34)),
-    ]
-  )
+  GameStoryBean(title: "person_life", startTitle: "life_start", endTitle: "life_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_life_progress.png', profileList: [
+    GameProfileBean(["bottle", 'candle', 'marker', "birthday cake", "cake"], "life_bottle", "assets/story/life_bottle_normal.png", RectScope(53, 78, 254, 254), "assets/story/life_bottle.png", Color(0xffF8EDD9), rangeTextColor: Colors.black, tfResultCount: 10, tfThreshold: 0.001),
+    GameProfileBean(["circle",], "life_circle", "assets/story/life_circle_normal.png", RectScope(136, 200, 176, 176), "assets/story/life_circle.png", Color(0xffF0504D)),
+    GameProfileBean(["book",], "life_book", "assets/story/life_book_normal.png", RectScope(180, 137, 176, 176), "assets/story/life_book.png", Color(0xffE0EFFF), rangeTextColor: Colors.black),
+    GameProfileBean(["eyeglasses",], "life_eyeglasses", "assets/story/life_eyeglasses_normal.png", RectScope(185, 28, 176, 176), "assets/story/life_eyeglasses.png", Color(0xffFFEB00), rangeTextColor: Colors.black),
+    GameProfileBean(["pants",], "life_pants", "assets/story/life_pants_normal.png", RectScope(185, 193, 176, 176), "assets/story/life_pants.png", Color(0xff826844)),
+    GameProfileBean(["diamond", "apple", "snowman"], "life_ring", "assets/story/life_ring_normal.png", RectScope(93, 128, 176, 176), "assets/story/life_ring.png", Color(0xffBFEFFF), rangeTextColor: Colors.black, tfResultCount: 10),
+    GameProfileBean(["hair", "grass", "helmet"], "life_hair", "assets/story/life_hair_normal.png", RectScope(100, 53, 176, 176), "assets/story/life_hair.png", Color(0xff615439)),
+    GameProfileBean(["family", "yoga"], "life_family", "assets/story/life_family_normal.png", RectScope(53, 114, 255, 255), "assets/story/life_family.png", Color(0xffFFE4E0), rangeTextColor: Colors.black, tfResultCount: 10),
+    GameProfileBean(["wheelchair", "tractor", "toilet"], "life_wheelchair", "assets/story/life_wheelchair_normal.png", RectScope(145, 210, 176, 176), "assets/story/life_wheelchair.png", Color(0xffCCE4EC), rangeTextColor: Colors.black),
+    GameProfileBean(["alarm clock"], "life_alarm_clock", "assets/story/life_alarm_clock_normal.png", RectScope(173, 96, 176, 176), "assets/story/life_alarm_clock.png", Color(0xffF0504D)),
+  ]),
+  GameStoryBean(title: "escape_from_the_castle", startTitle: "castle_start", endTitle: "castle_end", isStoryOver: true, progressImage: 'assets/images/game_top_bar_castle_progress.png', profileList: [
+    GameProfileBean(["axe"], "castle_axe", "assets/story/castle_axe_normal.png", RectScope(92, 168, 176, 176), "assets/story/castle_axe.png", Color(0xffB8D3EC), rangeTextColor: Colors.black),
+    GameProfileBean(["head", "face", "smiley face"], "castle_head", "assets/story/castle_head_normal.png", RectScope(11, 77, 176, 176), "assets/story/castle_head.png", Color(0xffFFDFDF), rangeTextColor: Colors.black),
+    GameProfileBean(["cross", "church", "nail"], "castle_cross", "assets/story/castle_cross_normal.png", RectScope(86, 147, 176, 176), "assets/story/castle_cross.png", Color(0xff4F5169)),
+    GameProfileBean(["remote control"], "castle_remote_control", "assets/story/castle_remote_control_normal.png", RectScope(30, 114, 246, 246), "assets/story/castle_remote_control.png", Color(0xff404977)),
+    GameProfileBean(["dog"], "castle_dog", "assets/story/castle_dog_normal.png", RectScope(46, 129, 246, 246), "assets/story/castle_dog.png", Color(0xffFFA347), tfResultCount: 10),
+    GameProfileBean(["mirror", "door", "skyscraper"], "castle_mirror", "assets/story/castle_mirror_normal.png", RectScope(115, 125, 246, 246), "assets/story/castle_mirror.png", Color(0xff8AC4EB)),
+    GameProfileBean(["coffin", "door", "skyscraper"], "castle_coffin", "assets/story/castle_coffin_normal.png", RectScope(105, 107, 255, 255), "assets/story/castle_coffin.png", Color(0xffF7C265)),
+    GameProfileBean(["cloud", "pond"], "castle_cloud", "assets/story/castle_cloud_normal.png", RectScope(185, 68, 176, 176), "assets/story/castle_cloud.png", Color(0xff6779A3)),
+    GameProfileBean(["alarm clock"], "castle_alarm_clock", "assets/story/castle_alarm_clock_normal.png", RectScope(178, 171, 180, 180), "assets/story/castle_alarm_clock.png", Color(0xffE0544F)),
+  ]),
+  GameStoryBean(title: springName, startTitle: 'spring_start', endTitle: 'spring_end', isStoryOver: true, progressImage: 'assets/images/game_top_bar_spring_progress.png', profileList: [
+    GameProfileBean(["matches", "popsicle", "lollipop", 'candle'], "spring_matches", "assets/story/spring_matches_normal.png", RectScope(116, 215, 176, 176), "assets/story/spring_matches.png", Color(0xffFC7373), answerRectScope: RectScope(190, 325, 28, 18)),
+    GameProfileBean(["brush", 'paintbrush', 'pencil', 'golf club'], "spring_brush", "assets/story/spring_brush_normal.png", RectScope(7, 164, 176, 176), "assets/story/spring_brush.png", Color(0xffC28D5B), answerRectScope: RectScope(81, 206, 14, 62), userAnswer: 'paintbrush'),
+    GameProfileBean(["ladder"], "spring_ladder", "assets/story/spring_ladder_normal.png", RectScope(53, 99, 255, 255), "assets/story/spring_ladder.png", Color(0xffA17147), answerRectScope: RectScope(139, 107, 83, 227)),
+    GameProfileBean(["red envelope", 'paint can', 'cup'], "spring_red_envelope", "assets/story/spring_red_envelope_normal.png", RectScope(107, 162, 176, 176), "assets/story/spring_red_envelope.png", Color(0xffFC5E4F), answerRectScope: RectScope(184, 227, 22, 26), userAnswer: 'cup'),
+    GameProfileBean(["power outlet"], "spring_power_outlet", "assets/story/spring_power_outlet_normal.png", RectScope(56, 80, 176, 176), "assets/story/spring_power_outlet.png", Color(0xffE5F1FF), rangeTextColor: Colors.black, answerRectScope: RectScope(119, 152, 50, 34)),
+  ])
 ]);
 
 final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<BaseGameBean>([
   // 1.擦如花的胡子  帮如花剃胡子！
-  EraseBean.flr('ruhua_beard'),
+  EraseBean.flrOneBFT('ruhua_beard'),
+  // EraseBean.flr('ruhua_beard', [
+  //   EraseItem.eraseMaskImage('ruhua_beard', false),
+  //   EraseItem.eraseMaskImageAnim('ruhua_beard', true, 'anim_test'),
+  // ]),
   // 2.擦警示牌 好想上厕所！
-  EraseBean.flr('warning_sign'),
+  EraseBean.flr('warning_sign', [
+    EraseItem.eraseMaskImage('warning_sign', false),
+    EraseItem.eraseMaskImage('warning_sign', true),
+    EraseItem.maskFlr('warning_sign'),
+  ]),
   // 3.擦蛀虫  让河马不伤心！
-  EraseBean.flr('moth'),
+  EraseBean.flrOneBFT('moth'),
   // 4.擦限速牌  不可以超速！
-  EraseBean.flr('speed_limit'),
+  EraseBean.flrOneBFT('speed_limit'),
   // 5.擦井盖  帮帮盲人！
-  EraseBean.flr('manhole_cover'),
+  EraseBean.flrOneBFT('manhole_cover'),
   // 6.擦老鼠  让女孩不再害怕！
-  EraseBean.normalImage('mouse'),
+  EraseBean.imageOneBFT('mouse'),
   // 7.擦红色内衣  小心别让白衣染色！
-  EraseBean.normalImage('red_underwear'),
+  EraseBean.imageOneBFT('red_underwear'),
   // 8.擦腿毛  该刮腿毛了！
-  EraseBean.normalImage('leg_hair'),
+  EraseBean.imageOneBFT('leg_hair'),
   // 9.擦电视屏幕  妈妈回来了！
-  EraseBean.normalImage('tv_screen'),
+  EraseBean.imageOneBFT('tv_screen'),
   // 10.擦蜜蜂  我快憋不住了
-  EraseBean.normalImage('bee'),
+  EraseBean.imageOneBFT('bee'),
   // 13.擦404  解决社畜的烦恼！
-  EraseBean.normalImage('404'),
+  EraseBean.imageOneBTF('404'),
   // 19.擦井号  怎么让老师不生气
-  EraseBean.normalImage('well_number'),
-
-
-
+  EraseBean.imageOneBFT('well_number'),
 
   GameProfileBean(["apple"], "apple", "assets/animations/apple.flr", RectScope(133, 32, 200, 200), "assets/answers/apple.png", Color(0xffFF0000),isScopeDetection: true),
   GameProfileBean(["rope","line"],"line_swing","assets/animations/line_swing_normal.png",RectScope(87, 68, 255, 255),"assets/answers/line_swing.png",Color(0xffFFC35A),tfResultCount: 1,tfThreshold: 0.15, isDrawPointDown: false,isScopeDetection: true, answerRectScope: RectScope(239, 77, 8, 165), userAnswer: 'line'),
@@ -419,8 +407,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["alarm clock"], "alarm_clock", "assets/animations/alarm_clock_normal.png", RectScope(185, 145, 176, 176), "assets/answers/alarm_clock.png", Color(0xffFF0000)),
   GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E), userAnswer: 'lollipop'),
   GameMultiModeBean('erase_peeping', [
-    EraseBean.imageOneBT("frame", hookScope: RectScope(36, 160, 57, 57)),
-    GameProfileBean(["cell phone"], "erase_cell_phone", "assets/erase/erase_frame.flr", RectScope(56, 127, 255, 255), "assets/answers/erase_cell_phone.png", Color(0xffD4EDFF), rangeTextColor: Colors.black),
+    EraseBean.flrOneBT("peeping", hookScope: RectScope(36, 160, 57, 57)),
+    GameProfileBean(["cell phone"], "erase_cell_phone", "assets/erase/peeping.flr", RectScope(56, 127, 255, 255), "assets/answers/erase_cell_phone.png", Color(0xffD4EDFF), rangeTextColor: Colors.black),
   ]),
   //40
   GameProfileBean(["skull"], "skull", "assets/animations/skull_normal.png", RectScope(185, 27, 176, 176), "assets/answers/skull.png", Color(0xffFFB208),isScopeDetection: true, answerRectScope: RectScope(254, 100, 63, 61)),
@@ -434,7 +422,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["tornado"], "tornado", "assets/animations/tornado_normal.png", RectScope(105, 37, 255, 255), "assets/answers/tornado.png", Color(0xffffb208)),
   GameMultiModeBean('erase_thief', [
     EraseBean.imageOneBT("ladder", hookScope: RectScope(84, 105, 57, 57)),
-    GameProfileBean(["ambulance"], "ambulance", "assets/erase/erase_thief.flr", RectScope(47, 102, 255, 255), "assets/answers/balloon.png", Color(0xffD4EDFF), rangeTextColor: Colors.black),
+    GameProfileBean(["ambulance"], "ambulance", "assets/erase/thief.flr", RectScope(47, 102, 255, 255), "assets/answers/balloon.png", Color(0xffD4EDFF), rangeTextColor: Colors.black),
   ]),
 
   GameProfileBean(["washing machine", 'paint can', 'barn', 'passport'], "washing_machine", "assets/animations/washing_machine_normal.png", RectScope(18, 76, 255, 255), "assets/answers/washing_machine.png", Color(0xffeaf2e3), rangeTextColor: Colors.black),

@@ -227,44 +227,44 @@ class ErasePaint extends StatelessWidget {
             fit: StackFit.expand,
             children: eraseBean.eraseItemList
                 .map((item) {
-              if (item.isErase && !GameHelper.isFlrAnimation(item.animationEffect)) {
-                // 可擦图片或动效  不是flr
-                return EraseItemPaint(
-                  image: eraseImageMap[item],
-                  drawRect: gameContainerRect,
-                  tipAnimation: item.isCorrect ? tipAnimation : null,
-                  eraseItem: item,
-                );
-              } else if (GameHelper.isFlrAnimation(item.animationEffect)) {
-                // 不可擦flr
-                return Positioned(
-                  left: gameContainerRect.left,
-                  top: gameContainerRect.top,
-                  width: gameContainerRect.width,
-                  height: gameContainerRect.height,
-                  child: FlareActor(
-                    item.animationEffect,
-                    alignment: Alignment.center,
-                    fit: BoxFit.cover,
-                    animation: '1',
-                    antialias: false,
-                  ),
-                );
-              } else {
-                // 不可擦图片
-                return Positioned(
-                  left: gameContainerRect.left,
-                  top: gameContainerRect.top,
-                  width: gameContainerRect.width,
-                  height: gameContainerRect.height,
-                  child: Image.asset(
-                    item.animationEffect,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.center,
-                  ),
-                );
-              }
-            })
+                  if (item.isErase && !GameHelper.isFlrAnimation(item.animationEffect)) {
+                    // 可擦图片或动效  不是flr
+                    return EraseItemPaint(
+                      image: eraseImageMap[item],
+                      drawRect: gameContainerRect,
+                      tipAnimation: item.isCorrect ? tipAnimation : null,
+                      eraseItem: item,
+                    );
+                  } else if (GameHelper.isFlrAnimation(item.animationEffect)) {
+                    // 不可擦flr
+                    return Positioned(
+                      left: gameContainerRect.left,
+                      top: gameContainerRect.top,
+                      width: gameContainerRect.width,
+                      height: gameContainerRect.height,
+                      child: FlareActor(
+                        item.animationEffect,
+                        alignment: Alignment.center,
+                        fit: BoxFit.cover,
+                        animation: '1',
+                        antialias: false,
+                      ),
+                    );
+                  } else {
+                    // 不可擦图片
+                    return Positioned(
+                      left: gameContainerRect.left,
+                      top: gameContainerRect.top,
+                      width: gameContainerRect.width,
+                      height: gameContainerRect.height,
+                      child: Image.asset(
+                        item.animationEffect,
+                        fit: BoxFit.cover,
+                        alignment: Alignment.center,
+                      ),
+                    );
+                  }
+                })
                 .toList()
                 .cast<Widget>(),
           ),
@@ -272,75 +272,5 @@ class ErasePaint extends StatelessWidget {
       ),
       selector: (_, model) => model.lock,
     );
-  }
-}
-
-class _ErasePaint extends StatelessWidget {
-  final ui.Image image;
-  final Rect drawRect;
-
-  /// 只有是正确擦的图层 才挂上这个提示的动效
-  final Animation tipAnimation;
-
-  _ErasePaint({this.image, this.drawRect, this.tipAnimation});
-
-  @override
-  Widget build(BuildContext context) {
-    var model = Provider.of<ErasePainterModel>(context, listen: false);
-
-    return RepaintBoundary(
-      child: CustomPaint(
-        painter: _ErasePainter(image: image, model: model, drawRect: drawRect, tipAnimation: tipAnimation),
-      ),
-    );
-  }
-}
-
-class _ErasePainter extends CustomPainter {
-  final ui.Image image;
-  final ErasePainterModel model;
-  final Rect drawRect;
-  final Animation tipAnimation;
-
-  ///需要被擦除的图片的paint
-  Paint _imagePaint;
-
-  ///橡皮擦的paint
-  Paint _erasePaint;
-
-  Path _path;
-
-  _ErasePainter({this.image, this.model, this.drawRect, this.tipAnimation}) : super(repaint: Listenable.merge([model, tipAnimation])) {
-    _path = model.path;
-    _imagePaint = Paint()..isAntiAlias = true;
-    _erasePaint = Paint()
-      ..isAntiAlias = true
-      ..color = Colors.transparent
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = strokeWidth
-      ..blendMode = BlendMode.src;
-  }
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.saveLayer(null, Paint());
-
-    if (image != null && drawRect != null) {
-      var leftOffset = (size.width - drawRect.width) / 2;
-      if (tipAnimation != null) _imagePaint.color = _imagePaint.color.withOpacity(tipAnimation.value);
-      canvas.drawImageRect(
-          image, Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()), Rect.fromLTWH(drawRect.left + leftOffset, drawRect.top, drawRect.width, drawRect.height), _imagePaint);
-    }
-
-    canvas.drawPath(_path, _erasePaint);
-
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant _ErasePainter oldDelegate) {
-    return oldDelegate.model.path != model.path || oldDelegate.image != image;
   }
 }

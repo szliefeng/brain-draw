@@ -159,7 +159,7 @@ class EraseItemLogic implements ErasePaintListener {
     final uint8list = byteData.buffer.asUint8List();
     var decodePng = img.decodePng(uint8list);
 
-    ImageUtils.saveImage(image);
+    // ImageUtils.saveImage(image);
 
     return decodePng;
   }
