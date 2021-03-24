@@ -139,7 +139,7 @@ class MainLineShowHelper {
 
   static void showDefaultReward(BuildContext context, GameModel model) async {
     var num = model.baseGame.remoteConfigModel.defaultsRewardedNum;
-    if (model.customsPass == 2 && num != 0 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
+    if (model.customsPass == defaultRewardedLevel && num != 0 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showDefaultReward)) {
       showRewardLightDialog(context, count: num, isHideBag: true, onNext: () {
         model.baseGame.gameLevelTitleModel.resetHideLevelTitle();
       });

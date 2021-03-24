@@ -60,3 +60,6 @@ const int delayHideLevelTime = 9;
 
 ///计时模式为60s
 const int gameTimingTime = 60;
+
+/// 默认奖励的关卡 原2（第3关）  从0开始
+const int defaultRewardedLevel = 62;
