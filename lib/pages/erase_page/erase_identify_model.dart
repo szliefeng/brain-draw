@@ -30,8 +30,8 @@ class EraseIdentifyModel with ChangeNotifier {
 
       _animItemModelList = [];
 
-      // 等页面切换动效完成后 再去计算   250 + 50  动效最后好像会卡一帧  多等50ms
-      _timer = Timer(const Duration(milliseconds: 300), () async {
+      // 等页面切换动效完成后 再去计算   250 + 30  动效最后好像会卡一帧  多等50ms
+      _timer = Timer(const Duration(milliseconds: 280), () async {
         _delayTimeDone = true;
         _initItem();
       });

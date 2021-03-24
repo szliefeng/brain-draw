@@ -331,12 +331,13 @@ final UnmodifiableListView<GameStoryBean> gameStoryList = UnmodifiableListView<G
 ]);
 
 final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<BaseGameBean>([
-  // 1.擦如花的胡子  帮如花剃胡子！
-  EraseBean.flrOneBFT('ruhua_beard'),
   // EraseBean.flr('ruhua_beard', [
   //   EraseItem.eraseMaskImage('ruhua_beard', false),
   //   EraseItem.eraseMaskImageAnim('ruhua_beard', true, 'anim_test'),
   // ]),
+
+  // 1.擦如花的胡子  帮我剃胡子！
+  EraseBean.flrOneBFT('ruhua_beard'),
   // 2.擦警示牌 好想上厕所！
   EraseBean.flr('warning_sign', [
     EraseItem.eraseMaskImage('warning_sign', false),
@@ -345,20 +346,25 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   ]),
   // 3.擦蛀虫  让河马不伤心！
   EraseBean.flrOneBFT('moth'),
-  // 4.擦限速牌  不可以超速！
+  // 4.擦限速牌  如何让他开得更快
   EraseBean.flrOneBFT('speed_limit'),
-  // 5.擦井盖  帮帮盲人！
+  // 5.擦井盖  解救这个盲人！
   EraseBean.flrOneBFT('manhole_cover'),
   // 6.擦老鼠  让女孩不再害怕！
-  EraseBean.imageOneBFT('mouse'),
-  // 7.擦红色内衣  小心别让白衣染色！
-  EraseBean.imageOneBFT('red_underwear'),
+  EraseBean.flrOneBFT('mouse'),
+  // 7.擦妈妈  妈妈隐藏了什么
+  EraseBean.flr('mom', [
+    EraseItem.eraseMaskImage('mom', false),
+    EraseItem.maskImage('mom'),
+    EraseItem.eraseMaskImage('mom', true),
+  ]),
   // 8.擦腿毛  该刮腿毛了！
-  EraseBean.imageOneBFT('leg_hair'),
+  EraseBean.flrOneBFT('leg_hair'),
   // 9.擦电视屏幕  妈妈回来了！
-  EraseBean.imageOneBFT('tv_screen'),
+  EraseBean.flrOneBFT('tv_screen'),
   // 10.擦蜜蜂  我快憋不住了
-  EraseBean.imageOneBFT('bee'),
+  EraseBean.flrOneBFT('bee'),
+
   // 13.擦404  解决社畜的烦恼！
   EraseBean.imageOneBTF('404'),
   // 19.擦井号  怎么让老师不生气
