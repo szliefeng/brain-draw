@@ -9,6 +9,62 @@ class BaseGameBean {
   const BaseGameBean(this.umentTag);
 }
 
+class EraseItem {
+  /// 图片 或 flr
+  final String animationEffect;
+
+  /// 能擦的时候 是正确还是错误
+  final bool isCorrect;
+
+  /// 需要用代码做动效的时候，通过id去区分使用不同的代码
+  final String animId;
+
+  /// 是否能擦
+  final bool isErase;
+
+  EraseItem._({this.animationEffect, this.isCorrect, this.animId, this.isErase});
+
+  ///  apple_mask_correct.png
+  ///  apple_mask_error.png
+  ///  apple_mask_correct_1.png
+  ///  apple_mask_error_1.png
+  ///
+  /// 可擦的图片   正确/错误
+  factory EraseItem.eraseMaskImage(String levelName, bool isCorrect, {String nameSuffix}) {
+    var path = 'assets/erase/$levelName\_mask_${isCorrect ? 'correct' : 'error'}${nameSuffix == null ? '' : '_$nameSuffix'}.png';
+    return EraseItem._(animationEffect: path, isCorrect: isCorrect, isErase: true);
+  }
+
+  ///  apple_mask_correct.flr
+  ///  apple_mask_error.flr
+  ///  apple_mask_correct_1.flr
+  ///  apple_mask_error_1.flr
+  ///
+  /// 可擦的动效图片
+  factory EraseItem.eraseMaskImageAnim(String levelName, bool isCorrect, String animId, {String nameSuffix}) {
+    var path = 'assets/erase/$levelName\_mask_${isCorrect ? 'correct' : 'error'}${nameSuffix == null ? '' : '_$nameSuffix'}.png';
+    return EraseItem._(animationEffect: path, isCorrect: isCorrect, animId: animId, isErase: true);
+  }
+
+  ///  apple_mask.png
+  ///  apple_mask_1.png
+  ///
+  /// 不可擦的图片
+  factory EraseItem.maskImage(String levelName, {String nameSuffix}) {
+    var path = 'assets/erase/$levelName\_mask${nameSuffix == null ? '' : '_$nameSuffix'}.png';
+    return EraseItem._(animationEffect: path, isErase: false);
+  }
+
+  ///  apple_mask.flr
+  ///  apple_mask_1.flr
+  ///
+  /// 不可擦的动效
+  factory EraseItem.maskFlr(String levelName, {String nameSuffix}) {
+    var path = 'assets/erase/$levelName\_mask${nameSuffix == null ? '' : '_$nameSuffix'}.flr';
+    return EraseItem._(animationEffect: path, isErase: false);
+  }
+}
+
 class EraseBean extends BaseGameBean {
   final String umentTag;
 
@@ -23,30 +79,52 @@ class EraseBean extends BaseGameBean {
   ///   过关后： animation: 2
   final String animationEffect;
 
-  /// 可以擦的图片 错误内容
-  final String errorMaskImage;
-
-  /// 可以擦的图片 正确内容
-  final String correctMaskImage;
+  /// 可以擦的内容   list层级顺序由低到高   最后的显示在最上面
+  final List<EraseItem> eraseItemList;
 
   /// 组合提示的时候，答对后显示勾的位置
   RectScope hookScope;
 
-  EraseBean(this.umentTag, this.animationEffect, this.correctMaskImage, {this.errorMaskImage, this.hookScope}) : super(umentTag);
+  EraseBean(this.umentTag, this.animationEffect, this.eraseItemList, {this.hookScope}) : super(umentTag);
 
-  /// 背景图片 擦的内容 正确/错误 各一个
-  factory EraseBean.normalImage(String levelName){
-    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', 'assets/erase/$levelName\_mask_correct.png', errorMaskImage: 'assets/erase/$levelName\_mask_error.png');
+  /// 背景图片
+  factory EraseBean.image(String levelName, List<EraseItem> eraseItemList) {
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', eraseItemList);
   }
 
-  /// 背景动效 擦的内容 正确/错误 各一个
-  factory EraseBean.flr(String levelName){
-    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', 'assets/erase/$levelName\_mask_correct.png', errorMaskImage: 'assets/erase/$levelName\_mask_error.png');
+  /// 背景图片  正确 错误  一样的一个  正确的在上面
+  factory EraseBean.imageOneBFT(String levelName) {
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', [EraseItem.eraseMaskImage(levelName, false), EraseItem.eraseMaskImage(levelName, true)]);
+  }
+
+  /// 背景图片  正确 错误  一样的一个  错误的在上面
+  factory EraseBean.imageOneBTF(String levelName) {
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', [EraseItem.eraseMaskImage(levelName, true), EraseItem.eraseMaskImage(levelName, false)]);
+  }
+
+  /// 背景图片  正确 一个
+  factory EraseBean.imageOneBT(String levelName, {RectScope hookScope}) {
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', [EraseItem.eraseMaskImage(levelName, true)], hookScope: hookScope);
+  }
+
+  /// 背景动效
+  factory EraseBean.flr(String levelName, List<EraseItem> eraseItemList) {
+    return EraseBean('erase_$levelName', 'assets/erase/erase_$levelName.flr', eraseItemList);
+  }
+
+  /// 背景动效  正确 错误  一样的一个  正确的在上面
+  factory EraseBean.flrOneBFT(String levelName) {
+    return EraseBean('erase_$levelName', 'assets/erase/erase_$levelName.flr', [EraseItem.eraseMaskImage(levelName, false), EraseItem.eraseMaskImage(levelName, true)]);
+  }
+
+  /// 背景动效  正确 错误  一样的一个  错误的在上面
+  factory EraseBean.flrOneBTF(String levelName) {
+    return EraseBean('erase_$levelName', 'assets/erase/erase_$levelName.flr', [EraseItem.eraseMaskImage(levelName, true), EraseItem.eraseMaskImage(levelName, false)]);
   }
 }
 
 ///游戏配置文件
-class GameProfileBean extends BaseGameBean{
+class GameProfileBean extends BaseGameBean {
   ///该题的答案
   final List<String> answer;
 
@@ -89,8 +167,15 @@ class GameProfileBean extends BaseGameBean{
   final List<MultipleAnswer> multiAnswers;
 
   GameProfileBean(this.answer, this.umentTag, this.animationEffect, this.rectScope, this.tipAnswer, this.drawColor,
-      {this.rangeTextColor = Colors.white, this.userAnswer, this.isDrawPointDown = true,this.isScopeDetection = false, this.tfResultCount = 5,
-        this.tfThreshold = 0.01, this.multiAnswers, this.answerRectScope}) : super(umentTag);
+      {this.rangeTextColor = Colors.white,
+      this.userAnswer,
+      this.isDrawPointDown = true,
+      this.isScopeDetection = false,
+      this.tfResultCount = 5,
+      this.tfThreshold = 0.01,
+      this.multiAnswers,
+      this.answerRectScope})
+      : super(umentTag);
 
   @override
   String toString() {
@@ -122,16 +207,16 @@ class RectScope {
   }
 }
 
-class MultipleAnswer{
+class MultipleAnswer {
   ///该题的答案
   final List<String> answer;
 
   final String correctEffect;
 
-  const MultipleAnswer({this.answer,this.correctEffect});
+  const MultipleAnswer({this.answer, this.correctEffect});
 }
 
-class GameMultiModeBean extends BaseGameBean{
+class GameMultiModeBean extends BaseGameBean {
   final List<BaseGameBean> list;
 
   final String umentTag;
@@ -140,7 +225,7 @@ class GameMultiModeBean extends BaseGameBean{
 }
 
 ///故事模式
-class GameStoryBean{
+class GameStoryBean {
   /// 故事模式下的关卡集合
   final List<GameProfileBean> profileList;
 
@@ -298,8 +383,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["ladder"], "ladder", "assets/animations/ladder_normal.png", RectScope(105, 126, 255, 255), "assets/answers/ladder.png", Color(0xffcc9c62),isScopeDetection: true, answerRectScope: RectScope(163, 112, 130, 283)),
   GameProfileBean(["balance beam","line"],"balance_beam","assets/animations/balance_beam_normal.png",RectScope(58, 96, 246, 246),"assets/answers/balance_beam.png",Color(0xffBA4545),isDrawPointDown: false,tfThreshold: 0.15, answerRectScope: RectScope(58, 170, 243, 49), userAnswer: 'line'),
   GameProfileBean(["cage","jail"], "jail", "assets/animations/jail_normal.png", RectScope(91, 61, 255, 255), "assets/answers/jail.png", Color(0xFFFFB208), rangeTextColor: Colors.black,isScopeDetection: true, answerRectScope: RectScope(152, 83, 162, 168), userAnswer: 'jail'),
-  EraseBean("erase_stone", "assets/erase/stone_normal.png", 'assets/erase/stone_mask.png'),
-  EraseBean("erase_bucket", "assets/erase/bucket_normal.png", 'assets/erase/bucket_mask.png'),
+  EraseBean.imageOneBT("stone"),
+  EraseBean.imageOneBT("bucket"),
   GameProfileBean(["traffic light", "circle"], "traffic_light", "assets/animations/traffic_light_normal.png", RectScope(84, 120, 176, 176), "assets/answers/traffic_light.png", Color(0xff00D595),isScopeDetection: true, answerRectScope: RectScope(148, 177, 52, 52), userAnswer: 'circle'),
 
   GameProfileBean(["soccer ball", 'wheel',"circle"], "soccer_ball", "assets/animations/soccer_ball_normal.png", RectScope(125, 246, 176, 176), "assets/answers/soccer_ball.png", Color(0xff7B8890),isScopeDetection: true, answerRectScope: RectScope(181, 301, 72, 73)),
@@ -309,8 +394,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["television", "square"], "television", "assets/animations/television_normal.png", RectScope(53, 28, 255, 255), "assets/answers/television.png", Color(0xff5373AD),isScopeDetection: true, answerRectScope: RectScope(95, 15, 181, 115)),
   GameProfileBean(["shower curtain","square","jail"],"shower_curtain","assets/animations/shower_curtain_normal.png",RectScope(38, 65, 255, 255),"assets/answers/shower_curtain.png",Color(0xffD98755),isScopeDetection: true, answerRectScope: RectScope(26, 67, 278, 323), userAnswer: 'square'),
   GameProfileBean(["rain"], "rain", "assets/animations/rain.flr", RectScope(53, 30, 255, 255), "assets/answers/rain.png", Color(0xff0089FF),isDrawPointDown: false),
-  EraseBean("erase_num_4", "assets/erase/num_4_normal.png", 'assets/erase/num_4_mask.png'),
-  EraseBean("erase_glass", "assets/erase/glass_normal.png", 'assets/erase/glass_mask.png'),
+  EraseBean.imageOneBT("num_4"),
+  EraseBean.imageOneBT("glass"),
   GameProfileBean(["sock", "shoe"], "sock", "assets/animations/sock_normal.png", RectScope(47, 88, 255, 255), "assets/answers/sock.png", Color(0xffF2413E), tfResultCount: 15, tfThreshold: 0.001,isScopeDetection: true, answerRectScope: RectScope(68, 131, 205, 195)),
   //20
   GameProfileBean(["nail", "matches"], "nail", "assets/animations/nail_normal.png", RectScope(120, 110, 176, 176), "assets/answers/nail.png", Color(0xff87a09e),isDrawPointDown:false,isScopeDetection: true, answerRectScope: RectScope(208, 170, 17, 18)),
@@ -320,8 +405,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["banana"], "banana", "assets/animations/banana_normal.png", RectScope(96, 134, 255, 255), "assets/answers/banana.png", Color(0xffFFB208), answerRectScope: RectScope(86.5, 248.5, 47, 91.5)),
   GameProfileBean(["safety helmet","hat","helmet"],"safety_helmet","assets/animations/safety_helmet_normal.png",RectScope(119, 93, 176, 176),"assets/answers/safety_helmet.png",Color(0xffFFE26E),rangeTextColor: Colors.black, userAnswer: 'helmet'),
   GameProfileBean(["nose"], "nose", "assets/animations/nose_normal.png", RectScope(92, 127, 176, 176), "assets/answers/nose.png", Color(0xffFFB616),isScopeDetection: true, answerRectScope: RectScope(158, 189, 38, 36)),
-  EraseBean("erase_leaves", "assets/erase/leaves_normal.png", 'assets/erase/leaves_mask.png'),
-  EraseBean("erase_water", "assets/erase/water_normal.png", 'assets/erase/water_mask.png'),
+  EraseBean.imageOneBT("leaves"),
+  EraseBean.imageOneBT("water"),
   GameProfileBean(["basketball","circle"], "basketball", "assets/animations/basketball.flr", RectScope(53, 78, 255, 255), "assets/answers/basketball.png", Color(0xffD90000),isScopeDetection: true),
 
   GameProfileBean(["spider"], "spider", "assets/animations/spider_normal.png", RectScope(51, 146, 176, 176), "assets/answers/spider.png", Color(0xff6f3636)),
@@ -334,8 +419,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["alarm clock"], "alarm_clock", "assets/animations/alarm_clock_normal.png", RectScope(185, 145, 176, 176), "assets/answers/alarm_clock.png", Color(0xffFF0000)),
   GameProfileBean(["balloon","lollipop"],"balloon","assets/animations/balloon.flr",RectScope(6, 30, 255, 255),"assets/answers/balloon.png",Color(0xffEC6E6E), userAnswer: 'lollipop'),
   GameMultiModeBean('erase_peeping', [
-    EraseBean("erase_frame", "assets/erase/peeping.flr", 'assets/erase/frame_mask.png', hookScope: RectScope(36, 160, 57, 57)),
-    GameProfileBean(["cell phone"],"erase_cell_phone","assets/erase/peeping.flr",RectScope(56, 127, 255, 255),"assets/answers/erase_cell_phone.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
+    EraseBean.imageOneBT("frame", hookScope: RectScope(36, 160, 57, 57)),
+    GameProfileBean(["cell phone"], "erase_cell_phone", "assets/erase/erase_frame.flr", RectScope(56, 127, 255, 255), "assets/answers/erase_cell_phone.png", Color(0xffD4EDFF), rangeTextColor: Colors.black),
   ]),
   //40
   GameProfileBean(["skull"], "skull", "assets/animations/skull_normal.png", RectScope(185, 27, 176, 176), "assets/answers/skull.png", Color(0xffFFB208),isScopeDetection: true, answerRectScope: RectScope(254, 100, 63, 61)),
@@ -348,8 +433,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   GameProfileBean(["megaphone"], "megaphone", "assets/animations/megaphone_normal.png", RectScope(46, 74, 176, 176), "assets/answers/megaphone.png", Color(0xffff0000),isScopeDetection: true),
   GameProfileBean(["tornado"], "tornado", "assets/animations/tornado_normal.png", RectScope(105, 37, 255, 255), "assets/answers/tornado.png", Color(0xffffb208)),
   GameMultiModeBean('erase_thief', [
-    EraseBean("erase_ladder", "assets/erase/thief.flr", 'assets/erase/ladder_mask.png', hookScope: RectScope(84, 105, 57, 57)),
-    GameProfileBean(["ambulance"],"ambulance","assets/erase/thief.flr",RectScope(47, 102, 255, 255),"assets/answers/balloon.png",Color(0xffD4EDFF), rangeTextColor: Colors.black),
+    EraseBean.imageOneBT("ladder", hookScope: RectScope(84, 105, 57, 57)),
+    GameProfileBean(["ambulance"], "ambulance", "assets/erase/erase_thief.flr", RectScope(47, 102, 255, 255), "assets/answers/balloon.png", Color(0xffD4EDFF), rangeTextColor: Colors.black),
   ]),
 
   GameProfileBean(["washing machine", 'paint can', 'barn', 'passport'], "washing_machine", "assets/animations/washing_machine_normal.png", RectScope(18, 76, 255, 255), "assets/answers/washing_machine.png", Color(0xffeaf2e3), rangeTextColor: Colors.black),

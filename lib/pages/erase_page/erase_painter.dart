@@ -6,12 +6,16 @@ import 'package:bestBrain/model/provider/game_pen_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_hook.dart';
 import 'package:bestBrain/pages/erase_page/erase_identify_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
+import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
+import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
+
+import 'erase_item_painter.dart';
 
 class EraseSelector extends StatelessWidget {
   @override
@@ -21,6 +25,7 @@ class EraseSelector extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         _EraseContainer(),
+
         /// 组合关卡的时候 显示对勾
         Selector<GameModel, RectScope>(
           builder: (_, rect, child) => Positioned(
@@ -41,16 +46,16 @@ class _EraseContainer extends StatefulWidget {
 }
 
 class __EraseContainerState extends State<_EraseContainer> with SingleTickerProviderStateMixin {
-  Rect _drawRect;
+  Rect _gameContainerRect;
   AnimationController _controller;
-  Animation _animation;
+  Animation _tipAnimation;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(vsync: this, duration: Duration(seconds: 1));
-    _animation = Tween<double>(begin: 1.0, end: 0).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
-    _animation.addStatusListener((status) {
+    _tipAnimation = Tween<double>(begin: 1.0, end: 0).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
+    _tipAnimation.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
         _controller.reverse();
       } else if (status == AnimationStatus.dismissed) {
@@ -62,23 +67,22 @@ class __EraseContainerState extends State<_EraseContainer> with SingleTickerProv
       setState(() {
         RenderBox box = GameModel.gameEffectKey.currentContext.findRenderObject();
         var offset = box.localToGlobal(Offset.zero);
-        _drawRect = Rect.fromLTWH(0, offset.dy, box.size.width, box.size.height);
+        _gameContainerRect = Rect.fromLTWH(offset.dx, offset.dy, box.size.width, box.size.height);
       });
     });
   }
 
-  /// 第一个正确内容  第二个错误内容
-  Future<Tuple2<ui.Image, ui.Image>> _getMaskImageTuple2(EraseBean eraseBean) async {
-    ui.Image correctMaskImage;
-    ui.Image errorMaskImage;
-    if (eraseBean.correctMaskImage != null) {
-      correctMaskImage = await ImageUtils.getImageAsset(eraseBean.correctMaskImage);
-    }
-    if (eraseBean.errorMaskImage != null) {
-      errorMaskImage = await ImageUtils.getImageAsset(eraseBean.errorMaskImage);
+  Future<Map<EraseItem, ui.Image>> _getEraseImageMap(EraseBean eraseBean) async {
+    Map<EraseItem, ui.Image> map = {};
+    for (var item in eraseBean.eraseItemList) {
+      if (item.isErase && !GameHelper.isFlrAnimation(item.animationEffect)) {
+        // 可擦 并且不是flr
+        var image = await ImageUtils.getImageAsset(item.animationEffect);
+        map.putIfAbsent(item, () => image);
+      }
     }
 
-    return Tuple2(correctMaskImage, errorMaskImage);
+    return map;
   }
 
   @override
@@ -102,37 +106,47 @@ class __EraseContainerState extends State<_EraseContainer> with SingleTickerProv
         if (isEmpty) {
           child = SizedBox.shrink();
         } else {
-          child = FutureBuilder(
-            future: _getMaskImageTuple2(gameBean as EraseBean),
-            initialData: null,
-            builder: (context, snap) {
-              if (snap.data == null || _drawRect == null) return SizedBox.shrink();
+          /// 擦除关卡
+          EraseBean eraseBean = gameBean as EraseBean;
 
-              return Selector2<GameModel, ErasePainterModel, bool>(
-                builder: (_, isShowTip, child) {
-                  // 提示的时候 没有播动画 就开始播动画
-                  if (isShowTip && !_controller.isAnimating) _controller.forward();
-                  // 在播动画 并且不提示 先复位 再停止动画
-                  if (_controller.isAnimating && !isShowTip) {
-                    _controller.reset();
-                    _controller.stop();
-                  }
+          if (_gameContainerRect == null) {
+            child = SizedBox.shrink();
+          } else {
+            child = FutureBuilder<Map<EraseItem, ui.Image>>(
+              future: _getEraseImageMap(gameBean as EraseBean),
+              initialData: null,
+              builder: (context, snap) {
+                if (snap.data == null || _gameContainerRect == null) return SizedBox.shrink();
 
-                  return ChangeNotifierProvider(
-                    create: (_) => EraseIdentifyModel(),
-                    child: ErasePaint(_drawRect, snap.data, _animation),
-                  );
-                },
-                selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
-              );
-            },
-          );
+                return MultiProvider(
+                  providers: [
+                    ChangeNotifierProvider(create: (_) => EraseIdentifyModel()),
+                    ChangeNotifierProvider(create: (_) => ErasePainterModel()),
+                  ],
+                  child: Builder(
+                    builder: (_) => Selector2<GameModel, ErasePainterModel, bool>(
+                      builder: (_, isShowTip, child) {
+                        // 提示的时候 没有播动画 就开始播动画
+                        if (isShowTip && !_controller.isAnimating) _controller.forward();
+                        // 在播动画 并且不提示 先复位 再停止动画
+                        if (_controller.isAnimating && !isShowTip) {
+                          _controller.reset();
+                          _controller.stop();
+                        }
+
+                        return ErasePaint(_gameContainerRect, snap.data, _tipAnimation, eraseBean);
+                      },
+                      selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
+                    ),
+                  ),
+                );
+              },
+            );
+          }
         }
 
         child = Container(
-          key: ValueKey(
-            '${customsPass}_${gameBean?.umentTag}',
-          ),
+          key: ValueKey('${customsPass}_${gameBean?.umentTag}'),
           child: child,
         );
 
@@ -153,80 +167,151 @@ class __EraseContainerState extends State<_EraseContainer> with SingleTickerProv
 }
 
 class ErasePaint extends StatelessWidget {
-  final Rect drawRect;
-  final Tuple2<ui.Image, ui.Image> imageTuple2;
-  final Animation animation;
+  final Rect gameContainerRect;
+  final Map<EraseItem, ui.Image> eraseImageMap;
+  final Animation tipAnimation;
+  final EraseBean eraseBean;
 
-  ErasePaint(this.drawRect, this.imageTuple2, this.animation);
+  ErasePaint(this.gameContainerRect, this.eraseImageMap, this.tipAnimation, this.eraseBean);
 
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<ErasePainterModel>(context, listen: false);
     var penModel = Provider.of<GamePenModel>(context, listen: false);
     var gameModel = Provider.of<GameModel>(context, listen: false);
-    var identifyModel = Provider.of<EraseIdentifyModel>(context, listen: false)..setContext(context, model, gameModel);
+    var identifyModel = Provider.of<EraseIdentifyModel>(context, listen: false)..setContext(context, model, eraseBean);
 
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        Selector<EraseIdentifyModel, bool>(
-          builder: (_, lock, child) => IgnorePointer(
-            ignoring: lock,
-            child: Listener(
-              onPointerDown: (event) {
-                penModel.logic.eraseMode();
+    return Selector<EraseIdentifyModel, bool>(
+      builder: (_, lock, child) => IgnorePointer(
+        ignoring: lock,
+        child: Listener(
+          onPointerDown: (event) {
+            penModel.logic.eraseMode();
 
-                model.setPaintOffset(Offset(penModel.brushBean.width * 0.2, -penModel.brushBean.height * 0.4));
+            model.setPaintOffset(Offset(penModel.brushBean.width * 0.2, -penModel.brushBean.height * 0.4));
 
-                model.onPointDown(event);
-                if (!gameModel.baseGame.isCorrect) {
-                  penModel.logic.updateOffset(event.localPosition);
-                }
-              },
-              onPointerMove: (event) {
-                model.onPointMove(event);
-                if (!gameModel.baseGame.isCorrect) {
-                  penModel.logic.updateOffset(event.localPosition);
-                }
-              },
-              onPointerUp: (event) async {
-                penModel.logic.hide();
-                model.onPointUp(event);
+            model.onPointDown(event);
+            if (!gameModel.baseGame.isCorrect) {
+              penModel.logic.updateOffset(event.localPosition);
+            }
+          },
+          onPointerMove: (event) {
+            model.onPointMove(event);
+            if (!gameModel.baseGame.isCorrect) {
+              penModel.logic.updateOffset(event.localPosition);
+            }
+          },
+          onPointerUp: (event) async {
+            penModel.logic.hide();
+            model.onPointUp(event);
 
-                if (await identifyModel.getIdentifyPixes()) {
-                  //过关
-                  gameModel.eraseDrawImpl().answerCorrect();
-                }
+            if (await identifyModel.getIdentifyPixes()) {
+              //过关
+              gameModel.eraseDrawImpl().answerCorrect();
+            }
 
-                model.reset();
-              },
-              onPointerCancel: (event) async {
-                penModel.logic.hide();
-                model.onPointCancel(event);
+            model.reset();
+          },
+          onPointerCancel: (event) async {
+            penModel.logic.hide();
+            model.onPointCancel(event);
 
-                if (await identifyModel.getIdentifyPixes()) {
-                  //过关
-                  gameModel.eraseDrawImpl().answerCorrect();
-                }
+            if (await identifyModel.getIdentifyPixes()) {
+              //过关
+              gameModel.eraseDrawImpl().answerCorrect();
+            }
 
-                model.reset();
-              },
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  painter: _ErasePainter(imageTuple: imageTuple2, drawRect: drawRect, model: model, animation: animation),
-                ),
-              ),
-            ),
+            model.reset();
+          },
+          child: Stack(
+            fit: StackFit.expand,
+            children: eraseBean.eraseItemList
+                .map((item) {
+              if (item.isErase && !GameHelper.isFlrAnimation(item.animationEffect)) {
+                // 可擦图片或动效  不是flr
+                return EraseItemPaint(
+                  image: eraseImageMap[item],
+                  drawRect: gameContainerRect,
+                  tipAnimation: item.isCorrect ? tipAnimation : null,
+                  eraseItem: item,
+                );
+              } else if (GameHelper.isFlrAnimation(item.animationEffect)) {
+                // 不可擦flr
+                return Positioned(
+                  left: gameContainerRect.left,
+                  top: gameContainerRect.top,
+                  width: gameContainerRect.width,
+                  height: gameContainerRect.height,
+                  child: FlareActor(
+                    item.animationEffect,
+                    alignment: Alignment.center,
+                    fit: BoxFit.cover,
+                    animation: '1',
+                    antialias: false,
+                  ),
+                );
+              } else {
+                // 不可擦图片
+                return Positioned(
+                  left: gameContainerRect.left,
+                  top: gameContainerRect.top,
+                  width: gameContainerRect.width,
+                  height: gameContainerRect.height,
+                  child: Image.asset(
+                    item.animationEffect,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                  ),
+                );
+              }
+            })
+                .toList()
+                .cast<Widget>(),
           ),
-          selector: (_, model) => model.lock,
         ),
-      ],
+      ),
+      selector: (_, model) => model.lock,
+    );
+  }
+}
+
+class _ErasePaint extends StatelessWidget {
+  final ui.Image image;
+  final Rect drawRect;
+
+  /// 只有是正确擦的图层 才挂上这个提示的动效
+  final Animation tipAnimation;
+
+  _ErasePaint({this.image, this.drawRect, this.tipAnimation});
+
+  @override
+  Widget build(BuildContext context) {
+    var model = Provider.of<ErasePainterModel>(context, listen: false);
+
+    return RepaintBoundary(
+      child: CustomPaint(
+        painter: _ErasePainter(image: image, model: model, drawRect: drawRect, tipAnimation: tipAnimation),
+      ),
     );
   }
 }
 
 class _ErasePainter extends CustomPainter {
-  _ErasePainter({this.imageTuple, this.drawRect, this.model, this.animation}) : super(repaint: Listenable.merge([model, animation])) {
+  final ui.Image image;
+  final ErasePainterModel model;
+  final Rect drawRect;
+  final Animation tipAnimation;
+
+  ///需要被擦除的图片的paint
+  Paint _imagePaint;
+
+  ///橡皮擦的paint
+  Paint _erasePaint;
+
+  Path _path;
+
+  _ErasePainter({this.image, this.model, this.drawRect, this.tipAnimation}) : super(repaint: Listenable.merge([model, tipAnimation])) {
+    _path = model.path;
     _imagePaint = Paint()..isAntiAlias = true;
     _erasePaint = Paint()
       ..isAntiAlias = true
@@ -238,50 +323,24 @@ class _ErasePainter extends CustomPainter {
       ..blendMode = BlendMode.src;
   }
 
-  /// 第一个正确内容  第二个错误内容
-  final Tuple2<ui.Image, ui.Image> imageTuple;
-
-  final ErasePainterModel model;
-
-  final Rect drawRect;
-
-  ///需要被擦除的图片的paint
-  Paint _imagePaint;
-
-  ///橡皮擦的paint
-  Paint _erasePaint;
-
-  Animation animation;
-
   @override
   void paint(Canvas canvas, Size size) {
     canvas.saveLayer(null, Paint());
-    if (imageTuple != null && drawRect != null) {
-      final left = (size.width - drawRect.width) / 2;
 
-      // 错误内容
-      if (imageTuple.item2 != null) {
-        _imagePaint.color = _imagePaint.color.withOpacity(1);
-        canvas.drawImageRect(imageTuple.item2, Rect.fromLTWH(0, 0, imageTuple.item2.width.toDouble(), imageTuple.item2.height.toDouble()),
-            Rect.fromLTWH(left, drawRect.top, drawRect.width, drawRect.height), _imagePaint);
-      }
-
-      // 正确内容
-      if (imageTuple.item1 != null) {
-        _imagePaint.color = _imagePaint.color.withOpacity(animation.value);
-        canvas.drawImageRect(imageTuple.item1, Rect.fromLTWH(0, 0, imageTuple.item1.width.toDouble(), imageTuple.item1.height.toDouble()),
-            Rect.fromLTWH(left, drawRect.top, drawRect.width, drawRect.height), _imagePaint);
-      }
+    if (image != null && drawRect != null) {
+      var leftOffset = (size.width - drawRect.width) / 2;
+      if (tipAnimation != null) _imagePaint.color = _imagePaint.color.withOpacity(tipAnimation.value);
+      canvas.drawImageRect(
+          image, Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()), Rect.fromLTWH(drawRect.left + leftOffset, drawRect.top, drawRect.width, drawRect.height), _imagePaint);
     }
 
-    //画线
-    canvas.drawPath(model.path, _erasePaint);
+    canvas.drawPath(_path, _erasePaint);
 
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _ErasePainter oldDelegate) {
-    return oldDelegate.model.path != model.path || oldDelegate.imageTuple != imageTuple;
+    return oldDelegate.model.path != model.path || oldDelegate.image != image;
   }
 }

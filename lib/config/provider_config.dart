@@ -106,7 +106,6 @@ class ProviderConfig {
         ChangeNotifierProvider(create: (_) => GameTimingModeModel()),
         ChangeNotifierProvider(create: (_) => GameLikeModel()),
         ChangeNotifierProvider(create: (context) => GameModel(context, selectLevel: level, gameMode: gameMode)),
-        ChangeNotifierProvider(create: (_) => ErasePainterModel()),
       ],
       child: child,
     );
