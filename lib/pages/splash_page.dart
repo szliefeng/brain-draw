@@ -7,6 +7,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
+import 'package:bestBrain/utils/erase_pixels_helper.dart';
 import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +22,9 @@ class SplashPage extends StatefulWidget {
 
 class _SplashPageState extends State<SplashPage> {
   Timer _timer;
+  bool _firstEnterApp;
+  bool _initDone = false;
+  bool _timeDone = false;
 
   Future _recordUserSplash() async {
     if (!await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.userSplash)) {
@@ -36,15 +40,31 @@ class _SplashPageState extends State<SplashPage> {
     AdjustHelper.initAdJust();
 
     _timer = Timer(const Duration(milliseconds: 2500), () async {
-      await _recordUserSplash();
-      await StatisticalOneDayUtils.instance.enterApp();
-      var firstEnterApp = await checkFirstEnterApp();
-
-      PageConfig.instance.startHomePage(context, replace: true);
-      if (firstEnterApp) {
-        PageConfig.instance.startNormalGamePage(context);
-      }
+      _timeDone = true;
+      startMain();
     });
+
+    init();
+  }
+
+  void init() async {
+    await ErasePixelsHelper.instance.init();
+
+    await _recordUserSplash();
+    await StatisticalOneDayUtils.instance.enterApp();
+    _firstEnterApp = await checkFirstEnterApp();
+
+    _initDone = true;
+    startMain();
+  }
+
+  void startMain() {
+    if (!_initDone || !_timeDone) return;
+
+    PageConfig.instance.startHomePage(context, replace: true);
+    if (_firstEnterApp) {
+      PageConfig.instance.startNormalGamePage(context);
+    }
   }
 
   Future<bool> checkFirstEnterApp() async {

@@ -246,7 +246,7 @@ class ErasePaint extends StatelessWidget {
                         item.animationEffect,
                         alignment: Alignment.center,
                         fit: BoxFit.cover,
-                        animation: '1',
+                        animation: 'd',
                         antialias: false,
                       ),
                     );

@@ -30,8 +30,7 @@ class EraseIdentifyModel with ChangeNotifier {
 
       _animItemModelList = [];
 
-      // 等页面切换动效完成后 再去计算   250 + 30  动效最后好像会卡一帧  多等50ms
-      _timer = Timer(const Duration(milliseconds: 280), () async {
+      _timer = Timer(Duration.zero, () async {
         _delayTimeDone = true;
         _initItem();
       });
@@ -48,9 +47,7 @@ class EraseIdentifyModel with ChangeNotifier {
   void _initItem() async {
     if (!_bindItemDone || !_delayTimeDone) return;
 
-    for (var item in _animItemModelList) {
-      await item.logic.init();
-    }
+    await Future.forEach<EraseItemModel>(_animItemModelList, (item) => item.logic.init());
 
     /// 所有item都初始化好了 才解锁画板
     lock = false;

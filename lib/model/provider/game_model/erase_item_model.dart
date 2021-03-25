@@ -46,6 +46,7 @@ class EraseItemModel with ChangeNotifier {
   @override
   void dispose() {
     this.erasePainterModel?.removeErasePaintListener(logic);
+    logic.dispose();
     super.dispose();
   }
 }

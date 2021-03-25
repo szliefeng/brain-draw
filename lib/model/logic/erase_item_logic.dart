@@ -1,6 +1,10 @@
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:bestBrain/model/provider/game_model/erase_item_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
+import 'package:bestBrain/utils/erase_pixels_helper.dart';
 import 'package:bestBrain/utils/image_util.dart';
 import 'package:flutter/material.dart';
 import 'package:image/image.dart' as img;
@@ -16,12 +20,25 @@ class EraseItemLogic implements ErasePaintListener {
 
   Offset _curOffset;
 
+  int _id;
+
   EraseItemLogic(this._model);
 
   Matrix4 _invertMatrix4 = Matrix4.identity();
 
   Future init() async {
-    _pixes = await _getPixes();
+    var size = GameModel.gameEffectKey.currentContext.size;
+    var byteData = await _model.image.toByteData(format: ui.ImageByteFormat.png);
+
+    var completer = Completer();
+
+    /// 通过isolate去拿像素数据 避免卡顿
+    _id = ErasePixelsHelper.instance.send(size, byteData, (pixels) {
+      _pixes = pixels;
+      completer.complete();
+    });
+
+    return completer.future;
   }
 
   void updateMatrix(Matrix4 matrix4) {
@@ -38,16 +55,6 @@ class EraseItemLogic implements ErasePaintListener {
         onPointMove(_curOffset);
       }
     });
-  }
-
-  Future<List<List<int>>> _getPixes() async {
-    var byteData = await _model.image.toByteData(format: ui.ImageByteFormat.png);
-    final uint8list = byteData.buffer.asUint8List();
-    var image = img.decodePng(uint8list);
-
-    var size = GameModel.gameEffectKey.currentContext.size;
-    var resize = img.copyResize(image, width: size.width.toInt(), height: size.height.toInt());
-    return ImageUtils.getPixes(resize);
   }
 
   @override
@@ -162,5 +169,9 @@ class EraseItemLogic implements ErasePaintListener {
     // ImageUtils.saveImage(image);
 
     return decodePng;
+  }
+
+  void dispose() {
+    ErasePixelsHelper.instance.removeListener(_id);
   }
 }
