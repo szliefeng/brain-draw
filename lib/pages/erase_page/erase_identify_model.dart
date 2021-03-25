@@ -64,19 +64,23 @@ class EraseIdentifyModel with ChangeNotifier {
     int errorAllCount = 0;
     for (var item in _animItemModelList) {
       var tuple2 = await item.logic.getRatio();
-      // 有item还没准备好
-      if (tuple2 == null) return false;
+      if (tuple2 == null) continue;
 
-      if (item.eraseItem.isCorrect) {
-        correctCount += tuple2.item1;
-        correctAllCount += tuple2.item2;
-      } else {
-        errorCount += tuple2.item1;
-        errorAllCount += tuple2.item2;
+      switch (item.eraseItem.eraseType) {
+        case EraseType.Correct:
+          correctCount += tuple2.item1;
+          correctAllCount += tuple2.item2;
+          break;
+        case EraseType.Error:
+          errorCount += tuple2.item1;
+          errorAllCount += tuple2.item2;
+          break;
+        default:
+          break;
       }
     }
 
-    if(errorAllCount > 0){
+    if (errorAllCount > 0) {
       var errorRatio = errorCount.toDouble() / errorAllCount.toDouble();
       debugPrint('错误区域比例：$errorRatio');
 
@@ -84,7 +88,7 @@ class EraseIdentifyModel with ChangeNotifier {
       if (errorRatio > 0.2) return false;
     }
 
-    if(correctAllCount > 0){
+    if (correctAllCount > 0) {
       var correctRatio = correctCount.toDouble() / correctAllCount.toDouble();
       debugPrint('正确区域比例：$correctRatio');
 

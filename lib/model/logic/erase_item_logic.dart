@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:typed_data';
 
+import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/erase_item_model.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
@@ -27,6 +27,8 @@ class EraseItemLogic implements ErasePaintListener {
   Matrix4 _invertMatrix4 = Matrix4.identity();
 
   Future init() async {
+    if (_model.eraseItem.eraseType == EraseType.Unrelated) return;
+
     var size = GameModel.gameEffectKey.currentContext.size;
     var byteData = await _model.image.toByteData(format: ui.ImageByteFormat.png);
 

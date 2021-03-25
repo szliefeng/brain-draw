@@ -225,7 +225,7 @@ class ErasePaint extends StatelessWidget {
                     return EraseItemPaint(
                       image: eraseImageMap[item],
                       drawRect: gameContainerRect,
-                      tipAnimation: item.isCorrect ? tipAnimation : null,
+                      tipAnimation: item.eraseType == EraseType.Correct ? tipAnimation : null,
                       eraseItem: item,
                     );
                   } else if (GameHelper.isFlrAnimation(item.animationEffect)) {

@@ -9,12 +9,18 @@ class BaseGameBean {
   const BaseGameBean(this.umentTag);
 }
 
+enum EraseType {
+  Unrelated, // 无关的
+  Correct,
+  Error,
+}
+
 class EraseItem {
   /// 图片 或 flr
   final String animationEffect;
 
-  /// 能擦的时候 是正确还是错误
-  final bool isCorrect;
+  /// 能擦的时候 是正确还是错误还是无关的
+  final EraseType eraseType;
 
   /// 需要用代码做动效的时候，通过id去区分使用不同的代码
   final String animId;
@@ -22,28 +28,58 @@ class EraseItem {
   /// 是否能擦
   final bool isErase;
 
-  EraseItem._({this.animationEffect, this.isCorrect, this.animId, this.isErase});
+  EraseItem._({this.animationEffect, this.eraseType, this.animId, this.isErase});
 
   ///  apple_mask_correct.png
   ///  apple_mask_error.png
+  ///  apple_mask_unrelated.png
   ///  apple_mask_correct_1.png
   ///  apple_mask_error_1.png
+  ///  apple_mask_unrelated_1.png
   ///
   /// 可擦的图片   正确/错误
-  factory EraseItem.eraseMaskImage(String levelName, bool isCorrect, {String nameSuffix}) {
-    var path = 'assets/erase/$levelName\_mask_${isCorrect ? 'correct' : 'error'}${nameSuffix == null ? '' : '_$nameSuffix'}.png';
-    return EraseItem._(animationEffect: path, isCorrect: isCorrect, isErase: true);
+  factory EraseItem.eraseMaskImage(String levelName, EraseType eraseType, {String nameSuffix}) {
+    String typeName = '';
+    switch (eraseType) {
+      case EraseType.Unrelated:
+        typeName = 'unrelated';
+        break;
+      case EraseType.Correct:
+        typeName = 'correct';
+        break;
+      case EraseType.Error:
+        typeName = 'error';
+        break;
+    }
+
+    var path = 'assets/erase/$levelName\_mask_$typeName${nameSuffix == null ? '' : '_$nameSuffix'}.png';
+    return EraseItem._(animationEffect: path, eraseType: eraseType, isErase: true);
   }
 
-  ///  apple_mask_correct.flr
-  ///  apple_mask_error.flr
-  ///  apple_mask_correct_1.flr
-  ///  apple_mask_error_1.flr
+  ///  apple_mask_correct.png
+  ///  apple_mask_error.png
+  ///  apple_mask_unrelated.png
+  ///  apple_mask_correct_1.png
+  ///  apple_mask_error_1.png
+  ///  apple_mask_unrelated_1.png
   ///
   /// 可擦的动效图片
-  factory EraseItem.eraseMaskImageAnim(String levelName, bool isCorrect, String animId, {String nameSuffix}) {
-    var path = 'assets/erase/$levelName\_mask_${isCorrect ? 'correct' : 'error'}${nameSuffix == null ? '' : '_$nameSuffix'}.png';
-    return EraseItem._(animationEffect: path, isCorrect: isCorrect, animId: animId, isErase: true);
+  factory EraseItem.eraseMaskImageAnim(String levelName, EraseType eraseType, String animId, {String nameSuffix}) {
+    String typeName = '';
+    switch (eraseType) {
+      case EraseType.Unrelated:
+        typeName = 'unrelated';
+        break;
+      case EraseType.Correct:
+        typeName = 'correct';
+        break;
+      case EraseType.Error:
+        typeName = 'error';
+        break;
+    }
+
+    var path = 'assets/erase/$levelName\_mask_$typeName${nameSuffix == null ? '' : '_$nameSuffix'}.png';
+    return EraseItem._(animationEffect: path, eraseType: eraseType, animId: animId, isErase: true);
   }
 
   ///  apple_mask.png
@@ -94,17 +130,17 @@ class EraseBean extends BaseGameBean {
 
   /// 背景图片  正确 错误  一样的一个  正确的在上面
   factory EraseBean.imageOneBFT(String levelName) {
-    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', [EraseItem.eraseMaskImage(levelName, false), EraseItem.eraseMaskImage(levelName, true)]);
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', [EraseItem.eraseMaskImage(levelName, EraseType.Error), EraseItem.eraseMaskImage(levelName, EraseType.Correct)]);
   }
 
   /// 背景图片  正确 错误  一样的一个  错误的在上面
   factory EraseBean.imageOneBTF(String levelName) {
-    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', [EraseItem.eraseMaskImage(levelName, true), EraseItem.eraseMaskImage(levelName, false)]);
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', [EraseItem.eraseMaskImage(levelName, EraseType.Correct), EraseItem.eraseMaskImage(levelName, EraseType.Error)]);
   }
 
   /// 背景图片  正确 一个
   factory EraseBean.imageOneBT(String levelName, {RectScope hookScope}) {
-    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', [EraseItem.eraseMaskImage(levelName, true)], hookScope: hookScope);
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', [EraseItem.eraseMaskImage(levelName, EraseType.Correct)], hookScope: hookScope);
   }
 
   /// 背景动效
@@ -114,17 +150,17 @@ class EraseBean extends BaseGameBean {
 
   /// 背景动效  正确 错误  一样的一个  正确的在上面
   factory EraseBean.flrOneBFT(String levelName) {
-    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', [EraseItem.eraseMaskImage(levelName, false), EraseItem.eraseMaskImage(levelName, true)]);
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', [EraseItem.eraseMaskImage(levelName, EraseType.Error), EraseItem.eraseMaskImage(levelName, EraseType.Correct)]);
   }
 
   /// 背景动效  正确 错误  一样的一个  错误的在上面
   factory EraseBean.flrOneBTF(String levelName) {
-    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', [EraseItem.eraseMaskImage(levelName, true), EraseItem.eraseMaskImage(levelName, false)]);
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', [EraseItem.eraseMaskImage(levelName, EraseType.Correct), EraseItem.eraseMaskImage(levelName, EraseType.Error)]);
   }
 
   /// 背景动效  正确 一个
   factory EraseBean.flrOneBT(String levelName, {RectScope hookScope}) {
-    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', [EraseItem.eraseMaskImage(levelName, true)], hookScope: hookScope);
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', [EraseItem.eraseMaskImage(levelName, EraseType.Correct)], hookScope: hookScope);
   }
 }
 
@@ -340,8 +376,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   EraseBean.flrOneBFT('ruhua_beard'),
   // 2.擦警示牌 好想上厕所！
   EraseBean.flr('warning_sign', [
-    EraseItem.eraseMaskImage('warning_sign', false),
-    EraseItem.eraseMaskImage('warning_sign', true),
+    EraseItem.eraseMaskImage('warning_sign', EraseType.Error),
+    EraseItem.eraseMaskImage('warning_sign', EraseType.Correct),
     EraseItem.maskFlr('warning_sign'),
   ]),
   // 3.擦蛀虫  让河马不伤心！
@@ -353,11 +389,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 6.擦老鼠  让女孩不再害怕！
   EraseBean.flrOneBFT('mouse'),
   // 7.擦妈妈  妈妈隐藏了什么
-  EraseBean.flr('mom', [
-    EraseItem.eraseMaskImage('mom', false),
-    EraseItem.maskImage('mom'),
-    EraseItem.eraseMaskImage('mom', true),
-  ]),
+  EraseBean.flrOneBT('mom'),
   // 8.擦腿毛  该刮腿毛了！
   EraseBean.flrOneBFT('leg_hair'),
   // 9.擦电视屏幕  妈妈回来了！

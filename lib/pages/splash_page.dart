@@ -69,7 +69,9 @@ class _SplashPageState extends State<SplashPage> {
 
   Future<bool> checkFirstEnterApp() async {
     var spUtil = await SpUtil.instance;
-    return spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true;
+    var isFirstApp = spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true;
+    var customsPass = spUtil.getInt(SharedPreferencesKeys.customsPass) ?? -1;
+    return isFirstApp && customsPass == -1;
   }
 
   @override
