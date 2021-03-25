@@ -71,7 +71,7 @@ class PetLogic {
     ];
   }
 
-  void changeSpeak() async {
+  Future changeSpeak() async {
     var sp = await SpUtil.instance;
     var level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     var sceneLevel = sp.getInt(SharedPreferencesKeys.sceneLevel) ?? 0;

@@ -91,7 +91,7 @@ class HomePetLogic {
     _showUpgradeTip(PetUpgradeTip.fullLevel);
   }
 
-  void showSpeak() {
+  Future showSpeak() async{
     if (_model.showUpgradeTip) return;
 
     if (!_model.showSpeak) {
@@ -99,7 +99,7 @@ class HomePetLogic {
       _model.showSpeak = true;
       _model.refresh();
 
-      Provider.of<PetModel>(_model.context, listen: false).logic.changeSpeak();
+      await Provider.of<PetModel>(_model.context, listen: false).logic.changeSpeak();
       _delayCancelTip(status: 3);
     }
   }

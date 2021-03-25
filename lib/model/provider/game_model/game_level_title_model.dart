@@ -81,11 +81,11 @@ class GameLevelTitleModel extends ChangeNotifier {
     showPetTipText([RichTextData(text)]);
   }
 
-  void showSpeak() {
+  Future showSpeak() async{
     umengEvent(name: "click_pet_speak", label: 'game_page');
 
     final petModel = Provider.of<PetModel>(context, listen: false);
-    petModel.logic.changeSpeak();
+    await petModel.logic.changeSpeak();
     showPetTipText([RichTextData(petModel.speak.first.text)]);
   }
 
@@ -139,18 +139,19 @@ class GameLevelTitleModel extends ChangeNotifier {
       notifyListeners();
     }
 
-    var countTimer = delayHideLevelTime;
-
-    //8s后隐藏
-    _hideLevelTitleTimer = Timer.periodic(Duration(seconds: 1), (timer) {
-      countTimer -= 1;
-      if (countTimer == 0) {
-        hideLevelTitle = true;
-        countTimer = null;
-        timer?.cancel();
-        notifyListeners();
-      }
-    });
+    /// 关掉8s自动隐藏标题
+    // var countTimer = delayHideLevelTime;
+    //
+    // //8s后隐藏
+    // _hideLevelTitleTimer = Timer.periodic(Duration(seconds: 1), (timer) {
+    //   countTimer -= 1;
+    //   if (countTimer == 0) {
+    //     hideLevelTitle = true;
+    //     countTimer = null;
+    //     timer?.cancel();
+    //     notifyListeners();
+    //   }
+    // });
   }
 
   Future loadLevelTitle(String umentTag, BuildContext context) async {
