@@ -17,35 +17,12 @@ import 'package:tuple/tuple.dart';
 
 import 'erase_item_painter.dart';
 
-class EraseSelector extends StatelessWidget {
+class EraseSelector extends StatefulWidget {
   @override
-  Widget build(BuildContext context) {
-    return Stack(
-      key: ErasePainterModel.paintKey,
-      fit: StackFit.expand,
-      children: [
-        _EraseContainer(),
-
-        /// 组合关卡的时候 显示对勾
-        Selector<GameModel, RectScope>(
-          builder: (_, rect, child) => Positioned(
-            left: rect?.left ?? 0,
-            top: rect?.top ?? 0,
-            child: EraseHook(),
-          ),
-          selector: (_, model) => model.eraseBean?.hookScope,
-        ),
-      ],
-    );
-  }
+  _EraseSelectorState createState() => _EraseSelectorState();
 }
 
-class _EraseContainer extends StatefulWidget {
-  @override
-  __EraseContainerState createState() => __EraseContainerState();
-}
-
-class __EraseContainerState extends State<_EraseContainer> with SingleTickerProviderStateMixin {
+class _EraseSelectorState extends State<EraseSelector> with SingleTickerProviderStateMixin {
   Rect _gameContainerRect;
   AnimationController _controller;
   Animation _tipAnimation;
@@ -93,75 +70,91 @@ class __EraseContainerState extends State<_EraseContainer> with SingleTickerProv
 
   @override
   Widget build(BuildContext context) {
-    return Selector<GameModel, Tuple5>(
-      selector: (_, model) => Tuple5(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBean, model.eraseDrawImpl()?.showMask ?? false, model.isEraseMode),
-      builder: (_, tuple, child) {
-        int customsPass = tuple.item1;
-        bool isCorrect = tuple.item2;
-        BaseGameBean gameBean = tuple.item3;
-        bool showMask = tuple.item4;
-        bool isEraseMode = tuple.item5;
+    return Stack(
+      key: ErasePainterModel.paintKey,
+      fit: StackFit.expand,
+      children: [
+        Selector<GameModel, Tuple5>(
+          selector: (_, model) => Tuple5(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBean, model.eraseDrawImpl()?.showMask ?? false, model.isEraseMode),
+          builder: (_, tuple, child) {
+            int customsPass = tuple.item1;
+            bool isCorrect = tuple.item2;
+            BaseGameBean gameBean = tuple.item3;
+            bool showMask = tuple.item4;
+            bool isEraseMode = tuple.item5;
 
-        bool isEmpty = isCorrect || !showMask || !isEraseMode;
-        if (isEmpty) {
-          child = SizedBox.shrink();
-        } else {
-          /// 擦除关卡
-          EraseBean eraseBean = gameBean as EraseBean;
+            bool isEmpty = isCorrect || !showMask || !isEraseMode;
+            if (isEmpty) {
+              child = SizedBox.shrink();
+            } else {
+              /// 擦除关卡
+              EraseBean eraseBean = gameBean as EraseBean;
 
-          if (_gameContainerRect == null) {
-            child = SizedBox.shrink();
-          } else {
-            child = FutureBuilder<Map<EraseItem, ui.Image>>(
-              future: _getEraseImageMap(gameBean as EraseBean),
-              initialData: null,
-              builder: (context, snap) {
-                if (snap.data == null || _gameContainerRect == null) return SizedBox.shrink();
+              if (_gameContainerRect == null) {
+                child = SizedBox.shrink();
+              } else {
+                child = FutureBuilder<Map<EraseItem, ui.Image>>(
+                  future: _getEraseImageMap(gameBean as EraseBean),
+                  initialData: null,
+                  builder: (context, snap) {
+                    if (snap.data == null || _gameContainerRect == null) return SizedBox.shrink();
 
-                return MultiProvider(
-                  providers: [
-                    ChangeNotifierProvider(create: (_) => EraseIdentifyModel()),
-                    ChangeNotifierProvider(create: (_) => ErasePainterModel()),
-                  ],
-                  child: Builder(
-                    builder: (_) => Selector2<GameModel, ErasePainterModel, bool>(
-                      builder: (_, isShowTip, child) {
-                        // 提示的时候 没有播动画 就开始播动画
-                        if (isShowTip && !_controller.isAnimating) _controller.forward();
-                        // 在播动画 并且不提示 先复位 再停止动画
-                        if (_controller.isAnimating && !isShowTip) {
-                          _controller.reset();
-                          _controller.stop();
-                        }
+                    return MultiProvider(
+                      providers: [
+                        ChangeNotifierProvider(create: (_) => EraseIdentifyModel()),
+                        ChangeNotifierProvider(create: (_) => ErasePainterModel()),
+                      ],
+                      child: Builder(
+                        builder: (_) => Selector2<GameModel, ErasePainterModel, bool>(
+                          builder: (_, isShowTip, child) {
+                            // 提示的时候 没有播动画 就开始播动画
+                            if (isShowTip && !_controller.isAnimating) _controller.forward();
+                            // 在播动画 并且不提示 先复位 再停止动画
+                            if (_controller.isAnimating && !isShowTip) {
+                              _controller.reset();
+                              _controller.stop();
+                            }
 
-                        return ErasePaint(_gameContainerRect, snap.data, _tipAnimation, eraseBean);
-                      },
-                      selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
-                    ),
-                  ),
+                            return ErasePaint(_gameContainerRect, snap.data, _tipAnimation, eraseBean);
+                          },
+                          selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }
+            }
+
+            child = Container(
+              key: ValueKey('${customsPass}_${gameBean?.umentTag}'),
+              child: child,
+            );
+
+            return AnimatedSwitcher(
+              transitionBuilder: (child, transitions) {
+                return MySlideTransition(
+                  child: child,
+                  direction: AxisDirection.left,
+                  position: transitions,
                 );
               },
-            );
-          }
-        }
-
-        child = Container(
-          key: ValueKey('${customsPass}_${gameBean?.umentTag}'),
-          child: child,
-        );
-
-        return AnimatedSwitcher(
-          transitionBuilder: (child, transitions) {
-            return MySlideTransition(
+              duration: Duration(milliseconds: isEmpty ? 0 : 250),
               child: child,
-              direction: AxisDirection.left,
-              position: transitions,
             );
           },
-          duration: Duration(milliseconds: isEmpty ? 0 : 250),
-          child: child,
-        );
-      },
+        ),
+
+        /// 组合关卡的时候 显示对勾
+        Selector<GameModel, RectScope>(
+          builder: (_, rect, child) => Positioned(
+            left: (rect?.left ?? 0) + (_gameContainerRect?.left ?? 0),
+            top: (rect?.top ?? 0) + (_gameContainerRect?.top ?? 0),
+            child: EraseHook(),
+          ),
+          selector: (_, model) => model.eraseBean?.hookScope,
+        ),
+      ],
     );
   }
 }
