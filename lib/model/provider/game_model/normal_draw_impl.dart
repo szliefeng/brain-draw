@@ -127,7 +127,11 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
       return;
     }
 
-    var isShow = await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
+    bool isShow = false;
+    /// 63 以后才弹宠物挑战关卡
+    if(level > 63){
+       isShow = await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
+    }
 
     if (!isShow) {
       final baseBean = RandomLevelList.getInstance().getGameBean(level);

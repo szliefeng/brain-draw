@@ -121,7 +121,13 @@ class EraseBean extends BaseGameBean {
   /// 组合提示的时候，答对后显示勾的位置
   RectScope hookScope;
 
-  EraseBean(this.umentTag, this.animationEffect, this.eraseItemList, {this.hookScope}) : super(umentTag);
+  /// 错误擦的阈值  必须小于
+  final double errorThreshold;
+
+  /// 正确擦的阈值  必须大于 并且 错误小于
+  final double correctThreshold;
+
+  EraseBean(this.umentTag, this.animationEffect, this.eraseItemList, {this.hookScope, this.errorThreshold = 0.2, this.correctThreshold = 0.8}) : super(umentTag);
 
   /// 背景图片
   factory EraseBean.image(String levelName, List<EraseItem> eraseItemList) {
@@ -129,8 +135,14 @@ class EraseBean extends BaseGameBean {
   }
 
   /// 背景图片  正确 错误  一样的一个  正确的在上面
-  factory EraseBean.imageOneBFT(String levelName) {
-    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', [EraseItem.eraseMaskImage(levelName, EraseType.Error), EraseItem.eraseMaskImage(levelName, EraseType.Correct)]);
+  factory EraseBean.imageOneBFT(String levelName, {double errorThreshold = 0.2, double correctThreshold = 0.8}) {
+    return EraseBean(
+      'erase_$levelName',
+      'assets/erase/$levelName\_normal.png',
+      [EraseItem.eraseMaskImage(levelName, EraseType.Error), EraseItem.eraseMaskImage(levelName, EraseType.Correct)],
+      errorThreshold: errorThreshold,
+      correctThreshold: correctThreshold,
+    );
   }
 
   /// 背景图片  正确 错误  一样的一个  错误的在上面
@@ -397,8 +409,27 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 10.擦蜜蜂  我快憋不住了
   EraseBean.flrOneBFT('bee'),
 
+  // 11.擦被子  男孩藏了什么？
+  EraseBean.imageOneBFT('quilt'),
+  // 12.擦x一半  帮帮他！
+  EraseBean.imageOneBFT('cross', errorThreshold: 0.05, correctThreshold: 0.6),
   // 13.擦404  解决社畜的烦恼！
   EraseBean.imageOneBTF('404'),
+  // 14.擦电线  天黑别出来了...
+  EraseBean.imageOneBFT('wire'),
+  // 15.擦浴帘  猫咪在哪里?
+  EraseBean.imageOneBT('shower_curtain'),
+  // 16.擦烟、火  救救她
+  EraseBean.imageOneBT('smoke_fire'),
+  // 17.擦锁  救救它们
+  EraseBean.imageOneBFT('lock', errorThreshold: 0.05),
+  // 18.擦裤子鞋子  这个男的隐瞒了什么
+  EraseBean.imageOneBFT('pants_shoes'),
+  // 19.擦笑着的男生的头发  怎么让他不被嘲笑
+  EraseBean.imageOneBFT('smiling_boy_hair'),
+  // 20.擦女孩的长发  帮她剪齐耳短发
+  EraseBean.imageOneBFT('girl_long_hair'),
+
   // 19.擦井号  怎么让老师不生气
   EraseBean.imageOneBFT('well_number'),
 

@@ -30,6 +30,9 @@ class LockModeLogic {
       LockModeBean(key: LOCK_DETECTIVE, level: 56, showNotification: (onNext) => NotificationConfig.instance.showUnlockDetective(_model.context,onNext: onNext)),
     ];
 
+    /// 解锁的全部+60
+    _list.forEach((item) => item.level += 60);
+
     _model.lockModeMap = {};
 
     _list.forEach((element) => _model.lockModeMap.putIfAbsent(element.key, () => element));

@@ -40,7 +40,11 @@ class LevelListLogic {
     if (index <= _model.customPass) {
       FeedbackUtil.click();
 
-      var isShow = await Provider.of<PetRewardedLevelModel>(_model.context, listen: false).showRewardedDialog(_model.context, type: PetRewardedPopType.levelList);
+      bool isShow = false;
+      /// 63 以后才弹宠物挑战关卡
+      if(_model.customPass > 63){
+       isShow = await Provider.of<PetRewardedLevelModel>(_model.context, listen: false).showRewardedDialog(_model.context, type: PetRewardedPopType.levelList);
+      }
 
       if(!isShow){
         int gameMode = normalMode;
