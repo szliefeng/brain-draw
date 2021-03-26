@@ -47,7 +47,7 @@ class EraseIdentifyModel with ChangeNotifier {
   void _initItem() async {
     if (!_bindItemDone || !_delayTimeDone) return;
 
-    await Future.forEach<EraseItemModel>(_animItemModelList, (item) => item.logic.init());
+    await Future.forEach<EraseItemModel>(_animItemModelList, (item) => item.logic.getPixels());
 
     /// 所有item都初始化好了 才解锁画板
     lock = false;

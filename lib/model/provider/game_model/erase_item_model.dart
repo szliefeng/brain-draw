@@ -2,6 +2,7 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/logic/erase_item_logic.dart';
 import 'package:bestBrain/pages/erase_page/erase_identify_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
+import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui';
 import 'dart:ui' as ui;
@@ -19,23 +20,28 @@ class EraseItemModel with ChangeNotifier {
 
   Path path = Path();
 
-  final ui.Image image;
-  final Rect drawRect;
+  ui.Image image;
+
   /// 只有是正确擦的图层 才挂上这个提示的动效
   final Animation tipAnimation;
   final EraseItem eraseItem;
 
-  EraseItemModel(this.image, this.drawRect, this.tipAnimation, this.eraseItem) {
+  EraseItemModel(this.tipAnimation, this.eraseItem) {
     logic = EraseItemLogic(this);
   }
 
-  void setContext(BuildContext context) {
+  void setContext(BuildContext context) async {
     if (this.context == null) {
       this.context = context;
       this.eraseIdentifyModel = Provider.of<EraseIdentifyModel>(context, listen: false);
-      this.eraseIdentifyModel.bindAnimItemModel(this);
       this.erasePainterModel = Provider.of<ErasePainterModel>(context, listen: false);
       this.erasePainterModel.addErasePaintListener(logic);
+
+      if (eraseItem.isErase && !GameHelper.isFlrAnimation(eraseItem.animationEffect)) {
+        await logic.loadImage();
+        refresh();
+      }
+      this.eraseIdentifyModel.bindAnimItemModel(this);
     }
   }
 

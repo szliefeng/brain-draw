@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 abstract class BaseEraseImagePainter extends CustomPainter {
   final EraseItemModel model;
+  final Rect gameContainerRect;
 
   ///需要被擦除的图片的paint
   Paint _imagePaint;
@@ -11,7 +12,7 @@ abstract class BaseEraseImagePainter extends CustomPainter {
   ///橡皮擦的paint
   Paint _erasePaint;
 
-  BaseEraseImagePainter(this.model, {Listenable listenable}) : super(repaint: Listenable.merge([model, model.tipAnimation, listenable])) {
+  BaseEraseImagePainter(this.model, this.gameContainerRect, {Listenable listenable}) : super(repaint: Listenable.merge([model, model.tipAnimation, listenable])) {
     _imagePaint = Paint()..isAntiAlias = true;
     _erasePaint = Paint()
       ..isAntiAlias = true
@@ -27,10 +28,10 @@ abstract class BaseEraseImagePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.saveLayer(null, Paint());
 
-    if (model.image != null && model.drawRect != null) {
-      var leftOffset = (size.width - model.drawRect.width) / 2;
+    if (model.image != null && gameContainerRect != null) {
+      var leftOffset = (size.width - gameContainerRect.width) / 2;
       var imageRect = Rect.fromLTWH(0, 0, model.image.width.toDouble(), model.image.height.toDouble());
-      var targetRect = Rect.fromLTWH(model.drawRect.left + leftOffset, model.drawRect.top, model.drawRect.width, model.drawRect.height);
+      var targetRect = Rect.fromLTWH(gameContainerRect.left + leftOffset, gameContainerRect.top, gameContainerRect.width, gameContainerRect.height);
 
       if (model.tipAnimation != null) _imagePaint.color = _imagePaint.color.withOpacity(model.tipAnimation.value);
 
@@ -48,6 +49,6 @@ abstract class BaseEraseImagePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant BaseEraseImagePainter oldDelegate) {
-    return oldDelegate.model.path != model.path;
+    return oldDelegate.model.path != model.path || oldDelegate.gameContainerRect != gameContainerRect;
   }
 }

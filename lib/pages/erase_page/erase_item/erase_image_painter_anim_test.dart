@@ -1,4 +1,5 @@
 import 'package:bestBrain/model/provider/game_model/erase_item_model.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:provider/provider.dart';
@@ -56,13 +57,13 @@ class _EraseImagePainterAnimTestState extends State<EraseImagePainterAnimTest> w
   Widget build(BuildContext context) {
     var model = Provider.of<EraseItemModel>(context, listen: false)..setContext(context);
 
-    return RepaintBoundary(
-      child: CustomPaint(
-        painter: _EraseImagePainter(
-          model,
-          _sequenceAnimation['offset'],
+    return Selector<GameModel, Rect>(
+      builder: (_, gameContainerRect, child) => RepaintBoundary(
+        child: CustomPaint(
+          painter: _EraseImagePainter(model, gameContainerRect, _sequenceAnimation['offset']),
         ),
       ),
+      selector: (_, model) => model.gameContainerRect,
     );
   }
 }
@@ -70,7 +71,7 @@ class _EraseImagePainterAnimTestState extends State<EraseImagePainterAnimTest> w
 class _EraseImagePainter extends BaseEraseImagePainter {
   final Animation offsetAnim;
 
-  _EraseImagePainter(EraseItemModel model, this.offsetAnim) : super(model, listenable: offsetAnim);
+  _EraseImagePainter(EraseItemModel model, Rect gameContainerRect, this.offsetAnim) : super(model, gameContainerRect, listenable: offsetAnim);
 
   @override
   void preDrawImage(Canvas canvas, Size size, Offset offset, double scale) {

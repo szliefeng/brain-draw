@@ -23,6 +23,9 @@ import 'package:provider/provider.dart';
 class GameModel with ChangeNotifier {
   static final GlobalKey gameEffectKey = GlobalKey();
 
+  /// game_main_container的大小和坐标
+  Rect gameContainerRect;
+
   ///提示次数。
   int get hintCount => baseGame.hintCount;
 
@@ -95,6 +98,19 @@ class GameModel with ChangeNotifier {
     }
     switchBaseGame(mode, selectLevel);
     checkPetLeaving(selectLevel);
+  }
+
+  void loadGameContainerRect() {
+    if(gameContainerRect != null) return;
+
+    Future.delayed(Duration.zero, (){
+      RenderBox box = gameEffectKey.currentContext.findRenderObject();
+      var offset = box.localToGlobal(Offset.zero);
+      var size  = box.size;
+      gameContainerRect = Rect.fromLTWH(offset.dx, offset.dy, size.width, size.height);
+
+      refresh();
+    });
   }
 
   void switchBaseGame(int gameMode, int level) {

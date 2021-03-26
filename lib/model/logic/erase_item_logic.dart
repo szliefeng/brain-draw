@@ -26,7 +26,11 @@ class EraseItemLogic implements ErasePaintListener {
 
   Matrix4 _invertMatrix4 = Matrix4.identity();
 
-  Future init() async {
+  Future loadImage() async {
+    _model.image = await ImageUtils.getImageAsset(_model.eraseItem.animationEffect);
+  }
+
+  Future getPixels() async {
     if (_model.eraseItem.eraseType == EraseType.Unrelated) return;
 
     var size = GameModel.gameEffectKey.currentContext.size;

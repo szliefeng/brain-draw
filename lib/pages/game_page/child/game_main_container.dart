@@ -17,7 +17,7 @@ import 'package:flutter_screenutil/size_extension.dart';
 class GameMainContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<GameModel>(context, listen: false);
+    var model = Provider.of<GameModel>(context, listen: false)..loadGameContainerRect();
 
     return SafeArea(
       child: IgnorePointer(
