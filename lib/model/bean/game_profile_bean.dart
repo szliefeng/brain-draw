@@ -130,8 +130,8 @@ class EraseBean extends BaseGameBean {
   EraseBean(this.umentTag, this.animationEffect, this.eraseItemList, {this.hookScope, this.errorThreshold = 0.2, this.correctThreshold = 0.8}) : super(umentTag);
 
   /// 背景图片
-  factory EraseBean.image(String levelName, List<EraseItem> eraseItemList) {
-    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', eraseItemList);
+  factory EraseBean.image(String levelName, List<EraseItem> eraseItemList, {double errorThreshold = 0.2, double correctThreshold = 0.8}) {
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', eraseItemList, errorThreshold: errorThreshold, correctThreshold: correctThreshold);
   }
 
   /// 背景图片  正确 错误  一样的一个  正确的在上面
@@ -410,11 +410,12 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   EraseBean.flrOneBFT('bee'),
 
   // 11.擦被子  男孩藏了什么？
-  EraseBean.imageOneBFT('quilt'),
+  EraseBean.flrOneBFT('quilt'),
   // 12.擦x一半  帮帮他！
   EraseBean.imageOneBFT('cross', errorThreshold: 0.05, correctThreshold: 0.6),
   // 13.擦404  解决社畜的烦恼！
   EraseBean.imageOneBTF('404'),
+  // EraseBean.flrOneBTF('404'),
   // 14.擦电线  天黑别出来了...
   EraseBean.imageOneBFT('wire'),
   // 15.擦浴帘  猫咪在哪里?
@@ -422,7 +423,11 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 16.擦烟、火  救救她
   EraseBean.imageOneBT('smoke_fire'),
   // 17.擦锁  救救它们
-  EraseBean.imageOneBFT('lock', errorThreshold: 0.05),
+  EraseBean.image('lock', [
+    EraseItem.eraseMaskImage('lock', EraseType.Error),
+    EraseItem.eraseMaskImageAnim('lock', EraseType.Error, 'anim_lock', nameSuffix: '2'),
+    EraseItem.eraseMaskImage('lock', EraseType.Correct),
+  ],errorThreshold: 0.01, correctThreshold: 0.7),
   // 18.擦裤子鞋子  这个男的隐瞒了什么
   EraseBean.imageOneBFT('pants_shoes'),
   // 19.擦笑着的男生的头发  怎么让他不被嘲笑

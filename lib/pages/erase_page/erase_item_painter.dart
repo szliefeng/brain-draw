@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/provider/game_model/erase_item_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_item/erase_image_painter.dart';
+import 'package:bestBrain/pages/erase_page/erase_item/erase_image_painter_anim_lock.dart';
 import 'package:bestBrain/pages/erase_page/erase_item/erase_image_painter_anim_test.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -16,11 +17,16 @@ class EraseItemPaint extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget child;
+
+    debugPrint('animId: ${eraseItem.animId}   ${eraseItem.animationEffect}');
     if (eraseItem.animId == null) {
       child = EraseImagePainter();
     } else {
       /// 根据animId 使用不同的程序实现动效
       switch (eraseItem.animId) {
+        case 'anim_lock':
+          child = EraseImagePainterAnimLock();
+          break;
         case 'anim_test':
           child = EraseImagePainterAnimTest();
           break;

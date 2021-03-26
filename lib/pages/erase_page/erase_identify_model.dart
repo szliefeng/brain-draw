@@ -47,11 +47,20 @@ class EraseIdentifyModel with ChangeNotifier {
   void _initItem() async {
     if (!_bindItemDone || !_delayTimeDone) return;
 
-    await Future.forEach<EraseItemModel>(_animItemModelList, (item) => item.logic.getPixels());
-
-    /// 所有item都初始化好了 才解锁画板
+    /// 有的item多了 加载时间太久了 先直接解锁吧
     lock = false;
     notifyListeners();
+
+    // var time = DateTime.now();
+
+    await Future.forEach<EraseItemModel>(_animItemModelList, (item) => item.logic.getPixels());
+
+    // var offsetTime = DateTime.now().difference(time);
+    // debugPrint('offsetTime: ${offsetTime.inMilliseconds}');
+
+    /// 所有item都初始化好了 才解锁画板
+    // lock = false;
+    // notifyListeners();
   }
 
   ///判断验证
