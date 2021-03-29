@@ -99,14 +99,10 @@ class _SplashPageState extends State<SplashPage> {
           fit: StackFit.expand,
           children: [
             Image.asset(R.assetsImagesSignInBg, fit: BoxFit.fill),
-            // Align(
-            //   alignment: Alignment(0.0, -0.3),
-            //   child: Image.asset(R.assetsImagesHomeBrainDraw, width: 302, height: 143),
-            // ),
             Center(
               child: Container(
                 width: 302,
-                height: 300,
+                height: 324,
                 alignment: Alignment.topCenter,
                 child: Image.asset(R.assetsImagesHomeBrainDraw, width: 302, height: 143),
               ),
