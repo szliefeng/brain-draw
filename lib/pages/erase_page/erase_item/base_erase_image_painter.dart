@@ -29,9 +29,8 @@ abstract class BaseEraseImagePainter extends CustomPainter {
     canvas.saveLayer(null, Paint());
 
     if (model.image != null && gameContainerRect != null) {
-      var left = (size.width - gameContainerRect.width) / 2;
       var imageRect = Rect.fromLTWH(0, 0, model.image.width.toDouble(), model.image.height.toDouble());
-      var targetRect = Rect.fromLTWH(left, gameContainerRect.top, gameContainerRect.width, gameContainerRect.height);
+      var targetRect = Rect.fromLTWH(gameContainerRect.left, gameContainerRect.top, gameContainerRect.width, gameContainerRect.height);
 
       if (model.tipAnimation != null) _imagePaint.color = _imagePaint.color.withOpacity(model.tipAnimation.value);
 

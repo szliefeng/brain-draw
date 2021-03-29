@@ -153,18 +153,16 @@ class EraseItemLogic implements ErasePaintListener {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    RenderBox object = GameModel.gameEffectKey.currentContext.findRenderObject();
-    var offset = object.localToGlobal(Offset.zero);
-    var drawSize = object.size;
+    var gameContainerRect = _model.gameModel.gameContainerRect ?? Rect.zero;
 
     ui.PictureRecorder recorder = ui.PictureRecorder();
     Canvas canvas = Canvas(recorder);
-    canvas.transform(Matrix4.translationValues(0, -offset.dy, 0).storage);
-    canvas.clipRect(Rect.fromLTWH(offset.dx, offset.dy, drawSize.width, drawSize.height));
+    canvas.transform(Matrix4.translationValues(-gameContainerRect.left, -gameContainerRect.top, 0).storage);
+    canvas.clipRect(gameContainerRect);
     canvas.drawPath(_model.path, paint);
 
     var picture = recorder.endRecording();
-    var image = await picture.toImage(drawSize.width.toInt(), drawSize.height.toInt());
+    var image = await picture.toImage(gameContainerRect.width.toInt(), gameContainerRect.height.toInt());
     picture?.dispose();
     picture = null;
 

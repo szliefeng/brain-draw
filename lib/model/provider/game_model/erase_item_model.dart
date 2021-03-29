@@ -1,5 +1,6 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/logic/erase_item_logic.dart';
+import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_identify_model.dart';
 import 'package:bestBrain/pages/erase_page/erase_painter_model.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
@@ -17,6 +18,8 @@ class EraseItemModel with ChangeNotifier {
   EraseIdentifyModel eraseIdentifyModel;
 
   ErasePainterModel erasePainterModel;
+
+  GameModel gameModel;
 
   Path path = Path();
 
@@ -36,6 +39,7 @@ class EraseItemModel with ChangeNotifier {
       this.eraseIdentifyModel = Provider.of<EraseIdentifyModel>(context, listen: false);
       this.erasePainterModel = Provider.of<ErasePainterModel>(context, listen: false);
       this.erasePainterModel.addErasePaintListener(logic);
+      this.gameModel = Provider.of<GameModel>(context, listen: false);
 
       if (eraseItem.isErase && !GameHelper.isFlrAnimation(eraseItem.animationEffect)) {
         await logic.loadImage();
