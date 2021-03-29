@@ -18,7 +18,7 @@ class SettingsToolLogic {
 
   Future getVibrate() async {
     var sp = await SpUtil.instance;
-    _model.vibrate = sp.getBool(SharedPreferencesKeys.isVibration) ?? false;
+    _model.vibrate = sp.getBool(SharedPreferencesKeys.isVibration) ?? true;
 
     VibrateManager.instance.setVibrateState(_model.vibrate);
   }
