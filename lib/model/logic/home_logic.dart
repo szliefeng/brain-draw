@@ -214,9 +214,10 @@ class HomeLogic {
     _model.isShowPetContinue = false;
   }
 
-  void onChangePage(int page, {bool isDoSomeThing = true}) {
+  void onChangePage(int page, {bool isDoSomeThing = true, bool click = false}) {
     if (_model.page == page) return;
     _model.page = page;
+    if(click) FeedbackUtil.click();
 
     if (isDoSomeThing) {
       switch (page) {
@@ -310,6 +311,7 @@ class HomeLogic {
 
     _model.tabDetectiveTipController?.reset();
     _model.tabStoryTipController?.forward();
+    FeedbackUtil.click();
 
     _delayCancelTip();
   }
@@ -322,6 +324,7 @@ class HomeLogic {
 
     _model.tabStoryTipController?.reset();
     _model.tabDetectiveTipController?.forward();
+    FeedbackUtil.click();
 
     _delayCancelTip();
   }

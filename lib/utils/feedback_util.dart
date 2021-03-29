@@ -7,6 +7,10 @@ class FeedbackUtil {
   }
 
   static Future onceVibration() async {
-    VibrateManager.instance.vibrate();
+    VibrateManager.instance.vibrate(time: 50);
+  }
+
+  static Future pass() async{
+    VibrateManager.instance.vibrate(time: 50);
   }
 }

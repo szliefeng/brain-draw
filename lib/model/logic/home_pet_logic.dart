@@ -13,6 +13,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:dio/dio.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -65,6 +66,7 @@ class HomePetLogic {
 
   void onSceneUpgrade() async {
     if (_model.isUpgrade) return;
+    FeedbackUtil.click();
 
     _model.homeModel.logic.playWave();
     var result = await _model.homeSceneModel.logic.onUpgrade();

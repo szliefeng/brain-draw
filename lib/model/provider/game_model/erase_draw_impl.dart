@@ -24,6 +24,7 @@ import 'package:bestBrain/utils/time_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 
 class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
 
@@ -72,7 +73,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
     umentTag = eraseBean.umentTag;
     showMask = true;
     model.refresh();
-    
+
     //事件
     FlutterUmplus.startLevel("${umentTag}");
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
@@ -158,6 +159,8 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
 
     showMask = false;
     gameStatus = GameStatus.correct;
+    FeedbackUtil.pass();
+
     gameLevelTitleModel.clearLevelTitle();
     model.refresh();
 

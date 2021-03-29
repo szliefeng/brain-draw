@@ -127,7 +127,6 @@ class _PetTask extends StatelessWidget {
       builder: (_, isComplete, child) => ClickScaleWidget(
         onTap: () {
           if (isComplete) {
-            FeedbackUtil.click();
             Provider.of<HomeModel>(context, listen: false).logic.onPetTask();
           }
         },
@@ -234,6 +233,7 @@ class __PetChallengeState extends State<_PetChallenge> {
                       child: ClickScaleWidget(
                         onTap: () {
                           umengEvent(name: "click_home_pet_challenge");
+                          FeedbackUtil.click();
                           showPetChallengeDialog(context);
                           setState(() {
                             _isClick = true;

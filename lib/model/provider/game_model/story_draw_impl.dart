@@ -9,6 +9,7 @@ import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/story_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 
 class StoryDrawImpl extends BaseDrawGame {
   ///故事进度
@@ -58,6 +59,7 @@ class StoryDrawImpl extends BaseDrawGame {
     paintBoardModel.lock = true;
     hintCount = hintCountConfig;
     gameStatus = GameStatus.correct;
+    FeedbackUtil.pass();
 
     clearPaintBoard();
     gameLevelTitleModel.clearLevelTitle();

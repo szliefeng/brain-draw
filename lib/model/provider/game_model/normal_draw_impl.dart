@@ -20,6 +20,7 @@ import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bestBrain/utils/feedback_util.dart';
 
 class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
   LockModeModel lockModeModel;
@@ -81,6 +82,7 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
     paintBoardModel.lock = true;
     hintCount = hintCountConfig;
     gameStatus = GameStatus.correct;
+    FeedbackUtil.pass();
 
     clearPaintBoard();
     gameLevelTitleModel.clearLevelTitle();

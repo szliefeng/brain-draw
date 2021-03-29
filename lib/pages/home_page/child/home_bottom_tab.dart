@@ -195,7 +195,7 @@ class _TabItem extends StatelessWidget {
     return InkWell(
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
-      onTap: !enable ? null : () => Provider.of<HomeModel>(context, listen: false).logic.onChangePage(page),
+      onTap: !enable ? null : () => Provider.of<HomeModel>(context, listen: false).logic.onChangePage(page, click: true),
       child: Container(
         width: 72.w,
         height: 69.w,
