@@ -85,20 +85,12 @@ class EraseItemLogic implements ErasePaintListener {
 
   @override
   void onPointUp(Offset offset) async {
-    Vector3 localPoint = _invertMatrix4 * Vector3(offset.dx, offset.dy, 0);
-
-    _model.path.lineTo(localPoint.x, localPoint.y);
-
     _curOffset = null;
     _model.refresh();
   }
 
   @override
   void onPointCancel(Offset offset) async {
-    Vector3 localPoint = _invertMatrix4 * Vector3(offset.dx, offset.dy, 0);
-
-    _model.path.lineTo(localPoint.x, localPoint.y);
-
     _curOffset = null;
     _model.refresh();
   }

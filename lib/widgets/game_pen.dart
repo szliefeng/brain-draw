@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bestBrain/model/provider/game_pen_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -48,8 +50,8 @@ class __BrushWidgetState extends State<_BrushWidget> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 550));
-    _animation = Tween(begin: 0.03, end: 1 / 12).animate(_controller);
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 500));
+    _animation = Tween(begin: -pi / 200, end: pi / 200).animate(_controller);
     _controller.repeat(reverse: true);
   }
 
@@ -61,11 +63,12 @@ class __BrushWidgetState extends State<_BrushWidget> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    return Selector<GamePenModel, Tuple3>(
+    return Selector<GamePenModel, Tuple4>(
       builder: (_, tuple, child) {
         var brushBean = tuple.item1;
         var offset = tuple.item2;
         var show = tuple.item3;
+        var eraseMode = tuple.item4;
 
         if (!show || brushBean == null) {
           return SizedBox.shrink();
@@ -73,18 +76,22 @@ class __BrushWidgetState extends State<_BrushWidget> with SingleTickerProviderSt
 
         return Transform.translate(
           offset: offset - Offset(brushBean.width.toDouble() / 2, brushBean.height.toDouble()),
-          child: RotationTransition(
+          child: Transform.rotate(
+            angle: eraseMode ? 0 : pi / 6,
             alignment: Alignment.bottomCenter,
-            turns: _animation,
-            child: Image.asset(
-              brushBean.brushPic,
-              width: brushBean.width.toDouble(),
-              height: brushBean.height.toDouble(),
+            child: RotationTransition(
+              alignment: Alignment.bottomCenter,
+              turns: _animation,
+              child: Image.asset(
+                brushBean.brushPic,
+                width: brushBean.width.toDouble(),
+                height: brushBean.height.toDouble(),
+              ),
             ),
           ),
         );
       },
-      selector: (_, model) => Tuple3(model.brushBean, model.offset, model.show),
+      selector: (_, model) => Tuple4(model.brushBean, model.offset, model.show, model.eraseMode),
     );
   }
 }

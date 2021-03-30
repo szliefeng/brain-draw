@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
@@ -153,7 +154,8 @@ class ErasePaint extends StatelessWidget {
           onPointerDown: (event) {
             penModel.logic.eraseMode();
 
-            model.setPaintOffset(Offset(penModel.brushBean.width * 0.2, -penModel.brushBean.height * 0.4));
+            // model.setPaintOffset(Offset(-penModel.brushBean.height / 2 * sin(pi / 4), -penModel.brushBean.height / 2 * cos(pi / 4)));
+            model.setPaintOffset(Offset(0, -penModel.brushBean.height / 2));
 
             model.onPointDown(event);
             if (!gameModel.baseGame.isCorrect) {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const double strokeWidth = 52;
+const double strokeWidth = 60;
 
 abstract class ErasePaintListener{
   void onPointDown(Offset offset);
@@ -13,10 +13,6 @@ abstract class ErasePaintListener{
 class ErasePainterModel with ChangeNotifier {
   static final GlobalKey paintKey = GlobalKey();
 
-  Path _path = Path();
-
-  Path get path => _path;
-  
   bool _isPainting = false;
   
   bool get isPainting => _isPainting;
@@ -47,7 +43,6 @@ class ErasePainterModel with ChangeNotifier {
     _isPainting = true;
     
     final offset = event.localPosition + _paintOffset;
-    _path.moveTo(offset.dx, offset.dy);
 
     _listenerList.forEach((listener) => listener.onPointDown(offset));
 
@@ -59,7 +54,6 @@ class ErasePainterModel with ChangeNotifier {
     _isPainting = true;
 
     final offset = event.localPosition + _paintOffset;
-    _path.lineTo(offset.dx, offset.dy);
 
     _listenerList.forEach((listener) => listener.onPointMove(offset));
 
@@ -70,7 +64,6 @@ class ErasePainterModel with ChangeNotifier {
     if (event.device != _device) return;
 
     final offset = event.localPosition + _paintOffset;
-    _path.lineTo(offset.dx, offset.dy);
 
     _listenerList.forEach((listener) => listener.onPointUp(offset));
 
@@ -84,7 +77,6 @@ class ErasePainterModel with ChangeNotifier {
     if (event.device != _device) return;
 
     final offset = event.localPosition + _paintOffset;
-    _path.lineTo(offset.dx, offset.dy);
 
     _listenerList.forEach((listener) => listener.onPointCancel(offset));
 
@@ -99,7 +91,6 @@ class ErasePainterModel with ChangeNotifier {
 
     _listenerList.forEach((listener) => listener.reset());
 
-    _path.reset();
     notifyListeners();
   }
 }

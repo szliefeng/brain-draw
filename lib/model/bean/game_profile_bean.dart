@@ -162,8 +162,8 @@ class EraseBean extends BaseGameBean {
   }
 
   /// 背景动效
-  factory EraseBean.flr(String levelName, List<EraseItem> eraseItemList) {
-    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', eraseItemList);
+  factory EraseBean.flr(String levelName, List<EraseItem> eraseItemList, {double errorThreshold = 0.2, double correctThreshold = 0.8}) {
+    return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', eraseItemList, errorThreshold: errorThreshold, correctThreshold: correctThreshold);
   }
 
   /// 背景动效  正确 错误  一样的一个  正确的在上面
@@ -413,7 +413,10 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 6.擦老鼠  让女孩不再害怕！
   EraseBean.flrOneBFT('mouse'),
   // 7.擦妈妈  妈妈隐藏了什么
-  EraseBean.flrOneBT('mom'),
+  EraseBean.flr('mom', [
+    EraseItem.eraseMaskImage('mom', EraseType.Unrelated),
+    EraseItem.eraseMaskImage('mom', EraseType.Correct),
+  ]),
   // 8.擦腿毛  该刮腿毛了！
   EraseBean.flrOneBFT('leg_hair'),
   // 9.擦电视屏幕  妈妈回来了！
@@ -424,28 +427,30 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 11.擦被子  男孩藏了什么？
   EraseBean.flrOneBFT('quilt'),
   // 12.擦x一半  帮帮他！
-  EraseBean.flrOneBFT('cross', errorThreshold: 0.05, correctThreshold: 0.6),
+  EraseBean.flrOneBFT('cross', errorThreshold: 0.05),
   // 13.擦404  解决社畜的烦恼！
   EraseBean.flrOneBTF('404'),
-  // EraseBean.flrOneBTF('404'),
   // 14.擦电线  天黑别出来了...
   EraseBean.flrOneBFT('wire'),
   // 15.擦浴帘  猫咪在哪里?
-  EraseBean.flrOneBT('shower_curtain'),
+  EraseBean.flr('shower_curtain', [
+    EraseItem.eraseMaskImage('shower_curtain', EraseType.Unrelated),
+    EraseItem.eraseMaskImage('shower_curtain', EraseType.Correct),
+  ]),
   // 16.擦烟、火  救救她
-  EraseBean.imageOneBT('smoke_fire'),
+  EraseBean.flrOneBT('smoke_fire'),
   // 17.擦锁  救救它们
-  EraseBean.image('lock', [
+  EraseBean.flr('lock', [
     EraseItem.eraseMaskImage('lock', EraseType.Error),
     EraseItem.eraseMaskImageAnim('lock', EraseType.Error, 'anim_lock', nameSuffix: '2'),
     EraseItem.eraseMaskImage('lock', EraseType.Correct),
   ],errorThreshold: 0.01, correctThreshold: 0.7),
   // 18.擦裤子鞋子  这个男的隐瞒了什么
-  EraseBean.imageOneBFT('pants_shoes'),
+  EraseBean.flrOneBFT('pants_shoes'),
   // 19.擦笑着的男生的头发  怎么让他不被嘲笑
-  EraseBean.imageOneBFT('smiling_boy_hair'),
+  EraseBean.flrOneBFT('smiling_boy_hair'),
   // 20.擦女孩的长发  帮她剪齐耳短发
-  EraseBean.imageOneBFT('girl_long_hair'),
+  EraseBean.flrOneBFT('girl_long_hair'),
 
   // 21.擦插座  让女孩变得热辣
   EraseBean.imageOneBFT('socket'),
@@ -462,7 +467,11 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 27.擦鲜花  阿嚏！怎、怎么停止打喷嚏？
   EraseBean.imageOneBFT('fresh_flowers'),
   // 28.擦左半边的纸  想办法打开密码箱
-  EraseBean.imageOneBFT('left_half_paper', errorThreshold: 0.001, correctThreshold: 0.6),
+  EraseBean.image('left_half_paper', [
+    EraseItem.eraseMaskImage('left_half_paper', EraseType.Unrelated),
+    EraseItem.eraseMaskImage('left_half_paper', EraseType.Error),
+    EraseItem.eraseMaskImage('left_half_paper', EraseType.Correct),
+  ], errorThreshold: 0.004, correctThreshold: 0.6),
   // 29.擦太阳  怎么让裙子变得更漂亮？
   EraseBean.imageOneBFT('sun'),
   // 30.擦学生的气泡  怎么让老师不生气

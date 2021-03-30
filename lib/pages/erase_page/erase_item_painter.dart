@@ -18,7 +18,6 @@ class EraseItemPaint extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget child;
 
-    debugPrint('animId: ${eraseItem.animId}   ${eraseItem.animationEffect}');
     if (eraseItem.animId == null) {
       child = EraseImagePainter();
     } else {
