@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:adjust_sdk/adjust.dart';
 import 'package:adjust_sdk/adjust_config.dart';
 import 'package:adjust_sdk/adjust_event.dart';
@@ -7,10 +9,21 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/cupertino.dart';
 
 class AdjustHelper {
-  static final String remove_ad_id = "wjb475";
+  static final String remove_ad_id = Platform.isAndroid ? "wjb475" : 'suqj63';
+  static final String buy_tip_10 = Platform.isAndroid ? "hlfhco" : '9k3zs7';
+  static final String buy_tip_20 = Platform.isAndroid ? "gjtppu" : 'mqfwds';
+  static final String buy_tip_40 = Platform.isAndroid ? "lgrcqo" : '49oxgp';
+
+
+  // 激励视频-总  展示
+  static final String show_reward_id = "bom75a";
+  // 激励视频-总  观看成功
   static final String get_reward_id = "axuwu6";
+  // 插屏-总  展示
   static final String show_interstitial_id = "29u7iw";
+  // banner-总  展示
   static final String show_banner_id = "fcdnv2";
+
   static final String open_level_1 = "txsz03";
   static final String pass_level_1 = "k312fy";
   static final String pass_level_2 = "h71x85";
@@ -28,13 +41,8 @@ class AdjustHelper {
   static final String pass_level_30 = "3boep3";
   static final String pass_level_last = "awc5h5";
 
-  static final String buy_tip_10 = "hlfhco";
-  static final String buy_tip_20 = "gjtppu";
-  static final String buy_tip_40 = "lgrcqo";
-
   static final String show_reward_fail = "1mdjq3";
   static final String reawrd_num = "aohzlb";
-  static final String show_reward_id = "bom75a";
 
   static final String close_music = "6u35zb";
   static final String click_native_ad = "lcdxrk";
