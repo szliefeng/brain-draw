@@ -89,7 +89,7 @@ class EraseIdentifyModel with ChangeNotifier {
       }
     }
     var errorThreshold = eraseBean.errorThreshold ?? 0.2;
-    var correctThreshold = eraseBean.correctThreshold ?? 0.2;
+    var correctThreshold = eraseBean.correctThreshold ?? 0.8;
     debugPrint('correctThreshold: $correctThreshold  errorThreshold: $errorThreshold');
 
     if (errorAllCount > 0) {
@@ -97,7 +97,7 @@ class EraseIdentifyModel with ChangeNotifier {
       debugPrint('错误区域比例：$errorRatio');
 
       /// 错误区域 超过0.2 false
-      if (errorRatio > eraseBean.errorThreshold) return false;
+      if (errorRatio > errorThreshold) return false;
     }
 
     if (correctAllCount > 0) {
@@ -105,7 +105,7 @@ class EraseIdentifyModel with ChangeNotifier {
       debugPrint('正确区域比例：$correctRatio');
 
       /// 正确区域 超过0.8 true
-      if (correctRatio > eraseBean.correctThreshold) return true;
+      if (correctRatio > correctThreshold) return true;
     }
 
     return false;
