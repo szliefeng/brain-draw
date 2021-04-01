@@ -399,7 +399,7 @@ packages:
       path: "."
       ref: "0.0.1"
       resolved-ref: "8087fd4276cb794e54be60045912b698396a8723"
-      url: "https://bitbucket.org/xsw1997/flutterinappreview.git"
+      url: "https://bitbucket.org/pengkr/flutterinappreview.git"
     source: git
     version: "0.0.1"
   flutter_local_notifications:

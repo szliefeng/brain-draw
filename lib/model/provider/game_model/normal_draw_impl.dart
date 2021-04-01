@@ -131,7 +131,7 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
 
     bool isShow = false;
     /// 63 以后才弹宠物挑战关卡
-    if(level > 63){
+    if(level > minPetRewardedLevel){
        isShow = await petRewardedLevelModel.showRewardedDialog(context, type: PetRewardedPopType.passLevel, replace: true);
     }
 

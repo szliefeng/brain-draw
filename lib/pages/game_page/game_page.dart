@@ -28,6 +28,7 @@ import 'package:bestBrain/widgets/game_top_cartoon.dart';
 import 'package:tuple/tuple.dart';
 
 import '../../model/provider/game_model/game_model.dart';
+import 'child/game_bottom_guide_widget.dart';
 import 'child/game_main_container.dart';
 import 'child/game_draw_tip_widget.dart';
 import 'child/game_top_tip.dart';
@@ -182,16 +183,14 @@ class _BrainDrawMainWidget extends StatelessWidget {
             EraseSelector(),
             GameHand(),
             if (!isShowTutorial) operateWidget,
-            /// 前5关底部的教程
-            // Align(
-            //   alignment: Alignment.bottomCenter,
-            //   child: GameBottomGuideWidget(),
-            // ),
-            /// 第6关的教程
-            // Align(
-            //   alignment: Alignment.bottomCenter,
-            //   child: GameNeedGuessWidget(),
-            // ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: GameBottomGuideWidget(),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: GameNeedGuessWidget(),
+            ),
             Positioned(
               bottom: 23.w + 79.w + (bottomAdHeight).toDouble(),
               left: (MediaQuery.of(context).size.width - 53.w * 2) / 4 - 10.w,

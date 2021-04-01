@@ -61,5 +61,17 @@ const int delayHideLevelTime = 9;
 ///计时模式为60s
 const int gameTimingTime = 60;
 
+
+
+/// 插入到前面擦的关卡数
+const int insertToFrontEraseLevel = 35;
+/// 原画画的教程 依次往后推
+const int drawTutorialAddLevel = insertToFrontEraseLevel;
 /// 默认奖励的关卡 原2（第3关）  从0开始
-const int defaultRewardedLevel = 62;
+const int defaultRewardedLevel = insertToFrontEraseLevel + 2;
+/// 奖励关卡推迟60关
+const int minRewardedLevel = insertToFrontEraseLevel + 3;
+/// 63关后才出现宠物挑战关卡的弹框
+const int minPetRewardedLevel = insertToFrontEraseLevel + 3;
+/// 解锁推迟
+const int lockModeAddLevel = insertToFrontEraseLevel;

@@ -69,9 +69,8 @@ class _SplashPageState extends State<SplashPage> {
 
   Future<bool> checkFirstEnterApp() async {
     var spUtil = await SpUtil.instance;
-    var isFirstApp = spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true;
     var customsPass = spUtil.getInt(SharedPreferencesKeys.customsPass) ?? -1;
-    return isFirstApp && customsPass == -1;
+    return customsPass == -1;
   }
 
   @override
@@ -101,10 +100,10 @@ class _SplashPageState extends State<SplashPage> {
             Image.asset(R.assetsImagesSignInBg, fit: BoxFit.fill),
             Center(
               child: Container(
-                width: 302,
-                height: 324,
+                width: 300,
+                height: 388,
                 alignment: Alignment.topCenter,
-                child: Image.asset(R.assetsImagesHomeBrainDraw, width: 302, height: 143),
+                child: Image.asset(R.assetsImagesHomeBrainDraw, width: 300, height: 191),
               ),
             ),
             Align(
@@ -116,15 +115,15 @@ class _SplashPageState extends State<SplashPage> {
                   Text(
                     S.of(context).app_name,
                     style: TextStyle(
-                      fontSize: 20.sp,
+                      fontSize: 14,
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 5.w),
+                  SizedBox(height: 5),
                   Text(
                     S.of(context).splash_bottom_text,
-                    style: TextStyle(fontSize: 14.sp, color: Colors.grey),
+                    style: TextStyle(fontSize: 10, color: Colors.grey),
                   )
                 ],
               ),

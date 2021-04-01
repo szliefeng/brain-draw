@@ -84,7 +84,7 @@ class _TutorialDialog extends StatelessWidget {
                 umengEvent(name: "click_tutorial_close");
                 FeedbackUtil.click();
                 var spUtil = await SpUtil.instance;
-                spUtil.putBool(SharedPreferencesKeys.isFirstApp, false);
+                spUtil.putBool(SharedPreferencesKeys.showDrawTutorial, false);
                 Navigator.of(context).pop();
               },
               scale: 0.9,

@@ -31,9 +31,8 @@ class MainLineShowHelper {
     final remoteConfigModel = model.baseGame.remoteConfigModel;
 
     if (!model.isEraseMode) {
-      /// 先屏蔽第一关和第二关的教程
-      // showPlayTutorial(model.context, level, timer);
-      // showTipTutorial(model, timer);
+      showPlayTutorial(model.context, level, timer);
+      showTipTutorial(model, timer);
       Future.delayed(400.milliseconds, () {
         //配置特定关卡弹出的奖励label
         if (model.baseGame.hintCount == hintCountConfig) {
@@ -46,7 +45,9 @@ class MainLineShowHelper {
 
     level1TrackEvent(level);
     level5TrackEvent(level);
-    MainLineShowHelper.showRewardLevel(context, level, remoteConfigModel.rewardLevelList);
+    if(level > minRewardedLevel){
+      MainLineShowHelper.showRewardLevel(context, level, remoteConfigModel.rewardLevelList);
+    }
     MainLineShowHelper.showDefaultReward(context, model);
     Future.delayed(1.seconds, () {
       if (!model.isPetLeaving) {
@@ -71,7 +72,7 @@ class MainLineShowHelper {
     final gameHelpModel = model.baseGame.gameHelpModel;
     final paintModel = model.normalDrawImpl().paintBoardModel;
     var spUtil = await SpUtil.instance;
-    if (model.customsPass == 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
+    if (model.customsPass == drawTutorialAddLevel + 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
       gameHelpModel.isShowTutorial = true;
       paintModel.lock = true;
 
@@ -124,11 +125,11 @@ class MainLineShowHelper {
       ..show(overlayState: GameHelpModel.overlayKey.currentState);
   }
 
-  ///在第一关的时候去显示引导弹窗
+  /// 画画的教程
   static Future showPlayTutorial(BuildContext context, int customsPass, Timer timer) async {
     var spUtil = await SpUtil.instance;
-    if (spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true) {
-      if (customsPass == 0) {
+    if (spUtil.getBool(SharedPreferencesKeys.showDrawTutorial) ?? true) {
+      if (customsPass == drawTutorialAddLevel) {
         timer = Timer(Duration(milliseconds: 1000), () async {
           umengEvent(name: "show_tutorial_dialog");
           await showTutorialDialog(context);
@@ -174,7 +175,7 @@ class MainLineShowHelper {
 
   ///第10关显示
   static void showAnswerAreaTip(BuildContext context, GameModel model) async {
-    if (model.customsPass == 9 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
+    if (model.customsPass == drawTutorialAddLevel + 9 && !await AdjustHelper.onlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog)) {
       model.baseGame.gameLevelTitleModel.showAreaTips();
       AdjustHelper.setOnlyOnceSp(SharedPreferencesKeys.showAnswerAreaTipDialog);
     }

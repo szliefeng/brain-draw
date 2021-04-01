@@ -16,8 +16,8 @@
     </item>
 
     <item
-        android:width="302dp"
-        android:height="324dp"
+        android:width="300dp"
+        android:height="388dp"
         android:gravity="center">
         <bitmap
             android:gravity="top"

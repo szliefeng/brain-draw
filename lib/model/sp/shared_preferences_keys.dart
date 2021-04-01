@@ -9,8 +9,6 @@ class SharedPreferencesKeys {
 
   static String removeAd = 'remove_ad';
 
-  static String isFirstApp = "isFirstApp";
-
   static String isPlayMusic = "isPlayMusic";
 
   static String isVibration = "isVibration";
@@ -138,4 +136,6 @@ class SharedPreferencesKeys {
   static String homeSceneTutorial = 'homeSceneTutorial';
 
   static String petNotLeavingStatus = 'petNotLeavingStatus';
+
+  static String showDrawTutorial = 'show_draw_tutorial';
 }

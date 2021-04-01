@@ -26,7 +26,7 @@ class GameBottomGuideWidget extends StatelessWidget {
           child: child,
         ),
         selector: (_, model) =>
-        (model.customsPass < 5 && model.customsPass != 1) &&
+        (model.customsPass > drawTutorialAddLevel + 1 && model.customsPass < drawTutorialAddLevel + 5) &&
             model.gameMode == normalMode &&
             model.baseGame?.gameStatus != GameStatus.correct &&
             model.hintCount == 3,
@@ -165,7 +165,7 @@ class GameNeedGuessWidget extends StatelessWidget {
             visible: isShow,
             child: child,
         ),
-        selector: (_, model, gameDrawTipModel) => model.customsPass == 5 && model.baseGame?.gameStatus != GameStatus.correct && gameDrawTipModel.isShowNeedGuess,
+        selector: (_, model, gameDrawTipModel) => model.customsPass == drawTutorialAddLevel + 5 && model.baseGame?.gameStatus != GameStatus.correct && gameDrawTipModel.isShowNeedGuess,
         child: Container(
           width: 292.w,
           height: 86.w,

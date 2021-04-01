@@ -42,7 +42,7 @@ class LevelListLogic {
 
       bool isShow = false;
       /// 63 以后才弹宠物挑战关卡
-      if(_model.customPass > 63){
+      if(_model.customPass > minPetRewardedLevel){
        isShow = await Provider.of<PetRewardedLevelModel>(_model.context, listen: false).showRewardedDialog(_model.context, type: PetRewardedPopType.levelList);
       }
 

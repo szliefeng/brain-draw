@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bestBrain/config/notification_config.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:bestBrain/model/bean/lock_mode_bean.dart';
+import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
@@ -30,8 +31,7 @@ class LockModeLogic {
       LockModeBean(key: LOCK_DETECTIVE, level: 56, showNotification: (onNext) => NotificationConfig.instance.showUnlockDetective(_model.context,onNext: onNext)),
     ];
 
-    /// 解锁的全部+60
-    _list.forEach((item) => item.level += 60);
+    _list.forEach((item) => item.level += lockModeAddLevel);
 
     _model.lockModeMap = {};
 

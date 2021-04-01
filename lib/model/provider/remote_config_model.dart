@@ -117,23 +117,6 @@ class RemoteConfigModel extends ChangeNotifier {
     } catch (e) {
       debugPrint('Unable to fetch remote config. Cached or default values will be used');
     }
-
-    /// 需要重新实现
-    /// 所有的奖励关卡 +60
-    // if (_rewardLevelList.length > 0) {
-    //   var first = int.tryParse(_rewardLevelList.first);
-    //   // 存在配置的奖励关卡  并且第一个是小于60的
-    //   if (first != null && first < 60) {
-    //     // 就全部+60
-    //     _rewardLevelList = _rewardLevelList.map((e) {
-    //       int number = int.tryParse(e);
-    //       if (number != null) {
-    //         return '${number + 1}';
-    //       }
-    //       return e;
-    //     }).toList();
-    //   }
-    // }
   }
 
   ///是否是在配置的关卡中

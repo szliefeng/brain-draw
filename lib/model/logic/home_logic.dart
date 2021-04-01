@@ -140,7 +140,8 @@ class HomeLogic {
 
   Future<bool> checkFirstEnterApp() async {
     var spUtil = await SpUtil.instance;
-    return spUtil.getBool(SharedPreferencesKeys.isFirstApp) ?? true;
+    var customsPass = spUtil.getInt(SharedPreferencesKeys.customsPass) ?? -1;
+    return customsPass == -1;
   }
 
   void onSettings() async {
