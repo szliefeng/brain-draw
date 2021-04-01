@@ -7,6 +7,9 @@ import 'package:bestBrain/pages/erase_page/erase_item/erase_image_painter_anim_t
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'erase_item/erase_image_painter_anim_fresh_flowers.dart';
+import 'erase_item/erase_image_painter_anim_student_bubble.dart';
+
 class EraseItemPaint extends StatelessWidget {
   /// 只有是正确擦的图层 才挂上这个提示的动效
   final Animation tipAnimation;
@@ -25,6 +28,12 @@ class EraseItemPaint extends StatelessWidget {
       switch (eraseItem.animId) {
         case 'anim_lock':
           child = EraseImagePainterAnimLock();
+          break;
+        case 'anim_fresh_flowers':
+          child = EraseImagePainterAnimFreshFlowers();
+          break;
+        case 'anim_student_bubble':
+          child = EraseImagePainterAnimStudentBubble();
           break;
         case 'anim_test':
           child = EraseImagePainterAnimTest();

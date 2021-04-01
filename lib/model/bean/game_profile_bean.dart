@@ -453,7 +453,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 21.擦插座  让女孩变得热辣
   EraseBean.flrOneBFT('socket'),
   // 22.擦衣柜  意想不到的第三者！
-  EraseBean.flrOneBFT('wardrobe'),
+  // EraseBean.flrOneBFT('wardrobe'),
+  EraseBean.imageOneBFT('wardrobe'),
   // 23.擦问号  怎么让警察发现小偷？
   EraseBean.flr('question_mark', [
     EraseItem.eraseMaskImage('question_mark', EraseType.Correct),
@@ -465,19 +466,25 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 25.擦窗帘  对面在做什么？
   EraseBean.flrOneBFT('curtain', correctThreshold: 0.6),
   // 26.擦模糊的部分  让画面变得清晰
-  EraseBean.imageOneBT('blur_area'),
+  EraseBean.flrOneBT('blur_area'),
   // 27.擦鲜花  阿嚏！怎、怎么停止打喷嚏？
-  EraseBean.imageOneBFT('fresh_flowers'),
+  EraseBean.flr('fresh_flowers', [
+    EraseItem.eraseMaskImage('fresh_flowers', EraseType.Error),
+    EraseItem.eraseMaskImageAnim('fresh_flowers', EraseType.Correct, 'anim_fresh_flowers'),
+  ]),
   // 28.擦左半边的纸  想办法打开密码箱
-  EraseBean.image('left_half_paper', [
+  EraseBean.flr('left_half_paper', [
     EraseItem.eraseMaskImage('left_half_paper', EraseType.Unrelated),
     EraseItem.eraseMaskImage('left_half_paper', EraseType.Error),
     EraseItem.eraseMaskImage('left_half_paper', EraseType.Correct),
   ], errorThreshold: 0.01, correctThreshold: 0.65),
   // 29.擦太阳  怎么让裙子变得更漂亮？
-  EraseBean.imageOneBFT('sun'),
+  EraseBean.flrOneBFT('sun'),
   // 30.擦学生的气泡  怎么让老师不生气
-  EraseBean.imageOneBFT('student_bubble'),
+  EraseBean.flr('student_bubble', [
+    EraseItem.eraseMaskImage('student_bubble', EraseType.Error),
+    EraseItem.eraseMaskImageAnim('student_bubble', EraseType.Correct, 'anim_student_bubble'),
+  ]),
 
   // 31.擦行李箱拉链  阻止她离开！
   EraseBean.imageOneBFT('suitcase_zipper'),
