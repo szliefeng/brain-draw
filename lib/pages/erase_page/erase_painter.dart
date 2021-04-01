@@ -154,8 +154,8 @@ class ErasePaint extends StatelessWidget {
           onPointerDown: (event) {
             penModel.logic.eraseMode();
 
-            model.setPaintOffset(Offset(penModel.brushBean.width / 2 * sin(pi / 6), -penModel.brushBean.width / 2 * cos(pi / 6)));
-            // model.setPaintOffset(Offset(0, -penModel.brushBean.width / 2));
+            // model.setPaintOffset(Offset(penModel.brushBean.width / 2 * sin(pi / 6), -penModel.brushBean.width / 2 * cos(pi / 6)));
+            model.setPaintOffset(Offset(0, -penModel.brushBean.width / 2));
 
             model.onPointDown(event);
             if (!gameModel.baseGame.isCorrect) {

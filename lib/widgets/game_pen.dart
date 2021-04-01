@@ -98,7 +98,7 @@ class __BrushWidgetState extends State<_BrushWidget> with TickerProviderStateMix
           return Transform.translate(
             offset: offset - Offset(widget.brushBean.width.toDouble() / 2, widget.brushBean.height.toDouble()),
             child: Transform.rotate(
-              angle: pi / 6,
+              angle: widget.eraseMode ? 0 : pi / 6,
               alignment: Alignment.bottomCenter,
               child: RotationTransition(
                 alignment: Alignment.bottomCenter,
