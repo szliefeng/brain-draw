@@ -30,8 +30,8 @@ class _EraseSelectorState extends State<EraseSelector> with SingleTickerProvider
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Duration(seconds: 1));
-    _tipAnimation = Tween<double>(begin: 1.0, end: 0).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
+    _controller = AnimationController(vsync: this, duration: Duration(milliseconds: 500));
+    _tipAnimation = Tween<double>(begin: 1.0, end: 0).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut, reverseCurve: Curves.easeIn));
     _tipAnimation.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
         _controller.reverse();
@@ -154,8 +154,8 @@ class ErasePaint extends StatelessWidget {
           onPointerDown: (event) {
             penModel.logic.eraseMode();
 
-            // model.setPaintOffset(Offset(-penModel.brushBean.height / 2 * sin(pi / 4), -penModel.brushBean.height / 2 * cos(pi / 4)));
-            model.setPaintOffset(Offset(0, -penModel.brushBean.height / 2));
+            model.setPaintOffset(Offset(penModel.brushBean.width / 2 * sin(pi / 6), -penModel.brushBean.width / 2 * cos(pi / 6)));
+            // model.setPaintOffset(Offset(0, -penModel.brushBean.width / 2));
 
             model.onPointDown(event);
             if (!gameModel.baseGame.isCorrect) {

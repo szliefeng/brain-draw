@@ -473,7 +473,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
     EraseItem.eraseMaskImage('left_half_paper', EraseType.Unrelated),
     EraseItem.eraseMaskImage('left_half_paper', EraseType.Error),
     EraseItem.eraseMaskImage('left_half_paper', EraseType.Correct),
-  ], errorThreshold: 0.004, correctThreshold: 0.6),
+  ], errorThreshold: 0.01, correctThreshold: 0.65),
   // 29.擦太阳  怎么让裙子变得更漂亮？
   EraseBean.imageOneBFT('sun'),
   // 30.擦学生的气泡  怎么让老师不生气
