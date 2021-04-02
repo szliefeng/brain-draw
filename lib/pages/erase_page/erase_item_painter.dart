@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 
 import 'erase_item/erase_image_painter_anim_fresh_flowers.dart';
 import 'erase_item/erase_image_painter_anim_student_bubble.dart';
+import 'erase_item/erase_image_painter_anim_suitcase_zipper.dart';
 
 class EraseItemPaint extends StatelessWidget {
   /// 只有是正确擦的图层 才挂上这个提示的动效
@@ -34,6 +35,9 @@ class EraseItemPaint extends StatelessWidget {
           break;
         case 'anim_student_bubble':
           child = EraseImagePainterAnimStudentBubble();
+          break;
+        case 'anim_suitcase_zipper':
+          child = EraseImagePainterAnimSuitcaseZipper();
           break;
         case 'anim_test':
           child = EraseImagePainterAnimTest();

@@ -464,7 +464,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 24.擦猫  打破僵局
   EraseBean.flrOneBFT('cat', errorThreshold: 0.05),
   // 25.擦窗帘  对面在做什么？
-  EraseBean.flrOneBFT('curtain', correctThreshold: 0.6),
+  EraseBean.flrOneBFT('curtain', correctThreshold: 0.5),
   // 26.擦模糊的部分  让画面变得清晰
   EraseBean.flrOneBT('blur_area'),
   // 27.擦鲜花  阿嚏！怎、怎么停止打喷嚏？
@@ -488,19 +488,23 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   /// 30
 
   // 31.擦行李箱拉链  阻止她离开！
-  EraseBean.imageOneBFT('suitcase_zipper'),
+  EraseBean.flr('suitcase_zipper', [
+    EraseItem.eraseMaskImage('suitcase_zipper', EraseType.Error),
+    EraseItem.eraseMaskImageAnim('suitcase_zipper', EraseType.Error, 'anim_suitcase_zipper', nameSuffix: '2'),
+    EraseItem.eraseMaskImage('suitcase_zipper', EraseType.Correct),
+  ]),
   // 32.擦窗户玻璃和被子  快让她起床
-  EraseBean.imageOneBFT('window_glass_quilt', correctThreshold: 0.9, errorThreshold: 0.05),
+  EraseBean.flrOneBFT('window_glass_quilt', correctThreshold: 0.9, errorThreshold: 0.05),
   // 33.割掉绳子  帮助女孩下来
-  EraseBean.image('cut_rope', [
+  EraseBean.flr('cut_rope', [
     EraseItem.eraseMaskImage('cut_rope', EraseType.Error),
-    EraseItem.maskImage('cut_rope'),
+    EraseItem.maskFlr('cut_rope'),
     EraseItem.eraseMaskImage('cut_rope', EraseType.Correct),
   ], errorThreshold: 0.05),
   // 34.擦掉'3'  让第二辆车通行！
-  EraseBean.imageOneBFT('3', errorThreshold: 0.01),
+  EraseBean.flrOneBFT('3', errorThreshold: 0.01),
   // 36.擦掉口红痕和头发  清理出轨证据
-  EraseBean.imageOneBT('lipstick_marks_hair'),
+  EraseBean.flrOneBT('lipstick_marks_hair'),
   /// 35
 
   // 42.擦掉死结  我没有办法上厕所！
@@ -512,7 +516,11 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 58.擦掉眼镜上的眼睛  谁没认真上课？
   EraseBean.imageOneBFT('eye_on_glasses'),
   // 60.擦掉楼层号I和钉子  让房号对上！
-  EraseBean.imageOneBFT('floor_number_and_nails'),
+  EraseBean.image('floor_number_and_nails', [
+    EraseItem.eraseMaskImage('floor_number_and_nails', EraseType.Error),
+    EraseItem.eraseMaskImage('floor_number_and_nails', EraseType.Correct),
+    EraseItem.maskImage('floor_number_and_nails'),
+  ]),
   /// 40
 
 
