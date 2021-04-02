@@ -21,7 +21,7 @@ class _EraseImagePainterAnimFreshFlowersState extends State<EraseImagePainterAni
   void initState() {
     super.initState();
 
-    var angle = pi / 18;
+    var angle = pi / 36;
 
     _controller = AnimationController(vsync: this);
     _sequenceAnimation = SequenceAnimationBuilder()

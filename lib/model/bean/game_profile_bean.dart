@@ -462,7 +462,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
     EraseItem.maskFlr('question_mark'),
   ], correctThreshold: 0.7),
   // 24.擦猫  打破僵局
-  EraseBean.flrOneBFT('cat'),
+  EraseBean.flrOneBFT('cat', errorThreshold: 0.05),
   // 25.擦窗帘  对面在做什么？
   EraseBean.flrOneBFT('curtain', correctThreshold: 0.6),
   // 26.擦模糊的部分  让画面变得清晰
