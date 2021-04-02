@@ -64,7 +64,7 @@ const int gameTimingTime = 60;
 
 
 /// 插入到前面擦的关卡数
-const int insertToFrontEraseLevel = 35;
+const int insertToFrontEraseLevel = 40;
 /// 原画画的教程 依次往后推
 const int drawTutorialAddLevel = insertToFrontEraseLevel;
 /// 默认奖励的关卡 原2（第3关）  从0开始

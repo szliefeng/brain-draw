@@ -485,6 +485,7 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
     EraseItem.eraseMaskImage('student_bubble', EraseType.Error),
     EraseItem.eraseMaskImageAnim('student_bubble', EraseType.Correct, 'anim_student_bubble'),
   ]),
+  /// 30
 
   // 31.擦行李箱拉链  阻止她离开！
   EraseBean.imageOneBFT('suitcase_zipper'),
@@ -500,7 +501,19 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   EraseBean.imageOneBFT('3', errorThreshold: 0.01),
   // 36.擦掉口红痕和头发  清理出轨证据
   EraseBean.imageOneBT('lipstick_marks_hair'),
+  /// 35
 
+  // 42.擦掉死结  我没有办法上厕所！
+  EraseBean.imageOneBFT('dead_knot'),
+  // 48.擦掉桌腿  找出透明人
+  EraseBean.imageOneBFT('table_legs'),
+  // 57.擦掉灯  找到房间的门
+  EraseBean.imageOneBFT('light'),
+  // 58.擦掉眼镜上的眼睛  谁没认真上课？
+  EraseBean.imageOneBFT('eye_on_glasses'),
+  // 60.擦掉楼层号I和钉子  让房号对上！
+  EraseBean.imageOneBFT('floor_number_and_nails'),
+  /// 40
 
 
   // 35.擦掉美人鱼的尾巴  让他们在一起
