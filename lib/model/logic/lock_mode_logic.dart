@@ -71,7 +71,7 @@ class LockModeLogic {
         _status = true;
 
         debugPrint('新解锁  $key');
-        value.showNotification(onNext);
+        value.showNotification?.call(onNext);
       }
       return MapEntry(key, value);
     });

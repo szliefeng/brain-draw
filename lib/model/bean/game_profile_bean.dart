@@ -426,8 +426,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   EraseBean.flrOneBFT('quilt'),
   // 12.擦x一半  帮帮他！
   EraseBean.flrOneBFT('cross', errorThreshold: 0.05),
-  // 13.擦404  解决社畜的烦恼！
-  EraseBean.flrOneBTF('404', errorThreshold: 0.01),
+  // 13.擦插座  让女孩变得热辣
+  EraseBean.flrOneBFT('socket'),
   // 14.擦电线  天黑别出来了...
   EraseBean.flrOneBFT('wire'),
   // 15.擦浴帘  猫咪在哪里?
@@ -450,8 +450,8 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 20.擦女孩的长发  帮她剪齐耳短发
   EraseBean.flrOneBFT('girl_long_hair'),
 
-  // 21.擦插座  让女孩变得热辣
-  EraseBean.flrOneBFT('socket'),
+  // 21.擦404  解决社畜的烦恼！
+  EraseBean.flrOneBTF('404', errorThreshold: 0.01),
   // 22.擦衣柜  意想不到的第三者！
   // EraseBean.flrOneBFT('wardrobe'),
   EraseBean.imageOneBFT('wardrobe'),
@@ -524,8 +524,16 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   /// 40
 
 
-  // 35.擦掉美人鱼的尾巴  让他们在一起
-  // 37.擦掉肌肉修理工的衣服  修理工喜欢什么？
+  // // 35.擦掉美人鱼的尾巴  让他们在一起
+  // EraseBean.imageOneBFT('mermaid_tail', errorThreshold: 0.05),
+  // // 37.擦掉肌肉修理工的衣服  修理工喜欢什么？
+  // EraseBean.imageOneBT('repairman_clothes'),
+  // // 39.擦掉外套口袋  离开陷阱！
+  // EraseBean.imageOneBFT('coat_pocket'),
+  // // 40.擦掉音量条  让他静音
+  // EraseBean.imageOneBFT('volume_bar'),
+  // // 41.擦掉绳子  不要让他被追上！
+  // EraseBean.imageOneBFT('rope', errorThreshold: 0.05),
 
 
 
