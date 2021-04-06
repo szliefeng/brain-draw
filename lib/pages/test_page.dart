@@ -396,6 +396,8 @@ class _TestPageState extends State<TestPage> {
     var data = gameNormalList[index];
     if (data is GameProfileBean) {
       str = data.answer.toString();
+    } else if(data is EraseBean){
+      str = data.umentTag;
     }
 
     return Text(
