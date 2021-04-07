@@ -504,17 +504,21 @@ final UnmodifiableListView<BaseGameBean> gameNormalList = UnmodifiableListView<B
   // 34.擦掉'3'  让第二辆车通行！
   EraseBean.flrOneBFT('3', errorThreshold: 0.01),
   // 35.擦掉美人鱼的尾巴  让他们在一起
-  EraseBean.imageOneBFT('mermaid_tail', errorThreshold: 0.05),
+  EraseBean.flrOneBFT('mermaid_tail', errorThreshold: 0.04),
   // 36.擦掉口红痕和头发  清理出轨证据
   EraseBean.flrOneBT('lipstick_marks_hair'),
   // 37.擦掉肌肉修理工的衣服  修理工喜欢什么？
-  EraseBean.imageOneBT('repairman_clothes'),
+  EraseBean.flrOneBT('repairman_clothes'),
   // 39.擦掉外套口袋  离开陷阱！
-  EraseBean.imageOneBFT('coat_pocket'),
+  EraseBean.flr('coat_pocket', [
+    EraseItem.eraseMaskImage('coat_pocket', EraseType.Error),
+    EraseItem.eraseMaskImage('coat_pocket', EraseType.Correct),
+    EraseItem.maskFlr('coat_pocket'),
+  ]),
   // 40.擦掉音量条  让他静音
-  EraseBean.imageOneBFT('volume_bar'),
+  EraseBean.flrOneBFT('volume_bar'),
   // 41.擦掉绳子  不要让他被追上！
-  EraseBean.imageOneBFT('rope', errorThreshold: 0.05),
+  EraseBean.flrOneBFT('rope', errorThreshold: 0.05),
   /// 40
 
   // 42.擦掉死结  我没有办法上厕所！
