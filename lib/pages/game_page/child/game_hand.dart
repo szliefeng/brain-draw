@@ -43,12 +43,13 @@ class _GameHandTip extends StatelessWidget {
     var animation = pass == drawTutorialAddLevel + 1 ? "1" : "Painting path";
     var offset = pass == drawTutorialAddLevel + 1 ? Offset(32.w, 0.0) : Offset.zero;
 
-    if (pass == 0) {
-      animation = '1';
-      width = double.infinity;
-      height = double.infinity;
-      offset = Offset(0, -30.w);
-    }
+    // 擦的第一关 需要修改动画名 和 位置
+    // if (pass == 0) {
+    //   animation = '1';
+    //   width = double.infinity;
+    //   height = double.infinity;
+    //   offset = Offset(0, -30.w);
+    // }
 
     return IgnorePointer(
       child: Visibility(

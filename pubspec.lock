@@ -392,7 +392,7 @@ packages:
       name: flutter_inapp_purchase
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "2.2.0"
+    version: "3.0.1"
   flutter_inapp_review:
     dependency: "direct main"
     description:

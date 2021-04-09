@@ -185,7 +185,7 @@ class PetLogic {
     bool isShowNotification = false;
 
     if (_model.level == petLevelSplit) {
-      // NotificationConfig.instance.showEggSplit(_model.context);
+      NotificationConfig.instance.showEggSplit(_model.context);
       isShowNotification = true;
     }
 
@@ -197,7 +197,7 @@ class PetLogic {
       _model.isComplete = true;
       _model.refresh();
 
-      // NotificationConfig.instance.showPetBrokenNotification(_model.context);
+      NotificationConfig.instance.showPetBrokenNotification(_model.context);
 
       _model.globalModel.logic.updatePetComplete(_model.isComplete);
     }
