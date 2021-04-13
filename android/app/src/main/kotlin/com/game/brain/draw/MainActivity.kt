@@ -20,7 +20,6 @@ class MainActivity : FlutterActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setFullScreen()
         super.onCreate(savedInstanceState)
-        SDKAgent.setVersionCheckEnable(false)
     }
 
     private fun setFullScreen() {

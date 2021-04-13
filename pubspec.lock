@@ -7,7 +7,7 @@ packages:
       name: adjust_sdk
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "4.23.2"
+    version: "4.28.0"
   animated_text_kit:
     dependency: "direct main"
     description:
@@ -432,8 +432,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: android_5052_ios_5026_1
-      resolved-ref: a438953b14346d7753090c21474ebab46f92fbf2
+      ref: android_5053_ios_5026
+      resolved-ref: f572b1810aa07e266be8eecb32f720060986b61e
       url: "https://bitbucket.org/liefeng/flutter_qxplay_plugin.git"
     source: git
     version: "5038.5023.0"

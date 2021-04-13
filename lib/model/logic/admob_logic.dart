@@ -102,12 +102,10 @@ class AdMobLogic {
       // FlutterQxplayPlugin.setFacebookTestId('c8d41d44-da29-4ad9-ba6a-8103200a9a9d'); //mi 8
     }
 
-    FlutterQxplayPlugin.init(iosAppKey: _iosAppKey);
-
     FlutterQxplayPlugin.adListener(
       log: !inProduction,
       onLoadSucceeded: (type, name, id) {
-        if (type == FlutterQxplayPlugin.TYPE_BANNER && !_isShowBanner) {
+        if (type == FlutterQxplayPlugin.TYPE_BANNER) {
           _showBanner();
         }
         _updateState();
@@ -167,6 +165,8 @@ class AdMobLogic {
         _updateState();
       },
     );
+
+    FlutterQxplayPlugin.init(iosAppKey: _iosAppKey);
   }
 
   _updateState() {
@@ -397,7 +397,6 @@ class AdMobLogic {
 
   void _showBanner() async {
     if (await _bannerReady()) {
-      debugPrint("show banner");
       umengEventLocale(name: "showBanner_success");
 
       _model.bannerHeight = await FlutterQxplayPlugin.getAdmobBannerHeight();
@@ -405,7 +404,7 @@ class AdMobLogic {
 
       FlutterQxplayPlugin.showBanner();
     } else {
-      umengEventLocale(name: "showBanner_fail");
+      umengEventLocale(name: "showBanner_fail", map: {'fail_status': await _getBannerNoAdType()});
     }
   }
 
@@ -464,7 +463,7 @@ class AdMobLogic {
   }
 
   Future<bool> _bannerReady() async =>
-      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_banner && !_isRemoveAd && _isShowAd && await FlutterQxplayPlugin.hasBanner() && _allowDisplayBanner;
+      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_banner && !_isRemoveAd && _isShowAd && await FlutterQxplayPlugin.hasBanner() && _allowDisplayBanner && !_isShowBanner;
 
   Future<bool> _interstitialReady() async =>
       _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_insert_ad && _isShowInterstitialAd && !_isRemoveAd && _isShowAd && await FlutterQxplayPlugin.hasInterstitial();
@@ -552,6 +551,32 @@ class AdMobLogic {
     } else if (!await FlutterQxplayPlugin.hasInterstitial()) {
       //qxplay没有填充
       return 'qxplay_no_ad';
+    }
+
+    return 'unknown';
+  }
+
+  Future<String> _getBannerNoAdType() async {
+    if (_adMob == null) {
+      //没有获取到admob表
+      return 'firebase_no_data';
+    } else if (_model.isVersionNameBlockAd) {
+      //admob表屏蔽了当前版本的广告
+      return 'firebase_block_ad_version';
+    } else if (!_adMob.show_banner) {
+      //admob表关闭了banner广告
+      return 'firebase_close_banner_ad';
+    } else if (_isRemoveAd) {
+      //购买了去广告
+      return 'remove_ad';
+    } else if (!_isShowAd) {
+      //测试版关闭了广告
+      return 'dev_test_close_ad';
+    } else if (!await FlutterQxplayPlugin.hasBanner()) {
+      //qxplay没有填充
+      return 'qxplay_no_ad';
+    } else if(_isShowBanner){
+      return 'already_show';
     }
 
     return 'unknown';

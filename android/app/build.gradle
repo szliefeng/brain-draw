@@ -44,8 +44,8 @@ android {
         applicationId "com.game.brain.draw"
         minSdkVersion 19
         targetSdkVersion 29
-        versionCode 92
-        versionName '1.10.0'
+        versionCode 93
+        versionName '1.10.1'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         ndk {
@@ -120,9 +120,10 @@ dependencies {
     implementation 'androidx.multidex:multidex:2.0.1'
 
     api 'com.fineboost.sdk:core:1.0.7'
-    api 'com.fineboost:adu-sdk:5052'
-    api 'com.adjust.sdk:adjust-android:4.24.1'
-    implementation 'com.android.installreferrer:installreferrer:1.1.2'
+    api 'com.fineboost:adu-sdk:5053'
+    api 'com.adjust.sdk:adjust-android:4.27.0'
+    implementation 'com.android.installreferrer:installreferrer:2.2'
+    implementation 'com.google.android.gms:play-services-ads-identifier:17.0.0'
     configurations.all {
         resolutionStrategy {
 //            force 'com.google.firebase:firebase-firestore:21.7.1'
