@@ -3,7 +3,7 @@ package com.game.brain.draw
 import android.app.Activity
 import android.content.Context
 import androidx.multidex.MultiDex
-import com.fineboost.core.plugin.BaseApplication
+import com.yifants.sdk.BaseApplication
 import com.umeng.commonsdk.UMConfigure
 import io.flutter.plugin.common.PluginRegistry
 import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback

@@ -432,8 +432,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: android_5053_ios_5026
-      resolved-ref: f572b1810aa07e266be8eecb32f720060986b61e
+      ref: android_5053_ios_5026_1
+      resolved-ref: "2f6686f23d398321337c0d1c1d6459ce476e0f04"
       url: "https://bitbucket.org/liefeng/flutter_qxplay_plugin.git"
     source: git
     version: "5038.5023.0"
