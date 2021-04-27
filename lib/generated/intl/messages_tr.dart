@@ -88,7 +88,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "already_owned" : MessageLookupByLibrary.simpleMessage(" Zaten sahip olunan "),
     "and_an_additional" : MessageLookupByLibrary.simpleMessage("ve diğerleri"),
     "answer" : MessageLookupByLibrary.simpleMessage("Cevap"),
-    "app_name" : MessageLookupByLibrary.simpleMessage("Beyin Çizimi"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "apprentice" : MessageLookupByLibrary.simpleMessage("Çırak"),
     "area_limit" : MessageLookupByLibrary.simpleMessage("Kısıtlı alana cevap ver"),
     "area_not_limit" : MessageLookupByLibrary.simpleMessage("Cevap alanı sınırlamaz"),

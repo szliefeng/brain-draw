@@ -88,7 +88,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "already_owned" : MessageLookupByLibrary.simpleMessage("पहले से ही स्वामित्व में"),
     "and_an_additional" : MessageLookupByLibrary.simpleMessage(", और एक अतिरिक्त"),
     "answer" : MessageLookupByLibrary.simpleMessage("उत्तर"),
-    "app_name" : MessageLookupByLibrary.simpleMessage("ब्रेन ड्रॉ"),
+    "app_name" : MessageLookupByLibrary.simpleMessage("Brain Draw"),
     "apprentice" : MessageLookupByLibrary.simpleMessage("शिक्षु"),
     "area_limit" : MessageLookupByLibrary.simpleMessage("उत्तर प्रतिबंधित क्षेत्र"),
     "area_not_limit" : MessageLookupByLibrary.simpleMessage("उत्तर क्षेत्र को सीमित नहीं करता है"),

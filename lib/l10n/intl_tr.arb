@@ -1,5 +1,5 @@
 {
-  "app_name": "Beyin Çizimi",
+  "app_name": "Brain Draw",
   "dialog_permission_not_now": "Şimdi değil",
   "dialog_permission_open_settings": "Ayarları Aç",
   "dialog_permission_title": "Bu özellik, {permission_name} gerektirir",
