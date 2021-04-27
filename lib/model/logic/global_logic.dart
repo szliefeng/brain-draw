@@ -11,6 +11,8 @@ import 'package:provider/provider.dart';
 class GlobalLogic {
   GlobalModel _model;
 
+  List<VoidCallback> _onChangeLanguageListeners = [];
+
   GlobalLogic(this._model);
 
   Future getLanguage() async {
@@ -34,6 +36,8 @@ class GlobalLogic {
     _model.currentLocale = local;
 
     sp.putStringList(SharedPreferencesKeys.currentLanguageCode, [local.languageCode, local.countryCode ?? ""]);
+
+    _onChangeLanguageListeners?.forEach((listener)=> listener?.call());
 
     _model.refresh();
   }
@@ -78,5 +82,13 @@ class GlobalLogic {
     if (level > limit) {
       _model.interstitialLevelCount ++;
     }
+  }
+
+  void addChangeLanguageListener(VoidCallback listener){
+    if(!_onChangeLanguageListeners.contains(listener)) _onChangeLanguageListeners.add(listener);
+  }
+
+  void removeChangeLanguageListener(VoidCallback listener){
+    if(_onChangeLanguageListeners.contains(listener)) _onChangeLanguageListeners.remove(listener);
   }
 }

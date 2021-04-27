@@ -5,6 +5,7 @@ import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/model/bean/rich_text_data.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
+import 'package:bestBrain/model/provider/global_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
@@ -18,6 +19,8 @@ import 'package:provider/provider.dart';
 
 class GameLevelTitleModel extends ChangeNotifier {
   BuildContext context;
+
+  GlobalModel globalModel;
 
   List<RichTextData> currentTipText = [];
 
@@ -39,11 +42,18 @@ class GameLevelTitleModel extends ChangeNotifier {
   ///标题
   String levelTitle = "";
 
+  ///过关时显示的标题
+  String endTitle = '';
+
   bool showUpgradeSceneTip = false;
 
   Timer _upgradeSceneTipTimer;
 
-  GameLevelTitleModel(this.context);
+  String _umengTag;
+
+  GameLevelTitleModel(this.context){
+    globalModel = Provider.of<GlobalModel>(context, listen: false);
+  }
 
   void showPetTipText(List<RichTextData> text, {int time = 2, VoidCallback onEnd}) {
     showPetTip = true;
@@ -154,13 +164,41 @@ class GameLevelTitleModel extends ChangeNotifier {
     // });
   }
 
-  Future loadLevelTitle(String umentTag, BuildContext context) async {
+  Future loadLevelTitle(String umentTag) async {
+    _umengTag = umentTag;
     levelTitle = await TranslationHelper.translationTitle(context, umentTag);
+    endTitle = '';
+
+    globalModel.logic.addChangeLanguageListener(changeLanguageLevelTitleListener);
+    globalModel.logic.removeChangeLanguageListener(changeLanguageEndTitleListener);
+
+    notifyListeners();
+  }
+
+  Future loadEndTitle() async {
+    // endTitle = await TranslationHelper.translationEndTitle(context, _umengTag);
+    endTitle = '结局标题';
+
+    globalModel.logic.addChangeLanguageListener(changeLanguageEndTitleListener);
+
     notifyListeners();
   }
 
   void clearLevelTitle() {
     levelTitle = "";
+
+    globalModel.logic.removeChangeLanguageListener(changeLanguageLevelTitleListener);
+
+    notifyListeners();
+  }
+
+  void changeLanguageLevelTitleListener()async{
+    levelTitle = await TranslationHelper.translationTitle(context, _umengTag);
+    notifyListeners();
+  }
+
+  void changeLanguageEndTitleListener() async {
+    endTitle = '结局标题';
     notifyListeners();
   }
 

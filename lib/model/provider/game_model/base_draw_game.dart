@@ -136,7 +136,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
 
     //加载范围框
     gameDrawAnswerModel.loadRangeBoxImage(gameProfile, context);
-    gameLevelTitleModel.loadLevelTitle(umentTag, context);
+    gameLevelTitleModel.loadLevelTitle(umentTag);
 
     //事件
     FlutterUmplus.startLevel("${umentTag}");

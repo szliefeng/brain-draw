@@ -82,7 +82,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
     gameTimingModeModel.resetTimingLevelTitle(context, level, isNewLevel);
     gameLevelTitleModel.resetHideLevelTitle();
     gameLikeModel.hasLike(umentTag);
-    gameLevelTitleModel.loadLevelTitle(umentTag, context);
+    gameLevelTitleModel.loadLevelTitle(umentTag);
     MainLineShowHelper.startMainLineShow(model, timer);
   }
 
@@ -162,6 +162,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
     FeedbackUtil.pass();
 
     gameLevelTitleModel.clearLevelTitle();
+    gameLevelTitleModel.loadEndTitle();
     model.refresh();
 
     MainLineShowHelper.showRating(level);

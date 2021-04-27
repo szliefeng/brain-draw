@@ -63,6 +63,7 @@ class StoryDrawImpl extends BaseDrawGame {
 
     clearPaintBoard();
     gameLevelTitleModel.clearLevelTitle();
+    gameLevelTitleModel.loadEndTitle();
 
     //保存最大值 判断是否是新关卡需要
     await _saveMaximum();

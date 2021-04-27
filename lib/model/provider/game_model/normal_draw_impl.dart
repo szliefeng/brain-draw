@@ -86,6 +86,7 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
 
     clearPaintBoard();
     gameLevelTitleModel.clearLevelTitle();
+    gameLevelTitleModel.loadEndTitle();
     model.refresh();
 
     MainLineShowHelper.showRating(level);

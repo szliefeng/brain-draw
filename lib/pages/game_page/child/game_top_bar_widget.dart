@@ -81,7 +81,7 @@ class GameLevelTitle extends StatelessWidget {
       selector: (context, model) => Tuple2(model.customsPass, model.gameMode),
       builder: (context, tuple, child) => Text(
         tuple.item2 == petRewardedLevelMode ? S.of(context).pet_level : S.of(context).game_level(tuple.item1 + 1),
-        style: TextStyle(fontSize: 22.sp, color: Color(0xff2b2b2b), fontWeight: FontWeight.w900),
+        style: TextStyle(fontSize: 23.sp, fontWeight: FontWeight.bold),
       ),
     );
   }

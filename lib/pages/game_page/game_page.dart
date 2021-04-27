@@ -112,7 +112,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
             child: GameBottomOperateWidget(),
           ),
           Positioned(right: 14.w, top: 56.w, child: GameFollowTopBarWidget()),
-          Positioned(left: 40.w, right: 40.w, top: 58.w, child: GameLevelTitleWidget()),
+          Positioned(left: 40.w, right: 40.w, top: 65.w, child: GameLevelTitleWidget()),
           Align(
             alignment: Alignment.topCenter,
             child: GameTopBarWidget(),

@@ -8,6 +8,7 @@ import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart'
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
+import 'package:bestBrain/widgets/rebound_scale_anim.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -19,28 +20,56 @@ import 'package:supercharged/supercharged.dart';
 class GameLevelTitleWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<GameLevelTitleModel, Tuple3<String, bool, bool>>(
-        selector: (context, levelTitleModel) =>
-            Tuple3(levelTitleModel.levelTitle, levelTitleModel.showPetTip, levelTitleModel.hideLevelTitle),
-        builder: (context, tuple, child) => tuple.item1.isEmpty
-            ? SizedBox.shrink()
-            : AnimatedSwitcher(
-                duration: Duration(milliseconds: 350),
-                reverseDuration: Duration(milliseconds: 250),
-                switchInCurve: Curves.easeOutBack,
-                switchOutCurve: Curves.easeOut,
-                transitionBuilder: (child, animation) => ScaleTransition(
-                      scale: animation,
-                      child: child,
-                    ),
-                child: !tuple.item2 && !tuple.item3
-                    ? Container(
-                        alignment: Alignment.center,
-                        child: _LevelTitle(
-                          tuple.item1,
-                        ),
-                      )
-                    : SizedBox.shrink()));
+    return IgnorePointer(
+      child: Selector2<GameModel, GameLevelTitleModel, Tuple5>(
+        builder: (_, tuple, child) {
+          bool isCorrect = tuple.item1;
+          String levelTitle = tuple.item2;
+          bool hideLevelTitle = tuple.item3;
+          String endTitle = tuple.item4;
+          bool showPetTip = tuple.item5;
+
+          if (isCorrect) {
+            if (endTitle.isEmpty) return SizedBox.shrink();
+
+            child = Container(
+              alignment: Alignment.center,
+              child: ReboundScaleAnim(
+                beginDuration: Duration.zero,
+                child: _LevelTitle(endTitle),
+              ),
+            );
+            // child = Container(
+            //   alignment: Alignment.center,
+            //   child: _LevelTitle(endTitle),
+            // );
+          } else {
+            if (levelTitle.isEmpty) return SizedBox.shrink();
+            if (hideLevelTitle || showPetTip) {
+              child = SizedBox.shrink();
+            } else {
+              child = Container(
+                alignment: Alignment.center,
+                child: _LevelTitle(levelTitle),
+              );
+            }
+          }
+
+          return AnimatedSwitcher(
+            duration: Duration(milliseconds: 350),
+            reverseDuration: Duration(milliseconds: 250),
+            switchInCurve: Curves.easeOutBack,
+            switchOutCurve: Curves.easeOut,
+            transitionBuilder: (child, animation) => ScaleTransition(
+              scale: animation,
+              child: child,
+            ),
+            child: child,
+          );
+        },
+        selector: (_, gameModel, levelTitleModel) => Tuple5(gameModel.baseGame.isCorrect, levelTitleModel.levelTitle, levelTitleModel.hideLevelTitle, levelTitleModel.endTitle, levelTitleModel.showPetTip),
+      ),
+    );
   }
 }
 
@@ -71,9 +100,6 @@ class GameCartoonWidget extends StatelessWidget {
 }
 
 class _LevelTitle extends StatelessWidget {
-  final String clipperPath =
-      "M429.21,5.52c15.76,2.48,24.17,6.67,28.92,12,2.77,3.09,3.11,6.29,3.92,10.08s2.09,8.14,2.57,12.15c-.4,3.36-.6,6.72-1.16,10.08-1.73,10.45-7,19.82-34.25,24.1-10.55,2-26.44,3.34-46.28,4.23-14.24.64-31.64-1.52-49.51-1.26-28.08.42-58.79,3-90.81,3.14l-10.39,0c-14.87-.06-32.6-3.12-47.5-3.18-22-.08-40.88,2.81-61.14,2.47-19-.32-36.57-4.57-51.87-5.44-15-.84-27.63,1.7-36.48,0C16.33,70.91,8,65.48,4,58.81A27.58,27.58,0,0,1,.72,48.08c-.36-2.66.34-4.39,0-7.25C.94,39,.2,36,.4,34.06a48.87,48.87,0,0,1,1.5-8.49,23,23,0,0,1,2.25-5.19C8,13.92,16.32,8.49,35.22,5.52,51,2.51,78.66,1,113.09.28c34.8-.77,72.64.15,114.8,0,14.13-.65,34.9,2.79,38.31,2.8C345.08,3.33,398.05-.44,429.21,5.52Z";
-
   final String levelTitle;
 
   final Key key;
@@ -82,37 +108,58 @@ class _LevelTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2.w),
-      child: Container(
-        constraints: BoxConstraints(minWidth: min(240.w, MediaQuery.of(context).size.width - 130.w)),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Padding(
-              padding: EdgeInsets.only(left: 10.w, right: 10.w, top: 14.w, bottom: 9.w),
-              child: SizedBox(height: 22.w),
-            ),
-            Flexible(
-              child: Text(
-                levelTitle,
-                style: TextStyle(
-                  color: Color(0xff2B2B2B),
-                  fontSize: 14.sp,
-                  height: 0.9.w,
-                  fontWeight: FontWeight.w900
-                ),
-              ),
-            ),
-            SizedBox(width: 30.w),
-          ],
-        ),
+    return Text(
+      levelTitle,
+      style: TextStyle(
+        fontSize: 18.sp,
       ),
     );
   }
 }
+
+// class _LevelTitle extends StatelessWidget {
+//   final String clipperPath =
+//       "M429.21,5.52c15.76,2.48,24.17,6.67,28.92,12,2.77,3.09,3.11,6.29,3.92,10.08s2.09,8.14,2.57,12.15c-.4,3.36-.6,6.72-1.16,10.08-1.73,10.45-7,19.82-34.25,24.1-10.55,2-26.44,3.34-46.28,4.23-14.24.64-31.64-1.52-49.51-1.26-28.08.42-58.79,3-90.81,3.14l-10.39,0c-14.87-.06-32.6-3.12-47.5-3.18-22-.08-40.88,2.81-61.14,2.47-19-.32-36.57-4.57-51.87-5.44-15-.84-27.63,1.7-36.48,0C16.33,70.91,8,65.48,4,58.81A27.58,27.58,0,0,1,.72,48.08c-.36-2.66.34-4.39,0-7.25C.94,39,.2,36,.4,34.06a48.87,48.87,0,0,1,1.5-8.49,23,23,0,0,1,2.25-5.19C8,13.92,16.32,8.49,35.22,5.52,51,2.51,78.66,1,113.09.28c34.8-.77,72.64.15,114.8,0,14.13-.65,34.9,2.79,38.31,2.8C345.08,3.33,398.05-.44,429.21,5.52Z";
+//
+//   final String levelTitle;
+//
+//   final Key key;
+//
+//   const _LevelTitle(this.levelTitle, {this.key}) : super(key: key);
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Material(
+//       color: Colors.white,
+//       shape: ClipperShapeBorder(clipperPath, Size(464, 80), borderWidth: 2.w),
+//       child: Container(
+//         constraints: BoxConstraints(minWidth: min(240.w, MediaQuery.of(context).size.width - 130.w)),
+//         child: Row(
+//           mainAxisAlignment: MainAxisAlignment.center,
+//           mainAxisSize: MainAxisSize.min,
+//           children: <Widget>[
+//             Padding(
+//               padding: EdgeInsets.only(left: 10.w, right: 10.w, top: 14.w, bottom: 9.w),
+//               child: SizedBox(height: 22.w),
+//             ),
+//             Flexible(
+//               child: Text(
+//                 levelTitle,
+//                 style: TextStyle(
+//                   color: Color(0xff2B2B2B),
+//                   fontSize: 14.sp,
+//                   height: 0.9.w,
+//                   fontWeight: FontWeight.w900
+//                 ),
+//               ),
+//             ),
+//             SizedBox(width: 30.w),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 class _CartoonMessage extends StatelessWidget {
   final String _clipperPath =
