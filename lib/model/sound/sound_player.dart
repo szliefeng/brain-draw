@@ -20,6 +20,7 @@ class SoundPlayer {
 
   static const String bg = 'background.mp3';
   static const String click = 'button.mp3';
+  static const String applaud3 = 'applaud3.mp3';
 
   static const String folderName = 'assets/music/';
 
@@ -85,6 +86,7 @@ class SoundPlayer {
     _soundMap = {
       bg: await _getSoundId(bg),
       click: await _getSoundId(click),
+      applaud3: await _getSoundId(applaud3),
     };
   }
 

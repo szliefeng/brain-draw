@@ -12,5 +12,6 @@ class FeedbackUtil {
 
   static Future pass() async{
     VibrateManager.instance.vibrate(time: 50);
+    SoundPlayer.instance.playSoundPool(SoundPlayer.applaud3);
   }
 }
