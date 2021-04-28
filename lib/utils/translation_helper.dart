@@ -1,3 +1,4 @@
+import 'package:bestBrain/model/db/provider/end_title_db_provider.dart';
 import 'package:bestBrain/model/db/provider/title_db_provider.dart';
 import 'package:bestBrain/model/db/provider/translate_db_provider.dart';
 import 'package:bestBrain/model/provider/global_model.dart';
@@ -34,6 +35,20 @@ class TranslationHelper {
     String translateText = _getTranslateTitleLocale(context, locale, result);
 
     return translateText.toString() ?? answer;
+  }
+
+  /// 翻译关卡完成时的标题
+  static Future<String> translationEndTitle(BuildContext context, String answer) async{
+    if(answer == null || answer.isEmpty) return '';
+
+    var provider = EndTitleDbProvider();
+    var result = await provider.queryTranslate(answer);
+    if(result == null) return '';
+
+    Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+    String translateText = _getTranslateEndTitleLocale(context, locale, result);
+
+    return translateText.toString() ?? '';
   }
 
   static String _getTranslateAnswerLocale(BuildContext context, Locale locale, TranslateDbProvider provider) {
@@ -78,6 +93,47 @@ class TranslationHelper {
   }
 
   static String _getTranslateTitleLocale(BuildContext context, Locale locale, TitleDbProvider provider) {
+    if (locale == null) {
+      locale = Localizations.localeOf(context);
+    }
+
+    final language = locale.toString();
+    if (language.contains('en')) {
+      return provider.en;
+    } else if (language.contains('ja')) {
+      return provider.ja;
+    } else if (language.contains('ru')) {
+      return provider.ru;
+    } else if (language.contains('ko')) {
+      return provider.ko;
+    } else if (language.contains('pt')) {
+      return provider.pt;
+    } else if (language.contains('fr')) {
+      return provider.fr;
+    } else if (language.contains('de')) {
+      return provider.de;
+    } else if (language.contains('es')) {
+      return provider.es;
+    } else if (isTraditional(language)) {
+      return provider.zh;
+    } else if (language.contains('zh')) {
+      return provider.zhcn;
+    } else if (language.contains('it')) {
+      return provider.it;
+    } else if (language.contains('tr')) {
+      return provider.tr;
+    } else if (language.contains("vi")) {
+      return provider.vi;
+    } else if (language.contains("hi")) {
+      return provider.hi;
+    } else if (language.contains("th")) {
+      return provider.th;
+    } else {
+      return provider.en;
+    }
+  }
+
+  static String _getTranslateEndTitleLocale(BuildContext context, Locale locale, EndTitleDbProvider provider) {
     if (locale == null) {
       locale = Localizations.localeOf(context);
     }

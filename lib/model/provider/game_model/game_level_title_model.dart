@@ -176,8 +176,7 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   Future loadEndTitle() async {
-    // endTitle = await TranslationHelper.translationEndTitle(context, _umengTag);
-    endTitle = '结局标题';
+    endTitle = await TranslationHelper.translationEndTitle(context, _umengTag);
 
     globalModel.logic.addChangeLanguageListener(changeLanguageEndTitleListener);
 
@@ -198,7 +197,7 @@ class GameLevelTitleModel extends ChangeNotifier {
   }
 
   void changeLanguageEndTitleListener() async {
-    endTitle = '结局标题';
+    endTitle = await TranslationHelper.translationEndTitle(context, _umengTag);
     notifyListeners();
   }
 

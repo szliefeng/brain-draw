@@ -15,6 +15,7 @@ import 'package:bestBrain/dialog/share_dialog.dart';
 import 'package:bestBrain/dialog/tutorial_dialog.dart';
 import 'package:bestBrain/dialog/upgrade_no_coin_dialog.dart';
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
+import 'package:bestBrain/model/bean/pet_rewarded_level_bean.dart';
 import 'package:bestBrain/model/provider/pet_rewarded_level_model.dart';
 import 'package:bestBrain/model/provider/player_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
@@ -383,6 +384,30 @@ class _TestPageState extends State<TestPage> {
                 ),
               ),
               childCount: gameNormalList.length,
+            ),
+          ),
+          SliverPadding(padding: EdgeInsets.all(50)),
+          SliverToBoxAdapter(child: Text('鸭鸭关卡', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),textAlign: TextAlign.center,),),
+          SliverList(
+            delegate: SliverChildBuilderDelegate(
+              (_, index) => InkWell(
+                onTap: () async {
+                  // var spUtil = await SpUtil.instance;
+                  // spUtil.putInt(SharedPreferencesKeys.customsPass, index);
+                  // PageConfig.instance.startGamePage(context, selectLevel: index);
+
+                  PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: index, replace: true);
+                },
+                child: Container(
+                  height: 50,
+                  alignment: Alignment.center,
+                  child: Text(
+                    "level ${index + 1}",
+                    style: TextStyle(fontSize: 20, color: Colors.black, fontWeight: getFontWeight(context), fontFamily: getFamilyName(context)),
+                  ),
+                ),
+              ),
+              childCount: petRewardedList.length,
             ),
           ),
           SliverPadding(padding: EdgeInsets.all(50)),
