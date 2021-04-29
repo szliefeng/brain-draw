@@ -169,5 +169,7 @@ class EraseItemLogic implements ErasePaintListener {
 
   void dispose() {
     ErasePixelsHelper.instance.removeListener(_id);
+    _model.image?.dispose();
+    _model.image = null;
   }
 }

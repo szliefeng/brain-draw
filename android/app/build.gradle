@@ -44,8 +44,8 @@ android {
         applicationId "com.game.brain.draw"
         minSdkVersion 19
         targetSdkVersion 29
-        versionCode 94
-        versionName '1.10.2'
+        versionCode 95
+        versionName '1.10.2.dev.1'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         ndk {
@@ -80,7 +80,7 @@ android {
         variant ->
             variant.outputs.all {
                 if (buildType.name == 'release') {
-                    outputFileName = "flutter_" + defaultConfig.applicationId + "_v" + defaultConfig.versionName + "_" + new Date().format("yyyy.MM.dd_HH.mm.ss") + "_" + buildType.name + ".apk"
+                    outputFileName = "BrainDraw_flutter_" + defaultConfig.applicationId + "_v" + defaultConfig.versionName + "_" + new Date().format("yyyy.MM.dd_HH.mm.ss") + "_" + buildType.name + ".apk"
                 }
             }
     }
