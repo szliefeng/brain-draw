@@ -37,7 +37,6 @@ class _MaterialViewState extends State<MaterialView> {
     if(GameHelper.isFlrAnimation(animationEffect)){
       rootBundle.evict(animationEffect);
     }
-    clearMemoryImageCache();
 
     debugPrint('MaterialView dispose:  $animationEffect');
 

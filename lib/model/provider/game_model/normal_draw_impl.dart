@@ -16,6 +16,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:bestBrain/pages/game_page/main_line_show_helper.dart';
+import 'package:bestBrain/utils/image_cache_utils.dart';
 import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:flutter/material.dart';
@@ -46,6 +47,8 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
 
   @override
   Future loadGameResources() async {
+    clearMemoryImageCache();
+
     if (model.multiModeHelper.isMultiMode) {
       baseBean = model.multiModeHelper.baseBean;
     } else {

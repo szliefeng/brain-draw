@@ -5,6 +5,7 @@ import 'package:bestBrain/model/provider/game_model/base_draw_game.dart';
 import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
+import 'package:bestBrain/utils/image_cache_utils.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/story_helper.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
@@ -28,6 +29,8 @@ class StoryDrawImpl extends BaseDrawGame {
 
   @override
   void loadGameResources() async {
+    clearMemoryImageCache();
+
     hintCount = hintCountConfig;
 
     var storyDb = await storyProvider.queryStory(gameStory.title);

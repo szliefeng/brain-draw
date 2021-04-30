@@ -8,6 +8,7 @@ import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:bestBrain/utils/image_cache_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -24,6 +25,8 @@ class PetRewardedDrawImpl extends BaseDrawGame {
 
   @override
   void loadGameResources() {
+    clearMemoryImageCache();
+
     hintCount = hintCountConfig;
 
     petLevelBean = petRewardedList[level];
