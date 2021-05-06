@@ -6,6 +6,7 @@ class TranslateDbProvider extends BaseDbProvider {
   final String myTableName = "TRANSLATION";
 
   final String columnId = "_id";
+  final String columnKey = "key";
   final String columnDE = "DE";
   final String columnEN = "EN";
   final String columnES = "ES";
@@ -23,6 +24,7 @@ class TranslateDbProvider extends BaseDbProvider {
   final String columnTH = "TH";
 
   int id;
+  String key;
   String de;
   String en;
   String es;
@@ -55,6 +57,7 @@ class TranslateDbProvider extends BaseDbProvider {
   tableSqlString() {
     return tableBaseString(myTableName, columnId) +
         '''
+    $columnKey TEXT not null,
     $columnDE TEXT not null,
     $columnEN TEXT not null,
     $columnES TEXT not null,
@@ -75,11 +78,12 @@ class TranslateDbProvider extends BaseDbProvider {
 
   @override
   String toString() {
-    return 'MaterialDbProvider{id: $id, de: $de, en: $en, es: $es, fr: $fr, it: $it, ja: $ja, ko: $ko, pt: $pt, ru: $ru, tr: $tr, zh: $zh, zhcn: $zhcn vi: $vi hi:$hi}';
+    return 'MaterialDbProvider{id: $id,  key: $key, de: $de, en: $en, es: $es, fr: $fr, it: $it, ja: $ja, ko: $ko, pt: $pt, ru: $ru, tr: $tr, zh: $zh, zhcn: $zhcn vi: $vi hi:$hi}';
   }
 
   TranslateDbProvider.fromMap(Map map) {
     id = map[columnId];
+    key = map[columnKey];
     de = map[columnDE];
     en = map[columnEN];
     es = map[columnES];
@@ -97,9 +101,9 @@ class TranslateDbProvider extends BaseDbProvider {
     th = map[columnTH];
   }
 
-  Future<TranslateDbProvider> queryTranslate(String en) async {
+  Future<TranslateDbProvider> queryTranslate(String key) async {
     var db = await getDataBase();
-    var map = await db.query(myTableName, where: "$columnEN=?", whereArgs: [en]);
+    var map = await db.query(myTableName, where: "key = ?", whereArgs: [key]);
 
     if (map.isNotEmpty) {
       return TranslateDbProvider.fromMap(map.first);

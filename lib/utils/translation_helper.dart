@@ -20,7 +20,7 @@ class TranslationHelper {
     String translateText = _getTranslateAnswerLocale(context, locale, result);
     debugPrint("translateText --> $translateText");
 
-    return translateText.toString().replaceAll('_', ' ') ?? answer;
+    return translateText ?? answer;
   }
 
   ///翻译标题
@@ -34,7 +34,7 @@ class TranslationHelper {
     Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
     String translateText = _getTranslateTitleLocale(context, locale, result);
 
-    return translateText.toString() ?? answer;
+    return translateText ?? answer;
   }
 
   /// 翻译关卡完成时的标题
@@ -48,7 +48,7 @@ class TranslationHelper {
     Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
     String translateText = _getTranslateEndTitleLocale(context, locale, result);
 
-    return translateText.toString() ?? '';
+    return translateText ?? '';
   }
 
   static String _getTranslateAnswerLocale(BuildContext context, Locale locale, TranslateDbProvider provider) {

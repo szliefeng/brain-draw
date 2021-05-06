@@ -45,10 +45,10 @@ class S {
     );
   }
 
-  /// `Not Now`
+  /// `Not now`
   String get dialog_permission_not_now {
     return Intl.message(
-      'Not Now',
+      'Not now',
       name: 'dialog_permission_not_now',
       desc: '',
       args: [],
@@ -65,70 +65,70 @@ class S {
     );
   }
 
-  /// `This feature requires {permission_name} access`
+  /// `{permission_name} required to access this feature`
   String dialog_permission_title(Object permission_name) {
     return Intl.message(
-      'This feature requires $permission_name access',
+      '$permission_name required to access this feature',
       name: 'dialog_permission_title',
       desc: '',
       args: [permission_name],
     );
   }
 
-  /// `in phone settings,tap "{app_name}" and turn on {permission_name}`
+  /// `Find "{app_name}" in phone and open {permission_name}`
   String dialog_permission_content(Object app_name, Object permission_name) {
     return Intl.message(
-      'in phone settings,tap "$app_name" and turn on $permission_name',
+      'Find "$app_name" in phone and open $permission_name',
       name: 'dialog_permission_content',
       desc: '',
       args: [app_name, permission_name],
     );
   }
 
-  /// `photos`
+  /// `Album`
   String get permission_photos {
     return Intl.message(
-      'photos',
+      'Album',
       name: 'permission_photos',
       desc: '',
       args: [],
     );
   }
 
-  /// `storage`
+  /// `Storage`
   String get permission_storage {
     return Intl.message(
-      'storage',
+      'Storage',
       name: 'permission_storage',
       desc: '',
       args: [],
     );
   }
 
-  /// `camera`
+  /// `Camera`
   String get permission_camera {
     return Intl.message(
-      'camera',
+      'Camera',
       name: 'permission_camera',
       desc: '',
       args: [],
     );
   }
 
-  /// `loading...`
+  /// `Loading`
   String get loading {
     return Intl.message(
-      'loading...',
+      'Loading',
       name: 'loading',
       desc: '',
       args: [],
     );
   }
 
-  /// `Successfully saved!`
+  /// `Saved`
   String get successfully {
     return Intl.message(
-      'Successfully saved!',
+      'Saved',
       name: 'successfully',
       desc: '',
       args: [],
@@ -165,100 +165,100 @@ class S {
     );
   }
 
-  /// `Others`
+  /// `Other`
   String get others {
     return Intl.message(
-      'Others',
+      'Other',
       name: 'others',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please again to exit the applicaion`
+  /// `Please exit the app again`
   String get double_pop_tip {
     return Intl.message(
-      'Please again to exit the applicaion',
+      'Please exit the app again',
       name: 'double_pop_tip',
       desc: '',
       args: [],
     );
   }
 
-  /// `Restore purchase success`
+  /// `Purchase restored`
   String get restore_success {
     return Intl.message(
-      'Restore purchase success',
+      'Purchase restored',
       name: 'restore_success',
       desc: '',
       args: [],
     );
   }
 
-  /// `No new purchase is found`
+  /// `No new purchase found`
   String get restore_error {
     return Intl.message(
-      'No new purchase is found',
+      'No new purchase found',
       name: 'restore_error',
       desc: '',
       args: [],
     );
   }
 
-  /// `Can't connect to iTunes Store`
+  /// `Unable to connect to iTunes Store`
   String get connect_store_error_ios {
     return Intl.message(
-      'Can\'t connect to iTunes Store',
+      'Unable to connect to iTunes Store',
       name: 'connect_store_error_ios',
       desc: '',
       args: [],
     );
   }
 
-  /// `Can't connect to Google Play Store`
+  /// `Unable to connect to Google Play`
   String get connect_store_error_android {
     return Intl.message(
-      'Can\'t connect to Google Play Store',
+      'Unable to connect to Google Play',
       name: 'connect_store_error_android',
       desc: '',
       args: [],
     );
   }
 
-  /// `The query failed, please log in to the iTunes Store first.`
+  /// `Query failed. Please log in to iTunes Store.`
   String get query_store_error_ios {
     return Intl.message(
-      'The query failed, please log in to the iTunes Store first.',
+      'Query failed. Please log in to iTunes Store.',
       name: 'query_store_error_ios',
       desc: '',
       args: [],
     );
   }
 
-  /// `The query failed, please log in to the Google Play Store first.`
+  /// `Query failed. Please log in to Google Play.`
   String get query_store_error_android {
     return Intl.message(
-      'The query failed, please log in to the Google Play Store first.',
+      'Query failed. Please log in to Google Play.',
       name: 'query_store_error_android',
       desc: '',
       args: [],
     );
   }
 
-  /// `Already owned`
+  /// `Owned`
   String get already_owned {
     return Intl.message(
-      'Already owned',
+      'Owned',
       name: 'already_owned',
       desc: '',
       args: [],
     );
   }
 
-  /// `Network Unavailable`
+  /// `Network unavailable`
   String get network_error {
     return Intl.message(
-      'Network Unavailable',
+      'Network unavailable',
       name: 'network_error',
       desc: '',
       args: [],
@@ -275,30 +275,30 @@ class S {
     );
   }
 
-  /// `1 YEARS {price}`
+  /// `1 Year {price}`
   String vip_year(Object price) {
     return Intl.message(
-      '1 YEARS $price',
+      '1 Year $price',
       name: 'vip_year',
       desc: '',
       args: [price],
     );
   }
 
-  /// `3 days free, then 1 years {price}`
+  /// `3 days free, then 1 year {price}`
   String vip_year_desc(Object price) {
     return Intl.message(
-      '3 days free, then 1 years $price',
+      '3 days free, then 1 year $price',
       name: 'vip_year_desc',
       desc: '',
       args: [price],
     );
   }
 
-  /// `1 MONTH {price}`
+  /// `1 Month {price}`
   String vip_month(Object price) {
     return Intl.message(
-      '1 MONTH $price',
+      '1 Month $price',
       name: 'vip_month',
       desc: '',
       args: [price],
@@ -315,20 +315,20 @@ class S {
     );
   }
 
-  /// `1 WEEK {price}`
+  /// `1 Week {price}`
   String vip_week(Object price) {
     return Intl.message(
-      '1 WEEK $price',
+      '1 Week $price',
       name: 'vip_week',
       desc: '',
       args: [price],
     );
   }
 
-  /// `3 days free, then {price} per week`
+  /// `3 days free, then 1 week {price}`
   String vip_week_desc(Object price) {
     return Intl.message(
-      '3 days free, then $price per week',
+      '3 days free, then 1 week $price',
       name: 'vip_week_desc',
       desc: '',
       args: [price],
@@ -345,40 +345,40 @@ class S {
     );
   }
 
-  /// `You have become a VIP user.`
+  /// `You are a VIP`
   String get vip_user_tip {
     return Intl.message(
-      'You have become a VIP user.',
+      'You are a VIP',
       name: 'vip_user_tip',
       desc: '',
       args: [],
     );
   }
 
-  /// `Restore purchase`
+  /// `Restore Purchase`
   String get restore_purchase {
     return Intl.message(
-      'Restore purchase',
+      'Restore Purchase',
       name: 'restore_purchase',
       desc: '',
       args: [],
     );
   }
 
-  /// `* Subscribed user has unlimited access to the services. \n* Payment will be charged to iTunes Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the app store account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User's Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable.`
+  /// `* Subscribers gain unrestricted access. \n* After the purchase is confirmed, the payment will be credited to your iTunes account. \n*Subscription will automatically renew within 24 hours before expiration date. \n* You can manage and cancel subscription in your App Store settings. \n* You can manage your subscription and turn off auto-renewal in settings any time after purchase. \n*Any unused portion from free trial, if offered, is forfeited once the subscription begins.`
   String get shop_tip_ios {
     return Intl.message(
-      '* Subscribed user has unlimited access to the services. \n* Payment will be charged to iTunes Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the app store account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable.',
+      '* Subscribers gain unrestricted access. \n* After the purchase is confirmed, the payment will be credited to your iTunes account. \n*Subscription will automatically renew within 24 hours before expiration date. \n* You can manage and cancel subscription in your App Store settings. \n* You can manage your subscription and turn off auto-renewal in settings any time after purchase. \n*Any unused portion from free trial, if offered, is forfeited once the subscription begins.',
       name: 'shop_tip_ios',
       desc: '',
       args: [],
     );
   }
 
-  /// `* Subscribed user has unlimited access to the services. \n* Payment will be charged to Google Play Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the Google Play account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User's Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable.`
+  /// `* Subscribers gain unrestricted access. \n* After the purchase is confirmed, the payment will be credited to your Google Play account. \n*Subscription will automatically renew within 24 hours before expiration date. \n* You can manage and cancel subscription in your Google Play settings. \n* You can manage your subscription and turn off auto-renewal in settings any time after purchase. \n*Any unused portion from free trial, if offered, is forfeited once the subscription begins.`
   String get shop_tip_android {
     return Intl.message(
-      '* Subscribed user has unlimited access to the services. \n* Payment will be charged to Google Play Account at purchaseconfirmation. \n* Subscription automatically renews within 24-hours prior to theend of the current subscription period. \n* you can manage and cancel subscriptions at the Google Play account settings \n* Subscription may be managed and auto-renewal may be turnedoff by going to the User\'s Account Settings after purchased. \n* Any unused portion of a free trial period, if offered, will be forfeited when user purchases a subscription to that publication,where applicable.',
+      '* Subscribers gain unrestricted access. \n* After the purchase is confirmed, the payment will be credited to your Google Play account. \n*Subscription will automatically renew within 24 hours before expiration date. \n* You can manage and cancel subscription in your Google Play settings. \n* You can manage your subscription and turn off auto-renewal in settings any time after purchase. \n*Any unused portion from free trial, if offered, is forfeited once the subscription begins.',
       name: 'shop_tip_android',
       desc: '',
       args: [],
@@ -405,20 +405,20 @@ class S {
     );
   }
 
-  /// `3 days free, then {price}/year,you may\nunsubscribe at anytime.`
+  /// `3 days free, then {price}/year. You may \ncancel at any time.`
   String lock_tip(Object price) {
     return Intl.message(
-      '3 days free, then $price/year,you may\nunsubscribe at anytime.',
+      '3 days free, then $price/year. You may \ncancel at any time.',
       name: 'lock_tip',
       desc: '',
       args: [price],
     );
   }
 
-  /// `Ad is not available, please try again after checking the network`
+  /// `No ads available. Check connection and try again`
   String get no_ad_tip {
     return Intl.message(
-      'Ad is not available, please try again after checking the network',
+      'No ads available. Check connection and try again',
       name: 'no_ad_tip',
       desc: '',
       args: [],
@@ -435,140 +435,140 @@ class S {
     );
   }
 
-  /// `ad not ready`
+  /// `Ad not ready`
   String get ad_not_ready {
     return Intl.message(
-      'ad not ready',
+      'Ad not ready',
       name: 'ad_not_ready',
       desc: '',
       args: [],
     );
   }
 
-  /// `You are not currently eligible to unlock`
+  /// `You're not yet eligible to unlock this`
   String get no_lock_eligible {
     return Intl.message(
-      'You are not currently eligible to unlock',
+      'You\'re not yet eligible to unlock this',
       name: 'no_lock_eligible',
       desc: '',
       args: [],
     );
   }
 
-  /// `Remove Ads Discount`
+  /// `Remove ad`
   String get Remove_Ads_Discount {
     return Intl.message(
-      'Remove Ads Discount',
+      'Remove ad',
       name: 'Remove_Ads_Discount',
       desc: '',
       args: [],
     );
   }
 
-  /// `NEXT`
+  /// `Remove ad`
   String get next {
     return Intl.message(
-      'NEXT',
+      'Remove ad',
       name: 'next',
       desc: '',
       args: [],
     );
   }
 
-  /// `Success`
+  /// `Settings`
   String get Success {
     return Intl.message(
-      'Success',
+      'Settings',
       name: 'Success',
       desc: '',
       args: [],
     );
   }
 
-  /// `OK`
+  /// `Next`
   String get OK {
     return Intl.message(
-      'OK',
+      'Next',
       name: 'OK',
       desc: '',
       args: [],
     );
   }
 
-  /// `UPGRADE`
+  /// `Success`
   String get upgrade {
     return Intl.message(
-      'UPGRADE',
+      'Success',
       name: 'upgrade',
       desc: '',
       args: [],
     );
   }
 
-  /// `VIP`
+  /// `OK`
   String get vip {
     return Intl.message(
-      'VIP',
+      'OK',
       name: 'vip',
       desc: '',
       args: [],
     );
   }
 
-  /// `REMOVE ADS`
+  /// `Upgrade`
   String get remove_ads {
     return Intl.message(
-      'REMOVE ADS',
+      'Upgrade',
       name: 'remove_ads',
       desc: '',
       args: [],
     );
   }
 
-  /// `SET UP`
+  /// `VIP`
   String get setting_set_up {
     return Intl.message(
-      'SET UP',
+      'VIP',
       name: 'setting_set_up',
       desc: '',
       args: [],
     );
   }
 
-  /// `LEVEL {level}`
+  /// `Level {level}`
   String game_level(Object level) {
     return Intl.message(
-      'LEVEL $level',
+      'Level $level',
       name: 'game_level',
       desc: '',
       args: [level],
     );
   }
 
-  /// `CLEAR`
+  /// `Clear`
   String get game_clear {
     return Intl.message(
-      'CLEAR',
+      'Clear',
       name: 'game_clear',
       desc: '',
       args: [],
     );
   }
 
-  /// `HINT`
+  /// `Hint`
   String get game_hint {
     return Intl.message(
-      'HINT',
+      'Hint',
       name: 'game_hint',
       desc: '',
       args: [],
     );
   }
 
-  /// `You open world with brain-hole`
+  /// `Open the world with your mind`
   String get splash_bottom_text {
     return Intl.message(
-      'You open world with brain-hole',
+      'Open the world with your mind',
       name: 'splash_bottom_text',
       desc: '',
       args: [],
@@ -605,110 +605,110 @@ class S {
     );
   }
 
-  /// `Draw the missing (marked red) part to pass!`
+  /// `Draw missing parts (marked in red) to clear the level!`
   String get justDrawMissing {
     return Intl.message(
-      'Draw the missing (marked red) part to pass!',
+      'Draw missing parts (marked in red) to clear the level!',
       name: 'justDrawMissing',
       desc: '',
       args: [],
     );
   }
 
-  /// `INVITATION LETTER`
+  /// `Invitation`
   String get invitationLetter {
     return Intl.message(
-      'INVITATION LETTER',
+      'Invitation',
       name: 'invitationLetter',
       desc: '',
       args: [],
     );
   }
 
-  /// `if you like our app,please take a \nmoment to rate it.`
+  /// `If you like our app, \nplease take the time to rate it.`
   String get rating_dialog_text {
     return Intl.message(
-      'if you like our app,please take a \nmoment to rate it.',
+      'If you like our app, \nplease take the time to rate it.',
       name: 'rating_dialog_text',
       desc: '',
       args: [],
     );
   }
 
-  /// `GO NOW`
+  /// `Go Now`
   String get ratingGoNow {
     return Intl.message(
-      'GO NOW',
+      'Go Now',
       name: 'ratingGoNow',
       desc: '',
       args: [],
     );
   }
 
-  /// `All passed`
+  /// `Pass All`
   String get passAll {
     return Intl.message(
-      'All passed',
+      'Pass All',
       name: 'passAll',
       desc: '',
       args: [],
     );
   }
 
-  /// `“More exciting is being\n developed, so stay tuned”`
+  /// `"More exciting features \ncoming soon!"`
   String get game_complete_stay_tuned {
     return Intl.message(
-      '“More exciting is being\n developed, so stay tuned”',
+      '"More exciting features \ncoming soon!"',
       name: 'game_complete_stay_tuned',
       desc: '',
       args: [],
     );
   }
 
-  /// `BACK HOME`
+  /// `Back to Home`
   String get backHome {
     return Intl.message(
-      'BACK HOME',
+      'Back to Home',
       name: 'backHome',
       desc: '',
       args: [],
     );
   }
 
-  /// `START AGAIN`
+  /// `Restart`
   String get startAgain {
     return Intl.message(
-      'START AGAIN',
+      'Restart',
       name: 'startAgain',
       desc: '',
       args: [],
     );
   }
 
-  /// `no more tips!`
+  /// `No more tips`
   String get noMoreTips {
     return Intl.message(
-      'no more tips!',
+      'No more tips',
       name: 'noMoreTips',
       desc: '',
       args: [],
     );
   }
 
-  /// `STORE`
+  /// `Store`
   String get store {
     return Intl.message(
-      'STORE',
+      'Store',
       name: 'store',
       desc: '',
       args: [],
     );
   }
 
-  /// `BUY`
+  /// `Buy`
   String get buy {
     return Intl.message(
-      'BUY',
+      'Buy',
       name: 'buy',
       desc: '',
       args: [],
@@ -735,10 +735,10 @@ class S {
     );
   }
 
-  /// `Wrong answer!`
+  /// `Incorrect!`
   String get wrongAnswer {
     return Intl.message(
-      'Wrong answer!',
+      'Incorrect!',
       name: 'wrongAnswer',
       desc: '',
       args: [],
@@ -755,10 +755,10 @@ class S {
     );
   }
 
-  /// `It takes {count} props to skip\nthe level`
+  /// `{count} items required to skip this level`
   String Takes1PropsToSkipLevel(Object count) {
     return Intl.message(
-      'It takes $count props to skip\nthe level',
+      '$count items required to skip this level',
       name: 'Takes1PropsToSkipLevel',
       desc: '',
       args: [count],
@@ -775,320 +775,320 @@ class S {
     );
   }
 
-  /// `I CAN!`
+  /// `I can!`
   String get iCan {
     return Intl.message(
-      'I CAN!',
+      'I can!',
       name: 'iCan',
       desc: '',
       args: [],
     );
   }
 
-  /// `GO`
+  /// `Go`
   String get go {
     return Intl.message(
-      'GO',
+      'Go',
       name: 'go',
       desc: '',
       args: [],
     );
   }
 
-  /// `PROMPT`
+  /// `Hint`
   String get prompt {
     return Intl.message(
-      'PROMPT',
+      'Hint',
       name: 'prompt',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please wait...`
+  /// `Loading...`
   String get pleaseWait {
     return Intl.message(
-      'Please wait...',
+      'Loading...',
       name: 'pleaseWait',
       desc: '',
       args: [],
     );
   }
 
-  /// `Go Play`
+  /// `Play`
   String get goPlay {
     return Intl.message(
-      'Go Play',
+      'Play',
       name: 'goPlay',
       desc: '',
       args: [],
     );
   }
 
-  /// `Return`
+  /// `Back`
   String get reward_dialog_return {
     return Intl.message(
-      'Return',
+      'Back',
       name: 'reward_dialog_return',
       desc: '',
       args: [],
     );
   }
 
-  /// `BINGO!`
+  /// `Bingo!`
   String get bingo {
     return Intl.message(
-      'BINGO!',
+      'Bingo!',
       name: 'bingo',
       desc: '',
       args: [],
     );
   }
 
-  /// `Under development…`
+  /// `Under development...`
   String get underDevelopment {
     return Intl.message(
-      'Under development…',
+      'Under development...',
       name: 'underDevelopment',
       desc: '',
       args: [],
     );
   }
 
-  /// `Sign in`
+  /// `Sign In`
   String get signIn {
     return Intl.message(
-      'Sign in',
+      'Sign In',
       name: 'signIn',
       desc: '',
       args: [],
     );
   }
 
-  /// `{index} DAY`
+  /// `Day {index}`
   String signInIndexDay(Object index) {
     return Intl.message(
-      '$index DAY',
+      'Day $index',
       name: 'signInIndexDay',
       desc: '',
       args: [index],
     );
   }
 
-  /// `open`
+  /// `Open`
   String get open {
     return Intl.message(
-      'open',
+      'Open',
       name: 'open',
       desc: '',
       args: [],
     );
   }
 
-  /// `Which of the following functions do you want?`
+  /// `Which of the following features do you want?`
   String get whichOfTheFollowingFunctionsDoYouWant {
     return Intl.message(
-      'Which of the following functions do you want?',
+      'Which of the following features do you want?',
       name: 'whichOfTheFollowingFunctionsDoYouWant',
       desc: '',
       args: [],
     );
   }
 
-  /// `Multiplayer mode`
+  /// `Multiplayer Mode`
   String get multiplayerMode {
     return Intl.message(
-      'Multiplayer mode',
+      'Multiplayer Mode',
       name: 'multiplayerMode',
       desc: '',
       args: [],
     );
   }
 
-  /// `Story mode`
+  /// `Story Mode`
   String get storyMode {
     return Intl.message(
-      'Story mode',
+      'Story Mode',
       name: 'storyMode',
       desc: '',
       args: [],
     );
   }
 
-  /// `Need both`
+  /// `Both`
   String get needBoth {
     return Intl.message(
-      'Need both',
+      'Both',
       name: 'needBoth',
       desc: '',
       args: [],
     );
   }
 
-  /// `I have passed, can you pass?`
+  /// `I cleared the level. Can you?`
   String get iHavePassedTheLevelSeeWhoIsSmarter {
     return Intl.message(
-      'I have passed, can you pass?',
+      'I cleared the level. Can you?',
       name: 'iHavePassedTheLevelSeeWhoIsSmarter',
       desc: '',
       args: [],
     );
   }
 
-  /// `draw`
+  /// `Draw`
   String get draw {
     return Intl.message(
-      'draw',
+      'Draw',
       name: 'draw',
       desc: '',
       args: [],
     );
   }
 
-  /// `receive`
+  /// `Claim`
   String get receive {
     return Intl.message(
-      'receive',
+      'Claim',
       name: 'receive',
       desc: '',
       args: [],
     );
   }
 
-  /// `The answer is wrong, I guess it is `
+  /// `Incorrect. My guess is `
   String get titleGuessIs {
     return Intl.message(
-      'The answer is wrong, I guess it is ',
+      'Incorrect. My guess is ',
       name: 'titleGuessIs',
       desc: '',
       args: [],
     );
   }
 
-  /// `You beat {label} of users!`
+  /// `You beat a {label} user!`
   String youBeatLabelOfPeople(Object label) {
     return Intl.message(
-      'You beat $label of users!',
+      'You beat a $label user!',
       name: 'youBeatLabelOfPeople',
       desc: '',
       args: [label],
     );
   }
 
-  /// `Draw `
+  /// `Draw`
   String get drawIt {
     return Intl.message(
-      'Draw ',
+      'Draw',
       name: 'drawIt',
       desc: '',
       args: [],
     );
   }
 
-  /// `Missing `
+  /// `Missing`
   String get deficiency {
     return Intl.message(
-      'Missing ',
+      'Missing',
       name: 'deficiency',
       desc: '',
       args: [],
     );
   }
 
-  /// `Partial can pass`
+  /// `Parts to clear level`
   String get canPassABarrier {
     return Intl.message(
-      'Partial can pass',
+      'Parts to clear level',
       name: 'canPassABarrier',
       desc: '',
       args: [],
     );
   }
 
-  /// `Maybe a little bit`
+  /// `Just a bit more`
   String get PoorLittle {
     return Intl.message(
-      'Maybe a little bit',
+      'Just a bit more',
       name: 'PoorLittle',
       desc: '',
       args: [],
     );
   }
 
-  /// `May be close`
+  /// `Almost there`
   String get almostRight {
     return Intl.message(
-      'May be close',
+      'Almost there',
       name: 'almostRight',
       desc: '',
       args: [],
     );
   }
 
-  /// `Maybe you are getting further and further away from the answer`
+  /// `Getting closer to the answer`
   String get furtherAwayFromTheAnswer {
     return Intl.message(
-      'Maybe you are getting further and further away from the answer',
+      'Getting closer to the answer',
       name: 'furtherAwayFromTheAnswer',
       desc: '',
       args: [],
     );
   }
 
-  /// `May be wrong`
+  /// `Probably wrong`
   String get HowIsThatPossible {
     return Intl.message(
-      'May be wrong',
+      'Probably wrong',
       name: 'HowIsThatPossible',
       desc: '',
       args: [],
     );
   }
 
-  /// `Let them together`
+  /// `Put them together`
   String get letThemTogether {
     return Intl.message(
-      'Let them together',
+      'Put them together',
       name: 'letThemTogether',
       desc: '',
       args: [],
     );
   }
 
-  /// `Draw the suspect`
+  /// `Draw suspect`
   String get drawTheSuspect {
     return Intl.message(
-      'Draw the suspect',
+      'Draw suspect',
       name: 'drawTheSuspect',
       desc: '',
       args: [],
     );
   }
 
-  /// `Help people tattoo`
+  /// `Tattoo people`
   String get helpPeopleTattoo {
     return Intl.message(
-      'Help people tattoo',
+      'Tattoo people',
       name: 'helpPeopleTattoo',
       desc: '',
       args: [],
     );
   }
 
-  /// `Vibration`
+  /// `Vibrate`
   String get setting_vibration {
     return Intl.message(
-      'Vibration',
+      'Vibrate',
       name: 'setting_vibration',
       desc: '',
       args: [],
     );
   }
 
-  /// `Thank you for your choice, we have received your suggestion`
+  /// `Thank you for your suggestions`
   String get thanksAdvice {
     return Intl.message(
-      'Thank you for your choice, we have received your suggestion',
+      'Thank you for your suggestions',
       name: 'thanksAdvice',
       desc: '',
       args: [],
@@ -1105,30 +1105,30 @@ class S {
     );
   }
 
-  /// `Answer restricted area`
+  /// `Area limit`
   String get area_limit {
     return Intl.message(
-      'Answer restricted area',
+      'Area limit',
       name: 'area_limit',
       desc: '',
       args: [],
     );
   }
 
-  /// `The answer does not limit the area`
+  /// `No area limit`
   String get area_not_limit {
     return Intl.message(
-      'The answer does not limit the area',
+      'No area limit',
       name: 'area_not_limit',
       desc: '',
       args: [],
     );
   }
 
-  /// `Main line`
+  /// `Main`
   String get mainLine {
     return Intl.message(
-      'Main line',
+      'Main',
       name: 'mainLine',
       desc: '',
       args: [],
@@ -1145,70 +1145,70 @@ class S {
     );
   }
 
-  /// `level`
+  /// `Level`
   String get level {
     return Intl.message(
-      'level',
+      'Level',
       name: 'level',
       desc: '',
       args: [],
     );
   }
 
-  /// `story`
+  /// `Story`
   String get story {
     return Intl.message(
-      'story',
+      'Story',
       name: 'story',
       desc: '',
       args: [],
     );
   }
 
-  /// `To be continued…`
+  /// `To be continued...`
   String get toBeContinued {
     return Intl.message(
-      'To be continued…',
+      'To be continued...',
       name: 'toBeContinued',
       desc: '',
       args: [],
     );
   }
 
-  /// `we need to do a sequel?`
+  /// `Would you like us to do more stories?`
   String get doYouLikeStoriesLikeThisWeNeedToDo {
     return Intl.message(
-      'we need to do a sequel?',
+      'Would you like us to do more stories?',
       name: 'doYouLikeStoriesLikeThisWeNeedToDo',
       desc: '',
       args: [],
     );
   }
 
-  /// `Very necessary`
+  /// `Very much`
   String get veryNecessary {
     return Intl.message(
-      'Very necessary',
+      'Very much',
       name: 'veryNecessary',
       desc: '',
       args: [],
     );
   }
 
-  /// `Need`
+  /// `Yes`
   String get need {
     return Intl.message(
-      'Need',
+      'Yes',
       name: 'need',
       desc: '',
       args: [],
     );
   }
 
-  /// `Neither`
+  /// `No`
   String get neither {
     return Intl.message(
-      'Neither',
+      'No',
       name: 'neither',
       desc: '',
       args: [],
@@ -1225,10 +1225,10 @@ class S {
     );
   }
 
-  /// `Whether to open the story mode?`
+  /// `Enable Story Mode?`
   String get whetherToOpenTheStoryMode {
     return Intl.message(
-      'Whether to open the story mode?',
+      'Enable Story Mode?',
       name: 'whetherToOpenTheStoryMode',
       desc: '',
       args: [],
@@ -1255,40 +1255,40 @@ class S {
     );
   }
 
-  /// `Continue game`
+  /// `Continue`
   String get continueToPlay {
     return Intl.message(
-      'Continue game',
+      'Continue',
       name: 'continueToPlay',
       desc: '',
       args: [],
     );
   }
 
-  /// `Exit game`
+  /// `Quit`
   String get exitGame {
     return Intl.message(
-      'Exit game',
+      'Quit',
       name: 'exitGame',
       desc: '',
       args: [],
     );
   }
 
-  /// `Cartoons`
+  /// `Animation`
   String get cartoon {
     return Intl.message(
-      'Cartoons',
+      'Animation',
       name: 'cartoon',
       desc: '',
       args: [],
     );
   }
 
-  /// `Sometimes I'm right and sometimes I'm wrong`
+  /// `Sometime I right, sometime I'm wrong`
   String get sometimesImRightAndSometimesImWrong {
     return Intl.message(
-      'Sometimes I\'m right and sometimes I\'m wrong',
+      'Sometime I right, sometime I\'m wrong',
       name: 'sometimesImRightAndSometimesImWrong',
       desc: '',
       args: [],
@@ -1305,60 +1305,60 @@ class S {
     );
   }
 
-  /// `next`
+  /// `Next`
   String get next_2 {
     return Intl.message(
-      'next',
+      'Next',
       name: 'next_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `done`
+  /// `Done`
   String get done {
     return Intl.message(
-      'done',
+      'Done',
       name: 'done',
       desc: '',
       args: [],
     );
   }
 
-  /// `arrest`
+  /// `Arrest`
   String get arrest {
     return Intl.message(
-      'arrest',
+      'Arrest',
       name: 'arrest',
       desc: '',
       args: [],
     );
   }
 
-  /// `GUILTY`
+  /// `Guilty`
   String get guilty {
     return Intl.message(
-      'GUILTY',
+      'Guilty',
       name: 'guilty',
       desc: '',
       args: [],
     );
   }
 
-  /// `Got the wrong man!`
+  /// `Got the wrong guy!`
   String get got_the_wrong_man {
     return Intl.message(
-      'Got the wrong man!',
+      'Got the wrong guy!',
       name: 'got_the_wrong_man',
       desc: '',
       args: [],
     );
   }
 
-  /// `TRY AGAIN`
+  /// `Try again`
   String get try_again {
     return Intl.message(
-      'TRY AGAIN',
+      'Try again',
       name: 'try_again',
       desc: '',
       args: [],
@@ -1375,10 +1375,10 @@ class S {
     );
   }
 
-  /// `Next case`
+  /// `Next Case`
   String get next_case {
     return Intl.message(
-      'Next case',
+      'Next Case',
       name: 'next_case',
       desc: '',
       args: [],
@@ -1395,50 +1395,50 @@ class S {
     );
   }
 
-  /// `Detective`
+  /// `Great Detective`
   String get detective {
     return Intl.message(
-      'Detective',
+      'Great Detective',
       name: 'detective',
       desc: '',
       args: [],
     );
   }
 
-  /// `TASK`
+  /// `Case`
   String get task {
     return Intl.message(
-      'TASK',
+      'Case',
       name: 'task',
       desc: '',
       args: [],
     );
   }
 
-  /// `NO TASK`
+  /// `No case`
   String get no_task {
     return Intl.message(
-      'NO TASK',
+      'No case',
       name: 'no_task',
       desc: '',
       args: [],
     );
   }
 
-  /// `More exciting is being developed, so stay tuned`
+  /// `"More exciting features coming soon!"`
   String get no_task_desc {
     return Intl.message(
-      'More exciting is being developed, so stay tuned',
+      '"More exciting features coming soon!"',
       name: 'no_task_desc',
       desc: '',
       args: [],
     );
   }
 
-  /// `Who did it?`
+  /// `Whodunit?`
   String get who_did_it {
     return Intl.message(
-      'Who did it?',
+      'Whodunit?',
       name: 'who_did_it',
       desc: '',
       args: [],
@@ -1455,20 +1455,20 @@ class S {
     );
   }
 
-  /// `He is wearing a striped T-shirt (a striped T-shirt is drawn below)`
+  /// `He's in a striped T-shirt (draw a striped T-shirt below)`
   String get detective_desc_1_1 {
     return Intl.message(
-      'He is wearing a striped T-shirt (a striped T-shirt is drawn below)',
+      'He\'s in a striped T-shirt (draw a striped T-shirt below)',
       name: 'detective_desc_1_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `He still wears blue glasses! (Draw glasses below)`
+  /// `He also wears blue eyeglasses! (draw eyeglasses below)`
   String get detective_desc_1_2 {
     return Intl.message(
-      'He still wears blue glasses! (Draw glasses below)',
+      'He also wears blue eyeglasses! (draw eyeglasses below)',
       name: 'detective_desc_1_2',
       desc: '',
       args: [],
@@ -1485,90 +1485,90 @@ class S {
     );
   }
 
-  /// `He looks very tall`
+  /// `He looked tall`
   String get detective_desc_2_1 {
     return Intl.message(
-      'He looks very tall',
+      'He looked tall',
       name: 'detective_desc_2_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `And a moxi dry blonde hair`
+  /// `And has a blond Mohawk`
   String get detective_desc_2_2 {
     return Intl.message(
-      'And a moxi dry blonde hair',
+      'And has a blond Mohawk',
       name: 'detective_desc_2_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wearing a black jacket`
+  /// `Wears black jacket`
   String get detective_desc_2_3 {
     return Intl.message(
-      'Wearing a black jacket',
+      'Wears black jacket',
       name: 'detective_desc_2_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Antique Liar`
+  /// `Antique Scammer`
   String get detective_title_3 {
     return Intl.message(
-      'Antique Liar',
+      'Antique Scammer',
       name: 'detective_title_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `That person has very dark skin`
+  /// `Has very dark skin`
   String get detective_desc_3_1 {
     return Intl.message(
-      'That person has very dark skin',
+      'Has very dark skin',
       name: 'detective_desc_3_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `That man is still wearing a brown hat`
+  /// `Wears a brown hat`
   String get detective_desc_3_2 {
     return Intl.message(
-      'That man is still wearing a brown hat',
+      'Wears a brown hat',
       name: 'detective_desc_3_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Cruel Pretender`
+  /// `Mean Impersonator`
   String get detective_title_4 {
     return Intl.message(
-      'Cruel Pretender',
+      'Mean Impersonator',
       name: 'detective_title_4',
       desc: '',
       args: [],
     );
   }
 
-  /// `The pretender wore a bow tie`
+  /// `The pretender wore a neck tie`
   String get detective_desc_4_1 {
     return Intl.message(
-      'The pretender wore a bow tie',
+      'The pretender wore a neck tie',
       name: 'detective_desc_4_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wearing brown leather shoes`
+  /// `Wears brown shoes`
   String get detective_desc_4_2 {
     return Intl.message(
-      'Wearing brown leather shoes',
+      'Wears brown shoes',
       name: 'detective_desc_4_2',
       desc: '',
       args: [],
@@ -1585,10 +1585,10 @@ class S {
     );
   }
 
-  /// `Sexy Scammer`
+  /// `Sexy Con Woman`
   String get detective_title_5 {
     return Intl.message(
-      'Sexy Scammer',
+      'Sexy Con Woman',
       name: 'detective_title_5',
       desc: '',
       args: [],
@@ -1605,60 +1605,60 @@ class S {
     );
   }
 
-  /// `She still wears yellow glasses`
+  /// `She wears yellow eyeglasses`
   String get detective_desc_5_2 {
     return Intl.message(
-      'She still wears yellow glasses',
+      'She wears yellow eyeglasses',
       name: 'detective_desc_5_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wearing a short black skirt`
+  /// `In a little black dress`
   String get detective_desc_5_3 {
     return Intl.message(
-      'Wearing a short black skirt',
+      'In a little black dress',
       name: 'detective_desc_5_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Toy thief case`
+  /// `Toy Robber`
   String get detective_title_6 {
     return Intl.message(
-      'Toy thief case',
+      'Toy Robber',
       name: 'detective_title_6',
       desc: '',
       args: [],
     );
   }
 
-  /// `Robbers are wearing striped clothes`
+  /// `The robber is in a striped outfit`
   String get detective_desc_6_1 {
     return Intl.message(
-      'Robbers are wearing striped clothes',
+      'The robber is in a striped outfit',
       name: 'detective_desc_6_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Robbers are wearing scarves`
+  /// `The robber has a scarf`
   String get detective_desc_6_2 {
     return Intl.message(
-      'Robbers are wearing scarves',
+      'The robber has a scarf',
       name: 'detective_desc_6_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `I am shorter`
+  /// `Short in height`
   String get detective_desc_6_3 {
     return Intl.message(
-      'I am shorter',
+      'Short in height',
       name: 'detective_desc_6_3',
       desc: '',
       args: [],
@@ -1675,30 +1675,30 @@ class S {
     );
   }
 
-  /// `The robber swims across the river`
+  /// `The bandit swam across the river`
   String get detective_desc_7_1 {
     return Intl.message(
-      'The robber swims across the river',
+      'The bandit swam across the river',
       name: 'detective_desc_7_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `The robber is wearing a brown coat`
+  /// `The bandit is in a brown coat`
   String get detective_desc_7_2 {
     return Intl.message(
-      'The robber is wearing a brown coat',
+      'The bandit is in a brown coat',
       name: 'detective_desc_7_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `And with a long eight-character Hu`
+  /// `Has a long pair of mustaches`
   String get detective_desc_7_3 {
     return Intl.message(
-      'And with a long eight-character Hu',
+      'Has a long pair of mustaches',
       name: 'detective_desc_7_3',
       desc: '',
       args: [],
@@ -1715,460 +1715,460 @@ class S {
     );
   }
 
-  /// `I think that person may be wearing a blue or green shirt`
+  /// `I believe the suspect wears a blue or green top`
   String get detective_desc_8_1 {
     return Intl.message(
-      'I think that person may be wearing a blue or green shirt',
+      'I believe the suspect wears a blue or green top',
       name: 'detective_desc_8_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Freckles on the face`
+  /// `Has freckles`
   String get detective_desc_8_2 {
     return Intl.message(
-      'Freckles on the face',
+      'Has freckles',
       name: 'detective_desc_8_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wearing a pair of glasses`
+  /// `Wears a pair of glasses`
   String get detective_desc_8_3 {
     return Intl.message(
-      'Wearing a pair of glasses',
+      'Wears a pair of glasses',
       name: 'detective_desc_8_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Virtuous villain`
+  /// `Dirty Scoundrel`
   String get detective_title_9 {
     return Intl.message(
-      'Virtuous villain',
+      'Dirty Scoundrel',
       name: 'detective_title_9',
       desc: '',
       args: [],
     );
   }
 
-  /// `The villain covered his neck`
+  /// `The scoundrel covered his neck`
   String get detective_desc_9_1 {
     return Intl.message(
-      'The villain covered his neck',
+      'The scoundrel covered his neck',
       name: 'detective_desc_9_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `The skin is black`
+  /// `Black-skinned`
   String get detective_desc_9_2 {
     return Intl.message(
-      'The skin is black',
+      'Black-skinned',
       name: 'detective_desc_9_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `There seems to be something in the ears`
+  /// `Ears are plugged with something`
   String get detective_desc_9_3 {
     return Intl.message(
-      'There seems to be something in the ears',
+      'Ears are plugged with something',
       name: 'detective_desc_9_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Shrunken Corpse`
+  /// `Shriveled Corpse`
   String get detective_title_10 {
     return Intl.message(
-      'Shrunken Corpse',
+      'Shriveled Corpse',
       name: 'detective_title_10',
       desc: '',
       args: [],
     );
   }
 
-  /// `That person is wearing black clothes`
+  /// `In black costume`
   String get detective_desc_10_1 {
     return Intl.message(
-      'That person is wearing black clothes',
+      'In black costume',
       name: 'detective_desc_10_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `A short hair`
+  /// `Short hair`
   String get detective_desc_10_2 {
     return Intl.message(
-      'A short hair',
+      'Short hair',
       name: 'detective_desc_10_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Teeth are very special`
+  /// `Unique teeth`
   String get detective_desc_10_3 {
     return Intl.message(
-      'Teeth are very special',
+      'Unique teeth',
       name: 'detective_desc_10_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Cruel passerby`
+  /// `Mean Passerby`
   String get detective_title_11 {
     return Intl.message(
-      'Cruel passerby',
+      'Mean Passerby',
       name: 'detective_title_11',
       desc: '',
       args: [],
     );
   }
 
-  /// `The man is wearing a western hat`
+  /// `Wears a western hat`
   String get detective_desc_11_1 {
     return Intl.message(
-      'The man is wearing a western hat',
+      'Wears a western hat',
       name: 'detective_desc_11_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wearing blue clothes`
+  /// `In a blue outfit`
   String get detective_desc_11_2 {
     return Intl.message(
-      'Wearing blue clothes',
+      'In a blue outfit',
       name: 'detective_desc_11_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wear a yellow scarf`
+  /// `Has a yellow scarf`
   String get detective_desc_11_3 {
     return Intl.message(
-      'Wear a yellow scarf',
+      'Has a yellow scarf',
       name: 'detective_desc_11_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Bank Shootout`
+  /// `Armed Bank Robbery`
   String get detective_title_12 {
     return Intl.message(
-      'Bank Shootout',
+      'Armed Bank Robbery',
       name: 'detective_title_12',
       desc: '',
       args: [],
     );
   }
 
-  /// `The criminal has a goatee`
+  /// `The suspect has a goatee`
   String get detective_desc_12_1 {
     return Intl.message(
-      'The criminal has a goatee',
+      'The suspect has a goatee',
       name: 'detective_desc_12_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wear a brown jacket`
+  /// `Wears brown jacket`
   String get detective_desc_12_2 {
     return Intl.message(
-      'Wear a brown jacket',
+      'Wears brown jacket',
       name: 'detective_desc_12_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `It looks very gentle`
+  /// `Looks very gentle`
   String get detective_desc_12_3 {
     return Intl.message(
-      'It looks very gentle',
+      'Looks very gentle',
       name: 'detective_desc_12_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Charming Gangster`
+  /// `Hot Crook`
   String get detective_title_13 {
     return Intl.message(
-      'Charming Gangster',
+      'Hot Crook',
       name: 'detective_title_13',
       desc: '',
       args: [],
     );
   }
 
-  /// `The gangster has long hair tied up`
+  /// `The crook has long hair`
   String get detective_desc_13_1 {
     return Intl.message(
-      'The gangster has long hair tied up',
+      'The crook has long hair',
       name: 'detective_desc_13_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wear a beautiful short skirt`
+  /// `Wears a pretty short skirt`
   String get detective_desc_13_2 {
     return Intl.message(
-      'Wear a beautiful short skirt',
+      'Wears a pretty short skirt',
       name: 'detective_desc_13_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wearing high heels`
+  /// `In very high heels`
   String get detective_desc_13_3 {
     return Intl.message(
-      'Wearing high heels',
+      'In very high heels',
       name: 'detective_desc_13_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Movie Theater Fight`
+  /// `Cinema Assault`
   String get detective_title_14 {
     return Intl.message(
-      'Movie Theater Fight',
+      'Cinema Assault',
       name: 'detective_title_14',
       desc: '',
       args: [],
     );
   }
 
-  /// `The attacker is wearing a casual hat`
+  /// `The attacker wears a cap`
   String get detective_desc_14_1 {
     return Intl.message(
-      'The attacker is wearing a casual hat',
+      'The attacker wears a cap',
       name: 'detective_desc_14_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Looks fierce`
+  /// `Has a very mean look`
   String get detective_desc_14_2 {
     return Intl.message(
-      'Looks fierce',
+      'Has a very mean look',
       name: 'detective_desc_14_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `A green suit`
+  /// `Dressed in green from head to toe`
   String get detective_desc_14_3 {
     return Intl.message(
-      'A green suit',
+      'Dressed in green from head to toe',
       name: 'detective_desc_14_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Cunning clerk`
+  /// `Devious Store Clerk`
   String get detective_title_15 {
     return Intl.message(
-      'Cunning clerk',
+      'Devious Store Clerk',
       name: 'detective_title_15',
       desc: '',
       args: [],
     );
   }
 
-  /// `The criminal is wearing a green dress`
+  /// `The suspect wears green costume`
   String get detective_desc_15_1 {
     return Intl.message(
-      'The criminal is wearing a green dress',
+      'The suspect wears green costume',
       name: 'detective_desc_15_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Can't see the criminal's face`
+  /// `Cannot make out the suspect's face`
   String get detective_desc_15_2 {
     return Intl.message(
-      'Can\'t see the criminal\'s face',
+      'Cannot make out the suspect\'s face',
       name: 'detective_desc_15_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wearing square glasses`
+  /// `Wears square eyeglasses`
   String get detective_desc_15_3 {
     return Intl.message(
-      'Wearing square glasses',
+      'Wears square eyeglasses',
       name: 'detective_desc_15_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Stolen Silk Scarf`
+  /// `Stolen Silk Scar`
   String get detective_title_16 {
     return Intl.message(
-      'Stolen Silk Scarf',
+      'Stolen Silk Scar',
       name: 'detective_title_16',
       desc: '',
       args: [],
     );
   }
 
-  /// `The robber is wearing a silk scarf`
+  /// `The robber wears a silk scarf`
   String get detective_desc_16_1 {
     return Intl.message(
-      'The robber is wearing a silk scarf',
+      'The robber wears a silk scarf',
       name: 'detective_desc_16_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wearing red clothes`
+  /// `In a red outfit`
   String get detective_desc_16_2 {
     return Intl.message(
-      'Wearing red clothes',
+      'In a red outfit',
       name: 'detective_desc_16_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Cruel Neighbor`
+  /// `Mean Neighbor`
   String get detective_title_17 {
     return Intl.message(
-      'Cruel Neighbor',
+      'Mean Neighbor',
       name: 'detective_title_17',
       desc: '',
       args: [],
     );
   }
 
-  /// `That person is wearing summer dress with suspenders`
+  /// `Wears a suspender dress`
   String get detective_desc_17_1 {
     return Intl.message(
-      'That person is wearing summer dress with suspenders',
+      'Wears a suspender dress',
       name: 'detective_desc_17_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Smile leaking from the corner of the mouth`
+  /// `Has a smile`
   String get detective_desc_17_2 {
     return Intl.message(
-      'Smile leaking from the corner of the mouth',
+      'Has a smile',
       name: 'detective_desc_17_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wearing a beautiful bow hat`
+  /// `Wears a pretty hat with bowtie`
   String get detective_desc_17_3 {
     return Intl.message(
-      'Wearing a beautiful bow hat',
+      'Wears a pretty hat with bowtie',
       name: 'detective_desc_17_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Bomb Lovers`
+  /// `Crazy Bomber`
   String get detective_title_18 {
     return Intl.message(
-      'Bomb Lovers',
+      'Crazy Bomber',
       name: 'detective_title_18',
       desc: '',
       args: [],
     );
   }
 
-  /// `That madman is wearing a striped shirt`
+  /// `The lunatic wears a striped top`
   String get detective_desc_18_1 {
     return Intl.message(
-      'That madman is wearing a striped shirt',
+      'The lunatic wears a striped top',
       name: 'detective_desc_18_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wearing a mask`
+  /// `Has a facial mask`
   String get detective_desc_18_2 {
     return Intl.message(
-      'Wearing a mask',
+      'Has a facial mask',
       name: 'detective_desc_18_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `A thick explosive head`
+  /// `Has a big, dense Afro`
   String get detective_desc_18_3 {
     return Intl.message(
-      'A thick explosive head',
+      'Has a big, dense Afro',
       name: 'detective_desc_18_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Nervous Criminal`
+  /// `Nervous Suspect`
   String get detective_title_19 {
     return Intl.message(
-      'Nervous Criminal',
+      'Nervous Suspect',
       name: 'detective_title_19',
       desc: '',
       args: [],
     );
   }
 
-  /// `The criminal does not look very happy`
+  /// `The suspect doesn't look happy`
   String get detective_desc_19_1 {
     return Intl.message(
-      'The criminal does not look very happy',
+      'The suspect doesn\'t look happy',
       name: 'detective_desc_19_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Distribution in one head`
+  /// `Hair parted in the middle`
   String get detective_desc_19_2 {
     return Intl.message(
-      'Distribution in one head',
+      'Hair parted in the middle',
       name: 'detective_desc_19_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wear a lightweight sweater`
+  /// `Wears a cozy sweater`
   String get detective_desc_19_3 {
     return Intl.message(
-      'Wear a lightweight sweater',
+      'Wears a cozy sweater',
       name: 'detective_desc_19_3',
       desc: '',
       args: [],
@@ -2185,50 +2185,50 @@ class S {
     );
   }
 
-  /// `The murderer is wearing a gray or green sweater`
+  /// `The killer wears a brown or green sweater`
   String get detective_desc_20_1 {
     return Intl.message(
-      'The murderer is wearing a gray or green sweater',
+      'The killer wears a brown or green sweater',
       name: 'detective_desc_20_1',
       desc: '',
       args: [],
     );
   }
 
-  /// `He has a lot of hair`
+  /// `He is very hairy`
   String get detective_desc_20_2 {
     return Intl.message(
-      'He has a lot of hair',
+      'He is very hairy',
       name: 'detective_desc_20_2',
       desc: '',
       args: [],
     );
   }
 
-  /// `The skin is very dark and dark`
+  /// `Skin is very, very dark`
   String get detective_desc_20_3 {
     return Intl.message(
-      'The skin is very dark and dark',
+      'Skin is very, very dark',
       name: 'detective_desc_20_3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please unlock the last item first`
+  /// `Must unlock previous item`
   String get pleaseUnlockThePreviousItemFirst {
     return Intl.message(
-      'Please unlock the last item first',
+      'Must unlock previous item',
       name: 'pleaseUnlockThePreviousItemFirst',
       desc: '',
       args: [],
     );
   }
 
-  /// `Equipment`
+  /// `Equip`
   String get equipment {
     return Intl.message(
-      'Equipment',
+      'Equip',
       name: 'equipment',
       desc: '',
       args: [],
@@ -2265,150 +2265,150 @@ class S {
     );
   }
 
-  /// `Every time you pass a level, you will get 5 golds`
+  /// `Get 5 coins for every level cleared`
   String get everyTimeYouPassALevelYouWillGet5 {
     return Intl.message(
-      'Every time you pass a level, you will get 5 golds',
+      'Get 5 coins for every level cleared',
       name: 'everyTimeYouPassALevelYouWillGet5',
       desc: '',
       args: [],
     );
   }
 
-  /// `close`
+  /// `Close`
   String get close {
     return Intl.message(
-      'close',
+      'Close',
       name: 'close',
       desc: '',
       args: [],
     );
   }
 
-  /// `CAN'T WEAR`
+  /// `Cannot wear`
   String get cant_wear {
     return Intl.message(
-      'CAN\'T WEAR',
+      'Cannot wear',
       name: 'cant_wear',
       desc: '',
       args: [],
     );
   }
 
-  /// `It can grow out after {level} levels!`
+  /// `May be grown after level {level}!`
   String pet_level_progress(Object level) {
     return Intl.message(
-      'It can grow out after $level levels!',
+      'May be grown after level $level!',
       name: 'pet_level_progress',
       desc: '',
       args: [level],
     );
   }
 
-  /// `It can grow out after {level} levels! Let the pet grow up`
+  /// `May be grown after level {level}! Grow Your Pet`
   String it_can_grow_out_after(Object level) {
     return Intl.message(
-      'It can grow out after $level levels! Let the pet grow up',
+      'May be grown after level $level! Grow Your Pet',
       name: 'it_can_grow_out_after',
       desc: '',
       args: [level],
     );
   }
 
-  /// `Go see`
+  /// `Go`
   String get go_see {
     return Intl.message(
-      'Go see',
+      'Go',
       name: 'go_see',
       desc: '',
       args: [],
     );
   }
 
-  /// `Your eggs are about to hatch, come and have a look.`
+  /// `The egg is about to hatch. Check it out.`
   String get see_pet_tip {
     return Intl.message(
-      'Your eggs are about to hatch, come and have a look.',
+      'The egg is about to hatch. Check it out.',
       name: 'see_pet_tip',
       desc: '',
       args: [],
     );
   }
 
-  /// `Time Up`
+  /// `Time's up`
   String get timeUp {
     return Intl.message(
-      'Time Up',
+      'Time\'s up',
       name: 'timeUp',
       desc: '',
       args: [],
     );
   }
 
-  /// `Pass`
+  /// `Clear `
   String get notification_pass {
     return Intl.message(
-      'Pass',
+      'Clear ',
       name: 'notification_pass',
       desc: '',
       args: [],
     );
   }
 
-  /// `more levels and the pet will be born`
+  /// `more levels for pets`
   String get notification_more_levels {
     return Intl.message(
-      'more levels and the pet will be born',
+      'more levels for pets',
       name: 'notification_more_levels',
       desc: '',
       args: [],
     );
   }
 
-  /// `Pets have a lot of costumes, go and see`
+  /// `Check out the many pet costumes`
   String get notification_pets {
     return Intl.message(
-      'Pets have a lot of costumes, go and see',
+      'Check out the many pet costumes',
       name: 'notification_pets',
       desc: '',
       args: [],
     );
   }
 
-  /// `I can help you after birth`
+  /// `I can help you after I'm born`
   String get iCanHelpYouAfterBirth {
     return Intl.message(
-      'I can help you after birth',
+      'I can help you after I\'m born',
       name: 'iCanHelpYouAfterBirth',
       desc: '',
       args: [],
     );
   }
 
-  /// `No`
+  /// `Deny`
   String get egg_broken_no {
     return Intl.message(
-      'No',
+      'Deny',
       name: 'egg_broken_no',
       desc: '',
       args: [],
     );
   }
 
-  /// `Do you want to continue to challenge?`
+  /// `Continue?`
   String get pet_continue {
     return Intl.message(
-      'Do you want to continue to challenge?',
+      'Continue?',
       name: 'pet_continue',
       desc: '',
       args: [],
     );
   }
 
-  /// `New mode challenge`
+  /// `Challenge in new mode`
   String get new_mode_challenge {
     return Intl.message(
-      'New mode challenge',
+      'Challenge in new mode',
       name: 'new_mode_challenge',
       desc: '',
       args: [],
@@ -2425,130 +2425,130 @@ class S {
     );
   }
 
-  /// `Pet duck`
+  /// `Pet Duck`
   String get pet_duck {
     return Intl.message(
-      'Pet duck',
+      'Pet Duck',
       name: 'pet_duck',
       desc: '',
       args: [],
     );
   }
 
-  /// `The conversion ratio of gold coins is`
+  /// `Coin conversion rate is `
   String get the_conversion {
     return Intl.message(
-      'The conversion ratio of gold coins is',
+      'Coin conversion rate is ',
       name: 'the_conversion',
       desc: '',
       args: [],
     );
   }
 
-  /// `, and an additional`
+  /// `, and other `
   String get and_an_additional {
     return Intl.message(
-      ', and an additional',
+      ', and other ',
       name: 'and_an_additional',
       desc: '',
       args: [],
     );
   }
 
-  /// `of gold coins will be given away`
+  /// `for free coins`
   String get of_gold_coins {
     return Intl.message(
-      'of gold coins will be given away',
+      'for free coins',
       name: 'of_gold_coins',
       desc: '',
       args: [],
     );
   }
 
-  /// `Your pet will hatch in here!`
+  /// `Your pet will hatch here!`
   String get home_tutorial_step1 {
     return Intl.message(
-      'Your pet will hatch in here!',
+      'Your pet will hatch here!',
       name: 'home_tutorial_step1',
       desc: '',
       args: [],
     );
   }
 
-  /// `You can play in two different modes`
+  /// `Two different modes available`
   String get home_tutorial_step2 {
     return Intl.message(
-      'You can play in two different modes',
+      'Two different modes available',
       name: 'home_tutorial_step2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Let’s get into the game now!`
+  /// `Play now!`
   String get home_tutorial_step3 {
     return Intl.message(
-      'Let’s get into the game now!',
+      'Play now!',
       name: 'home_tutorial_step3',
       desc: '',
       args: [],
     );
   }
 
-  /// `unknown`
+  /// `Unknown`
   String get tab_lock_unknown {
     return Intl.message(
-      'unknown',
+      'Unknown',
       name: 'tab_lock_unknown',
       desc: '',
       args: [],
     );
   }
 
-  /// `Level {level} unlocked`
+  /// `Level. {level} to unlock`
   String levelUnlocked(Object level) {
     return Intl.message(
-      'Level $level unlocked',
+      'Level. $level to unlock',
       name: 'levelUnlocked',
       desc: '',
       args: [level],
     );
   }
 
-  /// `Story mode`
+  /// `Story Mode`
   String get story_mode {
     return Intl.message(
-      'Story mode',
+      'Story Mode',
       name: 'story_mode',
       desc: '',
       args: [],
     );
   }
 
-  /// `Special gameplay`
+  /// `Special Game`
   String get special_gameplay {
     return Intl.message(
-      'Special gameplay',
+      'Special Game',
       name: 'special_gameplay',
       desc: '',
       args: [],
     );
   }
 
-  /// `there are`
+  /// `Additional`
   String get there_are {
     return Intl.message(
-      'there are',
+      'Additional',
       name: 'there_are',
       desc: '',
       args: [],
     );
   }
 
-  /// ` {level} levels `
+  /// `{level} levels`
   String number_levels(Object level) {
     return Intl.message(
-      ' $level levels ',
+      '$level levels',
       name: 'number_levels',
       desc: '',
       args: [level],
@@ -2565,90 +2565,90 @@ class S {
     );
   }
 
-  /// `Rescue princess`
+  /// `Princess Rescue`
   String get rescue_princess {
     return Intl.message(
-      'Rescue princess',
+      'Princess Rescue',
       name: 'rescue_princess',
       desc: '',
       args: [],
     );
   }
 
-  /// `Help litter sister`
+  /// `Damsel in Distress`
   String get help_litter_sister {
     return Intl.message(
-      'Help litter sister',
+      'Damsel in Distress',
       name: 'help_litter_sister',
       desc: '',
       args: [],
     );
   }
 
-  /// `Person life`
+  /// `Life Story`
   String get person_life {
     return Intl.message(
-      'Person life',
+      'Life Story',
       name: 'person_life',
       desc: '',
       args: [],
     );
   }
 
-  /// `Escape from the castle`
+  /// `Castle Escape`
   String get escape_from_the_castle {
     return Intl.message(
-      'Escape from the castle',
+      'Castle Escape',
       name: 'escape_from_the_castle',
       desc: '',
       args: [],
     );
   }
 
-  /// `is unlocked, you want to play it?`
+  /// `Unlocked. Would you like to play?`
   String get is_unlocked_you_want_to_play_it {
     return Intl.message(
-      'is unlocked, you want to play it?',
+      'Unlocked. Would you like to play?',
       name: 'is_unlocked_you_want_to_play_it',
       desc: '',
       args: [],
     );
   }
 
-  /// `A bit messy, please clear it`
+  /// `Please clear it up.`
   String get iDontUnderstandPleaseClearIt {
     return Intl.message(
-      'A bit messy, please clear it',
+      'Please clear it up.',
       name: 'iDontUnderstandPleaseClearIt',
       desc: '',
       args: [],
     );
   }
 
-  /// `Start {mode} mode`
+  /// `Start {mode}`
   String startMode(Object mode) {
     return Intl.message(
-      'Start $mode mode',
+      'Start $mode',
       name: 'startMode',
       desc: '',
       args: [mode],
     );
   }
 
-  /// `After {level} levels`
+  /// `After level. {level}`
   String afterLevels(Object level) {
     return Intl.message(
-      'After $level levels',
+      'After level. $level',
       name: 'afterLevels',
       desc: '',
       args: [level],
     );
   }
 
-  /// `Not enough gold coins, go play the game!`
+  /// `Not enough coins. Play more games!`
   String get not_enough_gold {
     return Intl.message(
-      'Not enough gold coins, go play the game!',
+      'Not enough coins. Play more games!',
       name: 'not_enough_gold',
       desc: '',
       args: [],
@@ -2675,160 +2675,160 @@ class S {
     );
   }
 
-  /// `You can upgrade the background here`
+  /// `Upgrade background here`
   String get petUpgradeGuideText {
     return Intl.message(
-      'You can upgrade the background here',
+      'Upgrade background here',
       name: 'petUpgradeGuideText',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please let the pet be born first,`
+  /// `Must have a pet first`
   String get petUpgradeNoComplete {
     return Intl.message(
-      'Please let the pet be born first,',
+      'Must have a pet first',
       name: 'petUpgradeNoComplete',
       desc: '',
       args: [],
     );
   }
 
-  /// `Here you can change your pet clothes`
+  /// `Change pet costumes here`
   String get petClothesGuideTip {
     return Intl.message(
-      'Here you can change your pet clothes',
+      'Change pet costumes here',
       name: 'petClothesGuideTip',
       desc: '',
       args: [],
     );
   }
 
-  /// `Help me dress up, can you?`
+  /// `Can you dress me up?`
   String get petSpeak1 {
     return Intl.message(
-      'Help me dress up, can you?',
+      'Can you dress me up?',
       name: 'petSpeak1',
       desc: '',
       args: [],
     );
   }
 
-  /// `I want to be beautiful.`
+  /// `I want to look pretty!`
   String get petSpeak2 {
     return Intl.message(
-      'I want to be beautiful.',
+      'I want to look pretty!',
       name: 'petSpeak2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Huh, go and see my nest.`
+  /// `You should check out my nest.`
   String get petSpeak3 {
     return Intl.message(
-      'Huh, go and see my nest.',
+      'You should check out my nest.',
       name: 'petSpeak3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Am I cute?`
+  /// `Am I cute and cuddly?`
   String get petSpeak4 {
     return Intl.message(
-      'Am I cute?',
+      'Am I cute and cuddly?',
       name: 'petSpeak4',
       desc: '',
       args: [],
     );
   }
 
-  /// `{count} times left today`
+  /// `{count} left for today`
   String countTimesLeftToday(Object count) {
     return Intl.message(
-      '$count times left today',
+      '$count left for today',
       name: 'countTimesLeftToday',
       desc: '',
       args: [count],
     );
   }
 
-  /// `The little duck has been rescued, let's take a look.`
+  /// `Check out the duckling you saved.`
   String get goToLookNewPet {
     return Intl.message(
-      'The little duck has been rescued, let\'s take a look.',
+      'Check out the duckling you saved.',
       name: 'goToLookNewPet',
       desc: '',
       args: [],
     );
   }
 
-  /// `Pet level`
+  /// `Pet Level`
   String get pet_level {
     return Intl.message(
-      'Pet level',
+      'Pet Level',
       name: 'pet_level',
       desc: '',
       args: [],
     );
   }
 
-  /// `Reward free coins`
+  /// `Free coins`
   String get reward_of_gold {
     return Intl.message(
-      'Reward free coins',
+      'Free coins',
       name: 'reward_of_gold',
       desc: '',
       args: [],
     );
   }
 
-  /// `Special level`
+  /// `Special Level`
   String get special_level {
     return Intl.message(
-      'Special level',
+      'Special Level',
       name: 'special_level',
       desc: '',
       args: [],
     );
   }
 
-  /// `survival on a Deserted Island`
+  /// `Castaway Island`
   String get survivalonadesertedisland {
     return Intl.message(
-      'survival on a Deserted Island',
+      'Castaway Island',
       name: 'survivalonadesertedisland',
       desc: '',
       args: [],
     );
   }
 
-  /// `Would you like to help Duck?`
+  /// `Would you like to help the duck?`
   String get wouldYouLikeToHelpDuck {
     return Intl.message(
-      'Would you like to help Duck?',
+      'Would you like to help the duck?',
       name: 'wouldYouLikeToHelpDuck',
       desc: '',
       args: [],
     );
   }
 
-  /// `Save my child!!!`
+  /// `Save my child!`
   String get saveMyChild {
     return Intl.message(
-      'Save my child!!!',
+      'Save my child!',
       name: 'saveMyChild',
       desc: '',
       args: [],
     );
   }
 
-  /// `Completed`
+  /// `Cleared`
   String get cleared {
     return Intl.message(
-      'Completed',
+      'Cleared',
       name: 'cleared',
       desc: '',
       args: [],
@@ -2845,70 +2845,70 @@ class S {
     );
   }
 
-  /// `PET LEVEL`
+  /// `Pet Level`
   String get petLevel {
     return Intl.message(
-      'PET LEVEL',
+      'Pet Level',
       name: 'petLevel',
       desc: '',
       args: [],
     );
   }
 
-  /// `Santa is in trouble, help him!!!`
+  /// `Santa is in trouble. Help him!`
   String get santaClausIsInTroubleHelpHim {
     return Intl.message(
-      'Santa is in trouble, help him!!!',
+      'Santa is in trouble. Help him!',
       name: 'santaClausIsInTroubleHelpHim',
       desc: '',
       args: [],
     );
   }
 
-  /// `I don't like being a roast duck`
+  /// `I don't want to be a roast duck!`
   String get petSpeak5 {
     return Intl.message(
-      'I don\'t like being a roast duck',
+      'I don\'t want to be a roast duck!',
       name: 'petSpeak5',
       desc: '',
       args: [],
     );
   }
 
-  /// `Now you need to guess what to draw!`
+  /// `Now you have to guess what to draw!`
   String get nowYouNeedToGuessWhatToDraw {
     return Intl.message(
-      'Now you need to guess what to draw!',
+      'Now you have to guess what to draw!',
       name: 'nowYouNeedToGuessWhatToDraw',
       desc: '',
       args: [],
     );
   }
 
-  /// `Novice tips`
+  /// `Beginner Tips`
   String get noviceTips {
     return Intl.message(
-      'Novice tips',
+      'Beginner Tips',
       name: 'noviceTips',
       desc: '',
       args: [],
     );
   }
 
-  /// `Painting`
+  /// `Draw`
   String get painting {
     return Intl.message(
-      'Painting',
+      'Draw',
       name: 'painting',
       desc: '',
       args: [],
     );
   }
 
-  /// `Your pet duck is born`
+  /// `You have a new pet duck`
   String get yourPetDuckIsBornGoAndSee {
     return Intl.message(
-      'Your pet duck is born',
+      'You have a new pet duck',
       name: 'yourPetDuckIsBornGoAndSee',
       desc: '',
       args: [],
@@ -2925,140 +2925,140 @@ class S {
     );
   }
 
-  /// `See Ending`
+  /// `See ending`
   String get seeEnding {
     return Intl.message(
-      'See Ending',
+      'See ending',
       name: 'seeEnding',
       desc: '',
       args: [],
     );
   }
 
-  /// `play`
+  /// `Play`
   String get play {
     return Intl.message(
-      'play',
+      'Play',
       name: 'play',
       desc: '',
       args: [],
     );
   }
 
-  /// `Time is up, switch to a new level`
+  /// `Time's up. Switching to new level`
   String get timeOutChangeNewLevel {
     return Intl.message(
-      'Time is up, switch to a new level',
+      'Time\'s up. Switching to new level',
       name: 'timeOutChangeNewLevel',
       desc: '',
       args: [],
     );
   }
 
-  /// `This is a limited time level`
+  /// `This is a timed level`
   String get thisIsALimitedTimeLevel {
     return Intl.message(
-      'This is a limited time level',
+      'This is a timed level',
       name: 'thisIsALimitedTimeLevel',
       desc: '',
       args: [],
     );
   }
 
-  /// `Do you want to see the ending?`
+  /// `Would you like to see the ending?`
   String get doYouWantToCheckTheEnding {
     return Intl.message(
-      'Do you want to see the ending?',
+      'Would you like to see the ending?',
       name: 'doYouWantToCheckTheEnding',
       desc: '',
       args: [],
     );
   }
 
-  /// `The princess and the prince live happily together.`
+  /// `The prince and the princess live happily ever after.`
   String get princeEndTitle {
     return Intl.message(
-      'The princess and the prince live happily together.',
+      'The prince and the princess live happily ever after.',
       name: 'princeEndTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `I was thinking where did you go`
+  /// `I was wondering where you are.`
   String get pet_welcome1 {
     return Intl.message(
-      'I was thinking where did you go',
+      'I was wondering where you are.',
       name: 'pet_welcome1',
       desc: '',
       args: [],
     );
   }
 
-  /// `Why haven't you come back for so long`
+  /// `How come you're gone for so long?`
   String get pet_welcome2 {
     return Intl.message(
-      'Why haven\'t you come back for so long',
+      'How come you\'re gone for so long?',
       name: 'pet_welcome2',
       desc: '',
       args: [],
     );
   }
 
-  /// `Welcome back, there are many things to do`
+  /// `Welcome back! We got a lot to do.`
   String get pet_welcome3 {
     return Intl.message(
-      'Welcome back, there are many things to do',
+      'Welcome back! We got a lot to do.',
       name: 'pet_welcome3',
       desc: '',
       args: [],
     );
   }
 
-  /// `Welcome back`
+  /// `Welcome back!`
   String get welcome_back {
     return Intl.message(
-      'Welcome back',
+      'Welcome back!',
       name: 'welcome_back',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please upgrade the scene to level {level} first`
+  /// `Must upgrade quest to level. {level}`
   String pet_challenge_lock_tip(Object level) {
     return Intl.message(
-      'Please upgrade the scene to level $level first',
+      'Must upgrade quest to level. $level',
       name: 'pet_challenge_lock_tip',
       desc: '',
       args: [level],
     );
   }
 
-  /// `Main scene {level} levels can be challenged`
+  /// `Clear level {level} Main Quest to challenge`
   String mainSceneLevelLevelsCanBeChallenged(Object level) {
     return Intl.message(
-      'Main scene $level levels can be challenged',
+      'Clear level $level Main Quest to challenge',
       name: 'mainSceneLevelLevelsCanBeChallenged',
       desc: '',
       args: [level],
     );
   }
 
-  /// `The main scene level is not enough`
+  /// `Insufficient Main Quest level`
   String get mainSceneNotEnough {
     return Intl.message(
-      'The main scene level is not enough',
+      'Insufficient Main Quest level',
       name: 'mainSceneNotEnough',
       desc: '',
       args: [],
     );
   }
 
-  /// `There are multiple answers, list only one`
+  /// `Multiple answers but show only one`
   String get thereAreMultipleAnswersListOnlyOne {
     return Intl.message(
-      'There are multiple answers, list only one',
+      'Multiple answers but show only one',
       name: 'thereAreMultipleAnswersListOnlyOne',
       desc: '',
       args: [],
@@ -3085,40 +3085,40 @@ class S {
     );
   }
 
-  /// `Draw the answer`
+  /// `Draw answer`
   String get drawTheAnswer {
     return Intl.message(
-      'Draw the answer',
+      'Draw answer',
       name: 'drawTheAnswer',
       desc: '',
       args: [],
     );
   }
 
-  /// `Erase the answer`
+  /// `Erase answer`
   String get eraseTheAnswer {
     return Intl.message(
-      'Erase the answer',
+      'Erase answer',
       name: 'eraseTheAnswer',
       desc: '',
       args: [],
     );
   }
 
-  /// `FAMILY TASKS`
+  /// `Family Task`
   String get familyTasks {
     return Intl.message(
-      'FAMILY TASKS',
+      'Family Task',
       name: 'familyTasks',
       desc: '',
       args: [],
     );
   }
 
-  /// `Special task`
+  /// `Special Task`
   String get specialTask {
     return Intl.message(
-      'Special task',
+      'Special Task',
       name: 'specialTask',
       desc: '',
       args: [],
@@ -3135,10 +3135,10 @@ class S {
     );
   }
 
-  /// `This reward:`
+  /// `Reward: `
   String get thisReward {
     return Intl.message(
-      'This reward:',
+      'Reward: ',
       name: 'thisReward',
       desc: '',
       args: [],
@@ -3155,20 +3155,20 @@ class S {
     );
   }
 
-  /// `{taskName} task completed`
+  /// `{taskName} completed`
   String TaskToComplete(Object taskName) {
     return Intl.message(
-      '$taskName task completed',
+      '$taskName completed',
       name: 'TaskToComplete',
       desc: '',
       args: [taskName],
     );
   }
 
-  /// `Go and have a look!`
+  /// `Check it out!`
   String get GoAndHaveALook {
     return Intl.message(
-      'Go and have a look!',
+      'Check it out!',
       name: 'GoAndHaveALook',
       desc: '',
       args: [],
@@ -3185,110 +3185,110 @@ class S {
     );
   }
 
-  /// `Pack the clothes`
+  /// `Pack Outfits`
   String get packClothes {
     return Intl.message(
-      'Pack the clothes',
+      'Pack Outfits',
       name: 'packClothes',
       desc: '',
       args: [],
     );
   }
 
-  /// `Clean the bathtub`
+  /// `Clean Tub`
   String get cleanTheBathtub {
     return Intl.message(
-      'Clean the bathtub',
+      'Clean Tub',
       name: 'cleanTheBathtub',
       desc: '',
       args: [],
     );
   }
 
-  /// `Find clothes`
+  /// `Find Outfit`
   String get findClothes {
     return Intl.message(
-      'Find clothes',
+      'Find Outfit',
       name: 'findClothes',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wash the toilet`
+  /// `Clean Toilet`
   String get washTheToilet {
     return Intl.message(
-      'Wash the toilet',
+      'Clean Toilet',
       name: 'washTheToilet',
       desc: '',
       args: [],
     );
   }
 
-  /// `Buy a broom`
+  /// `Buy Broom`
   String get buyBroom {
     return Intl.message(
-      'Buy a broom',
+      'Buy Broom',
       name: 'buyBroom',
       desc: '',
       args: [],
     );
   }
 
-  /// `Guide the Duckling ToLearn`
+  /// `Teach Duckling to Learn`
   String get guideTheDucklingToLearn {
     return Intl.message(
-      'Guide the Duckling ToLearn',
+      'Teach Duckling to Learn',
       name: 'guideTheDucklingToLearn',
       desc: '',
       args: [],
     );
   }
 
-  /// `Guide the duckling exercise`
+  /// `Teach Duckling to Exercise`
   String get guideTheDucklingExercise {
     return Intl.message(
-      'Guide the duckling exercise',
+      'Teach Duckling to Exercise',
       name: 'guideTheDucklingExercise',
       desc: '',
       args: [],
     );
   }
 
-  /// `Organize Duck Games`
+  /// `Host Duck Games`
   String get organizeDuckGames {
     return Intl.message(
-      'Organize Duck Games',
+      'Host Duck Games',
       name: 'organizeDuckGames',
       desc: '',
       args: [],
     );
   }
 
-  /// `Organize a duck dinner`
+  /// `Throw a Duck Party`
   String get organizeADuckDinner {
     return Intl.message(
-      'Organize a duck dinner',
+      'Throw a Duck Party',
       name: 'organizeADuckDinner',
       desc: '',
       args: [],
     );
   }
 
-  /// `Organize duck Tours`
+  /// `Lead a Duck Trip`
   String get organizeDuckTour {
     return Intl.message(
-      'Organize duck Tours',
+      'Lead a Duck Trip',
       name: 'organizeDuckTour',
       desc: '',
       args: [],
     );
   }
 
-  /// `baby`
+  /// `Baby`
   String get baby {
     return Intl.message(
-      'baby',
+      'Baby',
       name: 'baby',
       desc: '',
       args: [],
@@ -3305,40 +3305,40 @@ class S {
     );
   }
 
-  /// `apprentice`
+  /// `Apprentice`
   String get apprentice {
     return Intl.message(
-      'apprentice',
+      'Apprentice',
       name: 'apprentice',
       desc: '',
       args: [],
     );
   }
 
-  /// `juvenile`
+  /// `Juvenile`
   String get juvenile {
     return Intl.message(
-      'juvenile',
+      'Juvenile',
       name: 'juvenile',
       desc: '',
       args: [],
     );
   }
 
-  /// `youth`
+  /// `Youth`
   String get youth {
     return Intl.message(
-      'youth',
+      'Youth',
       name: 'youth',
       desc: '',
       args: [],
     );
   }
 
-  /// `talent`
+  /// `Expert`
   String get talent {
     return Intl.message(
-      'talent',
+      'Expert',
       name: 'talent',
       desc: '',
       args: [],
@@ -3355,10 +3355,10 @@ class S {
     );
   }
 
-  /// `master's degree`
+  /// `Master`
   String get mastersDegree {
     return Intl.message(
-      'master\'s degree',
+      'Master',
       name: 'mastersDegree',
       desc: '',
       args: [],
@@ -3375,20 +3375,20 @@ class S {
     );
   }
 
-  /// `Postdoc`
+  /// `Postdoctoral`
   String get postdoc {
     return Intl.message(
-      'Postdoc',
+      'Postdoctoral',
       name: 'postdoc',
       desc: '',
       args: [],
     );
   }
 
-  /// `professor`
+  /// `Professor`
   String get professor {
     return Intl.message(
-      'professor',
+      'Professor',
       name: 'professor',
       desc: '',
       args: [],
@@ -3405,70 +3405,70 @@ class S {
     );
   }
 
-  /// `Rescue baby duck`
+  /// `Baby Duck Rescue`
   String get rescueBabyDuck {
     return Intl.message(
-      'Rescue baby duck',
+      'Baby Duck Rescue',
       name: 'rescueBabyDuck',
       desc: '',
       args: [],
     );
   }
 
-  /// `Every time you pass a level, you can get a little duck.`
+  /// `Get 1 baby duck every time you clear a level`
   String get everyTimeYouPassALevelYouCanSaveA {
     return Intl.message(
-      'Every time you pass a level, you can get a little duck.',
+      'Get 1 baby duck every time you clear a level',
       name: 'everyTimeYouPassALevelYouCanSaveA',
       desc: '',
       args: [],
     );
   }
 
-  /// `Duck rank`
+  /// `Duck Grade`
   String get duckGrade {
     return Intl.message(
-      'Duck rank',
+      'Duck Grade',
       name: 'duckGrade',
       desc: '',
       args: [],
     );
   }
 
-  /// `User answer`
+  /// `Answer`
   String get userAnswer {
     return Intl.message(
-      'User answer',
+      'Answer',
       name: 'userAnswer',
       desc: '',
       args: [],
     );
   }
 
-  /// `I have new clothes after`
+  /// `X more levels`
   String get pass_level_new_clothes_tip_before {
     return Intl.message(
-      'I have new clothes after',
+      'X more levels',
       name: 'pass_level_new_clothes_tip_before',
       desc: '',
       args: [],
     );
   }
 
-  /// ``
+  /// `And I'll have new outfit`
   String get pass_level_new_clothes_tip_after {
     return Intl.message(
-      '',
+      'And I\'ll have new outfit',
       name: 'pass_level_new_clothes_tip_after',
       desc: '',
       args: [],
     );
   }
 
-  /// `{level} levels`
+  /// `Level {level}`
   String numberPass(Object level) {
     return Intl.message(
-      '$level levels',
+      'Level $level',
       name: 'numberPass',
       desc: '',
       args: [level],
@@ -3485,90 +3485,90 @@ class S {
     );
   }
 
-  /// `GET`
+  /// `Get`
   String get get {
     return Intl.message(
-      'GET',
+      'Get',
       name: 'get',
       desc: '',
       args: [],
     );
   }
 
-  /// `I'm back after upgrading`
+  /// `Back after upgrade`
   String get im_back_after_upgrading {
     return Intl.message(
-      'I\'m back after upgrading',
+      'Back after upgrade',
       name: 'im_back_after_upgrading',
       desc: '',
       args: [],
     );
   }
 
-  /// `Duck is back to help you`
+  /// `Duck is back to help you.`
   String get duck_is_back_to_help_you {
     return Intl.message(
-      'Duck is back to help you',
+      'Duck is back to help you.',
       name: 'duck_is_back_to_help_you',
       desc: '',
       args: [],
     );
   }
 
-  /// `Help me upgrade my home?`
+  /// `Upgrade my home for me?`
   String get help_me_upgrade_my_home {
     return Intl.message(
-      'Help me upgrade my home?',
+      'Upgrade my home for me?',
       name: 'help_me_upgrade_my_home',
       desc: '',
       args: [],
     );
   }
 
-  /// `I need a scene {level} level before I go back`
+  /// `I'll go back when it's level {level} quest.`
   String pet_leaving_comeback(Object level) {
     return Intl.message(
-      'I need a scene $level level before I go back',
+      'I\'ll go back when it\'s level $level quest.',
       name: 'pet_leaving_comeback',
       desc: '',
       args: [level],
     );
   }
 
-  /// `Answers drawn by other users`
+  /// `Answers from other players`
   String get answers_draw_by_other_users {
     return Intl.message(
-      'Answers drawn by other users',
+      'Answers from other players',
       name: 'answers_draw_by_other_users',
       desc: '',
       args: [],
     );
   }
 
-  /// `Buy daily necessities`
+  /// `Buy Groceries`
   String get buyGroceries {
     return Intl.message(
-      'Buy daily necessities',
+      'Buy Groceries',
       name: 'buyGroceries',
       desc: '',
       args: [],
     );
   }
 
-  /// `Cook`
+  /// `Cook Meal`
   String get cookAMeal {
     return Intl.message(
-      'Cook',
+      'Cook Meal',
       name: 'cookAMeal',
       desc: '',
       args: [],
     );
   }
 
-  /// `The child wants to set off firecrackers and help her!!! `
+  /// `Help the child set off firecrackers!`
   String get theChildWantsToSetOffFirecrackersAndHelpHer {
     return Intl.message(
-      'The child wants to set off firecrackers and help her!!! ',
+      'Help the child set off firecrackers!',
       name: 'theChildWantsToSetOffFirecrackersAndHelpHer',
       desc: '',
       args: [],

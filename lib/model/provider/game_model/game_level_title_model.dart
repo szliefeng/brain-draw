@@ -246,6 +246,8 @@ class GameLevelTitleModel extends ChangeNotifier {
     _petTipTimer?.cancel();
     _hideLevelTitleTimer?.cancel();
     _upgradeSceneTipTimer?.cancel();
+    globalModel.logic.removeChangeLanguageListener(changeLanguageLevelTitleListener);
+    globalModel.logic.removeChangeLanguageListener(changeLanguageEndTitleListener);
     super.dispose();
   }
 }
