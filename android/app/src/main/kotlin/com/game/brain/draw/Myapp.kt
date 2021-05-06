@@ -5,11 +5,9 @@ import android.content.Context
 import androidx.multidex.MultiDex
 import com.yifants.sdk.BaseApplication
 import com.umeng.commonsdk.UMConfigure
-import io.flutter.plugin.common.PluginRegistry
-import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback
 import io.flutter.view.FlutterMain
 
-class Myapp : BaseApplication(), PluginRegistrantCallback {
+class Myapp : BaseApplication() {
 
     private var mCurrentActivity: Activity? = null
 
@@ -30,8 +28,5 @@ class Myapp : BaseApplication(), PluginRegistrantCallback {
 
     fun setCurrentActivity(mCurrentActivity: Activity) {
         this.mCurrentActivity = mCurrentActivity
-    }
-
-    override fun registerWith(registry: PluginRegistry?) {
     }
 }

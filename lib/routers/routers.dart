@@ -22,7 +22,7 @@ class Routes {
   static String duckGrade = 'page_duck_grade';
   static String userAnswer = 'user_answer_page';
 
-  static void configureRoutes(fluro.Router router) {
+  static void configureRoutes(fluro.FluroRouter router) {
     router.notFoundHandler = fluro.Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
       debugPrint("ROUTE WAS NOT FOUND !!!");
       return;

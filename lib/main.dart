@@ -55,7 +55,7 @@ void main() async {
 
 class MyApp extends StatefulWidget {
   MyApp() {
-    final router = fluro.Router();
+    final router = fluro.FluroRouter();
     Routes.configureRoutes(router);
     Application.router = router;
   }

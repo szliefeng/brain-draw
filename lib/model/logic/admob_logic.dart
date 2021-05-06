@@ -62,7 +62,7 @@ class AdMobLogic {
   void getConfig() async {
     var snapshot = await FirebaseFirestore.instance.collection('ad').doc(Platform.isIOS ? 'admob_ios' : 'admob').get().catchError((e) => debugPrint('admob error:$e'));
 
-    if (snapshot == null || snapshot.data == null) {
+    if (snapshot == null || snapshot.data() == null) {
       debugPrint('没有获取到admob 10s后重新获取');
       //如果没有获取到数据 10s后重新获取
       _timer?.cancel();

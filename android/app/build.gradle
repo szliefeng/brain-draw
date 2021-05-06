@@ -128,12 +128,13 @@ dependencies {
         resolutionStrategy {
 //            force 'com.google.firebase:firebase-firestore:21.7.1'
 //            force 'com.google.firebase:firebase-config:19.2.0'
+            // 17.3.0 okhttp有版本不兼容bug
+            force 'com.google.firebase:firebase-crashlytics:17.3.1'
+
 //            exclude group: 'com.fineboost.ads', module: 'sdk'
             exclude group: 'com.umeng.umsdk',module: 'common'
         }
     }
-
-    implementation 'com.google.android.gms:play-services-analytics:17.0.0'
 }
 
 apply plugin: 'com.google.gms.google-services'
