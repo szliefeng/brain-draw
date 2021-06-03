@@ -109,18 +109,18 @@ class EraseItemLogic implements ErasePaintListener {
     var image = await getEraseImage();
     var draw = await ImageUtils.getPixes(image);
 
-    var originRow;
-    var drawRow;
-    var originPixes;
-    var drawPixes;
+    List<int> originRow;
+    List<int> drawRow;
+    int originPixes;
+    int drawPixes;
 
     int correctCount = 0;
     int correctAllCount = 0;
 
-    for (int i = 0; i < _pixes.length; i++) {
+    for (int i = 0; i < _pixes.length && i < draw.length; i++) {
       originRow = _pixes[i];
       drawRow = draw[i];
-      for (int j = 0; j < originRow.length; j++) {
+      for (int j = 0; j < originRow.length && j < drawRow.length; j++) {
         originPixes = originRow[j];
         drawPixes = drawRow[j];
 

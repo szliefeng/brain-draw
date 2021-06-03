@@ -312,9 +312,11 @@ packages:
   flare_flutter:
     dependency: "direct main"
     description:
-      name: flare_flutter
-      url: "https://pub.flutter-io.cn"
-    source: hosted
+      path: flare_flutter
+      ref: "2.0.6_4"
+      resolved-ref: f5ca41cac981f2d3f6d94a82dbb684b73fff1de9
+      url: "https://bitbucket.org/pengkr/flare-flutter.git"
+    source: git
     version: "2.0.6"
   fluro:
     dependency: "direct main"

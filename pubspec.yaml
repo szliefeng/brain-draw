@@ -60,7 +60,12 @@ dependencies:
   device_info: ^0.4.2+4
   flutter_device_type:
     path: plugins/flutter_device_type-0.2.0
-  flare_flutter: ^2.0.6
+#  flare_flutter: ^2.0.6
+  flare_flutter:
+    git:
+      url: https://bitbucket.org/pengkr/flare-flutter.git
+      path: flare_flutter
+      ref: 2.0.6_4
   launch_review: ^2.0.0
   dio: ^3.0.9
   ##震动
