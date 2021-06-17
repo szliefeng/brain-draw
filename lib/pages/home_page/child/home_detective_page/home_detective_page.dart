@@ -29,7 +29,7 @@ class _HomeDetectivePageState extends State<HomeDetectivePage> with RouteAware, 
     Provider.of<HomeDetectiveModel>(context, listen: false).setContext(context);
 
     return Scaffold(
-      resizeToAvoidBottomPadding: false,
+      resizeToAvoidBottomInset: false,
       body: HomeDetectiveBg(
         child: SafeArea(
           child: Column(

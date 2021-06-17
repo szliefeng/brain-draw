@@ -88,7 +88,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver, RouteA
         return false;
       },
       child: Scaffold(
-        resizeToAvoidBottomPadding: false,
+        resizeToAvoidBottomInset: false,
         backgroundColor: Color(0xffF1F1F1),
         body: _BrainDrawMainWidget(),
       ),

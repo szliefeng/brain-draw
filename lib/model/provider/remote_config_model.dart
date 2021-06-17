@@ -74,9 +74,9 @@ class RemoteConfigModel extends ChangeNotifier {
       return null;
     }
 
-    _remoteConfig = await RemoteConfig.instance;
+    _remoteConfig = RemoteConfig.instance;
 
-    _remoteConfig.setConfigSettings(RemoteConfigSettings());
+    _remoteConfig.setConfigSettings(RemoteConfigSettings(fetchTimeout: Duration(seconds: 1), minimumFetchInterval: Duration(minutes: 1)));
     _remoteConfig.setDefaults(<String, dynamic>{
       //指定关卡,右上角
       "specified_level": "10,20,30,40,50,60,70,80,90",
@@ -107,13 +107,11 @@ class RemoteConfigModel extends ChangeNotifier {
 
     try {
       await _remoteConfig.fetch();
-      var bool = await _remoteConfig.activateFetched();
+      var bool = await _remoteConfig.fetchAndActivate().catchError((e) => debugPrint('remote fetch error : ${e.toString()}'));
       if (bool) {
         generateRemoteLevelList();
         await RandomLevelList.getInstance().firstInit(this);
       }
-    } on FetchThrottledException catch (exception) {
-      debugPrint(exception.toString());
     } catch (e) {
       debugPrint('Unable to fetch remote config. Cached or default values will be used');
     }

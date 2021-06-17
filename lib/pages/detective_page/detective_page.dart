@@ -17,7 +17,7 @@ class DetectivePage extends StatelessWidget {
         child: GamePen(
           child: Scaffold(
             backgroundColor: HexColor('#EDEDED'),
-            resizeToAvoidBottomPadding: false,
+            resizeToAvoidBottomInset: false,
             body: SafeArea(
               bottom: false,
               child: Stack(

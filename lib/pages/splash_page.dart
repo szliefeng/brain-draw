@@ -92,7 +92,7 @@ class _SplashPageState extends State<SplashPage> {
         return false;
       },
       child: Scaffold(
-        resizeToAvoidBottomPadding: false,
+        resizeToAvoidBottomInset: false,
         backgroundColor: Colors.white,
         body: Stack(
           fit: StackFit.expand,

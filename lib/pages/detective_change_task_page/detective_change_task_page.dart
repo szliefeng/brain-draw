@@ -79,7 +79,7 @@ class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
   Widget build(BuildContext context) {
     return WillPopScope(
       child: Scaffold(
-        resizeToAvoidBottomPadding: false,
+        resizeToAvoidBottomInset: false,
         backgroundColor: Colors.black.withOpacity(0.76),
         body: SafeArea(
           child: Column(

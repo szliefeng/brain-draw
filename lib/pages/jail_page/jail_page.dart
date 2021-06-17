@@ -15,7 +15,7 @@ class JailPage extends StatelessWidget {
 
     return WillPopScope(
       child: Scaffold(
-        resizeToAvoidBottomPadding: false,
+        resizeToAvoidBottomInset: false,
         body: JailBg(
           child: Stack(
             children: <Widget>[

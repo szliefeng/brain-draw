@@ -28,7 +28,7 @@ class GameCompletePage extends StatelessWidget {
         return false;
       },
       child: Scaffold(
-          resizeToAvoidBottomPadding: false,
+          resizeToAvoidBottomInset: false,
           backgroundColor: Color(0xfff1f1f1),
           body: SafeArea(
             child: Container(

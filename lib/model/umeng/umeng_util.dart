@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:bestBrain/config/build_config.dart';
+import 'package:devicelocale/devicelocale.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_device_locale/flutter_device_locale.dart';
 import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:bestBrain/utils/analytics_helper.dart' as Analytics;
 
@@ -20,7 +20,7 @@ initUmeng() {
 }
 
 umengEventLocale({@required String name, Map<String, String> map}) async {
-  var locale = await DeviceLocale.getCurrentLocale();
+  var locale = await Devicelocale.currentLocale;
   var localeString = locale?.toString() ?? 'unknown';
   var newMap = map ?? {};
   newMap.putIfAbsent('locale', () => localeString);

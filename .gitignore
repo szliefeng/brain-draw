@@ -87,3 +87,4 @@
 /build_ios.sh
 /exportAppstore.plist
 /ios/build/
+/.fvm/

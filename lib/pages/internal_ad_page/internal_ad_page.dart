@@ -15,7 +15,7 @@ class InternalAdPage extends StatelessWidget {
 
     return WillPopScope(
         child: Scaffold(
-          resizeToAvoidBottomPadding: false,
+          resizeToAvoidBottomInset: false,
           body: InternalAdBg(
             child: SafeArea(
               top: false,

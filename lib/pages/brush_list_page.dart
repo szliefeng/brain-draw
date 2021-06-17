@@ -25,7 +25,7 @@ class BrushListPage extends StatelessWidget {
         return false;
       },
       child: Scaffold(
-        resizeToAvoidBottomPadding: false,
+        resizeToAvoidBottomInset: false,
         backgroundColor: Colors.white,
         body: SafeArea(
           child: Stack(
