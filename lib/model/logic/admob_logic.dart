@@ -1,32 +1,62 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:bestBrain/config/page_config.dart';
-import 'package:bestBrain/utils/adjust_helper.dart';
-import 'package:bestBrain/config/build_config.dart';
+import 'package:bestBrain/model/ad/admob_ad_manager.dart';
 import 'package:bestBrain/model/bean/admob_bean.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
-import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:connectivity/connectivity.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
+import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
 
-import 'package:flutter_qxplay_plugin/flutter_qxplay_plugin.dart';
 import 'package:package_info/package_info.dart';
 
-class AdMobLogic {
-  AdMobModel _model;
+abstract class AdManagerCallback {
+  void onLoadSucceeded(String type);
 
+  void onShow(String type, String name, String id);
+
+  void onClosed(String type);
+
+  void onRewarded(String type);
+
+  void onShowError(String type);
+}
+
+abstract class IAdManager {
+  void init(AdManagerCallback callback);
+
+  void showInterstitial();
+
+  void showRewarded();
+
+  void showBanner();
+
+  Future<bool> isReadyInterstitial();
+
+  Future<bool> isReadyRewarded();
+
+  Future<bool> isReadyBanner();
+
+  Future<int> getBannerHeight();
+
+  void hideBanner();
+
+  void dispose();
+}
+
+class AdMobLogic implements AdManagerCallback {
   /// ---------------------------------------------------------------------
-
-  //qxplay  sdk  app_key
-  static const _iosAppKey = 'a7nqjhebafxxwdmwacbzjmr1';
 
   final bool _isRemoveRewarded = false; //购买了去广告或vip用户是否移除激励广告
 
   /// ---------------------------------------------------------------------
+
+  static const String AD_TYPE_BANNER = 'banner';
+  static const String AD_TYPE_INTERSTITIAL = 'interstitial';
+  static const String AD_TYPE_VIDEO = 'video';
+
+  AdMobModel _model;
 
   bool _isShowBanner = false;
 
@@ -57,6 +87,8 @@ class AdMobLogic {
   //是否允许显示banner  进入内推页面的时候 不能显示banner
   bool _allowDisplayBanner = true;
 
+  List<IAdManager> _adManagerList;
+
   AdMobLogic(this._model);
 
   void getConfig() async {
@@ -76,9 +108,9 @@ class AdMobLogic {
       }
 
       //创建表
-//      AdMob adMob = AdMob(true, true, true, 10, 0, ['1.000'], 1);
-//      await Firestore.instance.collection('ad').document(Platform.isIOS ? 'admob_ios' : 'admob').setData(adMob.toJson()).catchError((e)=>debugPrint('上传错误: $e'));
-//      debugPrint('上传 result: ');
+      // AdMob adMob = AdMob(true, true, true, 40, 0, ['1.000'], 1);
+      // await FirebaseFirestore.instance.collection('ad').doc(Platform.isIOS ? 'admob_ios' : 'admob').set(adMob.toJson()).catchError((e)=>debugPrint('上传错误: $e'));
+      // debugPrint('上传 result: ');
       return;
     }
 
@@ -93,80 +125,10 @@ class AdMobLogic {
   }
 
   void initAd() {
-    if (!inProduction) {
-      FlutterQxplayPlugin.setDebug(!inProduction);
-      FlutterQxplayPlugin.setAdmobTestId('E070B8C94BE8BBA70E89AB62A1DB6D74'); //mi 9
-      FlutterQxplayPlugin.setFacebookTestId('f9b2bff6-1450-4396-9530-328e7c0fc5e1'); //mi 9
-
-      // FlutterQxplayPlugin.setAdmobTestId('D38166120DF2219B22CC1082D4BC8E62'); //mi 8
-      // FlutterQxplayPlugin.setFacebookTestId('c8d41d44-da29-4ad9-ba6a-8103200a9a9d'); //mi 8
-    }
-
-    FlutterQxplayPlugin.adListener(
-      log: !inProduction,
-      onLoadSucceeded: (type, name, id) {
-        if (type == FlutterQxplayPlugin.TYPE_BANNER) {
-          _showBanner();
-        }
-        _updateState();
-      },
-      onError: (type, name, id, msg) {},
-      onShow: (type, name, id) {
-        if (type == FlutterQxplayPlugin.TYPE_BANNER) {
-          _isShowBanner = true;
-          AdjustHelper.adjustTrackEvent(AdjustHelper.show_banner_id);
-          BuriedPointUtils.instance.addBannerCount();
-        } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
-          _isRewardedState = false;
-          AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_id);
-          BuriedPointUtils.instance.addRewardedCount();
-          BuriedPointUtils.instance.gtAdButtonClick('激励', _rewardedCallback?.adPosition);
-        } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
-          AdjustHelper.adjustTrackEvent(AdjustHelper.show_interstitial_id);
-          BuriedPointUtils.instance.addInterstitialCount();
-          BuriedPointUtils.instance.gtAdButtonClick('插屏', _rewardedCallback?.adPosition);
-        }
-        AdjustHelper.adShowTrackEvent(type, name, id);
-        _updateState();
-      },
-      onClosed: (type, name, id) {
-        if (type == FlutterQxplayPlugin.TYPE_BANNER) {
-          // _isShowBanner = false;
-        } else if (type == FlutterQxplayPlugin.TYPE_INTERSTITIAL) {
-          _closeInterstitialAd();
-          if (_rewardedCallback != null) _rewardedSuccess();
-
-          SystemChrome.restoreSystemUIOverlays();
-        } else if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
-          if (_isRewardedState) {
-            _isRewardedState = false;
-
-            umengEventLocale(name: "showRewarded_complete", map: {'adPosition': _rewardedCallback?.adPosition});
-            AdjustHelper.adjustTrackEvent(AdjustHelper.get_reward_id);
-
-            _rewardedSuccess();
-          } else {
-            umengEventLocale(name: "showRewarded_fail", map: {"fail_status": "close", 'adPosition': _rewardedCallback?.adPosition});
-
-            _rewardedCancel();
-          }
-
-          _delayChangeShowRewarded();
-          SystemChrome.restoreSystemUIOverlays();
-        }
-
-        _updateState();
-      },
-      onRewarded: (type, name, id) {
-        if (type == FlutterQxplayPlugin.TYPE_VIDEO) {
-          _isRewardedState = true;
-        }
-
-        _updateState();
-      },
-    );
-
-    FlutterQxplayPlugin.init(iosAppKey: _iosAppKey);
+    //优先级高的排前面
+    _adManagerList = [
+      new AdMobAdManager(_model.context)..init(this),
+    ];
   }
 
   _updateState() {
@@ -195,19 +157,19 @@ class AdMobLogic {
       _showBanner();
     } else {
       _isShowBanner = false;
-      FlutterQxplayPlugin.hideBanner();
+      _adManagerList?.forEach((element) => element.hideBanner());
     }
 
     _updateState();
     _model.refresh();
 
-    if (_interstitialTimer == null) _delayChangeShowInterstitial();
+    if (_interstitialTimer == null) delayChangeShowInterstitial();
     if (_rewardedTimer == null) _delayChangeShowRewarded();
     if (_rewardedInternalTimer == null) _delayChangeShowRewardedInternal();
   }
 
   //延时间隔时间，改为true
-  _delayChangeShowInterstitial() {
+  delayChangeShowInterstitial() {
     _isShowInterstitialAd = false;
 
     _interstitialTimer?.cancel();
@@ -250,10 +212,19 @@ class AdMobLogic {
 
     _interstitialCallback = callback;
     if (await _interstitialReady()) {
-      umengEventLocale(name: "showInterstitial_success", map: {'adPosition': _interstitialCallback?.adPosition});
-      FlutterQxplayPlugin.showInterstitial();
+      var day = await _model.globalModel.logic.getDateAndDayTag();
+      umengEvent(name: 'showad_success', map: {'adPosition': callback.adPosition, 'day': '$day'});
+      umengEvent(name: 'showad_complete', map: {'adPosition': callback.adPosition, 'day': '$day'});
+      umengEventLocale(name: "showInterstitial_success", map: {'adPosition': callback.adPosition, 'day': '$day'});
+
+      for (IAdManager iAdManager in _adManagerList) {
+        if (await iAdManager.isReadyInterstitial()) {
+          iAdManager.showInterstitial();
+          return;
+        }
+      }
     } else {
-      umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType(), 'adPosition': _interstitialCallback?.adPosition});
+      umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType(), 'adPosition': callback.adPosition});
       _noInterstitialAd();
     }
   }
@@ -264,17 +235,23 @@ class AdMobLogic {
       return;
     }
 
-    AdjustHelper.adjustTrackEvent(AdjustHelper.reawrd_num);
-    umengEvent(name: "showRewarded_all", map: {'adPosition': _rewardedCallback?.adPosition});
+    umengEvent(name: "showRewarded_all");
 
     _rewardedCallback = callback;
     if (await _rewardedReady()) {
-      umengEventLocale(name: "showRewarded_success", map: {'adPosition': _rewardedCallback?.adPosition});
-      _rewardedCallback?.onShowSuccess?.call("video");
-      FlutterQxplayPlugin.showVideo();
+      var day = await _model.globalModel.logic.getDateAndDayTag();
+      umengEvent(name: 'showad_success', map: {'adPosition': callback.adPosition, 'day': '$day'});
+      umengEventLocale(name: "showRewarded_success", map: {'adPosition': callback.adPosition, 'day': '$day'});
+
+      for (IAdManager iAdManager in _adManagerList) {
+        if (await iAdManager.isReadyRewarded()) {
+          _rewardedCallback?.onShowSuccess?.call("video");
+          iAdManager.showRewarded();
+          return;
+        }
+      }
     } else {
-      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType(), 'adPosition': _rewardedCallback?.adPosition});
-      AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_fail);
+      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType(), 'adPosition': callback.adPosition});
 
       _noRewardedAd();
     }
@@ -285,7 +262,7 @@ class AdMobLogic {
     _rewardedCallback = null;
 
     //获取奖励的时候，也重置插屏的倒计时
-    _delayChangeShowInterstitial();
+    delayChangeShowInterstitial();
   }
 
   void _rewardedCancel() {
@@ -307,7 +284,7 @@ class AdMobLogic {
     _interstitialCallback?.onNext?.call();
     _interstitialCallback = null;
 
-    _delayChangeShowInterstitial();
+    delayChangeShowInterstitial();
   }
 
   // 插屏 > 内推
@@ -318,19 +295,29 @@ class AdMobLogic {
     }
 
     _interstitialCallback = callback;
+
+    var day = await _model.globalModel.logic.getDateAndDayTag();
     if (await _interstitialReady()) {
       //显示插屏
-      umengEventLocale(name: "showInterstitial_success", map: {'adPosition': _interstitialCallback?.adPosition});
-      umengEventLocale(name: "showInterstitial_compose_success", map: {'type': 'interstitial', 'adPosition': _interstitialCallback?.adPosition});
-      FlutterQxplayPlugin.showInterstitial();
+      umengEvent(name: 'showad_success', map: {'adPosition': callback.adPosition, 'day': '$day'});
+      umengEvent(name: 'showad_complete', map: {'adPosition': callback.adPosition, 'day': '$day'});
+      umengEventLocale(name: "showInterstitial_success", map: {'adPosition': callback.adPosition, 'day': '$day'});
+      umengEventLocale(name: "showInterstitial_compose_success", map: {'type': 'interstitial', 'adPosition': callback.adPosition, 'day': '$day'});
+
+      for (IAdManager iAdManager in _adManagerList) {
+        if (await iAdManager.isReadyInterstitial()) {
+          iAdManager.showInterstitial();
+          return;
+        }
+      }
     } else {
-      umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType(), 'adPosition': _interstitialCallback?.adPosition});
+      umengEventLocale(name: "showInterstitial_fail", map: {'fail_status': await _getInterstitialNoAdType(), 'adPosition': callback.adPosition, 'day': '$day'});
 
       if (await _interstitialInternalReady()) {
         //显示内推
         var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
         if (adDetailLocal != null) {
-          umengEventLocale(name: "showInterstitial_compose_success", map: {'type': 'internal', 'adPosition': _interstitialCallback?.adPosition});
+          umengEventLocale(name: "showInterstitial_compose_success", map: {'type': 'internal', 'adPosition': _interstitialCallback?.adPosition, 'day': '$day'});
           await PageConfig.instance.startInternalAdPage(_model.context, adDetailLocal: adDetailLocal);
 
           _closeInterstitialAd();
@@ -354,30 +341,43 @@ class AdMobLogic {
 
     _rewardedCallback = callback;
 
-    AdjustHelper.adjustTrackEvent(AdjustHelper.reawrd_num);
-    umengEvent(name: "showRewarded_all", map: {'adPosition': _rewardedCallback?.adPosition});
+    var day = await _model.globalModel.logic.getDateAndDayTag();
+
+    umengEvent(name: "showRewarded_all", map: {'adPosition': _rewardedCallback?.adPosition, 'day': '$day'});
     _rewardedCallback?.onShowReward?.call();
 
     if (await _rewardedReady()) {
       //显示激励广告
-      umengEventLocale(name: "showRewarded_success", map: {'adPosition': _rewardedCallback?.adPosition});
-      umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'video', 'adPosition': _rewardedCallback?.adPosition});
-      _rewardedCallback?.onShowSuccess?.call("video");
-      FlutterQxplayPlugin.showVideo();
+      umengEvent(name: 'showad_success', map: {'adPosition': callback.adPosition, 'day': '$day'});
+      umengEventLocale(name: "showRewarded_success", map: {'adPosition': callback.adPosition, 'day': '$day'});
+      umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'video', 'adPosition': callback.adPosition, 'day': '$day'});
+
+      for (IAdManager iAdManager in _adManagerList) {
+        if (await iAdManager.isReadyRewarded()) {
+          _rewardedCallback?.onShowSuccess?.call("video");
+          iAdManager.showRewarded();
+          return;
+        }
+      }
     } else {
-      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType(), 'adPosition': _rewardedCallback?.adPosition});
-      AdjustHelper.adjustTrackEvent(AdjustHelper.show_reward_fail);
+      umengEventLocale(name: "showRewarded_fail", map: {"fail_status": await _getRewardedNoAdType(), 'adPosition': callback.adPosition, 'day': '$day'});
 
       if (await _rewardedInterstitialReady()) {
         //显示插屏
-        umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'interstitial', 'adPosition': _rewardedCallback?.adPosition});
-        _rewardedCallback?.onShowSuccess?.call("interstitial");
-        FlutterQxplayPlugin.showInterstitial();
+        umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'interstitial', 'adPosition': callback.adPosition, 'day': '$day'});
+
+        for (IAdManager iAdManager in _adManagerList) {
+          if (await iAdManager.isReadyInterstitial()) {
+            _rewardedCallback?.onShowSuccess?.call("interstitial");
+            iAdManager.showInterstitial();
+            return;
+          }
+        }
       } else if (await _rewardedInternalReady()) {
         //显示内推
         var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
         if (adDetailLocal != null) {
-          umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'internal', 'adPosition': _rewardedCallback?.adPosition});
+          umengEventLocale(name: "showRewarded_compose_success", map: {'type': 'internal', 'adPosition': _rewardedCallback?.adPosition, 'day': '$day'});
           _rewardedCallback?.onShowSuccess?.call("internal");
           await PageConfig.instance.startInternalAdPage(_model.context, adDetailLocal: adDetailLocal, seconds: 10);
           _rewardedSuccess();
@@ -397,12 +397,16 @@ class AdMobLogic {
 
   void _showBanner() async {
     if (await _bannerReady()) {
+      debugPrint("show banner");
       umengEventLocale(name: "showBanner_success");
-
-      _model.bannerHeight = await FlutterQxplayPlugin.getAdmobBannerHeight();
-      _model.refresh();
-
-      FlutterQxplayPlugin.showBanner();
+      for (IAdManager iAdManager in _adManagerList) {
+        if (await iAdManager.isReadyBanner()) {
+          _model.bannerHeight = await iAdManager.getBannerHeight();
+          _model.refresh();
+          iAdManager.showBanner();
+          return;
+        }
+      }
     } else {
       umengEventLocale(name: "showBanner_fail", map: {'fail_status': await _getBannerNoAdType()});
     }
@@ -415,7 +419,7 @@ class AdMobLogic {
       _showBanner();
     } else {
       _isShowBanner = false;
-      FlutterQxplayPlugin.hideBanner();
+      _adManagerList?.forEach((element) => element.hideBanner());
     }
 
     _updateBannerState();
@@ -462,43 +466,56 @@ class AdMobLogic {
     _model.refresh();
   }
 
-  Future<bool> _bannerReady() async =>
-      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_banner && !_isRemoveAd && _isShowAd && await FlutterQxplayPlugin.hasBanner() && _allowDisplayBanner && !_isShowBanner;
+  Future<bool> _isReadyBanner() async {
+    for (IAdManager iAdManager in _adManagerList) {
+      if (await iAdManager.isReadyBanner()) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  Future<bool> _isReadyRewarded() async {
+    for (IAdManager iAdManager in _adManagerList) {
+      if (await iAdManager.isReadyRewarded()) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  Future<bool> _isReadyInterstitial() async {
+    for (IAdManager iAdManager in _adManagerList) {
+      if (await iAdManager.isReadyInterstitial()) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  Future<bool> _bannerReady() async => _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_banner && !_isRemoveAd && _isShowAd && await _isReadyBanner() && _allowDisplayBanner;
 
   Future<bool> _interstitialReady() async =>
-      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_insert_ad && _isShowInterstitialAd && !_isRemoveAd && _isShowAd && await FlutterQxplayPlugin.hasInterstitial();
+      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_insert_ad && _isShowInterstitialAd && !_isRemoveAd && _isShowAd && await _isReadyInterstitial();
 
   Future<bool> _rewardedReady() async =>
-      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_rewarded_ad && _isShowRewardedAd && !(_isRemoveAd && _isRemoveRewarded) && _isShowAd && await FlutterQxplayPlugin.hasVideo();
+      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_rewarded_ad && _isShowRewardedAd && !(_isRemoveAd && _isRemoveRewarded) && _isShowAd && await _isReadyRewarded();
 
   //激励里面的插屏
   Future<bool> _rewardedInterstitialReady() async =>
-      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_rewarded_ad && _isShowRewardedAd && !(_isRemoveAd && _isRemoveRewarded) && _isShowAd && await FlutterQxplayPlugin.hasInterstitial();
+      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_rewarded_ad && _isShowRewardedAd && !(_isRemoveAd && _isRemoveRewarded) && _isShowAd && await _isReadyInterstitial();
 
   //激励里面的内推
   Future<bool> _rewardedInternalReady() async =>
-      _adMob != null &&
-      !_model.isVersionNameBlockAd &&
-      _adMob.show_rewarded_ad &&
-      _isShowRewardedAd &&
-      _isShowRewardedAdInternal &&
-      !(_isRemoveAd && _isRemoveRewarded) &&
-      _isShowAd &&
-      (await Connectivity().checkConnectivity() != ConnectivityResult.none) &&
-      await AdManager.instance.isShowAd(isCheckCount: false, isCheckOffsetTime: false);
+      _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_rewarded_ad && _isShowRewardedAd && _isShowRewardedAdInternal && !(_isRemoveAd && _isRemoveRewarded) && _isShowAd;
 
   Future<bool> _rewardedComposeReady() async => await _rewardedReady() || await _rewardedInterstitialReady() || await _rewardedInternalReady();
 
   //插屏里面的内推
-  Future<bool> _interstitialInternalReady() async =>
-      _adMob != null &&
-      !_model.isVersionNameBlockAd &&
-      _adMob.show_insert_ad &&
-      _isShowInterstitialAd &&
-      !_isRemoveAd &&
-      _isShowAd &&
-      (await Connectivity().checkConnectivity() != ConnectivityResult.none) &&
-      await AdManager.instance.isShowAd(isCheckCount: false, isCheckOffsetTime: false);
+  Future<bool> _interstitialInternalReady() async => _adMob != null && !_model.isVersionNameBlockAd && _adMob.show_insert_ad && _isShowInterstitialAd && !_isRemoveAd && _isShowAd;
 
   Future<bool> _interstitialComposeReady() async => await _interstitialReady() || await _interstitialInternalReady();
 
@@ -521,9 +538,9 @@ class AdMobLogic {
     } else if (!_isShowAd) {
       //测试版关闭了广告
       return 'dev_test_close_ad';
-    } else if (!await FlutterQxplayPlugin.hasVideo()) {
-      //qxplay没有填充
-      return 'qxplay_no_ad';
+    } else if (!await _isReadyRewarded()) {
+      //没有填充
+      return 'no_ad';
     }
 
     return 'unknown';
@@ -548,9 +565,9 @@ class AdMobLogic {
     } else if (!_isShowAd) {
       //测试版关闭了广告
       return 'dev_test_close_ad';
-    } else if (!await FlutterQxplayPlugin.hasInterstitial()) {
-      //qxplay没有填充
-      return 'qxplay_no_ad';
+    } else if (!await _isReadyInterstitial()) {
+      //没有填充
+      return 'no_ad';
     }
 
     return 'unknown';
@@ -572,14 +589,81 @@ class AdMobLogic {
     } else if (!_isShowAd) {
       //测试版关闭了广告
       return 'dev_test_close_ad';
-    } else if (!await FlutterQxplayPlugin.hasBanner()) {
-      //qxplay没有填充
-      return 'qxplay_no_ad';
-    } else if(_isShowBanner){
+    } else if (!await _isReadyBanner()) {
+      //没有填充
+      return 'no_ad';
+    } else if (_isShowBanner) {
       return 'already_show';
     }
 
     return 'unknown';
+  }
+
+  @override
+  void onClosed(String type) async {
+    if (type == AD_TYPE_BANNER) {
+      _isShowBanner = false;
+    } else if (type == AD_TYPE_INTERSTITIAL) {
+      _closeInterstitialAd();
+      if (_rewardedCallback != null) _rewardedSuccess();
+    } else if (type == AD_TYPE_VIDEO) {
+      if (_isRewardedState) {
+        _isRewardedState = false;
+
+        var day = await _model.globalModel.logic.getDateAndDayTag();
+        umengEvent(name: 'showad_complete', map: {'adPosition': _rewardedCallback?.adPosition, 'day': '$day'});
+        umengEventLocale(name: "showRewarded_complete", map: {'adPosition': _rewardedCallback?.adPosition, 'day': '$day'});
+
+        _rewardedSuccess();
+      } else {
+        umengEventLocale(name: "showRewarded_fail", map: {"fail_status": "close"});
+
+        _rewardedCancel();
+      }
+
+      _delayChangeShowRewarded();
+    }
+
+    _updateState();
+  }
+
+  @override
+  void onLoadSucceeded(String type) {
+    if (type == AD_TYPE_BANNER && !_isShowBanner) {
+      _showBanner();
+    }
+    _updateState();
+  }
+
+  @override
+  void onRewarded(String type) {
+    if (type == AD_TYPE_VIDEO) {
+      _isRewardedState = true;
+    }
+
+    _updateState();
+  }
+
+  @override
+  void onShow(String type, String name, String id) {
+    if (type == AD_TYPE_BANNER) {
+      _isShowBanner = true;
+    } else if (type == AD_TYPE_VIDEO) {
+      _isRewardedState = false;
+    } else if (type == AD_TYPE_INTERSTITIAL) {}
+    _updateState();
+  }
+
+  @override
+  void onShowError(String type) {
+    if (type == AD_TYPE_BANNER) {
+    } else if (type == AD_TYPE_VIDEO) {
+      _rewardedCallback?.onNoAd?.call();
+      _rewardedCallback = null;
+    } else if (type == AD_TYPE_INTERSTITIAL) {
+      _interstitialCallback?.onNoAd?.call();
+      _interstitialCallback = null;
+    }
   }
 }
 

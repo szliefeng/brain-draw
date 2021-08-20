@@ -119,11 +119,6 @@ dependencies {
 
     implementation 'androidx.multidex:multidex:2.0.1'
 
-    api 'com.fineboost.sdk:core:1.0.7'
-    api 'com.fineboost:adu-sdk:5053'
-    api 'com.adjust.sdk:adjust-android:4.27.0'
-    implementation 'com.android.installreferrer:installreferrer:2.2'
-    implementation 'com.google.android.gms:play-services-ads-identifier:17.0.0'
     configurations.all {
         resolutionStrategy {
 //            force 'com.google.firebase:firebase-firestore:21.7.1'
@@ -135,6 +130,17 @@ dependencies {
             exclude group: 'com.umeng.umsdk',module: 'common'
         }
     }
+
+    api files('libs/umeng-common-9.3.0+001.jar')
+//    api  'com.umeng.umsdk:common:9.3.6' //umeng统计基础库(必加)
+    api  'com.umeng.umsdk:game:9.2.0+G' //游戏统计依赖(必加)
+
+    // AdMob的中介适配器
+    implementation 'com.google.ads.mediation:facebook:6.5.0.0'
+    implementation 'com.google.ads.mediation:ironsource:7.1.8.0'
+    implementation 'com.unity3d.ads:unity-ads:3.7.5'
+    implementation 'com.google.ads.mediation:unity:3.7.5.0'
+    implementation 'com.google.ads.mediation:vungle:6.9.1.1'
 }
 
 apply plugin: 'com.google.gms.google-services'

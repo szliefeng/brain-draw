@@ -31,6 +31,12 @@ target 'Runner' do
   use_frameworks!
   use_modular_headers!
 
+  # AdMob的中介适配器
+  pod 'GoogleMobileAdsMediationFacebook'
+  pod 'GoogleMobileAdsMediationIronSource'
+  pod 'GoogleMobileAdsMediationUnity'
+  pod 'GoogleMobileAdsMediationVungle'
+
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
 end
 

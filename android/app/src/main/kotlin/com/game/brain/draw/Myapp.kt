@@ -1,32 +1,19 @@
 package com.game.brain.draw
 
-import android.app.Activity
 import android.content.Context
 import androidx.multidex.MultiDex
-import com.yifants.sdk.BaseApplication
 import com.umeng.commonsdk.UMConfigure
-import io.flutter.view.FlutterMain
+import io.flutter.app.FlutterApplication
 
-class Myapp : BaseApplication() {
-
-    private var mCurrentActivity: Activity? = null
+class Myapp : FlutterApplication() {
 
     override fun onCreate() {
         super.onCreate()
-        FlutterMain.startInitialization(this)
-        UMConfigure.preInit(this,"5ef2f6c8895cca02380001b2","Google")
+        UMConfigure.preInit(this, "5ef2f6c8895cca02380001b2", "Google")
     }
 
     override fun attachBaseContext(base: Context?) {
         super.attachBaseContext(base)
         MultiDex.install(this)
-    }
-
-    fun getCurrentActivity(): Activity {
-        return mCurrentActivity!!
-    }
-
-    fun setCurrentActivity(mCurrentActivity: Activity) {
-        this.mCurrentActivity = mCurrentActivity
     }
 }

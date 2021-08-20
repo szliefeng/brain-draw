@@ -1,9 +1,5 @@
 import 'dart:io';
 
-import 'package:adjust_sdk/adjust.dart';
-import 'package:adjust_sdk/adjust_config.dart';
-import 'package:adjust_sdk/adjust_event.dart';
-import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:flutter/cupertino.dart';
@@ -50,15 +46,15 @@ class AdjustHelper {
   static final String adltv = "yx69k9";
 
   static void initAdJust() {
-    AdjustConfig config =
-        new AdjustConfig('aax5762rjdhc', inProduction ? AdjustEnvironment.production : AdjustEnvironment.sandbox);
-    Adjust.start(config);
+    // AdjustConfig config =
+    //     new AdjustConfig('aax5762rjdhc', inProduction ? AdjustEnvironment.production : AdjustEnvironment.sandbox);
+    // Adjust.start(config);
   }
 
   static void adjustTrackEvent(String eventId) {
-    debugPrint("adjustTrackEvent -- $eventId");
-    AdjustEvent adjustEvent = new AdjustEvent(eventId);
-    Adjust.trackEvent(adjustEvent);
+    // debugPrint("adjustTrackEvent -- $eventId");
+    // AdjustEvent adjustEvent = new AdjustEvent(eventId);
+    // Adjust.trackEvent(adjustEvent);
   }
 
   ///关卡打点
@@ -158,18 +154,18 @@ class AdjustHelper {
   }
 
   static void adShowTrackEvent(String type, String name, String id) {
-    try {
-      AdjustEvent adjustEvent = AdjustEvent(adltv);
-      adjustEvent.addCallbackParameter("ad_pid", id ?? "");
-      adjustEvent.addCallbackParameter("ad_adtype", type ?? "");
-      adjustEvent.addCallbackParameter("ad_adnet", name ?? "");
-      adjustEvent.addCallbackParameter("ad_page", "default");
-      adjustEvent.addCallbackParameter("ad_event", "1");
-      adjustEvent.addCallbackParameter("ad_date", "${(DateTime.now().millisecondsSinceEpoch / 1000).floor()}");
-      Adjust.trackEvent(adjustEvent);
-    } catch (e) {
-      print(e);
-    }
+    // try {
+    //   AdjustEvent adjustEvent = AdjustEvent(adltv);
+    //   adjustEvent.addCallbackParameter("ad_pid", id ?? "");
+    //   adjustEvent.addCallbackParameter("ad_adtype", type ?? "");
+    //   adjustEvent.addCallbackParameter("ad_adnet", name ?? "");
+    //   adjustEvent.addCallbackParameter("ad_page", "default");
+    //   adjustEvent.addCallbackParameter("ad_event", "1");
+    //   adjustEvent.addCallbackParameter("ad_date", "${(DateTime.now().millisecondsSinceEpoch / 1000).floor()}");
+    //   Adjust.trackEvent(adjustEvent);
+    // } catch (e) {
+    //   print(e);
+    // }
   }
 
   static Future<bool> onlyOnceSp(String id) async {

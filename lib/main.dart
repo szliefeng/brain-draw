@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:adjust_sdk/adjust.dart';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:bestBrain/config/provider_config.dart';
 import 'package:bestBrain/model/db/data_db_manager.dart';
@@ -84,14 +83,12 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
       case AppLifecycleState.inactive:
         break;
       case AppLifecycleState.resumed:
-        Adjust.onResume();
         //从后台切到前台
         try {
           Provider.of<PayModel>(context, listen: false).logic.updateState();
         } catch (e) {}
         break;
       case AppLifecycleState.paused:
-        Adjust.onPause();
         break;
       case AppLifecycleState.detached:
         break;

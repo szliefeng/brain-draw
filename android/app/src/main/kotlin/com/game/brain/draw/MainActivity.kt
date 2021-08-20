@@ -5,8 +5,8 @@ import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
 import androidx.annotation.NonNull
+import com.ironsource.mediationsdk.IronSource
 import com.umeng.analytics.game.UMGameAgent
-import com.yifants.sdk.SDKAgent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugins.GeneratedPluginRegistrant
@@ -35,8 +35,8 @@ class MainActivity : FlutterActivity() {
 
     override fun onResume() {
         super.onResume()
-        SDKAgent.onResume(this)
         UMGameAgent.onResume(this)
+        IronSource.onResume(this)
 
         hideSystemUI()
     }
@@ -56,12 +56,11 @@ class MainActivity : FlutterActivity() {
 
     override fun onPause() {
         super.onPause()
-        SDKAgent.onPause(this)
         UMGameAgent.onPause(this)
+        IronSource.onPause(this)
     }
 
     override fun onDestroy() {
-        SDKAgent.onDestroy(this)
         super.onDestroy()
     }
 

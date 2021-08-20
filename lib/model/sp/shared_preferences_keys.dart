@@ -138,4 +138,7 @@ class SharedPreferencesKeys {
   static String petNotLeavingStatus = 'petNotLeavingStatus';
 
   static String showDrawTutorial = 'show_draw_tutorial';
+
+  /// 第一次打开app的时候  2021.08.20添加
+  static String firstOpenTime = 'first_open_time';
 }

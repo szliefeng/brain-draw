@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:provider/provider.dart';
 
+import 'global_model.dart';
 import 'pay_model.dart';
 
 class AdMobModel with ChangeNotifier {
@@ -14,6 +15,8 @@ class AdMobModel with ChangeNotifier {
   RemoteConfigModel remoteConfigModel;
 
   PayModel payModel;
+
+  GlobalModel globalModel;
 
   //考虑到间隔时间，是否屏蔽广告，是否加载完成
   bool _isBanner = false; //是否显示
@@ -35,17 +38,18 @@ class AdMobModel with ChangeNotifier {
 
     debugPrint('isBanner  $value');
 
-    if (context != null) {
-      if (_isBanner && _overlayEntry == null) {
-        debugPrint('showBanner Overlay');
-
-        _overlayEntry = _bannerOverlay();
-        Overlay.of(context).insert(_overlayEntry);
-      } else if (!_isBanner && _overlayEntry != null) {
-        _overlayEntry?.remove();
-        _overlayEntry = null;
-      }
-    }
+    // AdMobAdManager已经处理了添加Banner的Overlay 这里不再处理
+    // if (context != null) {
+    //   if (_isBanner && _overlayEntry == null) {
+    //     debugPrint('showBanner Overlay');
+    //
+    //     _overlayEntry = _bannerOverlay();
+    //     Overlay.of(context).insert(_overlayEntry);
+    //   } else if (!_isBanner && _overlayEntry != null) {
+    //     _overlayEntry?.remove();
+    //     _overlayEntry = null;
+    //   }
+    // }
   }
 
   AdMobModel() {
@@ -57,23 +61,24 @@ class AdMobModel with ChangeNotifier {
       this.context = context;
       this.remoteConfigModel = Provider.of<RemoteConfigModel>(context, listen: false);
       this.payModel = Provider.of<PayModel>(context, listen: false);
+      this.globalModel = Provider.of<GlobalModel>(context, listen: false);
 
       logic.initAd();
       logic.getConfig();
     }
   }
 
-  OverlayEntry _bannerOverlay() {
-    return OverlayEntry(
-      builder: (context) => Align(
-        alignment: Alignment.bottomCenter,
-        child: Container(
-          height: bannerHeight + MediaQuery.of(context).padding.bottom,
-          color: Colors.black,
-        ),
-      ),
-    );
-  }
+  // OverlayEntry _bannerOverlay() {
+  //   return OverlayEntry(
+  //     builder: (context) => Align(
+  //       alignment: Alignment.bottomCenter,
+  //       child: Container(
+  //         height: bannerHeight + MediaQuery.of(context).padding.bottom,
+  //         color: Colors.black,
+  //       ),
+  //     ),
+  //   );
+  // }
 
   void refresh() {
     notifyListeners();

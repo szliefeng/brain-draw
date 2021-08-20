@@ -14,6 +14,9 @@ class GlobalModel with ChangeNotifier {
 
   bool petComplete;
 
+  /// 第一次打开app的时间
+  int firstOpenTime = -1;
+
   bool get isNotQuietCartoon {
     //宠物没有完全体的时候， 始终为关闭卡通形象的状态
     if (petComplete != true) return false;
@@ -42,6 +45,7 @@ class GlobalModel with ChangeNotifier {
     if (this.context == null) {
       this.context = context;
 
+      await logic.getFirstOpenTime();
       await logic.getLanguage();
 
       refresh();

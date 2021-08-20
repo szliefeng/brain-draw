@@ -4,6 +4,7 @@ import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:bestBrain/model/sp/shared_preferences.dart';
 import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
+import 'package:date_format/date_format.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -14,6 +15,16 @@ class GlobalLogic {
   List<VoidCallback> _onChangeLanguageListeners = [];
 
   GlobalLogic(this._model);
+
+  Future getFirstOpenTime() async {
+    var sp = await SpUtil.instance;
+    var firstOpenTime = sp.getInt(SharedPreferencesKeys.firstOpenTime) ?? -1;
+    if (firstOpenTime == -1) {
+      firstOpenTime = DateTime.now().millisecondsSinceEpoch;
+      sp.putInt(SharedPreferencesKeys.firstOpenTime, firstOpenTime);
+    }
+    _model.firstOpenTime = firstOpenTime;
+  }
 
   Future getLanguage() async {
     SpUtil sp = await SpUtil.instance;
@@ -90,5 +101,28 @@ class GlobalLogic {
 
   void removeChangeLanguageListener(VoidCallback listener){
     if(_onChangeLanguageListeners.contains(listener)) _onChangeLanguageListeners.remove(listener);
+  }
+
+  /// 当前时间 距离 第一次打开的天数
+  Future<int> getDay() async {
+    if(_model.firstOpenTime == -1){
+      await getFirstOpenTime();
+      _model.refresh();
+    }
+    var first = DateTime.fromMillisecondsSinceEpoch(_model.firstOpenTime);
+    // 按实际天数来
+    var day = DateTime.now().difference(first).inDays + 1;
+    debugPrint('day: $day');
+    return day;
+  }
+
+  /// 日期-天数  用来埋点的tag
+  Future<String> getDateAndDayTag() async {
+    await getFirstOpenTime();
+
+    var day = await getDay();
+    var date = formatDate(DateTime.fromMillisecondsSinceEpoch(_model.firstOpenTime), ['yyyy', 'mm', 'dd']);
+
+    return '$date-$day';
   }
 }
