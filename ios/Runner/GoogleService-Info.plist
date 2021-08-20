@@ -6,6 +6,8 @@
 	<string>825842788714-ufbtouglfo8arqembf3ke8aio9jceof4.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
 	<string>com.googleusercontent.apps.825842788714-ufbtouglfo8arqembf3ke8aio9jceof4</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>825842788714-1akal3talnblce21maiaksmcj6e0ui0q.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyDfguu5qIKqzXfZon_VLpLy7eeHDo10N2w</string>
 	<key>GCM_SENDER_ID</key>
@@ -29,7 +31,7 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:825842788714:ios:8952b6db13c517c9c81d13</string>
+	<string>1:825842788714:ios:8b63098aba54e4cec81d13</string>
 	<key>DATABASE_URL</key>
 	<string>https://brain-draw.firebaseio.com</string>
 </dict>
