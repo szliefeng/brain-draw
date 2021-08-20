@@ -43,9 +43,9 @@ class SoundPlayer {
     _musicSt = music;
     _soundSt = soundPool;
 
-    _initMusic();
+    // _initMusic();
 
-   if (_musicSt) startMusic();
+    if (_musicSt) startMusic();
 
     await _initSoundPool();
 
@@ -54,10 +54,7 @@ class SoundPlayer {
 
   void _initMusic() {
     _assetsAudioPlayer = AssetsAudioPlayer()
-      ..open(AssetsAudio(
-        asset: bg,
-        folder: folderName,
-      ));
+      ..open(Audio(folderName + bg), loopMode: LoopMode.single);
   }
 
   void startMusic() {
@@ -65,7 +62,7 @@ class SoundPlayer {
 
     if (_stopMusic) return;
 
-    if (_assetsAudioPlayer == null) return;
+    if (_assetsAudioPlayer == null) _initMusic();
 
     if (_assetsAudioPlayer.isPlaying.value) return;
 
