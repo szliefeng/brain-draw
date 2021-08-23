@@ -602,7 +602,7 @@ class AdMobLogic implements AdManagerCallback {
   @override
   void onClosed(String type) async {
     if (type == AD_TYPE_BANNER) {
-      _isShowBanner = false;
+      // _isShowBanner = false;
     } else if (type == AD_TYPE_INTERSTITIAL) {
       _closeInterstitialAd();
       if (_rewardedCallback != null) _rewardedSuccess();

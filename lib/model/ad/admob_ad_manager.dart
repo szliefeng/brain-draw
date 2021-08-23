@@ -1,41 +1,74 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:bestBrain/model/logic/admob_logic.dart';
+import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-final String AD_UNIT_ID_BANNER = Platform.isIOS
-    ? 'ca-app-pub-6002734629252184/2040191129'
-    : 'ca-app-pub-6002734629252184/3748024469';
-final List<String> AD_UNIT_ID_INTERSTITIAL_LIST = Platform.isIOS
-    ? ['ca-app-pub-6002734629252184/9727109455']
-    : ['ca-app-pub-6002734629252184/2434942793'];
-final List<String> AD_UNIT_ID_REWARDED_LIST = Platform.isIOS
-    ? ['ca-app-pub-6002734629252184/2080747241']
-    : ['ca-app-pub-6002734629252184/9259920182'];
+
 
 class AdMobAdManager implements IAdManager {
+  /// banner
+  List<String> adUnitIdBannerList = Platform.isIOS
+  ? [
+        'ca-app-pub-6002734629252184/3800488210',
+        'ca-app-pub-6002734629252184/6729903882',
+        'ca-app-pub-6002734629252184/2040191129',
+  ]: [
+        'ca-app-pub-6002734629252184/9466047748',
+        'ca-app-pub-6002734629252184/3977917349',
+        'ca-app-pub-6002734629252184/3748024469',
+  ];
+
+  /// 插屏
+  List<String> adUnitIdInterstitialList = Platform.isIOS
+  ? [
+        'ca-app-pub-6002734629252184/9404809314',
+        'ca-app-pub-6002734629252184/3992059903',
+        'ca-app-pub-6002734629252184/9727109455',
+  ]: [
+        'ca-app-pub-6002734629252184/3546866029',
+        'ca-app-pub-6002734629252184/7131528446',
+        'ca-app-pub-6002734629252184/2434942793',
+  ];
+
+  /// 激励
+  List<String> adUnitIdRewardedList = Platform.isIOS
+  ? [
+        'ca-app-pub-6002734629252184/9288856646',
+        'ca-app-pub-6002734629252184/4046485862',
+        'ca-app-pub-6002734629252184/2080747241',
+  ]: [
+        'ca-app-pub-6002734629252184/3192283432',
+        'ca-app-pub-6002734629252184/4505365105',
+        'ca-app-pub-6002734629252184/9259920182',
+  ];
+
   BuildContext context;
 
   AdManagerCallback _callback;
 
-  BannerAd _bannerAd;
+  Map<String, BannerAd> _bannerAdMap;
 
   Map<String, InterstitialAd> _interstitialAdMap;
 
   Map<String, RewardedAd> _rewardedAdMap;
 
-  Timer _bannerDelayLoadTimer;
+  Map<String, Timer> _bannerDelayLoadTimerMap;
 
   Map<String, Timer> _interstitialDelayLoadTimerMap;
 
   Map<String, Timer> _rewardedDelayLoadTimerMap;
 
   /// 广告加载失败 延时5s后重新加载
-  Duration _delayLoadDuration = Duration(seconds: 5);
+  Duration _failedDelayLoadDuration = Duration(seconds: 5);
 
   OverlayEntry _bannerOverlayEntry;
+
+  /// 当前显示的bannerAd的id
+  String _curShowBannerAdId;
 
   AdMobAdManager(this.context);
 
@@ -43,29 +76,79 @@ class AdMobAdManager implements IAdManager {
   void init(AdManagerCallback callback) async {
     _callback = callback;
 
-    await MobileAds.instance.initialize();
-
     _interstitialAdMap = {};
     _interstitialDelayLoadTimerMap = {};
-    AD_UNIT_ID_INTERSTITIAL_LIST.forEach((id) {
-      _interstitialAdMap.putIfAbsent(id, () => null);
-      _interstitialDelayLoadTimerMap.putIfAbsent(id, () => null);
-      _loadInterstitial(id);
-    });
-
     _rewardedAdMap = {};
     _rewardedDelayLoadTimerMap = {};
-    AD_UNIT_ID_REWARDED_LIST.forEach((id) {
-      _rewardedAdMap.putIfAbsent(id, () => null);
-      _rewardedDelayLoadTimerMap.putIfAbsent(id, () => null);
-      _loadRewardedAd(id);
-    });
+    _bannerAdMap = {};
+    _bannerDelayLoadTimerMap = {};
 
-    _loadBanner();
+    // 获取远程配置的广告单元id
+    // await _getRemoteConfig();
+
+    MobileAds.instance.initialize().then((value) {
+      /// 初始化完成
+      adUnitIdInterstitialList.forEach((id) {
+        _interstitialAdMap.putIfAbsent(id, () => null);
+        _interstitialDelayLoadTimerMap.putIfAbsent(id, () => null);
+        _loadInterstitial(id);
+      });
+
+      adUnitIdRewardedList.forEach((id) {
+        _rewardedAdMap.putIfAbsent(id, () => null);
+        _rewardedDelayLoadTimerMap.putIfAbsent(id, () => null);
+        _loadRewardedAd(id);
+      });
+
+      adUnitIdBannerList.forEach((id) {
+        _bannerAdMap.putIfAbsent(id, () => null);
+        _bannerDelayLoadTimerMap.putIfAbsent(id, () => null);
+        _loadBanner(id);
+      });
+    });
   }
 
-  void _loadBanner() async {
-    log('_loadBanner');
+  /// 获取远程配置的广告单元
+  // Future _getRemoteConfig() async {
+  //   await RemoteConfig.instance.fetch();
+  //   var admobConfig = RemoteConfig.instance.getString('admob_config_v1');
+  //   log('远程配置  admob_config_v1: $admobConfig');
+  //   if (admobConfig != null && admobConfig.isNotEmpty) {
+  //     try {
+  //       var platform = Platform.isAndroid ? 'android' : 'ios';
+  //       var map = jsonDecode(admobConfig);
+  //       var config = map[platform];
+  //
+  //       if (config['banner'] != null && config['banner'] is List && config['banner'].length > 0) {
+  //         log('使用远程配置的Banner广告单元id');
+  //         adUnitIdBannerList = config['banner'];
+  //       }
+  //       if (config['interstitial'] != null && config['interstitial'] is List && config['interstitial'].length > 0) {
+  //         log('使用远程配置的Interstitial广告单元id');
+  //         adUnitIdInterstitialList = config['interstitial'];
+  //       }
+  //       if (config['rewarded'] != null && config['rewarded'] is List && config['rewarded'].length > 0) {
+  //         log('使用远程配置的Rewarded广告单元id');
+  //         adUnitIdRewardedList = config['rewarded'];
+  //       }
+  //       if (config['failedDelayLoad'] != null && config['failedDelayLoad'] is int && int.parse(config['failedDelayLoad']) >= 0) {
+  //         log('使用远程配置的failedDelayLoad: ');
+  //         _failedDelayLoadDuration = Duration(seconds: int.parse(config['failedDelayLoad']));
+  //       }
+  //     } catch (e) {
+  //       log('json解析错误 $e');
+  //     }
+  //   }
+  //
+  //   log('最终 广告单元id Banner: $adUnitIdBannerList');
+  //   log('最终 广告单元id Interstitial: $adUnitIdInterstitialList');
+  //   log('最终 广告单元id Rewarded: $adUnitIdRewardedList');
+  //   log('最终 广告加载失败延时x秒重新加载 failedDelayLoad: $_failedDelayLoadDuration');
+  // }
+
+  void _loadBanner(String id) async {
+    log('_loadBanner $id');
+    if (id == null) return;
 
     var size = await AdSize.getAnchoredAdaptiveBannerAdSize(
       Orientation.portrait,
@@ -79,30 +162,33 @@ class AdMobAdManager implements IAdManager {
 
     BannerAd banner = BannerAd(
       size: size,
-      adUnitId: AD_UNIT_ID_BANNER,
+      adUnitId: id,
       listener: BannerAdListener(
         onAdLoaded: (ad) {
-          log('BannerAd onAdLoaded: $ad');
-          _bannerAd = ad;
+          log('BannerAd onAdLoaded $id: $ad');
+          _bannerAdMap[id] = ad;
           _callback?.onLoadSucceeded(AdMobLogic.AD_TYPE_BANNER);
+
+          /// 当前banner已经展示了 去判断优先级 是否需要更换
+          if (_curShowBannerAdId != null) showBanner();
         },
         onAdFailedToLoad: (Ad ad, LoadAdError error) {
-          log('BannerAd onAdFailedToLoad: $ad; $error');
+          log('BannerAd onAdFailedToLoad $id: $ad; $error');
           ad.dispose();
 
           /// 延时一会儿再次加载
-          _bannerDelayLoadTimer?.cancel();
-          _bannerDelayLoadTimer = Timer(_delayLoadDuration, _loadBanner);
+          _bannerDelayLoadTimerMap[id]?.cancel();
+          _bannerDelayLoadTimerMap[id] = Timer(_failedDelayLoadDuration, () => _loadBanner(id));
         },
         onAdOpened: (ad) {
-          log('BannerAd onAdOpened: $ad');
+          log('BannerAd onAdOpened $id: $ad');
         },
         onAdClosed: (ad) {
-          log('BannerAd onAdClosed: $ad');
+          log('BannerAd onAdClosed $id: $ad');
           _callback?.onClosed(AdMobLogic.AD_TYPE_BANNER);
         },
         onAdImpression: (ad) {
-          log('BannerAd onAdImpression: $ad');
+          log('BannerAd onAdImpression $id: $ad');
         },
       ),
       request: AdRequest(),
@@ -113,6 +199,7 @@ class AdMobAdManager implements IAdManager {
 
   void _loadInterstitial(String id) {
     log('_loadInterstitial $id');
+    if (id == null) return;
 
     InterstitialAd.load(
       adUnitId: id,
@@ -130,8 +217,8 @@ class AdMobAdManager implements IAdManager {
           /// 延时一会儿再次加载
           _interstitialDelayLoadTimerMap[id]?.cancel();
           _interstitialDelayLoadTimerMap[id] = Timer(
-            _delayLoadDuration,
-            () => _loadInterstitial(id),
+            _failedDelayLoadDuration,
+                () => _loadInterstitial(id),
           );
         },
       ),
@@ -140,6 +227,7 @@ class AdMobAdManager implements IAdManager {
 
   void _loadRewardedAd(String id) {
     log('_loadRewardedAd $id');
+    if (id == null) return;
 
     RewardedAd.load(
       adUnitId: id,
@@ -157,8 +245,8 @@ class AdMobAdManager implements IAdManager {
           /// 延时一会儿再次加载
           _rewardedDelayLoadTimerMap[id]?.cancel();
           _rewardedDelayLoadTimerMap[id] = Timer(
-            _delayLoadDuration,
-            () => _loadRewardedAd(id),
+            _failedDelayLoadDuration,
+                () => _loadRewardedAd(id),
           );
         },
       ),
@@ -221,7 +309,13 @@ class AdMobAdManager implements IAdManager {
 
   @override
   Future<bool> isReadyBanner() async {
-    return _bannerAd != null;
+    for (BannerAd bannerAd in _bannerAdMap.values) {
+      if (bannerAd != null) {
+        return true;
+      }
+    }
+
+    return false;
   }
 
   @override
@@ -247,34 +341,53 @@ class AdMobAdManager implements IAdManager {
   }
 
   @override
-  void showBanner() {
+  void showBanner() async {
     log('showBanner');
-    if (_bannerAd == null) {
-      log('showBanner _bannerAd == null');
-      return;
-    }
-    if (_bannerOverlayEntry != null) {
-      log('showBanner _bannerOverlayEntry != null');
+    if (!await isReadyBanner()) {
+      log('showBanner await isReadyBanner() == false');
       return;
     }
 
-    /// 用overlay的方式显示Banner
-    _bannerOverlayEntry = _bannerOverlay();
-    Overlay.of(context).insert(_bannerOverlayEntry);
+    for (String id in _bannerAdMap.keys) {
+      if (_curShowBannerAdId != null && id == _curShowBannerAdId) {
+        // 从前往后 自己后面的就不用判断了
+        return;
+      } else if (_bannerAdMap[id] != null) {
+        /// 先移除上一个
+        if (_curShowBannerAdId != null) {
+          log('移除之前已展示的Banner $_curShowBannerAdId');
+          _bannerOverlayEntry?.remove();
+          _bannerOverlayEntry = null;
+          _bannerAdMap[_curShowBannerAdId]?.dispose();
+          _bannerAdMap[_curShowBannerAdId] = null;
+          _loadBanner(_curShowBannerAdId);
+          _curShowBannerAdId = null;
+        }
 
-    _callback?.onShow(AdMobLogic.AD_TYPE_BANNER, _bannerAd.responseInfo.mediationAdapterClassName, _bannerAd.adUnitId);
+        /// 用overlay的方式显示Banner
+        _bannerOverlayEntry?.remove();
+        _bannerOverlayEntry = _bannerOverlay(_bannerAdMap[id]);
+        Overlay.of(context).insert(_bannerOverlayEntry);
+
+        _curShowBannerAdId = id;
+
+        log('展示Banner成功：$id');
+        _callback?.onShow(AdMobLogic.AD_TYPE_BANNER, _bannerAdMap[id].responseInfo.mediationAdapterClassName, _bannerAdMap[id].adUnitId);
+        return;
+      }
+    }
   }
 
   /// banner + 黑底
-  OverlayEntry _bannerOverlay() {
+  OverlayEntry _bannerOverlay(BannerAd bannerAd) {
     return OverlayEntry(
       builder: (context) => Align(
         alignment: Alignment.bottomCenter,
         child: Container(
-          height: _bannerAd.size.height + MediaQuery.of(context).padding.bottom,
+          height: bannerAd.size.height + MediaQuery.of(context).padding.bottom,
           color: Colors.black,
           alignment: Alignment.topCenter,
-          child: AdWidget(ad: _bannerAd),
+          child: AdWidget(ad: bannerAd),
         ),
       ),
     );
@@ -292,6 +405,7 @@ class AdMobAdManager implements IAdManager {
         _setInterstitialCallback(_interstitialAdMap[id]);
         _interstitialAdMap[id]?.show();
         _interstitialAdMap[id] = null;
+        log('展示Interstitial成功：$id');
         return;
       }
     }
@@ -312,6 +426,7 @@ class AdMobAdManager implements IAdManager {
           _callback?.onRewarded(AdMobLogic.AD_TYPE_VIDEO);
         });
         _rewardedAdMap[id] = null;
+        log('展示Rewarded成功：$id');
         return;
       }
     }
@@ -319,23 +434,32 @@ class AdMobAdManager implements IAdManager {
 
   @override
   Future<int> getBannerHeight() async {
-    return _bannerAd?.size?.height ?? 0;
+    for (String id in _bannerAdMap.keys) {
+      if (_bannerAdMap[id] != null){
+        return _bannerAdMap[id].size.height;
+      }
+    }
+
+    return 0;
   }
 
   @override
   void hideBanner() {
-    _bannerAd?.dispose();
-    _bannerAd = null;
+    _bannerAdMap[_curShowBannerAdId]?.dispose();
+    _bannerAdMap[_curShowBannerAdId] = null;
     _bannerOverlayEntry?.remove();
     _bannerOverlayEntry = null;
-    _loadBanner();
+    if (_curShowBannerAdId != null) _loadBanner(_curShowBannerAdId);
+    _curShowBannerAdId = null;
 
     _callback?.onClosed(AdMobLogic.AD_TYPE_BANNER);
   }
 
   @override
   void dispose() {
-    _bannerAd?.dispose();
+    _bannerAdMap?.forEach((key, value) {
+      value?.dispose();
+    });
     _interstitialAdMap?.forEach((key, value) {
       value?.dispose();
     });
@@ -343,7 +467,9 @@ class AdMobAdManager implements IAdManager {
       value?.dispose();
     });
 
-    _bannerDelayLoadTimer?.cancel();
+    _bannerDelayLoadTimerMap?.forEach((key, value) {
+      value?.cancel();
+    });
     _interstitialDelayLoadTimerMap?.forEach((key, value) {
       value?.cancel();
     });
