@@ -109,7 +109,7 @@ class HomeLogic {
 
     if (await showSpring()) return;
 
-    if (await checkSignInToday()) await PageConfig.instance.startSignInPage(_model.context);
+    // if (await checkSignInToday()) await PageConfig.instance.startSignInPage(_model.context);
 
     lastAutoTask();
   }

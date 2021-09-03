@@ -48,7 +48,7 @@ class MainLineShowHelper {
     if(level > minRewardedLevel){
       MainLineShowHelper.showRewardLevel(context, level, remoteConfigModel.rewardLevelList);
     }
-    MainLineShowHelper.showDefaultReward(context, model);
+    // MainLineShowHelper.showDefaultReward(context, model);
     Future.delayed(1.seconds, () {
       if (!model.isPetLeaving) {
         model.baseGame.checkPetDecorationNextUpgrade();

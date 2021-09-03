@@ -115,20 +115,20 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
       hintSuccess();
       return true;
     } else {
-      var bool = await checkSignInToday();
-      var sp = await SpUtil.instance;
-      var isShow = sp.getBool(SharedPreferencesKeys.isShowSignIn) ?? false;
-      if (bool && remoteConfigModel.tipToSignInPage && !isShow) {
-        PageConfig.instance.startSignInPage(context);
-        sp.putBool(SharedPreferencesKeys.isShowSignIn, true);
-      } else {
+      // var bool = await checkSignInToday();
+      // var sp = await SpUtil.instance;
+      // var isShow = sp.getBool(SharedPreferencesKeys.isShowSignIn) ?? false;
+      // if (bool && remoteConfigModel.tipToSignInPage && !isShow) {
+      //   PageConfig.instance.startSignInPage(context);
+      //   sp.putBool(SharedPreferencesKeys.isShowSignIn, true);
+      // } else {
         //是否成功看完激励广告。
         var isReward = await showPromptDialog(context, gameMode);
         if (isReward) {
           hintSuccess();
         }
         return true;
-      }
+      // }
     }
   }
 
