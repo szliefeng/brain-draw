@@ -25,10 +25,9 @@ class _HtmlPageState extends State<HtmlPage> {
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: Text(widget.title),
-        brightness: Brightness.light,
+        systemOverlayStyle: SystemUiOverlayStyle(statusBarBrightness: Brightness.light),
         backgroundColor: Colors.white,
-        textTheme:
-            TextTheme(title: TextStyle(fontSize: 18, color: Colors.black)),
+        titleTextStyle: TextStyle(fontSize: 18, color: Colors.black),
         iconTheme: IconThemeData(color: Colors.black),
       ),
       body: FutureBuilder(

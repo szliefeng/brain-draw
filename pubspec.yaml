@@ -28,7 +28,7 @@ dependencies:
 
   provider: ^4.1.3
   image: ^3.0.2
-  oktoast: ^2.3.2
+  oktoast: ^3.1.1
   tflite: ^1.0.6
   route_observer_mixin: ^1.0.1
   shared_preferences: ^2.0.6
@@ -36,17 +36,21 @@ dependencies:
     git:
       url: https://bitbucket.org/pengkr/fluro.git
       ref: 2.0.3.transparent
-  firebase_analytics: ^8.1.2
-  firebase_core: 1.0.4
-  cloud_firestore: 1.0.6
-  firebase_storage: 8.0.4
-  firebase_remote_config: ^0.10.0+2
-#  firebase_messaging: ^8.0.0-dev.15
-  google_mobile_ads: ^0.13.3
+  # firebase相关
+  firebase_core: ^1.7.0
+  firebase_analytics: ^8.3.3
+  cloud_firestore: ^2.5.3
+  firebase_storage: ^10.0.5
+  firebase_remote_config: ^0.11.0+1
+  firebase_crashlytics: ^2.2.3
+
+  # 广告相关
+  google_mobile_ads: ^0.13.5
   flutter_ad_manager_plugin:
     git:
       url: https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git
       ref: 2.0.0
+
   flutter_umplus:
     git:
       url: https://bitbucket.org/pengkr/flutter_umplus.git
@@ -78,11 +82,9 @@ dependencies:
   devicelocale: ^0.4.1
   tutorial_coach_mark: #^0.3.0
     path: plugins/tutorial_coach_mark-0.3.0
-  flutter_inapp_purchase: ^5.0.1
+  flutter_inapp_purchase: ^5.0.3
   share: ^0.6.5+4
   animated_text_kit: ^2.2.0
-  firebase_crashlytics: ^2.0.6
-  firebase_performance: ^0.7.0+5
   native_color: ^1.0.0
   flutter_svg: ^0.22.0
   carousel_slider: ^2.2.1
@@ -107,9 +109,10 @@ dev_dependencies:
 
 dependency_overrides:
   # 降低firebase的版本 高版本与iOS的奇讯AdMob广告有冲突
-  cloud_firestore: 1.0.6
-  firebase_storage: 8.0.4
-  firebase_core: 1.0.4
+#  firebase_core: 1.0.4
+#  cloud_firestore: 1.0.6
+#  firebase_storage: 8.0.4
+  firebase_storage: ^10.0.5
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

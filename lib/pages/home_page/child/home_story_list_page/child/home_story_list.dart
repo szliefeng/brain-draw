@@ -15,6 +15,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
+import 'package:bestBrain/widgets/grey_color_filtered.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/size_extension.dart';
 import 'package:provider/provider.dart';
@@ -203,7 +204,10 @@ class _StoryItemStatus extends StatelessWidget {
       selector: (_, model) => model.lockModeMap[lockKey].status,
       builder: (_, status, child) => Stack(
         children: [
-          ColorFiltered(colorFilter: ColorFilter.mode(Colors.grey, status ? BlendMode.dst : BlendMode.saturation), child: MaterialView(model.getScheduleAnimation(index), false)),
+          GreyColorFiltered(
+            child: MaterialView(model.getScheduleAnimation(index), false),
+            grey: !status,
+          ),
           Visibility(
             visible: !status,
             child: Align(
