@@ -89,3 +89,4 @@
 /ios/build/
 /.fvm/
 /ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+/ios/Flutter/Flutter.podspec
