@@ -322,7 +322,7 @@ packages:
       path: flare_flutter
       ref: "2.0.6_4"
       resolved-ref: f5ca41cac981f2d3f6d94a82dbb684b73fff1de9
-      url: "https://bitbucket.org/pengkr/flare-flutter.git"
+      url: "https://bitbucket.org/liefeng/flare_flutter.git"
     source: git
     version: "2.0.6"
   fluro:
@@ -331,7 +331,7 @@ packages:
       path: "."
       ref: "2.0.3.transparent"
       resolved-ref: c901d6b90a02c527e069d102a51a8df0e7db4d78
-      url: "https://bitbucket.org/pengkr/fluro.git"
+      url: "https://bitbucket.org/liefeng/fluro.git"
     source: git
     version: "2.0.3"
   flutter:
@@ -345,7 +345,7 @@ packages:
       path: "."
       ref: "2.0.0"
       resolved-ref: "8b9709880dc3299b851f205a9816831d10e18251"
-      url: "https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git"
+      url: "https://bitbucket.org/liefeng/flutter_ad_manager.git"
     source: git
     version: "2.0.0"
   flutter_countdown_timer:
@@ -382,7 +382,7 @@ packages:
       path: "."
       ref: "0.0.1"
       resolved-ref: "8087fd4276cb794e54be60045912b698396a8723"
-      url: "https://bitbucket.org/pengkr/flutterinappreview.git"
+      url: "https://bitbucket.org/liefeng/flutter_inapp_review.git"
     source: git
     version: "0.0.1"
   flutter_local_notifications:
@@ -450,7 +450,7 @@ packages:
       path: "."
       ref: "overseas_1.0.1"
       resolved-ref: "615d54508cd3bf1388248dbc3209df61bec8136b"
-      url: "https://bitbucket.org/pengkr/flutter_umplus.git"
+      url: "https://bitbucket.org/liefeng/flutter_umplus.git"
     source: git
     version: "0.0.1"
   flutter_web_plugins:
