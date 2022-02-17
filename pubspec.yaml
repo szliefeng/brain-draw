@@ -34,7 +34,7 @@ dependencies:
   shared_preferences: ^2.0.6
   fluro:
     git:
-      url: https://bitbucket.org/pengkr/fluro.git
+      url: https://bitbucket.org/liefeng/fluro.git
       ref: 2.0.3.transparent
   # firebase相关
   firebase_core: ^1.7.0
@@ -48,12 +48,12 @@ dependencies:
   google_mobile_ads: ^0.13.5
   flutter_ad_manager_plugin:
     git:
-      url: https://bitbucket.org/pengkr/flutter_ad_manager_plugin.git
+      url: https://bitbucket.org/liefeng/flutter_ad_manager.git
       ref: 2.0.0
 
   flutter_umplus:
     git:
-      url: https://bitbucket.org/pengkr/flutter_umplus.git
+      url: https://bitbucket.org/liefeng/flutter_umplus.git
       ref: overseas_1.0.1
 #      ref: 1.3.0
   flutter_html: ^0.11.1
@@ -64,7 +64,7 @@ dependencies:
 #  flare_flutter: ^2.0.6
   flare_flutter:
     git:
-      url: https://bitbucket.org/pengkr/flare-flutter.git
+      url: https://bitbucket.org/liefeng/flare_flutter.git
       path: flare_flutter
       ref: 2.0.6_4
   launch_review: ^2.0.0
@@ -95,7 +95,7 @@ dependencies:
   flutter_screenutil: ^3.2.0
   flutter_inapp_review: #^1.0.1
     git:
-      url: https://bitbucket.org/pengkr/flutterinappreview.git
+      url: https://bitbucket.org/liefeng/flutter_inapp_review.git
       ref: 0.0.1
   supercharged: ^1.11.1
   flutter_countdown_timer: ^3.0.0
