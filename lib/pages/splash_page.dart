@@ -94,9 +94,25 @@ class _SplashPageState extends State<SplashPage> {
       child: Scaffold(
         resizeToAvoidBottomInset: false,
         backgroundColor: Colors.white,
-        body: Stack(
+        body:
+    ConstrainedBox(
+    constraints: BoxConstraints.expand(),
+    child:
+    Stack(
           fit: StackFit.expand,
           children: [
+            // Container(
+            //   constraints: BoxConstraints(
+            //   minWidth: 100,
+            //   minHeight: 50,
+            // ),
+            //   child: Image.asset(R.assetsImagesSignInBg, fit: BoxFit.fill),
+            // ),
+            // Positioned.fill(
+            //   child: Container(
+            //     child: Image.asset(R.assetsImagesSignInBg, fit: BoxFit.fill),
+            //   ),
+            // ),
             Image.asset(R.assetsImagesSignInBg, fit: BoxFit.fill),
             Center(
               child: Container(
@@ -130,6 +146,7 @@ class _SplashPageState extends State<SplashPage> {
             ),
           ],
         ),
+    ),
       ),
     );
   }
