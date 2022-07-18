@@ -63,7 +63,7 @@ class PayLogic {
   PayLogic(this._model);
 
   Future<void> connection() async {
-    var result = await FlutterInappPurchase.instance.initConnection;
+    var result = await FlutterInappPurchase.instance.initialize();
     debugPrint('initConnection  $result');
 
     _purchaseUpdatedSubscription ??= FlutterInappPurchase.purchaseUpdated.listen((purchasedItem) {
@@ -475,7 +475,7 @@ class PayLogic {
 //    }
 
     if (_subscriptionIds.contains(sku)) {
-      String oldSku;
+//      String oldSku;
 //      _model.verifyList.forEach((item) {
 //        if (_subscriptionIds.contains(item.productId) && item.productId != sku) {
 //          oldSku = item.productId;
@@ -483,7 +483,9 @@ class PayLogic {
 //      });
 //      debugPrint('oldSku: $oldSku');
       debugPrint('开始购买订阅');
-      FlutterInappPurchase.instance.requestSubscription(sku, oldSkuAndroid: oldSku);
+      // FlutterInappPurchase.instance.requestSubscription(sku, oldSkuAndroid: oldSku);
+
+      FlutterInappPurchase.instance.requestSubscription(sku);
     } else {
       debugPrint('开始购买商品');
       FlutterInappPurchase.instance.requestPurchase(sku);
@@ -551,6 +553,6 @@ class PayLogic {
     _timer?.cancel();
     _purchaseUpdatedSubscription?.cancel();
     _purchaseErrorSubscription?.cancel();
-    FlutterInappPurchase.instance.endConnection;
+    //FlutterInappPurchase.instance.endConnection;
   }
 }

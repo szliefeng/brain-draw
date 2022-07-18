@@ -87,7 +87,8 @@ class __PetState extends State<_Pet> {
       transitionBuilder: (child, builder) => MySlideTransition(position: builder, direction: isShow ? AxisDirection.right : AxisDirection.left, child: child),
       child: isShow
           ? Stack(
-              overflow: Overflow.visible,
+              clipBehavior:Clip.none,
+              //overflow: Overflow.visible,
               children: [
                 ClipRect(
                   child: Transform.translate(

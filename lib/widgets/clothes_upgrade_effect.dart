@@ -142,7 +142,8 @@ class __ClothesUpgradeEffectState extends State<_ClothesUpgradeEffect> with Sing
       width: 143.w,
       height: 108.w,
       child: Stack(
-        overflow: Overflow.visible,
+        clipBehavior:Clip.none,
+        //overflow: Overflow.visible,
         children: [
           AnimatedBuilder(
             animation: _controller,
