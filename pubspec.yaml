@@ -28,7 +28,7 @@ dependencies:
 
   provider: ^4.1.3
   image: ^3.0.2
-  oktoast: ^3.1.1
+  oktoast: ^3.2.0
   tflite: ^1.0.6
   route_observer_mixin: ^1.0.1
   shared_preferences: ^2.0.6
@@ -37,19 +37,19 @@ dependencies:
       url: https://bitbucket.org/liefeng/fluro.git
       ref: 2.0.3.transparent
   # firebase相关
-  firebase_core: ^1.7.0
-  firebase_analytics: ^8.3.3
-  cloud_firestore: ^2.5.3
-  firebase_storage: ^10.0.5
-  firebase_remote_config: ^0.11.0+1
-  firebase_crashlytics: ^2.2.3
+  firebase_core: ^1.19.1
+  firebase_analytics: ^9.1.12
+  cloud_firestore: ^3.2.1
+  firebase_storage: ^10.3.1
+  firebase_remote_config: ^2.0.11
+  firebase_crashlytics: ^2.8.4
 
   # 广告相关
-  google_mobile_ads: ^0.13.5
+  google_mobile_ads: ^1.0.0
   flutter_ad_manager_plugin:
     git:
       url: https://bitbucket.org/liefeng/flutter_ad_manager.git
-      ref: 2.0.0
+      ref: 2.1.1
 
   flutter_umplus:
     git:
@@ -70,7 +70,7 @@ dependencies:
   launch_review: ^2.0.0
   dio: ^4.0.0
   ##震动
-  vibration: ^1.4.0
+  vibration: ^1.7.3
   path_drawing: ^0.5.1
 #  adjust_sdk: ^4.28.0
   sqflite: ^1.3.1

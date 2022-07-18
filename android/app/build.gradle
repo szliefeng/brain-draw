@@ -136,11 +136,12 @@ dependencies {
     api  'com.umeng.umsdk:game:9.2.0+G' //游戏统计依赖(必加)
 
     // AdMob的中介适配器
-    implementation 'com.google.ads.mediation:facebook:6.5.0.0'
-    implementation 'com.google.ads.mediation:ironsource:7.1.8.0'
-    implementation 'com.unity3d.ads:unity-ads:3.7.5'
-    implementation 'com.google.ads.mediation:unity:3.7.5.0'
-    implementation 'com.google.ads.mediation:vungle:6.9.1.1'
+    implementation 'com.google.ads.mediation:facebook:6.8.0.0'
+    implementation 'com.google.ads.mediation:ironsource:7.1.12.1.0'
+    implementation 'com.unity3d.ads:unity-ads:4.2.1'
+    implementation 'com.google.ads.mediation:unity:4.2.1.1'
+    implementation 'com.google.ads.mediation:vungle:6.10.2.0'
+
 }
 
 apply plugin: 'com.google.gms.google-services'
