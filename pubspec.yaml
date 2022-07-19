@@ -45,7 +45,12 @@ dependencies:
   firebase_crashlytics: ^2.8.4
 
   # 广告相关
-  google_mobile_ads: ^1.0.0
+  google_mobile_ads:
+    git:
+      url: https://github.com/googleads/googleads-mobile-flutter
+      ref: 356875362ddb2ac2e0056385d2729c093722fb8d
+      path: packages/google_mobile_ads
+
   flutter_ad_manager_plugin:
     git:
       url: https://bitbucket.org/liefeng/flutter_ad_manager.git
@@ -88,7 +93,7 @@ dependencies:
   native_color: ^1.0.0
   flutter_svg: ^0.22.0
   carousel_slider: ^2.2.1
-  assets_audio_player: ^3.0.3+3
+  assets_audio_player: ^3.0.5
   soundpool: ^2.1.0
   event_bus: ^1.1.1
   connectivity: ^3.0.6
