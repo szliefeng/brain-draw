@@ -31,6 +31,8 @@ target 'Runner' do
   use_frameworks!
   use_modular_headers!
 
+  pod 'TensorFlowLiteC', '2.2.0'
+
   # AdMob的中介适配器
   pod 'GoogleMobileAdsMediationFacebook'
   pod 'GoogleMobileAdsMediationIronSource'
