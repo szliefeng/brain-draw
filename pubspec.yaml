@@ -59,8 +59,9 @@ dependencies:
   flutter_umplus:
     git:
       url: https://bitbucket.org/liefeng/flutter_umplus.git
-      ref: overseas_android_9.3.0_ios_7.3.5
-#      ref: 1.3.0
+      #overseas_android_9.5.2_ios_7.3.5
+      ref: 565982c43dc68de34ace67876f826cc27e12f1cc
+
   flutter_html: ^0.11.1
   url_launcher: ^6.0.6
   device_info: ^2.0.2
