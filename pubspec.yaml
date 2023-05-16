@@ -106,7 +106,7 @@ dependencies:
   supercharged: ^1.11.1
   flutter_countdown_timer: ^3.0.0
   flutter_local_notifications: ^9.7.0
-  flutter_native_timezone: ^1.0.4
+  flutter_native_timezone: 2.0.0
   date_format: ^2.0.2
 
 dev_dependencies:
