@@ -44,8 +44,8 @@ android {
         applicationId "com.game.brain.draw"
         minSdkVersion 21
         targetSdkVersion 31
-        versionCode 111
-        versionName '1.13.0'
+        versionCode 112
+        versionName '1.13.1'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         ndk {
