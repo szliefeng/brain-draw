@@ -6,10 +6,15 @@ import 'package:bestBrain/model/bean/admob_bean.dart';
 import 'package:bestBrain/model/provider/admob_model.dart';
 import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:facebook_app_events/facebook_app_events.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
 
 import 'package:package_info/package_info.dart';
+
+import '../../utils/time_util.dart';
+import '../sp/shared_preferences.dart';
+import '../sp/shared_preferences_keys.dart';
 
 abstract class AdManagerCallback {
   void onLoadSucceeded(String type);
@@ -21,6 +26,8 @@ abstract class AdManagerCallback {
   void onRewarded(String type);
 
   void onShowError(String type);
+
+  void onCallEcpm(String type, String name, String id,int ecpm);
 }
 
 abstract class IAdManager {
@@ -653,6 +660,78 @@ class AdMobLogic implements AdManagerCallback {
     } else if (type == AD_TYPE_INTERSTITIAL) {}
     _updateState();
   }
+
+
+
+  //打点关卡
+  static final ecpmlist = [10000,20000,30000,40000,50000,60000,70000,100000,200000,300000,400000,500000,600000,700000];
+  static final ecpmNamelist = ["001","002","003","004","005","006","007","01","02","03","04","05","06","07"];
+
+  static final facebookAppEvents = FacebookAppEvents();
+
+
+  @override
+  void onCallEcpm(String type, String name, String id,int ecpm) async{
+    var sp = await SpUtil.instance;
+    // var AdCompleteCount = sp.getInt(SharedPreferencesKeys.AdCompleteCount) ?? 0;
+    // AdCompleteCount++;
+    // sp.putInt(SharedPreferencesKeys.AdCompleteCount, AdCompleteCount);
+
+    var AdCompleteEcpmTotal = sp.getInt(SharedPreferencesKeys.AdCompleteEcpmTotal) ?? 0;
+    AdCompleteEcpmTotal = AdCompleteEcpmTotal + ecpm ;
+    sp.putInt(SharedPreferencesKeys.AdCompleteEcpmTotal, AdCompleteEcpmTotal);
+
+    var differenceDays = await getDifferenceDays(SharedPreferencesKeys.signInTime, DateTime.now().millisecondsSinceEpoch);
+    debugPrint('onCallEcpm ecpm $ecpm AdCompleteEcpmTotal=$AdCompleteEcpmTotal differenceDays=$differenceDays');
+
+    for (int i = 0; i < ecpmlist.length; i++) {
+      if( AdCompleteEcpmTotal>=ecpmlist[i]) {
+        // 1天内
+        if(differenceDays < 1) {
+
+          //24上报过0.3了，一天内累计超过0.3达到下个阈值（譬如0.4）才会打印0.4，永远不会再打印0.3
+          var ispost = sp.getBool("ad_value24_" + ecpmNamelist[i]) ?? false;
+
+          if(!ispost){
+            umengEvent(name: "ad_value24_" + ecpmNamelist[i]);
+            facebookAppEvents.logEvent(name: "ad_value24_" + ecpmNamelist[i]);
+            debugPrint('onCallEcpm type $type ecpm $ecpm differenceDays=$differenceDays ad_value24_${ecpmlist[i]}');
+            sp.putBool("ad_value24_" + ecpmNamelist[i], true);
+          }
+
+        }
+
+        // 2天内
+        if(differenceDays < 2) {
+          //24上报过0.3了，一天内累计超过0.3达到下个阈值（譬如0.4）才会打印0.4，永远不会再打印0.3
+          var ispost = sp.getBool("ad_value48_" + ecpmNamelist[i]) ?? false;
+
+          if(!ispost) {
+            for (int j = 0; j < (i+1); j++) {
+
+              umengEvent(name: "ad_value48_" + ecpmNamelist[j]);
+              facebookAppEvents.logEvent(name: "ad_value48_" + ecpmNamelist[j]);
+              debugPrint(
+                  'onCallEcpm type $type ecpm $ecpm differenceDays=$differenceDays j $j ad_value48_${ecpmlist[j]}');
+            }
+            sp.putBool("ad_value48_" + ecpmNamelist[i], true);
+
+          }
+        }
+      }
+    }
+
+
+    if (type == AD_TYPE_BANNER) {
+      debugPrint('onShow AD_TYPE_BANNER $ecpm');
+    } else if (type == AD_TYPE_VIDEO) {
+      debugPrint('onShow AD_TYPE_VIDEO $ecpm');
+
+    } else if (type == AD_TYPE_INTERSTITIAL) {
+      debugPrint('onShow AD_TYPE_INTERSTITIAL $ecpm');
+    }
+  }
+
 
   @override
   void onShowError(String type) {

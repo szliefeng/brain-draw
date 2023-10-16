@@ -43,9 +43,9 @@ android {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId "com.game.brain.draw"
         minSdkVersion 21
-        targetSdkVersion 31
-        versionCode 112
-        versionName '1.13.1'
+        targetSdkVersion 33
+        versionCode 113
+        versionName '1.13.2'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         ndk {

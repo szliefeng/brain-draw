@@ -8,6 +8,111 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 
+extension BannerAdEcpmExtension on BannerAd {
+  static int _ECPM =0;
+  void SetECPM(int newECPM) {
+    if (newECPM >= 0) {
+      _ECPM = newECPM;
+    }
+  }
+  int GetECPM( ) {
+    return _ECPM;
+  }
+
+// // static int _ECPM =0;
+// void SetECPM(String key,int newECPM) async{
+//   if (newECPM >= 0) {
+//
+//     var sp = await SpUtil.instance;
+//     // var RewardedAdCount = sp.getInt(SharedPreferencesKeys.RewardedAdCount) ?? 0;
+//     // RewardedAdCount++;
+//     sp.putInt(key+"-banner", newECPM);
+//
+//     // _ECPM = newECPM;
+//   }
+// }
+//
+// Future<int> GetECPM(String key) async{
+//   var sp = await SpUtil.instance;
+//   var v = sp.getInt(key+"-banner") ?? 0;
+//
+//   return v;
+//   // var RewardedAdCount = sp.getInt(SharedPreferencesKeys.RewardedAdCount) ?? 0;
+//   //  return _ECPM;
+// }
+//
+// void ClearCPM() async{
+//
+//     var sp = await SpUtil.instance;
+//
+//     sp.clear();
+//   }
+}
+
+extension InterstitialAdEcpmExtension on InterstitialAd {
+  // void SetECPM(String key,int newECPM) async{
+  //   if (newECPM >= 0) {
+  //
+  //     var sp = await SpUtil.instance;
+  //     // var RewardedAdCount = sp.getInt(SharedPreferencesKeys.RewardedAdCount) ?? 0;
+  //     // RewardedAdCount++;
+  //     sp.putInt(key+"-Interstitial", newECPM);
+  //
+  //     // _ECPM = newECPM;
+  //   }
+  // }
+  //
+  // Future<int> GetECPM(String key) async{
+  //   var sp = await SpUtil.instance;
+  //   var v = sp.getInt(key+"-Interstitial") ?? 0;
+  //
+  //   return v;
+  //   // var RewardedAdCount = sp.getInt(SharedPreferencesKeys.RewardedAdCount) ?? 0;
+  //   //  return _ECPM;
+  // }
+
+
+  static int _ECPM =0;
+  void SetECPM(int newECPM) {
+    if (newECPM >= 0) {
+      _ECPM = newECPM;
+    }
+  }
+  int GetECPM() {
+    return _ECPM;
+  }
+}
+extension RewardedAdEcpmExtension on RewardedAd {
+  // void SetECPM(String key,int newECPM) async{
+  //   if (newECPM >= 0) {
+  //
+  //     var sp = await SpUtil.instance;
+  //     // var RewardedAdCount = sp.getInt(SharedPreferencesKeys.RewardedAdCount) ?? 0;
+  //     // RewardedAdCount++;
+  //     sp.putInt(key+"-Rewarded", newECPM);
+  //     // _ECPM = newECPM;
+  //   }
+  // }
+  //
+  // Future<int> GetECPM(String key) async{
+  //   var sp = await SpUtil.instance;
+  //   var v = sp.getInt(key+"-Rewarded") ?? 0;
+  //
+  //   return v;
+  //   // var RewardedAdCount = sp.getInt(SharedPreferencesKeys.RewardedAdCount) ?? 0;
+  //   //  return _ECPM;
+  // }
+
+  static int _ECPM =0;
+  void SetECPM(int newECPM) {
+    if (newECPM >= 0) {
+      _ECPM = newECPM;
+    }
+  }
+  int GetECPM() {
+    return _ECPM;
+  }
+}
 
 class AdMobAdManager implements IAdManager {
   /// banner
@@ -190,6 +295,35 @@ class AdMobAdManager implements IAdManager {
         onAdImpression: (ad) {
           log('BannerAd onAdImpression $id: $ad');
         },
+        onPaidEvent: (ad,valueMicros,precision,currencyCode) async{
+          // _bannerAdEcpm[id] = valueMicros.toInt();
+          _bannerAdMap[id].SetECPM(valueMicros.toInt());
+          // _bannerAdMap[id].SetECPM(id,valueMicros.toInt());
+
+          // var sp = await SpUtil.instance;
+          //
+          // var BannerAdCount = sp.getInt(SharedPreferencesKeys.BannerAdCount) ?? 0;
+          // BannerAdCount++;
+          // sp.putInt(SharedPreferencesKeys.BannerAdCount, BannerAdCount);
+          //
+          // var BannerAdEcpmTotal = sp.getInt(SharedPreferencesKeys.BannerAdEcpm) ?? 0;
+          // BannerAdEcpmTotal = BannerAdEcpmTotal + valueMicros.toInt() ;
+          // sp.putInt(SharedPreferencesKeys.BannerAdEcpm, BannerAdEcpmTotal);
+
+          //bannerAdEcpm = valueMicros.toInt();
+          //
+          // var sp = await SpUtil.instance;
+          //
+          // var AdCompleteCount = sp.getInt(SharedPreferencesKeys.b) ?? 0;
+          // AdCompleteCount++;
+          // sp.putInt(SharedPreferencesKeys.AdCompleteCount, AdCompleteCount);
+          //
+          // var adCompleteEcpmTotal = sp.getDouble(SharedPreferencesKeys.AdCompleteEcpmTotal) ?? 0;
+          // adCompleteEcpmTotal = adCompleteEcpmTotal + valueMicros ;
+          // sp.putDouble(SharedPreferencesKeys.AdCompleteEcpmTotal, adCompleteEcpmTotal);
+
+          log('BannerAd onPaidEvent ad: $ad  valueMicros: $valueMicros  precision: $precision  currencyCode: $currencyCode');
+        },
       ),
       request: AdRequest(),
     );
@@ -209,7 +343,29 @@ class AdMobAdManager implements IAdManager {
           log('InterstitialAd onAdLoaded $id: $ad');
           _interstitialAdMap[id] = ad;
           _callback?.onLoadSucceeded(AdMobLogic.AD_TYPE_INTERSTITIAL);
-        },
+
+
+          ad.onPaidEvent = (ad,valueMicros,precision,currencyCode)async {
+
+            // _interstitialAdEcpm = valueMicros.toInt();
+            //_interstitialAdEcpm[id] = valueMicros.toInt();
+            _interstitialAdMap[id].SetECPM(valueMicros.toInt());
+            // _interstitialAdMap[id].SetECPM(id,valueMicros.toInt());
+
+            // var sp = await SpUtil.instance;
+            //
+            // var InterstitialAdCount = sp.getInt(SharedPreferencesKeys.InterstitialAdCount) ?? 0;
+            // InterstitialAdCount++;
+            // sp.putInt(SharedPreferencesKeys.InterstitialAdCount, InterstitialAdCount);
+            //
+            // var InterstitialAdEcpmTotal = sp.getInt(SharedPreferencesKeys.InterstitialAdEcpm) ?? 0;
+            // InterstitialAdEcpmTotal = InterstitialAdEcpmTotal + valueMicros.toInt() ;
+            // sp.putInt(SharedPreferencesKeys.InterstitialAdEcpm, InterstitialAdEcpmTotal);
+
+            // Do something with the event, such as log it or update the UI.
+            log('InterstitialAd onAdLoaded onPaidEvent ad: $ad  valueMicros: $valueMicros  precision: $precision  currencyCode: $currencyCode');
+          };
+          },
         onAdFailedToLoad: (error) {
           log('InterstitialAd onAdFailedToLoad $id: $error');
           _interstitialAdMap[id] = null;
@@ -236,6 +392,26 @@ class AdMobAdManager implements IAdManager {
         onAdLoaded: (ad) {
           log('RewardedAd onAdLoaded $id: $ad');
           _rewardedAdMap[id] = ad;
+
+          ad.onPaidEvent = (ad,valueMicros,precision,currencyCode) async {
+            // _rewardedAdEcpm = valueMicros.toInt();
+            // _rewardedAdEcpm[id] = valueMicros.toInt();
+            _rewardedAdMap[id].SetECPM(valueMicros.toInt());
+            // _rewardedAdMap[id].SetECPM(id,valueMicros.toInt());
+
+            // var sp = await SpUtil.instance;
+            // var RewardedAdCount = sp.getInt(SharedPreferencesKeys.RewardedAdCount) ?? 0;
+            // RewardedAdCount++;
+            // sp.putInt(SharedPreferencesKeys.RewardedAdCount, RewardedAdCount);
+            //
+            // var RewardedAdEcpmTotal = sp.getInt(SharedPreferencesKeys.RewardedAdEcpm) ?? 0;
+            // RewardedAdEcpmTotal = RewardedAdEcpmTotal + valueMicros.toInt() ;
+            // sp.putInt(SharedPreferencesKeys.RewardedAdEcpm, RewardedAdEcpmTotal);
+
+            // Do something with the event, such as log it or update the UI.
+            log('RewardedAd onAdLoaded onPaidEvent ad: $ad  valueMicros: $valueMicros  precision: $precision  currencyCode: $currencyCode');
+          };
+
           _callback?.onLoadSucceeded(AdMobLogic.AD_TYPE_VIDEO);
         },
         onAdFailedToLoad: (error) {
@@ -259,6 +435,15 @@ class AdMobAdManager implements IAdManager {
       onAdShowedFullScreenContent: (ad) {
         log('InterstitialAd FullScreenContentCallback onAdShowedFullScreenContent $id: $ad');
         _callback?.onShow(AdMobLogic.AD_TYPE_INTERSTITIAL, ad.responseInfo.mediationAdapterClassName, ad.adUnitId);
+
+
+        // Future.delayed(Duration(seconds: 2), () async{
+        var ecpm = ad.GetECPM();
+        log('展示Interstitial成功 $id ecpm $ecpm');
+
+        _callback?.onCallEcpm(AdMobLogic.AD_TYPE_INTERSTITIAL, ad.responseInfo.mediationAdapterClassName, ad.adUnitId,ecpm);
+        // });
+
       },
       onAdDismissedFullScreenContent: (ad) {
         log('InterstitialAd FullScreenContentCallback onAdDismissedFullScreenContent $id: $ad');
@@ -373,6 +558,17 @@ class AdMobAdManager implements IAdManager {
 
         log('展示Banner成功：$id');
         _callback?.onShow(AdMobLogic.AD_TYPE_BANNER, _bannerAdMap[id].responseInfo.mediationAdapterClassName, _bannerAdMap[id].adUnitId);
+
+
+        Future.delayed(Duration(seconds: 2), () async{
+          print('onCallEcpm _bannerAdMap 执行一次任务');
+          int ecpm = _bannerAdMap[id].GetECPM();
+          // Future<int> ecpm = _bannerAdMap[id].GetECPM(id);
+
+          // 这里放置您要执行的代码
+          _callback?.onCallEcpm(AdMobLogic.AD_TYPE_BANNER, _bannerAdMap[id].responseInfo.mediationAdapterClassName, _bannerAdMap[id].adUnitId, ecpm);
+        });
+
         return;
       }
     }
@@ -424,6 +620,13 @@ class AdMobAdManager implements IAdManager {
         _rewardedAdMap[id]?.show(onUserEarnedReward: (ad, rewardItem) {
           // 激励视频获得奖励
           _callback?.onRewarded(AdMobLogic.AD_TYPE_VIDEO);
+
+          // var ecpm = await _rewardedAdMap[id].GetECPM(id);
+          var ecpm = _rewardedAdMap[id].GetECPM();
+          _callback?.onCallEcpm(AdMobLogic.AD_TYPE_VIDEO,
+              ad.responseInfo.mediationAdapterClassName, ad.adUnitId, ecpm);
+          log('展示Rewarded成功：$id ecpm $ecpm ');
+
         });
         _rewardedAdMap[id] = null;
         log('展示Rewarded成功：$id');
