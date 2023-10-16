@@ -141,4 +141,25 @@ class SharedPreferencesKeys {
 
   /// 第一次打开app的时候  2021.08.20添加
   static String firstOpenTime = 'first_open_time';
+
+
+  //广告总数
+  static String  AdCompleteCount = "AdCompleteCount";
+  //广告Ecpm总数
+  static String  AdCompleteEcpmTotal = "AdCompleteEcpmTotal";
+
+  //banner广告ecpm
+  static String  TempBannerAdEcpm = "TempBannerAdEcpm";
+  static String  BannerAdCount = "BannerAdCount";
+  static String  BannerAdEcpm = "BannerAdEcpm";
+
+  //插屏广告ecpm
+  static String  TempInterstitialAdEcpm = "TempInterstitialAdEcpm";
+  static String  InterstitialAdCount = "InterstitialAdCount";
+  static String  InterstitialAdEcpm = "InterstitialAdEcpm";
+
+  //激励广告广告ecpm
+  static String  TempRewardedAdEcpm = "TempRewardedAdEcpm";
+  static String RewardedAdCount = "RewardedAdCount";
+  static String RewardedAdEcpm = "RewardedAdEcpm";
 }

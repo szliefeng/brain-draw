@@ -67,7 +67,7 @@ class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with Anim
                       "assets/animations/reawrd_label_tv.flr",
                       fit: BoxFit.contain,
                       animation: "1",
-                      antialias: false,
+                      antialias: true,
                       alignment: Alignment.center,
                       callback: (name) async {
                         if (name == '1') {

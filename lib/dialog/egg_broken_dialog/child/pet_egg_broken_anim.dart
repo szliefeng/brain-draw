@@ -17,7 +17,7 @@ class PetEggBrokenAnim extends StatelessWidget {
         fit: BoxFit.fitWidth,
         alignment: Alignment.bottomCenter,
         shouldClip: false,
-        antialias: false,
+        antialias: true,
         callback: (name) async{
           if (name == '1') {
             var spUtil = await SpUtil.instance;

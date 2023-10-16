@@ -70,7 +70,7 @@ class _GameHandTip extends StatelessWidget {
                       fit: BoxFit.contain,
                       alignment: Alignment.center,
                       animation: animation,
-                      antialias: false,
+                      antialias: true,
                     ),
                   ),
                   delay: Duration(milliseconds: 300),

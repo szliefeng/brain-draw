@@ -44,7 +44,7 @@ class _TutorialDialog extends StatelessWidget {
                 fit: BoxFit.contain,
                 alignment: Alignment.center,
                 animation: "Painting path",
-                antialias: false,
+                antialias: true,
               )),
           SizedBox(height: 30.w),
           Padding(

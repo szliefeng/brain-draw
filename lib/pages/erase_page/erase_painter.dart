@@ -213,7 +213,7 @@ class ErasePaint extends StatelessWidget {
                           alignment: Alignment.center,
                           fit: BoxFit.cover,
                           animation: 'd',
-                          antialias: false,
+                          antialias: true,
                         ),
                       );
                     } else {

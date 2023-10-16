@@ -97,7 +97,7 @@ class _Fore extends StatelessWidget {
         animation: '1',
         fit: BoxFit.fitWidth,
         shouldClip: false,
-        antialias: false,
+        antialias: true,
       ),
     );
   }

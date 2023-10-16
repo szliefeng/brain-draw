@@ -213,7 +213,7 @@ class __HintCountState extends State<_HintCount> {
                         "assets/animations/light_bulb.flr",
                         fit: BoxFit.contain,
                         animation: GameHelper.lightAnimationName(widget.hintCount),
-                        antialias: false,
+                        antialias: true,
                       ),
                       Positioned.fill(
                         child: _GameBottomAddHint(),

@@ -129,7 +129,7 @@ class _MultiModeMaterialViewState extends State<MultiModeMaterialView> {
         alignment: Alignment.center,
         fit: BoxFit.cover,
         animation: "1",
-        antialias: false,
+        antialias: true,
         controller: _controller,
       ),
     );

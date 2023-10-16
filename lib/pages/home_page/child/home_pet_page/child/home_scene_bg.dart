@@ -32,7 +32,7 @@ class HomeSceneBg extends StatelessWidget {
               animation: '水动画',
               fit: BoxFit.fill,
               shouldClip: false,
-              antialias: false,
+              antialias: true,
             ),
           ),
         ),

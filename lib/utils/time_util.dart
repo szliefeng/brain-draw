@@ -62,3 +62,25 @@ Future<bool> checkToday(String key, int defaultValue) async {
     return false;
   }
 }
+
+
+Future<int> getDifferenceDays(String key, int defaultValue) async {
+  SpUtil sp = await SpUtil.instance;
+  int lastDayDate = sp.getInt(key) ?? defaultValue;
+  int currentTime = DateTime.now().millisecondsSinceEpoch;
+
+  debugPrint("lastDayDate --> $lastDayDate");
+
+  //当地时区offset
+  int timeZoneOffsetMilliseconds = DateTime.now().timeZoneOffset.inMilliseconds;
+
+  //转成day
+  int lastDay = (lastDayDate + timeZoneOffsetMilliseconds) ~/ (1000 * 60 * 60 * 24);
+  int currentDay = (currentTime + timeZoneOffsetMilliseconds) ~/ (1000 * 60 * 60 * 24);
+
+  int differenceDays = currentDay - lastDay;
+
+  debugPrint("differenceDays --> $differenceDays");
+
+  return differenceDays;
+}

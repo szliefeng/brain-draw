@@ -31,7 +31,7 @@ class MaterialView extends StatelessWidget {
             alignment: Alignment.center,
             fit: BoxFit.cover,
             animation: isGameCorrect ? "2" : "1",
-            antialias: false,
+            antialias: true,
           )
         : SizedBox.expand(
             child: Image.asset(

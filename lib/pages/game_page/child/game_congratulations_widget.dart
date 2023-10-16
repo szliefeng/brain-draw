@@ -16,7 +16,7 @@ class GameCongratulationsWidget extends StatelessWidget {
             alignment: Alignment.center,
             fit: BoxFit.cover,
             animation: "congratulations",
-            antialias: false,
+            antialias: true,
             callback: (name){
               if(name == "congratulations"){
                 onDismiss?.call();
