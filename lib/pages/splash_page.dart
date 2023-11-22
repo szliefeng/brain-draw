@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_device_type/flutter_device_type.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 class SplashPage extends StatefulWidget {
   @override
@@ -51,11 +52,59 @@ class _SplashPageState extends State<SplashPage> {
     await ErasePixelsHelper.instance.init();
 
     await _recordUserSplash();
+
+    await ConsentInit();
+
     await StatisticalOneDayUtils.instance.enterApp();
     _firstEnterApp = await checkFirstEnterApp();
 
     _initDone = true;
     startMain();
+  }
+
+
+  void ConsentInit(){
+    // ConsentInformation.instance.reset();
+    //
+    // ConsentDebugSettings debugSettings = ConsentDebugSettings(
+    //     debugGeography: DebugGeography.debugGeographyEea,
+    //     testIdentifiers: ['4ECD4FCFB767975D6394ECDFE205584A']);
+    //
+    // final params = ConsentRequestParameters(consentDebugSettings: debugSettings);
+    final params = ConsentRequestParameters();
+
+    ConsentInformation.instance.requestConsentInfoUpdate(
+      params,
+          () async {
+        // The consent information state was updated.
+        // You are now ready to check if a form is available.
+        if (await ConsentInformation.instance.isConsentFormAvailable()) {
+          loadForm();
+        }
+      },
+          (FormError error) {
+        // Handle the error
+      },
+    );
+  }
+
+  void loadForm() {
+    ConsentForm.loadConsentForm(
+          (ConsentForm consentForm) async {
+        var status = await ConsentInformation.instance.getConsentStatus();
+        if (status == ConsentStatus.required) {
+          consentForm.show(
+                (FormError formError) {
+              // Handle dismissal by reloading form
+              loadForm();
+            },
+          );
+        }
+      },
+          (formError) {
+        // Handle the error
+      },
+    );
   }
 
   void startMain() {
