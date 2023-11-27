@@ -90,7 +90,10 @@ dependencies:
   devicelocale: ^0.4.1
   tutorial_coach_mark: #^0.3.0
     path: plugins/tutorial_coach_mark-0.3.0
-  flutter_inapp_purchase: 5.4.0
+  flutter_inapp_purchase:
+    git:
+      url: https://liefeng@bitbucket.org/liefeng/flutter_inapp_purchase.git
+      ref: 3f628c79c8dedb48bf17dfccff5c9bed0350dad8
   share: ^0.6.5+4
   animated_text_kit: ^2.2.0
   native_color: ^1.0.0

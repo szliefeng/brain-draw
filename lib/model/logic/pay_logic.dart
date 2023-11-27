@@ -323,7 +323,7 @@ class PayLogic {
 
     _model.productList.forEach((item) {
       if (item.productId == SKU_REMOVE_AD) {
-        _model.priceRemoveAd = item.localizedPrice;
+        _model.priceRemoveAd = item.introductoryPrice;
       } else if (item.productId == SKU_WEEK) {
         _model.priceVipWeek = item.localizedPrice;
       } else if (item.productId == SKU_MONTH) {
@@ -331,11 +331,11 @@ class PayLogic {
       } else if (item.productId == SKU_YEAR) {
         _model.priceVipYear = item.localizedPrice;
       } else if (item.productId == TIP_10) {
-        _model.priceTip10 = item.localizedPrice;
+        _model.priceTip10 = item.introductoryPrice;
       } else if (item.productId == TIP_20) {
-        _model.priceTip20 = item.localizedPrice;
+        _model.priceTip20 = item.introductoryPrice;
       } else if (item.productId == TIP_40) {
-        _model.priceTip40 = item.localizedPrice;
+        _model.priceTip40 = item.introductoryPrice;
       }
     });
 

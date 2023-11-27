@@ -400,9 +400,11 @@ packages:
   flutter_inapp_purchase:
     dependency: "direct main"
     description:
-      name: flutter_inapp_purchase
-      url: "https://pub.flutter-io.cn"
-    source: hosted
+      path: "."
+      ref: "3f628c79c8dedb48bf17dfccff5c9bed0350dad8"
+      resolved-ref: "3f628c79c8dedb48bf17dfccff5c9bed0350dad8"
+      url: "https://liefeng@bitbucket.org/liefeng/flutter_inapp_purchase.git"
+    source: git
     version: "5.4.0"
   flutter_inapp_review:
     dependency: "direct main"
