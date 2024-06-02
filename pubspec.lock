@@ -401,8 +401,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "3f628c79c8dedb48bf17dfccff5c9bed0350dad8"
-      resolved-ref: "3f628c79c8dedb48bf17dfccff5c9bed0350dad8"
+      ref: "82ae6ec22facb1dae84e58d32fd7dac3a855cd97"
+      resolved-ref: "82ae6ec22facb1dae84e58d32fd7dac3a855cd97"
       url: "https://liefeng@bitbucket.org/liefeng/flutter_inapp_purchase.git"
     source: git
     version: "5.4.0"

@@ -93,7 +93,8 @@ dependencies:
   flutter_inapp_purchase:
     git:
       url: https://liefeng@bitbucket.org/liefeng/flutter_inapp_purchase.git
-      ref: 3f628c79c8dedb48bf17dfccff5c9bed0350dad8
+      ref: 82ae6ec22facb1dae84e58d32fd7dac3a855cd97
+      #04503391006fd91b8e786d52fb96a2e48eb76604
   share: ^0.6.5+4
   animated_text_kit: ^2.2.0
   native_color: ^1.0.0
