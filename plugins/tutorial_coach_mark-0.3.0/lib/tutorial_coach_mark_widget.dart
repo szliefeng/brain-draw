@@ -7,19 +7,19 @@ import 'package:tutorial_coach_mark/target_position.dart';
 import 'package:tutorial_coach_mark/util.dart';
 
 class TutorialCoachMarkWidget extends StatefulWidget {
-  final List<TargetFocus> targets;
-  final Function(TargetFocus) clickTarget;
-  final Function() finish;
+  final List<TargetFocus>? targets;
+  final Function(TargetFocus)? clickTarget;
+  final Function()? finish;
   final Color colorShadow;
   final double opacityShadow;
   final double paddingFocus;
-  final Function() clickSkip;
+  final Function()? clickSkip;
   final AlignmentGeometry alignSkip;
   final String textSkip;
   final TextStyle textStyleSkip;
 
   const TutorialCoachMarkWidget(
-      {Key key,
+      {Key? key,
       this.targets,
       this.finish,
       this.paddingFocus = 10,
@@ -41,7 +41,7 @@ class TutorialCoachMarkWidgetState extends State<TutorialCoachMarkWidget> {
   StreamController _controllerFade = StreamController<double>.broadcast();
   StreamController _controllerTapChild = StreamController<void>.broadcast();
 
-  TargetFocus currentTarget;
+  TargetFocus? currentTarget;
 
   void loadNext(){
     _controllerTapChild.add(null);
@@ -60,7 +60,7 @@ class TutorialCoachMarkWidgetState extends State<TutorialCoachMarkWidget> {
             colorShadow: widget.colorShadow,
             opacityShadow: widget.opacityShadow,
             clickTarget: (target) {
-              if (widget.clickTarget != null) widget.clickTarget(target);
+              if (widget.clickTarget != null) widget.clickTarget?.call(target);
             },
             focus: (target) {
               currentTarget = target;
@@ -101,14 +101,14 @@ class TutorialCoachMarkWidgetState extends State<TutorialCoachMarkWidget> {
       return Container();
     }
 
-    List<Widget> widgtes = List();
+    List<Widget> widgtes = <Widget>[];
 
-    TargetPosition target = getTargetCurrent(currentTarget);
+    TargetPosition target = getTargetCurrent(currentTarget!)!;
     var positioned = Offset(target.offset.dx + target.size.width / 2,
         target.offset.dy + target.size.height / 2);
     double haloWidth;
     double haloHeight;
-    if (currentTarget.shape == ShapeLightFocus.Circle) {
+    if (currentTarget!.shape == ShapeLightFocus.Circle) {
       haloWidth = target.size.width > target.size.height
           ? target.size.width
           : target.size.height;
@@ -123,18 +123,18 @@ class TutorialCoachMarkWidgetState extends State<TutorialCoachMarkWidget> {
     double top;
     double left;
 
-    widgtes = currentTarget.contents.map<Widget>((i) {
+    widgtes = currentTarget!.contents!.map<Widget>((i) {
       top = positioned.dy;
       left = positioned.dx;
 
       if(i.align.y > 0){
-        top += (context.size.height - positioned.dy) * i.align.y;
+        top += (context.size!.height - positioned.dy) * i.align.y;
       }else{
         top +=  positioned.dy * i.align.y;
       }
 
       if(i.align.x > 0){
-        left += (context.size.width - positioned.dx) * i.align.x;
+        left += (context.size!.width - positioned.dx) * i.align.x;
       }else{
         left +=  positioned.dx * i.align.x;
       }

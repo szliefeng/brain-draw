@@ -2,9 +2,9 @@ import 'package:bestBrain/model/logic/player_logic.dart';
 import 'package:flutter/material.dart';
 
 class PlayerModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  PlayerLogic logic;
+late   PlayerLogic logic;
 
   int light = 0;
 

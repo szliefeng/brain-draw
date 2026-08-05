@@ -7,10 +7,10 @@ class TipAnim extends StatefulWidget {
   final VoidCallback onDismiss;
 
   TipAnim({
-    @required this.child,
-    @required this.alignment,
-    @required this.onUpdateController,
-    @required this.onDismiss,
+    required this.child,
+    required this.alignment,
+    required this.onUpdateController,
+    required this.onDismiss,
   });
 
   @override
@@ -18,8 +18,8 @@ class TipAnim extends StatefulWidget {
 }
 
 class _TipAnimState extends State<TipAnim> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  CurvedAnimation _animation;
+late   AnimationController _controller;
+late   CurvedAnimation _animation;
 
   @override
   void initState() {
@@ -41,7 +41,7 @@ class _TipAnimState extends State<TipAnim> with SingleTickerProviderStateMixin {
 
   @override
   void dispose() {
-    widget.onUpdateController(null);
+    widget.onUpdateController(null!);
     _controller?.dispose();
     super.dispose();
   }

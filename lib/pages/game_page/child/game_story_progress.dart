@@ -1,17 +1,17 @@
 import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 typedef StoryProgressOnEnd = void Function(double width);
 
 class GameStoryProgress extends StatelessWidget {
   const GameStoryProgress({this.schedule, this.gameStoryBean, this.onSchedule, this.isAnimation = true});
 
-  final int schedule;
+  final int? schedule;
 
-  final GameStoryBean gameStoryBean;
+  final GameStoryBean? gameStoryBean;
 
-  final StoryProgressOnEnd onSchedule;
+  final StoryProgressOnEnd? onSchedule;
 
   final bool isAnimation;
 
@@ -20,7 +20,7 @@ class GameStoryProgress extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth - 6.w;
-        final value = (width / gameStoryBean.profileList.length) * schedule;
+        final value = (width / gameStoryBean!.profileList!.length) * schedule!;
         final imageLeft = value - 18.w < 0 ? 0.0 : value - 18.w;
         onSchedule?.call(imageLeft);
 
@@ -58,7 +58,7 @@ class GameStoryProgress extends StatelessWidget {
                 top: 6.w,
                 duration: Duration(milliseconds: isAnimation ? 1500 : 0),
                 child: Image.asset(
-                  gameStoryBean.progressImage,
+                  gameStoryBean!.progressImage!,
                   width: 24.w,
                   height: 40.w,
                 ),

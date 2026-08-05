@@ -17,7 +17,7 @@ import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:bestBrain/widgets/grey_color_filtered.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
@@ -29,8 +29,8 @@ class HomeStoryList extends StatefulWidget {
 }
 
 class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObserverMixin {
-  ScrollController _controller;
-  StoryListModel _model;
+late   ScrollController _controller;
+late   StoryListModel _model;
 
   @override
   void initState() {
@@ -45,7 +45,7 @@ class _HomeStoryListState extends State<HomeStoryList> with RouteAware, RouteObs
   @override
   void dispose() {
     _controller?.dispose();
-    _model.setScrollController(null);
+    _model.setScrollController(null!);
     super.dispose();
   }
 
@@ -83,13 +83,13 @@ const String _storyPath =
     "M255.8499,402.3399 C222.2699,402.3399 172.1599,401.3399 114.7699,399.4199 C76.7099,398.1699 26.4899,396.1699 -0.0001,394.6599 C3.5599,367.7799 6.4699,339.9499 8.6299,311.9599 C11.5599,274.0799 13.0499,236.7799 13.0499,201.0999 C13.0499,165.6899 11.5899,128.6799 8.6999,91.0999 C6.5599,63.1699 3.6799,35.4599 0.1399,8.6199 C19.4099,7.4099 63.5499,5.2299 114.9399,3.3199 C155.6999,1.8099 213.2299,-0.0001 255.8499,-0.0001 C298.4709,-0.0001 356.0999,1.8099 396.8499,3.3199 C448.3399,5.2399 492.5299,7.4099 511.8499,8.6299 C508.3199,35.4499 505.4399,63.1999 503.2899,91.0899 C500.3999,128.6799 498.9399,165.6899 498.9399,201.0899 C498.9399,236.7699 500.4309,274.0899 503.3599,311.9499 C505.5199,339.9499 508.4309,367.7599 511.9899,394.6509 C492.9199,395.7699 449.9899,397.6509 397.0699,399.4099 C339.5899,401.2999 289.4899,402.3399 255.8499,402.3399 Z";
 
 class StoryItem extends StatelessWidget {
-  final int index;
+  final int? index;
 
-  const StoryItem(this.index, {Key key}) : super(key: key);
+  const StoryItem(this.index, {Key? key}) : super(key: key);
 
   Future<bool> _getStoryConfig(int index) async {
     var storyBean = gameStoryList[index];
-    return await StoryHelper.isFinishAllStory(storyBean.title);
+    return await StoryHelper.isFinishAllStory(storyBean.title!);
   }
 
   @override
@@ -97,7 +97,7 @@ class StoryItem extends StatelessWidget {
     final model = Provider.of<StoryListModel>(context, listen: false);
     final lockModel = Provider.of<LockModeModel>(context, listen: false);
 
-    if (gameStoryList[index].title == springName) return SizedBox.shrink();
+    if (gameStoryList[index!].title == springName) return SizedBox.shrink();
 
     return Padding(
       padding: EdgeInsets.only(top: 25.tws_1_5, bottom: 25.tws_1_5),
@@ -116,7 +116,7 @@ class StoryItem extends StatelessWidget {
                   clipBehavior: Clip.antiAlias,
                   shape: ClipperShapeBorder(_storyPath, Size(512, 403), borderWidth: 4.tws_1_5),
                   child: _StoryItemStatus(
-                    lockKey: gameStoryList[index].title,
+                    lockKey: gameStoryList[index!].title!,
                     model: model,
                     index: index,
                   ),
@@ -130,7 +130,7 @@ class StoryItem extends StatelessWidget {
                 height: 42.tws_1_5,
                 alignment: Alignment.center,
                 child: FutureBuilder(
-                  future: TranslationHelper.translationTitle(context, gameStoryList[index].title),
+                  future: TranslationHelper.translationTitle(context, gameStoryList[index!].title!),
                   initialData: "",
                   builder: (context, builder) => StrokeTextWidget(
                       text: builder.hasData ? builder.data : "",
@@ -143,12 +143,12 @@ class StoryItem extends StatelessWidget {
             Align(
               alignment: Alignment.bottomCenter,
               child: FutureBuilder<bool>(
-                future: _getStoryConfig(index),
+                future: _getStoryConfig(index!),
                 initialData: null,
                 builder: (_, snap) {
                   final data = snap.data;
 
-                  if (data == null || !lockModel.lockModeMap[gameStoryList[index].title].status) {
+                  if (data == null || !lockModel.lockModeMap[gameStoryList[index!].title]!.status) {
                     return SizedBox.shrink();
                   }
                   if (data) {
@@ -156,8 +156,8 @@ class StoryItem extends StatelessWidget {
                   }
 
                   return _BottomProgress(
-                    schedule: model.getSchedule(index),
-                    gameStoryBean: gameStoryList[index],
+                    schedule: model.getSchedule(index!),
+                    gameStoryBean: gameStoryList[index!],
                   );
                 },
               ),
@@ -167,13 +167,13 @@ class StoryItem extends StatelessWidget {
               child: Transform.translate(
                 offset: Offset(-22.w, -16.w),
                 child: FutureBuilder<bool>(
-                  future: _getStoryConfig(index),
+                  future: _getStoryConfig(index!),
                   initialData: null,
                   builder: (_, snap) {
                     final data = snap.data ?? true;
-                    final isShow = gameStoryList[index].showTag;
+                    final isShow = gameStoryList[index!].showTag;
 
-                    if (!isShow || data || !lockModel.lockModeMap[gameStoryList[index].title].status) {
+                    if (!isShow || data || !lockModel.lockModeMap[gameStoryList[index!].title]!.status) {
                       return SizedBox.shrink();
                     }
 
@@ -192,20 +192,20 @@ class StoryItem extends StatelessWidget {
 class _StoryItemStatus extends StatelessWidget {
   final String lockKey;
 
-  final StoryListModel model;
+  final StoryListModel? model;
 
-  final int index;
+  final int? index;
 
-  _StoryItemStatus({@required this.lockKey, this.model, this.index});
+  _StoryItemStatus({required this.lockKey, this.model, this.index});
 
   @override
   Widget build(BuildContext context) {
     return Selector<LockModeModel, bool>(
-      selector: (_, model) => model.lockModeMap[lockKey].status,
+      selector: (_, model) => model.lockModeMap[lockKey]!.status,
       builder: (_, status, child) => Stack(
         children: [
           GreyColorFiltered(
-            child: MaterialView(model.getScheduleAnimation(index), false),
+            child: MaterialView(model!.getScheduleAnimation(index!), false),
             grey: !status,
           ),
           Visibility(
@@ -222,7 +222,7 @@ class _StoryItemStatus extends StatelessWidget {
                   ),
                   SizedBox(height: 10.w),
                   StrokeTextWidget(
-                    text: S.of(context).levelUnlocked(Provider.of<LockModeModel>(context, listen: false).lockModeMap[lockKey].level),
+                    text: S.of(context).levelUnlocked(Provider.of<LockModeModel>(context, listen: false).lockModeMap[lockKey]!.level),
                     fontSize: 18.sp_1_5,
                     fontWeight: FontWeight.w900,
                     fontFamily: "",
@@ -240,9 +240,9 @@ class _StoryItemStatus extends StatelessWidget {
 class _BottomProgress extends StatelessWidget {
   const _BottomProgress({this.schedule, this.gameStoryBean});
 
-  final int schedule;
+  final int? schedule;
 
-  final GameStoryBean gameStoryBean;
+  final GameStoryBean? gameStoryBean;
 
   @override
   Widget build(BuildContext context) {

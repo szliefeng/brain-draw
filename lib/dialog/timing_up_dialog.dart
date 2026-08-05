@@ -6,12 +6,12 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 
-Future showTimingUpDialog(BuildContext context, {VoidCallback againClick}) {
+Future showTimingUpDialog(BuildContext context, {VoidCallback? againClick}) {
   return showScaleReboundDialog(
     routeName: "dialog_timing_up",
     context: context,
     builder: (context) => WillPopScope(
-      child: _TimingUpDialog(againClick),
+      child: _TimingUpDialog(againClick!),
       onWillPop: () async => false,
     ),
   );

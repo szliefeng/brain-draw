@@ -1,7 +1,7 @@
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GameTutorialStep2Light extends StatefulWidget {
   @override
@@ -9,8 +9,8 @@ class GameTutorialStep2Light extends StatefulWidget {
 }
 
 class _GameTutorialStep2LightState extends State<GameTutorialStep2Light> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
+late   AnimationController _controller;
+late   SequenceAnimation _sequenceAnimation;
 
   @override
   void initState() {

@@ -3,7 +3,7 @@ import 'package:bestBrain/pages/jail_page/child/top_home.dart';
 import 'package:bestBrain/widgets/game_top_cartoon.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class JailTop extends StatelessWidget {
   @override

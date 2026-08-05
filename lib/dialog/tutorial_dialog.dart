@@ -13,7 +13,7 @@ import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 Future showTutorialDialog(BuildContext context) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog

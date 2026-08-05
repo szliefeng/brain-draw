@@ -1,6 +1,6 @@
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HandTipWidget extends StatefulWidget {
   @override
@@ -8,8 +8,8 @@ class HandTipWidget extends StatefulWidget {
 }
 
 class _HandTipWidgetState extends State<HandTipWidget> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  Animation<Offset> _animation;
+late   AnimationController _controller;
+late   Animation<Offset> _animation;
 
   @override
   void initState() {

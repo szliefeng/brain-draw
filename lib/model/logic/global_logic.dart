@@ -57,7 +57,7 @@ class GlobalLogic {
     var sp = await SpUtil.instance;
     var cartoon = sp.getBool(SharedPreferencesKeys.isQuietCartoon);
     if (cartoon == null) {
-      _model.isNotQuietCartoon = Provider.of<RemoteConfigModel>(_model.context, listen: false).quietCartoon;
+      _model.isNotQuietCartoon = Provider.of<RemoteConfigModel>(_model.context!, listen: false).quietCartoon;
     } else {
       _model.isNotQuietCartoon = cartoon ?? true;
     }

@@ -16,30 +16,30 @@ import 'package:vector_math/vector_math_64.dart' hide Colors;
 class EraseItemLogic implements ErasePaintListener {
   EraseItemModel _model;
 
-  List<List<int>> _pixes;
+  List<List<int>>? _pixes;
 
-  Offset _curOffset;
+  Offset? _curOffset;
 
-  int _id;
+late   int _id;
 
   EraseItemLogic(this._model);
 
   Matrix4 _invertMatrix4 = Matrix4.identity();
 
   Future loadImage() async {
-    _model.image = await ImageUtils.getImageAsset(_model.eraseItem.animationEffect);
+    _model.image = await ImageUtils.getImageAsset(_model.eraseItem.animationEffect!);
   }
 
   Future getPixels() async {
     if (_model.eraseItem.eraseType == EraseType.Unrelated) return;
 
-    var size = GameModel.gameEffectKey.currentContext.size;
+    var size = GameModel.gameEffectKey.currentContext!.size;
     var byteData = await _model.image.toByteData(format: ui.ImageByteFormat.png);
 
     var completer = Completer();
 
     /// 通过isolate去拿像素数据 避免卡顿
-    _id = ErasePixelsHelper.instance.send(size, byteData, (pixels) {
+    _id = ErasePixelsHelper.instance.send(size!, byteData!, (pixels) {
       _pixes = pixels;
       completer.complete();
     });
@@ -58,7 +58,7 @@ class EraseItemLogic implements ErasePaintListener {
       // 动画刷新的时候  手指处于按下的状态
       if (_curOffset != null) {
         // 根据当前位置  和  手指位置  计算出 在本地坐标中的位置 然后添加到move中去
-        onPointMove(_curOffset);
+        onPointMove(_curOffset!);
       }
     });
   }
@@ -103,11 +103,11 @@ class EraseItemLogic implements ErasePaintListener {
   }
 
   /// 获得填充数据  第一个参数是 填充正常的  第二个参数是一共有多少需要填充
-  Future<Tuple2> getRatio() async {
+  Future<Tuple2?> getRatio() async {
     if (_pixes == null) return null;
 
     var image = await getEraseImage();
-    var draw = await ImageUtils.getPixes(image);
+    var draw = await ImageUtils.getPixes(image!);
 
     List<int> originRow;
     List<int> drawRow;
@@ -117,8 +117,8 @@ class EraseItemLogic implements ErasePaintListener {
     int correctCount = 0;
     int correctAllCount = 0;
 
-    for (int i = 0; i < _pixes.length && i < draw.length; i++) {
-      originRow = _pixes[i];
+    for (int i = 0; i < _pixes!.length && i < draw.length; i++) {
+      originRow = _pixes![i];
       drawRow = draw[i];
       for (int j = 0; j < originRow.length && j < drawRow.length; j++) {
         originPixes = originRow[j];
@@ -136,7 +136,7 @@ class EraseItemLogic implements ErasePaintListener {
     return Tuple2(correctCount, correctAllCount);
   }
 
-  Future<img.Image> getEraseImage() async {
+  Future<img.Image?> getEraseImage() async {
     final paint = Paint()
       ..color = Colors.black
       ..isAntiAlias = true
@@ -153,13 +153,13 @@ class EraseItemLogic implements ErasePaintListener {
     canvas.clipRect(gameContainerRect);
     canvas.drawPath(_model.path, paint);
 
-    var picture = recorder.endRecording();
-    var image = await picture.toImage(gameContainerRect.width.toInt(), gameContainerRect.height.toInt());
+    ui.Picture? picture = recorder.endRecording();
+    var image = await picture!.toImage(gameContainerRect.width.toInt(), gameContainerRect.height.toInt());
     picture?.dispose();
     picture = null;
 
     var byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-    final uint8list = byteData.buffer.asUint8List();
+    final uint8list = byteData!.buffer.asUint8List();
     var decodePng = img.decodePng(uint8list);
 
     // ImageUtils.saveImage(image);
@@ -170,6 +170,5 @@ class EraseItemLogic implements ErasePaintListener {
   void dispose() {
     ErasePixelsHelper.instance.removeListener(_id);
     _model.image?.dispose();
-    _model.image = null;
   }
 }

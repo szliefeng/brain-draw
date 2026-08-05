@@ -22,10 +22,10 @@ const String TAG = "PetUpgradeNoCoinModel";
 
 class PetUpgradeNoCoinModel with ChangeNotifier {
   ///弹出次数
-  int _popCount;
+late   int _popCount;
 
   ///上一次弹出的时间
-  int _showDuration;
+late   int _showDuration;
 
 
   Future<void> initData() async {
@@ -87,7 +87,7 @@ class PetUpgradeNoCoinModel with ChangeNotifier {
   bool _isNotInterval() {
     var time = DateTime.now().millisecondsSinceEpoch;
     debugPrint("$TAG +  time --> $time   _showDuration --> $_showDuration");
-    return time - _showDuration > _intervalTime[_popCount];
+    return time - _showDuration > _intervalTime[_popCount]!;
   }
 
   Future<void> _saveData() async {

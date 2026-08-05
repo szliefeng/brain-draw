@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 const Curve rebound = const ElasticOutCurve(1.2);
 
 Future showScaleReboundDialog({
-  @required BuildContext context,
-  @required String routeName,
-  WidgetBuilder builder,
+  required BuildContext context,
+  required String routeName,
+  WidgetBuilder? builder,
   Alignment alignment = Alignment.center
 }) {
   return showAnimDialog(

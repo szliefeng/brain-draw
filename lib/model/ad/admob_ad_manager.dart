@@ -153,27 +153,27 @@ class AdMobAdManager implements IAdManager {
 
   BuildContext context;
 
-  AdManagerCallback _callback;
+late   AdManagerCallback _callback;
 
-  Map<String, BannerAd> _bannerAdMap;
+late   Map<String, BannerAd?> _bannerAdMap;
 
-  Map<String, InterstitialAd> _interstitialAdMap;
+late   Map<String, InterstitialAd?> _interstitialAdMap;
 
-  Map<String, RewardedAd> _rewardedAdMap;
+late   Map<String, RewardedAd?> _rewardedAdMap;
 
-  Map<String, Timer> _bannerDelayLoadTimerMap;
+late   Map<String, Timer?> _bannerDelayLoadTimerMap;
 
-  Map<String, Timer> _interstitialDelayLoadTimerMap;
+late   Map<String, Timer?> _interstitialDelayLoadTimerMap;
 
-  Map<String, Timer> _rewardedDelayLoadTimerMap;
+late   Map<String, Timer?> _rewardedDelayLoadTimerMap;
 
   /// 广告加载失败 延时5s后重新加载
   Duration _failedDelayLoadDuration = Duration(seconds: 5);
 
-  OverlayEntry _bannerOverlayEntry;
+late   OverlayEntry? _bannerOverlayEntry;
 
   /// 当前显示的bannerAd的id
-  String _curShowBannerAdId;
+  String? _curShowBannerAdId;
 
   AdMobAdManager(this.context);
 
@@ -271,7 +271,7 @@ class AdMobAdManager implements IAdManager {
       listener: BannerAdListener(
         onAdLoaded: (ad) {
           log('BannerAd onAdLoaded $id: $ad');
-          _bannerAdMap[id] = ad;
+          _bannerAdMap[id] = ad as BannerAd;
           _callback?.onLoadSucceeded(AdMobLogic.AD_TYPE_BANNER);
 
           /// 当前banner已经展示了 去判断优先级 是否需要更换
@@ -297,7 +297,7 @@ class AdMobAdManager implements IAdManager {
         },
         onPaidEvent: (ad,valueMicros,precision,currencyCode) async{
           // _bannerAdEcpm[id] = valueMicros.toInt();
-          _bannerAdMap[id].SetECPM(valueMicros.toInt());
+          _bannerAdMap[id]!.SetECPM(valueMicros.toInt());
           // _bannerAdMap[id].SetECPM(id,valueMicros.toInt());
 
           // var sp = await SpUtil.instance;
@@ -349,7 +349,7 @@ class AdMobAdManager implements IAdManager {
 
             // _interstitialAdEcpm = valueMicros.toInt();
             //_interstitialAdEcpm[id] = valueMicros.toInt();
-            _interstitialAdMap[id].SetECPM(valueMicros.toInt());
+            _interstitialAdMap[id]!.SetECPM(valueMicros.toInt());
             // _interstitialAdMap[id].SetECPM(id,valueMicros.toInt());
 
             // var sp = await SpUtil.instance;
@@ -396,7 +396,7 @@ class AdMobAdManager implements IAdManager {
           ad.onPaidEvent = (ad,valueMicros,precision,currencyCode) async {
             // _rewardedAdEcpm = valueMicros.toInt();
             // _rewardedAdEcpm[id] = valueMicros.toInt();
-            _rewardedAdMap[id].SetECPM(valueMicros.toInt());
+            _rewardedAdMap[id]!.SetECPM(valueMicros.toInt());
             // _rewardedAdMap[id].SetECPM(id,valueMicros.toInt());
 
             // var sp = await SpUtil.instance;
@@ -434,14 +434,14 @@ class AdMobAdManager implements IAdManager {
     interstitialAd.fullScreenContentCallback = FullScreenContentCallback(
       onAdShowedFullScreenContent: (ad) {
         log('InterstitialAd FullScreenContentCallback onAdShowedFullScreenContent $id: $ad');
-        _callback?.onShow(AdMobLogic.AD_TYPE_INTERSTITIAL, ad.responseInfo.mediationAdapterClassName, ad.adUnitId);
+        _callback?.onShow(AdMobLogic.AD_TYPE_INTERSTITIAL, ad.responseInfo?.mediationAdapterClassName ?? '', ad.adUnitId);
 
 
         // Future.delayed(Duration(seconds: 2), () async{
         var ecpm = ad.GetECPM();
         log('展示Interstitial成功 $id ecpm $ecpm');
 
-        _callback?.onCallEcpm(AdMobLogic.AD_TYPE_INTERSTITIAL, ad.responseInfo.mediationAdapterClassName, ad.adUnitId,ecpm);
+        _callback?.onCallEcpm(AdMobLogic.AD_TYPE_INTERSTITIAL, ad.responseInfo?.mediationAdapterClassName ?? '', ad.adUnitId,ecpm);
         // });
 
       },
@@ -470,7 +470,7 @@ class AdMobAdManager implements IAdManager {
     rewardedAd.fullScreenContentCallback = FullScreenContentCallback(
       onAdShowedFullScreenContent: (ad) {
         log('RewardedAd FullScreenContentCallback onAdShowedFullScreenContent $id: $ad');
-        _callback?.onShow(AdMobLogic.AD_TYPE_VIDEO, ad.responseInfo.mediationAdapterClassName, ad.adUnitId);
+        _callback?.onShow(AdMobLogic.AD_TYPE_VIDEO, ad.responseInfo?.mediationAdapterClassName ?? '', ad.adUnitId);
       },
       onAdDismissedFullScreenContent: (ad) {
         log('RewardedAd FullScreenContentCallback onAdDismissedFullScreenContent $id: $ad');
@@ -494,7 +494,7 @@ class AdMobAdManager implements IAdManager {
 
   @override
   Future<bool> isReadyBanner() async {
-    for (BannerAd bannerAd in _bannerAdMap.values) {
+    for (BannerAd? bannerAd in _bannerAdMap.values) {
       if (bannerAd != null) {
         return true;
       }
@@ -505,7 +505,7 @@ class AdMobAdManager implements IAdManager {
 
   @override
   Future<bool> isReadyInterstitial() async {
-    for (InterstitialAd interstitialAd in _interstitialAdMap.values) {
+    for (InterstitialAd? interstitialAd in _interstitialAdMap.values) {
       if (interstitialAd != null) {
         return true;
       }
@@ -516,7 +516,7 @@ class AdMobAdManager implements IAdManager {
 
   @override
   Future<bool> isReadyRewarded() async {
-    for (RewardedAd rewardedAd in _rewardedAdMap.values) {
+    for (RewardedAd? rewardedAd in _rewardedAdMap.values) {
       if (rewardedAd != null) {
         return true;
       }
@@ -544,29 +544,29 @@ class AdMobAdManager implements IAdManager {
           _bannerOverlayEntry?.remove();
           _bannerOverlayEntry = null;
           _bannerAdMap[_curShowBannerAdId]?.dispose();
-          _bannerAdMap[_curShowBannerAdId] = null;
-          _loadBanner(_curShowBannerAdId);
+          _bannerAdMap[_curShowBannerAdId!] = null;
+          _loadBanner(_curShowBannerAdId!);
           _curShowBannerAdId = null;
         }
 
         /// 用overlay的方式显示Banner
         _bannerOverlayEntry?.remove();
-        _bannerOverlayEntry = _bannerOverlay(_bannerAdMap[id]);
-        Overlay.of(context).insert(_bannerOverlayEntry);
+        _bannerOverlayEntry = _bannerOverlay(_bannerAdMap[id]!);
+        Overlay.of(context).insert(_bannerOverlayEntry!);
 
         _curShowBannerAdId = id;
 
         log('展示Banner成功：$id');
-        _callback?.onShow(AdMobLogic.AD_TYPE_BANNER, _bannerAdMap[id].responseInfo.mediationAdapterClassName, _bannerAdMap[id].adUnitId);
+        _callback?.onShow(AdMobLogic.AD_TYPE_BANNER, _bannerAdMap[id]?.responseInfo?.mediationAdapterClassName ?? '', _bannerAdMap[id]!.adUnitId);
 
 
         Future.delayed(Duration(seconds: 2), () async{
           print('onCallEcpm _bannerAdMap 执行一次任务');
-          int ecpm = _bannerAdMap[id].GetECPM();
+          int ecpm = _bannerAdMap[id]!.GetECPM();
           // Future<int> ecpm = _bannerAdMap[id].GetECPM(id);
 
           // 这里放置您要执行的代码
-          _callback?.onCallEcpm(AdMobLogic.AD_TYPE_BANNER, _bannerAdMap[id].responseInfo.mediationAdapterClassName, _bannerAdMap[id].adUnitId, ecpm);
+          _callback?.onCallEcpm(AdMobLogic.AD_TYPE_BANNER, _bannerAdMap[id]?.responseInfo?.mediationAdapterClassName ?? '', _bannerAdMap[id]!.adUnitId, ecpm);
         });
 
         return;
@@ -598,7 +598,7 @@ class AdMobAdManager implements IAdManager {
 
     for (String id in _interstitialAdMap.keys) {
       if (_interstitialAdMap[id] != null) {
-        _setInterstitialCallback(_interstitialAdMap[id]);
+        _setInterstitialCallback(_interstitialAdMap[id]!);
         _interstitialAdMap[id]?.show();
         _interstitialAdMap[id] = null;
         log('展示Interstitial成功：$id');
@@ -616,15 +616,15 @@ class AdMobAdManager implements IAdManager {
 
     for (String id in _rewardedAdMap.keys) {
       if (_rewardedAdMap[id] != null) {
-        _setRewardedCallback(_rewardedAdMap[id]);
+        _setRewardedCallback(_rewardedAdMap[id]!);
         _rewardedAdMap[id]?.show(onUserEarnedReward: (ad, rewardItem) {
           // 激励视频获得奖励
           _callback?.onRewarded(AdMobLogic.AD_TYPE_VIDEO);
 
           // var ecpm = await _rewardedAdMap[id].GetECPM(id);
-          var ecpm = _rewardedAdMap[id].GetECPM();
+          var ecpm = _rewardedAdMap[id]!.GetECPM();
           _callback?.onCallEcpm(AdMobLogic.AD_TYPE_VIDEO,
-              ad.responseInfo.mediationAdapterClassName, ad.adUnitId, ecpm);
+              ad.responseInfo?.mediationAdapterClassName ?? '', ad.adUnitId, ecpm);
           log('展示Rewarded成功：$id ecpm $ecpm ');
 
         });
@@ -639,7 +639,7 @@ class AdMobAdManager implements IAdManager {
   Future<int> getBannerHeight() async {
     for (String id in _bannerAdMap.keys) {
       if (_bannerAdMap[id] != null){
-        return _bannerAdMap[id].size.height;
+        return _bannerAdMap[id]!.size.height;
       }
     }
 
@@ -649,10 +649,10 @@ class AdMobAdManager implements IAdManager {
   @override
   void hideBanner() {
     _bannerAdMap[_curShowBannerAdId]?.dispose();
-    _bannerAdMap[_curShowBannerAdId] = null;
+    _bannerAdMap[_curShowBannerAdId!] = null;
     _bannerOverlayEntry?.remove();
     _bannerOverlayEntry = null;
-    if (_curShowBannerAdId != null) _loadBanner(_curShowBannerAdId);
+    if (_curShowBannerAdId != null) _loadBanner(_curShowBannerAdId!);
     _curShowBannerAdId = null;
 
     _callback?.onClosed(AdMobLogic.AD_TYPE_BANNER);

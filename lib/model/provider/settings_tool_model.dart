@@ -2,9 +2,9 @@ import 'package:bestBrain/model/logic/settings_tool_logic.dart';
 import 'package:flutter/material.dart';
 
 class SettingsToolModel with ChangeNotifier{
-  BuildContext context;
+  BuildContext? context;
 
-  SettingsToolLogic logic;
+late   SettingsToolLogic logic;
 
   bool music = true;
 

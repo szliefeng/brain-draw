@@ -42,19 +42,19 @@ const int _SYSTEM_CODE = 50000;
 class BuriedPointUtils {
   static BuriedPointUtils get instance => _getInstance();
 
-  static BuriedPointUtils _instance;
+  static BuriedPointUtils? _instance;
 
   static BuriedPointUtils _getInstance() {
     if (_instance == null) {
       _instance = BuriedPointUtils._();
     }
-    return _instance;
+    return _instance!;
   }
 
   BuriedPointUtils._();
 
   ///时间
-  int _time;
+  int? _time;
 
   ///初始化信息埋点
   Future gtInitInfo() async {
@@ -151,7 +151,7 @@ class BuriedPointUtils {
   void gtStartPlay(int gameMode, int isContinue, int level) {
     _time = DateTime.now().millisecondsSinceEpoch;
     Map<String, String> map = {};
-    map['play_type'] = _playTypeMap[gameMode];
+    map['play_type'] = _playTypeMap[gameMode]!;
     map['is_continue'] = isContinue.toString();
     map['play_level'] = level.toString();
     umengEvent(name: 'gt_start_play', map: map);
@@ -163,9 +163,9 @@ class BuriedPointUtils {
     if(_time == null) {
       _time = DateTime.now().millisecondsSinceEpoch;
     }
-    var duration = (DateTime.now().millisecondsSinceEpoch - _time) / 1000;
+    var duration = (DateTime.now().millisecondsSinceEpoch - _time!) / 1000;
     Map<String, String> map = {};
-    map['play_type'] = _playTypeMap[gameMode];
+    map['play_type'] = _playTypeMap[gameMode]!;
     map['result'] = result;
     map['duration'] = duration.toInt().toString();
     map['is_continue'] = isContinue.toString();
@@ -175,10 +175,10 @@ class BuriedPointUtils {
   }
 
   ///解锁玩法
-  void gtUnlockSystem(SystemType systemType, {int accessoryId, String accessoryName}) {
+  void gtUnlockSystem(SystemType systemType, {int? accessoryId, String? accessoryName}) {
     Map<String, String> map = {};
     map['system_id'] = (_SYSTEM_CODE + systemType.index).toString();
-    map['system_name'] = _systemTypeMap[systemType];
+    map['system_name'] = _systemTypeMap[systemType]!;
     if (accessoryId != null) {
       map['accessory_id'] = accessoryId.toString();
     }
@@ -194,13 +194,13 @@ class BuriedPointUtils {
       {ItemType itemType = ItemType.light}) {
     Map<String, String> map = {};
     map['item_id'] = (_ITEM_CODE + itemType.index).toString();
-    map['item_name'] = _itemTypeMap[itemType];
+    map['item_name'] = _itemTypeMap[itemType]!;
     map['item_type'] = '消耗型';
     map['method'] = method;
     map['item_num'] = itemNum.toString();
     map['item_left'] = itemLeft.toString();
     umengEvent(name: 'gt_get_item', map: map);
-    analyticsEvent(name: 'earn_virtual_currency', map: {'virtual_currency_name': _itemTypeMap[itemType], 'value' : '$itemNum'});
+    analyticsEvent(name: 'earn_virtual_currency', map: {'virtual_currency_name': _itemTypeMap[itemType]!, 'value' : '$itemNum'});
     debugPrintLog("gtGetItem", map);
   }
 
@@ -209,13 +209,13 @@ class BuriedPointUtils {
       {ItemType itemType = ItemType.light}) {
     Map<String, String> map = {};
     map['item_id'] = (_ITEM_CODE + itemType.index).toString();
-    map['item_name'] = _itemTypeMap[itemType];
+    map['item_name'] = _itemTypeMap[itemType]!;
     map['item_type'] = '消耗型';
     map['method'] = method;
     map['item_num'] = itemNum.toString();
     map['item_left'] = itemLeft.toString();
     umengEvent(name: 'gt_cost_item', map: map);
-    analyticsEvent(name: 'spend_virtual_currency', map: {'item_name': method, 'virtual_currency_name': _itemTypeMap[itemType], 'value' : '$itemNum'});
+    analyticsEvent(name: 'spend_virtual_currency', map: {'item_name': method, 'virtual_currency_name': _itemTypeMap[itemType]!, 'value' : '$itemNum'});
     debugPrintLog("gtCostItem", map);
   }
 

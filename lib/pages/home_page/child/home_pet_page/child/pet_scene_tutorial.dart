@@ -3,8 +3,8 @@ import 'dart:math';
 import 'package:bestBrain/pages/home_page/child/story_tutorial.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
-import 'package:supercharged/supercharged.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeSceneTutorial extends StatelessWidget {
   @override

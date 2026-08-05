@@ -7,13 +7,13 @@ import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class UserAnswerPage extends StatefulWidget {
   const UserAnswerPage({this.level});
 
-  final int level;
+  final int? level;
 
   @override
   _UserAnswerPageState createState() => _UserAnswerPageState();
@@ -26,7 +26,7 @@ class _UserAnswerPageState extends State<UserAnswerPage> {
   @override
   void initState() {
     super.initState();
-    final bean = RandomLevelList.getInstance().getGameBean(widget.level);
+    final bean = RandomLevelList.getInstance().getGameBean(widget.level!);
     if (bean is GameProfileBean) {
       _currentBean = bean;
     } else if (bean is GameMultiModeBean && bean.list.last is GameProfileBean) {
@@ -98,11 +98,11 @@ class _Top extends StatelessWidget {
 
 class _AnswerItem extends StatelessWidget {
 
-  final GameProfileBean answer;
+  final GameProfileBean? answer;
 
-  final int index;
+  final int? index;
 
-  const _AnswerItem({Key key, this.index, this.answer}) : super(key: key);
+  const _AnswerItem({Key? key, this.index, this.answer}) : super(key: key);
 
   String _getNumberAddZero(int number) {
     assert(number != null);
@@ -113,21 +113,21 @@ class _AnswerItem extends StatelessWidget {
   }
 
   String _getAnswer(GameProfileBean bean) {
-    String answer;
+    String? answer;
     if (bean.userAnswer == null) {
-      answer = bean.answer[0];
+      answer = bean.answer![0];
     } else {
       answer = bean.userAnswer;
     }
-    return answer.replaceAll(' ', '_');
+    return answer!.replaceAll(' ', '_');
   }
 
   @override
   Widget build(BuildContext context) {
-    final answerImage = _getAnswer(answer);
+    final answerImage = _getAnswer(answer!);
 
     return FutureBuilder(
-      future: TranslationHelper.translationAnswer(context, answer.answer[0]),
+      future: TranslationHelper.translationAnswer(context, answer!.answer![0]),
       initialData: "",
       builder: (_, snap) => Container(
         height: 233.tws_2,
@@ -164,7 +164,7 @@ class _AnswerItem extends StatelessWidget {
                           borderRadius: BorderRadius.all(Radius.circular(10.tws_2)),
                           border: Border.all(color: Colors.black, width: 2.tws_2)),
                       child: Text(
-                        '${_getNumberAddZero(index + 1)}',
+                        '${_getNumberAddZero(index! + 1)}',
                         style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w900, color: Color(0xff2b2b2b)),
                       ),
                     ),

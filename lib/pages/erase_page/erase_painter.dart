@@ -24,8 +24,8 @@ class EraseSelector extends StatefulWidget {
 }
 
 class _EraseSelectorState extends State<EraseSelector> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  Animation _tipAnimation;
+late   AnimationController _controller;
+late   Animation _tipAnimation;
 
   @override
   void initState() {
@@ -87,7 +87,7 @@ class _EraseSelectorState extends State<EraseSelector> with SingleTickerProvider
 
                       return ErasePaint(_tipAnimation, eraseBean);
                     },
-                    selector: (_, model, paintModel) => model.eraseDrawImpl().hintCount == 0 && !paintModel.isPainting,
+                    selector: (_, model, paintModel) => model.eraseDrawImpl()!.hintCount! == 0 && !paintModel.isPainting,
                   ),
                 ),
               );
@@ -155,7 +155,7 @@ class ErasePaint extends StatelessWidget {
             penModel.logic.eraseMode();
 
             // model.setPaintOffset(Offset(penModel.brushBean.width / 2 * sin(pi / 6), -penModel.brushBean.width / 2 * cos(pi / 6)));
-            model.setPaintOffset(Offset(0, -penModel.brushBean.width / 2));
+            model.setPaintOffset(Offset(0, -penModel.brushBean.width! / 2));
 
             model.onPointDown(event);
             if (!gameModel.baseGame.isCorrect) {
@@ -174,7 +174,7 @@ class ErasePaint extends StatelessWidget {
 
             if (await identifyModel.getIdentifyPixes()) {
               //过关
-              gameModel.eraseDrawImpl().answerCorrect();
+              gameModel.eraseDrawImpl()!.answerCorrect!();
             }
 
             model.reset();
@@ -185,7 +185,7 @@ class ErasePaint extends StatelessWidget {
 
             if (await identifyModel.getIdentifyPixes()) {
               //过关
-              gameModel.eraseDrawImpl().answerCorrect();
+              gameModel.eraseDrawImpl()!.answerCorrect!();
             }
 
             model.reset();
@@ -195,13 +195,13 @@ class ErasePaint extends StatelessWidget {
               fit: StackFit.expand,
               children: eraseBean.eraseItemList
                   .map((item) {
-                    if (item.isErase && !GameHelper.isFlrAnimation(item.animationEffect)) {
+                    if (item.isErase == true && !GameHelper.isFlrAnimation(item.animationEffect!)) {
                       // 可擦图片或动效  不是flr
                       return EraseItemPaint(
                         tipAnimation: item.eraseType == EraseType.Correct ? tipAnimation : null,
                         eraseItem: item,
                       );
-                    } else if (GameHelper.isFlrAnimation(item.animationEffect)) {
+                    } else if (GameHelper.isFlrAnimation(item.animationEffect!)) {
                       // 不可擦flr
                       return Positioned(
                         left: gameRect.left,
@@ -224,7 +224,7 @@ class ErasePaint extends StatelessWidget {
                         width: gameRect.width,
                         height: gameRect.height,
                         child: Image.asset(
-                          item.animationEffect,
+                          item.animationEffect!,
                           fit: BoxFit.cover,
                           alignment: Alignment.center,
                         ),

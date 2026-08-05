@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class BaseDialog extends StatefulWidget {
   final Widget child;
 
-  BaseDialog({@required this.child});
+  BaseDialog({required this.child});
 
   @override
   _BaseDialogState createState() => _BaseDialogState();

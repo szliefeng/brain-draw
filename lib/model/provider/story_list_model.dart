@@ -13,7 +13,7 @@ import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StoryListModel extends ChangeNotifier {
   int _customPass = 0;
@@ -22,11 +22,11 @@ class StoryListModel extends ChangeNotifier {
 
   BuildContext _context;
 
-  StoryDbProvider _provider;
+late   StoryDbProvider _provider;
 
-  List<StoryDbProvider> _storyList;
+  List<StoryDbProvider>? _storyList;
 
-  ScrollController controller;
+late   ScrollController controller;
 
   StoryListModel(this._context);
 
@@ -39,9 +39,9 @@ class StoryListModel extends ChangeNotifier {
     _storyList = await _provider.queryStoryList();
 
     if (init && _storyList != null) {
-      for (var i = 0; i < _storyList.length; i++) {
+      for (var i = 0; i < _storyList!.length; i++) {
         var storyBean = gameStoryList[i];
-        if (_storyList[i].schedule < storyBean.profileList.length) {
+        if (_storyList![i].schedule < storyBean.profileList!.length) {
           storyBean.showTag = true;
         }
       }
@@ -52,10 +52,10 @@ class StoryListModel extends ChangeNotifier {
   GameProfileBean getScheduleAnimation(int index) {
     var story = gameStoryList[index];
     var schedule = getSchedule(index);
-    if (schedule >= story.profileList.length) {
-      schedule = story.profileList.length - 1;
+    if (schedule >= story.profileList!.length) {
+      schedule = story.profileList!.length - 1;
     }
-    return story.profileList[schedule];
+    return story.profileList![schedule];
   }
 
   int getSchedule(int index) {
@@ -64,7 +64,7 @@ class StoryListModel extends ChangeNotifier {
     }
     var story = gameStoryList[index];
 
-    var firstWhere = _storyList.firstWhere((element) => element.title == story.title, orElse: () => null);
+    var firstWhere = _storyList!.firstWhere((element) => element.title == story.title, orElse: () => null);
     if (firstWhere == null) {
       return 0;
     } else {
@@ -80,23 +80,23 @@ class StoryListModel extends ChangeNotifier {
     storyBean.showTag = false;
 
     var lockModeModel = Provider.of<LockModeModel>(_context, listen: false);
-    if (lockModeModel.lockModeMap[storyBean.title].level < _customPass + 1) {
+    if (lockModeModel.lockModeMap[storyBean.title]!.level < _customPass + 1) {
       var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title, orElse: () => null);
       if (firstWhere == null || firstWhere.schedule == 0) {
-        var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle);
+        var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle!);
 
         showTransitionAnim(_context, [gameStart], () {
           umengEvent(name: "play_game_mode", map: {"normal": "story", "type": "Home"});
           PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
         });
-      } else if (firstWhere.schedule >= storyBean.profileList.length) {
+      } else if (firstWhere.schedule >= storyBean.profileList!.length) {
         /// 表示当前已完成所有关卡
-        if (storyBean.isStoryOver) {
+        if (storyBean!.isStoryOver) {
           if (storyBean.endImages == null) {
             PageConfig.instance.startStoryEndPage(_context, index, page: 2, replace: false);
           } else {
             /// 故事已完结,判断是否看过结尾
-            final isFinish = await StoryHelper.isFinishAllStory(storyBean.title);
+            final isFinish = await StoryHelper.isFinishAllStory(storyBean.title!);
             if (isFinish) {
               PageConfig.instance.startStoryEndPage(_context, index, page: 4, replace: false);
             } else {

@@ -1,10 +1,10 @@
-import 'package:flutter_inapp_review/flutter_inapp_review.dart';
+import 'package:in_app_review/in_app_review.dart';
 
 class InAppReviewHelp {
   static Future<void> requestReview() async {
-    bool isAvailable = await FlutterInappReview.isAvailable();
-    if (isAvailable) {
-      FlutterInappReview.requestReview();
+    final InAppReview inAppReview = InAppReview.instance;
+    if (await inAppReview.isAvailable()) {
+      await inAppReview.requestReview();
     }
   }
 }

@@ -5,16 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class HomeSceneModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  HomeSceneLogic logic;
+late   HomeSceneLogic logic;
 
-  PlayerModel playerModel;
+late   PlayerModel playerModel;
 
   //当前用的场景
   Scene scene = Scene.def();
 
-  Scene upgradeScene;
+late   Scene upgradeScene;
 
   bool isMax = false;
 

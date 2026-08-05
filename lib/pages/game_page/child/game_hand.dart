@@ -6,7 +6,7 @@ import 'package:bestBrain/widgets/delay_show_box.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GameHand extends StatelessWidget {
   @override

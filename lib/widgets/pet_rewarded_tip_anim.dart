@@ -7,9 +7,9 @@ class PetRewardedTipAnim extends StatefulWidget {
   final VoidCallback onDismiss;
 
   PetRewardedTipAnim({
-    @required this.child,
-    @required this.alignment,
-    @required this.onDismiss,
+    required this.child,
+    required this.alignment,
+    required this.onDismiss,
   });
 
   @override
@@ -17,8 +17,8 @@ class PetRewardedTipAnim extends StatefulWidget {
 }
 
 class _PetRewardedTipAnimState extends State<PetRewardedTipAnim> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
+late   AnimationController _controller;
+late   SequenceAnimation _sequenceAnimation;
 
   @override
   void initState() {

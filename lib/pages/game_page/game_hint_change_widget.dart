@@ -1,12 +1,12 @@
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:simple_animations/simple_animations.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 enum GameHintChangeTween { offset, opacity }
 
 class GameHintChangeWidget extends StatelessWidget {
-  GameHintChangeWidget(this.coin, {this.control = CustomAnimationControl.STOP, this.speed = 1.0, this.onDismiss, this.width,  Key key}) : super(key: key);
+  GameHintChangeWidget(this.coin, {this.control = CustomAnimationControl.stop, this.speed = 1.0, this.onDismiss, this.width,  Key? key}) : super(key: key);
 
   final CustomAnimationControl control;
 
@@ -14,9 +14,9 @@ class GameHintChangeWidget extends StatelessWidget {
 
   final double speed;
 
-  final VoidCallback onDismiss;
+  final VoidCallback? onDismiss;
 
-  final double width;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {

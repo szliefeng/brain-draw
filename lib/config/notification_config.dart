@@ -41,7 +41,7 @@ class NotificationConfig {
     );
   }
 
-  void showPetBrokenNotification(BuildContext context, {VoidCallback onNext}) {
+  void showPetBrokenNotification(BuildContext context, {VoidCallback? onNext}) {
     showPetBornNotification(
       context,
       umengKey: 'pet_upgrade_complete',
@@ -111,7 +111,7 @@ class NotificationConfig {
     );
   }
 
-  void showUnlockRescuePrincess(BuildContext context, {VoidCallback onNext}) {
+  void showUnlockRescuePrincess(BuildContext context, {VoidCallback? onNext}) {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10000, accessoryName: "救公主");
     showUnlockModeNotification(
       context,
@@ -129,7 +129,7 @@ class NotificationConfig {
     );
   }
 
-  void showUnlockHelpLitterSister(BuildContext context, {VoidCallback onNext}) {
+  void showUnlockHelpLitterSister(BuildContext context, {VoidCallback? onNext}) {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10001, accessoryName: "帮帮小姐姐");
     showUnlockModeNotification(
       context,
@@ -147,7 +147,7 @@ class NotificationConfig {
     );
   }
 
-  void showUnlockDesertedIsland(BuildContext context, {VoidCallback onNext}) {
+  void showUnlockDesertedIsland(BuildContext context, {VoidCallback? onNext}) {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10002, accessoryName: "荒岛求生");
     showUnlockModeNotification(
       context,
@@ -165,7 +165,7 @@ class NotificationConfig {
     );
   }
 
-  void showUnlockPersonLife(BuildContext context, {VoidCallback onNext}) {
+  void showUnlockPersonLife(BuildContext context, {VoidCallback? onNext}) {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10003, accessoryName: "人的一生");
     showUnlockModeNotification(
       context,
@@ -183,7 +183,7 @@ class NotificationConfig {
     );
   }
 
-  void showUnlockEscapeFromTheCastle(BuildContext context, {VoidCallback onNext}) {
+  void showUnlockEscapeFromTheCastle(BuildContext context, {VoidCallback? onNext}) {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.story, accessoryId: 10004, accessoryName: "逃出荒岛");
     showUnlockModeNotification(
       context,
@@ -201,7 +201,7 @@ class NotificationConfig {
     );
   }
 
-  void showUnlockDetective(BuildContext context, {VoidCallback onNext}) {
+  void showUnlockDetective(BuildContext context, {VoidCallback? onNext}) {
     BuriedPointUtils.instance.gtUnlockSystem(SystemType.detective);
 
     showPetBornNotification(

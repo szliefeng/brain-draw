@@ -5,9 +5,9 @@ import 'package:route_observer_mixin/route_observer_mixin.dart';
 class AdShowPointWidget extends StatefulWidget {
   AdShowPointWidget({this.adType, this.adPosition, this.child});
 
-  final String adType;
-  final String adPosition;
-  final Widget child;
+  final String? adType;
+  final String? adPosition;
+  final Widget? child;
 
   @override
   _AdShowPointWidgetState createState() => _AdShowPointWidgetState();
@@ -28,7 +28,7 @@ class _AdShowPointWidgetState extends State<AdShowPointWidget> with RouteAware, 
   }
 
   void _setAdPoint(){
-    BuriedPointUtils.instance.gtAdButtonShow(widget.adType, widget.adPosition);
+    BuriedPointUtils.instance.gtAdButtonShow(widget.adType!, widget.adPosition!);
   }
 
   @override

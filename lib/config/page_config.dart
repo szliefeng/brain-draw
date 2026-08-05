@@ -34,7 +34,7 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.home}', replace: replace);
   }
 
-  Future startGamePage(BuildContext context, {int selectLevel, int gameMode = normalMode, bool replace = false}) {
+  Future startGamePage(BuildContext context, {int? selectLevel, int gameMode = normalMode, bool replace = false}) {
     return Application.router.navigateTo(
       context,
       '${Routes.game}?level=${Uri.encodeComponent('$selectLevel')}&&gameMode=${Uri.encodeComponent('$gameMode')}',
@@ -42,7 +42,7 @@ class PageConfig {
     );
   }
 
-  Future startPetRewardedLevelPage(BuildContext context, {int selectLevel, int startGameMode, int gameMode = petRewardedLevelMode, bool replace = false}) {
+  Future startPetRewardedLevelPage(BuildContext context, {int? selectLevel, int? startGameMode, int gameMode = petRewardedLevelMode, bool replace = false}) {
     startGameMode ??= gameMode;
     return Application.router.navigateTo(
       context,
@@ -94,11 +94,11 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.brushList}');
   }
 
-  Future startDetectivePage(BuildContext context, {@required int level}) {
+  Future startDetectivePage(BuildContext context, {required int level}) {
     return Application.router.navigateTo(context, '${Routes.detective}?level=$level');
   }
 
-  Future startJailPage(BuildContext context, {@required PeopleSvgPath peopleSvgPath, @required String tag, bool replace = true}) {
+  Future startJailPage(BuildContext context, {required PeopleSvgPath peopleSvgPath, required String tag, bool replace = true}) {
     return Application.router.navigateTo(context, '${Routes.jail}?peopleSvgPath=${Uri.encodeComponent(json.encode(peopleSvgPath.toJson()))}&&tag=$tag', replace: replace);
   }
 
@@ -106,19 +106,19 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.duckGrade}');
   }
 
-  Future startUserAnswerPage(BuildContext context, {@required int level}) {
+  Future startUserAnswerPage(BuildContext context, {required int level}) {
     return Application.router.navigateTo(context, '${Routes.userAnswer}?level=$level');
   }
 
   Future startDetectiveChangeTaskPage(
     BuildContext context, {
-    @required String currentTaskTitle,
-    @required String currentTaskDesc,
-    @required PeopleSvgPath currentPeopleSvgPath,
-    String currentPhotoImage,
-    @required String nextTaskTitle,
-    @required String nextTaskDesc,
-    String nextPhotoImage,
+    required String currentTaskTitle,
+    required String currentTaskDesc,
+    required PeopleSvgPath currentPeopleSvgPath,
+    String? currentPhotoImage,
+    required String nextTaskTitle,
+    required String nextTaskDesc,
+    String? nextPhotoImage,
   }) {
     var params =
         'currentTaskTitle=${Uri.encodeComponent(currentTaskTitle)}&&currentTaskDesc=${Uri.encodeComponent(currentTaskDesc)}&&currentPhotoImage=${Uri.encodeComponent(currentPhotoImage ?? '')}&&nextTaskTitle=${Uri.encodeComponent(nextTaskTitle)}&&nextTaskDesc=${Uri.encodeComponent(nextTaskDesc)}&&nextPhotoImage=${Uri.encodeComponent(nextPhotoImage ?? '')}';
@@ -136,7 +136,7 @@ class PageConfig {
     return Application.router.navigateTo(context, '${Routes.testDetective}');
   }
 
-  Future startInternalAdPage(BuildContext context, {@required AdDetailLocal adDetailLocal, int seconds = -1}) {
+  Future startInternalAdPage(BuildContext context, {required AdDetailLocal adDetailLocal, int seconds = -1}) {
     return Application.router.navigateTo(context, '${Routes.internalAd}?adDetailLocal=${Uri.encodeComponent(json.encode(adDetailLocal.toJson()))}&&seconds=$seconds');
   }
 

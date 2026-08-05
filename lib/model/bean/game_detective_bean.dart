@@ -15,9 +15,9 @@ class GameDetectiveBean {
 
   PeopleSvgPath get answerImage => peopleSvgPathList[answerIndex - 1];
 
-  GameDetectiveBean({@required this.id, @required Function buildTitle, @required List<Function> buildDescList, @required this.peopleSvgPathList, @required this.answerIndex})
-      : this.title = BuildText(buildTitle),
-        this.descList = buildDescList.map((e) => BuildText(e)).toList();
+  GameDetectiveBean({required this.id, required Function buildTitle, required List<Function> buildDescList, required this.peopleSvgPathList, required this.answerIndex})
+      : this.title = BuildText(buildTitle!),
+        this.descList = buildDescList.map((e) => BuildText(e!)).toList();
 }
 
 final UnmodifiableListView<GameDetectiveBean> gameDetectiveList = UnmodifiableListView<GameDetectiveBean>([

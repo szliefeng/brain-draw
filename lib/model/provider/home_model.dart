@@ -16,31 +16,31 @@ const int PAGE_STORY = 2;
 const int PAGE_DETECTIVE = 3;
 
 class HomeModel extends ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  HomeLogic logic;
+late   HomeLogic logic;
 
-  GlobalModel globalModel;
+late   GlobalModel globalModel;
 
-  PlayerModel playerModel;
+late   PlayerModel playerModel;
 
-  StoryListModel storyListModel;
+late   StoryListModel storyListModel;
 
-  HomePetModel homePetModel;
+late   HomePetModel homePetModel;
 
-  AdMobModel adMobModel;
+late   AdMobModel adMobModel;
 
-  PetRewardedLevelModel petRewardedLevelModel;
+late   PetRewardedLevelModel petRewardedLevelModel;
 
-  HomeSceneModel homeSceneModel;
+late   HomeSceneModel homeSceneModel;
 
   bool isPetEditPage = false;
 
   bool isShowPetContinue = false;
 
-  AnimationController petEditController;
+late   AnimationController petEditController;
 
-  AnimationController eggController;
+late   AnimationController eggController;
 
   int page = PAGE_PET;
 
@@ -55,10 +55,10 @@ class HomeModel extends ChangeNotifier {
   bool showTabStoryTip = false;
   bool showTabDetectiveTip = false;
 
-  AnimationController tabStoryTipController;
-  AnimationController tabDetectiveTipController;
+late   AnimationController tabStoryTipController;
+late   AnimationController tabDetectiveTipController;
 
-  PetDuckAnimController petDuckAnimController;
+late   PetDuckAnimController petDuckAnimController;
 
   HomeModel() {
     logic = HomeLogic(this);

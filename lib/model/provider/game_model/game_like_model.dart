@@ -5,7 +5,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 class GameLikeModel with ChangeNotifier {
   ///是否显示点赞控件
@@ -26,7 +26,7 @@ class GameLikeModel with ChangeNotifier {
 
   bool get badTip => _badTip;
 
-  Timer _timer;
+late   Timer? _timer;
 
   Future<void> hasLike(String umTag) async {
     _isClick = false;

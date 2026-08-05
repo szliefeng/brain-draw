@@ -36,9 +36,9 @@ class _Egg extends StatefulWidget {
 }
 
 class __EggState extends State<_Egg> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  Animation _rotateAnim;
-  HomeModel _homeModel;
+late   AnimationController _controller;
+late   Animation _rotateAnim;
+late   HomeModel _homeModel;
 
   @override
   void initState() {
@@ -97,7 +97,7 @@ class __EggState extends State<_Egg> with SingleTickerProviderStateMixin {
   @override
   void dispose() {
     _controller?.dispose();
-    _homeModel.setEggController(null);
+    _homeModel.setEggController(null!);
     super.dispose();
   }
 

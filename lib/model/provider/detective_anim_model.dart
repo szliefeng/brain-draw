@@ -2,20 +2,20 @@ import 'package:bestBrain/model/logic/detective_anim_logic.dart';
 import 'package:flutter/material.dart';
 
 class DetectiveAnimModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  DetectiveAnimLogic logic;
+late   DetectiveAnimLogic logic;
 
   GlobalKey paintBoardKey = GlobalKey();
 
-  AnimationController moveDownController;
-  AnimationController moveOutController;
-  AnimationController moveInController;
+late   AnimationController moveDownController;
+late   AnimationController moveOutController;
+late   AnimationController moveInController;
 
-  Animation<Offset> offsetAnim;
-  Animation scaleAnim;
-  Animation<Offset> offsetPeopleAnim;
-  Animation opacityHandAnim;
+late   Animation<Offset> offsetAnim;
+late   Animation scaleAnim;
+late   Animation<Offset> offsetPeopleAnim;
+late   Animation opacityHandAnim;
 
   DetectiveAnimModel() {
     logic = DetectiveAnimLogic(this);

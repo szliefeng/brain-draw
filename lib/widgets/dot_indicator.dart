@@ -7,7 +7,7 @@ class DotIndicator extends StatefulWidget {
   }) : assert(controller != null);
 
   /// PageView的控制器
-  final PageController controller;
+  final PageController? controller;
 
   /// 指示器的个数
   final int itemCount;
@@ -21,7 +21,7 @@ class _DotIndicatorState extends State<DotIndicator> {
   void initState() {
     super.initState();
 
-    widget.controller.addListener(() {
+    widget.controller!.addListener(() {
       if (mounted) setState(() {});
     });
   }
@@ -41,7 +41,7 @@ class _DotIndicatorState extends State<DotIndicator> {
   /// 点的Widget
   Widget _buildIndicator(int index, int pageCount, double dotSize, double spacing) {
     // 是否是当前页面被选中
-    bool isCurrentPageSelected = index == (widget.controller.page != null ? widget.controller.page.round() % pageCount : 0);
+    bool isCurrentPageSelected = index == (widget.controller!.page != null ? widget.controller!.page!.round() % pageCount : 0);
 
     return new Container(
       height: size,

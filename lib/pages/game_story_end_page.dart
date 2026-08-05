@@ -84,7 +84,7 @@ class _GameStoryEndPageState extends State<GameStoryEndPage> {
               child: AspectRatio(
                 aspectRatio: 360 / 430,
                 child: Selector<GameStoryEndModel, bool>(
-                  builder: (_, isWatchEnd, child) => isWatchEnd ? Image.asset(gameStoryList[widget.storyIndex].endImages.last) : MaterialView(gameStoryList[widget.storyIndex].profileList.last, true),
+                  builder: (_, isWatchEnd, child) => isWatchEnd ? Image.asset(gameStoryList[widget.storyIndex].endImages!.last) : MaterialView(gameStoryList[widget.storyIndex].profileList!.last, true),
                   selector: (_, model) => model.watchEnd,
                 ),
               ),
@@ -361,9 +361,9 @@ class _StoryEndPage4 extends StatelessWidget {
 }
 
 class StoryGameItem extends StatelessWidget {
-  final String imageBg;
-  final VoidCallback onNext;
-  final String text;
+  final String? imageBg;
+  final VoidCallback? onNext;
+  final String? text;
 
   StoryGameItem({this.imageBg, this.onNext, this.text});
 
@@ -373,13 +373,13 @@ class StoryGameItem extends StatelessWidget {
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       onTap: () {
-        onNext();
+        onNext!();
       },
       child: Container(
         width: 260.tws_1_5,
         height: 55.tws_1_5,
         alignment: Alignment.center,
-        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(imageBg))),
+        decoration: BoxDecoration(image: DecorationImage(image: AssetImage(imageBg!))),
         child: StrokeTextWidget(
           text: text,
           fontSize: 22.sp_1_5,
@@ -396,7 +396,7 @@ class _Back extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Selector<GameStoryEndModel, int>(
-        builder: (_, page, child) => Visibility(visible: page == 4, child: child),
+        builder: (_, page, child) => Visibility(visible: page == 4, child: child!),
         child: InkWell(
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,

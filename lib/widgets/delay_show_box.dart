@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 class DelayShowBox extends StatefulWidget {
-  final Widget child;
+  final Widget? child;
 
   final Duration delay;
 
@@ -21,7 +21,7 @@ class DelayShowBox extends StatefulWidget {
 class _DelayShowWidgetState extends State<DelayShowBox> {
   double _opacity = 0.0;
 
-  Timer _timer;
+late   Timer _timer;
 
   @override
   void initState() {

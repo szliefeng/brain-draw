@@ -10,9 +10,9 @@ class GameTutorialStep1 extends StatefulWidget {
 }
 
 class _GameTutorialStep1State extends State<GameTutorialStep1> with TickerProviderStateMixin {
-  AnimationController _controller;
-  AnimationController _repeatController;
-  Animation _animation;
+late   AnimationController _controller;
+late   AnimationController _repeatController;
+late   Animation _animation;
 
   @override
   void initState() {

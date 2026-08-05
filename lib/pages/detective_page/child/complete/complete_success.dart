@@ -8,9 +8,9 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CompleteSuccess extends StatefulWidget {
   @override
@@ -18,9 +18,9 @@ class CompleteSuccess extends StatefulWidget {
 }
 
 class _CompleteSuccessState extends State<CompleteSuccess> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
-  Timer _timer;
+late   AnimationController _controller;
+late   SequenceAnimation _sequenceAnimation;
+late   Timer _timer;
 
   final double _scale = 1.08;
 

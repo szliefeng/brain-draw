@@ -12,8 +12,8 @@ class EraseImagePainterAnimLock extends StatefulWidget {
 }
 
 class _EraseImagePainterAnimLockState extends State<EraseImagePainterAnimLock> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
+late   AnimationController _controller;
+late   SequenceAnimation _sequenceAnimation;
 
   @override
   void initState() {

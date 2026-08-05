@@ -9,7 +9,7 @@ import 'package:bestBrain/utils/image_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui' as ui;
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 import 'package:path_drawing/path_drawing.dart';
 
@@ -17,26 +17,26 @@ class GameDrawAnswerModel extends ChangeNotifier {
   static final GlobalKey paintKey = GlobalKey();
 
   ///答案提示框的画笔
-  Paint _rangeBoxPaint;
+late   Paint _rangeBoxPaint;
 
   ///范围框描边的画笔
-  Paint _rangeBoxStrokePaint;
+late   Paint _rangeBoxStrokePaint;
 
-  Paint _answerPaint;
+late   Paint _answerPaint;
 
   ///提示答案的image
-  ui.Image tipAnswerImage;
+  ui.Image? tipAnswerImage;
 
-  Path rangeBoxPath;
+late   Path rangeBoxPath;
 
-  ui.Paragraph paragraph;
+late   ui.Paragraph paragraph;
 
   ///答案名称
   String translateAnswer = "";
 
   double textLength = 0.0;
 
-  Timer _timer;
+late   Timer _timer;
 
   GameDrawAnswerModel() {
     _rangeBoxPaint = Paint()
@@ -74,7 +74,7 @@ class GameDrawAnswerModel extends ChangeNotifier {
   }
 
   Future _initParagraph(GameProfileBean gameProfileBean, BuildContext context) async {
-    translateAnswer = await TranslationHelper.translationAnswer(context, gameProfileBean.answer[0]);
+    translateAnswer = await TranslationHelper.translationAnswer(context, gameProfileBean.answer![0]);
     textLength = getTextLength(context);
     ui.ParagraphBuilder pb = ui.ParagraphBuilder(ui.ParagraphStyle(
       textAlign: TextAlign.center,
@@ -92,8 +92,8 @@ class GameDrawAnswerModel extends ChangeNotifier {
 
   void drawRange(ui.Canvas canvas, GameModel gameModel) {
     if (gameModel?.gameProfile != null && gameModel?.hintCount == 2) {
-      var gameSize = GameModel.gameEffectKey.currentContext.size;
-      var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
+      var gameSize = GameModel.gameEffectKey.currentContext!.size;
+      var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize!);
       var offsetRect = GameHelper.standardPosition(GameModel.gameEffectKey, paintKey, conversionRect);
 
       var textWidth = translateAnswer.replaceAll(" ", "").length * textLength;
@@ -136,8 +136,8 @@ class GameDrawAnswerModel extends ChangeNotifier {
     if (tipAnswerImage != null &&
         gameModel.baseGame?.gameStatus != GameStatus.correct &&
         ((gameModel?.hintCount == 1))) {
-      var gameSize = GameModel.gameEffectKey.currentContext.size;
-      var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize);
+      var gameSize = GameModel.gameEffectKey.currentContext!.size;
+      var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize!);
       var offsetRect = GameHelper.standardPosition(GameModel.gameEffectKey, paintKey, conversionRect);
       Rect dstRect;
       if (offsetRect.width > offsetRect.height) {
@@ -148,8 +148,8 @@ class GameDrawAnswerModel extends ChangeNotifier {
             offsetRect.width, offsetRect.width);
       }
       canvas.drawImageRect(
-          tipAnswerImage,
-          Rect.fromLTWH(0, 0, tipAnswerImage.width.toDouble(), tipAnswerImage.height.toDouble()),
+          tipAnswerImage!,
+          Rect.fromLTWH(0, 0, tipAnswerImage!.width.toDouble(), tipAnswerImage!.height.toDouble()),
           Rect.fromLTWH(dstRect.left, dstRect.top, dstRect.width, dstRect.height),
           _answerPaint);
     }

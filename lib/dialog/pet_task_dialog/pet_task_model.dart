@@ -9,7 +9,7 @@ import 'package:bestBrain/model/umeng/umeng_util.dart';
 import 'package:bestBrain/utils/local_notifications_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 class PetTaskModel with ChangeNotifier {
   List<PetTaskDbProvider> _familyTask = [];
@@ -20,11 +20,11 @@ class PetTaskModel with ChangeNotifier {
 
   List<PetTaskDbProvider> get specialTask => _specialTask;
 
-  PetTaskDbProvider _db;
+late   PetTaskDbProvider _db;
 
-  BuildContext _context;
+  BuildContext? _context;
 
-  List<PetTaskBean> _taskList;
+late   List<PetTaskBean> _taskList;
 
   int _notfiId = 0;
 
@@ -33,10 +33,10 @@ class PetTaskModel with ChangeNotifier {
   void setContext(BuildContext context) async {
     if (this._context == null) {
       this._context = context;
-      initData(_context);
+      initData(_context!);
 
       _db = PetTaskDbProvider();
-      await LocalNotificationsUtils.instance.initNotifications(_context);
+      await LocalNotificationsUtils.instance.initNotifications(_context!);
 
       await _initDb(_taskList);
       await _startCountdownNotice(isEnterApp: true);
@@ -84,7 +84,7 @@ class PetTaskModel with ChangeNotifier {
     var sp = await SpUtil.instance;
     if (!(sp.getBool('init_pet_task') ?? false)) {
       for (var task in taskList) {
-        await _db.addTaskRecord(task.taskName, 0, task.type, "", 0, task.time.inMilliseconds.toString());
+        await _db.addTaskRecord(task.taskName!, 0, task.type!, "", 0, task.time!.inMilliseconds.toString());
       }
       sp.putBool('init_pet_task', true);
     } else if (!(sp.getBool('init_pet_task_1') ?? false)) {
@@ -98,7 +98,7 @@ class PetTaskModel with ChangeNotifier {
   }
 
   ///开始一个任务
-  Future startTask(PetTaskDbProvider bean, {int defaultIntervalTime}) async {
+  Future startTask(PetTaskDbProvider bean, {int? defaultIntervalTime}) async {
     if (Platform.isIOS) {
       await LocalNotificationsUtils.instance.iosRequestPermission();
     }
@@ -143,7 +143,7 @@ class PetTaskModel with ChangeNotifier {
     debugPrint('_updateList');
     final dbList = await _db.queryTaskList();
     ///这里主要是保证特殊家庭关卡只能有一个在上面。
-    final familys = dbList.where((element) => element.type == 1).toList();
+    final familys = dbList!.where!((element) => element.type == 1).toList();
     debugPrint('familys length ${familys.length}');
     bool isInclude = false;
     _familyTask.clear();
@@ -159,7 +159,7 @@ class PetTaskModel with ChangeNotifier {
     }
     debugPrint('_familyTask length ${_familyTask.length}');
 
-    _specialTask = dbList.where((element) => element.type == 2).take(3).toList();
+    _specialTask = dbList!.where!((element) => element.type == 2).take(3).toList();
   }
 
   int _getIntervalTime(int finishCount, String taskName) {
@@ -192,17 +192,17 @@ class PetTaskModel with ChangeNotifier {
 
     var list = await _db.queryTaskList();
     var nowData = DateTime.now().millisecondsSinceEpoch;
-    for (var bean in list) {
+    for (var bean in list!) {
       if (bean.status == 1) {
         //表示当前正在倒计时
-        final endTime = int.tryParse(bean.time) + int.tryParse(bean.intervalTime);
+        final endTime = int.tryParse(bean.time)! + int.tryParse(bean.intervalTime)!;
         final difference = endTime - nowData;
         if (difference > 0) {
           //表示倒计时未结束，此时倒计时创建通知。
-          await LocalNotificationsUtils.instance.showZonedScheduleNotification(_notfiId, difference, _context, getPetTaskBean(bean.taskName).taskTitle);
+          await LocalNotificationsUtils.instance.showZonedScheduleNotification(_notfiId, difference, _context!, getPetTaskBean(bean.taskName).taskTitle!);
         } else {
           if (isEnterApp && Platform.isAndroid) {
-            await LocalNotificationsUtils.instance.showNotification(_notfiId, getPetTaskBean(bean.taskName).taskTitle, _context);
+            await LocalNotificationsUtils.instance.showNotification(_notfiId, getPetTaskBean(bean.taskName).taskTitle!, _context!);
           }
         }
         _notfiId ++;

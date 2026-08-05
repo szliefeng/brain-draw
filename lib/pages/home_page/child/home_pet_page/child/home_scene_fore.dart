@@ -7,10 +7,10 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/pet_rewarded_tip_anim.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:bestBrain/utils/device_util.dart';
 import 'package:provider/provider.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeSceneFore extends StatelessWidget {
   @override
@@ -144,16 +144,16 @@ class HomeSceneFore extends StatelessWidget {
 
 class _ScenePositioned extends StatelessWidget {
   // 使用360x640尺寸下的 top left    .tws_2
-  final double top;
-  final double left;
-  final Widget child;
+  final double? top;
+  final double? left;
+  final Widget? child;
 
   _ScenePositioned({this.top, this.left, this.child});
 
   @override
   Widget build(BuildContext context) {
     return Transform.translate(
-      offset: Offset(left + 60.tws_2, top + 100.tws_2),
+      offset: Offset(left! + 60.tws_2, top! + 100.tws_2),
       child: child,
     );
   }
@@ -187,7 +187,7 @@ class _PetRewardedTip extends StatelessWidget {
   final double textAlignmentY;
   final Alignment animAlignment;
 
-  _PetRewardedTip({@required this.index, @required this.image, @required this.textAlignmentY, @required this.animAlignment});
+  _PetRewardedTip({required this.index, required this.image, required this.textAlignmentY, required this.animAlignment});
 
   @override
   Widget build(BuildContext context) {

@@ -9,18 +9,18 @@ import 'package:oktoast/oktoast.dart';
 import 'game_config.dart';
 
 class GameTestModeModel extends ChangeNotifier {
-  List resultList;
-  List answer;
+late   List resultList;
+late   List answer;
 
-  Uint8List _detectImage;
+late   Uint8List _detectImage;
 
   Uint8List get detectImage => _detectImage;
 
-  bool isContains;
+late   bool isContains;
 
   void testCheckResult(BuildContext context, GameProfileBean bean, List recognitions) async {
     if (TEST_DETECT) {
-      answer = List.from(bean.answer);
+      answer = List.from(bean.answer!);
 
       resultList = [];
       for (var json in recognitions) {
@@ -48,7 +48,7 @@ class GameTestModeModel extends ChangeNotifier {
   void testDetectImage(ui.Image image) async{
     if (TEST_DETECT) {
       var bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-      _detectImage = bytes.buffer.asUint8List();
+      _detectImage = bytes!.buffer.asUint8List();
       notifyListeners();
     }
   }

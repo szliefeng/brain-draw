@@ -26,9 +26,9 @@ import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tuple/tuple.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 class HomePetTop extends StatelessWidget {
   @override
@@ -165,18 +165,18 @@ class _Spring extends StatelessWidget {
 
                 if (firstWhere == null || firstWhere.schedule == 0) {
                   /// 剧情第一关开始 播放进入的过渡页面
-                  var text = await TranslationHelper.translationTitle(context, storyBean.startTitle);
+                  var text = await TranslationHelper.translationTitle(context, storyBean.startTitle!);
                   showTransitionAnim(context, [text], () {
                     PageConfig.instance.startGamePage(context, selectLevel: selectLevel, gameMode: storyMode);
                   });
-                } else if (firstWhere.schedule >= storyBean.profileList.length) {
+                } else if (firstWhere.schedule >= storyBean.profileList!.length) {
                   /// 表示当前已完成所有关卡
-                  if (storyBean.isStoryOver) {
+                  if (storyBean!.isStoryOver) {
                     if (storyBean.endImages == null) {
                       PageConfig.instance.startStoryEndPage(context, selectLevel, page: 2, replace: false);
                     } else {
                       /// 故事已完结,判断是否看过结尾
-                      final isFinish = await StoryHelper.isFinishAllStory(storyBean.title);
+                      final isFinish = await StoryHelper.isFinishAllStory(storyBean.title!);
                       if (isFinish) {
                         PageConfig.instance.startStoryEndPage(context, selectLevel, page: 4, replace: false);
                       } else {

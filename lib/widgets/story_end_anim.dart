@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
@@ -8,7 +7,7 @@ import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 void showStoryEndAnim(BuildContext context, List<String> image, VoidCallback onNext) {
-  OverlayEntry overlayEntry;
+  late OverlayEntry overlayEntry;
   overlayEntry = OverlayEntry(
     builder: (_) => StoryEndAnim(
       image: image,
@@ -21,19 +20,19 @@ void showStoryEndAnim(BuildContext context, List<String> image, VoidCallback onN
 }
 
 class StoryEndAnim extends StatefulWidget {
-  final List<String> image;
+  final List<String>? image;
 
   final Duration contentDelayShowDuration;
   final Duration contentShowDuration;
   final Duration dismissDuration;
   final Duration imageShowDuration;
-  final Duration switchImageDuration;
+  final Duration? switchImageDuration;
 
-  final VoidCallback forwardComplete;
-  final VoidCallback dismiss;
+  final VoidCallback? forwardComplete;
+  final VoidCallback? dismiss;
 
   StoryEndAnim({
-    @required this.image,
+    this.image,
     this.contentDelayShowDuration = const Duration(milliseconds: 250),
     this.contentShowDuration = const Duration(milliseconds: 250),
     this.dismissDuration = const Duration(milliseconds: 250),
@@ -48,12 +47,12 @@ class StoryEndAnim extends StatefulWidget {
 }
 
 class _StoryEndAnimState extends State<StoryEndAnim> with TickerProviderStateMixin {
-  AnimationController _forwardController;
-  AnimationController _reversController;
+late   AnimationController? _forwardController;
+late   AnimationController? _reversController;
 
-  Animation _contentOpacityAnim;
+late   Animation _contentOpacityAnim;
 
-  Timer _timer;
+late   Timer _timer;
 
   int _count = 0;
 
@@ -77,11 +76,11 @@ class _StoryEndAnimState extends State<StoryEndAnim> with TickerProviderStateMix
           to: widget.contentDelayShowDuration + widget.contentShowDuration,
           tag: 'content_opacity',
         )
-        .animate(_forwardController);
+        .animate(_forwardController!);
 
-    _forwardController.addStatusListener((status) {
+    _forwardController!.addStatusListener!((status) {
       if (status == AnimationStatus.completed) {
-        if (widget.forwardComplete != null) widget.forwardComplete();
+        if (widget.forwardComplete != null) widget.forwardComplete!();
       }
     });
 
@@ -94,25 +93,25 @@ class _StoryEndAnimState extends State<StoryEndAnim> with TickerProviderStateMix
           to: widget.dismissDuration,
           tag: 'opacity',
         )
-        .animate(_reversController);
+        .animate(_reversController!);
 
-    _reversController.addStatusListener((status) {
+    _reversController!.addStatusListener!((status) {
       if (status == AnimationStatus.forward) {
         setState(() {
           _contentOpacityAnim = reverseSequence['opacity'];
         });
       } else if (status == AnimationStatus.completed) {
-        if (widget.dismiss != null) widget.dismiss();
+        if (widget.dismiss != null) widget.dismiss!();
       }
     });
 
-    _forwardController.forward();
+    _forwardController!.forward!();
 
-    final switchImageTime = widget.switchImageDuration.inMilliseconds + widget.imageShowDuration.inMilliseconds;
+    final switchImageTime = widget.switchImageDuration!.inMilliseconds + widget.imageShowDuration.inMilliseconds;
 
 
     _timer = Timer.periodic(Duration(milliseconds: switchImageTime), (timer) {
-      if (_count >= widget.image.length - 1) {
+      if (_count >= widget.image!.length - 1) {
         _timer.cancel();
         _delayDismiss();
         return;
@@ -152,7 +151,7 @@ class _StoryEndAnimState extends State<StoryEndAnim> with TickerProviderStateMix
                   opacity: _contentOpacityAnim.value,
                   child: child,
                 ),
-                child: _EndImageAnim(image: widget.image[_count], switchImageDuration: widget.switchImageDuration),
+                child: _EndImageAnim(image: widget.image![_count], switchImageDuration: widget.switchImageDuration),
               ),
             ),
           ],
@@ -164,17 +163,17 @@ class _EndImageAnim extends StatelessWidget {
 
   const _EndImageAnim({this.image, this.switchImageDuration});
 
-  final String image;
+  final String? image;
 
-  final Duration switchImageDuration;
+  final Duration? switchImageDuration;
 
   @override
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
-      duration: switchImageDuration,
+      duration: switchImageDuration!,
       reverseDuration: switchImageDuration,
       transitionBuilder: (child, animation) => FadeTransition(opacity: animation, child: child),
-      child: Image.asset(image, key: ValueKey('$image')),
+      child: Image.asset(image!, key: ValueKey('$image')),
     );
   }
 }

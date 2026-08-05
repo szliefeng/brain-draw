@@ -5,7 +5,7 @@ import 'package:bestBrain/widgets/detective_task_card.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:bestBrain/utils/device_util.dart';
 
 class DetectiveChangeTaskPage extends StatefulWidget {
   final String currentTaskTitle;
@@ -17,13 +17,13 @@ class DetectiveChangeTaskPage extends StatefulWidget {
   final String nextPhotoImage;
 
   DetectiveChangeTaskPage({
-    @required this.currentTaskTitle,
-    @required this.currentTaskDesc,
-    @required this.currentPeopleSvgPath,
-    @required this.currentPhotoImage,
-    @required this.nextTaskTitle,
-    @required this.nextTaskDesc,
-    @required this.nextPhotoImage,
+    required this.currentTaskTitle,
+    required this.currentTaskDesc,
+    required this.currentPeopleSvgPath,
+    required this.currentPhotoImage,
+    required this.nextTaskTitle,
+    required this.nextTaskDesc,
+    required this.nextPhotoImage,
   });
 
   @override
@@ -31,17 +31,17 @@ class DetectiveChangeTaskPage extends StatefulWidget {
 }
 
 class _DetectiveChangeTaskPageState extends State<DetectiveChangeTaskPage> {
-  String taskTitle;
+late   String taskTitle;
 
-  String taskDesc;
+late   String taskDesc;
 
-  PeopleSvgPath peopleSvgPath;
+late   PeopleSvgPath? peopleSvgPath;
 
-  String photoImage;
+late   String photoImage;
 
-  bool isApproved;
+late   bool isApproved;
 
-  Timer _timer;
+late   Timer _timer;
 
   @override
   void initState() {

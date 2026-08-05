@@ -10,15 +10,15 @@ import 'package:bestBrain/widgets/story_end_anim.dart';
 import 'package:flutter/cupertino.dart';
 
 class GameStoryEndModel extends ChangeNotifier {
-  int storyIndex;
+late   int storyIndex;
 
-  int page;
+late   int page;
 
   bool watchEnd = false;
 
   initPage(int page) async {
     this.page = page;
-    this.watchEnd = await StoryHelper.isFinishAllStory(gameStoryList[storyIndex].title);
+    this.watchEnd = await StoryHelper.isFinishAllStory(gameStoryList[storyIndex].title!);
     notifyListeners();
   }
 
@@ -36,7 +36,7 @@ class GameStoryEndModel extends ChangeNotifier {
     umengEvent(name: "story_end_play_again", label: gameStoryList[storyIndex].title);
     umengEvent(name: "play_game_mode", map: {"mode": "story", "type": "GameComplete"});
     StoryDbProvider db = StoryDbProvider();
-    await db.addMaterial(gameStoryList[storyIndex].title, 0, hintCountConfig);
+    await db.addMaterial(gameStoryList[storyIndex].title!, 0, hintCountConfig);
 
     PageConfig.instance.startGamePage(context, selectLevel: storyIndex, gameMode: storyMode, replace: true);
   }
@@ -49,11 +49,11 @@ class GameStoryEndModel extends ChangeNotifier {
 
   void seeEnding(BuildContext context) {
     umengEvent(name: 'see_ending', label: '${gameStoryList[storyIndex].title}');
-    showStoryEndAnim(context, gameStoryList[storyIndex].endImages, () {
+    showStoryEndAnim(context, gameStoryList[storyIndex].endImages!, () {
       page = 2;
       watchEnd = true;
       notifyListeners();
-      StoryHelper.finishAllStory(gameStoryList[storyIndex].title);
+      StoryHelper.finishAllStory(gameStoryList[storyIndex].title!);
     });
   }
 

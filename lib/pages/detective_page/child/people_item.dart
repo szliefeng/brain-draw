@@ -7,26 +7,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PeopleItem extends StatefulWidget {
   final int index;
   final PeopleSvgPath peopleSvgPath;
 
-  PeopleItem(this.index, this.peopleSvgPath, {Key key}) : super(key: key);
+  PeopleItem(this.index, this.peopleSvgPath, {Key? key}) : super(key: key);
 
   @override
   _PeopleItemState createState() => _PeopleItemState();
 }
 
 class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
-  AnimationController _controller;
-  AnimationController _scaleController;
-  AnimationController _moveController;
-  PeopleChooseModel model;
+late   AnimationController _controller;
+late   AnimationController _scaleController;
+late   AnimationController _moveController;
+late   PeopleChooseModel model;
 
-  Animation<Offset> offsetAnim;
-  Animation scaleAnim;
+late   Animation<Offset> offsetAnim;
+late   Animation scaleAnim;
 
   GlobalKey key = GlobalKey();
 
@@ -60,7 +60,7 @@ class _PeopleItemState extends State<PeopleItem> with TickerProviderStateMixin {
   void startMoveOutAnim() {
     _moveController = AnimationController(vsync: this);
 
-    RenderBox renderBox = key.currentContext.findRenderObject();
+    RenderBox renderBox = key.currentContext!.findRenderObject() as RenderBox;
     var currentX = renderBox.localToGlobal(Offset.zero).dx;
     var width = renderBox.size.width;
     var screenWidth = MediaQueryData.fromWindow(window).size.width;

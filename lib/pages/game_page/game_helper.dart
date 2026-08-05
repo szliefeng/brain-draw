@@ -42,9 +42,9 @@ class GameHelper {
   }
 
   static Offset getOffsetXY(GlobalKey gameEffectKey, GlobalKey paintKey) {
-    RenderBox gameRender = gameEffectKey.currentContext.findRenderObject();
+    RenderBox gameRender = gameEffectKey.currentContext!.findRenderObject() as RenderBox;
     var gameOffset = gameRender.localToGlobal(Offset.zero);
-    RenderBox paintRender = paintKey.currentContext.findRenderObject();
+    RenderBox paintRender = paintKey.currentContext!.findRenderObject() as RenderBox;
     var paintOffset = paintRender.localToGlobal(Offset.zero);
     var offsetXY = gameOffset - paintOffset;
     return offsetXY;
@@ -62,15 +62,15 @@ class GameHelper {
   }
 
   ///保存当前关卡数据
-  static Future saveCustomsPass({String key, int pass}) async {
+  static Future saveCustomsPass({String? key, int? pass}) async {
     var sp = await SpUtil.instance;
     var customsPass;
-    var defaultPasss = sp.get(key) ?? 0;
+    var defaultPasss = sp.get(key!) ?? 0;
 
     if (pass != null) {
       customsPass = pass + 1;
       if (pass == defaultPasss) {
-        sp.putInt(key, customsPass);
+        sp.putInt(key!, customsPass);
         GameHelper._restoreLightBulbCount();
         BuriedPointUtils.instance.gtPlayLevelUp(customsPass);
       }
@@ -103,21 +103,21 @@ class GameHelper {
 
   static Future<Tuple2<List, List>> detectDifficultLevel(Tuple2<List, List> recognitions, GameProfileBean gameProfileBean,
       int paintIndex, ui.Image image, TfliteUtils tfliteUtils) async {
-    ui.Image rotatedImage;
-    Tuple2<List, List> recognitionList;
+    late ui.Image rotatedImage;
+    Tuple2<List, List> recognitionList = recognitions;
 
     if (recognitions != null) {
       List result = recognitions.item1.map((result) => result['label']).toList().cast();
 
       //针对特殊关卡做180度旋转处理。
-     if (_difficultLevels.contains(gameProfileBean.answer[0]) && !isContainsAnswer(result, gameProfileBean.answer)) {
+     if (_difficultLevels.contains(gameProfileBean.answer![0]) && !isContainsAnswer(result, gameProfileBean.answer!)) {
         //针对特殊关卡作30度旋转处理
         for (var i = 1; i < 7; i++) {
           rotatedImage = await ImageUtils.rotatedImage(image: image, angle: i * pi / 6);
-          recognitionList = await tfliteUtils?.detectImage(
-              rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold);
+          recognitionList = (await tfliteUtils.detectImage(
+              rotatedImage, paintIndex, gameProfileBean.tfResultCount, gameProfileBean.tfThreshold))!;
           result = recognitionList.item1.map((result) => result['label']).toList().cast();
-          if (isContainsAnswer(result, gameProfileBean.answer)) {
+          if (isContainsAnswer(result, gameProfileBean.answer!)) {
             break;
           }
         }
@@ -131,7 +131,7 @@ class GameHelper {
   }
 
   static bool isContainsAnswer(List result, List<String> answer) {
-    bool isContains;
+    bool isContains = false;
 
     for (String answer in answer) {
       if (result.contains(answer)) {
@@ -158,7 +158,7 @@ class GameHelper {
     var filterResult = allResult.map((result) => result['label']).toList().cast();
 
     ///先判断所有选项是否包含答案
-    var isAllContain = isContainsAnswer(filterResult, model.gameProfile.answer);
+    var isAllContain = isContainsAnswer(filterResult, model.gameProfile.answer!);
     //是否是乱涂乱画
     var isSquiggle = isContainsAnswer(result, ['squiggle']) && model.baseGame.gameHelpModel.detectNum > 3;
     if (isSquiggle) {
@@ -166,9 +166,9 @@ class GameHelper {
     } else {
       if (isAllContain) {
         ///找到答案里最接近的位置
-        minIndex = _findResultMinIndex(filterResult, model.gameProfile.answer);
+        minIndex = _findResultMinIndex(filterResult, model.gameProfile.answer!);
 
-        var isContain = isContainsAnswer(filterResult.sublist(i, j), model.gameProfile.answer);
+        var isContain = isContainsAnswer(filterResult.sublist(i, j), model.gameProfile.answer!);
         if (isContain) {
           errorText = S.of(context).PoorLittle;
         } else {
@@ -190,13 +190,13 @@ class GameHelper {
     return errorText;
   }
 
-  static void saveLightBulbCount(int count, {int customsPass}) async {
+  static void saveLightBulbCount(int count, {int? customsPass}) async {
     var spUtil = await SpUtil.instance;
     if (customsPass == null) {
       spUtil.putInt(SharedPreferencesKeys.lightBulbCount, count);
       return;
     }
-    if (customsPass == spUtil.get(SharedPreferencesKeys.customsPass) ?? 0) {
+    if (customsPass == (spUtil.get(SharedPreferencesKeys.customsPass) ?? 0)) {
       spUtil.putInt(SharedPreferencesKeys.lightBulbCount, count);
     }
   }
@@ -220,7 +220,7 @@ class GameHelper {
   }
 
   static int _findResultMinIndex(List result, List answer) {
-    int minIndex;
+    int minIndex = 0;
     for (int i = 0; i < result.length; i++) {
       if (answer.contains(result[i])) {
         minIndex = i;

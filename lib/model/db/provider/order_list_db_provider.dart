@@ -10,16 +10,16 @@ class OrderListDbProvider extends BaseDbProvider {
   static final String columnOrder = "orderIndex";
   static final String columnLevel = "level";
 
-  int id;
+  int? id;
 
   ///关卡Tag
-  String umentTag;
+late   String umentTag;
 
   ///优先级
-  int order;
+late   int order;
 
   ///关卡等级
-  int level;
+late   int level;
 
   OrderListDbProvider();
 
@@ -63,7 +63,7 @@ class OrderListDbProvider extends BaseDbProvider {
     level = map[columnLevel];
   }
 
-  Future<OrderListDbProvider> queryOrder(String umentTag) async {
+  Future<OrderListDbProvider>? queryOrder(String umentTag) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnUmentTag=?", whereArgs: [umentTag]);
 
@@ -73,7 +73,7 @@ class OrderListDbProvider extends BaseDbProvider {
     return null;
   }
 
-  Future<List<OrderListDbProvider>> queryOrderList() async {
+  Future<List<OrderListDbProvider>?> queryOrderList() async {
     var db = await getDataBase();
     var map = await db.query(myTableName, orderBy: "$columnOrder DESC, $columnLevel ASC");
 
@@ -83,13 +83,13 @@ class OrderListDbProvider extends BaseDbProvider {
     return null;
   }
 
-  Future<int> addOrder(String umentTag, {int level, int order = 1}) async {
+  Future<int> addOrder(String umentTag, {int? level, int order = 1}) async {
     var db = await getDataBase();
     var provider = await queryOrder(umentTag);
     if (provider != null) {
-      return await db.update(myTableName, provider.toMap(umentTag, provider.order + order, level?? provider.level), where: "$columnUmentTag = ?", whereArgs: [umentTag]);
+      return await db.update(myTableName, provider.toMap(umentTag, provider.order + order, level: provider.level), where: "$columnUmentTag = ?", whereArgs: [umentTag]);
     } else {
-      return await db.insert(myTableName, toMap(umentTag, 1, level));
+      return await db.insert(myTableName, toMap(umentTag, 1, level!));
     }
   }
 }

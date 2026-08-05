@@ -2,7 +2,7 @@ import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TopCartoonMessageBox extends StatelessWidget {
   @override
@@ -34,7 +34,7 @@ class _MessageBox extends StatelessWidget {
 
   final String text;
 
-  final Key key;
+  final Key? key;
 
   _MessageBox(this.text, {this.key}) : super(key: key);
 

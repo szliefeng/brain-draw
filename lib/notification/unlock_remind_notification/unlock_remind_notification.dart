@@ -1,23 +1,23 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/notification/base_notification.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
-import 'package:native_color/native_color.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 
 void showUnlockRemindNotification(
   BuildContext context, {
-  @required String umengKey,
-  Map<String, String> umengMap,
-  @required String bgImage,
-  @required String modeName,
-  @required String name,
+  required String umengKey,
+  Map<String, String>? umengMap,
+  required String bgImage,
+  required String modeName,
+  required String name,
   int level = 5,
   Duration duration = const Duration(seconds: 5),
 }) {
   showNotification(
     context,
     umengKey: umengKey,
-    umengMap: umengMap,
+    umengMap: umengMap!,
     onTapChildList: [],
     builder: (_, onTapChildList, timeStream) => UnlockRemindNotification(
       bgImage: bgImage,
@@ -25,7 +25,7 @@ void showUnlockRemindNotification(
       name: name,
       level: level,
     ),
-    onTapNotification: null,
+    onTapNotification: null!,
     duration: duration,
   );
 }
@@ -37,10 +37,10 @@ class UnlockRemindNotification extends StatelessWidget {
   final int level;
 
   UnlockRemindNotification({
-    @required this.bgImage,
-    @required this.modeName,
-    @required this.name,
-    @required this.level,
+    required this.bgImage,
+    required this.modeName,
+    required this.name,
+    required this.level,
   });
 
   @override

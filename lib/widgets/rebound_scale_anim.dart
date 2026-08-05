@@ -8,13 +8,13 @@ class ReboundScaleAnim extends StatefulWidget {
   final Duration beginDuration;
   final Duration scaleDuration;
   final double period;
-  final VoidCallback callback;
-  final InitAnim initAnim;
+  final VoidCallback? callback;
+  final InitAnim? initAnim;
   final bool autoPlay;
-  final VoidCallback dispose;
+  final VoidCallback? dispose;
 
   ReboundScaleAnim({
-    @required this.child,
+    required this.child,
     this.beginDuration = const Duration(milliseconds: 250),
     this.scaleDuration = const Duration(milliseconds: 500),
     this.period = 0.8,
@@ -29,8 +29,8 @@ class ReboundScaleAnim extends StatefulWidget {
 }
 
 class _ReboundScaleAnimState extends State<ReboundScaleAnim> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  Animation<double> _scaleAnim;
+late   AnimationController? _controller;
+late   Animation<double> _scaleAnim;
 
   @override
   void initState() {
@@ -46,25 +46,25 @@ class _ReboundScaleAnimState extends State<ReboundScaleAnim> with SingleTickerPr
           tag: 'scale',
           curve: ElasticOutCurve(widget.period),
         )
-        .animate(_controller);
+        .animate(_controller!);
 
-    _scaleAnim = sequenceAnim['scale'];
+    _scaleAnim = sequenceAnim['scale'] as Animation<double>;
 
-    if (widget.autoPlay) _controller.forward();
+    if (widget.autoPlay) _controller!.forward!();
 
-    if (widget.initAnim != null) widget.initAnim(_controller);
+    if (widget.initAnim != null) widget.initAnim!(_controller!);
 
     if (widget.callback != null)
-      _controller.addStatusListener((status) {
+      _controller!.addStatusListener!((status) {
         if (status == AnimationStatus.completed) {
-          widget.callback();
+          widget.callback!();
         }
       });
   }
 
   @override
   void dispose() {
-    if(widget.dispose != null) widget.dispose();
+    if (widget.dispose != null) widget.dispose!();
     _controller?.dispose();
     _controller = null;
     super.dispose();

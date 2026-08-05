@@ -16,7 +16,7 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 Future showPromptDialog(BuildContext context, int gameMode) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
@@ -33,7 +33,7 @@ Future showPromptDialog(BuildContext context, int gameMode) {
 }
 
 class _PromptDialog extends StatefulWidget {
-  final int gameMode;
+  final int? gameMode;
 
   _PromptDialog({this.gameMode});
 

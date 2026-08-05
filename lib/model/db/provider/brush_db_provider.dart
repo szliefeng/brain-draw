@@ -9,13 +9,13 @@ class BrushDbProvider extends BaseDbProvider {
   final String columnBrushName = "brushName";
   final String columnVideoCount = "videoCount";
 
-  int id;
+  int? id;
 
   ///笔刷名字
-  String brushName;
+late   String brushName;
 
   ///激励视频观看次数
-  int videoCount;
+late   int videoCount;
 
   BrushDbProvider();
 
@@ -57,7 +57,7 @@ class BrushDbProvider extends BaseDbProvider {
     videoCount = map[columnVideoCount];
   }
 
-  Future<BrushDbProvider> queryBrush(String brushName) async {
+  Future<BrushDbProvider?> queryBrush(String brushName) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnBrushName=?", whereArgs: [brushName]);
 
@@ -67,7 +67,7 @@ class BrushDbProvider extends BaseDbProvider {
     return null;
   }
 
-  Future<List<BrushDbProvider>> queryBrushList() async {
+  Future<List<BrushDbProvider>?> queryBrushList() async {
     var db = await getDataBase();
     var map = await db.query(myTableName);
 

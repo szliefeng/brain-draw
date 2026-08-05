@@ -14,8 +14,8 @@ class EraseImagePainterAnimFreshFlowers extends StatefulWidget {
 }
 
 class _EraseImagePainterAnimFreshFlowersState extends State<EraseImagePainterAnimFreshFlowers> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
+late   AnimationController _controller;
+late   SequenceAnimation _sequenceAnimation;
 
   @override
   void initState() {

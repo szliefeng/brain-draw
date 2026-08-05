@@ -9,7 +9,7 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 class DataDbManager extends BaseDbManager {
-  static Database _database;
+  static Database? _database;
 
   ///54
   static const DATA_DB_VER_CODE = 54;
@@ -19,7 +19,7 @@ class DataDbManager extends BaseDbManager {
     if (_database == null) {
       return Future.value([]);
     }
-    List tables = await _database.rawQuery('SELECT name FROM sqlite_master WHERE type = "table"');
+    List tables = await _database!.rawQuery!('SELECT name FROM sqlite_master WHERE type = "table"');
     List<String> targetList = [];
     tables.forEach((item) {
       targetList.add(item['name']);
@@ -63,7 +63,7 @@ class DataDbManager extends BaseDbManager {
 
     if (!tableIsRight || isUpgrade) {
       // 关闭上面打开的db，否则无法执行open
-      _database.close();
+      _database!.close!();
       debugPrint("重新加载");
       // Delete the database
       await deleteDatabase(path);
@@ -88,7 +88,7 @@ class DataDbManager extends BaseDbManager {
   @override
   isTableExits(String tableName) async {
     await getCurrentDatabase();
-    var res = await _database.rawQuery("select * from Sqlite_master where type = 'table' and name = '$tableName'");
+    var res = await _database!.rawQuery!("select * from Sqlite_master where type = 'table' and name = '$tableName'");
     return res != null && res.length > 0;
   }
 

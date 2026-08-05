@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 class MySlideTransition extends AnimatedWidget {
   MySlideTransition({
-    Key key,
-    @required Animation<double> position,
+    Key? key,
+    required Animation<double> position,
     this.transformHitTests = true,
     this.direction = AxisDirection.down,
     this.child,
@@ -32,12 +32,12 @@ class MySlideTransition extends AnimatedWidget {
 
   final bool transformHitTests;
 
-  final Widget child;
+  final Widget? child;
 
   //退场（出）方向
   final AxisDirection direction;
 
-  Tween<Offset> _tween;
+late   Tween<Offset> _tween;
 
   @override
   Widget build(BuildContext context) {

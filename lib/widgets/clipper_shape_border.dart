@@ -11,15 +11,15 @@ class ClipperShapeBorder extends ShapeBorder {
   ClipperShapeBorder(String path, this.originSize, {this.borderWidth = 1.0}) : p = parseSvgPathData(path);
 
   @override
-  EdgeInsetsGeometry get dimensions => null;
+  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
 
   @override
-  Path getInnerPath(Rect rect, {TextDirection textDirection}) {
-    return null;
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) {
+    return Path();
   }
 
   @override
-  Path getOuterPath(Rect rect, {TextDirection textDirection}) {
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
     var matrix4 = Matrix4.identity();
     matrix4.scale(rect.width / originSize.width, rect.height / originSize.height);
     var transform = p.transform(matrix4.storage);
@@ -27,7 +27,7 @@ class ClipperShapeBorder extends ShapeBorder {
   }
 
   @override
-  void paint(Canvas canvas, Rect rect, {TextDirection textDirection}) {
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
     var matrix4 = Matrix4.identity();
     matrix4.scale(rect.width / originSize.width, rect.height / originSize.height);
     var transform = p.transform(matrix4.storage);
@@ -43,6 +43,6 @@ class ClipperShapeBorder extends ShapeBorder {
 
   @override
   ShapeBorder scale(double t) {
-    return null;
+    return this;
   }
 }

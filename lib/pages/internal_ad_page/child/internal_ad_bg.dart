@@ -2,7 +2,7 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 
 class InternalAdBg extends StatelessWidget {
-  final Widget child;
+  final Widget? child;
 
   InternalAdBg({this.child});
 

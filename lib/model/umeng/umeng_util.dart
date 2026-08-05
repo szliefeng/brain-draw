@@ -3,23 +3,16 @@ import 'dart:io';
 import 'package:bestBrain/config/build_config.dart';
 import 'package:devicelocale/devicelocale.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:bestBrain/utils/analytics_helper.dart' as Analytics;
 
 const appid_android = '5ef2f6c8895cca02380001b2';
 const appid_ios = '5ef2f6e00cafb233420000d8';
 
 initUmeng() {
-  FlutterUmplus.init(
-    Platform.isIOS ? appid_ios : appid_android,
-    channel: Platform.isIOS ? 'AppStore' : 'Google',
-    reportCrash: true,
-    logEnable: inProduction ? false : true,
-    encrypt: true,
-  );
+  // 友盟统计已停用，事件统计统一走 Firebase Analytics（见 umengEvent / umengPay 等）
 }
 
-umengEventLocale({@required String name, Map<String, String> map}) async {
+umengEventLocale({required String name, Map<String, String>? map}) async {
   var locale = await Devicelocale.currentLocale;
   var localeString = locale?.toString() ?? 'unknown';
   var newMap = map ?? {};
@@ -28,7 +21,7 @@ umengEventLocale({@required String name, Map<String, String> map}) async {
   umengEvent(name: name, map: newMap);
 }
 
-umengEvent({@required String name, String label, Map<String, String> map, VoidCallback onNext}) {
+umengEvent({required String name, String? label, Map<String, String>? map, VoidCallback? onNext}) {
   assert(name != null);
 
   var parameters;
@@ -51,12 +44,43 @@ umengEvent({@required String name, String label, Map<String, String> map, VoidCa
   Analytics.analytics.logEvent(name: 'custom_$name', parameters: parameters);
 //  FacebookConfig.instance.logEvent('custom_$name', parameters: parameters);
 
-  FlutterUmplus.event(name, label: label, map: parameters);
-
   if (onNext != null) onNext();
 }
 
-analyticsEvent({@required String name, String label, Map<String, String> map}) {
+/// 友盟支付统计的 Firebase 替代
+void umengPay(double money, int count, int source) {
+  Analytics.analytics
+      .logEvent(name: 'umeng_pay', parameters: {'money': money, 'count': count, 'source': source});
+}
+
+/// 友盟奖励统计的 Firebase 替代
+void umengBonus(double money, int source) {
+  Analytics.analytics
+      .logEvent(name: 'umeng_bonus', parameters: {'money': money, 'source': source});
+}
+
+/// 友盟关卡开始统计的 Firebase 替代
+void umengStartLevel(String level) {
+  Analytics.analytics.logEvent(name: 'umeng_start_level', parameters: {'level': level});
+}
+
+/// 友盟关卡完成统计的 Firebase 替代
+void umengFinishLevel(String level) {
+  Analytics.analytics.logEvent(name: 'umeng_finish_level', parameters: {'level': level});
+}
+
+/// 友盟关卡失败统计的 Firebase 替代
+void umengFailLevel(String level) {
+  Analytics.analytics.logEvent(name: 'umeng_fail_level', parameters: {'level': level});
+}
+
+/// 友盟道具使用统计的 Firebase 替代
+void umengUse(String item, int count, int type) {
+  Analytics.analytics.logEvent(
+      name: 'umeng_use', parameters: {'item': item, 'count': count, 'type': type});
+}
+
+analyticsEvent({required String name, String? label, Map<String, String>? map}) {
   assert(name != null);
 
   var parameters;

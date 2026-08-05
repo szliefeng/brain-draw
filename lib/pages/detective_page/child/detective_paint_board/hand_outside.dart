@@ -2,8 +2,8 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 
 class HandOutside extends StatelessWidget {
-  final Widget child;
-  final Animation animation;
+  final Widget? child;
+  final Animation? animation;
   final double scale;
 
   HandOutside({this.child, this.animation, this.scale = 0.76});

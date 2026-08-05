@@ -8,7 +8,7 @@ import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
 class InternalAdLogic {
   InternalAdModel _model;
 
-  Timer _timer;
+late   Timer _timer;
 
   InternalAdLogic(this._model);
 
@@ -45,7 +45,7 @@ class InternalAdLogic {
   }
 
   void onClose() {
-    Navigator.pop(_model.context);
+    Navigator.pop(_model.context!);
   }
 
   void dispose() {

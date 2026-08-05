@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 class LightPaint extends CustomPainter {
   final double progress;
@@ -8,7 +7,7 @@ class LightPaint extends CustomPainter {
   final Color colorShadow;
   final double opacityShadow;
 
-  Paint _paintFocus;
+late   Paint _paintFocus;
 
   LightPaint(this.progress, this.positioned, this.sizeCircle,
       {this.colorShadow = Colors.black, this.opacityShadow = 0.8})
@@ -21,7 +20,7 @@ class LightPaint extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.saveLayer(Offset.zero & size, Paint());
-    canvas.drawColor(colorShadow.withOpacity(opacityShadow), BlendMode.dstATop);
+    canvas.drawColor(colorShadow.withValues(alpha: opacityShadow), BlendMode.dstATop);
 
     var maxSise = size.width > size.height ? size.width : size.height;
 

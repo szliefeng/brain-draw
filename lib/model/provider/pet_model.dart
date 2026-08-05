@@ -10,25 +10,25 @@ const int petCompleteLevel = 7;
 const int petLevelSplit = 3;
 
 class PetModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  PetLogic logic;
+late   PetLogic logic;
 
-  PlayerModel playerModel;
+late   PlayerModel playerModel;
 
-  GlobalModel globalModel;
+late   GlobalModel globalModel;
 
   //完全体
-  bool isComplete;
+late   bool isComplete;
 
   int level = 0;
 
   ///说话的
   int speakSentence = 0;
 
-  List<String> speaks;
+late   List<String> speaks;
 
-  List<RichTextData> speak;
+late   List<RichTextData> speak;
 
   int decorationLevel = 0;
 
@@ -38,10 +38,10 @@ class PetModel with ChangeNotifier {
 
   // 衣服升级特效
   bool isShowClothesUpgradeEffect = false;
-  int upgradeClothesLevel;
+late   int upgradeClothesLevel;
 
   // 装扮等级 关卡等级的映射关系
-  Map<int, int> decorationLevelMap;
+late   Map<int, int> decorationLevelMap;
 
   bool isShowPetLeaving = false;
 

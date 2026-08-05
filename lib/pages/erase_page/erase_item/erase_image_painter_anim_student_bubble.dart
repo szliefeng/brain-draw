@@ -14,8 +14,8 @@ class EraseImagePainterAnimStudentBubble extends StatefulWidget {
 }
 
 class _EraseImagePainterAnimStudentBubbleState extends State<EraseImagePainterAnimStudentBubble> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
+late   AnimationController _controller;
+late   SequenceAnimation _sequenceAnimation;
 
   @override
   void initState() {

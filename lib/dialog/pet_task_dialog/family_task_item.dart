@@ -11,14 +11,14 @@ import 'package:bestBrain/pages/home_page/child/home_pet_page/child/mark_tag.dar
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FamilyTaskItem extends StatefulWidget {
   const FamilyTaskItem({this.bean, this.db});
 
-  final PetTaskBean bean;
+  final PetTaskBean? bean;
 
-  final PetTaskDbProvider db;
+  final PetTaskDbProvider? db;
 
   @override
   _FamilyTaskItemState createState() => _FamilyTaskItemState();
@@ -30,8 +30,8 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
   @override
   void initState() {
     super.initState();
-    if (widget.db.status == 1) {
-      final endTime = int.tryParse(widget.db.time) + int.tryParse(widget.db.intervalTime);
+    if (widget.db!.status == 1) {
+      final endTime = int.tryParse(widget.db!.time)! + int.tryParse(widget.db!.intervalTime)!;
       final now = DateTime.now().millisecondsSinceEpoch;
       final difference = endTime - now;
       if (difference <= 0) {
@@ -40,7 +40,7 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
     }
   }
 
-  Timer _timer;
+late   Timer _timer;
 
   @override
   void dispose() {
@@ -54,7 +54,7 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
     final model = Provider.of<PetTaskModel>(context, listen: false);
 
     final title = Text(
-      widget.bean.taskTitle,
+      widget.bean!.taskTitle!,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(color: Colors.black, fontSize: 13.sp, fontWeight: FontWeight.bold),
@@ -62,13 +62,13 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
 
     final coinRow = Row(
       children: [
-        if(widget.bean.rewardLight != null)
+        if(widget.bean!.rewardLight != null)
           Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Image.asset(R.assetsImagesStoreLightBulb, width: 24.w, height: 24.w),
             Text(
-              '+${widget.bean.rewardLight}',
+              '+${widget.bean!.rewardLight}',
               style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20.sp, color: Colors.black),
             ),
             SizedBox(width: 5.w),
@@ -77,18 +77,18 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
         Image.asset(R.assetsImagesIcGameCoin, width: 20.w, height: 20.w),
         SizedBox(width: 3.w),
         Text(
-          '+${widget.bean.rewardCoin}',
+          '+${widget.bean!.rewardCoin}',
           style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20.sp, color: Colors.black),
         ),
       ],
     );
 
     var child;
-    if (widget.db.status == 0) {
+    if (widget.db!.status == 0) {
       child = Row(
         children: [
           SizedBox(width: 14.w),
-          Image.asset(widget.bean.taskImage, width: 42.w, height: 42.w),
+          Image.asset(widget.bean!.taskImage!, width: 42.w, height: 42.w),
           SizedBox(width: 6.w),
           Column(
             mainAxisSize: MainAxisSize.min,
@@ -108,7 +108,7 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
             markTag: Transform.translate(
                 offset: Offset(8.w, -14.w),
                 child: MarkTag(child: Image.asset(R.assetsImagesIcHomeChristmasTag, width: 20.w, height: 20.w))),
-            onTap: () => model.startTask(widget.db, defaultIntervalTime: widget.bean.time.inMilliseconds),
+            onTap: () => model.startTask(widget.db!, defaultIntervalTime: widget.bean!.time!.inMilliseconds),
           ),
           SizedBox(width: 14.w),
         ],
@@ -117,7 +117,7 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
       child = Row(
         children: [
           SizedBox(width: 14.w),
-          Image.asset(widget.bean.taskImage, width: 42.w, height: 42.w),
+          Image.asset(widget.bean!.taskImage!, width: 42.w, height: 42.w),
           SizedBox(width: 5.w),
           Expanded(
               child: Stack(
@@ -162,9 +162,9 @@ class _FamilyTaskItemState extends State<FamilyTaskItem> {
                       if (_onEnd) {
                         Navigator.of(context).pop();
                         showPetTaskDoubleReceiveDialog(context,
-                            light: widget.bean.rewardLight,
-                            coin: widget.bean.rewardCoin,
-                            taskName: widget.bean.taskName,
+                            light: widget.bean!.rewardLight,
+                            coin: widget.bean!.rewardCoin,
+                            taskName: widget.bean!.taskName,
                             db: widget.db);
                       }
                     },

@@ -2,12 +2,12 @@ import 'package:bestBrain/model/provider/color_paint_board.dart';
 import 'package:bestBrain/model/provider/detective_paint_board_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
 import 'tool_hide.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BottomTool extends StatelessWidget {
   @override

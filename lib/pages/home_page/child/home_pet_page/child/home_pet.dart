@@ -18,8 +18,8 @@ class HomePet extends StatefulWidget {
 }
 
 class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
-  PetDuckAnimController _controller;
-  HomeModel _model;
+late   PetDuckAnimController _controller;
+late   HomeModel _model;
 
   @override
   void initState() {
@@ -36,7 +36,7 @@ class _HomePetState extends State<HomePet> with RouteAware, RouteObserverMixin {
 
   @override
   void dispose() {
-    _model?.setPetDuckAnimController(null);
+    _model?.setPetDuckAnimController(null!);
     super.dispose();
   }
 

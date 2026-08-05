@@ -26,7 +26,7 @@ class LevelListLogic {
   }
 
   void jumpPosition() {
-    var width = _model.globalKey.currentContext.size.width;
+    var width = _model.globalKey.currentContext!.size!.width;
     _model.controller?.jumpTo(max((((_model.customPass) / 3 - 1).floor().toDouble()) * ((width - 27.tws_1_5 - 16.tws_1_5 - 20.tws_1_5) / 300 * 86 + 13.tws_1_5), 0));
     _model.isGoJump = true;
   }
@@ -43,7 +43,7 @@ class LevelListLogic {
       bool isShow = false;
       /// 63 以后才弹宠物挑战关卡
       if(_model.customPass > minPetRewardedLevel){
-       isShow = await Provider.of<PetRewardedLevelModel>(_model.context, listen: false).showRewardedDialog(_model.context, type: PetRewardedPopType.levelList);
+       isShow = await Provider.of<PetRewardedLevelModel>(_model.context!, listen: false).showRewardedDialog(_model.context!, type: PetRewardedPopType.levelList);
       }
 
       if(!isShow){
@@ -51,7 +51,7 @@ class LevelListLogic {
 
         umengEvent(name: "play_game_mode", map: {"normal": "normal", "type": "Home"});
 
-        PageConfig.instance.startGamePage(_model.context, selectLevel: index, gameMode: gameMode);
+        PageConfig.instance.startGamePage(_model.context!, selectLevel: index, gameMode: gameMode);
       }
     }
   }

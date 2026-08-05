@@ -5,10 +5,10 @@ import 'package:tutorial_coach_mark/target_position.dart';
 
 class TargetFocus {
   final dynamic identify;
-  final GlobalKey keyTarget;
-  final TargetPosition targetPosition;
-  final List<ContentTarget> contents;
-  final ShapeLightFocus shape;
+  final GlobalKey? keyTarget;
+  final TargetPosition? targetPosition;
+  final List<ContentTarget>? contents;
+  final ShapeLightFocus? shape;
   final bool fullScreenTap;
   final double radius;
 

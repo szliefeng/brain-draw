@@ -5,7 +5,7 @@ import 'package:bestBrain/model/provider/game_model/game_test_mode_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TestDetect extends StatelessWidget {
   @override

@@ -2,11 +2,11 @@ import 'dart:math';
 import 'dart:ui';
 
 class Data {
-  String target;
-  int count;
-  int createTime;
-  String locale;
-  List<PaintBoardData> dataList;
+  String? target;
+  int? count;
+  int? createTime;
+  String? locale;
+  List<PaintBoardData>? dataList;
 
   Data({this.target, this.count, this.createTime, this.locale, this.dataList});
 
@@ -33,7 +33,7 @@ class Data {
     StringBuffer sb = StringBuffer();
 
     sb.write("{'target':'");
-    sb.write(target.replaceAll(" ", "_"));
+    sb.write(target!.replaceAll(" ", "_"));
     sb.write("\'");
     sb.write(", 'count':'");
     sb.write(count);
@@ -49,8 +49,8 @@ class Data {
     sb.write("\'");
     sb.write(", 'data':{");
 
-    for (int i = 0; i < dataList.length; i++) {
-      PaintBoardData data = dataList[i];
+    for (int i = 0; i < dataList!.length; i++) {
+      PaintBoardData data = dataList![i];
 
       if (i != 0) sb.write(',');
 
@@ -70,10 +70,10 @@ class Data {
 
 class PaintBoardData {
   //-1 正常画
-  int type;
-  int color;
-  double width;
-  List<PointData> pointList;
+  int? type;
+  int? color;
+  double? width;
+  List<PointData>? pointList;
 
   PaintBoardData({this.type, this.color, this.width, this.pointList});
 
@@ -99,7 +99,7 @@ class PaintBoardData {
     sb.write(',');
     sb.write(width);
 
-    pointList.forEach((data) => sb.write(data.toData()));
+    pointList!.forEach((data) => sb.write(data.toData()));
 
     return sb.toString();
   }

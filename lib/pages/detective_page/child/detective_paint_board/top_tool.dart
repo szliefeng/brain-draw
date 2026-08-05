@@ -6,10 +6,10 @@ import 'package:bestBrain/pages/detective_page/child/detective_paint_board/tool_
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TopTool extends StatelessWidget {
   @override

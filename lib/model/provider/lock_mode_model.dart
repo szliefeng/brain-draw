@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 const String LOCK_DETECTIVE = 'lock_detective';
 
 class LockModeModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  LockModeLogic logic;
+late   LockModeLogic logic;
 
-  Map<String, LockModeBean> lockModeMap;
+late   Map<String, LockModeBean> lockModeMap;
 
   LockModeModel() {
     logic = LockModeLogic(this);

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'pet_anim_controller.dart';
 
 class PetAnimWidget extends StatelessWidget {
-  final FlareController controller;
+  final FlareController? controller;
 
   PetAnimWidget({this.controller});
 

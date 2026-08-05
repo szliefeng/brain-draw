@@ -6,25 +6,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'dart:ui';
 
-import 'package:native_color/native_color.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/hex_color.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RewardLightCoinAnim extends StatefulWidget {
   final int light;
   final int coin;
   final Duration translateDuration;
   final Duration stayDuration;
-  final VoidCallback onComplete;
+  final VoidCallback? onComplete;
   final double offsetY;
 
   RewardLightCoinAnim({
-    int light,
-    int coin,
+    int? light,
+    int? coin,
     this.translateDuration = const Duration(milliseconds: 1000),
     this.stayDuration = const Duration(milliseconds: 0),
     this.onComplete,
     this.offsetY = 50,
-    Key key,
+    Key? key,
   })  : this.light = light ?? 0,
         this.coin = coin ?? 0,
         super(key: key);
@@ -34,9 +34,9 @@ class RewardLightCoinAnim extends StatefulWidget {
 }
 
 class _RewardLightCoinAnimState extends State<RewardLightCoinAnim> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
-  Timer _timer;
+late   AnimationController _controller;
+  SequenceAnimation? _sequenceAnimation;
+late   Timer _timer;
 
   @override
   void initState() {
@@ -84,7 +84,7 @@ class _RewardLightCoinAnimState extends State<RewardLightCoinAnim> with SingleTi
     _controller.forward();
 
     // 提前关闭弹框
-    _timer = Timer(_controller.duration - const Duration(milliseconds: 250), () {
+    _timer = Timer(_controller.duration! - const Duration(milliseconds: 250), () {
       widget.onComplete?.call();
     });
   }
@@ -104,9 +104,9 @@ class _RewardLightCoinAnimState extends State<RewardLightCoinAnim> with SingleTi
         if (_sequenceAnimation == null) return SizedBox.shrink();
 
         return Transform.translate(
-          offset: _sequenceAnimation['offset'].value,
+          offset: _sequenceAnimation!['offset'].value,
           child: Opacity(
-            opacity: _sequenceAnimation['opacity'].value,
+            opacity: _sequenceAnimation!['opacity'].value,
             child: child,
           ),
         );
@@ -127,7 +127,7 @@ class _Item extends StatelessWidget {
   final String image;
   final int count;
 
-  _Item({@required this.image, @required this.count});
+  _Item({required this.image, required this.count});
 
   @override
   Widget build(BuildContext context) {

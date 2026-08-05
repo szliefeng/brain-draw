@@ -12,9 +12,9 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 Future showUpgradeNoCoinDialog(BuildContext context, {int count = 0}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
@@ -39,7 +39,7 @@ class _UpgradeNoCoinDialog extends StatefulWidget {
 
 class __UpgradeNoCoinDialogState extends State<_UpgradeNoCoinDialog> {
 
-  Timer _timer;
+late   Timer? _timer;
 
   int _time = 0;
 

@@ -33,7 +33,7 @@ class _MessageBox extends StatelessWidget {
 
   final String text;
 
-  final Key key;
+  final Key? key;
 
   _MessageBox(this.text, {this.key}) : super(key: key);
 

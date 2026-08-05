@@ -2,7 +2,7 @@ import 'package:bestBrain/widgets/home_ad.dart';
 import 'package:flutter/material.dart';
 
 import 'home_pet_change_anim.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomePushAd extends StatelessWidget {
   @override

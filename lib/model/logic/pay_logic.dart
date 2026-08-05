@@ -14,8 +14,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_ad_manager_plugin/model/ad_manager.dart';
-import 'package:flutter_inapp_purchase/flutter_inapp_purchase.dart';
-import 'package:flutter_umplus/flutter_umplus.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 
@@ -53,36 +53,39 @@ class PayLogic {
     TIP_40,
   ];
 
-  StreamSubscription _purchaseUpdatedSubscription;
-  StreamSubscription _purchaseErrorSubscription;
+late   StreamSubscription<List<PurchaseDetails>> _purchaseUpdatedSubscription;
 
-  Timer _timer;
+late   Timer _timer;
 
   bool _showLoading = false;
 
   PayLogic(this._model);
 
   Future<void> connection() async {
-    var result = await FlutterInappPurchase.instance.initialize();
-    debugPrint('initConnection  $result');
+    // in_app_purchase 无需手动初始化
 
-    _purchaseUpdatedSubscription ??= FlutterInappPurchase.purchaseUpdated.listen((purchasedItem) {
-      print('purchase-updated: ${purchasedItem.productId}');
-      purchaseUpdate(purchasedItem);
-    });
-
-    _purchaseErrorSubscription ??= FlutterInappPurchase.purchaseError.listen((purchaseError) {
-      print('purchase-error: $purchaseError');
-      _dismissLoadingDialog();
+    _purchaseUpdatedSubscription ??= InAppPurchase.instance.purchaseStream.listen((purchases) {
+      for (final PurchaseDetails purchase in purchases) {
+        debugPrint('purchase-updated: ${purchase.productID} status: ${purchase.status}');
+        purchaseUpdate(purchase);
+      }
     });
   }
 
-  void purchaseUpdate(PurchasedItem purchasedItem) async {
+  void purchaseUpdate(PurchaseDetails purchasedItem) async {
+    if (purchasedItem.status == PurchaseStatus.pending) return;
+
+    if (purchasedItem.status == PurchaseStatus.error ||
+        purchasedItem.status == PurchaseStatus.canceled) {
+      _dismissLoadingDialog();
+      return;
+    }
+
     //验证
     var state = await _verifyPurchase(purchasedItem);
 
     if (state) {
-      if (!_consumableIds.contains(purchasedItem.productId)) {
+      if (!_consumableIds.contains(purchasedItem.productID)) {
         //不需要消耗的商品，添加到已购买列表
         _model.verifyList.add(purchasedItem);
         await _checkVipState();
@@ -91,62 +94,62 @@ class PayLogic {
       }
 
       //确认
-      await FlutterInappPurchase.instance.finishTransaction(purchasedItem, isConsumable: _consumableIds.contains(purchasedItem.productId));
+      await InAppPurchase.instance.completePurchase(purchasedItem);
 
       //关闭loading弹框
       if (_showLoading) _dismissLoadingDialog();
 
-      if (_consumableIds.contains(purchasedItem.productId)) {
+      if (_consumableIds.contains(purchasedItem.productID)) {
         //需要消耗的商品
         _checkConsumableState(purchasedItem);
         _rewardConsumableState(purchasedItem);
       } else {
-        if (purchasedItem.productId == SKU_REMOVE_AD) {
+        if (purchasedItem.productID == SKU_REMOVE_AD) {
           AdjustHelper.adjustTrackEvent(AdjustHelper.remove_ad_id);
           umengEvent(name: "remove_ad");
         }
       }
 
-//      if (_subscriptionIds.contains(purchasedItem.productId)) {
+//      if (_subscriptionIds.contains(purchasedItem.productID)) {
       //购买vip成功 关闭vip弹框
-      if (Navigator.canPop(_model.context) && _model.inVipPage) Navigator.pop(_model.context, true);
+      if (Navigator.canPop(_model.context!) && _model.inVipPage) Navigator.pop(_model.context!, true);
 //      }
     } else {
       _dismissLoadingDialog();
     }
   }
 
-  bool _checkConsumableState(PurchasedItem purchasedItem) {
-    if (purchasedItem.productId == TIP_10) {
+  bool _checkConsumableState(PurchaseDetails purchasedItem) {
+    if (purchasedItem.productID == TIP_10) {
       umengEvent(name: "click_store_tip_10");
-      FlutterUmplus.pay(1.99, 10, Platform.isIOS ? 9 : 1);
+      umengPay(1.99, 10, Platform.isIOS ? 9 : 1);
       AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_10);
-    } else if (purchasedItem.productId == TIP_20) {
+    } else if (purchasedItem.productID == TIP_20) {
       umengEvent(name: "click_store_tip_20");
-      FlutterUmplus.pay(2.99, 20, Platform.isIOS ? 9 : 1);
+      umengPay(2.99, 20, Platform.isIOS ? 9 : 1);
       AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_20);
-    } else if (purchasedItem.productId == TIP_40) {
+    } else if (purchasedItem.productID == TIP_40) {
       umengEvent(name: "click_store_tip_40");
-      FlutterUmplus.pay(4.99, 40, Platform.isIOS ? 9 : 1);
+      umengPay(4.99, 40, Platform.isIOS ? 9 : 1);
       AdjustHelper.adjustTrackEvent(AdjustHelper.buy_tip_40);
     }
     _model.refresh();
     return true;
   }
 
-  void _rewardConsumableState(PurchasedItem details) {
-    if (details.productId == TIP_10) {
-      Provider.of<PlayerModel>(_model.context, listen: false).logic.add(light: 10, coin: 100, method: '商店购买1.99');
+  void _rewardConsumableState(PurchaseDetails details) {
+    if (details.productID == TIP_10) {
+      Provider.of<PlayerModel>(_model.context!, listen: false).logic.add(light: 10, coin: 100, method: '商店购买1.99');
       umengEvent(name: "buy_tip_10");
-      showRewardSuccessDialog(_model.context, light: 10, coin: 100, type: TYPE_STORE);
-    } else if (details.productId == TIP_20) {
-      Provider.of<PlayerModel>(_model.context, listen: false).logic.add(light: 20, coin: 200, method: '商店购买2.99');
+      showRewardSuccessDialog(_model.context!, light: 10, coin: 100, type: TYPE_STORE);
+    } else if (details.productID == TIP_20) {
+      Provider.of<PlayerModel>(_model.context!, listen: false).logic.add(light: 20, coin: 200, method: '商店购买2.99');
       umengEvent(name: "buy_tip_20");
-      showRewardSuccessDialog(_model.context, light: 20, coin: 200, type: TYPE_STORE);
-    } else if (details.productId == TIP_40) {
-      Provider.of<PlayerModel>(_model.context, listen: false).logic.add(light: 40, coin: 400, method: '商店购买4.99');
+      showRewardSuccessDialog(_model.context!, light: 20, coin: 200, type: TYPE_STORE);
+    } else if (details.productID == TIP_40) {
+      Provider.of<PlayerModel>(_model.context!, listen: false).logic.add(light: 40, coin: 400, method: '商店购买4.99');
       umengEvent(name: "buy_tip_40");
-      showRewardSuccessDialog(_model.context, light: 40, coin: 400, type: TYPE_STORE);
+      showRewardSuccessDialog(_model.context!, light: 40, coin: 400, type: TYPE_STORE);
     }
   }
 
@@ -192,64 +195,46 @@ class PayLogic {
   Future<bool> _getPurchasesList() async {
     debugPrint('查询已购买的非消耗品');
 
-    var purchasesList = await FlutterInappPurchase.instance.getAvailablePurchases();
-    debugPrint('purchasesList.length:  ${purchasesList.length}');
-
-    _model.verifyList = [];
-    if (purchasesList.isEmpty) {
-      debugPrint('没有已购买的商品');
-      return true;
+    // 恢复购买，结果会通过 purchaseStream(status=restored) 回调到 purchaseUpdate 中验证
+    try {
+      await InAppPurchase.instance.restorePurchases();
+    } catch (e) {
+      debugPrint('restorePurchases error: $e');
+      return false;
     }
-
-    debugPrint('开始验证');
-
-    //过滤 每个sku只保留一个
-    List<String> productList = [];
-    for (PurchasedItem item in purchasesList) {
-      //验证
-      if (productList.contains(item.productId)) continue;
-      productList.add(item.productId);
-
-      //验证
-      if (await _verifyPurchase(item) == true) {
-        _model.verifyList.add(item);
-
-        // 仅测试使用  消耗掉 非消耗品
-//        if(kDebugMode && Platform.isAndroid) FlutterInappPurchase.instance.consumePurchaseAndroid(item.purchaseToken);
-      }
-    }
-
-    debugPrint('验证完成');
 
     return true;
   }
 
-  Future<bool> _verifyPurchase(PurchasedItem purchasedItem) async {
+  Future<bool> _verifyPurchase(PurchaseDetails purchasedItem) async {
     if (Platform.isIOS) {
-      debugPrint('验证  ${purchasedItem.productId}  ${purchasedItem.transactionStateIOS}');
+      debugPrint('验证  ${purchasedItem.productID}  ${purchasedItem.status}');
       var status = await _verifyPurchaseIOS(purchasedItem);
-      debugPrint('验证结果 id: ${purchasedItem.productId}  status: $status');
+      debugPrint('验证结果 id: ${purchasedItem.productID}  status: $status');
       return status;
     } else if (Platform.isAndroid) {
-      debugPrint('验证  ${purchasedItem.productId}  -  $purchasedItem ');
+      debugPrint('验证  ${purchasedItem.productID}  -  $purchasedItem ');
       var status = await _verifyPurchaseAndroid(purchasedItem);
-      debugPrint('验证结果 id: ${purchasedItem.productId}  status: $status');
+      debugPrint('验证结果 id: ${purchasedItem.productID}  status: $status');
       return status;
     }
 
     return true;
   }
 
-  Future<bool> _verifyPurchaseAndroid(PurchasedItem purchasedItem) async {
+  Future<bool> _verifyPurchaseAndroid(PurchaseDetails purchasedItem) async {
     //暂时采用  关了自动续费  就算过期
-    if (_subscriptionIds.contains(purchasedItem.productId)) {
-      return purchasedItem.autoRenewingAndroid;
+    if (_subscriptionIds.contains(purchasedItem.productID)) {
+      if (purchasedItem is GooglePlayPurchaseDetails) {
+        return purchasedItem.billingClientPurchase.isAutoRenewing;
+      }
+      return false;
     } else {
       return true;
     }
   }
 
-  Future<bool> _verifyPurchaseIOS(PurchasedItem purchasedItem, {bool isSandbox = false}) async {
+  Future<bool> _verifyPurchaseIOS(PurchaseDetails purchasedItem, {bool isSandbox = false}) async {
     debugPrint('dio  _verifyPurchaseIOS');
     //先用正式网址验证 如果返回21007 再用沙盒网址验证
     var url = isSandbox ? 'https://sandbox.itunes.apple.com/verifyReceipt' : 'https://buy.itunes.apple.com/verifyReceipt';
@@ -258,9 +243,9 @@ class PayLogic {
 
     Dio().post(
       url,
-      data: {'receipt-data': purchasedItem.transactionReceipt, 'password': '0e2970f49f224df3a4dbabed671dd096'},
+      data: {'receipt-data': purchasedItem.verificationData.serverVerificationData, 'password': '0e2970f49f224df3a4dbabed671dd096'},
     ).then((result) {
-//      debugPrint('productID:${purchasedItem.productId}  result: $result}');
+//      debugPrint('productID:${purchasedItem.productID}  result: $result}');
       if (result == null) {
         return completer.complete(false);
       } else {
@@ -271,7 +256,7 @@ class PayLogic {
           return completer.complete(_verifyPurchaseIOS(purchasedItem, isSandbox: true));
         } else if (map['status'] == 0) {
           //成功
-          if (_subscriptionIds.contains(purchasedItem.productId)) {
+          if (_subscriptionIds.contains(purchasedItem.productID)) {
             //如果是订阅 判断时间是否满足
             List inAppList = map['receipt']['in_app'];
             inAppList = inAppList?.map((json) => int.tryParse(json['expires_date_ms']))?.toList();
@@ -279,7 +264,7 @@ class PayLogic {
 
             int expiresDate = inAppList?.first ?? 0;
 
-            var headerDate = result.headers.map['date'][0];
+            var headerDate = result.headers.map['date']![0];
             var headerDateTime = HttpDate.parse(headerDate).millisecondsSinceEpoch;
 
             var status = headerDateTime < expiresDate;
@@ -306,36 +291,37 @@ class PayLogic {
   Future<bool> _getProductList() async {
     if (_model.productList.isNotEmpty) return true;
 
-    var subscriptionList;
-    var productList;
     try {
-      debugPrint('查询订阅列表');
-      subscriptionList = await FlutterInappPurchase.instance.getSubscriptions(_subscriptionIds);
       debugPrint('查询商品列表');
-      productList = await FlutterInappPurchase.instance.getProducts(_productIds);
+      final Set<String> identifiers = {..._subscriptionIds, ..._productIds};
+      final ProductDetailsResponse response = await InAppPurchase.instance.queryProductDetails(identifiers);
+      final List<ProductDetails> productList = response.productDetails;
+
+      if (Platform.isAndroid) {
+        _model.productList
+            .addAll(productList.where((item) => _subscriptionIds.contains(item.id)).toList());
+      }
+      _model.productList.addAll(productList.where((item) => _productIds.contains(item.id)).toList());
     } catch (e) {
       print(e);
       return false;
     }
 
-    if (Platform.isAndroid) _model.productList.addAll(subscriptionList);
-    _model.productList.addAll(productList);
-
     _model.productList.forEach((item) {
-      if (item.productId == SKU_REMOVE_AD) {
-        _model.priceRemoveAd = item.introductoryPrice;
-      } else if (item.productId == SKU_WEEK) {
-        _model.priceVipWeek = item.localizedPrice;
-      } else if (item.productId == SKU_MONTH) {
-        _model.priceVipMonth = item.localizedPrice;
-      } else if (item.productId == SKU_YEAR) {
-        _model.priceVipYear = item.localizedPrice;
-      } else if (item.productId == TIP_10) {
-        _model.priceTip10 = item.introductoryPrice;
-      } else if (item.productId == TIP_20) {
-        _model.priceTip20 = item.introductoryPrice;
-      } else if (item.productId == TIP_40) {
-        _model.priceTip40 = item.introductoryPrice;
+      if (item.id == SKU_REMOVE_AD) {
+        _model.priceRemoveAd = item.price;
+      } else if (item.id == SKU_WEEK) {
+        _model.priceVipWeek = item.price;
+      } else if (item.id == SKU_MONTH) {
+        _model.priceVipMonth = item.price;
+      } else if (item.id == SKU_YEAR) {
+        _model.priceVipYear = item.price;
+      } else if (item.id == TIP_10) {
+        _model.priceTip10 = item.price;
+      } else if (item.id == TIP_20) {
+        _model.priceTip20 = item.price;
+      } else if (item.id == TIP_40) {
+        _model.priceTip40 = item.price;
       }
     });
 
@@ -354,7 +340,7 @@ class PayLogic {
     bool state = false;
 
     _model.verifyList?.forEach((item) {
-      if (_subscriptionIds.contains(item.productId)) {
+      if (_subscriptionIds.contains(item.productID)) {
         state = true;
       }
     });
@@ -396,7 +382,7 @@ class PayLogic {
     bool state = false;
 
     _model.verifyList?.forEach((item) {
-      if (item.productId == SKU_REMOVE_AD) {
+      if (item.productID == SKU_REMOVE_AD) {
         state = true;
       }
     });
@@ -433,75 +419,44 @@ class PayLogic {
 
   void paySku(String sku) async {
     _showLoading = true;
-    showLoadingDialog(_model.context, bg: true);
+    showLoadingDialog(_model.context!, bg: true);
 
-    var msg = await FlutterInappPurchase.instance.clearTransactionIOS();
-    debugPrint('clearTransactionIOS  $msg');
+    ProductDetails details;
+    for (final ProductDetails item in _model.productList) {
+      if (item.id == sku) {
+        details = item;
+        break;
+      }
+    }
 
-    if (!_model.productList.map((item) => item.productId).contains(sku)) {
+    if (details == null) {
       //没有找到商品
-      showToast(S.of(_model.context).network_error);
+      showToast(S.of(_model.context!).network_error);
       _dismissLoadingDialog();
       return;
     }
 
-    //查询已购买的商品
-//    bool state = await _getPurchasesList();
-//
-//    if (!state) {
-//      //查询失败，没有登录
-//      showToast(Platform.isIOS ? S.of(_model.context).query_store_error_ios : S.of(_model.context).query_store_error_android);
-//
-//      debugPrint('查询失败，没有登录');
-//
-//      debugPrint('关闭loading弹框');
-//      _safePop();
-//      return;
-//    }
-//
-//    //是非消耗品， 并且已购买
-//    if (_consumableIds.contains(sku) && _model.verifyList.map((item) => item.productId).contains(sku)) {
-//      //刷新状态，提示已拥有
-//      showToast(S.of(_model.context).already_owned);
-//
-//      debugPrint('已拥有');
-//
-//      await _checkVipState();
-//      await _checkRemoveAdState();
-//
-//      debugPrint('关闭loading弹框');
-//      _safePop();
-//      return;
-//    }
+    final PurchaseParam purchaseParam = PurchaseParam(productDetails: details);
 
-    if (_subscriptionIds.contains(sku)) {
-//      String oldSku;
-//      _model.verifyList.forEach((item) {
-//        if (_subscriptionIds.contains(item.productId) && item.productId != sku) {
-//          oldSku = item.productId;
-//        }
-//      });
-//      debugPrint('oldSku: $oldSku');
-      debugPrint('开始购买订阅');
-      // FlutterInappPurchase.instance.requestSubscription(sku, oldSkuAndroid: oldSku);
-
-      FlutterInappPurchase.instance.requestSubscription(sku);
-    } else {
+    if (_consumableIds.contains(sku)) {
       debugPrint('开始购买商品');
-      FlutterInappPurchase.instance.requestPurchase(sku);
+      await InAppPurchase.instance.buyConsumable(purchaseParam: purchaseParam);
+    } else {
+      debugPrint('开始购买订阅/非消耗品');
+      await InAppPurchase.instance.buyNonConsumable(purchaseParam: purchaseParam);
     }
   }
 
   //恢复已购买的非消耗品
   Future restorePurchase() async {
     _showLoading = true;
-    showLoadingDialog(_model.context, bg: true);
+    showLoadingDialog(_model.context!, bg: true);
 
     //获取待售商品
     if (await _getProductList() == false) {
       debugPrint('网络不可用');
 
-      showToast(S.of(_model.context).network_error);
+      showToast(S.of(_model.context!).network_error);
 
       _dismissLoadingDialog();
       return;
@@ -511,7 +466,7 @@ class PayLogic {
 
     if (!state) {
       //查询失败，没有登录
-      showToast(Platform.isIOS ? S.of(_model.context).query_store_error_ios : S.of(_model.context).query_store_error_android);
+      showToast(Platform.isIOS ? S.of(_model.context!).query_store_error_ios : S.of(_model.context!).query_store_error_android);
 
       debugPrint('查询失败，没有登录');
 
@@ -519,13 +474,16 @@ class PayLogic {
       return;
     }
 
+    // 等待 purchaseStream 处理恢复的购买
+    await Future.delayed(const Duration(seconds: 1));
+
     bool vipState = await _checkVipState();
     bool removeAdState = await _checkRemoveAdState();
 
     if (vipState || removeAdState) {
-      showToast(S.of(_model.context).restore_success);
+      showToast(S.of(_model.context!).restore_success);
     } else {
-      showToast(S.of(_model.context).restore_error);
+      showToast(S.of(_model.context!).restore_error);
     }
 
     _dismissLoadingDialog();
@@ -542,17 +500,16 @@ class PayLogic {
   }
 
   void _dismissLoadingDialog() {
-    if (_showLoading && Navigator.canPop(_model.context)) {
+    if (_showLoading && Navigator.canPop(_model.context!)) {
       _showLoading = false;
       debugPrint('关闭loading弹框');
-      Navigator.pop(_model.context);
+      Navigator.pop(_model.context!);
     }
   }
 
   void dispose() {
     _timer?.cancel();
     _purchaseUpdatedSubscription?.cancel();
-    _purchaseErrorSubscription?.cancel();
-    //FlutterInappPurchase.instance.endConnection;
+    //InAppPurchase.instance.endConnection;
   }
 }

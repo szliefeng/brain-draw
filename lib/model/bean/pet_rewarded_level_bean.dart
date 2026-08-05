@@ -5,10 +5,10 @@ import 'package:bestBrain/model/bean/game_profile_bean.dart';
 import 'package:flutter/material.dart';
 
 class PetRewardedLevelBean {
-  final String petName;
-  final String petImage;
-  final String petDialogBg;
-  final GameProfileBean profileBean;
+  final String? petName;
+  final String? petImage;
+  final String? petDialogBg;
+  final GameProfileBean? profileBean;
 
   const PetRewardedLevelBean({this.petName, this.petImage, this.petDialogBg, this.profileBean});
 }

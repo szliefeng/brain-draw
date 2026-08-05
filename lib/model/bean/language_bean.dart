@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 
 class LanguageBean {
-  final Locale locale;
+  final Locale? locale;
 
-  final String languageName;
+  final String? languageName;
 
   bool _isSelect = false;
 

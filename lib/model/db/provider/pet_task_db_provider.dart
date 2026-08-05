@@ -13,22 +13,22 @@ class PetTaskDbProvider extends BaseDbProvider {
   final String columnStatus = "status";
   final String columnIntervalTime = "intervalTime";
 
-  int id;
+  int? id;
 
-  String taskName;
+late   String taskName;
 
-  int finishCount;
+late   int finishCount;
 
-  int type;
+late   int type;
 
   ///表示开始时间的时间戳
-  String time;
+late   String time;
 
   ///表示间隔时间
-  String intervalTime;
+late   String intervalTime;
 
   ///1表示进行中，0表示未开始
-  int status;
+late   int status;
 
   PetTaskDbProvider();
 
@@ -78,7 +78,7 @@ class PetTaskDbProvider extends BaseDbProvider {
     intervalTime = map[columnIntervalTime];
   }
 
-  Future<PetTaskDbProvider> queryTask(String taskName) async {
+  Future<PetTaskDbProvider>? queryTask(String taskName) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnTaskName=?", whereArgs: [taskName]);
 
@@ -88,7 +88,7 @@ class PetTaskDbProvider extends BaseDbProvider {
     return null;
   }
 
-  Future<List<PetTaskDbProvider>> queryTaskList() async {
+  Future<List<PetTaskDbProvider>?> queryTaskList() async {
     var db = await getDataBase();
     var map = await db.query(myTableName, orderBy: "$columnFinishCount ASC, $columnStatus DESC");
 

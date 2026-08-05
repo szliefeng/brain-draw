@@ -2,12 +2,13 @@ import 'package:flutter/widgets.dart';
 import 'package:tutorial_coach_mark/target_focus.dart';
 import 'package:tutorial_coach_mark/target_position.dart';
 
-TargetPosition getTargetCurrent(TargetFocus target) {
+TargetPosition? getTargetCurrent(TargetFocus target) {
   if (target.keyTarget != null) {
     var key = target.keyTarget;
 
     try {
-      final RenderBox renderBoxRed = key.currentContext.findRenderObject();
+      final RenderBox renderBoxRed =
+          key!.currentContext!.findRenderObject() as RenderBox;
       final size = renderBoxRed.size;
       final offset = renderBoxRed.localToGlobal(Offset.zero);
 

@@ -10,11 +10,11 @@ import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart'
 import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'package:simple_animations/simple_animations.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 class GameBottomGuideWidget extends StatelessWidget {
   @override
@@ -23,7 +23,7 @@ class GameBottomGuideWidget extends StatelessWidget {
       child: Selector<GameModel, bool>(
         builder: (_, isShow, child) => Visibility(
           visible: isShow,
-          child: child,
+          child: child!,
         ),
         selector: (_, model) =>
         (model.customsPass > drawTutorialAddLevel + 1 && model.customsPass < drawTutorialAddLevel + 5) &&
@@ -74,9 +74,9 @@ class _NoviceTips extends StatefulWidget {
 }
 
 class __NoviceTipsState extends State<_NoviceTips> with AnimationMixin, RouteAware, RouteObserverMixin {
-  Animation<double> _scale;
+late   Animation<double> _scale;
 
-  Timer _timer;
+late   Timer _timer;
 
   bool _isHide = false;
 
@@ -163,7 +163,7 @@ class GameNeedGuessWidget extends StatelessWidget {
       child: Selector2<GameModel, GameHelpModel, bool>(
         builder: (_, isShow, child) => Visibility(
             visible: isShow,
-            child: child,
+            child: child!,
         ),
         selector: (_, model, gameDrawTipModel) => model.customsPass == drawTutorialAddLevel + 5 && model.baseGame?.gameStatus != GameStatus.correct && gameDrawTipModel.isShowNeedGuess,
         child: Container(

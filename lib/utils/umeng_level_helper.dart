@@ -10,7 +10,7 @@ class UmengLevelHelper {
       var gameBean = gameNormalList[i];
       if (gameBean is GameProfileBean) {
         final list = gameBean.answer;
-        for (var s in list) {
+        for (var s in list!) {
           set.add(s);
         }
       }

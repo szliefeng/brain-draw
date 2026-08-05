@@ -15,9 +15,9 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 Future showPetRewardedLevelDialog(BuildContext context, PetRewardedLevelBean bean, {int count = 0, bool replace = false}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
@@ -45,7 +45,7 @@ class _PetRewardedLevelDialog extends StatefulWidget {
 }
 
 class __PetRewardedLevelDialogState extends State<_PetRewardedLevelDialog> {
-  Timer _timer;
+late   Timer? _timer;
 
   int _time = 0;
 
@@ -83,7 +83,7 @@ class __PetRewardedLevelDialogState extends State<_PetRewardedLevelDialog> {
         child: Container(
           width: 306.w,
           height: 382.w,
-          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(widget.bean.petDialogBg))),
+          decoration: BoxDecoration(image: DecorationImage(image: AssetImage(widget.bean.petDialogBg!))),
           child: Stack(
             children: [
               Positioned(
@@ -167,7 +167,7 @@ class _RewardedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final model = Provider.of<PetRewardedLevelModel>(context,listen: false);
-    final dbProvider = model.getPetDbProvider(bean.petName);
+    final dbProvider = model.getPetDbProvider(bean.petName!);
     final int status = dbProvider.petStatus;
 
     final String imageBg = status == -1 ? R.assetsImagesIcGoNowBg : R.assetsImagesDetectiveRestart;
@@ -196,15 +196,15 @@ class _RewardedButton extends StatelessWidget {
               if (status == -1) {
                 var bool = await showRewarded(context, '内容_解锁鸭鸭关卡');
                 if (bool) {
-                  model.updatePetLevelDb(bean.petName, 0);
+                  model.updatePetLevelDb(bean.petName!, 0);
                   Navigator.of(context).pop(true);
-                  PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName), replace: replace);
+                  PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName!), replace: replace);
                 } else {
                   Navigator.of(context).pop(false);
                 }
               } else if (status == 0) {
                 Navigator.of(context).pop(true);
-                PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName), replace: replace);
+                PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName!), replace: replace);
               }
             },
             child: Container(

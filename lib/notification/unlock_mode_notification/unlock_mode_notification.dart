@@ -4,23 +4,23 @@ import 'package:bestBrain/notification/base_notification.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 void showUnlockModeNotification(
     BuildContext context, {
-      @required String umengKey,
-      Map<String, String> umengMap,
-      @required String bgImage,
-      @required String modeName,
-      @required String name,
-      @required OnTapNotification onTapNotification,
+      required String umengKey,
+      Map<String, String>? umengMap,
+      required String bgImage,
+      required String modeName,
+      required String name,
+      required OnTapNotification onTapNotification,
       Duration duration = const Duration(seconds: 5),
     }) {
   showNotification(
     context,
     umengKey: umengKey,
-    umengMap: umengMap,
+    umengMap: umengMap!,
     onTapChildList: [_Yes(), _No()],
     builder: (_, onTapChildList, timeStream) => UnlockModeNotification(
       tapChildList: onTapChildList,
@@ -42,11 +42,11 @@ class UnlockModeNotification extends StatelessWidget {
   final Stream<int> timeStream;
 
   UnlockModeNotification({
-    @required this.tapChildList,
-    @required this.bgImage,
-    @required this.modeName,
-    @required this.name,
-    @required this.timeStream,
+    required this.tapChildList,
+    required this.bgImage,
+    required this.modeName,
+    required this.name,
+    required this.timeStream,
   });
 
   @override

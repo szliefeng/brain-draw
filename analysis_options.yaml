@@ -1,0 +1,7 @@
+analyzer:
+  exclude:
+    - build/**
+    - plugins/**/example/**
+    - plugins/**/test/**
+    - plugins/flutter_ad_manager-2.0.1/**
+    - plugins/flutter_device_type-0.2.0/**

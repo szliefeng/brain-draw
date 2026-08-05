@@ -13,7 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 Future showPetChallengeDialog(BuildContext context) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
@@ -63,7 +63,7 @@ class _PetChallengeDialog extends StatelessWidget {
 class _PetLevelList extends StatelessWidget {
   const _PetLevelList(this.unLockSceneLevel);
 
-  final int unLockSceneLevel;
+  final int? unLockSceneLevel;
 
   @override
   Widget build(BuildContext context) {
@@ -88,25 +88,25 @@ class _PetLevelList extends StatelessWidget {
 class _PetItem extends StatelessWidget {
   const _PetItem({this.status, this.bean, this.unLockSceneLevel, this.unLockLevel});
 
-  final int status;
+  final int? status;
 
-  final PetRewardedLevelBean bean;
+  final PetRewardedLevelBean? bean;
 
   ///最近一次需要的解锁等级
-  final int unLockSceneLevel;
+  final int? unLockSceneLevel;
 
   ///需要解锁的等级
-  final int unLockLevel;
+  final int? unLockLevel;
 
   @override
   Widget build(BuildContext context) {
-    int petStatus;
+    int petStatus = 0;
 
     var btnImage;
     var text;
 
     if (status == -1) {
-      if (unLockSceneLevel >= unLockLevel) {
+      if (unLockSceneLevel! >= unLockLevel!) {
         //表示可以去玩，但是要看广告
         petStatus = 1;
         btnImage = Image.asset(R.assetsImagesPetChallengeWatchVideo, width: 87.tws_1_5, height: 40.tws_1_5);
@@ -151,10 +151,10 @@ class _PetItem extends StatelessWidget {
                       borderRadius: BorderRadius.all(Radius.circular(22.tws_1_5)),
                       border: Border.all(color: Colors.black, width: 2.tws_1_5),
                     ),
-                    child: Image.asset(bean.profileBean.animationEffect),
+                    child: Image.asset(bean!.profileBean!.animationEffect!),
                   ),
                 ),
-                Visibility(visible: petStatus == 2, child: _Mask(unLockLevel)),
+                Visibility(visible: petStatus == 2, child: _Mask(unLockLevel!)),
                 Align(
                     alignment: Alignment.bottomCenter,
                     child: Transform.translate(
@@ -177,14 +177,14 @@ class _PetItem extends StatelessWidget {
               if (petStatus == 1) {
                 var bool = await showRewarded(context, '内容_解锁每日关卡挑战');
                 if (bool) {
-                  model.updatePetLevelDb(bean.petName, 0);
+                  model.updatePetLevelDb(bean!.petName!, 0);
                   Navigator.of(context).pop(true);
                   PageConfig.instance
-                      .startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName));
+                      .startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean!.petName!));
                 }
               } else if (petStatus == 3) {
                 Navigator.of(context).pop(true);
-                PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean.petName));
+                PageConfig.instance.startPetRewardedLevelPage(context, selectLevel: model.getLevelIndex(bean!.petName!));
               } else if (petStatus == 2) {
                 showToast(S.of(context).mainSceneNotEnough);
               }

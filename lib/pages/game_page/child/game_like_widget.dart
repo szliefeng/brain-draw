@@ -4,12 +4,12 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/game_page/game_hint_change_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:bestBrain/model/provider/game_model/game_like_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:simple_animations/simple_animations.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 import 'package:tuple/tuple.dart';
 
 class GameLikeWidget extends StatelessWidget {
@@ -167,14 +167,14 @@ class _Tip extends StatelessWidget {
     return Selector<GameLikeModel, bool>(
       builder: (_, isClick, child) => Visibility(
         visible: isClick,
-        child: child,
+        child: child!,
       ),
       child: Container(
         height: 20.w,
         width: 40.w,
         child: GameHintChangeWidget(
           '+1',
-          control: CustomAnimationControl.PLAY_FROM_START,
+          control: CustomAnimationControl.playFromStart,
           speed: 0.6,
           onDismiss: () {
             Provider.of<GameLikeModel>(context, listen: false).onLikeInvisible();
@@ -249,7 +249,7 @@ class _AnswerTip extends StatefulWidget {
 
 class __AnswerTipState extends State<_AnswerTip> with AnimationMixin {
 
-  Animation<double> scale;
+late   Animation<double> scale;
 
   @override
   void initState() {

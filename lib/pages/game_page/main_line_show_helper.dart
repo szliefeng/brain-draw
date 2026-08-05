@@ -22,7 +22,7 @@ import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 class MainLineShowHelper {
   static void startMainLineShow(GameModel model, Timer timer) async {
@@ -70,7 +70,7 @@ class MainLineShowHelper {
   /// 第二关的提示教程
   static void showTipTutorial(GameModel model, Timer timer) async {
     final gameHelpModel = model.baseGame.gameHelpModel;
-    final paintModel = model.normalDrawImpl().paintBoardModel;
+    final paintModel = model.normalDrawImpl()!.paintBoardModel!;
     var spUtil = await SpUtil.instance;
     if (model.customsPass == drawTutorialAddLevel + 1 && !(spUtil.getBool(SharedPreferencesKeys.isShowTipTutorial) ?? false)) {
       gameHelpModel.isShowTutorial = true;
@@ -78,7 +78,7 @@ class MainLineShowHelper {
 
       timer = Timer(Duration(milliseconds: 1000), () {
         _showTutorial(model.context, () {
-          model.normalDrawImpl().hintSuccess();
+          model.normalDrawImpl()!.hintSuccess!();
         }, () {
           gameHelpModel.isShowTutorial = false;
           paintModel.lock = false;
@@ -122,7 +122,7 @@ class MainLineShowHelper {
 
       finishCall();
     })
-      ..show(overlayState: GameHelpModel.overlayKey.currentState);
+      ..show(overlayState: GameHelpModel.overlayKey.currentState!);
   }
 
   /// 画画的教程

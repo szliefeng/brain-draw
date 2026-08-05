@@ -7,7 +7,7 @@ import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SettingLanguageListWidget extends StatefulWidget {
   @override
@@ -37,7 +37,7 @@ class __LanguageListWidgetState extends State<SettingLanguageListWidget> {
 class _Language extends StatelessWidget {
   _Language({this.model});
 
-  final SettingDialogModel model;
+  final SettingDialogModel? model;
 
   @override
   Widget build(BuildContext context) {
@@ -68,11 +68,11 @@ class _Language extends StatelessWidget {
                   child: GridView.builder(
                     shrinkWrap: true,
                     padding: EdgeInsets.only(left: 30.w, right: 35.w),
-                    itemCount: model.languageList.length,
+                    itemCount: model!.languageList.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2, crossAxisSpacing: 14.w, mainAxisSpacing: 15.w, childAspectRatio: 134 / 43),
                     itemBuilder: (context, index) => AnimatedSwitcher(
-                      key: ValueKey(model.languageList[index]),
+                      key: ValueKey(model!.languageList[index]),
                       duration: Duration(milliseconds: 200),
                       transitionBuilder: (child, animation) {
                         return FadeTransition(
@@ -83,18 +83,18 @@ class _Language extends StatelessWidget {
                       child: GestureDetector(
                         onTap: () {
                           FeedbackUtil.click();
-                          umengEvent(name: "select_brush", label: model.languageList[index].languageName);
-                          model.changeLanguage(context, index);
+                          umengEvent(name: "select_brush", label: model!.languageList[index].languageName);
+                          model!.changeLanguage(context, index);
                         },
                         child: Container(
                           decoration: BoxDecoration(
                               image: DecorationImage(
-                                  image: AssetImage(model.languageList[index].isSelect
+                                  image: AssetImage(model!.languageList[index].isSelect
                                       ? R.assetsImagesSettingLanguageSelectBg
                                       : R.assetsImagesSettingLanguageUnselectBg))),
                           alignment: Alignment.center,
                           child: Text(
-                            model.languageList[index].languageName,
+                            model!.languageList[index].languageName!,
                             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.sp, color: Colors.black),
                           ),
                         ),
@@ -109,7 +109,7 @@ class _Language extends StatelessWidget {
               onTap: () {
                 umengEvent(name: "setting_language_back");
                 FeedbackUtil.click();
-                model.changeShowStatus();
+                model!.changeShowStatus();
               },
               width: 44.w,
               height: 44.w,

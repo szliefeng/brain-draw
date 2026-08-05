@@ -15,30 +15,30 @@ enum PetUpgradeTip {
 }
 
 class HomePetModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  HomePetLogic logic;
+late   HomePetLogic logic;
 
-  HomeModel homeModel;
+late   HomeModel homeModel;
 
-  HomeSceneModel homeSceneModel;
+late   HomeSceneModel homeSceneModel;
 
-  PetModel petModel;
+late   PetModel petModel;
 
   bool showUpgradeTip = false;
 
-  PetUpgradeTip petSceneUpgradeTip;
+late   PetUpgradeTip petSceneUpgradeTip;
   
-  AnimationController upgradeTipController;
+late   AnimationController upgradeTipController;
 
-  AnimationController speakController;
+late   AnimationController speakController;
 
   bool showSpeak = false;
 
   ///是否升级完的标志
   bool isUpgrade = false;
 
-  int upgradeCoin;
+late   int upgradeCoin;
 
   bool showAllLockPetChallengeTip = false;
 

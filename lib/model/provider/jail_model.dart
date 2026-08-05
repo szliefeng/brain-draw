@@ -3,9 +3,9 @@ import 'package:bestBrain/model/logic/jail_logic.dart';
 import 'package:flutter/material.dart';
 
 class JailModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  JailLogic logic;
+late   JailLogic logic;
 
   final PeopleSvgPath peopleSvgPath;
 

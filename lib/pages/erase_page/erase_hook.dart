@@ -3,8 +3,8 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
-import 'package:supercharged/supercharged.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EraseHook extends StatelessWidget {
   @override
@@ -17,7 +17,7 @@ class EraseHook extends StatelessWidget {
               curve: showHookAnim ? Curves.elasticOut : Curves.easeOutCirc,
               duration: showHookAnim ? 500.milliseconds : 250.milliseconds,
               child: Image.asset(R.assetsImagesEraseHook, width: 57.w, height: 57.w),
-              control: showHookAnim ? CustomAnimationControl.PLAY_FROM_START : CustomAnimationControl.PLAY_REVERSE,
+              control: showHookAnim ? CustomAnimationControl.playFromStart : CustomAnimationControl.playReverse,
             )
           : SizedBox.shrink(),
       selector: (_, model) => model.showHookAnim,

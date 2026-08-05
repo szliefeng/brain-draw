@@ -7,14 +7,14 @@ import 'package:bestBrain/widgets/rebound_scale_anim.dart';
 import 'package:bestBrain/widgets/reward_light_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-Future showRewardLightDialog(BuildContext context, {int count = 2, VoidCallback onNext, bool isHideBag = false}) {
+Future showRewardLightDialog(BuildContext context, {int count = 2, VoidCallback? onNext, bool isHideBag = false}) {
   return showAnimDialog(
     context: context,
     routeName: 'dialog_reward_light',
     barrierColor: Colors.black.withOpacity(0.76),
-    builder: (_) => _RewardLightDialog(count, onNext, isHideBag),
+    builder: (_) => _RewardLightDialog(count, onNext!, isHideBag),
   );
 }
 

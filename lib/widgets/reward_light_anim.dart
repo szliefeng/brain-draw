@@ -6,9 +6,9 @@ import 'dart:ui';
 class RewardLightAnimGroup extends StatelessWidget {
   final int count;
   final Duration duration;
-  final VoidCallback onComplete;
-  final VoidCallback onUpdate;
-  final bool isHideBag;
+  final VoidCallback? onComplete;
+  final VoidCallback? onUpdate;
+  final bool? isHideBag;
 
   RewardLightAnimGroup({
     this.count = 2,
@@ -27,8 +27,8 @@ class RewardLightAnimGroup extends StatelessWidget {
           key: ValueKey(index),
           delayDuration: duration * index,
           onComplete: () {
-            if (onUpdate != null) onUpdate();
-            if (index == count - 1 && onComplete != null) onComplete();
+            if (onUpdate != null) onUpdate!();
+            if (index == count - 1 && onComplete != null) onComplete!();
           },
           isHideBag: isHideBag,
         ),
@@ -40,9 +40,9 @@ class RewardLightAnimGroup extends StatelessWidget {
 class _RewardLightAnim extends StatefulWidget {
   final Duration scaleDuration;
   final Duration translateDuration;
-  final VoidCallback onComplete;
+  final VoidCallback? onComplete;
   final Duration delayDuration;
-  final bool isHideBag;
+  final bool? isHideBag;
 
   _RewardLightAnim({
     this.scaleDuration = const Duration(milliseconds: 1000),
@@ -50,7 +50,7 @@ class _RewardLightAnim extends StatefulWidget {
     this.translateDuration = const Duration(milliseconds: 400),
     this.onComplete,
     this.isHideBag,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override
@@ -58,8 +58,8 @@ class _RewardLightAnim extends StatefulWidget {
 }
 
 class __RewardLightAnimState extends State<_RewardLightAnim> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
+late   AnimationController _controller;
+  SequenceAnimation? _sequenceAnimation;
 
   @override
   void initState() {
@@ -68,13 +68,13 @@ class __RewardLightAnimState extends State<_RewardLightAnim> with SingleTickerPr
     _controller = AnimationController(vsync: this);
 
     _controller.addStatusListener((status) {
-      if (status == AnimationStatus.completed && widget.onComplete != null) widget.onComplete();
+      if (status == AnimationStatus.completed && widget.onComplete != null) widget.onComplete!();
     });
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      RenderBox renderBox = context.findRenderObject();
+      RenderBox renderBox = context.findRenderObject() as RenderBox;
       var point = renderBox.localToGlobal(Offset.zero);
-      var beginCenter = Offset(point.dx + (widget.isHideBag ? 235 / 2.0 : 0), point.dy + (widget.isHideBag ? 235 / 2.0 : 0));
+      var beginCenter = Offset(point.dx + ((widget.isHideBag ?? false) ? 235 / 2.0 : 0), point.dy + ((widget.isHideBag ?? false) ? 235 / 2.0 : 0));
       var targetCenter = Offset(MediaQuery.of(context).size.width - 14 - 9 - 34 / 2, MediaQueryData.fromWindow(window).padding.top + 18 + 37 / 2);
 
       debugPrint('target: $targetCenter');
@@ -144,9 +144,9 @@ class __RewardLightAnimState extends State<_RewardLightAnim> with SingleTickerPr
         if (_sequenceAnimation == null) return SizedBox.shrink();
 
         return Transform.translate(
-          offset: _sequenceAnimation['offset'].value,
+          offset: _sequenceAnimation!['offset'].value,
           child: Transform.scale(
-            scale: _sequenceAnimation['scale'].value,
+            scale: _sequenceAnimation!['scale'].value,
             child: child,
           ),
         );

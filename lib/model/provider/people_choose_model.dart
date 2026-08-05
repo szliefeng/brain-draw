@@ -12,18 +12,18 @@ class PeopleItemController {
 }
 
 class PeopleChooseModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  PeopleChooseLogic logic;
+late   PeopleChooseLogic logic;
 
-  DetectiveModel detectiveModel;
+late   DetectiveModel detectiveModel;
 
-  List<PeopleSvgPath> peopleList;
+late   List<PeopleSvgPath> peopleList;
 
   //正确答案
-  int answerIndex;
+late   int answerIndex;
 
-  int chooseIndex;
+late   int chooseIndex;
 
   Map<int, PeopleItemController> itemControllerMap = {};
 
@@ -49,9 +49,9 @@ class PeopleChooseModel with ChangeNotifier {
 
   void updateItemControllerMap(Object key, PeopleItemController controller) {
     if (itemControllerMap.containsKey(key)) {
-      itemControllerMap[key] = controller;
+      itemControllerMap[key!] = controller;
     } else {
-      itemControllerMap.putIfAbsent(key, () => controller);
+      itemControllerMap.putIfAbsent(key!, () => controller);
     }
   }
 

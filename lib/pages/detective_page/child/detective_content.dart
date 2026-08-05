@@ -5,7 +5,7 @@ import 'package:bestBrain/pages/detective_page/child/people_arrest.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:bestBrain/widgets/tmp_safe_bottom.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:bestBrain/utils/device_util.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
 
@@ -19,9 +19,9 @@ class DetectiveContent extends StatefulWidget {
 }
 
 class _DetectiveContentState extends State<DetectiveContent> with TickerProviderStateMixin {
-  AnimationController _moveDownController;
-  AnimationController _moveOutController;
-  AnimationController _moveInController;
+late   AnimationController _moveDownController;
+late   AnimationController _moveOutController;
+late   AnimationController _moveInController;
 
   @override
   void initState() {

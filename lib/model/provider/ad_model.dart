@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ad_manager_plugin/model/bean/ad_detail_local.dart';
 
 class AdModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  AdLogic logic;
+late   AdLogic logic;
 
-  AdDetailLocal homeAdDetail;
+late   AdDetailLocal homeAdDetail;
 
   AdModel() {
     logic = AdLogic(this);

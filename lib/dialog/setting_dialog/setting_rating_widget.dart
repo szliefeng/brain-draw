@@ -5,8 +5,8 @@ import 'package:bestBrain/utils/adjust_helper.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:flutter/material.dart';
-import 'package:launch_review/launch_review.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:in_app_review/in_app_review.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SettingRatingWidget extends StatelessWidget {
   @override
@@ -17,7 +17,10 @@ class SettingRatingWidget extends StatelessWidget {
       onTap: () async {
         umengEvent(name: "setting_rating");
         FeedbackUtil.click();
-        LaunchReview.launch(androidAppId: "com.game.brain.draw", iOSAppId: "1519040487");
+        final InAppReview inAppReview = InAppReview.instance;
+        if (await inAppReview.isAvailable()) {
+          await inAppReview.openStoreListing(appStoreId: "1519040487");
+        }
         if (!await AdjustHelper.onlyOnceSp(AdjustHelper.rating_statistical)) {
           AdjustHelper.adjustTrackEvent(AdjustHelper.rating_statistical);
           AdjustHelper.setOnlyOnceSp(AdjustHelper.rating_statistical);

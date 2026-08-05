@@ -4,7 +4,7 @@ import 'package:bestBrain/model/provider/jail_model.dart';
 import 'package:bestBrain/widgets/svg_people_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class JailPeople extends StatelessWidget {
   @override

@@ -2,19 +2,19 @@ import 'package:bestBrain/model/logic/random_translate_logic.dart';
 import 'package:flutter/material.dart';
 
 class RandomTranslateModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  RandomTranslateLogic logic;
+late   RandomTranslateLogic logic;
 
-  AnimationController animController;
+late   AnimationController animController;
 
-  Animation<Offset> offsetAnimation;
+late   Animation<Offset> offsetAnimation;
 
   RandomTranslateModel() {
     logic = RandomTranslateLogic(this);
   }
 
-  void setContext(BuildContext context, {AnimationController controller}) async {
+  void setContext(BuildContext context, {AnimationController? controller}) async {
     if (this.context == null) {
       this.context = context;
       this.animController = controller;

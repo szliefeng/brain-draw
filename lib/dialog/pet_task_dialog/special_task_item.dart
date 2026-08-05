@@ -12,14 +12,14 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SpecialTaskItem extends StatefulWidget {
   const SpecialTaskItem({this.bean, this.db});
 
-  final PetTaskBean bean;
+  final PetTaskBean? bean;
 
-  final PetTaskDbProvider db;
+  final PetTaskDbProvider? db;
 
   @override
   _SpecialTaskItemState createState() => _SpecialTaskItemState();
@@ -31,8 +31,8 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
   @override
   void initState() {
     super.initState();
-    if (widget.db.status == 1) {
-      final endTime = int.tryParse(widget.db.time) + int.tryParse(widget.db.intervalTime);
+    if (widget.db!.status == 1) {
+      final endTime = int.tryParse(widget.db!.time)! + int.tryParse(widget.db!.intervalTime)!;
       final now = DateTime.now().millisecondsSinceEpoch;
       final difference = endTime - now;
       if (difference <= 0) {
@@ -41,7 +41,7 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
     }
   }
 
-  Timer _timer;
+late   Timer _timer;
 
   @override
   void dispose() {
@@ -55,7 +55,7 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
     final model = Provider.of<PetTaskModel>(context, listen: false);
 
     final title = Text(
-      widget.bean.taskTitle,
+      widget.bean!.taskTitle!,
       style: TextStyle(color: Colors.black, fontSize: 13.sp, fontWeight: FontWeight.bold),
     );
 
@@ -64,21 +64,21 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
         Image.asset(R.assetsImagesStoreLightBulb, width: 24.w, height: 24.w),
         SizedBox(width: 3.w),
         Text(
-          '+${widget.bean.rewardLight}',
+          '+${widget.bean!.rewardLight}',
           style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20.sp, color: Colors.black),
         ),
         SizedBox(width: 10.w),
         Image.asset(R.assetsImagesIcGameCoin, width: 20.w, height: 20.w),
         SizedBox(width: 3.w),
         Text(
-          '+${widget.bean.rewardCoin}',
+          '+${widget.bean!.rewardCoin}',
           style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20.sp, color: Colors.black),
         )
       ],
     );
 
     var child;
-    if (widget.db.status == 0) {
+    if (widget.db!.status == 0) {
       child = Stack(
         children: [
           Container(
@@ -87,7 +87,7 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
             child: Row(
               children: [
                 SizedBox(width: 13.w),
-                Image.asset(widget.bean.taskImage, width: 53.w, height: 53.w),
+                Image.asset(widget.bean!.taskImage!, width: 53.w, height: 53.w),
                 SizedBox(width: 10.w),
                 Column(
                   mainAxisSize: MainAxisSize.min,
@@ -115,7 +115,7 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
                 onTap: () async {
                   bool isReward = await showRewarded(context, '开始宠物特别任务');
                   if (isReward) {
-                    model.startTask(widget.db, defaultIntervalTime: widget.bean.time.inMilliseconds);
+                    model.startTask(widget.db!, defaultIntervalTime: widget.bean!.time!.inMilliseconds);
                   }
                 },
               )),
@@ -130,7 +130,7 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
             child: Row(
               children: [
                 SizedBox(width: 13.w),
-                Image.asset(widget.bean.taskImage, width: 53.w, height: 53.w),
+                Image.asset(widget.bean!.taskImage!, width: 53.w, height: 53.w),
                 SizedBox(width: 10.w),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -175,9 +175,9 @@ class _SpecialTaskItemState extends State<SpecialTaskItem> {
                     if (_onEnd) {
                       Navigator.of(context).pop();
                       showPetTaskDoubleReceiveDialog(context,
-                          light: widget.bean.rewardLight,
-                          coin: widget.bean.rewardCoin,
-                          taskName: widget.bean.taskName,
+                          light: widget.bean!.rewardLight,
+                          coin: widget.bean!.rewardCoin,
+                          taskName: widget.bean!.taskName,
                           db: widget.db);
                     }
                   },

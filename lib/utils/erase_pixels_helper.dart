@@ -19,7 +19,7 @@ class ErasePixelsHelper {
     return _instance;
   }
 
-  SendPort _sendPort;
+late   SendPort _sendPort;
 
   int _id = 0;
 
@@ -73,7 +73,7 @@ class ErasePixelsHelper {
         final uint8list = byteData.buffer.asUint8List();
         var decodePng = img.decodePng(uint8list);
 
-        var resize = img.copyResize(decodePng, width: width.toInt(), height: height.toInt());
+        var resize = img.copyResize(decodePng!, width: width.toInt(), height: height.toInt());
         var pixes = await ImageUtils.getPixes(resize);
 
         sendPort.send([1, pixes, id]);

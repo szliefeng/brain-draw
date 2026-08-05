@@ -13,10 +13,10 @@ import 'erase_item/erase_image_painter_anim_suitcase_zipper.dart';
 
 class EraseItemPaint extends StatelessWidget {
   /// 只有是正确擦的图层 才挂上这个提示的动效
-  final Animation tipAnimation;
+  final Animation? tipAnimation;
   final EraseItem eraseItem;
 
-  EraseItemPaint({this.tipAnimation, @required this.eraseItem});
+  EraseItemPaint({this.tipAnimation, required this.eraseItem});
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +49,7 @@ class EraseItemPaint extends StatelessWidget {
     }
 
     return ChangeNotifierProvider(
-      create: (_) => EraseItemModel(tipAnimation, eraseItem),
+      create: (_) => EraseItemModel(tipAnimation!, eraseItem),
       child: child,
     );
   }

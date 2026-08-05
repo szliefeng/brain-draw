@@ -1,4 +1,4 @@
-import 'package:assets_audio_player/assets_audio_player.dart';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 import 'package:soundpool/soundpool.dart';
 
@@ -24,17 +24,17 @@ class SoundPlayer {
 
   static const String folderName = 'assets/music/';
 
-  AssetsAudioPlayer _assetsAudioPlayer;
+  AudioPlayer? _audioPlayer;
 
-  Soundpool _soundPool;
+late   Soundpool _soundPool;
 
-  Map<String, int> _soundMap;
+late   Map<String, int> _soundMap;
   Map<String, int> _soundMapCache = {};
 
   bool _isInit = false;
 
-  bool _musicSt;
-  bool _soundSt;
+late   bool _musicSt;
+late   bool _soundSt;
 
   //部分页面不播放背景音乐
   bool _stopMusic = false;
@@ -53,8 +53,9 @@ class SoundPlayer {
   }
 
   void _initMusic() {
-    _assetsAudioPlayer = AssetsAudioPlayer()
-      ..open(Audio(folderName + bg), loopMode: LoopMode.single);
+    _audioPlayer = AudioPlayer()
+      ..setReleaseMode(ReleaseMode.loop)
+      ..setSource(AssetSource('music/' + bg));
   }
 
   void startMusic() {
@@ -62,19 +63,19 @@ class SoundPlayer {
 
     if (_stopMusic) return;
 
-    if (_assetsAudioPlayer == null) _initMusic();
+    if (_audioPlayer == null) _initMusic();
 
-    if (_assetsAudioPlayer.isPlaying.value) return;
+    if (_audioPlayer!.state == PlayerState.playing) return;
 
-    _assetsAudioPlayer.play();
+    _audioPlayer!.resume();
   }
 
   void pauseMusic() {
-    if (_assetsAudioPlayer == null) return;
+    if (_audioPlayer == null) return;
 
-    if (!_assetsAudioPlayer.isPlaying.value) return;
+    if (_audioPlayer!.state != PlayerState.playing) return;
 
-    _assetsAudioPlayer.pause();
+    _audioPlayer!.pause();
   }
 
   Future _initSoundPool() async {
@@ -115,7 +116,7 @@ class SoundPlayer {
     if (!_soundSt) return;
 
     if (_soundMapCache.containsKey(name)) {
-      _soundPool.resume(_soundMapCache[name]);
+      _soundPool.resume(_soundMapCache[name]!);
     }
   }
 
@@ -123,7 +124,7 @@ class SoundPlayer {
     if (!_isInit) return;
 
     if (_soundMapCache.containsKey(name)) {
-      _soundPool.pause(_soundMapCache[name]);
+      _soundPool.pause(_soundMapCache[name]!);
     }
   }
 
@@ -131,7 +132,7 @@ class SoundPlayer {
     if (!_isInit) return;
 
     if (_soundMapCache.containsKey(name)) {
-      _soundPool.stop(_soundMapCache[name]);
+      _soundPool.stop(_soundMapCache[name]!);
       _soundMapCache.remove(name);
     }
   }
@@ -162,8 +163,8 @@ class SoundPlayer {
   }
 
   void dispose() {
-    _assetsAudioPlayer?.stop();
-    _assetsAudioPlayer?.dispose();
+    _audioPlayer?.stop();
+    _audioPlayer?.dispose();
     _soundPool?.dispose();
   }
 }

@@ -10,7 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:share/share.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:image/image.dart' as img;
 
 class ImageUtils {
@@ -137,34 +137,34 @@ class ImageUtils {
     return await recorder.endRecording().toImage(dstWidth.toInt(), dstHeight.toInt());
   }
 
-  static Future<ui.Image> rotatedImage({ui.Image image, double angle})async {
+  static Future<ui.Image> rotatedImage({ui.Image? image, double? angle})async {
     var pictureRecorder = ui.PictureRecorder();
     Canvas canvas = Canvas(pictureRecorder);
 
-    final double r = sqrt(image.width * image.width + image.height * image.height) / 2;
-    final alpha = atan(image.height / image.width);
-    final beta = alpha + angle;
+    final double r = sqrt(image!.width * image!.width + image!.height * image!.height) / 2;
+    final alpha = atan(image!.height / image!.width);
+    final beta = alpha + angle!;
     final shiftY = r * sin(beta);
     final shiftX = r * cos(beta);
-    final translateX = image.width / 2 - shiftX;
-    final translateY = image.height / 2 - shiftY;
+    final translateX = image!.width / 2 - shiftX;
+    final translateY = image!.height / 2 - shiftY;
     canvas.translate(translateX, translateY);
-    canvas.rotate(angle);
+    canvas.rotate(angle!);
     canvas.drawImage(image, Offset.zero, Paint());
 
-    return await pictureRecorder.endRecording().toImage(image.width, image.height);
+    return await pictureRecorder.endRecording().toImage(image!.width, image!.height);
   }
 
   static Future shareImage(BuildContext context,GlobalKey repaintKey) async {
     showLoadingDialog(context);
-    RenderRepaintBoundary boundary = repaintKey.currentContext.findRenderObject();
+    RenderRepaintBoundary boundary = repaintKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
     var image = await boundary.toImage(pixelRatio: ui.window.devicePixelRatio);
 
     var byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     final tempDir = await getTemporaryDirectory();
     final file = await new File('${tempDir.path}/brain_draw_level.png').create();
-    await file.writeAsBytes(byteData.buffer.asUint8List());
-    await Share.shareFiles([file.path],text: "share image");
+    await file.writeAsBytes(byteData!.buffer.asUint8List());
+    await Share.shareXFiles([XFile(file.path)], text: "share image");
     Navigator.of(context).pop();
   }
 
@@ -174,7 +174,7 @@ class ImageUtils {
   }
 
   ///获取像素值
-  static Future<List<List<int>>> getPixes(img.Image image, {ui.Rect rect}) async {
+  static Future<List<List<int>>> getPixes(img.Image image, {ui.Rect? rect}) async {
     var pixels = <List<int>>[];
     final int left = rect?.left?.toInt() ?? 0;
     final int width = rect?.width?.toInt() ?? image.width;
@@ -184,7 +184,7 @@ class ImageUtils {
     for (var i = top; i < top + height; i++) {
       var row = <int>[];
       for (var j = left; j < left + width; j++) {
-        row.add(image.getPixel(j, i));
+        row.add(image.getPixel(j, i)!);
       }
       pixels.add(row);
     }

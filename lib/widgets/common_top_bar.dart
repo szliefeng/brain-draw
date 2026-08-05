@@ -1,10 +1,10 @@
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_top.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StoreTopBar extends StatelessWidget {
-  final VoidCallback onBack;
+  final VoidCallback? onBack;
   final bool showBack;
 
   StoreTopBar({this.onBack, this.showBack = true});
@@ -36,7 +36,7 @@ class StoreTopBar extends StatelessWidget {
 }
 
 class CommonTopBar extends StatelessWidget {
-  final VoidCallback onBack;
+  final VoidCallback? onBack;
   final bool enable;
   final bool showBack;
 

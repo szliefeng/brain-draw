@@ -14,14 +14,14 @@ import 'package:provider/provider.dart';
 import 'admob_model.dart';
 
 class RemoteConfigModel extends ChangeNotifier {
-  RemoteConfig _remoteConfig;
+late   FirebaseRemoteConfig _remoteConfig;
 
-  RemoteConfig get remoteConfig => _remoteConfig;
+  FirebaseRemoteConfig get remoteConfig => _remoteConfig;
 
   ///表示是否显示该广告标签
   bool isShowLabel = false;
 
-  int _rewardCount;
+late   int _rewardCount;
 
   int get rewardCount => _rewardCount;
 
@@ -60,11 +60,11 @@ class RemoteConfigModel extends ChangeNotifier {
 
   List<String> get timingLevelList => _remoteConfig.getString("timing_level_list").trim().split(",");
 
-  List<BaseGameBean> _levelList;
+late   List<BaseGameBean> _levelList;
 
   List<BaseGameBean> get levelList => _levelList;
 
-  Timer _timer;
+late   Timer _timer;
 
   Random _random = Random();
 
@@ -74,7 +74,7 @@ class RemoteConfigModel extends ChangeNotifier {
       return null;
     }
 
-    _remoteConfig = RemoteConfig.instance;
+    _remoteConfig = FirebaseRemoteConfig.instance;
 
     _remoteConfig.setConfigSettings(RemoteConfigSettings(fetchTimeout: Duration(seconds: 1), minimumFetchInterval: Duration(minutes: 1)));
     _remoteConfig.setDefaults(<String, dynamic>{
@@ -155,7 +155,7 @@ class RemoteConfigModel extends ChangeNotifier {
       var origin = gameNormalList.toList();
 
       for (var tag in list) {
-        var first = origin.firstWhere((element) => element.umentTag == tag, orElse: () => null);
+        BaseGameBean? first; for (final e in origin) { if (e.umentTag == tag) { first = e; break; } }
         if (first != null) {
           _levelList.add(first);
           origin.remove(first);

@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TaskButton extends StatelessWidget {
   const TaskButton({this.width, this.height, this.markTag, this.offset = Offset.zero, this.text, this.bg, this.onTap});
 
-  final double width;
-  final double height;
-  final Widget markTag;
+  final double? width;
+  final double? height;
+  final Widget? markTag;
   final Offset offset;
-  final String text;
-  final Color bg;
-  final VoidCallback onTap;
+  final String? text;
+  final Color? bg;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class TaskButton extends StatelessWidget {
             Align(
               alignment: Alignment.center,
               child: Text(
-                text,
+                text!,
                 style: TextStyle(color: Colors.black, fontSize: 14.sp, fontWeight: FontWeight.w900),
               ),
             ),

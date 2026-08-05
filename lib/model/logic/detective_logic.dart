@@ -15,21 +15,21 @@ import 'package:flutter/cupertino.dart';
 class DetectiveLogic {
   DetectiveModel _model;
 
-  Timer _tipTimer;
-  Timer _reChooseTimer;
-  Timer _completeTimer;
-  Timer _noThanksTimer;
+late   Timer? _tipTimer;
+late   Timer? _reChooseTimer;
+late   Timer? _completeTimer;
+late   Timer _noThanksTimer;
 
   bool _isComplete = false;
 
   DetectiveLogic(this._model);
 
   void startEvent(){
-    BuriedPointUtils.instance.gtStartPlay(detectiveMode, 1, _model.level);
+    BuriedPointUtils.instance.gtStartPlay(detectiveMode, 1, _model.level!);
   }
 
   Future getGameDetectiveBean() async {
-    _model.gameDetectiveBean = gameDetectiveList[_model.level % gameDetectiveList.length];
+    _model.gameDetectiveBean = gameDetectiveList[_model.level! % gameDetectiveList.length];
 
     _model.peopleChooseModel.logic.init(_model.gameDetectiveBean.peopleSvgPathList, _model.gameDetectiveBean.answerIndex);
 
@@ -45,9 +45,9 @@ class DetectiveLogic {
     if (_isComplete) return;
     FeedbackUtil.click();
 
-    showGameSettingDialog(_model.context, exitGameCall: (){
-      BuriedPointUtils.instance.gtEndPlay("失败", detectiveMode, 1, _model.level);
-      PageConfig.instance.popToHomeDetective(_model.context);
+    showGameSettingDialog(_model.context!, exitGameCall: (){
+      BuriedPointUtils.instance.gtEndPlay("失败", detectiveMode, 1, _model.level!);
+      PageConfig.instance.popToHomeDetective(_model.context!);
     });
   }
 
@@ -61,7 +61,7 @@ class DetectiveLogic {
   }
 
   void onChoosePeople() {
-    _delayChangeTipText(S.of(_model.context).who_did_it, const Duration(milliseconds: 800));
+    _delayChangeTipText(S.of(_model.context!).who_did_it, const Duration(milliseconds: 800));
 
     _model.detectiveAnimModel.logic.startMoveDownAnim();
   }
@@ -76,7 +76,7 @@ class DetectiveLogic {
 
     //过关
     if (status) {
-      BuriedPointUtils.instance.gtEndPlay("完成", detectiveMode, 1, _model.level + 1);
+      BuriedPointUtils.instance.gtEndPlay("完成", detectiveMode, 1, _model.level! + 1);
     }
 
     _completeTimer?.cancel();
@@ -89,16 +89,16 @@ class DetectiveLogic {
   void onTryAgain(AnimationController controller) async {
     FeedbackUtil.click();
 
-    var result = await showRewarded(_model.context, '大侦探再试一次', gameMode: detectiveMode);
+    var result = await showRewarded(_model.context!, '大侦探再试一次', gameMode: detectiveMode);
     if (result) {
-      umengEvent(name: 'detective_try_again', map: {'level': '${_model.level + 1}'});
+      umengEvent(name: 'detective_try_again', map: {'level': '${_model.level! + 1}'});
       _onReChoose(controller);
     }
   }
 
   //重新挑人
   void _onReChoose(AnimationController controller) async {
-    _delayChangeTipText(S.of(_model.context).who_did_it, const Duration(milliseconds: 800));
+    _delayChangeTipText(S.of(_model.context!).who_did_it, const Duration(milliseconds: 800));
 
     _reverseAnimController(controller).then((value) {
       _model.completeStatus = CompleteStatus.NONE;
@@ -115,7 +115,7 @@ class DetectiveLogic {
 
   //重新开始画特征
   void onRestart(AnimationController controller) async {
-    umengEvent(name: 'detective_restart', map: {'level': '${_model.level + 1}'});
+    umengEvent(name: 'detective_restart', map: {'level': '${_model.level! + 1}'});
 
     FeedbackUtil.click();
 

@@ -16,9 +16,9 @@ import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 class HomeSceneLogic {
   HomeSceneModel _model;
 
-  List<Scene> _sceneList;
+late   List<Scene> _sceneList;
 
-  int _level;
+late   int _level;
 
   HomeSceneLogic(this._model);
 
@@ -73,13 +73,13 @@ class HomeSceneLogic {
     _model.upgradeScene = _sceneList[_level + 1];
   }
 
-  Future<bool> onUpgrade() async {
+  Future<bool>? onUpgrade() async {
     if (_model.isMax) return null;
 
     if (_model.playerModel.logic.useCoin(_model.upgradeScene.coin, method: '宠物场景升级')) {
       var sp = await SpUtil.instance;
       var customsPass = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
-      var scene = Provider.of<PetModel>(_model.context, listen: false).logic.level2SceneLevel(customsPass);
+      var scene = Provider.of<PetModel>(_model.context!, listen: false).logic.level2SceneLevel(customsPass);
       //升级成功
       _level++;
       getScene();
@@ -88,7 +88,7 @@ class HomeSceneLogic {
 
       debugPrint('xsw level: $_level  scene: $scene');
       if (_level == scene) {
-        Provider.of<HomePetModel>(_model.context, listen: false).logic.showPetComeBack();
+        Provider.of<HomePetModel>(_model.context!, listen: false).logic.showPetComeBack();
       }
       _saveLevel();
       return true;
@@ -117,15 +117,15 @@ class HomeSceneLogic {
     var sp = await SpUtil.instance;
     var homeTutorial = sp.getBool(SharedPreferencesKeys.homeSceneTutorial) ?? false;
     if (homeTutorial) {
-      Provider.of<HomePetModel>(_model.context, listen: false).logic.showSceneTutorialSpeak();
+      Provider.of<HomePetModel>(_model.context!, listen: false).logic.showSceneTutorialSpeak();
       return;
     }
 
-    Provider.of<AdMobModel>(_model.context, listen: false).logic.updateAllowBannerStatus(false);
+    Provider.of<AdMobModel>(_model.context!, listen: false).logic.updateAllowBannerStatus(false);
 
     umengEvent(name: 'show_scene_tutorial');
 
-    TutorialCoachMark(_model.context, opacityShadow: 0.76, paddingFocus: 0, targets: [
+    TutorialCoachMark(_model.context!, opacityShadow: 0.76, paddingFocus: 0, targets: [
       TargetFocus(
         keyTarget: HomeSceneModel.upgradeKey,
         fullScreenTap: true,
@@ -135,12 +135,12 @@ class HomeSceneLogic {
         ],
       ),
     ], clickTarget: (target) {
-      Provider.of<HomePetModel>(_model.context, listen: false).logic.onSceneUpgrade();
+      Provider.of<HomePetModel>(_model.context!, listen: false).logic.onSceneUpgrade();
     }, finish: () async {
       umengEvent(name: 'home_scene_tutorial_complete');
       sp.putBool(SharedPreferencesKeys.homeSceneTutorial, true);
-      Provider.of<HomePetModel>(_model.context, listen: false).logic.showSceneTutorialSpeak();
-      Provider.of<AdMobModel>(_model.context, listen: false).logic.updateAllowBannerStatus(true);
+      Provider.of<HomePetModel>(_model.context!, listen: false).logic.showSceneTutorialSpeak();
+      Provider.of<AdMobModel>(_model.context!, listen: false).logic.updateAllowBannerStatus(true);
     })
       ..show();
   }

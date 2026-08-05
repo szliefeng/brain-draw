@@ -24,13 +24,13 @@ class RandomLevelList {
 
   List<OrderListDbProvider> _afterList = [];
 
-  OrderListDbProvider _db;
+late   OrderListDbProvider _db;
 
-  Random _random;
+late   Random _random;
 
   int get level => _preList.length;
 
-  RemoteConfigModel _remoteConfigModel;
+late   RemoteConfigModel _remoteConfigModel;
 
   ///第一次进入，此时需要判断是否是已经玩过的人，如果是，则需要记录当前的关卡顺序，若不是，则置为空集合
   Future firstInit(RemoteConfigModel model) async {
@@ -76,7 +76,7 @@ class RandomLevelList {
   }
 
   ///添加一条顺序到记录中
-  Future addRecord(bool isPass, bool isNewLevel, {int level}) async {
+  Future addRecord(bool isPass, bool isNewLevel, {int? level}) async {
     if (!isNewLevel) return;
 
     if (isPass) {
@@ -89,11 +89,11 @@ class RandomLevelList {
       //先删除随机的关卡作为新的关卡，然后将替换下来的重新加进列表，优先级+2
       var nextInt = _random.nextInt(_afterList.length);
       var provider = _afterList.removeAt(nextInt);
-      var last = _preList[level];
+      var last = _preList[level!];
       await _db.addOrder(last, order: 2);
       var queryOrder = await _db.queryOrder(last);
       _afterList.add(queryOrder);
-      _preList[level] = provider.umentTag;
+      _preList[level!] = provider.umentTag;
       _sort();
     }
     _saveOrderList();

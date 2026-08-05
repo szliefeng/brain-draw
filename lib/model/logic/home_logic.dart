@@ -25,7 +25,7 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/open_scroll_tutorial/open_scroll_tutorial.dart';
 import 'package:bestBrain/widgets/transition_anim.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:tutorial_coach_mark/animated_focus_light.dart';
 import 'package:tutorial_coach_mark/target_position.dart';
@@ -35,9 +35,9 @@ import 'package:tutorial_coach_mark/tutorial_coach_mark_widget.dart';
 class HomeLogic {
   HomeModel _model;
 
-  StreamSubscription _streamSubscription;
+late   StreamSubscription? _streamSubscription;
 
-  Timer _tabTipTimer;
+late   Timer _tabTipTimer;
 
   HomeLogic(this._model);
 
@@ -122,9 +122,9 @@ class HomeLogic {
   Future<bool> showSpring() async{
     var spUtil = await SpUtil.instance;
     var isShow = spUtil.getBool(SharedPreferencesKeys.isShowSpring) ?? false;
-    if(!isShow && Provider.of<RemoteConfigModel>(_model.context, listen: false).showSpringEntrance) {
+    if(!isShow && Provider.of<RemoteConfigModel>(_model.context!, listen: false).showSpringEntrance) {
       umengEvent(name: 'home_show_spring_guide');
-      await showChristmasGuideDialog(_model.context);
+      await showChristmasGuideDialog(_model.context!);
       spUtil.putBool(SharedPreferencesKeys.isShowSpring, true);
       return true;
     }
@@ -149,28 +149,28 @@ class HomeLogic {
     FeedbackUtil.click();
 
     // await showInterstitial(_model.context, '内容_首页打开设置');
-    showSettingDialog(_model.context);
+    showSettingDialog(_model.context!);
   }
 
   void onPen() {
     umengEvent(name: "click_pen_list");
     FeedbackUtil.click();
 
-    PageConfig.instance.startBrushListPage(_model.context);
+    PageConfig.instance.startBrushListPage(_model.context!);
   }
 
   void onSignIn() {
     umengEvent(name: "home_click_sign_in");
     FeedbackUtil.click();
 
-    PageConfig.instance.startSignInPage(_model.context);
+    PageConfig.instance.startSignInPage(_model.context!);
   }
 
   void onPetTask() {
     umengEvent(name: "home_click_pet_task");
     FeedbackUtil.click();
 
-    showPetFamilyTaskDialog(_model.context);
+    showPetFamilyTaskDialog(_model.context!);
   }
 
   void onStore() {
@@ -178,7 +178,7 @@ class HomeLogic {
     FeedbackUtil.click();
 
     _model.globalModel.isGameToStore = false;
-    PageConfig.instance.startStorePage(_model.context);
+    PageConfig.instance.startStorePage(_model.context!);
   }
 
   void onEnterPetEdit() {
@@ -210,7 +210,7 @@ class HomeLogic {
   void onContinue() {
     FeedbackUtil.click();
 
-    PageConfig.instance.startNormalGamePage(_model.context);
+    PageConfig.instance.startNormalGamePage(_model.context!);
 
     _model.isShowPetContinue = false;
   }
@@ -253,7 +253,7 @@ class HomeLogic {
 
     _model.adMobModel.logic.updateAllowBannerStatus(false);
 
-    TutorialCoachMark(_model.context, opacityShadow: 0.76, paddingFocus: 0, targets: [
+    TutorialCoachMark(_model.context!, opacityShadow: 0.76, paddingFocus: 0, targets: [
       TargetFocus(
         keyTarget: _model.petTabKey,
         fullScreenTap: true,
@@ -288,7 +288,7 @@ class HomeLogic {
         BuriedPointUtils.instance.gtGuide(2, "可以玩二种不同的游戏");
       }
       if (target.identify == 3) {
-        PageConfig.instance.startNormalGamePage(_model.context);
+        PageConfig.instance.startNormalGamePage(_model.context!);
         BuriedPointUtils.instance.gtGuide(3, "现在就加入游戏吧！");
       }
     }, finish: () async {

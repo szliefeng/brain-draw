@@ -2,7 +2,7 @@ import 'package:bestBrain/model/provider/home_pet_model.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_play_btn.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/scene_upgrade.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 

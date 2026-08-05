@@ -5,7 +5,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tip_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SceneUpgradeTip extends StatelessWidget {
   @override
@@ -67,15 +67,15 @@ class _SceneUpgradeTip extends StatelessWidget {
 class _NoTip extends StatelessWidget {
   const _NoTip({this.tip, this.child});
 
-  final String tip;
+  final String? tip;
 
-  final Widget child;
+  final Widget? child;
 
   @override
   Widget build(BuildContext context) {
     final widget = child ??
         Text(
-          tip,
+          tip!,
           style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold),
           textAlign: TextAlign.center,
         );

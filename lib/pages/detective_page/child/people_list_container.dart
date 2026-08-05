@@ -5,7 +5,7 @@ import 'package:bestBrain/pages/detective_page/child/people_item.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PeopleListContainer extends StatelessWidget {
   @override

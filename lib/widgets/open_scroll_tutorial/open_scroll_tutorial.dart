@@ -9,10 +9,10 @@ import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'child/scroll_content.dart';
 
 class OpenScrollTutorial extends StatefulWidget {
-  final GlobalKey targetKey;
-  final VoidCallback onNext;
-  final String title;
-  final GameProfileBean gameProfileBean;
+  final GlobalKey? targetKey;
+  final VoidCallback? onNext;
+  final String? title;
+  final GameProfileBean? gameProfileBean;
 
   OpenScrollTutorial({this.targetKey, this.onNext, this.title, this.gameProfileBean});
 
@@ -21,15 +21,15 @@ class OpenScrollTutorial extends StatefulWidget {
 }
 
 class _OpenScrollTutorialState extends State<OpenScrollTutorial> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
+late   AnimationController _controller;
+late   SequenceAnimation _sequenceAnimation;
   GlobalKey _scrollKey = GlobalKey();
-  Animation _offsetAnim;
-  Animation _openAnim;
-  Animation _allOpacityAnim;
-  Animation _allScaleAnim;
-  Animation _lockOpacityAnim;
-  Timer _timer;
+late   Animation _offsetAnim;
+late   Animation _openAnim;
+late   Animation _allOpacityAnim;
+late   Animation _allScaleAnim;
+late   Animation _lockOpacityAnim;
+late   Timer _timer;
 
   @override
   void initState() {
@@ -67,8 +67,8 @@ class _OpenScrollTutorialState extends State<OpenScrollTutorial> with SingleTick
       //展开之后停一会
       time += 200;
 
-      RenderBox renderBox = widget.targetKey.currentContext.findRenderObject();
-      RenderBox scrollRenderBox = _scrollKey.currentContext.findRenderObject();
+      RenderBox renderBox = widget.targetKey!.currentContext!.findRenderObject() as RenderBox;
+      RenderBox scrollRenderBox = _scrollKey.currentContext!.findRenderObject() as RenderBox;
       var center = renderBox.size.center(Offset.zero);
       var endOffset = renderBox.localToGlobal(Offset.zero) + center - scrollRenderBox.localToGlobal(Offset.zero);
 

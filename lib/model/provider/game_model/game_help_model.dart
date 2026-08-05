@@ -16,7 +16,7 @@ class GameHelpModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Timer _drawTipTimer;
+late   Timer _drawTipTimer;
 
   void showDrawTip(DrawTipStatus tipStatus) {
     _drawTipTimer?.cancel();
@@ -31,16 +31,16 @@ class GameHelpModel extends ChangeNotifier {
   }
 
   ///5s无操作
-  Timer _noOperationTimer;
+late   Timer _noOperationTimer;
 
   bool _isNoOperation = false;
 
   bool get isNoOperation => _isNoOperation;
 
-  void noOperationShake({VoidCallback onNext}) {
+  void noOperationShake({VoidCallback? onNext}) {
     ///5秒无操作
     _noOperationTimer = Timer(Duration(seconds: noOperationShakeTime), () {
-      onNext();
+      onNext!();
       _isNoOperation = true;
       notifyListeners();
     });
@@ -74,7 +74,7 @@ class GameHelpModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void hideNeedGuess({VoidCallback onHide}) {
+  void hideNeedGuess({VoidCallback? onHide}) {
     _isShowNeedGuess = false;
     onHide?.call();
     notifyListeners();
@@ -96,7 +96,7 @@ class GameHelpModel extends ChangeNotifier {
   }
 
   ///超过多少人
-  String _moreThanLabel;
+late   String _moreThanLabel;
 
   String get moreThanLabel => _moreThanLabel;
 
@@ -104,7 +104,7 @@ class GameHelpModel extends ChangeNotifier {
 
   bool get showMoreThan => _showMoreThan;
 
-  Timer _moreThanTimer;
+late   Timer _moreThanTimer;
 
   ///显示超过多少比例的标签
   Future<bool> showMoreThanLabel(int customsPass) async {

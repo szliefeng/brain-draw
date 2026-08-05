@@ -10,7 +10,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class HomeBottomTab extends StatelessWidget {
@@ -149,21 +149,21 @@ class _TabDetective extends StatelessWidget {
 class _TabLockStatus extends StatelessWidget {
   final String lockKey;
   final Widget child;
-  final VoidCallback onLockTap;
+  final VoidCallback? onLockTap;
 
-  _TabLockStatus({@required this.lockKey, @required this.child, this.onLockTap});
+  _TabLockStatus({required this.lockKey, required this.child, this.onLockTap});
 
   @override
   Widget build(BuildContext context) {
     return Selector<LockModeModel, bool>(
       builder: (_, status, __) => status ? child : _TabLock(onTap: onLockTap),
-      selector: (_, model) => model.lockModeMap[lockKey].status,
+      selector: (_, model) => model.lockModeMap[lockKey]!.status,
     );
   }
 }
 
 class _TabLock extends StatelessWidget {
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   _TabLock({this.onTap});
 
@@ -183,9 +183,9 @@ class _TabLock extends StatelessWidget {
 }
 
 class _TabItem extends StatelessWidget {
-  final String image;
-  final String text;
-  final int page;
+  final String? image;
+  final String? text;
+  final int? page;
   final bool enable;
 
   _TabItem({this.image, this.text, this.page, this.enable = true});
@@ -195,12 +195,12 @@ class _TabItem extends StatelessWidget {
     return InkWell(
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
-      onTap: !enable ? null : () => Provider.of<HomeModel>(context, listen: false).logic.onChangePage(page, click: true),
+      onTap: !enable ? null : () => Provider.of<HomeModel>(context, listen: false).logic.onChangePage(page!, click: true),
       child: Container(
         width: 72.w,
         height: 69.w,
         decoration: BoxDecoration(
-          image: DecorationImage(image: AssetImage(image)),
+          image: DecorationImage(image: AssetImage(image!)),
         ),
         alignment: Alignment.bottomCenter,
         child: Container(
@@ -210,7 +210,7 @@ class _TabItem extends StatelessWidget {
             maxHeight: 40.w,
             maxWidth: 100.w,
             child: Text(
-              text,
+              text!,
               style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold),
               maxLines: 1,
             ),

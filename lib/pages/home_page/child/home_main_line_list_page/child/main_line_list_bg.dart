@@ -2,7 +2,7 @@ import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 
 class MainLineListBg extends StatelessWidget {
-  final Widget child;
+  final Widget? child;
 
   MainLineListBg({this.child});
 

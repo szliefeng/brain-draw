@@ -13,9 +13,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class PetRewardedDrawImpl extends BaseDrawGame {
-  PetRewardedLevelBean petLevelBean;
+late   PetRewardedLevelBean petLevelBean;
 
-  PetRewardedLevelModel petRewardedLevelModel;
+late   PetRewardedLevelModel petRewardedLevelModel;
 
   @override
   void initContext(BuildContext context) {
@@ -47,7 +47,7 @@ class PetRewardedDrawImpl extends BaseDrawGame {
     gameLevelTitleModel.loadEndTitle();
     model.refresh();
 
-    petRewardedLevelModel.passPetLevel(petLevelBean.petName);
+    petRewardedLevelModel.passPetLevel(petLevelBean.petName!);
     gameLevelTitleModel.showLookNewPetTip();
   }
 
@@ -61,7 +61,7 @@ class PetRewardedDrawImpl extends BaseDrawGame {
   void skipSuccess() {
     umengEvent(name: "game_skip_success", label: "${level + 1}_${umentTag}_${3 - hintCount}");
 
-    petRewardedLevelModel.passPetLevel(petLevelBean.petName);
+    petRewardedLevelModel.passPetLevel(petLevelBean.petName!);
     nextLevel();
   }
 

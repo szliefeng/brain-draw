@@ -6,7 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_native_timezone/flutter_native_timezone.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -24,17 +24,17 @@ class LocalNotificationsUtils {
 
   LocalNotificationsUtils._();
 
-  AndroidInitializationSettings _initializationSettingsAndroid;
-  IOSInitializationSettings _initializationSettingsIOS;
-  InitializationSettings _initializationSettings;
-  FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
+late   AndroidInitializationSettings _initializationSettingsAndroid;
+late   DarwinInitializationSettings _initializationSettingsIOS;
+late   InitializationSettings _initializationSettings;
+late   FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
 
   Future initNotifications(BuildContext context) async {
     await _configureLocalTimeZone();
 
     _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
     _initializationSettingsAndroid = AndroidInitializationSettings('app_icon');
-    _initializationSettingsIOS = IOSInitializationSettings(requestAlertPermission: false, requestBadgePermission: false, requestSoundPermission: false);
+    _initializationSettingsIOS = DarwinInitializationSettings(requestAlertPermission: false, requestBadgePermission: false, requestSoundPermission: false);
     _initializationSettings = InitializationSettings(android: _initializationSettingsAndroid, iOS: _initializationSettingsIOS);
     _flutterLocalNotificationsPlugin.initialize(_initializationSettings, onSelectNotification: (payload) async {
       umengEvent(name: 'click_task_ntf');
@@ -49,8 +49,8 @@ class LocalNotificationsUtils {
 
   Future<void> _configureLocalTimeZone() async {
     tz.initializeTimeZones();
-    final String timeZoneName = await FlutterNativeTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(timeZoneName));
+    final TimezoneInfo timeZoneInfo = await FlutterTimezone.getLocalTimezone();
+    tz.setLocalLocation(tz.getLocation(timeZoneInfo.identifier));
   }
 
   Future<void> showZonedScheduleNotification(int id, int time, BuildContext context, String taskName) async {
@@ -62,8 +62,7 @@ class LocalNotificationsUtils {
         const NotificationDetails(
             android: AndroidNotificationDetails('Brain_draw_id', 'Brain draw', channelDescription:'Best brain game',
                 importance: Importance.max, priority: Priority.high)),
-        androidAllowWhileIdle: true,
-        uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime);
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle);
   }
 
   Future<void> showNotification(int id, String taskName, BuildContext context) async {

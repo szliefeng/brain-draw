@@ -10,7 +10,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PetEggBottom extends StatelessWidget {
   @override

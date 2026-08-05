@@ -24,13 +24,13 @@ import 'package:provider/provider.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 
 class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
-  LockModeModel lockModeModel;
+late   LockModeModel lockModeModel;
 
-  PetRewardedLevelModel petRewardedLevelModel;
+late   PetRewardedLevelModel petRewardedLevelModel;
 
-  GameTimingModeModel gameTimingModeModel;
+late   GameTimingModeModel gameTimingModeModel;
 
-  Timer timer;
+late   Timer timer;
 
   @override
   void initContext(BuildContext context) {
@@ -163,7 +163,7 @@ class NormalDrawImpl extends BaseDrawGame implements SwitchModeInterface {
     debugPrint('switchMode');
     var baseGame = bean;
     if (baseGame is GameMultiModeBean) {
-      model.multiModeHelper.initData(true, bean: bean);
+      model.multiModeHelper.initData(true, bean: bean!);
       baseGame = (baseGame as GameMultiModeBean).list[0];
     }
     if (baseGame is EraseBean) {

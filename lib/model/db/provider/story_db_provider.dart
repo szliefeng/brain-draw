@@ -10,13 +10,13 @@ class StoryDbProvider extends BaseDbProvider {
   final String columnSchedule = "schedule";
   final String columnLightBulbNum = "lightBulbNum";
 
-  int id;
+  int? id;
 
-  String title;
+late   String title;
 
-  int schedule;
+late   int schedule;
 
-  int lightBulbNum;
+late   int lightBulbNum;
 
   StoryDbProvider();
 
@@ -60,7 +60,7 @@ class StoryDbProvider extends BaseDbProvider {
     lightBulbNum = map[columnLightBulbNum];
   }
 
-  Future<StoryDbProvider> queryStory(String title) async {
+  Future<StoryDbProvider>? queryStory(String title) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnTitle=?", whereArgs: [title]);
 
@@ -70,7 +70,7 @@ class StoryDbProvider extends BaseDbProvider {
     return null;
   }
 
-  Future<List<StoryDbProvider>> queryStoryList() async {
+  Future<List<StoryDbProvider>?> queryStoryList() async {
     var db = await getDataBase();
     var map = await db.query(myTableName);
 

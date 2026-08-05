@@ -20,35 +20,34 @@ import 'package:bestBrain/utils/statistical_one_day_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_umplus/flutter_umplus.dart';
 
 abstract class BaseGame implements BaseGameInterface {
-  GameHelpModel gameHelpModel;
+late   GameHelpModel gameHelpModel;
 
-  RemoteConfigModel remoteConfigModel;
+late   RemoteConfigModel remoteConfigModel;
 
-  GameLevelTitleModel gameLevelTitleModel;
+late   GameLevelTitleModel gameLevelTitleModel;
 
-  GameLikeModel gameLikeModel;
+late   GameLikeModel gameLikeModel;
 
-  GameModel model;
+late   GameModel model;
 
-  PetModel petModel;
+late   PetModel petModel;
 
   ///关卡
   int level = 0;
 
   ///提示次数。
-  int hintCount;
+late   int hintCount;
 
   /// 当前玩的这一关的bean
-  BaseGameBean baseBean;
+late   BaseGameBean baseBean;
 
   String umentTag = "";
 
   GameStatus gameStatus = GameStatus.normal;
 
-  BuildContext context;
+late   BuildContext context;
 
   ///当前游戏模式
   int get gameMode;
@@ -122,7 +121,7 @@ abstract class BaseGame implements BaseGameInterface {
   ///关卡失败时进行关卡统计
   void failLevelDotEvent() {
     if (!isCorrect) {
-      FlutterUmplus.failLevel(umentTag);
+      umengFailLevel(umentTag);
       BuriedPointUtils.instance.gtEndPlay("失败", gameMode, isContinue, level);
       analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'fail'});
     }
@@ -131,7 +130,7 @@ abstract class BaseGame implements BaseGameInterface {
 
   ///关卡成功时进行关卡统计
   void successLevelDotEvent() {
-    FlutterUmplus.finishLevel(umentTag);
+    umengFinishLevel(umentTag);
     StatisticalOneDayUtils.instance.addPassLevelCount();
     remoteConfigModel.cancel();
     Provider.of<GlobalModel>(context, listen: false).logic.addInterstitialLevelCount(remoteConfigModel.showInterstitialAfterLevel);

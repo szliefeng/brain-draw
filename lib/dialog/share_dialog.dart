@@ -13,17 +13,17 @@ import 'package:bestBrain/utils/translation_helper.dart';
 import 'package:bestBrain/widgets/click_scale_widget.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 
-Future showShareDialog(BuildContext context, {BaseGameBean gameBean, String umentTag}) async {
+Future showShareDialog(BuildContext context, {BaseGameBean? gameBean, String? umentTag}) async {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return await showScaleReboundDialog(
     routeName: "dialog_share",
     context: context,
     builder: (context) => WillPopScope(
       child: _ShareDialog(
-        gameBean,
+        gameBean!,
         umentTag: umentTag,
       ),
       onWillPop: () async => false,
@@ -34,7 +34,7 @@ Future showShareDialog(BuildContext context, {BaseGameBean gameBean, String umen
 class _ShareDialog extends StatelessWidget {
   final BaseGameBean gameBean;
 
-  final String umentTag;
+  final String? umentTag;
 
   _ShareDialog(this.gameBean, {this.umentTag});
 

@@ -19,8 +19,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:tuple/tuple.dart';
-import 'package:flutter_screenutil/size_extension.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 class GameDrawBottom extends StatelessWidget {
   @override
@@ -49,7 +49,7 @@ class _AnimBottom extends StatelessWidget {
         children: [
           Align(alignment: Alignment(-0.6, 0.0), child: Selector<GameSceneSwitchModel, bool>(
               selector: (_, model) => model.showErase,
-              builder: (_, isShow, child) => Visibility(visible: isShow, child: child),
+              builder: (_, isShow, child) => Visibility(visible: isShow, child: child!),
               child: _ClearWidget())),
           Selector<GameSceneSwitchModel, CustomAnimationControl>(
             selector: (_, model) => model.control,
@@ -106,7 +106,7 @@ class _ClearWidget extends StatefulWidget {
 }
 
 class _ClearWidgetState extends State<_ClearWidget> {
-  FlareControls _controls;
+late   FlareControls _controls;
 
   @override
   void initState() {
@@ -236,7 +236,7 @@ class __HintCountState extends State<_HintCount> {
                 child: GameHintChangeWidget(
                   "-1",
                   width: 78.w,
-                  control: CustomAnimationControl.PLAY_FROM_START,
+                  control: CustomAnimationControl.playFromStart,
                 ),
               ),
               selector: (_, model) => model.baseDrawGame()?.hintRecordCount,
@@ -251,7 +251,7 @@ class __HintCountState extends State<_HintCount> {
                   "-1",
                   width: 78.w,
                   speed: 0.5,
-                  control: CustomAnimationControl.PLAY_FROM_START,
+                  control: CustomAnimationControl.playFromStart,
                 ),
               ),
               selector: (_, model) => model.eraseDrawImpl()?.hintRecordCount,

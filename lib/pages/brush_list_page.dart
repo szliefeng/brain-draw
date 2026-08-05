@@ -13,8 +13,8 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:bestBrain/utils/device_util.dart';
 
 
 class BrushListPage extends StatelessWidget {
@@ -101,7 +101,7 @@ class __BrushPageViewState extends State<_BrushPageView> {
   @override
   Widget build(BuildContext context) {
     return CarouselSlider(
-      carouselController: Provider.of<BrushListModel>(context, listen: false).controller,
+      carouselController: Provider.of!<BrushListModel>(context, listen: false).controller,
       options: CarouselOptions(
           height: MediaQuery.of(context).size.width * 0.8,
           viewportFraction: 0.52,
@@ -127,7 +127,7 @@ class _BrushItem extends StatelessWidget {
     return Transform(
       alignment: Alignment.center,
       transform: Matrix4.identity()..rotateZ(2 / pi),
-      child: Image.asset(item.brushPic),
+      child: Image.asset(item.brushPic!),
     );
   }
 }
@@ -162,7 +162,7 @@ class _PageViewBottomWidget extends StatelessWidget {
         initialData: null,
         builder: (context, data) => Visibility(
           visible: data.data != null,
-          child: _getWidget(data.data),
+          child: _getWidget(data.data!),
         ),
       ),
     );
@@ -278,11 +278,11 @@ class _BottomBg extends StatelessWidget {
             height: 85.w,
             decoration: BoxDecoration(
                 image: DecorationImage(
-              image: AssetImage(_getImage(data.data)),
+              image: AssetImage(_getImage(data.data!)),
             )),
             alignment: Alignment(0.0, 0.1),
             child: StrokeTextWidget(
-              text: _getText(context, data.data),
+              text: _getText(context, data.data!),
               fontSize: 24.sp,
               strokeWidth: 4.w,
               fontFamily: getFamilyName(context),

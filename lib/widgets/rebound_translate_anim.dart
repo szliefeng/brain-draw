@@ -7,11 +7,11 @@ class ReboundTranslationAnim extends StatefulWidget {
   final Duration beginDuration;
   final Duration offsetDuration;
   final Duration opacityDuration;
-  final VoidCallback callback;
+  final VoidCallback? callback;
   final double period;
 
   ReboundTranslationAnim({
-    @required this.child,
+    required this.child,
     this.beginOffset = const Offset(0, 20),
     this.beginDuration = const Duration(milliseconds: 250),
     this.offsetDuration = const Duration(milliseconds: 500),
@@ -25,8 +25,8 @@ class ReboundTranslationAnim extends StatefulWidget {
 }
 
 class _ReboundTranslationAnimState extends State<ReboundTranslationAnim> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnim;
+late   AnimationController _controller;
+late   SequenceAnimation _sequenceAnim;
 
   @override
   void initState() {
@@ -56,7 +56,7 @@ class _ReboundTranslationAnimState extends State<ReboundTranslationAnim> with Si
     if (widget.callback != null)
       _controller.addStatusListener((status) {
         if (status == AnimationStatus.completed) {
-          widget.callback();
+          widget!.callback();
         }
       });
   }

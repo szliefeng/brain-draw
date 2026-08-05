@@ -1,22 +1,22 @@
 import 'package:bestBrain/model/logic/admob_logic.dart';
 import 'package:bestBrain/model/provider/remote_config_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:bestBrain/utils/device_util.dart';
 import 'package:provider/provider.dart';
 
 import 'global_model.dart';
 import 'pay_model.dart';
 
 class AdMobModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  AdMobLogic logic;
+late   AdMobLogic logic;
 
-  RemoteConfigModel remoteConfigModel;
+late   RemoteConfigModel remoteConfigModel;
 
-  PayModel payModel;
+late   PayModel payModel;
 
-  GlobalModel globalModel;
+late   GlobalModel globalModel;
 
   //考虑到间隔时间，是否屏蔽广告，是否加载完成
   bool _isBanner = false; //是否显示
@@ -27,7 +27,7 @@ class AdMobModel with ChangeNotifier {
   // true:屏蔽广告，不显示广告   false:不屏蔽广告，需要显示广告
   bool isVersionNameBlockAd = false;
 
-  OverlayEntry _overlayEntry;
+  OverlayEntry? _overlayEntry;
 
   bool get isBanner => _isBanner;
 

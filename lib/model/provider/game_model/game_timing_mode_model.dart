@@ -13,12 +13,12 @@ class GameTimingModeModel extends ChangeNotifier {
   ///时间结束
   bool isTimeEnd = false;
 
-  Timer _hideTimingTimer;
+late   Timer? _hideTimingTimer;
 
   ///是否是计时模式
   bool _isTimingMode = false;
 
-  GameModel _gameModel;
+late   GameModel _gameModel;
 
   void setGameModel(GameModel model) {
     this._gameModel = model;

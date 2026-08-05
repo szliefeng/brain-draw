@@ -2,7 +2,7 @@ import 'package:bestBrain/model/provider/pet_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 import 'package:provider/provider.dart';
 
@@ -22,8 +22,8 @@ class _ClothesUpgradeEffect extends StatefulWidget {
 }
 
 class __ClothesUpgradeEffectState extends State<_ClothesUpgradeEffect> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
+late   AnimationController _controller;
+late   SequenceAnimation _sequenceAnimation;
 
   @override
   void initState() {

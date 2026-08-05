@@ -1,6 +1,6 @@
 import 'package:bestBrain/model/provider/internal_ad_model.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 import 'package:provider/provider.dart';
 
 class InternalAdCountdown extends StatelessWidget {

@@ -3,16 +3,16 @@ import 'package:bestBrain/model/provider/game_model/game_config.dart';
 import 'package:flutter/material.dart';
 
 class GlobalModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  GlobalLogic logic;
+late   GlobalLogic logic;
 
-  Locale currentLocale;
+late   Locale currentLocale;
 
   ///是否开启卡通人物说话
   bool _isNotQuietCartoon = true;
 
-  bool petComplete;
+late   bool petComplete;
 
   /// 第一次打开app的时间
   int firstOpenTime = -1;

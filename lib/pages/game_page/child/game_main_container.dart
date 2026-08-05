@@ -12,7 +12,7 @@ import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GameMainContainer extends StatelessWidget {
   @override
@@ -81,9 +81,9 @@ class GameMainContainer extends StatelessWidget {
 class GameNormalContainer extends StatelessWidget {
   final BaseGameBean baseBean;
   final bool isGameStatusCorrect;
-  final GameModel model;
+  final GameModel? model;
 
-  GameNormalContainer({@required this.baseBean, @required this.isGameStatusCorrect, this.model, Key key}) : super(key: key);
+  GameNormalContainer({required this.baseBean, required this.isGameStatusCorrect, this.model, Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -98,17 +98,17 @@ class GameNormalContainer extends StatelessWidget {
 }
 
 class MultiModeMaterialView extends StatefulWidget {
-  const MultiModeMaterialView({this.imageName, this.animationName, Key key}) : super(key: key);
+  const MultiModeMaterialView({this.imageName, this.animationName, Key? key}) : super(key: key);
 
-  final String imageName;
-  final String animationName;
+  final String? imageName;
+  final String? animationName;
 
   @override
   _MultiModeMaterialViewState createState() => _MultiModeMaterialViewState();
 }
 
 class _MultiModeMaterialViewState extends State<MultiModeMaterialView> {
-  FlareControls _controller;
+late   FlareControls _controller;
 
   @override
   void initState() {
@@ -119,7 +119,7 @@ class _MultiModeMaterialViewState extends State<MultiModeMaterialView> {
   @override
   Widget build(BuildContext context) {
     if (widget.animationName != "1") {
-      _controller.play(widget.animationName);
+      _controller.play(widget.animationName!);
     }
 
     return AspectRatio(

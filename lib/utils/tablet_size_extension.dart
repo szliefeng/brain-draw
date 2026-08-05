@@ -1,4 +1,4 @@
-import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:bestBrain/utils/device_util.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 extension TabletSizeExtension on num {

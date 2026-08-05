@@ -27,11 +27,11 @@ import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'generated/l10n.dart';
 
 void main() async {
-  if (inProduction) debugPrint = (String message, {int wrapWidth}) {};
+  if (inProduction) debugPrint = (String message, {int? wrapWidth}) {};
   WidgetsFlutterBinding.ensureInitialized();
 
   if (Platform.isIOS) {
-    SystemChrome.setEnabledSystemUIOverlays([]);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   }
 
   await Firebase.initializeApp();

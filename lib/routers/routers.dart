@@ -24,7 +24,7 @@ class Routes {
 
   static void configureRoutes(fluro.FluroRouter router) {
     router.notFoundHandler = fluro.Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
-      debugPrint("ROUTE WAS NOT FOUND !!!");
+      debugPrint("ROUTE WAS NOT FOUND !!");
       return;
     });
     router.define(root, handler: splashHandle);

@@ -5,7 +5,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tip_anim.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class HomePetSpeakTip extends StatelessWidget {

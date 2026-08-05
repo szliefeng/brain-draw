@@ -17,12 +17,12 @@ import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 class HomePetLogic {
   HomePetModel _model;
 
-  Timer _tipTimer;
+late   Timer _tipTimer;
 
   HomePetLogic(this._model);
 
@@ -36,11 +36,11 @@ class HomePetLogic {
 
     String text;
     if (petWelcomeCount == 0) {
-      text = Random().nextInt(2) == 0 ? S.of(_model.context).pet_welcome1 : S.of(_model.context).pet_welcome2;
+      text = Random().nextInt(2) == 0 ? S.of(_model.context!).pet_welcome1 : S.of(_model.context!).pet_welcome2;
     } else if (petWelcomeCount == 1) {
-      text = S.of(_model.context).pet_welcome3;
+      text = S.of(_model.context!).pet_welcome3;
     } else {
-      text = S.of(_model.context).welcome_back;
+      text = S.of(_model.context!).welcome_back;
     }
 
     speak([RichTextData(text)]);
@@ -59,7 +59,7 @@ class HomePetLogic {
     var isShow = await _isShowPetBroken();
     if (isShow) {
       _model.homeModel.logic.onChangePage(PAGE_PET, isDoSomeThing: false);
-      await showEggBrokenDialog(_model.context);
+      await showEggBrokenDialog(_model.context!);
     }
     return isShow;
   }
@@ -72,7 +72,7 @@ class HomePetLogic {
     var result = await _model.homeSceneModel.logic.onUpgrade();
     if (result == false) {
       //金币不足
-      var isShow = await Provider.of<PetUpgradeNoCoinModel>(_model.context, listen: false).showNoCoinDialog(_model.context);
+      var isShow = await Provider.of<PetUpgradeNoCoinModel>(_model.context!, listen: false).showNoCoinDialog(_model.context!);
       if (!isShow) {
         _showUpgradeTip(PetUpgradeTip.noCoin);
       }
@@ -101,7 +101,7 @@ class HomePetLogic {
       _model.showSpeak = true;
       _model.refresh();
 
-      await Provider.of<PetModel>(_model.context, listen: false).logic.changeSpeak();
+      await Provider.of<PetModel>(_model.context!, listen: false).logic.changeSpeak();
       _delayCancelTip(status: 3);
     }
   }
@@ -112,13 +112,13 @@ class HomePetLogic {
     var sp = await SpUtil.instance;
     var level = sp.getInt(SharedPreferencesKeys.customsPass) ?? 0;
     var sceneLevel = sp.getInt(SharedPreferencesKeys.sceneLevel) ?? 0;
-    var scene = Provider.of<PetModel>(_model.context, listen: false).logic.level2SceneLevel(level);
+    var scene = Provider.of<PetModel>(_model.context!, listen: false).logic.level2SceneLevel(level);
 
     if (!_model.showSpeak && sceneLevel < scene && level > 16) {
       _model.showSpeak = true;
       _model.refresh();
 
-      Provider.of<PetModel>(_model.context, listen: false).logic.setSpeak([RichTextData('需要场景$scene级，我才回去')]);
+      Provider.of<PetModel>(_model.context!, listen: false).logic.setSpeak([RichTextData('需要场景$scene级，我才回去')]);
       _delayCancelTip(status: 3);
       return true;
     }
@@ -132,7 +132,7 @@ class HomePetLogic {
       _model.showSpeak = true;
       _model.refresh();
 
-      Provider.of<PetModel>(_model.context, listen: false).logic.setSpeak([RichTextData(S.of(_model.context).duck_is_back_to_help_you)]);
+      Provider.of<PetModel>(_model.context!, listen: false).logic.setSpeak([RichTextData(S.of(_model.context!).duck_is_back_to_help_you)]);
       _delayCancelTip(status: 3);
     }
   }
@@ -170,7 +170,7 @@ class HomePetLogic {
     _model.refresh();
   }
 
-  void _delayCancelTip({int status, int time = 3, VoidCallback onDismiss}) {
+  void _delayCancelTip({int? status, int time = 3, VoidCallback? onDismiss}) {
     _tipTimer?.cancel();
     _tipTimer = Timer(Duration(seconds: time), () {
       if (status == 1) {
@@ -217,9 +217,9 @@ class HomePetLogic {
 
     var afterLevel = nextUpgradeLevel - _model.petModel.level;
     speak([
-      RichTextData(S.of(_model.context).pass_level_new_clothes_tip_before),
-      RichTextData(S.of(_model.context).number_levels(afterLevel), color: Colors.red),
-      RichTextData(S.of(_model.context).pass_level_new_clothes_tip_after),
+      RichTextData(S.of(_model.context!).pass_level_new_clothes_tip_before),
+      RichTextData(S.of(_model.context!).number_levels(afterLevel), color: Colors.red),
+      RichTextData(S.of(_model.context!).pass_level_new_clothes_tip_after),
     ]);
 
     sp.putBool(SharedPreferencesKeys.homePetDecorationNextUpgradeTip, true);

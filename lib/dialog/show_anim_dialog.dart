@@ -10,23 +10,23 @@ enum DialogAnimType {
   scaleReverseFade,
 }
 
-Future<T> showAnimDialog<T>({
-  @required
+Future<T?> showAnimDialog<T>({
+  required
       BuildContext context,
-  @required
+  required
       String routeName,
   bool barrierDismissible = false,
   Color barrierColor = Colors.black54,
   @Deprecated('Instead of using the "child" argument, return the child from a closure '
       'provided to the "builder" argument. This will ensure that the BuildContext '
       'is appropriate for widgets built in the dialog.')
-      Widget child,
-  WidgetBuilder builder,
+      Widget? child,
+  WidgetBuilder? builder,
   DialogAnimType animType = DialogAnimType.fadeIn,
   Curve curve = Curves.ease,
   Curve reverseCurve = Curves.ease,
   Duration transitionDuration = const Duration(milliseconds: 250),
-  Duration reverseTransitionDuration,
+  Duration? reverseTransitionDuration,
   bool safe = true,
   Alignment alignment = Alignment.center,
 }) {
@@ -40,7 +40,7 @@ Future<T> showAnimDialog<T>({
   return _showGeneralDialog(
     context: context,
     pageBuilder: (BuildContext buildContext, Animation<double> animation, Animation<double> secondaryAnimation) {
-      final Widget pageChild = child ?? Builder(builder: builder);
+      final Widget pageChild = child ?? Builder(builder: builder!);
 
       Widget widget = Builder(builder: (BuildContext context) {
         return theme != null ? Theme(data: theme, child: pageChild) : pageChild;
@@ -68,7 +68,7 @@ Widget _getAnim(BuildContext context, Animation<double> animation, Animation<dou
     case DialogAnimType.inFromLeft:
     case DialogAnimType.inFromRight:
     case DialogAnimType.inFromBottom:
-      Offset _offset;
+      Offset _offset = Offset.zero;
       if (animType == DialogAnimType.inFromTop) {
         _offset = const Offset(0.0, -1.0);
       } else if (animType == DialogAnimType.inFromLeft) {
@@ -157,40 +157,40 @@ Widget _getAnim(BuildContext context, Animation<double> animation, Animation<dou
       );
 }
 
-Future<T> _showGeneralDialog<T>({
-  @required BuildContext context,
-  @required RoutePageBuilder pageBuilder,
-  bool barrierDismissible,
-  String barrierLabel,
-  Color barrierColor,
-  Duration transitionDuration,
-  Duration reverseTransitionDuration,
-  RouteTransitionsBuilder transitionBuilder,
-  RouteSettings settings,
+Future<T?> _showGeneralDialog<T>({
+  required BuildContext context,
+  required RoutePageBuilder pageBuilder,
+  bool? barrierDismissible,
+  String? barrierLabel,
+  Color? barrierColor,
+  Duration? transitionDuration,
+  Duration? reverseTransitionDuration,
+  RouteTransitionsBuilder? transitionBuilder,
+  RouteSettings? settings,
 }) {
   assert(pageBuilder != null);
-  assert(!barrierDismissible || barrierLabel != null);
+  assert(!barrierDismissible! || barrierLabel != null);
   return Navigator.of(context, rootNavigator: true).push<T>(_DialogRoute<T>(
       pageBuilder: pageBuilder,
-      barrierDismissible: barrierDismissible,
+      barrierDismissible: barrierDismissible!,
       barrierLabel: barrierLabel,
-      barrierColor: barrierColor,
-      transitionDuration: transitionDuration,
-      reverseTransitionDuration: reverseTransitionDuration,
+      barrierColor: barrierColor!,
+      transitionDuration: transitionDuration!,
+      reverseTransitionDuration: reverseTransitionDuration!,
       transitionBuilder: transitionBuilder,
       settings: settings));
 }
 
 class _DialogRoute<T> extends PopupRoute<T> {
   _DialogRoute({
-    @required RoutePageBuilder pageBuilder,
+    required RoutePageBuilder pageBuilder,
     bool barrierDismissible = true,
-    String barrierLabel,
+    String? barrierLabel,
     Color barrierColor = const Color(0x80000000),
     Duration transitionDuration = const Duration(milliseconds: 200),
     Duration reverseTransitionDuration = const Duration(milliseconds: 200),
-    RouteTransitionsBuilder transitionBuilder,
-    RouteSettings settings,
+    RouteTransitionsBuilder? transitionBuilder,
+    RouteSettings? settings,
   })  : assert(barrierDismissible != null),
         _pageBuilder = pageBuilder,
         _barrierDismissible = barrierDismissible,
@@ -208,8 +208,8 @@ class _DialogRoute<T> extends PopupRoute<T> {
   final bool _barrierDismissible;
 
   @override
-  String get barrierLabel => _barrierLabel;
-  final String _barrierLabel;
+  String? get barrierLabel => _barrierLabel;
+  final String? _barrierLabel;
 
   @override
   Color get barrierColor => _barrierColor;
@@ -225,7 +225,7 @@ class _DialogRoute<T> extends PopupRoute<T> {
 
   final Duration _reverseTransitionDuration;
 
-  final RouteTransitionsBuilder _transitionBuilder;
+  final RouteTransitionsBuilder? _transitionBuilder;
 
   @override
   Widget buildPage(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation) {

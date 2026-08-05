@@ -8,7 +8,7 @@ class HtmlPage extends StatefulWidget {
   final title;
   final path;
 
-  HtmlPage({@required this.title, @required this.path});
+  HtmlPage({required this.title, required this.path});
 
   @override
   _HtmlPageState createState() => new _HtmlPageState();
@@ -53,7 +53,7 @@ class _HtmlPageState extends State<HtmlPage> {
             child: Html(
               data: data,
               onLinkTap: (url) {
-                if (url.startsWith('mailto:')) sendEmail(context, address: url);
+                if (url!.startsWith('mailto:')) sendEmail(context, address: url);
               },
             ),
           ),

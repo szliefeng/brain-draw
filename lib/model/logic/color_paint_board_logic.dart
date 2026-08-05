@@ -8,12 +8,12 @@ import 'package:flutter/material.dart';
 class ColorPaintBoardLogic {
   ColorPaintBoardModel _model;
 
-  Paint _paint;
+late   Paint _paint;
 
   Color _color = Colors.black;
-  ui.Picture _picture;
-  Path _path;
-  Offset _lastOffset;
+  ui.Picture? _picture;
+late   Path _path;
+late   Offset _lastOffset;
 
   double _strokeWidth = 10;
   double _eraseStrokeWidth = 20;
@@ -21,16 +21,16 @@ class ColorPaintBoardLogic {
   //有效区域
   double _minX = -1, _minY = -1, _maxX = -1, _maxY = -1;
 
-  Timer _timer;
+late   Timer _timer;
 
-  Size _size;
+  Size? _size;
 
   //限制画板单指输入
-  int device;
+  int? device;
 
   Color get color => _paint?.color ?? _color;
 
-  VoidCallback downCallback;
+late   VoidCallback downCallback;
 
   ColorPaintBoardLogic(this._model);
 
@@ -52,7 +52,7 @@ class ColorPaintBoardLogic {
 
     canvas.saveLayer(Rect.fromLTWH(0, 0, size.width, size.height), new Paint());
 
-    if (_picture != null) canvas.drawPicture(_picture);
+    if (_picture != null) canvas.drawPicture(_picture!);
 
     if (_model.erase) {
       _paint
@@ -134,12 +134,12 @@ class ColorPaintBoardLogic {
     //缓存上一张
     _model.previousPicture?.dispose();
     _model.previousPicture = null;
-    _model.previousPicture = _copyPicture(_picture);
+    _model.previousPicture = _copyPicture(_picture!);
 
     ui.PictureRecorder recorder = ui.PictureRecorder();
     Canvas canvas = Canvas(recorder);
 
-    if (_picture != null) canvas.drawPicture(_picture);
+    if (_picture != null) canvas.drawPicture(_picture!);
     canvas.drawPath(_path, _paint);
 
     _picture?.dispose();
@@ -207,10 +207,11 @@ class ColorPaintBoardLogic {
   }
 
   void undo() {
-    if (_model.previousPicture == null) return;
+    final prev = _model.previousPicture;
+    if (prev == null) return;
 
     _picture?.dispose();
-    _picture = _copyPicture(_model.previousPicture);
+    _picture = _copyPicture(prev);
 
     _model.previousPicture?.dispose();
     _model.previousPicture = null;
@@ -241,8 +242,8 @@ class ColorPaintBoardLogic {
 
     if (_minX < 0) _minX = 0;
     if (_minY < 0) _minY = 0;
-    if (_size != null && _maxX > _size.width) _maxX = _size.width;
-    if (_size != null && _maxY > _size.height) _maxY = _size.height;
+    if (_size != null && _maxX > _size!.width) _maxX = _size!.width;
+    if (_size != null && _maxY > _size!.height) _maxY = _size!.height;
   }
 
   //重置有效区域

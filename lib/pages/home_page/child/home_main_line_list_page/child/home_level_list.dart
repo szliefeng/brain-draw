@@ -7,7 +7,7 @@ import 'package:bestBrain/widgets/over_scroll_behavior.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LevelListWidget extends StatefulWidget {
   @override
@@ -15,8 +15,8 @@ class LevelListWidget extends StatefulWidget {
 }
 
 class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, RouteObserverMixin {
-  ScrollController _controller;
-  LevelListModel _model;
+late   ScrollController _controller;
+late   LevelListModel _model;
 
   @override
   void initState() {
@@ -29,7 +29,7 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
   @override
   void dispose() {
     _controller?.dispose();
-    _model.setScrollController(null);
+    _model.setScrollController(null!);
     super.dispose();
   }
 
@@ -63,8 +63,8 @@ class _LevelListWidgetState extends State<LevelListWidget> with RouteAware, Rout
 }
 
 class LevelItem extends StatelessWidget {
-  final int index;
-  final int customPass;
+  final int? index;
+  final int? customPass;
 
   const LevelItem(this.index, this.customPass);
 
@@ -74,7 +74,7 @@ class LevelItem extends StatelessWidget {
       builder: (context, customPass, child) => InkWell(
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
-        onTap: () => Provider.of<LevelListModel>(context, listen: false).logic.clickLevelItem(index),
+        onTap: () => Provider.of<LevelListModel>(context, listen: false).logic.clickLevelItem(index!),
         child: Stack(
           fit: StackFit.expand,
           children: <Widget>[
@@ -88,7 +88,7 @@ class LevelItem extends StatelessWidget {
                     fit: BoxFit.contain,
                   )),
             ),
-            if (index <= customPass)
+            if (index! <= customPass)
               Align(
                 alignment: Alignment.bottomRight,
                 child: FractionallySizedBox(
@@ -117,7 +117,7 @@ class LevelItem extends StatelessWidget {
 }
 
 class CurrentLevelItem extends StatelessWidget {
-  final int index;
+  final int? index;
 
   const CurrentLevelItem(this.index);
 
@@ -126,7 +126,7 @@ class CurrentLevelItem extends StatelessWidget {
     return InkWell(
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: () => Provider.of<LevelListModel>(context, listen: false).logic.clickLevelItem(index),
+      onTap: () => Provider.of<LevelListModel>(context, listen: false).logic.clickLevelItem(index!),
       child: Stack(
         fit: StackFit.expand,
         children: <Widget>[
@@ -167,23 +167,23 @@ class CurrentLevelItem extends StatelessWidget {
 }
 
 class _LevelItemBg extends StatelessWidget {
-  final int index;
-  final int customPass;
+  final int? index;
+  final int? customPass;
 
   _LevelItemBg({this.index, this.customPass});
 
   @override
   Widget build(BuildContext context) {
-    if (index <= customPass) {
+    if (index! <= customPass!) {
       //表示已解锁
       return Text(
-        "${(index + 1).toString().padLeft(2, '0')}",
+        "${(index! + 1).toString().padLeft(2, '0')}",
         style: TextStyle(fontFamily: "baloob", fontSize: 32.sp, color: Colors.black),
       );
     } else {
       return Selector<LevelListModel, bool>(
         builder: (_, isSpecialLevel, child) => isSpecialLevel ? _SpecialLevelBg() : _UnlockBg(),
-        selector: (_, model) => model.specialLevels != null && model.specialLevels.contains("${index + 1}"),
+        selector: (_, model) => model.specialLevels != null && model.specialLevels.contains("${index! + 1}"),
       );
     }
   }

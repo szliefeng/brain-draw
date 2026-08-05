@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeWhiteBottomBg extends StatelessWidget {
   @override

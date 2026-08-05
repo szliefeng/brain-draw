@@ -3,12 +3,12 @@ import 'dart:math';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:simple_animations/simple_animations.dart';
-import 'package:supercharged/supercharged.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StoryTutorial extends StatefulWidget {
   const StoryTutorial(
-      {@required this.rotateTween,
+      {required this.rotateTween,
       this.rotateTime = const Duration(milliseconds: 500),
       this.rotateDelayTime = const Duration(milliseconds: 0),
       this.repeatRotate = (-pi / 70),
@@ -16,8 +16,8 @@ class StoryTutorial extends StatefulWidget {
       this.repeatTime = const Duration(milliseconds: 500),
       this.rotateAlign = const Alignment(0.0, 0.0),
       this.repeatAlign = const Alignment(0.0, 0.0),
-      @required this.child,
-      Key key})
+      required this.child,
+      Key? key})
       : assert(rotateTween != null),
         super(key: key);
 
@@ -68,7 +68,7 @@ class _StoryTutorialState extends State<StoryTutorial> with AnimationMixin {
       tween: _repeatRotateTween,
       duration: _repeatRotateTween.duration,
       delay: widget.repeatDelayTime,
-      control: CustomAnimationControl.LOOP,
+      control: CustomAnimationControl.loop,
       child: CustomAnimation<MultiTweenValues<DefaultAnimationProperties>>(
         builder: (_, child, value) => Transform.rotate(
           alignment: widget.rotateAlign,
@@ -78,7 +78,7 @@ class _StoryTutorialState extends State<StoryTutorial> with AnimationMixin {
         tween: _rotateTween,
         duration: _rotateTween.duration,
         delay: widget.rotateDelayTime,
-        control: CustomAnimationControl.PLAY,
+        control: CustomAnimationControl.play,
         child: widget.child,
       ),
     );

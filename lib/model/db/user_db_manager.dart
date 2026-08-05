@@ -10,7 +10,7 @@ class UserDbManager extends BaseDbManager {
 
   static const _NAME = "user.db";
 
-  static Database _database;
+  static Database? _database;
 
   ///初始化
   @override
@@ -42,7 +42,7 @@ class UserDbManager extends BaseDbManager {
   isTableExits(String tableName) async {
     await getCurrentDatabase();
     var res = await _database
-        .rawQuery("select * from Sqlite_master where type = 'table' and name = '$tableName'");
+        !.rawQuery!("select * from Sqlite_master where type = 'table' and name = '$tableName'");
     return res != null && res.length > 0;
   }
 

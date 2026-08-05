@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 class OverScroll extends StatelessWidget {
   final Widget child;
 
-  OverScroll({@required this.child});
+  OverScroll({required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +17,7 @@ class OverScroll extends StatelessWidget {
 
 class _OverScrollBehavior extends ScrollBehavior {
   @override
-  Widget buildViewportChrome(BuildContext context, Widget child, AxisDirection axisDirection) {
+  Widget? buildViewportChrome(BuildContext context, Widget child, AxisDirection axisDirection) {
     switch (getPlatform(context)) {
       case TargetPlatform.iOS:
         return child;

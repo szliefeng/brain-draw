@@ -33,7 +33,7 @@ import 'child/game_main_container.dart';
 import 'child/game_draw_tip_widget.dart';
 import 'child/game_top_tip.dart';
 import 'child/game_timing_time_widget.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GamePage extends StatefulWidget {
   @override
@@ -41,7 +41,7 @@ class GamePage extends StatefulWidget {
 }
 
 class _GamePageState extends State<GamePage> with WidgetsBindingObserver, RouteAware, RouteObserverMixin {
-  GameModel _gameModel;
+late   GameModel _gameModel;
 
   @override
   void initState() {

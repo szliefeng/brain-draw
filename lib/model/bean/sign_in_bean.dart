@@ -1,9 +1,9 @@
 class SignInBean {
   final int awardNum;
 
-  final int coin;
+  final int? coin;
 
-  SignInState _state;
+late   SignInState _state;
 
   SignInState get state => _state;
 

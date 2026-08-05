@@ -14,26 +14,26 @@ enum CompleteStatus{
 }
 
 class DetectiveModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  DetectiveLogic logic;
+late   DetectiveLogic logic;
 
-  PeopleChooseModel peopleChooseModel;
+late   PeopleChooseModel peopleChooseModel;
 
-  DetectiveAnimModel detectiveAnimModel;
+late   DetectiveAnimModel detectiveAnimModel;
 
-  DetectivePaintBoardModel detectivePaintBoardModel;
+late   DetectivePaintBoardModel detectivePaintBoardModel;
 
-  GameDetectiveBean gameDetectiveBean;
+late   GameDetectiveBean gameDetectiveBean;
 
   int index = 0;
 
-  String tipText;
+late   String tipText;
 
   CompleteStatus completeStatus = CompleteStatus.NONE;
 
   //从0开始
-  int level;
+  int? level;
 
   DetectiveModel({this.level}) {
     logic = DetectiveLogic(this);

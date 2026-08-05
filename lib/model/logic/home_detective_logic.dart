@@ -15,24 +15,24 @@ import 'package:bestBrain/utils/feedback_util.dart';
 class HomeDetectiveLogic {
   HomeDetectiveModel _model;
 
-  int _customsPass;
-  GameDetectiveBean _gameDetectiveBean;
+  int? _customsPass;
+late   GameDetectiveBean? _gameDetectiveBean;
 
   HomeDetectiveLogic(this._model);
 
   Future getData() async {
     var sp = await SpUtil.instance;
     _customsPass = sp.getInt(SharedPreferencesKeys.detectiveCustomsPass) ?? 0;
-    if (_customsPass >= gameDetectiveList.length) {
+    if (_customsPass! >= gameDetectiveList.length) {
       //通关
       _completeAll(refresh: false);
       return;
     }
 
-    _gameDetectiveBean = gameDetectiveList[_customsPass];
+    _gameDetectiveBean = gameDetectiveList[_customsPass!];
 
     _model.buildTaskTitle = BuildText(() => S.current.task);
-    _model.buildTaskDesc = _gameDetectiveBean.title;
+    _model.buildTaskDesc = _gameDetectiveBean!.title!;
     _model.isApproved = false;
   }
 
@@ -72,20 +72,20 @@ class HomeDetectiveLogic {
 
       if (customsPass <= gameDetectiveList.length - 1) {
         var nextDetectiveBean = gameDetectiveList[customsPass];
-        nextTaskTitle = S.of(_model.context).task;
+        nextTaskTitle = S.of(_model.context!).task;
         nextTaskDesc = nextDetectiveBean.title.value;
         nextPhotoImage = '';
       } else {
-        nextTaskTitle = S.of(_model.context).no_task;
-        nextTaskDesc = S.of(_model.context).no_task_desc;
+        nextTaskTitle = S.of(_model.context!).no_task;
+        nextTaskDesc = S.of(_model.context!).no_task_desc;
         nextPhotoImage = R.assetsImagesIcPassAll;
       }
 
       await PageConfig.instance.startDetectiveChangeTaskPage(
-        _model.context,
+        _model.context!,
         currentTaskTitle: _model.buildTaskTitle.value,
         currentTaskDesc: _model.buildTaskDesc.value,
-        currentPeopleSvgPath: _model.peopleSvgPath,
+        currentPeopleSvgPath: _model.peopleSvgPath!,
         currentPhotoImage: _model.photoImage,
         nextTaskTitle: nextTaskTitle,
         nextTaskDesc: nextTaskDesc,
@@ -105,7 +105,7 @@ class HomeDetectiveLogic {
       //显示下一个案件的信息
       _gameDetectiveBean = gameDetectiveList[customsPass];
       _model.buildTaskTitle = BuildText(() => S.current.task);
-      _model.buildTaskDesc = _gameDetectiveBean.title;
+      _model.buildTaskDesc = _gameDetectiveBean!.title!;
       _model.photoImage = null;
       _model.peopleSvgPath = null;
     }
@@ -117,14 +117,14 @@ class HomeDetectiveLogic {
   void startDetective() {
     if (_customsPass == null || !_model.showGo) return;
     FeedbackUtil.click();
-    if (_customsPass > gameDetectiveList.length - 1) {
-      showPassAllDialog(_model.context);
+    if (_customsPass! > gameDetectiveList.length - 1) {
+      showPassAllDialog(_model.context!);
       return;
     }
 
     umengEvent(name: "home_play_detective");
     umengEvent(name: "play_game_mode", map: {"mode": "detective", "type": "Home"});
 
-    PageConfig.instance.startDetectivePage(_model.context, level: _customsPass);
+    PageConfig.instance.startDetectivePage(_model.context!, level: _customsPass!);
   }
 }

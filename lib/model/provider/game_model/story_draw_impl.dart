@@ -16,9 +16,9 @@ class StoryDrawImpl extends BaseDrawGame {
   ///故事进度
   int storySchedule = 0;
 
-  GameStoryBean gameStory;
+late   GameStoryBean gameStory;
 
-  StoryDbProvider storyProvider;
+late   StoryDbProvider storyProvider;
 
   @override
   void startGame(int level) {
@@ -33,12 +33,12 @@ class StoryDrawImpl extends BaseDrawGame {
 
     hintCount = hintCountConfig;
 
-    var storyDb = await storyProvider.queryStory(gameStory.title);
+    var storyDb = await storyProvider.queryStory(gameStory.title!);
     if (storyDb != null) {
       storySchedule = storyDb.schedule;
       hintCount = storyDb.lightBulbNum;
     }
-    baseBean = gameStory.profileList[storySchedule];
+    baseBean = gameStory.profileList![storySchedule];
 
     umentTag = gameProfile.umentTag;
 
@@ -73,7 +73,7 @@ class StoryDrawImpl extends BaseDrawGame {
 
     Future.delayed(Duration.zero, () async {
       storySchedule++;
-      await storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
+      await storyProvider.addMaterial(gameStory.title!, storySchedule, hintCountConfig);
       model.refresh();
 
       BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
@@ -86,7 +86,7 @@ class StoryDrawImpl extends BaseDrawGame {
     await _saveMaximum();
 
     storySchedule++;
-    await storyProvider.addMaterial(gameStory.title, storySchedule, hintCountConfig);
+    await storyProvider.addMaterial(gameStory.title!, storySchedule, hintCountConfig);
 
     BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
 
@@ -97,14 +97,14 @@ class StoryDrawImpl extends BaseDrawGame {
   void nextLevel() async {
     super.nextLevel();
     if (isAllPassCustoms) {
-      var gameEnd = await TranslationHelper.translationTitle(context, gameStory.endTitle);
+      var gameEnd = await TranslationHelper.translationTitle(context, gameStory.endTitle!);
       showTransitionAnim(context, [gameEnd], () async {
-        if (gameStory.isStoryOver) {
+        if (gameStory!.isStoryOver) {
           if (gameStory.endImages == null) {
             PageConfig.instance.startStoryEndPage(context, level, page: 2);
           } else {
             /// 故事已完结,判断是否看过结尾
-            final isFinish = await StoryHelper.isFinishAllStory(gameStory.title);
+            final isFinish = await StoryHelper.isFinishAllStory(gameStory.title!);
             if (isFinish) {
               PageConfig.instance.startStoryEndPage(context, level, page: 4);
             } else {
@@ -130,11 +130,11 @@ class StoryDrawImpl extends BaseDrawGame {
   int get gameMode => storyMode;
 
   @override
-  bool get isAllPassCustoms => storySchedule >= gameStory.profileList.length;
+  bool get isAllPassCustoms => storySchedule >= gameStory.profileList!.length;
 
   @override
   void saveHintRecord(int hintRecord) {
-    storyProvider.addMaterial(gameStory.title, storySchedule, hintRecord);
+    storyProvider.addMaterial(gameStory.title!, storySchedule, hintRecord);
   }
 
   Future _saveMaximum() async {

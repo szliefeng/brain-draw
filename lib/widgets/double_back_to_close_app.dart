@@ -5,18 +5,18 @@ import 'package:oktoast/oktoast.dart';
 
 // ignore: must_be_immutable
 class DoubleBackToCloseApp extends StatelessWidget {
-  final Widget child;
+  final Widget? child;
 
   DoubleBackToCloseApp({this.child});
 
-  DateTime _lassPressedAt;
+  DateTime? _lassPressedAt;
 
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
-      child: child,
+      child: child!,
       onWillPop: () async {
-        if (_lassPressedAt == null || (DateTime.now().difference(_lassPressedAt) > Duration(seconds: 2))) {
+        if (_lassPressedAt == null || (DateTime.now().difference(_lassPressedAt!) > Duration(seconds: 2))) {
           _lassPressedAt = DateTime.now();
 
           showToast(S.of(context).double_pop_tip);

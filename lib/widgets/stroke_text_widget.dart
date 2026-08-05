@@ -2,9 +2,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class StrokeTextWidget extends StatelessWidget {
-  final String text;
+  final String? text;
 
-  final double fontSize;
+  final double? fontSize;
 
   final String fontFamily;
 
@@ -14,7 +14,7 @@ class StrokeTextWidget extends StatelessWidget {
 
   final double strokeWidth;
 
-  final FontWeight fontWeight;
+  final FontWeight? fontWeight;
 
   StrokeTextWidget(
       {this.text,
@@ -31,7 +31,7 @@ class StrokeTextWidget extends StatelessWidget {
       children: <Widget>[
         // Stroked text as border.
         Text(
-          text,
+          text!,
           textAlign: TextAlign.center,
           overflow: TextOverflow.visible,
           style: TextStyle(
@@ -46,7 +46,7 @@ class StrokeTextWidget extends StatelessWidget {
         ),
         // Solid text as fill.
         Text(
-          text,
+          text!,
           textAlign: TextAlign.center,
           overflow: TextOverflow.visible,
           style: TextStyle(

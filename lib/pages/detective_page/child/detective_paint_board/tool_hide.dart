@@ -6,7 +6,7 @@ class ToolHide extends StatelessWidget {
   final Widget child;
   final Duration duration;
 
-  ToolHide({@required this.child, this.duration = const Duration(milliseconds: 500)});
+  ToolHide({required this.child, this.duration = const Duration(milliseconds: 500)});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class ToolHide extends StatelessWidget {
         child: Visibility(
           key: ValueKey(isShowTool),
           visible: isShowTool,
-          child: child,
+          child: child!,
         ),
       ),
       selector: (_, model) => model.isShowTool,

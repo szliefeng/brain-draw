@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 class RandomTranslate extends StatelessWidget {
   final Widget child;
 
-  RandomTranslate({@required this.child});
+  RandomTranslate({required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -21,15 +21,15 @@ class RandomTranslate extends StatelessWidget {
 class _RandomTranslate extends StatefulWidget {
   final Widget child;
 
-  _RandomTranslate({@required this.child});
+  _RandomTranslate({required this.child});
 
   @override
   __RandomTranslateState createState() => __RandomTranslateState();
 }
 
 class __RandomTranslateState extends State<_RandomTranslate> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  RandomTranslateModel _model;
+late   AnimationController _controller;
+late   RandomTranslateModel _model;
 
   @override
   void initState() {

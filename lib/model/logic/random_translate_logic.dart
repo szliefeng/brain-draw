@@ -9,7 +9,7 @@ import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 class RandomTranslateLogic {
   RandomTranslateModel _model;
 
-  Timer _timer;
+late   Timer _timer;
 
   RandomTranslateLogic(this._model);
 

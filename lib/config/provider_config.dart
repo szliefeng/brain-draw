@@ -59,7 +59,7 @@ class ProviderConfig {
 
   ProviderConfig._internal();
 
-  getGlobal({Widget child}) {
+  getGlobal({Widget? child}) {
     return MultiProvider(
       providers: [
         RouteObserverProvider(),
@@ -79,7 +79,7 @@ class ProviderConfig {
     );
   }
 
-  getHome({Widget child}) {
+  getHome({Widget? child}) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => HomeModel()),
@@ -94,7 +94,7 @@ class ProviderConfig {
     );
   }
 
-  getGame({Widget child, int level, int gameMode}) {
+  getGame({Widget? child, int? level, int? gameMode}) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => GameSceneSwitchModel()),
@@ -111,28 +111,28 @@ class ProviderConfig {
     );
   }
 
-  getSignIn({Widget child}) {
+  getSignIn({Widget? child}) {
     return ChangeNotifierProvider(
       create: (_) => SignInModel(),
       child: child,
     );
   }
 
-  getGameStoryEnd({Widget child}) {
+  getGameStoryEnd({Widget? child}) {
     return ChangeNotifierProvider(
       create: (_) => GameStoryEndModel(),
       child: child,
     );
   }
 
-  getBrushListModel({Widget child}) {
+  getBrushListModel({Widget? child}) {
     return ChangeNotifierProvider(
       create: (_) => BrushListModel(),
       child: child,
     );
   }
 
-  getDetectiveModel({Widget child, int level}) {
+  getDetectiveModel({Widget? child, int? level}) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => DetectiveModel(level: level)),
@@ -144,16 +144,16 @@ class ProviderConfig {
     );
   }
 
-  getJailModel({Widget child, PeopleSvgPath peopleSvgPath, String tag}) {
+  getJailModel({Widget? child, PeopleSvgPath? peopleSvgPath, String? tag}) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => JailModel(peopleSvgPath, tag)),
+        ChangeNotifierProvider(create: (_) => JailModel(peopleSvgPath!, tag!)),
       ],
       child: child,
     );
   }
 
-  getInternalAdModel({Widget child, @required AdDetailLocal adDetailLocal, @required int seconds}) {
+  getInternalAdModel({Widget? child, required AdDetailLocal adDetailLocal, required int seconds}) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => InternalAdModel(adDetailLocal, seconds)),

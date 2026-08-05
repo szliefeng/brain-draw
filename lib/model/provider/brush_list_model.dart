@@ -11,18 +11,18 @@ import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
 
 class BrushListModel extends ChangeNotifier {
-  CarouselController _controller;
+late   CarouselSliderController _controller;
 
-  CarouselController get controller => _controller;
+  CarouselSliderController get controller => _controller;
 
   List<BrushBean> _list = [];
 
-  BrushDbProvider _brushDbProvider;
+late   BrushDbProvider _brushDbProvider;
 
   int _currentIndex = 0;
 
   BrushListModel() {
-    _controller = CarouselController();
+    _controller = CarouselSliderController();
     _brushDbProvider = BrushDbProvider();
     _list.addAll(brushList);
   }
@@ -36,7 +36,7 @@ class BrushListModel extends ChangeNotifier {
     for (var bean in _list) {
       if (bean is VideoBrushBean) {
         var firstWhere =
-        queryBrushList.firstWhere((element) => element.brushName == bean.brushName, orElse: () => null);
+        queryBrushList!.firstWhere!((element) => element.brushName == bean.brushName, orElse: () => null);
         if (firstWhere != null) {
           bean.videoCount = firstWhere.videoCount;
         }
@@ -116,7 +116,7 @@ class BrushListModel extends ChangeNotifier {
     }
     if (status == BrushStatus.unLock) {
       umengEvent(name: "brush_equipment",label:brushBean.brushName);
-      await setEquipmentBrushName(brushBean.brushName);
+      await setEquipmentBrushName(brushBean.brushName!);
       notifyListeners();
     } else if (status == BrushStatus.lock && brushBean is VideoBrushBean) {
       int pos = await _queryPreBrushStatus(_currentIndex);
@@ -128,7 +128,7 @@ class BrushListModel extends ChangeNotifier {
         if (bool) {
           umengEvent(name: 'unlock_brush', label:brushBean.brushName);
           (_list[_currentIndex] as VideoBrushBean).videoCount--;
-          _brushDbProvider.addBrush(brushBean.brushName, (_list[_currentIndex] as VideoBrushBean).videoCount);
+          _brushDbProvider.addBrush(brushBean.brushName!, (_list[_currentIndex] as VideoBrushBean).videoCount);
           notifyListeners();
         }
       } else {

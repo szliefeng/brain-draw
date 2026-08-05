@@ -14,15 +14,15 @@ abstract class PaintBoardListener {
 }
 
 class PaintBoardModel with ChangeNotifier {
-  Paint _paint;
+late   Paint _paint;
   double _strokeWidth = 6;
   Color _color = Colors.black;
 
   ///画线画笔
-  Paint _strokePaint;
+late   Paint _strokePaint;
 
-  ui.Picture _picture;
-  Path _path;
+  ui.Picture? _picture;
+late   Path _path;
   Offset _lastOffset = Offset.zero;
 
   List<PaintBoardData> _dataList = [];
@@ -33,20 +33,20 @@ class PaintBoardModel with ChangeNotifier {
 
   int _downTime = DateTime.now().millisecondsSinceEpoch;
 
-  Timer _timer;
+late   Timer _timer;
 
   ///画板的size
-  Size _size;
+  Size? _size;
 
-  PaintBoardListener listener;
+late   PaintBoardListener listener;
 
-  int _device;
+  int? _device;
 
   bool _lock = false;
 
-  BuildContext context;
+late   BuildContext context;
 
-  GamePenModel gamePenModel;
+late   GamePenModel gamePenModel;
 
   ///表示是否绘画过
   bool isPainting = false;
@@ -83,7 +83,7 @@ class PaintBoardModel with ChangeNotifier {
     _size = size;
 
     if (_picture != null) {
-      canvas.drawPicture(_picture);
+      canvas.drawPicture(_picture!);
     }
     _drawPath(canvas);
   }
@@ -176,7 +176,7 @@ class PaintBoardModel with ChangeNotifier {
     ui.PictureRecorder recorder = ui.PictureRecorder();
     Canvas canvas = Canvas(recorder);
 
-    if (_picture != null) canvas.drawPicture(_picture);
+    if (_picture != null) canvas.drawPicture(_picture!);
 
     _drawPath(canvas);
 
@@ -249,8 +249,8 @@ class PaintBoardModel with ChangeNotifier {
 
     if (_minX < 0) _minX = 0;
     if (_minY < 0) _minY = 0;
-    if (_size != null && _maxX > _size.width) _maxX = _size.width;
-    if (_size != null && _maxY > _size.height) _maxY = _size.height;
+    if (_size != null && _maxX > _size!.width) _maxX = _size!.width;
+    if (_size != null && _maxY > _size!.height) _maxY = _size!.height;
   }
 
   //重置有效区域
@@ -287,8 +287,8 @@ class PaintBoardModel with ChangeNotifier {
     canvas.scale(outputImageSize / imageSize);
     canvas.drawColor(Colors.black, BlendMode.color);
     canvas.drawPath(path, paint);
-    var picture = recorder.endRecording();
-    ui.Image image = await picture.toImage(outputImageSize, outputImageSize);
+    ui.Picture? picture = recorder.endRecording();
+    ui.Image image = await picture!.toImage(outputImageSize, outputImageSize);
 
     picture?.dispose();
     picture = null;
@@ -298,8 +298,8 @@ class PaintBoardModel with ChangeNotifier {
 
   Future<ui.Image> getDrawImage(GlobalKey paintKey) async {
     //把点的数据缩放到200x200，然后缩放画布，输出28x28的image
-    var size = paintKey.currentContext.size;
-    var imageSize = max(size.width,size.height);
+    var size = paintKey.currentContext!.size;
+    var imageSize = max(size!.width,size!.height);
 
     Path path = _getPath(imageSize.toInt(), _strokeWidth);
 
@@ -307,8 +307,8 @@ class PaintBoardModel with ChangeNotifier {
     Canvas canvas = Canvas(recorder);
     canvas.drawPath(path, _strokePaint);
     canvas.drawPath(path, _paint);
-    var picture = recorder.endRecording();
-    ui.Image image = await picture.toImage(imageSize.toInt(), imageSize.toInt());
+    ui.Picture? picture = recorder.endRecording();
+    ui.Image image = await picture!.toImage(imageSize.toInt(), imageSize.toInt());
 
     picture?.dispose();
     picture = null;
@@ -337,11 +337,11 @@ class PaintBoardModel with ChangeNotifier {
     final List<PaintBoardData> tempList = List.from(_dataList);
 
     tempList.forEach((PaintBoardData data) {
-      if (data.pointList != null && data.pointList.length > 0) {
-        lastOffset = convertOffset(data.pointList[0].offset);
+      if (data.pointList != null && data.pointList!.length > 0) {
+        lastOffset = convertOffset(data.pointList![0].offset);
         path.moveTo(lastOffset.dx, lastOffset.dy);
 
-        data.pointList.forEach((PointData pointData) {
+        data.pointList!.forEach((PointData pointData) {
           Offset offset = convertOffset(pointData.offset);
 
           path.quadraticBezierTo(
@@ -377,11 +377,11 @@ class PaintBoardModel with ChangeNotifier {
   ///表示当前画画的中心点
   Offset get centerOffset => Offset((_maxX - _minX) / 2 + _minX, (_maxY - _minY) / 2 + _minY);
 
-  Size get size => _size;
+  Size? get size => _size;
 
   bool get lock => _lock;
 
-  int get device => _device;
+  int? get device => _device;
 
   set lock(bool b) {
     if (b) {

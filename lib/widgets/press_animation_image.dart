@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
 class PressAnimationImage extends StatefulWidget {
-  final String firstImage;
-  final String secondImage;
+  final String? firstImage;
+  final String? secondImage;
 
-  final double width;
-  final double height;
+  final double? width;
+  final double? height;
 
-  final VoidCallback onClick;
+  final VoidCallback? onClick;
 
   PressAnimationImage({this.firstImage, this.secondImage, this.width, this.height, this.onClick})
       : assert(firstImage != null && secondImage != null),
@@ -18,12 +18,12 @@ class PressAnimationImage extends StatefulWidget {
 }
 
 class _PressAnimationImageState extends State<PressAnimationImage> {
-  String _image;
+late   String _image;
 
   @override
   void initState() {
     super.initState();
-    _image = widget.firstImage;
+    _image = widget.firstImage!;
   }
 
   @override
@@ -31,14 +31,14 @@ class _PressAnimationImageState extends State<PressAnimationImage> {
     return GestureDetector(
         onTapDown: (details) {
           setState(() {
-            _image = widget.secondImage;
+            _image = widget.secondImage!;
           });
         },
         onTapUp: (details) {
           setState(() {
-            _image = widget.firstImage;
+            _image = widget.firstImage!;
             if (widget.onClick != null) {
-              widget.onClick();
+              widget.onClick!();
             }
           });
         },

@@ -2,24 +2,24 @@ import 'package:bestBrain/model/logic/pay_logic.dart';
 import 'package:bestBrain/model/provider/ad_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
-import 'package:flutter_inapp_purchase/flutter_inapp_purchase.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:provider/provider.dart';
 
 import 'admob_model.dart';
 
 class PayModel with ChangeNotifier {
-  BuildContext context;
-  PayLogic logic;
+  BuildContext? context;
+late   PayLogic logic;
 
-  AdMobModel adMobModel;
+late   AdMobModel adMobModel;
 
-  AdModel adModel;
+late   AdModel adModel;
 
   //已购买的商品
-  List<PurchasedItem> verifyList = [];
+  List<PurchaseDetails> verifyList = [];
 
   //待售的商品
-  List<IAPItem> productList = [];
+  List<ProductDetails> productList = [];
 
   //是否是vip
   bool isVip = false;

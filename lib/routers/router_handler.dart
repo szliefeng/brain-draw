@@ -33,14 +33,14 @@ var homeHandler = Handler(
 var gameHandler = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getGame(
     child: GamePage(),
-    level: int.tryParse(params['level']?.first),
-    gameMode: int.tryParse(params['gameMode']?.first),
+    level: int.tryParse(params['level']?.first ?? ''),
+    gameMode: int.tryParse(params['gameMode']?.first ?? ''),
   ),
 );
 
 var gameCompleteHandler = Handler(
   handlerFunc: (context, params) => GameCompletePage(
-    gameModel: int.tryParse(params['gameModel']?.first),
+    gameModel: int.tryParse(params['gameModel']?.first ?? '')!,
   ),
 );
 
@@ -60,34 +60,34 @@ var testHandle = Handler(handlerFunc: (context, params) => TestPage());
 
 var storyEndHandle = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getGameStoryEnd(
-    child: GameStoryEndPage(int.tryParse(params['index']?.first), int.tryParse(params['page']?.first)),
+    child: GameStoryEndPage(int.tryParse(params['index']?.first ?? '')!, int.tryParse(params['page']?.first ?? '')!),
   ),
 );
 
 var detectiveHandler = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getDetectiveModel(
     child: DetectivePage(),
-    level: int.tryParse(params['level']?.first),
+    level: int.tryParse(params['level']?.first ?? ''),
   ),
 );
 
 var jailHandler = Handler(
   handlerFunc: (context, params) => ProviderConfig.instance.getJailModel(
     child: JailPage(),
-    peopleSvgPath: PeopleSvgPath.fromJson(json.decode(params['peopleSvgPath']?.first)),
+    peopleSvgPath: PeopleSvgPath.fromJson(json.decode(params['peopleSvgPath']?.first ?? '')),
     tag: params['tag']?.first,
   ),
 );
 
 var detectiveChangeTaskHandler = Handler(
   handlerFunc: (context, params) => DetectiveChangeTaskPage(
-    currentTaskTitle: params['currentTaskTitle']?.first,
-    currentTaskDesc: params['currentTaskDesc']?.first,
-    currentPeopleSvgPath: params['currentPeopleSvgPath']?.first == null ? null : PeopleSvgPath.fromJson(json.decode(params['currentPeopleSvgPath']?.first)),
-    currentPhotoImage: params['currentPhotoImage']?.first,
-    nextTaskTitle: params['nextTaskTitle']?.first,
-    nextTaskDesc: params['nextTaskDesc']?.first,
-    nextPhotoImage: params['nextPhotoImage']?.first,
+    currentTaskTitle: params['currentTaskTitle']?.first ?? '',
+    currentTaskDesc: params['currentTaskDesc']?.first ?? '',
+    currentPeopleSvgPath: ((params['currentPeopleSvgPath']?.first ?? '') == '' ? null : PeopleSvgPath.fromJson(json.decode(params['currentPeopleSvgPath']?.first ?? '')))!,
+    currentPhotoImage: params['currentPhotoImage']?.first ?? '',
+    nextTaskTitle: params['nextTaskTitle']?.first ?? '',
+    nextTaskDesc: params['nextTaskDesc']?.first ?? '',
+    nextPhotoImage: params['nextPhotoImage']?.first ?? '',
   ),
 );
 
@@ -97,14 +97,14 @@ var testDetectiveHandle = Handler(handlerFunc: (context, params) => TestDetectiv
 
 var duckGradeHandle = Handler(handlerFunc: (_, params) => PetGradePage());
 
-var userAnswerHandle = Handler(handlerFunc: (_, params) => UserAnswerPage(level: int.tryParse(params['level']?.first)));
+var userAnswerHandle = Handler(handlerFunc: (_, params) => UserAnswerPage(level: int.tryParse(params['level']?.first ?? '')));
 
 var internalAdHandler = Handler(handlerFunc: (context, params) {
-  var map = json.decode(params['adDetailLocal']?.first);
+  var map = json.decode(params['adDetailLocal']?.first ?? '');
 
   return ProviderConfig.instance.getInternalAdModel(
     child: InternalAdPage(),
     adDetailLocal: AdDetailLocal.fromJson(map),
-    seconds: int.tryParse(params['seconds']?.first),
+    seconds: int.tryParse(params['seconds']?.first ?? '')!,
   );
 });

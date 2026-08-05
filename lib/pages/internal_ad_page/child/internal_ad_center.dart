@@ -6,7 +6,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 import 'package:provider/provider.dart';
 
 class InternalAdCenter extends StatelessWidget {

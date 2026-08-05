@@ -7,9 +7,9 @@ typedef FlareOnClick = bool Function();
 class FlareView extends StatefulWidget {
   final String assetName;
 
-  final String nextPlayAnimationName;
+  final String? nextPlayAnimationName;
 
-  final FlareControls controls;
+  final FlareControls? controls;
 
   final BoxFit fit;
 

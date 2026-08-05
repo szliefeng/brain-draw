@@ -6,7 +6,7 @@ import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomePetPlayBtn extends StatelessWidget {
   @override

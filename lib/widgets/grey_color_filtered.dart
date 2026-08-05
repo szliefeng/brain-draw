@@ -5,7 +5,7 @@ class GreyColorFiltered extends StatelessWidget {
   final Widget child;
   final bool grey;
 
-  GreyColorFiltered({@required this.child, this.grey = true});
+  GreyColorFiltered({required this.child, this.grey = true});
 
   @override
   Widget build(BuildContext context) {

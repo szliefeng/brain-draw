@@ -10,12 +10,12 @@ class PetRewardedDbProvider extends BaseDbProvider {
   final String columnPetName = "petName";
   final String columnPetStatus = "petStatus";
 
-  int id;
+  int? id;
 
-  String petName;
+late   String petName;
 
   ///表示当前关卡的状态 1表示已解锁 0表示已看广告 -1表示未看广告
-  int petStatus;
+late   int petStatus;
 
   int sceneLevel = 0;
 
@@ -59,7 +59,7 @@ class PetRewardedDbProvider extends BaseDbProvider {
     petStatus = map[columnPetStatus];
   }
 
-  Future<PetRewardedDbProvider> queryPetLevel(String petName) async {
+  Future<PetRewardedDbProvider>? queryPetLevel(String petName) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnPetName=?", whereArgs: [petName]);
 
@@ -69,7 +69,7 @@ class PetRewardedDbProvider extends BaseDbProvider {
     return null;
   }
 
-  Future<List<PetRewardedDbProvider>> queryPetLevelList() async {
+  Future<List<PetRewardedDbProvider>?> queryPetLevelList() async {
     var db = await getDataBase();
     var map = await db.query(myTableName);
 

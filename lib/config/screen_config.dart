@@ -1,5 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:bestBrain/utils/device_util.dart';
 
 double get safetyHeight => ScreenUtil().screenHeight - ScreenUtil().statusBarHeight - (Device.get().isTablet ? 100 : 50);
 

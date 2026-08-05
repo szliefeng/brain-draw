@@ -14,8 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
-import 'package:flutter_screenutil/size_extension.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 class GameLevelTitleWidget extends StatelessWidget {
   @override
@@ -102,7 +102,7 @@ class GameCartoonWidget extends StatelessWidget {
 class _LevelTitle extends StatelessWidget {
   final String levelTitle;
 
-  final Key key;
+  final Key? key;
 
   const _LevelTitle(this.levelTitle, {this.key}) : super(key: key);
 
@@ -167,7 +167,7 @@ class _CartoonMessage extends StatelessWidget {
 
   final List<RichTextData> text;
 
-  final Key key;
+  final Key? key;
 
   const _CartoonMessage(this.text, {this.key}) : super(key: key);
 
@@ -216,7 +216,7 @@ class AreaTip extends StatefulWidget {
 }
 
 class _AreaTipState extends State<AreaTip> {
-  Timer _timer;
+late   Timer _timer;
 
   @override
   void initState() {

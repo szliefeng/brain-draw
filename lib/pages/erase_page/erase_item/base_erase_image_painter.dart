@@ -7,12 +7,12 @@ abstract class BaseEraseImagePainter extends CustomPainter {
   final Rect gameContainerRect;
 
   ///需要被擦除的图片的paint
-  Paint _imagePaint;
+late   Paint _imagePaint;
 
   ///橡皮擦的paint
-  Paint _erasePaint;
+late   Paint _erasePaint;
 
-  BaseEraseImagePainter(this.model, this.gameContainerRect, {Listenable listenable}) : super(repaint: Listenable.merge([model, model.tipAnimation, listenable])) {
+  BaseEraseImagePainter(this.model, this.gameContainerRect, {Listenable? listenable}) : super(repaint: Listenable.merge([model, model.tipAnimation, listenable])) {
     _imagePaint = Paint()..isAntiAlias = true;
     _erasePaint = Paint()
       ..isAntiAlias = true

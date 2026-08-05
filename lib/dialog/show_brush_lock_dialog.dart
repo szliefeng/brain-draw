@@ -10,15 +10,15 @@ import 'package:bestBrain/widgets/clipper_shape_border.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-Future showBrushLockPreviousDialog(BuildContext context, {String brushImage}) {
+Future showBrushLockPreviousDialog(BuildContext context, {String? brushImage}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_brush_lock",
     context: context,
     builder: (context) => WillPopScope(
-      child: _BrushLockDialog(brushImage),
+      child: _BrushLockDialog(brushImage!),
       onWillPop: () async => false,
     ),
   );

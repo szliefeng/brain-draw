@@ -10,7 +10,7 @@ import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GameRewardLabelWidget extends StatefulWidget {
   @override
@@ -18,9 +18,9 @@ class GameRewardLabelWidget extends StatefulWidget {
 }
 
 class _GameRewardLabelWidgetState extends State<GameRewardLabelWidget> with AnimationMixin {
-  AnimationController _controller;
-  Animation<Offset> _animation;
-  CurvedAnimation _curvedAnimation;
+late   AnimationController _controller;
+late   Animation<Offset> _animation;
+late   CurvedAnimation _curvedAnimation;
 
   @override
   void initState() {

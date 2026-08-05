@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class GameNextLevelCoinModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  GameNextLevelCoinLogic logic;
+late   GameNextLevelCoinLogic logic;
 
-  PlayerModel playerModel;
+late   PlayerModel playerModel;
 
-  AdMobModel adMobModel;
+late   AdMobModel adMobModel;
 
   int coin = 5;
 

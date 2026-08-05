@@ -4,7 +4,7 @@ import 'package:bestBrain/model/provider/game_model/game_model.dart';
 import 'package:bestBrain/pages/game_page/child/game_answer_flashing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 import 'package:provider/provider.dart';
 
@@ -83,7 +83,7 @@ class _Painter extends CustomPainter {
 class _AnswerImage extends StatelessWidget {
   const _AnswerImage({this.gameModel});
 
-  final GameModel gameModel;
+  final GameModel? gameModel;
 
   @override
   Widget build(BuildContext context) {
@@ -97,11 +97,11 @@ class _AnswerImage extends StatelessWidget {
           ),
         );
 
-        if (gameModel.baseGame.gameHelpModel.isShowTutorial) {
+        if (gameModel!.baseGame.gameHelpModel.isShowTutorial) {
           return paint;
         }
 
-        if (gameModel.customsPass < 3 && gameModel.gameMode == normalMode && device == null) {
+        if (gameModel!.customsPass < 3 && gameModel!.gameMode == normalMode && device == null) {
           return _AnswerImageWidget(paint);
         } else {
           return paint;
@@ -121,7 +121,7 @@ class _AnswerImageWidget extends StatefulWidget {
 }
 
 class __AnswerImageWidgetState extends State<_AnswerImageWidget> with AnimationMixin {
-  Animation<int> _opacity;
+late   Animation<int> _opacity;
 
   @override
   void initState() {
@@ -146,7 +146,7 @@ class __AnswerImageWidgetState extends State<_AnswerImageWidget> with AnimationM
 class _AnswerRangeBoxWidget extends StatelessWidget {
   const _AnswerRangeBoxWidget(this.gameModel);
 
-  final GameModel gameModel;
+  final GameModel? gameModel;
 
   @override
   Widget build(BuildContext context) {
@@ -170,14 +170,14 @@ class _AnswerRangeBoxWidget extends StatelessWidget {
 class _AnswerRangeBoxPaint extends CustomPainter {
   final GameDrawAnswerModel model;
 
-  final GameModel gameModel;
+  final GameModel? gameModel;
 
   _AnswerRangeBoxPaint(this.model, this.gameModel);
 
   @override
   void paint(Canvas canvas, Size size) {
     //第一次提示时画出当前的画框出来
-    model.drawRange(canvas, gameModel);
+    model.drawRange(canvas, gameModel!);
   }
 
   @override
@@ -189,14 +189,14 @@ class _AnswerRangeBoxPaint extends CustomPainter {
 class _AnswerImagePaint extends CustomPainter {
   final GameDrawAnswerModel model;
 
-  final GameModel gameModel;
+  final GameModel? gameModel;
 
   _AnswerImagePaint(this.model, this.gameModel);
 
   @override
   void paint(Canvas canvas, Size size) {
     //显示第二次提示的画的结果,当在第一关的时候直接显示。
-    model.drawAnswer(canvas, gameModel);
+    model.drawAnswer(canvas, gameModel!);
   }
 
   @override

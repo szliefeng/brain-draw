@@ -17,7 +17,7 @@ class ErasePainterModel with ChangeNotifier {
   
   bool get isPainting => _isPainting;
 
-  int _device;
+  int? _device;
 
   Offset _paintOffset = Offset.zero;
 

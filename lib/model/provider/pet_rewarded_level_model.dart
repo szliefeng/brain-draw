@@ -39,24 +39,24 @@ class PetRewardedLevelModel with ChangeNotifier {
 
   final BuildContext _context;
 
-  AdMobModel _adModel;
+late   AdMobModel _adModel;
 
-  PetModel _petModel;
+late   PetModel _petModel;
 
-  PetRewardedDbProvider _dbProvider;
+late   PetRewardedDbProvider _dbProvider;
 
-  int _listCount;
+late   int _listCount;
 
-  int _passCount;
+late   int _passCount;
 
   ///上一次在关卡列表显示的时间
-  int _showDuration;
+late   int _showDuration;
 
   ///连续多少个关卡没有看激励广告
-  int _continuousLevel;
+late   int _continuousLevel;
 
   ///解锁的鸭子数量
-  int _level;
+late   int _level;
 
   int get level => _level;
 
@@ -107,9 +107,9 @@ class PetRewardedLevelModel with ChangeNotifier {
 
   ///显示激励弹窗
   Future<bool> showRewardedDialog(BuildContext context,
-      {@required PetRewardedPopType type, bool replace = false}) async {
-    bool canPop;
-    int count;
+      {required PetRewardedPopType type, bool replace = false}) async {
+    bool canPop = false;
+    int count = 0;
 
     if (type == PetRewardedPopType.levelList) {
       canPop = await _canPopUpInLevelList();
@@ -130,7 +130,7 @@ class PetRewardedLevelModel with ChangeNotifier {
     if (!canPop) {
       return false;
     } else {
-      var b = await showPetRewardedLevelDialog(context, _getPetLevelBean(), replace: replace, count: count);
+      var b = await showPetRewardedLevelDialog(context, _getPetLevelBean()!, replace: replace, count: count);
       debugPrint("$TAG + b --> $b");
       return b;
     }
@@ -199,7 +199,7 @@ class PetRewardedLevelModel with ChangeNotifier {
   bool _isNotInterval() {
     var time = DateTime.now().millisecondsSinceEpoch;
     debugPrint("$TAG +  time --> $time   _showDuration --> $_showDuration");
-    return time - _showDuration > _levelListIntervalTime[_listCount];
+    return time - _showDuration > _levelListIntervalTime[_listCount]!;
   }
 
   ///激励视频后重置计数
@@ -224,17 +224,17 @@ class PetRewardedLevelModel with ChangeNotifier {
       var count = 0;
       for (var i = 0; i < _petLevelList.length; i++) {
         var provider = await _dbProvider.queryPetLevel(_petLevelList[i]);
-        if (provider.petStatus != 1) {
+        if (provider!.petStatus! != 1) {
           count ++;
-          provider.sceneLevel = (_level * 2) + count * 2;
+          provider!.sceneLevel = (_level * 2) + count * 2;
         }
-        _dbList.add(provider);
+        _dbList.add(provider!);
       }
     } else {
       //从数据库中重新拿
       List<PetRewardedDbProvider> filterList = [];
-      List<PetRewardedDbProvider> list = await _dbProvider.queryPetLevelList();
-      filterList = list.where((element) => element.petStatus != 1).toList();
+      List<PetRewardedDbProvider>? list = await _dbProvider.queryPetLevelList();
+      filterList = list!.where((element) => element.petStatus != 1).toList();
 
       if (filterList.length >= 3) {
         _dbList = filterList.take(3).toList();
@@ -255,12 +255,14 @@ class PetRewardedLevelModel with ChangeNotifier {
   }
 
   ///随机抽取一道题目
-  PetRewardedLevelBean _getPetLevelBean() {
+  PetRewardedLevelBean? _getPetLevelBean() {
     if (_dbList.isEmpty) return null;
 
     for (var dbLevel in _dbList) {
       if (dbLevel.petStatus != 1) {
-        return petRewardedList.firstWhere((element) => element.petName == dbLevel.petName, orElse: ()=> null);
+        for (var element in petRewardedList) {
+          if (element.petName == dbLevel.petName) return element;
+        }
       }
     }
     return null;
@@ -276,17 +278,21 @@ class PetRewardedLevelModel with ChangeNotifier {
     return petRewardedList.indexWhere((element) => element.petName == petName);
   }
 
-  PetRewardedLevelBean getPetBean(String petName) {
-    return petRewardedList.firstWhere((element) => element.petName == petName, orElse: ()=> null);
+  PetRewardedLevelBean? getPetBean(String petName) {
+    for (var element in petRewardedList) {
+      if (element.petName == petName) return element;
+    }
+    return null;
   }
 
   PetRewardedDbProvider getPetDbProvider(String petName) {
-    return _dbList.firstWhere((element) => element.petName == petName, orElse: () => null);
+    return _dbList.firstWhere((element) => element.petName == petName,
+        orElse: () => throw StateError('petName: $petName not found'));
   }
 
   Future _initDBData() async {
     for (var petLevel in petRewardedList) {
-      await _dbProvider.addPetLevel(petLevel.petName, -1);
+      await _dbProvider.addPetLevel(petLevel.petName!, -1);
     }
   }
 

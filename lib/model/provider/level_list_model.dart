@@ -4,17 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class LevelListModel extends ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  LevelListLogic logic;
+late   LevelListLogic logic;
 
-  RemoteConfigModel remoteConfigModel;
+late   RemoteConfigModel remoteConfigModel;
 
   int customPass = 0;
 
-  List<String> specialLevels;
+late   List<String> specialLevels;
 
-  ScrollController controller;
+late   ScrollController controller;
 
   bool isGoJump = false;
 

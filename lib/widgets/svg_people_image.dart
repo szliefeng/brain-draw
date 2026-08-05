@@ -3,9 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class SvgPeopleImage extends StatelessWidget {
   final Future<String> svg;
-  final double width;
-  final Alignment alignment;
-  final BoxFit fit;
+  final double? width;
+  final Alignment? alignment;
+  final BoxFit? fit;
 
   SvgPeopleImage(this.svg, {this.width, this.alignment, this.fit});
 
@@ -16,10 +16,10 @@ class SvgPeopleImage extends StatelessWidget {
       builder: (_, snapshot) {
         if (snapshot.hasData) {
           return SvgPicture.string(
-            snapshot.data,
+            snapshot.data!,
             width: width,
-            alignment: alignment,
-            fit: fit,
+            alignment: alignment!,
+            fit: fit!,
           );
         }
 

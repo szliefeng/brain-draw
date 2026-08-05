@@ -8,7 +8,7 @@ import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:bestBrain/widgets/tmp_safe_bottom.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 
 class PetGradePage extends StatefulWidget {
@@ -17,9 +17,9 @@ class PetGradePage extends StatefulWidget {
 }
 
 class _PetGradePageState extends State<PetGradePage> {
-  List<PetGradeBean> _list;
+late   List<PetGradeBean> _list;
 
-  int _petLevel;
+late   int _petLevel;
 
   @override
   void initState() {
@@ -110,9 +110,9 @@ class _Top extends StatelessWidget {
 class _GradeList extends StatelessWidget {
   const _GradeList({this.list, this.petLevel});
 
-  final List<PetGradeBean> list;
+  final List<PetGradeBean>? list;
 
-  final int petLevel;
+  final int? petLevel;
 
   @override
   Widget build(BuildContext context) {
@@ -122,11 +122,11 @@ class _GradeList extends StatelessWidget {
       child: GridView.builder(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2, crossAxisSpacing: 22.tws_2, mainAxisSpacing: 9.tws_2, childAspectRatio: 154 / 196),
-        itemCount: list.length,
+        itemCount: list!.length,
         physics: BouncingScrollPhysics(),
         itemBuilder: (_, index) => _GradeItem(
-          bean: list[index],
-          isLock: petLevel > index,
+          bean: list![index],
+          isLock: petLevel! > index,
           index: index,
         ),
       ),
@@ -137,11 +137,11 @@ class _GradeList extends StatelessWidget {
 class _GradeItem extends StatelessWidget {
   const _GradeItem({this.bean, this.isLock, this.index});
 
-  final PetGradeBean bean;
+  final PetGradeBean? bean;
 
-  final bool isLock;
+  final bool? isLock;
 
-  final int index;
+  final int? index;
 
   @override
   Widget build(BuildContext context) {
@@ -149,7 +149,7 @@ class _GradeItem extends StatelessWidget {
     return Stack(
       children: [
         Positioned.fill(
-          child: Image.asset(isLock ? bean.image : R.assetsImagesPetGradeEmpty),
+          child: Image.asset(isLock! ? bean!.image : R.assetsImagesPetGradeEmpty),
         ),
         Align(
           alignment: Alignment.bottomCenter,
@@ -159,14 +159,14 @@ class _GradeItem extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
                 image: DecorationImage(
-                    image: AssetImage(isLock ? R.assetsImagesPetGradeUnlockTitle : R.assetsImagesPetGradeLockTitle))),
+                    image: AssetImage(isLock! ? R.assetsImagesPetGradeUnlockTitle : R.assetsImagesPetGradeLockTitle))),
             child: Text(
-              isLock ? '${bean.title}' : 'N0.${petModel.logic.decorationLevel2PetLevel(index + 1)} ${S.of(context).unlock}',
+              isLock! ? '${bean!.title}' : 'N0.${petModel.logic.decorationLevel2PetLevel(index! + 1)} ${S.of(context).unlock}',
               style: TextStyle(fontSize: 13.sp, color: Colors.black, fontWeight: FontWeight.bold),
             ),
           ),
         ),
-        if (isLock)
+        if (isLock!)
           Positioned(
             left: 0,
             right: 0,
@@ -177,7 +177,7 @@ class _GradeItem extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(image: DecorationImage(image: AssetImage(R.assetsImagesPetGradeLevelBg))),
               child: Text(
-                'LV.${index + 1}',
+                'LV.${index! + 1}',
                 style: TextStyle(fontSize: 13.sp, color: Colors.black, fontWeight: FontWeight.bold),
               ),
             ),

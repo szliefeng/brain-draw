@@ -5,14 +5,14 @@ import 'package:provider/provider.dart';
 class VipLifecycle extends StatefulWidget {
   final Widget child;
 
-  VipLifecycle({@required this.child});
+  VipLifecycle({required this.child});
 
   @override
   _VipLifecycleState createState() => _VipLifecycleState();
 }
 
 class _VipLifecycleState extends State<VipLifecycle> {
-  PayModel _payModel;
+late   PayModel _payModel;
 
   @override
   void initState() {

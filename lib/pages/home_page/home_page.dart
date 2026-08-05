@@ -28,8 +28,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin, WidgetsBindingObserver, BgmMixin{
-  AnimationController _controller;
-  HomeModel _homeModel;
+late   AnimationController _controller;
+late   HomeModel _homeModel;
 
   @override
   void initState() {
@@ -47,7 +47,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   @override
   void dispose() {
     _controller?.dispose();
-    _homeModel.setPetEditController(null);
+    _homeModel.setPetEditController(null!);
     super.dispose();
   }
 

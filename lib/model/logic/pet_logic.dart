@@ -17,9 +17,9 @@ typedef UpgradeClothesTip = void Function(int level);
 class PetLogic {
   PetModel _model;
 
-  List<PetDecoration> _decorationList;
+late   List<PetDecoration> _decorationList;
 
-  Timer _clothesUpgradeEffectTimer;
+late   Timer _clothesUpgradeEffectTimer;
 
   PetLogic(this._model);
 
@@ -64,10 +64,10 @@ class PetLogic {
   void initSpeaks() {
     _model.speaks?.clear();
     _model.speaks = [
-      S.of(_model.context).petSpeak2,
-      S.of(_model.context).petSpeak3,
-      S.of(_model.context).petSpeak4,
-      S.of(_model.context).petSpeak5,
+      S.of(_model.context!).petSpeak2,
+      S.of(_model.context!).petSpeak3,
+      S.of(_model.context!).petSpeak4,
+      S.of(_model.context!).petSpeak5,
     ];
   }
 
@@ -80,12 +80,12 @@ class PetLogic {
     initSpeaks();
     if (sceneLevel < scene && level > 16) {
       if (!_model.isShowPetLeaving) {
-        _model.speak = [RichTextData(S.of(_model.context).pet_leaving_comeback(scene))];
+        _model.speak = [RichTextData(S.of(_model.context!).pet_leaving_comeback(scene))];
         _model.refresh();
         _model.isShowPetLeaving = true;
         return;
       }
-      _model.speaks.add(S.of(_model.context).pet_leaving_comeback(scene));
+      _model.speaks.add(S.of(_model.context!).pet_leaving_comeback(scene));
     }
     if (_model.speakSentence % _model.speaks.length == 0) {
       _model.speaks.shuffle();
@@ -141,12 +141,12 @@ class PetLogic {
   }
 
   // 宠物等级 -> 装扮等级
-  int petLevel2DecorationLevel({int petLevel}) {
+  int petLevel2DecorationLevel({int? petLevel}) {
     petLevel ??= _model.level;
 
     int decorationLevel = 0;
     _model.decorationLevelMap.forEach((_decorationLevel, _petLevel) {
-      if (petLevel >= _petLevel) {
+      if (petLevel! >= _petLevel) {
         decorationLevel = _decorationLevel;
         return;
       }
@@ -185,7 +185,7 @@ class PetLogic {
     bool isShowNotification = false;
 
     if (_model.level == petLevelSplit) {
-      NotificationConfig.instance.showEggSplit(_model.context);
+      NotificationConfig.instance.showEggSplit(_model.context!);
       isShowNotification = true;
     }
 
@@ -197,7 +197,7 @@ class PetLogic {
       _model.isComplete = true;
       _model.refresh();
 
-      NotificationConfig.instance.showPetBrokenNotification(_model.context);
+      NotificationConfig.instance.showPetBrokenNotification(_model.context!);
 
       _model.globalModel.logic.updatePetComplete(_model.isComplete);
     }

@@ -5,21 +5,21 @@ import 'package:bestBrain/notification/notification_bg.dart';
 import 'package:bestBrain/notification/notification_next.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/hex_color.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void showEggSplitNotification(
   BuildContext context, {
-  @required String umengKey,
-  Map<String, String> umengMap,
-  @required String image,
-  @required int level,
+  required String umengKey,
+  Map<String, String>? umengMap,
+  required String image,
+  required int level,
   Duration duration = const Duration(seconds: 5),
 }) {
   showNotification(
     context,
     umengKey: umengKey,
-    umengMap: umengMap,
+    umengMap: umengMap!,
     onTapChildList: [],
     builder: (_, onTapChildList, timeStream) => _EggSplitNotification(onTapChildList: onTapChildList, image: image, level: level),
     onTapNotification: (ctx, index) => PageConfig.instance.popToHomePetEggRotate(ctx),
@@ -32,7 +32,7 @@ class _EggSplitNotification extends StatelessWidget {
   final String image;
   final int level;
 
-  _EggSplitNotification({@required this.onTapChildList, @required this.image, @required this.level});
+  _EggSplitNotification({required this.onTapChildList, required this.image, required this.level});
 
   @override
   Widget build(BuildContext context) {

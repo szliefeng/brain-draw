@@ -6,7 +6,7 @@ import 'package:bestBrain/pages/home_page/child/home_pet_page/child/home_pet_cha
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/scene_upgrade.dart';
 import 'package:bestBrain/pages/home_page/child/home_pet_page/child/scene_upgrade_tip.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'package:tuple/tuple.dart';
@@ -44,7 +44,7 @@ class HomePetLeftContent extends StatelessWidget {
                 builder: (_, tuple, child) => tuple.item1 ? GameHintChangeWidget(
                   "-${tuple.item2}",
                   width: 79.w,
-                  control: CustomAnimationControl.PLAY_FROM_START,
+                  control: CustomAnimationControl.playFromStart,
                   speed: 0.5,
                 ) : SizedBox(),
                 selector: (_, model) => Tuple2(model.isUpgrade, model.upgradeCoin),

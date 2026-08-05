@@ -17,16 +17,16 @@ enum EraseType {
 
 class EraseItem {
   /// 图片 或 flr
-  final String animationEffect;
+  final String? animationEffect;
 
   /// 能擦的时候 是正确还是错误还是无关的
-  final EraseType eraseType;
+  final EraseType? eraseType;
 
   /// 需要用代码做动效的时候，通过id去区分使用不同的代码
-  final String animId;
+  final String? animId;
 
   /// 是否能擦
-  final bool isErase;
+  final bool? isErase;
 
   EraseItem._({this.animationEffect, this.eraseType, this.animId, this.isErase});
 
@@ -38,7 +38,7 @@ class EraseItem {
   ///  apple_mask_unrelated_1.png
   ///
   /// 可擦的图片   正确/错误
-  factory EraseItem.eraseMaskImage(String levelName, EraseType eraseType, {String nameSuffix}) {
+  factory EraseItem.eraseMaskImage(String levelName, EraseType eraseType, {String? nameSuffix}) {
     String typeName = '';
     switch (eraseType) {
       case EraseType.Unrelated:
@@ -64,7 +64,7 @@ class EraseItem {
   ///  apple_mask_unrelated_1.png
   ///
   /// 可擦的动效图片
-  factory EraseItem.eraseMaskImageAnim(String levelName, EraseType eraseType, String animId, {String nameSuffix}) {
+  factory EraseItem.eraseMaskImageAnim(String levelName, EraseType eraseType, String animId, {String? nameSuffix}) {
     String typeName = '';
     switch (eraseType) {
       case EraseType.Unrelated:
@@ -86,7 +86,7 @@ class EraseItem {
   ///  apple_mask_1.png
   ///
   /// 不可擦的图片
-  factory EraseItem.maskImage(String levelName, {String nameSuffix}) {
+  factory EraseItem.maskImage(String levelName, {String? nameSuffix}) {
     var path = 'assets/erase/$levelName\_mask${nameSuffix == null ? '' : '_$nameSuffix'}.png';
     return EraseItem._(animationEffect: path, isErase: false);
   }
@@ -95,7 +95,7 @@ class EraseItem {
   ///  apple_mask_1.flr
   ///
   /// 不可擦的动效
-  factory EraseItem.maskFlr(String levelName, {String nameSuffix}) {
+  factory EraseItem.maskFlr(String levelName, {String? nameSuffix}) {
     var path = 'assets/erase/$levelName\_mask${nameSuffix == null ? '' : '_$nameSuffix'}.flr';
     return EraseItem._(animationEffect: path, isErase: false);
   }
@@ -113,13 +113,13 @@ class EraseBean extends BaseGameBean {
   /// 动效文件  同一个动效文件 不同的动画名
   ///   过关前： animation: 1
   ///   过关后： animation: 2
-  final String animationEffect;
+  final String? animationEffect;
 
   /// 可以擦的内容   list层级顺序由低到高   最后的显示在最上面
   final List<EraseItem> eraseItemList;
 
   /// 组合提示的时候，答对后显示勾的位置
-  RectScope hookScope;
+  RectScope? hookScope;
 
   /// 错误擦的阈值  必须小于
   final double errorThreshold;
@@ -157,7 +157,7 @@ class EraseBean extends BaseGameBean {
   }
 
   /// 背景图片  正确 一个
-  factory EraseBean.imageOneBT(String levelName, {RectScope hookScope}) {
+  factory EraseBean.imageOneBT(String levelName, {RectScope? hookScope}) {
     return EraseBean('erase_$levelName', 'assets/erase/$levelName\_normal.png', [EraseItem.eraseMaskImage(levelName, EraseType.Correct)], hookScope: hookScope);
   }
 
@@ -189,7 +189,7 @@ class EraseBean extends BaseGameBean {
   }
 
   /// 背景动效  正确 一个
-  factory EraseBean.flrOneBT(String levelName, {RectScope hookScope}) {
+  factory EraseBean.flrOneBT(String levelName, {RectScope? hookScope}) {
     return EraseBean('erase_$levelName', 'assets/erase/$levelName.flr', [EraseItem.eraseMaskImage(levelName, EraseType.Correct)], hookScope: hookScope);
   }
 }
@@ -197,10 +197,10 @@ class EraseBean extends BaseGameBean {
 ///游戏配置文件
 class GameProfileBean extends BaseGameBean {
   ///该题的答案
-  final List<String> answer;
+  final List<String>? answer;
 
   ///正常情况下的动效文件
-  final String animationEffect;
+  final String? animationEffect;
 
   ///当前关卡的画笔颜色
   final Color drawColor;
@@ -217,7 +217,7 @@ class GameProfileBean extends BaseGameBean {
   final String umentTag;
 
   /// 过关页面查看答案 优先用这个参数去找图片 没有就取answer[0]
-  final String userAnswer;
+  final String? userAnswer;
 
   ///设置按下是否画出
   final bool isDrawPointDown;
@@ -232,10 +232,10 @@ class GameProfileBean extends BaseGameBean {
   final double tfThreshold;
 
   ///答案的范围
-  final RectScope answerRectScope;
+  final RectScope? answerRectScope;
 
   ///多答案的另一种答案   未用到
-  final List<MultipleAnswer> multiAnswers;
+  final List<MultipleAnswer>? multiAnswers;
 
   GameProfileBean(this.answer, this.umentTag, this.animationEffect, this.rectScope, this.tipAnswer, this.drawColor,
       {this.rangeTextColor = Colors.white,
@@ -280,9 +280,9 @@ class RectScope {
 
 class MultipleAnswer {
   ///该题的答案
-  final List<String> answer;
+  final List<String>? answer;
 
-  final String correctEffect;
+  final String? correctEffect;
 
   const MultipleAnswer({this.answer, this.correctEffect});
 }
@@ -298,28 +298,28 @@ class GameMultiModeBean extends BaseGameBean {
 ///故事模式
 class GameStoryBean {
   /// 故事模式下的关卡集合
-  final List<GameProfileBean> profileList;
+  final List<GameProfileBean>? profileList;
 
   /// 剧情名
-  final String title;
+  final String? title;
 
   /// 开始剧情的描述文字
-  final String startTitle;
+  final String? startTitle;
 
   /// 剧情全部完成后的描述文字
-  final String endTitle;
+  final String? endTitle;
 
   /// 剧情是否完结
-  final bool isStoryOver;
+  final bool? isStoryOver;
 
   /// 游戏页面 进度条上一个剧情相关的icon
-  final String progressImage;
+  final String? progressImage;
 
   /// 剧情列表 item右上角的小红点标识 是否显示
   bool showTag = true;
 
   /// 剧情结局图  支持不配置
-  final List<String> endImages;
+  final List<String>? endImages;
 
   GameStoryBean({this.profileList, this.title, this.startTitle, this.endTitle, this.isStoryOver, this.progressImage, this.endImages});
 }

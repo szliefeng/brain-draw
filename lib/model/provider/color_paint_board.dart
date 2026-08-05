@@ -7,16 +7,16 @@ import 'package:provider/provider.dart';
 
 class ColorPaintBoardModel with ChangeNotifier{
 
-  BuildContext context;
-  ColorPaintBoardLogic logic;
+  BuildContext? context;
+late   ColorPaintBoardLogic logic;
 
-  GamePenModel gamePenModel;
+late   GamePenModel gamePenModel;
 
   bool lock = false;
 
   bool erase = false;
 
-  ui.Picture previousPicture;
+late   ui.Picture? previousPicture;
 
   final bool delayDetect;
 

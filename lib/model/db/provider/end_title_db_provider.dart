@@ -23,23 +23,23 @@ class EndTitleDbProvider extends BaseDbProvider {
   final String columnHI = "HI";
   final String columnTH = "TH";
 
-  int id;
-  String answer;
-  String de;
-  String en;
-  String es;
-  String fr;
-  String it;
-  String ja;
-  String ko;
-  String pt;
-  String ru;
-  String tr;
-  String zh;
-  String zhcn;
-  String vi;
-  String hi;
-  String th;
+late   int id;
+late   String answer;
+late   String de;
+late   String en;
+late   String es;
+late   String fr;
+late   String it;
+late   String ja;
+late   String ko;
+late   String pt;
+late   String ru;
+late   String tr;
+late   String zh;
+late   String zhcn;
+late   String vi;
+late   String hi;
+late   String th;
 
   EndTitleDbProvider();
 
@@ -101,7 +101,7 @@ class EndTitleDbProvider extends BaseDbProvider {
     th = map[columnTH];
   }
 
-  Future<EndTitleDbProvider> queryTranslate(String answer) async {
+  Future<EndTitleDbProvider>? queryTranslate(String answer) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnAnswer=?", whereArgs: [answer]);
 

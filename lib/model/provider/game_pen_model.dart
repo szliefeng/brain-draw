@@ -3,13 +3,13 @@ import 'package:bestBrain/model/logic/game_pen_logic.dart';
 import 'package:flutter/material.dart';
 
 class GamePenModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  GamePenLogic logic;
+late   GamePenLogic logic;
 
-  BrushBean brushBean;
+late   BrushBean brushBean;
 
-  Offset offset;
+late   Offset offset;
 
   bool show = false;
 

@@ -48,7 +48,7 @@ Future<bool> showInterstitial(BuildContext context, String adPosition) async {
 }
 
 //显示激励广告
-Future<bool> showRewarded(BuildContext context, String adPosition, {int gameMode}) {
+Future<bool> showRewarded(BuildContext context, String adPosition, {int? gameMode}) {
   Completer<bool> completer = Completer();
 
   Provider.of<AdMobModel>(context, listen: false).logic.showRewardedComposeAd(
@@ -57,7 +57,7 @@ Future<bool> showRewarded(BuildContext context, String adPosition, {int gameMode
           completer.complete(true);
           umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "complete", 'adPosition': adPosition});
           StatisticalOneDayUtils.instance.addRewardCount();
-          Provider.of<PetRewardedLevelModel>(context,listen: false).rewardedResetCount(gameMode);
+          Provider.of<PetRewardedLevelModel>(context,listen: false).rewardedResetCount(gameMode!);
         },
         onCancel: () {
           umengEvent(name: "show_Rewarded_game_mode", map: {"mode" : "$gameMode", "status" : "close", 'adPosition': adPosition});

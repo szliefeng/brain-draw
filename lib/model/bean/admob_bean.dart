@@ -1,12 +1,12 @@
 
 class AdMob{
-  bool _show_banner;
-  bool _show_insert_ad;
-  bool _show_rewarded_ad;
-  int _insert_ad_offset_time;
-  int _rewarded_ad_offset_time;
-  List<String> _block_ad_version_name;
-  int _type;
+late   bool _show_banner;
+late   bool _show_insert_ad;
+late   bool _show_rewarded_ad;
+late   int _insert_ad_offset_time;
+late   int _rewarded_ad_offset_time;
+late   List<String> _block_ad_version_name;
+late   int _type;
 
   AdMob(this._show_banner, this._show_insert_ad, this._show_rewarded_ad, this._insert_ad_offset_time, this._rewarded_ad_offset_time, this._block_ad_version_name, this._type);
 

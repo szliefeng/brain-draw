@@ -12,8 +12,8 @@ class EraseImagePainterAnimSuitcaseZipper extends StatefulWidget {
 }
 
 class _EraseImagePainterAnimSuitcaseZipperState extends State<EraseImagePainterAnimSuitcaseZipper> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
+late   AnimationController _controller;
+late   SequenceAnimation _sequenceAnimation;
 
   @override
   void initState() {

@@ -20,12 +20,12 @@ class _AnswerFlashing extends StatefulWidget {
 }
 
 class _AnswerFlashingState extends State<_AnswerFlashing> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  Animation _animation;
+late   AnimationController _controller;
+late   Animation _animation;
 
   var _rect = RectScope.zero;
 
-  GameModel _model;
+late   GameModel _model;
 
   @override
   void initState() {
@@ -51,7 +51,7 @@ class _AnswerFlashingState extends State<_AnswerFlashing> with SingleTickerProvi
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       setState(() {
-        _rect = _model.baseDrawGame().conversionRect(_model.gameProfile.answerRectScope);
+        _rect = _model.baseDrawGame()!.conversionRect!(_model.gameProfile.answerRectScope!);
       });
     });
   }
@@ -67,7 +67,7 @@ class _AnswerFlashingState extends State<_AnswerFlashing> with SingleTickerProvi
     return AnimatedBuilder(
       animation: _animation,
       builder: (_, child) => FadeTransition(
-        opacity: _animation,
+        opacity: _animation!,
         child: child,
       ),
       child: Transform.translate(

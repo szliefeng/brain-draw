@@ -16,9 +16,9 @@ import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-Future showGameSettingDialog(BuildContext context, {VoidCallback exitGameCall, int level}) {
+Future showGameSettingDialog(BuildContext context, {VoidCallback? exitGameCall, int? level}) {
   // WillPopScope  ;  onWillPop: () async => false  ; 禁止返回键关闭dialog
   return showScaleReboundDialog(
     routeName: "dialog_game_setting",
@@ -34,9 +34,9 @@ Future showGameSettingDialog(BuildContext context, {VoidCallback exitGameCall, i
 }
 
 class _GameSettingDialog extends StatelessWidget {
-  final VoidCallback exitGameCall;
+  final VoidCallback? exitGameCall;
 
-  final int level;
+  final int? level;
 
   const _GameSettingDialog({this.exitGameCall, this.level});
 
@@ -101,9 +101,9 @@ class _GameSettingDialog extends StatelessWidget {
 }
 
 class _ExitGame extends StatelessWidget {
-  final VoidCallback exitGameCall;
+  final VoidCallback? exitGameCall;
 
-  final int level;
+  final int? level;
 
   const _ExitGame({this.exitGameCall, this.level});
 

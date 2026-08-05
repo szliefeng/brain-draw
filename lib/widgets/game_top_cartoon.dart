@@ -9,20 +9,20 @@ import 'package:bestBrain/widgets/clothes_upgrade_effect.dart';
 import 'package:bestBrain/widgets/my_slide_transition.dart';
 import 'package:bestBrain/widgets/pet_anim_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 import 'pet_anim_controller.dart';
 
 class GameTopCartoon extends StatelessWidget {
   const GameTopCartoon({this.getBrandIndex, this.isGamePage = false, this.isLeaving = false});
 
-  final GetBrandIndex getBrandIndex;
+  final GetBrandIndex? getBrandIndex;
 
   final bool isGamePage;
 
-  final bool isLeaving;
+  final bool? isLeaving;
 
   @override
   Widget build(BuildContext context) {
@@ -48,11 +48,11 @@ class GameTopCartoon extends StatelessWidget {
 class _Pet extends StatefulWidget {
   const _Pet({this.getBrandIndex, this.isGamePage = false, this.isLeaving});
 
-  final GetBrandIndex getBrandIndex;
+  final GetBrandIndex? getBrandIndex;
 
   final bool isGamePage;
 
-  final bool isLeaving;
+  final bool? isLeaving;
 
   @override
   __PetState createState() => __PetState();
@@ -60,7 +60,7 @@ class _Pet extends StatefulWidget {
 
 class __PetState extends State<_Pet> {
   bool _isShowPet = false;
-  Timer _timer;
+late   Timer _timer;
 
   @override
   void initState() {
@@ -80,7 +80,7 @@ class __PetState extends State<_Pet> {
 
   @override
   Widget build(BuildContext context) {
-    final isShow = _isShowPet && !widget.isLeaving;
+    final isShow = _isShowPet && !widget!.isLeaving;
 
     return AnimatedSwitcher(
       duration: 500.milliseconds,

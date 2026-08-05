@@ -4,8 +4,8 @@ import 'package:bestBrain/model/provider/lock_mode_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/tip_anim.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
-import 'package:native_color/native_color.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 import 'package:provider/provider.dart';
 
 class TabDetectiveTip extends StatelessWidget {
@@ -44,7 +44,7 @@ class _TabDetectiveTip extends StatelessWidget {
             ),
             textAlign: TextAlign.center,
           ),
-          selector: (_, model) => model.lockModeMap[LOCK_DETECTIVE].level,
+          selector: (_, model) => model.lockModeMap[LOCK_DETECTIVE]!.level,
         ),
       ),
       alignment: Alignment(0.5, 1.5),

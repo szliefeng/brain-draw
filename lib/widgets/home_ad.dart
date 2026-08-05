@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ad_manager_plugin/model/bean/ad_detail_local.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeAd extends StatefulWidget {
   @override

@@ -9,16 +9,16 @@ typedef NotificationBuilder = Widget Function(BuildContext context, List<Widget>
 
 void showNotification(
   BuildContext context, {
-  @required String umengKey,
-  @required Map<String, String> umengMap,
-  @required List<Widget> onTapChildList,
-  @required NotificationBuilder builder,
-  @required OnTapNotification onTapNotification,
+  required String umengKey,
+  required Map<String, String> umengMap,
+  required List<Widget> onTapChildList,
+  required NotificationBuilder builder,
+  required OnTapNotification onTapNotification,
   Duration duration = const Duration(seconds: 5),
 }) {
   if (umengKey != null) umengEvent(name: 'show_$umengKey\_ntf', map: umengMap);
 
-  OverlayEntry _overlayEntry;
+  OverlayEntry? _overlayEntry;
 
   _overlayEntry = OverlayEntry(
     builder: (_) => Align(
@@ -55,14 +55,14 @@ void showNotification(
 class _NotificationAnim extends StatefulWidget {
   final List<Widget> onTapChildList;
   final NotificationBuilder builder;
-  final OnTapNotification onTapNotification;
-  final VoidCallback onDismiss;
-  final VoidCallback onAutoDismiss;
+  final OnTapNotification? onTapNotification;
+  final VoidCallback? onDismiss;
+  final VoidCallback? onAutoDismiss;
   final Duration duration;
 
   _NotificationAnim({
-    @required this.onTapChildList,
-    @required this.builder,
+    required this.onTapChildList,
+    required this.builder,
     this.onTapNotification,
     this.onDismiss,
     this.onAutoDismiss,
@@ -74,12 +74,12 @@ class _NotificationAnim extends StatefulWidget {
 }
 
 class __NotificationAnimState extends State<_NotificationAnim> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  Animation<Offset> _animation;
-  Timer _timer;
+late   AnimationController _controller;
+late   Animation<Offset> _animation;
+late   Timer? _timer;
   bool _click = false;
   int timerCount = 0;
-  StreamController _streamController = StreamController<int>.broadcast();
+  StreamController<int> _streamController = StreamController<int>.broadcast();
 
   @override
   void initState() {
@@ -135,7 +135,7 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
       position: _animation,
       child: widget.builder(
         context,
-        widget.onTapChildList?.map(
+        widget.onTapChildList.map(
           (e) {
             var _index = index;
             index++;
@@ -154,7 +154,7 @@ class __NotificationAnimState extends State<_NotificationAnim> with SingleTicker
               child: widget.onTapChildList[_index],
             );
           },
-        )?.toList(),
+        ).toList(),
         _streamController.stream,
       ),
     );

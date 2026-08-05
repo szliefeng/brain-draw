@@ -3,22 +3,22 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 
 import 'detective_card_photo.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DetectiveTaskCard extends StatelessWidget {
-  final String taskTitle;
-  final String taskDesc;
-  final PeopleSvgPath peopleSvgPath;
-  final String photoImage;
+  final String? taskTitle;
+  final String? taskDesc;
+  final PeopleSvgPath? peopleSvgPath;
+  final String? photoImage;
   final bool isApproved;
 
   DetectiveTaskCard({
-    Key key,
-    @required this.taskTitle,
-    @required this.taskDesc,
+    Key? key,
+    this.taskTitle,
+    this.taskDesc,
     this.peopleSvgPath,
     this.photoImage,
     this.isApproved = false,
@@ -72,7 +72,7 @@ class DetectiveTaskCard extends StatelessWidget {
 }
 
 class _Desc extends StatelessWidget {
-  final String taskDesc;
+  final String? taskDesc;
 
   _Desc({this.taskDesc});
 
@@ -97,7 +97,7 @@ class _Desc extends StatelessWidget {
 }
 
 class _Task extends StatelessWidget {
-  final String taskTitle;
+  final String? taskTitle;
 
   _Task({this.taskTitle});
 

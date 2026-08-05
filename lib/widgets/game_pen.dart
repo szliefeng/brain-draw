@@ -9,7 +9,7 @@ import 'package:tuple/tuple.dart';
 class GamePen extends StatelessWidget {
   final Widget child;
 
-  GamePen({@required this.child});
+  GamePen({required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -59,11 +59,11 @@ class _BrushWidget extends StatefulWidget {
 }
 
 class __BrushWidgetState extends State<_BrushWidget> with TickerProviderStateMixin {
-  AnimationController _controller;
-  AnimationController _opacityController;
+late   AnimationController _controller;
+late   AnimationController _opacityController;
 
-  Animation<double> _animation;
-  Animation<double> _opacityAnimation;
+late   Animation<double> _animation;
+late   Animation<double> _opacityAnimation;
 
   @override
   void initState() {
@@ -96,7 +96,7 @@ class __BrushWidgetState extends State<_BrushWidget> with TickerProviderStateMix
       child: Selector<GamePenModel, Offset>(
         builder: (_, offset, child) {
           return Transform.translate(
-            offset: offset - Offset(widget.brushBean.width.toDouble() / 2, widget.brushBean.height.toDouble()),
+            offset: offset - Offset(widget.brushBean.width!.toDouble() / 2, widget.brushBean.height!.toDouble()),
             child: Transform.rotate(
               angle: widget.eraseMode ? 0 : pi / 6,
               alignment: Alignment.bottomCenter,
@@ -104,9 +104,9 @@ class __BrushWidgetState extends State<_BrushWidget> with TickerProviderStateMix
                 alignment: Alignment.bottomCenter,
                 turns: _animation,
                 child: Image.asset(
-                  widget.brushBean.brushPic,
-                  width: widget.brushBean.width.toDouble(),
-                  height: widget.brushBean.height.toDouble(),
+                  widget.brushBean.brushPic!,
+                  width: widget.brushBean.width!.toDouble(),
+                  height: widget.brushBean.height!.toDouble(),
                 ),
               ),
             ),

@@ -34,8 +34,8 @@ class TestPage extends StatefulWidget {
 }
 
 class _TestPageState extends State<TestPage> {
-  TextEditingController _lightController;
-  TextEditingController _coinController;
+late   TextEditingController _lightController;
+late   TextEditingController _coinController;
 
   @override
   void initState() {
@@ -81,7 +81,7 @@ class _TestPageState extends State<TestPage> {
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(labelText: '灯泡'),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       var light = int.parse(_lightController.text);
                       Provider.of<PlayerModel>(context, listen: false)
@@ -96,7 +96,7 @@ class _TestPageState extends State<TestPage> {
                     child: Text("确定"),
                   ),
                   Text("当前最大关卡为 ${gameNormalList.length}"),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       Navigator.of(context).pop();
                     },
@@ -107,7 +107,7 @@ class _TestPageState extends State<TestPage> {
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(labelText: '金币'),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       var coin = int.parse(_coinController.text);
                       Provider.of<PlayerModel>(context, listen: false)
@@ -121,112 +121,112 @@ class _TestPageState extends State<TestPage> {
                     },
                     child: Text("确定"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       UmengLevelHelper.generateRemoteLevel(gameNormalList);
                     },
                     child: Text("generateLevel"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       showRewardLightDialog(context, isHideBag: true);
                     },
                     child: Text("show Reward Light"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       PageConfig.instance.startUserAnswerPage(context, level: 3);
                     },
                     child: Text("startUserAnswerPage"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       PageConfig.instance.startGameCompletePage(context, replace: true);
                     },
                     child: Text("game complete"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       PageConfig.instance.startStoryEndPage(context, 0, page: 4, replace: true);
                     },
                     child: Text("game story end"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       showRewardSuccessDialog(context, coin: 100, type: TYPE_DEFAULT);
                     },
                     child: Text("showRewardSuccessDialog  coin: 100 type_default"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       showRewardSuccessDialog(context, coin: 100, type: TYPE_STORE);
                     },
                     child: Text("showRewardSuccessDialog  coin: 100 type_store"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       showRewardSuccessDialog(context, light: 2, type: TYPE_GAME);
                     },
                     child: Text("showRewardSuccessDialog  light: 2 type_game"),
                   ),
                   Divider(),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showEggSplit(context),
                     child: Text("showEggSplit"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showPet(context),
                     child: Text("showPet"),
                   ),
                   Divider(),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showRemindRescuePrincess(context),
                     child: Text("showRemindRescuePrincess"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showRemindHelpLitterSister(context),
                     child: Text("showRemindHelpLitterSister"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showRemindDesertedIsland(context),
                     child: Text("showRemindDesertedIsland"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showRemindPersonLife(context),
                     child: Text("showRemindPersonLife"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showRemindEscapeFromTheCastle(context),
                     child: Text("showRemindEscapeFromTheCastle"),
                   ),
                   Divider(),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showUnlockRescuePrincess(context),
                     child: Text("showUnlockRescuePrincess"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showUnlockHelpLitterSister(context),
                     child: Text("showUnlockHelpLitterSister"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showUnlockDesertedIsland(context),
                     child: Text("showUnlockDesertedIsland"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showUnlockPersonLife(context),
                     child: Text("showUnlockPersonLife"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showUnlockEscapeFromTheCastle(context),
                     child: Text("showUnlockEscapeFromTheCastle"),
                   ),
                   Divider(),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => NotificationConfig.instance.showUnlockDetective(context),
                     child: Text("showPetBrokenNotification"),
                   ),
                   Divider(),
-                  // RaisedButton(
+                  // ElevatedButton(
                   //   onPressed: () async {
                   //     var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
                   //     if (adDetailLocal != null) {
@@ -238,7 +238,7 @@ class _TestPageState extends State<TestPage> {
                   //   },
                   //   child: Text("激励里面的内推 10s"),
                   // ),
-                  // RaisedButton(
+                  // ElevatedButton(
                   //   onPressed: () async {
                   //     var adDetailLocal = await AdManager.instance.showRandomAd(isCheckOffsetTime: false, isCheckCount: false);
                   //     if (adDetailLocal != null) {
@@ -250,7 +250,7 @@ class _TestPageState extends State<TestPage> {
                   //   },
                   //   child: Text("插屏里面的内推"),
                   // ),
-                  // RaisedButton(
+                  // ElevatedButton(
                   //   onPressed: () async {
                   //     Provider.of<AdMobModel>(context, listen: false).logic.showInterstitialComposeAd(
                   //           callback: InterstitialCallback(
@@ -262,7 +262,7 @@ class _TestPageState extends State<TestPage> {
                   //   },
                   //   child: Text("组合插屏"),
                   // ),
-                  // RaisedButton(
+                  // ElevatedButton(
                   //   onPressed: () async {
                   //     Provider.of<AdMobModel>(context, listen: false).logic.showRewardedComposeAd(
                   //           callback: RewardedCallback(
@@ -275,7 +275,7 @@ class _TestPageState extends State<TestPage> {
                   //   },
                   //   child: Text("组合激励"),
                   // ),
-                  // RaisedButton(
+                  // ElevatedButton(
                   //   onPressed: () async {
                   //     Provider.of<AdMobModel>(context, listen: false).logic.showInterstitialAd(
                   //           callback: InterstitialCallback(
@@ -287,7 +287,7 @@ class _TestPageState extends State<TestPage> {
                   //   },
                   //   child: Text("插屏"),
                   // ),
-                  // RaisedButton(
+                  // ElevatedButton(
                   //   onPressed: () async {
                   //     Provider.of<AdMobModel>(context, listen: false).logic.showRewardedAd(
                   //           callback: RewardedCallback(
@@ -301,59 +301,59 @@ class _TestPageState extends State<TestPage> {
                   //   child: Text("激励"),
                   // ),
                   // Divider(),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => showLightConvertCoinDialog(context, 3, 315),
                     child: Text("showLightConvertCoinDialog"),
                   ),
-                  // RaisedButton(
+                  // ElevatedButton(
                   //   onPressed: () => InAppReviewHelp.requestReview(),
                   //   child: Text("request Review"),
                   // ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => showUpgradeNoCoinDialog(context, count: 3),
                     child: Text("show Upgrade NoCoinDialog"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => Provider.of<PetRewardedLevelModel>(context,listen: false).showRewardedDialog(context, type: PetRewardedPopType.passLevel),
                     child: Text("show PetRewardedLevel Dialog"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: ()=> showChristmasGuideDialog(context),
                     child: Text('showChristmasGuideDialog'),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: ()=> showAnswerAreaTipDialog(context),
                     child: Text('showAnswerAreaTipDialog'),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: ()=> showTutorialDialog(context),
                     child: Text('showTutorialDialog'),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: ()=> showSettingDialog(context),
                     child: Text('showSettingDialog'),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: ()=> showCoinsNotEnoughDialog(context),
                     child: Text('showCoinsNotEnoughDialog'),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: ()=> showPetChallengeDialog(context),
                     child: Text('showPetChallengeDialog'),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: ()=> showPromptDialog(context, 1),
                     child: Text('showPromptDialog'),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: ()=> showShareDialog(context, gameBean: gameNormalList[0]),
                     child: Text('showShareDialog'),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: ()=> NotificationConfig.instance.showPetBrokenNotification(context),
                     child: Text('showPetBrokenNotification'),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       var sp = await SpUtil.instance;
                       await sp.putInt(SharedPreferencesKeys.sceneLevel, 0);
@@ -361,7 +361,7 @@ class _TestPageState extends State<TestPage> {
                     },
                     child: Text("重置场景等级，会重启app生效"),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () => PageConfig.instance.startTestDetectivePage(context),
                     child: Text("大侦探关卡"),
                   ),

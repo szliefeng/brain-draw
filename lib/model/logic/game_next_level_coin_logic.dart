@@ -47,11 +47,11 @@ class GameNextLevelCoinLogic {
     _model.playerModel.logic.addCoin(_model.coin, method: '过关时奖励');
   }
 
-  void onAd({int gameMode}) async {
+  void onAd({int? gameMode}) async {
     FeedbackUtil.click();
     debugPrint("gameMode --> $gameMode");
 
-    var result = await showRewarded(_model.context, '物品_下一关金币翻倍', gameMode: gameMode);
+    var result = await showRewarded(_model.context!, '物品_下一关金币翻倍', gameMode: gameMode);
 
     if (result) {
       debugPrint("result");

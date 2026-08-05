@@ -20,7 +20,7 @@ import 'package:provider/provider.dart';
 class GameLevelTitleModel extends ChangeNotifier {
   BuildContext context;
 
-  GlobalModel globalModel;
+late   GlobalModel globalModel;
 
   List<RichTextData> currentTipText = [];
 
@@ -34,10 +34,10 @@ class GameLevelTitleModel extends ChangeNotifier {
   bool showAreaTip = false;
 
   ///宠物提示倒计时
-  Timer _petTipTimer;
+late   Timer _petTipTimer;
 
   ///标题倒计时
-  Timer _hideLevelTitleTimer;
+late   Timer _hideLevelTitleTimer;
 
   ///标题
   String levelTitle = "";
@@ -47,15 +47,15 @@ class GameLevelTitleModel extends ChangeNotifier {
 
   bool showUpgradeSceneTip = false;
 
-  Timer _upgradeSceneTipTimer;
+late   Timer _upgradeSceneTipTimer;
 
-  String _umengTag;
+late   String _umengTag;
 
   GameLevelTitleModel(this.context){
     globalModel = Provider.of<GlobalModel>(context, listen: false);
   }
 
-  void showPetTipText(List<RichTextData> text, {int time = 2, VoidCallback onEnd}) {
+  void showPetTipText(List<RichTextData> text, {int time = 2, VoidCallback? onEnd}) {
     showPetTip = true;
     showAreaTip = false;
     showUpgradeSceneTip = false;
@@ -127,7 +127,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     showPetTipText([RichTextData(S.of(context).thisIsALimitedTimeLevel)]);
   }
 
-  void _delayHideLevelTip({int time = 2, VoidCallback onEnd}) {
+  void _delayHideLevelTip({int time = 2, VoidCallback? onEnd}) {
     _petTipTimer?.cancel();
     _petTipTimer = Timer(Duration(seconds: time), () {
       onEnd?.call();
@@ -211,7 +211,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     }
   }
 
-  void showUpgradeSceneTips({VoidCallback onEnd}) {
+  void showUpgradeSceneTips({VoidCallback? onEnd}) {
     showPetTip = false;
     showAreaTip = false;
     showUpgradeSceneTip = true;
@@ -223,7 +223,7 @@ class GameLevelTitleModel extends ChangeNotifier {
     });
   }
 
-  void refuseUpgradeSceneTips({VoidCallback onEnd}) {
+  void refuseUpgradeSceneTips({VoidCallback? onEnd}) {
     _upgradeSceneTipTimer?.cancel();
     showUpgradeSceneTip = false;
     notifyListeners();

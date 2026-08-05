@@ -24,7 +24,7 @@ class GameModel with ChangeNotifier {
   static final GlobalKey gameEffectKey = GlobalKey();
 
   /// game_main_container的大小和坐标
-  Rect gameContainerRect;
+  Rect? gameContainerRect;
 
   ///提示次数。
   int get hintCount => baseGame.hintCount;
@@ -49,37 +49,37 @@ class GameModel with ChangeNotifier {
 
   bool get isEraseMode => gameMode == eraseMode;
 
-  BaseGame baseGame;
+late   BaseGame baseGame;
 
-  BaseDrawGame baseDrawGame() {
+  BaseDrawGame? baseDrawGame() {
     if (baseGame is BaseDrawGame) {
       return baseGame as BaseDrawGame;
     }
     return null;
   }
 
-  NormalDrawImpl normalDrawImpl() {
+  NormalDrawImpl? normalDrawImpl() {
     if (baseGame is NormalDrawImpl) {
       return baseGame as NormalDrawImpl;
     }
     return null;
   }
 
-  EraseDrawImpl eraseDrawImpl() {
+  EraseDrawImpl? eraseDrawImpl() {
     if (baseGame is EraseDrawImpl) {
       return baseGame as EraseDrawImpl;
     }
     return null;
   }
 
-  GameSceneSwitchModel switchModel;
+late   GameSceneSwitchModel switchModel;
 
-  MultiModeHelper multiModeHelper;
+late   MultiModeHelper multiModeHelper;
 
   ///宠物是否离开
   bool isPetLeaving = false;
 
-  GameModel(this.context, {int selectLevel, int gameMode}) {
+  GameModel(this.context, {int? selectLevel, int? gameMode}) {
     switchModel = Provider.of<GameSceneSwitchModel>(context, listen: false);
     switchModel.status = SwitchSceneStatus.none;
     multiModeHelper = MultiModeHelper();
@@ -87,7 +87,7 @@ class GameModel with ChangeNotifier {
     var mode = gameMode;
 
     if (gameMode == normalMode) {
-      var bean = RandomLevelList.getInstance().getGameBean(selectLevel);
+      var bean = RandomLevelList.getInstance().getGameBean(selectLevel!);
       if (bean is GameMultiModeBean) {
         multiModeHelper.initData(true, bean: bean);
         bean = (bean as GameMultiModeBean).list[0];
@@ -96,15 +96,15 @@ class GameModel with ChangeNotifier {
         mode = eraseMode;
       }
     }
-    switchBaseGame(mode, selectLevel);
-    checkPetLeaving(selectLevel);
+    switchBaseGame(mode!, selectLevel!);
+    checkPetLeaving(selectLevel!);
   }
 
   void loadGameContainerRect() {
     if(gameContainerRect != null) return;
 
     Future.delayed(Duration.zero, (){
-      RenderBox box = gameEffectKey.currentContext.findRenderObject();
+      RenderBox box = gameEffectKey.currentContext!.findRenderObject() as RenderBox;
       var offset = box.localToGlobal(Offset.zero);
       var size  = box.size;
       gameContainerRect = Rect.fromLTWH(offset.dx, offset.dy, size.width, size.height);
@@ -124,7 +124,7 @@ class GameModel with ChangeNotifier {
 
   ///底部清除按钮
   void onBottomClear() {
-    baseDrawGame().clear();
+    baseDrawGame()!.clear!();
   }
 
   void onShare(BuildContext context) {

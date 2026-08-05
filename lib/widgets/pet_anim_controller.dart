@@ -1,5 +1,5 @@
 import 'package:bestBrain/model/provider/pet_model.dart';
-import 'package:flare_dart/actor_node_solo.dart';
+import 'package:flare_flutter/base/actor_node_solo.dart';
 import 'package:flare_flutter/flare.dart';
 import 'package:flare_flutter/flare_controls.dart';
 
@@ -9,17 +9,17 @@ const String ANIM_WAVE = '挥手';
 typedef GetBrandIndex = int Function();
 
 class PetDuckAnimController extends FlareControls {
-  ActorNodeSolo _clothesNode;
-  ActorNodeSolo _leftSleeveNode;
-  ActorNodeSolo _rightSleeveNode;
-  ActorNodeSolo _glassesNode;
-  ActorNodeSolo _hatNode;
+  ActorNodeSolo? _clothesNode;
+late   ActorNodeSolo _leftSleeveNode;
+late   ActorNodeSolo _rightSleeveNode;
+  ActorNodeSolo? _glassesNode;
+  ActorNodeSolo? _hatNode;
 
-  ActorNodeSolo _brandNode;
+  ActorNodeSolo? _brandNode;
 
   final PetModel _petModel;
   final bool wave;
-  final GetBrandIndex getBrandIndex;
+  final GetBrandIndex? getBrandIndex;
 
   PetDuckAnimController(this._petModel, {this.wave = true, this.getBrandIndex});
 
@@ -51,8 +51,8 @@ class PetDuckAnimController extends FlareControls {
   void _setClothesIndex(int index) {
     if (_clothesNode == null) return;
 
-    if (index <= _clothesNode.children.length && (_clothesNode.activeChildIndex != index || _leftSleeveNode.activeChildIndex != index || _rightSleeveNode.activeChildIndex != index)) {
-      _clothesNode.setActiveChildIndex(index);
+    if (index <= _clothesNode!.children!.length && (_clothesNode!.activeChildIndex != index || _leftSleeveNode.activeChildIndex != index || _rightSleeveNode.activeChildIndex != index)) {
+      _clothesNode!.setActiveChildIndex(index);
       _leftSleeveNode.setActiveChildIndex(index);
       _rightSleeveNode.setActiveChildIndex(index);
 
@@ -63,8 +63,8 @@ class PetDuckAnimController extends FlareControls {
   void _setGlassesIndex(int index) {
     if (_glassesNode == null) return;
 
-    if (index <= _glassesNode.children.length && _glassesNode.activeChildIndex != index) {
-      _glassesNode.setActiveChildIndex(index);
+    if (index <= _glassesNode!.children!.length && _glassesNode!.activeChildIndex != index) {
+      _glassesNode!.setActiveChildIndex(index);
 
       if (wave) play(ANIM_WAVE);
     }
@@ -73,8 +73,8 @@ class PetDuckAnimController extends FlareControls {
   void _setHatIndex(int index) {
     if (_hatNode == null) return;
 
-    if (index <= _hatNode.children.length && _hatNode.activeChildIndex != index) {
-      _hatNode.setActiveChildIndex(index);
+    if (index <= _hatNode!.children!.length && _hatNode!.activeChildIndex != index) {
+      _hatNode!.setActiveChildIndex(index);
 
       if (wave) play(ANIM_WAVE);
     }
@@ -83,8 +83,8 @@ class PetDuckAnimController extends FlareControls {
   void _setBrandIndex(int index) {
     if (_brandNode == null) return;
 
-    if (index <= _brandNode.children.length && _brandNode.activeChildIndex != index) {
-      _brandNode.setActiveChildIndex(index);
+    if (index <= _brandNode!.children!.length && _brandNode!.activeChildIndex != index) {
+      _brandNode!.setActiveChildIndex(index);
     }
   }
 

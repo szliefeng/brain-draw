@@ -23,19 +23,18 @@ import 'package:bestBrain/utils/random_level_list.dart';
 import 'package:bestBrain/utils/special_buried_point_utils.dart';
 import 'package:bestBrain/utils/time_util.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_umplus/flutter_umplus.dart';
 import 'package:provider/provider.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 
 class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
 
-  LockModeModel lockModeModel;
+late   LockModeModel lockModeModel;
 
-  PetRewardedLevelModel petRewardedLevelModel;
+late   PetRewardedLevelModel petRewardedLevelModel;
 
-  GameTimingModeModel gameTimingModeModel;
+late   GameTimingModeModel gameTimingModeModel;
 
-  Timer timer;
+late   Timer timer;
 
   EraseBean get eraseBean => baseBean as EraseBean;
 
@@ -78,7 +77,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
     model.refresh();
 
     //事件
-    FlutterUmplus.startLevel("${umentTag}");
+    umengStartLevel("${umentTag}");
     BuriedPointUtils.instance.gtStartPlay(gameMode, isContinue, level);
     analyticsEvent(name: 'level_start', map: {'level_name': umentTag});
 
@@ -90,13 +89,13 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
   }
 
 
-  DateTime _lassPressedAt;
+  DateTime? _lassPressedAt;
 
   ///使用提示
   @override
   Future<bool> usingTips() async {
     //防抖功能，防止用户快速点击
-    if (_lassPressedAt != null && DateTime.now().difference(_lassPressedAt) < Duration(milliseconds: 500)) {
+    if (_lassPressedAt != null && DateTime.now().difference(_lassPressedAt!) < Duration(milliseconds: 500)) {
       return false;
     }
     _lassPressedAt = DateTime.now();
@@ -222,7 +221,7 @@ class EraseDrawImpl extends BaseGame implements SwitchModeInterface{
   void switchMode(BaseGameBean bean) {
     var baseGame = bean;
     if (baseGame is GameMultiModeBean) {
-      model.multiModeHelper.initData(true, bean: bean);
+      model.multiModeHelper.initData(true, bean: bean!);
       baseGame = (baseGame as GameMultiModeBean).list[0];
     }
     if (baseGame is GameProfileBean) {

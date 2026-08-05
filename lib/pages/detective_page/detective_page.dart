@@ -1,13 +1,13 @@
 import 'package:bestBrain/model/provider/detective_model.dart';
 import 'package:bestBrain/widgets/game_pen.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 import 'package:provider/provider.dart';
 
 import 'child/complete/complete_container.dart';
 import 'child/detective_content.dart';
 import 'child/detective_top.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DetectivePage extends StatelessWidget {
   @override

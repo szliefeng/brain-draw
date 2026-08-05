@@ -1,7 +1,7 @@
 import 'package:bestBrain/pages/home_page/child/home_story_list_page/child/home_story_list.dart';
 import 'package:bestBrain/pages/home_page/child/home_top.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../home_white_bottom_bg.dart';
 import 'child/story_list_bg.dart';

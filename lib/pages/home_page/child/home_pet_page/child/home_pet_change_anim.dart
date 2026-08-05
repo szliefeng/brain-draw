@@ -6,7 +6,7 @@ class HomePetSlideAnim extends StatelessWidget {
   final Tween<Offset> tween;
   final Widget child;
 
-  HomePetSlideAnim({@required this.tween, @required this.child});
+  HomePetSlideAnim({required this.tween, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,7 @@ class HomePetScaleAnim extends StatelessWidget {
   final Alignment alignment;
   final Widget child;
 
-  HomePetScaleAnim({@required this.tween, this.alignment = Alignment.center, @required this.child});
+  HomePetScaleAnim({required this.tween, this.alignment = Alignment.center, required this.child});
 
   @override
   Widget build(BuildContext context) {

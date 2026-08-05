@@ -16,13 +16,13 @@ enum BrushStatus {
 ///普通笔刷
 class BrushBean {
   ///表示笔刷图片
-  final String brushPic;
+  final String? brushPic;
 
-  final int width;
+  final int? width;
 
-  final int height;
+  final int? height;
 
-  final String brushName;
+  final String? brushName;
 
   BrushBean({this.brushPic, this.width, this.height, this.brushName});
 }
@@ -31,15 +31,15 @@ class BrushBean {
 class VideoBrushBean extends BrushBean {
   int videoCount;
 
-  VideoBrushBean({String brushName, String brushPic, int width, int height, this.videoCount = 1})
+  VideoBrushBean({String? brushName, String? brushPic, int? width, int? height, this.videoCount = 1})
       : super(brushName: brushName, brushPic: brushPic, width: width, height: height);
 }
 
 ///等级笔刷
 class LevelBrushBean extends BrushBean {
-  final int level;
+  final int? level;
 
-  LevelBrushBean({String brushName, String brushPic, int width, int height, this.level})
+  LevelBrushBean({String? brushName, String? brushPic, int? width, int? height, this.level})
       : super(brushName: brushName, brushPic: brushPic, width: width, height: height);
 }
 

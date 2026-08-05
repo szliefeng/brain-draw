@@ -75,6 +75,6 @@ class SettingDialogModel extends ChangeNotifier {
       _currentIndex = index;
       notifyListeners();
     }
-    Provider.of<GlobalModel>(context, listen: false).logic.changeLanguage(languageList[index].locale);
+    Provider.of<GlobalModel>(context, listen: false).logic.changeLanguage(languageList[index].locale!);
   }
 }

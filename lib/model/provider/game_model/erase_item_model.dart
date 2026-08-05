@@ -11,19 +11,19 @@ import 'dart:ui' as ui;
 import 'package:provider/provider.dart';
 
 class EraseItemModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  EraseItemLogic logic;
+late   EraseItemLogic logic;
 
-  EraseIdentifyModel eraseIdentifyModel;
+late   EraseIdentifyModel eraseIdentifyModel;
 
-  ErasePainterModel erasePainterModel;
+late   ErasePainterModel erasePainterModel;
 
-  GameModel gameModel;
+late   GameModel gameModel;
 
   Path path = Path();
 
-  ui.Image image;
+late   ui.Image image;
 
   /// 只有是正确擦的图层 才挂上这个提示的动效
   final Animation tipAnimation;
@@ -41,7 +41,7 @@ class EraseItemModel with ChangeNotifier {
       this.erasePainterModel.addErasePaintListener(logic);
       this.gameModel = Provider.of<GameModel>(context, listen: false);
 
-      if (eraseItem.isErase && !GameHelper.isFlrAnimation(eraseItem.animationEffect)) {
+      if (eraseItem!.isErase && !GameHelper.isFlrAnimation(eraseItem.animationEffect!)) {
         await logic.loadImage();
         refresh();
       }

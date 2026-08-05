@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:tutorial_coach_mark/light_paint.dart';
 import 'package:tutorial_coach_mark/light_paint_rect.dart';
 import 'package:tutorial_coach_mark/target_focus.dart';
@@ -11,18 +10,18 @@ import 'package:tutorial_coach_mark/util.dart';
 enum ShapeLightFocus { Circle, RRect }
 
 class AnimatedFocusLight extends StatefulWidget {
-  final List<TargetFocus> targets;
-  final Function(TargetFocus) focus;
-  final Function(TargetFocus) clickTarget;
-  final Function removeFocus;
-  final Function() finish;
+  final List<TargetFocus>? targets;
+  final Function(TargetFocus)? focus;
+  final Function(TargetFocus)? clickTarget;
+  final Function? removeFocus;
+  final Function()? finish;
   final double paddingFocus;
   final Color colorShadow;
   final double opacityShadow;
-  final Stream<void> streamTap;
+  final Stream<void>? streamTap;
 
   const AnimatedFocusLight({
-    Key key,
+    Key? key,
     this.targets,
     this.focus,
     this.finish,
@@ -39,10 +38,10 @@ class AnimatedFocusLight extends StatefulWidget {
 }
 
 class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProviderStateMixin {
-  AnimationController _controller;
-  CurvedAnimation _curvedAnimation;
+late   AnimationController _controller;
+late   CurvedAnimation _curvedAnimation;
   Offset positioned = Offset(0.0, 0.0);
-  TargetPosition targetPosition;
+  TargetPosition? targetPosition;
 
   double sizeCircle = 100;
   int currentFocus = -1;
@@ -50,7 +49,7 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
   bool initReverse = false;
   double progressAnimated = 0;
 
-  Timer _timer;
+  Timer? _timer;
 
   @override
   void initState() {
@@ -61,7 +60,7 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
           setState(() {
             finishFocus = true;
           });
-          widget?.focus(widget.targets[currentFocus]);
+          widget.focus!(widget.targets![currentFocus]);
         }
         if (status == AnimationStatus.dismissed) {
           setState(() {
@@ -72,14 +71,14 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
         }
 
         if (status == AnimationStatus.reverse) {
-          widget?.removeFocus();
+          widget.removeFocus!();
         }
       });
 
     _curvedAnimation = CurvedAnimation(parent: _controller, curve: const ElasticOutCurve(2.0), reverseCurve: Curves.ease);
 
     WidgetsBinding.instance.addPostFrameCallback(_afterLayout);
-    widget.streamTap.listen((_) {
+    widget.streamTap!.listen((_) {
       _tapHandler();
     });
     super.initState();
@@ -92,7 +91,7 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
       child: InkWell(
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
-        onTap: currentFocus >= 0 && widget?.targets[currentFocus]?.fullScreenTap == true ? _tapHandler : null,
+        onTap: currentFocus >= 0 && widget.targets![currentFocus].fullScreenTap == true ? _tapHandler : null,
         child: AnimatedBuilder(
             animation: _controller,
             builder: (_, chuild) {
@@ -102,14 +101,14 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
                 height: double.maxFinite,
                 child: currentFocus != -1
                     ? CustomPaint(
-                        painter: widget?.targets[currentFocus]?.shape == ShapeLightFocus.RRect
+                        painter: widget.targets![currentFocus].shape == ShapeLightFocus.RRect
                             ? LightPaintRect(
                                 colorShadow: widget.colorShadow,
                                 positioned: positioned,
                                 progress: progressAnimated,
                                 offset: widget.paddingFocus,
                                 target: targetPosition,
-                                radius: widget?.targets[currentFocus]?.radius,
+                                radius: widget.targets![currentFocus].radius,
                                 opacityShadow: widget.opacityShadow,
                               )
                             : LightPaint(
@@ -129,13 +128,13 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
 
   void _tapHandler({bool auto = false}) {
     //最后一个的时候才播放reverse动画
-    if (_timer != null && _timer.isActive) return;
+    if (_timer != null && _timer!.isActive) return;
 
     if (currentFocus > -1 && !auto) {
-      widget?.clickTarget(widget.targets[currentFocus]);
+      widget.clickTarget!(widget.targets![currentFocus]);
     }
 
-    if (currentFocus == widget.targets.length - 1) {
+    if (currentFocus == widget.targets!.length - 1) {
       setState(() {
         initReverse = true;
         if (initReverse) {
@@ -147,15 +146,15 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
       });
     } else {
       _timer = Timer(Duration(milliseconds: 50), () {
-        widget?.removeFocus();
+        widget.removeFocus!();
         _nextFocus();
 
         _timer = Timer(Duration(milliseconds: 250), () {
-          widget?.focus(widget.targets[currentFocus]);
+          widget.focus!(widget.targets![currentFocus]);
 
           _timer = Timer(Duration(milliseconds: 250), () {
             //最后一个不显示 自动点击
-            if (widget.targets[currentFocus].identify == -1) {
+            if (widget.targets![currentFocus].identify == -1) {
               _tapHandler(auto: true);
             }
           });
@@ -165,14 +164,14 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
   }
 
   void _nextFocus() {
-    if (currentFocus >= widget.targets.length - 1) {
+    if (currentFocus >= widget.targets!.length - 1) {
       this._finish();
       return;
     }
 
     currentFocus++;
 
-    var targetPosition = getTargetCurrent(widget.targets[currentFocus]);
+    var targetPosition = getTargetCurrent(widget.targets![currentFocus]);
     if (targetPosition == null) {
       this._finish();
       return;
@@ -194,7 +193,7 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
       }
     });
 
-    if (widget.targets[currentFocus].keyTarget == null) {
+    if (widget.targets![currentFocus].keyTarget == null) {
       _controller.forward(from: 1.0);
     } else {
       _controller.forward();
@@ -206,7 +205,7 @@ class _AnimatedFocusLightState extends State<AnimatedFocusLight> with TickerProv
       currentFocus = -1;
     });
 
-    widget.finish();
+    widget.finish!();
   }
 
   @override

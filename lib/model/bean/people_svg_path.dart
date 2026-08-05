@@ -3,20 +3,20 @@ import 'package:flutter/services.dart';
 import 'package:xml/xml.dart' as xml;
 
 class PeopleSvgPath {
-  String bgSvgPath;
-  String normalFaceSvgPath;
-  String foreSvgPath;
-  String arrestFaceSvgPath; //被逮捕
-  String wrongedFaceSvgPath; //被冤枉
+late   String bgSvgPath;
+late   String normalFaceSvgPath;
+late   String foreSvgPath;
+late   String arrestFaceSvgPath; //被逮捕
+late   String wrongedFaceSvgPath; //被冤枉
 
-  bool hasFore;
+late   bool hasFore;
 
-  String _width;
-  String _height;
-  String _viewBox;
-  String _xmlns;
+late   String _width;
+late   String _height;
+late   String _viewBox;
+late   String _xmlns;
 
-  PeopleSvgPath.name({@required String name, this.hasFore = true, @required int normalFace, int arrestFace = 1, int wrongedFace = 1})
+  PeopleSvgPath.name({required String name, this.hasFore = true, required int normalFace, int arrestFace = 1, int wrongedFace = 1})
       : this.bgSvgPath = 'assets/people/$name\_bg.svg',
         this.normalFaceSvgPath = 'assets/people/face_normal_$normalFace.svg',
         this.foreSvgPath = 'assets/people/$name\_fore.svg',

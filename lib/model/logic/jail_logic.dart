@@ -13,15 +13,15 @@ class JailLogic {
   void onHome() {
     FeedbackUtil.click();
 
-    showGameSettingDialog(_model.context, exitGameCall: (){
-      PageConfig.instance.popToHomeDetective(_model.context);
+    showGameSettingDialog(_model.context!, exitGameCall: (){
+      PageConfig.instance.popToHomeDetective(_model.context!);
     });
   }
 
   void onNextCase() async {
     FeedbackUtil.click();
 
-    await showInterstitial(_model.context, '大侦探下一个案件');
-    Navigator.pop(_model.context);
+    await showInterstitial(_model.context!, '大侦探下一个案件');
+    Navigator.pop(_model.context!);
   }
 }

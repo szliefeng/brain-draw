@@ -2,7 +2,7 @@ import 'package:bestBrain/model/provider/home_detective_model.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:bestBrain/utils/device_util.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
 
@@ -10,7 +10,7 @@ import '../home_top.dart';
 import 'child/home_detective_bg.dart';
 import 'child/home_detective_content.dart';
 import 'child/home_detective_go.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeDetectivePage extends StatefulWidget {
   @override

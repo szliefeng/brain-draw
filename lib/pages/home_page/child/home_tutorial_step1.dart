@@ -1,8 +1,8 @@
 import 'package:bestBrain/generated/l10n.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:bestBrain/utils/hex_color.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeTutorialStep1 extends StatelessWidget {
   @override

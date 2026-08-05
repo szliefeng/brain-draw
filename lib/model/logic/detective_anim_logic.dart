@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:bestBrain/config/screen_config.dart';
 import 'package:bestBrain/model/provider/detective_anim_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:bestBrain/utils/device_util.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 
 const double DownScale = 0.76;
@@ -48,9 +48,9 @@ class DetectiveAnimLogic {
         )
         .animate(_model.moveInController);
 
-    _model.offsetAnim = sequenceAnimation['offset'];
+    _model.offsetAnim = sequenceAnimation['offset'] as Animation<Offset>;
     _model.scaleAnim = sequenceAnimation['scale'];
-    _model.offsetPeopleAnim = sequenceAnimation['offset_people'];
+    _model.offsetPeopleAnim = sequenceAnimation['offset_people'] as Animation<Offset>;
     _model.opacityHandAnim = sequenceAnimation['opacity_hand'];
 
     _model.refresh();
@@ -64,7 +64,7 @@ class DetectiveAnimLogic {
 
   //画板向下移除屏幕外
   void startMoveOutAnim() {
-    RenderBox renderBox = _model.paintBoardKey.currentContext.findRenderObject();
+    RenderBox renderBox = _model.paintBoardKey.currentContext!.findRenderObject() as RenderBox;
 
     //加上夹子超出的20
     var targetY = renderBox.size.height + 20;
@@ -81,7 +81,7 @@ class DetectiveAnimLogic {
         )
         .animate(_model.moveOutController);
 
-    _model.offsetAnim = sequenceAnimation['offset'];
+    _model.offsetAnim = sequenceAnimation['offset'] as Animation<Offset>;
 
     _model.refresh();
 
@@ -90,7 +90,7 @@ class DetectiveAnimLogic {
 
   //画板全屏移到下方
   void startMoveDownAnim() {
-    RenderBox renderBox = _model.paintBoardKey.currentContext.findRenderObject();
+    RenderBox renderBox = _model.paintBoardKey.currentContext!.findRenderObject() as RenderBox;
     //去掉底部安全距离 banner高度 一半 再往上移5
     var targetY = (renderBox.size.height - MediaQueryData.fromWindow(window).padding.bottom - (bottomAdHeight)) / 2 - 5;
 
@@ -127,9 +127,9 @@ class DetectiveAnimLogic {
         )
         .animate(_model.moveDownController);
 
-    _model.offsetAnim = sequenceAnimation['offset'];
+    _model.offsetAnim = sequenceAnimation['offset'] as Animation<Offset>;
     _model.scaleAnim = sequenceAnimation['scale'];
-    _model.offsetPeopleAnim = sequenceAnimation['offset_people'];
+    _model.offsetPeopleAnim = sequenceAnimation['offset_people'] as Animation<Offset>;
     _model.opacityHandAnim = sequenceAnimation['opacity_hand'];
 
     _model.refresh();

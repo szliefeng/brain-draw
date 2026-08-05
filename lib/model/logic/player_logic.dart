@@ -40,7 +40,7 @@ class PlayerLogic {
     return true;
   }
 
-  void addLight(int light, {String method}) {
+  void addLight(int light, {String? method}) {
     if (method != null) {
       BuriedPointUtils.instance.gtGetItem(method, light, _model.light);
     }

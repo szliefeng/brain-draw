@@ -5,7 +5,7 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 
 class HomeTutorialStep3 extends StatefulWidget {
   @override
@@ -13,9 +13,9 @@ class HomeTutorialStep3 extends StatefulWidget {
 }
 
 class _HomeTutorialStep3State extends State<HomeTutorialStep3> with TickerProviderStateMixin {
-  AnimationController _controller;
-  AnimationController _repeatController;
-  Animation _animation;
+late   AnimationController _controller;
+late   AnimationController _repeatController;
+late   Animation _animation;
 
   @override
   void initState() {

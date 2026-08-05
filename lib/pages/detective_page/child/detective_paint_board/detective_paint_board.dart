@@ -4,17 +4,17 @@ import 'package:bestBrain/pages/detective_page/child/detective_paint_board/artbo
 import 'package:bestBrain/widgets/tmp_admob_banner.dart';
 import 'package:bestBrain/widgets/tmp_safe_bottom.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/device_util.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 import 'package:provider/provider.dart';
 
 import 'bottom_tool.dart';
 import 'center_paint_board.dart';
 import 'top_tool.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DetectivePaintBoard extends StatelessWidget {
-  DetectivePaintBoard({Key key}) : super(key: key);
+  DetectivePaintBoard({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

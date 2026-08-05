@@ -2,10 +2,10 @@ import 'package:bestBrain/model/provider/game_model/game_level_title_model.dart'
 import 'package:bestBrain/model/provider/game_model/game_scene_switch_model.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:simple_animations/simple_animations.dart';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 import 'dart:math';
 
 class GameScenePetSelector extends StatelessWidget {
@@ -24,13 +24,13 @@ class GameScenePetHand extends StatefulWidget {
 
 class _GameScenePetHandState extends State<GameScenePetHand> {
   CustomAnimationControl _control;
-  Curve _curve;
-  Duration _duration;
+late   Curve _curve;
+late   Duration _duration;
 
   @override
   void initState() {
     super.initState();
-    _control = CustomAnimationControl.PLAY;
+    _control = CustomAnimationControl.play;
     _curve = Curves.ease;
     _duration = 900.milliseconds;
   }
@@ -47,7 +47,7 @@ class _GameScenePetHandState extends State<GameScenePetHand> {
         animationStatusListener: (status) {
           if (status == AnimationStatus.completed) {
             setState(() {
-              _control = CustomAnimationControl.PLAY_REVERSE_FROM_END;
+              _control = CustomAnimationControl.playReverseFromEnd;
               _curve = Curves.easeInOut;
               _duration = 550.milliseconds;
             });

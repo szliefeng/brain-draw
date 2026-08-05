@@ -10,15 +10,15 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/feedback_util.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-Future showPetTaskDoubleReceiveDialog(BuildContext context, {int light, int coin, String taskName, PetTaskDbProvider db}) async {
+Future showPetTaskDoubleReceiveDialog(BuildContext context, {int? light, int? coin, String? taskName, PetTaskDbProvider? db}) async {
   return await showScaleReboundDialog(
     routeName: "dialog_pet_family_task",
     context: context,
     builder: (context) => WillPopScope(
-      child: _PetTaskDoubleReceive(light, coin, taskName, db),
+      child: _PetTaskDoubleReceive(light!, coin!, taskName!, db!),
       onWillPop: () async => true,
     ),
   );

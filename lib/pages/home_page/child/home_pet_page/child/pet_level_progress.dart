@@ -6,10 +6,10 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'package:bestBrain/r.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 import 'package:provider/provider.dart';
 import 'package:route_observer_mixin/route_observer_mixin.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PetLevelProgress extends StatelessWidget {
   @override
@@ -27,8 +27,8 @@ class _PetLevelProgress extends StatefulWidget {
 }
 
 class __PetLevelProgressState extends State<_PetLevelProgress> with SingleTickerProviderStateMixin, RouteAware, RouteObserverMixin {
-  AnimationController _controller;
-  SequenceAnimation _sequenceAnimation;
+late   AnimationController _controller;
+late   SequenceAnimation _sequenceAnimation;
 
   @override
   void initState() {
@@ -112,7 +112,7 @@ class __PetLevelProgressState extends State<_PetLevelProgress> with SingleTicker
 }
 
 class _TipText extends StatelessWidget {
-  final int level;
+  final int? level;
 
   _TipText({this.level});
 

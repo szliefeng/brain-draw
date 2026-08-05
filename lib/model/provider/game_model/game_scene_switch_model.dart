@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:simple_animations/simple_animations.dart';
 import 'dart:async';
-import 'package:supercharged/supercharged.dart';
+import 'package:bestBrain/utils/supercharged_compat.dart';
 
 enum SwitchSceneStatus{
   none,
@@ -16,14 +16,14 @@ class GameSceneSwitchModel with ChangeNotifier {
   bool get showPetHandAnim => _showPetHandAnim;
 
   /// 底部 提示按钮   中间/靠右  动效控制
-  CustomAnimationControl control = CustomAnimationControl.STOP;
+  CustomAnimationControl control = CustomAnimationControl.stop;
 
-  bool showHookAnim;
+late   bool? showHookAnim;
 
-  Timer _hookTimer;
+late   Timer _hookTimer;
 
   ///是否显示clear
-  bool _showErase;
+late   bool _showErase;
 
   bool get showErase => _showErase;
 
@@ -33,12 +33,12 @@ class GameSceneSwitchModel with ChangeNotifier {
   }
 
   ///表示场景转换类型
-  SwitchSceneStatus status;
+late   SwitchSceneStatus status;
 
   /// 底部 画出答案/擦除答案 的提示
   bool showEraseTip = false;
 
-  Timer _timer;
+late   Timer _timer;
 
   void initSwitchAnim(SwitchSceneStatus status) {
     this.status = status;
@@ -47,7 +47,7 @@ class GameSceneSwitchModel with ChangeNotifier {
       _showErase = true;
     } else if (status == SwitchSceneStatus.eraseToDraw) {
       _showErase = false;
-      control = CustomAnimationControl.PLAY_REVERSE_FROM_END;
+      control = CustomAnimationControl.playReverseFromEnd;
     }
     notifyListeners();
   }
@@ -68,12 +68,12 @@ class GameSceneSwitchModel with ChangeNotifier {
   }
 
   void startHintAnim() {
-    control = CustomAnimationControl.PLAY;
+    control = CustomAnimationControl.play;
     notifyListeners();
   }
 
   void endHintAnim() {
-    control = CustomAnimationControl.STOP;
+    control = CustomAnimationControl.stop;
   }
 
   void startShowTip() {

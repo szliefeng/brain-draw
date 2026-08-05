@@ -3,13 +3,13 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 class ClickScaleWidget extends StatefulWidget {
-  final double width;
-  final double height;
+  final double? width;
+  final double? height;
   final double scale;
-  final Widget child;
-  final VoidCallback onTap;
+  final Widget? child;
+  final VoidCallback? onTap;
 
-  const ClickScaleWidget({Key key, this.width, this.height, this.child, this.onTap, this.scale = 1.05})
+  const ClickScaleWidget({Key? key, this.width, this.height, this.child, this.onTap, this.scale = 1.05})
       : assert(width != null && height != null),
         assert(child != null),
         super(key: key);
@@ -19,11 +19,11 @@ class ClickScaleWidget extends StatefulWidget {
 }
 
 class _ClickScaleWidgetState extends State<ClickScaleWidget> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
+late   AnimationController _controller;
 
-  Animation<double> _animation;
+late   Animation<double> _animation;
 
-  CurvedAnimation _curved;
+late   CurvedAnimation _curved;
 
   @override
   void initState() {
@@ -46,7 +46,7 @@ class _ClickScaleWidgetState extends State<ClickScaleWidget> with SingleTickerPr
   _onPointerUp(PointerUpEvent details) {
     _controller.reverse();
     if (widget.onTap != null) {
-      widget.onTap();
+      widget!.onTap();
     }
   }
 
@@ -60,8 +60,8 @@ class _ClickScaleWidgetState extends State<ClickScaleWidget> with SingleTickerPr
         onPointerUp: _onPointerUp,
         behavior: HitTestBehavior.opaque,
         child: Container(
-          width: max(widget.width, _controller.value * widget.width),
-          height: max(widget.height, _controller.value * widget.height),
+          width: max(widget.width!, _controller.value * widget.width!),
+          height: max(widget.height!, _controller.value * widget.height!),
           alignment: Alignment.center,
           child: widget.child,
         ),

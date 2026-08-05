@@ -4,27 +4,27 @@ import 'package:bestBrain/notification/base_notification.dart';
 import 'package:bestBrain/r.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 void showPetBornNotification(
     BuildContext context, {
-      @required String umengKey,
-      Map<String, String> umengMap,
-      @required String bgImage,
-      @required String text,
+      required String umengKey,
+      Map<String, String>? umengMap,
+      required String bgImage,
+      required String text,
       Duration duration = const Duration(seconds: 5),
     }) {
   showNotification(
     context,
     umengKey: umengKey,
-    umengMap: umengMap,
+    umengMap: umengMap!,
     onTapChildList: [],
     builder: (_, onTapChildList, timeStream) => PetBornNotification(
       bgImage: bgImage,
       text: text,
     ),
-    onTapNotification: null,
+    onTapNotification: null!,
     duration: duration,
   );
 }
@@ -34,8 +34,8 @@ class PetBornNotification extends StatelessWidget {
   final String text;
 
   PetBornNotification({
-    @required this.bgImage,
-    @required this.text,
+    required this.bgImage,
+    required this.text,
   });
 
   @override

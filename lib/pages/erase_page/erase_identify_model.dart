@@ -7,20 +7,20 @@ import 'package:bestBrain/pages/game_page/game_helper.dart';
 import 'package:flutter/material.dart';
 
 class EraseIdentifyModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  ErasePainterModel paintModel;
+late   ErasePainterModel paintModel;
 
-  EraseBean eraseBean;
+late   EraseBean eraseBean;
 
   bool lock = true;
 
-  Timer _timer;
+late   Timer _timer;
 
   bool _delayTimeDone = false;
   bool _bindItemDone = false;
 
-  List<EraseItemModel> _animItemModelList;
+  List<EraseItemModel>? _animItemModelList;
 
   Future setContext(BuildContext context, ErasePainterModel painterModel, EraseBean eraseBean) async {
     if (this.context == null) {
@@ -38,9 +38,9 @@ class EraseIdentifyModel with ChangeNotifier {
   }
 
   void bindAnimItemModel(EraseItemModel itemModel) {
-    if (!_animItemModelList.contains(itemModel)) _animItemModelList.add(itemModel);
+    if (!_animItemModelList!.contains(itemModel)) _animItemModelList!.add(itemModel);
 
-    _bindItemDone = _animItemModelList.length == eraseBean.eraseItemList.where((item) => item.isErase && !GameHelper.isFlrAnimation(item.animationEffect)).length;
+    _bindItemDone = _animItemModelList!.length == eraseBean.eraseItemList.where((item) => item!.isErase! && !GameHelper.isFlrAnimation(item.animationEffect!)).length;
     _initItem();
   }
 
@@ -53,7 +53,7 @@ class EraseIdentifyModel with ChangeNotifier {
 
     // var time = DateTime.now();
 
-    await Future.forEach<EraseItemModel>(_animItemModelList, (item) => item.logic.getPixels());
+    await Future.forEach<EraseItemModel>(_animItemModelList!, (item) => item.logic.getPixels());
 
     // var offsetTime = DateTime.now().difference(time);
     // debugPrint('offsetTime: ${offsetTime.inMilliseconds}');
@@ -65,24 +65,24 @@ class EraseIdentifyModel with ChangeNotifier {
 
   ///判断验证
   Future<bool> getIdentifyPixes() async {
-    if (_animItemModelList == null || _animItemModelList.isEmpty) return false;
+    if (_animItemModelList == null || _animItemModelList!.isEmpty) return false;
 
     int correctCount = 0;
     int correctAllCount = 0;
     int errorCount = 0;
     int errorAllCount = 0;
-    for (var item in _animItemModelList) {
+    for (var item in _animItemModelList!) {
       var tuple2 = await item.logic.getRatio();
       if (tuple2 == null) continue;
 
       switch (item.eraseItem.eraseType) {
         case EraseType.Correct:
-          correctCount += tuple2.item1;
-          correctAllCount += tuple2.item2;
+          correctCount += tuple2.item1 as int;
+          correctAllCount += tuple2.item2 as int;
           break;
         case EraseType.Error:
-          errorCount += tuple2.item1;
-          errorAllCount += tuple2.item2;
+          errorCount += tuple2.item1 as int;
+          errorAllCount += tuple2.item2 as int;
           break;
         default:
           break;

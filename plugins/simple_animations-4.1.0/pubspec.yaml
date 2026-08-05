@@ -1,0 +1,14 @@
+name: simple_animations
+description: Multi package with great animation tools. Local fork for Flutter 3.44 compatibility.
+version: 4.1.0
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  collection: ^1.16.0
+
+flutter:

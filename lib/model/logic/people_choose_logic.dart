@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 class PeopleChooseLogic {
   PeopleChooseModel _model;
 
-  Timer _scrollerTimer;
+late   Timer? _scrollerTimer;
 
   PeopleChooseLogic(this._model);
 
@@ -53,7 +53,7 @@ class PeopleChooseLogic {
     _model.changeFace = true;
     _model.refresh();
 
-    umengEvent(name: 'detective_arrest', map: {'level': '${_model.detectiveModel.level + 1}', 'status': status.toString()});
+    umengEvent(name: 'detective_arrest', map: {'level': '${_model.detectiveModel.level! + 1}', 'status': status.toString()});
 
     _model.detectiveModel.logic.onComplete(status);
 
@@ -76,15 +76,15 @@ class PeopleChooseLogic {
   }
 
   void onStartJail() async {
-    if (!await AdjustHelper.onlyOnceSp("detective_level:${_model.detectiveModel.level + 1}")) {
-      umengEvent(name: "detective_pass_level", label: "${_model.detectiveModel.level + 1}");
-      AdjustHelper.setOnlyOnceSp("detective_level:${_model.detectiveModel.level + 1}");
+    if (!await AdjustHelper.onlyOnceSp("detective_level:${_model.detectiveModel.level! + 1}")) {
+      umengEvent(name: "detective_pass_level", label: "${_model.detectiveModel.level! + 1}");
+      AdjustHelper.setOnlyOnceSp("detective_level:${_model.detectiveModel.level! + 1}");
     }
 
     var sp = await SpUtil.instance;
-    await sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, _model.detectiveModel.level + 1);
+    await sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, _model.detectiveModel.level! + 1);
 
-    PageConfig.instance.startJailPage(_model.context, peopleSvgPath: _model.peopleList[_model.chooseIndex], tag: 'tag_${_model.chooseIndex}');
+    PageConfig.instance.startJailPage(_model.context!, peopleSvgPath: _model.peopleList[_model.chooseIndex], tag: 'tag_${_model.chooseIndex}');
   }
 
   void _startMoveOutAnim() {
@@ -109,7 +109,7 @@ class PeopleChooseLogic {
   }
 
   void _scrollCurrentItem(GlobalKey key, int index, VoidCallback callback) {
-    RenderBox renderBox = key.currentContext.findRenderObject();
+    RenderBox renderBox = key.currentContext!.findRenderObject() as RenderBox;
     var moveX = renderBox.localToGlobal(Offset.zero).dx - (MediaQueryData.fromWindow(window).size.width - renderBox.size.width) / 2;
 
     int time = (moveX.abs() * 3).toInt();

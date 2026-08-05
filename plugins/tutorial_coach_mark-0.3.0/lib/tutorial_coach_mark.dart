@@ -8,19 +8,19 @@ export 'package:tutorial_coach_mark/target_focus.dart';
 
 class TutorialCoachMark {
   final BuildContext _context;
-  final List<TargetFocus> targets;
-  final Function(TargetFocus) clickTarget;
-  final Function() finish;
+  final List<TargetFocus>? targets;
+  final Function(TargetFocus)? clickTarget;
+  final Function()? finish;
   final double paddingFocus;
-  final Function() clickSkip;
+  final Function()? clickSkip;
   final AlignmentGeometry alignSkip;
   final String textSkip;
   final TextStyle textStyleSkip;
   final Color colorShadow;
   final double opacityShadow;
-  final GlobalKey key;
+  final GlobalKey? key;
 
-  OverlayEntry _overlayEntry;
+  OverlayEntry? _overlayEntry;
 
   TutorialCoachMark(
     this._context, {
@@ -57,16 +57,16 @@ class TutorialCoachMark {
     });
   }
 
-  void show({OverlayState overlayState}) {
+  void show({OverlayState? overlayState}) {
     if (_overlayEntry == null) {
       _overlayEntry = _buildOverlay();
       overlayState ??= Overlay.of(_context);
-      overlayState.insert(_overlayEntry);
+      overlayState.insert(_overlayEntry!);
     }
   }
 
   void hide() {
-    if (finish != null) finish();
+    if (finish != null) finish?.call();
     _overlayEntry?.remove();
     _overlayEntry = null;
   }

@@ -19,19 +19,18 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:bestBrain/model/provider/game_model/paint_board_model.dart';
 import 'package:bestBrain/utils/tflite_utils.dart';
-import 'package:flutter_umplus/flutter_umplus.dart';
 import 'dart:ui' as ui;
 
 abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
-  TfliteUtils tfliteUtils;
+late   TfliteUtils tfliteUtils;
 
-  PaintBoardModel paintBoardModel;
+late   PaintBoardModel paintBoardModel;
 
-  GameDrawAnswerModel gameDrawAnswerModel;
+late   GameDrawAnswerModel gameDrawAnswerModel;
 
-  GameTestModeModel gameTestModeModel;
+late   GameTestModeModel gameTestModeModel;
 
-  MultipleAnswerModel multipleAnswerModel;
+late   MultipleAnswerModel multipleAnswerModel;
 
   GameProfileBean get gameProfile => baseBean as GameProfileBean;
 
@@ -75,7 +74,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
         : remoteConfigModel.recognitionNumber;
 
     var recognitions = await tfliteUtils?.detectImage(image, paintIndex, resultCount, gameProfile.tfThreshold);
-    recognitions = await GameHelper.detectDifficultLevel(recognitions, gameProfile, paintIndex, image, tfliteUtils);
+    recognitions = await GameHelper.detectDifficultLevel(recognitions!, gameProfile, paintIndex, image, tfliteUtils);
 
     image.dispose();
 
@@ -91,7 +90,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
 
   ///显示识别后的结果
   void showResult(List result, List allResult) {
-    bool isContains = GameHelper.isContainsAnswer(result, gameProfile.answer);
+    bool isContains = GameHelper.isContainsAnswer(result, gameProfile.answer!);
     isContains = multipleAnswerModel.checkMultipleAnswer(isContains, result);
 
     if (TEST_DETECT) {
@@ -139,7 +138,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
     gameLevelTitleModel.loadLevelTitle(umentTag);
 
     //事件
-    FlutterUmplus.startLevel("${umentTag}");
+    umengStartLevel("${umentTag}");
 
     gameLikeModel.hasLike(umentTag);
   }
@@ -165,7 +164,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
     gameStatus = GameStatus.error;
   }
 
-  DateTime _lassPressedAt;
+  DateTime? _lassPressedAt;
 
   ///使用提示
   @override
@@ -178,7 +177,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
     }
 
     //防抖功能，防止用户快速点击
-    if (_lassPressedAt != null && DateTime.now().difference(_lassPressedAt) < Duration(milliseconds: 500)) {
+    if (_lassPressedAt != null && DateTime.now().difference(_lassPressedAt!) < Duration(milliseconds: 500)) {
       return false;
     }
     _lassPressedAt = DateTime.now();
@@ -187,7 +186,7 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
     var isSkip;
     if (hintCount == 1) {
       isSkip = true;
-      FlutterUmplus.use(UmengFlag.skipItem, 1, 0);
+      umengUse(UmengFlag.skipItem, 1, 0);
     } else {
       String method;
       if (hintCount == 3) {
@@ -198,11 +197,11 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
       isSkip = Provider.of<PlayerModel>(context, listen: false).logic.useLight(1, method: method);
 
       if (isSkip && hintCount == 3) {
-        FlutterUmplus.use(UmengFlag.showRangeItem, 1, 1);
+        umengUse(UmengFlag.showRangeItem, 1, 1);
         hintRecordCount ++;
         saveHintRecord(2);
       } else if (isSkip && hintCount == 2) {
-        FlutterUmplus.use(UmengFlag.showAnswerItem, 1, 1);
+        umengUse(UmengFlag.showAnswerItem, 1, 1);
         hintRecordCount ++;
         saveHintRecord(1);
       }
@@ -223,9 +222,9 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
         var isReward = await showPromptDialog(context, gameMode);
         if (isReward) {
           if (hintCount == 3) {
-            FlutterUmplus.use(UmengFlag.rewardRangeItem, 1, 0);
+            umengUse(UmengFlag.rewardRangeItem, 1, 0);
           } else if (hintCount == 2) {
-            FlutterUmplus.use(UmengFlag.rewardAnswerItem, 1, 0);
+            umengUse(UmengFlag.rewardAnswerItem, 1, 0);
           }
           hintSuccess();
           return true;
@@ -284,8 +283,8 @@ abstract class BaseDrawGame extends BaseGame implements PaintBoardListener {
   }
 
   RectScope conversionRect(RectScope rectScope) {
-    var gameSize = GameModel.gameEffectKey.currentContext.size;
-    var conversionRect = GameHelper.conversionRect(rectScope, gameSize);
+    var gameSize = GameModel.gameEffectKey.currentContext!.size;
+    var conversionRect = GameHelper.conversionRect(rectScope, gameSize!);
     var offsetRect =
         GameHelper.standardPosition(GameModel.gameEffectKey, GameDrawAnswerModel.paintKey, conversionRect);
     return offsetRect;

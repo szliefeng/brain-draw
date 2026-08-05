@@ -5,17 +5,17 @@ import 'package:flutter_ad_manager_plugin/flutter_ad_manager.dart';
 import 'package:provider/provider.dart';
 
 class InternalAdModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  InternalAdLogic logic;
+late   InternalAdLogic logic;
 
-  AdMobModel adMobModel;
+late   AdMobModel adMobModel;
 
   final AdDetailLocal adDetailLocal;
 
   final int seconds;
 
-  int time;
+late   int time;
 
   bool showClose = false;
 

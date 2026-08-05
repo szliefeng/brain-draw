@@ -5,11 +5,11 @@ import 'package:bestBrain/r.dart';
 import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/svg_people_image.dart';
 import 'package:flutter/material.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 
 class DetectiveCardPhoto extends StatelessWidget {
-  final PeopleSvgPath peopleSvgPath;
-  final String image;
+  final PeopleSvgPath? peopleSvgPath;
+  final String? image;
 
   DetectiveCardPhoto({this.peopleSvgPath, this.image});
 
@@ -22,7 +22,7 @@ class DetectiveCardPhoto extends StatelessWidget {
     if (peopleSvgPath != null) {
       showQuestionMark = false;
       svgPhotoWidget = SvgPeopleImage(
-        peopleSvgPath.getNormalSvg(),
+        peopleSvgPath!.getNormalSvg(),
         fit: BoxFit.fitWidth,
         alignment: Alignment(0, -0.8),
       );
@@ -30,9 +30,9 @@ class DetectiveCardPhoto extends StatelessWidget {
       svgPhotoWidget = SizedBox.shrink();
     }
 
-    if (image != null && image.isNotEmpty) {
+    if (image != null && image!.isNotEmpty) {
       showQuestionMark = false;
-      imagePhotoWidget = Image.asset(image, width: 86.tws_1_5);
+      imagePhotoWidget = Image.asset(image!, width: 86.tws_1_5);
     }
 
     return Stack(

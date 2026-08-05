@@ -1,46 +1,45 @@
 import 'dart:math';
 
 import 'package:bestBrain/model/db/provider/pet_task_db_provider.dart';
+import 'package:bestBrain/widgets/countdown_timer.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_countdown_timer/current_remaining_time.dart';
-import 'package:flutter_countdown_timer/flutter_countdown_timer.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProgressTime extends StatefulWidget {
   const ProgressTime({this.width, this.height, this.db, this.onEnd});
 
-  final double width;
+  final double? width;
 
-  final double height;
+  final double? height;
 
-  final PetTaskDbProvider db;
+  final PetTaskDbProvider? db;
 
-  final VoidCallback onEnd;
+  final VoidCallback? onEnd;
 
   @override
   _ProgressTimeState createState() => _ProgressTimeState();
 }
 
 class _ProgressTimeState extends State<ProgressTime> {
-  double _progress;
+late   double _progress;
 
-  Color _progressColor;
+late   Color _progressColor;
 
-  int _endTime;
+late   int _endTime;
 
-  double _unitProgress;
+late   double _unitProgress;
 
   @override
   void initState() {
     super.initState();
-    final totalTime = int.tryParse(widget.db.intervalTime);
-    _endTime = int.tryParse(widget.db.time) + totalTime;
+    final totalTime = int.tryParse(widget.db!.intervalTime);
+    _endTime = int.tryParse(widget.db!.time)! + totalTime!;
     final now = DateTime.now().millisecondsSinceEpoch;
-    _unitProgress = (1.0 / totalTime) * 1000;
+    _unitProgress = (1.0 / totalTime!) * 1000;
     final difference = _endTime - now;
     if (difference > 0) {
-      _progress = 1 - (difference / totalTime);
+      _progress = 1 - (difference / totalTime!);
       _progressColor = Color(0xff8AD850);
     } else {
       _progress = 1.0;
@@ -97,7 +96,7 @@ class _ProgressTimeState extends State<ProgressTime> {
                 alignment: Alignment.centerLeft,
                 child: Container(
                   height: widget.height,
-                  width: min(widget.width * _progress, widget.width),
+                  width: min(widget.width! * _progress, widget.width!),
                   decoration: BoxDecoration(
                     color: _progressColor,
                     borderRadius: BorderRadius.all(Radius.circular(9.w)),

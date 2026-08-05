@@ -5,7 +5,7 @@ import 'package:bestBrain/utils/tablet_size_extension.dart';
 import 'package:bestBrain/widgets/home_scene_anim_controller.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_device_type/flutter_device_type.dart';
+import 'package:bestBrain/utils/device_util.dart';
 import 'package:provider/provider.dart';
 
 class HomeSceneBg extends StatelessWidget {

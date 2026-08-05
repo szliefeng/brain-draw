@@ -8,10 +8,10 @@ import 'package:bestBrain/widgets/ad_show_point_mixin.dart';
 import 'package:bestBrain/widgets/stroke_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
-import 'package:native_color/native_color.dart';
+import 'package:bestBrain/utils/hex_color.dart';
 import 'package:provider/provider.dart';
 import 'package:tuple/tuple.dart';
-import 'package:flutter_screenutil/size_extension.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GameNextLevelBottom extends StatelessWidget {
   final bool isNewLevel;
@@ -35,9 +35,9 @@ class _GameNextLevelBottom extends StatefulWidget {
 }
 
 class __GameNextLevelBottomState extends State<_GameNextLevelBottom> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
+late   AnimationController _controller;
 
-  SequenceAnimation _sequenceAnimation;
+late   SequenceAnimation _sequenceAnimation;
 
   @override
   void initState() {

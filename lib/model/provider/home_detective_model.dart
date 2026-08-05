@@ -7,17 +7,17 @@ import 'package:provider/provider.dart';
 import 'global_model.dart';
 
 class HomeDetectiveModel with ChangeNotifier {
-  BuildContext context;
+  BuildContext? context;
 
-  HomeDetectiveLogic logic;
+late   HomeDetectiveLogic logic;
 
-  GlobalModel globalModel;
+late   GlobalModel globalModel;
 
-  BuildText buildTaskTitle;
-  BuildText buildTaskDesc;
-  String photoImage;
-  PeopleSvgPath peopleSvgPath;
-  bool isApproved;
+late   BuildText buildTaskTitle;
+late   BuildText buildTaskDesc;
+  String? photoImage;
+  PeopleSvgPath? peopleSvgPath;
+late   bool isApproved;
 
   bool showGo = true;
 
