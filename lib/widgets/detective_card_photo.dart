@@ -15,8 +15,8 @@ class DetectiveCardPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget svgPhotoWidget;
-    Widget imagePhotoWidget;
+    Widget svgPhotoWidget = const SizedBox.shrink();
+    Widget imagePhotoWidget = const SizedBox.shrink();
     bool showQuestionMark = true;
 
     if (peopleSvgPath != null) {

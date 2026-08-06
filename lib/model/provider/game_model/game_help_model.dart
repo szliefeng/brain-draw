@@ -81,7 +81,7 @@ late   Timer _noOperationTimer;
   }
 
   ///教程遮罩层Key
-  static GlobalKey overlayKey = GlobalKey();
+  static GlobalKey<OverlayState> overlayKey = GlobalKey<OverlayState>();
 
   //教程步骤Key
   static GlobalKey hintKey = GlobalKey();

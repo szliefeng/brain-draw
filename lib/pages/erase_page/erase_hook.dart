@@ -20,7 +20,7 @@ class EraseHook extends StatelessWidget {
               control: showHookAnim ? CustomAnimationControl.playFromStart : CustomAnimationControl.playReverse,
             )
           : SizedBox.shrink(),
-      selector: (_, model) => model.showHookAnim,
+      selector: (_, model) => model.showHookAnim == true,
     );
   }
 }

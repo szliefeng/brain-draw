@@ -101,7 +101,7 @@ late   String th;
     th = map[columnTH];
   }
 
-  Future<TitleDbProvider>? queryTranslate(String answer) async {
+  Future<TitleDbProvider?> queryTranslate(String answer) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnAnswer=?", whereArgs: [answer]);
 

@@ -64,7 +64,7 @@ class ImageUtils {
     }
     File saveFile = File(path + '/$name');
 
-    ByteData byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    ByteData byteData = (await image.toByteData(format: ui.ImageByteFormat.png))!;
     Uint8List bytes = byteData.buffer.asUint8List();
 
     return saveFile.writeAsBytes(bytes);
@@ -170,7 +170,7 @@ class ImageUtils {
 
   static Future<img.Image> decodeAssetImage(String asset) async {
     ByteData data = await rootBundle.load(asset);
-    return img.decodePng(data.buffer.asUint8List());
+    return img.decodePng(data.buffer.asUint8List())!;
   }
 
   ///获取像素值
@@ -184,7 +184,7 @@ class ImageUtils {
     for (var i = top; i < top + height; i++) {
       var row = <int>[];
       for (var j = left; j < left + width; j++) {
-        row.add(image.getPixel(j, i)!);
+        row.add(image.getPixel(j, i).a.toInt());
       }
       pixels.add(row);
     }

@@ -52,8 +52,8 @@ class _HtmlPageState extends State<HtmlPage> {
             padding: EdgeInsets.all(10),
             child: Html(
               data: data,
-              onLinkTap: (url) {
-                if (url!.startsWith('mailto:')) sendEmail(context, address: url);
+              onLinkTap: (url, attributes, element) {
+                if (url?.startsWith('mailto:') == true) sendEmail(context, address: url);
               },
             ),
           ),

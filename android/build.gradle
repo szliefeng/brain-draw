@@ -1,31 +1,13 @@
-buildscript {
-    ext.kotlin_version = '1.6.0'
-    repositories {
-//        maven { url "http://maven.aliyun.com/nexus/content/groups/public/" }
-        google()
-        jcenter()
-        mavenCentral()
-        maven {
-            url 'https://android-sdk.is.com/'
-        }
-        flatDir {
-            dirs 'libs'
-        }
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:4.1.3'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'com.google.gms:google-services:4.3.4'
-        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.3.0'
-    }
+ext {
+    FlutterFire = [
+        // 与 flutterfire 插件（firebase_core 4.13.0 等）要求的 Firebase Android SDK 版本对应
+        FirebaseSDKVersion: '34.16.0'
+    ]
 }
 
 allprojects {
     repositories {
-//        maven { url "http://maven.aliyun.com/nexus/content/groups/public/" }
         google()
-        jcenter()
         mavenCentral()
         maven {
             url 'https://android-sdk.is.com/'
@@ -36,14 +18,36 @@ allprojects {
     }
 }
 
-rootProject.buildDir = '../build'
+rootProject.layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("../../build").get())
+
 subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    project.layout.buildDirectory.set(rootProject.layout.buildDirectory.dir(project.name).get())
 }
 subprojects {
     project.evaluationDependsOn(':app')
 }
 
-task clean(type: Delete) {
-    delete rootProject.buildDir
+// 统一所有 Android 子项目的 Java/Kotlin JVM target，避免插件（如 soundpool、flutter_ad_manager_plugin）旧配置冲突
+subprojects {
+    plugins.withId('com.android.library') {
+        tasks.withType(JavaCompile).configureEach { task ->
+            task.sourceCompatibility = JavaVersion.VERSION_17
+            task.targetCompatibility = JavaVersion.VERSION_17
+        }
+    }
+    plugins.withId('com.android.application') {
+        tasks.withType(JavaCompile).configureEach { task ->
+            task.sourceCompatibility = JavaVersion.VERSION_17
+            task.targetCompatibility = JavaVersion.VERSION_17
+        }
+    }
+    plugins.withId('org.jetbrains.kotlin.android') {
+        tasks.withType(Class.forName('org.jetbrains.kotlin.gradle.tasks.KotlinCompile')).configureEach { task ->
+            task.kotlinOptions.jvmTarget = '17'
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.layout.buildDirectory
 }

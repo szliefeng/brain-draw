@@ -658,9 +658,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Récompensez des pièces gratuites",
     ),
     "santaClausIsInTroubleHelpHim": MessageLookupByLibrary.simpleMessage(
-      "Le Père Noël est en difficulté, aidez-le !!",
+      "Le Père Noël est en difficulté, aidez-le !!!",
     ),
-    "saveMyChild": MessageLookupByLibrary.simpleMessage("Sauve mon enfant !!"),
+    "saveMyChild": MessageLookupByLibrary.simpleMessage("Sauve mon enfant !!!"),
     "seeEnding": MessageLookupByLibrary.simpleMessage("See Ending"),
     "see_pet_tip": MessageLookupByLibrary.simpleMessage(
       "Vos œufs sont sur le point d\'éclore, venez jeter un œil.",
@@ -719,7 +719,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "theChildWantsToSetOffFirecrackersAndHelpHer":
         MessageLookupByLibrary.simpleMessage(
-          "L\'enfant veut déclencher des pétards et l\'aider !! ",
+          "L\'enfant veut déclencher des pétards et l\'aider !!! ",
         ),
     "the_conversion": MessageLookupByLibrary.simpleMessage(
       "Le taux de conversion des pièces d\'or est",

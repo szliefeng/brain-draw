@@ -35,8 +35,13 @@ late   BrushDbProvider _brushDbProvider;
 
     for (var bean in _list) {
       if (bean is VideoBrushBean) {
-        var firstWhere =
-        queryBrushList!.firstWhere!((element) => element.brushName == bean.brushName, orElse: () => null);
+        BrushDbProvider? firstWhere;
+        for (final element in queryBrushList!) {
+          if (element.brushName == bean.brushName) {
+            firstWhere = element;
+            break;
+          }
+        }
         if (firstWhere != null) {
           bean.videoCount = firstWhere.videoCount;
         }

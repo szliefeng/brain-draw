@@ -13,13 +13,13 @@ import 'package:timezone/timezone.dart' as tz;
 class LocalNotificationsUtils {
   static LocalNotificationsUtils get instance => _getInstance();
 
-  static LocalNotificationsUtils _instance;
+  static LocalNotificationsUtils? _instance;
 
   static LocalNotificationsUtils _getInstance() {
     if (_instance == null) {
       _instance = LocalNotificationsUtils._();
     }
-    return _instance;
+    return _instance!;
   }
 
   LocalNotificationsUtils._();
@@ -36,8 +36,9 @@ late   FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
     _initializationSettingsAndroid = AndroidInitializationSettings('app_icon');
     _initializationSettingsIOS = DarwinInitializationSettings(requestAlertPermission: false, requestBadgePermission: false, requestSoundPermission: false);
     _initializationSettings = InitializationSettings(android: _initializationSettingsAndroid, iOS: _initializationSettingsIOS);
-    _flutterLocalNotificationsPlugin.initialize(_initializationSettings, onSelectNotification: (payload) async {
+    _flutterLocalNotificationsPlugin.initialize(_initializationSettings, onDidReceiveNotificationResponse: (response) async {
       umengEvent(name: 'click_task_ntf');
+      final String? payload = response.payload;
       if (payload != null) {
         debugPrint('notification payload: $payload');
       }
@@ -76,7 +77,7 @@ late   FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
     await _flutterLocalNotificationsPlugin.cancelAll();
   }
 
-  Future<bool> iosRequestPermission() async {
+  Future<bool?> iosRequestPermission() async {
     return await _flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
         ?.requestPermissions(

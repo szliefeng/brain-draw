@@ -80,7 +80,7 @@ late   Timer _timer;
 
   @override
   Widget build(BuildContext context) {
-    final isShow = _isShowPet && !widget!.isLeaving;
+    final isShow = _isShowPet && widget.isLeaving == true;
 
     return AnimatedSwitcher(
       duration: 500.milliseconds,

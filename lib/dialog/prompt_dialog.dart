@@ -150,7 +150,7 @@ class __PromptDialogState extends State<_PromptDialog> {
                             FeedbackUtil.click();
                             Provider.of<GlobalModel>(context, listen: false)
                               ..isGameToStore = true
-                              ..curPlayGameMode = widget.gameMode;
+                              ..curPlayGameMode = widget.gameMode!;
                             Navigator.of(context).pop(false);
                             PageConfig.instance.startStorePage(context);
                           },

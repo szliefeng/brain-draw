@@ -410,9 +410,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "reward_dialog_return": MessageLookupByLibrary.simpleMessage("返回"),
     "reward_of_gold": MessageLookupByLibrary.simpleMessage("奖励免费金币"),
     "santaClausIsInTroubleHelpHim": MessageLookupByLibrary.simpleMessage(
-      "圣诞老人有麻烦了，救救他!!",
+      "圣诞老人有麻烦了，救救他!!!",
     ),
-    "saveMyChild": MessageLookupByLibrary.simpleMessage("救救我的孩子!!"),
+    "saveMyChild": MessageLookupByLibrary.simpleMessage("救救我的孩子!!!"),
     "seeEnding": MessageLookupByLibrary.simpleMessage("看结局"),
     "see_pet_tip": MessageLookupByLibrary.simpleMessage("您的蛋蛋即将孵化，快来看看。"),
     "setting_feedback": MessageLookupByLibrary.simpleMessage("反馈"),
@@ -456,7 +456,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "thank_you_for_saving_me": MessageLookupByLibrary.simpleMessage("谢谢你救了我！"),
     "thanksAdvice": MessageLookupByLibrary.simpleMessage("感谢您的选择，我们已收到了您的建议"),
     "theChildWantsToSetOffFirecrackersAndHelpHer":
-        MessageLookupByLibrary.simpleMessage("孩子想放鞭炮，帮助她!! "),
+        MessageLookupByLibrary.simpleMessage("孩子想放鞭炮，帮助她!!! "),
     "the_conversion": MessageLookupByLibrary.simpleMessage("金币的兑换率为"),
     "thereAreMultipleAnswersListOnlyOne": MessageLookupByLibrary.simpleMessage(
       "有多个答案，仅列出一个",

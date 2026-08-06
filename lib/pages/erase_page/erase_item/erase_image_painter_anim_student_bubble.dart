@@ -61,7 +61,7 @@ late   SequenceAnimation _sequenceAnimation;
           painter: _EraseImagePainter(model, gameContainerRect, _sequenceAnimation['scale']),
         ),
       ),
-      selector: (_, model) => model.gameContainerRect,
+      selector: (_, model) => model.gameContainerRect ?? Rect.zero,
     );
   }
 }

@@ -88,7 +88,7 @@ class _AnswerImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<PaintBoardModel, int>(
-      selector: (_, model) => model.device,
+      selector: (_, model) => model.device ?? 0,
       builder: (_, device, child) => Consumer<GameDrawAnswerModel>(builder: (context, model, child) {
         final paint = RepaintBoundary(
           child: CustomPaint(
@@ -121,7 +121,7 @@ class _AnswerImageWidget extends StatefulWidget {
 }
 
 class __AnswerImageWidgetState extends State<_AnswerImageWidget> with AnimationMixin {
-late   Animation<int> _opacity;
+late   Animation<double> _opacity;
 
   @override
   void initState() {

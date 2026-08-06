@@ -5,7 +5,7 @@ class VibrateManager {
 
   static VibrateManager get instance => _getInstance();
 
-  static VibrateManager _instance;
+  static late VibrateManager _instance;
 
   static VibrateManager _getInstance() {
     if (_instance == null) {

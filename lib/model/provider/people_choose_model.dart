@@ -23,7 +23,7 @@ late   List<PeopleSvgPath> peopleList;
   //正确答案
 late   int answerIndex;
 
-late   int chooseIndex;
+late   int? chooseIndex;
 
   Map<int, PeopleItemController> itemControllerMap = {};
 
@@ -47,15 +47,15 @@ late   int chooseIndex;
     }
   }
 
-  void updateItemControllerMap(Object key, PeopleItemController controller) {
+  void updateItemControllerMap(int key, PeopleItemController controller) {
     if (itemControllerMap.containsKey(key)) {
-      itemControllerMap[key!] = controller;
+      itemControllerMap[key] = controller;
     } else {
-      itemControllerMap.putIfAbsent(key!, () => controller);
+      itemControllerMap.putIfAbsent(key, () => controller);
     }
   }
 
-  void removeItemControllerMap(Object key) {
+  void removeItemControllerMap(int key) {
     if (itemControllerMap.containsKey(key)) itemControllerMap.remove(key);
   }
 

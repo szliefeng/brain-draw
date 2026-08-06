@@ -10,8 +10,8 @@ typedef GetBrandIndex = int Function();
 
 class PetDuckAnimController extends FlareControls {
   ActorNodeSolo? _clothesNode;
-late   ActorNodeSolo _leftSleeveNode;
-late   ActorNodeSolo _rightSleeveNode;
+  ActorNodeSolo? _leftSleeveNode;
+  ActorNodeSolo? _rightSleeveNode;
   ActorNodeSolo? _glassesNode;
   ActorNodeSolo? _hatNode;
 
@@ -51,10 +51,10 @@ late   ActorNodeSolo _rightSleeveNode;
   void _setClothesIndex(int index) {
     if (_clothesNode == null) return;
 
-    if (index <= _clothesNode!.children!.length && (_clothesNode!.activeChildIndex != index || _leftSleeveNode.activeChildIndex != index || _rightSleeveNode.activeChildIndex != index)) {
+    if (index <= _clothesNode!.children!.length && (_clothesNode!.activeChildIndex != index || _leftSleeveNode!.activeChildIndex != index || _rightSleeveNode!.activeChildIndex != index)) {
       _clothesNode!.setActiveChildIndex(index);
-      _leftSleeveNode.setActiveChildIndex(index);
-      _rightSleeveNode.setActiveChildIndex(index);
+      _leftSleeveNode!.setActiveChildIndex(index);
+      _rightSleeveNode!.setActiveChildIndex(index);
 
       if (wave) play(ANIM_WAVE);
     }

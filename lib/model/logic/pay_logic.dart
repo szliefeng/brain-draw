@@ -258,11 +258,13 @@ late   Timer _timer;
           //成功
           if (_subscriptionIds.contains(purchasedItem.productID)) {
             //如果是订阅 判断时间是否满足
-            List inAppList = map['receipt']['in_app'];
-            inAppList = inAppList?.map((json) => int.tryParse(json['expires_date_ms']))?.toList();
-            inAppList?.sort((a, b) => b.compareTo(a));
+            final rawInAppList = (map['receipt']['in_app'] as List?) ?? const [];
+            final List<int?> inAppList = rawInAppList
+                .map((json) => int.tryParse(json['expires_date_ms']))
+                .toList()
+              ..sort((a, b) => (b ?? 0).compareTo(a ?? 0));
 
-            int expiresDate = inAppList?.first ?? 0;
+            int expiresDate = inAppList.first ?? 0;
 
             var headerDate = result.headers.map['date']![0];
             var headerDateTime = HttpDate.parse(headerDate).millisecondsSinceEpoch;
@@ -421,7 +423,7 @@ late   Timer _timer;
     _showLoading = true;
     showLoadingDialog(_model.context!, bg: true);
 
-    ProductDetails details;
+    ProductDetails? details;
     for (final ProductDetails item in _model.productList) {
       if (item.id == sku) {
         details = item;
@@ -436,7 +438,7 @@ late   Timer _timer;
       return;
     }
 
-    final PurchaseParam purchaseParam = PurchaseParam(productDetails: details);
+    final PurchaseParam purchaseParam = PurchaseParam(productDetails: details!);
 
     if (_consumableIds.contains(sku)) {
       debugPrint('开始购买商品');

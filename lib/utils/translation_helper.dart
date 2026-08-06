@@ -16,7 +16,7 @@ class TranslationHelper {
     var result = await provider.queryTranslate(value);
     if (result == null) return answer;
 
-    Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+    Locale? locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
     String translateText = _getTranslateAnswerLocale(context, locale, result);
     debugPrint("translateText --> $translateText");
 
@@ -31,7 +31,7 @@ class TranslationHelper {
     var result = await provider.queryTranslate(answer);
     if (result == null) return answer;
 
-    Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+    Locale? locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
     String translateText = _getTranslateTitleLocale(context, locale, result);
 
     return translateText ?? answer;
@@ -45,13 +45,13 @@ class TranslationHelper {
     var result = await provider.queryTranslate(answer);
     if(result == null) return '';
 
-    Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+    Locale? locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
     String translateText = _getTranslateEndTitleLocale(context, locale, result);
 
     return translateText ?? '';
   }
 
-  static String _getTranslateAnswerLocale(BuildContext context, Locale locale, TranslateDbProvider provider) {
+  static String _getTranslateAnswerLocale(BuildContext context, Locale? locale, TranslateDbProvider provider) {
     if (locale == null) {
       locale = Localizations.localeOf(context);
     }
@@ -92,7 +92,7 @@ class TranslationHelper {
     }
   }
 
-  static String _getTranslateTitleLocale(BuildContext context, Locale locale, TitleDbProvider provider) {
+  static String _getTranslateTitleLocale(BuildContext context, Locale? locale, TitleDbProvider provider) {
     if (locale == null) {
       locale = Localizations.localeOf(context);
     }
@@ -133,7 +133,7 @@ class TranslationHelper {
     }
   }
 
-  static String _getTranslateEndTitleLocale(BuildContext context, Locale locale, EndTitleDbProvider provider) {
+  static String _getTranslateEndTitleLocale(BuildContext context, Locale? locale, EndTitleDbProvider provider) {
     if (locale == null) {
       locale = Localizations.localeOf(context);
     }
@@ -217,7 +217,7 @@ class TranslationHelper {
 }
 
 String getFamilyName(BuildContext context) {
-  Locale locale = getLocale(context);
+  Locale? locale = getLocale(context);
   var language = locale.toString();
 
   if (language.contains("ja") || isTraditional(language)) {
@@ -231,8 +231,8 @@ String getFamilyName(BuildContext context) {
   }
 }
 
-FontWeight getFontWeight(BuildContext context) {
-  Locale locale = getLocale(context);
+FontWeight? getFontWeight(BuildContext context) {
+  Locale? locale = getLocale(context);
   var language = locale.toString();
   if (language.contains("ru") || language.contains("ko") || isSmallFont(language)) {
     return FontWeight.bold;
@@ -240,16 +240,16 @@ FontWeight getFontWeight(BuildContext context) {
   return null;
 }
 
-Locale getLocale(BuildContext context) {
-  Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+Locale? getLocale(BuildContext context) {
+  Locale? locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
   if (locale == null) {
     locale = Localizations.localeOf(context);
   }
   return locale;
 }
 
-FontWeight getTitleFontWeight(BuildContext context) {
-  Locale locale = getLocale(context);
+FontWeight? getTitleFontWeight(BuildContext context) {
+  Locale? locale = getLocale(context);
   var language = locale.toString();
   if (language.contains("ru") || language.contains("ko") || language.contains("vi") || isSmallFont(language)) {
     return FontWeight.bold;
@@ -258,7 +258,7 @@ FontWeight getTitleFontWeight(BuildContext context) {
 }
 
 double getTextLength(BuildContext context) {
-  Locale locale = getLocale(context);
+  Locale? locale = getLocale(context);
   var language = locale.toString();
   if (language.contains("zh") || isTraditional(language) || language.contains("ko")) {
     return 22.0;

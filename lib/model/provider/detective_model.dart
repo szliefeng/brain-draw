@@ -28,7 +28,7 @@ late   GameDetectiveBean gameDetectiveBean;
 
   int index = 0;
 
-late   String tipText;
+late   String? tipText;
 
   CompleteStatus completeStatus = CompleteStatus.NONE;
 

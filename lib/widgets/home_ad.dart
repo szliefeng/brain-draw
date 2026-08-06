@@ -59,7 +59,7 @@ class _HomeAdState extends State<HomeAd> with WidgetsBindingObserver, RouteAware
 
   @override
   Widget build(BuildContext context) {
-    return Selector<AdModel, AdDetailLocal>(
+    return Selector<AdModel, AdDetailLocal?>(
         builder: (context, homeAd, child) => homeAd == null
             ? Container()
             : Offstage(

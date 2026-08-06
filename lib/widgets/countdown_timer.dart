@@ -24,7 +24,7 @@ class CountdownTimer extends StatefulWidget {
   /// 结束时间戳（毫秒）
   final int? endTime;
 
-  final Widget Function(BuildContext context, CurrentRemainingTime time) widgetBuilder;
+  final Widget Function(BuildContext context, CurrentRemainingTime? time)? widgetBuilder;
 
   final VoidCallback? onEnd;
 

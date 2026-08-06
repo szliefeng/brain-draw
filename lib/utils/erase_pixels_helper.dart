@@ -10,7 +10,7 @@ typedef void PixelsListener(List<List<int>> pixels);
 class ErasePixelsHelper {
   static ErasePixelsHelper get instance => _getInstance();
 
-  static ErasePixelsHelper _instance;
+  static late ErasePixelsHelper _instance;
 
   static ErasePixelsHelper _getInstance() {
     if (_instance == null) {

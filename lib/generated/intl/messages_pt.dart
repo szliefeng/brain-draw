@@ -657,9 +657,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Recompensa moedas grátis",
     ),
     "santaClausIsInTroubleHelpHim": MessageLookupByLibrary.simpleMessage(
-      "Papai Noel está com problemas, ajude-o !!",
+      "Papai Noel está com problemas, ajude-o !!!",
     ),
-    "saveMyChild": MessageLookupByLibrary.simpleMessage("Salve meu filho !!"),
+    "saveMyChild": MessageLookupByLibrary.simpleMessage("Salve meu filho !!!"),
     "seeEnding": MessageLookupByLibrary.simpleMessage("Veja o final"),
     "see_pet_tip": MessageLookupByLibrary.simpleMessage(
       "Seus ovos estão prestes a eclodir, venha e dê uma olhada.",
@@ -715,7 +715,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "theChildWantsToSetOffFirecrackersAndHelpHer":
         MessageLookupByLibrary.simpleMessage(
-          "A criança quer soltar fogos de artifício e ajudá-la !! ",
+          "A criança quer soltar fogos de artifício e ajudá-la !!! ",
         ),
     "the_conversion": MessageLookupByLibrary.simpleMessage(
       "A taxa de conversão de moedas de ouro é",

@@ -15,7 +15,7 @@ class NotificationConfig {
 
   static NotificationConfig get instance => _getInstance();
 
-  static NotificationConfig _instance;
+  static late NotificationConfig _instance;
 
   static NotificationConfig _getInstance() {
     if (_instance == null) {

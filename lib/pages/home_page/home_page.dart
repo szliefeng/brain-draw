@@ -88,7 +88,7 @@ late   HomeModel _homeModel;
               if (!isRelease)
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: RaisedButton(
+                  child: ElevatedButton(
                     onPressed: () => PageConfig.instance.startTestPage(context),
                     child: Text("Test"),
                   ),

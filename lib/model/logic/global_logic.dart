@@ -28,7 +28,7 @@ class GlobalLogic {
 
   Future getLanguage() async {
     SpUtil sp = await SpUtil.instance;
-    List list = sp.getStringList(SharedPreferencesKeys.currentLanguageCode);
+    List<String>? list = sp.getStringList(SharedPreferencesKeys.currentLanguageCode);
 
     if (list == null || list.length == 0) {
       _model.currentLocale = null;

@@ -63,7 +63,7 @@ late   int level;
     level = map[columnLevel];
   }
 
-  Future<OrderListDbProvider>? queryOrder(String umentTag) async {
+  Future<OrderListDbProvider?> queryOrder(String umentTag) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnUmentTag=?", whereArgs: [umentTag]);
 
@@ -87,7 +87,7 @@ late   int level;
     var db = await getDataBase();
     var provider = await queryOrder(umentTag);
     if (provider != null) {
-      return await db.update(myTableName, provider.toMap(umentTag, provider.order + order, level: provider.level), where: "$columnUmentTag = ?", whereArgs: [umentTag]);
+      return await db.update(myTableName, provider.toMap(umentTag, provider.order + order, provider.level ?? 0), where: "$columnUmentTag = ?", whereArgs: [umentTag]);
     } else {
       return await db.insert(myTableName, toMap(umentTag, 1, level!));
     }

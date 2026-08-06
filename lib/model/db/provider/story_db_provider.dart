@@ -60,7 +60,7 @@ late   int lightBulbNum;
     lightBulbNum = map[columnLightBulbNum];
   }
 
-  Future<StoryDbProvider>? queryStory(String title) async {
+  Future<StoryDbProvider?> queryStory(String title) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnTitle=?", whereArgs: [title]);
 

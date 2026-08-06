@@ -129,7 +129,7 @@ class _BrainDrawMainWidget extends StatelessWidget {
                     if (model.baseGame.isCorrect || model.gameProfile == null) {
                       index = 0;
                     } else {
-                      index = model.gameProfile.isScopeDetection ? 3 : 2;
+                      index = model.gameProfile!.isScopeDetection ? 3 : 2;
                     }
                     return index;
                   }

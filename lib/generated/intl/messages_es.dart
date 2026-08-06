@@ -713,7 +713,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "theChildWantsToSetOffFirecrackersAndHelpHer":
         MessageLookupByLibrary.simpleMessage(
-          "La niña quiere hacer estallar petardos y ayudarla !! ",
+          "La niña quiere hacer estallar petardos y ayudarla !!! ",
         ),
     "the_conversion": MessageLookupByLibrary.simpleMessage(
       "La tasa de conversión de monedas de oro es",

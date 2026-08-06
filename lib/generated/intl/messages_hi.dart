@@ -623,10 +623,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "पुरस्कार मुफ्त सिक्के",
     ),
     "santaClausIsInTroubleHelpHim": MessageLookupByLibrary.simpleMessage(
-      "सांता मुसीबत में है, उसकी मदद करो !!",
+      "सांता मुसीबत में है, उसकी मदद करो !!!",
     ),
     "saveMyChild": MessageLookupByLibrary.simpleMessage(
-      "मेरे बच्चे को बचाओ !!",
+      "मेरे बच्चे को बचाओ !!!",
     ),
     "see_pet_tip": MessageLookupByLibrary.simpleMessage(
       "आपके अंडे हैच के बारे में हैं, आओ और देखो।",
@@ -683,7 +683,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "theChildWantsToSetOffFirecrackersAndHelpHer":
         MessageLookupByLibrary.simpleMessage(
-          "बच्चा पटाखे बंद करना चाहता है और उसकी मदद करना चाहता है !! ",
+          "बच्चा पटाखे बंद करना चाहता है और उसकी मदद करना चाहता है !!! ",
         ),
     "the_conversion": MessageLookupByLibrary.simpleMessage(
       "सोने के सिक्कों का रूपांतरण अनुपात",

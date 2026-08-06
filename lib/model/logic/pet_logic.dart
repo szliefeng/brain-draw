@@ -118,7 +118,7 @@ late   Timer _clothesUpgradeEffectTimer;
     await _setPetBroken();
   }
 
-  Future<bool> _setPetBroken() async {
+  Future<void> _setPetBroken() async {
     var spUtil = await SpUtil.instance;
     if (_model.isComplete == true && spUtil.getBool(SharedPreferencesKeys.showPetBroken) != true) {
       spUtil.putBool(SharedPreferencesKeys.showPetBroken, true);
@@ -157,7 +157,7 @@ late   Timer _clothesUpgradeEffectTimer;
   // 装扮等级 -> 宠物等级
   int decorationLevel2PetLevel(int decorationLevel) {
     if (_model.decorationLevelMap.containsKey(decorationLevel)) {
-      return _model.decorationLevelMap[decorationLevel];
+      return _model.decorationLevelMap[decorationLevel] ?? -1;
     } else {
       return -1;
     }

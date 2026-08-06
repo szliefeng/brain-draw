@@ -198,7 +198,7 @@ class _NeedGuessTip extends StatefulWidget {
 
 class __NeedGuessTipState extends State<_NeedGuessTip> {
 
-  Timer _timer;
+  Timer? _timer;
 
   int time = 0;
 

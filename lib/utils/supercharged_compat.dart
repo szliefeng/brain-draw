@@ -6,8 +6,8 @@ extension SuperchargedNumExtension on num {
       Tween<double>(begin: toDouble(), end: target.toDouble());
 }
 
-extension SuperchargedTweenExtension<T extends Object?> on Tween<T> {
-  Animatable<T> curved(Curve curve) => CurveTween(curve: curve).chain(this);
+extension SuperchargedTweenExtension on Tween<double> {
+  Animatable<double> curved(Curve curve) => CurveTween(curve: curve).chain(this);
 }
 
 /// Duration 便捷构造扩展（替代 supercharged 的 int.seconds / int.milliseconds 等）

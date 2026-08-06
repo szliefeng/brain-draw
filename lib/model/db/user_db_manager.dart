@@ -52,7 +52,7 @@ class UserDbManager extends BaseDbManager {
     if (_database == null) {
       await init();
     }
-    return _database;
+    return _database!;
   }
 
   ///关闭

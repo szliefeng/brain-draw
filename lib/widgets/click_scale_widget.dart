@@ -46,7 +46,7 @@ late   CurvedAnimation _curved;
   _onPointerUp(PointerUpEvent details) {
     _controller.reverse();
     if (widget.onTap != null) {
-      widget!.onTap();
+      widget.onTap!();
     }
   }
 

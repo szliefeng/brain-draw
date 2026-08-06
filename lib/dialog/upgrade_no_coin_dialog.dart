@@ -146,7 +146,7 @@ class _RewardedButton extends StatelessWidget {
 
   final int count;
 
-  final Timer timer;
+  final Timer? timer;
 
   @override
   Widget build(BuildContext context) {

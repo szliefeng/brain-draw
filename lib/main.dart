@@ -27,7 +27,7 @@ import 'package:route_observer_mixin/route_observer_mixin.dart';
 import 'generated/l10n.dart';
 
 void main() async {
-  if (inProduction) debugPrint = (String message, {int? wrapWidth}) {};
+  if (inProduction) debugPrint = (String? message, {int? wrapWidth}) {};
   WidgetsFlutterBinding.ensureInitialized();
 
   if (Platform.isIOS) {
@@ -92,6 +92,8 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
         break;
       case AppLifecycleState.detached:
         break;
+      case AppLifecycleState.hidden:
+        break;
     }
   }
 
@@ -102,7 +104,7 @@ class _MyAppState extends State<MyApp> with TickerProviderStateMixin, WidgetsBin
     Provider.of<PlayerModel>(context, listen: false).setContext(context);
 
     return Selector<GlobalModel, Locale>(
-      selector: (context, model) => model.currentLocale,
+      selector: (context, model) => model.currentLocale ?? const Locale('en'),
       builder: (context, local, child) => OKToast(
         textStyle: TextStyle(fontSize: 16.0, color: Colors.white),
         textPadding: EdgeInsets.all(10),

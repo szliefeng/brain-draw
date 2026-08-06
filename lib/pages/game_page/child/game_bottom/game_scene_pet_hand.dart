@@ -23,7 +23,7 @@ class GameScenePetHand extends StatefulWidget {
 }
 
 class _GameScenePetHandState extends State<GameScenePetHand> {
-  CustomAnimationControl _control;
+  late CustomAnimationControl _control;
 late   Curve _curve;
 late   Duration _duration;
 

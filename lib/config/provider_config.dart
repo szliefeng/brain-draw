@@ -48,7 +48,7 @@ class ProviderConfig {
 
   static ProviderConfig get instance => _getInstance();
 
-  static ProviderConfig _instance;
+  static late ProviderConfig _instance;
 
   static ProviderConfig _getInstance() {
     if (_instance == null) {

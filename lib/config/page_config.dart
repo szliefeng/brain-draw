@@ -19,7 +19,7 @@ class PageConfig {
 
   static PageConfig get instance => _getInstance();
 
-  static PageConfig _instance;
+  static late PageConfig _instance;
 
   static PageConfig _getInstance() {
     if (_instance == null) {

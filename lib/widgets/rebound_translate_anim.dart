@@ -56,7 +56,7 @@ late   SequenceAnimation _sequenceAnim;
     if (widget.callback != null)
       _controller.addStatusListener((status) {
         if (status == AnimationStatus.completed) {
-          widget!.callback();
+          widget.callback!();
         }
       });
   }

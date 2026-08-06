@@ -16,7 +16,7 @@ class EraseImagePainter extends StatelessWidget {
           painter: _EraseImagePainter(model, gameContainerRect),
         ),
       ),
-      selector: (_, model) => model.gameContainerRect,
+      selector: (_, model) => model.gameContainerRect ?? Rect.zero,
     );
   }
 }

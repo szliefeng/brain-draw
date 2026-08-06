@@ -660,9 +660,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Belohnungsfreie Münzen",
     ),
     "santaClausIsInTroubleHelpHim": MessageLookupByLibrary.simpleMessage(
-      "Der Weihnachtsmann ist in Schwierigkeiten, hilf ihm !!",
+      "Der Weihnachtsmann ist in Schwierigkeiten, hilf ihm !!!",
     ),
-    "saveMyChild": MessageLookupByLibrary.simpleMessage("Rette mein Kind !!"),
+    "saveMyChild": MessageLookupByLibrary.simpleMessage("Rette mein Kind !!!"),
     "seeEnding": MessageLookupByLibrary.simpleMessage("See Ending"),
     "see_pet_tip": MessageLookupByLibrary.simpleMessage(
       "Deine Eier sind im Begriff zu schlüpfen, komm und sieh sie dir an.",
@@ -721,7 +721,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "theChildWantsToSetOffFirecrackersAndHelpHer":
         MessageLookupByLibrary.simpleMessage(
-          "Das Kind will Feuerwerkskörper zünden und ihr helfen !! ",
+          "Das Kind will Feuerwerkskörper zünden und ihr helfen !!! ",
         ),
     "the_conversion": MessageLookupByLibrary.simpleMessage(
       "Das Umrechnungsverhältnis von Goldmünzen ist",

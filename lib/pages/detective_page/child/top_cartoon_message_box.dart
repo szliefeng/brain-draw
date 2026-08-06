@@ -23,7 +23,7 @@ class TopCartoonMessageBox extends StatelessWidget {
           child: _MessageBox(text),
         ),
       ),
-      selector: (_, model) => model.tipText,
+      selector: (_, model) => model.tipText ?? '',
     );
   }
 }

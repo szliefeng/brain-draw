@@ -9,7 +9,7 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'dart:developer' as developer;
 
 class RandomLevelList {
-  static RandomLevelList _instance;
+  static late RandomLevelList _instance;
 
   static RandomLevelList getInstance() {
     if (_instance == null) {
@@ -58,7 +58,7 @@ late   RemoteConfigModel _remoteConfigModel;
     }
 
     _preList = orderList.toList();
-    _afterList = await _db.queryOrderList();
+    _afterList = (await _db.queryOrderList()) ?? [];
 
     //删除已经固定顺序的关卡
     for (var s in _preList) {
@@ -92,7 +92,9 @@ late   RemoteConfigModel _remoteConfigModel;
       var last = _preList[level!];
       await _db.addOrder(last, order: 2);
       var queryOrder = await _db.queryOrder(last);
-      _afterList.add(queryOrder);
+      if (queryOrder != null) {
+        _afterList.add(queryOrder);
+      }
       _preList[level!] = provider.umentTag;
       _sort();
     }

@@ -620,9 +620,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Thưởng tiền xu miễn phí",
     ),
     "santaClausIsInTroubleHelpHim": MessageLookupByLibrary.simpleMessage(
-      "Ông già Noel đang gặp khó khăn, hãy giúp ông ấy !!",
+      "Ông già Noel đang gặp khó khăn, hãy giúp ông ấy !!!",
     ),
-    "saveMyChild": MessageLookupByLibrary.simpleMessage("Cứu con tôi !!"),
+    "saveMyChild": MessageLookupByLibrary.simpleMessage("Cứu con tôi !!!"),
     "seeEnding": MessageLookupByLibrary.simpleMessage("Xem phần kết"),
     "see_pet_tip": MessageLookupByLibrary.simpleMessage(
       "Trứng của bạn sắp nở, hãy đến xem.",
@@ -681,7 +681,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "theChildWantsToSetOffFirecrackersAndHelpHer":
         MessageLookupByLibrary.simpleMessage(
-          "Đứa trẻ muốn đốt pháo giúp cô !! ",
+          "Đứa trẻ muốn đốt pháo giúp cô !!! ",
         ),
     "the_conversion": MessageLookupByLibrary.simpleMessage(
       "Tỷ lệ chuyển đổi của tiền vàng là",

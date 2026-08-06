@@ -78,7 +78,7 @@ late   int status;
     intervalTime = map[columnIntervalTime];
   }
 
-  Future<PetTaskDbProvider>? queryTask(String taskName) async {
+  Future<PetTaskDbProvider?> queryTask(String taskName) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnTaskName=?", whereArgs: [taskName]);
 

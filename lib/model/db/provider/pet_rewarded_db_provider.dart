@@ -59,7 +59,7 @@ late   int petStatus;
     petStatus = map[columnPetStatus];
   }
 
-  Future<PetRewardedDbProvider>? queryPetLevel(String petName) async {
+  Future<PetRewardedDbProvider?> queryPetLevel(String petName) async {
     var db = await getDataBase();
     var map = await db.query(myTableName, where: "$columnPetName=?", whereArgs: [petName]);
 

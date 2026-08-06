@@ -158,7 +158,7 @@ class GameHelper {
     var filterResult = allResult.map((result) => result['label']).toList().cast();
 
     ///先判断所有选项是否包含答案
-    var isAllContain = isContainsAnswer(filterResult, model.gameProfile.answer!);
+    var isAllContain = isContainsAnswer(filterResult, model.gameProfile!.answer!);
     //是否是乱涂乱画
     var isSquiggle = isContainsAnswer(result, ['squiggle']) && model.baseGame.gameHelpModel.detectNum > 3;
     if (isSquiggle) {
@@ -166,9 +166,9 @@ class GameHelper {
     } else {
       if (isAllContain) {
         ///找到答案里最接近的位置
-        minIndex = _findResultMinIndex(filterResult, model.gameProfile.answer!);
+        minIndex = _findResultMinIndex(filterResult, model.gameProfile!.answer!);
 
-        var isContain = isContainsAnswer(filterResult.sublist(i, j), model.gameProfile.answer!);
+        var isContain = isContainsAnswer(filterResult.sublist(i, j), model.gameProfile!.answer!);
         if (isContain) {
           errorText = S.of(context).PoorLittle;
         } else {

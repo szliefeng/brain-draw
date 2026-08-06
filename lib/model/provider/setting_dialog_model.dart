@@ -48,10 +48,10 @@ class SettingDialogModel extends ChangeNotifier {
     LanguageBean(languageName: "Türk",locale: Locale("tr")),
   ];
 
-  String get currentLanguageName => languageList[_currentIndex].languageName;
+  String get currentLanguageName => languageList[_currentIndex].languageName!;
 
   void initLocale(BuildContext context) {
-    Locale locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
+    Locale? locale = Provider.of<GlobalModel>(context, listen: false).currentLocale;
     if (locale == null) {
       locale = TranslationHelper.getLocalLanguage(context);
     }

@@ -64,7 +64,13 @@ late   ScrollController controller;
     }
     var story = gameStoryList[index];
 
-    var firstWhere = _storyList!.firstWhere((element) => element.title == story.title, orElse: () => null);
+    StoryDbProvider? firstWhere;
+    for (final element in _storyList!) {
+      if (element.title == story.title) {
+        firstWhere = element;
+        break;
+      }
+    }
     if (firstWhere == null) {
       return 0;
     } else {
@@ -81,17 +87,18 @@ late   ScrollController controller;
 
     var lockModeModel = Provider.of<LockModeModel>(_context, listen: false);
     if (lockModeModel.lockModeMap[storyBean.title]!.level < _customPass + 1) {
-      var firstWhere = _storyList?.firstWhere((element) => element.title == gameStoryList[index].title, orElse: () => null);
-      if (firstWhere == null || firstWhere.schedule == 0) {
+      var firstWhere = _storyList?.where((element) => element.title == gameStoryList[index].title).toList();
+      var matched = firstWhere == null || firstWhere.isEmpty ? null : firstWhere.first;
+      if (matched == null || matched.schedule == 0) {
         var gameStart = await TranslationHelper.translationTitle(_context, gameStoryList[index].startTitle!);
 
         showTransitionAnim(_context, [gameStart], () {
           umengEvent(name: "play_game_mode", map: {"normal": "story", "type": "Home"});
           PageConfig.instance.startGamePage(_context, selectLevel: index, gameMode: storyMode);
         });
-      } else if (firstWhere.schedule >= storyBean.profileList!.length) {
+      } else if (matched.schedule >= storyBean.profileList!.length) {
         /// 表示当前已完成所有关卡
-        if (storyBean!.isStoryOver) {
+        if (storyBean!.isStoryOver == true) {
           if (storyBean.endImages == null) {
             PageConfig.instance.startStoryEndPage(_context, index, page: 2, replace: false);
           } else {

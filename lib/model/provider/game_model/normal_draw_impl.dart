@@ -163,7 +163,7 @@ late   Timer timer;
     debugPrint('switchMode');
     var baseGame = bean;
     if (baseGame is GameMultiModeBean) {
-      model.multiModeHelper.initData(true, bean: bean!);
+      model.multiModeHelper.initData(true, bean: baseGame as GameMultiModeBean);
       baseGame = (baseGame as GameMultiModeBean).list[0];
     }
     if (baseGame is EraseBean) {

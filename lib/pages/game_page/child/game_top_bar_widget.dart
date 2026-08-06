@@ -141,7 +141,7 @@ class _GameTopAreaState extends State<GameTopArea> {
 
   @override
   Widget build(BuildContext context) {
-    return Selector2<PetModel, GameModel, Tuple2<bool, GameProfileBean>>(
+    return Selector2<PetModel, GameModel, Tuple2<bool, GameProfileBean?>>(
       selector: (_, petModel, model) => Tuple2((petModel.isComplete ?? false) && !model.isEraseMode && model.isPetLeaving, model.gameProfile),
       builder: (_, tuple, child) => AnimatedSwitcher(
             duration: Duration(milliseconds: 250),
@@ -154,7 +154,7 @@ class _GameTopAreaState extends State<GameTopArea> {
                   margin: EdgeInsets.only(left: 16.w),
                   width: 40.w,
                   height: 40.w,
-                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(tuple.item2.isScopeDetection ?R.assetsImagesHomeTopRedArea
+                  decoration: BoxDecoration(image: DecorationImage(image: AssetImage(tuple.item2!.isScopeDetection ?R.assetsImagesHomeTopRedArea
                     : R.assetsImagesHomeTopYellowArea,))),
                 ),
               ) : SizedBox.shrink(),

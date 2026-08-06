@@ -23,7 +23,7 @@ class Routes {
   static String userAnswer = 'user_answer_page';
 
   static void configureRoutes(fluro.FluroRouter router) {
-    router.notFoundHandler = fluro.Handler(handlerFunc: (BuildContext context, Map<String, List<String>> params) {
+    router.notFoundHandler = fluro.Handler(handlerFunc: (BuildContext? context, Map<String, List<String>> params) {
       debugPrint("ROUTE WAS NOT FOUND !!");
       return;
     });
@@ -39,7 +39,7 @@ class Routes {
     router.define(storyEnd, handler: storyEndHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(detective, handler: detectiveHandler, transitionType: fluro.TransitionType.cupertino);
     router.define(jail, handler: jailHandler, transitionType: fluro.TransitionType.fadeIn);
-    router.define(detectiveChangeTask, handler: detectiveChangeTaskHandler, transitionType: fluro.TransitionType.transparent);
+    router.define(detectiveChangeTask, handler: detectiveChangeTaskHandler, transitionType: fluro.TransitionType.fadeIn);
     router.define(brushList, handler: brushListHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(testDetective, handler: testDetectiveHandle, transitionType: fluro.TransitionType.cupertino);
     router.define(internalAd, handler: internalAdHandler, transitionType: fluro.TransitionType.cupertino);

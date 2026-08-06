@@ -84,7 +84,7 @@ late   Timer? _scrollerTimer;
     var sp = await SpUtil.instance;
     await sp.putInt(SharedPreferencesKeys.detectiveCustomsPass, _model.detectiveModel.level! + 1);
 
-    PageConfig.instance.startJailPage(_model.context!, peopleSvgPath: _model.peopleList[_model.chooseIndex], tag: 'tag_${_model.chooseIndex}');
+    PageConfig.instance.startJailPage(_model.context!, peopleSvgPath: _model.peopleList[_model.chooseIndex!], tag: 'tag_${_model.chooseIndex}');
   }
 
   void _startMoveOutAnim() {

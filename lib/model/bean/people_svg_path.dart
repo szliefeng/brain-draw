@@ -75,18 +75,18 @@ late   String _xmlns;
   Future<String> _getChild(String path) async {
     var str = await rootBundle.loadString(path);
 
-    var xmlDocument = xml.parse(str);
+    var xmlDocument = xml.XmlDocument.parse(str);
 
     //获取原始svg的数据
-    _width ??= _getElementAttribute(xmlDocument.rootElement, attributeName: 'width');
-    _height ??= _getElementAttribute(xmlDocument.rootElement, attributeName: 'height');
-    _viewBox ??= _getElementAttribute(xmlDocument.rootElement, attributeName: 'viewBox');
-    _xmlns ??= _getElementAttribute(xmlDocument.rootElement, attributeName: 'xmlns');
+    _width = _getElementAttribute(xmlDocument.rootElement, attributeName: 'width') ?? '';
+    _height = _getElementAttribute(xmlDocument.rootElement, attributeName: 'height') ?? '';
+    _viewBox = _getElementAttribute(xmlDocument.rootElement, attributeName: 'viewBox') ?? '';
+    _xmlns = _getElementAttribute(xmlDocument.rootElement, attributeName: 'xmlns') ?? '';
 
     return xmlDocument.rootElement.children.map((xmlNode) => xmlNode.toString()).join('');
   }
 
-  String _getElementAttribute(xml.XmlNode node, {String attributeName = 'id'}) {
+  String? _getElementAttribute(xml.XmlNode node, {String attributeName = 'id'}) {
     return node.attributes.where((element) => element.name.local == attributeName)?.first?.value ?? null;
   }
 }

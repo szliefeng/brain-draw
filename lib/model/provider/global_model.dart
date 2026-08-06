@@ -7,7 +7,7 @@ class GlobalModel with ChangeNotifier {
 
 late   GlobalLogic logic;
 
-late   Locale currentLocale;
+late   Locale? currentLocale;
 
   ///是否开启卡通人物说话
   bool _isNotQuietCartoon = true;

@@ -33,7 +33,7 @@ class _AdShowPointWidgetState extends State<AdShowPointWidget> with RouteAware, 
 
   @override
   Widget build(BuildContext context) {
-    return widget.child;
+    return widget.child!;
   }
 }
 

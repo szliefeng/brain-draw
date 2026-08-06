@@ -29,9 +29,9 @@ class GameModel with ChangeNotifier {
   ///提示次数。
   int get hintCount => baseGame.hintCount;
 
-  GameProfileBean get gameProfile => baseDrawGame()?.gameProfile;
+  GameProfileBean? get gameProfile => baseDrawGame()?.gameProfile;
 
-  EraseBean get eraseBean => eraseDrawImpl()?.eraseBean;
+  EraseBean? get eraseBean => eraseDrawImpl()?.eraseBean;
 
   String get umentTag => baseGame.umentTag;
 

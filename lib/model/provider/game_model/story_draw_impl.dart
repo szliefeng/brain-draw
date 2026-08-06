@@ -99,7 +99,7 @@ late   StoryDbProvider storyProvider;
     if (isAllPassCustoms) {
       var gameEnd = await TranslationHelper.translationTitle(context, gameStory.endTitle!);
       showTransitionAnim(context, [gameEnd], () async {
-        if (gameStory!.isStoryOver) {
+        if (gameStory!.isStoryOver == true) {
           if (gameStory.endImages == null) {
             PageConfig.instance.startStoryEndPage(context, level, page: 2);
           } else {

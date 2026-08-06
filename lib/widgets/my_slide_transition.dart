@@ -28,7 +28,7 @@ class MySlideTransition extends AnimatedWidget {
   }
 
 
-  Animation<double> get position => listenable;
+  Animation<double> get position => listenable as Animation<double>;
 
   final bool transformHitTests;
 

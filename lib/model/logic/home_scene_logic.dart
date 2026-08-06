@@ -73,7 +73,7 @@ late   int _level;
     _model.upgradeScene = _sceneList[_level + 1];
   }
 
-  Future<bool>? onUpgrade() async {
+  Future<bool?> onUpgrade() async {
     if (_model.isMax) return null;
 
     if (_model.playerModel.logic.useCoin(_model.upgradeScene.coin, method: '宠物场景升级')) {

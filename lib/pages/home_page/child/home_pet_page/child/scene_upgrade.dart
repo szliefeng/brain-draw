@@ -89,7 +89,7 @@ class _Level extends StatelessWidget {
         fontSize: 14.sp,
         strokeWidth: 3.w,
       ),
-      selector: (_, model) => model.upgradeScene?.level,
+      selector: (_, model) => model.upgradeScene?.level ?? 0,
     );
   }
 }
@@ -102,7 +102,7 @@ class _Coin extends StatelessWidget {
         '$coin',
         style: TextStyle(fontSize: 12.sp, fontFamily: 'baloob'),
       ),
-      selector: (_, model) => model.upgradeScene?.coin,
+      selector: (_, model) => model.upgradeScene?.coin ?? 0,
     );
   }
 }

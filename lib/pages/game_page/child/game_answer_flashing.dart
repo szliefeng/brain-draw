@@ -9,7 +9,7 @@ class GameAnswerFlashing extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector<GameModel, bool>(
       builder: (_, isShow, child) => isShow ? _AnswerFlashing() : SizedBox.shrink(),
-      selector: (_, model) => model.baseGame.isCorrect && model.gameProfile.answerRectScope != null,
+      selector: (_, model) => model.baseGame.isCorrect && model.gameProfile?.answerRectScope != null,
     );
   }
 }
@@ -21,7 +21,7 @@ class _AnswerFlashing extends StatefulWidget {
 
 class _AnswerFlashingState extends State<_AnswerFlashing> with SingleTickerProviderStateMixin {
 late   AnimationController _controller;
-late   Animation _animation;
+late   Animation<double> _animation;
 
   var _rect = RectScope.zero;
 
@@ -51,7 +51,7 @@ late   GameModel _model;
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       setState(() {
-        _rect = _model.baseDrawGame()!.conversionRect!(_model.gameProfile.answerRectScope!);
+        _rect = _model.baseDrawGame()!.conversionRect!(_model.gameProfile!.answerRectScope!);
       });
     });
   }
@@ -73,7 +73,7 @@ late   GameModel _model;
       child: Transform.translate(
         offset: Offset(_rect.left, _rect.top),
         child: Image.asset(
-          'assets/correct_answer/' + _model.gameProfile.umentTag + '.png',
+          'assets/correct_answer/' + _model.gameProfile!.umentTag + '.png',
           width: _rect.width,
           height: _rect.height,
         ),

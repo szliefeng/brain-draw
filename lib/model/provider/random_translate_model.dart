@@ -17,7 +17,7 @@ late   Animation<Offset> offsetAnimation;
   void setContext(BuildContext context, {AnimationController? controller}) async {
     if (this.context == null) {
       this.context = context;
-      this.animController = controller;
+      this.animController = controller!;
 
       logic.initListener();
       logic.updateAnim(refresh: false);

@@ -122,7 +122,7 @@ class MainLineShowHelper {
 
       finishCall();
     })
-      ..show(overlayState: GameHelpModel.overlayKey.currentState!);
+      ..show(overlayState: GameHelpModel.overlayKey.currentState);
   }
 
   /// 画画的教程

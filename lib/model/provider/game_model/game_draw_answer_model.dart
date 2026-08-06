@@ -93,7 +93,7 @@ late   Timer _timer;
   void drawRange(ui.Canvas canvas, GameModel gameModel) {
     if (gameModel?.gameProfile != null && gameModel?.hintCount == 2) {
       var gameSize = GameModel.gameEffectKey.currentContext!.size;
-      var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize!);
+      var conversionRect = GameHelper.conversionRect(gameModel.gameProfile!.rectScope, gameSize!);
       var offsetRect = GameHelper.standardPosition(GameModel.gameEffectKey, paintKey, conversionRect);
 
       var textWidth = translateAnswer.replaceAll(" ", "").length * textLength;
@@ -113,7 +113,7 @@ late   Timer _timer;
               Radius.circular(5)),
           Paint()
             ..style = PaintingStyle.fill
-            ..color = gameModel.gameProfile.drawColor);
+            ..color = gameModel.gameProfile!.drawColor);
       try {
         canvas.drawParagraph(
             paragraph, Offset(offsetRect.left + offsetRect.width / 2 - textWidth / 2, offsetRect.top - 28));
@@ -124,7 +124,7 @@ late   Timer _timer;
       matrix4.scale(offsetRect.width / 520, offsetRect.height / 520);
       var transform = rangeBoxPath.transform(matrix4.storage);
       canvas.drawPath(transform, _rangeBoxStrokePaint);
-      canvas.drawPath(transform, _rangeBoxPaint..color = gameModel.gameProfile.drawColor);
+      canvas.drawPath(transform, _rangeBoxPaint..color = gameModel.gameProfile!.drawColor);
     }
   }
 
@@ -137,7 +137,7 @@ late   Timer _timer;
         gameModel.baseGame?.gameStatus != GameStatus.correct &&
         ((gameModel?.hintCount == 1))) {
       var gameSize = GameModel.gameEffectKey.currentContext!.size;
-      var conversionRect = GameHelper.conversionRect(gameModel.gameProfile.rectScope, gameSize!);
+      var conversionRect = GameHelper.conversionRect(gameModel.gameProfile!.rectScope, gameSize!);
       var offsetRect = GameHelper.standardPosition(GameModel.gameEffectKey, paintKey, conversionRect);
       Rect dstRect;
       if (offsetRect.width > offsetRect.height) {

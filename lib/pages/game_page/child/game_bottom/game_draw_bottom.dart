@@ -239,7 +239,7 @@ class __HintCountState extends State<_HintCount> {
                   control: CustomAnimationControl.playFromStart,
                 ),
               ),
-              selector: (_, model) => model.baseDrawGame()?.hintRecordCount,
+              selector: (_, model) => model.baseDrawGame()?.hintRecordCount ?? 0,
             ),
           ),
           Transform.translate(
@@ -254,7 +254,7 @@ class __HintCountState extends State<_HintCount> {
                   control: CustomAnimationControl.playFromStart,
                 ),
               ),
-              selector: (_, model) => model.eraseDrawImpl()?.hintRecordCount,
+              selector: (_, model) => model.eraseDrawImpl()?.hintRecordCount ?? 0,
             ),
           ),
         ],

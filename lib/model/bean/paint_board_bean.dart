@@ -17,7 +17,10 @@ class Data {
 
     Map map = json['data'];
     for (int i = 0; i < count; i++) {
-      list.add(PaintBoardData.fromData(map['$i']));
+      final data = PaintBoardData.fromData(map['$i']);
+      if (data != null) {
+        list.add(data);
+      }
     }
 
     return Data(
@@ -79,7 +82,7 @@ class PaintBoardData {
 
   PaintBoardData.draw({this.color, this.width, this.pointList}) : type = -1;
 
-  factory PaintBoardData.fromData(List list) {
+  static PaintBoardData? fromData(List list) {
     if (list.length < 3) return null;
 
     List<PointData> pointList = [];

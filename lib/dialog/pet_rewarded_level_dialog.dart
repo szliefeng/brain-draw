@@ -160,7 +160,7 @@ class _RewardedButton extends StatelessWidget {
 
   final bool replace;
 
-  final Timer timer;
+  final Timer? timer;
 
   final PetRewardedLevelBean bean;
 

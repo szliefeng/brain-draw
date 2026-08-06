@@ -30,7 +30,7 @@ late   PetRewardedLevelModel petRewardedLevelModel;
     hintCount = hintCountConfig;
 
     petLevelBean = petRewardedList[level];
-    baseBean = petRewardedList[level].profileBean;
+    baseBean = petRewardedList[level].profileBean!;
     umentTag = gameProfile.umentTag;
     super.loadGameResources();
   }

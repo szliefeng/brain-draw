@@ -97,7 +97,7 @@ class _ChristmasGuideDialog extends StatelessWidget {
                   });
                 } else if (firstWhere.schedule >= storyBean.profileList!.length) {
                   //表示当前已完成所有关卡
-                  if (storyBean!.isStoryOver) {
+                  if (storyBean!.isStoryOver == true) {
                     if (storyBean.endImages == null) {
                       PageConfig.instance.startStoryEndPage(context, selectLevel, page: 2, replace: false);
                     } else {

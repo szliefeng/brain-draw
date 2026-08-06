@@ -30,7 +30,7 @@ class _OverScrollBehavior extends ScrollBehavior {
           //不顯示尾部水波紋
           showTrailing: false,
           axisDirection: axisDirection,
-          color: Theme.of(context).accentColor,
+          color: Theme.of(context).colorScheme.secondary,
         );
       default:
         break;

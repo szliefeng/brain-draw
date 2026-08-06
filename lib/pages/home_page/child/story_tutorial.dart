@@ -44,8 +44,8 @@ class StoryTutorial extends StatefulWidget {
 }
 
 class _StoryTutorialState extends State<StoryTutorial> with AnimationMixin {
-  MultiTween<DefaultAnimationProperties> _rotateTween;
-  MultiTween<DefaultAnimationProperties> _repeatRotateTween;
+  late MultiTween<DefaultAnimationProperties> _rotateTween;
+  late MultiTween<DefaultAnimationProperties> _repeatRotateTween;
 
   @override
   void initState() {

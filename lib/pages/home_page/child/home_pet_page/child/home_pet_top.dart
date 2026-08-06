@@ -160,8 +160,15 @@ class _Spring extends StatelessWidget {
                 var selectLevel = gameStoryList.indexWhere((element) => element.title == springName);
                 var storyBean = gameStoryList[selectLevel];
 
-                var firstWhere = storyList?.firstWhere((element) => element.title == storyBean.title,
-                    orElse: () => null);
+                StoryDbProvider? firstWhere;
+                if (storyList != null) {
+                  for (final element in storyList) {
+                    if (element.title == storyBean.title) {
+                      firstWhere = element;
+                      break;
+                    }
+                  }
+                }
 
                 if (firstWhere == null || firstWhere.schedule == 0) {
                   /// 剧情第一关开始 播放进入的过渡页面
@@ -171,7 +178,7 @@ class _Spring extends StatelessWidget {
                   });
                 } else if (firstWhere.schedule >= storyBean.profileList!.length) {
                   /// 表示当前已完成所有关卡
-                  if (storyBean!.isStoryOver) {
+                  if (storyBean!.isStoryOver == true) {
                     if (storyBean.endImages == null) {
                       PageConfig.instance.startStoryEndPage(context, selectLevel, page: 2, replace: false);
                     } else {

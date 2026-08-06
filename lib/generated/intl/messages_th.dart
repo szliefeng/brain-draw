@@ -586,9 +586,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "ให้รางวัลเหรียญฟรี",
     ),
     "santaClausIsInTroubleHelpHim": MessageLookupByLibrary.simpleMessage(
-      "ซานต้าเดือดร้อนช่วยเขาที !!",
+      "ซานต้าเดือดร้อนช่วยเขาที !!!",
     ),
-    "saveMyChild": MessageLookupByLibrary.simpleMessage("ช่วยลูกของฉัน !!"),
+    "saveMyChild": MessageLookupByLibrary.simpleMessage("ช่วยลูกของฉัน !!!"),
     "seeEnding": MessageLookupByLibrary.simpleMessage("ดูตอนจบ"),
     "see_pet_tip": MessageLookupByLibrary.simpleMessage(
       "ไข่ของคุณกำลังจะฟักออกมาดูสิ",
@@ -635,7 +635,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ขอบคุณที่ช่วยฉัน!",
     ),
     "theChildWantsToSetOffFirecrackersAndHelpHer":
-        MessageLookupByLibrary.simpleMessage("เด็กอยากจุดประทัดช่วยแม่ !! "),
+        MessageLookupByLibrary.simpleMessage("เด็กอยากจุดประทัดช่วยแม่ !!! "),
     "the_conversion": MessageLookupByLibrary.simpleMessage(
       "อัตราแลกเปลี่ยนของเหรียญทองคือ",
     ),

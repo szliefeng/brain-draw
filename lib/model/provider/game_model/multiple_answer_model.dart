@@ -7,11 +7,11 @@ class MultipleAnswerModel {
 
 late   MultipleAnswer? _multipleAnswer;
 
-  MultipleAnswer get multipleAnswer => _multipleAnswer;
+  MultipleAnswer? get multipleAnswer => _multipleAnswer;
 
   MultipleAnswerModel(this._model);
 
-  set multipleAnswer(MultipleAnswer multipleAnswer) {
+  set multipleAnswer(MultipleAnswer? multipleAnswer) {
     this._multipleAnswer = multipleAnswer;
   }
 

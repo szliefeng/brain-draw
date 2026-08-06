@@ -7,5 +7,5 @@ void clearMemoryImageCache() {
 
 /// get ImageCache
 ImageCache getMemoryImageCache() {
-  return PaintingBinding.instance?.imageCache;
+  return PaintingBinding.instance.imageCache!;
 }

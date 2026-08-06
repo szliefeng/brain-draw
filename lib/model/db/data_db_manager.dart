@@ -15,14 +15,14 @@ class DataDbManager extends BaseDbManager {
   static const DATA_DB_VER_CODE = 54;
 
   // 获取数据库中所有的表
-  Future<List> getTables() async {
+  Future<List<String>> getTables() async {
     if (_database == null) {
       return Future.value([]);
     }
-    List tables = await _database!.rawQuery!('SELECT name FROM sqlite_master WHERE type = "table"');
+    List<Map<String, Object?>> tables = await _database!.rawQuery!('SELECT name FROM sqlite_master WHERE type = "table"');
     List<String> targetList = [];
     tables.forEach((item) {
-      targetList.add(item['name']);
+      targetList.add(item['name'] as String);
     });
     return targetList;
   }
@@ -98,7 +98,7 @@ class DataDbManager extends BaseDbManager {
     if (_database == null) {
       await init();
     }
-    return _database;
+    return _database!;
   }
 
   ///关闭

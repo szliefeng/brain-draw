@@ -115,7 +115,7 @@ late   GamePenModel gamePenModel;
     _path.reset();
     _path.moveTo(offset.dx, offset.dy);
 
-    if(gameModel.gameProfile.isDrawPointDown){
+    if(gameModel.gameProfile!.isDrawPointDown){
       _path.lineTo(offset.dx, offset.dy);
     }
 

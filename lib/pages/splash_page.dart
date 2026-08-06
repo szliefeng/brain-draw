@@ -53,7 +53,7 @@ late   bool _firstEnterApp;
 
     await _recordUserSplash();
 
-    await ConsentInit();
+    ConsentInit();
 
     await StatisticalOneDayUtils.instance.enterApp();
     _firstEnterApp = await checkFirstEnterApp();
@@ -94,7 +94,7 @@ late   bool _firstEnterApp;
         var status = await ConsentInformation.instance.getConsentStatus();
         if (status == ConsentStatus.required) {
           consentForm.show(
-                (FormError formError) {
+                (FormError? formError) {
               // Handle dismissal by reloading form
               loadForm();
             },

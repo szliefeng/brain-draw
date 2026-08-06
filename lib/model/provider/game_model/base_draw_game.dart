@@ -188,7 +188,7 @@ late   MultipleAnswerModel multipleAnswerModel;
       isSkip = true;
       umengUse(UmengFlag.skipItem, 1, 0);
     } else {
-      String method;
+      String method = '';
       if (hintCount == 3) {
         method = '第一次提示';
       } else if (hintCount == 2) {

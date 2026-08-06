@@ -7,7 +7,7 @@ class AdModel with ChangeNotifier {
 
 late   AdLogic logic;
 
-late   AdDetailLocal homeAdDetail;
+late   AdDetailLocal? homeAdDetail;
 
   AdModel() {
     logic = AdLogic(this);

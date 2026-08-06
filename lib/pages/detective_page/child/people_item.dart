@@ -85,7 +85,7 @@ late   Animation scaleAnim;
         )
         .animate(_moveController);
 
-    offsetAnim = sequenceAnimation['offset'];
+    offsetAnim = sequenceAnimation['offset'] as Animation<Offset>;
 
     _moveController.forward();
 

@@ -637,9 +637,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ücretsiz jetonları ödüllendirin",
     ),
     "santaClausIsInTroubleHelpHim": MessageLookupByLibrary.simpleMessage(
-      "Noel Baba\'nın başı dertte, ona yardım et !!",
+      "Noel Baba\'nın başı dertte, ona yardım et !!!",
     ),
-    "saveMyChild": MessageLookupByLibrary.simpleMessage("Çocuğumu kurtar !!"),
+    "saveMyChild": MessageLookupByLibrary.simpleMessage("Çocuğumu kurtar !!!"),
     "seeEnding": MessageLookupByLibrary.simpleMessage("Bitene bakın"),
     "see_pet_tip": MessageLookupByLibrary.simpleMessage(
       "Yumurtanız çatlamak üzere, gelin ve bir bakın.",
@@ -696,7 +696,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "theChildWantsToSetOffFirecrackersAndHelpHer":
         MessageLookupByLibrary.simpleMessage(
-          "Çocuk havai fişekleri patlatmak ve ona yardım etmek istiyor !! ",
+          "Çocuk havai fişekleri patlatmak ve ona yardım etmek istiyor !!! ",
         ),
     "the_conversion": MessageLookupByLibrary.simpleMessage(
       "Altın sikkelerin dönüşüm oranı",

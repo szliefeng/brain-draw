@@ -7,13 +7,13 @@ class SoundPlayer {
 
   static SoundPlayer get instance => _getInstance();
 
-  static SoundPlayer _instance;
+  static SoundPlayer? _instance;
 
   static SoundPlayer _getInstance() {
     if (_instance == null) {
       _instance = SoundPlayer._internal();
     }
-    return _instance;
+    return _instance!;
   }
 
   SoundPlayer._internal();
@@ -99,7 +99,7 @@ late   bool _soundSt;
 
     if (!_soundMap.containsKey(name)) return;
 
-    int soundId = _soundMap[name];
+    int soundId = _soundMap[name]!;
 
     //循环 并且已经在播放了， 就不重复播放了
     if (loop && _soundMapCache.containsKey(name)) return;

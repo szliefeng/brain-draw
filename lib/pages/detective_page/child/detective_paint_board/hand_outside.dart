@@ -12,7 +12,7 @@ class HandOutside extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: <Widget>[
-        child,
+        if (child != null) child!,
         Opacity(
           opacity: animation?.value ?? 0,
           child: _leftHand(),

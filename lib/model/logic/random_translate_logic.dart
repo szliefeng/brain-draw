@@ -50,7 +50,7 @@ late   Timer _timer;
         )
         .animate(_model.animController);
 
-    _model.offsetAnimation = sequenceAnimation['offset'];
+    _model.offsetAnimation = sequenceAnimation['offset'] as Animation<Offset>;
     if (refresh) _model.refresh();
 
     _model.animController.forward(from: 0);

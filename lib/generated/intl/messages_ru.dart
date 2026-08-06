@@ -638,10 +638,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Вознаграждение бесплатных монет",
     ),
     "santaClausIsInTroubleHelpHim": MessageLookupByLibrary.simpleMessage(
-      "Санта в беде, помогите ему !!",
+      "Санта в беде, помогите ему !!!",
     ),
     "saveMyChild": MessageLookupByLibrary.simpleMessage(
-      "Спаси моего ребенка !!",
+      "Спаси моего ребенка !!!",
     ),
     "seeEnding": MessageLookupByLibrary.simpleMessage("Увидеть окончание"),
     "see_pet_tip": MessageLookupByLibrary.simpleMessage(
@@ -701,7 +701,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "theChildWantsToSetOffFirecrackersAndHelpHer":
         MessageLookupByLibrary.simpleMessage(
-          "Ребенок хочет запустить петарды и помочь ей !! ",
+          "Ребенок хочет запустить петарды и помочь ей !!! ",
         ),
     "the_conversion": MessageLookupByLibrary.simpleMessage(
       "Коэффициент конверсии золотых монет составляет",

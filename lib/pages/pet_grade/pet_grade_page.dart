@@ -149,7 +149,7 @@ class _GradeItem extends StatelessWidget {
     return Stack(
       children: [
         Positioned.fill(
-          child: Image.asset(isLock! ? bean!.image : R.assetsImagesPetGradeEmpty),
+          child: Image.asset(isLock! ? bean!.image! : R.assetsImagesPetGradeEmpty),
         ),
         Align(
           alignment: Alignment.bottomCenter,

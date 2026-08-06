@@ -41,7 +41,7 @@ late   ui.Image image;
       this.erasePainterModel.addErasePaintListener(logic);
       this.gameModel = Provider.of<GameModel>(context, listen: false);
 
-      if (eraseItem!.isErase && !GameHelper.isFlrAnimation(eraseItem.animationEffect!)) {
+      if (eraseItem!.isErase == true && !GameHelper.isFlrAnimation(eraseItem.animationEffect!)) {
         await logic.loadImage();
         refresh();
       }

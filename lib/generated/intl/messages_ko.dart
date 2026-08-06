@@ -550,7 +550,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reward_dialog_return": MessageLookupByLibrary.simpleMessage("돌아가기"),
     "reward_of_gold": MessageLookupByLibrary.simpleMessage("무료 골드 보상"),
     "santaClausIsInTroubleHelpHim": MessageLookupByLibrary.simpleMessage(
-      "산타클로스 할아버지에게 문제가 생겼습니다. 그를 도와주세요!!",
+      "산타클로스 할아버지에게 문제가 생겼습니다. 그를 도와주세요!!!",
     ),
     "saveMyChild": MessageLookupByLibrary.simpleMessage("제 아이를 구해 주세요!"),
     "seeEnding": MessageLookupByLibrary.simpleMessage("결말 보기"),
@@ -606,7 +606,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "소중한 플레이에 감사드립니다. 제출해주신 의견이 접수되었습니다",
     ),
     "theChildWantsToSetOffFirecrackersAndHelpHer":
-        MessageLookupByLibrary.simpleMessage("아이가 폭죽을 터뜨리고 싶어해요. 도와주세요!! "),
+        MessageLookupByLibrary.simpleMessage("아이가 폭죽을 터뜨리고 싶어해요. 도와주세요!!! "),
     "the_conversion": MessageLookupByLibrary.simpleMessage("골드 교환율:"),
     "thereAreMultipleAnswersListOnlyOne": MessageLookupByLibrary.simpleMessage(
       "여러 개의 답안이 있으나 1개만 표시됩니다",
