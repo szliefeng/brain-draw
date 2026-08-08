@@ -53,9 +53,9 @@ class PayLogic {
     TIP_40,
   ];
 
-late   StreamSubscription<List<PurchaseDetails>> _purchaseUpdatedSubscription;
+  StreamSubscription<List<PurchaseDetails>>? _purchaseUpdatedSubscription;
 
-late   Timer _timer;
+  Timer? _timer;
 
   bool _showLoading = false;
 

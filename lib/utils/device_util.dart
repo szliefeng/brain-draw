@@ -2,11 +2,11 @@ import 'package:flutter/widgets.dart';
 
 /// 兼容替代已废弃的 flutter_device_type 包（仅保留 isTablet 判断）
 class Device {
-  static late Device _device;
+  static Device? _device;
 
   static Device get() {
     _device ??= Device._();
-    return _device;
+    return _device!;
   }
 
   Device._();
