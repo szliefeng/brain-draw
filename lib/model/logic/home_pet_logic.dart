@@ -22,7 +22,7 @@ import 'package:bestBrain/utils/supercharged_compat.dart';
 class HomePetLogic {
   HomePetModel _model;
 
-late   Timer _tipTimer;
+  Timer? _tipTimer;
 
   HomePetLogic(this._model);
 

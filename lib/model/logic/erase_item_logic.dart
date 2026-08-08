@@ -33,8 +33,11 @@ late   int _id;
   Future getPixels() async {
     if (_model.eraseItem.eraseType == EraseType.Unrelated) return;
 
+    final image = _model.image;
+    if (image == null) return;
+
     var size = GameModel.gameEffectKey.currentContext!.size;
-    var byteData = await _model.image.toByteData(format: ui.ImageByteFormat.png);
+    var byteData = await image.toByteData(format: ui.ImageByteFormat.png);
 
     var completer = Completer();
 

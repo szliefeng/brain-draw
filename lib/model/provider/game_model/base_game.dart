@@ -38,7 +38,7 @@ late   PetModel petModel;
   int level = 0;
 
   ///提示次数。
-late   int hintCount;
+  int hintCount = hintCountConfig;
 
   /// 当前玩的这一关的bean
 late   BaseGameBean baseBean;

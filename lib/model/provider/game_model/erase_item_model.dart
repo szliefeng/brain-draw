@@ -23,10 +23,10 @@ late   GameModel gameModel;
 
   Path path = Path();
 
-late   ui.Image image;
+  ui.Image? image;
 
   /// 只有是正确擦的图层 才挂上这个提示的动效
-  final Animation tipAnimation;
+  final Animation? tipAnimation;
   final EraseItem eraseItem;
 
   EraseItemModel(this.tipAnimation, this.eraseItem) {

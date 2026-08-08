@@ -33,7 +33,7 @@ late   Path _path;
 
   int _downTime = DateTime.now().millisecondsSinceEpoch;
 
-late   Timer _timer;
+  Timer? _timer;
 
   ///画板的size
   Size? _size;

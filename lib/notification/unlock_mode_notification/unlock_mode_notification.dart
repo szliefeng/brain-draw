@@ -20,7 +20,7 @@ void showUnlockModeNotification(
   showNotification(
     context,
     umengKey: umengKey,
-    umengMap: umengMap!,
+    umengMap: umengMap ?? const {},
     onTapChildList: [_Yes(), _No()],
     builder: (_, onTapChildList, timeStream) => UnlockModeNotification(
       tapChildList: onTapChildList,

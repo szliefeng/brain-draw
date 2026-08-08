@@ -11,7 +11,7 @@ abstract class ErasePaintListener{
 }
 
 class ErasePainterModel with ChangeNotifier {
-  static final GlobalKey paintKey = GlobalKey();
+  bool _disposed = false;
 
   bool _isPainting = false;
   
@@ -87,10 +87,17 @@ class ErasePainterModel with ChangeNotifier {
   }
 
   void reset() {
-    if(this._device != null) return;
+    if (_disposed || this._device != null) return;
 
     _listenerList.forEach((listener) => listener.reset());
 
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _listenerList.clear();
+    super.dispose();
   }
 }

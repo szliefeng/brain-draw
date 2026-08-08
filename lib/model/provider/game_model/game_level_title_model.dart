@@ -34,10 +34,10 @@ late   GlobalModel globalModel;
   bool showAreaTip = false;
 
   ///宠物提示倒计时
-late   Timer _petTipTimer;
+  Timer? _petTipTimer;
 
   ///标题倒计时
-late   Timer _hideLevelTitleTimer;
+  Timer? _hideLevelTitleTimer;
 
   ///标题
   String levelTitle = "";
@@ -49,7 +49,7 @@ late   Timer _hideLevelTitleTimer;
 
   Timer? _upgradeSceneTipTimer;
 
-late   String _umengTag;
+  String _umengTag = '';
 
   GameLevelTitleModel(this.context){
     globalModel = Provider.of<GlobalModel>(context, listen: false);

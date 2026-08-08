@@ -49,7 +49,7 @@ class EraseItemPaint extends StatelessWidget {
     }
 
     return ChangeNotifierProvider(
-      create: (_) => EraseItemModel(tipAnimation!, eraseItem),
+      create: (_) => EraseItemModel(tipAnimation, eraseItem),
       child: child,
     );
   }

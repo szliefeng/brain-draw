@@ -28,15 +28,17 @@ late   Paint _erasePaint;
   void paint(Canvas canvas, Size size) {
     canvas.saveLayer(null, Paint());
 
-    if (model.image != null && gameContainerRect != null) {
-      var imageRect = Rect.fromLTWH(0, 0, model.image.width.toDouble(), model.image.height.toDouble());
+    final image = model.image;
+    if (image != null) {
+      var imageRect = Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble());
       var targetRect = Rect.fromLTWH(gameContainerRect.left, gameContainerRect.top, gameContainerRect.width, gameContainerRect.height);
 
-      if (model.tipAnimation != null) _imagePaint.color = _imagePaint.color.withOpacity(model.tipAnimation.value);
+      final tipAnimation = model.tipAnimation;
+      if (tipAnimation != null) _imagePaint.color = _imagePaint.color.withOpacity(tipAnimation.value);
 
       preDrawImage(canvas, size, Offset(targetRect.left, targetRect.top), targetRect.width / imageRect.width);
 
-      canvas.drawImageRect(model.image, imageRect, targetRect, _imagePaint);
+      canvas.drawImageRect(image, imageRect, targetRect, _imagePaint);
     }
 
     canvas.drawPath(model.path, _erasePaint);

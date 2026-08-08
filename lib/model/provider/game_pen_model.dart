@@ -7,7 +7,7 @@ class GamePenModel with ChangeNotifier {
 
 late   GamePenLogic logic;
 
-late   BrushBean brushBean;
+  BrushBean? brushBean;
 
 late   Offset offset;
 

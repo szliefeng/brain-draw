@@ -50,7 +50,6 @@ late   Animation _tipAnimation;
   @override
   Widget build(BuildContext context) {
     return Stack(
-      key: ErasePainterModel.paintKey,
       fit: StackFit.expand,
       children: [
         Selector<GameModel, Tuple5>(
@@ -87,7 +86,7 @@ late   Animation _tipAnimation;
 
                       return ErasePaint(_tipAnimation, eraseBean);
                     },
-                    selector: (_, model, paintModel) => model.eraseDrawImpl()!.hintCount! == 0 && !paintModel.isPainting,
+                    selector: (_, model, paintModel) => model.eraseDrawImpl()!.hintCount == 0 && !paintModel.isPainting,
                   ),
                 ),
               );
@@ -155,7 +154,8 @@ class ErasePaint extends StatelessWidget {
             penModel.logic.eraseMode();
 
             // model.setPaintOffset(Offset(penModel.brushBean.width / 2 * sin(pi / 6), -penModel.brushBean.width / 2 * cos(pi / 6)));
-            model.setPaintOffset(Offset(0, -penModel.brushBean.width! / 2));
+            var brushWidth = penModel.brushBean?.width ?? 0;
+            model.setPaintOffset(Offset(0, -brushWidth / 2));
 
             model.onPointDown(event);
             if (!gameModel.baseGame.isCorrect) {
