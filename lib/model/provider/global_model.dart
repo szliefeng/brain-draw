@@ -7,12 +7,12 @@ class GlobalModel with ChangeNotifier {
 
 late   GlobalLogic logic;
 
-late   Locale? currentLocale;
+  Locale? currentLocale;
 
   ///是否开启卡通人物说话
   bool _isNotQuietCartoon = true;
 
-late   bool petComplete;
+  bool petComplete = false;
 
   /// 第一次打开app的时间
   int firstOpenTime = -1;
