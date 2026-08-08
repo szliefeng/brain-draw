@@ -9,6 +9,19 @@
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
 
+# ---------- WorkManager + Room ----------
+# R8 full mode 会通过字符串反射加载 Room 生成的 *_Impl 类，
+# 若被当作未使用类移除，启动时会崩：
+#   Failed to create an instance of androidx.work.impl.WorkDatabase
+-keep class androidx.work.** { *; }
+-keep class androidx.room.** { *; }
+-keep class androidx.sqlite.** { *; }
+-keep class * extends androidx.room.RoomDatabase { *; }
+-keep class * extends androidx.room.RoomDatabase$* { *; }
+-dontwarn androidx.work.**
+-dontwarn androidx.room.**
+-dontwarn androidx.sqlite.**
+
 # Firebase Crashlytics（官方推荐规则）
 -keepattributes SourceFile,LineNumberTable
 -keep class com.google.firebase.crashlytics.** { *; }
