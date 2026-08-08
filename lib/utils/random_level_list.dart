@@ -9,13 +9,11 @@ import 'package:bestBrain/model/sp/shared_preferences_keys.dart';
 import 'dart:developer' as developer;
 
 class RandomLevelList {
-  static late RandomLevelList _instance;
+  static RandomLevelList? _instance;
 
   static RandomLevelList getInstance() {
-    if (_instance == null) {
-      _instance = RandomLevelList._();
-    }
-    return _instance;
+    _instance ??= RandomLevelList._();
+    return _instance!;
   }
 
   RandomLevelList._();

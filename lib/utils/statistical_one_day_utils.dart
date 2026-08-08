@@ -8,13 +8,11 @@ import 'package:flutter/cupertino.dart';
 class StatisticalOneDayUtils {
   static StatisticalOneDayUtils get instance => _getInstance();
 
-  static late StatisticalOneDayUtils _instance;
+  static StatisticalOneDayUtils? _instance;
 
   static StatisticalOneDayUtils _getInstance() {
-    if (_instance == null) {
-      _instance = StatisticalOneDayUtils._();
-    }
-    return _instance;
+    _instance ??= StatisticalOneDayUtils._();
+    return _instance!;
   }
 
   StatisticalOneDayUtils._();

@@ -5,13 +5,11 @@ class VibrateManager {
 
   static VibrateManager get instance => _getInstance();
 
-  static late VibrateManager _instance;
+  static VibrateManager? _instance;
 
   static VibrateManager _getInstance() {
-    if (_instance == null) {
-      _instance = VibrateManager._internal();
-    }
-    return _instance;
+    _instance ??= VibrateManager._internal();
+    return _instance!;
   }
 
   VibrateManager._internal();

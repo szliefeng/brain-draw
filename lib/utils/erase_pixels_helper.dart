@@ -10,13 +10,11 @@ typedef void PixelsListener(List<List<int>> pixels);
 class ErasePixelsHelper {
   static ErasePixelsHelper get instance => _getInstance();
 
-  static late ErasePixelsHelper _instance;
+  static ErasePixelsHelper? _instance;
 
   static ErasePixelsHelper _getInstance() {
-    if (_instance == null) {
-      _instance = ErasePixelsHelper._();
-    }
-    return _instance;
+    _instance ??= ErasePixelsHelper._();
+    return _instance!;
   }
 
 late   SendPort _sendPort;

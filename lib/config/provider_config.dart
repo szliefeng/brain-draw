@@ -48,13 +48,11 @@ class ProviderConfig {
 
   static ProviderConfig get instance => _getInstance();
 
-  static late ProviderConfig _instance;
+  static ProviderConfig? _instance;
 
   static ProviderConfig _getInstance() {
-    if (_instance == null) {
-      _instance = ProviderConfig._internal();
-    }
-    return _instance;
+    _instance ??= ProviderConfig._internal();
+    return _instance!;
   }
 
   ProviderConfig._internal();

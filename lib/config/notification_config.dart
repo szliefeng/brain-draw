@@ -15,13 +15,11 @@ class NotificationConfig {
 
   static NotificationConfig get instance => _getInstance();
 
-  static late NotificationConfig _instance;
+  static NotificationConfig? _instance;
 
   static NotificationConfig _getInstance() {
-    if (_instance == null) {
-      _instance = NotificationConfig._internal();
-    }
-    return _instance;
+    _instance ??= NotificationConfig._internal();
+    return _instance!;
   }
 
   NotificationConfig._internal();
