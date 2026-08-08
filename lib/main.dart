@@ -26,6 +26,8 @@ import 'package:route_observer_mixin/route_observer_mixin.dart';
 
 import 'generated/l10n.dart';
 
+FirebaseCrashlytics? _crashlytics;
+
 void main() {
   runZonedGuarded(() async {
     if (inProduction) debugPrint = (String? message, {int? wrapWidth}) {};
@@ -39,8 +41,9 @@ void main() {
     await SpUtil.instance;
 
     //true才会上传
-    FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(isRelease);
-    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
+    _crashlytics = FirebaseCrashlytics.instance;
+    _crashlytics!.setCrashlyticsCollectionEnabled(isRelease);
+    FlutterError.onError = _crashlytics!.recordFlutterError;
 
     initUmeng();
     DataDbManager().init();
@@ -49,7 +52,9 @@ void main() {
     runApp(ProviderConfig.instance.getGlobal(
       child: MyApp(),
     ));
-  }, FirebaseCrashlytics.instance.recordError);
+  }, (error, stack) {
+    _crashlytics?.recordError(error, stack);
+  });
 }
 
 class MyApp extends StatefulWidget {
