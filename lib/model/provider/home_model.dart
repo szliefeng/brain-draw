@@ -38,9 +38,9 @@ late   HomeSceneModel homeSceneModel;
 
   bool isShowPetContinue = false;
 
-late   AnimationController petEditController;
+  AnimationController? petEditController;
 
-late   AnimationController eggController;
+  AnimationController? eggController;
 
   int page = PAGE_PET;
 
@@ -55,10 +55,10 @@ late   AnimationController eggController;
   bool showTabStoryTip = false;
   bool showTabDetectiveTip = false;
 
-late   AnimationController tabStoryTipController;
-late   AnimationController tabDetectiveTipController;
+  AnimationController? tabStoryTipController;
+  AnimationController? tabDetectiveTipController;
 
-late   PetDuckAnimController petDuckAnimController;
+  PetDuckAnimController? petDuckAnimController;
 
   HomeModel() {
     logic = HomeLogic(this);

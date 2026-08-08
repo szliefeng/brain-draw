@@ -29,9 +29,9 @@ late   PetModel petModel;
 
   PetUpgradeTip petSceneUpgradeTip = PetUpgradeTip.noCoin;
   
-  late   AnimationController upgradeTipController;
+    AnimationController? upgradeTipController;
 
-late   AnimationController speakController;
+  AnimationController? speakController;
 
   bool showSpeak = false;
 

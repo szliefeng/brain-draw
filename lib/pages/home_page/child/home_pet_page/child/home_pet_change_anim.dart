@@ -10,7 +10,7 @@ class HomePetSlideAnim extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var controller = Provider.of<HomeModel>(context, listen: false).petEditController;
+    var controller = Provider.of<HomeModel>(context, listen: false).petEditController!;
 
     return AnimatedBuilder(
       animation: controller,
@@ -40,7 +40,7 @@ class HomePetScaleAnim extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var controller = Provider.of<HomeModel>(context, listen: false).petEditController;
+    var controller = Provider.of<HomeModel>(context, listen: false).petEditController!;
 
     return ScaleTransition(
       scale: CurvedAnimation(parent: controller, curve: Curves.ease, reverseCurve: Curves.easeInCubic).drive(tween),
