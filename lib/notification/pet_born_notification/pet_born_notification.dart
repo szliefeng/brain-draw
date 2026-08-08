@@ -18,13 +18,13 @@ void showPetBornNotification(
   showNotification(
     context,
     umengKey: umengKey,
-    umengMap: umengMap!,
+    umengMap: umengMap ?? {},
     onTapChildList: [],
     builder: (_, onTapChildList, timeStream) => PetBornNotification(
       bgImage: bgImage,
       text: text,
     ),
-    onTapNotification: null!,
+    onTapNotification: null,
     duration: duration,
   );
 }

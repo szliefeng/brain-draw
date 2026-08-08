@@ -14,7 +14,7 @@ late   RemoteConfigModel remoteConfigModel;
 
   List<String>? specialLevels;
 
-late   ScrollController controller;
+  ScrollController? controller;
 
   bool isGoJump = false;
 
@@ -37,7 +37,7 @@ late   ScrollController controller;
     }
   }
 
-  void setScrollController(ScrollController controller) {
+  void setScrollController(ScrollController? controller) {
     this.controller = controller;
   }
 

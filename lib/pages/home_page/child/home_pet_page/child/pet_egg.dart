@@ -97,7 +97,7 @@ late   HomeModel _homeModel;
   @override
   void dispose() {
     _controller?.dispose();
-    _homeModel.setEggController(null!);
+    _homeModel.setEggController(null);
     super.dispose();
   }
 

@@ -80,11 +80,11 @@ late   HomeSceneModel homeSceneModel;
     }
   }
 
-  void setPetEditController(AnimationController animationController) {
+  void setPetEditController(AnimationController? animationController) {
     this.petEditController = animationController;
   }
 
-  void setEggController(AnimationController animationController) {
+  void setEggController(AnimationController? animationController) {
     this.eggController = animationController;
   }
 
@@ -96,7 +96,7 @@ late   HomeSceneModel homeSceneModel;
     this.tabDetectiveTipController = controller;
   }
 
-  void setPetDuckAnimController(PetDuckAnimController controller) {
+  void setPetDuckAnimController(PetDuckAnimController? controller) {
     this.petDuckAnimController = controller;
   }
 

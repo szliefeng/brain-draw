@@ -17,7 +17,7 @@ void showNormalNotification(
   showNotification(
     context,
     umengKey: umengKey,
-    umengMap: umengMap!,
+    umengMap: umengMap ?? {},
     onTapChildList: [NotificationNext()],
     builder: (_, onTapChildList, timeStream) => NormalNotification(onTapChildList: onTapChildList, image: image, text: text),
     onTapNotification: onTapNotification,

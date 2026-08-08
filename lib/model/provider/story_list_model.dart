@@ -26,7 +26,7 @@ late   StoryDbProvider _provider;
 
   List<StoryDbProvider>? _storyList;
 
-late   ScrollController controller;
+  ScrollController? controller;
 
   StoryListModel(this._context);
 
@@ -121,7 +121,7 @@ late   ScrollController controller;
     }
   }
 
-  void setScrollController(ScrollController controller) {
+  void setScrollController(ScrollController? controller) {
     this.controller = controller;
   }
 

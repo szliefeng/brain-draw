@@ -47,7 +47,7 @@ late   HomeModel _homeModel;
   @override
   void dispose() {
     _controller?.dispose();
-    _homeModel.setPetEditController(null!);
+    _homeModel.setPetEditController(null);
     super.dispose();
   }
 

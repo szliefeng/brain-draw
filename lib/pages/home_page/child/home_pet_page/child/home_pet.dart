@@ -36,7 +36,7 @@ late   HomeModel _model;
 
   @override
   void dispose() {
-    _model?.setPetDuckAnimController(null!);
+    _model?.setPetDuckAnimController(null);
     super.dispose();
   }
 

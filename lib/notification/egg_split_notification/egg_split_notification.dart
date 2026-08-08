@@ -19,7 +19,7 @@ void showEggSplitNotification(
   showNotification(
     context,
     umengKey: umengKey,
-    umengMap: umengMap!,
+    umengMap: umengMap ?? {},
     onTapChildList: [],
     builder: (_, onTapChildList, timeStream) => _EggSplitNotification(onTapChildList: onTapChildList, image: image, level: level),
     onTapNotification: (ctx, index) => PageConfig.instance.popToHomePetEggRotate(ctx),

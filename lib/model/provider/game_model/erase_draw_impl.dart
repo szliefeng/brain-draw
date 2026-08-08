@@ -34,7 +34,7 @@ late   PetRewardedLevelModel petRewardedLevelModel;
 
 late   GameTimingModeModel gameTimingModeModel;
 
-late   Timer timer;
+  Timer? timer;
 
   EraseBean get eraseBean => baseBean as EraseBean;
 
@@ -208,8 +208,10 @@ late   Timer timer;
   @override
   Future endGame() async {
     super.endGame();
-    await MainLineShowHelper.showNotification(petModel, lockModeModel, model);
+    // 先保存过关进度，再展示过关通知。通知展示（宠物升级/解锁弹窗等）不应影响进度的落盘，
+    // 否则一旦通知逻辑抛异常，saveCustomsPass 被跳过，后续关卡会因"当前关号 != 已保存数"连锁保存失败。
     await GameHelper.saveCustomsPass(key: SharedPreferencesKeys.customsPass, pass: level);
+    await MainLineShowHelper.showNotification(petModel, lockModeModel, model);
     BuriedPointUtils.instance.gtEndPlay("完成", gameMode, isContinue, level);
     analyticsEvent(name: 'level_end', map: {'level_name': umentTag, 'success': 'success'});
     RandomLevelList.getInstance().addRecord(true, isNewLevel);

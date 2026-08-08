@@ -77,7 +77,7 @@ late   Timer _timer;
   @override
   Widget build(BuildContext context) {
     if (_ended || widget.endTime! <= DateTime.now().millisecondsSinceEpoch) {
-      return widget.widgetBuilder?.call(context, null!) ?? const SizedBox.shrink();
+      return widget.widgetBuilder?.call(context, null) ?? const SizedBox.shrink();
     }
     return widget.widgetBuilder?.call(context, _getRemainingTime()) ?? const SizedBox.shrink();
   }

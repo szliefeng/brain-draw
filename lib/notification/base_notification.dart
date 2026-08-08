@@ -13,7 +13,7 @@ void showNotification(
   required Map<String, String> umengMap,
   required List<Widget> onTapChildList,
   required NotificationBuilder builder,
-  required OnTapNotification onTapNotification,
+  OnTapNotification? onTapNotification,
   Duration duration = const Duration(seconds: 5),
 }) {
   if (umengKey != null) umengEvent(name: 'show_$umengKey\_ntf', map: umengMap);

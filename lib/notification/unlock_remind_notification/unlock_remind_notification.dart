@@ -17,7 +17,7 @@ void showUnlockRemindNotification(
   showNotification(
     context,
     umengKey: umengKey,
-    umengMap: umengMap!,
+    umengMap: umengMap ?? {},
     onTapChildList: [],
     builder: (_, onTapChildList, timeStream) => UnlockRemindNotification(
       bgImage: bgImage,
@@ -25,7 +25,7 @@ void showUnlockRemindNotification(
       name: name,
       level: level,
     ),
-    onTapNotification: null!,
+    onTapNotification: null,
     duration: duration,
   );
 }

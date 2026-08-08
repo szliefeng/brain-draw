@@ -69,7 +69,9 @@ class GameHelper {
 
     if (pass != null) {
       customsPass = pass + 1;
-      if (pass == defaultPasss) {
+      // 当前关号 >= 已保存进度时才写入（防倒退、允许前进）。
+      // 用 >= 而不是 ==：若某一关因故未保存，后续关卡仍能继续推进进度，避免连锁卡死。
+      if (pass >= defaultPasss) {
         sp.putInt(key!, customsPass);
         GameHelper._restoreLightBulbCount();
         BuriedPointUtils.instance.gtPlayLevelUp(customsPass);

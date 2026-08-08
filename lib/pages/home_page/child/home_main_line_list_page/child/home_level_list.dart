@@ -29,7 +29,7 @@ late   LevelListModel _model;
   @override
   void dispose() {
     _controller?.dispose();
-    _model.setScrollController(null!);
+    _model.setScrollController(null);
     super.dispose();
   }
 
