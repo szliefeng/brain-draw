@@ -90,15 +90,13 @@ class GameHelper {
   }
 
   static String lightAnimationName(int hintCount) {
-    var animationName;
-    if (hintCount == 3) {
-      animationName = "static";
-    } else if (hintCount == 2) {
-      animationName = "light bulb";
+    //提示次数不足 3 次时按对应动画显示，其余情况（如 0 次）兜底为 "static"，避免返回 null 崩溃
+    if (hintCount == 2) {
+      return "light bulb";
     } else if (hintCount == 1) {
-      animationName = "Switch";
+      return "Switch";
     }
-    return animationName;
+    return "static";
   }
 
   static Future<Tuple2<List, List>> detectDifficultLevel(Tuple2<List, List> recognitions, GameProfileBean gameProfileBean,
