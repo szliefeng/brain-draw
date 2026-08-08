@@ -41,7 +41,7 @@ late   GlobalModel globalModel;
 late   int upgradeClothesLevel;
 
   // 装扮等级 关卡等级的映射关系
-late   Map<int, int> decorationLevelMap;
+  late Map<int, int> decorationLevelMap = {};
 
   bool isShowPetLeaving = false;
 

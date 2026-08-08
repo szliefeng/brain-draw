@@ -26,7 +26,7 @@ class GameHelper {
   static final double materialHeight = 430;
 
   ///具备一些困难的关卡
-  static final List<String> _difficultLevels = ["bone","razor","hammer","eraser","sleeping bag","cursor","banknote","glove","hook", "broom", "finger", "carrot", "light bulb"];
+  static final List<String> _difficultLevels = ["bone","razor","hammer","eraser","sleeping bag","cursor","banknote","glove","hook", "broom", "finger", "carrot", "light bulb", "balance beam"];
 
   ///根据实际屏幕大小转换验证范围
   static RectScope conversionRect(RectScope rectScope, Size size) {

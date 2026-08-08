@@ -9,7 +9,7 @@ class LockModeModel with ChangeNotifier {
 
 late   LockModeLogic logic;
 
-late   Map<String, LockModeBean> lockModeMap;
+  late Map<String, LockModeBean> lockModeMap = {};
 
   LockModeModel() {
     logic = LockModeLogic(this);
