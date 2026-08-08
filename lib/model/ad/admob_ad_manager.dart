@@ -153,19 +153,19 @@ class AdMobAdManager implements IAdManager {
 
   BuildContext context;
 
-late   AdManagerCallback _callback;
+  AdManagerCallback? _callback;
 
-late   Map<String, BannerAd?> _bannerAdMap;
+  Map<String, BannerAd?> _bannerAdMap = {};
 
-late   Map<String, InterstitialAd?> _interstitialAdMap;
+  Map<String, InterstitialAd?> _interstitialAdMap = {};
 
-late   Map<String, RewardedAd?> _rewardedAdMap;
+  Map<String, RewardedAd?> _rewardedAdMap = {};
 
-late   Map<String, Timer?> _bannerDelayLoadTimerMap;
+  Map<String, Timer?> _bannerDelayLoadTimerMap = {};
 
-late   Map<String, Timer?> _interstitialDelayLoadTimerMap;
+  Map<String, Timer?> _interstitialDelayLoadTimerMap = {};
 
-late   Map<String, Timer?> _rewardedDelayLoadTimerMap;
+  Map<String, Timer?> _rewardedDelayLoadTimerMap = {};
 
   /// 广告加载失败 延时5s后重新加载
   Duration _failedDelayLoadDuration = Duration(seconds: 5);

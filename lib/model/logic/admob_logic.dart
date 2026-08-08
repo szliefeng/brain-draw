@@ -86,7 +86,7 @@ class AdMobLogic implements AdManagerCallback {
   //用于测试时，打开关闭广告；
   bool _isShowAd = true;
 
-late   Timer _timer;
+  Timer? _timer;
   Timer? _interstitialTimer;
   Timer? _rewardedTimer;
   Timer? _rewardedInternalTimer;
@@ -94,7 +94,7 @@ late   Timer _timer;
   //是否允许显示banner  进入内推页面的时候 不能显示banner
   bool _allowDisplayBanner = true;
 
-late   List<IAdManager> _adManagerList;
+  List<IAdManager> _adManagerList = [];
 
   AdMobLogic(this._model);
 
@@ -426,7 +426,7 @@ late   List<IAdManager> _adManagerList;
       _showBanner();
     } else {
       _isShowBanner = false;
-      _adManagerList?.forEach((element) => element.hideBanner());
+      _adManagerList.forEach((element) => element.hideBanner());
     }
 
     _updateBannerState();
