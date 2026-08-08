@@ -86,19 +86,29 @@ class TfliteUtils {
     // 输入形状 [1, 28, 28, 1]
     final input = inputBytes.toList().reshape([1, 28, 28, 1]);
 
-    // 输出形状（如 [1, 344]）
-    final List<int> outputShape = interpreter.getOutputTensor(0).shape;
-    int outputSize = 1;
-    for (final s in outputShape) {
-      outputSize *= s;
+    // 模型有多个输出张量（如 output 与 output_argmax），需为每个输出分配对应形状的空间
+    final List<Tensor> outputTensors = interpreter.getOutputTensors();
+    final Map<int, Object> outputs = {};
+    int firstOutputSize = 1;
+    for (int i = 0; i < outputTensors.length; i++) {
+      final List<int> outputShape = outputTensors[i].shape;
+      int outputSize = 1;
+      for (final s in outputShape) {
+        outputSize *= s;
+      }
+      if (i == 0) firstOutputSize = outputSize;
+      outputs[i] = List.filled(outputSize, 0.0).reshape(outputShape);
     }
-    final output = List.filled(outputSize, 0.0).reshape(outputShape);
 
-    interpreter.run(input, output);
+    interpreter.runForMultipleInputs([input], outputs);
+
+    // 取第一个输出张量（概率分布，如 [1, 345]）
+    final List output = outputs[0]! as List;
 
     final List<Map<String, dynamic>> recognitions =
         _topK(output, numResults, threshold);
-    final List<Map<String, dynamic>> recognitions2 = _topK(output, outputSize, 0);
+    final List<Map<String, dynamic>> recognitions2 =
+        _topK(output, firstOutputSize, 0);
 
     debugPrint("recognitions --> $recognitions");
 
