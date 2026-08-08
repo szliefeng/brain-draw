@@ -56,7 +56,7 @@ late   int _showDuration;
 late   int _continuousLevel;
 
   ///解锁的鸭子数量
-late   int _level;
+  int _level = 0;
 
   int get level => _level;
 

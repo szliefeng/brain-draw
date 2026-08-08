@@ -648,11 +648,14 @@ late   OverlayEntry? _bannerOverlayEntry;
 
   @override
   void hideBanner() {
-    _bannerAdMap[_curShowBannerAdId]?.dispose();
-    _bannerAdMap[_curShowBannerAdId!] = null;
+    final id = _curShowBannerAdId;
+    _bannerAdMap[id]?.dispose();
+    if (id != null) {
+      _bannerAdMap[id] = null;
+      _loadBanner(id);
+    }
     _bannerOverlayEntry?.remove();
     _bannerOverlayEntry = null;
-    if (_curShowBannerAdId != null) _loadBanner(_curShowBannerAdId!);
     _curShowBannerAdId = null;
 
     _callback?.onClosed(AdMobLogic.AD_TYPE_BANNER);
