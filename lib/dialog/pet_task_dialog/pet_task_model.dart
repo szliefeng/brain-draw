@@ -24,7 +24,7 @@ late   PetTaskDbProvider _db;
 
   BuildContext? _context;
 
-late   List<PetTaskBean> _taskList;
+  List<PetTaskBean> _taskList = [];
 
   int _notfiId = 0;
 
@@ -44,7 +44,7 @@ late   List<PetTaskBean> _taskList;
   }
 
   void initData(BuildContext context) {
-    _taskList?.clear();
+    _taskList.clear();
     _taskList = [
       PetTaskBean(taskName: "clean", taskTitle: S.of(context).cleanUp, taskImage: "assets/images/task_clean.png", time: Duration(hours: 2), rewardCoin: 10, type: 1),
       PetTaskBean(taskName: "pack_clothes", taskTitle: S.of(context).packClothes, taskImage: "assets/images/task_clothes.png", time: Duration(minutes: 30), rewardCoin: 5, type: 1),

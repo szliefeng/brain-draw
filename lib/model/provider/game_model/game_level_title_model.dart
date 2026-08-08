@@ -47,7 +47,7 @@ late   Timer _hideLevelTitleTimer;
 
   bool showUpgradeSceneTip = false;
 
-late   Timer _upgradeSceneTipTimer;
+  Timer? _upgradeSceneTipTimer;
 
 late   String _umengTag;
 

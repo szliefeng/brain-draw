@@ -45,7 +45,7 @@ class _PetRewardedLevelDialog extends StatefulWidget {
 }
 
 class __PetRewardedLevelDialogState extends State<_PetRewardedLevelDialog> {
-late   Timer? _timer;
+  Timer? _timer;
 
   int _time = 0;
 

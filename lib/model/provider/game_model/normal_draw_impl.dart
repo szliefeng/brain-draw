@@ -30,7 +30,7 @@ late   PetRewardedLevelModel petRewardedLevelModel;
 
 late   GameTimingModeModel gameTimingModeModel;
 
-late   Timer timer;
+  Timer? timer;
 
   @override
   void initContext(BuildContext context) {

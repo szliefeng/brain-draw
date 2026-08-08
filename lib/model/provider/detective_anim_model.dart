@@ -8,14 +8,14 @@ late   DetectiveAnimLogic logic;
 
   GlobalKey paintBoardKey = GlobalKey();
 
-late   AnimationController moveDownController;
-late   AnimationController moveOutController;
-late   AnimationController moveInController;
+  AnimationController? moveDownController;
+  AnimationController? moveOutController;
+  AnimationController? moveInController;
 
-late   Animation<Offset> offsetAnim;
-late   Animation scaleAnim;
-late   Animation<Offset> offsetPeopleAnim;
-late   Animation opacityHandAnim;
+  Animation? offsetAnim;
+  Animation? scaleAnim;
+  Animation? offsetPeopleAnim;
+  Animation? opacityHandAnim;
 
   DetectiveAnimModel() {
     logic = DetectiveAnimLogic(this);

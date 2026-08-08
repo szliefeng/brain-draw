@@ -15,10 +15,10 @@ import 'package:flutter/cupertino.dart';
 class DetectiveLogic {
   DetectiveModel _model;
 
-late   Timer? _tipTimer;
-late   Timer? _reChooseTimer;
-late   Timer? _completeTimer;
-late   Timer _noThanksTimer;
+  Timer? _tipTimer;
+  Timer? _reChooseTimer;
+  Timer? _completeTimer;
+  Timer? _noThanksTimer;
 
   bool _isComplete = false;
 

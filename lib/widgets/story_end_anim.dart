@@ -47,8 +47,8 @@ class StoryEndAnim extends StatefulWidget {
 }
 
 class _StoryEndAnimState extends State<StoryEndAnim> with TickerProviderStateMixin {
-late   AnimationController? _forwardController;
-late   AnimationController? _reversController;
+  AnimationController? _forwardController;
+  AnimationController? _reversController;
 
 late   Animation _contentOpacityAnim;
 

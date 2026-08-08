@@ -39,7 +39,7 @@ class _UpgradeNoCoinDialog extends StatefulWidget {
 
 class __UpgradeNoCoinDialogState extends State<_UpgradeNoCoinDialog> {
 
-late   Timer? _timer;
+  Timer? _timer;
 
   int _time = 0;
 

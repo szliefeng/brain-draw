@@ -29,7 +29,7 @@ class ReboundScaleAnim extends StatefulWidget {
 }
 
 class _ReboundScaleAnimState extends State<ReboundScaleAnim> with SingleTickerProviderStateMixin {
-late   AnimationController? _controller;
+  AnimationController? _controller;
 late   Animation<double> _scaleAnim;
 
   @override

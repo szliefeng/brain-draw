@@ -18,9 +18,9 @@ class GameSceneSwitchModel with ChangeNotifier {
   /// 底部 提示按钮   中间/靠右  动效控制
   CustomAnimationControl control = CustomAnimationControl.stop;
 
-late   bool? showHookAnim;
+  bool? showHookAnim;
 
-late   Timer _hookTimer;
+  Timer? _hookTimer;
 
   ///是否显示clear
 late   bool _showErase;

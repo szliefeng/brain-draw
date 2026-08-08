@@ -18,14 +18,14 @@ class DetectiveAnimLogic {
 
     var sequenceAnimation = SequenceAnimationBuilder()
         .addAnimatable(
-          animatable: Tween<Offset>(begin: _model.offsetAnim.value, end: Offset.zero),
+          animatable: Tween<Offset>(begin: _model.offsetAnim?.value ?? Offset.zero, end: Offset.zero),
           from: Duration.zero,
           to: duration,
           tag: 'offset',
           curve: Curves.ease,
         )
         .addAnimatable(
-          animatable: Tween(begin: _model.scaleAnim.value, end: 1.0),
+          animatable: Tween(begin: _model.scaleAnim?.value ?? 1.0, end: 1.0),
           from: Duration.zero,
           to: duration,
           tag: 'scale',
@@ -33,7 +33,7 @@ class DetectiveAnimLogic {
         )
         .addAnimatable(
           // animatable: Tween<Offset>(begin: _model.offsetPeopleAnim.value, end: Offset(MediaQueryData.fromWindow(window).size.width, 0)),
-          animatable: Tween<Offset>(begin: _model.offsetPeopleAnim.value, end: Offset.zero),
+          animatable: Tween<Offset>(begin: _model.offsetPeopleAnim?.value ?? Offset.zero, end: Offset.zero),
           from: Duration.zero,
           to: duration,
           tag: 'offset_people',
@@ -46,7 +46,7 @@ class DetectiveAnimLogic {
           tag: 'opacity_hand',
           curve: Curves.ease,
         )
-        .animate(_model.moveInController);
+        .animate(_model.moveInController!);
 
     _model.offsetAnim = sequenceAnimation['offset'] as Animation<Offset>;
     _model.scaleAnim = sequenceAnimation['scale'];
@@ -55,7 +55,7 @@ class DetectiveAnimLogic {
 
     _model.refresh();
 
-    _model.moveInController.forward(from: 0);
+    _model.moveInController?.forward(from: 0);
   }
 
   void reverseMoveOutAnim() {
@@ -73,13 +73,13 @@ class DetectiveAnimLogic {
 
     var sequenceAnimation = SequenceAnimationBuilder()
         .addAnimatable(
-          animatable: Tween<Offset>(begin: _model.offsetAnim.value, end: Offset(0, targetY)),
+          animatable: Tween<Offset>(begin: _model.offsetAnim?.value ?? Offset.zero, end: Offset(0, targetY)),
           from: Duration.zero,
           to: duration,
           tag: 'offset',
           curve: Curves.ease,
         )
-        .animate(_model.moveOutController);
+        .animate(_model.moveOutController!);
 
     _model.offsetAnim = sequenceAnimation['offset'] as Animation<Offset>;
 
@@ -125,7 +125,7 @@ class DetectiveAnimLogic {
           tag: 'opacity_hand',
           curve: Curves.ease,
         )
-        .animate(_model.moveDownController);
+        .animate(_model.moveDownController!);
 
     _model.offsetAnim = sequenceAnimation['offset'] as Animation<Offset>;
     _model.scaleAnim = sequenceAnimation['scale'];

@@ -62,7 +62,7 @@ late   Timer _clothesUpgradeEffectTimer;
   }
 
   void initSpeaks() {
-    _model.speaks?.clear();
+    _model.speaks.clear();
     _model.speaks = [
       S.of(_model.context!).petSpeak2,
       S.of(_model.context!).petSpeak3,

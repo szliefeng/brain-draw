@@ -48,8 +48,8 @@ class TransitionAnim extends StatefulWidget {
 }
 
 class _TransitionAnimState extends State<TransitionAnim> with TickerProviderStateMixin {
-late   AnimationController? _forwardController;
-late   AnimationController? _reversController;
+  AnimationController? _forwardController;
+  AnimationController? _reversController;
 
 late   Animation _bgOpacityAnim;
 late   Animation _contentOpacityAnim;

@@ -8,7 +8,7 @@ late   RandomTranslateLogic logic;
 
 late   AnimationController animController;
 
-late   Animation<Offset> offsetAnimation;
+  Animation<Offset>? offsetAnimation;
 
   RandomTranslateModel() {
     logic = RandomTranslateLogic(this);

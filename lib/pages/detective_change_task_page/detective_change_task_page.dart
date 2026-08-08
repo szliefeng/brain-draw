@@ -35,7 +35,7 @@ late   String taskTitle;
 
 late   String taskDesc;
 
-late   PeopleSvgPath? peopleSvgPath;
+  PeopleSvgPath? peopleSvgPath;
 
 late   String photoImage;
 

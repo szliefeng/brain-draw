@@ -35,7 +35,7 @@ import 'package:tutorial_coach_mark/tutorial_coach_mark_widget.dart';
 class HomeLogic {
   HomeModel _model;
 
-late   StreamSubscription? _streamSubscription;
+  StreamSubscription? _streamSubscription;
 
 late   Timer _tabTipTimer;
 

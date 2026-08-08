@@ -81,7 +81,7 @@ late   AnimationController _moveInController;
                   alignment: Alignment.topCenter,
                   child: HandOutside(
                     child: child,
-                    animation: opacityHandAnim,
+                    animation: opacityHandAnim ?? _moveDownController,
                   ),
                 ),
               ),

@@ -16,7 +16,7 @@ class HomeDetectiveLogic {
   HomeDetectiveModel _model;
 
   int? _customsPass;
-late   GameDetectiveBean? _gameDetectiveBean;
+  GameDetectiveBean? _gameDetectiveBean;
 
   HomeDetectiveLogic(this._model);
 

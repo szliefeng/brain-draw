@@ -17,7 +17,7 @@ class MultiModeHelper {
   int get schedule => _schedule;
 
   ///多模式Bean
-late   GameMultiModeBean? gameMultiBean;
+  GameMultiModeBean? gameMultiBean;
 
   bool get isPassAll => _schedule >= gameMultiBean!.list!.length - 1;
 

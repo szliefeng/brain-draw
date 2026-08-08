@@ -26,7 +26,7 @@ class GameLikeModel with ChangeNotifier {
 
   bool get badTip => _badTip;
 
-late   Timer? _timer;
+  Timer? _timer;
 
   Future<void> hasLike(String umTag) async {
     _isClick = false;

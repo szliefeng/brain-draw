@@ -18,12 +18,12 @@ late   PeopleChooseLogic logic;
 
 late   DetectiveModel detectiveModel;
 
-late   List<PeopleSvgPath> peopleList;
+  List<PeopleSvgPath> peopleList = [];
 
   //正确答案
-late   int answerIndex;
+  int answerIndex = 0;
 
-late   int? chooseIndex;
+  int? chooseIndex;
 
   Map<int, PeopleItemController> itemControllerMap = {};
 

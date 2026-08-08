@@ -26,9 +26,9 @@ late   GlobalModel globalModel;
   ///说话的
   int speakSentence = 0;
 
-late   List<String> speaks;
+  List<String> speaks = [];
 
-late   List<RichTextData> speak;
+  List<RichTextData> speak = [];
 
   int decorationLevel = 0;
 

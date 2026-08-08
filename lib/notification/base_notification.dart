@@ -76,7 +76,7 @@ class _NotificationAnim extends StatefulWidget {
 class __NotificationAnimState extends State<_NotificationAnim> with SingleTickerProviderStateMixin {
 late   AnimationController _controller;
 late   Animation<Offset> _animation;
-late   Timer? _timer;
+  Timer? _timer;
   bool _click = false;
   int timerCount = 0;
   StreamController<int> _streamController = StreamController<int>.broadcast();

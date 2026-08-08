@@ -16,7 +16,7 @@ late   GamePenModel gamePenModel;
 
   bool erase = false;
 
-late   ui.Picture? previousPicture;
+  ui.Picture? previousPicture;
 
   final bool delayDetect;
 

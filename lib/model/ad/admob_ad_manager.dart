@@ -170,7 +170,7 @@ late   Map<String, Timer?> _rewardedDelayLoadTimerMap;
   /// 广告加载失败 延时5s后重新加载
   Duration _failedDelayLoadDuration = Duration(seconds: 5);
 
-late   OverlayEntry? _bannerOverlayEntry;
+  OverlayEntry? _bannerOverlayEntry;
 
   /// 当前显示的bannerAd的id
   String? _curShowBannerAdId;

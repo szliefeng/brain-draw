@@ -25,7 +25,7 @@ import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 import 'package:bestBrain/utils/supercharged_compat.dart';
 
 class MainLineShowHelper {
-  static void startMainLineShow(GameModel model, Timer timer) async {
+  static void startMainLineShow(GameModel model, Timer? timer) async {
     final level = model.baseGame.level;
     final context = model.context;
     final remoteConfigModel = model.baseGame.remoteConfigModel;
@@ -68,7 +68,7 @@ class MainLineShowHelper {
   }
 
   /// 第二关的提示教程
-  static void showTipTutorial(GameModel model, Timer timer) async {
+  static void showTipTutorial(GameModel model, Timer? timer) async {
     final gameHelpModel = model.baseGame.gameHelpModel;
     final paintModel = model.normalDrawImpl()!.paintBoardModel!;
     var spUtil = await SpUtil.instance;
@@ -126,7 +126,7 @@ class MainLineShowHelper {
   }
 
   /// 画画的教程
-  static Future showPlayTutorial(BuildContext context, int customsPass, Timer timer) async {
+  static Future showPlayTutorial(BuildContext context, int customsPass, Timer? timer) async {
     var spUtil = await SpUtil.instance;
     if (spUtil.getBool(SharedPreferencesKeys.showDrawTutorial) ?? true) {
       if (customsPass == drawTutorialAddLevel) {

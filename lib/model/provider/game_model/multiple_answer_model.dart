@@ -5,7 +5,7 @@ import 'package:bestBrain/pages/game_page/game_helper.dart';
 class MultipleAnswerModel {
   GameModel? _model;
 
-late   MultipleAnswer? _multipleAnswer;
+  MultipleAnswer? _multipleAnswer;
 
   MultipleAnswer? get multipleAnswer => _multipleAnswer;
 

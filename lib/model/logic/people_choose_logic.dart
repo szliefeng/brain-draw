@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 class PeopleChooseLogic {
   PeopleChooseModel _model;
 
-late   Timer? _scrollerTimer;
+  Timer? _scrollerTimer;
 
   PeopleChooseLogic(this._model);
 
