@@ -43,7 +43,7 @@ class GameMainContainer extends StatelessWidget {
                   return SizedBox.shrink();
                 }
 
-                var key = ValueKey('${customsPass}_${baseBean!.umentTag}');
+                var key = ValueKey('${customsPass}_${baseBean.umentTag}');
 
                 if (model.multiModeHelper.isMultiMode) {
                   //是多模式混合时
