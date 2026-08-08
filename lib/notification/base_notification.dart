@@ -29,7 +29,10 @@ void showNotification(
         onTapNotification: (ctx, index) {
           if (umengKey != null) {
             if (onTapChildList != null && onTapChildList.length > 1) {
-              if (umengMap == null) umengMap = {};
+              // 调用方可能传入 const {} 等不可变 map，必须先复制为可修改的 map，
+              // 否则 putIfAbsent 会抛 Unsupported operation: Cannot modify unmodifiable map，
+              // 异常会中断 onTapNotification 调用，导致点击通知后跳转失效。
+              umengMap = Map.of(umengMap ?? {});
               umengMap.putIfAbsent('type', () => '$index');
             }
             umengEvent(name: 'ntf_$umengKey', map: umengMap);
@@ -38,7 +41,7 @@ void showNotification(
         },
         onAutoDismiss: () {
           if (umengKey != null) {
-            if (umengMap == null) umengMap = {};
+            umengMap = Map.of(umengMap ?? {});
             umengMap.putIfAbsent('type', () => '-1');
             umengEvent(name: 'ntf_$umengKey', map: umengMap);
           }
