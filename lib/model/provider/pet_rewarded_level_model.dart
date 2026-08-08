@@ -161,7 +161,7 @@ late   int _continuousLevel;
         _isNotInterval() &&
         _level <= petRewardedList.length &&
         _adModel.isRewarded &&
-        _petModel.isComplete && _getPetLevelBean() != null &&
+        _petModel.isComplete == true && _getPetLevelBean() != null &&
         await isLock();
   }
 
@@ -171,7 +171,7 @@ late   int _continuousLevel;
         _continuousLevel >= _passLevelInterval &&
         _level <= petRewardedList.length &&
         _adModel.isRewarded &&
-        _petModel.isComplete && _getPetLevelBean() != null &&
+        _petModel.isComplete == true && _getPetLevelBean() != null &&
         await isLock();
   }
 

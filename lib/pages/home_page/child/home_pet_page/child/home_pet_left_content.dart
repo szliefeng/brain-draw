@@ -24,7 +24,7 @@ class HomePetLeftContent extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Selector2<HomeSceneModel, PetModel, Tuple2<bool, bool>>(
+                Selector2<HomeSceneModel, PetModel, Tuple2<bool, bool?>>(
                   key: HomeSceneModel.upgradeKey,
                   builder: (_, tuple, child) =>
                       tuple.item2 != true ? SceneLock() : tuple.item1 ? SceneMax() : SceneUpgrade(),

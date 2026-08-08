@@ -19,7 +19,7 @@ late   PlayerModel playerModel;
 late   GlobalModel globalModel;
 
   //完全体
-late   bool isComplete;
+  bool? isComplete;
 
   int level = 0;
 

@@ -49,7 +49,7 @@ late   Timer _tipTimer;
   Future<bool> _isShowPetBroken() async {
     var spUtil = await SpUtil.instance;
     var showPetBroken = spUtil.getBool(SharedPreferencesKeys.showPetBroken) ?? false;
-    if (showPetBroken || !_model.petModel.isComplete) {
+    if (showPetBroken || _model.petModel.isComplete != true) {
       return false;
     }
     return true;

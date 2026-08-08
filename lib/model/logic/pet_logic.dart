@@ -113,7 +113,7 @@ late   Timer _clothesUpgradeEffectTimer;
     }
 
     _model.isComplete = _model.level >= petCompleteLevel;
-    _model.globalModel.logic.updatePetComplete(_model.isComplete);
+    _model.globalModel.logic.updatePetComplete(_model.isComplete == true);
 
     await _setPetBroken();
   }
@@ -190,7 +190,7 @@ late   Timer _clothesUpgradeEffectTimer;
     }
 
     //完全体
-    if (_model.level >= petCompleteLevel && !_model.isComplete) {
+    if (_model.level >= petCompleteLevel && _model.isComplete != true) {
       umengEvent(name: 'pet_upgrade_complete', map: {'petLevel': '${_model.level}'});
       isShowNotification = true;
 
@@ -199,7 +199,7 @@ late   Timer _clothesUpgradeEffectTimer;
 
       NotificationConfig.instance.showPetBrokenNotification(_model.context!);
 
-      _model.globalModel.logic.updatePetComplete(_model.isComplete);
+      _model.globalModel.logic.updatePetComplete(_model.isComplete == true);
     }
 
     return isShowNotification;

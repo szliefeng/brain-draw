@@ -27,7 +27,7 @@ class GameTopCartoon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Selector<PetModel, bool>(
+      child: Selector<PetModel, bool?>(
         builder: (_, isComplete, child) {
           if (isComplete != true) {
             return SizedBox.shrink();

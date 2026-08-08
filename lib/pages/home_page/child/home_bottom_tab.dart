@@ -66,7 +66,7 @@ class HomeBottomTab extends StatelessWidget {
 class _FirstTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<PetModel, bool>(
+    return Selector<PetModel, bool?>(
       key: Provider.of<HomeModel>(context, listen: false).petTabKey,
       builder: (_, isComplete, child) => isComplete == true ? _TabPet() : _TabEgg(),
       selector: (_, model) => model.isComplete,

@@ -43,7 +43,7 @@ class HomePetContent extends StatelessWidget {
 class _PetOrEgg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Selector<PetModel, bool>(
+    return Selector<PetModel, bool?>(
       builder: (_, isComplete, child) {
         if (isComplete == null) return SizedBox.shrink();
 
