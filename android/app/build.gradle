@@ -148,7 +148,6 @@ dependencies {
     implementation 'com.google.ads.mediation:unity:4.4.1.0'
     implementation 'com.google.ads.mediation:vungle:6.12.0.0'
     implementation 'com.google.ads.mediation:applovin:11.6.0.0'
-    //implementation 'com.google.ads.mediation:pangle:4.8.0.9.0'
-    implementation files('libs/pangle-4.8.0.9.0.aar')
-    implementation files('libs/open_ad_sdk.aar')
+    // 穿山甲（Pangle）海外版适配器：自动引入 com.pangle.global:ads-sdk（已支持 16KB）
+    implementation 'com.google.ads.mediation:pangle:6.5.0.4.0'
 }

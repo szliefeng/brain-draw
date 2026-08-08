@@ -12,6 +12,10 @@ allprojects {
         maven {
             url 'https://android-sdk.is.com/'
         }
+        // 穿山甲（Pangle）海外版 SDK 仓库
+        maven {
+            url 'https://artifact.bytedance.com/repository/pangle/'
+        }
         flatDir {
             dirs 'libs'
         }
