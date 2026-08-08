@@ -38,6 +38,12 @@ late   Timer timer;
 
   EraseBean get eraseBean => baseBean as EraseBean;
 
+  /// 安全获取擦除关卡 bean；尚未加载完成时返回 null
+  EraseBean? get eraseBeanOrNull {
+    final bean = baseBeanOrNull;
+    return bean is EraseBean ? bean : null;
+  }
+
   int hintRecordCount = 0;
 
   bool showMask = true;

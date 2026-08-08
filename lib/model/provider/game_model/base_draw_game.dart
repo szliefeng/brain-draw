@@ -34,6 +34,12 @@ late   MultipleAnswerModel multipleAnswerModel;
 
   GameProfileBean get gameProfile => baseBean as GameProfileBean;
 
+  /// 安全获取游戏配置 bean；尚未加载完成时返回 null
+  GameProfileBean? get gameProfileOrNull {
+    final bean = baseBeanOrNull;
+    return bean is GameProfileBean ? bean : null;
+  }
+
   ///记录使用提示的次数
   int hintRecordCount = 0;
 

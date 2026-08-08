@@ -28,7 +28,7 @@ late   Random _random;
 
   int get level => _preList.length;
 
-late   RemoteConfigModel _remoteConfigModel;
+  RemoteConfigModel? _remoteConfigModel;
 
   ///第一次进入，此时需要判断是否是已经玩过的人，如果是，则需要记录当前的关卡顺序，若不是，则置为空集合
   Future firstInit(RemoteConfigModel model) async {
@@ -40,19 +40,19 @@ late   RemoteConfigModel _remoteConfigModel;
 
     //老用户第一次进入的时候， 会记录当前已通关的顺序。
     if (level > 0 && orderList.isEmpty) {
-      _remoteConfigModel.levelList.getRange(0, level + 1).forEach((element) {
+      model.levelList.getRange(0, level + 1).forEach((element) {
         orderList.add(element.umentTag);
       });
       sp.putStringList(SharedPreferencesKeys.leftOrderLevelList, orderList);
     } else if (level == 0 && orderList.isEmpty) {
       //新用户进入,默认设置一个顺序
-      orderList.add(_remoteConfigModel.levelList.first.umentTag);
+      orderList.add(model.levelList.first.umentTag);
     }
 
     _db = OrderListDbProvider();
     //初始化数据库
-    for (var i = 0; i < _remoteConfigModel.levelList.length; i++) {
-      await _db.addOrder(_remoteConfigModel.levelList[i].umentTag, level: i, order: 0);
+    for (var i = 0; i < model.levelList.length; i++) {
+      await _db.addOrder(model.levelList[i].umentTag, level: i, order: 0);
     }
 
     _preList = orderList.toList();
@@ -112,15 +112,27 @@ late   RemoteConfigModel _remoteConfigModel;
   }
 
   BaseGameBean getGameBean(int level) {
+    var list = _remoteConfigModel?.levelList ?? gameNormalList;
+    if (list.isEmpty) {
+      list = gameNormalList;
+    }
+    if (list.isEmpty) {
+      //内置列表也为空时兜底（实际不会发生）
+      return const BaseGameBean('unknown');
+    }
+
+    //保证下标合法，避免越界
+    var safeLevel = level < list.length ? level : list.length - 1;
+
     if (level < 3) {
-      return _remoteConfigModel.levelList[level];
+      return list[safeLevel];
     }
 
     try {
-      return _remoteConfigModel.levelList.firstWhere((element) => element.umentTag == _preList[level],
-          orElse: () => _remoteConfigModel.levelList[level]);
+      var tag = _preList.isNotEmpty && level < _preList.length ? _preList[level] : null;
+      return list.firstWhere((element) => element.umentTag == tag, orElse: () => list[safeLevel]);
     } catch (e) {
-      return _remoteConfigModel.levelList[level];
+      return list[safeLevel];
     }
   }
 

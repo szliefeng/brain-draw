@@ -16,13 +16,11 @@ import 'package:bestBrain/utils/supercharged_compat.dart';
 import 'pet_anim_controller.dart';
 
 class GameTopCartoon extends StatelessWidget {
-  const GameTopCartoon({this.getBrandIndex, this.isGamePage = false, this.isLeaving = false});
+  const GameTopCartoon({this.getBrandIndex, this.isGamePage = false});
 
   final GetBrandIndex? getBrandIndex;
 
   final bool isGamePage;
-
-  final bool? isLeaving;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +33,6 @@ class GameTopCartoon extends StatelessWidget {
             return _Pet(
               getBrandIndex: getBrandIndex,
               isGamePage: isGamePage,
-              isLeaving: isLeaving,
             );
           }
         },
@@ -46,13 +43,11 @@ class GameTopCartoon extends StatelessWidget {
 }
 
 class _Pet extends StatefulWidget {
-  const _Pet({this.getBrandIndex, this.isGamePage = false, this.isLeaving});
+  const _Pet({this.getBrandIndex, this.isGamePage = false});
 
   final GetBrandIndex? getBrandIndex;
 
   final bool isGamePage;
-
-  final bool? isLeaving;
 
   @override
   __PetState createState() => __PetState();
@@ -80,7 +75,8 @@ late   Timer _timer;
 
   @override
   Widget build(BuildContext context) {
-    final isShow = _isShowPet && widget.isLeaving == true;
+    // 只要宠物达到完全体就显示（不受宠物是否离开影响）
+    final isShow = _isShowPet;
 
     return AnimatedSwitcher(
       duration: 500.milliseconds,

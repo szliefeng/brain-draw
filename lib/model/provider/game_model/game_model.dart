@@ -29,9 +29,9 @@ class GameModel with ChangeNotifier {
   ///提示次数。
   int get hintCount => baseGame.hintCount;
 
-  GameProfileBean? get gameProfile => baseDrawGame()?.gameProfile;
+  GameProfileBean? get gameProfile => baseDrawGame()?.gameProfileOrNull;
 
-  EraseBean? get eraseBean => eraseDrawImpl()?.eraseBean;
+  EraseBean? get eraseBean => eraseDrawImpl()?.eraseBeanOrNull;
 
   String get umentTag => baseGame.umentTag;
 
@@ -129,7 +129,8 @@ late   MultiModeHelper multiModeHelper;
 
   void onShare(BuildContext context) {
     FeedbackUtil.click();
-    final baseBean = baseGame.baseBean;
+    final baseBean = baseGame.baseBeanOrNull;
+    if (baseBean == null) return;
     var bean;
     if (baseBean is GameMultiModeBean) {
       bean = baseBean.list[0];

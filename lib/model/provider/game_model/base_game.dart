@@ -41,7 +41,16 @@ late   PetModel petModel;
   int hintCount = hintCountConfig;
 
   /// 当前玩的这一关的bean
-late   BaseGameBean baseBean;
+  late BaseGameBean baseBean;
+
+  /// 安全获取当前关卡 bean；资源尚未加载完成时返回 null，避免抛 LateInitializationError
+  BaseGameBean? get baseBeanOrNull {
+    try {
+      return baseBean;
+    } catch (_) {
+      return null;
+    }
+  }
 
   String umentTag = "";
 

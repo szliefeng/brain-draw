@@ -29,7 +29,7 @@ class GameMainContainer extends StatelessWidget {
               builder: (_, tuple, child) {
                 int customsPass = tuple.item1;
                 bool isGameStatusCorrect = tuple.item2;
-                BaseGameBean baseBean = tuple.item3;
+                BaseGameBean? baseBean = tuple.item3;
 
                 var animationEffect;
                 if (baseBean is GameProfileBean) {
@@ -43,7 +43,7 @@ class GameMainContainer extends StatelessWidget {
                   return SizedBox.shrink();
                 }
 
-                var key = ValueKey('${customsPass}_${baseBean.umentTag}');
+                var key = ValueKey('${customsPass}_${baseBean!.umentTag}');
 
                 if (model.multiModeHelper.isMultiMode) {
                   //是多模式混合时
@@ -71,7 +71,7 @@ class GameMainContainer extends StatelessWidget {
                   child: child,
                 );
               },
-              selector: (_, model) => Tuple3(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBean)),
+              selector: (_, model) => Tuple3(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBeanOrNull)),
         ),
       ),
     );

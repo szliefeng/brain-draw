@@ -53,16 +53,16 @@ late   Animation _tipAnimation;
       fit: StackFit.expand,
       children: [
         Selector<GameModel, Tuple5>(
-          selector: (_, model) => Tuple5(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBean, model.eraseDrawImpl()?.showMask ?? false, model.isEraseMode),
+          selector: (_, model) => Tuple5(model.customsPass, model.baseGame.isCorrect, model.baseGame.baseBeanOrNull, model.eraseDrawImpl()?.showMask ?? false, model.isEraseMode),
           builder: (_, tuple, child) {
             int customsPass = tuple.item1;
             bool isCorrect = tuple.item2;
-            BaseGameBean gameBean = tuple.item3;
+            BaseGameBean? gameBean = tuple.item3;
             bool showMask = tuple.item4;
             bool isEraseMode = tuple.item5;
 
             bool isEmpty = isCorrect || !showMask || !isEraseMode;
-            if (isEmpty) {
+            if (isEmpty || gameBean == null) {
               child = SizedBox.shrink();
             } else {
               /// 擦除关卡
