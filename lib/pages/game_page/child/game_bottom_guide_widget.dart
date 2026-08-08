@@ -235,13 +235,17 @@ class __NeedGuessTipState extends State<_NeedGuessTip> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            S.of(context).nowYouNeedToGuessWhatToDraw,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13.sp,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+          Flexible(
+            child: Text(
+              S.of(context).nowYouNeedToGuessWhatToDraw,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 13.sp,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+              ),
             ),
           ),
           SizedBox(height: 4.w),

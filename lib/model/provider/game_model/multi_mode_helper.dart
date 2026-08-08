@@ -23,7 +23,7 @@ class MultiModeHelper {
 
   BaseGameBean get baseBean => gameMultiBean!.list![_schedule];
 
-late   Timer _timer;
+  Timer? _timer;
 
   bool addSchedule(SwitchModeInterface modeImpl, {bool isDelay = false}) {
     if (!_isMultiMode || isPassAll) {
