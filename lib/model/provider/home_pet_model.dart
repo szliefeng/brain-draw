@@ -55,11 +55,11 @@ late   PetModel petModel;
     }
   }
 
-  void setUpgradeTipController(AnimationController controller) {
+  void setUpgradeTipController(AnimationController? controller) {
     this.upgradeTipController = controller;
   }
 
-  void setSpeakController(AnimationController controller){
+  void setSpeakController(AnimationController? controller){
     this.speakController = controller;
   }
 

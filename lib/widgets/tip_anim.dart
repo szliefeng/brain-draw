@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class TipAnim extends StatefulWidget {
   final Widget child;
   final Alignment alignment;
-  final ValueChanged<AnimationController> onUpdateController;
+  final ValueChanged<AnimationController?> onUpdateController;
   final VoidCallback onDismiss;
 
   TipAnim({
@@ -41,8 +41,8 @@ late   CurvedAnimation _animation;
 
   @override
   void dispose() {
-    widget.onUpdateController(null!);
-    _controller?.dispose();
+    widget.onUpdateController(null);
+    _controller.dispose();
     super.dispose();
   }
 

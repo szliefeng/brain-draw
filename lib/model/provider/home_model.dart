@@ -88,11 +88,11 @@ late   HomeSceneModel homeSceneModel;
     this.eggController = animationController;
   }
 
-  void setTabStoryTipController(AnimationController controller) {
+  void setTabStoryTipController(AnimationController? controller) {
     this.tabStoryTipController = controller;
   }
 
-  void setTabDetectiveTipController(AnimationController controller) {
+  void setTabDetectiveTipController(AnimationController? controller) {
     this.tabDetectiveTipController = controller;
   }
 
