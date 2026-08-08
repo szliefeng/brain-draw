@@ -27,9 +27,9 @@ late   PetModel petModel;
 
   bool showUpgradeTip = false;
 
-late   PetUpgradeTip petSceneUpgradeTip;
+  PetUpgradeTip petSceneUpgradeTip = PetUpgradeTip.noCoin;
   
-late   AnimationController upgradeTipController;
+  late   AnimationController upgradeTipController;
 
 late   AnimationController speakController;
 
@@ -38,7 +38,7 @@ late   AnimationController speakController;
   ///是否升级完的标志
   bool isUpgrade = false;
 
-late   int upgradeCoin;
+  int upgradeCoin = 0;
 
   bool showAllLockPetChallengeTip = false;
 

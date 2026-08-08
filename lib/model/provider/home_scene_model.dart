@@ -14,7 +14,7 @@ late   PlayerModel playerModel;
   //当前用的场景
   Scene scene = Scene.def();
 
-late   Scene upgradeScene;
+  Scene? upgradeScene;
 
   bool isMax = false;
 

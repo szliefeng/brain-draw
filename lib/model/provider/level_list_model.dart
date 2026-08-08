@@ -12,7 +12,7 @@ late   RemoteConfigModel remoteConfigModel;
 
   int customPass = 0;
 
-late   List<String> specialLevels;
+  List<String>? specialLevels;
 
 late   ScrollController controller;
 

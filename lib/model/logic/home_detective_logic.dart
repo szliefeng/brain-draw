@@ -83,8 +83,8 @@ late   GameDetectiveBean? _gameDetectiveBean;
 
       await PageConfig.instance.startDetectiveChangeTaskPage(
         _model.context!,
-        currentTaskTitle: _model.buildTaskTitle.value,
-        currentTaskDesc: _model.buildTaskDesc.value,
+        currentTaskTitle: _model.buildTaskTitle?.value ?? '',
+        currentTaskDesc: _model.buildTaskDesc?.value ?? '',
         currentPeopleSvgPath: _model.peopleSvgPath!,
         currentPhotoImage: _model.photoImage,
         nextTaskTitle: nextTaskTitle,

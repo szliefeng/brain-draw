@@ -14,57 +14,57 @@ import 'package:provider/provider.dart';
 import 'admob_model.dart';
 
 class RemoteConfigModel extends ChangeNotifier {
-late   FirebaseRemoteConfig _remoteConfig;
+  FirebaseRemoteConfig? _remoteConfig;
 
-  FirebaseRemoteConfig get remoteConfig => _remoteConfig;
+  FirebaseRemoteConfig get remoteConfig => _remoteConfig ?? FirebaseRemoteConfig.instance;
 
   ///表示是否显示该广告标签
   bool isShowLabel = false;
 
-late   int _rewardCount;
+  int _rewardCount = 0;
 
   int get rewardCount => _rewardCount;
 
-  List<String> get configLevels => _remoteConfig.getString("specified_level").split(",");
+  List<String> get configLevels => (_remoteConfig?.getString("specified_level") ?? "10,20,30,40,50,60,70,80,90").split(",");
 
-  List<String> get rewardLevelList => _remoteConfig.getString("reward_level_list").split(",");
+  List<String> get rewardLevelList => (_remoteConfig?.getString("reward_level_list") ?? "").split(",");
 
-  int get noTipTime => _remoteConfig.getInt("no_tip_time");
+  int get noTipTime => _remoteConfig?.getInt("no_tip_time") ?? 20;
 
-  int get countdownTime => _remoteConfig.getInt("countdown_time");
+  int get countdownTime => _remoteConfig?.getInt("countdown_time") ?? 10;
 
-  int get defaultsRewardedNum => _remoteConfig.getInt("default_rewarded_num");
+  int get defaultsRewardedNum => _remoteConfig?.getInt("default_rewarded_num") ?? 2;
 
-  int get levelRewardedNum => _remoteConfig.getInt("level_rewarded_num");
+  int get levelRewardedNum => _remoteConfig?.getInt("level_rewarded_num") ?? 1;
 
-  bool get openModeStatistics => _remoteConfig.getBool("open_mode_statistics");
+  bool get openModeStatistics => _remoteConfig?.getBool("open_mode_statistics") ?? false;
 
-  int get titleTipMode => _remoteConfig.getInt("title_tip_mode");
+  int get titleTipMode => _remoteConfig?.getInt("title_tip_mode") ?? 2;
 
-  int get showInterstitialAfterLevel => _remoteConfig.getInt("show_interstitial_after_level");
+  int get showInterstitialAfterLevel => _remoteConfig?.getInt("show_interstitial_after_level") ?? 10;
 
-  bool get quietCartoon => _remoteConfig.getBool("quiet_cartoon");
+  bool get quietCartoon => _remoteConfig?.getBool("quiet_cartoon") ?? true;
 
-  bool get tipToSignInPage => _remoteConfig.getBool("tip_to_signin_page");
+  bool get tipToSignInPage => _remoteConfig?.getBool("tip_to_signin_page") ?? true;
 
-  int get timeLaterHideLevelTitle => _remoteConfig.getInt("time_later_hide_level_title");
+  int get timeLaterHideLevelTitle => _remoteConfig?.getInt("time_later_hide_level_title") ?? 8;
 
-  int get petEggBrokenGoSeeType => _remoteConfig.getInt("pet_egg_broken_go_see_type");
+  int get petEggBrokenGoSeeType => _remoteConfig?.getInt("pet_egg_broken_go_see_type") ?? 1;
 
   //激励里面的内推 间隔时间
-  int get internalWithinRewardedAdOffsetTime => _remoteConfig.getInt("internal_within_rewarded_ad_offset_time");
+  int get internalWithinRewardedAdOffsetTime => _remoteConfig?.getInt("internal_within_rewarded_ad_offset_time") ?? 10;
 
-  bool get showSpringEntrance => _remoteConfig.getBool('show_spring_entrance');
+  bool get showSpringEntrance => _remoteConfig?.getBool('show_spring_entrance') ?? false;
 
-  int get recognitionNumber => _remoteConfig.getInt('recognition_number');
+  int get recognitionNumber => _remoteConfig?.getInt('recognition_number') ?? 5;
 
-  List<String> get timingLevelList => _remoteConfig.getString("timing_level_list").trim().split(",");
+  List<String> get timingLevelList => (_remoteConfig?.getString("timing_level_list") ?? "").trim().split(",");
 
-late   List<BaseGameBean> _levelList;
+  List<BaseGameBean> _levelList = [];
 
   List<BaseGameBean> get levelList => _levelList;
 
-late   Timer _timer;
+  Timer? _timer;
 
   Random _random = Random();
 
@@ -74,10 +74,11 @@ late   Timer _timer;
       return null;
     }
 
-    _remoteConfig = FirebaseRemoteConfig.instance;
+    var config = FirebaseRemoteConfig.instance;
+    _remoteConfig = config;
 
-    _remoteConfig.setConfigSettings(RemoteConfigSettings(fetchTimeout: Duration(seconds: 1), minimumFetchInterval: Duration(minutes: 1)));
-    _remoteConfig.setDefaults(<String, dynamic>{
+    config.setConfigSettings(RemoteConfigSettings(fetchTimeout: Duration(seconds: 1), minimumFetchInterval: Duration(minutes: 1)));
+    config.setDefaults(<String, dynamic>{
       //指定关卡,右上角
       "specified_level": "10,20,30,40,50,60,70,80,90",
       //未用提示前多少时间显示这个奖励label
@@ -106,8 +107,8 @@ late   Timer _timer;
     await RandomLevelList.getInstance().firstInit(this);
 
     try {
-      await _remoteConfig.fetch();
-      var bool = await _remoteConfig.fetchAndActivate().catchError((e) => debugPrint('remote fetch error : ${e.toString()}'));
+      await config.fetch();
+      var bool = await config.fetchAndActivate().catchError((e) => debugPrint('remote fetch error : ${e.toString()}'));
       if (bool) {
         generateRemoteLevelList();
         await RandomLevelList.getInstance().firstInit(this);
@@ -151,7 +152,7 @@ late   Timer _timer;
     debugPrint('generateRemoteLevelList');
     _levelList = [];
     try {
-      var list = _remoteConfig.getString("remote_level_order").trim().split(",");
+      var list = (_remoteConfig?.getString("remote_level_order") ?? "").trim().split(",");
       var origin = gameNormalList.toList();
 
       for (var tag in list) {

@@ -13,11 +13,11 @@ late   HomeDetectiveLogic logic;
 
 late   GlobalModel globalModel;
 
-late   BuildText buildTaskTitle;
-late   BuildText buildTaskDesc;
+  BuildText? buildTaskTitle;
+  BuildText? buildTaskDesc;
   String? photoImage;
   PeopleSvgPath? peopleSvgPath;
-late   bool isApproved;
+  bool? isApproved;
 
   bool showGo = true;
 

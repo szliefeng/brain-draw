@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class DotIndicator extends StatefulWidget {
   DotIndicator({
     this.controller,
-    this.itemCount: 0,
+    this.itemCount = 0,
   }) : assert(controller != null);
 
   /// PageView的控制器

@@ -183,7 +183,7 @@ class _LevelItemBg extends StatelessWidget {
     } else {
       return Selector<LevelListModel, bool>(
         builder: (_, isSpecialLevel, child) => isSpecialLevel ? _SpecialLevelBg() : _UnlockBg(),
-        selector: (_, model) => model.specialLevels != null && model.specialLevels.contains("${index! + 1}"),
+        selector: (_, model) => model.specialLevels?.contains("${index! + 1}") ?? false,
       );
     }
   }

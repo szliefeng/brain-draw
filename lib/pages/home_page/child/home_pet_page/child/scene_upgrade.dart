@@ -75,7 +75,10 @@ class _RedPoint extends StatelessWidget {
   Widget build(BuildContext context) {
     return Selector2<PlayerModel, HomeSceneModel, bool>(
       builder: (_, isShow, child) => isShow ? MarkTag(child: Image.asset(R.assetsImagesIcHomeChristmasTag, width: 20.w, height: 20.w)) : SizedBox.shrink(),
-      selector: (_, playerModel, homeSceneModel) => homeSceneModel.upgradeScene != null && playerModel.coin >= homeSceneModel.upgradeScene.coin,
+      selector: (_, playerModel, homeSceneModel) {
+        var upgradeScene = homeSceneModel.upgradeScene;
+        return upgradeScene != null && playerModel.coin >= upgradeScene.coin;
+      },
     );
   }
 }
