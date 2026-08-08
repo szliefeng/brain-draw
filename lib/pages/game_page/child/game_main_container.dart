@@ -39,7 +39,7 @@ class GameMainContainer extends StatelessWidget {
                 }
 
                 //未加载
-                if (animationEffect == null) {
+                if (baseBean == null || animationEffect == null) {
                   return SizedBox.shrink();
                 }
 
