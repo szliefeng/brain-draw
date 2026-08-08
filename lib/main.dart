@@ -26,30 +26,30 @@ import 'package:route_observer_mixin/route_observer_mixin.dart';
 
 import 'generated/l10n.dart';
 
-void main() async {
-  if (inProduction) debugPrint = (String? message, {int? wrapWidth}) {};
-  WidgetsFlutterBinding.ensureInitialized();
+void main() {
+  runZonedGuarded(() async {
+    if (inProduction) debugPrint = (String? message, {int? wrapWidth}) {};
+    WidgetsFlutterBinding.ensureInitialized();
 
-  if (Platform.isIOS) {
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-  }
+    if (Platform.isIOS) {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    }
 
-  await Firebase.initializeApp();
-  await SpUtil.instance;
+    await Firebase.initializeApp();
+    await SpUtil.instance;
 
-  //true才会上传
-  FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(isRelease);
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
+    //true才会上传
+    FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(isRelease);
+    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
 
-  initUmeng();
-  DataDbManager().init();
-  UserDbManager().init();
+    initUmeng();
+    DataDbManager().init();
+    UserDbManager().init();
 
-  runZoned(() {
     runApp(ProviderConfig.instance.getGlobal(
       child: MyApp(),
     ));
-  }, onError: FirebaseCrashlytics.instance.recordError);
+  }, FirebaseCrashlytics.instance.recordError);
 }
 
 class MyApp extends StatefulWidget {
