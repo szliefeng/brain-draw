@@ -55,7 +55,7 @@ android {
         applicationId "com.game.brain.draw"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion 36
-        versionCode 118
+        versionCode 119
         versionName '2.0.4'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
